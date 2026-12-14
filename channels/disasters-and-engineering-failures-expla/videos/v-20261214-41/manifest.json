@@ -1,0 +1,499 @@
+{
+  "id": "v-20261214-41",
+  "createdAt": "2026-12-14T17:00:55.265031+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "SpaceX CRS-7, June 2015: 139 seconds after launch, one cast steel strut end holding a helium bottle inside the upper stage's liquid oxygen tank snapped; the bottle floated up, burst the tank, and the Falcon 9 broke apart in under a second while the Dragon capsule kept talking to the ground",
+    "category": "space",
+    "reach": "global",
+    "feed_id": "2026-12-11-crs7-industrial-bolt"
+  },
+  "title": "Why a SpaceX Rocket Went From Flying Fine to a Fireball",
+  "description": "What tore a SpaceX Falcon rocket apart in the middle of its climb in June 2015?\nWe rebuild the SpaceX cargo launch failure in 3D from NASA's independent review: the helium bottle, the strut, and the tank that burst.\nSources: NASA Independent Review Team.\nBased on official investigation reports and published sources. 3D scenes are reconstructions, not actual footage.",
+  "hashtags": [
+    "#Shorts",
+    "#SpaceX",
+    "#RocketLaunch",
+    "#Engineering",
+    "#NASA"
+  ],
+  "hookStyle": "shock_number",
+  "cta": "Should a rocket ever fly an off-the-shelf part? Comment",
+  "seed": 72815,
+  "style": {
+    "palette": "ember",
+    "genre": "brace",
+    "key": "A",
+    "bpm": 72,
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.0,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Why did this SpaceX rocket blow up so fast?",
+        "start": 0.4,
+        "seconds": 3.19,
+        "window": 3.93,
+        "fill": 0.812
+      },
+      {
+        "scene": "split",
+        "text": "Its upper stage burst open, 139 seconds into the climb.",
+        "start": 4.23,
+        "seconds": 4.46,
+        "window": 5.07,
+        "fill": 0.88
+      },
+      {
+        "scene": "inside",
+        "text": "What broke? Its oxygen tank held helium bottles, each tied down by steel struts.",
+        "start": 9.3,
+        "seconds": 5.61,
+        "window": 6.3,
+        "fill": 0.89
+      },
+      {
+        "scene": "snap",
+        "text": "NASA's review found one likely start: a strut's cast steel end snapped under load.",
+        "start": 15.6,
+        "seconds": 5.6,
+        "window": 6.27,
+        "fill": 0.893
+      },
+      {
+        "scene": "cork",
+        "text": "Freed, the bottle would shoot up like a cork and slam the roof.",
+        "start": 21.87,
+        "seconds": 3.71,
+        "window": 4.37,
+        "fill": 0.849
+      },
+      {
+        "scene": "breakup",
+        "text": "The tank burst into a fireball. Seconds later, the rocket broke apart.",
+        "start": 26.23,
+        "seconds": 4.78,
+        "window": 5.43,
+        "fill": 0.88
+      },
+      {
+        "scene": "dragon",
+        "text": "Yet the Dragon flew out intact, still talking to the ground.",
+        "start": 31.67,
+        "seconds": 3.62,
+        "window": 4.27,
+        "fill": 0.848
+      },
+      {
+        "scene": "payoff",
+        "text": "SpaceX blamed a flawed strut. NASA also faulted an industrial-grade part, used without its maker's 4 to one margin.",
+        "start": 35.93,
+        "seconds": 8.54,
+        "window": 9.2,
+        "fill": 0.928
+      },
+      {
+        "scene": "loop",
+        "text": "One industrial-grade part, on a rocket flying fine.",
+        "start": 45.13,
+        "seconds": 3.75,
+        "window": 4.4,
+        "fill": 0.852
+      }
+    ]
+  },
+  "durationSec": 50,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.8,
+    "lufs": -16.7,
+    "music_under_voice_db": 21.6,
+    "sfx_under_voice_db": 11.0
+  },
+  "experiments": {
+    "dd-wide-to-medium": "off"
+  },
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check of trimmed lines on the NASA IRT CRS-7 summary: dragon 'flew out intact, still talking to the ground' (Dragon survived the stage 2 event and communicated until below the horizon) and loop 'One industrial-grade part, on a rocket flying fine' (TF-1; 'flying fine' is the IRT's phrase) are accurate; rest unchanged from the passed version, disclaimer ends the description"
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed throughout: rocket climbing with mission clock, stage bursting on 'burst' with 139 landing on its word, LOX-tank cutaway with helium bottles and struts, cast end cracking and snapping, bottle rising like a cork and denting the dome, fireball with Dragon tumbling free, control room, NASA review desk with 4-to-one plate, loop back to the climb; 50 s in 30-50, layout and craft clean, audio -1.0/-18.8 dB, disclaimer in description; as full and clear as v-20261210-42.",
+        "[minor] 10.0s inside beat: the FALCON 9 · UPPER STAGE label on the closed stage is crossed by the red cut line and dark split for its first moment; readable once the doors open",
+        "[minor] 25.0s cork beat: the CORK inset sits faint at the right edge, easy to miss on a phone; bigger and more opaque would sell the simile",
+        "[minor] 35.0s dragon beat: the capsule on the wall screen is a flat white chunk, the plainest picture in the video (animator noted it too)",
+        "[minor] SpaceX is named only in typed labels; lesson 14 would show its mark (logo sticker on the stage or the note card)",
+        "[minor] plan cta is a yes/no question ('Should a rocket ever fly an off-the-shelf part?'); a pick-one between two choices fits check 6a better",
+        "fingerprint: e4361abefb81932d.05601b72e4d28084"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:53:27.210455+00:00",
+      "finishedAt": "2026-12-14T14:53:27.210455+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:53:49.264737+00:00",
+      "finishedAt": "2026-12-14T14:53:49.264737+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-14T14:55:29.743251+00:00",
+      "finishedAt": "2026-12-14T14:55:29.743251+00:00",
+      "notes": [
+        "beat 'hook'.params.things[0] contains a typed number; use a placeholder: 'Falcon 9'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-14T14:55:41.172951+00:00",
+      "finishedAt": "2026-12-14T14:55:41.172951+00:00",
+      "notes": [
+        "beat 'payoff'.events.factory: no word 'factory' in this beat's spoken line",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-14T14:55:46.466784+00:00",
+      "finishedAt": "2026-12-14T14:55:46.466784+00:00",
+      "notes": [
+        "description mentions '7', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}, {fact6}…) or drop it",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:55:54.361777+00:00",
+      "finishedAt": "2026-12-14T14:55:54.361777+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:55:55.331489+00:00",
+      "finishedAt": "2026-12-14T14:55:55.331489+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-14T14:56:45.675993+00:00",
+      "finishedAt": "2026-12-14T14:56:45.675993+00:00",
+      "notes": [
+        "breakup beat ('within 900 milliseconds the rocket came apart'), hook ('falling apart in under a second') and title ('Fell Apart in Under a Second') are wrong: the NASA IRT summary (p.5) gives 800-900 ms as the span from 'flying fine to conflagration' (the anomaly in the stage 2 LOx tank), while its own Table 1 puts 'beginning of complete vehicle breakup' at 14:23:39.3, about 8 s after gas first left the second stage (14:23:31.1). Say e.g. 'in under a second it went from flying fine to a fireball / its upper stage failed' and keep the first stage breaking up after the 900 ms readout, not inside it; retitle (e.g. 'Why a SpaceX Rocket Failed in Under a Second')",
+        "snap and cork beats state the initiating cause as certain ('one strut's cast steel end snapped', 'So the bottle shot up like a cork'). The IRT only rates it 'credible' and calls rod-end manufacturing damage, mis-installation, collateral damage or another part of the strut breaking 'equally credible'; the topic's verify list says to frame it as 'NASA's review found', never as definite. Attribute it in the voice (e.g. 'Investigators found the likely cause: one strut's cast steel end broke'), within the profile's 'the report's words only' rule",
+        "payoff/loop 'factory-grade part' / 'One factory part' is not the report's term: TF-1 says 'industrial grade (as opposed to aerospace grade)' cast part. Use 'industrial-grade' (screen and voice). Rest confirmed on the IRT PDF (fetched and read): 139 s, 4,303 lbs cargo, all 9 Merlin 1D engines nominal, Dragon survived and kept communicating until below the horizon, manufacturer's 4:1 factor of safety, 28 June 2015, SpaceX AIT 'material defect' vs IRT design error both shown without taking a side; description ends with the disclaimer"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:57:27.395120+00:00",
+      "finishedAt": "2026-12-14T14:57:27.395120+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: plan.topic.facets is empty; copy the feed topic's facets (generator/facets.py)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:57:28.346527+00:00",
+      "finishedAt": "2026-12-14T14:57:28.346527+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:57:36.494770+00:00",
+      "finishedAt": "2026-12-14T14:57:36.494770+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-14T14:57:46.985957+00:00",
+      "finishedAt": "2026-12-14T14:57:46.985957+00:00",
+      "notes": [
+        "Re-review after fixes, all on the NASA IRT CRS-7 public summary (read in full): 139 s, 4,303 lbs, 9 engines nominal, 4:1 factor of safety, June 2015, Dragon survived and kept communicating; 'flying fine to a fireball in under a second' matches the IRT's 'flying fine to conflagration in less than a second', breakup now 'seconds later' (Table 1, ~8 s); strut cause attributed ('NASA's review found one likely start', cork conditional), 'industrial-grade' per TF-1, SpaceX material defect vs NASA design error both given; disclaimer ends the description. Note: breakup beat's clock plate 'ticks on past the burst' while fig shows 139: let it read as running time, not a new figure"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:04:38.986445+00:00",
+      "finishedAt": "2026-12-14T15:04:38.986445+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:05:50.848245+00:00",
+      "finishedAt": "2026-12-14T15:05:50.848245+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:06:59.572051+00:00",
+      "finishedAt": "2026-12-14T15:06:59.572051+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-14T15:08:27.161158+00:00",
+      "finishedAt": "2026-12-14T15:08:27.161158+00:00",
+      "notes": [
+        "snap beat: 'NASA's review found the likely start: one strut's cast steel end snapped under load' (and the on-screen LIKELY START) names it as THE cause, which the IRT declined to do: rod-end breakage is only 'credible', with 'some other part of the axial strut breaking' rated 'equally credible' (IRT summary p.7). The previous version's 'one likely start' (or 'a likely start') was right; restore it, e.g. 'NASA's review found one likely start: a strut's cast steel end snapping under load', and the screen text 'ONE LIKELY START'. Rest of the shortened lines re-checked on the IRT PDF and fine: hook 'blow up so fast' (flying fine to conflagration in <1 s), tank of helium bottles tied down by struts, cork conditional, fireball then breakup seconds later (Table 1), Dragon out intact and talking to the ground, NASA faulting the industrial-grade part without the maker's 4:1 margin (TF-1); disclaimer ends the description"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:10:19.491199+00:00",
+      "finishedAt": "2026-12-14T15:10:19.491199+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:10:28.457040+00:00",
+      "finishedAt": "2026-12-14T15:10:28.457040+00:00",
+      "notes": [
+        "Final re-check on the NASA IRT CRS-7 public summary: snap now 'NASA's review found one likely start' with ONE LIKELY START · NASA on screen (IRT rates rod-end breakage credible among equally credible strut causes); 139 s, fireball in under a second then breakup seconds later (Table 1), Dragon out intact and communicating, cork conditional, SpaceX flawed strut vs NASA industrial-grade part without the maker's 4:1 margin (TF-1), no side taken; title and description supported, disclaimer ends the description"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-14T15:08:12.459510+00:00",
+      "finishedAt": "2026-12-14T15:13:30.832116+00:00",
+      "notes": [
+        "fingerprint: f4c6798ae366981b.6453e8db6899aff4",
+        "text 'JUNE 2015 · OFF CAPE CANAVERAL' at 2.8 s is 42 px, below the 44 px minimum",
+        "text 'UPPER STAGE · OXYGEN TANK' at 13.4 s is 42 px, below the 44 px minimum",
+        "text '▌' at 13.4 s is 42 px, below the 44 px minimum",
+        "text 'DRAGON' at 34.8 s runs outside the frame",
+        "text 'LAUNCH CONTROL · CAPE CANAVERAL' at 34.8 s is 40 px, below the 44 px minimum",
+        "text \"MAKER'S MARGIN · TO ONE\" at 42.6 s runs outside the frame",
+        "length 51 s is outside 30–50 s: cut about 3 spoken words",
+        "the Short runs 50.8 s but its assigned length (arms.length) is 30-50 s: cut or add a beat",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:14:17.108417+00:00",
+      "finishedAt": "2026-12-14T15:14:17.108417+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:15:30.688103+00:00",
+      "finishedAt": "2026-12-14T15:15:30.688103+00:00",
+      "notes": [
+        "Re-check of trimmed lines on the NASA IRT CRS-7 summary: dragon 'flew out intact, still talking to the ground' (Dragon survived the stage 2 event and communicated until below the horizon) and loop 'One industrial-grade part, on a rocket flying fine' (TF-1; 'flying fine' is the IRT's phrase) are accurate; rest unchanged from the passed version, disclaimer ends the description"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-14T15:15:26.834243+00:00",
+      "finishedAt": "2026-12-14T15:20:12.098210+00:00",
+      "notes": [
+        "fingerprint: e4361abefb81932d.f1c7258509bbb2ab",
+        "50 s, ember/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-14T16:21:35.260175+00:00",
+      "finishedAt": "2026-12-14T16:21:35.260175+00:00",
+      "notes": [
+        "Six rounds, every beat reworked, mean 5.3 to 7.2 (target 7.5 not reached). Kit: FalconNine tear/fire props, amber band no longer blows out. Weak: 3D burst cloud is sphere puffs (kit lacks a volumetric vapour cloud and smoking debris); the slender rocket sits small in the hook frame."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-14T16:20:30.261768+00:00",
+      "finishedAt": "2026-12-14T16:25:11.594246+00:00",
+      "notes": [
+        "fingerprint: e4361abefb81932d.05601b72e4d28084",
+        "50 s, ember/brace (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-14T16:25:57.292324+00:00",
+      "finishedAt": "2026-12-14T16:25:57.292324+00:00",
+      "notes": [
+        "Directed throughout: rocket climbing with mission clock, stage bursting on 'burst' with 139 landing on its word, LOX-tank cutaway with helium bottles and struts, cast end cracking and snapping, bottle rising like a cork and denting the dome, fireball with Dragon tumbling free, control room, NASA review desk with 4-to-one plate, loop back to the climb; 50 s in 30-50, layout and craft clean, audio -1.0/-18.8 dB, disclaimer in description; as full and clear as v-20261210-42.",
+        "[minor] 10.0s inside beat: the FALCON 9 · UPPER STAGE label on the closed stage is crossed by the red cut line and dark split for its first moment; readable once the doors open",
+        "[minor] 25.0s cork beat: the CORK inset sits faint at the right edge, easy to miss on a phone; bigger and more opaque would sell the simile",
+        "[minor] 35.0s dragon beat: the capsule on the wall screen is a flat white chunk, the plainest picture in the video (animator noted it too)",
+        "[minor] SpaceX is named only in typed labels; lesson 14 would show its mark (logo sticker on the stage or the note card)",
+        "[minor] plan cta is a yes/no question ('Should a rocket ever fly an off-the-shelf part?'); a pick-one between two choices fits check 6a better",
+        "fingerprint: e4361abefb81932d.05601b72e4d28084"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-14T16:26:10.148780+00:00",
+      "finishedAt": "2026-12-14T17:00:45.726659+00:00",
+      "notes": [
+        "50 s, ember/brace, peak -1.0 dB, mean -18.8 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the turn starts at 43% of the video; between 50% and 85%",
+        "warning: integrated loudness -16.7 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-14T17:00:55.265308+00:00",
+      "finishedAt": "2026-12-14T17:00:55.265308+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261214-41",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261214-41"
+  },
+  "animation": {
+    "score": 7.2,
+    "min": 7,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6,
+    "top": [
+      {
+        "id": "split",
+        "before": 4,
+        "after": 8,
+        "changed": "the tank skin now tears open into peeling petals on 'burst' with a flash and jolt, the stage top lifts, vapour and fragments keep pouring out (was a white ball and a gap, then 3 s frozen); the camera eases out slower",
+        "beforeImg": "channels/disasters-and-engineering-failures-expla/videos/v-20261214-41/animator/split-before.jpg",
+        "afterImg": "channels/disasters-and-engineering-failures-expla/videos/v-20261214-41/animator/split-after.jpg"
+      },
+      {
+        "id": "hook",
+        "before": 4,
+        "after": 7,
+        "changed": "pulled back so the whole upper stage and Dragon are in frame (was a white tube cut at both ends); the band reads amber and pulses instead of a white glare; slow orbit, air streaks and buffeting; push to the band on 'blow', bigger vapour vent on 'fast'",
+        "beforeImg": "channels/disasters-and-engineering-failures-expla/videos/v-20261214-41/animator/hook-before.jpg",
+        "afterImg": "channels/disasters-and-engineering-failures-expla/videos/v-20261214-41/animator/hook-after.jpg"
+      },
+      {
+        "id": "cork",
+        "before": 6,
+        "after": 8,
+        "changed": "the freed bottle wobbles, shoots up trailing bubbles and bursts out of the surface with a splash; a bigger inset glass with a cork popping up on 'cork'; the hit on 'slam' has a dent, impact ring, sparks and shake; cracks spread and gas jets out of them",
+        "beforeImg": "channels/disasters-and-engineering-failures-expla/videos/v-20261214-41/animator/cork-before.jpg",
+        "afterImg": "channels/disasters-and-engineering-failures-expla/videos/v-20261214-41/animator/cork-after.jpg"
+      }
+    ]
+  }
+}

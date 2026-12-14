@@ -1,0 +1,792 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 72815,
+  "story": "promo_failure_moment",
+  "shape": "the-cork",
+  "currency": "USD",
+  "style": {
+    "recipe": "instrument-panel",
+    "palette": "ember",
+    "genre": "brace",
+    "key": "A",
+    "bpm": 72
+  },
+  "arms": {
+    "length": "30-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "shock_number",
+  "cta": "Should a rocket ever fly an off-the-shelf part? Comment",
+  "feed_id": "2026-12-11-crs7-industrial-bolt",
+  "facts": [
+    {
+      "label": "Seconds into flight when the failure happened",
+      "value": 139,
+      "unit": "count",
+      "as_of": "2026-12-11",
+      "source": "NASA Independent Review Team",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/03/public_summary_nasa_irt_spacex_crs-7_final.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Cargo on the Dragon capsule, pounds",
+      "value": 4303,
+      "unit": "count",
+      "as_of": "2026-12-11",
+      "source": "NASA Independent Review Team",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/03/public_summary_nasa_irt_spacex_crs-7_final.pdf",
+      "fixed": true
+    },
+    {
+      "label": "First-stage engines, all of which worked normally",
+      "value": 9,
+      "unit": "count",
+      "as_of": "2026-12-11",
+      "source": "NASA Independent Review Team",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/03/public_summary_nasa_irt_spacex_crs-7_final.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Longest the failure took, milliseconds",
+      "value": 900,
+      "unit": "count",
+      "as_of": "2026-12-11",
+      "source": "NASA Independent Review Team",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/03/public_summary_nasa_irt_spacex_crs-7_final.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Safety factor the part's maker recommended for the industrial-grade part (to 1)",
+      "value": 4,
+      "unit": "count",
+      "as_of": "2026-12-11",
+      "source": "NASA Independent Review Team",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/03/public_summary_nasa_irt_spacex_crs-7_final.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Year of the launch",
+      "value": 2015,
+      "unit": "count",
+      "as_of": "2026-12-11",
+      "source": "NASA Independent Review Team",
+      "url": "https://www.nasa.gov/wp-content/uploads/2018/03/public_summary_nasa_irt_spacex_crs-7_final.pdf",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "narrator": "bm_lewis",
+  "studied_skip": "the channel's study rules (bunker cutaways, threat-response) don't match a launch failure",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "breakup",
+    "sec": 2.5,
+    "words": "Flying fine to *fireball*",
+    "tag": "SpaceX",
+    "angle": "shock",
+    "pattern": "the niche's covers show the fireball in the sky; ours shows the upper stage bursting with the Dragon flying free",
+    "references": [
+      {
+        "id": "PuNymhcTtSQ",
+        "views": 1538718,
+        "what": "the launch breaking apart in a white cloud"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "Why did this SpaceX rocket blow up so fast?",
+      "events": {
+        "SpaceX": {
+          "word": "SpaceX"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "blow": {
+          "word": "blow"
+        },
+        "fast": {
+          "word": "fast"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "mode": "hook",
+        "place": "the Falcon 9 climbing over the Atlantic off Cape Canaveral on a bright morning, seen from beside its upper stage, the Dragon capsule on top",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "blow",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "SpaceX",
+            "what": "SPACEX CARGO RUN types on, the rocket climbing on its plume, the upper stage already faintly amber"
+          },
+          {
+            "at": "rocket",
+            "what": "the mission clock plate counts the seconds of the climb"
+          },
+          {
+            "at": "blow",
+            "what": "push to the upper stage, its skin glowing amber near the top"
+          },
+          {
+            "at": "fast",
+            "what": "a thin white vent of vapour puffs from the upper stage"
+          }
+        ],
+        "things": [
+          "Falcon Nine rocket",
+          "upper stage",
+          "Dragon capsule",
+          "nine-engine plume",
+          "exhaust trail",
+          "mission clock plate",
+          "ocean below"
+        ],
+        "fig": {
+          "clock": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "split",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "Its upper stage burst open, {fact1} seconds into the climb.",
+      "events": {
+        "upper": {
+          "word": "upper"
+        },
+        "stage": {
+          "word": "stage"
+        },
+        "burst": {
+          "word": "burst"
+        },
+        "climb": {
+          "word": "climb"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "mode": "split",
+        "place": "close beside the Falcon 9's upper stage high over the ocean, the Dragon capsule above it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "burst",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "upper",
+            "what": "the upper stage's skin swells and glows red at the top of its tank"
+          },
+          {
+            "at": "stage",
+            "what": "a white vapour cloud jets out of the tank's top"
+          },
+          {
+            "at": "burst",
+            "what": "the tank wall splits open, vapour and fragments bursting out"
+          },
+          {
+            "at": "climb",
+            "what": "the mission clock plate stops on the figure, red"
+          }
+        ],
+        "things": [
+          "upper stage",
+          "oxygen tank top",
+          "vapour cloud",
+          "fragments",
+          "mission clock plate"
+        ],
+        "fig": {
+          "clock": "{fact1}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "subboom",
+          "at": "burst",
+          "gain": 0.38
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "What broke? Its oxygen tank held helium bottles, each tied down by steel struts.",
+      "events": {
+        "broke": {
+          "word": "broke"
+        },
+        "oxygen": {
+          "word": "oxygen"
+        },
+        "helium": {
+          "word": "helium"
+        },
+        "bottles": {
+          "word": "bottles"
+        },
+        "tied": {
+          "word": "tied"
+        },
+        "struts": {
+          "word": "struts"
+        }
+      },
+      "params": {
+        "component": "Tank",
+        "mode": "inside",
+        "place": "a cut through the upper stage's liquid oxygen tank: the curved dome on top, the pale blue liquid oxygen, helium bottles standing in it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "helium",
+            "size": "medium"
+          },
+          {
+            "at": "struts",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "broke",
+            "what": "the upper stage's outline draws on and its tank wall slides away"
+          },
+          {
+            "at": "oxygen",
+            "what": "liquid oxygen fills the tank, bubbles rising"
+          },
+          {
+            "at": "helium",
+            "what": "the helium bottles rise into place in the liquid, HELIUM types on"
+          },
+          {
+            "at": "bottles",
+            "what": "LIQUID OXYGEN types on the tank wall as the bottles settle"
+          },
+          {
+            "at": "tied",
+            "what": "steel struts draw on from each bottle down to the tank wall"
+          },
+          {
+            "at": "struts",
+            "what": "close on one strut and its cast end, STRUT types on"
+          }
+        ],
+        "things": [
+          "oxygen tank cutaway",
+          "tank dome",
+          "liquid oxygen",
+          "helium bottles",
+          "steel struts",
+          "bubbles"
+        ],
+        "shows": "the tank opens to show helium bottles standing in liquid oxygen, each tied down to the tank wall by thin steel struts"
+      }
+    },
+    {
+      "id": "snap",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "NASA's review found one likely start: a strut's cast steel end snapped under load.",
+      "events": {
+        "NASA's": {
+          "word": "NASA's"
+        },
+        "likely": {
+          "word": "likely"
+        },
+        "cast": {
+          "word": "cast"
+        },
+        "snapped": {
+          "word": "snapped"
+        },
+        "load": {
+          "word": "load"
+        }
+      },
+      "params": {
+        "component": "Tank",
+        "mode": "snap",
+        "place": "close on one helium bottle's strut inside the oxygen tank, its cast steel end at the tank wall",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "cast",
+            "size": "close"
+          },
+          {
+            "at": "load",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "NASA's",
+            "what": "load arrows grow down the strut as the rocket accelerates"
+          },
+          {
+            "at": "likely",
+            "what": "the acceleration plate on the tank wall climbs, the strut going from grey to amber"
+          },
+          {
+            "at": "cast",
+            "what": "close on the cast end, a crack opening, red"
+          },
+          {
+            "at": "snapped",
+            "what": "the cast end breaks in two, the strut springs loose"
+          },
+          {
+            "at": "load",
+            "what": "the freed bottle tips on its broken strut, ONE LIKELY START types on"
+          }
+        ],
+        "things": [
+          "strut",
+          "cast steel end",
+          "helium bottle",
+          "load arrows",
+          "acceleration plate",
+          "crack"
+        ],
+        "shows": "load arrows pull on the strut until its cast end cracks red and breaks in two, freeing the bottle"
+      },
+      "sfx": [
+        {
+          "kind": "rivet",
+          "at": "snapped",
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cork",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "Freed, the bottle would shoot up like a cork and slam the roof.",
+      "events": {
+        "Freed": {
+          "word": "Freed"
+        },
+        "shoot": {
+          "word": "shoot"
+        },
+        "cork": {
+          "word": "cork"
+        },
+        "slam": {
+          "word": "slam"
+        },
+        "roof": {
+          "word": "roof"
+        }
+      },
+      "params": {
+        "component": "Tank",
+        "mode": "cork",
+        "place": "the whole oxygen tank cut open again, the freed helium bottle rising through the liquid toward the dome",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "shoot",
+            "size": "wide"
+          },
+          {
+            "at": "slam",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Freed",
+            "what": "the freed bottle tips, its broken strut trailing"
+          },
+          {
+            "at": "shoot",
+            "what": "the bottle shoots up through the liquid oxygen, a trail of bubbles behind it"
+          },
+          {
+            "at": "cork",
+            "what": "a ghost cork bobbing up in water appears beside it, CORK types on"
+          },
+          {
+            "at": "slam",
+            "what": "the bottle hits the dome, the dome dents and flashes red"
+          },
+          {
+            "at": "roof",
+            "what": "cracks spread across the dome, gas jetting out"
+          }
+        ],
+        "things": [
+          "helium bottle",
+          "broken strut",
+          "liquid oxygen",
+          "bubbles",
+          "tank dome",
+          "cork",
+          "cracks"
+        ],
+        "shows": "the freed bottle rises through the liquid oxygen like a cork in water and smashes into the tank's dome, cracking it"
+      },
+      "sfx": [
+        {
+          "kind": "groan",
+          "at": "slam",
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "id": "breakup",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "The tank burst into a fireball. Seconds later, the rocket broke apart.",
+      "events": {
+        "tank": {
+          "word": "tank"
+        },
+        "burst": {
+          "word": "burst"
+        },
+        "fireball": {
+          "word": "fireball"
+        },
+        "Seconds": {
+          "word": "Seconds"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "apart": {
+          "word": "apart"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "mode": "breakup",
+        "place": "the Falcon 9 high over the ocean seen from further off, its upper stage bursting",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "burst",
+            "size": "wide"
+          },
+          {
+            "at": "apart",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tank",
+            "what": "the upper stage glows red, the stage stretching"
+          },
+          {
+            "at": "burst",
+            "what": "the upper stage bursts into a white cloud, fragments flying"
+          },
+          {
+            "at": "fireball",
+            "what": "the cloud glows orange at its heart and swells"
+          },
+          {
+            "at": "Seconds",
+            "what": "the Dragon capsule bursts out of the top of the cloud, tumbling free"
+          },
+          {
+            "at": "rocket",
+            "what": "the first stage breaks up behind the cloud, its engines' plume cut off"
+          },
+          {
+            "at": "apart",
+            "what": "pieces fan out and fall, the cloud spreading wide"
+          }
+        ],
+        "things": [
+          "Falcon Nine rocket",
+          "upper stage",
+          "first stage",
+          "fireball cloud",
+          "fragments",
+          "Dragon capsule"
+        ]
+      },
+      "sfx": [
+        {
+          "kind": "subboom",
+          "at": "burst",
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "dragon",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Yet the Dragon flew out intact, still talking to the ground.",
+      "events": {
+        "Dragon": {
+          "word": "Dragon"
+        },
+        "flew": {
+          "word": "flew"
+        },
+        "intact": {
+          "word": "intact"
+        },
+        "talking": {
+          "word": "talking"
+        },
+        "ground": {
+          "word": "ground"
+        }
+      },
+      "params": {
+        "component": "Control",
+        "mode": "dragon",
+        "place": "a mission control room at the Cape: a wall screen tracking the Dragon capsule tumbling clear of the cloud, consoles in front",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "flew",
+            "size": "medium"
+          },
+          {
+            "at": "talking",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Dragon",
+            "what": "on the wall screen the Dragon capsule tumbles out of the white cloud"
+          },
+          {
+            "at": "flew",
+            "what": "DRAGON types on its track on the screen"
+          },
+          {
+            "at": "intact",
+            "what": "a green INTACT box locks around the capsule"
+          },
+          {
+            "at": "talking",
+            "what": "telemetry lines keep scrolling on the console, a SIGNAL light blinking"
+          },
+          {
+            "at": "ground",
+            "what": "the controllers' headset light and the console antenna icon pulse in time"
+          }
+        ],
+        "things": [
+          "mission control wall screen",
+          "Dragon capsule track",
+          "consoles",
+          "telemetry lines",
+          "signal light",
+          "controllers"
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "SpaceX blamed a flawed strut. NASA also faulted an industrial-grade part, used without its maker's {fact5} to one margin.",
+      "events": {
+        "SpaceX": {
+          "word": "SpaceX"
+        },
+        "flawed": {
+          "word": "flawed"
+        },
+        "NASA": {
+          "word": "NASA"
+        },
+        "faulted": {
+          "word": "faulted"
+        },
+        "part": {
+          "word": "part"
+        },
+        "without": {
+          "word": "without"
+        },
+        "margin": {
+          "word": "margin"
+        }
+      },
+      "params": {
+        "component": "Report",
+        "mode": "payoff",
+        "place": "an investigator's desk under a lamp: NASA's review lying open, the strut part beside it on the desk",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "NASA",
+            "size": "close"
+          },
+          {
+            "at": "part",
+            "size": "medium"
+          },
+          {
+            "at": "margin",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "SpaceX",
+            "what": "a SPACEX note card slides onto the desk"
+          },
+          {
+            "at": "flawed",
+            "what": "FLAWED STRUT types on the card, the broken strut rolls into the lamp light"
+          },
+          {
+            "at": "NASA",
+            "what": "NASA's review page slides in over the card"
+          },
+          {
+            "at": "faulted",
+            "what": "the highlighter sweeps the design error finding on the page"
+          },
+          {
+            "at": "part",
+            "what": "an INDUSTRIAL GRADE stamp slams beside the part"
+          },
+          {
+            "at": "without",
+            "what": "the maker's margin plate lands beside the part with its figure"
+          },
+          {
+            "at": "margin",
+            "what": "the margin plate flashes red"
+          }
+        ],
+        "things": [
+          "investigator's desk",
+          "desk lamp",
+          "SpaceX note card",
+          "NASA review page",
+          "highlighter",
+          "broken strut part",
+          "stamp",
+          "margin plate"
+        ],
+        "fig": {
+          "margin": "{fact5}"
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "One industrial-grade part, on a rocket flying fine.",
+      "events": {
+        "part": {
+          "word": "part"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "flying": {
+          "word": "flying"
+        }
+      },
+      "params": {
+        "component": "Sky",
+        "mode": "loop",
+        "place": "the Falcon 9 climbing whole over the Atlantic again, the Dragon on top",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "rocket",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "part",
+            "what": "the upper stage's tank lights faint amber where the strut sits"
+          },
+          {
+            "at": "rocket",
+            "what": "pull back to the whole rocket climbing on its plume"
+          },
+          {
+            "at": "flying",
+            "what": "the hook's first framing, the climb going on"
+          }
+        ],
+        "things": [
+          "Falcon Nine rocket",
+          "upper stage",
+          "Dragon capsule",
+          "plume",
+          "ocean below"
+        ]
+      }
+    }
+  ]
+}
