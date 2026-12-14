@@ -362,11 +362,34 @@
       "id": "tech-long-feed-wikipedia-facts",
       "kind": "bug",
       "title": "Long feed topics sourced from Wikipedia can no longer be made",
-      "detail": "Since 2026-12-11 check-plan refuses any topic with a Wikipedia fact on this channel (generator/topics.py wikipedia_problems; the profile doesn't list Wikipedia). On 2026-12-11 every usable long topic but one was blocked: rocket-33-engines (all 8 facts), crossrail-under-the-tube (3 of 8), ai-noise-to-picture (all 8); the energy-water topic was blocked as a repeat of the last format. Studio re-sourced rocket-33-engines from SpaceX's Starship page, The Register (Flight 5) and the Smithsonian NASM (F-1) and made L-20261211-21 from it. Scout: re-source crossrail-under-the-tube and ai-noise-to-picture (official or reputable publishers), and source every new long topic that way, or the next Studio run may have nothing usable.",
+      "detail": "Since 2026-12-11 check-plan refuses any topic with a Wikipedia fact on this channel (generator/topics.py wikipedia_problems; the profile doesn't list Wikipedia). On 2026-12-11 every usable long topic but one was blocked: rocket-33-engines (all 8 facts), crossrail-under-the-tube (3 of 8), ai-noise-to-picture (all 8); the energy-water topic was blocked as a repeat of the last format. Studio re-sourced rocket-33-engines from SpaceX's Starship page, The Register (Flight 5) and the Smithsonian NASM (F-1) and made L-20261211-21 from it. Scout: re-source crossrail-under-the-tube and ai-noise-to-picture (official or reputable publishers), and source every new long topic that way, or the next Studio run may have nothing usable. Scout 2026-12-14: re-sourced wifi-through-the-wall (IEEE SA, Wi-Fi Alliance), ai-noise-to-picture (CompVis, Hugging Face model card, LAION, InfoQ) and crossrail-under-the-tube (ASCE); generator.topics.wikipedia_problems now finds none in them. Left: tap-to-pay-inside (4 NFC facts; the NFC Forum and GlobeNewswire pages returned 403), which is category-blocked this week anyway.",
       "where": "feed",
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-11",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-thumb-named-object",
+      "kind": "craft",
+      "title": "Long thumbnail shows the object the title names, recognisable small, with a zoom circle into its inside",
+      "detail": "Our long thumbnails all share one template: a dark 3D stage plus two words top left (white and yellow). Impressions CTR on the four longs with real impressions: electron microscope 1.30% (5,846 impressions), sea cable 1.23% (975), keyboard 0.94% (6,618), NVIDIA chip 0.52% (1,547); all four are under the 2-10% that YouTube Help says half of channels get. The best one is the only one with a zoom circle (a magnifier ring on the atoms) tied to a recognisable machine. The worst two don't show what the title names: 'HIDDEN GRID' is a wire mesh, not a keyboard or a key; 'SECRETLY TWO' is a generic package with blue tiles, nothing that reads as NVIDIA's chip. Test on the next 4 longs: thumbnail A (champion) vs B where B shows the named everyday object whole and readable at 168 px wide (a keycap, a phone, a router, a card), lit against the dark stage, with one zoom circle cut into its inside, and words that add to the title, never repeat it. Studio makes B as one of its three thumbnails; YouTube's thumbnail test (Test & Compare) or first 1,000 impressions per video decide.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "high",
+      "found": "2026-12-14",
+      "status": "open",
+      "measure": "impressions CTR at 7 days, B vs A, on the same video when Test & Compare is used; kept at +0.5 points"
+    },
+    {
+      "id": "tech-long-state-hides-wikipedia",
+      "kind": "bug",
+      "title": "state --format long shows Wikipedia-sourced topics as usable",
+      "detail": "On 2026-12-14 `state --format long` showed wifi-through-the-wall and ai-noise-to-picture as usable_now true with blocked_by null, though every fact was from Wikipedia and check-plan refuses them (generator/topics.py wikipedia_problems). Studio only learns at check-plan, after choosing (2026-12-11). Add wikipedia_problems to the long feed's blocked_by in state, like event_problems, with a test. Known when: a topic with a Wikipedia fact shows blocked_by in state.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-14",
       "status": "open"
     }
   ]
