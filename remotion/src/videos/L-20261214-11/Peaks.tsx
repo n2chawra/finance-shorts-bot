@@ -209,7 +209,7 @@ const Peaks: React.FC<SceneProps> = (p) => {
         )) : null}
         {has("clouds") && after(has("clouds")) ? Array.from({ length: 5 }, (_, i) => {
           const cx = 2000 - ((m.t - atOf(m, has("clouds").at)) * (10 + i * 3) + i * 300) % 2400;
-          return <g key={`cd${i}`}><ellipse cx={cx} cy={240 + i * 70} rx={130} ry={40} fill="#ffffff" stroke={INK} strokeWidth={4} opacity={0.9} /><ellipse cx={cx + 60} cy={225 + i * 70} rx={80} ry={36} fill="#ffffff" /></g>;
+          return <g key={`cd${i}`} opacity={0.75}><ellipse cx={cx} cy={-60 + i * 55} rx={130} ry={40} fill="#ffffff" stroke={INK} strokeWidth={4} /><ellipse cx={cx + 60} cy={-75 + i * 55} rx={80} ry={36} fill="#ffffff" /></g>;
         }) : null}
         {/* dust from the rumble */}
         {rumble && after(rumble) ? Array.from({ length: 12 }, (_, i) => {

@@ -55,8 +55,9 @@ def beat(id, role, say, comp, place, moments, camera, things, round_=0, cams=Non
                             "crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round")
     if detail:
         params["detail"] = detail
-    if hud:
-        params["hud"] = hud
+    hud = dict(hud or {})
+    hud.setdefault("card", False)
+    params["hud"] = hud
     if fig:
         params["fig"] = fig
     if extra:
@@ -111,12 +112,12 @@ beat("hook", "hook", "Every country on Earth plays five rounds of real geography
       ("geography", "the tokens bounce into a row along the top of the Atlantic"),
       ("Miss", "Iceland cracks down the middle and drops into the sea"),
       ("number", "Malta and Luxembourg crack and tumble off the map"),
-      ("deleted", "Jamaica and Fiji crack and fall, leaving dashed holes of sea")],
+      ("deleted", "Cabo Verde and the Comoros crack and fall, leaving dashed holes of sea")],
      ["wide", ("deleted", "medium")],
      ["world map", "every country in play", "five round tokens", "cracking countries"],
      round_=1, cams=[cam(None, c=[10, 20], s=300), cam("deleted", c=[-20, 30], s=420)],
      acts=[{"at": "five", "do": "tokens", "dur": 40},
-           crack("Miss", ["Iceland"]), crack("number", ["Malta", "Luxembourg"]), crack("deleted", ["Jamaica", "Fiji"])],
+           crack("Miss", ["Iceland"]), crack("number", ["Malta", "Luxembourg"]), crack("deleted", ["Cabo Verde", "Comoros"])],
      hud={"step": 1, "count": "{cut_start}", "card": False})
 
 beat("open-cut", "level", "One round deletes {cut_out_1} countries at once. In another, Algeria misses the line by just {cut_algeria}.",
@@ -139,13 +140,13 @@ beat("open-cut", "level", "One round deletes {cut_out_1} countries at once. In a
 beat("open-last", "level", "And the last country standing is saved by one mountain, {cut_everest} tall.",
      "Open", "a cold-open preview: the world map emptied to one giant in Asia, a mountain rising out of it",
      [("last", "the camera pulls back over an almost empty world, one country left in Asia"),
-      ("standing", "the last country breathes, proud, under a soft gold halo"),
+      ("standing", "a soft gold halo breathes round the last country, too close to see which"),
       ("saved", "a snowy mountain pushes up out of its southern edge"),
       ("mountain", "a tiny climber plants a flag on the summit, its sign showing the height"),
       ("tall", "the last country's border flashes as the height lands")],
      ["wide", ("mountain", "close")],
      ["last country", "snowy mountain", "climber", "height sign"],
-     cams=[cam(None, c=[80, 30], s=520), cam("mountain", c=[87, 29], s=1500)],
+     cams=[cam(None, c=[87, 31], s=1300), cam("mountain", c=[87, 29], s=1700)],
      acts=[{"at": None, "do": "only", "names": ["China"]},
            {"at": "standing", "do": "hi", "names": ["China"]},
            {"at": "saved", "do": "peak", "ll": [86.9, 27.99], "fig": "everest"}, {"at": "tall", "do": "flash"}],
@@ -212,15 +213,15 @@ beat("r1-rule", "level", "Round one is people. How many does a country need? At 
 beat("r1-pacific", "level", "The Pacific goes first. Fiji, Samoa, Tonga and Vanuatu crack apart and sink.",
      "People", "close on the South Pacific islands, each a small gold speck with a face",
      [("Pacific", "the camera swings out over the South Pacific islands"),
-      ("first", "the island faces turn to each other, worried"),
+      ("Fiji", "Fiji, the biggest island country, cracks first"),
       ("Samoa", "Samoa splits and slides under the waves"),
       ("Tonga", "Tonga cracks and tips into the sea"),
       ("Vanuatu", "Vanuatu breaks into pieces and drops away"),
       ("sink", "rings of foam spread where the islands were")],
      ["medium", ("samoa", "close")],
      ["pacific islands", "island faces", "foam rings"],
-     round_=1, cams=[cam(None, c=[-177, -16], s=3800), cam("samoa", c=[-174, -16], s=5200)],
-     acts=[crack("Samoa", ["Samoa"]), crack("Tonga", ["Tonga"]), crack("Vanuatu", ["Vanuatu"]),
+     round_=1, cams=[cam(None, c=[179, -17.5], s=5200), cam("samoa", c=[-175, -17], s=5200)],
+     acts=[crack("Fiji", ["Fiji"]), crack("Samoa", ["Samoa"]), crack("Tonga", ["Tonga"]), crack("Vanuatu", ["Vanuatu"]),
            crack("sink", ["Solomon Is.", "Kiribati", "Micronesia", "Marshall Is.", "Palau", "Nauru"], dur=30)],
      detail="fine", extra={"lon0": 180}, hud={"card": {"name": "Fiji", "title": "PACIFIC", "sub": "Under {cut_min_1} people"}})
 
@@ -580,9 +581,9 @@ beat("recap", "tease", "So who's still in? The United States, Canada, Mexico, Br
      ["medium", ("russia", "wide")],
      ["giants", "name plates"],
      round_=4, cams=[cam(None, c=[-80, 15], s=420), cam("russia", c=[90, 25], s=360)],
-     acts=[plate("States", "United States of America", out="russia"), plate("Canada", "Canada", out="russia"),
-           plate("Mexico", "Mexico", out="russia"), plate("Brazil", "Brazil", out="russia"), plate("Argentina", "Argentina", out="russia"),
-           plate("Russia", "Russia"), plate("China", "China"), plate("India", "India"), plate("Australia", "Australia")],
+     acts=[plate("States", "United States of America", out="mexico"), plate("Canada", "Canada", out="brazil"),
+           plate("Mexico", "Mexico", out="argentina"), plate("Brazil", "Brazil", out="russia"), plate("Argentina", "Argentina", out="russia"),
+           plate("Russia", "Russia", out="india"), plate("China", "China", out="australia"), plate("India", "India"), plate("Australia", "Australia")],
      hud={"card": False})
 
 beat("recap-more", "tease", "Plus Indonesia, Saudi Arabia, Iran, Egypt, Colombia, Peru, Angola and South Africa. And the next round is the cruelest.",
@@ -600,7 +601,7 @@ beat("recap-more", "tease", "Plus Indonesia, Saudi Arabia, Iran, Egypt, Colombia
      ["wide", ("cruelest", "medium")],
      ["giants", "round four token"],
      round_=4, cams=[cam(None, c=[60, 5], s=380), cam("colombia", c=[-40, -5], s=420), cam("angola", c=[25, -15], s=420), cam("cruelest", c=[30, 15], s=400)],
-     acts=[plate("Indonesia", "Indonesia", out="next"), plate("Arabia", "Saudi Arabia", out="next"), plate("Iran", "Iran", out="next"), plate("Egypt", "Egypt", out="next"), plate("Colombia", "Colombia", out="next"), plate("Peru", "Peru", out="next"), plate("Angola", "Angola", out="next"), plate("Africa", "South Africa", out="next"), {"at": "cruelest", "do": "worry", "names": OUT[4]}],
+     acts=[plate("Indonesia", "Indonesia", out="arabia"), plate("Arabia", "Saudi Arabia", out="iran"), plate("Iran", "Iran", out="egypt"), plate("Egypt", "Egypt", out="colombia"), plate("Colombia", "Colombia", out="peru"), plate("Peru", "Peru", out="angola"), plate("Angola", "Angola", out="africa"), plate("Africa", "South Africa", out="next"), {"at": "cruelest", "do": "worry", "names": OUT[4]}],
      hud={"card": False})
 
 # ------------------------------------------------------------------ round 4: neighbours
@@ -677,7 +678,7 @@ beat("r4-india", "level", "India touches {cut_india_nb} countries, from Pakistan
      acts=[{"at": "india", "do": "flags", "names": ["India"], "out": "indonesia"}, {"at": "pakistan", "do": "ties", "from": "India", "to": ["Pakistan", "China", "Nepal", "Bhutan", "Bangladesh", "Myanmar"], "dur": 45},
            {"at": "indonesia", "do": "ties", "from": "Indonesia", "to": [[113.5, 2.5], [141, -5], [125.6, -9]]},
            crack("Both", ["India", "Indonesia"])],
-     fig={"in": "{cut_india_nb}", "id": "{cut_indonesia_nb}"})
+     fig={"in": "{cut_india_nb}", "id": "{cut_indonesia_nb}"}, hud={"card": {"name": "India", "title": "INDIA", "sub": "{cut_india_nb} neighbours"}})
 
 beat("r4-close", "level", "Who comes closest this time? Iran and Saudi Arabia. Each has {cut_iran_nb} neighbours, {cut_iran} short. Then they're gone too.",
      "Ties", "close on the Gulf, Iran and Saudi Arabia counting handshakes on either side of the water",
@@ -730,14 +731,14 @@ beat("r4-brazil", "level", "Brazil touches {cut_brazil_nb}, including France, th
 beat("turn", "turn", "So what decides the last round? Not size, and not friends. It's about how high your land reaches.",
      "Peaks", "a side view of three mountain ranges under a wide sky, waiting to rise",
      [("decides", "the map tips up into a side view of three flat horizons"),
-      ("last", "three flags rise on their poles over the three countries"),
+      ("last", "three flags wave over the three countries' foothills"),
       ("size", "Russia's and China's huge plains stretch side by side"),
       ("friends", "Brazil's flag flies over its jungle"),
       ("high", "the ground under all three starts to rumble and lift"),
       ("reaches", "a red rope line stretches across the sky above them")],
      ["wide", ("high", "medium")],
      ["side view", "three horizons", "red rope line", "flags"],
-     round_=5, acts=[{"at": "high", "do": "rumble"}, {"at": "reaches", "do": "rope"}],
+     round_=5, acts=[{"at": "high", "do": "rumble"}, {"at": "high", "do": "grow", "who": "all", "k": 0.2}, {"at": "reaches", "do": "rope"}],
      hud={"card": False})
 
 # ------------------------------------------------------------------ round 5: highest point
@@ -859,8 +860,8 @@ for r in range(1, 6):
                 a["keep"] = later
 H = {"br": "@cut.pick_brazil_peak", "ru": "@cut.pick_russia_peak", "cn": "@cut.pick_everest", "line": "@cut.min_5"}
 PK = {
-    "turn": ({}, [{"at": None, "x": 960, "y": 600, "z": 1.0}, {"at": "high", "x": 980, "y": 560, "z": 1.1}]),
-    "r5-rule": ({"rope": 1}, [{"at": None, "x": 960, "y": 560, "z": 1.0}, {"at": "highest", "x": 1000, "y": 600, "z": 1.12}]),
+    "turn": ({"br": 0.12, "ru": 0.12, "cn": 0.12, "flags": 1}, [{"at": None, "x": 960, "y": 600, "z": 1.0}, {"at": "high", "x": 980, "y": 560, "z": 1.1}]),
+    "r5-rule": ({"br": 0.2, "ru": 0.2, "cn": 0.2, "rope": 1, "flags": 1}, [{"at": None, "x": 960, "y": 560, "z": 1.0}, {"at": "highest", "x": 1000, "y": 600, "z": 1.12}]),
     "r5-brazil": ({"br": 0.3, "ru": 0.3, "cn": 0.3, "rope": 1, "climbers": 1, "flags": 1}, [{"at": None, "x": 1380, "y": 680, "z": 1.15}, {"at": "highest", "x": 1420, "y": 620, "z": 1.3}]),
     "r5-russia": ({"br": 1, "ru": 0.3, "cn": 0.3, "rope": 1, "climbers": 1, "flags": 1, "top": ["br"]}, [{"at": None, "x": 1200, "y": 620, "z": 1.12}, {"at": "elbrus", "x": 1120, "y": 500, "z": 1.3}]),
     "r5-russia-miss": ({"ru": 1, "cn": 0.3, "rope": 1, "climbers": 1, "flags": 1, "top": ["ru"], "gone": ["br"]}, [{"at": None, "x": 1120, "y": 440, "z": 1.3}, {"at": "cracks", "x": 1000, "y": 560, "z": 1.1}]),
