@@ -1,0 +1,804 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 48213,
+ "story": "film_vs_real",
+ "shape": "the-return-trip",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "E",
+  "bpm": 92,
+  "look": {
+   "stage": "night",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Aapne kabhi shaadi mein firing dekhi hai? Comment mein batao",
+ "feed_id": "2026-12-09-celebratory-gunfire",
+ "facts": [
+  {
+   "label": "People hit by falling bullets in Puerto Rico, New Year 2003-04",
+   "value": 19,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "CDC",
+   "url": "https://www.cdc.gov/MMWR/preview/mmwrhtml/mm5350a2.htm",
+   "fixed": true
+  },
+  {
+   "label": "Speed falling bullets can return at, feet per second",
+   "value": 200,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "CDC",
+   "url": "https://www.cdc.gov/MMWR/preview/mmwrhtml/mm5350a2.htm",
+   "fixed": true
+  },
+  {
+   "label": "Head injuries among them, percent",
+   "value": 36,
+   "unit": "percent",
+   "as_of": "2026-12-09",
+   "source": "CDC",
+   "url": "https://www.cdc.gov/MMWR/preview/mmwrhtml/mm5350a2.htm",
+   "fixed": true
+  },
+  {
+   "label": "Maximum jail term for celebratory gunfire endangering life, years",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "PRS Legislative Research",
+   "url": "https://prsindia.org/billtrack/the-arms-amendment-bill-2019",
+   "fixed": true
+  },
+  {
+   "label": "Maximum fine for celebratory gunfire endangering life",
+   "value": 100000,
+   "unit": "rupees",
+   "currency": "INR",
+   "as_of": "2026-12-09",
+   "source": "PRS Legislative Research",
+   "url": "https://prsindia.org/billtrack/the-arms-amendment-bill-2019",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "गोली",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.6,
+  "words": "गोली *कहाँ* गिरी?",
+  "tag": "Celebratory gunfire",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "AWd5hHYiDs4",
+    "views": 26625986,
+    "what": "a bullet fired into the sky and the question where it goes"
+   }
+  ],
+  "pattern": "the reference shows a gun pointed up; ours shows the wedding lights and the streak going up into the night, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "शादी में ऊपर चलाई गोली, वापस कहाँ गिरती है?",
+   "events": {
+    "शादी": {
+     "word": "शादी"
+    },
+    "गोली": {
+     "word": "गोली"
+    },
+    "कहाँ": {
+     "word": "कहाँ"
+    },
+    "गिरती": {
+     "word": "गिरती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a small-town baraat street at night: strings of fairy lights over the lane, a lit wedding tent with a marigold gate, a decorated horse, the band in red uniforms and relatives dancing, flat rooftops on both sides",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "गोली",
+      "size": "medium"
+     },
+     {
+      "at": "गिरती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "शादी",
+      "what": "the band plays and the relatives dance under the fairy lights, the horse tossing its head"
+     },
+     {
+      "at": "गोली",
+      "what": "a muzzle flash pops high above the crowd from a raised hand at the back, pointed at the sky, and a bright tracer streaks up"
+     },
+     {
+      "at": "कहाँ",
+      "what": "the camera tilts up after the streak as it shrinks into the dark sky"
+     },
+     {
+      "at": "गिरती",
+      "what": "a dashed question arc bends over and curves back down toward the rooftops"
+     }
+    ],
+    "things": [
+     "fairy lights",
+     "wedding tent",
+     "marigold gate",
+     "decorated horse",
+     "band in red",
+     "dancing relatives",
+     "muzzle flash",
+     "bullet streak",
+     "question arc"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a flash at the back of the crowd sends a bright streak up into the night, and a dashed arc bends over and back down toward the town"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "गोली"
+    }
+   ]
+  },
+  {
+   "id": "rise",
+   "role": "promise",
+   "say": "गोली ऊपर चढ़ती है, पर हर पल धीमी होती जाती है।",
+   "events": {
+    "गोली": {
+     "word": "गोली"
+    },
+    "चढ़ती": {
+     "word": "चढ़ती"
+    },
+    "धीमी": {
+     "word": "धीमी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rise",
+    "place": "the night sky above the town: the bullet climbing past thin clouds, the town's lights small far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "चढ़ती",
+      "size": "medium"
+     },
+     {
+      "at": "धीमी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गोली",
+      "what": "close on the copper bullet itself racing up, a shock of air peeling off its nose"
+     },
+     {
+      "at": "चढ़ती",
+      "what": "the camera rides up beside it past a thin cloud, the town's lights shrinking below"
+     },
+     {
+      "at": "धीमी",
+      "what": "its air streaks shorten and the speed bar painted on its trail drains from red to blue"
+     }
+    ],
+    "things": [
+     "copper bullet",
+     "air streaks",
+     "thin cloud",
+     "town lights below",
+     "speed trail"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "the bullet climbs past a cloud with long air streaks that shorten as gravity and the air slow it"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "top",
+   "role": "build",
+   "say": "सबसे ऊपर एक पल रुकती है, फिर पलटकर गिरने लगती है।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "रुकती": {
+     "word": "रुकती"
+    },
+    "पलटकर": {
+     "word": "पलटकर"
+    },
+    "गिरने": {
+     "word": "गिरने"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Top",
+    "place": "the top of the climb: the bullet alone in the dark sky over a sea of clouds and the moon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "रुकती",
+      "size": "close"
+     },
+     {
+      "at": "गिरने",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "the bullet coasts up the last metres, its streaks almost gone"
+     },
+     {
+      "at": "रुकती",
+      "what": "it hangs still for a moment at the top, a faint ring of air around it"
+     },
+     {
+      "at": "पलटकर",
+      "what": "it tips over and turns its tail down"
+     },
+     {
+      "at": "गिरने",
+      "what": "it starts to drop and the camera follows it down, the streaks growing again"
+     }
+    ],
+    "things": [
+     "bullet",
+     "moon",
+     "cloud sea",
+     "air ring",
+     "falling streaks"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "the bullet coasts to a stop at the top of its climb, tips over and starts falling back down"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "film",
+   "role": "build",
+   "say": "फ़िल्मों में लगता है, गिरती गोली बस कंकड़ जैसी है।",
+   "events": {
+    "फ़िल्मों": {
+     "word": "फ़िल्मों"
+    },
+    "गिरती": {
+     "word": "गिरती"
+    },
+    "कंकड़": {
+     "word": "कंकड़"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Film",
+    "place": "a film studio with a painted wedding backdrop: a cine camera on a dolly, a clapperboard, studio lamps and a crew member in a cap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गिरती",
+      "size": "close"
+     },
+     {
+      "at": "कंकड़",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फ़िल्मों",
+      "what": "the clapperboard snaps shut in front of the painted baraat and the studio lamps blaze on"
+     },
+     {
+      "at": "गिरती",
+      "what": "a prop pebble dangling on a fishing line is lowered from the rig toward the crew member's cap"
+     },
+     {
+      "at": "कंकड़",
+      "what": "it taps the cap and bounces off harmlessly, the crew member shrugs"
+     }
+    ],
+    "things": [
+     "painted wedding backdrop",
+     "cine camera on a dolly",
+     "clapperboard",
+     "studio lamps",
+     "crew member",
+     "prop pebble on a line"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a prop pebble lowered on a line taps a crew member's cap and bounces off, the way films treat a falling bullet"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "कंकड़"
+    }
+   ]
+  },
+  {
+   "id": "tumble",
+   "role": "build",
+   "say": "सीधी ऊपर चली गोली लुढ़कती आती है, हवा उसे रोकती है।",
+   "events": {
+    "सीधी": {
+     "word": "सीधी"
+    },
+    "लुढ़कती": {
+     "word": "लुढ़कती"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "रोकती": {
+     "word": "रोकती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Tumble",
+    "place": "the sky over the town again, now split into two lanes: a straight-up path marked by a vertical dashed line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "लुढ़कती",
+      "size": "close"
+     },
+     {
+      "at": "रोकती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सीधी",
+      "what": "a straight vertical dashed path draws from the town up into the sky"
+     },
+     {
+      "at": "लुढ़कती",
+      "what": "the bullet falls down it tumbling end over end"
+     },
+     {
+      "at": "हवा",
+      "what": "blue air arrows push up against its broad side"
+     },
+     {
+      "at": "रोकती",
+      "what": "its fall steadies and the speed trail behind it stays short and blue"
+     }
+    ],
+    "things": [
+     "vertical dashed path",
+     "tumbling bullet",
+     "blue air arrows",
+     "short speed trail"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a bullet falling straight down turns end over end, air arrows push on its broad side and its trail stays short and slow",
+    "studied": "force-diagram-overlay"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "spin",
+   "role": "turn",
+   "say": "पर तिरछी चली गोली घूमती रहती है, नोक आगे, तेज़ रफ़्तार।",
+   "events": {
+    "तिरछी": {
+     "word": "तिरछी"
+    },
+    "घूमती": {
+     "word": "घूमती"
+    },
+    "नोक": {
+     "word": "नोक"
+    },
+    "तेज़": {
+     "word": "तेज़"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Spin",
+    "place": "the same sky: a second, slanted path curving over in a long arc toward the town",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "घूमती",
+      "size": "close"
+     },
+     {
+      "at": "तेज़",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तिरछी",
+      "what": "a slanted arc draws up from the town and curves over toward the far rooftops"
+     },
+     {
+      "at": "घूमती",
+      "what": "a second bullet rides the arc spinning on its own axis, rifling grooves catching the moonlight"
+     },
+     {
+      "at": "नोक",
+      "what": "it stays nose-first on the way down and the air arrows slide off its point"
+     },
+     {
+      "at": "तेज़",
+      "what": "its trail stretches long and turns red as it speeds down the arc"
+     }
+    ],
+    "things": [
+     "slanted arc",
+     "spinning bullet",
+     "rifling grooves",
+     "air arrows sliding off",
+     "long red speed trail"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a bullet on a slanted arc keeps spinning nose-first, the air slides off its point and its trail grows long and red"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "land",
+   "role": "build",
+   "say": "ऐसी गोलियाँ {fact2} फ़ीट हर सेकंड से भी तेज़ लौट सकती हैं।",
+   "events": {
+    "ऐसी": {
+     "word": "ऐसी"
+    },
+    "फ़ीट": {
+     "word": "फ़ीट"
+    },
+    "सेकंड": {
+     "word": "सेकंड"
+    },
+    "लौट": {
+     "word": "लौट"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Land",
+    "place": "a family's flat rooftop at the far end of the town at night, a few streets from the baraat: a charpai, potted tulsi, a water tank and a dish antenna, the wedding lights glowing in the distance",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "फ़ीट",
+      "size": "medium"
+     },
+     {
+      "at": "लौट",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऐसी",
+      "what": "the red streak comes down out of the sky toward the rooftop"
+     },
+     {
+      "at": "फ़ीट",
+      "what": "the digital speed board on the roof's lamp post flickers on and counts up to the figure"
+     },
+     {
+      "at": "सेकंड",
+      "what": "the streak flashes past the board"
+     },
+     {
+      "at": "लौट",
+      "what": "it smacks into the water tank's lid, punching a hole and kicking up dust, nobody standing there"
+     }
+    ],
+    "things": [
+     "family rooftop",
+     "charpai",
+     "potted tulsi",
+     "water tank",
+     "dish antenna",
+     "lamp post speed board",
+     "red streak",
+     "punched hole"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a falling bullet streaks down onto a rooftop far from the wedding and punches straight through a water tank's lid while the speed board shows how fast",
+    "fig": {
+     "speed": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "लौट"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "role": "build",
+   "say": "पोर्टो रीको में नए साल की एक रात, {fact1} लोगों को ऐसी गोलियाँ लगीं।",
+   "events": {
+    "पोर्टो": {
+     "word": "पोर्टो"
+    },
+    "नए": {
+     "word": "नए"
+    },
+    "लोगों": {
+     "word": "लोगों"
+    },
+    "गोलियाँ": {
+     "word": "गोलियाँ"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Count",
+    "place": "a seaside street in Puerto Rico on New Year's night: colourful two-storey houses, palm trees, fireworks overhead, a crowd celebrating and a hospital entrance with an ambulance",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नए",
+      "size": "wide"
+     },
+     {
+      "at": "लोगों",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पोर्टो",
+      "what": "the camera drifts down the colourful street under the palms toward the crowd"
+     },
+     {
+      "at": "नए",
+      "what": "fireworks burst over the houses and the crowd raises their hands"
+     },
+     {
+      "at": "लोगों",
+      "what": "an ambulance pulls up to the hospital, its beacon turning, and the hospital's board counts up to the figure"
+     },
+     {
+      "at": "गोलियाँ",
+      "what": "small red streaks fall out of the sky into the street behind the crowd"
+     }
+    ],
+    "things": [
+     "colourful houses",
+     "palm trees",
+     "fireworks",
+     "celebrating crowd",
+     "ambulance with beacon",
+     "hospital board",
+     "falling red streaks"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "on a New Year street, red streaks fall out of the fireworks sky while an ambulance arrives and the hospital board counts the people hit",
+    "fig": {
+     "hit": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "जानलेवा हर्ष फ़ायरिंग पर {fact4} साल तक जेल, या {fact5} जुर्माना।",
+   "events": {
+    "जानलेवा": {
+     "word": "जानलेवा"
+    },
+    "फ़ायरिंग": {
+     "word": "फ़ायरिंग"
+    },
+    "जेल": {
+     "word": "जेल"
+    },
+    "जुर्माना।": {
+     "word": "जुर्माना।"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "an Indian police station's duty room at night: a wooden desk with the Arms Act book, a rubber stamp, a ceiling fan and a notice board on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ़ायरिंग",
+      "size": "close"
+     },
+     {
+      "at": "जुर्माना।",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जानलेवा",
+      "what": "the ceiling fan turns as the camera pushes toward the desk, the Arms Act book lying open"
+     },
+     {
+      "at": "फ़ायरिंग",
+      "what": "the rubber stamp slams onto the book's page and leaves a red mark"
+     },
+     {
+      "at": "जेल",
+      "what": "the notice board's first card flips over, the jail term painting on it with a barred cell icon"
+     },
+     {
+      "at": "जुर्माना।",
+      "what": "the second card flips, the fine painting on it with a rupee note icon"
+     }
+    ],
+    "things": [
+     "duty room",
+     "wooden desk",
+     "Arms Act book",
+     "rubber stamp",
+     "ceiling fan",
+     "notice board",
+     "jail card",
+     "fine card"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a stamp slams onto the open Arms Act and two cards flip on the notice board, one with the jail term and one with the fine",
+    "fig": {
+     "years": "{fact4}",
+     "fine": "{fact5}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "फ़ायरिंग"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "say": "ऊपर गई गोली नीचे ही आती है, बारात हो या छत।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "बारात": {
+     "word": "बारात"
+    },
+    "छत।": {
+     "word": "छत।"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "a small-town baraat street at night: strings of fairy lights over the lane, a lit wedding tent with a marigold gate, a decorated horse, the band in red uniforms and relatives dancing, flat rooftops on both sides",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नीचे",
+      "size": "medium"
+     },
+     {
+      "at": "छत।",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "high above the baraat a streak arcs over in the dark"
+     },
+     {
+      "at": "नीचे",
+      "what": "it curves down, a dashed line tracing where it will land"
+     },
+     {
+      "at": "बारात",
+      "what": "the dashed line sweeps over the dancing baraat under the fairy lights"
+     },
+     {
+      "at": "छत।",
+      "what": "it reaches the rooftops beside the tent and the camera settles on the first frame's view of the street"
+     }
+    ],
+    "things": [
+     "fairy lights",
+     "wedding tent",
+     "dancing relatives",
+     "band",
+     "streak arc",
+     "dashed landing line",
+     "rooftops"
+    ],
+    "ref": "CDC MMWR 53(50), 2004: bullets fired upward return at speeds greater than 200 ft/s; straight-up bullets tumble and fall slower, bullets fired at an angle keep their spin on a ballistic arc (Wikipedia 'Celebratory gunfire', MythBusters ep. 50); Arms (Amendment) Act 2019 s.25(9)",
+    "shows": "a streak high above the wedding curves back down, its dashed landing line sweeping over the crowd and the rooftops"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
