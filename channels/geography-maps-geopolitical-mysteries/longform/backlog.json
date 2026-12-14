@@ -59,12 +59,12 @@
       "id": "geo-long-elimination-tables",
       "kind": "craft",
       "title": "Elimination and world-rule topics need per-country sourced tables before Studio can make them",
-      "detail": "2026-12-09: the first due long format (long_elimination, topic 2026-12-08-five-real-map-rules) was skipped because the feed topic has only 5 headline facts and no per-country `tables` (population, area, coastline, neighbours, highest point for every country, each with source and URL). Every deletion must be computed by code from such a table (recipe 'Real data only'). Scout/research: add `tables` to the topic in longform/topics.json; then Studio can make it. Studio made the map-history topic (Mexico) instead. 2026-12-11: blocked again, and now nothing else can be made: the rotation (state long_formats_due) requires long_elimination or long_world_rule, and all four of their feed topics (five-real-map-rules, most-neighbours-deleted, sized-by-airports, sized-by-coastline) carry facts but no `tables`. Studio cannot build the tables itself: this cloud session's network refuses api.worldbank.org, www.cia.gov and the Hugging Face file CDN, and no Scout run exists for this channel to add them. Needs whoever can reach the sources (research or a Scout routine with those hosts allowed) to add `tables` to the topics.",
+      "detail": "2026-12-09: the first due long format (long_elimination, topic 2026-12-08-five-real-map-rules) was skipped because the feed topic has only 5 headline facts and no per-country `tables` (population, area, coastline, neighbours, highest point for every country, each with source and URL). Every deletion must be computed by code from such a table (recipe 'Real data only'). Scout/research: add `tables` to the topic in longform/topics.json; then Studio can make it. Studio made the map-history topic (Mexico) instead. 2026-12-11: blocked again, and now nothing else can be made: the rotation (state long_formats_due) requires long_elimination or long_world_rule, and all four of their feed topics (five-real-map-rules, most-neighbours-deleted, sized-by-airports, sized-by-coastline) carry facts but no `tables`. Studio cannot build the tables itself: this cloud session's network refuses api.worldbank.org, www.cia.gov and the Hugging Face file CDN, and no Scout run exists for this channel to add them. Needs whoever can reach the sources (research or a Scout routine with those hosts allowed) to add `tables` to the topics. 2026-12-14 (scout): done. Seven per-country tables (population, area, coastline, land neighbours, land border length, highest point, airports) added to the four topics from the CIA World Factbook's final 2025 edition (public-domain factbook.json copy on GitHub, which this session can reach) and World Bank SP.POP.TOTL 2025; every value checked against the map's Natural Earth names with renderer/timeline/tables.py. All four topics are usable in state.",
       "where": "script",
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-09",
-      "status": "open"
+      "status": "done"
     },
     {
       "id": "geo-long-first-change-by-30s",
@@ -86,6 +86,50 @@
       "route": "owner",
       "priority": "normal",
       "found": "2026-12-11",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-name-every-area",
+      "kind": "craft",
+      "title": "Map history: every coloured area on screen carries its name",
+      "detail": "Poland (L-20261211-11) contact sheet: at 55, 65, 70, 135, 140, 160 and 175 s the map shows two to four coloured areas and none of them is named, so a viewer who doesn't know Europe can't tell Poland from Prussia or the Soviet Union. Studio: in every long_map_history beat where an area is coloured, that area has a map label with its name for the whole beat (Poland, Russia, Prussia, Austria, Lithuania, Germany...), placed inside the area; a power keeps the same colour and label all video. Worked if the next map-history contact sheet has no frame with an unnamed coloured area, and the 1:00 retention beats Poland's once both are 7 days old.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-14",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-no-placeholder-shapes",
+      "kind": "craft",
+      "title": "No invented shapes for historic states",
+      "detail": "Poland at 25 s draws 'the first Poland' as a regular hexagon: a made-up outline on a channel whose map is true. When no sourced historic outline exists for an early state, show its core places as glowing points (Gniezno, Poznań) and grow a soft region around them on the spoken names, with a 'borders approximate' tag, never a geometric shape. Studio follows it in the next script; improver: if the flat kit's history piece lacks a 'core places glow' mode, add it behind a flag.",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-14",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-close-every-15s",
+      "kind": "craft",
+      "title": "Long videos: a close shot at least every 15 s",
+      "detail": "Poland's craft notes: four shots in a row open wide from c1-q, and 35 s without a close or extreme shot (the gate's note says at most 15 s). The contact sheet confirms most frames sit at one medium map distance. Studio: in the director pass, every 15 s of a long video has a close shot on the thing the line names (a city pin, a treaty table, a river line), and no two beats in a row open at the same size. Worked if render.json craft_problems carries neither note on the next long video.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-14",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-chapters-in-render",
+      "kind": "bug",
+      "title": "render.json records one chapter ('Intro') while the description lists seven",
+      "detail": "Both long videos (L-20261209-11, L-20261211-11) have 7 chapter timestamps in the description but render.json `chapters` is [{'title':'Intro','start':0}]: the beats carry no `chapter` field, so whatever reads render.json chapters (per-chapter retention, the dashboard) sees one chapter. Improver/auditor: derive render.json chapters from the same source the description's CHAPTERS list uses, and add a test that a long video with N description chapters has N in render.json.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-14",
       "status": "open"
     }
   ]

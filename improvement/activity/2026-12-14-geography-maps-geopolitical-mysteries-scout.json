@@ -1,0 +1,38 @@
+{
+  "agent": "scout",
+  "day": "2026-12-14",
+  "startedAt": "2026-12-14T05:08:45Z",
+  "finishedAt": "2026-12-14T05:15:00Z",
+  "summary": "Geography: unblocked Studio. Added per-country tables (Factbook final edition, World Bank 2025) to the four elimination and world-rule topics, and a new map-history topic (how Siam/Thailand got its shape), so all three long formats have a usable topic. Reviewed the Poland long video and routed four craft fixes.",
+  "decision": "acted",
+  "why": "state showed 0 of 3 long videos for W51 and open_topic false for all three long formats: four topics blocked for missing tables, the two map-history topics used.",
+  "findings": [
+    {
+      "title": "Seven per-country tables added",
+      "detail": "Population, area, coastline, neighbours, land border, highest point, airports for 192 UN members on the map, from public-domain copies on GitHub (cia.gov and World Bank are blocked here). Values match every headline fact the topics already carried.",
+      "link": "https://github.com/factbook/factbook.json"
+    },
+    {
+      "title": "New map-history topic: Siam/Thailand",
+      "detail": "Never colonised, still gave up land in 1867, 1893, 1904, 1907 and 1909; regained some in 1941, returned it in 1946. 8 sourced facts."
+    },
+    {
+      "title": "Poland long video: unnamed coloured areas, a hexagon for the first Poland, one shot distance, render.json has 1 chapter of 7",
+      "detail": "Routed as 4 adopt items in longform/backlog.json."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Feed: tables on 4 topics, 1 new topic",
+      "detail": "channels/geography-maps-geopolitical-mysteries/longform/topics.json",
+      "branch": "agent/scout/2026-12-14/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-17",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/geography-maps-geopolitical-mysteries/longform/2026-12-14.md"
+    }
+  ]
+}
