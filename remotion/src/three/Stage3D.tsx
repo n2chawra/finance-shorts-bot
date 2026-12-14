@@ -7,7 +7,7 @@ import { ContactShadows, Environment, Grid, Lightformer, MeshReflectorMaterial }
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import React, { useLayoutEffect, useMemo } from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { TECH, type V3 } from "./core";
 import type { GradeSpec } from "./grade";
@@ -121,6 +121,11 @@ const Exposure: React.FC<{ value: number; mode: "agx" | "aces" }> = ({ value, mo
   return null;
 };
 
+/** A full video rendered without a GPU (scripts/render.ts sets the `lite` input prop): the lighter look. */
+const LITE = (() => {
+  try { return Boolean((getInputProps() as { lite?: boolean }).lite); } catch { return false; }
+})();
+
 export const Stage3D: React.FC<Stage3DProps> = (props) => {
   const thumb = props.look === "thumb";
   const T = thumb ? THUMB_LOOK : null;
@@ -128,7 +133,7 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
     children, width, height, backdrop = T ? T.backdrop : "dark", camera, light = 1, keyFrom = T ? [-3.2, 4.2, 4.2] : [4, 7, 5],
     rim = T ? T.rim : TECH.cyan, floor = T ? T.floor : true, shadowBox = 6, post = true, bloom = T ? T.bloom : 0.8, dof = T ? T.dof : LOOK_DEFAULTS.dof,
     blur = T ? T.blur : 1, vignette = T ? T.vignette : 0.45, fog, overlay, threshold = T ? T.threshold : 0.85, warm = THUMB_LOOK.warm,
-    quality = "high", ao = LOOK_DEFAULTS.ao, softShadows = 25, contactShadows = 0.55, envResolution = 512, toneMap = "agx",
+    quality = LITE ? "fast" : "high", ao = LOOK_DEFAULTS.ao, softShadows = LITE ? 8 : 25, contactShadows = 0.55, envResolution = LITE ? 256 : 512, toneMap = "agx",
     exposure = EXPOSURE[toneMap], grade, chroma = LOOK_DEFAULTS.chroma, grain = LOOK_DEFAULTS.grain, shafts,
   } = props;
   const fast = quality === "fast";

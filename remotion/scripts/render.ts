@@ -71,7 +71,12 @@ async function main(): Promise<void> {
   if (!opts.timeline || !opts.out) throw new Error(`${mode} needs --timeline and --out`);
 
   const timeline: unknown = JSON.parse(readFileSync(opts.timeline, "utf8"));
-  const inputProps = { timeline, probe: mode === "stills" && opts.probe === "1" };
+  // a full video drawn in software WebGL (no GPU: the cloud) renders the 3D kit's lighter look (Stage3D `lite`):
+  // fast quality (half-res AO, no contact shadows, no shafts), fewer soft-shadow samples, a smaller env map. One
+  // frame took ~14 s with the full look on the 4-core cloud box (owner, 2026-12-14: "a short should not take this
+  // much"). Stills and QA frames keep the full look; REMOTION_LITE=0 turns it off, =1 forces it on (any mode).
+  const lite = process.env.REMOTION_LITE === "1" || (mode === "video" && gl === "swangle" && process.env.REMOTION_LITE !== "0");
+  const inputProps = { timeline, probe: mode === "stills" && opts.probe === "1", lite };
   const url = await serveUrl(opts.bundle);
   if (mode === "thumbnail") {
     const thumb = await selectComposition({ serveUrl: url, id: thumb3d ? "LongThumb3D" : "Thumbnail", inputProps, browserExecutable, chromiumOptions, ...timeouts });
