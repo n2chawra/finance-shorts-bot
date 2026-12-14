@@ -123,7 +123,8 @@ export function readInsights(data: unknown, into: ReelStats): void {
   }
 }
 
-/** A Reel's insights and its like and comment counts. Metrics Facebook refuses are left null (and remembered in `bad`). */
+/** A Reel's insights and its like and comment counts. Metrics Facebook refuses are left null; one refused for a missing
+ * permission is remembered in `bad` and not asked again this run. */
 export async function reelStats(cfg: FbConfig, reelId: string, token: string, bad: Set<string>): Promise<ReelStats> {
   const s: ReelStats = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null };
   const counts = await graph(cfg, "GET", reelId, { fields: "likes.summary(true).limit(0),comments.summary(true).limit(0)" }, token).catch(() => null);
@@ -138,7 +139,10 @@ export async function reelStats(cfg: FbConfig, reelId: string, token: string, ba
   } catch {
     // one refused metric fails the whole call: ask one by one and remember the refused ones for this run
     for (const m of wanted) {
-      try { readInsights((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: m }, token)).data, s); } catch { bad.add(m); }
+      try { readInsights((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: m }, token)).data, s); } catch (e) {
+        // a missing permission refuses it for every Reel; anything else (a new Reel with no data yet) only for this one
+        if (/\(code (10|190|200)\)|permission/i.test(e instanceof Error ? e.message : String(e))) bad.add(m);
+      }
     }
   }
   return s;
