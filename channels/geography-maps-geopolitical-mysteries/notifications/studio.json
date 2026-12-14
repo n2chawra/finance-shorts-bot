@@ -1,11 +1,25 @@
 {
   "notifications": [
     {
-      "key": "long-videos-blocked-no-tables",
-      "severity": "critical",
-      "title": "No long video this week: every long topic is waiting for data tables",
-      "detail": "Studio ran on 14 Dec for upload week 2026-W51 (0 of 3 long videos made) and stopped: all four open long topics (five real map rules, most neighbours deleted, sized by coastline, sized by airports) are blocked because they need per-country values in `tables`, and the only other long format (map history) has no open topic (Poland and Mexico are used). This environment still refuses api.worldbank.org, www.cia.gov and www.naturalearthdata.com (HTTP 403 from the proxy), so neither research nor Studio can fill the tables. Until something changes, every geography long-video run will stop the same way.",
-      "fix": "1. Quickest: in claude.ai/code open the environment used by the geography routines \u2192 Network access \u2192 allow api.worldbank.org, www.cia.gov and www.naturalearthdata.com (or switch to full access). 2. Then let the research/Scout run add `tables` with `values` to the four topics in channels/geography-maps-geopolitical-mysteries/research/topics.json, or ask Scout for new map-history topics (that format has none left). 3. Re-run Studio for the channel once a topic shows `usable_now: true` in `python -m generator.run state --format long --channel geography-maps-geopolitical-mysteries`."
+      "key": "merge-factbook-fix",
+      "severity": "warning",
+      "title": "Merge the Factbook-tables fix by hand (Studio may not push generator code)",
+      "detail": "Branch claude/factbook-tables-1797229635 adds generator/factbook.py (per-country tables from the Factbook's public-domain GitHub copy, which the routines can reach while cia.gov is blocked) and the `elimination` maths kind that today's long video L-20261214-11 uses for every round count. Until it is merged, re-rendering that video on main fails (publishing doesn't need a re-render), and future elimination videos can't compute their rounds.",
+      "fix": "1. Review and merge branch claude/factbook-tables-1797229635 into main (2 commits, tests pass: 482). 2. Ignore the older claude/factbook-tables-1797221917 (same work before a rebase). 3. Optional: delete the backup branch claude/studio-L-20261214-11-wip-1797223646."
+    },
+    {
+      "key": "pick-thumbnail-l-20261214-11",
+      "severity": "info",
+      "title": "Check the thumbnail of L-20261214-11",
+      "detail": "Studio picked A ('Last one standing', the last country glowing under a question mark, 8/10). The QA reviewer would click B ('So close', Algeria's near miss with a shocked face), because A's shape is recognisably China. The cold open also shows China before round 1.",
+      "fix": "1. On the dashboard open L-20261214-11 and use 'Pick the thumbnail' if you prefer B. 2. After it is published you can A/B all three in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+    },
+    {
+      "key": "allow-cia-youtube",
+      "severity": "info",
+      "title": "Allow www.cia.gov and YouTube's image host for fuller checks",
+      "detail": "The fact reviewer confirmed the Factbook values by search because www.cia.gov is blocked, and the thumbnail reference sheet couldn't run because www.youtube.com and i.ytimg.com are blocked. Nothing is stopped by this now.",
+      "fix": "1. In claude.ai/code, open the environment used by the geography routines -> Network access. 2. Allow www.cia.gov, www.youtube.com and i.ytimg.com (or full access)."
     }
   ]
 }
