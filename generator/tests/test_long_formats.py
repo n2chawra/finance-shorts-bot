@@ -222,5 +222,9 @@ def test_a_table_format_topic_without_tables_is_blocked_so_the_rotation_steps_as
         assert topics.missing_tables({**bare, "tables": [{"name": "pop", "values": {"India": 1}}]}, "long", root) is None
         assert topics.missing_tables({**bare, "tables": [{"what": "population", "url": "https://x"}]}, "long", root)
         assert topics.missing_tables({**bare, "stories": ["long_map_history"]}, "long", root) is None
+        # 2026-12-14: the map's shapes link (Natural Earth, drawn in code) is not a table to fill and never blocks
+        shapes = {"what": "country shapes", "url": "https://www.naturalearthdata.com/downloads/x/"}
+        assert topics.missing_tables({**bare, "tables": [{"name": "pop", "values": {"India": 1}}, shapes]}, "long", root) is None
+        assert topics.missing_tables({**bare, "tables": [shapes]}, "long", root)
     finally:
         FORMATS = saved

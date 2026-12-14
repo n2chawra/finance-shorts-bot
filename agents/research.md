@@ -232,6 +232,9 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    A `your_country` topic carries its per-country data as `tables` ([{name, label, unit, as_of, source, url,
    values: {Natural Earth country name: number}}], `renderer/timeline/tables.py`), copied from one source page;
    the number check accepts a script's table only from a URL the topic published.
+   Factbook fields (population, area, coastline, neighbours, land_border, highest_point, airports) come from code:
+   name them as `{"factbook": "<field>", "name": "<field>"}` and run `python -m generator.factbook fill --channel <channel>
+   [--format long]` (it reads the Factbook's GitHub mirror; cia.gov itself is blocked from routines).
 
 The calendar (`channels/<channel>/research/calendar.json`, where a channel has one) holds seasonal
 moments and anniversaries, each told in a format. Announcement
