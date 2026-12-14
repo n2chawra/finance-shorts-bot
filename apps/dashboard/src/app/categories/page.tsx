@@ -183,7 +183,7 @@ export default function CategoriesPage() {
                 ))}
               </ul>
               <div className="mt-4 space-y-1.5 border-t border-line pt-3 text-[12.5px] leading-relaxed">
-                <p><span className="font-medium text-good-text">Pushed more: </span>{up.length ? up.map((r) => shortName(r.name)).join(", ") : "none yet (a kept category with a 3K+ breakout gets +1 per 14)"}</p>
+                <p><span className="font-medium text-good-text">Pushed more: </span>{up.length ? up.map((r) => shortName(r.name)).join(", ") : `none yet (a kept category with a ${fmtCompact(d.breakout)}+ view breakout gets +1 per ${MIX_WINDOW})`}</p>
                 <p><span className="font-medium text-critical-text">Pushed less: </span>{down.length ? down.map((r) => shortName(r.name)).join(", ") : "none yet"}</p>
                 {next.length > 0 && <p><span className="font-medium text-ink">Made next: </span>{next.map((r) => shortName(r.name)).join(" → ")}</p>}
               </div>
