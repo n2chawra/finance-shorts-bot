@@ -1,0 +1,429 @@
+{
+  "id": "v-20261214-12",
+  "createdAt": "2026-12-14T00:43:03.811065+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How the United States grew, year by year",
+    "category": "maps through time",
+    "reach": "global",
+    "feed_id": "2026-12-08-how-the-usa-grew",
+    "map_answer": "the map of North America with the US filling in piece by piece on a year slider: the 1783 strip east of the Mississippi, the Louisiana Purchase doubling it, Florida, Texas, Oregon, the Southwest, the Gadsden strip, then Alaska and Hawaii",
+    "facets": {
+      "places": [
+        "United States",
+        "Louisiana",
+        "Alaska",
+        "Hawaii"
+      ],
+      "region": "americas",
+      "scale": "country",
+      "fame": "famous",
+      "change": "growth",
+      "stakes": "powers",
+      "era": "past",
+      "anglo": true
+    },
+    "oddity": "a country that began as a strip east of one river"
+  },
+  "title": "How did the United States get so big? 🗺️",
+  "description": "How did the United States, which once stopped at the Mississippi, reach the Pacific?\nThe big United States purchases and treaties on one year slider; borders simplified from today's outline.\nSources: Office of the Historian, National Archives.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#UnitedStates",
+    "#History",
+    "#Maps",
+    "#Geography"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Louisiana or Alaska: which was the better buy? Comment",
+  "seed": 27391,
+  "style": {
+    "palette": "forest",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 92,
+    "look": {
+      "stage": "field",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "draw"
+    },
+    "voice": "bf_isabella",
+    "arms": {
+      "length": "30-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_isabella",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_isabella",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Once, the United States stopped at a river.",
+        "start": 0.4,
+        "seconds": 2.44,
+        "window": 3.07,
+        "fill": 0.795
+      },
+      {
+        "scene": "treaty",
+        "text": "How did it reach the Pacific? That river is the Mississippi, the border in 1783.",
+        "start": 3.37,
+        "seconds": 4.34,
+        "window": 5.0,
+        "fill": 0.868
+      },
+      {
+        "scene": "louisiana",
+        "text": "First, it bought Louisiana from France, and the map doubled.",
+        "start": 8.37,
+        "seconds": 2.77,
+        "window": 3.33,
+        "fill": 0.832
+      },
+      {
+        "scene": "three",
+        "text": "Next, Spain signed Florida over, Texas joined, and then Oregon.",
+        "start": 11.7,
+        "seconds": 3.38,
+        "window": 4.0,
+        "fill": 0.845
+      },
+      {
+        "scene": "southwest",
+        "text": "And the Southwest? A treaty with Mexico moved it across.",
+        "start": 15.7,
+        "seconds": 2.9,
+        "window": 3.53,
+        "fill": 0.822
+      },
+      {
+        "scene": "strip",
+        "text": "One last strip came from Mexico, and the mainland map was finished.",
+        "start": 19.23,
+        "seconds": 3.15,
+        "window": 3.8,
+        "fill": 0.829
+      },
+      {
+        "scene": "alaska",
+        "text": "Alaska was bought from Russia, and Hawaii became the last state in 1959.",
+        "start": 23.03,
+        "seconds": 3.89,
+        "window": 4.57,
+        "fill": 0.851
+      },
+      {
+        "scene": "payoff",
+        "text": "So which jump was biggest? Louisiana: it doubled the country, for just $15M.",
+        "start": 27.6,
+        "seconds": 4.36,
+        "window": 5.07,
+        "fill": 0.86
+      },
+      {
+        "scene": "loop",
+        "text": "Slide the years back, and the United States stops at a river again.",
+        "start": 32.67,
+        "seconds": 3.13,
+        "window": 3.77,
+        "fill": 0.83
+      }
+    ]
+  },
+  "durationSec": 37,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -13.8,
+    "music_under_voice_db": 29.6,
+    "sfx_under_voice_db": 23.1
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "off"
+  },
+  "heard": {
+    "hookVoice": "bf_isabella",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Facts confirmed: 1783 Treaty of Paris (history.state.gov page, signed Sept 3 1783); Mississippi as 1783 western border by search (worldhistory.org, Iowa state history office); $15M Louisiana price + 828,000 sq mi + 'doubled its size' (history.state.gov page and archives.gov Louisiana Purchase Treaty page); Hawaii 50th state Aug 21 1959 (archives.gov page). Louisiana as biggest acquisition (828k vs Alaska ~586k, Mexican Cession ~525k) holds; Florida/Spain, Texas, Oregon, Mexico treaty, Gadsden strip, Alaska/Russia correctly ordered. Verify list: Alaska kept to one beat; 828k checked. Disclaimer ends description. Notes: description's 'Every ... purchase, treaty and new state' overstates (consider 'Each big purchase and treaty'); 'A treaty with Mexico' is accurate and neutral but leaves out that it ended the Mexican-American War; 'The characters are not advisers' is out of place on a geography channel."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Every beat on the map and each piece filled in on its word: frame 0 is the US strip up to the river with USA ENDS and the wagon, then Louisiana, Florida, Texas, Oregon, the Southwest, the Gadsden strip, Alaska and Hawaii, and the loop ends on the first frame. Sourced figures 1783, $15M and 1959 are correct, length 37 s is inside [30,50], layout and craft problems are empty, the disclaimer is in the description, and it matches our best Shorts (v-20261128-12). The animator's scores fit the stills.",
+        "[minor] 15-25 s (three, southwest, strip): the fitted US flag rectangle is the biggest thing in the close shots and its stripes show through the new gold pieces. A flag fitted to the land held so far would help (the animator raised this too).",
+        "[minor] The year slider shows only the ends of its range (1783, then 1959), never the year at the knob, so Florida, Texas and the rest move along it with no year shown. A rolling year on the knob would fit the year-slider shape better.",
+        "[minor] 3.4-5.2 s (treaty): the pull-back to the whole continent makes the hook's strip smaller for about a second at the start of the second beat (lesson 3), but it returns close on the river by the middle of the beat.",
+        "[minor] 26 s (alaska): the ring on 'state' circles the western islands and misses the Big Island, where the flag stands.",
+        "[minor] Description: 'The characters are not advisers.' is a finance leftover with no meaning on a map channel without advisers.",
+        "fingerprint: 0ec0ee5bb27fec13.338aa0a7e151306a"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:49:24.790975+00:00",
+      "finishedAt": "2026-12-13T23:49:24.790975+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video",
+        "the description's first two lines must name the subject 'United States' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+        "note: topic fit: region=americas, scale=country keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:49:30.795392+00:00",
+      "finishedAt": "2026-12-13T23:49:30.795392+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video",
+        "note: topic fit: region=americas, scale=country keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:50:18.488988+00:00",
+      "finishedAt": "2026-12-13T23:50:18.488988+00:00",
+      "notes": [
+        "unknown fact unit 'sq mi'; use one of year, rupees, rupees_lakh, rupees_crore, percent, count, count_lakh, count_crore, money, money_thousand, money_million, money_billion, money_trillion, count_thousand, count_million, count_billion, km, km2, m, ft, s, min, tonnes, tonnes_per_s, tonnes per second, m3_per_s",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'hook' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:50:56.337324+00:00",
+      "finishedAt": "2026-12-13T23:50:56.337324+00:00",
+      "notes": [
+        "beat 'treaty'.params.things[2] contains a typed number; use a placeholder: '1783 border'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'hook' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:51:01.929793+00:00",
+      "finishedAt": "2026-12-13T23:51:01.929793+00:00",
+      "notes": [
+        "beat 'louisiana': params.camera key at 'miles' is not one of this beat's events",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'hook' opens like a line in one of the last scripts ('the united states'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:51:07.597649+00:00",
+      "finishedAt": "2026-12-13T23:51:07.597649+00:00",
+      "notes": [
+        "beat 'louisiana'.say contains a typed number; use a placeholder: 'In 1803, it bought Louisiana from France, and the map doubled.'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:51:27.355525+00:00",
+      "finishedAt": "2026-12-13T23:51:27.355525+00:00",
+      "notes": [
+        "thumbnail.words: four words at most, it is read at a glance",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-13T23:51:31.644006+00:00",
+      "finishedAt": "2026-12-13T23:51:31.644006+00:00",
+      "notes": [
+        "the source line 'Data: Office of the Historian, US Department of State · National Archives · Aug 1959' is too wide for the frame (2072 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Office of the Historian'), one name per publisher",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-13T23:51:35.796159+00:00",
+      "finishedAt": "2026-12-13T23:51:35.796159+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-13T23:54:14.690581+00:00",
+      "finishedAt": "2026-12-13T23:54:14.690581+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-13T23:56:46.304295+00:00",
+      "finishedAt": "2026-12-13T23:56:46.304295+00:00",
+      "notes": [
+        "Facts confirmed: 1783 Treaty of Paris (history.state.gov page, signed Sept 3 1783); Mississippi as 1783 western border by search (worldhistory.org, Iowa state history office); $15M Louisiana price + 828,000 sq mi + 'doubled its size' (history.state.gov page and archives.gov Louisiana Purchase Treaty page); Hawaii 50th state Aug 21 1959 (archives.gov page). Louisiana as biggest acquisition (828k vs Alaska ~586k, Mexican Cession ~525k) holds; Florida/Spain, Texas, Oregon, Mexico treaty, Gadsden strip, Alaska/Russia correctly ordered. Verify list: Alaska kept to one beat; 828k checked. Disclaimer ends description. Notes: description's 'Every ... purchase, treaty and new state' overstates (consider 'Each big purchase and treaty'); 'A treaty with Mexico' is accurate and neutral but leaves out that it ended the Mexican-American War; 'The characters are not advisers' is out of place on a geography channel."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-13T23:55:48.206654+00:00",
+      "finishedAt": "2026-12-13T23:59:11.298536+00:00",
+      "notes": [
+        "fingerprint: 4e29a31f1ada1526.23726ec486759bef",
+        "37 s, forest/atlas (preview only)"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:30:53.117776+00:00",
+      "finishedAt": "2026-12-14T00:30:53.117776+00:00",
+      "notes": [
+        "Mean 5.0 -> 7.6 over 6 rounds: wagon stops at the river and rolls to the Pacific, pieces named and painted on their words, Alaska-Hawaii whip, payoff lays the 1783 strip on Louisiana, loop ends on the first frame. Still weak: the kit's fitted US flag dominates close shots."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:32:46.518647+00:00",
+      "finishedAt": "2026-12-14T00:32:46.518647+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: region=americas, scale=country keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:32:47.389645+00:00",
+      "finishedAt": "2026-12-14T00:32:47.389645+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:32:48.185362+00:00",
+      "finishedAt": "2026-12-14T00:34:47.235843+00:00",
+      "notes": [
+        "fingerprint: 0ec0ee5bb27fec13.338aa0a7e151306a",
+        "37 s, forest/atlas (preview only)"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:36:07.264929+00:00",
+      "finishedAt": "2026-12-14T00:36:07.264929+00:00",
+      "notes": [
+        "Every beat on the map and each piece filled in on its word: frame 0 is the US strip up to the river with USA ENDS and the wagon, then Louisiana, Florida, Texas, Oregon, the Southwest, the Gadsden strip, Alaska and Hawaii, and the loop ends on the first frame. Sourced figures 1783, $15M and 1959 are correct, length 37 s is inside [30,50], layout and craft problems are empty, the disclaimer is in the description, and it matches our best Shorts (v-20261128-12). The animator's scores fit the stills.",
+        "[minor] 15-25 s (three, southwest, strip): the fitted US flag rectangle is the biggest thing in the close shots and its stripes show through the new gold pieces. A flag fitted to the land held so far would help (the animator raised this too).",
+        "[minor] The year slider shows only the ends of its range (1783, then 1959), never the year at the knob, so Florida, Texas and the rest move along it with no year shown. A rolling year on the knob would fit the year-slider shape better.",
+        "[minor] 3.4-5.2 s (treaty): the pull-back to the whole continent makes the hook's strip smaller for about a second at the start of the second beat (lesson 3), but it returns close on the river by the middle of the beat.",
+        "[minor] 26 s (alaska): the ring on 'state' circles the western islands and misses the Big Island, where the flag stands.",
+        "[minor] Description: 'The characters are not advisers.' is a finance leftover with no meaning on a map channel without advisers.",
+        "fingerprint: 0ec0ee5bb27fec13.338aa0a7e151306a"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:36:20.761222+00:00",
+      "finishedAt": "2026-12-14T00:42:45.569408+00:00",
+      "notes": [
+        "37 s, forest/atlas, peak -1.0 dB, mean -16.3 dB"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-14T00:43:03.811285+00:00",
+      "finishedAt": "2026-12-14T00:43:03.811285+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261214-12",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261214-12"
+  },
+  "animation": {
+    "score": 7.6,
+    "min": 7,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6,
+    "top": [
+      {
+        "id": "alaska",
+        "before": 4,
+        "after": 8,
+        "changed": "No more empty-ocean frame: the camera whips from Alaska to Hawaii on 'Hawaii'; Alaska stays gold after the flag swap, the islands paint in one by one on 'last', and a US flag and a ring land on 'state'.",
+        "beforeImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261214-12/animator/alaska-before.jpg",
+        "afterImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261214-12/animator/alaska-after.jpg"
+      },
+      {
+        "id": "hook",
+        "before": 5,
+        "after": 8,
+        "changed": "A covered wagon now rolls west across the strip and pulls up hard at the river on 'stopped'; a USA ENDS sign stands on the far bank, the river is a wall of light from frame 0, and a bright pulse runs down it on 'river'.",
+        "beforeImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261214-12/animator/hook-before.jpg",
+        "afterImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261214-12/animator/hook-after.jpg"
+      },
+      {
+        "id": "treaty",
+        "before": 5,
+        "after": 8,
+        "changed": "The wagon sets off on 'reach' and rolls a dashed trail across the empty West to the coast, where PACIFIC writes on (no longer cut off at the edge); then the camera returns to the river for MISSISSIPPI and the 1783 border.",
+        "beforeImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261214-12/animator/treaty-before.jpg",
+        "afterImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261214-12/animator/treaty-after.jpg"
+      }
+    ]
+  }
+}

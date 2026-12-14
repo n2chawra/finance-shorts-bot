@@ -1,0 +1,772 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 27391,
+  "story": "maps_through_time",
+  "shape": "year-slider",
+  "currency": "USD",
+  "style": {
+    "palette": "forest",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 92,
+    "look": {
+      "stage": "field",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "30-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "challenge",
+  "cta": "Louisiana or Alaska: which was the better buy? Comment",
+  "feed_id": "2026-12-08-how-the-usa-grew",
+  "facts": [
+    {
+      "label": "Year of the Treaty of Paris (US independence recognised)",
+      "value": 1783,
+      "unit": "year",
+      "as_of": "1783-09-03",
+      "source": "Office of the Historian",
+      "url": "https://history.state.gov/milestones/1776-1783/treaty",
+      "fixed": true
+    },
+    {
+      "label": "Louisiana Purchase price, US dollars",
+      "value": 15,
+      "unit": "money_million",
+      "currency": "USD",
+      "as_of": "1803-04-30",
+      "source": "Office of the Historian",
+      "url": "https://history.state.gov/milestones/1801-1829/louisiana-purchase",
+      "fixed": true
+    },
+    {
+      "label": "Year Hawaii became a state",
+      "value": 1959,
+      "unit": "year",
+      "as_of": "1959-08-21",
+      "source": "National Archives",
+      "url": "https://www.archives.gov/legislative/features/hawaii",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 1.2,
+    "words": "How so *BIG?*",
+    "tag": "United States",
+    "angle": "question",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "Lv0AvvIfXCI",
+        "views": 177269,
+        "what": "the plan's demand Short: a country's map changing over time"
+      }
+    ],
+    "pattern": "a small eastern United States in its flag with the empty West ghosted beside it and a year slider"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Once, the United States stopped at a river.",
+      "events": {
+        "once": {
+          "word": "Once"
+        },
+        "united": {
+          "word": "United"
+        },
+        "stopped": {
+          "word": "stopped"
+        },
+        "river": {
+          "word": "river"
+        }
+      },
+      "transition": "cut",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Hook",
+        "place": "the map of North America: a small eastern United States in its flag, the Mississippi glowing as its western wall, the empty West ghosted beyond",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "river",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "united",
+            "what": "the eastern strip pulses in the US flag"
+          },
+          {
+            "at": "stopped",
+            "what": "a wall of light rises along the Mississippi"
+          },
+          {
+            "at": "river",
+            "what": "the Mississippi glows blue from north to south"
+          }
+        ],
+        "things": [
+          "eastern US in its flag",
+          "Mississippi River",
+          "ghosted West",
+          "PACIFIC label",
+          "question mark",
+          "year slider"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {}
+      }
+    },
+    {
+      "id": "treaty",
+      "role": "promise",
+      "say": "How did it reach the Pacific? That river is the Mississippi, the border in {fact1}.",
+      "events": {
+        "how": {
+          "word": "How"
+        },
+        "reach": {
+          "word": "reach"
+        },
+        "pacific": {
+          "word": "Pacific"
+        },
+        "river": {
+          "word": "river"
+        },
+        "mississippi": {
+          "word": "Mississippi"
+        },
+        "border": {
+          "word": "border"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Treaty",
+        "place": "close on the Mississippi from its mouth to its source, the treaty-year border running down it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "reach",
+            "size": "wide"
+          },
+          {
+            "at": "river",
+            "size": "close"
+          },
+          {
+            "at": "border",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "how",
+            "what": "a question mark drops onto the empty West"
+          },
+          {
+            "at": "reach",
+            "what": "the camera pulls back over the whole continent and the ghosted West"
+          },
+          {
+            "at": "pacific",
+            "what": "PACIFIC writes on over the ocean"
+          },
+          {
+            "at": "river",
+            "what": "the camera rides back down to the river, its blue line thickening"
+          },
+          {
+            "at": "mississippi",
+            "what": "MISSISSIPPI writes on along the river"
+          },
+          {
+            "at": "border",
+            "what": "the year track drops in with the treaty year and a border line inks down the river"
+          }
+        ],
+        "things": [
+          "Mississippi River",
+          "MISSISSIPPI label",
+          "PACIFIC label",
+          "question mark",
+          "treaty-year border",
+          "year track"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "y": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "louisiana",
+      "role": "build",
+      "say": "First, it bought Louisiana from France, and the map doubled.",
+      "events": {
+        "first": {
+          "word": "First"
+        },
+        "bought": {
+          "word": "bought"
+        },
+        "louisiana": {
+          "word": "Louisiana"
+        },
+        "france": {
+          "word": "France"
+        },
+        "map": {
+          "word": "map"
+        },
+        "doubled": {
+          "word": "doubled"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Louisiana",
+        "place": "the land west of the Mississippi up to the Rockies, a French flag on it, filling in as the Louisiana Purchase",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "louisiana",
+            "size": "wide"
+          },
+          {
+            "at": "doubled",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "first",
+            "what": "the slider knob starts to slide"
+          },
+          {
+            "at": "bought",
+            "what": "a sale tag drops onto the land west of the river"
+          },
+          {
+            "at": "louisiana",
+            "what": "the whole Louisiana Purchase paints in from New Orleans across to the Rockies"
+          },
+          {
+            "at": "france",
+            "what": "a French flag on the new land swaps for the US flag"
+          },
+          {
+            "at": "map",
+            "what": "the camera pulls back over the whole new map"
+          },
+          {
+            "at": "doubled",
+            "what": "a ×2 badge stamps between the old strip and the new land"
+          }
+        ],
+        "things": [
+          "Louisiana Purchase",
+          "French flag",
+          "US flag",
+          "doubling badge",
+          "year slider"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {}
+      }
+    },
+    {
+      "id": "three",
+      "role": "build",
+      "say": "Next, Spain signed Florida over, Texas joined, and then Oregon.",
+      "events": {
+        "next": {
+          "word": "Next"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "florida": {
+          "word": "Florida"
+        },
+        "texas": {
+          "word": "Texas"
+        },
+        "joined": {
+          "word": "joined"
+        },
+        "oregon": {
+          "word": "Oregon"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Three",
+        "place": "the southern and western edges: Florida, then Texas, then the Oregon Country filling in one after another",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "texas",
+            "size": "medium"
+          },
+          {
+            "at": "oregon",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "next",
+            "what": "the camera slides down to Florida"
+          },
+          {
+            "at": "spain",
+            "what": "a Spanish flag on Florida swaps for the US flag"
+          },
+          {
+            "at": "florida",
+            "what": "Florida fills in"
+          },
+          {
+            "at": "texas",
+            "what": "the camera slides west and Texas fills in"
+          },
+          {
+            "at": "joined",
+            "what": "a star pops onto Texas and the slider knob moves on"
+          },
+          {
+            "at": "oregon",
+            "what": "the camera slides north-west and the Oregon Country fills in to the Pacific"
+          }
+        ],
+        "things": [
+          "Florida",
+          "Spanish flag",
+          "Texas",
+          "Oregon Country",
+          "year slider"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "y": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "southwest",
+      "role": "build",
+      "say": "And the Southwest? A treaty with Mexico moved it across.",
+      "events": {
+        "southwest": {
+          "word": "Southwest"
+        },
+        "treaty": {
+          "word": "treaty"
+        },
+        "mexico": {
+          "word": "Mexico"
+        },
+        "moved": {
+          "word": "moved"
+        },
+        "across": {
+          "word": "across"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Southwest",
+        "place": "the Southwest from California to New Mexico with a Mexican flag on it, a treaty sheet on the border",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "moved",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "southwest",
+            "what": "the Southwest glows in outline under a Mexican flag"
+          },
+          {
+            "at": "treaty",
+            "what": "a treaty sheet drops onto the new border"
+          },
+          {
+            "at": "mexico",
+            "what": "the Mexican flag waves on the land"
+          },
+          {
+            "at": "moved",
+            "what": "the Southwest fills in from the Rio Grande to California"
+          },
+          {
+            "at": "across",
+            "what": "the Mexican flag swaps for the US flag and the slider knob moves on"
+          }
+        ],
+        "things": [
+          "Southwest",
+          "Mexican flag",
+          "treaty sheet",
+          "US flag",
+          "year slider"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "y": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "strip",
+      "role": "build",
+      "say": "One last strip came from Mexico, and the mainland map was finished.",
+      "events": {
+        "last": {
+          "word": "last"
+        },
+        "strip": {
+          "word": "strip"
+        },
+        "mainland": {
+          "word": "mainland"
+        },
+        "map": {
+          "word": "map"
+        },
+        "finished": {
+          "word": "finished"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Strip",
+        "place": "close on the border strip south of the Gila River, then the whole mainland United States",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "mainland",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "last",
+            "what": "the camera pushes onto the strip along the Mexican border, a Mexican flag on it swapping for the US flag"
+          },
+          {
+            "at": "strip",
+            "what": "the Gadsden strip fills in"
+          },
+          {
+            "at": "mainland",
+            "what": "the camera pulls back over the whole mainland"
+          },
+          {
+            "at": "map",
+            "what": "the whole mainland's border traces round"
+          },
+          {
+            "at": "finished",
+            "what": "a FINISHED stamp lands on the map"
+          }
+        ],
+        "things": [
+          "Gadsden strip",
+          "Mexican flag",
+          "mainland United States",
+          "border trace",
+          "FINISHED stamp"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "y": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "alaska",
+      "role": "turn",
+      "say": "Alaska was bought from Russia, and Hawaii became the last state in {fact3}.",
+      "events": {
+        "alaska": {
+          "word": "Alaska"
+        },
+        "bought": {
+          "word": "bought"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "hawaii": {
+          "word": "Hawaii"
+        },
+        "last": {
+          "word": "last"
+        },
+        "state": {
+          "word": "state"
+        }
+      },
+      "transition": "whip",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Alaska",
+        "place": "the North Pacific: Alaska at the top, Hawaii in the middle of the ocean",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "hawaii",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "alaska",
+            "what": "the camera whips north-west and Alaska fills in"
+          },
+          {
+            "at": "bought",
+            "what": "a sale tag drops on Alaska"
+          },
+          {
+            "at": "russia",
+            "what": "a Russian flag on Alaska swaps for the US flag"
+          },
+          {
+            "at": "hawaii",
+            "what": "the camera dives to the islands of Hawaii in the Pacific"
+          },
+          {
+            "at": "last",
+            "what": "Hawaii fills in, the islands one by one"
+          },
+          {
+            "at": "state",
+            "what": "the slider's counter rolls to the statehood year and a star pops on the flag"
+          }
+        ],
+        "things": [
+          "Alaska",
+          "Russian flag",
+          "Hawaii's islands",
+          "US flag",
+          "year slider"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "y": "{fact3}",
+          "y1": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "So which jump was biggest? Louisiana: it doubled the country, for just {fact2}.",
+      "events": {
+        "jump": {
+          "word": "jump"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "louisiana": {
+          "word": "Louisiana"
+        },
+        "doubled": {
+          "word": "doubled"
+        },
+        "country": {
+          "word": "country"
+        },
+        "just": {
+          "word": "just"
+        }
+      },
+      "transition": "whip",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Payoff",
+        "place": "the whole United States with the Louisiana Purchase lifted out and laid beside the 1783 strip",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "doubled",
+            "size": "medium"
+          },
+          {
+            "at": "country",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "jump",
+            "what": "every piece of the map flashes in turn"
+          },
+          {
+            "at": "biggest",
+            "what": "the pieces all dim except Louisiana"
+          },
+          {
+            "at": "louisiana",
+            "what": "Louisiana lifts off the map with a shadow"
+          },
+          {
+            "at": "doubled",
+            "what": "it lands beside the strip, matching its size"
+          },
+          {
+            "at": "country",
+            "what": "a pile of dollar coins rolls up on a price tag to the figure"
+          },
+          {
+            "at": "just",
+            "what": "coins start pouring onto a pile under the price tag"
+          }
+        ],
+        "things": [
+          "whole United States",
+          "Louisiana Purchase lifted",
+          "treaty-year strip",
+          "price tag",
+          "coin pile"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "price": "{fact2}"
+        },
+        "studied": "geographic-comparison-overlay"
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Slide the years back, and the United States stops at a river again.",
+      "events": {
+        "slide": {
+          "word": "Slide"
+        },
+        "years": {
+          "word": "years"
+        },
+        "back": {
+          "word": "back"
+        },
+        "stops": {
+          "word": "stops"
+        },
+        "river": {
+          "word": "river"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Loop",
+        "place": "the whole map again, the slider running back and the pieces leaving until only the eastern strip is left",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "stops",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "slide",
+            "what": "the slider knob grabs and starts sliding left"
+          },
+          {
+            "at": "years",
+            "what": "the year counter rolls backward"
+          },
+          {
+            "at": "back",
+            "what": "the pieces fade off west to east, newest first"
+          },
+          {
+            "at": "stops",
+            "what": "only the eastern strip is left in the flag"
+          },
+          {
+            "at": "river",
+            "what": "the Mississippi glows as the wall again, the first frame"
+          }
+        ],
+        "things": [
+          "whole map",
+          "year slider",
+          "eastern strip",
+          "Mississippi"
+        ],
+        "moment": "none: a purchase, treaty or statehood is drawn as the piece filling in; no land moves",
+        "fig": {
+          "y": "{fact3}",
+          "y1": "{fact1}"
+        }
+      }
+    }
+  ],
+  "narrator": "bf_isabella"
+}

@@ -1,0 +1,195 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:49:24.790975+00:00",
+    "finishedAt": "2026-12-13T23:49:24.790975+00:00",
+    "notes": [
+      "music genre 'atlas' was used by the previous video",
+      "the description's first two lines must name the subject 'United States' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+      "note: topic fit: region=americas, scale=country keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:49:30.795392+00:00",
+    "finishedAt": "2026-12-13T23:49:30.795392+00:00",
+    "notes": [
+      "music genre 'atlas' was used by the previous video",
+      "note: topic fit: region=americas, scale=country keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:50:18.488988+00:00",
+    "finishedAt": "2026-12-13T23:50:18.488988+00:00",
+    "notes": [
+      "unknown fact unit 'sq mi'; use one of year, rupees, rupees_lakh, rupees_crore, percent, count, count_lakh, count_crore, money, money_thousand, money_million, money_billion, money_trillion, count_thousand, count_million, count_billion, km, km2, m, ft, s, min, tonnes, tonnes_per_s, tonnes per second, m3_per_s",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: beat 'hook' opens like a line in one of the last scripts ('the united states'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:50:56.337324+00:00",
+    "finishedAt": "2026-12-13T23:50:56.337324+00:00",
+    "notes": [
+      "beat 'treaty'.params.things[2] contains a typed number; use a placeholder: '1783 border'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: beat 'hook' opens like a line in one of the last scripts ('the united states'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:51:01.929793+00:00",
+    "finishedAt": "2026-12-13T23:51:01.929793+00:00",
+    "notes": [
+      "beat 'louisiana': params.camera key at 'miles' is not one of this beat's events",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: beat 'hook' opens like a line in one of the last scripts ('the united states'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:51:07.597649+00:00",
+    "finishedAt": "2026-12-13T23:51:07.597649+00:00",
+    "notes": [
+      "beat 'louisiana'.say contains a typed number; use a placeholder: 'In 1803, it bought Louisiana from France, and the map doubled.'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:51:27.355525+00:00",
+    "finishedAt": "2026-12-13T23:51:27.355525+00:00",
+    "notes": [
+      "thumbnail.words: four words at most, it is read at a glance",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T23:51:31.644006+00:00",
+    "finishedAt": "2026-12-13T23:51:31.644006+00:00",
+    "notes": [
+      "the source line 'Data: Office of the Historian, US Department of State · National Archives · Aug 1959' is too wide for the frame (2072 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Office of the Historian'), one name per publisher",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-13T23:51:35.796159+00:00",
+    "finishedAt": "2026-12-13T23:51:35.796159+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-13T23:54:14.690581+00:00",
+    "finishedAt": "2026-12-13T23:54:14.690581+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-13T23:56:46.304295+00:00",
+    "finishedAt": "2026-12-13T23:56:46.304295+00:00",
+    "notes": [
+      "Facts confirmed: 1783 Treaty of Paris (history.state.gov page, signed Sept 3 1783); Mississippi as 1783 western border by search (worldhistory.org, Iowa state history office); $15M Louisiana price + 828,000 sq mi + 'doubled its size' (history.state.gov page and archives.gov Louisiana Purchase Treaty page); Hawaii 50th state Aug 21 1959 (archives.gov page). Louisiana as biggest acquisition (828k vs Alaska ~586k, Mexican Cession ~525k) holds; Florida/Spain, Texas, Oregon, Mexico treaty, Gadsden strip, Alaska/Russia correctly ordered. Verify list: Alaska kept to one beat; 828k checked. Disclaimer ends description. Notes: description's 'Every ... purchase, treaty and new state' overstates (consider 'Each big purchase and treaty'); 'A treaty with Mexico' is accurate and neutral but leaves out that it ended the Mexican-American War; 'The characters are not advisers' is out of place on a geography channel."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-13T23:55:48.206654+00:00",
+    "finishedAt": "2026-12-13T23:59:11.298536+00:00",
+    "notes": [
+      "fingerprint: 4e29a31f1ada1526.23726ec486759bef",
+      "37 s, forest/atlas (preview only)"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:30:53.117776+00:00",
+    "finishedAt": "2026-12-14T00:30:53.117776+00:00",
+    "notes": [
+      "Mean 5.0 -> 7.6 over 6 rounds: wagon stops at the river and rolls to the Pacific, pieces named and painted on their words, Alaska-Hawaii whip, payoff lays the 1783 strip on Louisiana, loop ends on the first frame. Still weak: the kit's fitted US flag dominates close shots."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:32:46.518647+00:00",
+    "finishedAt": "2026-12-14T00:32:46.518647+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: region=americas, scale=country keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:32:47.389645+00:00",
+    "finishedAt": "2026-12-14T00:32:47.389645+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:32:48.185362+00:00",
+    "finishedAt": "2026-12-14T00:34:47.235843+00:00",
+    "notes": [
+      "fingerprint: 0ec0ee5bb27fec13.338aa0a7e151306a",
+      "37 s, forest/atlas (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:36:07.264929+00:00",
+    "finishedAt": "2026-12-14T00:36:07.264929+00:00",
+    "notes": [
+      "Every beat on the map and each piece filled in on its word: frame 0 is the US strip up to the river with USA ENDS and the wagon, then Louisiana, Florida, Texas, Oregon, the Southwest, the Gadsden strip, Alaska and Hawaii, and the loop ends on the first frame. Sourced figures 1783, $15M and 1959 are correct, length 37 s is inside [30,50], layout and craft problems are empty, the disclaimer is in the description, and it matches our best Shorts (v-20261128-12). The animator's scores fit the stills.",
+      "[minor] 15-25 s (three, southwest, strip): the fitted US flag rectangle is the biggest thing in the close shots and its stripes show through the new gold pieces. A flag fitted to the land held so far would help (the animator raised this too).",
+      "[minor] The year slider shows only the ends of its range (1783, then 1959), never the year at the knob, so Florida, Texas and the rest move along it with no year shown. A rolling year on the knob would fit the year-slider shape better.",
+      "[minor] 3.4-5.2 s (treaty): the pull-back to the whole continent makes the hook's strip smaller for about a second at the start of the second beat (lesson 3), but it returns close on the river by the middle of the beat.",
+      "[minor] 26 s (alaska): the ring on 'state' circles the western islands and misses the Big Island, where the flag stands.",
+      "[minor] Description: 'The characters are not advisers.' is a finance leftover with no meaning on a map channel without advisers.",
+      "fingerprint: 0ec0ee5bb27fec13.338aa0a7e151306a"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:36:20.761222+00:00",
+    "finishedAt": "2026-12-14T00:42:45.569408+00:00",
+    "notes": [
+      "37 s, forest/atlas, peak -1.0 dB, mean -16.3 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:43:03.811285+00:00",
+    "finishedAt": "2026-12-14T00:43:03.811285+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
