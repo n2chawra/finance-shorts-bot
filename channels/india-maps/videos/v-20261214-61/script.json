@@ -1,0 +1,761 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 71923,
+ "story": "sensitive_debate",
+ "shape": "the-gauge",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "monsoon",
+  "key": "A",
+  "bpm": 94,
+  "look": {
+   "stage": "street",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Aapki raay: Ganga ka paani aage kaise bante? Comment",
+ "feed_id": "2026-12-12-ganga-treaty-farakka-expiry",
+ "hook_names": "गंगा",
+ "facts": [
+  {
+   "label": "Year the Ganga Water Treaty was signed",
+   "value": 1996,
+   "unit": "year",
+   "as_of": "1996-12-12",
+   "source": "Ministry of Jal Shakti",
+   "url": "https://mowr.nic.in/core/WebsiteUpload/2023/2023011877.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Treaty term, years",
+   "value": 30,
+   "unit": "count",
+   "as_of": "1996-12-12",
+   "source": "Ministry of Jal Shakti",
+   "url": "https://mowr.nic.in/core/WebsiteUpload/2023/2023011877.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Flow at or below which the water is shared half and half, cusecs",
+   "value": 70000,
+   "unit": "count",
+   "as_of": "1996-12-12",
+   "source": "Ministry of Jal Shakti",
+   "url": "https://mowr.nic.in/core/WebsiteUpload/2023/2023011877.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Flow above which India takes a fixed amount, cusecs",
+   "value": 75000,
+   "unit": "count",
+   "as_of": "1996-12-12",
+   "source": "Ministry of Jal Shakti",
+   "url": "https://mowr.nic.in/core/WebsiteUpload/2023/2023011877.pdf",
+   "fixed": true
+  },
+  {
+   "label": "India's fixed amount above that flow, cusecs",
+   "value": 40000,
+   "unit": "count",
+   "as_of": "1996-12-12",
+   "source": "Ministry of Jal Shakti",
+   "url": "https://mowr.nic.in/core/WebsiteUpload/2023/2023011877.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Guaranteed flow for each country in alternate ten-day spells, cusecs",
+   "value": 35000,
+   "unit": "count",
+   "as_of": "1996-12-12",
+   "source": "Ministry of Jal Shakti",
+   "url": "https://mowr.nic.in/core/WebsiteUpload/2023/2023011877.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "Ganga ka *kitna* paani?",
+  "figure": "",
+  "tag": "Farakka",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of the Ganga forking at the Farakka barrage into India's canal and Bangladesh's Padma, a gauge board with two blank arrows"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "गंगा का कितना पानी बांग्लादेश, कितना भारत?",
+   "events": {
+    "ganga": {
+     "word": "गंगा"
+    },
+    "kitna": {
+     "word": "कितना"
+    },
+    "bangladesh": {
+     "word": "बांग्लादेश,"
+    },
+    "bharat": {
+     "word": "भारत?"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the Farakka barrage on the Ganga in West Bengal, close on India's official map: the river runs in from the west, forks at the barrage into a feeder canal south toward Kolkata and the Padma east into Bangladesh, an empty gauge board beside the gates",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bangladesh",
+      "size": "close"
+     },
+     {
+      "at": "bharat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ganga",
+      "what": "the barrage gates lift and the Ganga's line runs bright blue from the west into the barrage"
+     },
+     {
+      "at": "kitna",
+      "what": "the gauge board's two blank arrows pulse"
+     },
+     {
+      "at": "bangladesh",
+      "what": "Bangladesh traces round its border, its flag fills it, and the Padma arm flows east"
+     },
+     {
+      "at": "bharat",
+      "what": "the feeder canal arm flows south toward Kolkata, the India arrow lights and a question mark stamps on each arrow"
+     }
+    ],
+    "things": [
+     "farakka barrage",
+     "ganga river",
+     "gauge board",
+     "bangladesh with flag",
+     "feeder canal"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bangladesh",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "id": "treaty",
+   "role": "promise",
+   "transition": "match",
+   "say": "फरक्का पर गंगा का ये बँटवारा, {fact1} की एक संधि में लिखा है।",
+   "events": {
+    "ganga": {
+     "word": "गंगा"
+    },
+    "batwara": {
+     "word": "बँटवारा,"
+    },
+    "sandhi": {
+     "word": "संधि"
+    },
+    "likha": {
+     "word": "लिखा"
+    },
+    "ki": {
+     "word": "की"
+    },
+    "farakka": {
+     "word": "फरक्का"
+    }
+   },
+   "params": {
+    "component": "Treaty",
+    "place": "the same barrage close up, a treaty scroll dropping onto the bank between the two arms of the river, its seal carrying the year",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sandhi",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "farakka",
+      "what": "the camera pushes in on the Farakka barrage and its name lands on a sign"
+     },
+     {
+      "at": "ganga",
+      "what": "the river at the barrage pulses brighter and the two arms flash"
+     },
+     {
+      "at": "batwara",
+      "what": "a dashed split line draws across the fork, between the two arms"
+     },
+     {
+      "at": "ki",
+      "what": "the year flies down from the top and lands over the scroll"
+     },
+     {
+      "at": "sandhi",
+      "what": "the treaty scroll drops onto the bank and unrolls"
+     },
+     {
+      "at": "likha",
+      "what": "the year seal stamps onto the scroll with dust"
+     }
+    ],
+    "things": [
+     "treaty scroll",
+     "year seal",
+     "river fork",
+     "split line"
+    ],
+    "fig": {
+     "year": "{fact1}"
+    },
+    "studied": "kinetic-date-fly-in"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "likha",
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "season",
+   "role": "build",
+   "transition": "cut",
+   "say": "बँटवारा सूखे मौसम का है, जनवरी से मई तक, जब गंगा में पानी सबसे कम होता है।",
+   "events": {
+    "batwara": {
+     "word": "बँटवारा"
+    },
+    "sukhe": {
+     "word": "सूखे"
+    },
+    "january": {
+     "word": "जनवरी"
+    },
+    "may": {
+     "word": "मई"
+    },
+    "ganga": {
+     "word": "गंगा"
+    },
+    "kam": {
+     "word": "कम"
+    }
+   },
+   "params": {
+    "component": "Season",
+    "place": "the whole Ganga across north India from the Himalaya to Farakka on India's official map, a month strip hanging over the plains",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ganga",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "batwara",
+      "what": "the camera pulls up from the barrage along the river to the Himalaya"
+     },
+     {
+      "at": "sukhe",
+      "what": "the plains along the river turn dry and cracked brown"
+     },
+     {
+      "at": "january",
+      "what": "the month strip drops in with January lit"
+     },
+     {
+      "at": "may",
+      "what": "the months light one by one through to May"
+     },
+     {
+      "at": "ganga",
+      "what": "the river line traces from the mountains down to Farakka"
+     },
+     {
+      "at": "kam",
+      "what": "the river thins to a narrow ribbon"
+     }
+    ],
+    "things": [
+     "ganga from the himalaya",
+     "month strip",
+     "dry plains"
+    ],
+    "fig": {},
+    "moment": "none: a season on a river, not a change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "half",
+   "role": "build",
+   "transition": "cut",
+   "say": "पानी {fact3} क्यूसेक या उससे कम हो, तो आधा भारत का, आधा बांग्लादेश का।",
+   "events": {
+    "paani": {
+     "word": "पानी"
+    },
+    "kam": {
+     "word": "कम"
+    },
+    "aadha": {
+     "word": "आधा"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "aadha2": {
+     "word": "आधा",
+     "nth": 2
+    },
+    "bangladesh": {
+     "word": "बांग्लादेश"
+    },
+    "cusec": {
+     "word": "क्यूसेक"
+    }
+   },
+   "params": {
+    "component": "Half",
+    "place": "the gauge board on the barrage wall, the water level at the low mark, the river splitting into two equal arms below it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "aadha",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "paani",
+      "what": "the water level on the gauge rises toward the low mark"
+     },
+     {
+      "at": "cusec",
+      "what": "the low mark's figure stamps onto the gauge board"
+     },
+     {
+      "at": "kam",
+      "what": "the level dips just under the mark"
+     },
+     {
+      "at": "aadha",
+      "what": "the water splits into two equal streams below the gates"
+     },
+     {
+      "at": "bharat",
+      "what": "the India arm fills to half and its tag pops"
+     },
+     {
+      "at": "aadha2",
+      "what": "the Bangladesh arm fills to the same half"
+     },
+     {
+      "at": "bangladesh",
+      "what": "the Bangladesh tag pops and both halves level out"
+     }
+    ],
+    "things": [
+     "gauge board",
+     "water level",
+     "two equal arms",
+     "share tags"
+    ],
+    "fig": {
+     "low": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "high",
+   "role": "build",
+   "transition": "match",
+   "say": "पर पानी {fact4} क्यूसेक या उससे ज़्यादा हो तो? भारत लेता है {fact5}, बाकी सारा बांग्लादेश को।",
+   "events": {
+    "paani": {
+     "word": "पानी"
+    },
+    "upar": {
+     "word": "ज़्यादा"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "leta": {
+     "word": "लेता"
+    },
+    "baki": {
+     "word": "बाकी"
+    },
+    "bangladesh": {
+     "word": "बांग्लादेश"
+    },
+    "to": {
+     "word": "तो?"
+    },
+    "sara": {
+     "word": "सारा"
+    },
+    "cusec": {
+     "word": "क्यूसेक"
+    }
+   },
+   "params": {
+    "component": "High",
+    "place": "the same gauge with the river in flood, the level climbing past the upper mark, a fixed bucket-sized share running into India's canal and the rest pouring east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "leta",
+      "size": "close"
+     },
+     {
+      "at": "baki",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "paani",
+      "what": "the river swells and the level climbs the gauge"
+     },
+     {
+      "at": "cusec",
+      "what": "the upper mark's figure stamps onto the gauge board"
+     },
+     {
+      "at": "to",
+      "what": "the gauge's water surges and foam spills over the upper mark"
+     },
+     {
+      "at": "upar",
+      "what": "the level passes the upper mark and the mark's figure flashes"
+     },
+     {
+      "at": "bharat",
+      "what": "the India canal gate opens to a fixed width"
+     },
+     {
+      "at": "leta",
+      "what": "India's fixed share lands on its arm as a sign"
+     },
+     {
+      "at": "sara",
+      "what": "the flood pours over the gates in a wave toward Bangladesh"
+     },
+     {
+      "at": "baki",
+      "what": "the rest of the flood pours east down the Padma"
+     },
+     {
+      "at": "bangladesh",
+      "what": "Bangladesh's arm swells wide and its tag reads the rest"
+     }
+    ],
+    "things": [
+     "gauge board in flood",
+     "india canal gate",
+     "padma arm",
+     "share signs"
+    ],
+    "fig": {
+     "mark": "{fact4}",
+     "india": "{fact5}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "cut",
+   "say": "और सबसे सूखे हफ़्तों में? मार्च से मई तक, बारी-बारी, दोनों को पक्का {fact6} क्यूसेक।",
+   "events": {
+    "sukhe": {
+     "word": "सूखे"
+    },
+    "march": {
+     "word": "मार्च"
+    },
+    "bari": {
+     "word": "बारी-बारी,"
+    },
+    "dono": {
+     "word": "दोनों"
+    },
+    "pakka": {
+     "word": "पक्का"
+    },
+    "cusec": {
+     "word": "क्यूसेक।"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "the two arms of the river below Farakka seen from above, a calendar of ten-day spells between them, a guarantee seal over each arm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bari",
+      "size": "close"
+     },
+     {
+      "at": "pakka",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sukhe",
+      "what": "the river runs thin and the banks crack"
+     },
+     {
+      "at": "march",
+      "what": "the calendar of spells unrolls from March to May"
+     },
+     {
+      "at": "bari",
+      "what": "the spells light in turn, the India arm swelling, then the Bangladesh arm"
+     },
+     {
+      "at": "dono",
+      "what": "both arms light together"
+     },
+     {
+      "at": "pakka",
+      "what": "a guarantee seal with the figure stamps on each arm"
+     },
+     {
+      "at": "cusec",
+      "what": "both arms swell up to the guarantee mark and the seals punch"
+     }
+    ],
+    "things": [
+     "two river arms",
+     "spell calendar",
+     "guarantee seals"
+    ],
+    "fig": {
+     "floor": "{fact6}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "पर संधि के {fact2} साल अब पूरे हो गए, और आगे का करार, दोनों देशों की रज़ामंदी से ही।",
+   "events": {
+    "sandhi": {
+     "word": "संधि"
+    },
+    "saal": {
+     "word": "साल"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "aage": {
+     "word": "आगे"
+    },
+    "dono": {
+     "word": "दोनों"
+    },
+    "razamandi": {
+     "word": "रज़ामंदी"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the treaty scroll on the bank at Farakka at dusk, a year counter on it, then a blank new page between India's and Bangladesh's flags with two empty signature lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "aage",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sandhi",
+      "what": "the old scroll lies on the bank, its seal glinting"
+     },
+     {
+      "at": "saal",
+      "what": "the years counter on the scroll rolls up to the term"
+     },
+     {
+      "at": "poore",
+      "what": "the scroll rolls itself shut and its ribbon falls"
+     },
+     {
+      "at": "aage",
+      "what": "a blank new page slides in over the river"
+     },
+     {
+      "at": "dono",
+      "what": "both flags plant on either side of the page"
+     },
+     {
+      "at": "razamandi",
+      "what": "two empty signature lines draw on, one under each flag"
+     }
+    ],
+    "things": [
+     "old treaty scroll",
+     "years counter",
+     "blank new page",
+     "two flags",
+     "signature lines"
+    ],
+    "fig": {
+     "years": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "poore",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "वही गंगा, दोनों की ज़रूरत। आपकी राय? कमेंट में बताइए।",
+   "events": {
+    "vahi": {
+     "word": "वही"
+    },
+    "dono": {
+     "word": "दोनों"
+    },
+    "zaroorat": {
+     "word": "ज़रूरत।"
+    },
+    "raay": {
+     "word": "राय?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back at the Farakka barrage as in the first frame, the river forking into both arms, the gauge board waiting with its two arrows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "comment",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vahi",
+      "what": "the camera pulls back down the river to the barrage"
+     },
+     {
+      "at": "dono",
+      "what": "both arms flow bright, India's south and Bangladesh's east"
+     },
+     {
+      "at": "zaroorat",
+      "what": "both arms pulse together"
+     },
+     {
+      "at": "raay",
+      "what": "a comment bubble pops beside the gauge"
+     },
+     {
+      "at": "comment",
+      "what": "the gauge's arrows go blank again as in the first frame"
+     }
+    ],
+    "things": [
+     "farakka barrage",
+     "both river arms",
+     "gauge board",
+     "comment bubble"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  }
+ ]
+}
