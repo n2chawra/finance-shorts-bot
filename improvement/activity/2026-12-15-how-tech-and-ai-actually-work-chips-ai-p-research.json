@@ -1,0 +1,46 @@
+{
+ "agent": "research",
+ "channel": "how-tech-and-ai-actually-work-chips-ai-p",
+ "day": "2026-12-15",
+ "startedAt": "2026-12-14T19:08:14Z",
+ "finishedAt": "2026-12-14T19:13:03Z",
+ "summary": "Tuesday sound and voice check for How Tech Works: the music bed makes no difference to retention now that it's no longer tied to the story, and our narration runs about 9% slower than the references (157 vs 172 words a minute). Added a Zipline drone-delivery topic (ai_robots in a new category) and fixed the SpaceX chopsticks topic's reference, which check-plan would have failed.",
+ "decision": "acted",
+ "why": "evaluate ranks circuit 1.11x vs datahall 0.33x on views, but stayed (55.1% vs 56.0%) and held after the hook (0.25 vs 0.27) are equal over 17 Shorts each. Every open ai_robots topic was in the blocked 'robots' category, and the chopsticks reference had fewer views than its channel's subscribers.",
+ "findings": [
+  {
+   "title": "Music bed: no retention effect",
+   "detail": "circuit vs datahall, 17 Shorts each: stayed 55.1% vs 56.0%, held 0.25 vs 0.27; within machine_works 56.3% vs 57.8%. tech-shorts-pulse-bed moved down.",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-15.md"
+  },
+  {
+   "title": "Narration 9% slower than references",
+   "detail": "Shot sheets: 9 references median 172 wpm (158-233), ours 157 (152-170). Evidence added to tech-wpm-gap.",
+   "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-15.md"
+  },
+  {
+   "title": "Zipline topic added",
+   "detail": "'How Zipline Delivery Works in Texas' 2.6M views on 15.2K subscribers (171x); facts from Zipline's fact sheet; category drones so ai_robots isn't blocked by the robots category.",
+   "link": "https://www.youtube.com/watch?v=R0_bD8J7d0s"
+  },
+  {
+   "title": "Chopsticks reference fixed",
+   "detail": "Was 7,512 views on 13,300 subscribers (check-plan fails that); now Bloomberg Tech 2.35M on 746K.",
+   "link": "https://www.youtube.com/watch?v=RYUr-5PYA7s"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Topic feed: 1 added, 1 re-sourced; challenger list: evidence on tech-wpm-gap and tech-shorts-pulse-bed",
+   "detail": "Zipline droid tether (7.28); chopsticks (7.30).",
+   "branch": "agent/research/2026-12-15/how-tech-and-ai-actually-work-chips-ai-p"
+  }
+ ],
+ "nextCheck": "2026-12-16",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/research/2026-12-15.md"
+  }
+ ]
+}
