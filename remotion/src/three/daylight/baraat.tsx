@@ -509,12 +509,13 @@ export const StudioLamp: React.FC<{ at: V3; aim: V3; on: number }> = ({ at, aim,
 
 /** the studio: a dark floor, the painted backdrop on a flat, the camera, two lamps, a crew member in a cap; a
  * fishing line from a rig above lowers a pebble (`lower` 0..1) that taps the cap and bounces (`bounce` frames) */
-export const FilmStudio: React.FC<{ f: number; lamps: number; lower: number; bounce: number; shrug: number }> = ({ f, lamps, lower, bounce, shrug }) => {
+/** `pebble`: the prop pebble's radius in metres (0.05 real size; a close shot may draw it bigger so it reads) */
+export const FilmStudio: React.FC<{ f: number; lamps: number; lower: number; bounce: number; shrug: number; pebble?: number }> = ({ f, lamps, lower, bounce, shrug, pebble = 0.05 }) => {
   const bd = backdropTex();
   const crew: V3 = [0.2, 0, 0.6];
   const capTop: V3 = [crew[0], 1.83, crew[2]];
   const b = bounce < 0 ? 0 : Math.abs(Math.sin(bounce * 0.3)) * Math.exp(-bounce / 14) * 0.35;
-  const pebY = capTop[1] + 0.05 + (1 - clamp01(lower)) * 1.6 + b;
+  const pebY = capTop[1] + pebble + (1 - clamp01(lower)) * 1.6 + b;
   const pebX = capTop[0] + (bounce > 0 ? Math.min(0.25, bounce * 0.012) : 0);
   return (
     <group>
@@ -524,7 +525,7 @@ export const FilmStudio: React.FC<{ f: number; lamps: number; lower: number; bou
       {/* the rig bar above, with the fishing line and the pebble */}
       <mesh position={[0, 4.4, 0.4]} rotation-z={Math.PI / 2} material={mat("rig", "#1d1e21", 0.4, 0.7)}><cylinderGeometry args={[0.04, 0.04, 8, 8]} /></mesh>
       <mesh position={[pebX, (4.4 + pebY) / 2, crew[2]]} material={basic("#dfe6ee", 0.6)}><cylinderGeometry args={[0.003, 0.003, Math.max(0.01, 4.4 - pebY), 4]} /></mesh>
-      <mesh position={[pebX, pebY, crew[2]]} castShadow material={mat("pebble", "#8c8579", 0.9)} scale={[1, 0.75, 0.9]}><dodecahedronGeometry args={[0.05, 1]} /></mesh>
+      <mesh position={[pebX, pebY, crew[2]]} castShadow material={mat("pebble", "#8c8579", 0.9)} scale={[1, 0.75, 0.9]}><dodecahedronGeometry args={[pebble, 1]} /></mesh>
       <CineCamera at={[2.4, 0, 2.2]} yaw={Math.PI * 0.8} f={f} />
       <StudioLamp at={[-2.6, 0, 1.6]} aim={[0, 1.4, 0]} on={lamps} />
       <StudioLamp at={[2.8, 0, -0.6]} aim={[0, 1.6, 0]} on={lamps} />
