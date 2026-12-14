@@ -12,6 +12,8 @@ import { fbOf, loadConfig, pageInfo, reelStats, refreshAfterMs } from "./lib/fac
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PAGE_EVERY_MS = 3 * 3_600_000;
+/** A reading without plays (insights refused or not in yet) is taken again after this long. */
+const NO_PLAYS_RETRY_MS = 30 * 60_000;
 
 async function main(): Promise<void> {
   const cfg = loadConfig(ROOT);
@@ -34,14 +36,18 @@ async function main(): Promise<void> {
         } catch (e) { console.log(`::warning::${slug}: page info: ${e instanceof Error ? e.message : e}`); }
       }
       const rows = await prisma.$queryRaw<{ id: string; fb: unknown }[]>`SELECT id, style->'facebook' AS fb FROM "Video" WHERE "channelId" = ${slug} AND "deletedAt" IS NULL AND style->'facebook'->>'postId' IS NOT NULL`;
-      const lastAt = new Map((await prisma.facebookStat.groupBy({ by: ["videoId"], where: { channelId: slug }, _max: { at: true } })).map((g) => [g.videoId, g._max.at?.getTime() ?? 0]));
+      // each Reel's last reading: when, and whether it had plays (one without, e.g. before read_insights, is read again soon)
+      const lastRead = new Map((await prisma.$queryRaw<{ videoId: string; at: Date; plays: number | null }[]>`
+        SELECT DISTINCT ON ("videoId") "videoId", at, plays FROM "FacebookStat" WHERE "channelId" = ${slug} ORDER BY "videoId", at DESC`).map((g) => [g.videoId, g]));
       let read = 0;
       for (const r of rows) {
         const fb = fbOf({ facebook: r.fb });
         if (!fb.postId) continue;
         const postedAgo = now - (fb.postedAt ? Date.parse(fb.postedAt) : now);
         const every = refreshAfterMs(postedAgo);
-        if (every === null || now - (lastAt.get(r.id) ?? 0) < every) continue;
+        const prev = lastRead.get(r.id);
+        const wait = prev && prev.plays === null ? Math.min(every ?? NO_PLAYS_RETRY_MS, NO_PLAYS_RETRY_MS) : every;
+        if (wait === null || now - (prev?.at.getTime() ?? 0) < wait) continue;
         try {
           const s = await reelStats(cfg, fb.postId, token, bad);
           await prisma.facebookStat.create({ data: { videoId: r.id, channelId: slug, reelId: fb.postId, ...s,
