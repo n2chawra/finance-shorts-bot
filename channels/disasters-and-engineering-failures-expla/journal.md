@@ -23,3 +23,4 @@
 2026-12-11 acted: built study rules action-reaction-cut (ThreatResponse) and cross-section-zoom-reveal (CutawayAssembly + depthZoom) in three/Studied3.tsx (898bbd4). waited: dd-wide-to-medium 3 of 8 a side, day 8 of 14; dd-long-title-3d 0 of 4 long a side. Re-check 2026-12-14.
 2026-12-12 waited: dd-wide-to-medium 4 of 8 a side, day 9 of 14; dd-long-title-3d 0 of 4 long, because the data isn't in. Re-check 2026-12-15.
 2026-12-13 waited: dd-wide-to-medium 4 of 8 a side, day 10 of 14; dd-long-title-3d 0 of 4 long, because the data isn't in. Re-check 2026-12-15.
+2026-12-14 waited: dd-wide-to-medium 6 of 8 a side, day 11 of 14 (judged on stayed to watch as registered; left as is mid-test); dd-long-title-3d 0 of 4 long a side; categories pending. Re-check 2026-12-17.

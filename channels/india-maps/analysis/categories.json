@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-13T17:23:56.608351+00:00",
+  "generatedAt": "2026-12-14T15:52:51.306129+00:00",
   "since": "2026-12-09",
-  "minAgeDays": 7,
-  "minN": 6,
+  "minAgeDays": 3,
+  "minN": 4,
   "breakout": 3000,
   "rules": {
     "keep": "any breakout, or median views >= 1.5x baseline, or median vsSimilarLength >= baseline + 0.1, or shares/1k >= 1.7",
-    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 12",
-    "extend": "otherwise: 6 more Shorts"
+    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 8",
+    "extend": "otherwise: 4 more Shorts"
   },
   "baseline": {
-    "n": 25,
-    "medianViews": 521.0,
-    "medianStayed": 0.516,
-    "medianVsSimilar": 0.28,
+    "n": 29,
+    "medianViews": 815.0,
+    "medianStayed": 0.51,
+    "medianVsSimilar": 0.31,
     "sharesPer1k": 0.0,
     "breakouts": 0,
-    "views": 17235.0
+    "views": 20564.0
   },
   "formats": {
     "every_state": {
@@ -24,80 +24,80 @@
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 149.0,
+      "medianStayed": 0.541,
+      "medianVsSimilar": 0.15,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 149.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "what_if_swap": {
       "name": "What if India swapped places with another country (a labelled hypothetical on real numbers)",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 1000.0,
+      "medianStayed": 0.601,
+      "medianVsSimilar": 0.24,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1000.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "size_battle": {
       "name": "Size battle: India, a state or a whole continent against each other at true scale",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 1047.0,
+      "medianStayed": 0.52,
+      "medianVsSimilar": 0.22,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1047.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "borders_strategy": {
       "name": "Borders and strategy: one strange or vital place on India's map, and why it matters",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 494.0,
+      "medianStayed": 0.423,
+      "medianVsSimilar": 0.23,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 494.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "india_and_world": {
       "name": "India vs the world: money, people and places compared",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 1001.0,
+      "medianStayed": 0.361,
+      "medianVsSimilar": 0.36,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1001.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "india_through_time": {
       "name": "India through time: empires then vs now, 1947 vs today",
@@ -113,23 +113,23 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "sensitive_debate": {
       "name": "A debate on the map, told safely: both sides' official numbers, no side taken",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 332.0,
+      "medianStayed": 0.554,
+      "medianVsSimilar": 0.17,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 332.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "state_formation": {
       "name": "How a state was formed, split or joined (a story, never a date on its own)",
@@ -145,7 +145,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "state_vs_country": {
       "name": "A state against a country",
@@ -161,7 +161,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     }
   },
   "warAdsCheck": [],
