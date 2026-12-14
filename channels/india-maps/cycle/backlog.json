@@ -104,6 +104,15 @@
       "why": "Our 27 Shorts with stayed data: first lines naming two places (n=14) average 52.8% stayed (median 53.8%) against 47.2% (median 49.4%) for one place (n=13), +5.6 points. Top stayed: Chile vs India 69.7%. Confounded with format (size and comparison Shorts are two-place by nature), so the test should run on one-place formats. Distinct from im-two-option-hook (candidate answers) and im-school-map-myth-hook (a contradicted school fact)."
     },
     {
+      "id": "im-parler-pace",
+      "kind": "look",
+      "area": "voice",
+      "metric": "heldAfterHook",
+      "from": "research 2026-12-15",
+      "test": "Parler Rohit's lines spoken at the Kokoro-era pace, about 160 Hindi words a minute: on the 'on' arm each Parler line is time-stretched pitch-preserving to 1.25x after synthesis (before the aligner, so word timings follow), or the description asks for 'a very fast pace' if that passes the owner's ear; the writer fills the same 30-40 s with ~100 words instead of ~85. 'Off' is today's Parler pace. Picture tempo unchanged.",
+      "why": "Our own numbers since the owner moved Naksha Bharat to Indic Parler-TTS Rohit (2026-12-09): the 5 Parler Shorts with data average 41.2% viewed and 0.087 held after the hook, against 51.3% and 0.135 for the 10 Kokoro hm_omega Shorts of 5-9 Dec; stayed to watch is flat (0.529 vs 0.518), so the voice itself doesn't lose the first second, the slow middle does. Parler speaks 112-140 Hindi words a minute (script words ÷ length: v-20261210-61 128, -62 125, v-20261211-61 113, -62 112, v-20261212-61 117, -62 120) against 155-184 for Kokoro (5-9 Dec), and the Shorts got longer (42.6 s vs 38.3 s) with fewer words (79-92 vs 87-123). renderer/engine/parler.py already asks for 'a fast pace' and voiceSpeed doesn't apply. Confounders: n=5, and two of the five are a tax debate and a GI question, kinds that were weak before. Keep the owner-approved voice; change only its pace."
+    },
+    {
       "id": "im-medium-gets-a-label",
       "kind": "look",
       "area": "picture",

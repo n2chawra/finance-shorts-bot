@@ -1,0 +1,45 @@
+{
+ "agent": "research",
+ "day": "2026-12-15",
+ "startedAt": "2026-12-14T19:57:53Z",
+ "finishedAt": "2026-12-14T20:01:45Z",
+ "summary": "Naksha Bharat, Tuesday (sound and voice): found the Parler voice speaks about 25% slower than Kokoro did, and Parler Shorts are watched 10 points less, so research queued a voice-pace challenger. No topics added; the feed already covers every format.",
+ "decision": "acted",
+ "why": "5 Parler Shorts average 41.2% viewed and 0.087 held after the hook vs 51.3% and 0.135 for the 10 Kokoro Shorts of 5-9 Dec; they speak 112-140 words a minute vs 155-184 and run 42.6 s vs 38.3 s; stayed is flat (0.529 vs 0.518).",
+ "findings": [
+  {
+   "title": "Parler Rohit speaks ~25% slower than Kokoro did",
+   "detail": "112-140 vs 155-184 Hindi words a minute; Shorts longer with fewer words; avg viewed 41.2% vs 51.3%, stayed unchanged.",
+   "link": "channels/india-maps/research/2026-12-15.md"
+  },
+  {
+   "title": "Parler's pace is set by its caption, up to 'fast pace'",
+   "detail": "Ours already asks for 'a fast pace'; a pitch-preserving stretch is the other option.",
+   "link": "https://huggingface.co/ai4bharat/indic-parler-tts"
+  },
+  {
+   "title": "Swaps still lead the 11 Dec breakouts; the feed already holds Russia, Britain and Indonesia",
+   "detail": "Australia held back (near-duplicate of 7 Dec), China skipped (map rules).",
+   "link": "https://youtube.com/shorts/BLZjsM_umH8"
+  },
+  {
+   "title": "Claude Code 2.1.347",
+   "detail": "Scheduled-task status and subagent fixes; nothing to change.",
+   "link": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+  }
+ ],
+ "changes": [
+  {
+   "title": "Challenger im-parler-pace queued (look/voice, held after the hook)",
+   "detail": "Speed Parler lines back to ~160 words a minute on the on arm; proposal im-parler-pace.",
+   "branch": "agent/research/2026-12-15/india-maps"
+  }
+ ],
+ "nextCheck": "2026-12-16",
+ "links": [
+  {
+   "label": "Report",
+   "url": "channels/india-maps/research/2026-12-15.md"
+  }
+ ]
+}
