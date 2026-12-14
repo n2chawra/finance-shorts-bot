@@ -1,0 +1,995 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61493,
+ "story": "why_shaped",
+ "shape": "the-two-walls",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "explorer",
+  "key": "A",
+  "bpm": 78,
+  "look": {
+   "stage": "studio",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Sea or lake: which would you call it? Comment",
+ "feed_id": "2026-12-14-caspian-split-five-ways",
+ "facts": [
+  {
+   "label": "Year the five Caspian states signed the Convention on the Legal Status of the Caspian Sea",
+   "value": 2018,
+   "unit": "year",
+   "as_of": "2018-08-12",
+   "source": "Ministry of Foreign Affairs of Kazakhstan",
+   "url": "https://www.gov.kz/memleket/entities/mfa/press/article/details/591?lang=en",
+   "fixed": true
+  },
+  {
+   "label": "Year the Caspian legal-status talks began",
+   "value": 1992,
+   "unit": "year",
+   "as_of": "1992-01-01",
+   "source": "Ministry of Foreign Affairs of Kazakhstan",
+   "url": "https://www.gov.kz/memleket/entities/mfa/press/article/details/591?lang=en",
+   "fixed": true
+  },
+  {
+   "label": "Countries with a Caspian shore that signed the convention",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2018-08-12",
+   "source": "Ministry of Foreign Affairs of Kazakhstan",
+   "url": "https://www.gov.kz/memleket/entities/mfa/press/article/details/591?lang=en",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Sea or *LAKE?*",
+  "tag": "Caspian",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "7meWg-CyatY",
+    "views": 1200000,
+    "what": "the plan's demand Short: is the Caspian a sea or a lake"
+   }
+  ],
+  "pattern": "the Caspian filling the frame cut into five coloured slices, one per shore country, with a SEA? and a LAKE? sign"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "One word split the Caspian: sea, or lake?",
+   "events": {
+    "word": {
+     "word": "word"
+    },
+    "split": {
+     "word": "split"
+    },
+    "caspian": {
+     "word": "Caspian"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "lake": {
+     "word": "lake"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the whole Caspian from above, its water already cut into five coloured slices, one for each shore country",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "caspian",
+      "size": "wide"
+     },
+     {
+      "at": "lake",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "word",
+      "what": "the five coloured slices of water crack apart along their seams"
+     },
+     {
+      "at": "split",
+      "what": "each slice slides a little toward the country on its shore"
+     },
+     {
+      "at": "caspian",
+      "what": "CASPIAN writes on across the middle of the water"
+     },
+     {
+      "at": "sea",
+      "what": "a SEA? sign drops in over the north and swings"
+     },
+     {
+      "at": "lake",
+      "what": "a LAKE? sign drops in over the south and swings"
+     }
+    ],
+    "things": [
+     "Caspian water in five slices",
+     "five shore countries in their flags",
+     "SEA? sign",
+     "LAKE? sign",
+     "CASPIAN label"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "shores",
+   "role": "promise",
+   "say": "The Caspian has {fact3} countries on its shore: Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan.",
+   "events": {
+    "caspian": {
+     "word": "Caspian"
+    },
+    "shore": {
+     "word": "shore"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "turkmenistan": {
+     "word": "Turkmenistan"
+    },
+    "iran": {
+     "word": "Iran"
+    },
+    "azerbaijan": {
+     "word": "Azerbaijan"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Shores",
+    "place": "the Caspian's shores, close: each country round the water lighting in its flag in turn",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "russia",
+      "size": "close"
+     },
+     {
+      "at": "turkmenistan",
+      "size": "close"
+     },
+     {
+      "at": "azerbaijan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caspian",
+      "what": "the Caspian's coastline traces round in bright blue"
+     },
+     {
+      "at": "shore",
+      "what": "a counter sign on the water starts rolling up as shore pins drop"
+     },
+     {
+      "at": "russia",
+      "what": "Russia lights in its flag and a pin drops on its coast"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "Kazakhstan lights in its flag, the counter ticks"
+     },
+     {
+      "at": "turkmenistan",
+      "what": "Turkmenistan lights in its flag, the counter ticks"
+     },
+     {
+      "at": "iran",
+      "what": "Iran lights in its flag, the counter ticks"
+     },
+     {
+      "at": "azerbaijan",
+      "what": "Azerbaijan lights in its flag and the counter lands on its figure"
+     }
+    ],
+    "things": [
+     "Caspian coastline",
+     "five countries in their flags",
+     "shore pins",
+     "counter sign"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {
+     "n": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "searule",
+   "role": "build",
+   "say": "If it's a sea, the law of the sea cuts it up: every shore gets its own zone, reaching out from its coast.",
+   "events": {
+    "sea": {
+     "word": "sea"
+    },
+    "law": {
+     "word": "law"
+    },
+    "sea2": {
+     "word": "sea",
+     "nth": 2
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "shore": {
+     "word": "shore"
+    },
+    "zone": {
+     "word": "zone"
+    },
+    "reaching": {
+     "word": "reaching"
+    },
+    "coast": {
+     "word": "coast"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "SeaRule",
+    "place": "the Caspian with a SEA rulebook open on the water: bands of each country's colour growing out from every coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "zone",
+      "size": "close"
+     },
+     {
+      "at": "coast",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "the SEA? sign flips over to SEA"
+     },
+     {
+      "at": "law",
+      "what": "a rulebook marked LAW OF THE SEA drops open on the water"
+     },
+     {
+      "at": "cuts",
+      "what": "a pair of scissors snips along the water"
+     },
+     {
+      "at": "shore",
+      "what": "a pin pops on every shore at once"
+     },
+     {
+      "at": "zone",
+      "what": "bands in each country's colour grow out from every coast at once"
+     },
+     {
+      "at": "reaching",
+      "what": "the bands keep growing out over the water until every zone meets its neighbours"
+     },
+     {
+      "at": "coast",
+      "what": "the zones meet in the middle and dividing lines draw where they touch, no water left open"
+     }
+    ],
+    "things": [
+     "SEA sign",
+     "LAW OF THE SEA rulebook",
+     "scissors",
+     "coastal zones",
+     "lines where zones meet"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "lakerule",
+   "role": "build",
+   "say": "If it's a lake, the neighbours have to agree how to share all of it, line by line.",
+   "events": {
+    "lake": {
+     "word": "lake"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "agree": {
+     "word": "agree"
+    },
+    "share": {
+     "word": "share"
+    },
+    "line": {
+     "word": "line"
+    },
+    "line2": {
+     "word": "line",
+     "nth": 2
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "LakeRule",
+    "place": "the Caspian as a lake: the zones gone and dividing lines drawn across the whole water between neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "share",
+      "size": "wide"
+     },
+     {
+      "at": "line2",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lake",
+      "what": "the coastal bands drain away and the sign flips to LAKE"
+     },
+     {
+      "at": "neighbours",
+      "what": "the five flags pop up as pins round the shore"
+     },
+     {
+      "at": "agree",
+      "what": "a handshake icon pops in the middle of the water"
+     },
+     {
+      "at": "share",
+      "what": "the whole water tints, nothing left open"
+     },
+     {
+      "at": "line",
+      "what": "the first dividing line draws across the water from the Russia-Kazakhstan border"
+     },
+     {
+      "at": "line2",
+      "what": "the other lines draw one after another until the water is cut into five"
+     }
+    ],
+    "things": [
+     "LAKE sign",
+     "five flag pins",
+     "handshake",
+     "dividing lines"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "oil",
+   "role": "build",
+   "say": "And under that water sit oil and gas, so every line moved somebody's share.",
+   "events": {
+    "water": {
+     "word": "water"
+    },
+    "oil": {
+     "word": "oil"
+    },
+    "gas": {
+     "word": "gas"
+    },
+    "line": {
+     "word": "line"
+    },
+    "moved": {
+     "word": "moved"
+    },
+    "share": {
+     "word": "share"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Oil",
+    "place": "the northern and middle Caspian close: oil rigs and gas flares standing on the water across the dividing lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "oil",
+      "size": "close"
+     },
+     {
+      "at": "moved",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "water",
+      "what": "the water darkens to show the seabed under it"
+     },
+     {
+      "at": "oil",
+      "what": "oil rigs rise out of the water one after another"
+     },
+     {
+      "at": "gas",
+      "what": "gas flares light on top of two platforms"
+     },
+     {
+      "at": "line",
+      "what": "a dividing line glows between two rigs"
+     },
+     {
+      "at": "moved",
+      "what": "the line slides sideways and a rig changes colour to the other side"
+     },
+     {
+      "at": "share",
+      "what": "the rig's flag flips to the neighbour's"
+     }
+    ],
+    "things": [
+     "oil rigs",
+     "gas flares",
+     "dividing line",
+     "seabed"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "talks",
+   "role": "build",
+   "say": "Talks began in {fact2}, just after the Soviet Union broke apart.",
+   "events": {
+    "talks": {
+     "word": "Talks"
+    },
+    "began": {
+     "word": "began"
+    },
+    "soviet": {
+     "word": "Soviet"
+    },
+    "union": {
+     "word": "Union"
+    },
+    "broke": {
+     "word": "broke"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "just": {
+     "word": "just"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Talks",
+    "place": "the Soviet Union on a wide map round the Caspian, breaking into its republics",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "just",
+      "size": "wide"
+     },
+     {
+      "at": "apart",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "talks",
+      "what": "a negotiating table with five empty chairs drops onto the Caspian"
+     },
+     {
+      "at": "began",
+      "what": "the year flies down onto a sign over the table"
+     },
+     {
+      "at": "just",
+      "what": "the map pulls back north to show the old Soviet border round the sea"
+     },
+     {
+      "at": "soviet",
+      "what": "the old Soviet Union fills in one red colour around the Caspian"
+     },
+     {
+      "at": "union",
+      "what": "the Soviet flag is planted on it"
+     },
+     {
+      "at": "broke",
+      "what": "it bursts into its republics, pieces flying outward with burst lines"
+     },
+     {
+      "at": "apart",
+      "what": "Russia, Kazakhstan, Turkmenistan and Azerbaijan land in their own flags round the Caspian"
+     }
+    ],
+    "things": [
+     "Soviet Union in one colour",
+     "republics breaking out",
+     "negotiating table",
+     "year sign",
+     "Soviet flag"
+    ],
+    "moment": "none: a union breaking up is drawn with the studied Breakout; no land moves for good",
+    "fig": {
+     "y": "{fact2}"
+    },
+    "studied": "map-breakout-burst"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "push",
+   "role": "turn",
+   "say": "So why so long? Each country pushed for the split that gave it more.",
+   "events": {
+    "why": {
+     "word": "why"
+    },
+    "long": {
+     "word": "long"
+    },
+    "country": {
+     "word": "country"
+    },
+    "pushed": {
+     "word": "pushed"
+    },
+    "split": {
+     "word": "split"
+    },
+    "more": {
+     "word": "more"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Push",
+    "place": "the Caspian's dividing lines being pushed back and forth by arrows in each country's colour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pushed",
+      "size": "close"
+     },
+     {
+      "at": "more",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "calendar pages start tearing off on the shore, one after another"
+     },
+     {
+      "at": "long",
+      "what": "the pages tear off faster and faster"
+     },
+     {
+      "at": "country",
+      "what": "arrows in each country's colour appear at the dividing lines"
+     },
+     {
+      "at": "pushed",
+      "what": "the arrows push and the lines wobble back and forth across the water"
+     },
+     {
+      "at": "split",
+      "what": "a line snaps to a new place, then back"
+     },
+     {
+      "at": "more",
+      "what": "every slice bulges at once toward the middle"
+     }
+    ],
+    "things": [
+     "calendar",
+     "coloured arrows",
+     "wobbling dividing lines"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "aktau",
+   "role": "build",
+   "say": "Then in {fact1}, all {fact3} leaders signed, in Aktau, on the Kazakh shore.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "leaders": {
+     "word": "leaders"
+    },
+    "signed": {
+     "word": "signed"
+    },
+    "aktau": {
+     "word": "Aktau"
+    },
+    "kazakh": {
+     "word": "Kazakh"
+    },
+    "shore": {
+     "word": "shore"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Aktau",
+    "place": "Aktau on Kazakhstan's Caspian shore: a treaty sheet on the coast with five signatures",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "signed",
+      "size": "close"
+     },
+     {
+      "at": "shore",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the year flies down onto a sign by the shore"
+     },
+     {
+      "at": "leaders",
+      "what": "five flags pop up in a row on the treaty sheet"
+     },
+     {
+      "at": "signed",
+      "what": "five signatures scribble on under the flags one after another"
+     },
+     {
+      "at": "aktau",
+      "what": "a pin drops on Aktau and its label writes on"
+     },
+     {
+      "at": "kazakh",
+      "what": "Kazakhstan's coast glows round the pin"
+     },
+     {
+      "at": "shore",
+      "what": "the sheet is stamped with a seal"
+     }
+    ],
+    "things": [
+     "treaty sheet",
+     "five flags",
+     "signatures",
+     "Aktau pin",
+     "year sign",
+     "seal"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {
+     "y": "{fact1}",
+     "n": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "neither",
+   "role": "payoff",
+   "say": "Their answer? Officially, it's neither a sea nor a lake.",
+   "events": {
+    "answer": {
+     "word": "answer"
+    },
+    "officially": {
+     "word": "Officially"
+    },
+    "neither": {
+     "word": "neither"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "lake": {
+     "word": "lake"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Neither",
+    "place": "the whole Caspian with the SEA and LAKE signs over it, both crossed out",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "neither",
+      "size": "close"
+     },
+     {
+      "at": "lake",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "answer",
+      "what": "the treaty sheet flies to the middle of the water"
+     },
+     {
+      "at": "officially",
+      "what": "an official seal stamps onto the sheet"
+     },
+     {
+      "at": "neither",
+      "what": "a big NEITHER stamp slams across the water"
+     },
+     {
+      "at": "sea",
+      "what": "the SEA sign gets a red cross"
+     },
+     {
+      "at": "lake",
+      "what": "the LAKE sign gets a red cross"
+     }
+    ],
+    "things": [
+     "NEITHER stamp",
+     "SEA sign crossed",
+     "LAKE sign crossed",
+     "treaty sheet"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "seabed",
+   "role": "build",
+   "say": "Past each shore's own strip, the surface is shared by all of them, but the seabed is split between neighbours.",
+   "events": {
+    "strip": {
+     "word": "strip"
+    },
+    "surface": {
+     "word": "surface"
+    },
+    "shared": {
+     "word": "shared"
+    },
+    "all": {
+     "word": "all"
+    },
+    "seabed": {
+     "word": "seabed"
+    },
+    "split": {
+     "word": "split"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Seabed",
+    "place": "the Caspian in two layers: each shore's own strip and the shared surface on top, the seabed cut into slices below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "seabed",
+      "size": "close"
+     },
+     {
+      "at": "neighbours",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "strip",
+      "what": "a narrow band in each country's colour lights along every coast"
+     },
+     {
+      "at": "surface",
+      "what": "the open water beyond the bands fills one shared blue with ripples"
+     },
+     {
+      "at": "shared",
+      "what": "boats in all five flags sail across the open water"
+     },
+     {
+      "at": "all",
+      "what": "the five flag pins pulse round the shore"
+     },
+     {
+      "at": "seabed",
+      "what": "the surface peels back to show the seabed"
+     },
+     {
+      "at": "split",
+      "what": "the seabed cracks into slices along the dividing lines"
+     },
+     {
+      "at": "neighbours",
+      "what": "each slice takes its shore country's colour"
+     }
+    ],
+    "things": [
+     "coastal strips",
+     "shared surface",
+     "five boats",
+     "seabed slices",
+     "dividing lines"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Sea or lake: which would you call it? Because one word still splits the Caspian.",
+   "events": {
+    "sea": {
+     "word": "Sea"
+    },
+    "lake": {
+     "word": "lake"
+    },
+    "call": {
+     "word": "call"
+    },
+    "word": {
+     "word": "word"
+    },
+    "splits": {
+     "word": "splits"
+    },
+    "caspian": {
+     "word": "Caspian"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "the whole Caspian again, the slices sliding back together, then cracking apart as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "word",
+      "size": "medium"
+     },
+     {
+      "at": "caspian",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "the SEA? sign swings in on the north"
+     },
+     {
+      "at": "lake",
+      "what": "the LAKE? sign swings in on the south"
+     },
+     {
+      "at": "call",
+      "what": "a big question mark bobs in the middle of the water"
+     },
+     {
+      "at": "word",
+      "what": "the slices slide back together into one Caspian"
+     },
+     {
+      "at": "splits",
+      "what": "the water cracks into its five coloured slices again"
+     },
+     {
+      "at": "caspian",
+      "what": "CASPIAN writes on across the middle, the first frame again"
+     }
+    ],
+    "things": [
+     "SEA? and LAKE? signs",
+     "question mark",
+     "five water slices",
+     "CASPIAN label"
+    ],
+    "moment": "none: lines and zones are drawn on the water to show a rule; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "bf_isabella"
+}
