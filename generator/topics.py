@@ -560,7 +560,9 @@ def missing_tables(topic: dict, fmt: str, root: Path = ROOT) -> str | None:
     made nothing; blocked, they let the rotation step aside (never a gap) until the tables arrive."""
     if not isinstance(topic, dict):
         return None
-    tabs = topic.get("tables") or []
+    # the map's own shapes (Natural Earth, drawn from world-atlas in code) are not a table to fill
+    tabs = [t for t in topic.get("tables") or [] if not (isinstance(t, dict) and not t.get("values")
+                                                         and "naturalearthdata.com" in str(t.get("url", "")))]
     if tabs and all(isinstance(t, dict) and isinstance(t.get("values"), dict) and t["values"] for t in tabs):
         return None   # a table that only names its source (no `values`) is a to-do for research, not a table
     from . import formats as _formats
@@ -569,7 +571,7 @@ def missing_tables(topic: dict, fmt: str, root: Path = ROOT) -> str | None:
     if not hit:
         return None
     return (f"needs per-country `tables` with their values ({hit[0]} computes every deletion or size from one sourced value per "
-            f"country); research must add them to the topic first")
+            f"country); research must add them to the topic first (`python -m generator.factbook fill` fills Factbook fields)")
 
 
 def fits(topic: dict, templates: list[str]) -> bool:
