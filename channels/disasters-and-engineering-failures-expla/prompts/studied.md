@@ -10,8 +10,8 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-action-reaction-cut** (character, seen in 1 study): when when a vulnerability or attack is mentioned: Show threat animation (bomb/gas/drone) followed immediately by structural modification dropping in.. Our kit: ThreatResponse
-- **R-cross-section-zoom-reveal** (3d, seen in 1 study): when when introducing a new sub-surface room or structure: Pull camera backward while revealing sliced 3D architecture model from ground level downward.. Our kit: CutawayAssembly, camera pull, camera zoom punch, transition zoom-through
+- **R-action-reaction-cut** (character, seen in 1 study): when when a vulnerability or attack is mentioned: Show threat animation (bomb/gas/drone) followed immediately by structural modification dropping in.. Our kit: ThreatResponse, StepBlock, ThreatPan
+- **R-cross-section-zoom-reveal** (3d, seen in 1 study): when when introducing a new sub-surface room or structure: Pull camera backward while revealing sliced 3D architecture model from ground level downward.. Our kit: CutawayAssembly, CutawayReveal, ThreatPan, CrossMark, Layer, camera pull, camera zoom punch, transition zoom-through
 
 ## Owner asked / Gemini answered
 

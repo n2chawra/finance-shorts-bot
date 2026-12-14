@@ -10,18 +10,18 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-3d-cutaway-building-assembly** (3d, seen in 1 study): when when describing new bunker structural additions: Animate 3D walls dropping in vertically while cross-section camera remains fixed.. Our kit: CutawayAssembly
+- **R-3d-cutaway-building-assembly** (3d, seen in 1 study): when when describing new bunker structural additions: Animate 3D walls dropping in vertically while cross-section camera remains fixed.. Our kit: CutawayAssembly, CutawayReveal, CrossMark, InternalFluidCutaway, AssemblyFlyIn
 - **R-dimension-text-callout** (text, seen in 1 study): when when mentioning exact measurements: Draw dimension line graphic with text card popping alongside geometry.. Our kit: DimensionCallout
 - **R-problem-solution-camera-pan** (camera, seen in 1 study): when when introducing a new threat from surface or sky: Pan camera up to threat then back down to underground response.. Our kit: ThreatPan
-- **R-force-diagram-overlay** (3d, seen in 1 study): when when describing invisible forces or flow: Overlay pulsing directional 3D arrows to visualize physical forces or water pressure.. Our kit: ForceArrows
-- **R-synced-3d-assembly** (3d, seen in 1 study): when when the line describes structural construction steps: Animate 3D parts sliding/falling into place exact to spoken verb audio cues.. Our kit: CutawayAssembly, moments on a spoken word
-- **R-technical-term-pin** (text, seen in 1 study): when when the line defines a technical term: Display checked label badge with pointer line at key technical term spoken moment.. Our kit: TermPin, moments on a spoken word
-- **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Our kit: MisconceptionMorph
-- **R-cross-section-highlight** (3d, seen in 1 study): when When explaining specific mechanical parts: Isolate model segment, colorize with bright solid shader while darkening surroundings.. Our kit: SegmentSpotlight
-- **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Our kit: ContactStress
-- **R-internal-cutaway-reveal** (camera, seen in 1 study): when when explaining hidden mechanical operations: Hide vehicle body parts while zooming camera into internal gear systems.. Our kit: CutawayReveal
+- **R-force-diagram-overlay** (3d, seen in 1 study): when when describing invisible forces or flow: Overlay pulsing directional 3D arrows to visualize physical forces or water pressure.. Our kit: ForceArrows, StrainArrows, WaterBox
+- **R-synced-3d-assembly** (3d, seen in 1 study): when when the line describes structural construction steps: Animate 3D parts sliding/falling into place exact to spoken verb audio cues.. Our kit: AssemblyFlyIn, CutawayAssembly, ExplodedStack3D, PartsRack, moments on a spoken word
+- **R-technical-term-pin** (text, seen in 1 study): when when the line defines a technical term: Display checked label badge with pointer line at key technical term spoken moment.. Our kit: TermPin, AccentCallout, moments on a spoken word
+- **R-counter-example-morph** (3d, seen in 1 study): when When addressing common misconceptions: Morph primary model into alternative geometry and apply force simulation.. Our kit: MisconceptionMorph, BevelGeometry, ForceArrows, ModelArm
+- **R-cross-section-highlight** (3d, seen in 1 study): when When explaining specific mechanical parts: Isolate model segment, colorize with bright solid shader while darkening surroundings.. Our kit: SegmentSpotlight, CutawayAssembly, CrossMark, ModelArm, XRayShell
+- **R-particle-stress-visualization** (3d, seen in 1 study): when When discussing contact forces: Spawn small red sphere particles at contact point moving downwards.. Our kit: ContactStress, DuctFlow, ProcessSim
+- **R-internal-cutaway-reveal** (camera, seen in 1 study): when when explaining hidden mechanical operations: Hide vehicle body parts while zooming camera into internal gear systems.. Our kit: CutawayReveal, CutawayAssembly, InternalFluidCutaway, CineCamera, MachineBody
 - **R-mechanical-evolution-timeline** (3d, seen in 1 study): when when explaining historical technical progression: Animate key historical iterations in sequence, morphing components sequentially.. Our kit: EvolutionTimeline
-- **R-problem-highlighting-animation** (3d, seen in 1 study): when when explaining why old technology failed: Highlight friction or fluid leaks in bright colors before introducing solutions.. Our kit: FaultHighlight
+- **R-problem-highlighting-animation** (3d, seen in 1 study): when when explaining why old technology failed: Highlight friction or fluid leaks in bright colors before introducing solutions.. Our kit: FaultHighlight, GreenHighlight
 
 ## Owner asked / Gemini answered
 
