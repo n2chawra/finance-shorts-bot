@@ -22,13 +22,14 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient();
   const now = Date.now();
   const bad = new Set<string>();
+  const force = process.env.FB_STATS_NOW === "1";   // the workflow's stats_now input
   try {
     for (const [slug, page] of Object.entries(cfg.pages)) {
       const token = page.pageId ? tokens[page.pageId] : undefined;
       if (!token) continue;
       console.log(`== ${page.name} (${slug})`);
       const last = await prisma.facebookPageStat.findFirst({ where: { channelId: slug }, orderBy: { at: "desc" }, select: { at: true } });
-      if (!last || now - last.at.getTime() >= PAGE_EVERY_MS) {
+      if (force || !last || now - last.at.getTime() >= PAGE_EVERY_MS) {
         try {
           const p = await pageInfo(cfg, page, token);
           await prisma.facebookPageStat.create({ data: { channelId: slug, pageId: page.pageId, name: p.name, link: p.link, times: page.times, followers: p.followers, fans: p.fans } });
@@ -47,7 +48,7 @@ async function main(): Promise<void> {
         const every = refreshAfterMs(postedAgo);
         const prev = lastRead.get(r.id);
         const wait = prev && prev.plays === null ? Math.min(every ?? NO_PLAYS_RETRY_MS, NO_PLAYS_RETRY_MS) : every;
-        if (wait === null || now - (prev?.at.getTime() ?? 0) < wait) continue;
+        if (wait === null || (!force && now - (prev?.at.getTime() ?? 0) < wait)) continue;
         try {
           const s = await reelStats(cfg, fb.postId, token, bad);
           await prisma.facebookStat.create({ data: { videoId: r.id, channelId: slug, reelId: fb.postId, ...s,

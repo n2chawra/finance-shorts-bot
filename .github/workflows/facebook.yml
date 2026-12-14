@@ -13,6 +13,11 @@ on:
         description: "Post this many Reels per page now (0 = only fill due slots)"
         required: false
         default: "0"
+      stats_now:
+        description: "Read every Reel's stats now, however recent the last reading"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -33,6 +38,7 @@ jobs:
       FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
       GITHUB_TOKEN: ${{ github.token }}
       FB_POST_NOW: ${{ inputs.post_now || '0' }}
+      FB_STATS_NOW: ${{ inputs.stats_now && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
