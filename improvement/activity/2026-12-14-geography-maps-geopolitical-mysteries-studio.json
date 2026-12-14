@@ -1,0 +1,27 @@
+{
+  "agent": "studio",
+  "day": "2026-12-14",
+  "startedAt": "2026-12-14T04:07:17Z",
+  "finishedAt": "2026-12-14T04:08:15Z",
+  "summary": "No long video made for Geography: all four open long topics are blocked waiting for per-country data tables, and map history has no topic left.",
+  "decision": "blocked",
+  "why": "state --format long said video (0 of 3 for week 2026-W51), but no topic is usable_now: five-real-map-rules, most-neighbours-deleted, sized-by-coastline and sized-by-airports each need `tables` with values (topics.missing_tables), and Poland and Mexico, the map-history topics, are used. api.worldbank.org, www.cia.gov and www.naturalearthdata.com still return 403 from this environment, and Studio never invents a topic.",
+  "findings": [
+    {
+      "title": "Long videos are stopped until the tables arrive",
+      "detail": "The rotation fix from 11 Dec is on main, so the run now stops cleanly instead of demanding blocked formats; but with no usable topic there is nothing to make. Raised as a critical notification with the network fix."
+    },
+    {
+      "title": "Owner's animation note answered",
+      "detail": "Noted for the next long video: directed like a Short under the improver's repeated-moments gate."
+    }
+  ],
+  "changes": [],
+  "nextCheck": "2026-12-15",
+  "links": [
+    {
+      "label": "Notification",
+      "url": "channels/geography-maps-geopolitical-mysteries/notifications/studio.json"
+    }
+  ]
+}
