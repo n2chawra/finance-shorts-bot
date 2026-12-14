@@ -20,3 +20,4 @@ export * from "./CarCarrier";
 export * from "./Lake";
 export * from "./Tower";
 export * from "./Windscreen";
+export * from "./Falcon";
