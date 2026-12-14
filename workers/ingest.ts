@@ -247,11 +247,32 @@ export function exportsNumbers(env: NodeJS.ProcessEnv = process.env): boolean {
   return !event || event === "schedule" || event === "workflow_dispatch";
 }
 
-/** analytics.json ("replaced daily") only on the scheduled run before the auditor (16:23 UTC, 21:53 IST), by hand, or locally. */
-export function exportsAnalytics(env: NodeJS.ProcessEnv = process.env, now = new Date()): boolean {
+/** A scheduled run rebuilds analytics.json once it is this old, whatever the hour. */
+export const ANALYTICS_MAX_AGE_MS = 20 * 3_600_000;
+
+/**
+ * analytics.json ("replaced daily"): on the scheduled run before the auditor (16-22 UTC), by hand, or locally; and,
+ * given the file's `writtenAt`, on any scheduled run once it is ANALYTICS_MAX_AGE_MS old (or unstamped). GitHub starts
+ * the 6-hourly cron at random hours, often none in the evening window for days (auditor 2026-12-15).
+ */
+export function exportsAnalytics(env: NodeJS.ProcessEnv = process.env, now = new Date(), writtenAt?: string | null): boolean {
   const event = env.GITHUB_EVENT_NAME;
   if (!event || event === "workflow_dispatch") return true;
-  return event === "schedule" && now.getUTCHours() >= 16 && now.getUTCHours() < 22;
+  if (event !== "schedule") return false;
+  if (now.getUTCHours() >= 16 && now.getUTCHours() < 22) return true;
+  if (writtenAt === undefined) return false;
+  const at = writtenAt ? Date.parse(writtenAt) : NaN;
+  return !Number.isFinite(at) || now.getTime() - at >= ANALYTICS_MAX_AGE_MS;
+}
+
+/** When an analytics.json was written (its `writtenAt`); null when missing, unreadable or unstamped. */
+export function analyticsWrittenAt(file: string): string | null {
+  try {
+    const at = (JSON.parse(readFileSync(file, "utf8")) as { writtenAt?: unknown }).writtenAt;
+    return typeof at === "string" ? at : null;
+  } catch {
+    return null;
+  }
 }
 
 /** The latest of some ISO timestamps, compared as instants (manifests may differ in UTC offset). */
@@ -393,7 +414,6 @@ async function main(): Promise<void> {
     // the agents' notifications and docs in, the editor's ranking and the answers to the owner's notes in,
     // and the metrics the weekly loop judges by out. Channel #1's rows and files are exactly as before.
     let ranked: string[] = [], acks = 0, metricsChanged = false;
-    const analytics = exportsAnalytics();
     const before = process.env.CHANNEL;
     for (const ch of await prisma.channel.findMany({ where: { status: { not: "deleting" } }, orderBy: { createdAt: "asc" } })) {
       if (!existsSync(path.join(ROOT, "channels", ch.id)) && ch.id !== layout().default) continue;
@@ -403,6 +423,7 @@ async function main(): Promise<void> {
       const docs = await snapshotDocs(p, ROOT);
       ranked = [...ranked, ...(await importEditorRanking(p, ROOT))];
       acks += await importFeedbackAcks(p, ROOT);
+      const analytics = exportsAnalytics(process.env, new Date(), analyticsWrittenAt(cpath(ROOT, "metrics", "analytics.json")));
       metricsChanged = (await exportMetrics(p, ROOT, new Date(), numbers, analytics)) || metricsChanged;
       lap(`${ch.id} (${docs} docs written)`);
     }

@@ -861,7 +861,7 @@
       "id": "wrk-012",
       "kind": "bug",
       "title": "A failed breakdown query deletes that breakdown's stored rows",
-      "detail": "stats-deep saveBreakdowns deleteMany({scope}) after fetchScope drops failed kinds; delete only the kinds that succeeded. Fixed 2026-11-14 (again: the 13 Nov branch was blocked): only the kinds fetched are replaced (workers/lib/breakdowns.ts).",
+      "detail": "stats-deep saveBreakdowns deleteMany({scope}) after fetchScope drops failed kinds; delete only the kinds that succeeded. Fixed 2026-11-14 (again: the 13 Nov branch was blocked): only the kinds fetched are replaced (workers/lib/breakdowns.ts). Still open on 15 Dec: How Tech Works' health still names it although every check on main passes.",
       "files": [
         "workers/stats-deep.ts"
       ],
@@ -963,7 +963,7 @@
       "id": "wrk-012",
       "kind": "bug",
       "title": "Quota keeper saves overwrite each other's usage",
-      "detail": "QuotaKeeper.save() wrote the whole tally a run loaded at its start, so when two workers overlapped (publish every 20 min, the data audit, stats-deep, the market scan) the later save erased the earlier one's uploads, covers and searches: the day's usage could go backwards and the 95-upload stop and 80% warning would see too little. save() now re-reads the row and adds only what this run spent since it loaded (mergeUsage); a run from an earlier quota day never overwrites today's row. Test: workers/tests/quota.test.ts.",
+      "detail": "QuotaKeeper.save() wrote the whole tally a run loaded at its start, so when two workers overlapped (publish every 20 min, the data audit, stats-deep, the market scan) the later save erased the earlier one's uploads, covers and searches: the day's usage could go backwards and the 95-upload stop and 80% warning would see too little. save() now re-reads the row and adds only what this run spent since it loaded (mergeUsage); a run from an earlier quota day never overwrites today's row. Test: workers/tests/quota.test.ts. Still open on 15 Dec: How Tech Works' health still names it although every check on main passes.",
       "files": [
         "workers/lib/quota.ts",
         "workers/tests/quota.test.ts"
@@ -1146,7 +1146,7 @@
       "id": "wrk-012",
       "kind": "data",
       "title": "A critical 'main's tests fail' notification stays open for How Tech Works",
-      "detail": "config/channels.json health for how-tech-and-ai-actually-work-chips-ai-p (16:20 UTC 29 Nov) lists the critical reason \"main's tests fail, so no agent branch can merge\", but main is green tonight (pytest 774, workers 244 + typecheck, dashboard tsc + lint) and no file in channels/*/notifications/ carries that title. It is an open Notification row in the database that no agent file resolves. Owner: resolve it on the dashboard. If it reopens, find its source (dedupeKey) in Supabase.",
+      "detail": "config/channels.json health for how-tech-and-ai-actually-work-chips-ai-p (16:20 UTC 29 Nov) lists the critical reason \"main's tests fail, so no agent branch can merge\", but main is green tonight (pytest 774, workers 244 + typecheck, dashboard tsc + lint) and no file in channels/*/notifications/ carries that title. It is an open Notification row in the database that no agent file resolves. Owner: resolve it on the dashboard. If it reopens, find its source (dedupeKey) in Supabase. Still open on 15 Dec: How Tech Works' health still names it although every check on main passes.",
       "files": [
         "workers/lib/health-sync.ts"
       ],
@@ -1365,6 +1365,32 @@
       "found": "2026-12-14",
       "status": "fixed",
       "fixed": "2026-12-14"
+    },
+    {
+      "id": "wrk-018",
+      "kind": "data",
+      "title": "analytics.json went days without a rebuild after the 14 Dec egress change",
+      "detail": "exportsAnalytics only rebuilt analytics.json on a scheduled Ingest run starting 16-22 UTC, but GitHub starts the 6-hourly cron at random hours (~2 runs a day: 13 Dec 04:34 and 21:48, 14 Dec 14:19 UTC); between 9 and 12 Dec no run landed in that window. The AI analysis, generator/impact.py, formats.py and improvement/categories.py read this file. Fixed: the file carries writtenAt and any scheduled run rebuilds it once it is 20 h old.",
+      "files": [
+        "workers/ingest.ts",
+        "workers/lib/agents-sync.ts",
+        "workers/tests/analytics-age.test.ts"
+      ],
+      "severity": "medium",
+      "found": "2026-12-15",
+      "status": "fixed"
+    },
+    {
+      "id": "wrk-019",
+      "kind": "bug",
+      "title": "A Facebook Reel can be posted twice when the database write after a successful post fails",
+      "detail": "workers/facebook.ts postOne marks the video with its postId inside the same try as postReel; if that prisma update (or the 'finish' phase after the upload) throws, the catch records a failed try without postId and the next run posts the same Short again. Low: needs a DB or Graph error at exactly that moment. Fix idea: mark postId in its own try and log loudly instead of counting it as a failed try. Upload logic is owner-only, so recorded only.",
+      "files": [
+        "workers/facebook.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-15",
+      "status": "open"
     }
   ]
 }

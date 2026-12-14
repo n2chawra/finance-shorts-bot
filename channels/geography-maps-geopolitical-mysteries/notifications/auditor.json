@@ -31,9 +31,9 @@
     {
       "key": "data-audit-late",
       "severity": "warning",
-      "title": "The daily data audit now starts about 13 hours late, after the auditor has run",
-      "detail": "data-audit.yml is set for 02:23 UTC (07:53 IST). GitHub has started it later every day: 6 Dec 10:37 UTC, 7 Dec 11:48, 8 Dec 13:28, 9 Dec 15:07, and on 10 Dec it had not started by 15:37 UTC. The auditor runs at about 15:30 UTC, so tonight it found only yesterday's audit (15:10 UTC on 9 Dec, 24 h old) and skipped the dashboard-vs-YouTube check for all six channels. The workflow itself has not failed.",
-      "fix": "1. In .github/workflows/data-audit.yml add a second schedule line, e.g. `- cron: \"47 8 * * *\"` (14:17 IST), so one of the two lands before the auditor. 2. Or start it with workflow_dispatch from the existing publish heartbeat (apps/dashboard/netlify/functions/publish-heartbeat.mts) when data-audit.json is older than 20 h. Workflows are owner-only, so the auditor can't change either."
+      "title": "The auditor runs before the day's data audit and analytics export, so it reads day-old numbers",
+      "detail": "The Auditor routine fires at 21:02 IST (15:32 UTC), though workers/lib/schedule.ts and CLAUDE.md say 23:00 IST. data-audit.yml (set for 07:53 IST) has been starting 13-14 h late: 12 Dec 17:03 UTC, 13 Dec 16:16 UTC, and on 14 Dec it had not started by 15:35 UTC. Ingest now writes analytics.json in the evening too. So on 14 Dec the auditor found only the 13 Dec audit (23 h old) and skipped the dashboard-vs-YouTube check for all six channels. The workflow itself has not failed.",
+      "fix": "1. Move the 'Agent · Auditor' scheduled task to 23:00 IST (cron `CRON_TZ=Asia/Kolkata 0 23 * * *`), matching workers/lib/schedule.ts. 2. Optionally, in .github/workflows/data-audit.yml add a second schedule line such as `- cron: \"47 8 * * *\"` so one run lands before the auditor even when GitHub is late."
     }
   ]
 }

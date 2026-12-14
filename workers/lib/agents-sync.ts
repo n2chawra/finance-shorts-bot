@@ -458,6 +458,7 @@ export async function analyticsExport(prisma: PrismaClient, now = new Date()) {
   const days = await prisma.channelDay.findMany({ where: { day: { gte: new Date(now.getTime() - 56 * DAY_MS) } }, orderBy: { day: "asc" } });
   return {
     note: "Studio-grade YouTube numbers for the auditor's AI analysis (agents/auditor.md step 3b). Written by the ingest workflow; replaced daily.",
+    writtenAt: now.toISOString(), // a scheduled ingest rebuilds the file once this is a day old (ingest.ts exportsAnalytics)
     channel, channelDays: days.map((d) => ({ day: d.day.toISOString().slice(0, 10), format: d.format, views: d.views, engagedViews: d.engagedViews, watchMinutes: Math.round(d.watchMinutes), avgViewPct: d.avgViewPct, subsGained: d.subsGained, subsLost: d.subsLost, shares: d.shares })),
     videos,
   };
