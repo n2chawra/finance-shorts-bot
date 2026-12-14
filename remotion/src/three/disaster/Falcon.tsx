@@ -43,14 +43,21 @@ const Bell: React.FC<{ at: [number, number]; r: number; m: THREE.Material }> = (
 );
 
 /** the white cloud a bursting tank throws out, growing with k */
-const BurstCloud: React.FC<{ at: V3; k: number; seed: string; size?: number }> = ({ at, k, seed, size = 4 }) => {
+const BurstCloud: React.FC<{ at: V3; k: number; seed: string; size?: number; fire?: number }> = ({ at, k, seed, size = 4, fire = 0 }) => {
   const mats = useMemo(() => [0, 1, 2].map((i) => new THREE.MeshStandardMaterial({ color: i === 0 ? "#ffffff" : "#e9ebee", roughness: 1, transparent: true, depthWrite: false, opacity: 0.9 - i * 0.2 })), []);
-  const hotM = useMemo(() => glow("#ffd9a0", 0.8), []);
+  const hotM = useMemo(() => glow("#ff9a3c", 0.7), []);
+  // fire (0..1): a third of the puffs burn orange from inside (the fireball's heart), the rest take a warm tint
+  const fq = q(fire);
+  mats[0]!.color.set(new THREE.Color("#ffffff").lerp(new THREE.Color("#ffb062"), fq));
+  mats[0]!.emissive.set("#ff5a12");
+  mats[0]!.emissiveIntensity = 0.9 * fq;
+  mats[1]!.color.set(new THREE.Color("#e9ebee").lerp(new THREE.Color("#f3c9a0"), fq * 0.6));
   if (k <= 0.001) return null;
   const grow = sm(k * 1.6);
+  const flashK = 1 - sm(k / 0.12);
   return (
     <group position={at}>
-      {k < 0.35 ? <mesh scale={0.6 + 3 * k} material={hotM}><sphereGeometry args={[1, 18, 12]} /></mesh> : null}
+      {flashK > 0.02 ? <mesh scale={0.5 + 1.6 * (1 - flashK)} material={hotM}><sphereGeometry args={[1, 18, 12]} /></mesh> : null}
       {Array.from({ length: 22 }, (_, i) => {
         const a = random(`${seed}a${i}`) * TAU, e = (random(`${seed}e${i}`) - 0.4) * 2.2;
         const d = size * grow * (0.35 + random(`${seed}d${i}`) * 0.8);
@@ -121,24 +128,32 @@ export type FalconNineProps = {
   dragonFree?: number;
   /** the smoke trail under the plume */
   trail?: boolean;
+  /** the tank wall splitting open before the breakup, 0..1 (added for v-20261214-41): 0..0.3 the band's skin tears
+   *  into petals peeling outward and the stage top lifts, then vapour and fragments keep pouring out to 1 */
+  tear?: number;
+  /** the burst cloud's fiery heart, 0..1 (orange glow inside the white cloud) */
+  fire?: number;
 };
 
-export const FalconNine: React.FC<FalconNineProps> = ({ f, engines = 1, hot = 0, vent = 0, burst = 0, dragonFree = 0, trail = true }) => {
+export const FalconNine: React.FC<FalconNineProps> = ({ f, engines = 1, hot = 0, vent = 0, burst = 0, dragonFree = 0, trail = true, tear = 0, fire = 0 }) => {
   const M = useFalconMats();
   const r = FALCON.r;
   const hotMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ff8a2a", emissive: "#ff5a10", emissiveIntensity: 0, roughness: 0.6 }), []);
   const ventMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, transparent: true, depthWrite: false, opacity: 0.8 }), []);
   const h = q(hot);
-  hotMat.color.set(new THREE.Color("#ffb347").lerp(new THREE.Color("#ff2a1a"), c01((h - 0.5) * 2)));
-  hotMat.emissive.set(hotMat.color);
-  hotMat.emissiveIntensity = 0.4 + 2.2 * h;
+  hotMat.color.set(new THREE.Color("#e2600c").lerp(new THREE.Color("#ff2a1a"), c01((h - 0.5) * 2)));
+  hotMat.emissive.set(new THREE.Color("#ff5a00").lerp(new THREE.Color("#ff1a0a"), c01((h - 0.5) * 2)));
+  hotMat.emissiveIntensity = 0.08 + 0.55 * h;   // low enough that the bloom never blows the band out white
   const b = c01(burst);
   const upperGone = b > 0.05;
   const s1Split = sm((b - 0.25) / 0.6);
   const plume = engines * (1 - sm(b / 0.2));
   const ring9: [number, number][] = [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos((i / 8) * TAU) * r * 0.62, Math.sin((i / 8) * TAU) * r * 0.62] as [number, number])];
   const tank = falconTankTop();
-  const dragonY = FALCON.s2Top + (b > 0 ? sm(b) * 5 + dragonFree : 0);
+  const tr = c01(tear);
+  const open = sm(tr / 0.3);   // the skin peeling open
+  const lift = open * 0.9 + (tr > 0.3 ? (tr - 0.3) * 0.8 : 0);   // the stage top pushed up by the gas
+  const dragonY = FALCON.s2Top + (b > 0 ? sm(b) * 5 + dragonFree : lift);
   const dragonTip = b > 0 ? sm(b) * 1.4 + dragonFree * 0.15 : 0;
   return (
     <group>
@@ -167,9 +182,34 @@ export const FalconNine: React.FC<FalconNineProps> = ({ f, engines = 1, hot = 0,
       {!upperGone ? (
         <group>
           <mesh position={[0, (FALCON.interTop + FALCON.tankTop - 1.2) / 2, 0]} material={M.white} castShadow><cylinderGeometry args={[r, r, FALCON.tankTop - 1.2 - FALCON.interTop, 40]} /></mesh>
-          <mesh position={[0, FALCON.tankTop - 0.6, 0]} material={h > 0.02 ? hotMat : M.white} castShadow><cylinderGeometry args={[r * 1.002, r * 1.002, 1.2, 40]} /></mesh>
-          <mesh position={[0, (FALCON.tankTop + FALCON.s2Top) / 2, 0]} material={M.white} castShadow><cylinderGeometry args={[r, r, FALCON.s2Top - FALCON.tankTop, 40]} /></mesh>
-          <mesh position={[0, FALCON.tankTop, 0]} rotation-x={Math.PI / 2} material={M.dark}><torusGeometry args={[r + 0.01, 0.025, 6, 40]} /></mesh>
+          {tr <= 0.001 ? (
+            <mesh position={[0, FALCON.tankTop - 0.6, 0]} material={h > 0.02 ? hotMat : M.white} castShadow><cylinderGeometry args={[r * 1.002, r * 1.002, 1.2, 40]} /></mesh>
+          ) : (
+            /* the band torn into petals, each hinged at its foot and peeling outward, jagged at the top */
+            Array.from({ length: 10 }, (_, i) => {
+              const a = (i / 10) * TAU + 0.2;
+              const ph = 1.2 * (0.7 + 0.3 * random(`pet${i}`));
+              const peel = open * (0.9 + 0.7 * random(`peel${i}`)) + (tr > 0.3 ? (tr - 0.3) * 0.25 : 0);
+              return (
+                <group key={i} rotation-y={a}>
+                  <group position={[0, FALCON.tankTop - 1.2, r]} rotation-x={peel}>
+                    <mesh position={[0, ph / 2, 0]} material={i % 2 ? hotMat : M.white} castShadow><boxGeometry args={[0.56, ph, 0.05]} /></mesh>
+                    <mesh position={[0, ph / 2, -0.03]} material={hotMat}><boxGeometry args={[0.5, ph * 0.95, 0.02]} /></mesh>
+                  </group>
+                </group>
+              );
+            })
+          )}
+          <group position={[0, lift, 0]}>
+            <mesh position={[0, (FALCON.tankTop + FALCON.s2Top) / 2, 0]} material={M.white} castShadow><cylinderGeometry args={[r, r, FALCON.s2Top - FALCON.tankTop, 40]} /></mesh>
+            <mesh position={[0, FALCON.tankTop, 0]} rotation-x={Math.PI / 2} material={M.dark}><torusGeometry args={[r + 0.01, 0.025, 6, 40]} /></mesh>
+          </group>
+          {tr > 0.001 ? (
+            <>
+              <BurstCloud at={[tank[0], tank[1] - 0.4 * (1 - tr), tank[2]]} k={0.12 + 0.36 * tr} seed="crs7" size={2.0 + 1.3 * tr} />
+              <Fragments at={tank} k={0.15 + 0.6 * tr} seed="crs7tf" n={18} reach={7} m={M.white} m2={hotMat} />
+            </>
+          ) : null}
         </group>
       ) : (
         <group>
@@ -177,7 +217,8 @@ export const FalconNine: React.FC<FalconNineProps> = ({ f, engines = 1, hot = 0,
           <group position={[-s1Split * 0.8, -s1Split * 2.2, 0]} rotation-z={s1Split * 0.6}>
             <mesh position={[0, FALCON.interTop + 1.3, 0]} material={M.white}><cylinderGeometry args={[r * 0.96, r, 2.6, 40, 1, true]} /></mesh>
           </group>
-          <BurstCloud at={tank} k={b} seed="crs7" size={4.2} />
+          <BurstCloud at={tank} k={Math.max(b, tr > 0 ? 0.12 + 0.36 * tr : 0)} seed="crs7" size={4.2} fire={fire} />
+          {tr > 0.001 ? <Fragments at={tank} k={0.15 + 0.6 * tr + 0.25 * b} seed="crs7tf" n={18} reach={7} m={M.white} m2={hotMat} /> : null}
           <Fragments at={tank} k={b} seed="crs7f" m={M.white} m2={M.dark} />
         </group>
       )}
@@ -199,3 +240,4 @@ export const FalconNine: React.FC<FalconNineProps> = ({ f, engines = 1, hot = 0,
     </group>
   );
 };
+
