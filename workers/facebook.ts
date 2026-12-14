@@ -1,10 +1,10 @@
 /**
  * Facebook Reels (owner, 2026-12-14): each Facebook Page in config/facebook.json gets its channel's Shorts as
- * Reels, one per IST slot (`times`), newest Short already public on YouTube first. Runs hourly
+ * Reels, one per IST slot (`times`), newest ready Short first (made in the last 2 days; YouTube status doesn't matter). Runs hourly
  * (.github/workflows/facebook.yml); a slot that passed in the last 3 hours without a post is filled.
  *
- * Posted Reels are recorded in the video's style (`style.facebook`), so no table is needed. Only Shorts that
- * went public on YouTube in the last 2 days are posted; the page's own Reels aren't checked (owner, 2026-12-14).
+ * Posted Reels are recorded in the video's style (`style.facebook`), so no table is needed. The page's own
+ * Reels aren't checked (owner, 2026-12-14).
  * `FB_POST_NOW=<n>` posts n Reels per page at once (the workflow's manual input; the test). A failing video
  * is tried 3 times, then skipped. Tokens: FB_PAGE_TOKENS, JSON {pageId: never-expiring page token}
  * (npm run fb-token).
@@ -26,7 +26,7 @@ import { youtubeMeta } from "./lib/publishing.ts";
 import { loadSettings } from "./lib/settings.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-/** Only Shorts that went public on YouTube this recently go to Facebook (owner, 2026-12-14: today's videos, no duplicate check). */
+/** Only Shorts made this recently go to Facebook, whether or not they're on YouTube yet (owner, 2026-12-14). */
 const RECENT_DAYS = 2;
 
 type Candidate = { id: string; title: string; description: string; tags: string[]; style: unknown; durationSec: number };
@@ -36,11 +36,11 @@ async function mark(prisma: PrismaClient, id: string, style: unknown, fb: FbStyl
   await prisma.video.update({ where: { id }, data: { style: { ...base, facebook: { ...fbOf(style), ...fb } } as Prisma.InputJsonObject } });
 }
 
-/** The channel's Shorts already public on YouTube in the last RECENT_DAYS days, newest first. */
-async function publishedShorts(prisma: PrismaClient, channelId: string): Promise<Candidate[]> {
+/** The channel's ready Shorts made in the last RECENT_DAYS days (YouTube status doesn't matter), newest first. */
+async function recentShorts(prisma: PrismaClient, channelId: string): Promise<Candidate[]> {
   const rows = await prisma.video.findMany({
-    where: { channelId, format: "short", status: "published", deletedAt: null, upload: { state: "published", publishAt: { lte: new Date(), gte: new Date(Date.now() - RECENT_DAYS * 86_400_000) } } },
-    orderBy: { upload: { publishAt: "desc" } }, take: 60,
+    where: { channelId, format: "short", status: { in: ["queued", "scheduled", "published"] }, deletedAt: null, createdAt: { gte: new Date(Date.now() - RECENT_DAYS * 86_400_000) } },
+    orderBy: { createdAt: "desc" }, take: 60,
     select: { id: true, title: true, description: true, tags: true, style: true, durationSec: true },
   });
   return rows;
@@ -89,7 +89,7 @@ async function main(): Promise<void> {
       const ch = await prisma.channel.findUnique({ where: { id: slug }, select: { status: true, settings: true } });
       if (!ch || ch.status !== "active") { console.log(`${slug}: channel ${ch?.status ?? "missing"}, skipped`); continue; }
       try {
-        const shorts = await publishedShorts(prisma, slug);
+        const shorts = await recentShorts(prisma, slug);
         const taken = new Set(shorts.map((v) => fbOf(v.style).slot).filter(Boolean));
         const due = postNow ? Array.from({ length: postNow }, (_, i) => `now ${now.toISOString()} #${i + 1}`) : dueSlots(page.times, now).filter((s) => !taken.has(s));
         if (!due.length) { console.log("No slot due."); continue; }
