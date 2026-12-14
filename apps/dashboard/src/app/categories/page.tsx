@@ -3,7 +3,7 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Ban, Clock, Crown, Hourglass, ListOrdered, Rocket, Shapes, Upload } from "lucide-react";
 
 import { Badge, Card, Empty, ErrorNote, Loading, Meter, PageHeader, Stagger, Stat, VideoLink, Why, type Tone } from "@/components/ui";
-import { type CategoryRow, MIX_WINDOW, shortName } from "@/lib/categories";
+import { type CategoryRow, MIX_WINDOW, nameDetail, shortName } from "@/lib/categories";
 import { fmtCompact, fmtDayKey, fmtRelative } from "@/lib/format";
 import { useCategories } from "@/lib/queries";
 
@@ -34,6 +34,8 @@ const views = (n: number | null) => (n === null ? "—" : fmtCompact(Math.round(
 const per14 = (r: CategoryRow) => (r.share === null ? null : r.share * MIX_WINDOW);
 
 function Name({ r }: { r: CategoryRow }) {
+  // the long name once repeated the short label and was cut to one line: "Flags:…", "Map…" on a phone
+  const detail = nameDetail(r.name);
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -41,7 +43,7 @@ function Name({ r }: { r: CategoryRow }) {
         {r.group && <Badge tone="violet">{r.group}</Badge>}
         {r.nextRank !== null && r.nextRank <= 3 && <Badge tone="brand" icon={Rocket}>{r.nextRank === 1 ? "Next up" : `Up next #${r.nextRank}`}</Badge>}
       </div>
-      {shortName(r.name) !== r.name && <p className="mt-0.5 line-clamp-1 text-[12px] text-muted">{r.name}</p>}
+      {detail && <p data-testid="category-detail" className="mt-0.5 line-clamp-2 text-[12px] text-muted" title={r.name}>{detail}</p>}
     </div>
   );
 }

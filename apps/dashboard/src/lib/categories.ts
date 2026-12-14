@@ -76,6 +76,15 @@ const WAITING = new Set(["queued", "scheduled", "qa_passed", "rendered"]);
 const pretty = (id: string) => id.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 /** A format's long name ("Shape play: what a country's outline…") cut to its short label ("Shape play"). */
 export const shortName = (name: string) => name.split(/[:(]/)[0]!.trim() || name;
+/** What a format's long name adds after its short label ("Flags: lookalikes and hidden meanings" → "lookalikes and hidden
+ *  meanings"; "… like that (famous, odd places only)" → "famous, odd places only"); null when it adds nothing. */
+export function nameDetail(name: string): string | null {
+  const short = shortName(name);
+  if (short === name) return null;
+  let rest = name.slice(name.indexOf(short) + short.length).trim().replace(/^:\s*/, "");
+  if (rest.startsWith("(") && rest.endsWith(")") && rest.indexOf(")") === rest.length - 1) rest = rest.slice(1, -1).trim();
+  return rest || null;
+}
 
 export function median(xs: number[]): number | null {
   if (!xs.length) return null;
