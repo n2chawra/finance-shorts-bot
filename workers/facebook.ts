@@ -90,8 +90,10 @@ async function main(): Promise<void> {
       if (!ch || ch.status !== "active") { console.log(`${slug}: channel ${ch?.status ?? "missing"}, skipped`); continue; }
       try {
         const shorts = await recentShorts(prisma, slug);
-        const taken = new Set(shorts.map((v) => fbOf(v.style).slot).filter(Boolean));
-        const due = postNow ? Array.from({ length: postNow }, (_, i) => `now ${now.toISOString()} #${i + 1}`) : dueSlots(page.times, now).filter((s) => !taken.has(s));
+        // a slot is taken by any Short posted in it, however old the Short (not only the recent ones above)
+        const slots = dueSlots(page.times, now);
+        const taken = new Set(slots.length ? (await prisma.$queryRaw<{ slot: string }[]>`SELECT style->'facebook'->>'slot' AS slot FROM "Video" WHERE "channelId" = ${slug} AND style->'facebook'->>'slot' = ANY(${slots})`).map((r) => r.slot) : []);
+        const due = postNow ? Array.from({ length: postNow }, (_, i) => `now ${now.toISOString()} #${i + 1}`) : slots.filter((s) => !taken.has(s));
         if (!due.length) { console.log("No slot due."); continue; }
         const queue = shorts.filter((v) => !isPosted(v.style) && (fbOf(v.style).tries ?? 0) < MAX_TRIES && v.durationSec <= MAX_REEL_SEC);
         console.log(`${due.length} slot(s) due; ${queue.length} Shorts not on Facebook yet`);
