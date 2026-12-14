@@ -22,7 +22,8 @@ def _mirror(tmp: Path) -> Path:
         "Coastline": {"text": "14,500 km"}, "Elevation": {"highest point": {"text": "Mount Everest 8,849 m"}}})
     swiss = _entry("Switzerland", **{"Land boundaries": {"total": {"text": "1,770 km"}, "border countries": {"text":
         "Austria 158 km; France 525 km; Italy 698 km; Liechtenstein 41 km; Germany 362 km"}},
-        "Coastline": {"text": "0 km (landlocked)"}, "Area": {"total ": {"text": "41,277 sq km"}}})
+        "Coastline": {"text": "0 km (landlocked)"}, "Area": {"total ": {"text": "41,277 sq km"}},
+        "Elevation": {"highest point": {"text": "Dufourspitze 4,634"}}})
     japan = _entry("Japan", **{"Land boundaries": {"total": {"text": "0 km"}}, "Coastline": {"text": "29,751 km"}})
     burma = _entry("Burma", **{"Coastline": {"text": "1,930 km"}})
     bermuda = _entry("Bermuda", **{"Coastline": {"text": "103 km"}})
@@ -45,7 +46,8 @@ def test_tables_parse_counts_landlocked_islands_and_aliases(tmp_path: Path) -> N
     assert coast["values"]["Switzerland"] == 0 and coast["values"]["Myanmar"] == 1930   # Burma -> the map's name
     assert "Bermuda" not in coast["values"] and "Indian Ocean" not in coast["values"]   # dependencies, oceans out
     assert factbook.table("land_border", m)["values"]["China"] == 22457
-    assert factbook.table("highest_point", m)["values"]["China"] == 8849
+    hp = factbook.table("highest_point", m)["values"]
+    assert hp["China"] == 8849 and hp["Switzerland"] == 4634   # a height written without its unit still counts
     for t in (nb, coast):
         assert t["url"].startswith("https://www.cia.gov/the-world-factbook/") and t["source"] and t["as_of"]
 

@@ -358,6 +358,12 @@ def _facts(script: dict) -> tuple[dict[str, str], str | None]:
     return figures, line
 
 
+def _tables_by_name(script: dict) -> dict[str, dict]:
+    """The script's tables as {name: table}, for a maths `elimination` (renderer/models/maths.py)."""
+    return {t["name"]: t for t in script.get("tables") or [] if isinstance(t, dict) and t.get("name")
+            and isinstance(t.get("values"), dict)}
+
+
 def _table_results(script: dict, results: dict) -> dict:
     """The script's `tables` as the maths-like result "table" ("@table.<name>" in a beat's params)."""
     if "table" in results and script.get("tables"):
@@ -916,7 +922,7 @@ def check_script(script: dict) -> dict:
     if fmt not in SIZES:
         raise ValueError("format must be long or short")
     fm = money_for(script)   # rejects an unknown currency
-    results = maths.compute(script.get("maths", []), fm)
+    results = maths.compute(script.get("maths", []), fm, _tables_by_name(script))
     fact_figures, sources = _facts(script)
     figures = {**maths.placeholders(results), **fact_figures}
     results = {**results, **_table_results(script, results)}   # "@table.<name>": a sourced per-country table (tables.py)
@@ -1002,7 +1008,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     seed = int(script["seed"])
     style = resolve_style(script.get("style", {}), seed)
     fm = money_for(script)
-    results = maths.compute(script.get("maths", []), fm)
+    results = maths.compute(script.get("maths", []), fm, _tables_by_name(script))
     fact_figures, sources = _facts(script)
     figures = {**maths.placeholders(results), **fact_figures}
     results = {**results, **_table_results(script, results)}   # "@table.<name>": a sourced per-country table (tables.py)

@@ -305,10 +305,40 @@ def _long_story(s: dict) -> dict[str, str]:
                 rise = m["income2"] - m["income"]
                 out |= {f"{n}_extra_tax": fm.full(t2 - t1), f"{n}_kept": fm.full(rise - (t2 - t1)),
                         f"{n}_kept_pct": f"{(rise - (t2 - t1))/rise*100:.0f}%"}
+        elif kind == "elimination":
+            out |= _elimination(m, s)
         elif kind == "lumpsum":
             final = lumpsum_fv(m["amount"], m["rate_pct"], m["years"])
             out |= {f"{n}_final": fm.short(final), f"{n}_final_long": fm.long(final), f"{n}_gains": fm.short(final - m["amount"]),
                     f"{n}_ratio": times(final/m["amount"])}
+    return out
+
+
+def _elimination(m: dict, s: dict) -> dict[str, str]:
+    """Elimination rounds recomputed from the script's tables a second way (a running filter over the first round's
+    players, intersected afterwards), so a bug in renderer/models/maths.py shows as a mismatch."""
+    fm = money_for(s)
+    tabs = {t.get("name"): t for t in s.get("tables") or [] if isinstance(t, dict)}
+    n = m["name"]
+    rounds = m["rounds"]
+    players = None
+    for r in rounds:
+        have = {c for c, v in tabs[r["table"]]["values"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        players = have if players is None else players & have
+    out = {f"{n}_start": str(len(players))}
+    for i, r in enumerate(rounds, 1):
+        t = tabs[r["table"]]
+        before = len(players)
+        players = {c for c in players if float(t["values"][c]) >= float(r["min"])}
+        out |= {f"{n}_min_{i}": fact_value(float(r["min"]), str(t.get("unit", "count")), fm.currency),
+                f"{n}_left_{i}": str(len(players)), f"{n}_out_{i}": str(before - len(players))}
+    out[f"{n}_survivors"] = str(len(players))
+    for key, (tn, c) in (m.get("picks") or {}).items():
+        out[f"{n}_{key}"] = fact_value(float(tabs[tn]["values"][c]), str(tabs[tn].get("unit", "count")), fm.currency)
+    for key, (i, c) in (m.get("misses") or {}).items():
+        r = rounds[i - 1]
+        tn = tabs[r["table"]]
+        out[f"{n}_{key}"] = fact_value(abs(float(tn["values"][c]) - float(r["min"])), str(tn.get("unit", "count")), fm.currency)
     return out
 
 
