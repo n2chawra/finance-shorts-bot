@@ -457,7 +457,9 @@ export default Vault;
 - **A cut inside a beat**: two shot components, switched at `m.at("word")`, with a `pulse` flash
   (the Hook does this).
 - **Long videos** (1920×1080): the same kit and rules, landscape compositions, slower moves; a chapter is
-  a few directed beats in its own places.
+  a few directed beats in its own places. Name each chapter on its first beat with `params.chapter` (its title, as
+  the description's CHAPTERS list says it; the first beat's is "Intro"): render.json's chapters come from it, and lint
+  fails a long video made from 15 Dec with fewer than 3 (`renderer/craft.py` `chapter_problems`).
 
 ## Step 3: check
 

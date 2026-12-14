@@ -321,3 +321,15 @@ def test_one_stage_spares_own_code_old_videos_shorts_and_3d(tmp_path, monkeypatc
 def test_wrapped_stage_reads_the_first_local_tag() -> None:
     assert craft.wrapped_stage(_WRAP.replace("{name}", "Coast")) == "props.GameMap"
     assert craft.wrapped_stage('import { Stage } from "../../flat/kit";\nexport default () => <Stage />;') is None
+
+
+def test_long_video_names_its_chapters() -> None:
+    from renderer.remotion import chapters
+    beats = [{"id": f"b{i}", "scene": "directed", "from": i * 300, "params": {}} for i in range(9)]
+    tl = {"id": "L-20261215-11", "format": "long", "fps": 30, "beats": beats}
+    assert len(craft.chapter_problems(tl)) == 1
+    for i, name in ((0, "Intro"), (3, "The first Poland"), (6, "The return")):
+        beats[i]["params"]["chapter"] = name
+    assert craft.chapter_problems(tl) == []
+    assert [c["start"] for c in chapters(tl)] == [0.0, 30.0, 60.0]
+    assert craft.chapter_problems({**tl, "id": "L-20261211-11", "beats": []}) == []   # older videos re-render unchanged

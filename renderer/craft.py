@@ -886,3 +886,26 @@ def one_stage_problems(tl: dict, folder: Path | None = None) -> list[str]:
             f"({', '.join(sorted(comps[top]))}): every chapter looks the same and nothing big happens. Code the beats like a "
             f"Short's, each in its own place at street height with characters, vehicles and crowds acting out the line, "
             f"and bring the map back between them (generator/prompts/director.md \"Directed like a Short\")"]
+
+
+# ---------------- chapters a long video carries (Scout, 2026-12-14: geo-long-chapters-in-render) ----------------
+# L-20261209-11 and L-20261211-11 listed 7 chapters in their descriptions while render.json held only "0:00 Intro":
+# no beat carried `params.chapter`, so per-chapter retention and the dashboard saw one chapter. A long video made
+# from CHAPTERS_FROM names each chapter on its first beat; render.json's `chapters` (renderer/remotion.py
+# `chapters`) then lists them and the description's CHAPTERS are copied from it.
+CHAPTERS_FROM = "20261215"
+CHAPTERS_MIN = 3
+
+
+def chapter_problems(tl: dict) -> list[str]:
+    """A long video names its chapters on their first beats (`params.chapter`, or a `chapter` scene)."""
+    vid = str(tl.get("id") or "")
+    made = re.search(r"-(\d{8})-", vid)
+    if tl.get("format", "short") != "long" or not made or made.group(1) < CHAPTERS_FROM:
+        return []
+    named = [b for b in tl.get("beats") or [] if b.get("scene") == "chapter"
+             or str((b.get("params") or {}).get("chapter") or "").strip()]
+    if len(named) >= CHAPTERS_MIN:
+        return []
+    return [f"only {len(named)} beats name a chapter (at least {CHAPTERS_MIN}): set `params.chapter` (its title) on the first "
+            f"beat of every chapter, so render.json's chapters match the description's CHAPTERS list"]
