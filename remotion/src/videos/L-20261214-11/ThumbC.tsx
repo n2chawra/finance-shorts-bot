@@ -35,8 +35,9 @@ export default function ThumbC({ tl, w, h }: ThumbProps) {
             </g>
           );
         })}
-        <path d={`M0,${ropeY} L${w * 0.57},${ropeY + 40}`} stroke="#d8323c" strokeWidth={14} strokeDasharray="40 16" />
-        <path d={`M${w * 0.67},${ropeY + 40} L${w},${ropeY}`} stroke="#d8323c" strokeWidth={14} strokeDasharray="40 16" />
+        {/* the rope at the round's line height, level, snapped only where the tallest peak breaks through it */}
+        <path d={`M0,${ropeY} L${w * 0.55},${ropeY} Q${w * 0.58},${ropeY} ${w * 0.585},${ropeY + 30}`} fill="none" stroke="#d8323c" strokeWidth={14} strokeDasharray="40 16" />
+        <path d={`M${w * 0.655},${ropeY + 30} Q${w * 0.66},${ropeY} ${w * 0.69},${ropeY} L${w},${ropeY}`} fill="none" stroke="#d8323c" strokeWidth={14} strokeDasharray="40 16" />
         <rect x={0} y={ground} width={w} height={h - ground} fill="#6b8a46" stroke={INK} strokeWidth={6} />
       </svg>
       <Words text="Saved by *Everest*" x={w * 0.03} y={h * 0.04} width={w * 0.42} size={120} rot={-4} />
