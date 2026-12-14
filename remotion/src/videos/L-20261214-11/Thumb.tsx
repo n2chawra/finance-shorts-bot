@@ -10,7 +10,7 @@ import { CountryFace } from "../../flat/faces";
 import ThumbMap from "./ThumbMap";
 
 export default function Thumb({ tl, w, h }: ThumbProps) {
-  const pay = tl.beats.find((b) => b.role === "payoff");
+  const pay = tl.beats.find((b) => b.id === "payoff");
   const only = (((pay?.params as Record<string, unknown>)?.acts as { do: string; names?: string[] }[] | undefined) ?? []).find((a) => a.do === "only");
   const last = only?.names?.[0] ?? "";
   return (

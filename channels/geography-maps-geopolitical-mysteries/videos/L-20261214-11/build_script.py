@@ -218,7 +218,7 @@ beat("r1-pacific", "level", "The Pacific goes first. Fiji, Samoa, Tonga and Vanu
       ("sink", "rings of foam spread where the islands were")],
      ["medium", ("samoa", "close")],
      ["pacific islands", "island faces", "foam rings"],
-     round_=1, cams=[cam(None, c=[175, -15], s=1500), cam("samoa", c=[178, -16], s=2600)],
+     round_=1, cams=[cam(None, c=[-177, -16], s=3800), cam("samoa", c=[-174, -16], s=5200)],
      acts=[crack("Samoa", ["Samoa"]), crack("Tonga", ["Tonga"]), crack("Vanuatu", ["Vanuatu"]),
            crack("sink", ["Solomon Is.", "Kiribati", "Micronesia", "Marshall Is.", "Palau", "Nauru"], dur=30)],
      detail="fine", extra={"lon0": 180}, hud={"card": {"name": "Fiji", "title": "PACIFIC", "sub": "Under {cut_min_1} people"}})
