@@ -86,14 +86,26 @@ export const Glow: React.FC<{ at: V3; s: number; color: string; o?: number }> = 
 export const Airbase: React.FC<{ f: number }> = ({ f }) => {
   const sand = useMemo(() => canvasTex("ej-sand", 512, 512, (g) => {
     g.fillStyle = "#d9b98a"; g.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 3000; i++) { const v = random(`sd${i}`); g.fillStyle = v < 0.5 ? "#cfae7e" : "#e3c596"; g.fillRect(random(`sx${i}`) * 512, random(`sy${i}`) * 512, 2, 2); }
-  }, [30, 30]), []);
+    // wind blotches and ripples so the sand reads as sand, not a flat colour
+    for (let i = 0; i < 60; i++) { const x = random(`sb${i}`) * 512, y = random(`sc${i}`) * 512, r = 30 + random(`sr${i}`) * 70; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, random(`sk${i}`) < 0.5 ? "rgba(176,140,96,0.55)" : "rgba(240,214,170,0.55)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }
+    g.lineWidth = 3;
+    for (let j = 0; j < 48; j++) { g.strokeStyle = j % 2 ? "rgba(150,118,80,0.45)" : "rgba(250,228,190,0.5)"; g.beginPath(); for (let x = 0; x <= 512; x += 8) { const y = j * 10.7 + Math.sin(x * 0.03 + j) * 5; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 5000; i++) { const v = random(`sd${i}`); g.fillStyle = v < 0.5 ? "#b89668" : "#efd3a4"; g.fillRect(random(`sx${i}`) * 512, random(`sy${i}`) * 512, 2, 2); }
+  }, [60, 60]), []);
   const tar = useMemo(() => canvasTex("ej-tar", 512, 512, (g) => {
     g.fillStyle = "#4e4f52"; g.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 1600; i++) { const v = 62 + Math.floor(random(`et${i}`) * 26); g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(random(`ex${i}`) * 512, random(`ey${i}`) * 512, 3, 3); }
+    for (let i = 0; i < 40; i++) { const v = 58 + Math.floor(random(`ep${i}`) * 34); g.fillStyle = `rgba(${v},${v},${v + 4},0.6)`; g.fillRect(random(`eq${i}`) * 512, random(`er${i}`) * 512, 40 + random(`es${i}`) * 120, 20 + random(`eu${i}`) * 60); }
+    g.strokeStyle = "rgba(20,20,22,0.55)"; g.lineWidth = 2;
+    for (let i = 0; i < 30; i++) { let x = random(`cx${i}`) * 512, y = random(`cy${i}`) * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (random(`cz${i}${k}`) - 0.5) * 40; y += random(`cw${i}${k}`) * 20; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 3000; i++) { const v = 52 + Math.floor(random(`et${i}`) * 50); g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(random(`ex${i}`) * 512, random(`ey${i}`) * 512, 3, 3); }
   }, [20, 2]), []);
   const sandMat = useMemo(() => new THREE.MeshStandardMaterial({ map: sand, roughness: 0.95 }), [sand]);
   const tarMat = useMemo(() => new THREE.MeshStandardMaterial({ map: tar, roughness: 0.85 }), [tar]);
+  const scrub = useMemo(() => Array.from({ length: 160 }, (_, i) => {
+    const side = i % 2 ? 1 : -1;
+    return { p: [-120 + random(`sbx${i}`) * 240, 0.2, side * (17 + random(`sbz${i}`) * 70)] as V3, s: 0.5 + random(`sbs${i}`) * 1.2 };
+  }), []);
+  const clouds = useMemo(() => Array.from({ length: 14 }, (_, i) => ({ p: [-160 + i * 26 + random(`clx${i}`) * 10, 40 + random(`cly${i}`) * 50, -120 - random(`clz${i}`) * 60] as V3, s: 40 + random(`cls${i}`) * 50 })), []);
   const dunes = useMemo(() => Array.from({ length: 16 }, (_, i) => ({ x: -160 + i * 22 + random(`dn${i}`) * 10, z: -90 - random(`dz${i}`) * 60, s: 14 + random(`ds${i}`) * 16 })), []);
   return (
     <group>
@@ -117,6 +129,10 @@ export const Airbase: React.FC<{ f: number }> = ({ f }) => {
         <mesh position={[0, 18, 0]} material={mat("mast", "#c22", 0.5)}><cylinderGeometry args={[0.08, 0.08, 2.4, 6]} /></mesh>
       </group>
       {dunes.map((d, i) => <mesh key={i} position={[d.x, -d.s * 0.7, d.z]} scale={[1.8, 1, 1]} castShadow receiveShadow material={sandMat}><sphereGeometry args={[d.s, 24, 12]} /></mesh>)}
+      {/* scrub bushes over the sand on both sides of the runway */}
+      {scrub.map((b, i) => <mesh key={`b${i}`} position={b.p} scale={[b.s, b.s * 0.6, b.s]} castShadow material={mat(`scrub${i % 3}`, ["#7d7a45", "#6b6a3c", "#8a7f4c"][i % 3]!, 0.95)}><icosahedronGeometry args={[0.6, 1]} /></mesh>)}
+      {/* a few soft clouds so the sky is not a flat sheet */}
+      {clouds.map((c, i) => <sprite key={`c${i}`} position={[c.p[0] + f * 0.02, c.p[1], c.p[2]]} scale={[c.s, c.s * 0.35, 1]}><spriteMaterial map={glowTexture()} color="#ffffff" transparent opacity={0.55} depthWrite={false} fog={false} /></sprite>)}
       {/* a windsock */}
       <group position={[-18, 0, -18]}>
         <mesh position={[0, 3, 0]} material={mat("wspole", "#ddd", 0.5, 0.5)}><cylinderGeometry args={[0.05, 0.05, 6, 6]} /></mesh>
@@ -209,7 +225,6 @@ export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number;
         })}
         <mesh position={[1.2, 0.6, 0]} rotation-x={Math.PI / 2} scale={[2.0, 0.62, 1]} material={dark}><torusGeometry args={[1, 0.03, 6, 40, Math.PI]} /></mesh>
       </group>
-      {cut > 0.02 && <mesh position={[JET.cockpit, 1.6, 0.9]} material={basic("#ff3b2a", 0.9 * cut)}><torusGeometry args={[0.95, 0.02, 6, 40]} /></mesh>}
       {children}
     </group>
   );
