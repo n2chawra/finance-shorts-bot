@@ -37,18 +37,6 @@ export function dueSlots(times: string[], now: Date): string[] {
   return out;
 }
 
-/** Letters and digits only (any script), lower case: how a title is matched to a Reel's caption. */
-export const norm = (s: string) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
-
-/** Whether a Reel's caption is this video's: it holds the title, or the description's opening (the owner's
- * hand-posted Reels of 13 Dec 2026 carry the YouTube description, not the title). */
-export function captionMatches(caption: string, title: string, description = ""): boolean {
-  const c = norm(caption);
-  const t = norm(title);
-  const d = norm(description).slice(0, 40);
-  return (t.length >= 8 && c.includes(t)) || (d.length >= 20 && c.includes(d));
-}
-
 /** The Reel's caption: title, then the YouTube description without the Shorts tag. */
 export function caption(meta: { title: string; description: string }): string {
   const body = meta.description.replace(/#Shorts\b\s?/g, "").trim();
@@ -72,22 +60,6 @@ async function graph(cfg: FbConfig, method: "GET" | "POST", p: string, params: R
     throw new Error(`Facebook ${method} ${p}: ${res.status} ${err.message ?? ""} (code ${err.code ?? "?"})`);
   }
   return json;
-}
-
-export type PageReel = { id: string; description: string; created: string };
-
-/** The page's Reels, newest first (up to 200). */
-export async function pageReels(cfg: FbConfig, page: FbPage, token: string): Promise<PageReel[]> {
-  const out: PageReel[] = [];
-  let after: string | undefined;
-  for (let i = 0; i < 4; i++) {
-    const r = await graph(cfg, "GET", `${page.pageId}/video_reels`, { fields: "id,description,created_time", limit: "50", ...(after ? { after } : {}) }, token);
-    const data = (r.data ?? []) as { id: string; description?: string; created_time: string }[];
-    out.push(...data.map((d) => ({ id: d.id, description: d.description ?? "", created: d.created_time })));
-    after = (r.paging as { cursors?: { after?: string }; next?: string } | undefined)?.next ? (r.paging as { cursors: { after: string } }).cursors.after : undefined;
-    if (!after) break;
-  }
-  return out;
 }
 
 /** Uploads an mp4 as a published Reel on the page; returns the Facebook video id. */
