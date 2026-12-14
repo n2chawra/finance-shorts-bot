@@ -158,8 +158,9 @@ function roundelTex(): THREE.CanvasTexture {
 }
 
 /** a light single-engine delta fighter; `canopy` 0..1 lifts the canopy up and back, past 1 it tumbles away; `cut`
- * 0..1 turns the fuselage skin to a see-through ghost so the seat shows; `burner` glows the nozzle */
-export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number; cord?: number; shatter?: number; f: number; children?: React.ReactNode }> = ({ canopy = 0, cut = 0, burner = 0, cord = 0, shatter = 0, f, children }) => {
+ * 0..1 turns the fuselage skin to a see-through ghost so the seat shows (`ghost` its opacity, 0.28 by default; lower
+ * it for a clear look inside); `burner` glows the nozzle */
+export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number; cord?: number; shatter?: number; ghost?: number; f: number; children?: React.ReactNode }> = ({ canopy = 0, cut = 0, burner = 0, cord = 0, shatter = 0, ghost: ghostOpacity = 0.28, f, children }) => {
   const body = useMemo(() => {
     const pts: THREE.Vector2[] = [];
     const prof = (u: number) => {
@@ -182,7 +183,8 @@ export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number;
   }, []);
   const grey = mat("jgrey", "#8f989f", 0.45, 0.35);
   const dark = mat("jdark", "#3b4045", 0.5, 0.4);
-  const ghost = useMemo(() => new THREE.MeshStandardMaterial({ color: "#9fb4c4", roughness: 0.4, metalness: 0.1, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide }), []);
+  const ghostQ = Math.round(clamp01(ghostOpacity) * 20) / 20;
+  const ghost = useMemo(() => new THREE.MeshStandardMaterial({ color: "#9fb4c4", roughness: 0.4, metalness: 0.1, transparent: true, opacity: ghostQ, depthWrite: false, side: THREE.DoubleSide }), [ghostQ]);
   const rt = roundelTex();
   const up = Math.min(1, canopy);
   const away = Math.max(0, canopy - 1);
@@ -271,7 +273,12 @@ export const Pilot: React.FC<{ pull?: number; hang?: number }> = ({ pull = 0, ha
           <RoundedBox args={[0.28, 0.12, 0.12]} radius={0.04} position={[foot[0] + 0.08, foot[1] - 0.04, s * 0.13]} castShadow material={boot} />
           <Seg a={[sh[0], sh[1] - 0.05, s * 0.22]} b={[(sh[0] + hand(s)[0]) / 2 + 0.05, (sh[1] + hand(s)[1]) / 2 - 0.08, s * 0.24]} r={0.065} m={suit} />
           <Seg a={[(sh[0] + hand(s)[0]) / 2 + 0.05, (sh[1] + hand(s)[1]) / 2 - 0.08, s * 0.24]} b={hand(s)} r={0.055} m={suit} />
-          <mesh position={hand(s)} castShadow material={glove}><sphereGeometry args={[0.06, 10, 8]} /></mesh>
+          {/* a gloved hand, not a ball: a padded mitt with a thumb that wraps toward the other hand */}
+          <group position={hand(s)} rotation-z={-0.5 - 0.6 * (hang > 0 ? 0 : pull)}>
+            <RoundedBox args={[0.13, 0.06, 0.085]} radius={0.025} position={[0.03, 0, 0]} castShadow material={glove} />
+            <Seg a={[0.0, 0.02, -s * 0.035]} b={[0.06, 0.035, -s * 0.06]} r={0.02} m={glove} />
+            <Seg a={[-0.05, 0, 0]} b={[-0.1, 0.01, 0]} r={0.045} m={glove} />
+          </group>
         </group>
       ))}
       {/* harness straps */}
