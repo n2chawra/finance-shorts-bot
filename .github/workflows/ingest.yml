@@ -17,8 +17,9 @@ on:
       - "workers/ingest.ts"
       - "apps/dashboard/prisma/**"
       - "improvement/**"
+  # not after Stats any more (Supabase egress, 2026-12-14): the numbers are exported on the 4 scheduled runs
   workflow_run:
-    workflows: ["Release video", "Stats"]
+    workflows: ["Release video"]
     types: [completed]
   schedule:
     - cron: "23 */6 * * *"
@@ -26,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # starts Publish when this run queued new videos
 
 concurrency:
   group: ingest
@@ -57,10 +59,18 @@ jobs:
       - name: Apply migrations
         run: npm run migrate
       - name: Ingest
+        id: ingest
         env:
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash   # bash -eo pipefail: a failing job turns red instead of hiding behind tee
         run: npm run ingest | tee "$GITHUB_STEP_SUMMARY"
+      # Publish gives new Shorts their slots at once; with nothing new queued the hourly Publish is enough
+      # (it ran after every Ingest, ~40 a day, each reading every channel's queue: Supabase egress, 2026-12-14)
+      - name: Start Publish for new videos
+        if: steps.ingest.outputs.queued != '' && steps.ingest.outputs.queued != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "::warning::couldn't start Publish"
       # the variant system judges every option on 48-hour views as soon as the numbers are in (2026-11-04)
       - uses: actions/setup-python@v5
         with:

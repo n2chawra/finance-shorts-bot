@@ -10,7 +10,7 @@
  *
  * Safe to run repeatedly. `--no-release-check` skips step 2's release lookup (local testing).
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { Prisma, PrismaClient } from "@prisma/client";
@@ -171,8 +171,10 @@ function manifestFile(id: string): string | null {
 /** Videos waiting to be posted that were ingested before their source was recorded get it from
  * their manifest, so the posting plan can say where every one came from; and their thumbnails follow the manifest,
  * and the animator's grades reach a row that lacks them. */
-async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopic>): Promise<void> {
-  for (const v of await prisma.video.findMany({ where: { status: { in: ["queued", "scheduled", "published"] }, deletedAt: null }, select: { id: true, style: true, status: true, title: true, description: true } })) {
+async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopic>, published = true): Promise<void> {
+  // published videos (most rows) only on the full runs: a push run reads just the ones still waiting (Supabase egress)
+  const statuses = published ? ["queued" as const, "scheduled" as const, "published" as const] : ["queued" as const, "scheduled" as const];
+  for (const v of await prisma.video.findMany({ where: { status: { in: statuses }, deletedAt: null }, select: { id: true, style: true, status: true, title: true, description: true } })) {
     const style = (v.style ?? {}) as Record<string, unknown>;
     const file = manifestFile(v.id);
     if (!file) continue;
@@ -239,15 +241,17 @@ async function syncTemplateWork(prisma: PrismaClient): Promise<void> {
  * Outside Actions (no GITHUB_EVENT_NAME) always. Supabase egress, 2026-11-23.
  */
 export function exportsNumbers(env: NodeJS.ProcessEnv = process.env): boolean {
+  // only the four scheduled runs a day and runs started by hand (was also after every Stats run, ~8 a day: each full
+  // export reads every published video with its upload, daily stats and breakdowns, ~5 MB; Supabase egress 2026-12-14)
   const event = env.GITHUB_EVENT_NAME;
-  if (!event || event === "schedule" || event === "workflow_dispatch") return true;
-  if (event !== "workflow_run") return false;
-  try {
-    const payload = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH ?? "", "utf8")) as { workflow_run?: { name?: string } };
-    return payload.workflow_run?.name !== "Release video";
-  } catch {
-    return true;
-  }
+  return !event || event === "schedule" || event === "workflow_dispatch";
+}
+
+/** analytics.json ("replaced daily") only on the scheduled run before the auditor (16:23 UTC, 21:53 IST), by hand, or locally. */
+export function exportsAnalytics(env: NodeJS.ProcessEnv = process.env, now = new Date()): boolean {
+  const event = env.GITHUB_EVENT_NAME;
+  if (!event || event === "workflow_dispatch") return true;
+  return event === "schedule" && now.getUTCHours() >= 16 && now.getUTCHours() < 22;
 }
 
 /** The latest of some ISO timestamps, compared as instants (manifests may differ in UTC offset). */
@@ -263,7 +267,13 @@ export async function buildChannelsFile(prisma: PrismaClient, root = ROOT): Prom
   // (lib/channels.ts inRepo) is left out (its routines stop on the missing folder). A channel still being set up has
   // no folder yet and stays.
   const folders = channelFolders(root);
-  const all = await prisma.channel.findMany({ orderBy: { createdAt: "asc" } });
+  // settings without the long `setup` review history: only its stage and decision are written (Supabase egress, 2026-12-14)
+  const all = typeof prisma.$queryRaw === "function"
+    ? await prisma.$queryRaw<{ id: string; name: string; status: string; settings: unknown }[]>`
+        SELECT id, name, status::text AS status,
+          CASE WHEN settings ? 'setup' THEN (settings - 'setup') || jsonb_build_object('setup', jsonb_strip_nulls(jsonb_build_object('stage', settings->'setup'->'stage', 'decision', settings->'setup'->'decision'))) ELSE settings END AS settings
+        FROM "Channel" ORDER BY "createdAt" ASC`
+    : await prisma.channel.findMany({ orderBy: { createdAt: "asc" } });
   const rows = all.filter((ch) => ch.status !== "deleting")
     .filter((ch) => (ch.status !== "active" && ch.status !== "paused") || inRepo(ch.id, root, folders));
   const out: Record<string, unknown> = {};
@@ -365,7 +375,8 @@ async function main(): Promise<void> {
     for (const t of await prisma.video.groupBy({ by: ["templateId"], _max: { createdAt: true } })) {
       await prisma.template.update({ where: { id: t.templateId }, data: { lastUsedAt: t._max.createdAt } });
     }
-    await backfillSources(prisma, feeds);
+    const numbers = exportsNumbers();
+    await backfillSources(prisma, feeds, numbers);
     lap("sources and thumbnails");
     lap(`long chapters (${await backfillChapters(prisma)} set)`);
     await syncTemplateWork(prisma);
@@ -382,7 +393,7 @@ async function main(): Promise<void> {
     // the agents' notifications and docs in, the editor's ranking and the answers to the owner's notes in,
     // and the metrics the weekly loop judges by out. Channel #1's rows and files are exactly as before.
     let ranked: string[] = [], acks = 0, metricsChanged = false;
-    const numbers = exportsNumbers();
+    const analytics = exportsAnalytics();
     const before = process.env.CHANNEL;
     for (const ch of await prisma.channel.findMany({ where: { status: { not: "deleting" } }, orderBy: { createdAt: "asc" } })) {
       if (!existsSync(path.join(ROOT, "channels", ch.id)) && ch.id !== layout().default) continue;
@@ -392,14 +403,18 @@ async function main(): Promise<void> {
       const docs = await snapshotDocs(p, ROOT);
       ranked = [...ranked, ...(await importEditorRanking(p, ROOT))];
       acks += await importFeedbackAcks(p, ROOT);
-      metricsChanged = (await exportMetrics(p, ROOT, new Date(), numbers)) || metricsChanged;
+      metricsChanged = (await exportMetrics(p, ROOT, new Date(), numbers, analytics)) || metricsChanged;
       lap(`${ch.id} (${docs} docs written)`);
     }
     if (before === undefined) delete process.env.CHANNEL; else process.env.CHANNEL = before;
     // each live channel's health: buffer, stayed to watch, the stop rule, usage, the Monday digest (lib/health-sync.ts)
-    const healths = await syncHealth(prisma, ROOT);
-    lap("health");
-    console.log(`health: ${healths.join("; ")}`);
+    // health (buffer, stayed to watch, usage, notices) on the full runs only: it reads a week of runs and 8 weeks
+    // of stats per channel, and changes on the schedule, not per push (Supabase egress, 2026-12-14)
+    if (numbers) {
+      const healths = await syncHealth(prisma, ROOT);
+      lap("health");
+      console.log(`health: ${healths.join("; ")}`);
+    }
 
     const file = path.join(ROOT, "config", "settings.json");
     const next = JSON.stringify(await buildRoutineSettings(prisma), null, 2) + "\n";
@@ -410,6 +425,8 @@ async function main(): Promise<void> {
     if (!existsSync(chFile) || readFileSync(chFile, "utf8").replace(/\r\n/g, "\n") !== chNext) writeFileSync(chFile, chNext);
 
     console.log(JSON.stringify({ ...result, settingsChanged, metricsChanged, numbersExported: numbers, activity, templateDecisions, ranked: ranked.length, feedbackAnswered: acks, videosInDatabase: await prisma.video.count() }, null, 2));
+    // Publish starts from here only when this run queued something (was after every Ingest run, ~40 a day)
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `queued=${result.queued.length}\n`);
     if (result.invalid.length) process.exitCode = 1;
   } finally {
     await prisma.$disconnect();

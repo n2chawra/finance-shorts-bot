@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
-import { exportsNumbers } from "../ingest.ts";
+import { exportsAnalytics, exportsNumbers } from "../ingest.ts";
 import { trimDoc } from "../lib/agents-sync.ts";
 
 test("the merge log and variant log go to the database trimmed; other docs whole", () => {
@@ -18,15 +18,23 @@ test("the merge log and variant log go to the database trimmed; other docs whole
   assert.equal(trimDoc("topicFeed", feed), feed);
 });
 
-test("ingest re-exports the YouTube numbers on schedule, by hand and after Stats, not on pushes or releases", () => {
+test("ingest re-exports the YouTube numbers on schedule and by hand only, not on pushes, releases or after Stats", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "egress-"));
   const event = (name: string) => { const f = path.join(dir, `${name}.json`); writeFileSync(f, JSON.stringify({ workflow_run: { name } })); return f; };
   assert.equal(exportsNumbers({}), true);
   assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "schedule" }), true);
   assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_dispatch" }), true);
   assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "push" }), false);
-  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: event("Stats") }), true);
+  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: event("Stats") }), false);
   assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: event("Release video") }), false);
+});
+
+test("analytics.json is rebuilt once a day: the 16:23 UTC scheduled run, by hand or locally", () => {
+  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "schedule" }, new Date("2026-12-14T16:25:00Z")), true);
+  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "schedule" }, new Date("2026-12-14T10:25:00Z")), false);
+  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "push" }, new Date("2026-12-14T16:25:00Z")), false);
+  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "workflow_dispatch" }), true);
+  assert.equal(exportsAnalytics({}), true);
 });
 
 test("agent docs are sent again only when they change", async () => {

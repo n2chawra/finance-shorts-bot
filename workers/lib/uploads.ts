@@ -21,7 +21,7 @@ export function youtubeClientConfigured(): boolean {
  * public. Until the API audit is approved YouTube keeps API uploads private, so they stay scheduled.
  */
 export async function refreshPublished(prisma: PrismaClient, token: string, now = new Date(), channelId?: string): Promise<{ published: string[]; stillPrivate: string[]; missing: string[] }> {
-  const due = await prisma.upload.findMany({ where: { state: "scheduled", publishAt: { lte: now }, youtubeId: { not: null }, video: { deletedAt: null, ...(channelId ? { channelId } : {}) } } });
+  const due = await prisma.upload.findMany({ where: { state: "scheduled", publishAt: { lte: now }, youtubeId: { not: null }, video: { deletedAt: null, ...(channelId ? { channelId } : {}) } }, select: { id: true, videoId: true, youtubeId: true } });
   const result = { published: [] as string[], stillPrivate: [] as string[], missing: [] as string[] };
   if (!due.length) return result;
   const statuses = await videoStatuses(token, due.map((u) => u.youtubeId!));

@@ -86,5 +86,14 @@ export function channelSettings(base: Settings, own: unknown): Settings {
  * other channels' remain (lib/channels.ts `inRepo`): its row may still say active until the owner presses Delete. */
 export async function activeChannels(prisma: PrismaClient, withStats = false, root?: string): Promise<Channel[]> {
   const status = withStats ? { in: ["active" as const, "paused" as const] } : "active" as const;
-  return liveInRepo(await prisma.channel.findMany({ where: { status }, orderBy: { createdAt: "asc" } }), root);
+  // settings without `setup` (the new-channel review history, ~10 KB a channel that no caller reads): these
+  // rows are read by every hourly and 3-hourly job (Supabase egress, 2026-12-14). Callers never write settings back.
+  if (typeof prisma.$queryRaw !== "function") return liveInRepo(await prisma.channel.findMany({ where: { status }, orderBy: { createdAt: "asc" } }), root); // test doubles
+  const rows = await prisma.channel.findMany({ where: { status }, orderBy: { createdAt: "asc" }, omit: { settings: true } });
+  const ids = rows.map((r) => r.id);
+  const lean = ids.length
+    ? await prisma.$queryRaw<{ id: string; settings: Channel["settings"] }[]>`SELECT id, settings - 'setup' AS settings FROM "Channel" WHERE id = ANY(${ids})`
+    : [];
+  const settings = new Map(lean.map((r) => [r.id, r.settings]));
+  return liveInRepo(rows.map((r) => ({ ...r, settings: settings.get(r.id) ?? null }) as Channel), root);
 }

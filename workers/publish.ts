@@ -231,7 +231,8 @@ async function publishChannel(prisma: PrismaClient, run: Run, refreshToken: Chan
       const slot = istSlot(today, time);
       if (slot.getTime() - now.getTime() < MIN_LEAD_MINUTES * 60_000 || taken.has(slotKey(slot)) || !dueSoon(now, slot)) continue;
       const shortsToday = await prisma.upload.findMany({
-        where: { state: { in: ["scheduled", "uploaded", "published"] }, video: { format: "short", channelId } },
+        // the last two days only (was every upload of the channel with its style); today's IST day is filtered below
+        where: { state: { in: ["scheduled", "uploaded", "published"] }, publishAt: { gte: new Date(now.getTime() - 2 * 86_400_000) }, video: { format: "short", channelId } },
         select: { publishAt: true, video: { select: { style: true } } },
       }).then((us) => us.filter((u) => istDay(u.publishAt) === today));
       const urgentToday = shortsToday.filter((u) => isUrgent(u.video.style, today)).length;

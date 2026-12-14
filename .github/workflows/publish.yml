@@ -18,10 +18,7 @@ name: Publish
 on:
   schedule:
     - cron: "11 * * * *"
-  # right after Ingest: the morning routine's new Shorts get their slots the moment they land
-  workflow_run:
-    workflows: ["Ingest"]
-    types: [completed]
+  # Ingest starts it itself when it queued new videos (was on every Ingest run: Supabase egress, 2026-12-14)
   workflow_dispatch:
     inputs:
       upload_now:

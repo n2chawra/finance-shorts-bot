@@ -305,10 +305,11 @@ type Style = { palette?: string; genre?: string; bpm?: number; voice?: string | 
  * stats, curves and comments, and only change when stats.yml brings new numbers (which runs ingest itself). Ingest
  * runs ~50 times a day on pushes; doing them every time was most of its Supabase egress (2026-11-23).
  */
-export async function exportMetrics(prisma: PrismaClient, root: string, now = new Date(), full = true): Promise<boolean> {
+export async function exportMetrics(prisma: PrismaClient, root: string, now = new Date(), full = true, analytics = full): Promise<boolean> {
   const published = !full ? [] : await prisma.video.findMany({
     where: { status: "published", deletedAt: null, upload: { isNot: null } },
-    include: { topic: true, upload: { include: { stats: true } } },
+    // the upload's curves other than `retention` are never read here (~0.5 MB a run; Supabase egress 2026-12-14)
+    include: { topic: { select: { category: true } }, upload: { omit: { relRetention: true, drops: true, launch: true }, include: { stats: true } } },
     omit: { script: true }, // every ingest run; the script is never read here (Supabase egress)
     orderBy: { createdAt: "asc" },
   });
@@ -373,7 +374,7 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
   // the owner's feedback (2026-10-30): read by the video routine (state) and the agents every night
   write("feedback.json", await feedbackExport(prisma, now, root));
   // Studio-grade numbers for the auditor's AI analysis (2026-11-03)
-  if (full) write("analytics.json", await analyticsExport(prisma, now));
+  if (full && analytics) write("analytics.json", await analyticsExport(prisma, now));
   return changed;
 }
 

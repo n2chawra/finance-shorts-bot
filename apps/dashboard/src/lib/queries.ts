@@ -29,7 +29,7 @@ export const useCategories = () => useQuery({ queryKey: ["categories"], queryFn:
 export const useImpact = () => useQuery({ queryKey: ["impact"], queryFn: () => getJson("/api/impact", ImpactSchema) });
 export const useRuns = () => useQuery({ queryKey: ["runs"], queryFn: () => getJson("/api/runs", z.array(RunSchema)) });
 export const useAnalytics = () => useQuery({ queryKey: ["analytics"], queryFn: () => getJson("/api/analytics", AnalyticsSchema) });
-/** Studio-grade analytics (refetched with the rest of the dashboard, every 5 min: Supabase egress). */
+/** Studio-grade analytics (refetched with the rest of the dashboard, every 30 min: Supabase egress). */
 export const useStudio = (range: Range, format: Fmt) => useQuery({ queryKey: ["studio", range, format], queryFn: () => getJson(`/api/analytics/studio?range=${range}&format=${format}`, StudioSchema),
   placeholderData: keepPreviousData });
 /** The Long videos tab (one request per range; tabs never refetch). */
