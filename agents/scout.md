@@ -128,6 +128,13 @@ First run `python -m generator.run prune-feed --format long --channel <channel>`
   spreads, a product on a shelf). Think about where the
   viewer would get bored and put a reveal, a chart or a character moment there.
 - `expires`: a year out for evergreen, a month for seasonal, two weeks for a trend.
+- **Per-country tables** (a format with `needsTables` in `research/formats.json`: elimination rounds, the world sized by
+  one value): the topic is blocked until its `tables` carry `values`. Name each Factbook field the video needs,
+  `"tables": [{"factbook": "neighbours", "name": "neighbours"}]`, then run
+  `python -m generator.factbook fill --channel <channel> --format long` (fields: `python -m generator.factbook fields`;
+  population, area, coastline, neighbours, land_border, highest_point, airports). It reads the Factbook's final edition
+  from its open GitHub mirror, which routines can reach even though cia.gov is blocked (owner, 2026-12-14). A table from
+  another source still needs its `values` copied from the page. Check `state --format long`: the topic must be `usable_now`.
 - Keep **at least four** usable topics in the feed at all times — Studio runs every Wednesday and
   must never be left without one. If the feed is thin, that is the most useful thing you can do today.
 

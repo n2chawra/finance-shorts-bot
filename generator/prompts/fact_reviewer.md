@@ -30,6 +30,9 @@ are the check. A line about a real person may say only what the sources say (no 
 **Tables** (a script's `tables`, one value per country; owner, 2026-12-08): the same check on the table's `url`:
 confirm its label, unit, date and at least ten values, among them every country a beat calls out and the top
 and bottom of its ranking. One wrong value fails it.
+A table filled by `python -m generator.factbook` (it carries `"factbook": "<field>"` in the feed topic) was read in code
+from the CIA World Factbook's final edition (the `factbook/factbook.json` mirror); confirm it the same way, by search when
+cia.gov is blocked.
 
 1. Open its `url` (WebFetch). If the page shows the figure, it is confirmed.
 2. If the page can't be opened (blocked, does not resolve, times out) or doesn't show the figure,
