@@ -271,6 +271,17 @@ every video look the same: one skyline, floating cards, a header of text. Never 
      port, a train platform, a city square at street height) with kit pieces acting in it (characters, vehicles,
      crowds, buildings going up or falling), and the map comes back between them. At most 45% of a long video's
      real moments may be marks on a still picture (`renderer/craft.py` `repeat_problems`; the render fails above it).
+   - **Never one stage behind thin wrappers** (owner, 2026-12-14, on L-20261214-11: "Talking is more animation is
+     less ... not even hook is engaging animation wise. Like nothing is happening"). It drew 41 of 47 beats with six
+     35-line components that each rendered the same `GameMap` from `props.tsx`: one world map all video, the action
+     (countries cracking off) a few pixels wide. A long video on a flat-kit channel made from 15 Dec fails when thin
+     components (under 60 lines) around one shared stage of its folder draw over half its time
+     (`renderer/craft.py` `one_stage_problems`; lint and the render). Give each chapter's beats their own code: a
+     place at street height (the island harbour, the border post, the summit) with characters, vehicles and crowds
+     acting out the line big in frame, and the shared map only between them.
+   - **The cold open is a Short's first seconds**: each hook beat has one thing acting big in frame (a quarter of
+     the height or more) on its first or second spoken word, not a whole-world wide where the change is a few
+     pixels; open close on the most surprising thing the video will show and pull out after.
 
 17. **The second beat** (owner, 2026-12-10; the reviewer's top lesson on every channel). In a Short, beat 2
    (about 4-8 s) is where every channel loses the most viewers: 16 of 16 measured Disaster Desk Shorts, every

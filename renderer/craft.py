@@ -802,3 +802,87 @@ def second_beat_problems(tl: dict) -> list[str]:
         out.append(note(f"{b['id']} (beat 2) cuts away from the hook's subject: its place and things share nothing with "
                         f"{hook['id']}'s ({', '.join(sorted(theirs)[:6])}); keep the hook's thing on screen and show the next fact on it"))
     return out
+
+
+# ---------------- one stage behind thin wrappers (owner, 2026-12-14) ----------------
+# "Talking is more animation is less ... not even hook is engaging animation wise. Like nothing is happening"
+# (L-20261214-11). It drew 41 of its 47 beats with six 35-line components that each render the same GameMap
+# from props.tsx: every chapter the same world map, the action countries a few pixels wide. The Mexico
+# (L-20261209-11) and Poland (L-20261211-11) long videos drew nearly every beat through one EraScene the same
+# way, and drew the owner's notes of 9 and 11 Dec. Place names in params differ per beat, so the text checks
+# pass; this reads the beat code itself. A long video made from ONE_STAGE_FROM fails when components that are
+# only a thin wrapper around one shared stage of its own folder draw more than ONE_STAGE_SHARE of its time.
+# Flat-kit channels only (no look.engine, or "flat"): a 3D reconstruction (Disaster Desk) or a one-set build-up
+# (Kaise Chalta Hai) is one world on purpose, its camera moving through it.
+ONE_STAGE_FROM = "20261215"     # long videos made from this day; older ones re-render unchanged
+ONE_STAGE_SHARE = 0.5
+WRAPPER_LINES = 60              # code lines (no blanks, no comments) under which a component only wraps a stage
+_LOCAL_IMPORT = re.compile(r"import\s*\{([^}]*)\}\s*from\s*[\"']\./([\w-]+)[\"']")
+_DEFAULT_IMPORT = re.compile(r"import\s+([A-Z]\w*)\s+from\s*[\"']\./([\w-]+)[\"']")
+_JSX_TAG = re.compile(r"<([A-Z]\w*)")
+
+
+def _flat_look() -> bool:
+    """The channel draws on the flat kit (look.engine unset or "flat", not a one-set channel)."""
+    try:
+        from generator import pack
+        look = pack.load().get("look") or {}
+    except Exception:
+        return True
+    return look.get("engine") in (None, "flat") and not look.get("oneSet")
+
+
+def wrapped_stage(code: str) -> str | None:
+    """The shared stage a thin component wraps: its first JSX tag imported from its own video folder."""
+    lines = [ln for ln in code.splitlines() if ln.strip() and not ln.strip().startswith(("//", "/*", "*", "{/*"))]
+    if len(lines) >= WRAPPER_LINES:
+        return None
+    local: dict[str, str] = {}
+    for names, mod in _LOCAL_IMPORT.findall(code):
+        for n in names.split(","):
+            n = n.strip().split(" as ")[-1].strip()
+            if n and not n.startswith("type "):
+                local[n] = mod
+    for n, mod in _DEFAULT_IMPORT.findall(code):
+        local[n] = mod
+    tag = next((t for t in _JSX_TAG.findall(code) if t in local), None)
+    return f"{local[tag]}.{tag}" if tag else None
+
+
+def one_stage_problems(tl: dict, folder: Path | None = None) -> list[str]:
+    """A long video is not one stage replayed behind thin wrappers (owner, 2026-12-14)."""
+    vid = str(tl.get("id") or "")
+    made = re.search(r"-(\d{8})-", vid)
+    if tl.get("format", "short") != "long" or not made or made.group(1) < ONE_STAGE_FROM or not _flat_look():
+        return []
+    folder = folder or Path(__file__).resolve().parent.parent / "remotion" / "src" / "videos" / vid
+    if not folder.is_dir():
+        return []
+    beats = [b for b in tl.get("beats") or [] if b.get("scene") in PLACED]
+    total = sum(b.get("frames", 0) for b in beats)
+    if not total:
+        return []
+    stages: dict[str, int] = {}
+    comps: dict[str, set[str]] = {}
+    cache: dict[str, str | None] = {}
+    for b in beats:
+        comp = str((b.get("params") or {}).get("component") or "")
+        f = folder / f"{comp}.tsx"
+        if not comp or not f.is_file():
+            continue
+        if comp not in cache:
+            cache[comp] = wrapped_stage(f.read_text(encoding="utf-8"))
+        st = cache[comp]
+        if st:
+            stages[st] = stages.get(st, 0) + b.get("frames", 0)
+            comps.setdefault(st, set()).add(comp)
+    if not stages:
+        return []
+    top = max(stages, key=stages.get)
+    share = stages[top] / total
+    if share <= ONE_STAGE_SHARE:
+        return []
+    return [f"{share:.0%} of the video (at most {ONE_STAGE_SHARE:.0%}) is one stage, {top}, behind thin components "
+            f"({', '.join(sorted(comps[top]))}): every chapter looks the same and nothing big happens. Code the beats like a "
+            f"Short's, each in its own place at street height with characters, vehicles and crowds acting out the line, "
+            f"and bring the map back between them (generator/prompts/director.md \"Directed like a Short\")"]
