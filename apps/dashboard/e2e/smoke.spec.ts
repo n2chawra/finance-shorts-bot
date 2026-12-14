@@ -7,7 +7,7 @@ const PAGES: [string, RegExp][] = [
   ["/", /Overview/], ["/queue", /Queue/], ["/calendar", /Calendar/], ["/videos", /Videos/], ["/videos/v030", /.+/],
   ["/analytics", /Analytics/], ["/study", /Study/], ["/growth", /Growth loop/], ["/agents", /Agents/], ["/notifications", /Notifications/],
   ["/feedback", /Feedback/], ["/settings", /Settings/], ["/channels", /Channels/], ["/scorecard", /Scorecard/],
-  ["/portfolio", /All channels/], ["/long", /Long videos/],
+  ["/portfolio", /All channels/], ["/long", /Long videos/], ["/categories", /Categories/],
 ];
 
 const IGNORED = [/Download the React DevTools/, /ToggleGroup is changing from uncontrolled/];
@@ -1177,3 +1177,16 @@ test("calendar lists the next uploads across month edges and jumps to a day", as
   page.on("pageerror", (e) => errors.push(e.message));
   expect(errors).toEqual([]);
 });
+
+test("categories name each category's detail, not its short label cut to 'Flags:…', also on a phone", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/categories");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Categories/, { timeout: 30_000 });
+  const details = page.getByTestId("category-detail");
+  await expect(details.filter({ hasText: "lookalikes and hidden meanings" })).toBeVisible();
+  const texts = await details.allTextContents();
+  expect(texts.filter((t) => /^(Flags|Shape play|Map experiments|What if|Every country)/.test(t)), "detail repeats the short label").toEqual([]);
+  const stubs = await details.evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().width < 80).map((e) => e.textContent));
+  expect(stubs, "detail squeezed to a stub").toEqual([]);
+});
+

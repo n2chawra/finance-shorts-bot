@@ -1283,6 +1283,66 @@
       "page": "overview",
       "found": "2026-12-11",
       "status": "open"
+    },
+    {
+      "id": "categories-smoke-missing",
+      "kind": "bug",
+      "title": "Categories page (new 12 Dec) had no smoke test",
+      "detail": "The page was in the nav but not in the smoke test's page list, so a crash or console error there would merge unseen. Added to PAGES.",
+      "page": "categories",
+      "found": "2026-12-14",
+      "status": "done",
+      "done": "2026-12-14",
+      "lastTouched": {
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-14"
+      }
+    },
+    {
+      "id": "categories-stale-rule-numbers",
+      "kind": "bug",
+      "title": "Categories: 'judged at 7+ days' and a hard-coded 3K breakout",
+      "detail": "Without categories.json the page fell back to 7 days (owner set 3 on 14 Dec; the schema already said 3), and the 'Pushed more: none yet' hint hard-coded 3K instead of the file's breakout. Both now read the same values. The no-file path is database-only, so no smoke test reaches it.",
+      "page": "categories",
+      "found": "2026-12-14",
+      "status": "done",
+      "done": "2026-12-14",
+      "lastTouched": {
+        "apps/dashboard/src/lib/categories.ts": "2026-12-14",
+        "apps/dashboard/src/app/categories/page.tsx": "2026-12-14"
+      }
+    },
+    {
+      "id": "categories-name-detail-cut",
+      "kind": "bug",
+      "title": "Categories: second line repeated the name cut to 'Flags:…' / 'Map…' on a phone",
+      "detail": "Each category's second line was its full name clamped to one line, so it repeated the short label and on a phone showed only 'Flags:…'. Now shows what the long name adds ('lookalikes, hidden meanings…'), up to two lines; it also tells Disaster Desk's three 'Promo Short' categories apart. Smoke test added.",
+      "page": "categories",
+      "found": "2026-12-14",
+      "status": "done",
+      "done": "2026-12-14",
+      "lastTouched": {
+        "apps/dashboard/src/lib/categories.ts": "2026-12-14",
+        "apps/dashboard/src/app/categories/page.tsx": "2026-12-14",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-14"
+      }
+    },
+    {
+      "id": "categories-phone-cards",
+      "kind": "idea",
+      "title": "Categories: one card per category on a phone instead of an 8-column table",
+      "detail": "On a phone the table scrolls sideways (min 920 px) and the verdict and 'Going forward' columns are off screen. Responsive-table guides (Sizzy, June 2026; Locofy: over 6 columns, cards beat horizontal scroll) recommend stacking each row as a card when the reader looks at records one by one, which is how the owner reads this page: name, verdict badge, published and median views, then the going-forward line.",
+      "page": "categories",
+      "found": "2026-12-14",
+      "status": "open"
+    },
+    {
+      "id": "growth-test-interval-dots",
+      "kind": "idea",
+      "title": "Growth loop: champion vs challenger as two dots on the keep/revert scale",
+      "detail": "'This week's test' shows 44.2% vs 48.6% and '74% confidence' as text. Experiment dashboards (CXL, Algolia) draw the difference as a point with its interval against zero and the decision lines; here that is -5 / 0 / +5 points with the 80% bar, so the owner sees at a glance how close the test is to kept or reverted and how many Shorts a side are still missing.",
+      "page": "growth",
+      "found": "2026-12-14",
+      "status": "open"
     }
   ]
 }

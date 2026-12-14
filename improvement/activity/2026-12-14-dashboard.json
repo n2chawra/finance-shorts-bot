@@ -1,0 +1,20 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-14",
+  "startedAt": "2026-12-14T16:31:48Z",
+  "finishedAt": "2026-12-14T16:46:12Z",
+  "summary": "Bug hunt on every page for all six channels (all checks pass) and a first review of the new Categories page: three small fixes there, each with its own commit.",
+  "decision": "acted",
+  "why": "The Categories page (12 Dec) had no smoke test, fell back to a 7-day rule the owner changed to 3 today, and on a phone showed each category's description as 'Flags:…'.",
+  "findings": [
+    {"title": "Live site up", "detail": "/api/health answered from us-east-2; database 3.4 s (cold start)."},
+    {"title": "All pages clean on every channel", "detail": "Six channels × desktop light and phone dark: no console errors, no sideways overflow."}
+  ],
+  "changes": [
+    {"title": "Smoke test covers the Categories page", "detail": "It was in the nav but not in the smoke page list.", "branch": "agent/dashboard/2026-12-14"},
+    {"title": "Categories: rule numbers from the improver's file", "detail": "No more '7+ days' fallback (now 3, the owner's rule) or a hard-coded 3K breakout.", "branch": "agent/dashboard/2026-12-14"},
+    {"title": "Categories: each category's description readable on a phone", "detail": "Shows what the long name adds instead of the name cut to 'Flags:…'. Smoke test added.", "branch": "agent/dashboard/2026-12-14"}
+  ],
+  "nextCheck": "2026-12-15",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-14.md"}]
+}

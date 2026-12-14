@@ -76,6 +76,15 @@ const WAITING = new Set(["queued", "scheduled", "qa_passed", "rendered"]);
 const pretty = (id: string) => id.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 /** A format's long name ("Shape play: what a country's outline…") cut to its short label ("Shape play"). */
 export const shortName = (name: string) => name.split(/[:(]/)[0]!.trim() || name;
+/** What a format's long name adds after its short label ("Flags: lookalikes and hidden meanings" → "lookalikes and hidden
+ *  meanings"; "… like that (famous, odd places only)" → "famous, odd places only"); null when it adds nothing. */
+export function nameDetail(name: string): string | null {
+  const short = shortName(name);
+  if (short === name) return null;
+  let rest = name.slice(name.indexOf(short) + short.length).trim().replace(/^:\s*/, "");
+  if (rest.startsWith("(") && rest.endsWith(")") && rest.indexOf(")") === rest.length - 1) rest = rest.slice(1, -1).trim();
+  return rest || null;
+}
 
 export function median(xs: number[]): number | null {
   if (!xs.length) return null;
@@ -126,6 +135,8 @@ export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo
     .sort((a, b) => (b[1].medianViews ?? 0) - (a[1].medianViews ?? 0));
   const bestKeeper = keepers[0] ? shortName(judged[keepers[0][0]]!.name ?? pretty(keepers[0][0])) : null;
   const minN = doc?.minN ?? 4;
+  // the owner's rule since 2026-12-14 (improvement/categories.py MIN_AGE_DAYS); the schema's default too
+  const minAgeDays = doc?.minAgeDays ?? 3;
 
   const rowFor = (id: string): CategoryRow => {
     const c = catalog.find((x) => x.id === id);
@@ -167,7 +178,7 @@ export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo
         ? { direction: "wait", text: `Trial: shares one slot in ${MIX_WINDOW} with the other trials` }
         : mix === 0
           ? { direction: "stop", text: "No share in the mix: not made for now" }
-          : { direction: "wait", text: `Being tested${per14 ? ` at ${per14}` : ""}; judged once ${minN} Shorts are ${doc?.minAgeDays ?? 7}+ days old (${n} so far)` };
+          : { direction: "wait", text: `Being tested${per14 ? ` at ${per14}` : ""}; judged once ${minN} Shorts are ${minAgeDays}+ days old (${n} so far)` };
     }
     const rank = nextIds.indexOf(id);
     return {
@@ -215,7 +226,7 @@ export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo
 
   return {
     hasMix, judgedAt: doc?.generatedAt ?? null, since: hasMix ? since : null,
-    minN, minAgeDays: doc?.minAgeDays ?? 7, breakout: doc?.breakout ?? 3000,
+    minN, minAgeDays, breakout: doc?.breakout ?? 3000,
     rules: doc?.rules ?? null,
     baseline: doc?.baseline ? { n: doc.baseline.n, medianViews: doc.baseline.medianViews, medianStayed: doc.baseline.medianStayed } : null,
     totals: { published: rows.reduce((a, r) => a + r.published, 0), upcoming: rows.reduce((a, r) => a + r.upcoming, 0), before: before.filter((v) => isOut(v, now)).length },
