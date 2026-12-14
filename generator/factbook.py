@@ -63,7 +63,7 @@ ALIASES = {
     "Gambia, The": "Gambia", "Bahamas, The": "Bahamas", "Timor-Leste": "Timor-Leste", "Western Sahara": "W. Sahara",
     "Cabo Verde": "Cabo Verde", "Brunei": "Brunei", "Laos": "Laos", "Russia": "Russia", "Taiwan": "Taiwan",
     "DRC": "Dem. Rep. Congo", "Federated States of Micronesia": "Micronesia", "The Bahamas": "Bahamas",
-    "The Gambia": "Gambia", "The Dominican": "Dominican Rep.",
+    "The Gambia": "Gambia", "The Dominican": "Dominican Rep.", "US": "United States of America", "UAE": "United Arab Emirates",
 }
 # a few map names written differently again (applied after ALIASES)
 MAP_FIX = {"Marshall Islands": "Marshall Is."}
@@ -127,7 +127,7 @@ def parse(field: str, entry: dict) -> tuple[float | None, str | None]:
     if field == "coastline" and "landlocked" in text:
         return 0.0, None
     if field == "highest_point":
-        m = re.search(_NUM + r"\s*m\b", text)
+        m = re.search(_NUM + r"\s*m\b", text) or ([*re.finditer(_NUM, text)] or [None])[-1]   # "Mont Blanc 4,810" has no unit
         return (float(m.group(1).replace(",", "")) if m else None), None
     return _first_number(text), _year(text)
 
