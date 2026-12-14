@@ -1,0 +1,983 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52907,
+ "story": "machine_works",
+ "shape": "the-hunt",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "datahall",
+  "key": "D",
+  "bpm": 62,
+  "look": {
+   "stage": "office",
+   "header": "neon",
+   "holder": "receipt",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "One arm or a wall of punched cards: which would you trust?",
+ "feed_id": "2026-12-09-ibm-ramac-50-disks",
+ "facts": [
+  {
+   "label": "Disks in the IBM 350 disk unit",
+   "value": 50,
+   "unit": "count",
+   "as_of": "1956-06-30",
+   "source": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+   "fixed": true
+  },
+  {
+   "label": "Diameter of each disk, in inches",
+   "value": 24,
+   "unit": "count",
+   "as_of": "1956-06-30",
+   "source": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+   "fixed": true
+  },
+  {
+   "label": "Speed the disks spun, rpm",
+   "value": 1200,
+   "unit": "count",
+   "as_of": "1956-06-30",
+   "source": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+   "fixed": true
+  },
+  {
+   "label": "Characters it held, millions",
+   "value": 5,
+   "unit": "count",
+   "as_of": "1956-06-30",
+   "source": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+   "fixed": true
+  },
+  {
+   "label": "Year the first unit shipped",
+   "value": 1956,
+   "unit": "year",
+   "as_of": "1956-06-30",
+   "source": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "*Wardrobe*-size drive",
+  "tag": "IBM RAMAC",
+  "angle": "question",
+  "references": [
+   {
+    "id": "ZZTC_dXcC2o",
+    "views": 292353,
+    "what": "a hard drive cut open, the arm over the spinning platter"
+   }
+  ],
+  "pattern": "the drive opened with its arm over the platter; ours shows IBM's tall cabinet with its glass side and the stack of disks inside"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "IBM's first hard drive filled a whole cabinet.",
+   "events": {
+    "ibm": {
+     "word": "IBM's"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "drive": {
+     "word": "drive"
+    },
+    "filled": {
+     "word": "filled"
+    },
+    "cabinet": {
+     "word": "cabinet"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a old computer room, the IBM disk cabinet standing taller than the desk beside it, its side turning to glass"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "roomHigh"
+     },
+     {
+      "at": "filled",
+      "size": "medium",
+      "on": "cab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ibm",
+      "what": "the cabinet's IBM plate catches the light, its name writing on"
+     },
+     {
+      "at": "hard",
+      "what": "the side panel fades to glass, the stack inside spinning, a speed blur on its top disk"
+     },
+     {
+      "at": "drive",
+      "what": "the arm slides up the side of the stack"
+     },
+     {
+      "at": "filled",
+      "what": "the camera glides round to the cabinet, landing on its full height by \"cabinet\""
+     },
+     {
+      "at": "cabinet",
+      "what": "the cabinet's outline draws on in amber from floor to top, its whole size"
+     }
+    ],
+    "things": [
+     "IBM disk cabinet",
+     "disk stack",
+     "access arm",
+     "old computer room",
+     "console desk"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "IBM's tall cabinet stands in the room; its side turns to glass, the stack of disks spins inside and the arm slides up beside it."
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "ibm"
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Inside, its data sat on a stack of metal disks as wide as pizzas, all spinning.",
+   "events": {
+    "inside": {
+     "word": "Inside"
+    },
+    "data": {
+     "word": "data"
+    },
+    "sat": {
+     "word": "sat"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "disks": {
+     "word": "disks"
+    },
+    "wide": {
+     "word": "wide"
+    },
+    "pizzas": {
+     "word": "pizzas"
+    },
+    "spinning": {
+     "word": "spinning"
+    }
+   },
+   "params": {
+    "component": "Stack",
+    "place": [
+     "the same cabinet, pushing in through its glass side to the stack of disks"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cab"
+     },
+     {
+      "at": "disks",
+      "size": "medium",
+      "on": "stackWhole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inside",
+      "what": "the cabinet's side glows and the camera starts its push in through the glass"
+     },
+     {
+      "at": "data",
+      "what": "the stack turns inside the glass cabinet"
+     },
+     {
+      "at": "sat",
+      "what": "the stack's edge glints as it turns"
+     },
+     {
+      "at": "stack",
+      "what": "the gaps light one after another up the stack"
+     },
+     {
+      "at": "metal",
+      "what": "the disks' brown faces catch the light"
+     },
+     {
+      "at": "disks",
+      "what": "the push reaches the whole stack, its brown faces lit"
+     },
+     {
+      "at": "wide",
+      "what": "the top disk lifts clear, its full width showing"
+     },
+     {
+      "at": "pizzas",
+      "what": "it settles back onto the stack"
+     },
+     {
+      "at": "spinning",
+      "what": "the stack speeds up, a speed blur sweeping round its top disk"
+     }
+    ],
+    "things": [
+     "disk stack",
+     "cabinet glass",
+     "top disk"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "Inside the cabinet the camera pushes in to the whole stack of brown disks turning on one shaft, the count tag on it, the top disk lifting to show its width, the shaft and motor lighting."
+   }
+  },
+  {
+   "id": "spin",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "All {fact1} of them spun {fact3} times a minute, each {fact2} inches across, coated in rusty brown iron oxide.",
+   "events": {
+    "spun": {
+     "word": "spun"
+    },
+    "times": {
+     "word": "times"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "each": {
+     "word": "each"
+    },
+    "inches": {
+     "word": "inches"
+    },
+    "across": {
+     "word": "across"
+    },
+    "coated": {
+     "word": "coated"
+    },
+    "rusty": {
+     "word": "rusty"
+    },
+    "oxide": {
+     "word": "oxide"
+    },
+    "all": {
+     "word": "All"
+    },
+    "them": {
+     "word": "them"
+    }
+   },
+   "params": {
+    "component": "Spin",
+    "place": [
+     "beside the stack at disk height, one disk's edge and face filling the frame"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "topView"
+     },
+     {
+      "at": "coated",
+      "size": "close",
+      "on": "topView"
+     }
+    ],
+    "moments": [
+     {
+      "at": "all",
+      "what": "the view from above takes in the whole top disk spinning"
+     },
+     {
+      "at": "them",
+      "what": "the disk-count tag lands over the stack"
+     },
+     {
+      "at": "spun",
+      "what": "a speed blur sweeps round the top disk as the stack whirls"
+     },
+     {
+      "at": "times",
+      "what": "the speed tag lands on the motor"
+     },
+     {
+      "at": "minute",
+      "what": "the blur runs round and round, the motor turning"
+     },
+     {
+      "at": "each",
+      "what": "the top disk lights at its rim"
+     },
+     {
+      "at": "inches",
+      "what": "a dimension line draws across the disk, edge to edge"
+     },
+     {
+      "at": "across",
+      "what": "the width figure lands on the line"
+     },
+     {
+      "at": "coated",
+      "what": "the camera pushes in over the disk face, its edge and spindle still in frame"
+     },
+     {
+      "at": "rusty",
+      "what": "a band of light sweeps across the brown coating"
+     },
+     {
+      "at": "oxide",
+      "what": "the coating's fine rings show as it turns"
+     }
+    ],
+    "things": [
+     "disk stack",
+     "speed tag",
+     "one disk",
+     "width bracket",
+     "oxide coating"
+    ],
+    "fig": {
+     "rpm": "{fact3}",
+     "width": "{fact2}",
+     "disks": "{fact1}"
+    },
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "Seen from above, a speed blur sweeps round the spinning stack, a dimension line spans the top disk edge to edge, and the camera pushes in over its brown oxide face as light sweeps across it."
+   }
+  },
+  {
+   "id": "spots",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Every letter was written in that coating as tiny magnetic spots, in rings. So how do you read just one?",
+   "events": {
+    "letter": {
+     "word": "letter"
+    },
+    "written": {
+     "word": "written"
+    },
+    "coating": {
+     "word": "coating"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "magnetic": {
+     "word": "magnetic"
+    },
+    "spots": {
+     "word": "spots"
+    },
+    "rings": {
+     "word": "rings"
+    },
+    "read": {
+     "word": "read"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Spots",
+    "place": [
+     "close over the top disk's face as it turns, a ring of spots on it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "topFace"
+     },
+     {
+      "at": "rings",
+      "size": "medium",
+      "on": "topWide"
+     },
+     {
+      "at": "read",
+      "size": "medium",
+      "on": "stackWhole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "letter",
+      "what": "a ring lights on the disk"
+     },
+     {
+      "at": "written",
+      "what": "spots appear along the ring"
+     },
+     {
+      "at": "coating",
+      "what": "the spots stream past as the disk turns"
+     },
+     {
+      "at": "tiny",
+      "what": "the camera holds on the bright spots rushing by"
+     },
+     {
+      "at": "magnetic",
+      "what": "they flash as they pass"
+     },
+     {
+      "at": "spots",
+      "what": "more spots fill the ring"
+     },
+     {
+      "at": "rings",
+      "what": "the view pulls back: the ring is one of many on the disk"
+     },
+     {
+      "at": "read",
+      "what": "the camera glides back to the whole stack"
+     },
+     {
+      "at": "one",
+      "what": "one disk in the middle of the stack lights amber"
+     }
+    ],
+    "things": [
+     "one disk",
+     "magnetic spots",
+     "track ring",
+     "disk stack"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "On the turning disk a ring lights and spots stream round it; pulled back, it is one ring of many, then one disk in the stack lights."
+   }
+  },
+  {
+   "id": "arm",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One arm rides up the side of the stack and stops at the right disk.",
+   "events": {
+    "arm": {
+     "word": "arm"
+    },
+    "rides": {
+     "word": "rides"
+    },
+    "side": {
+     "word": "side"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "right": {
+     "word": "right"
+    },
+    "disk": {
+     "word": "disk"
+    }
+   },
+   "params": {
+    "component": "Arm",
+    "place": [
+     "the side of the stack where the access arm's rail runs, the arm's carriage at the bottom"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rail"
+     },
+     {
+      "at": "stops",
+      "size": "close",
+      "on": "carriage"
+     }
+    ],
+    "moments": [
+     {
+      "at": "arm",
+      "what": "the arm's carriage at the foot of its rail, beside the stack"
+     },
+     {
+      "at": "rides",
+      "what": "it climbs the rail"
+     },
+     {
+      "at": "side",
+      "what": "it passes disk after disk"
+     },
+     {
+      "at": "stack",
+      "what": "the stack spins beside it"
+     },
+     {
+      "at": "stops",
+      "what": "it brakes at one disk"
+     },
+     {
+      "at": "right",
+      "what": "that disk lights"
+     },
+     {
+      "at": "disk",
+      "what": "the carriage settles level with it"
+     }
+    ],
+    "things": [
+     "access arm",
+     "rail",
+     "carriage",
+     "disk stack",
+     "chosen disk"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "The arm's carriage climbs its rail beside the spinning stack and stops level with one lit disk.",
+    "studied": "tactile-foley-sync"
+   },
+   "sfx": [
+    {
+     "kind": "tick",
+     "at": "stops"
+    }
+   ]
+  },
+  {
+   "id": "fork",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then it slides its fork in between two spinning disks, a head above and a head below.",
+   "events": {
+    "slides": {
+     "word": "slides"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "between": {
+     "word": "between"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "head": {
+     "word": "head"
+    },
+    "above": {
+     "word": "above"
+    },
+    "below": {
+     "word": "below"
+    }
+   },
+   "params": {
+    "component": "Fork",
+    "place": [
+     "close at the gap between two disks as the arm's fork slides in"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gap"
+     },
+     {
+      "at": "between",
+      "size": "close",
+      "on": "gapClose"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slides",
+      "what": "the gap above the chosen disk opens a little"
+     },
+     {
+      "at": "fork",
+      "what": "the fork's two fingers slide in toward the spindle"
+     },
+     {
+      "at": "between",
+      "what": "the fingers pass between the disks"
+     },
+     {
+      "at": "spinning",
+      "what": "the disks whirl past them"
+     },
+     {
+      "at": "head",
+      "what": "the upper head lights"
+     },
+     {
+      "at": "above",
+      "what": "it hovers over the disk's face"
+     },
+     {
+      "at": "below",
+      "what": "the lower head lights under the disk, both heads labelled to the side"
+     }
+    ],
+    "things": [
+     "access arm fork",
+     "two heads",
+     "chosen disk",
+     "disk stack"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "The arm's two-fingered fork slides in between two spinning disks, a head on each finger, one above and one below the disk."
+   }
+  },
+  {
+   "id": "air",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Why don't they touch? Touching would scratch them, so the heads ride on a thin cushion of air.",
+   "events": {
+    "touching": {
+     "word": "Touching"
+    },
+    "scratch": {
+     "word": "scratch"
+    },
+    "heads": {
+     "word": "heads"
+    },
+    "ride": {
+     "word": "ride"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "cushion": {
+     "word": "cushion"
+    },
+    "air": {
+     "word": "air"
+    },
+    "why": {
+     "word": "Why"
+    }
+   },
+   "params": {
+    "component": "Air",
+    "place": [
+     "a close cut-away side view at the gap between the read head and the disk's face"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cut"
+     },
+     {
+      "at": "heads",
+      "size": "close",
+      "on": "cutHead"
+     },
+     {
+      "at": "air",
+      "size": "medium",
+      "on": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the head hovers over the running face, 'head' and 'disk' labelled"
+     },
+     {
+      "at": "touching",
+      "what": "a red ghost head drops onto the face"
+     },
+     {
+      "at": "scratch",
+      "what": "a red groove trails out behind it as the face runs under"
+     },
+     {
+      "at": "heads",
+      "what": "the ghost fades, the camera pushes in on the gap, the real head's underside lights"
+     },
+     {
+      "at": "ride",
+      "what": "the head stops bobbing and holds steady over the face"
+     },
+     {
+      "at": "thin",
+      "what": "a thin bright band fills the gap, labelled air"
+     },
+     {
+      "at": "cushion",
+      "what": "air streams through the gap with the running face"
+     },
+     {
+      "at": "air",
+      "what": "the spots passing under the head light as they are read"
+     }
+    ],
+    "things": [
+     "read head",
+     "disk face",
+     "ghost head",
+     "groove",
+     "air gap",
+     "magnetic spots"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "Side-on, a red ghost head drops onto the running disk and a groove trails behind it; the real head instead rides a lit band of air in a visible gap, air streaming through, spots lighting as they pass under it."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "And all that metal held just {fact4} million characters. That's why it filled a cabinet.",
+   "events": {
+    "metal": {
+     "word": "metal"
+    },
+    "held": {
+     "word": "held"
+    },
+    "just": {
+     "word": "just"
+    },
+    "million": {
+     "word": "million"
+    },
+    "characters": {
+     "word": "characters"
+    },
+    "filled": {
+     "word": "filled"
+    },
+    "cabinet": {
+     "word": "cabinet"
+    },
+    "why": {
+     "word": "why"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the whole cabinet again in the computer room, pulled back"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cab"
+     },
+     {
+      "at": "filled",
+      "size": "wide",
+      "on": "room"
+     }
+    ],
+    "moments": [
+     {
+      "at": "metal",
+      "what": "the stack spins up inside the glass cabinet"
+     },
+     {
+      "at": "held",
+      "what": "the arm reaches into the stack"
+     },
+     {
+      "at": "just",
+      "what": "the characters tag lands on the cabinet"
+     },
+     {
+      "at": "million",
+      "what": "its figure settles"
+     },
+     {
+      "at": "characters",
+      "what": "the arm pulls out"
+     },
+     {
+      "at": "why",
+      "what": "the arm slides back down the stack to its rest"
+     },
+     {
+      "at": "filled",
+      "what": "the camera pulls back to the whole cabinet beside the desk"
+     },
+     {
+      "at": "cabinet",
+      "what": "the cabinet's outline draws on in amber from floor to top, its whole size"
+     }
+    ],
+    "things": [
+     "IBM disk cabinet",
+     "characters tag",
+     "disk stack",
+     "access arm",
+     "console desk"
+    ],
+    "fig": {
+     "chars": "{fact4}"
+    },
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "The arm reaches into the spinning stack inside the cabinet as a tag lands with how many characters it held, then the camera pulls back to the whole cabinet."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "One arm or a wall of punched cards: which would you trust in IBM's first hard drive?",
+   "events": {
+    "arm": {
+     "word": "arm"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "punched": {
+     "word": "punched"
+    },
+    "cards": {
+     "word": "cards"
+    },
+    "trust": {
+     "word": "trust"
+    },
+    "ibms": {
+     "word": "IBM's"
+    },
+    "drive": {
+     "word": "drive"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the computer room: trays of punched cards on a table beside the IBM cabinet"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "room"
+     },
+     {
+      "at": "punched",
+      "size": "close",
+      "on": "cards"
+     },
+     {
+      "at": "trust",
+      "size": "medium",
+      "on": "roomHigh"
+     }
+    ],
+    "moments": [
+     {
+      "at": "arm",
+      "what": "the arm in the glass cabinet slides down its rail"
+     },
+     {
+      "at": "wall",
+      "what": "the trays of punched cards fill on the table"
+     },
+     {
+      "at": "punched",
+      "what": "the camera glides in on the card trays as their front cards riffle"
+     },
+     {
+      "at": "cards",
+      "what": "the trays light"
+     },
+     {
+      "at": "trust",
+      "what": "the camera glides back to the room, the cabinet beside the cards, as in the first frame"
+     },
+     {
+      "at": "ibms",
+      "what": "the IBM plate catches the light"
+     },
+     {
+      "at": "drive",
+      "what": "the side turns to glass, the stack spinning as in the first frame"
+     }
+    ],
+    "things": [
+     "punched card trays",
+     "table",
+     "IBM disk cabinet",
+     "disk stack"
+    ],
+    "fig": {},
+    "tag": "recreation",
+    "ref": "Computer History Museum, Storage Engine 1956: the IBM 350 disk unit of the RAMAC 305, fifty 24-inch disks on one spindle at 1,200 rpm holding 5 million characters; one access arm moved up and down the stack and in between the disks to read with a pair of heads",
+    "shows": "Trays of punched cards fill and riffle on the table, then the camera swings to the cabinet, whose side turns to glass on the spinning stack."
+   }
+  }
+ ]
+}

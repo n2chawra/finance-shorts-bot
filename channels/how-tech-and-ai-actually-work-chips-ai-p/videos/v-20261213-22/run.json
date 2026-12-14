@@ -1,0 +1,214 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-13T18:18:34.793958+00:00",
+    "finishedAt": "2026-12-13T18:18:34.793958+00:00",
+    "notes": [
+      "music genre 'datahall' was used by the previous video",
+      "hook style 'question' was used by the previous video",
+      "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-13T18:18:42.656455+00:00",
+    "finishedAt": "2026-12-13T18:18:42.656455+00:00",
+    "notes": [
+      "music genre 'datahall' was used by the previous video",
+      "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T18:22:13.754003+00:00",
+    "finishedAt": "2026-12-13T18:22:13.754003+00:00",
+    "notes": [
+      "beat 'hook'.params.things[3] contains a typed number; use a placeholder: '1950s computer room'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-13T18:22:20.139153+00:00",
+    "finishedAt": "2026-12-13T18:22:20.139153+00:00",
+    "notes": [
+      "description mentions '350', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-13T18:22:25.100637+00:00",
+    "finishedAt": "2026-12-13T18:22:25.100637+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-13T18:31:13.837304+00:00",
+    "finishedAt": "2026-12-13T18:31:13.837304+00:00",
+    "notes": [
+      "All 5 facts (50 disks, 24 in, 1,200 rpm, 5M characters, June 1956) confirmed on the CHM Storage Engine page via WebFetch; one access arm moving disk to disk and forced-air (hydrostatic) cushioned heads also on that page; verify items checked (unsourced 'one song'/'two fridges' not used); disclaimer ends description; no advice, hype or conflict."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-13T18:30:42.879345+00:00",
+    "finishedAt": "2026-12-13T18:45:36.004386+00:00",
+    "notes": [
+      "render.ts stills failed:\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093014667.59 MB\nMemory reported by /proc/meminfo MemAvailable: 10377.91 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.33\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093012031.84 MB\nMemory reported by /proc/meminfo MemAvailable: 7690.91 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.37\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093012672.27 MB\nMemory reported by /proc/meminfo MemAvailable: 8444.22 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nTried to get delayRender() handles for timeout, but could not do so because of Error: Timed out evaluating page function \"() => {\n            return Object.keys(window.remotion_delayRenderTimeouts).map((id, i) => {\n              const { label } = window.remotion_delayRenderTimeouts[id];\n              if (label === null) {\n                return `${i + 1}. (no label)`;\n              }\n              return `\"${i + 1}. ${label}\"`;\n            }).join(\", \");\n          }\"\n    at Timeout._onTimeout (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18264:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\nTimeoutError: waiting for the page to render the React component failed: timeout 123000ms exceeded\n    at new WaitTask (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2119:28)\n    at DOMWorld.waitForFunction (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2075:12)\n    at file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18429:50\n    at new Promise (<anonymous>)\n    at waitForReady (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18428:28)\n    at seekToFrame (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18511:9)\n    at innerRenderStill (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:26214:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-13T18:48:51.741203+00:00",
+    "finishedAt": "2026-12-13T19:02:50.189488+00:00",
+    "notes": [
+      "render.ts stills failed:\nUsing the lower amount of memory for calculation.\nprogress 0.33\nprogress 0.37\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093013458.51 MB\nMemory reported by /proc/meminfo MemAvailable: 9458.93 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093013451.05 MB\nMemory reported by /proc/meminfo MemAvailable: 9454.72 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.41\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093013321.30 MB\nMemory reported by /proc/meminfo MemAvailable: 9228.30 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nTried to get delayRender() handles for timeout, but could not do so because of Error: Timed out evaluating page function \"() => {\n            return Object.keys(window.remotion_delayRenderTimeouts).map((id, i) => {\n              const { label } = window.remotion_delayRenderTimeouts[id];\n              if (label === null) {\n                return `${i + 1}. (no label)`;\n              }\n              return `\"${i + 1}. ${label}\"`;\n            }).join(\", \");\n          }\"\n    at Timeout._onTimeout (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18264:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\nTimeoutError: waiting for the page to render the React component failed: timeout 123000ms exceeded\n    at new WaitTask (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2119:28)\n    at DOMWorld.waitForFunction (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2075:12)\n    at file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18429:50\n    at new Promise (<anonymous>)\n    at waitForReady (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18428:28)\n    at seekToFrame (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18511:9)\n    at innerRenderStill (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:26214:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-13T19:09:27.474058+00:00",
+    "finishedAt": "2026-12-13T19:22:56.846141+00:00",
+    "notes": [
+      "render.ts stills failed:\nUsing the lower amount of memory for calculation.\nprogress 0.30\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093013969.98 MB\nMemory reported by /proc/meminfo MemAvailable: 10463.93 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.33\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093015196.80 MB\nMemory reported by /proc/meminfo MemAvailable: 11347.37 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.37\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093014130.65 MB\nMemory reported by /proc/meminfo MemAvailable: 10596.65 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nTried to get delayRender() handles for timeout, but could not do so because of Error: Timed out evaluating page function \"() => {\n            return Object.keys(window.remotion_delayRenderTimeouts).map((id, i) => {\n              const { label } = window.remotion_delayRenderTimeouts[id];\n              if (label === null) {\n                return `${i + 1}. (no label)`;\n              }\n              return `\"${i + 1}. ${label}\"`;\n            }).join(\", \");\n          }\"\n    at Timeout._onTimeout (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18264:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\nTimeoutError: waiting for the page to render the React component failed: timeout 123000ms exceeded\n    at new WaitTask (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2119:28)\n    at DOMWorld.waitForFunction (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2075:12)\n    at file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18429:50\n    at new Promise (<anonymous>)\n    at waitForReady (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18428:28)\n    at seekToFrame (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18511:9)\n    at innerRenderStill (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:26214:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-13T19:52:09.236180+00:00",
+    "finishedAt": "2026-12-13T20:09:22.407486+00:00",
+    "notes": [
+      "fingerprint: 6a8e5633823c4c47.acfc5cad80066665",
+      "1.9 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'loop' holds one shot size for 6.5 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-13T22:07:22.221596+00:00",
+    "finishedAt": "2026-12-13T22:07:22.221596+00:00",
+    "notes": [
+      "story 'tech_icons' was told in the last 1 videos",
+      "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-13T22:07:32.899401+00:00",
+    "finishedAt": "2026-12-13T22:07:32.899401+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: scale=room keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-13T22:07:38.310886+00:00",
+    "finishedAt": "2026-12-13T22:07:38.310886+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:18:27.680024+00:00",
+    "finishedAt": "2026-12-14T00:18:27.680024+00:00",
+    "notes": [
+      "Six rounds, mean 7.4: spin and air rebuilt (top-down speed blur and dimension line; cut-away head over the track with a ghost scratch), calmer camera glides, glow blobs and labels over the tag removed, the cabinet's size drawn as an amber outline in the hook and payoff. Still weak: the air cushion and the arm's fork are hard to see (kit pieces for the improver)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T00:19:52.589332+00:00",
+    "finishedAt": "2026-12-14T00:32:26.519981+00:00",
+    "notes": [
+      "render.ts stills failed:\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093015936.14 MB\nMemory reported by /proc/meminfo MemAvailable: 12252.58 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.30\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093017680.55 MB\nMemory reported by /proc/meminfo MemAvailable: 14090.98 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nprogress 0.33\nDetected differing memory amounts:\nMemory reported by CGroup: 8796093016295.90 MB\nMemory reported by /proc/meminfo MemAvailable: 12631.38 MB\nYou might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.\nUsing the lower amount of memory for calculation.\nTried to get delayRender() handles for timeout, but could not do so because of Error: Timed out evaluating page function \"() => {\n            return Object.keys(window.remotion_delayRenderTimeouts).map((id, i) => {\n              const { label } = window.remotion_delayRenderTimeouts[id];\n              if (label === null) {\n                return `${i + 1}. (no label)`;\n              }\n              return `\"${i + 1}. ${label}\"`;\n            }).join(\", \");\n          }\"\n    at Timeout._onTimeout (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18264:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)\n\n💡 Get help for this issue at https://remotion.dev/docs/target-closed\nTimeoutError: waiting for the page to render the React component failed: timeout 123000ms exceeded\n    at new WaitTask (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2119:28)\n    at DOMWorld.waitForFunction (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:2075:12)\n    at file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18429:50\n    at new Promise (<anonymous>)\n    at waitForReady (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18428:28)\n    at seekToFrame (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:18511:9)\n    at innerRenderStill (file:///home/user/finance-shorts-bot/remotion/node_modules/@remotion/renderer/dist/esm/index.mjs:26214:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:32:33.476612+00:00",
+    "finishedAt": "2026-12-14T00:49:10.559908+00:00",
+    "notes": [
+      "fingerprint: f68743cb62b55dc5.f984418e7a1d6bad",
+      "57 s, sky/datahall (preview only)",
+      "note: four shots in a row open medium (from 'arm'): vary the shot size",
+      "note: beat 'stack' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-14T00:50:48.919514+00:00",
+    "finishedAt": "2026-12-14T00:50:48.919514+00:00",
+    "notes": [
+      "[script] air beat (37.8-44.0 s, stills 40 s and motion row 'air'): the turn of the story, 'the heads ride on a thin cushion of air', is never drawn. The frame is ~70% the striped side of the stack under a dark sky, the head is a thin sliver at the horizon, the ghost-head scratch is a small red streak and the air film is invisible at 10/50/90% (animator admits 'the air cushion itself is hard to see'). Reframe: a close cut-away side view with the head filling the upper third, the disk face below, a visible gap with air streaming through it (and the ghost head touching and scratching in the same framing); scored 7 by the animator, so its scores are optimistic here.",
+      "[script] lesson 1 and 2 repeated on line 2 (stack, 4.3-10.1 s): 'Its data sat on 50 metal disks as wide as pizzas, stacked on one spinning shaft.' puts a count (50, tag lands ~7 s) and two part names (disks, shaft) before 10 s. Keep the push-in on the stack, but make line 2 one part, no count, e.g. 'Inside, its data sat on a stack of metal disks as wide as pizzas, all spinning.'; move the 50-disk fact into the spin beat (after 10 s) with its tag there.",
+      "[minor] 45 s, 50 s, 55 s and 56.5 s stills are all the hook's cabinet framing (payoff and loop open on it); payoff could open closer on the tag, the loop's cards close-up carries it.",
+      "[minor] fork 90% frame: the cyan glow blob between the heads is large; head labels readable.",
+      "[minor] audio mean -16.4 dB, a little over the -18 dB target."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:54:54.689607+00:00",
+    "finishedAt": "2026-12-14T00:54:54.689607+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:55:04.382604+00:00",
+    "finishedAt": "2026-12-14T00:55:04.382604+00:00",
+    "notes": [
+      "Re-check after QA edits: stack ('a stack of metal disks… all spinning') and spin ('All 50 of them spun 1,200 times a minute, each 24 inches across… iron oxide') match the CHM Storage Engine page (fifty 24-inch disks on one spindle at 1200 rpm); figures come from fact placeholders; story change to machine_works alters no claim; air line unchanged, forced-air cushioned heads confirmed on CHM."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T00:57:40.448753+00:00",
+    "finishedAt": "2026-12-14T01:13:46.466340+00:00",
+    "notes": [
+      "fingerprint: 18f592914105d617.ffe1b1c16801a1f6",
+      "57 s, sky/datahall (preview only)",
+      "note: four shots in a row open medium (from 'arm'): vary the shot size",
+      "note: beat 'spin' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T01:14:25.519472+00:00",
+    "finishedAt": "2026-12-14T01:14:25.519472+00:00",
+    "notes": [
+      "Round 2: both big problems fixed. Air beat (38-44 s) now a close cut-away: the head large over the disk face, the ghost head scratches a red groove, then a push in on a lit air gap; line 2 is one part, no count, pushing straight in on the stack; the 50-disk tag now counts up in the spin beat at ~11 s and holds 50 for ~1.4 s. 57 s, layout clean.",
+      "[minor] 45, 50, 55 and 56.8 s stills all show the hook's cabinet framing (payoff and loop open on it).",
+      "[minor] fork end frame: the cyan glow between the heads is large; labels readable.",
+      "[minor] audio mean -16.3 dB, a little over the -18 dB target.",
+      "fingerprint: 18f592914105d617.ffe1b1c16801a1f6"
+    ]
+  }
+]
