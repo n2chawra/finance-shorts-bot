@@ -780,7 +780,7 @@ export const DutyRoom: React.FC<{ f: number; bump?: number; stamp: number; stamp
   const stampY = stamp < 0 ? 0.35 : stamp < 4 ? 0.35 - (stamp / 4) * 0.3 : stamp < 10 ? 0.05 : 0.05 + clamp01((stamp - 10) / 10) * 0.3;
   const card = (at: V3, flip: number, tex: THREE.CanvasTexture) => (
     <group position={at} rotation-y={Math.PI * (1 - clamp01(flip))}>
-      <mesh position={[0, 0, 0.002]}><planeGeometry args={[1.1, 1.38]} /><meshStandardMaterial map={tex} roughness={0.9} /></mesh>
+      <mesh position={[0, 0, 0.002]}><planeGeometry args={[1.1, 1.38]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
       <mesh position={[0, 0, -0.002]} rotation-y={Math.PI}><planeGeometry args={[1.1, 1.38]} /><meshStandardMaterial color="#efe6cc" roughness={0.9} /></mesh>
       <mesh position={[0, 0.62, 0.02]} material={mat("pin", "#d32f2f", 0.4)}><sphereGeometry args={[0.04, 8, 6]} /></mesh>
     </group>
