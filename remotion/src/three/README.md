@@ -318,6 +318,11 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `hit`), `CardBoxes` (trays of punched cards on a table: `k` fills them, `riffle`), `OfficeRoom` (tiled floor, pale wall with a
    clock, console desk with lamps), `RAMAC`, `diskY`. From the Computer History Museum's description of the IBM 350. Illustrations,
    not to scale.
+   Added 2026-12-14 (v-20261214-22), all off by default: `DiskStack` `rims` (aluminium rims and a dark core between the
+   disks, so the stack reads as fifty separate disks, not a brown drum; the core leaves an opened gap empty) and
+   `ghostAbove` (0..1, the disks above `hot` turn see-through so the heads' work in the gap shows from above);
+   `AccessArm` `glowBox={false}` (`lit` lights a lamp strip and the heads instead of a see-through cyan box) and
+   `fingers` (thickness ×); `CardBoxes` `perTray` (cards per full tray; 110 packs them tight) and `table={false}`.
 8u. **Formula 1** — `F1.tsx` (2026-12-14, for v-20261214-21): `F1Car` (a generic 2026-rules F1 car, nose toward +x, wheel bottoms at
    y = 0, metres: floor, tub, tapering nose, sidepods with an accent stripe, airbox, halo, helmet (`look` turns it), suspension arms,
    four spinning wheels (`spin`, `steer`, `brake` glows the discs); a front wing with a fixed main plane and two flaps and a rear wing

@@ -65,11 +65,25 @@ function oxideTexture(): THREE.CanvasTexture {
   return t;
 }
 
-export type DiskStackProps = { n?: number; spin?: number; hot?: number; gapOpen?: number; track?: number; spots?: number; f?: number; lit?: number };
+export type DiskStackProps = { n?: number; spin?: number; hot?: number; gapOpen?: number; track?: number; spots?: number; f?: number; lit?: number;
+  /** (2026-12-14, v-20261214-22) bare aluminium rims on every disk and a dark core between them, so the stack reads as
+   * fifty separate disks with air between them instead of one brown drum. Off by default (draws as before). */
+  rims?: boolean;
+  /** (2026-12-14) 0..1: the disks above `hot` turn see-through (an x-ray), so the faces either side of the gap, and
+   * what the heads do there, show from above. Default 0 (draws as before). */
+  ghostAbove?: number };
 
 /** The stack of disks on its spindle; the motor below the bottom disk. */
-export const DiskStack: React.FC<DiskStackProps> = ({ n = RAMAC.n, spin = 0, hot = -1, gapOpen = 0, track = 0, spots = 0, f = 0, lit = 0 }) => {
+export const DiskStack: React.FC<DiskStackProps> = ({ n = RAMAC.n, spin = 0, hot = -1, gapOpen = 0, track = 0, spots = 0, f = 0, lit = 0, rims = false, ghostAbove = 0 }) => {
+  const ghostK = hot >= 0 ? qz(ghostAbove) : 0;
+  const nSolid = ghostK > 0.02 ? Math.min(n, hot + 1) : n;
+  const ghostRef = useRef<THREE.InstancedMesh>(null);
+  const ghostMat = useMemo(() => new THREE.MeshStandardMaterial({ map: oxideTexture(), roughness: 0.35, metalness: 0.2, transparent: true, opacity: 1, depthWrite: false }), []);
+  ghostMat.opacity = 1 - 0.92 * ghostK;
   const ref = useRef<THREE.InstancedMesh>(null);
+  const rimRef = useRef<THREE.InstancedMesh>(null);
+  const rimMat = useMemo(() => brushedAluminium("#bba891"), []);
+  const rimGeo = useMemo(() => new THREE.CylinderGeometry(RAMAC.r + 0.0008, RAMAC.r + 0.0008, RAMAC.thick * 0.45, 64, 1, true), []);
   const diskMat = useMemo(() => new THREE.MeshStandardMaterial({ map: oxideTexture(), roughness: 0.35, metalness: 0.35 }), []);
   const geo = useMemo(() => new THREE.CylinderGeometry(RAMAC.r, RAMAC.r, RAMAC.thick, 64), []);
   useLayoutEffect(() => {
@@ -80,10 +94,15 @@ export const DiskStack: React.FC<DiskStackProps> = ({ n = RAMAC.n, spin = 0, hot
       o.position.set(0, diskY(i, hot, gapOpen), 0);
       o.rotation.set(0, spin + i * 0.37, 0);
       o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
+      if (i < nSolid) m.setMatrixAt(i, o.matrix);
+      else ghostRef.current?.setMatrixAt(i - nSolid, o.matrix);
+      if (i < nSolid) rimRef.current?.setMatrixAt(i, o.matrix);
     }
+    m.count = nSolid;
     m.instanceMatrix.needsUpdate = true;
-  }, [n, spin, hot, gapOpen]);
+    if (rimRef.current) { rimRef.current.count = nSolid; rimRef.current.instanceMatrix.needsUpdate = true; }
+    if (ghostRef.current) ghostRef.current.instanceMatrix.needsUpdate = true;
+  }, [n, spin, hot, gapOpen, rims, nSolid]);
   const ring = glow(TECH.cyan, qz(track));
   const spot = glow("#ffe08a", 1);
   const hy = hot >= 0 ? diskY(hot, hot, gapOpen) + RAMAC.thick / 2 + 0.001 : 0;
@@ -91,6 +110,19 @@ export const DiskStack: React.FC<DiskStackProps> = ({ n = RAMAC.n, spin = 0, hot
   return (
     <group>
       <instancedMesh ref={ref} args={[geo, diskMat, n]} castShadow receiveShadow />
+      {rims && <instancedMesh ref={rimRef} args={[rimGeo, rimMat, n]} />}
+      {nSolid < n && <instancedMesh ref={ghostRef} args={[geo, ghostMat, n - nSolid]} renderOrder={3} />}
+      {rims && (() => {
+        // the dark core between the disks, left out of an opened gap (and of the see-through disks) so the heads in it show
+        const split = hot >= 0 && (gapOpen > 0.02 || ghostK > 0.02);
+        const lo = split ? diskY(hot, hot, gapOpen) : top;
+        const hi = split && ghostK <= 0.02 ? diskY(hot + 1, hot, gapOpen) : top;
+        const core = paintedMetal("#17110d");
+        return <>
+          {lo > 0.001 && <mesh position={[0, lo / 2, 0]} material={core}><cylinderGeometry args={[RAMAC.r * 0.93, RAMAC.r * 0.93, lo, 48]} /></mesh>}
+          {top - hi > 0.001 && <mesh position={[0, (hi + top) / 2, 0]} material={core}><cylinderGeometry args={[RAMAC.r * 0.93, RAMAC.r * 0.93, top - hi, 48]} /></mesh>}
+        </>;
+      })()}
       {/* the spindle and the motor under the stack */}
       <mesh position={[0, top / 2, 0]} material={steel("#d5d8dc")}><cylinderGeometry args={[0.035, 0.035, top + 0.1, 20]} /></mesh>
       <mesh position={[0, -0.12, 0]} material={paintedMetal("#3a3d42")} {...sh}><cylinderGeometry args={[0.13, 0.15, 0.2, 28]} /></mesh>
@@ -112,10 +144,15 @@ export const DiskStack: React.FC<DiskStackProps> = ({ n = RAMAC.n, spin = 0, hot
   );
 };
 
-export type AccessArmProps = { y: number; reach?: number; lit?: number; air?: number; f?: number; hit?: number | number[]; railTop?: number };
+export type AccessArmProps = { y: number; reach?: number; lit?: number; air?: number; f?: number; hit?: number | number[]; railTop?: number;
+  /** (2026-12-14) false: `lit` lights a lamp strip on the carriage and the two heads instead of wrapping the carriage
+   * in a see-through cyan box (it read as a glowing blob close up). Default true (draws as before). */
+  glowBox?: boolean;
+  /** (2026-12-14) thickness of the fork's fingers and heads, ×; 1.6 reads at a close shot. Default 1. */
+  fingers?: number };
 
 /** The access arm: a carriage on a vertical rail beside the stack and a fork that slides in toward the spindle. */
-export const AccessArm: React.FC<AccessArmProps> = ({ y, reach = 0, lit = 0, air = 0, f = 0, hit, railTop = 0.7 }) => {
+export const AccessArm: React.FC<AccessArmProps> = ({ y, reach = 0, lit = 0, air = 0, f = 0, hit, railTop = 0.7, glowBox = true, fingers = 1 }) => {
   const rail = useMemo(() => steel("#c4c8ce"), []);
   const body = useMemo(() => paintedMetal("#3c4048"), []);
   const arm = useMemo(() => brushedAluminium("#d6d9de"), []);
@@ -130,12 +167,16 @@ export const AccessArm: React.FC<AccessArmProps> = ({ y, reach = 0, lit = 0, air
       <group position={[0, y, 0]} scale={[s, s, s]}>
         {/* the carriage */}
         <BB args={[0.12, 0.09, 0.16]} radius={0.01} position={[RAMAC.railX + 0.08, 0, 0]} material={body} />
-        {lit > 0.02 && <mesh position={[RAMAC.railX + 0.08, 0, 0]} material={glow(TECH.cyan, 0.3 * qz(lit))}><boxGeometry args={[0.13, 0.095, 0.165]} /></mesh>}
+        {glowBox && lit > 0.02 && <mesh position={[RAMAC.railX + 0.08, 0, 0]} material={glow(TECH.cyan, 0.3 * qz(lit))}><boxGeometry args={[0.13, 0.095, 0.165]} /></mesh>}
+        {!glowBox && lit > 0.02 && <>
+          <mesh position={[RAMAC.railX + 0.08, 0.028, 0.0805]} material={hot}><boxGeometry args={[0.09, 0.008, 0.002]} /></mesh>
+          <mesh position={[RAMAC.railX + 0.02, 0.028, 0]} material={hot}><boxGeometry args={[0.002, 0.008, 0.12]} /></mesh>
+        </>}
         {/* the fork: two thin fingers straddling the disk, a head at each tip */}
         {[1, -1].map((side) => (
           <group key={side} position={[0, side * 0.007, 0]}>
-            <mesh position={[(inX + RAMAC.railX + 0.04) / 2, 0, 0]} material={arm} castShadow><boxGeometry args={[RAMAC.railX + 0.04 - inX, 0.003, 0.035]} /></mesh>
-            <mesh position={[inX + 0.01, 0, 0]} material={lit > 0.02 ? hot : paintedMetal("#2a2c30")}><boxGeometry args={[0.025, 0.005, 0.03]} /></mesh>
+            <mesh position={[(inX + RAMAC.railX + 0.04) / 2, 0, 0]} material={arm} castShadow><boxGeometry args={[RAMAC.railX + 0.04 - inX, 0.003 * fingers, 0.035 * Math.min(1.3, fingers)]} /></mesh>
+            <mesh position={[inX + 0.01, 0, 0]} material={lit > 0.02 ? hot : paintedMetal("#2a2c30")}><boxGeometry args={[0.025, 0.005 * Math.min(1.2, fingers), 0.03]} /></mesh>
           </group>
         ))}
         {air > 0.02 && Array.from({ length: 10 }, (_, i) => {
@@ -179,22 +220,24 @@ export const RamacCabinet: React.FC<{ see?: number; open?: number; f?: number; h
 };
 
 /** Long trays of punched cards on a table (the table top at y = 0); `riffle` flips the front cards. */
-export const CardBoxes: React.FC<{ k?: number; riffle?: number; trays?: number; f?: number }> = ({ k = 1, riffle = 0, trays = 4, f = 0 }) => {
+/** `perTray` (2026-12-14): cards in a full tray (default 30); 110 packs them tight as real card trays were.
+ * `table` (2026-12-14): false leaves the table out, so trays can be placed (and moved) one by one on a shared table. */
+export const CardBoxes: React.FC<{ k?: number; riffle?: number; trays?: number; f?: number; perTray?: number; table?: boolean }> = ({ k = 1, riffle = 0, trays = 4, f = 0, perTray = 30, table: withTable = true }) => {
   const card = useMemo(() => paintedMetal("#efe2b8"), []);
   const tray = useMemo(() => mat("clay", "#6b4a2b"), []);
   const table = useMemo(() => mat("clay", "#5a4632"), []);
   return (
     <group>
-      <BB args={[1.6, 0.05, 0.7]} radius={0.01} position={[0, -0.025, 0]} material={table} />
+      {withTable && <BB args={[1.6, 0.05, 0.7]} radius={0.01} position={[0, -0.025, 0]} material={table} />}
       {Array.from({ length: trays }, (_, t) => {
         const z = -0.24 + t * (0.48 / Math.max(1, trays - 1));
-        const nCards = Math.round(30 * c01(k));
+        const nCards = Math.round(perTray * c01(k));
         return (
           <group key={t} position={[0, 0, z]}>
             <BB args={[1.4, 0.06, 0.11]} radius={0.008} position={[0, 0.03, 0]} material={tray} />
             {Array.from({ length: nCards }, (_, i) => {
-              const x = -0.66 + i * 0.044;
-              const flip = c01(riffle * 30 - i) * (1 - c01(riffle * 30 - i - 3));
+              const x = -0.66 + i * (1.32 / perTray);
+              const flip = c01(riffle * perTray - i) * (1 - c01(riffle * perTray - i - 3 * perTray / 30));
               return <mesh key={i} position={[x, 0.1, 0]} rotation-z={-0.18 - 0.5 * flip + 0.02 * Math.sin(f / 9 + i)} material={card}><boxGeometry args={[0.004, 0.09, 0.09]} /></mesh>;
             })}
           </group>
