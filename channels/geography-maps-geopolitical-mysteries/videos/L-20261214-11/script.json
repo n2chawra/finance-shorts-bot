@@ -1,0 +1,8734 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261214-11",
+ "seed": 214111,
+ "title": "Every Country vs 5 Real Map Rules: Only 1 Survives",
+ "story": "long_elimination",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "explorer",
+  "key": "D",
+  "bpm": 76
+ },
+ "feed_id": "2026-12-08-five-real-map-rules",
+ "hook_style": "challenge",
+ "cta": "Which round did your country fall in? Say it below",
+ "shape": "the-race",
+ "structure": {
+  "progress": {
+   "kind": "rounds",
+   "steps": [
+    "People",
+    "Coastline",
+    "Land",
+    "Neighbours",
+    "Highest point"
+   ],
+   "label": "LEFT"
+  }
+ },
+ "tables": [
+  {
+   "name": "population",
+   "label": "Population",
+   "unit": "count",
+   "as_of": "2025",
+   "source": "CIA World Factbook (final edition, 2025 estimates)",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2025/field/population",
+   "values": {
+    "Afghanistan": 49474805,
+    "Albania": 2551837,
+    "Algeria": 47735685,
+    "Andorra": 85370,
+    "Angola": 38984796,
+    "Antigua and Barb.": 102634,
+    "Argentina": 45418098,
+    "Armenia": 2963837,
+    "Australia": 27490921,
+    "Austria": 9174390,
+    "Azerbaijan": 10694370,
+    "Bahamas": 415306,
+    "Bahrain": 1566888,
+    "Bangladesh": 174370536,
+    "Barbados": 304139,
+    "Belarus": 9460972,
+    "Belgium": 11960170,
+    "Belize": 421960,
+    "Benin": 15186090,
+    "Bhutan": 892877,
+    "Bolivia": 12436103,
+    "Bosnia and Herz.": 3653499,
+    "Botswana": 2521534,
+    "Brazil": 221359387,
+    "Brunei": 491900,
+    "Bulgaria": 6737997,
+    "Burkina Faso": 23490300,
+    "Burundi": 13590102,
+    "Cabo Verde": 611014,
+    "Cambodia": 17230333,
+    "Cameroon": 31518954,
+    "Canada": 39187155,
+    "Central African Rep.": 5750570,
+    "Chad": 19674004,
+    "Chile": 19091343,
+    "China": 1407181209,
+    "Colombia": 49842298,
+    "Comoros": 911707,
+    "Congo": 6097665,
+    "Costa Rica": 5304932,
+    "Croatia": 4071208,
+    "Cuba": 10059519,
+    "Cyprus": 1332293,
+    "Czechia": 10838703,
+    "Côte d'Ivoire": 31855971,
+    "Dem. Rep. Congo": 119038825,
+    "Denmark": 6051491,
+    "Djibouti": 1013703,
+    "Dominica": 74661,
+    "Dominican Rep.": 10899292,
+    "Ecuador": 18479841,
+    "Egypt": 112870457,
+    "El Salvador": 6334723,
+    "Eq. Guinea": 1795834,
+    "Eritrea": 6416435,
+    "Estonia": 1340478,
+    "Ethiopia": 121372632,
+    "Fiji": 951611,
+    "Finland": 5550449,
+    "France": 68512806,
+    "Gabon": 2513738,
+    "Gambia": 2523327,
+    "Georgia": 4900961,
+    "Germany": 84012284,
+    "Ghana": 35336133,
+    "Greece": 10424536,
+    "Grenada": 114621,
+    "Guatemala": 18255216,
+    "Guinea": 14374590,
+    "Guinea-Bissau": 2132325,
+    "Guyana": 794099,
+    "Haiti": 11898812,
+    "Honduras": 9529188,
+    "Hungary": 9855745,
+    "Iceland": 364036,
+    "India": 1419316933,
+    "Indonesia": 283587097,
+    "Iran": 89177357,
+    "Iraq": 42917742,
+    "Ireland": 5233461,
+    "Israel": 9402617,
+    "Italy": 60924851,
+    "Jamaica": 2938503,
+    "Japan": 123201945,
+    "Jordan": 11312507,
+    "Kazakhstan": 20432662,
+    "Kenya": 55751717,
+    "Kiribati": 116545,
+    "Kosovo": 1977093,
+    "Kuwait": 3172511,
+    "Kyrgyzstan": 6219751,
+    "Laos": 7953556,
+    "Latvia": 1888439,
+    "Lebanon": 5364482,
+    "Lesotho": 2222962,
+    "Liberia": 5563541,
+    "Libya": 7361263,
+    "Liechtenstein": 40547,
+    "Lithuania": 2815687,
+    "Luxembourg": 671254,
+    "Macedonia": 2137556,
+    "Madagascar": 31345040,
+    "Malawi": 21763309,
+    "Malaysia": 34905275,
+    "Maldives": 388858,
+    "Mali": 22634423,
+    "Malta": 521828,
+    "Marshall Is.": 82011,
+    "Mauritania": 5202109,
+    "Mauritius": 1311375,
+    "Mexico": 130739927,
+    "Micronesia": 99603,
+    "Moldova": 3578930,
+    "Monaco": 32047,
+    "Mongolia": 3281676,
+    "Montenegro": 599849,
+    "Morocco": 37387585,
+    "Mozambique": 34206144,
+    "Myanmar": 57931718,
+    "Namibia": 2852777,
+    "Nauru": 9930,
+    "Nepal": 31334402,
+    "Netherlands": 17833885,
+    "New Zealand": 5161211,
+    "Nicaragua": 6739380,
+    "Niger": 27322555,
+    "Nigeria": 244344065,
+    "North Korea": 26402841,
+    "Norway": 5509733,
+    "Oman": 3969824,
+    "Pakistan": 257047044,
+    "Palau": 21947,
+    "Panama": 4536008,
+    "Papua New Guinea": 10273996,
+    "Paraguay": 7604044,
+    "Peru": 32768614,
+    "Philippines": 118277063,
+    "Poland": 38746310,
+    "Portugal": 10194277,
+    "Qatar": 2568426,
+    "Romania": 18148155,
+    "Russia": 140134279,
+    "Rwanda": 13623302,
+    "S. Sudan": 12703714,
+    "Saint Lucia": 168462,
+    "Samoa": 210223,
+    "San Marino": 35291,
+    "Saudi Arabia": 36544431,
+    "Senegal": 18847519,
+    "Serbia": 6652212,
+    "Seychelles": 98187,
+    "Sierra Leone": 9331203,
+    "Singapore": 6080545,
+    "Slovakia": 5563649,
+    "Slovenia": 2097893,
+    "Solomon Is.": 738774,
+    "Somalia": 20324160,
+    "South Africa": 61089926,
+    "South Korea": 51486343,
+    "Spain": 47280433,
+    "Sri Lanka": 22050561,
+    "St. Kitts and Nevis": 55434,
+    "St. Vin. and Gren.": 100647,
+    "Sudan": 50467278,
+    "Suriname": 653605,
+    "Sweden": 10643745,
+    "Switzerland": 8925741,
+    "Syria": 24261882,
+    "São Tomé and Principe": 223561,
+    "Taiwan": 23600776,
+    "Tajikistan": 10593876,
+    "Tanzania": 69145464,
+    "Thailand": 70025248,
+    "Timor-Leste": 1404785,
+    "Togo": 9143439,
+    "Tonga": 104519,
+    "Trinidad and Tobago": 1410170,
+    "Tunisia": 11962995,
+    "Turkey": 84625585,
+    "Turkmenistan": 5744151,
+    "Uganda": 50863850,
+    "Ukraine": 35661826,
+    "United Arab Emirates": 10093593,
+    "United Kingdom": 68751311,
+    "United States of America": 338016259,
+    "Uruguay": 3449444,
+    "Uzbekistan": 37015151,
+    "Vanuatu": 318007,
+    "Vatican": 1000,
+    "Venezuela": 31755435,
+    "Vietnam": 106688169,
+    "Yemen": 34505496,
+    "Zambia": 22021971,
+    "Zimbabwe": 17472752,
+    "eSwatini": 1137268
+   },
+   "factbook": "population"
+  },
+  {
+   "name": "area",
+   "label": "Total area, sq km",
+   "unit": "km2",
+   "as_of": "2025",
+   "source": "CIA World Factbook (final edition, 2025 estimates)",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2025/field/area",
+   "values": {
+    "Afghanistan": 652230,
+    "Albania": 28748,
+    "Algeria": 2381740,
+    "Andorra": 468,
+    "Angola": 1246700,
+    "Antigua and Barb.": 443,
+    "Argentina": 2780400,
+    "Armenia": 29743,
+    "Australia": 7741220,
+    "Austria": 83871,
+    "Azerbaijan": 86600,
+    "Bahamas": 13880,
+    "Bahrain": 760,
+    "Bangladesh": 148460,
+    "Barbados": 430,
+    "Belarus": 207600,
+    "Belgium": 30528,
+    "Belize": 22966,
+    "Benin": 112622,
+    "Bhutan": 38394,
+    "Bolivia": 1098581,
+    "Bosnia and Herz.": 51197,
+    "Botswana": 581730,
+    "Brazil": 8515770,
+    "Brunei": 5765,
+    "Bulgaria": 110879,
+    "Burkina Faso": 274200,
+    "Burundi": 27830,
+    "Cabo Verde": 4033,
+    "Cambodia": 181035,
+    "Cameroon": 475440,
+    "Canada": 9984670,
+    "Central African Rep.": 622984,
+    "Chad": 1.284,
+    "Chile": 756102,
+    "China": 9596960,
+    "Colombia": 1138910,
+    "Comoros": 2235,
+    "Congo": 342000,
+    "Costa Rica": 51100,
+    "Croatia": 56594,
+    "Cuba": 110860,
+    "Cyprus": 9251,
+    "Czechia": 78867,
+    "Côte d'Ivoire": 322463,
+    "Dem. Rep. Congo": 2344858,
+    "Denmark": 43094,
+    "Djibouti": 23200,
+    "Dominica": 751,
+    "Dominican Rep.": 48670,
+    "Ecuador": 283561,
+    "Egypt": 1001450,
+    "El Salvador": 21041,
+    "Eq. Guinea": 28051,
+    "Eritrea": 117600,
+    "Estonia": 45228,
+    "Ethiopia": 1104300,
+    "Fiji": 18274,
+    "Finland": 338145,
+    "France": 643801,
+    "Gabon": 267667,
+    "Gambia": 11300,
+    "Georgia": 69700,
+    "Germany": 357022,
+    "Ghana": 238533,
+    "Greece": 131957,
+    "Grenada": 344,
+    "Guatemala": 108889,
+    "Guinea": 245857,
+    "Guinea-Bissau": 36125,
+    "Guyana": 214969,
+    "Haiti": 27750,
+    "Honduras": 112090,
+    "Hungary": 93028,
+    "Iceland": 103000,
+    "India": 3287263,
+    "Indonesia": 1904569,
+    "Iran": 1648195,
+    "Iraq": 438317,
+    "Ireland": 70273,
+    "Israel": 21937,
+    "Italy": 301340,
+    "Jamaica": 10991,
+    "Japan": 377915,
+    "Jordan": 89342,
+    "Kazakhstan": 2724900,
+    "Kenya": 580367,
+    "Kiribati": 811,
+    "Kosovo": 10887,
+    "Kuwait": 17818,
+    "Kyrgyzstan": 199951,
+    "Laos": 236800,
+    "Latvia": 64589,
+    "Lebanon": 10400,
+    "Lesotho": 30355,
+    "Liberia": 111369,
+    "Libya": 1759540,
+    "Liechtenstein": 160,
+    "Lithuania": 65300,
+    "Luxembourg": 2586,
+    "Macedonia": 25713,
+    "Madagascar": 587041,
+    "Malawi": 118484,
+    "Malaysia": 329847,
+    "Maldives": 298,
+    "Mali": 1240192,
+    "Malta": 316,
+    "Marshall Is.": 181,
+    "Mauritania": 1030700,
+    "Mauritius": 2040,
+    "Mexico": 1964375,
+    "Micronesia": 702,
+    "Moldova": 33851,
+    "Monaco": 2,
+    "Mongolia": 1564116,
+    "Montenegro": 13812,
+    "Morocco": 716550,
+    "Mozambique": 799380,
+    "Myanmar": 676578,
+    "Namibia": 824292,
+    "Nauru": 21,
+    "Nepal": 147181,
+    "Netherlands": 41543,
+    "New Zealand": 268838,
+    "Nicaragua": 130370,
+    "Niger": 1.267,
+    "Nigeria": 923768,
+    "North Korea": 120538,
+    "Norway": 323802,
+    "Oman": 309500,
+    "Pakistan": 796095,
+    "Palau": 459,
+    "Panama": 75420,
+    "Papua New Guinea": 462840,
+    "Paraguay": 406752,
+    "Peru": 1285216,
+    "Philippines": 300000,
+    "Poland": 312685,
+    "Portugal": 92090,
+    "Qatar": 11586,
+    "Romania": 238391,
+    "Russia": 17098242,
+    "Rwanda": 26338,
+    "S. Sudan": 644329,
+    "Saint Lucia": 616,
+    "Samoa": 2831,
+    "San Marino": 61,
+    "Saudi Arabia": 2149690,
+    "Senegal": 196722,
+    "Serbia": 77474,
+    "Seychelles": 455,
+    "Sierra Leone": 71740,
+    "Singapore": 719,
+    "Slovakia": 49035,
+    "Slovenia": 20273,
+    "Solomon Is.": 28896,
+    "Somalia": 637657,
+    "South Africa": 1219090,
+    "South Korea": 99720,
+    "Spain": 505370,
+    "Sri Lanka": 65610,
+    "St. Kitts and Nevis": 261,
+    "St. Vin. and Gren.": 389,
+    "Sudan": 1861484,
+    "Suriname": 163820,
+    "Sweden": 450295,
+    "Switzerland": 41277,
+    "Syria": 187437,
+    "São Tomé and Principe": 964,
+    "Taiwan": 35980,
+    "Tajikistan": 144100,
+    "Tanzania": 947300,
+    "Thailand": 513120,
+    "Timor-Leste": 14874,
+    "Togo": 56785,
+    "Tonga": 747,
+    "Trinidad and Tobago": 5128,
+    "Tunisia": 163610,
+    "Turkey": 783562,
+    "Turkmenistan": 488100,
+    "Uganda": 241038,
+    "Ukraine": 603550,
+    "United Arab Emirates": 83600,
+    "United Kingdom": 243610,
+    "United States of America": 9833517,
+    "Uruguay": 176215,
+    "Uzbekistan": 447400,
+    "Vanuatu": 12189,
+    "Vatican": 0,
+    "Venezuela": 912050,
+    "Vietnam": 331210,
+    "W. Sahara": 266000,
+    "Yemen": 527968,
+    "Zambia": 752618,
+    "Zimbabwe": 390757,
+    "eSwatini": 17364
+   },
+   "factbook": "area"
+  },
+  {
+   "name": "coastline",
+   "label": "Coastline, km",
+   "unit": "km",
+   "as_of": "2025",
+   "source": "CIA World Factbook (final edition, 2025 estimates)",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2025/field/coastline",
+   "values": {
+    "Afghanistan": 0,
+    "Albania": 362,
+    "Algeria": 998,
+    "Andorra": 0,
+    "Angola": 1600,
+    "Antigua and Barb.": 153,
+    "Argentina": 4989,
+    "Armenia": 0,
+    "Australia": 25760,
+    "Austria": 0,
+    "Azerbaijan": 0,
+    "Bahamas": 3542,
+    "Bahrain": 161,
+    "Bangladesh": 580,
+    "Barbados": 97,
+    "Belarus": 0,
+    "Belgium": 66.5,
+    "Belize": 386,
+    "Benin": 121,
+    "Bhutan": 0,
+    "Bolivia": 0,
+    "Bosnia and Herz.": 20,
+    "Botswana": 0,
+    "Brazil": 7491,
+    "Brunei": 161,
+    "Bulgaria": 354,
+    "Burkina Faso": 0,
+    "Burundi": 0,
+    "Cabo Verde": 965,
+    "Cambodia": 443,
+    "Cameroon": 402,
+    "Canada": 202080,
+    "Central African Rep.": 0,
+    "Chad": 0,
+    "Chile": 6435,
+    "China": 14500,
+    "Colombia": 3208,
+    "Comoros": 340,
+    "Congo": 169,
+    "Costa Rica": 1290,
+    "Croatia": 5835,
+    "Cuba": 3735,
+    "Cyprus": 648,
+    "Czechia": 0,
+    "Côte d'Ivoire": 515,
+    "Dem. Rep. Congo": 37,
+    "Denmark": 7314,
+    "Djibouti": 314,
+    "Dominica": 148,
+    "Dominican Rep.": 1288,
+    "Ecuador": 2237,
+    "Egypt": 2450,
+    "El Salvador": 307,
+    "Eq. Guinea": 296,
+    "Eritrea": 2234,
+    "Estonia": 3794,
+    "Ethiopia": 0,
+    "Fiji": 1129,
+    "Finland": 1250,
+    "France": 4853,
+    "Gabon": 885,
+    "Gambia": 80,
+    "Georgia": 310,
+    "Germany": 2389,
+    "Ghana": 539,
+    "Greece": 13676,
+    "Grenada": 121,
+    "Guatemala": 400,
+    "Guinea": 320,
+    "Guinea-Bissau": 350,
+    "Guyana": 459,
+    "Haiti": 1771,
+    "Honduras": 823,
+    "Hungary": 0,
+    "Iceland": 4970,
+    "India": 7000,
+    "Indonesia": 54716,
+    "Iran": 2440,
+    "Iraq": 58,
+    "Ireland": 1448,
+    "Israel": 273,
+    "Italy": 7600,
+    "Jamaica": 1022,
+    "Japan": 29751,
+    "Jordan": 26,
+    "Kazakhstan": 0,
+    "Kenya": 536,
+    "Kiribati": 1143,
+    "Kosovo": 0,
+    "Kuwait": 499,
+    "Kyrgyzstan": 0,
+    "Laos": 0,
+    "Latvia": 498,
+    "Lebanon": 225,
+    "Lesotho": 0,
+    "Liberia": 579,
+    "Libya": 1770,
+    "Liechtenstein": 0,
+    "Lithuania": 90,
+    "Luxembourg": 0,
+    "Macedonia": 0,
+    "Madagascar": 4828,
+    "Malawi": 0,
+    "Malaysia": 4675,
+    "Maldives": 644,
+    "Mali": 0,
+    "Malta": 196.8,
+    "Marshall Is.": 370.4,
+    "Mauritania": 754,
+    "Mauritius": 177,
+    "Mexico": 9330,
+    "Micronesia": 6112,
+    "Moldova": 0,
+    "Monaco": 4.1,
+    "Mongolia": 0,
+    "Montenegro": 293.5,
+    "Morocco": 2945,
+    "Mozambique": 2470,
+    "Myanmar": 1930,
+    "Namibia": 1572,
+    "Nauru": 30,
+    "Nepal": 0,
+    "Netherlands": 451,
+    "New Zealand": 15134,
+    "Nicaragua": 910,
+    "Niger": 0,
+    "Nigeria": 853,
+    "North Korea": 2495,
+    "Norway": 25148,
+    "Oman": 2092,
+    "Pakistan": 1046,
+    "Palau": 1519,
+    "Panama": 2490,
+    "Papua New Guinea": 5152,
+    "Paraguay": 0,
+    "Peru": 2414,
+    "Philippines": 36289,
+    "Poland": 440,
+    "Portugal": 1793,
+    "Qatar": 563,
+    "Romania": 225,
+    "Russia": 37653,
+    "Rwanda": 0,
+    "S. Sudan": 0,
+    "Saint Lucia": 158,
+    "Samoa": 403,
+    "San Marino": 0,
+    "Saudi Arabia": 2640,
+    "Senegal": 531,
+    "Serbia": 0,
+    "Seychelles": 491,
+    "Sierra Leone": 402,
+    "Singapore": 193,
+    "Slovakia": 0,
+    "Slovenia": 46.6,
+    "Solomon Is.": 5313,
+    "Somalia": 3025,
+    "South Africa": 2798,
+    "South Korea": 2413,
+    "Spain": 4964,
+    "Sri Lanka": 1340,
+    "St. Kitts and Nevis": 135,
+    "St. Vin. and Gren.": 84,
+    "Sudan": 853,
+    "Suriname": 386,
+    "Sweden": 3218,
+    "Switzerland": 0,
+    "Syria": 193,
+    "São Tomé and Principe": 209,
+    "Taiwan": 1566.3,
+    "Tajikistan": 0,
+    "Tanzania": 1424,
+    "Thailand": 3219,
+    "Timor-Leste": 706,
+    "Togo": 56,
+    "Tonga": 419,
+    "Trinidad and Tobago": 362,
+    "Tunisia": 1148,
+    "Turkey": 7200,
+    "Turkmenistan": 0,
+    "Uganda": 0,
+    "Ukraine": 2782,
+    "United Arab Emirates": 1318,
+    "United Kingdom": 12429,
+    "United States of America": 19924,
+    "Uruguay": 660,
+    "Uzbekistan": 0,
+    "Vanuatu": 2528,
+    "Vatican": 0,
+    "Venezuela": 2800,
+    "Vietnam": 3444,
+    "W. Sahara": 1110,
+    "Yemen": 1906,
+    "Zambia": 0,
+    "Zimbabwe": 0,
+    "eSwatini": 0
+   },
+   "factbook": "coastline"
+  },
+  {
+   "name": "neighbours",
+   "label": "Countries it borders",
+   "unit": "count",
+   "as_of": "2025",
+   "source": "CIA World Factbook (final edition, 2025 estimates)",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2025/field/land-boundaries",
+   "values": {
+    "Afghanistan": 6,
+    "Albania": 4,
+    "Algeria": 6,
+    "Andorra": 2,
+    "Angola": 4,
+    "Antigua and Barb.": 0,
+    "Argentina": 5,
+    "Armenia": 4,
+    "Australia": 0,
+    "Austria": 8,
+    "Azerbaijan": 5,
+    "Bahamas": 0,
+    "Bahrain": 0,
+    "Bangladesh": 2,
+    "Barbados": 0,
+    "Belarus": 5,
+    "Belgium": 4,
+    "Belize": 2,
+    "Benin": 4,
+    "Bhutan": 2,
+    "Bolivia": 5,
+    "Bosnia and Herz.": 3,
+    "Botswana": 4,
+    "Brazil": 10,
+    "Brunei": 1,
+    "Bulgaria": 5,
+    "Burkina Faso": 6,
+    "Burundi": 3,
+    "Cabo Verde": 0,
+    "Cambodia": 3,
+    "Cameroon": 6,
+    "Canada": 2,
+    "Central African Rep.": 5,
+    "Chad": 6,
+    "Chile": 3,
+    "China": 14,
+    "Colombia": 5,
+    "Comoros": 0,
+    "Congo": 5,
+    "Costa Rica": 2,
+    "Croatia": 6,
+    "Cuba": 1,
+    "Czechia": 4,
+    "Côte d'Ivoire": 5,
+    "Dem. Rep. Congo": 9,
+    "Denmark": 2,
+    "Djibouti": 3,
+    "Dominica": 0,
+    "Dominican Rep.": 1,
+    "Ecuador": 2,
+    "Egypt": 4,
+    "El Salvador": 2,
+    "Eq. Guinea": 2,
+    "Eritrea": 3,
+    "Estonia": 2,
+    "Ethiopia": 6,
+    "Fiji": 0,
+    "Finland": 3,
+    "France": 8,
+    "Gabon": 3,
+    "Gambia": 1,
+    "Georgia": 4,
+    "Germany": 9,
+    "Ghana": 3,
+    "Greece": 4,
+    "Grenada": 0,
+    "Guatemala": 4,
+    "Guinea": 6,
+    "Guinea-Bissau": 2,
+    "Guyana": 3,
+    "Haiti": 1,
+    "Honduras": 3,
+    "Hungary": 7,
+    "Iceland": 0,
+    "India": 6,
+    "Indonesia": 3,
+    "Iran": 7,
+    "Iraq": 6,
+    "Ireland": 1,
+    "Israel": 6,
+    "Italy": 6,
+    "Jamaica": 0,
+    "Japan": 0,
+    "Jordan": 5,
+    "Kazakhstan": 5,
+    "Kenya": 5,
+    "Kiribati": 0,
+    "Kosovo": 4,
+    "Kuwait": 2,
+    "Kyrgyzstan": 4,
+    "Laos": 5,
+    "Latvia": 4,
+    "Lebanon": 2,
+    "Lesotho": 1,
+    "Liberia": 3,
+    "Libya": 6,
+    "Liechtenstein": 2,
+    "Lithuania": 4,
+    "Luxembourg": 3,
+    "Macedonia": 5,
+    "Madagascar": 0,
+    "Malawi": 3,
+    "Malaysia": 3,
+    "Maldives": 0,
+    "Mali": 6,
+    "Malta": 0,
+    "Marshall Is.": 0,
+    "Mauritania": 4,
+    "Mauritius": 0,
+    "Mexico": 3,
+    "Micronesia": 0,
+    "Moldova": 2,
+    "Monaco": 1,
+    "Mongolia": 2,
+    "Montenegro": 6,
+    "Morocco": 3,
+    "Mozambique": 6,
+    "Myanmar": 5,
+    "Namibia": 4,
+    "Nauru": 0,
+    "Nepal": 2,
+    "Netherlands": 2,
+    "New Zealand": 0,
+    "Nicaragua": 2,
+    "Niger": 7,
+    "Nigeria": 4,
+    "North Korea": 3,
+    "Norway": 3,
+    "Oman": 3,
+    "Pakistan": 4,
+    "Palau": 0,
+    "Panama": 2,
+    "Papua New Guinea": 1,
+    "Paraguay": 3,
+    "Peru": 5,
+    "Philippines": 0,
+    "Poland": 6,
+    "Portugal": 1,
+    "Qatar": 1,
+    "Romania": 5,
+    "Russia": 14,
+    "Rwanda": 4,
+    "S. Sudan": 6,
+    "Saint Lucia": 0,
+    "Samoa": 0,
+    "San Marino": 1,
+    "Saudi Arabia": 7,
+    "Senegal": 5,
+    "Serbia": 9,
+    "Seychelles": 0,
+    "Sierra Leone": 2,
+    "Singapore": 0,
+    "Slovakia": 5,
+    "Slovenia": 4,
+    "Solomon Is.": 0,
+    "Somalia": 3,
+    "South Africa": 6,
+    "South Korea": 1,
+    "Spain": 5,
+    "Sri Lanka": 0,
+    "St. Kitts and Nevis": 0,
+    "St. Vin. and Gren.": 0,
+    "Sudan": 7,
+    "Suriname": 3,
+    "Sweden": 2,
+    "Switzerland": 5,
+    "Syria": 5,
+    "São Tomé and Principe": 0,
+    "Taiwan": 0,
+    "Tajikistan": 4,
+    "Tanzania": 8,
+    "Thailand": 4,
+    "Timor-Leste": 1,
+    "Togo": 3,
+    "Tonga": 0,
+    "Trinidad and Tobago": 0,
+    "Tunisia": 2,
+    "Turkey": 8,
+    "Turkmenistan": 4,
+    "Uganda": 5,
+    "Ukraine": 6,
+    "United Arab Emirates": 2,
+    "United Kingdom": 1,
+    "United States of America": 2,
+    "Uruguay": 2,
+    "Uzbekistan": 5,
+    "Vanuatu": 0,
+    "Vatican": 1,
+    "Venezuela": 3,
+    "Vietnam": 3,
+    "W. Sahara": 1,
+    "Yemen": 2,
+    "Zambia": 8,
+    "Zimbabwe": 4,
+    "eSwatini": 2
+   },
+   "factbook": "neighbours"
+  },
+  {
+   "name": "highest_point",
+   "label": "Highest point, m",
+   "unit": "m",
+   "as_of": "2025",
+   "source": "CIA World Factbook (final edition, 2025 estimates)",
+   "url": "https://www.cia.gov/the-world-factbook/about/archives/2025/field/elevation",
+   "values": {
+    "Afghanistan": 7492,
+    "Albania": 2764,
+    "Algeria": 2908,
+    "Andorra": 2946,
+    "Angola": 2620,
+    "Antigua and Barb.": 402,
+    "Argentina": 6962,
+    "Armenia": 4090,
+    "Australia": 2228,
+    "Austria": 3798,
+    "Azerbaijan": 4466,
+    "Bahamas": 64,
+    "Bahrain": 135,
+    "Bangladesh": 1060,
+    "Barbados": 336,
+    "Belarus": 346,
+    "Belgium": 694,
+    "Belize": 1124,
+    "Benin": 675,
+    "Bhutan": 7570,
+    "Bolivia": 6542,
+    "Bosnia and Herz.": 2386,
+    "Botswana": 1495,
+    "Brazil": 2994,
+    "Brunei": 1850,
+    "Bulgaria": 2925,
+    "Burkina Faso": 749,
+    "Burundi": 2685,
+    "Cabo Verde": 2829,
+    "Cambodia": 1810,
+    "Cameroon": 4045,
+    "Canada": 5959,
+    "Central African Rep.": 1410,
+    "Chad": 3445,
+    "Chile": 6893,
+    "China": 8849,
+    "Colombia": 5730,
+    "Comoros": 2360,
+    "Congo": 1020,
+    "Costa Rica": 3819,
+    "Croatia": 1831,
+    "Cuba": 1974,
+    "Cyprus": 1951,
+    "Czechia": 1602,
+    "Côte d'Ivoire": 1752,
+    "Dem. Rep. Congo": 5110,
+    "Denmark": 171,
+    "Djibouti": 2021,
+    "Dominica": 1447,
+    "Dominican Rep.": 3098,
+    "Ecuador": 6267,
+    "Egypt": 2629,
+    "El Salvador": 2730,
+    "Eq. Guinea": 3008,
+    "Eritrea": 3018,
+    "Estonia": 318,
+    "Ethiopia": 4550,
+    "Fiji": 1324,
+    "Finland": 1328,
+    "France": 4810,
+    "Gabon": 1050,
+    "Gambia": 63,
+    "Georgia": 5193,
+    "Germany": 2963,
+    "Ghana": 885,
+    "Greece": 2917,
+    "Grenada": 840,
+    "Guatemala": 4220,
+    "Guinea": 1752,
+    "Guinea-Bissau": 277,
+    "Guyana": 2775,
+    "Haiti": 2674,
+    "Honduras": 2870,
+    "Hungary": 1014,
+    "Iceland": 2110,
+    "India": 8586,
+    "Indonesia": 4884,
+    "Iran": 5625,
+    "Iraq": 3611,
+    "Ireland": 1041,
+    "Israel": 2224,
+    "Italy": 4748,
+    "Jamaica": 2256,
+    "Japan": 3776,
+    "Jordan": 1854,
+    "Kazakhstan": 7010,
+    "Kenya": 5199,
+    "Kiribati": 81,
+    "Kosovo": 2656,
+    "Kuwait": 300,
+    "Kyrgyzstan": 7439,
+    "Laos": 2817,
+    "Latvia": 312,
+    "Lebanon": 3088,
+    "Lesotho": 3482,
+    "Liberia": 1447,
+    "Libya": 2267,
+    "Liechtenstein": 2599,
+    "Lithuania": 294,
+    "Luxembourg": 559,
+    "Macedonia": 2764,
+    "Madagascar": 2876,
+    "Malawi": 3002,
+    "Malaysia": 4095,
+    "Maldives": 5,
+    "Mali": 1155,
+    "Malta": 253,
+    "Marshall Is.": 14,
+    "Mauritania": 915,
+    "Mauritius": 828,
+    "Mexico": 5636,
+    "Micronesia": 782,
+    "Moldova": 430,
+    "Monaco": 162,
+    "Mongolia": 4374,
+    "Montenegro": 2534,
+    "Morocco": 4165,
+    "Mozambique": 2436,
+    "Myanmar": 5870,
+    "Namibia": 2573,
+    "Nauru": 70,
+    "Nepal": 8849,
+    "Netherlands": 862,
+    "New Zealand": 3724,
+    "Nicaragua": 2085,
+    "Niger": 2022,
+    "Nigeria": 2419,
+    "North Korea": 2744,
+    "Norway": 2469,
+    "Oman": 3004,
+    "Pakistan": 8611,
+    "Palau": 242,
+    "Panama": 3475,
+    "Papua New Guinea": 4509,
+    "Paraguay": 842,
+    "Peru": 6746,
+    "Philippines": 2954,
+    "Poland": 2499,
+    "Portugal": 2351,
+    "Qatar": 103,
+    "Romania": 2544,
+    "Russia": 5642,
+    "Rwanda": 4519,
+    "S. Sudan": 3187,
+    "Saint Lucia": 948,
+    "Samoa": 1857,
+    "San Marino": 739,
+    "Saudi Arabia": 3000,
+    "Senegal": 648,
+    "Serbia": 2169,
+    "Seychelles": 905,
+    "Sierra Leone": 1948,
+    "Singapore": 166,
+    "Slovakia": 2655,
+    "Slovenia": 2864,
+    "Solomon Is.": 2335,
+    "Somalia": 2460,
+    "South Africa": 3450,
+    "South Korea": 1950,
+    "Spain": 3718,
+    "Sri Lanka": 2524,
+    "St. Kitts and Nevis": 1156,
+    "St. Vin. and Gren.": 1234,
+    "Sudan": 3042,
+    "Suriname": 1230,
+    "Sweden": 2100,
+    "Switzerland": 4634,
+    "Syria": 2814,
+    "São Tomé and Principe": 2024,
+    "Taiwan": 3952,
+    "Tajikistan": 7495,
+    "Tanzania": 5895,
+    "Thailand": 2565,
+    "Timor-Leste": 2963,
+    "Togo": 986,
+    "Tonga": 1046,
+    "Trinidad and Tobago": 940,
+    "Tunisia": 1544,
+    "Turkey": 5137,
+    "Turkmenistan": 3139,
+    "Uganda": 5110,
+    "Ukraine": 2061,
+    "United Arab Emirates": 1905,
+    "United Kingdom": 1345,
+    "United States of America": 6190,
+    "Uruguay": 514,
+    "Uzbekistan": 4643,
+    "Vanuatu": 1877,
+    "Vatican": 78,
+    "Venezuela": 4978,
+    "Vietnam": 3144,
+    "W. Sahara": 805,
+    "Yemen": 3666,
+    "Zambia": 2330,
+    "Zimbabwe": 2592,
+    "eSwatini": 1862
+   },
+   "factbook": "highest_point"
+  }
+ ],
+ "maths": [
+  {
+   "name": "cut",
+   "kind": "elimination",
+   "rounds": [
+    {
+     "table": "population",
+     "min": 10000000
+    },
+    {
+     "table": "coastline",
+     "min": 1000
+    },
+    {
+     "table": "area",
+     "min": 1000000
+    },
+    {
+     "table": "neighbours",
+     "min": 8
+    },
+    {
+     "table": "highest_point",
+     "min": 6000
+    }
+   ],
+   "picks": {
+    "everest": [
+     "highest_point",
+     "China"
+    ],
+    "russia_peak": [
+     "highest_point",
+     "Russia"
+    ],
+    "brazil_peak": [
+     "highest_point",
+     "Brazil"
+    ],
+    "algeria_coast": [
+     "coastline",
+     "Algeria"
+    ],
+    "nigeria_coast": [
+     "coastline",
+     "Nigeria"
+    ],
+    "drc_coast": [
+     "coastline",
+     "Dem. Rep. Congo"
+    ],
+    "us_nb": [
+     "neighbours",
+     "United States of America"
+    ],
+    "mexico_nb": [
+     "neighbours",
+     "Mexico"
+    ],
+    "india_nb": [
+     "neighbours",
+     "India"
+    ],
+    "indonesia_nb": [
+     "neighbours",
+     "Indonesia"
+    ],
+    "iran_nb": [
+     "neighbours",
+     "Iran"
+    ],
+    "brazil_nb": [
+     "neighbours",
+     "Brazil"
+    ],
+    "china_nb": [
+     "neighbours",
+     "China"
+    ]
+   },
+   "misses": {
+    "algeria": [
+     2,
+     "Algeria"
+    ],
+    "libya": [
+     1,
+     "Libya"
+    ],
+    "egypt": [
+     3,
+     "Egypt"
+    ],
+    "iran": [
+     4,
+     "Iran"
+    ],
+    "russia": [
+     5,
+     "Russia"
+    ]
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "Every country on Earth plays five rounds of real geography. Miss one number, and your country is deleted.",
+   "events": {
+    "every": {
+     "word": "Every"
+    },
+    "plays": {
+     "word": "plays"
+    },
+    "five": {
+     "word": "five"
+    },
+    "geography": {
+     "word": "geography"
+    },
+    "miss": {
+     "word": "Miss"
+    },
+    "number": {
+     "word": "number"
+    },
+    "deleted": {
+     "word": "deleted"
+    }
+   },
+   "params": {
+    "component": "Open",
+    "place": "the whole world map, every country in play painted gold, the first small countries already cracking off",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "deleted",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "the whole world map, every country painted gold with a calm face, the camera drifting east"
+     },
+     {
+      "at": "plays",
+      "what": "the faces look up and start to sweat as a game board's gold edge runs round the world"
+     },
+     {
+      "at": "five",
+      "what": "five round tokens drop onto the ocean one after another: a crowd, a wave, a tape, a handshake, a mountain"
+     },
+     {
+      "at": "geography",
+      "what": "the tokens bounce into a row along the top of the Atlantic"
+     },
+     {
+      "at": "miss",
+      "what": "Iceland cracks down the middle and drops into the sea"
+     },
+     {
+      "at": "number",
+      "what": "Malta and Luxembourg crack and tumble off the map"
+     },
+     {
+      "at": "deleted",
+      "what": "Jamaica and Fiji crack and fall, leaving dashed holes of sea"
+     }
+    ],
+    "things": [
+     "world map",
+     "every country in play",
+     "five round tokens",
+     "cracking countries"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       20
+      ],
+      "s": 300
+     },
+     {
+      "at": "deleted",
+      "c": [
+       -20,
+       30
+      ],
+      "s": 420
+     }
+    ],
+    "acts": [
+     {
+      "at": "five",
+      "do": "tokens",
+      "dur": 40
+     },
+     {
+      "at": "miss",
+      "do": "crack",
+      "names": [
+       "Iceland"
+      ]
+     },
+     {
+      "at": "number",
+      "do": "crack",
+      "names": [
+       "Malta",
+       "Luxembourg"
+      ]
+     },
+     {
+      "at": "deleted",
+      "do": "crack",
+      "names": [
+       "Jamaica",
+       "Fiji"
+      ]
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "step": 1,
+     "count": "{cut_start}",
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "open-cut",
+   "scene": "directed",
+   "role": "level",
+   "say": "One round deletes {cut_out_1} countries at once. In another, Algeria misses the line by just {cut_algeria}.",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "deletes": {
+     "word": "deletes"
+    },
+    "once": {
+     "word": "once"
+    },
+    "another": {
+     "word": "another"
+    },
+    "algeria": {
+     "word": "Algeria"
+    },
+    "misses": {
+     "word": "misses"
+    },
+    "line": {
+     "word": "line"
+    }
+   },
+   "params": {
+    "component": "Open",
+    "place": "a cold-open preview: the world's small countries breaking off in a wave, then Algeria's coast with a boat stopping short",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "another",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "a wave of small countries cracks across Europe from west to east"
+     },
+     {
+      "at": "deletes",
+      "what": "the cracked countries drop away into the sea, crying"
+     },
+     {
+      "at": "once",
+      "what": "a dust ring bursts where each one stood"
+     },
+     {
+      "at": "another",
+      "what": "the camera sweeps south across the Mediterranean to Africa"
+     },
+     {
+      "at": "algeria",
+      "what": "Algeria rises off the map with a worried face"
+     },
+     {
+      "at": "misses",
+      "what": "a small boat sails along Algeria's coast and stops just short of the buoy at the end"
+     },
+     {
+      "at": "line",
+      "what": "the boat bobs at the end of its wake, the buoy out of reach"
+     }
+    ],
+    "things": [
+     "wave of small countries",
+     "algeria",
+     "boat on the coast",
+     "finish buoy"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       12,
+       50
+      ],
+      "s": 900
+     },
+     {
+      "at": "another",
+      "fit": [
+       "Algeria"
+      ],
+      "pad": 200
+     }
+    ],
+    "acts": [
+     {
+      "at": "one",
+      "do": "crack",
+      "names": [
+       "Ireland",
+       "Denmark",
+       "Switzerland",
+       "Austria",
+       "Slovakia",
+       "Hungary",
+       "Croatia",
+       "Serbia"
+      ],
+      "dur": 40,
+      "order": "west"
+     },
+     {
+      "at": "algeria",
+      "do": "rise",
+      "name": "Algeria"
+     },
+     {
+      "at": "misses",
+      "do": "boat",
+      "route": "algeria",
+      "stop": 0.93,
+      "dur": 50
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Algeria",
+      "title": "ALGERIA",
+      "sub": "Misses by {cut_algeria}"
+     }
+    }
+   }
+  },
+  {
+   "id": "open-last",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the last country standing is saved by one mountain, {cut_everest} tall.",
+   "events": {
+    "last": {
+     "word": "last"
+    },
+    "standing": {
+     "word": "standing"
+    },
+    "saved": {
+     "word": "saved"
+    },
+    "mountain": {
+     "word": "mountain"
+    }
+   },
+   "params": {
+    "component": "Open",
+    "place": "a cold-open preview: the world map emptied to one giant in Asia, a mountain rising out of it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "mountain",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "last",
+      "what": "the camera pulls back over an almost empty world, one country left in Asia"
+     },
+     {
+      "at": "standing",
+      "what": "the last country breathes, proud, under a soft gold halo"
+     },
+     {
+      "at": "saved",
+      "what": "a snowy mountain pushes up out of its southern edge"
+     },
+     {
+      "at": "mountain",
+      "what": "a tiny climber plants a flag on the summit, its sign showing the height"
+     }
+    ],
+    "things": [
+     "last country",
+     "snowy mountain",
+     "climber",
+     "height sign"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       80,
+       30
+      ],
+      "s": 520
+     },
+     {
+      "at": "mountain",
+      "c": [
+       87,
+       29
+      ],
+      "s": 1500
+     }
+    ],
+    "acts": [
+     {
+      "at": null,
+      "do": "only",
+      "names": [
+       "China"
+      ]
+     },
+     {
+      "at": "standing",
+      "do": "hi",
+      "names": [
+       "China"
+      ]
+     },
+     {
+      "at": "saved",
+      "do": "peak",
+      "ll": [
+       86.9,
+       27.99
+      ],
+      "fig": "everest"
+     }
+    ],
+    "hud": {
+     "card": false
+    },
+    "fig": {
+     "everest": "{cut_everest}"
+    }
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "say": "People, coastline, land, neighbours, and the highest point. Five real numbers, measured by the CIA World Factbook.",
+   "events": {
+    "people": {
+     "word": "People"
+    },
+    "coastline": {
+     "word": "coastline"
+    },
+    "land": {
+     "word": "land"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "real": {
+     "word": "real"
+    },
+    "measured": {
+     "word": "measured"
+    },
+    "factbook": {
+     "word": "Factbook"
+    }
+   },
+   "params": {
+    "component": "Open",
+    "place": "the five rules hanging as signs over the full world map, each entering on its word",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "measured",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "people",
+      "what": "a crowd of dots streams into India and China"
+     },
+     {
+      "at": "coastline",
+      "what": "a boat sails along Australia's coast, leaving a white wake"
+     },
+     {
+      "at": "land",
+      "what": "a surveyor's tape unrolls across Russia"
+     },
+     {
+      "at": "neighbours",
+      "what": "hands reach across Brazil's borders to its neighbours"
+     },
+     {
+      "at": "highest",
+      "what": "a peak pushes up out of the Himalayas"
+     },
+     {
+      "at": "real",
+      "what": "the five tokens line up along the top of the map"
+     },
+     {
+      "at": "measured",
+      "what": "a Factbook ledger drops in and opens beside the tokens"
+     },
+     {
+      "at": "factbook",
+      "what": "the ledger's pages flip as each token stamps into it"
+     }
+    ],
+    "things": [
+     "five rule tokens",
+     "crowd dots",
+     "boat",
+     "surveyor's tape",
+     "handshakes",
+     "peak",
+     "factbook ledger"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       15
+      ],
+      "s": 330
+     },
+     {
+      "at": "measured",
+      "c": [
+       40,
+       20
+      ],
+      "s": 420
+     }
+    ],
+    "acts": [
+     {
+      "at": "people",
+      "do": "crowd",
+      "name": "India",
+      "n": 90
+     },
+     {
+      "at": "people",
+      "do": "crowd",
+      "name": "China",
+      "n": 90
+     },
+     {
+      "at": "coastline",
+      "do": "boat",
+      "route": "australia",
+      "dur": 60
+     },
+     {
+      "at": "land",
+      "do": "tape",
+      "from": [
+       30,
+       58
+      ],
+      "to": [
+       170,
+       66
+      ]
+     },
+     {
+      "at": "neighbours",
+      "do": "ties",
+      "from": "Brazil",
+      "to": [
+       "Argentina",
+       "Peru",
+       "Colombia",
+       "Venezuela",
+       "Bolivia"
+      ]
+     },
+     {
+      "at": "highest",
+      "do": "peak",
+      "ll": [
+       86.9,
+       27.99
+      ]
+     },
+     {
+      "at": "real",
+      "do": "tokens",
+      "dur": 30
+     },
+     {
+      "at": "measured",
+      "do": "ledger"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "field",
+   "scene": "directed",
+   "role": "level",
+   "say": "Here's the field: {cut_start} countries with all five numbers. Where's yours? Find it now, because the first cut is brutal.",
+   "events": {
+    "field": {
+     "word": "field"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "wheres": {
+     "word": "Where's"
+    },
+    "find": {
+     "word": "find"
+    },
+    "now": {
+     "word": "now"
+    },
+    "first": {
+     "word": "first"
+    },
+    "brutal": {
+     "word": "brutal"
+    }
+   },
+   "params": {
+    "component": "Open",
+    "place": "the full world map with every player painted gold, the viewer's own regions passing under the camera",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "find",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "field",
+      "what": "every country in play turns gold at once, faces popping up"
+     },
+     {
+      "at": "countries",
+      "what": "the camera glides from the Americas toward Europe"
+     },
+     {
+      "at": "wheres",
+      "what": "a magnifying glass drops onto North America"
+     },
+     {
+      "at": "find",
+      "what": "the glass sweeps across the Atlantic"
+     },
+     {
+      "at": "now",
+      "what": "the glass slides on over Europe and India"
+     },
+     {
+      "at": "first",
+      "what": "the round one token swings down on its chain"
+     },
+     {
+      "at": "brutal",
+      "what": "every small country starts to sweat"
+     }
+    ],
+    "things": [
+     "world map",
+     "gold players with faces",
+     "magnifying glass",
+     "round one token"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -60,
+       25
+      ],
+      "s": 380
+     },
+     {
+      "at": "find",
+      "c": [
+       -30,
+       35
+      ],
+      "s": 520
+     },
+     {
+      "at": "now",
+      "c": [
+       40,
+       35
+      ],
+      "s": 520
+     }
+    ],
+    "acts": [
+     {
+      "at": "field",
+      "do": "flash"
+     },
+     {
+      "at": "wheres",
+      "do": "glass",
+      "via": [
+       [
+        -100,
+        45
+       ],
+       [
+        -30,
+        50
+       ],
+       [
+        10,
+        50
+       ],
+       [
+        78,
+        22
+       ]
+      ],
+      "dur": 80
+     },
+     {
+      "at": "first",
+      "do": "sign",
+      "round": "Round one",
+      "rule": "People",
+      "hit": "brutal",
+      "color": "#d8323c"
+     },
+     {
+      "at": "brutal",
+      "do": "worry",
+      "names": [
+       "Albania",
+       "Andorra",
+       "Antigua and Barb.",
+       "Armenia",
+       "Austria",
+       "Bahamas",
+       "Bahrain",
+       "Barbados",
+       "Belarus",
+       "Belize",
+       "Bhutan",
+       "Bosnia and Herz.",
+       "Botswana",
+       "Brunei",
+       "Bulgaria",
+       "Cabo Verde",
+       "Central African Rep.",
+       "Comoros",
+       "Congo",
+       "Costa Rica",
+       "Croatia",
+       "Denmark",
+       "Djibouti",
+       "Dominica",
+       "El Salvador",
+       "Eq. Guinea",
+       "Eritrea",
+       "Estonia",
+       "Fiji",
+       "Finland",
+       "Gabon",
+       "Gambia",
+       "Georgia",
+       "Grenada",
+       "Guinea-Bissau",
+       "Guyana",
+       "Honduras",
+       "Hungary",
+       "Iceland",
+       "Ireland",
+       "Israel",
+       "Jamaica",
+       "Kiribati",
+       "Kosovo",
+       "Kuwait",
+       "Kyrgyzstan",
+       "Laos",
+       "Latvia",
+       "Lebanon",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Liechtenstein",
+       "Lithuania",
+       "Luxembourg",
+       "Macedonia",
+       "Maldives",
+       "Malta",
+       "Marshall Is.",
+       "Mauritania",
+       "Mauritius",
+       "Micronesia",
+       "Moldova",
+       "Monaco",
+       "Mongolia",
+       "Montenegro",
+       "Namibia",
+       "Nauru",
+       "New Zealand",
+       "Nicaragua",
+       "Norway",
+       "Oman",
+       "Palau",
+       "Panama",
+       "Paraguay",
+       "Qatar",
+       "Saint Lucia",
+       "Samoa",
+       "San Marino",
+       "Serbia",
+       "Seychelles",
+       "Sierra Leone",
+       "Singapore",
+       "Slovakia",
+       "Slovenia",
+       "Solomon Is.",
+       "St. Kitts and Nevis",
+       "St. Vin. and Gren.",
+       "Suriname",
+       "Switzerland",
+       "São Tomé and Principe",
+       "Timor-Leste",
+       "Togo",
+       "Tonga",
+       "Trinidad and Tobago",
+       "Turkmenistan",
+       "Uruguay",
+       "Vanuatu",
+       "Vatican",
+       "eSwatini"
+      ]
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "r1-rule",
+   "scene": "directed",
+   "role": "level",
+   "say": "Round one is people. How many does a country need? At least {cut_min_1} people, or it's out.",
+   "events": {
+    "round": {
+     "word": "Round"
+    },
+    "people": {
+     "word": "people"
+    },
+    "how": {
+     "word": "how"
+    },
+    "need": {
+     "word": "need"
+    },
+    "least": {
+     "word": "Least"
+    },
+    "out": {
+     "word": "out"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "the world map with crowds of dots swarming inside every country, the round's sign over the Atlantic",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "how",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "round",
+      "what": "the round one sign swings down on its chains over the Atlantic"
+     },
+     {
+      "at": "people",
+      "what": "crowds of dots pour into every country, thick in India and China"
+     },
+     {
+      "at": "how",
+      "what": "the camera pushes toward Europe, where the crowds are thin"
+     },
+     {
+      "at": "need",
+      "what": "the dots in small countries thin out and scatter"
+     },
+     {
+      "at": "least",
+      "what": "the sign jolts on its chains as the rule is read"
+     },
+     {
+      "at": "out",
+      "what": "small countries everywhere start to sweat"
+     }
+    ],
+    "things": [
+     "round sign",
+     "crowds of dots",
+     "sweating small countries"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       25
+      ],
+      "s": 360
+     },
+     {
+      "at": "how",
+      "c": [
+       15,
+       48
+      ],
+      "s": 900
+     }
+    ],
+    "acts": [
+     {
+      "at": "round",
+      "do": "sign",
+      "round": "Round one",
+      "rule": "At least {cut_min_1} people",
+      "hit": "people",
+      "color": "#d8323c"
+     },
+     {
+      "at": "people",
+      "do": "crowds",
+      "names": [
+       "India",
+       "China",
+       "United States of America",
+       "Indonesia",
+       "Brazil",
+       "Nigeria",
+       "Russia",
+       "Germany",
+       "France",
+       "Ireland",
+       "Denmark",
+       "Norway",
+       "Finland"
+      ]
+     },
+     {
+      "at": "need",
+      "do": "thin",
+      "names": [
+       "Ireland",
+       "Denmark",
+       "Norway",
+       "Finland"
+      ]
+     },
+     {
+      "at": "out",
+      "do": "worry",
+      "names": [
+       "Albania",
+       "Andorra",
+       "Antigua and Barb.",
+       "Armenia",
+       "Austria",
+       "Bahamas",
+       "Bahrain",
+       "Barbados",
+       "Belarus",
+       "Belize",
+       "Bhutan",
+       "Bosnia and Herz.",
+       "Botswana",
+       "Brunei",
+       "Bulgaria",
+       "Cabo Verde",
+       "Central African Rep.",
+       "Comoros",
+       "Congo",
+       "Costa Rica",
+       "Croatia",
+       "Denmark",
+       "Djibouti",
+       "Dominica",
+       "El Salvador",
+       "Eq. Guinea",
+       "Eritrea",
+       "Estonia",
+       "Fiji",
+       "Finland",
+       "Gabon",
+       "Gambia",
+       "Georgia",
+       "Grenada",
+       "Guinea-Bissau",
+       "Guyana",
+       "Honduras",
+       "Hungary",
+       "Iceland",
+       "Ireland",
+       "Israel",
+       "Jamaica",
+       "Kiribati",
+       "Kosovo",
+       "Kuwait",
+       "Kyrgyzstan",
+       "Laos",
+       "Latvia",
+       "Lebanon",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Liechtenstein",
+       "Lithuania",
+       "Luxembourg",
+       "Macedonia",
+       "Maldives",
+       "Malta",
+       "Marshall Is.",
+       "Mauritania",
+       "Mauritius",
+       "Micronesia",
+       "Moldova",
+       "Monaco",
+       "Mongolia",
+       "Montenegro",
+       "Namibia",
+       "Nauru",
+       "New Zealand",
+       "Nicaragua",
+       "Norway",
+       "Oman",
+       "Palau",
+       "Panama",
+       "Paraguay",
+       "Qatar",
+       "Saint Lucia",
+       "Samoa",
+       "San Marino",
+       "Serbia",
+       "Seychelles",
+       "Sierra Leone",
+       "Singapore",
+       "Slovakia",
+       "Slovenia",
+       "Solomon Is.",
+       "St. Kitts and Nevis",
+       "St. Vin. and Gren.",
+       "Suriname",
+       "Switzerland",
+       "São Tomé and Principe",
+       "Timor-Leste",
+       "Togo",
+       "Tonga",
+       "Trinidad and Tobago",
+       "Turkmenistan",
+       "Uruguay",
+       "Vanuatu",
+       "Vatican",
+       "eSwatini"
+      ]
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "step": 1
+    },
+    "fig": {
+     "min": "{cut_min_1}"
+    }
+   }
+  },
+  {
+   "id": "r1-pacific",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Pacific goes first. Fiji, Samoa, Tonga and Vanuatu crack apart and sink.",
+   "events": {
+    "pacific": {
+     "word": "Pacific"
+    },
+    "first": {
+     "word": "first"
+    },
+    "samoa": {
+     "word": "samoa"
+    },
+    "tonga": {
+     "word": "Tonga"
+    },
+    "vanuatu": {
+     "word": "Vanuatu"
+    },
+    "sink": {
+     "word": "sink"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "close on the South Pacific islands, each a small gold speck with a face",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "samoa",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pacific",
+      "what": "the camera swings out over the South Pacific islands"
+     },
+     {
+      "at": "first",
+      "what": "the island faces turn to each other, worried"
+     },
+     {
+      "at": "samoa",
+      "what": "Samoa splits and slides under the waves"
+     },
+     {
+      "at": "tonga",
+      "what": "Tonga cracks and tips into the sea"
+     },
+     {
+      "at": "vanuatu",
+      "what": "Vanuatu breaks into pieces and drops away"
+     },
+     {
+      "at": "sink",
+      "what": "rings of foam spread where the islands were"
+     }
+    ],
+    "things": [
+     "pacific islands",
+     "island faces",
+     "foam rings"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       175,
+       -15
+      ],
+      "s": 1500
+     },
+     {
+      "at": "samoa",
+      "c": [
+       178,
+       -16
+      ],
+      "s": 2600
+     }
+    ],
+    "acts": [
+     {
+      "at": "samoa",
+      "do": "crack",
+      "names": [
+       "Samoa"
+      ]
+     },
+     {
+      "at": "tonga",
+      "do": "crack",
+      "names": [
+       "Tonga"
+      ]
+     },
+     {
+      "at": "vanuatu",
+      "do": "crack",
+      "names": [
+       "Vanuatu"
+      ]
+     },
+     {
+      "at": "sink",
+      "do": "crack",
+      "names": [
+       "Solomon Is.",
+       "Kiribati",
+       "Micronesia",
+       "Marshall Is.",
+       "Palau",
+       "Nauru"
+      ],
+      "dur": 30
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine",
+    "hud": {
+     "card": {
+      "name": "Fiji",
+      "title": "PACIFIC",
+      "sub": "Under {cut_min_1} people"
+     }
+    },
+    "lon0": 180
+   }
+  },
+  {
+   "id": "r1-caribbean",
+   "scene": "directed",
+   "role": "level",
+   "say": "In the Caribbean, Jamaica, the Bahamas and Barbados drop off the map together.",
+   "events": {
+    "caribbean": {
+     "word": "Caribbean"
+    },
+    "jamaica": {
+     "word": "Jamaica"
+    },
+    "bahamas": {
+     "word": "bahamas"
+    },
+    "barbados": {
+     "word": "Barbados"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "together": {
+     "word": "together"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "close on the Caribbean, the island chain sweating in the sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bahamas",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caribbean",
+      "what": "the camera sweeps across to the Caribbean"
+     },
+     {
+      "at": "jamaica",
+      "what": "a hole of open sea is left where Jamaica was"
+     },
+     {
+      "at": "bahamas",
+      "what": "the Bahamas crack and slide away"
+     },
+     {
+      "at": "barbados",
+      "what": "Barbados tips into the sea"
+     },
+     {
+      "at": "drop",
+      "what": "the rest of the small islands fall one after another"
+     },
+     {
+      "at": "together",
+      "what": "only Cuba, Haiti and the Dominican Republic are left, sweating"
+     }
+    ],
+    "things": [
+     "caribbean islands",
+     "cuba",
+     "hispaniola"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Bahamas",
+       "Trinidad and Tobago",
+       "Jamaica",
+       "Barbados",
+       "Cuba"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "bahamas",
+      "c": [
+       -74,
+       22
+      ],
+      "s": 3200
+     }
+    ],
+    "acts": [
+     {
+      "at": "bahamas",
+      "do": "crack",
+      "names": [
+       "Bahamas"
+      ]
+     },
+     {
+      "at": "barbados",
+      "do": "crack",
+      "names": [
+       "Barbados"
+      ]
+     },
+     {
+      "at": "drop",
+      "do": "crack",
+      "names": [
+       "Trinidad and Tobago",
+       "Grenada",
+       "Saint Lucia",
+       "St. Vin. and Gren.",
+       "Antigua and Barb.",
+       "Dominica",
+       "St. Kitts and Nevis"
+      ],
+      "dur": 30
+     },
+     {
+      "at": "together",
+      "do": "worry",
+      "names": [
+       "Cuba",
+       "Haiti",
+       "Dominican Rep."
+      ]
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia",
+      "Samoa",
+      "Tonga",
+      "Vanuatu",
+      "Solomon Is.",
+      "Kiribati",
+      "Micronesia",
+      "Marshall Is.",
+      "Palau",
+      "Nauru"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine"
+   }
+  },
+  {
+   "id": "r1-europe",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then Europe starts to empty. Denmark, Ireland, Switzerland and Austria are all too small.",
+   "events": {
+    "europe": {
+     "word": "Europe"
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "denmark": {
+     "word": "Denmark"
+    },
+    "ireland": {
+     "word": "Ireland"
+    },
+    "switzerland": {
+     "word": "switzerland"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "small": {
+     "word": "small"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "close on Europe, the small countries crowded together with sweating faces",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "switzerland",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "europe",
+      "what": "the camera flies up to Europe"
+     },
+     {
+      "at": "empty",
+      "what": "Croatia and Serbia crack down the middle"
+     },
+     {
+      "at": "denmark",
+      "what": "Denmark's dashed hole of sea opens"
+     },
+     {
+      "at": "ireland",
+      "what": "Ireland's old outline is left in the Atlantic, dashed"
+     },
+     {
+      "at": "switzerland",
+      "what": "Switzerland drops out of the Alps"
+     },
+     {
+      "at": "austria",
+      "what": "Austria falls in after it"
+     },
+     {
+      "at": "small",
+      "what": "Hungary and Slovakia crack and tumble"
+     }
+    ],
+    "things": [
+     "europe",
+     "sweating small countries",
+     "holes of sea"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       12,
+       50
+      ],
+      "s": 1100
+     },
+     {
+      "at": "switzerland",
+      "c": [
+       11,
+       47
+      ],
+      "s": 1700
+     }
+    ],
+    "acts": [
+     {
+      "at": "small",
+      "do": "crack",
+      "names": [
+       "Slovenia",
+       "Bosnia and Herz.",
+       "Montenegro",
+       "Albania",
+       "Macedonia",
+       "Kosovo"
+      ],
+      "dur": 30
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia",
+      "Samoa",
+      "Tonga",
+      "Vanuatu",
+      "Solomon Is.",
+      "Kiribati",
+      "Micronesia",
+      "Marshall Is.",
+      "Palau",
+      "Nauru",
+      "Bahamas",
+      "Barbados",
+      "Trinidad and Tobago",
+      "Grenada",
+      "Saint Lucia",
+      "St. Vin. and Gren.",
+      "Antigua and Barb.",
+      "Dominica",
+      "St. Kitts and Nevis"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine",
+    "hud": {
+     "card": {
+      "name": "Switzerland",
+      "title": "EUROPE",
+      "sub": "Too few people"
+     }
+    }
+   }
+  },
+  {
+   "id": "r1-tiny",
+   "scene": "directed",
+   "role": "level",
+   "say": "Even tiny Monaco, San Marino, Liechtenstein and the Vatican get a close look before they vanish.",
+   "events": {
+    "tiny": {
+     "word": "tiny"
+    },
+    "monaco": {
+     "word": "Monaco"
+    },
+    "marino": {
+     "word": "Marino"
+    },
+    "liechtenstein": {
+     "word": "Liechtenstein"
+    },
+    "vatican": {
+     "word": "Vatican"
+    },
+    "vanish": {
+     "word": "vanish"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "a magnifying glass over the tiny states of Europe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "vanish",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tiny",
+      "what": "a magnifying glass opens over the Alps and the Riviera"
+     },
+     {
+      "at": "monaco",
+      "what": "Monaco, a speck on the coast, cracks under the glass"
+     },
+     {
+      "at": "marino",
+      "what": "San Marino drops out of Italy"
+     },
+     {
+      "at": "liechtenstein",
+      "what": "Liechtenstein tips into the hole between Switzerland and Austria"
+     },
+     {
+      "at": "vatican",
+      "what": "the Vatican crumbles inside Rome"
+     },
+     {
+      "at": "vanish",
+      "what": "the glass closes and slides away"
+     }
+    ],
+    "things": [
+     "magnifying glass",
+     "monaco",
+     "san marino",
+     "liechtenstein",
+     "vatican"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       45
+      ],
+      "s": 2600
+     },
+     {
+      "at": "vanish",
+      "c": [
+       14,
+       50
+      ],
+      "s": 1500
+     }
+    ],
+    "acts": [
+     {
+      "at": "tiny",
+      "do": "lens",
+      "focus": [
+       10.5,
+       44.5
+      ],
+      "out": "vanish"
+     },
+     {
+      "at": "monaco",
+      "do": "crack",
+      "names": [
+       "Monaco"
+      ]
+     },
+     {
+      "at": "marino",
+      "do": "crack",
+      "names": [
+       "San Marino"
+      ]
+     },
+     {
+      "at": "liechtenstein",
+      "do": "crack",
+      "names": [
+       "Liechtenstein"
+      ]
+     },
+     {
+      "at": "vatican",
+      "do": "crack",
+      "names": [
+       "Vatican"
+      ]
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia",
+      "Samoa",
+      "Tonga",
+      "Vanuatu",
+      "Solomon Is.",
+      "Kiribati",
+      "Micronesia",
+      "Marshall Is.",
+      "Palau",
+      "Nauru",
+      "Bahamas",
+      "Barbados",
+      "Trinidad and Tobago",
+      "Grenada",
+      "Saint Lucia",
+      "St. Vin. and Gren.",
+      "Antigua and Barb.",
+      "Dominica",
+      "St. Kitts and Nevis",
+      "Slovenia",
+      "Bosnia and Herz.",
+      "Montenegro",
+      "Albania",
+      "Macedonia",
+      "Kosovo"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine"
+   }
+  },
+  {
+   "id": "r1-north",
+   "scene": "directed",
+   "role": "level",
+   "say": "Norway and New Zealand, on opposite sides of the world, both fall short too.",
+   "events": {
+    "norway": {
+     "word": "Norway"
+    },
+    "new": {
+     "word": "New"
+    },
+    "opposite": {
+     "word": "opposite"
+    },
+    "both": {
+     "word": "both"
+    },
+    "short": {
+     "word": "short"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "Norway on one side of the map and New Zealand on the other, two long coasts with worried faces",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "both",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "norway",
+      "what": "the camera tilts north to Norway's long coast"
+     },
+     {
+      "at": "new",
+      "what": "a second window opens on New Zealand at the bottom of the world"
+     },
+     {
+      "at": "opposite",
+      "what": "the two countries look across the map at each other"
+     },
+     {
+      "at": "both",
+      "what": "both crack along their mountain spines"
+     },
+     {
+      "at": "short",
+      "what": "both drop into the sea at once, crying"
+     }
+    ],
+    "things": [
+     "norway",
+     "new zealand",
+     "inset window"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       15,
+       63
+      ],
+      "s": 1000
+     },
+     {
+      "at": "both",
+      "c": [
+       14,
+       62
+      ],
+      "s": 1300
+     }
+    ],
+    "acts": [
+     {
+      "at": "new",
+      "do": "inset",
+      "name": "New Zealand"
+     },
+     {
+      "at": "short",
+      "do": "crack",
+      "names": [
+       "Norway",
+       "New Zealand",
+       "Finland",
+       "Iceland"
+      ],
+      "dur": 8
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia",
+      "Samoa",
+      "Tonga",
+      "Vanuatu",
+      "Solomon Is.",
+      "Kiribati",
+      "Micronesia",
+      "Marshall Is.",
+      "Palau",
+      "Nauru",
+      "Bahamas",
+      "Barbados",
+      "Trinidad and Tobago",
+      "Grenada",
+      "Saint Lucia",
+      "St. Vin. and Gren.",
+      "Antigua and Barb.",
+      "Dominica",
+      "St. Kitts and Nevis",
+      "Slovenia",
+      "Bosnia and Herz.",
+      "Montenegro",
+      "Albania",
+      "Macedonia",
+      "Kosovo",
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Vatican"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine"
+   }
+  },
+  {
+   "id": "r1-libya",
+   "scene": "directed",
+   "role": "level",
+   "say": "And what about Libya, a huge desert country? It's still {cut_libya} people short, and the desert swallows it.",
+   "events": {
+    "what": {
+     "word": "what"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "libya": {
+     "word": "Libya"
+    },
+    "short": {
+     "word": "short"
+    },
+    "desert": {
+     "word": "desert"
+    },
+    "swallows": {
+     "word": "swallows"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "close on Libya in the Sahara, its crowd on the coast too thin",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "desert",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "what": "the camera drops south across the Mediterranean"
+     },
+     {
+      "at": "huge",
+      "what": "the camera finds Libya, huge and nearly empty"
+     },
+     {
+      "at": "libya",
+      "what": "Libya's crowd of dots gathers along its coast"
+     },
+     {
+      "at": "short",
+      "what": "the crowd's sign comes up short of the line"
+     },
+     {
+      "at": "desert",
+      "what": "sand blows across Libya from the south"
+     },
+     {
+      "at": "swallows",
+      "what": "Libya cracks and sinks into the sand"
+     }
+    ],
+    "things": [
+     "libya",
+     "coastal crowd",
+     "blowing sand"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Libya",
+       "Egypt",
+       "Tunisia"
+      ],
+      "pad": 150
+     },
+     {
+      "at": "desert",
+      "fit": [
+       "Libya"
+      ],
+      "pad": 200
+     }
+    ],
+    "acts": [
+     {
+      "at": "libya",
+      "do": "crowd",
+      "name": "Libya",
+      "n": 60,
+      "from": [
+       13.2,
+       32.9
+      ]
+     },
+     {
+      "at": "short",
+      "do": "plate",
+      "name": "Libya",
+      "text": "{cut_libya}"
+     },
+     {
+      "at": "desert",
+      "do": "sand",
+      "name": "Libya"
+     },
+     {
+      "at": "swallows",
+      "do": "crack",
+      "names": [
+       "Libya"
+      ]
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia",
+      "Samoa",
+      "Tonga",
+      "Vanuatu",
+      "Solomon Is.",
+      "Kiribati",
+      "Micronesia",
+      "Marshall Is.",
+      "Palau",
+      "Nauru",
+      "Bahamas",
+      "Barbados",
+      "Trinidad and Tobago",
+      "Grenada",
+      "Saint Lucia",
+      "St. Vin. and Gren.",
+      "Antigua and Barb.",
+      "Dominica",
+      "St. Kitts and Nevis",
+      "Slovenia",
+      "Bosnia and Herz.",
+      "Montenegro",
+      "Albania",
+      "Macedonia",
+      "Kosovo",
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Vatican",
+      "Norway",
+      "New Zealand",
+      "Finland",
+      "Iceland"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Libya",
+      "title": "LIBYA",
+      "sub": "{cut_libya} people short"
+     }
+    },
+    "fig": {
+     "miss": "{cut_libya}"
+    }
+   }
+  },
+  {
+   "id": "r1-sweep",
+   "scene": "directed",
+   "role": "level",
+   "say": "Across Africa and Asia the rest fall in one long wave. {cut_out_1} countries gone, {cut_left_1} still in.",
+   "events": {
+    "africa": {
+     "word": "Africa"
+    },
+    "asia": {
+     "word": "Asia"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "wave": {
+     "word": "wave"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "still": {
+     "word": "still"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "the whole world map as the last small countries of the round drop in one wave",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "wave",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "the camera pulls back over Africa"
+     },
+     {
+      "at": "asia",
+      "what": "small countries across Asia sweat and shake"
+     },
+     {
+      "at": "rest",
+      "what": "the rest of the round's losers crack from west to east"
+     },
+     {
+      "at": "wave",
+      "what": "they drop away in a long wave, dust rings rising"
+     },
+     {
+      "at": "gone",
+      "what": "the empty seas left behind ripple"
+     },
+     {
+      "at": "still",
+      "what": "the survivors puff up, proud, on the emptier map"
+     }
+    ],
+    "things": [
+     "world map",
+     "wave of losers",
+     "proud survivors"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       30,
+       10
+      ],
+      "s": 420
+     },
+     {
+      "at": "wave",
+      "c": [
+       50,
+       20
+      ],
+      "s": 520
+     }
+    ],
+    "acts": [
+     {
+      "at": "rest",
+      "do": "sweep",
+      "dur": 50,
+      "keep": []
+     },
+     {
+      "at": "still",
+      "do": "flash"
+     }
+    ],
+    "board": {
+     "round": 1,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_1",
+     "gone": [],
+     "done": [
+      "Iceland",
+      "Malta",
+      "Luxembourg",
+      "Jamaica",
+      "Fiji",
+      "Ireland",
+      "Denmark",
+      "Switzerland",
+      "Austria",
+      "Slovakia",
+      "Hungary",
+      "Croatia",
+      "Serbia",
+      "Samoa",
+      "Tonga",
+      "Vanuatu",
+      "Solomon Is.",
+      "Kiribati",
+      "Micronesia",
+      "Marshall Is.",
+      "Palau",
+      "Nauru",
+      "Bahamas",
+      "Barbados",
+      "Trinidad and Tobago",
+      "Grenada",
+      "Saint Lucia",
+      "St. Vin. and Gren.",
+      "Antigua and Barb.",
+      "Dominica",
+      "St. Kitts and Nevis",
+      "Slovenia",
+      "Bosnia and Herz.",
+      "Montenegro",
+      "Albania",
+      "Macedonia",
+      "Kosovo",
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Vatican",
+      "Norway",
+      "New Zealand",
+      "Finland",
+      "Iceland",
+      "Libya"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "count": "{cut_left_1}",
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "r1-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Next, the sea decides. And Africa's biggest crowd, Nigeria, is about to learn how short its shore is.",
+   "events": {
+    "sea": {
+     "word": "sea"
+    },
+    "decides": {
+     "word": "decides"
+    },
+    "crowd": {
+     "word": "crowd"
+    },
+    "nigeria": {
+     "word": "nigeria"
+    },
+    "learn": {
+     "word": "learn"
+    },
+    "short": {
+     "word": "short"
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "the map swinging to West Africa, Nigeria sweating beside the Gulf of Guinea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "nigeria",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "the sea around Africa starts to roll with waves"
+     },
+     {
+      "at": "decides",
+      "what": "the round two token, a wave, tips over"
+     },
+     {
+      "at": "crowd",
+      "what": "Nigeria's huge crowd of dots packs the country"
+     },
+     {
+      "at": "nigeria",
+      "what": "Nigeria looks down at its short strip of coast"
+     },
+     {
+      "at": "learn",
+      "what": "a wave rolls up onto Nigeria's coast"
+     },
+     {
+      "at": "short",
+      "what": "Nigeria starts to sweat"
+     }
+    ],
+    "things": [
+     "rolling sea",
+     "nigeria's crowd",
+     "short coast"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       5
+      ],
+      "s": 900
+     },
+     {
+      "at": "nigeria",
+      "fit": [
+       "Nigeria"
+      ],
+      "pad": 220
+     }
+    ],
+    "acts": [
+     {
+      "at": "sea",
+      "do": "swell"
+     },
+     {
+      "at": "crowd",
+      "do": "crowd",
+      "name": "Nigeria",
+      "n": 120
+     },
+     {
+      "at": "nigeria",
+      "do": "flags",
+      "names": [
+       "Nigeria"
+      ]
+     },
+     {
+      "at": "learn",
+      "do": "surf",
+      "name": "Nigeria"
+     },
+     {
+      "at": "short",
+      "do": "worry",
+      "names": [
+       "Nigeria"
+      ]
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Nigeria",
+      "title": "NIGERIA",
+      "sub": "Next: the coast"
+     }
+    }
+   }
+  },
+  {
+   "id": "r2-rule",
+   "scene": "directed",
+   "role": "level",
+   "say": "Round two is the coast. How much shoreline is enough? At least {cut_min_2}.",
+   "events": {
+    "round": {
+     "word": "Round"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "shoreline": {
+     "word": "shoreline"
+    },
+    "enough": {
+     "word": "enough"
+    },
+    "least": {
+     "word": "Least"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "the world's coasts with boats measuring them, the round's sign over the ocean",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "enough",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "round",
+      "what": "the round two sign swings down on its chains"
+     },
+     {
+      "at": "coast",
+      "what": "boats set off along the coasts of three continents, wakes trailing"
+     },
+     {
+      "at": "shoreline",
+      "what": "their measuring lines unspool behind them"
+     },
+     {
+      "at": "enough",
+      "what": "the landlocked countries start to sweat"
+     },
+     {
+      "at": "least",
+      "what": "the sign jolts as the rule is read"
+     }
+    ],
+    "things": [
+     "round sign",
+     "measuring boats",
+     "landlocked countries"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       10
+      ],
+      "s": 400
+     },
+     {
+      "at": "enough",
+      "c": [
+       25,
+       10
+      ],
+      "s": 600
+     }
+    ],
+    "acts": [
+     {
+      "at": "round",
+      "do": "sign",
+      "round": "Round two",
+      "rule": "Coast of {cut_min_2}",
+      "hit": "coast",
+      "color": "#1f7fc4"
+     },
+     {
+      "at": "coast",
+      "do": "boat",
+      "route": "brazil",
+      "dur": 80
+     },
+     {
+      "at": "coast",
+      "do": "boat",
+      "route": "india",
+      "dur": 80
+     },
+     {
+      "at": "coast",
+      "do": "boat",
+      "route": "africa",
+      "dur": 80
+     },
+     {
+      "at": "enough",
+      "do": "worry",
+      "names": [
+       "Afghanistan",
+       "Algeria",
+       "Azerbaijan",
+       "Bangladesh",
+       "Belgium",
+       "Benin",
+       "Bolivia",
+       "Burkina Faso",
+       "Burundi",
+       "Cambodia",
+       "Cameroon",
+       "Chad",
+       "Czechia",
+       "Côte d'Ivoire",
+       "Dem. Rep. Congo",
+       "Ethiopia",
+       "Ghana",
+       "Guatemala",
+       "Guinea",
+       "Iraq",
+       "Jordan",
+       "Kazakhstan",
+       "Kenya",
+       "Malawi",
+       "Mali",
+       "Nepal",
+       "Netherlands",
+       "Niger",
+       "Nigeria",
+       "Poland",
+       "Romania",
+       "Rwanda",
+       "S. Sudan",
+       "Senegal",
+       "Sudan",
+       "Syria",
+       "Tajikistan",
+       "Uganda",
+       "Uzbekistan",
+       "Zambia",
+       "Zimbabwe"
+      ]
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "step": 2,
+     "card": false
+    },
+    "fig": {
+     "min": "{cut_min_2}"
+    }
+   }
+  },
+  {
+   "id": "r2-landlocked",
+   "scene": "directed",
+   "role": "level",
+   "say": "Every landlocked country falls at once. Kazakhstan, Ethiopia, Bolivia, Chad, Niger and Mali.",
+   "events": {
+    "landlocked": {
+     "word": "landlocked"
+    },
+    "once": {
+     "word": "once"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "ethiopia": {
+     "word": "ethiopia"
+    },
+    "bolivia": {
+     "word": "Bolivia"
+    },
+    "chad": {
+     "word": "Chad"
+    },
+    "niger": {
+     "word": "Niger"
+    },
+    "mali": {
+     "word": "Mali"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "the landlocked heart of each continent, its countries sinking through the map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ethiopia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "landlocked",
+      "what": "every landlocked country in play shudders"
+     },
+     {
+      "at": "once",
+      "what": "they all start to sink through the map at the same moment"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "the camera holds as Kazakhstan sinks out of Central Asia"
+     },
+     {
+      "at": "ethiopia",
+      "what": "Ethiopia drops out of the Horn of Africa"
+     },
+     {
+      "at": "bolivia",
+      "what": "Bolivia falls out of South America"
+     },
+     {
+      "at": "chad",
+      "what": "Chad sinks into the Sahara"
+     },
+     {
+      "at": "niger",
+      "what": "Niger sinks beside it"
+     },
+     {
+      "at": "mali",
+      "what": "Mali goes down last"
+     }
+    ],
+    "things": [
+     "landlocked countries",
+     "sinking holes"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       30,
+       20
+      ],
+      "s": 420
+     },
+     {
+      "at": "ethiopia",
+      "c": [
+       15,
+       12
+      ],
+      "s": 800
+     }
+    ],
+    "acts": [
+     {
+      "at": "once",
+      "do": "crack",
+      "names": [
+       "Afghanistan",
+       "Uzbekistan",
+       "Tajikistan",
+       "Czechia",
+       "Burkina Faso",
+       "Burundi",
+       "Malawi",
+       "Nepal",
+       "Rwanda",
+       "S. Sudan",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe"
+      ],
+      "dur": 20
+     },
+     {
+      "at": "kazakhstan",
+      "do": "crack",
+      "names": [
+       "Kazakhstan"
+      ]
+     },
+     {
+      "at": "ethiopia",
+      "do": "crack",
+      "names": [
+       "Ethiopia"
+      ]
+     },
+     {
+      "at": "bolivia",
+      "do": "crack",
+      "names": [
+       "Bolivia"
+      ]
+     },
+     {
+      "at": "chad",
+      "do": "crack",
+      "names": [
+       "Chad"
+      ]
+     },
+     {
+      "at": "niger",
+      "do": "crack",
+      "names": [
+       "Niger"
+      ]
+     },
+     {
+      "at": "mali",
+      "do": "crack",
+      "names": [
+       "Mali"
+      ]
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round"
+   }
+  },
+  {
+   "id": "r2-nigeria",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then the short coasts. Nigeria has only {cut_nigeria_coast} of shore, and its whole crowd goes under.",
+   "events": {
+    "short": {
+     "word": "short"
+    },
+    "nigeria": {
+     "word": "Nigeria"
+    },
+    "shore": {
+     "word": "shore"
+    },
+    "crowd": {
+     "word": "crowd"
+    },
+    "under": {
+     "word": "under"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "close on the Gulf of Guinea, a boat measuring Nigeria's coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shore",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "short",
+      "what": "the camera dives to the Gulf of Guinea"
+     },
+     {
+      "at": "nigeria",
+      "what": "a small boat sails Nigeria's whole coast in a few seconds"
+     },
+     {
+      "at": "shore",
+      "what": "the boat's sign comes up far short of the line"
+     },
+     {
+      "at": "crowd",
+      "what": "Nigeria's crowd huddles and shakes"
+     },
+     {
+      "at": "under",
+      "what": "Nigeria sinks through the map, its neighbours Benin and Cameroon with it"
+     }
+    ],
+    "things": [
+     "boat",
+     "nigeria",
+     "measuring line",
+     "benin",
+     "cameroon"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Nigeria",
+       "Ghana",
+       "Cameroon"
+      ],
+      "pad": 150
+     },
+     {
+      "at": "shore",
+      "fit": [
+       "Nigeria"
+      ],
+      "pad": 220
+     }
+    ],
+    "acts": [
+     {
+      "at": "nigeria",
+      "do": "boat",
+      "route": "nigeria",
+      "dur": 40,
+      "fig": "coast"
+     },
+     {
+      "at": "crowd",
+      "do": "crowd",
+      "name": "Nigeria",
+      "n": 120
+     },
+     {
+      "at": "under",
+      "do": "crack",
+      "names": [
+       "Nigeria",
+       "Benin",
+       "Cameroon",
+       "Ghana",
+       "Côte d'Ivoire"
+      ],
+      "dur": 20
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": [
+      "Afghanistan",
+      "Uzbekistan",
+      "Tajikistan",
+      "Czechia",
+      "Burkina Faso",
+      "Burundi",
+      "Malawi",
+      "Nepal",
+      "Rwanda",
+      "S. Sudan",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe",
+      "Kazakhstan",
+      "Ethiopia",
+      "Bolivia",
+      "Chad",
+      "Niger",
+      "Mali"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Nigeria",
+      "title": "NIGERIA",
+      "sub": "Coast {cut_nigeria_coast}"
+     }
+    },
+    "fig": {
+     "coast": "{cut_nigeria_coast}"
+    }
+   }
+  },
+  {
+   "id": "r2-congo",
+   "scene": "directed",
+   "role": "level",
+   "say": "DR Congo, the giant of central Africa, touches the ocean for just {cut_drc_coast}, a narrow gap.",
+   "events": {
+    "congo": {
+     "word": "Congo"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "narrow": {
+     "word": "narrow"
+    },
+    "gap": {
+     "word": "gap"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "close on the Congo river mouth, the giant country's tiny window onto the Atlantic",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "narrow",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "congo",
+      "what": "the camera slides south to the Congo"
+     },
+     {
+      "at": "giant",
+      "what": "the giant country breathes, its face confident"
+     },
+     {
+      "at": "ocean",
+      "what": "a tiny window of coast opens at the river mouth"
+     },
+     {
+      "at": "narrow",
+      "what": "a boat squeezes in and can't even turn round"
+     },
+     {
+      "at": "gap",
+      "what": "Congo's face drops, and it sinks"
+     }
+    ],
+    "things": [
+     "dr congo",
+     "river mouth",
+     "boat"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Dem. Rep. Congo"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "narrow",
+      "c": [
+       12.4,
+       -6.0
+      ],
+      "s": 6000
+     }
+    ],
+    "acts": [
+     {
+      "at": "narrow",
+      "do": "boat",
+      "route": "congo",
+      "dur": 30,
+      "fig": "coast"
+     },
+     {
+      "at": "gap",
+      "do": "crack",
+      "names": [
+       "Dem. Rep. Congo"
+      ]
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": [
+      "Afghanistan",
+      "Uzbekistan",
+      "Tajikistan",
+      "Czechia",
+      "Burkina Faso",
+      "Burundi",
+      "Malawi",
+      "Nepal",
+      "Rwanda",
+      "S. Sudan",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe",
+      "Kazakhstan",
+      "Ethiopia",
+      "Bolivia",
+      "Chad",
+      "Niger",
+      "Mali",
+      "Nigeria",
+      "Benin",
+      "Cameroon",
+      "Ghana",
+      "Côte d'Ivoire"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine",
+    "hud": {
+     "card": {
+      "name": "Dem. Rep. Congo",
+      "title": "DR CONGO",
+      "sub": "Coast {cut_drc_coast}"
+     }
+    },
+    "fig": {
+     "coast": "{cut_drc_coast}"
+    }
+   }
+  },
+  {
+   "id": "r2-europe",
+   "scene": "directed",
+   "role": "level",
+   "say": "In Europe, Poland, Romania, the Netherlands and Belgium all have a coast, just not enough of it.",
+   "events": {
+    "europe": {
+     "word": "Europe"
+    },
+    "poland": {
+     "word": "Poland"
+    },
+    "romania": {
+     "word": "Romania"
+    },
+    "netherlands": {
+     "word": "netherlands"
+    },
+    "belgium": {
+     "word": "Belgium"
+    },
+    "enough": {
+     "word": "enough"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "close on northern and eastern Europe's short coasts, boats running out of shore",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "netherlands",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "europe",
+      "what": "the camera flies north to Europe"
+     },
+     {
+      "at": "poland",
+      "what": "a boat runs Poland's Baltic coast and stops"
+     },
+     {
+      "at": "romania",
+      "what": "Romania's short Black Sea shore is done in a moment"
+     },
+     {
+      "at": "netherlands",
+      "what": "the Netherlands sink back into the North Sea"
+     },
+     {
+      "at": "belgium",
+      "what": "Belgium's tiny coast barely fits a boat"
+     },
+     {
+      "at": "enough",
+      "what": "all four sink at once"
+     }
+    ],
+    "things": [
+     "boats",
+     "poland",
+     "romania",
+     "netherlands",
+     "belgium"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       15,
+       50
+      ],
+      "s": 1100
+     },
+     {
+      "at": "netherlands",
+      "c": [
+       6,
+       52
+      ],
+      "s": 2200
+     }
+    ],
+    "acts": [
+     {
+      "at": "poland",
+      "do": "boat",
+      "route": "poland",
+      "dur": 30
+     },
+     {
+      "at": "romania",
+      "do": "boat",
+      "route": "romania",
+      "dur": 25
+     },
+     {
+      "at": "netherlands",
+      "do": "crack",
+      "names": [
+       "Netherlands"
+      ]
+     },
+     {
+      "at": "enough",
+      "do": "crack",
+      "names": [
+       "Poland",
+       "Romania",
+       "Belgium"
+      ],
+      "dur": 10
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": [
+      "Afghanistan",
+      "Uzbekistan",
+      "Tajikistan",
+      "Czechia",
+      "Burkina Faso",
+      "Burundi",
+      "Malawi",
+      "Nepal",
+      "Rwanda",
+      "S. Sudan",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe",
+      "Kazakhstan",
+      "Ethiopia",
+      "Bolivia",
+      "Chad",
+      "Niger",
+      "Mali",
+      "Nigeria",
+      "Benin",
+      "Cameroon",
+      "Ghana",
+      "Côte d'Ivoire",
+      "Dem. Rep. Congo"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine"
+   }
+  },
+  {
+   "id": "r2-algeria",
+   "scene": "directed",
+   "role": "level",
+   "say": "And then there's Algeria. Its coast runs for {cut_algeria_coast}, right along the Mediterranean.",
+   "events": {
+    "algeria": {
+     "word": "Algeria"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "mediterranean": {
+     "word": "Mediterranean"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "close on Algeria's Mediterranean coast, a boat setting off from the Moroccan border",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "runs",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "algeria",
+      "what": "the camera dives to North Africa, Algeria big and hopeful"
+     },
+     {
+      "at": "coast",
+      "what": "a boat sets off east from the Moroccan border"
+     },
+     {
+      "at": "runs",
+      "what": "its measuring line unspools along the shore"
+     },
+     {
+      "at": "mediterranean",
+      "what": "the boat passes Algiers, the Mediterranean sparkling"
+     }
+    ],
+    "things": [
+     "algeria",
+     "boat",
+     "measuring line",
+     "algiers"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Algeria",
+       "Tunisia",
+       "Morocco"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "runs",
+      "c": [
+       3.0,
+       36.6
+      ],
+      "s": 4200
+     }
+    ],
+    "acts": [
+     {
+      "at": "algeria",
+      "do": "flags",
+      "names": [
+       "Algeria"
+      ]
+     },
+     {
+      "at": "coast",
+      "do": "boat",
+      "route": "algeria",
+      "dur": 150,
+      "stop": 0.6
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": [
+      "Afghanistan",
+      "Uzbekistan",
+      "Tajikistan",
+      "Czechia",
+      "Burkina Faso",
+      "Burundi",
+      "Malawi",
+      "Nepal",
+      "Rwanda",
+      "S. Sudan",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe",
+      "Kazakhstan",
+      "Ethiopia",
+      "Bolivia",
+      "Chad",
+      "Niger",
+      "Mali",
+      "Nigeria",
+      "Benin",
+      "Cameroon",
+      "Ghana",
+      "Côte d'Ivoire",
+      "Dem. Rep. Congo",
+      "Netherlands",
+      "Poland",
+      "Romania",
+      "Belgium"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine",
+    "hud": {
+     "card": {
+      "name": "Algeria",
+      "title": "ALGERIA",
+      "sub": "Coast {cut_algeria_coast}"
+     }
+    },
+    "fig": {
+     "coast": "{cut_algeria_coast}"
+    }
+   }
+  },
+  {
+   "id": "r2-algeria-miss",
+   "scene": "directed",
+   "role": "level",
+   "say": "It reaches Tunisia and stops. {cut_algeria} short of the line. A short walk on the beach, and Algeria is deleted.",
+   "events": {
+    "reaches": {
+     "word": "reaches"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "line": {
+     "word": "line"
+    },
+    "walk": {
+     "word": "walk"
+    },
+    "deleted": {
+     "word": "deleted"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "close on the Tunisian border, the boat stopped just short of the finish buoy",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "line",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reaches",
+      "what": "the boat glides on to the Tunisian border"
+     },
+     {
+      "at": "stops",
+      "what": "it bumps the border and stops, the buoy just beyond"
+     },
+     {
+      "at": "line",
+      "what": "a tape stretches from the boat to the buoy, the gap on its sign"
+     },
+     {
+      "at": "walk",
+      "what": "a tiny walker sets off along the beach toward the buoy"
+     },
+     {
+      "at": "deleted",
+      "what": "Algeria sinks through the map, crying"
+     }
+    ],
+    "things": [
+     "boat",
+     "finish buoy",
+     "gap tape",
+     "walker",
+     "algeria"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       7.5,
+       37.0
+      ],
+      "s": 6000
+     },
+     {
+      "at": "line",
+      "c": [
+       8.4,
+       36.95
+      ],
+      "s": 11000
+     },
+     {
+      "at": "deleted",
+      "fit": [
+       "Algeria"
+      ],
+      "pad": 150
+     }
+    ],
+    "acts": [
+     {
+      "at": null,
+      "do": "boat",
+      "route": "algeria",
+      "from": 0.6,
+      "stop": 0.97,
+      "dur": 40
+     },
+     {
+      "at": "line",
+      "do": "gap",
+      "ll": [
+       8.55,
+       36.95
+      ],
+      "fig": "miss"
+     },
+     {
+      "at": "walk",
+      "do": "walker",
+      "ll": [
+       8.5,
+       36.95
+      ]
+     },
+     {
+      "at": "deleted",
+      "do": "crack",
+      "names": [
+       "Algeria"
+      ]
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": [
+      "Afghanistan",
+      "Uzbekistan",
+      "Tajikistan",
+      "Czechia",
+      "Burkina Faso",
+      "Burundi",
+      "Malawi",
+      "Nepal",
+      "Rwanda",
+      "S. Sudan",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe",
+      "Kazakhstan",
+      "Ethiopia",
+      "Bolivia",
+      "Chad",
+      "Niger",
+      "Mali",
+      "Nigeria",
+      "Benin",
+      "Cameroon",
+      "Ghana",
+      "Côte d'Ivoire",
+      "Dem. Rep. Congo",
+      "Netherlands",
+      "Poland",
+      "Romania",
+      "Belgium"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "detail": "fine",
+    "hud": {
+     "card": {
+      "name": "Algeria",
+      "title": "ALGERIA",
+      "sub": "{cut_algeria} short"
+     }
+    },
+    "fig": {
+     "miss": "{cut_algeria}"
+    }
+   }
+  },
+  {
+   "id": "r2-count",
+   "scene": "directed",
+   "role": "level",
+   "say": "{cut_out_2} more countries sink. Only {cut_left_2} are still standing, and every one of them has a long coast.",
+   "events": {
+    "countries": {
+     "word": "countries"
+    },
+    "sink": {
+     "word": "sink"
+    },
+    "standing": {
+     "word": "standing"
+    },
+    "long": {
+     "word": "long"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "the world map with the round's last losers sinking and boats circling the survivors",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "long",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "countries",
+      "what": "the last losers of the round sink in a wave"
+     },
+     {
+      "at": "sink",
+      "what": "dust rings ripple across the emptied land"
+     },
+     {
+      "at": "standing",
+      "what": "the survivors puff up, proud"
+     },
+     {
+      "at": "long",
+      "what": "boats race round the coasts of Brazil, India and Australia"
+     }
+    ],
+    "things": [
+     "world map",
+     "sinking losers",
+     "survivors",
+     "boats"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       30,
+       15
+      ],
+      "s": 380
+     },
+     {
+      "at": "long",
+      "c": [
+       60,
+       0
+      ],
+      "s": 450
+     }
+    ],
+    "acts": [
+     {
+      "at": "countries",
+      "do": "sweep",
+      "dur": 40,
+      "keep": []
+     },
+     {
+      "at": "standing",
+      "do": "flash"
+     },
+     {
+      "at": "long",
+      "do": "boat",
+      "route": "india",
+      "dur": 50
+     },
+     {
+      "at": "long",
+      "do": "boat",
+      "route": "australia",
+      "dur": 50
+     }
+    ],
+    "board": {
+     "round": 2,
+     "style": "drop",
+     "field": "@cut.left_0",
+     "out": "@cut.out_2",
+     "gone": [
+      "@cut.out_1"
+     ],
+     "done": [
+      "Afghanistan",
+      "Uzbekistan",
+      "Tajikistan",
+      "Czechia",
+      "Burkina Faso",
+      "Burundi",
+      "Malawi",
+      "Nepal",
+      "Rwanda",
+      "S. Sudan",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe",
+      "Kazakhstan",
+      "Ethiopia",
+      "Bolivia",
+      "Chad",
+      "Niger",
+      "Mali",
+      "Nigeria",
+      "Benin",
+      "Cameroon",
+      "Ghana",
+      "Côte d'Ivoire",
+      "Dem. Rep. Congo",
+      "Netherlands",
+      "Poland",
+      "Romania",
+      "Belgium",
+      "Algeria"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "count": "{cut_left_2}",
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "r2-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Now comes the round that hits Europe and Asia hardest. Japan, Germany and the United Kingdom are all standing on the line.",
+   "events": {
+    "europe": {
+     "word": "Europe"
+    },
+    "asia": {
+     "word": "Asia"
+    },
+    "japan": {
+     "word": "japan"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "kingdom": {
+     "word": "Kingdom"
+    },
+    "line": {
+     "word": "line"
+    }
+   },
+   "params": {
+    "component": "Coast",
+    "place": "the camera sweeping from Japan to Europe, three countries sweating",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "japan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "europe",
+      "what": "the camera swings over Europe"
+     },
+     {
+      "at": "asia",
+      "what": "and on across Asia"
+     },
+     {
+      "at": "japan",
+      "what": "Japan's face turns worried"
+     },
+     {
+      "at": "germany",
+      "what": "Germany starts to sweat"
+     },
+     {
+      "at": "kingdom",
+      "what": "the United Kingdom looks across at the others"
+     },
+     {
+      "at": "line",
+      "what": "a surveyor's tape stretches across the map toward them"
+     }
+    ],
+    "things": [
+     "japan",
+     "germany",
+     "united kingdom",
+     "surveyor's tape"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       45
+      ],
+      "s": 420
+     },
+     {
+      "at": "japan",
+      "c": [
+       138,
+       37
+      ],
+      "s": 1200
+     },
+     {
+      "at": "germany",
+      "c": [
+       5,
+       52
+      ],
+      "s": 1200
+     }
+    ],
+    "acts": [
+     {
+      "at": "japan",
+      "do": "flags",
+      "names": [
+       "Japan"
+      ]
+     },
+     {
+      "at": "germany",
+      "do": "flags",
+      "names": [
+       "Germany"
+      ]
+     },
+     {
+      "at": "kingdom",
+      "do": "flags",
+      "names": [
+       "United Kingdom"
+      ]
+     },
+     {
+      "at": "japan",
+      "do": "worry",
+      "names": [
+       "Japan"
+      ]
+     },
+     {
+      "at": "germany",
+      "do": "worry",
+      "names": [
+       "Germany",
+       "United Kingdom"
+      ]
+     },
+     {
+      "at": "line",
+      "do": "tape",
+      "from": [
+       -12,
+       58
+      ],
+      "to": [
+       20,
+       58
+      ]
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "r3-rule",
+   "scene": "directed",
+   "role": "level",
+   "say": "Round three is land. A country needs at least {cut_min_3} of territory.",
+   "events": {
+    "round": {
+     "word": "Round"
+    },
+    "land": {
+     "word": "land"
+    },
+    "needs": {
+     "word": "needs"
+    },
+    "territory": {
+     "word": "territory"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the world map with a surveyor's tape and a square of land the size of the rule",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "needs",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "round",
+      "what": "the round three sign swings down"
+     },
+     {
+      "at": "land",
+      "what": "a surveyor's tape unrolls across Africa"
+     },
+     {
+      "at": "needs",
+      "what": "a square of land drops onto the map, as big as the rule"
+     },
+     {
+      "at": "territory",
+      "what": "the square slides across the map, sizing up the countries"
+     }
+    ],
+    "things": [
+     "round sign",
+     "surveyor's tape",
+     "rule square"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       20
+      ],
+      "s": 380
+     },
+     {
+      "at": "needs",
+      "c": [
+       25,
+       25
+      ],
+      "s": 520
+     }
+    ],
+    "acts": [
+     {
+      "at": "round",
+      "do": "sign",
+      "round": "Round three",
+      "rule": "Land {cut_min_3}",
+      "hit": "land",
+      "color": "#2e9e5b"
+     },
+     {
+      "at": "land",
+      "do": "tape",
+      "from": [
+       -15,
+       15
+      ],
+      "to": [
+       40,
+       15
+      ]
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "step": 3,
+     "card": false
+    },
+    "fig": {
+     "min": "{cut_min_3}"
+    }
+   }
+  },
+  {
+   "id": "r3-egypt",
+   "scene": "directed",
+   "role": "level",
+   "say": "How big is that? About the size of Egypt, and Egypt itself only scrapes through, by {cut_egypt}.",
+   "events": {
+    "big": {
+     "word": "big"
+    },
+    "size": {
+     "word": "size"
+    },
+    "egypt": {
+     "word": "Egypt"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "scrapes": {
+     "word": "scrapes"
+    },
+    "through": {
+     "word": "through"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "close on Egypt, its outline lifted as the round's measuring stick",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "scrapes",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "big",
+      "what": "a square of land the size of the rule slides across Africa"
+     },
+     {
+      "at": "size",
+      "what": "the camera dives to Egypt"
+     },
+     {
+      "at": "egypt",
+      "what": "Egypt lifts off the map, its outline the round's measuring stick"
+     },
+     {
+      "at": "itself",
+      "what": "Egypt drops back into place and holds its breath"
+     },
+     {
+      "at": "scrapes",
+      "what": "the tape stretches round Egypt and just closes"
+     },
+     {
+      "at": "through",
+      "what": "Egypt grins with relief"
+     }
+    ],
+    "things": [
+     "egypt",
+     "measuring tape",
+     "egypt's outline"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Egypt",
+       "Libya",
+       "Sudan"
+      ],
+      "pad": 150
+     },
+     {
+      "at": "scrapes",
+      "fit": [
+       "Egypt"
+      ],
+      "pad": 200
+     }
+    ],
+    "acts": [
+     {
+      "at": "egypt",
+      "do": "lift",
+      "name": "Egypt",
+      "to": [
+       30.5,
+       27.5
+      ],
+      "down": "itself"
+     },
+     {
+      "at": "itself",
+      "do": "flags",
+      "names": [
+       "Egypt"
+      ]
+     },
+     {
+      "at": "scrapes",
+      "do": "wrap",
+      "name": "Egypt"
+     },
+     {
+      "at": "through",
+      "do": "relief",
+      "names": [
+       "Egypt"
+      ]
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Egypt",
+      "title": "EGYPT",
+      "sub": "Passes by {cut_egypt}"
+     }
+    },
+    "fig": {
+     "miss": "{cut_egypt}"
+    }
+   }
+  },
+  {
+   "id": "r3-europe",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now lay Egypt over Europe. The United Kingdom, Germany, Spain and France each fit inside it.",
+   "events": {
+    "lay": {
+     "word": "lay"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "kingdom": {
+     "word": "kingdom"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "spain": {
+     "word": "Spain"
+    },
+    "france": {
+     "word": "France"
+    },
+    "inside": {
+     "word": "inside"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "Egypt's outline carried north and laid over western Europe at true scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kingdom",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lay",
+      "what": "Egypt's outline lifts and flies north across the Mediterranean"
+     },
+     {
+      "at": "europe",
+      "what": "it lands over western Europe, the camera following"
+     },
+     {
+      "at": "kingdom",
+      "what": "the United Kingdom cracks inside the outline"
+     },
+     {
+      "at": "germany",
+      "what": "Germany cracks and drops"
+     },
+     {
+      "at": "spain",
+      "what": "Spain falls out of Iberia"
+     },
+     {
+      "at": "france",
+      "what": "France goes last, crying"
+     },
+     {
+      "at": "inside",
+      "what": "Portugal and Italy tumble after them"
+     }
+    ],
+    "things": [
+     "egypt's outline",
+     "united kingdom",
+     "germany",
+     "spain",
+     "france"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       18,
+       42
+      ],
+      "s": 900
+     },
+     {
+      "at": "kingdom",
+      "c": [
+       2,
+       48
+      ],
+      "s": 1300
+     }
+    ],
+    "acts": [
+     {
+      "at": "lay",
+      "do": "lift",
+      "name": "Egypt",
+      "to": [
+       3,
+       47
+      ]
+     },
+     {
+      "at": "kingdom",
+      "do": "crack",
+      "names": [
+       "United Kingdom"
+      ]
+     },
+     {
+      "at": "germany",
+      "do": "crack",
+      "names": [
+       "Germany"
+      ]
+     },
+     {
+      "at": "spain",
+      "do": "crack",
+      "names": [
+       "Spain"
+      ]
+     },
+     {
+      "at": "france",
+      "do": "crack",
+      "names": [
+       "France"
+      ]
+     },
+     {
+      "at": "inside",
+      "do": "crack",
+      "names": [
+       "Portugal",
+       "Italy",
+       "Greece",
+       "Ukraine",
+       "Sweden"
+      ],
+      "dur": 20
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "United Kingdom",
+      "title": "EUROPE",
+      "sub": "All under {cut_min_3}"
+     }
+    }
+   }
+  },
+  {
+   "id": "r3-asia",
+   "scene": "directed",
+   "role": "level",
+   "say": "In Asia, Japan, the Philippines, Turkey and Pakistan crack and fall. Even Pakistan, with its huge crowd.",
+   "events": {
+    "asia": {
+     "word": "Asia"
+    },
+    "japan": {
+     "word": "Japan"
+    },
+    "philippines": {
+     "word": "Philippines"
+    },
+    "turkey": {
+     "word": "Turkey"
+    },
+    "pakistan": {
+     "word": "Pakistan"
+    },
+    "crowd": {
+     "word": "crowd"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "a sweep along Asia from Turkey to Japan, the outline riding along",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "crowd",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "asia",
+      "what": "the outline flies east over Asia"
+     },
+     {
+      "at": "japan",
+      "what": "Japan cracks along its islands"
+     },
+     {
+      "at": "philippines",
+      "what": "the Philippines scatter into the sea"
+     },
+     {
+      "at": "turkey",
+      "what": "Turkey drops out from between two seas"
+     },
+     {
+      "at": "pakistan",
+      "what": "Pakistan shakes"
+     },
+     {
+      "at": "crowd",
+      "what": "its crowd of dots can't hold it up, and Pakistan falls"
+     }
+    ],
+    "things": [
+     "egypt's outline",
+     "japan",
+     "philippines",
+     "turkey",
+     "pakistan",
+     "crowd"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       90,
+       30
+      ],
+      "s": 500
+     },
+     {
+      "at": "japan",
+      "c": [
+       130,
+       25
+      ],
+      "s": 900
+     },
+     {
+      "at": "crowd",
+      "fit": [
+       "Pakistan"
+      ],
+      "pad": 180
+     }
+    ],
+    "acts": [
+     {
+      "at": "asia",
+      "do": "lift",
+      "name": "Egypt",
+      "to": [
+       100,
+       30
+      ]
+     },
+     {
+      "at": "japan",
+      "do": "crack",
+      "names": [
+       "Japan",
+       "South Korea",
+       "North Korea",
+       "Taiwan"
+      ]
+     },
+     {
+      "at": "philippines",
+      "do": "crack",
+      "names": [
+       "Philippines",
+       "Vietnam",
+       "Malaysia",
+       "Thailand",
+       "Myanmar"
+      ]
+     },
+     {
+      "at": "turkey",
+      "do": "crack",
+      "names": [
+       "Turkey"
+      ]
+     },
+     {
+      "at": "crowd",
+      "do": "crowd",
+      "name": "Pakistan",
+      "n": 100
+     },
+     {
+      "at": "crowd",
+      "do": "crack",
+      "names": [
+       "Pakistan"
+      ]
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": [
+      "United Kingdom",
+      "Germany",
+      "Spain",
+      "France",
+      "Portugal",
+      "Italy",
+      "Greece",
+      "Ukraine",
+      "Sweden"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round"
+   }
+  },
+  {
+   "id": "r3-rest",
+   "scene": "directed",
+   "role": "level",
+   "say": "Chile, Venezuela and Cuba go in the Americas, then Tanzania and Mozambique in Africa.",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "venezuela": {
+     "word": "Venezuela"
+    },
+    "cuba": {
+     "word": "Cuba"
+    },
+    "americas": {
+     "word": "Americas"
+    },
+    "tanzania": {
+     "word": "tanzania"
+    },
+    "mozambique": {
+     "word": "Mozambique"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the Americas, then East Africa, countries cracking off on their names",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tanzania",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "the camera sweeps along Chile's long thin strip as it cracks"
+     },
+     {
+      "at": "venezuela",
+      "what": "Venezuela drops out of the north"
+     },
+     {
+      "at": "cuba",
+      "what": "Cuba and Ecuador tip into the sea"
+     },
+     {
+      "at": "americas",
+      "what": "the camera flies across the Atlantic"
+     },
+     {
+      "at": "tanzania",
+      "what": "Tanzania cracks in East Africa"
+     },
+     {
+      "at": "mozambique",
+      "what": "Mozambique slides off the coast after it"
+     }
+    ],
+    "things": [
+     "chile",
+     "venezuela",
+     "cuba",
+     "tanzania",
+     "mozambique"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -70,
+       -10
+      ],
+      "s": 600
+     },
+     {
+      "at": "americas",
+      "c": [
+       -20,
+       -5
+      ],
+      "s": 500
+     },
+     {
+      "at": "tanzania",
+      "c": [
+       36,
+       -10
+      ],
+      "s": 900
+     }
+    ],
+    "acts": [
+     {
+      "at": "chile",
+      "do": "crack",
+      "names": [
+       "Chile"
+      ]
+     },
+     {
+      "at": "venezuela",
+      "do": "crack",
+      "names": [
+       "Venezuela"
+      ]
+     },
+     {
+      "at": "cuba",
+      "do": "crack",
+      "names": [
+       "Cuba",
+       "Ecuador",
+       "Haiti",
+       "Dominican Rep."
+      ]
+     },
+     {
+      "at": "tanzania",
+      "do": "crack",
+      "names": [
+       "Tanzania"
+      ]
+     },
+     {
+      "at": "mozambique",
+      "do": "crack",
+      "names": [
+       "Mozambique",
+       "Madagascar",
+       "Somalia"
+      ]
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": [
+      "United Kingdom",
+      "Germany",
+      "Spain",
+      "France",
+      "Portugal",
+      "Italy",
+      "Greece",
+      "Ukraine",
+      "Sweden",
+      "Japan",
+      "South Korea",
+      "North Korea",
+      "Taiwan",
+      "Philippines",
+      "Vietnam",
+      "Malaysia",
+      "Thailand",
+      "Myanmar",
+      "Turkey",
+      "Pakistan"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round"
+   }
+  },
+  {
+   "id": "r3-count",
+   "scene": "directed",
+   "role": "level",
+   "say": "That's {cut_out_3} more gone. Only {cut_left_3} giants are left on the whole map.",
+   "events": {
+    "gone": {
+     "word": "gone"
+    },
+    "giants": {
+     "word": "giants"
+    },
+    "whole": {
+     "word": "whole"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the whole world map nearly empty, a few huge countries left with proud faces",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "whole",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gone",
+      "what": "the round's last losers drop away together"
+     },
+     {
+      "at": "giants",
+      "what": "the survivors puff up, proud, on an emptied map"
+     },
+     {
+      "at": "whole",
+      "what": "the camera pulls back to the whole world"
+     }
+    ],
+    "things": [
+     "world map",
+     "giants"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       30,
+       20
+      ],
+      "s": 420
+     },
+     {
+      "at": "whole",
+      "c": [
+       10,
+       10
+      ],
+      "s": 300
+     }
+    ],
+    "acts": [
+     {
+      "at": "gone",
+      "do": "sweep",
+      "dur": 30,
+      "keep": []
+     },
+     {
+      "at": "giants",
+      "do": "flash"
+     }
+    ],
+    "board": {
+     "round": 3,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_3",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2"
+     ],
+     "done": [
+      "United Kingdom",
+      "Germany",
+      "Spain",
+      "France",
+      "Portugal",
+      "Italy",
+      "Greece",
+      "Ukraine",
+      "Sweden",
+      "Japan",
+      "South Korea",
+      "North Korea",
+      "Taiwan",
+      "Philippines",
+      "Vietnam",
+      "Malaysia",
+      "Thailand",
+      "Myanmar",
+      "Turkey",
+      "Pakistan",
+      "Chile",
+      "Venezuela",
+      "Cuba",
+      "Ecuador",
+      "Haiti",
+      "Dominican Rep.",
+      "Tanzania",
+      "Mozambique",
+      "Madagascar",
+      "Somalia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "count": "{cut_left_3}",
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So who's still in? The United States, Canada, Mexico, Brazil and Argentina. Russia, China, India and Australia.",
+   "events": {
+    "still": {
+     "word": "still"
+    },
+    "states": {
+     "word": "States"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "mexico": {
+     "word": "Mexico"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "argentina": {
+     "word": "Argentina"
+    },
+    "russia": {
+     "word": "russia"
+    },
+    "china": {
+     "word": "China"
+    },
+    "india": {
+     "word": "India"
+    },
+    "australia": {
+     "word": "Australia"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the camera touring the giants still standing, a name plate popping up over each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "russia",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "still",
+      "what": "the camera rides west to the Americas"
+     },
+     {
+      "at": "states",
+      "what": "a plate pops up over the United States"
+     },
+     {
+      "at": "canada",
+      "what": "Canada's plate pops up above it"
+     },
+     {
+      "at": "mexico",
+      "what": "Mexico waves from the south"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil's plate pops up"
+     },
+     {
+      "at": "argentina",
+      "what": "Argentina's plate pops up at the bottom"
+     },
+     {
+      "at": "russia",
+      "what": "the camera swings across to Russia"
+     },
+     {
+      "at": "china",
+      "what": "China puffs up proudly"
+     },
+     {
+      "at": "india",
+      "what": "India grins"
+     },
+     {
+      "at": "australia",
+      "what": "Australia's plate pops up last"
+     }
+    ],
+    "things": [
+     "giants",
+     "name plates"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -80,
+       15
+      ],
+      "s": 420
+     },
+     {
+      "at": "russia",
+      "c": [
+       90,
+       25
+      ],
+      "s": 360
+     }
+    ],
+    "acts": [
+     {
+      "at": "states",
+      "do": "plate",
+      "name": "United States of America",
+      "out": "russia"
+     },
+     {
+      "at": "canada",
+      "do": "plate",
+      "name": "Canada",
+      "out": "russia"
+     },
+     {
+      "at": "mexico",
+      "do": "plate",
+      "name": "Mexico",
+      "out": "russia"
+     },
+     {
+      "at": "brazil",
+      "do": "plate",
+      "name": "Brazil",
+      "out": "russia"
+     },
+     {
+      "at": "argentina",
+      "do": "plate",
+      "name": "Argentina",
+      "out": "russia"
+     },
+     {
+      "at": "russia",
+      "do": "plate",
+      "name": "Russia"
+     },
+     {
+      "at": "china",
+      "do": "plate",
+      "name": "China"
+     },
+     {
+      "at": "india",
+      "do": "plate",
+      "name": "India"
+     },
+     {
+      "at": "australia",
+      "do": "plate",
+      "name": "Australia"
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "recap-more",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Plus Indonesia, Saudi Arabia, Iran, Egypt, Colombia, Peru, Angola and South Africa. And the next round is the cruelest.",
+   "events": {
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "arabia": {
+     "word": "Arabia"
+    },
+    "iran": {
+     "word": "Iran"
+    },
+    "egypt": {
+     "word": "Egypt"
+    },
+    "colombia": {
+     "word": "Colombia"
+    },
+    "peru": {
+     "word": "Peru"
+    },
+    "angola": {
+     "word": "Angola"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "next": {
+     "word": "next"
+    },
+    "cruelest": {
+     "word": "cruelest"
+    }
+   },
+   "params": {
+    "component": "Land",
+    "place": "the rest of the giants named across the map, then every one of them starting to sweat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "cruelest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "indonesia",
+      "what": "Indonesia's islands wave from the equator"
+     },
+     {
+      "at": "arabia",
+      "what": "Saudi Arabia puffs up in the desert"
+     },
+     {
+      "at": "iran",
+      "what": "Iran grins beside it"
+     },
+     {
+      "at": "egypt",
+      "what": "Egypt holds its breath"
+     },
+     {
+      "at": "colombia",
+      "what": "Colombia waves from South America"
+     },
+     {
+      "at": "peru",
+      "what": "Peru waves beside it"
+     },
+     {
+      "at": "angola",
+      "what": "Angola waves from the south"
+     },
+     {
+      "at": "africa",
+      "what": "South Africa waves from the tip of the continent"
+     },
+     {
+      "at": "next",
+      "what": "the round four token swings in"
+     },
+     {
+      "at": "cruelest",
+      "what": "every giant starts to sweat"
+     }
+    ],
+    "things": [
+     "giants",
+     "round four token"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       5
+      ],
+      "s": 380
+     },
+     {
+      "at": "colombia",
+      "c": [
+       -40,
+       -5
+      ],
+      "s": 420
+     },
+     {
+      "at": "angola",
+      "c": [
+       25,
+       -15
+      ],
+      "s": 420
+     },
+     {
+      "at": "cruelest",
+      "c": [
+       30,
+       15
+      ],
+      "s": 400
+     }
+    ],
+    "acts": [
+     {
+      "at": "indonesia",
+      "do": "plate",
+      "name": "Indonesia",
+      "out": "next"
+     },
+     {
+      "at": "arabia",
+      "do": "plate",
+      "name": "Saudi Arabia",
+      "out": "next"
+     },
+     {
+      "at": "iran",
+      "do": "plate",
+      "name": "Iran",
+      "out": "next"
+     },
+     {
+      "at": "egypt",
+      "do": "plate",
+      "name": "Egypt",
+      "out": "next"
+     },
+     {
+      "at": "colombia",
+      "do": "plate",
+      "name": "Colombia",
+      "out": "next"
+     },
+     {
+      "at": "peru",
+      "do": "plate",
+      "name": "Peru",
+      "out": "next"
+     },
+     {
+      "at": "angola",
+      "do": "plate",
+      "name": "Angola",
+      "out": "next"
+     },
+     {
+      "at": "africa",
+      "do": "plate",
+      "name": "South Africa",
+      "out": "next"
+     },
+     {
+      "at": "cruelest",
+      "do": "worry",
+      "names": [
+       "Angola",
+       "Argentina",
+       "Australia",
+       "Canada",
+       "Colombia",
+       "Egypt",
+       "India",
+       "Indonesia",
+       "Iran",
+       "Mexico",
+       "Peru",
+       "Saudi Arabia",
+       "South Africa",
+       "United States of America"
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "r4-rule",
+   "scene": "directed",
+   "role": "level",
+   "say": "Round four is neighbours. How many countries touch yours? You need at least {cut_min_4}.",
+   "events": {
+    "round": {
+     "word": "Round"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "touch": {
+     "word": "touch"
+    },
+    "yours": {
+     "word": "yours"
+    },
+    "need": {
+     "word": "need"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "the map with hands reaching across land borders, the round's sign swinging in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "touch",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "round",
+      "what": "the round four sign swings down"
+     },
+     {
+      "at": "neighbours",
+      "what": "hands reach from Brazil across its borders"
+     },
+     {
+      "at": "touch",
+      "what": "and from India to each country it touches"
+     },
+     {
+      "at": "yours",
+      "what": "each hand that meets one shakes it"
+     },
+     {
+      "at": "need",
+      "what": "the sign jolts on its chains"
+     }
+    ],
+    "things": [
+     "round sign",
+     "handshakes",
+     "land borders"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       15
+      ],
+      "s": 380
+     },
+     {
+      "at": "touch",
+      "c": [
+       80,
+       22
+      ],
+      "s": 900
+     }
+    ],
+    "acts": [
+     {
+      "at": "round",
+      "do": "sign",
+      "round": "Round four",
+      "rule": "{cut_min_4} neighbours",
+      "hit": "neighbours",
+      "color": "#8a4fc8"
+     },
+     {
+      "at": "neighbours",
+      "do": "ties",
+      "from": "Brazil",
+      "to": [
+       "Argentina",
+       "Peru",
+       "Colombia",
+       "Venezuela",
+       "Bolivia"
+      ]
+     },
+     {
+      "at": "touch",
+      "do": "ties",
+      "from": "India",
+      "to": [
+       "Pakistan",
+       "China",
+       "Nepal",
+       "Bhutan",
+       "Bangladesh",
+       "Myanmar"
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "step": 4,
+     "card": false
+    },
+    "fig": {
+     "min": "{cut_min_4}"
+    }
+   }
+  },
+  {
+   "id": "r4-australia",
+   "scene": "directed",
+   "role": "level",
+   "say": "Australia goes first. It's an island continent with no land border at all.",
+   "events": {
+    "australia": {
+     "word": "Australia"
+    },
+    "island": {
+     "word": "island"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "border": {
+     "word": "border"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "close on Australia, alone in the ocean, its hands reaching out to nobody",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "continent",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "australia",
+      "what": "the camera dives to Australia, alone in the ocean"
+     },
+     {
+      "at": "island",
+      "what": "waves roll in all round it"
+     },
+     {
+      "at": "continent",
+      "what": "Australia reaches out across the water, and no hand meets it"
+     },
+     {
+      "at": "border",
+      "what": "Australia cracks and sinks, crying"
+     }
+    ],
+    "things": [
+     "australia",
+     "empty ocean",
+     "reaching hands"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Australia",
+       "Indonesia"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "continent",
+      "fit": [
+       "Australia"
+      ],
+      "pad": 150
+     }
+    ],
+    "acts": [
+     {
+      "at": "island",
+      "do": "surf",
+      "name": "Australia"
+     },
+     {
+      "at": "continent",
+      "do": "reach",
+      "name": "Australia"
+     },
+     {
+      "at": "border",
+      "do": "crack",
+      "names": [
+       "Australia"
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Australia",
+      "title": "AUSTRALIA",
+      "sub": "No land neighbours"
+     }
+    }
+   }
+  },
+  {
+   "id": "r4-us",
+   "scene": "directed",
+   "role": "level",
+   "say": "The United States has just {cut_us_nb}: Canada and Mexico. Canada's second is Denmark, through a tiny island near Greenland.",
+   "events": {
+    "states": {
+     "word": "States"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "mexico": {
+     "word": "Mexico"
+    },
+    "second": {
+     "word": "second"
+    },
+    "denmark": {
+     "word": "Denmark"
+    },
+    "tiny": {
+     "word": "tiny"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "close on North America, hands across the two US borders, then a tiny island off Greenland",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tiny",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "states",
+      "what": "the camera swings to North America"
+     },
+     {
+      "at": "canada",
+      "what": "a hand reaches north from the US and shakes Canada's"
+     },
+     {
+      "at": "mexico",
+      "what": "a second hand reaches south to Mexico"
+     },
+     {
+      "at": "second",
+      "what": "Canada stretches a hand far north toward Greenland"
+     },
+     {
+      "at": "denmark",
+      "what": "Denmark's hand meets it from across the strait"
+     },
+     {
+      "at": "tiny",
+      "what": "the camera dives to a tiny island split down the middle"
+     }
+    ],
+    "things": [
+     "united states",
+     "canada",
+     "mexico",
+     "greenland",
+     "tiny island"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "United States of America",
+       "Mexico"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "second",
+      "c": [
+       -60,
+       70
+      ],
+      "s": 700
+     },
+     {
+      "at": "tiny",
+      "c": [
+       -66.5,
+       80.8
+      ],
+      "s": 5000
+     }
+    ],
+    "acts": [
+     {
+      "at": "states",
+      "do": "flags",
+      "names": [
+       "United States of America"
+      ]
+     },
+     {
+      "at": "canada",
+      "do": "flags",
+      "names": [
+       "Canada"
+      ]
+     },
+     {
+      "at": "mexico",
+      "do": "flags",
+      "names": [
+       "Mexico"
+      ]
+     },
+     {
+      "at": "canada",
+      "do": "ties",
+      "from": "United States of America",
+      "to": [
+       "Canada"
+      ]
+     },
+     {
+      "at": "mexico",
+      "do": "ties",
+      "from": "United States of America",
+      "to": [
+       "Mexico"
+      ]
+     },
+     {
+      "at": "second",
+      "do": "ties",
+      "from": "Canada",
+      "to": [
+       [
+        -66.45,
+        80.82
+       ]
+      ]
+     },
+     {
+      "at": "tiny",
+      "do": "isle",
+      "ll": [
+       -66.45,
+       80.82
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": [
+      "Australia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "United States of America",
+      "title": "UNITED STATES",
+      "sub": "{cut_us_nb} neighbours"
+     }
+    },
+    "fig": {
+     "nb": "{cut_us_nb}"
+    }
+   }
+  },
+  {
+   "id": "r4-us-out",
+   "scene": "directed",
+   "role": "level",
+   "say": "That's nowhere near enough. Both North American giants crack, and Mexico, with {cut_mexico_nb}, goes with them.",
+   "events": {
+    "nowhere": {
+     "word": "nowhere"
+    },
+    "enough": {
+     "word": "enough"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "mexico": {
+     "word": "mexico"
+    },
+    "goes": {
+     "word": "goes"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "North America from above, its three giants breaking apart",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "mexico",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nowhere",
+      "what": "the camera pulls back over North America"
+     },
+     {
+      "at": "enough",
+      "what": "the United States and Canada sweat"
+     },
+     {
+      "at": "crack",
+      "what": "both crack from coast to coast"
+     },
+     {
+      "at": "mexico",
+      "what": "Mexico's three handshakes let go"
+     },
+     {
+      "at": "goes",
+      "what": "all three drop away together"
+     }
+    ],
+    "things": [
+     "united states",
+     "canada",
+     "mexico"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Canada",
+       "United States of America",
+       "Mexico"
+      ],
+      "pad": 100
+     },
+     {
+      "at": "mexico",
+      "fit": [
+       "Mexico"
+      ],
+      "pad": 200
+     }
+    ],
+    "acts": [
+     {
+      "at": "crack",
+      "do": "crack",
+      "names": [
+       "United States of America",
+       "Canada"
+      ]
+     },
+     {
+      "at": "goes",
+      "do": "crack",
+      "names": [
+       "Mexico"
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": [
+      "Australia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "fig": {
+     "nb": "{cut_mexico_nb}"
+    }
+   }
+  },
+  {
+   "id": "r4-india",
+   "scene": "directed",
+   "role": "level",
+   "say": "India touches {cut_india_nb} countries, from Pakistan to Myanmar. Indonesia only {cut_indonesia_nb}. Both go.",
+   "events": {
+    "india": {
+     "word": "India"
+    },
+    "pakistan": {
+     "word": "Pakistan"
+    },
+    "myanmar": {
+     "word": "Myanmar"
+    },
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "both": {
+     "word": "both"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "close on South Asia, India's hands reaching to each neighbour, then Indonesia's islands",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "both",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "india",
+      "what": "the camera flies to India"
+     },
+     {
+      "at": "pakistan",
+      "what": "India's first hand shakes Pakistan's"
+     },
+     {
+      "at": "myanmar",
+      "what": "the last hand reaches east to Myanmar"
+     },
+     {
+      "at": "indonesia",
+      "what": "the camera follows the islands down to Indonesia, three hands across its borders"
+     },
+     {
+      "at": "both",
+      "what": "India and Indonesia crack and fall"
+     }
+    ],
+    "things": [
+     "india",
+     "handshakes",
+     "indonesia"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "India",
+       "Pakistan",
+       "Myanmar"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "indonesia",
+      "fit": [
+       "Indonesia"
+      ],
+      "pad": 80
+     },
+     {
+      "at": "both",
+      "c": [
+       100,
+       10
+      ],
+      "s": 900
+     }
+    ],
+    "acts": [
+     {
+      "at": "india",
+      "do": "flags",
+      "names": [
+       "India"
+      ],
+      "out": "indonesia"
+     },
+     {
+      "at": "pakistan",
+      "do": "ties",
+      "from": "India",
+      "to": [
+       "Pakistan",
+       "China",
+       "Nepal",
+       "Bhutan",
+       "Bangladesh",
+       "Myanmar"
+      ],
+      "dur": 45
+     },
+     {
+      "at": "indonesia",
+      "do": "ties",
+      "from": "Indonesia",
+      "to": [
+       [
+        113.5,
+        2.5
+       ],
+       [
+        141,
+        -5
+       ],
+       [
+        125.6,
+        -9
+       ]
+      ]
+     },
+     {
+      "at": "both",
+      "do": "crack",
+      "names": [
+       "India",
+       "Indonesia"
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": [
+      "Australia",
+      "United States of America",
+      "Canada",
+      "Mexico"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "fig": {
+     "in": "{cut_india_nb}",
+     "id": "{cut_indonesia_nb}"
+    }
+   }
+  },
+  {
+   "id": "r4-close",
+   "scene": "directed",
+   "role": "level",
+   "say": "Who comes closest this time? Iran and Saudi Arabia. Each has {cut_iran_nb} neighbours, {cut_iran} short. Then they're gone too.",
+   "events": {
+    "iran": {
+     "word": "Iran"
+    },
+    "closest": {
+     "word": "closest"
+    },
+    "arabia": {
+     "word": "Arabia"
+    },
+    "short": {
+     "word": "short"
+    },
+    "gone": {
+     "word": "gone"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "close on the Gulf, Iran and Saudi Arabia counting handshakes on either side of the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "short",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "iran",
+      "what": "the camera swings to the Gulf, Iran reaching to its neighbours"
+     },
+     {
+      "at": "closest",
+      "what": "both hold their breath"
+     },
+     {
+      "at": "arabia",
+      "what": "Saudi Arabia shakes hands with its neighbours on the peninsula"
+     },
+     {
+      "at": "short",
+      "what": "their last hand closes on nothing"
+     },
+     {
+      "at": "gone",
+      "what": "both crack and drop, crying"
+     }
+    ],
+    "things": [
+     "iran",
+     "saudi arabia",
+     "handshakes",
+     "the gulf"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Iran",
+       "Saudi Arabia"
+      ],
+      "pad": 120
+     },
+     {
+      "at": "short",
+      "c": [
+       51,
+       26
+      ],
+      "s": 1800
+     }
+    ],
+    "acts": [
+     {
+      "at": "iran",
+      "do": "ties",
+      "from": "Iran",
+      "to": [
+       "Afghanistan",
+       "Armenia",
+       "Azerbaijan",
+       "Iraq",
+       "Pakistan",
+       "Turkey",
+       "Turkmenistan"
+      ],
+      "dur": 40
+     },
+     {
+      "at": "arabia",
+      "do": "ties",
+      "from": "Saudi Arabia",
+      "to": [
+       "Iraq",
+       "Jordan",
+       "Kuwait",
+       "Oman",
+       "Qatar",
+       "United Arab Emirates",
+       "Yemen"
+      ],
+      "dur": 40
+     },
+     {
+      "at": "short",
+      "do": "reach",
+      "name": "Iran"
+     },
+     {
+      "at": "gone",
+      "do": "crack",
+      "names": [
+       "Iran",
+       "Saudi Arabia"
+      ]
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": [
+      "Australia",
+      "United States of America",
+      "Canada",
+      "Mexico",
+      "India",
+      "Indonesia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Iran",
+      "title": "IRAN",
+      "sub": "{cut_iran_nb} neighbours"
+     }
+    },
+    "fig": {
+     "nb": "{cut_iran_nb}",
+     "miss": "{cut_iran}"
+    }
+   }
+  },
+  {
+   "id": "r4-count",
+   "scene": "directed",
+   "role": "level",
+   "say": "{cut_out_4} countries fall in one round. Only {cut_left_4} are left standing: Brazil, Russia and China.",
+   "events": {
+    "countries": {
+     "word": "countries"
+    },
+    "round": {
+     "word": "round"
+    },
+    "standing": {
+     "word": "standing"
+    },
+    "brazil": {
+     "word": "brazil"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "the world map almost empty, three countries left with their hands joined to their neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "brazil",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "countries",
+      "what": "the round's last losers crack together"
+     },
+     {
+      "at": "round",
+      "what": "they drop away, the map emptying fast"
+     },
+     {
+      "at": "standing",
+      "what": "the camera pulls back over an almost empty world"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil puffs up, proud"
+     },
+     {
+      "at": "russia",
+      "what": "Russia puffs up across the top of the world"
+     },
+     {
+      "at": "china",
+      "what": "China puffs up beside it"
+     }
+    ],
+    "things": [
+     "world map",
+     "brazil",
+     "russia",
+     "china"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       15
+      ],
+      "s": 330
+     },
+     {
+      "at": "brazil",
+      "fit": [
+       "Brazil"
+      ],
+      "pad": 200
+     },
+     {
+      "at": "russia",
+      "c": [
+       80,
+       40
+      ],
+      "s": 420
+     }
+    ],
+    "acts": [
+     {
+      "at": "countries",
+      "do": "sweep",
+      "dur": 25,
+      "keep": []
+     },
+     {
+      "at": "brazil",
+      "do": "plate",
+      "name": "Brazil",
+      "out": "russia"
+     },
+     {
+      "at": "russia",
+      "do": "plate",
+      "name": "Russia"
+     },
+     {
+      "at": "china",
+      "do": "plate",
+      "name": "China"
+     }
+    ],
+    "board": {
+     "round": 4,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_4",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3"
+     ],
+     "done": [
+      "Australia",
+      "United States of America",
+      "Canada",
+      "Mexico",
+      "India",
+      "Indonesia",
+      "Iran",
+      "Saudi Arabia"
+     ]
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "count": "{cut_left_4}",
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "r4-brazil",
+   "scene": "directed",
+   "role": "level",
+   "say": "Brazil touches {cut_brazil_nb}, including France, through French Guiana. Russia and China each touch {cut_china_nb}, the most on Earth.",
+   "events": {
+    "brazil": {
+     "word": "Brazil"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "france": {
+     "word": "France"
+    },
+    "russia": {
+     "word": "russia"
+    },
+    "china": {
+     "word": "China"
+    },
+    "most": {
+     "word": "most"
+    }
+   },
+   "params": {
+    "component": "Ties",
+    "place": "Brazil's hands across South America, then the two giants of Asia with hands all along their borders",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "russia",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brazil",
+      "what": "the camera drops to South America"
+     },
+     {
+      "at": "touches",
+      "what": "Brazil's hands reach to all ten neighbours"
+     },
+     {
+      "at": "france",
+      "what": "one hand reaches north to French Guiana, a tricolour flag on it"
+     },
+     {
+      "at": "russia",
+      "what": "the camera flies to Asia, Russia's hands reaching out"
+     },
+     {
+      "at": "china",
+      "what": "China's hands reach to its neighbours"
+     },
+     {
+      "at": "most",
+      "what": "Russia and China shake each other's hand"
+     }
+    ],
+    "things": [
+     "brazil",
+     "french guiana",
+     "russia",
+     "china",
+     "handshakes"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "fit": [
+       "Brazil"
+      ],
+      "pad": 160
+     },
+     {
+      "at": "russia",
+      "c": [
+       90,
+       45
+      ],
+      "s": 400
+     }
+    ],
+    "acts": [
+     {
+      "at": "brazil",
+      "do": "flags",
+      "names": [
+       "Brazil"
+      ]
+     },
+     {
+      "at": "russia",
+      "do": "flags",
+      "names": [
+       "Russia"
+      ]
+     },
+     {
+      "at": "china",
+      "do": "flags",
+      "names": [
+       "China"
+      ]
+     },
+     {
+      "at": "touches",
+      "do": "ties",
+      "from": "Brazil",
+      "to": [
+       "Argentina",
+       "Bolivia",
+       "Colombia",
+       [
+        -53.1,
+        3.9
+       ],
+       "Guyana",
+       "Paraguay",
+       "Peru",
+       "Suriname",
+       "Uruguay",
+       "Venezuela"
+      ],
+      "dur": 40
+     },
+     {
+      "at": "france",
+      "do": "flagpin",
+      "ll": [
+       -53.1,
+       3.9
+      ],
+      "name": "France"
+     },
+     {
+      "at": "russia",
+      "do": "ties",
+      "from": "Russia",
+      "to": [
+       "Azerbaijan",
+       "Belarus",
+       "Estonia",
+       "Finland",
+       "Georgia",
+       "Kazakhstan",
+       "North Korea",
+       "Latvia",
+       "Lithuania",
+       "Mongolia",
+       "Norway",
+       "Poland",
+       "Ukraine"
+      ],
+      "dur": 40
+     },
+     {
+      "at": "china",
+      "do": "ties",
+      "from": "China",
+      "to": [
+       "Afghanistan",
+       "Bhutan",
+       "Myanmar",
+       "India",
+       "Kazakhstan",
+       "North Korea",
+       "Kyrgyzstan",
+       "Laos",
+       "Mongolia",
+       "Nepal",
+       "Pakistan",
+       "Tajikistan",
+       "Vietnam"
+      ],
+      "dur": 40
+     },
+     {
+      "at": "most",
+      "do": "ties",
+      "from": "Russia",
+      "to": [
+       "China"
+      ]
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "fig": {
+     "br": "{cut_brazil_nb}",
+     "cn": "{cut_china_nb}"
+    }
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "say": "So what decides the last round? Not size, and not friends. It's about how high your land reaches.",
+   "events": {
+    "decides": {
+     "word": "decides"
+    },
+    "last": {
+     "word": "last"
+    },
+    "size": {
+     "word": "size"
+    },
+    "friends": {
+     "word": "friends"
+    },
+    "high": {
+     "word": "high"
+    },
+    "reaches": {
+     "word": "reaches"
+    }
+   },
+   "params": {
+    "component": "Peaks",
+    "place": "a side view of three mountain ranges under a wide sky, waiting to rise",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "high",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "decides",
+      "what": "the map tips up into a side view of three flat horizons"
+     },
+     {
+      "at": "last",
+      "what": "three flags rise on their poles over the three countries"
+     },
+     {
+      "at": "size",
+      "what": "Russia's and China's huge plains stretch side by side"
+     },
+     {
+      "at": "friends",
+      "what": "Brazil's flag flies over its jungle"
+     },
+     {
+      "at": "high",
+      "what": "the ground under all three starts to rumble and lift"
+     },
+     {
+      "at": "reaches",
+      "what": "a red rope line stretches across the sky above them"
+     }
+    ],
+    "things": [
+     "side view",
+     "three horizons",
+     "red rope line",
+     "flags"
+    ],
+    "cams": [],
+    "acts": [
+     {
+      "at": "high",
+      "do": "rumble"
+     },
+     {
+      "at": "reaches",
+      "do": "rope"
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": false
+    },
+    "heights": {
+     "br": "@cut.pick_brazil_peak",
+     "ru": "@cut.pick_russia_peak",
+     "cn": "@cut.pick_everest",
+     "line": "@cut.min_5"
+    },
+    "start": {},
+    "pcam": [
+     {
+      "at": null,
+      "x": 960,
+      "y": 600,
+      "z": 1.0
+     },
+     {
+      "at": "high",
+      "x": 980,
+      "y": 560,
+      "z": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "r5-rule",
+   "scene": "directed",
+   "role": "level",
+   "say": "Round five. To survive, your highest point must reach {cut_min_5}.",
+   "events": {
+    "round": {
+     "word": "Round"
+    },
+    "survive": {
+     "word": "survive"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "reach": {
+     "word": "reach"
+    }
+   },
+   "params": {
+    "component": "Peaks",
+    "place": "the three peaks side by side, the rope line strung at the round's height",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "highest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "round",
+      "what": "the round five sign swings down"
+     },
+     {
+      "at": "survive",
+      "what": "three climbers step up to the foot of three mountains"
+     },
+     {
+      "at": "highest",
+      "what": "the three mountains start to grow"
+     },
+     {
+      "at": "reach",
+      "what": "the red rope tightens at the line's height"
+     }
+    ],
+    "things": [
+     "round sign",
+     "three mountains",
+     "climbers",
+     "rope line"
+    ],
+    "cams": [],
+    "acts": [
+     {
+      "at": "round",
+      "do": "sign",
+      "round": "Round five",
+      "rule": "Peak {cut_min_5}",
+      "hit": "highest",
+      "color": "#e07a1f"
+     },
+     {
+      "at": "survive",
+      "do": "climbers"
+     },
+     {
+      "at": "highest",
+      "do": "grow",
+      "who": "all",
+      "k": 0.3
+     },
+     {
+      "at": "reach",
+      "do": "rope"
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "step": 5,
+     "card": false
+    },
+    "fig": {
+     "min": "{cut_min_5}",
+     "br": "{cut_brazil_peak}",
+     "ru": "{cut_russia_peak}",
+     "cn": "{cut_everest}"
+    },
+    "heights": {
+     "br": "@cut.pick_brazil_peak",
+     "ru": "@cut.pick_russia_peak",
+     "cn": "@cut.pick_everest",
+     "line": "@cut.min_5"
+    },
+    "start": {
+     "rope": 1
+    },
+    "pcam": [
+     {
+      "at": null,
+      "x": 960,
+      "y": 560,
+      "z": 1.0
+     },
+     {
+      "at": "highest",
+      "x": 1000,
+      "y": 600,
+      "z": 1.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "r5-brazil",
+   "scene": "directed",
+   "role": "level",
+   "say": "Brazil climbs first. Pico da Neblina, its highest peak, tops out at {cut_brazil_peak}.",
+   "events": {
+    "brazil": {
+     "word": "Brazil"
+    },
+    "climbs": {
+     "word": "climbs"
+    },
+    "neblina": {
+     "word": "Neblina"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "tops": {
+     "word": "tops"
+    }
+   },
+   "params": {
+    "component": "Peaks",
+    "place": "Brazil's mountain rising out of the rainforest, its climber scrambling up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "highest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brazil",
+      "what": "Brazil's climber starts up through the rainforest"
+     },
+     {
+      "at": "climbs",
+      "what": "Brazil's mountain rises under the climber"
+     },
+     {
+      "at": "neblina",
+      "what": "mist rolls round the peak as it grows"
+     },
+     {
+      "at": "highest",
+      "what": "the climber reaches the top and plants Brazil's flag"
+     },
+     {
+      "at": "tops",
+      "what": "the peak stops far below the rope, its height on a sign"
+     }
+    ],
+    "things": [
+     "brazil's mountain",
+     "climber",
+     "flag",
+     "rainforest",
+     "height sign"
+    ],
+    "cams": [],
+    "acts": [
+     {
+      "at": "climbs",
+      "do": "grow",
+      "who": "br"
+     },
+     {
+      "at": "neblina",
+      "do": "mist",
+      "who": "br"
+     },
+     {
+      "at": "highest",
+      "do": "summit",
+      "who": "br"
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Brazil",
+      "title": "BRAZIL",
+      "sub": "Peak {cut_brazil_peak}"
+     }
+    },
+    "fig": {
+     "min": "{cut_min_5}",
+     "br": "{cut_brazil_peak}",
+     "ru": "{cut_russia_peak}",
+     "cn": "{cut_everest}"
+    },
+    "heights": {
+     "br": "@cut.pick_brazil_peak",
+     "ru": "@cut.pick_russia_peak",
+     "cn": "@cut.pick_everest",
+     "line": "@cut.min_5"
+    },
+    "start": {
+     "br": 0.3,
+     "ru": 0.3,
+     "cn": 0.3,
+     "rope": 1,
+     "climbers": 1,
+     "flags": 1
+    },
+    "pcam": [
+     {
+      "at": null,
+      "x": 1380,
+      "y": 680,
+      "z": 1.15
+     },
+     {
+      "at": "highest",
+      "x": 1420,
+      "y": 620,
+      "z": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "r5-russia",
+   "scene": "directed",
+   "role": "level",
+   "say": "Russia goes up Mount Elbrus in the Caucasus, {cut_russia_peak} of rock and ice.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "elbrus": {
+     "word": "elbrus"
+    },
+    "caucasus": {
+     "word": "Caucasus"
+    },
+    "ice": {
+     "word": "ice"
+    }
+   },
+   "params": {
+    "component": "Peaks",
+    "place": "Russia's snowy mountain rising fast, its climber pushing up the ice",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "elbrus",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "Brazil's peak sinks away as Russia's climber sets off"
+     },
+     {
+      "at": "elbrus",
+      "what": "Russia's mountain shoots up, snow on its two summits"
+     },
+     {
+      "at": "caucasus",
+      "what": "clouds tear past the slopes"
+     },
+     {
+      "at": "ice",
+      "what": "the climber hacks up the last ice wall and plants Russia's flag"
+     }
+    ],
+    "things": [
+     "russia's mountain",
+     "climber",
+     "flag",
+     "snow",
+     "clouds"
+    ],
+    "cams": [],
+    "acts": [
+     {
+      "at": "russia",
+      "do": "sink",
+      "who": "br"
+     },
+     {
+      "at": "elbrus",
+      "do": "grow",
+      "who": "ru"
+     },
+     {
+      "at": "caucasus",
+      "do": "clouds"
+     },
+     {
+      "at": "ice",
+      "do": "summit",
+      "who": "ru"
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Russia",
+      "title": "RUSSIA",
+      "sub": "Peak {cut_russia_peak}"
+     }
+    },
+    "fig": {
+     "min": "{cut_min_5}",
+     "br": "{cut_brazil_peak}",
+     "ru": "{cut_russia_peak}",
+     "cn": "{cut_everest}"
+    },
+    "heights": {
+     "br": "@cut.pick_brazil_peak",
+     "ru": "@cut.pick_russia_peak",
+     "cn": "@cut.pick_everest",
+     "line": "@cut.min_5"
+    },
+    "start": {
+     "br": 1,
+     "ru": 0.3,
+     "cn": 0.3,
+     "rope": 1,
+     "climbers": 1,
+     "flags": 1,
+     "top": [
+      "br"
+     ]
+    },
+    "pcam": [
+     {
+      "at": null,
+      "x": 1200,
+      "y": 620,
+      "z": 1.12
+     },
+     {
+      "at": "elbrus",
+      "x": 1120,
+      "y": 500,
+      "z": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "r5-russia-miss",
+   "scene": "directed",
+   "role": "level",
+   "say": "Is that enough? So close. Russia ends {cut_russia} below the rope, and the giant of the north cracks.",
+   "events": {
+    "enough": {
+     "word": "enough"
+    },
+    "close": {
+     "word": "close"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "rope": {
+     "word": "rope"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "cracks": {
+     "word": "cracks"
+    }
+   },
+   "params": {
+    "component": "Peaks",
+    "place": "close on the gap between Russia's summit and the rope line, then the mountain breaking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ends",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "enough",
+      "what": "Russia's climber reaches up for the rope"
+     },
+     {
+      "at": "close",
+      "what": "the camera pushes in on the gap between the summit and the rope"
+     },
+     {
+      "at": "ends",
+      "what": "a tape drops from the rope to the summit, the gap on its sign"
+     },
+     {
+      "at": "rope",
+      "what": "the climber jumps and can't reach it"
+     },
+     {
+      "at": "giant",
+      "what": "the mountain shakes"
+     },
+     {
+      "at": "cracks",
+      "what": "Russia's mountain cracks and crumbles, the flag tipping"
+     }
+    ],
+    "things": [
+     "russia's summit",
+     "rope line",
+     "gap tape",
+     "climber"
+    ],
+    "cams": [],
+    "acts": [
+     {
+      "at": "ends",
+      "do": "gap",
+      "who": "ru"
+     },
+     {
+      "at": "rope",
+      "do": "jump",
+      "who": "ru"
+     },
+     {
+      "at": "giant",
+      "do": "shake",
+      "who": "ru"
+     },
+     {
+      "at": "cracks",
+      "do": "crumble",
+      "who": "ru"
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "Russia",
+      "title": "RUSSIA",
+      "sub": "{cut_russia} short"
+     }
+    },
+    "fig": {
+     "min": "{cut_min_5}",
+     "br": "{cut_brazil_peak}",
+     "ru": "{cut_russia_peak}",
+     "cn": "{cut_everest}",
+     "miss": "{cut_russia}"
+    },
+    "heights": {
+     "br": "@cut.pick_brazil_peak",
+     "ru": "@cut.pick_russia_peak",
+     "cn": "@cut.pick_everest",
+     "line": "@cut.min_5"
+    },
+    "start": {
+     "ru": 1,
+     "cn": 0.3,
+     "rope": 1,
+     "climbers": 1,
+     "flags": 1,
+     "top": [
+      "ru"
+     ],
+     "gone": [
+      "br"
+     ]
+    },
+    "pcam": [
+     {
+      "at": null,
+      "x": 1120,
+      "y": 440,
+      "z": 1.3
+     },
+     {
+      "at": "cracks",
+      "x": 1000,
+      "y": 560,
+      "z": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "r5-china",
+   "scene": "directed",
+   "role": "level",
+   "say": "Then China. On its border with Nepal stands Mount Everest, {cut_everest}, the highest point on Earth.",
+   "events": {
+    "china": {
+     "word": "China"
+    },
+    "border": {
+     "word": "border"
+    },
+    "everest": {
+     "word": "Everest"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "earth": {
+     "word": "earth"
+    }
+   },
+   "params": {
+    "component": "Peaks",
+    "place": "China's mountain rising past every cloud, through the rope line, to the top of the world",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "earth",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "china",
+      "what": "China's climber steps up to the last mountain"
+     },
+     {
+      "at": "border",
+      "what": "the mountain starts to rise, a border post on its ridge"
+     },
+     {
+      "at": "everest",
+      "what": "Everest shoots up past the clouds"
+     },
+     {
+      "at": "highest",
+      "what": "it breaks through the rope line"
+     },
+     {
+      "at": "earth",
+      "what": "the climber plants China's flag on the summit, the sky turning gold"
+     }
+    ],
+    "things": [
+     "china's mountain",
+     "climber",
+     "flag",
+     "rope line",
+     "border post"
+    ],
+    "cams": [],
+    "acts": [
+     {
+      "at": "border",
+      "do": "grow",
+      "who": "cn",
+      "k": 0.4
+     },
+     {
+      "at": "everest",
+      "do": "grow",
+      "who": "cn"
+     },
+     {
+      "at": "highest",
+      "do": "snap"
+     },
+     {
+      "at": "earth",
+      "do": "summit",
+      "who": "cn"
+     }
+    ],
+    "board": {
+     "round": 5,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "out": "@cut.out_5",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "card": {
+      "name": "China",
+      "title": "CHINA",
+      "sub": "Peak {cut_everest}"
+     }
+    },
+    "fig": {
+     "min": "{cut_min_5}",
+     "br": "{cut_brazil_peak}",
+     "ru": "{cut_russia_peak}",
+     "cn": "{cut_everest}"
+    },
+    "heights": {
+     "br": "@cut.pick_brazil_peak",
+     "ru": "@cut.pick_russia_peak",
+     "cn": "@cut.pick_everest",
+     "line": "@cut.min_5"
+    },
+    "start": {
+     "cn": 0.3,
+     "rope": 1,
+     "climbers": 1,
+     "flags": 1,
+     "gone": [
+      "br",
+      "ru"
+     ]
+    },
+    "pcam": [
+     {
+      "at": null,
+      "x": 760,
+      "y": 620,
+      "z": 1.15
+     },
+     {
+      "at": "everest",
+      "x": 860,
+      "y": 520,
+      "z": 1.0
+     },
+     {
+      "at": "earth",
+      "x": 680,
+      "y": 300,
+      "z": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "China is the last country standing, saved not by its people or its size, but by the top of the world.",
+   "events": {
+    "china": {
+     "word": "China"
+    },
+    "standing": {
+     "word": "standing"
+    },
+    "people": {
+     "word": "people"
+    },
+    "size": {
+     "word": "size"
+    },
+    "top": {
+     "word": "top"
+    }
+   },
+   "params": {
+    "component": "Survivor",
+    "place": "the world map with only China left on it, glowing, its mountain on its southern edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "standing",
+      "size": "medium"
+     },
+     {
+      "at": "top",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "china",
+      "what": "the map drops back into place, empty except for China"
+     },
+     {
+      "at": "standing",
+      "what": "China puffs up, proud, a gold halo round it"
+     },
+     {
+      "at": "people",
+      "what": "its crowd of dots swirls inside it"
+     },
+     {
+      "at": "size",
+      "what": "a tape wraps round it"
+     },
+     {
+      "at": "top",
+      "what": "Everest pushes up on its southern edge, its flag waving"
+     }
+    ],
+    "things": [
+     "world map",
+     "china",
+     "crowd",
+     "tape",
+     "everest"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       25
+      ],
+      "s": 330
+     },
+     {
+      "at": "standing",
+      "fit": [
+       "China"
+      ],
+      "pad": 180
+     },
+     {
+      "at": "top",
+      "c": [
+       87,
+       29
+      ],
+      "s": 1400
+     }
+    ],
+    "acts": [
+     {
+      "at": null,
+      "do": "only",
+      "names": [
+       "China"
+      ]
+     },
+     {
+      "at": "standing",
+      "do": "hi",
+      "names": [
+       "China"
+      ]
+     },
+     {
+      "at": "standing",
+      "do": "plate",
+      "name": "China",
+      "dy": -170
+     },
+     {
+      "at": "people",
+      "do": "crowd",
+      "name": "China",
+      "n": 120
+     },
+     {
+      "at": "size",
+      "do": "wrap",
+      "name": "China"
+     },
+     {
+      "at": "top",
+      "do": "peak",
+      "ll": [
+       86.9,
+       27.99
+      ],
+      "fig": "everest"
+     }
+    ],
+    "board": {
+     "round": 6,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4",
+      "@cut.out_5"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "count": "{cut_survivors}",
+     "card": {
+      "name": "China",
+      "title": "CHINA",
+      "sub": "Last country standing"
+     }
+    },
+    "fig": {
+     "everest": "{cut_everest}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now every country comes back. Which round did yours fall in? Tell us below.",
+   "events": {
+    "now": {
+     "word": "Now"
+    },
+    "every": {
+     "word": "every"
+    },
+    "back": {
+     "word": "back"
+    },
+    "which": {
+     "word": "Which"
+    },
+    "round": {
+     "word": "round"
+    },
+    "tell": {
+     "word": "Tell"
+    }
+   },
+   "params": {
+    "component": "Survivor",
+    "place": "every country rising back onto the map, gold again, ready for round one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "every",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "now",
+      "what": "the camera pulls back over the world"
+     },
+     {
+      "at": "every",
+      "what": "every country rises back up out of the sea onto the map"
+     },
+     {
+      "at": "back",
+      "what": "their faces pop back on, calm again"
+     },
+     {
+      "at": "which",
+      "what": "a magnifying glass sweeps over the map"
+     },
+     {
+      "at": "round",
+      "what": "the round one token swings back in, the game about to start again"
+     },
+     {
+      "at": "tell",
+      "what": "every country turns to look at the viewer"
+     }
+    ],
+    "things": [
+     "world map",
+     "every country",
+     "magnifying glass",
+     "round one token"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       25
+      ],
+      "s": 500
+     },
+     {
+      "at": "every",
+      "c": [
+       10,
+       20
+      ],
+      "s": 300
+     }
+    ],
+    "acts": [
+     {
+      "at": "every",
+      "do": "back"
+     },
+     {
+      "at": "which",
+      "do": "glass",
+      "via": [
+       [
+        -100,
+        45
+       ],
+       [
+        10,
+        50
+       ],
+       [
+        78,
+        22
+       ]
+      ],
+      "dur": 50
+     },
+     {
+      "at": "round",
+      "do": "tokens",
+      "dur": 20
+     }
+    ],
+    "board": {
+     "round": 6,
+     "style": "crack",
+     "field": "@cut.left_0",
+     "gone": [
+      "@cut.out_1",
+      "@cut.out_2",
+      "@cut.out_3",
+      "@cut.out_4",
+      "@cut.out_5"
+     ],
+     "done": []
+    },
+    "moment": "none: a country leaving the game cracks and drops off the map by the elimination kit's own crack (flat/eliminate.tsx); no land splits, floods or closes in, it is a game round",
+    "hud": {
+     "count": "{cut_start}",
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "end",
+   "scene": "end",
+   "role": "end",
+   "params": {
+    "cta": "Which round did your country fall in? Say it below",
+    "follow": "Follow for more maps",
+    "assumption": "Rounds use the CIA World Factbook's final edition; countries with all five numbers",
+    "backdrop": "last"
+   }
+  }
+ ],
+ "studied_skip": "an elimination on sourced tables: the study's rules for this format (HUD, faces, insets) are built into the elimination kit",
+ "thumbnail": {
+  "layout": "custom",
+  "component": "Thumb",
+  "words": "Last one *standing*",
+  "things": [
+   "the one country left on an emptied world map, in its flag",
+   "the dark world around it"
+  ],
+  "pattern": "the changed world map fills the frame, the one country that matters in its flag and glowing, the rest dark, huge stacked words",
+  "unique": "The reference sheet and a live search could not run: this cloud session's network refuses YouTube and its image host (www.youtube.com, i.ytimg.com), and the topic has no market search yet. Designed from the channel's own long-video thumbnail patterns (the Poland and Mexico videos' A, B and C) and this video's strongest pictures.",
+  "score": 7,
+  "why": "to rate after the feed"
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "component": "ThumbB",
+   "who": "rohan",
+   "pose": "stand",
+   "expression": "shock",
+   "words": "So *close*",
+   "things": [
+    "Algeria's coast with a boat stopped short of the buoy",
+    "the finish buoy"
+   ],
+   "pattern": "a reacting face beside the map at the moment it goes wrong, words in a black box",
+   "unique": "The reference sheet and a live search could not run: this cloud session's network refuses YouTube and its image host (www.youtube.com, i.ytimg.com), and the topic has no market search yet. Designed from the channel's own long-video thumbnail patterns (the Poland and Mexico videos' A, B and C) and this video's strongest pictures.",
+   "score": 7,
+   "why": "to rate after the feed"
+  },
+  {
+   "layout": "custom",
+   "component": "ThumbC",
+   "words": "Saved by *Everest*",
+   "things": [
+    "three mountains in their countries' flags",
+    "the red rope line broken by the tallest"
+   ],
+   "pattern": "one strong scene with a clear winner, one short line of words",
+   "unique": "The reference sheet and a live search could not run: this cloud session's network refuses YouTube and its image host (www.youtube.com, i.ytimg.com), and the topic has no market search yet. Designed from the channel's own long-video thumbnail patterns (the Poland and Mexico videos' A, B and C) and this video's strongest pictures.",
+   "score": 7,
+   "why": "to rate after the feed"
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "bm_george"
+}
