@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-13T17:23:56.661236+00:00",
+  "generatedAt": "2026-12-14T15:52:51.382090+00:00",
   "since": "2026-12-09",
-  "minAgeDays": 7,
-  "minN": 6,
+  "minAgeDays": 3,
+  "minN": 4,
   "breakout": 3000,
   "rules": {
     "keep": "any breakout, or median views >= 1.5x baseline, or median vsSimilarLength >= baseline + 0.1, or shares/1k >= 1.7",
-    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 12",
-    "extend": "otherwise: 6 more Shorts"
+    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 8",
+    "extend": "otherwise: 4 more Shorts"
   },
   "baseline": {
-    "n": 8,
-    "medianViews": 1027.5,
-    "medianStayed": 0.582,
-    "medianVsSimilar": 0.3,
-    "sharesPer1k": 0.15,
+    "n": 10,
+    "medianViews": 1161.0,
+    "medianStayed": 0.555,
+    "medianVsSimilar": 0.39,
+    "sharesPer1k": 0.1,
     "breakouts": 0,
-    "views": 6797.0
+    "views": 9812.0
   },
   "formats": {
     "why_shaped": {
@@ -33,23 +33,23 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "how_it_works": {
       "name": "How a machine you know works inside",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 1700.0,
+      "medianStayed": 0.537,
+      "medianVsSimilar": 0.3,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1700.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "invention_story": {
       "name": "How it was invented / how it evolved",
@@ -65,7 +65,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "magic_trick": {
       "name": "How a magic trick works",
@@ -81,7 +81,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "weapons": {
       "name": "Making, modifying or using weapons",
@@ -97,55 +97,55 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "danger_mechanism": {
       "name": "What goes wrong, and the mechanism that keeps you alive",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 208.0,
+      "medianStayed": 0.5,
+      "medianVsSimilar": 0.19,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 208.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "body_machine": {
       "name": "The medical thing that goes into your body, opened up",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 1350.0,
+      "medianStayed": 0.548,
+      "medianVsSimilar": 0.4,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1350.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "india_system": {
       "name": "How an Indian system you deal with works behind the screen",
       "tier": "core",
       "group": null,
       "mix": null,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 1,
+      "medianViews": 946.0,
+      "medianStayed": 0.453,
+      "medianVsSimilar": 0.19,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 946.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "famous_inside": {
       "name": "A famous Indian name, how it was built or how it is made",
@@ -161,7 +161,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "film_vs_real": {
       "name": "What the film showed vs what really happens",
@@ -177,7 +177,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "defence_inside": {
       "name": "How a defence machine works inside",
@@ -193,7 +193,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     }
   },
   "warAdsCheck": [],

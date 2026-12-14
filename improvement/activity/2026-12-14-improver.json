@@ -1,0 +1,23 @@
+{
+  "agent": "improver",
+  "day": "2026-12-14",
+  "startedAt": "2026-12-14T15:47:30Z",
+  "finishedAt": "2026-12-14T16:02:00Z",
+  "summary": "Geography: the owner's note on the 'Every Country vs 5 Real Map Rules' long video is fixed at its source: a long video drawn as one stage behind thin wrappers now fails lint and the render, and the cold open must show one big thing acting. Also: long-video chapters are named on their beats so render.json matches the description, a new MapToGround kit piece (map to street level), and How Tech's look test is now judged on held after the hook.",
+  "decision": "acted",
+  "why": "The owner's note comes first. L-20261214-11 drew 87% of its time with six 35-line components around one GameMap (the Mexico and Poland longs were 100% one EraScene), which the text-based checks could not see because each beat's place name differed. No experiment matured tonight.",
+  "findings": [
+    {"title": "Geography: L-20261214-11 is one map stage", "detail": "41 of 47 beats were Open/People/Coast/Land/Ties/Survivor, each a 35-line wrapper around props.tsx GameMap; only the Peaks round had its own scene. Same pattern in L-20261209-11 and L-20261211-11 (EraScene). No other channel's long video trips the new check."},
+    {"title": "Tests waiting", "detail": "geo-figures-as-quantity-2 2 of 8 a side, day 5 of 7; tech-figure-close-first 0 of 8, day 1; dd-wide-to-medium 6 of 8, day 11 of 14; dd-long-title-3d 0 of 4 long; im-claim-hook-2 2 of 8, day 5 of 7; Kaise Chalta Hai in a topic sweep until 27 Dec; Craze & Crash paused."},
+    {"title": "How Tech's look test was set to the wrong number", "detail": "Area 'camera' isn't in the evaluator's look areas, so tech-figure-close-first was being judged on stayed to watch; set metric heldAfterHook before any Short had data. dd-wide-to-medium (also camera) stays on stayed to watch: it is at day 11 and changing its yardstick now would not be fair."},
+    {"title": "Categories", "detail": "Every format on every channel is still pending (at most 3 of 4 Shorts at 3+ days); no early stops."},
+    {"title": "Week of 7 Dec (generator.impact)", "detail": "Stayed to watch: geography 55.4% (median 740 views at 48 h), How Tech 55.3%, Disaster Desk 50.3%, Craze & Crash 44.4%, Naksha Bharat 49.4%, Kaise Chalta Hai 52.6%."}
+  ],
+  "changes": [
+    {"title": "Long videos: no single stage behind thin wrappers (owner note)", "detail": "renderer/craft.py one_stage_problems: a flat-kit long video made from 15 Dec fails when components under 60 lines that render one shared stage of its folder draw over 50% of its time; in lint and the render; director.md and checklist.md rules, including a cold open that opens close on one big thing acting. Tests added. bfad1a2.", "branch": "agent/improver/2026-12-14"},
+    {"title": "Long videos name their chapters (geo-long-chapters-in-render)", "detail": "renderer/craft.py chapter_problems: a long video from 15 Dec needs 3+ beats with params.chapter, so render.json chapters match the description's CHAPTERS; director.md says how. 10e1009.", "branch": "agent/improver/2026-12-14"},
+    {"title": "Study rule built: MapToGround (geography real-world-context-shift)", "detail": "remotion/src/flat/studied2.tsx: the map tips back and slides away as the camera tilts down into a place at eye level, no cut; stills checked on StudyPiecesSheet6. 1a758a0.", "branch": "agent/improver/2026-12-14"},
+    {"title": "tech-figure-close-first judged on held after the hook", "detail": "metric heldAfterHook in experiments.json and experiment-log.json.", "branch": "agent/improver/2026-12-14", "experiment": "tech-figure-close-first"}
+  ],
+  "nextCheck": "2026-12-16"
+}

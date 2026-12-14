@@ -276,3 +276,60 @@ def test_beat_two_cutaway_is_only_a_note() -> None:
 def craft_advice_split(xs):
     from renderer import advice
     return advice.split(xs)
+
+
+# ---------------- one stage behind thin wrappers (owner, 2026-12-14, L-20261214-11) ----------------
+_WRAP = '''// a chapter on the shared map
+import React from "react";
+import { GameMap, LOOKS } from "./props";
+import { Sign } from "../../flat/life";
+const {name}: React.FC<any> = (p) => <GameMap p={p} look={LOOKS.a}><Sign /></GameMap>;
+export default {name};
+'''
+
+
+def _stage_video(tmp: Path, own: int, wrapped: int, vid: str = "L-20261215-11") -> tuple[dict, Path]:
+    folder = tmp / vid
+    folder.mkdir()
+    for n in ("People", "Coast"):
+        (folder / f"{n}.tsx").write_text(_WRAP.replace("{name}", n), encoding="utf-8")
+    body = "\n".join(f"const x{i} = {i};" for i in range(craft.WRAPPER_LINES + 5))
+    (folder / "Street.tsx").write_text(f'import {{ GameMap }} from "./props";\n{body}\nexport default () => <GameMap />;\n', encoding="utf-8")
+    beats = [{"id": f"w{i}", "scene": "directed", "frames": 90, "params": {"component": ("People", "Coast")[i % 2]}} for i in range(wrapped)]
+    beats += [{"id": f"o{i}", "scene": "directed", "frames": 90, "params": {"component": "Street"}} for i in range(own)]
+    return {"id": vid, "format": "long", "fps": 30, "beats": beats}, folder
+
+
+def test_one_stage_behind_wrappers_fails_a_long_video(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(craft, "_flat_look", lambda: True)
+    tl, folder = _stage_video(tmp_path, own=3, wrapped=7)
+    out = craft.one_stage_problems(tl, folder)
+    assert len(out) == 1 and "props.GameMap" in out[0] and "Coast, People" in out[0]
+
+
+def test_one_stage_spares_own_code_old_videos_shorts_and_3d(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(craft, "_flat_look", lambda: True)
+    tl, folder = _stage_video(tmp_path, own=6, wrapped=4)
+    assert craft.one_stage_problems(tl, folder) == []          # under half: the map comes back between chapters
+    tl, folder = _stage_video(tmp_path, own=0, wrapped=8, vid="L-20261214-11")
+    assert craft.one_stage_problems(tl, folder) == []          # made before the rule: re-renders unchanged
+    assert craft.one_stage_problems({**tl, "id": "L-20261215-12", "format": "short"}, folder) == []
+    monkeypatch.setattr(craft, "_flat_look", lambda: False)    # a 3D or one-set channel is one world on purpose
+    assert craft.one_stage_problems({**tl, "id": "L-20261215-12"}, folder) == []
+
+
+def test_wrapped_stage_reads_the_first_local_tag() -> None:
+    assert craft.wrapped_stage(_WRAP.replace("{name}", "Coast")) == "props.GameMap"
+    assert craft.wrapped_stage('import { Stage } from "../../flat/kit";\nexport default () => <Stage />;') is None
+
+
+def test_long_video_names_its_chapters() -> None:
+    from renderer.remotion import chapters
+    beats = [{"id": f"b{i}", "scene": "directed", "from": i * 300, "params": {}} for i in range(9)]
+    tl = {"id": "L-20261215-11", "format": "long", "fps": 30, "beats": beats}
+    assert len(craft.chapter_problems(tl)) == 1
+    for i, name in ((0, "Intro"), (3, "The first Poland"), (6, "The return")):
+        beats[i]["params"]["chapter"] = name
+    assert craft.chapter_problems(tl) == []
+    assert [c["start"] for c in chapters(tl)] == [0.0, 30.0, 60.0]
+    assert craft.chapter_problems({**tl, "id": "L-20261211-11", "beats": []}) == []   # older videos re-render unchanged

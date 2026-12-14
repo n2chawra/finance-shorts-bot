@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-13T17:23:56.438600+00:00",
+  "generatedAt": "2026-12-14T15:52:51.072980+00:00",
   "since": "2026-12-09",
-  "minAgeDays": 7,
-  "minN": 6,
+  "minAgeDays": 3,
+  "minN": 4,
   "breakout": 3000,
   "rules": {
     "keep": "any breakout, or median views >= 1.5x baseline, or median vsSimilarLength >= baseline + 0.1, or shares/1k >= 1.7",
-    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 12",
-    "extend": "otherwise: 6 more Shorts"
+    "kill": "no breakout and median views <= baseline and median vsSimilarLength <= baseline; adsLimited; still no keep signal after 8",
+    "extend": "otherwise: 4 more Shorts"
   },
   "baseline": {
-    "n": 24,
-    "medianViews": 1136.5,
+    "n": 29,
+    "medianViews": 1144.0,
     "medianStayed": 0.573,
-    "medianVsSimilar": 0.59,
-    "sharesPer1k": 0.47,
+    "medianVsSimilar": 0.575,
+    "sharesPer1k": 0.53,
     "breakouts": 0,
-    "views": 21429.0
+    "views": 26520.0
   },
   "formats": {
     "machine_works": {
@@ -24,32 +24,32 @@
       "tier": "core",
       "group": null,
       "mix": 5,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 3,
+      "medianViews": 494.0,
+      "medianStayed": 0.601,
+      "medianVsSimilar": 0.43,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1339.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "3 of 4 Shorts at 3+ days"
     },
     "gadget_inside": {
       "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
       "tier": "core",
       "group": null,
       "mix": 3,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "n": 2,
+      "medianViews": 386.5,
+      "medianStayed": 0.382,
+      "medianVsSimilar": 0.405,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 773.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "2 of 4 Shorts at 3+ days"
     },
     "ai_robots": {
       "name": "How AI you can watch works: robots, self-driving cars, AI machines",
@@ -65,7 +65,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "tech_icons": {
       "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
@@ -81,7 +81,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "invention_story": {
       "name": "How a thing you use was invented",
@@ -97,7 +97,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "zoom_inside": {
       "name": "Zoom inside: one dive through scales or one part taken apart",
@@ -113,7 +113,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     },
     "ai_skit": {
       "name": "AI skit: a 3D character acts out how an AI or gadget behaves",
@@ -129,7 +129,7 @@
       "views": 0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 6 Shorts at 7+ days"
+      "why": "0 of 4 Shorts at 3+ days"
     }
   },
   "warAdsCheck": [],
@@ -215,15 +215,6 @@
   ],
   "due": [
     {
-      "id": "tech_icons",
-      "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
-      "mix": 3,
-      "count": 0,
-      "deficit": 3.0,
-      "blocked": false,
-      "why": ""
-    },
-    {
       "id": "machine_works",
       "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
       "mix": 5,
@@ -244,6 +235,15 @@
     {
       "id": "ai_robots",
       "name": "How AI you can watch works: robots, self-driving cars, AI machines",
+      "mix": 3,
+      "count": 1,
+      "deficit": 2.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
+      "id": "tech_icons",
+      "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
       "mix": 3,
       "count": 1,
       "deficit": 2.0,
