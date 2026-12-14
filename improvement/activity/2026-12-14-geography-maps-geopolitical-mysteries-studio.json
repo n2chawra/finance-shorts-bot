@@ -2,26 +2,44 @@
   "agent": "studio",
   "day": "2026-12-14",
   "startedAt": "2026-12-14T04:07:17Z",
-  "finishedAt": "2026-12-14T04:08:15Z",
-  "summary": "No long video made for Geography: all four open long topics are blocked waiting for per-country data tables, and map history has no topic left.",
-  "decision": "blocked",
-  "why": "state --format long said video (0 of 3 for week 2026-W51), but no topic is usable_now: five-real-map-rules, most-neighbours-deleted, sized-by-coastline and sized-by-airports each need `tables` with values (topics.missing_tables), and Poland and Mexico, the map-history topics, are used. api.worldbank.org, www.cia.gov and www.naturalearthdata.com still return 403 from this environment, and Studio never invents a topic.",
+  "finishedAt": "2026-12-14T06:27:54Z",
+  "summary": "Made and shipped L-20261214-11 'Every Country vs 5 Real Map Rules: Only 1 Survives' (5:04, elimination, 48 directed beats), after the owner approved fixing what blocked long videos.",
+  "decision": "acted",
+  "why": "The scheduled run first stopped: every long topic was waiting for per-country tables and cia.gov is blocked. The owner then said 'Fix and make video i approve' and 'fix the code ... so that next time does not come'. The fix reads the Factbook's public-domain GitHub copy in code (generator/factbook.py) and adds an `elimination` maths kind so every round count comes from code; it is on branch claude/factbook-tables-1797229635 because a direct push to main was refused.",
   "findings": [
     {
-      "title": "Long videos are stopped until the tables arrive",
-      "detail": "The rotation fix from 11 Dec is on main, so the run now stops cleanly instead of demanding blocked formats; but with no usable topic there is nothing to make. Raised as a critical notification with the network fix."
+      "title": "Rounds computed from the Factbook's final edition",
+      "detail": "194 countries with all five numbers; people >= 10M, coastline >= 1,000 km, area >= 1M km2, neighbours >= 8, highest point >= 6,000 m: 194 -> 94 -> 53 -> 17 -> 3 -> 1 (China). Near misses: Algeria 2 km of coast, Egypt clears the land rule by 1,450 km2, Russia 358 m below the line."
     },
     {
-      "title": "Owner's animation note answered",
-      "detail": "Noted for the next long video: directed like a Short under the improver's repeated-moments gate."
+      "title": "Fact review failed once, then passed",
+      "detail": "'Libya comes closest' was wrong (Hungary is closer); the line no longer says closest. Facts confirmed by web search because cia.gov is unreachable."
+    },
+    {
+      "title": "QA failed once, then passed",
+      "detail": "Round 1: an empty Pacific shot, name cards carried over from earlier beats (UNITED STATES over India), stacked recap plates, an empty opening to the peaks scene. All fixed; round 2 passed with minor notes (the cold open still shows China; QA would click thumbnail B)."
+    },
+    {
+      "title": "Each round directed with its own action",
+      "detail": "Answering the owner's 11 Dec note: crowds pour into countries (people), boats measure coasts (coastline), Egypt's outline is carried as a measuring stick (land), hands reach across borders (neighbours), mountains rise to their real heights with climbers (highest point); 280 moments for 747 words."
+    },
+    {
+      "title": "Scout filled the same tables today",
+      "detail": "Scout's 14 Dec run independently used the same factbook.json copy and put tables on all four topics; this video's topic keeps the tables it was built and checked on."
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "title": "Factbook tables in code + elimination maths",
+      "detail": "generator/factbook.py (python -m generator.factbook fill), maths kind `elimination` with a second-route number check, Scout and research told to use it, tests added. Needs the owner's merge.",
+      "branch": "claude/factbook-tables-1797229635"
+    }
+  ],
   "nextCheck": "2026-12-15",
   "links": [
     {
-      "label": "Notification",
-      "url": "channels/geography-maps-geopolitical-mysteries/notifications/studio.json"
+      "label": "Video",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261214-11/manifest.json"
     }
   ]
 }
