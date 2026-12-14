@@ -295,6 +295,28 @@ export const Moods: React.FC<{ list: { names: string[]; at: number; mood: Mood }
   </g>
 );
 
+/** The open sea never reads as a flat sheet: rows of small wave crests drift across the water, masked off the land. */
+export const SeaTexture: React.FC<{ t: number; w: number; h: number; color?: string }> = ({ t, w, h, color = "#ffffff" }) => {
+  const { path } = useMap();
+  const land = useMemo(() => countries("110m").map((c: Any) => path(c) ?? "").join(" "), [path]);
+  const id = "seaMaskL1214";
+  const r = rng("seaTexture");
+  const crests = useMemo(() => Array.from({ length: 24 * 13 }, (_, i) => [((i % 24) + r() * 0.8) * (w / 24), (Math.floor(i / 24) + r() * 0.8) * (h / 13), r()] as const), [w, h]);   // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <g data-probe="skip">
+      <defs>
+        <mask id={id}><rect x={-w} y={-h} width={w * 3} height={h * 3} fill="#fff" /><path d={land} fill="#000" stroke="#000" strokeWidth={14} /></mask>
+      </defs>
+      <g mask={`url(#${id})`}>
+        {crests.map(([x, y, ph], i) => {
+          const dx = ((t * 0.9 + ph * 80) % 80) - 40;
+          return <path key={i} d={`M${x + dx - 18},${y} Q${x + dx},${y - 10} ${x + dx + 18},${y}`} fill="none" stroke={color} strokeWidth={4} strokeLinecap="round" opacity={0.28 + 0.2 * Math.sin(t / 14 + ph * 6)} />;
+        })}
+      </g>
+    </g>
+  );
+};
+
 // ------------------------------------------------------------------ flags on the countries the lines name
 
 /** The countries a line names, each shown with its whole flag inside its outline on its word (owner, 2026-11-19 and
@@ -423,6 +445,7 @@ export const GameMap: React.FC<{
       <View zoom={1.01 + m.wave(150, 0.006)}>
         <WorldMap w={W} h={H} kind="world" center={cam.center} scale={cam.scale} lon0={P.lon0 ?? 0} look="vintage" political={look.political}
           sea={look.sea} land={look.land} detail={fine ? "50m" : "110m"} only={only}>
+          <SeaTexture t={m.t} w={W} h={H} />
           {board ? (
             <Eliminate field={only ? board.field.filter((n) => only.includes(n)) : board.field} rounds={board.rounds} style={board.style}
               fill={look.gold} sea={look.sea} ghost={0.35} hi={hi} hit={flash ? atOf(m, flash.at) : undefined}
@@ -539,7 +562,7 @@ export const MapActs: React.FC<{ m: M; acts: Any[]; fig?: Record<string, string>
       const home = centre(a.name) ?? [30, 27];
       const k = a.down ? up * (1 - kOf(m, a.down, 14)) : up;
       const to: LL = a.down ? [home[0], home[1] + 5] : a.to;
-      out.push(<g key={`lf${i}`} opacity={0.9}><Lift name={a.name} to={to} k={k} fill="#2e9e5b" /></g>);
+      out.push(<g key={`lf${i}`} opacity={0.55}><Lift name={a.name} to={to} k={k} fill="#2e9e5b" /></g>);
     } else if (a.do === "sand") {
       const c = country(a.name, "110m");
       if (c) {

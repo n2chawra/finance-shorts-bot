@@ -4451,13 +4451,6 @@
     ],
     "acts": [
      {
-      "at": "algeria",
-      "do": "flags",
-      "names": [
-       "Algeria"
-      ]
-     },
-     {
       "at": "coast",
       "do": "boat",
       "route": "algeria",
@@ -5144,6 +5137,9 @@
     },
     "through": {
      "word": "through"
+    },
+    "by": {
+     "word": "by"
     }
    },
    "params": {
@@ -5183,6 +5179,10 @@
      {
       "at": "through",
       "what": "Egypt grins with relief"
+     },
+     {
+      "at": "by",
+      "what": "a plate swings down over Egypt with its margin on it"
      }
     ],
     "things": [
@@ -5237,6 +5237,13 @@
       "names": [
        "Egypt"
       ]
+     },
+     {
+      "at": "by",
+      "do": "plate",
+      "name": "Egypt",
+      "text": "{cut_egypt}",
+      "dy": -150
      }
     ],
     "board": {

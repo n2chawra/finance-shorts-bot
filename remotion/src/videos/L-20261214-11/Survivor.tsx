@@ -25,7 +25,7 @@ const Survivor: React.FC<SceneProps> = (p) => {
           {/* a country's name plate: pops in on its name, punches on its word, leaves when the next idea comes */}
           {acts.filter((a) => a.do === "plate").map((a, i) => (
             <SurvivorPlate key={`p${i}`} name={a.name} text={a.text} k={kOf(m, a.at, 10)} hit={a.hit ? atOf(m, a.hit) : atOf(m, a.at)}
-              out={a.out ? atOf(m, a.out) : undefined} dy={a.dy ?? -120} size={44} />
+              out={a.out ? atOf(m, a.out) : undefined} dy={a.dy ?? -120} size={a.size ?? 52} />
           ))}
         </g>
       )}

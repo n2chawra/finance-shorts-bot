@@ -419,7 +419,7 @@ beat("r2-algeria", "level", "And then there's Algeria. Its coast runs for {cut_a
      ["medium", ("runs", "close")],
      ["algeria", "boat", "measuring line", "algiers"],
      round_=2, cams=[cam(None, fit=["Algeria", "Tunisia", "Morocco"], pad=120), cam("runs", c=[3.0, 36.6], s=4200)],
-     acts=[{"at": "algeria", "do": "flags", "names": ["Algeria"]}, {"at": "coast", "do": "boat", "route": "algeria", "dur": 150, "stop": 0.6}],
+     acts=[{"at": "coast", "do": "boat", "route": "algeria", "dur": 150, "stop": 0.6}],
      fig={"coast": "{cut_algeria_coast}"}, style="drop", detail="fine",
      hud={"card": {"name": "Algeria", "title": "ALGERIA", "sub": "Coast {cut_algeria_coast}"}})
 
@@ -490,13 +490,14 @@ beat("r3-egypt", "level", "How big is that? About the size of Egypt, and Egypt i
       ("Egypt", "Egypt lifts off the map, its outline the round's measuring stick"),
       ("itself", "Egypt drops back into place and holds its breath"),
       ("scrapes", "the tape stretches round Egypt and just closes"),
-      ("through", "Egypt grins with relief")],
+      ("through", "Egypt grins with relief"),
+      ("by", "a plate swings down over Egypt with its margin on it")],
      ["medium", ("scrapes", "close")],
      ["egypt", "measuring tape", "egypt's outline"],
      round_=3, cams=[cam(None, fit=["Egypt", "Libya", "Sudan"], pad=150), cam("scrapes", fit=["Egypt"], pad=200)],
      acts=[{"at": "egypt", "do": "lift", "name": "Egypt", "to": [30.5, 27.5], "down": "itself"},
            {"at": "itself", "do": "flags", "names": ["Egypt"]}, {"at": "scrapes", "do": "wrap", "name": "Egypt"},
-           {"at": "through", "do": "relief", "names": ["Egypt"]}],
+           {"at": "through", "do": "relief", "names": ["Egypt"]}, plate("by", "Egypt", text="{cut_egypt}", dy=-150)],
      fig={"miss": "{cut_egypt}"}, hud={"card": {"name": "Egypt", "title": "EGYPT", "sub": "Passes by {cut_egypt}"}})
 
 beat("r3-europe", "level", "Now lay Egypt over Europe. The United Kingdom, Germany, Spain and France each fit inside it.",
