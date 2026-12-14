@@ -10,8 +10,10 @@
  * The width is a picture of "a zone from the coast", never a measured distance (a figure goes on a sign from params).
  */
 import React, { useId, useMemo } from "react";
+import { geoBounds } from "d3-geo";
 import { useClock } from "./life";
 import { countries, country, useMap } from "./map";
+import { ringFeature } from "./history";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -22,8 +24,16 @@ export const CoastZone: React.FC<{
   const { path } = useMap();
   const { t, fps } = useClock();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const land = useMemo(() => countries("50m").map((c) => path(c) ?? "").join(" "), [path]);
-  const areaD = useMemo(() => (area ? path({ type: "Polygon", coordinates: [[...area, area[0]!]] }) ?? undefined : undefined), [area, path]);
+  // the land to mask: only countries near `area` (a whole-world path with Antarctica breaks on a Mercator map)
+  const land = useMemo(() => {
+    const [[ax0, ay0], [ax1, ay1]] = area ? [[Math.min(...area.map((p) => p[0])) - 3, Math.min(...area.map((p) => p[1])) - 3], [Math.max(...area.map((p) => p[0])) + 3, Math.max(...area.map((p) => p[1])) + 3]] : [[-180, -60], [180, 85]];
+    return countries("50m").filter((c) => {
+      if (c.properties.name === "Antarctica") return false;
+      const [[x0, y0], [x1, y1]] = geoBounds(c);
+      return x1 >= ax0 && x0 <= ax1 && y1 >= ay0 && y0 <= ay1;
+    }).map((c) => path(c) ?? "").join(" ");
+  }, [path, area?.map((p) => p.join(",")).join(";")]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const areaD = useMemo(() => (area ? path(ringFeature(area)) ?? undefined : undefined), [area, path]);
   const fade = out !== undefined ? 1 - clamp01((t - out) / (fps * 0.4)) : 1;
   const pulse = hit !== undefined && t >= hit ? Math.max(0, 1 - (t - hit) / (fps * 0.6)) : 0;
   if (fade <= 0) return null;
