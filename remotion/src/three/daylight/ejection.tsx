@@ -204,6 +204,9 @@ export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number;
       {/* roundels on the wings, fin flash */}
       {[2.6, -2.6].map((z) => <mesh key={z} position={[-3.2, 1.15, z]} rotation-x={-Math.PI / 2}><circleGeometry args={[0.6, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>)}
       <mesh position={[-4.4, 3.6, 0.07]}><circleGeometry args={[0.38, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>
+      {/* roundels on both sides of the fuselage behind the cockpit, and the tricolour fin flash */}
+      {[1, -1].map((s) => <mesh key={`fr${s}`} position={[0.6, 1.45, s * 0.87]} rotation-y={s > 0 ? 0 : Math.PI}><circleGeometry args={[0.36, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>)}
+      {["#ff8a1a", "#ffffff", "#138808"].map((c, i) => [1, -1].map((s) => <mesh key={`ff${i}${s}`} position={[-3.3 - i * 0.28, 2.55, s * 0.07]} rotation-y={s > 0 ? 0 : Math.PI}><planeGeometry args={[0.26, 0.7]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>))}
       {/* the canopy: a bubble on a frame, hinged at the back */}
       <group position={[JET.cockpit - 1.2 - away * 1.6, JET.canopyY - 0.6 + up * 0.9 + away * (3 - away * 1.2), 0]} rotation-z={up * 0.5 + away * 2.6}>
         {shatter <= 0.001 && <mesh position={[1.2, 0.6, 0]} scale={[2.0, 0.6, 0.62]} castShadow>
@@ -286,7 +289,8 @@ export const Pilot: React.FC<{ pull?: number; hang?: number }> = ({ pull = 0, ha
       {/* head */}
       <group position={[-0.08, 0.92, 0]}>
         <mesh castShadow material={helmet}><sphereGeometry args={[0.16, 24, 18]} /></mesh>
-        <mesh position={[0.06, -0.01, 0]} rotation-z={-0.2} material={visor} scale={[1, 0.6, 1]}><sphereGeometry args={[0.155, 20, 12, -Math.PI / 2, Math.PI, 0.8, 1.2]} /></mesh>
+        <mesh position={[0.005, -0.005, 0]} material={visor}><sphereGeometry args={[0.165, 24, 14, Math.PI / 2, Math.PI, 0.78, 0.82]} /></mesh>
+        <mesh position={[0.04, 0.09, 0]} rotation-z={-0.35} material={mat("vcover", "#d9dcd6", 0.4)}><boxGeometry args={[0.1, 0.03, 0.26]} /></mesh>
         <mesh position={[0.14, -0.1, 0]} rotation-z={-1.2} material={mat("mask", "#4a5048", 0.7)}><coneGeometry args={[0.06, 0.12, 12]} /></mesh>
       </group>
     </group>
@@ -422,10 +426,10 @@ function boardTex(label: string, text: string, k: number): THREE.CanvasTexture {
     g.fillStyle = "#1f3b2c"; g.fillRect(0, 0, 768, 480);
     g.strokeStyle = "#f4c21a"; g.lineWidth = 14; g.strokeRect(7, 7, 754, 466);
     g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillStyle = "#f4f4ee"; fitFont(g, label, 680, 56, 28); g.fillText(label, 384, 90);
+    g.fillStyle = "#f4f4ee"; fitFont(g, label, 680, 60, 28); g.fillText(label, 384, 400);
     if (k <= 0) return;
     g.globalAlpha = k;
-    g.fillStyle = "#f4c21a"; fitFont(g, text, 680, 200, 60); g.fillText(text, 384, 290);
+    g.fillStyle = "#f4c21a"; fitFont(g, text, 680, 220, 60); g.fillText(text, 384, 190);
   });
 }
 
