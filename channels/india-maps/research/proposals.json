@@ -100,6 +100,26 @@
    "status": "new",
    "route": "template",
    "priority": "normal"
+  },
+  {
+   "id": "im-parler-pace",
+   "date": "2026-12-15",
+   "area": "sound",
+   "title": "Speed Parler Rohit back to the Kokoro-era pace (about 160 words a minute)",
+   "change": "Parler Rohit's lines spoken at the Kokoro-era pace, about 160 Hindi words a minute: on the 'on' arm each Parler line is time-stretched pitch-preserving to 1.25x after synthesis (before the aligner, so word timings follow), or the description asks for 'a very fast pace' if that passes the owner's ear; the writer fills the same 30-40 s with ~100 words instead of ~85. 'Off' is today's Parler pace. Picture tempo unchanged. Bump parler.VERSION so cached lines re-render. Queued as look challenger im-parler-pace in cycle/backlog.json.",
+   "evidence": [
+    "channels/india-maps/metrics/videos.json (voice, avgViewPct, stayed, heldAfterHook, durationSec)",
+    "channels/india-maps/videos/v-202612*/script.json (word counts)",
+    "https://huggingface.co/ai4bharat/indic-parler-tts"
+   ],
+   "expectedEffect": "avgViewPct back toward ~50% and held after the hook up, with stayed unchanged",
+   "confidence": "medium",
+   "effort": "S",
+   "risk": "a stretched voice may sound clipped; the owner chose Parler by ear, so the stretch must stay under ~1.3x and the off arm keeps today's voice",
+   "metric": "avgViewPct",
+   "status": "new",
+   "route": "experiment",
+   "priority": "high"
   }
  ]
 }
