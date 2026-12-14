@@ -1,0 +1,713 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 23203,
+  "story": "promo_how_it_works",
+  "shape": "the-hot-axle",
+  "currency": "USD",
+  "style": {
+    "recipe": "satellite-atlas",
+    "palette": "forest",
+    "genre": "undertow",
+    "key": "E",
+    "bpm": 58
+  },
+  "arms": {
+    "length": "30-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "secret",
+  "cta": "The late alarm or the burn nobody needed: which was the bigger failure? Comment",
+  "feed_id": "2026-12-10-east-palestine-hot-bearing",
+  "facts": [
+    {
+      "label": "Cars derailed",
+      "value": 38,
+      "unit": "count",
+      "as_of": "2026-12-10",
+      "source": "NTSB",
+      "url": "https://www.ntsb.gov/news/press-releases/pages/nr20240625.aspx",
+      "fixed": true
+    },
+    {
+      "label": "Hazardous-material tank cars derailed",
+      "value": 11,
+      "unit": "count",
+      "as_of": "2026-12-10",
+      "source": "NTSB",
+      "url": "https://www.ntsb.gov/news/press-releases/pages/nr20240625.aspx",
+      "fixed": true
+    },
+    {
+      "label": "Vinyl chloride tank cars vented and burned",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2026-12-10",
+      "source": "NTSB",
+      "url": "https://www.ntsb.gov/news/press-releases/pages/nr20240625.aspx",
+      "fixed": true
+    },
+    {
+      "label": "Deaths",
+      "value": 0,
+      "unit": "count",
+      "as_of": "2026-12-10",
+      "source": "NTSB",
+      "url": "https://www.ntsb.gov/news/press-releases/pages/nr20240625.aspx",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "narrator": "bm_lewis",
+  "studied_skip": "the channel's study rules (bunker cutaways, threat-response) don't match a derailment",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "derail",
+    "sec": 3.0,
+    "words": "Detectors *saw* it",
+    "tag": "East Palestine",
+    "angle": "secret",
+    "pattern": "the niche's covers show the fire and black plume; ours shows the glowing bearing failing under the hopper car",
+    "references": [
+      {
+        "id": "uPno1IVTkFY",
+        "views": 1048975,
+        "what": "the derailed cars and the plume"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "speaker": "narrator",
+      "say": "Why didn't detectors stop the East Palestine train?",
+      "events": {
+        "detectors": {
+          "word": "detectors"
+        },
+        "stop": {
+          "word": "stop"
+        },
+        "East": {
+          "word": "East"
+        },
+        "train": {
+          "word": "train"
+        }
+      },
+      "params": {
+        "component": "Line",
+        "mode": "hook",
+        "place": "the Norfolk Southern freight train rolling through the Ohio night, seen low beside the track as it passes a trackside heat detector",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "stop",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "detectors",
+            "what": "one wheel end under a grey hopper car glows orange as the detector's scanners flash blue up at it"
+          },
+          {
+            "at": "stop",
+            "what": "push in on the glowing bearing as it passes the scanner"
+          },
+          {
+            "at": "East",
+            "what": "FEB 2023 · EAST PALESTINE, OHIO types on"
+          },
+          {
+            "at": "train",
+            "what": "the train rolls on into the dark, the glow trailing sparks"
+          }
+        ],
+        "things": [
+          "freight train",
+          "hopper car",
+          "glowing wheel bearing",
+          "heat detector post",
+          "scanner beams",
+          "night track"
+        ]
+      }
+    },
+    {
+      "id": "bearing",
+      "scene": "directed",
+      "role": "promise",
+      "speaker": "narrator",
+      "say": "One wheel bearing under a hopper car was overheating, mile after mile.",
+      "events": {
+        "wheel": {
+          "word": "wheel"
+        },
+        "bearing": {
+          "word": "bearing"
+        },
+        "hopper": {
+          "word": "hopper"
+        },
+        "overheating": {
+          "word": "overheating"
+        },
+        "mile": {
+          "word": "mile"
+        }
+      },
+      "params": {
+        "component": "Line",
+        "mode": "bearing",
+        "place": "close beside the hopper car's rear truck as the train runs on through the night, the bearing at the end of its axle",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "hopper",
+            "size": "medium"
+          },
+          {
+            "at": "mile",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "wheel",
+            "what": "the bearing at the axle end flares from amber to orange"
+          },
+          {
+            "at": "bearing",
+            "what": "BEARING types on beside it"
+          },
+          {
+            "at": "hopper",
+            "what": "pull out to show the whole grey hopper car riding on it"
+          },
+          {
+            "at": "overheating",
+            "what": "the glow turns red-orange, sparks streaming back"
+          },
+          {
+            "at": "mile",
+            "what": "a mile post flashes past, the glow brighter"
+          }
+        ],
+        "things": [
+          "hopper car",
+          "truck",
+          "wheels",
+          "glowing bearing",
+          "sparks",
+          "mile post"
+        ]
+      }
+    },
+    {
+      "id": "detect",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Trackside detectors aim heat sensors at every passing wheel, and alarm above a set line.",
+      "events": {
+        "Trackside": {
+          "word": "Trackside"
+        },
+        "sensors": {
+          "word": "sensors"
+        },
+        "passing": {
+          "word": "passing"
+        },
+        "alarm": {
+          "word": "alarm"
+        },
+        "line": {
+          "word": "line"
+        }
+      },
+      "params": {
+        "component": "Detector",
+        "mode": "how",
+        "place": "a cut-away diagram beside the rail: a wheel and its bearing rolling over the detector's sensor, a thermometer bar with an alarm line beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "sensors",
+            "size": "close"
+          },
+          {
+            "at": "alarm",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Trackside",
+            "what": "the rail and the detector box draw on beside it"
+          },
+          {
+            "at": "sensors",
+            "what": "the sensor's beam fans up at the bearing"
+          },
+          {
+            "at": "passing",
+            "what": "a wheel rolls over the sensor, its bearing lighting the beam"
+          },
+          {
+            "at": "alarm",
+            "what": "the thermometer bar rises toward a red ALARM line"
+          },
+          {
+            "at": "line",
+            "what": "the ALARM line flashes red"
+          }
+        ],
+        "things": [
+          "rail",
+          "detector box",
+          "heat sensor beam",
+          "wheel",
+          "bearing",
+          "thermometer bar",
+          "alarm line"
+        ],
+        "shows": "a wheel rolls over the trackside sensor, its beam reads the bearing's heat into a thermometer bar, and the bar is checked against a red alarm line"
+      }
+    },
+    {
+      "id": "readings",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "Two detectors read it heating up, still under the line. The third sounded the alarm, in East Palestine.",
+      "events": {
+        "Two": {
+          "word": "Two"
+        },
+        "heating": {
+          "word": "heating"
+        },
+        "under": {
+          "word": "under"
+        },
+        "third": {
+          "word": "third"
+        },
+        "alarm": {
+          "word": "alarm"
+        },
+        "Palestine": {
+          "word": "Palestine"
+        }
+      },
+      "params": {
+        "component": "Detector",
+        "mode": "route",
+        "place": "the line through Ohio from above at night, three detector posts along the rails, the train's glowing car moving past each one",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "third",
+            "size": "medium"
+          },
+          {
+            "at": "Palestine",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Two",
+            "what": "the glowing car passes the first detector post, its bar rising amber"
+          },
+          {
+            "at": "heating",
+            "what": "the second post's bar rises higher, still amber"
+          },
+          {
+            "at": "under",
+            "what": "both bars sit just under the red line, UNDER THE LINE types on"
+          },
+          {
+            "at": "third",
+            "what": "the car reaches the third post, its bar shoots past the line"
+          },
+          {
+            "at": "alarm",
+            "what": "the third post's lamp flashes red, ALARM stamps on"
+          },
+          {
+            "at": "Palestine",
+            "what": "EAST PALESTINE types on at the third post"
+          }
+        ],
+        "things": [
+          "rail line from above",
+          "three detector posts",
+          "temperature bars",
+          "alarm line",
+          "glowing car",
+          "town label"
+        ]
+      }
+    },
+    {
+      "id": "derail",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "The crew braked, but the bearing failed, and {fact1} cars left the rails.",
+      "events": {
+        "crew": {
+          "word": "crew"
+        },
+        "braked": {
+          "word": "braked"
+        },
+        "failed": {
+          "word": "failed"
+        },
+        "cars": {
+          "word": "cars"
+        },
+        "rails": {
+          "word": "rails"
+        }
+      },
+      "params": {
+        "component": "Line",
+        "mode": "derail",
+        "place": "the track at the edge of East Palestine at night, the hopper car's failing axle, the cars behind it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "failed",
+            "size": "close"
+          },
+          {
+            "at": "rails",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "crew",
+            "what": "the locomotive's headlight dips as the train starts to slow"
+          },
+          {
+            "at": "braked",
+            "what": "sparks shoot from every wheel as the brakes bite"
+          },
+          {
+            "at": "failed",
+            "what": "the glowing bearing bursts and the axle drops under the hopper car"
+          },
+          {
+            "at": "cars",
+            "what": "the car lurches off the rails and the cars behind pile into it"
+          },
+          {
+            "at": "rails",
+            "what": "wide: cars jackknifed across the track, the derailed count plate lands on the figure"
+          }
+        ],
+        "things": [
+          "locomotive headlight",
+          "hopper car",
+          "failing axle",
+          "derailed cars",
+          "sparks",
+          "derailed count plate"
+        ],
+        "fig": {
+          "cars": "{fact1}"
+        }
+      },
+      "sfx": [
+        {
+          "kind": "subboom",
+          "at": "failed",
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "id": "tanks",
+      "scene": "directed",
+      "role": "build",
+      "speaker": "narrator",
+      "say": "{fact2} of them were tank cars carrying hazardous materials.",
+      "events": {
+        "tank": {
+          "word": "tank"
+        },
+        "carrying": {
+          "word": "carrying"
+        },
+        "hazardous": {
+          "word": "hazardous"
+        },
+        "materials": {
+          "word": "materials"
+        }
+      },
+      "params": {
+        "component": "Line",
+        "mode": "tanks",
+        "place": "the pile-up at night, black tank cars with red placards lying across the track, small fires among them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "tank",
+            "size": "medium"
+          },
+          {
+            "at": "materials",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tank",
+            "what": "the tank cars in the pile light up one by one with amber outlines as the count plate climbs"
+          },
+          {
+            "at": "carrying",
+            "what": "their red diamond placards glint"
+          },
+          {
+            "at": "hazardous",
+            "what": "HAZARDOUS MATERIALS types on"
+          },
+          {
+            "at": "materials",
+            "what": "push to one tank car, a small fire flickering beside it"
+          }
+        ],
+        "things": [
+          "pile-up",
+          "tank cars",
+          "red placards",
+          "fires",
+          "count plate"
+        ],
+        "fig": {
+          "tanks": "{fact2}"
+        }
+      }
+    },
+    {
+      "id": "burn",
+      "scene": "directed",
+      "role": "turn",
+      "speaker": "narrator",
+      "say": "Days later, crews vented and burned {fact3} cars of vinyl chloride.",
+      "events": {
+        "Days": {
+          "word": "Days"
+        },
+        "crews": {
+          "word": "crews"
+        },
+        "vented": {
+          "word": "vented"
+        },
+        "burned": {
+          "word": "burned"
+        },
+        "chloride": {
+          "word": "chloride"
+        }
+      },
+      "params": {
+        "component": "Line",
+        "mode": "burn",
+        "place": "the same wreck by day, a trench dug beside the tank cars, a huge black plume rising over East Palestine",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "vented",
+            "size": "medium"
+          },
+          {
+            "at": "chloride",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Days",
+            "what": "daylight: the wreck in the grey morning, smoke wisps"
+          },
+          {
+            "at": "crews",
+            "what": "figures in hard hats back away from the tank cars"
+          },
+          {
+            "at": "vented",
+            "what": "the tank cars' valves blow open, vapour pouring into the trench"
+          },
+          {
+            "at": "burned",
+            "what": "the trench erupts in flame, a black plume climbing"
+          },
+          {
+            "at": "chloride",
+            "what": "the plume towers over the town, VINYL CHLORIDE types on with the cars plate"
+          }
+        ],
+        "things": [
+          "wreck by day",
+          "tank cars",
+          "trench",
+          "fire",
+          "black plume",
+          "crew",
+          "cars plate"
+        ],
+        "fig": {
+          "burned": "{fact3}"
+        }
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "speaker": "narrator",
+      "say": "The NTSB found that burn wasn't needed.",
+      "events": {
+        "NTSB": {
+          "word": "NTSB"
+        },
+        "burn": {
+          "word": "burn"
+        },
+        "needed": {
+          "word": "needed"
+        }
+      },
+      "params": {
+        "component": "Report",
+        "mode": "payoff",
+        "place": "an investigator's desk under a lamp: the NTSB's report open, a photo of the black plume beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "burn",
+            "size": "close"
+          },
+          {
+            "at": "needed",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "NTSB",
+            "what": "the NTSB report slides onto the desk under the lamp"
+          },
+          {
+            "at": "burn",
+            "what": "the highlighter sweeps the line about the vent and burn"
+          },
+          {
+            "at": "needed",
+            "what": "NOT NEEDED stamps across the plume photo"
+          }
+        ],
+        "things": [
+          "investigator's desk",
+          "lamp",
+          "NTSB report",
+          "highlighter",
+          "plume photo",
+          "stamp"
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "speaker": "narrator",
+      "say": "One bearing, and the detectors had already seen it.",
+      "events": {
+        "bearing": {
+          "word": "bearing"
+        },
+        "detectors": {
+          "word": "detectors"
+        },
+        "seen": {
+          "word": "seen"
+        }
+      },
+      "params": {
+        "component": "Line",
+        "mode": "loop",
+        "place": "the freight train rolling through the night again, the glowing bearing nearing the detector post",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "detectors",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bearing",
+            "what": "close on the glowing bearing rolling on"
+          },
+          {
+            "at": "detectors",
+            "what": "pull back: the detector post ahead, its scanners flashing"
+          },
+          {
+            "at": "seen",
+            "what": "the hook's framing, the train rolling toward the post"
+          }
+        ],
+        "things": [
+          "freight train",
+          "glowing bearing",
+          "detector post",
+          "night track"
+        ]
+      }
+    }
+  ]
+}
