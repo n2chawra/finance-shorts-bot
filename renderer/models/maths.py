@@ -370,9 +370,64 @@ def physics(m: dict, fm: Money = Money()) -> Result:
     return run(m)
 
 
+def elimination(m: dict, fm: Money = Money(), tables: dict[str, dict] | None = None) -> Result:
+    """Elimination rounds over the script's sourced per-country tables (owner, 2026-12-14; formats.json
+    `long_elimination`): every country with a value in each round's table plays; round i keeps the countries whose
+    value in `rounds[i].table` is at least `rounds[i].min`. Figures: `start`, and per round `min_i` (in the table's
+    unit), `left_i` and `out_i`; `survivors` when one is left. `picks` ({"key": [table, country]}) quote one country's
+    value (`{cut_everest}`); `misses` ({"key": [round, country]}) how far a country's value is from that round's `min`
+    (`{cut_algeria}`: missed by 2 km). Series `left_i` / `out_i` list the countries (x) and their values (y) for the map."""
+    from renderer.engine.formatting import fact_value
+    tables = tables or {}
+    rounds = m["rounds"]
+    if not isinstance(rounds, list) or not rounds:
+        raise ValueError(f"maths {m['name']!r}: rounds is a list of {{table, min}}")
+    for i, r in enumerate(rounds, 1):
+        if not isinstance(r, dict) or r.get("table") not in tables or not isinstance(r.get("min"), (int, float)):
+            raise ValueError(f"maths {m['name']!r}: round {i} needs a `table` the script carries "
+                             f"({', '.join(tables) or 'none'}) and a numeric `min`")
+    def num(t: str) -> dict[str, float]:
+        return {k: float(v) for k, v in tables[t]["values"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+    vals = {r["table"]: num(r["table"]) for r in rounds}
+    alive = sorted(set.intersection(*(set(v) for v in vals.values())))
+    values: dict = {"start": float(len(alive))}
+    figures = {"start": str(len(alive))}
+    series: dict = {"left_0": {"x": list(alive), "y": [0.0]*len(alive)}}
+    for i, r in enumerate(rounds, 1):
+        t, lo = r["table"], float(r["min"])
+        keep = [c for c in alive if vals[t][c] >= lo]
+        out = [c for c in alive if vals[t][c] < lo]
+        unit = str(tables[t].get("unit", "count"))
+        values |= {f"min_{i}": lo, f"left_{i}": float(len(keep)), f"out_{i}": float(len(out))}
+        figures |= {f"min_{i}": fact_value(lo, unit, fm.currency), f"left_{i}": str(len(keep)), f"out_{i}": str(len(out))}
+        series[f"left_{i}"] = {"x": keep, "y": [vals[t][c] for c in keep]}
+        series[f"out_{i}"] = {"x": out, "y": [vals[t][c] for c in out]}
+        alive = keep
+    if not alive:
+        raise ValueError(f"maths {m['name']!r}: no country survives round {len(rounds)}; lower a `min`")
+    values["survivors"] = float(len(alive))
+    figures["survivors"] = str(len(alive))
+    for key, pick in (m.get("picks") or {}).items():
+        t, c = (pick if isinstance(pick, (list, tuple)) and len(pick) == 2 else (None, None))
+        if t not in tables or c not in tables[t]["values"]:
+            raise ValueError(f"maths {m['name']!r}: pick {key!r} must be [table, country] with a value in that table")
+        v = float(tables[t]["values"][c])
+        values[f"pick_{key}"] = v
+        figures[key] = fact_value(v, str(tables[t].get("unit", "count")), fm.currency)
+    for key, miss in (m.get("misses") or {}).items():
+        i, c = (miss if isinstance(miss, (list, tuple)) and len(miss) == 2 else (None, None))
+        if not isinstance(i, int) or not 1 <= i <= len(rounds) or c not in vals[rounds[i - 1]["table"]]:
+            raise ValueError(f"maths {m['name']!r}: miss {key!r} must be [round number, country with a value in that round's table]")
+        t = rounds[i - 1]["table"]
+        gap = abs(float(rounds[i - 1]["min"]) - vals[t][c])
+        values[f"miss_{key}"] = gap
+        figures[key] = fact_value(gap, str(tables[t].get("unit", "count")), fm.currency)
+    return {"values": values, "figures": figures, "series": series}
+
+
 KINDS = {"sip": sip, "lumpsum": lumpsum, "emi": emi, "card_min_due": card_min_due, "sip_stepup": sip_stepup,
          "loan_prepay": loan_prepay, "real_return": real_return, "price_rise": price_rise, "income_tax_bands": income_tax_bands, "fee_take": fee_take,
-         "share": share, "compare": compare, "rate": rate, "physics": physics}
+         "share": share, "compare": compare, "rate": rate, "physics": physics, "elimination": elimination}
 
 # the inputs each kind needs, for messages a writer can act on
 INPUTS = {
@@ -390,6 +445,7 @@ INPUTS = {
     "compare": ("a", "b"),
     "rate": ("part", "whole"),
     "physics": ("experiment", "countries"),
+    "elimination": ("rounds",),
 }
 
 # money inputs that must be above zero wherever a kind takes them
@@ -412,8 +468,9 @@ def _check_years_and_rates(m: dict, kind: str) -> None:
             raise ValueError(f"maths {m['name']!r}: {k} must be above -100")
 
 
-def compute(maths: list[dict], fm: Money | None = None) -> dict[str, Result]:
-    """Every named calculation, checked for its inputs, its figures in `fm`'s currency (rupees by default)."""
+def compute(maths: list[dict], fm: Money | None = None, tables: dict[str, dict] | None = None) -> dict[str, Result]:
+    """Every named calculation, checked for its inputs, its figures in `fm`'s currency (rupees by default).
+    `tables` ({name: table}) are the script's sourced per-country tables, which an `elimination` reads."""
     fm = fm or Money()
     out: dict[str, Result] = {}
     for m in maths:
@@ -432,7 +489,8 @@ def compute(maths: list[dict], fm: Money | None = None) -> dict[str, Result]:
         if kind == "loan_prepay" and not m["rate_pct"] > 0:
             raise ValueError(f"maths {m['name']!r}: loan_prepay needs a rate_pct above zero")
         _check_years_and_rates(m, kind)
-        out[m["name"]] = compare(m, fm, out) if kind == "compare" else KINDS[kind](m, fm)
+        out[m["name"]] = (compare(m, fm, out) if kind == "compare" else elimination(m, fm, tables) if kind == "elimination"
+                          else KINDS[kind](m, fm))
         # its own numeric inputs are readable too: "@home.amount" sizes a stack (2026-10-29: eleven
         # scripts failed on an input they expected to reach)
         for k, v in m.items():
