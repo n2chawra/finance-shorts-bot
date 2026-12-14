@@ -1,0 +1,50 @@
+{
+  "agent": "research",
+  "day": "2026-12-15",
+  "startedAt": "2026-12-14T20:22:54Z",
+  "finishedAt": "2026-12-14T20:25:53Z",
+  "summary": "Kaise Chalta Hai, Tuesday (sound and voice): measured every Short's word timings. The Parler voice pauses at every comma, leaving 10-12 s of silence a Short, and its 4 measured Shorts average 42% viewed against 52% for Kokoro. Added the pause cap to the queued kch-tight-gaps test and told the owner.",
+  "decision": "acted",
+  "why": "Parler Shorts: 8-17 mid-line pauses (2.6-4.8 s) against 0-3 (0-0.8 s) on Kokoro; line gaps 0.77-0.87 s against 0.70 s; avg viewed 42% (n=4) against 52% (n=10). Confounded with the 9 Dec topic overhaul, so it's a test, not a fix; the sweep holds tests until 27 Dec.",
+  "findings": [
+    {
+      "title": "Parler pauses at every comma inside a line",
+      "detail": "8-17 pauses of 0.25-0.35 s a Short (2.6-4.8 s), against almost none with Kokoro; about 10-12 s of each 39-42 s Short is silent.",
+      "link": "https://ai4bharat-indic-parler-tts.hf.space/"
+    },
+    {
+      "title": "Parler Shorts are watched less so far",
+      "detail": "Avg viewed 42% median of 4 (39.7-48.1) against 52% median of 10 Kokoro Shorts; confounded with the topic overhaul.",
+      "link": "channels/kaise-chalta-hai/metrics/videos.json"
+    },
+    {
+      "title": "The owner's 1.25x Parler speed is live",
+      "detail": "The 14 Dec Shorts speak 220 words a minute (up from 180-203) but have more mid-line pauses (12-17).",
+      "link": "channels/kaise-chalta-hai/videos/v-20261214-72/timeline.json"
+    },
+    {
+      "title": "Claude Code 2.1.347",
+      "detail": "Auto-mode allow prompt, Artifact search, SessionStart hook and subagent report-file fixes; nothing to change.",
+      "link": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+    }
+  ],
+  "changes": [
+    {
+      "title": "kch-tight-gaps also caps Parler's mid-line pauses",
+      "detail": "cycle/backlog.json: test and why updated with tonight's numbers.",
+      "branch": "agent/research/2026-12-15/kaise-chalta-hai"
+    },
+    {
+      "title": "Owner info: kch-parler-silence",
+      "detail": "notifications/research.json",
+      "branch": "agent/research/2026-12-15/kaise-chalta-hai"
+    }
+  ],
+  "nextCheck": "2026-12-16",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/kaise-chalta-hai/research/2026-12-15.md"
+    }
+  ]
+}
