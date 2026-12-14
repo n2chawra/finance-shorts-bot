@@ -16,3 +16,18 @@ test("the caption drops the Shorts tag", () => {
   const c = caption({ title: "T", description: "Body\n\n#Shorts #maps" });
   assert.equal(c, "T\n\nBody\n\n#maps");
 });
+
+test("insights fill the stats, shares out of social actions", async () => {
+  const { readInsights, refreshAfterMs } = await import("../lib/facebook.ts");
+  const s = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null };
+  readInsights([
+    { name: "blue_reels_play_count", values: [{ value: 120 }] },
+    { name: "post_video_avg_time_watched", values: [{ value: 8300 }] },
+    { name: "post_video_social_actions", values: [{ value: { SHARE: 3, COMMENT: 1 } }] },
+  ], s);
+  assert.equal(s.plays, 120);
+  assert.equal(s.avgWatchMs, 8300);
+  assert.equal(s.shares, 3);
+  assert.equal(refreshAfterMs(3_600_000), 7_200_000);
+  assert.equal(refreshAfterMs(61 * 86_400_000), null);
+});

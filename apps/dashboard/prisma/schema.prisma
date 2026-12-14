@@ -107,6 +107,7 @@ model Video {
   studies       Study[]
   upload        Upload?
   agentRuns     AgentRun[]
+  facebookStats FacebookStat[]
 
   @@index([status, format, queuePosition])
   @@index([channelId, status])
@@ -410,4 +411,41 @@ model Channel {
   activities       AgentActivity[]
   feedback         Feedback[]
   studies          Study[]
+}
+
+/// A Facebook Reel's numbers at one moment (workers/facebook-stats.ts, every ~3 h; owner 2026-12-14). Null: Facebook
+/// didn't give that metric (insights need the read_insights permission).
+model FacebookStat {
+  id           String   @id @default(cuid())
+  videoId      String
+  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  channelId    String
+  reelId       String
+  at           DateTime @default(now())
+  plays        Int?
+  reach        Int?
+  avgWatchMs   Int?
+  totalWatchMs Float?
+  likes        Int?
+  comments     Int?
+  shares       Int?
+  followers    Int? // followers the page gained from this Reel
+
+  @@index([videoId, at])
+  @@index([channelId, at])
+}
+
+/// A Facebook Page's followers at one moment, with the page's name and posting slots (workers/facebook-stats.ts).
+model FacebookPageStat {
+  id        String   @id @default(cuid())
+  channelId String
+  pageId    String
+  name      String
+  link      String?
+  times     String[]
+  at        DateTime @default(now())
+  followers Int?
+  fans      Int?
+
+  @@index([channelId, at])
 }

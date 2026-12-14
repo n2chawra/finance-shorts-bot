@@ -83,3 +83,79 @@ export async function reelStatus(cfg: FbConfig, videoId: string, token: string):
   const s = r.status as { video_status?: string; processing_phase?: { status?: string; error?: { message?: string } } } | undefined;
   return s?.processing_phase?.error?.message ? `error: ${s.processing_phase.error.message}` : (s?.video_status ?? "unknown");
 }
+
+/** A Reel's numbers; null where Facebook didn't give one. */
+export type ReelStats = {
+  plays: number | null; reach: number | null; avgWatchMs: number | null; totalWatchMs: number | null;
+  likes: number | null; comments: number | null; shares: number | null; followers: number | null;
+};
+
+/** The Reel insights we read, and the field each fills. */
+export const REEL_METRICS = {
+  blue_reels_play_count: "plays",
+  post_impressions_unique: "reach",
+  post_video_avg_time_watched: "avgWatchMs",
+  post_video_view_time: "totalWatchMs",
+  post_video_followers: "followers",
+  post_video_social_actions: "shares",
+} as const;
+
+/** One insight's value: a number, or for social actions the share count out of {SHARE: n, …}. */
+export function metricValue(name: string, value: unknown): number | null {
+  if (typeof value === "number") return value;
+  if (value && typeof value === "object") {
+    if (name === "post_video_social_actions") {
+      const o = value as Record<string, unknown>;
+      const v = o.SHARE ?? o.share ?? o.shares;
+      return typeof v === "number" ? v : 0;
+    }
+  }
+  return null;
+}
+
+/** Fills stats from a video_insights response. */
+export function readInsights(data: unknown, into: ReelStats): void {
+  for (const m of (data ?? []) as { name: string; values?: { value: unknown }[] }[]) {
+    const key = REEL_METRICS[m.name as keyof typeof REEL_METRICS];
+    if (!key) continue;
+    const v = metricValue(m.name, m.values?.[m.values.length - 1]?.value);
+    if (v !== null) into[key] = v;
+  }
+}
+
+/** A Reel's insights and its like and comment counts. Metrics Facebook refuses are left null (and remembered in `bad`). */
+export async function reelStats(cfg: FbConfig, reelId: string, token: string, bad: Set<string>): Promise<ReelStats> {
+  const s: ReelStats = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null };
+  const counts = await graph(cfg, "GET", reelId, { fields: "likes.summary(true).limit(0),comments.summary(true).limit(0)" }, token).catch(() => null);
+  if (counts) {
+    s.likes = (counts.likes as { summary?: { total_count?: number } } | undefined)?.summary?.total_count ?? null;
+    s.comments = (counts.comments as { summary?: { total_count?: number } } | undefined)?.summary?.total_count ?? null;
+  }
+  const wanted = Object.keys(REEL_METRICS).filter((m) => !bad.has(m));
+  if (!wanted.length) return s;
+  try {
+    readInsights((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: wanted.join(",") }, token)).data, s);
+  } catch {
+    // one refused metric fails the whole call: ask one by one and remember the refused ones for this run
+    for (const m of wanted) {
+      try { readInsights((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: m }, token)).data, s); } catch { bad.add(m); }
+    }
+  }
+  return s;
+}
+
+/** The page's name, link and follower counts. */
+export async function pageInfo(cfg: FbConfig, page: FbPage, token: string): Promise<{ name: string; link: string | null; followers: number | null; fans: number | null }> {
+  const r = await graph(cfg, "GET", page.pageId, { fields: "name,link,followers_count,fan_count" }, token);
+  return { name: String(r.name ?? page.name), link: typeof r.link === "string" ? r.link : null,
+    followers: typeof r.followers_count === "number" ? r.followers_count : null, fans: typeof r.fan_count === "number" ? r.fan_count : null };
+}
+
+/** How long after its last reading a Reel is read again: often while it's new, then less, never after 60 days. */
+export function refreshAfterMs(postedAgoMs: number): number | null {
+  const day = 86_400_000;
+  if (postedAgoMs < 3 * day) return 2 * 3_600_000;
+  if (postedAgoMs < 14 * day) return 8 * 3_600_000;
+  if (postedAgoMs < 60 * day) return day;
+  return null;
+}

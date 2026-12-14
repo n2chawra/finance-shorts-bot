@@ -14,6 +14,7 @@ import { AgentsSchema, AnalyticsSchema, FeedbackSchema, NotificationsSchema, Ove
 import { HandUploadSchema } from "./hand-uploads";
 import { ImpactSchema } from "./impact";
 import { CategoriesSchema } from "./categories";
+import { FacebookSchema } from "./facebook";
 import { StudioSchema, VideoStudioSchema, type Fmt, type Range } from "./studio-schema";
 import { LongSchema, type LongRange } from "./long-schema";
 import type { FeedbackCreate, ManualUpload, NotificationAction, Settings, VideoAction, VideoEdit } from "./schemas";
@@ -102,4 +103,5 @@ export const useReviewChannel = () => useWrite(({ id, ...body }: { id: string } 
 export const useLaunchChannel = () => useWrite((id: string) => send("POST", `/api/channels/${id}/launch`));
 const FitSchema = z.object({ fits: z.boolean(), problems: z.array(z.string()), slots: z.array(z.object({ routine: z.string(), ist: z.string(), days: z.string(), window: z.string(), cron: z.string(), prompt: z.string() })) });
 export const useChannelFit = (id: string, enabled: boolean) => useQuery({ queryKey: ["channel-fit", id], queryFn: () => getJson(`/api/channels/${id}/launch`, FitSchema), enabled });
-
+/** Each Facebook Reel of the channel: plays, watch time, reactions, against YouTube (the Facebook page). */
+export const useFacebook = () => useQuery({ queryKey: ["facebook"], queryFn: () => getJson("/api/facebook", FacebookSchema) });

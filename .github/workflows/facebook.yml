@@ -1,6 +1,7 @@
 # Posts each channel's Shorts as Reels on its Facebook Page (config/facebook.json, workers/facebook.ts):
-# one per IST slot, newest Short already public on YouTube first; a slot missed in the last 3 hours is
-# filled. "Run workflow" with post_now posts that many Reels per page at once.
+# one per IST slot, the newest ready Short made in the last 2 days first; a slot missed in the last 3 hours
+# is filled. Then reads each Reel's stats and the Page's followers (workers/facebook-stats.ts).
+# "Run workflow" with post_now posts that many Reels per page at once.
 name: Facebook
 
 on:
@@ -41,6 +42,12 @@ jobs:
           cache-dependency-path: workers/package-lock.json
       - run: npm ci
       - run: npm run generate
+      # the Facebook stats tables (apps/dashboard/prisma/migrations); a no-op once applied
+      - run: npm run migrate
       - name: Post Reels
         shell: bash
         run: npm run facebook | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Read stats
+        if: always()
+        shell: bash
+        run: npm run facebook-stats | tee -a "$GITHUB_STEP_SUMMARY"

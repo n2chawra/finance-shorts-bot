@@ -28,6 +28,9 @@ import type { Scorecard } from "./scorecard";
 import * as categoriesDb from "./categories.db";
 import * as categoriesSample from "./categories.sample";
 import type { Categories } from "./categories";
+import * as facebookDb from "./facebook.db";
+import * as facebookSample from "./facebook.sample";
+import type { Facebook } from "./facebook";
 import * as studySample from "./study.sample";
 import type { Channel, ChannelCreate, ChannelPatch } from "./channels";
 import * as channelsDb from "./channels.db";
@@ -92,3 +95,4 @@ export const reviewChannel = async (id: string, a: import("./channels").ReviewAc
   (useDb ? channelsDb.reviewChannel(id, a) : channelsSample.reviewChannel(id, a));
 export const launchChannel = async (id: string): Promise<Channel | { error: string }> => (useDb ? channelsDb.launchChannel(id) : channelsSample.launchChannel(id));
 export const channelFit = async (id: string) => (useDb ? channelsDb.channelFit(id) : channelsSample.channelFit(id));
+export const getFacebook = async (): Promise<Facebook> => (useDb ? facebookDb.getFacebook() : facebookSample.getFacebook());
