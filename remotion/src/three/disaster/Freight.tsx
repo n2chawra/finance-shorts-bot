@@ -205,7 +205,7 @@ export const HotboxDetector: React.FC<{ x: number; scan?: number; alarm?: number
           {scan > 0.02 ? <mesh position={[0, 0.14, -s * 0.06]} rotation-x={s * 0.5} material={beam}><coneGeometry args={[0.05, 0.26, 10, 1, true]} /></mesh> : null}
         </group>
       ))}
-      <group position={[0, 0, 1.1]}>
+      <group position={[0, 0, -1.1]}>
         <mesh position={[0, 0.3, 0]} material={M.hopper} castShadow><boxGeometry args={[0.36, 0.6, 0.28]} /></mesh>
         <mesh position={[0.12, 1.0, 0]} material={M.steel}><cylinderGeometry args={[0.015, 0.015, 1.4, 6]} /></mesh>
         <mesh position={[0, 0.7, 0]}><sphereGeometry args={[0.06, 12, 8]} /><meshBasicMaterial color={lamp ? "#ff2a1a" : alarm > 0.5 ? "#5a1410" : "#2a3a2a"} toneMapped={false} /></mesh>
