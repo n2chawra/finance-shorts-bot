@@ -1,0 +1,746 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 27461,
+ "story": "defence_inside",
+ "shape": "the-half-second-chain",
+ "currency": "INR",
+ "style": {
+  "palette": "mint",
+  "genre": "acoustic",
+  "key": "C",
+  "bpm": 100,
+  "look": {
+   "stage": "desert",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "challenge",
+ "cta": "Tejas ya Rafale: agla kaunsa jet kholein?",
+ "feed_id": "2026-12-09-ejection-seat-tejas",
+ "facts": [
+  {
+   "label": "Aircrew lives saved by Martin-Baker products",
+   "value": 7700,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "Martin-Baker",
+   "url": "https://martin-baker.com/",
+   "fixed": false
+  }
+ ],
+ "maths": [],
+ "hook_names": "तेजस",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "rocket",
+  "sec": 2.2,
+  "words": "सीट *उड़* गई!",
+  "tag": "Ejection seat",
+  "angle": "challenge",
+  "who": "none",
+  "references": [
+   {
+    "id": "eFN2aPq-2VE",
+    "views": 3361234,
+    "what": "a fighter's seat firing out of the cockpit"
+   }
+  ],
+  "pattern": "the reference shows a seat leaving a jet in flight; ours shows it leaving a jet parked on a desert runway, three words over it"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "ज़मीन पर खड़े तेजस से पायलट कैसे बचता है?",
+   "events": {
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "तेजस": {
+     "word": "तेजस"
+    },
+    "पायलट": {
+     "word": "पायलट"
+    },
+    "बचता": {
+     "word": "बचता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a desert airbase runway in hard morning light: a grey Tejas standing on the runway's edge line, a hangar and control tower behind, dunes and heat shimmer, a windsock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "तेजस",
+      "size": "medium"
+     },
+     {
+      "at": "बचता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़मीन",
+      "what": "the camera glides low along the runway's dashes toward the parked jet, heat shimmer over the tarmac"
+     },
+     {
+      "at": "तेजस",
+      "what": "the grey Tejas fills the frame side-on, the windsock flicking behind it"
+     },
+     {
+      "at": "पायलट",
+      "what": "the camera rises to the cockpit where the pilot's white helmet shows under the canopy"
+     },
+     {
+      "at": "बचता",
+      "what": "a cord flashes across the canopy, the glass shatters and the seat shoots up out of the cockpit on a flash"
+     }
+    ],
+    "things": [
+     "grey Tejas",
+     "desert runway",
+     "runway dashes",
+     "hangar",
+     "control tower",
+     "windsock",
+     "canopy",
+     "pilot's helmet",
+     "seat rising"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "the canopy glass of a parked Tejas shatters and the seat with the pilot shoots straight up out of the cockpit"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "निकलता"
+    }
+   ]
+  },
+  {
+   "id": "handle",
+   "role": "promise",
+   "say": "पीला हैंडल घुटनों के बीच है, पायलट उसे खींचता है।",
+   "events": {
+    "पीला": {
+     "word": "पीला"
+    },
+    "घुटनों": {
+     "word": "घुटनों"
+    },
+    "पायलट": {
+     "word": "पायलट"
+    },
+    "खींचता": {
+     "word": "खींचता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Handle",
+    "place": "the Tejas cockpit opened up: the jet's skin turned see-through, the pilot in an olive flight suit and white helmet sitting in the seat, the instrument panel glowing, the guide rails behind the seat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "घुटनों",
+      "size": "close"
+     },
+     {
+      "at": "खींचता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पीला",
+      "what": "the Tejas skin fades see-through and the yellow-and-black handle at the seat's front lights up"
+     },
+     {
+      "at": "घुटनों",
+      "what": "close on the handle between the pilot's knees"
+     },
+     {
+      "at": "पायलट",
+      "what": "both gloved hands come down onto the loop"
+     },
+     {
+      "at": "खींचता",
+      "what": "he pulls it up hard and a spark runs back along the seat"
+     }
+    ],
+    "things": [
+     "see-through fuselage",
+     "pilot in flight suit",
+     "white helmet",
+     "yellow-and-black handle",
+     "gloved hands",
+     "instrument panel"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "the pilot's gloved hands grip the yellow-and-black loop between his knees and pull it up",
+    "studied": "internal-cutaway-reveal"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "canopy",
+   "role": "build",
+   "say": "सबसे पहले रास्ता साफ़ होता है, ऊपर का कैनोपी हट जाता है।",
+   "events": {
+    "रास्ता": {
+     "word": "रास्ता"
+    },
+    "कैनोपी": {
+     "word": "कैनोपी"
+    },
+    "हट": {
+     "word": "हट"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Canopy",
+    "place": "the Tejas cockpit opened up: the jet's skin turned see-through, the pilot in an olive flight suit and white helmet sitting in the seat, the instrument panel glowing, the guide rails behind the seat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "कैनोपी",
+      "size": "medium"
+     },
+     {
+      "at": "हट",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रास्ता",
+      "what": "the camera swings above the cockpit, looking down the rails toward the clear sky"
+     },
+     {
+      "at": "कैनोपी",
+      "what": "a detonating cord on the glass canopy burns bright from back to front"
+     },
+     {
+      "at": "हट",
+      "what": "the glass shatters into shards that blow clear while the frame stays on the jet"
+     }
+    ],
+    "things": [
+     "glass canopy",
+     "severance cord",
+     "glass shards",
+     "canopy frame",
+     "guide rails",
+     "open sky"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "a cord burns across the canopy glass and shatters it into shards that blow clear, leaving the cockpit open to the sky"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "gun",
+   "role": "build",
+   "say": "सीट के पीछे की गन, उसे रेल पर ऊपर धकेलती है।",
+   "events": {
+    "सीट": {
+     "word": "सीट"
+    },
+    "गन": {
+     "word": "गन"
+    },
+    "रेल": {
+     "word": "रेल"
+    },
+    "धकेलती": {
+     "word": "धकेलती"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Gun",
+    "place": "the Tejas cockpit opened up: the jet's skin turned see-through, the pilot in an olive flight suit and white helmet sitting in the seat, the instrument panel glowing, the guide rails behind the seat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गन",
+      "size": "close"
+     },
+     {
+      "at": "धकेलती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सीट",
+      "what": "the camera moves round behind the seat where the gun tube runs along the rails"
+     },
+     {
+      "at": "गन",
+      "what": "the gun's base flashes inside the tube"
+     },
+     {
+      "at": "रेल",
+      "what": "the rails light blue along their length"
+     },
+     {
+      "at": "धकेलती",
+      "what": "the seat slides up the rails with the pilot, rollers spinning, until it clears the cockpit"
+     }
+    ],
+    "things": [
+     "catapult gun tube",
+     "guide rails",
+     "seat rollers",
+     "seat with pilot",
+     "flash"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "the gun tube behind the seat flashes and shoves the seat with the pilot up the glowing rails out of the cockpit"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "pop",
+     "at": "गन"
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "role": "build",
+   "say": "पर ज़मीन से इतनी ऊँचाई काफ़ी नहीं, पैराशूट खुलेगा कैसे?",
+   "events": {
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "ऊँचाई": {
+     "word": "ऊँचाई"
+    },
+    "पैराशूट": {
+     "word": "पैराशूट"
+    },
+    "कैसे?": {
+     "word": "कैसे?"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Short",
+    "place": "a desert airbase runway in hard morning light: a grey Tejas standing on the runway's edge line, a hangar and control tower behind, dunes and heat shimmer, a windsock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ऊँचाई",
+      "size": "medium"
+     },
+     {
+      "at": "कैसे?",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़मीन",
+      "what": "wide: the seat just above the jet, the runway close below"
+     },
+     {
+      "at": "ऊँचाई",
+      "what": "a dashed height line drops from the seat to the tarmac, short and red"
+     },
+     {
+      "at": "पैराशूट",
+      "what": "a ghost parachute half-open droops from the seat and touches the runway"
+     },
+     {
+      "at": "कैसे?",
+      "what": "the ghost chute crumples onto the tarmac and turns red"
+     }
+    ],
+    "things": [
+     "seat above the jet",
+     "short red height line",
+     "ghost parachute",
+     "runway"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "a ghost parachute from a seat only a little above the jet has no room to open and crumples onto the runway"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rocket",
+   "role": "turn",
+   "say": "तभी सीट के नीचे रॉकेट जलता है, और उसे ऊपर ले जाता है।",
+   "events": {
+    "रॉकेट": {
+     "word": "रॉकेट"
+    },
+    "जलता": {
+     "word": "जलता"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rocket",
+    "place": "the sky above the airbase: the seat climbing on its rocket flame, the Tejas small on the runway far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "जलता",
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रॉकेट",
+      "what": "close under the seat: the rocket pack's two nozzles"
+     },
+     {
+      "at": "जलता",
+      "what": "they light with a roaring flame and smoke"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the seat climbs fast, the camera pulls back as the jet and runway drop away below"
+     }
+    ],
+    "things": [
+     "rocket pack",
+     "two nozzles",
+     "flame",
+     "smoke trail",
+     "seat with pilot",
+     "jet far below"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "the rocket under the seat lights and carries the seat with the pilot high above the jet on its flame"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "chute",
+   "role": "build",
+   "say": "एक छोटा छाता खुलकर, बड़ा पैराशूट बाहर खींचता है।",
+   "events": {
+    "छोटा": {
+     "word": "छोटा"
+    },
+    "बड़ा": {
+     "word": "बड़ा"
+    },
+    "खींचता": {
+     "word": "खींचता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Chute",
+    "place": "the sky above the airbase: the seat climbing on its rocket flame, the Tejas small on the runway far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बड़ा",
+      "size": "wide"
+     },
+     {
+      "at": "खींचता",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छोटा",
+      "what": "a small drogue chute pops out of the head box and snaps open"
+     },
+     {
+      "at": "बड़ा",
+      "what": "its pull draws the big striped parachute out of the head box"
+     },
+     {
+      "at": "खींचता",
+      "what": "the main parachute blooms open above the pilot"
+     }
+    ],
+    "things": [
+     "drogue chute",
+     "head box",
+     "striped main parachute",
+     "seat with pilot"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "a small drogue pops out of the seat's head box and pulls the big striped parachute out, which blooms open"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "drop",
+   "role": "build",
+   "say": "सीट अलग होकर गिरती है, पायलट धीरे से नीचे उतरता है।",
+   "events": {
+    "सीट": {
+     "word": "सीट"
+    },
+    "गिरती": {
+     "word": "गिरती"
+    },
+    "पायलट": {
+     "word": "पायलट"
+    },
+    "उतरता": {
+     "word": "उतरता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Drop",
+    "place": "the desert beside the airbase: dunes and scrub in morning light, the runway's edge in the distance",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "गिरती",
+      "size": "medium"
+     },
+     {
+      "at": "उतरता",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सीट",
+      "what": "the empty seat unhooks from the pilot under the chute"
+     },
+     {
+      "at": "गिरती",
+      "what": "it falls away and lands in the sand with a puff of dust"
+     },
+     {
+      "at": "पायलट",
+      "what": "the pilot hangs under the striped canopy, swinging gently"
+     },
+     {
+      "at": "उतरता",
+      "what": "his boots touch the sand and the chute settles behind him"
+     }
+    ],
+    "things": [
+     "empty seat falling",
+     "dust puff",
+     "pilot under parachute",
+     "striped canopy",
+     "desert dunes"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "the empty seat drops away into the sand while the pilot floats down under his parachute and lands on his feet"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "zero",
+   "role": "build",
+   "say": "इसीलिए इसे ज़ीरो ज़ीरो सीट कहते हैं: ज़मीन पर, बिना रफ़्तार।",
+   "events": {
+    "इसीलिए": {
+     "word": "इसीलिए"
+    },
+    "सीट": {
+     "word": "सीट"
+    },
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "रफ़्तार।": {
+     "word": "रफ़्तार।"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Zero",
+    "place": "the empty cockpit's instrument panel up close: a height dial and a speed dial, both needles on their stops",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सीट",
+      "size": "close"
+     },
+     {
+      "at": "रफ़्तार।",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसीलिए",
+      "what": "the camera pushes across the empty seat's rails to the instrument panel"
+     },
+     {
+      "at": "सीट",
+      "what": "the seat's rails glow where the seat left"
+     },
+     {
+      "at": "ज़मीन",
+      "what": "the height dial's needle swings down and rests on its stop"
+     },
+     {
+      "at": "रफ़्तार।",
+      "what": "the speed dial's needle drops onto its stop beside it"
+     }
+    ],
+    "things": [
+     "instrument panel",
+     "height dial",
+     "speed dial",
+     "needles on their stops",
+     "empty rails"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "the height and speed dials' needles swing down to rest on their stops while the empty rails glow"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "ऐसी मार्टिन बेकर सीटें अब तक {fact1} से ज़्यादा जानें बचा चुकी हैं।",
+   "events": {
+    "ऐसी": {
+     "word": "ऐसी"
+    },
+    "सीटें": {
+     "word": "सीटें"
+    },
+    "तक": {
+     "word": "तक"
+    },
+    "ज़्यादा": {
+     "word": "ज़्यादा"
+    },
+    "जानें": {
+     "word": "जानें"
+    },
+    "बचा": {
+     "word": "बचा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "a desert airbase runway in hard morning light: a grey Tejas standing on the runway's edge line, a hangar and control tower behind, dunes and heat shimmer, a windsock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सीटें",
+      "size": "medium"
+     },
+     {
+      "at": "बचा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऐसी",
+      "what": "back on the runway, the Tejas stands whole again, canopy shut"
+     },
+     {
+      "at": "सीटें",
+      "what": "a board by the runway edge turns to face us, its label painting on"
+     },
+     {
+      "at": "तक",
+      "what": "the figure starts counting up on the board in yellow"
+     },
+     {
+      "at": "ज़्यादा",
+      "what": "the count lands on the figure"
+     },
+     {
+      "at": "जानें",
+      "what": "three small parachutes with pilots drift down in the sky beyond the board"
+     },
+     {
+      "at": "बचा",
+      "what": "the camera settles on the first frame's view of the jet"
+     }
+    ],
+    "things": [
+     "grey Tejas",
+     "runway board",
+     "desert runway",
+     "hangar",
+     "windsock"
+    ],
+    "ref": "Martin-Baker Mk16 family (Tejas: Martin-Baker zero-zero seat): pilot pulls the seat-pan firing handle between the knees; the canopy is cleared by the DRDO canopy severance system (a detonating cord shatters the glass, the frame stays); the telescopic catapult gun behind the seat drives it up the guide rails; an under-seat rocket pack sustains the climb so the seat reaches a safe height at zero altitude and zero speed; a drogue stabilises and deploys the main parachute; the seat separates and falls away (sequence simplified, seats differ by model)",
+    "shows": "by the runway a board paints the number of lives saved while the camera returns to the jet",
+    "fig": {
+     "saved": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
