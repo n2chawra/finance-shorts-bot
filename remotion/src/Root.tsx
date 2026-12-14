@@ -22,6 +22,7 @@ import { StudyPiecesSheet2 } from "./sheets/StudyPiecesSheet2";
 import { StudyPiecesSheet3 } from "./sheets/StudyPiecesSheet3";
 import { StudyPiecesSheet4 } from "./sheets/StudyPiecesSheet4";
 import { StudyPiecesSheet5 } from "./sheets/StudyPiecesSheet5";
+import { StudyPiecesSheet6 } from "./sheets/StudyPiecesSheet6";
 import { PhysicsSheet } from "./sheets/PhysicsSheet";
 import { ChoroplethSheet } from "./sheets/ChoroplethSheet";
 import { ClaimsSheet } from "./sheets/ClaimsSheet";
@@ -85,6 +86,7 @@ export const Root: React.FC = () => (
     <Composition id="StudyPiecesSheet3" component={StudyPiecesSheet3} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Composition id="StudyPiecesSheet4" component={StudyPiecesSheet4} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="StudyPiecesSheet5" component={StudyPiecesSheet5} durationInFrames={60} fps={30} width={1080} height={1920} />
+    <Composition id="StudyPiecesSheet6" component={StudyPiecesSheet6} durationInFrames={90} fps={30} width={1920} height={1080} />
     <Composition id="PhysicsSheet" component={PhysicsSheet} durationInFrames={450} fps={30} width={1080} height={1920} />
     <Composition id="ChoroplethSheet" component={ChoroplethSheet} durationInFrames={420} fps={30} width={1080} height={1920} />
     <Composition id="ClaimsSheet" component={ClaimsSheet} durationInFrames={270} fps={30} width={1080} height={1920} />

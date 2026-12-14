@@ -200,3 +200,43 @@ export const IconGrid: React.FC<{ n: number; start: number; x: number; y: number
     </g>
   );
 };
+
+/** Abstract schema to narrative scene, one continuous camera move, no cut (geography study "real-world-context-shift",
+ * 2026-12-04: the camera pans off the breadboard into the bedroom where the switch is used). Use it when a line turns
+ * from the map, diagram or rule (`map`) to the real place where it happens (`scene`: a harbour, a border post, a street
+ * at eye level, with its characters acting). On the word (`start`) the camera tilts down and travels over `dur` frames:
+ * the map tips back and flattens into the ground like a table seen from above as it slides up out of frame, a horizon
+ * line sweeps in, and the scene rises from below into its place, so the viewer feels they walked from the map into the
+ * story. `w`, `h` are the frame (1080×1920 in a Short, 1920×1080 in a long video); `back` reverses it to return to the
+ * map on a later word. Both layers are drawn by the beat (kit pieces, a WorldMap, cast), this only moves them. */
+export const MapToGround: React.FC<{ start: number; dur?: number; w?: number; h?: number; back?: number; sky?: string; ground?: string; map: React.ReactNode; scene: React.ReactNode }> = ({
+  start, dur = 24, w = 1080, h = 1920, back, sky = "#bfe3f2", ground = "#c9b98f", map, scene,
+}) => {
+  const { t } = useClock();
+  const go = prog(t, start, dur) * (back === undefined ? 1 : 1 - prog(t, back, dur));
+  if (go <= 0) return <g>{map}</g>;
+  const horizon = h * 0.42;
+  // the map tips back (flattens toward the horizon) and slides up out of frame as the camera tilts down
+  const mapY = -go * h * 0.95;
+  const tip = 1 - 0.7 * go;
+  // the scene rises from below into place, a touch larger at first like a camera settling
+  const sceneY = (1 - go) * h * 0.9;
+  const settle = 1 + 0.06 * (1 - go);
+  const blur = Math.sin(go * Math.PI);   // motion streaks only mid-move
+  return (
+    <g>
+      <rect x={0} y={0} width={w} height={h} fill={sky} opacity={go} />
+      <rect x={0} y={horizon + sceneY} width={w} height={h - horizon} fill={ground} opacity={go} />
+      <g opacity={1 - go} transform={`translate(0 ${mapY}) translate(${w / 2} ${horizon}) scale(1 ${tip}) translate(${-w / 2} ${-horizon})`}>{map}</g>
+      <g transform={`translate(${w / 2} ${h / 2 + sceneY}) scale(${settle}) translate(${-w / 2} ${-h / 2})`}>{scene}</g>
+      {blur > 0.05 ? (
+        <g opacity={0.25 * blur}>
+          {[0.18, 0.37, 0.55, 0.74, 0.9].map((fx, i) => (
+            <rect key={i} x={w * fx} y={0} width={6} height={h} fill="#ffffff" transform={`translate(0 ${-blur * 60 * (i % 2 ? 1 : -1)})`} />
+          ))}
+        </g>
+      ) : null}
+      <line x1={0} x2={w} y1={horizon + sceneY} y2={horizon + sceneY} stroke={INK} strokeWidth={STROKE} opacity={go * (1 - go) * 4 > 1 ? 1 : go * (1 - go) * 4} />
+    </g>
+  );
+};
