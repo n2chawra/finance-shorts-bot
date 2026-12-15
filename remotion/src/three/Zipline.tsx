@@ -18,8 +18,8 @@
 // from `params.fig`; nothing here types one. Illustrations, not to scale.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { rnd, type V3 } from "./core";
-import { glow } from "./Proc";
+import { rnd, TECH, type V3 } from "./core";
+import { glow, xray } from "./Proc";
 import { BevelGeometry } from "./Bevel";
 import { brushedAluminium, concrete, glass, paintedMetal, plastic, rubber, screen, steel } from "./materials";
 import { Tree } from "./daylight/models";
@@ -70,13 +70,16 @@ const Rotor: React.FC<{ at: V3; r: number; angle: number; blur: number; axis?: "
 
 export type ZipDroneProps = {
   f?: number; hit?: number | number[]; lift?: number; push?: number; docked?: number; winchLit?: number; lit?: number;
+  /** 0..1: draws the drone as a see-through cyan "what if" ghost (its body x-rayed, the rotors still turning). */
+  ghost?: number;
 };
 
 /** A white Platform 2-style delivery drone, nose toward +x, centre at the origin. */
-export const ZipDrone: React.FC<ZipDroneProps> = ({ f = 0, hit, lift = 1, push = 0, docked = 0, winchLit = 0, lit = 0 }) => {
-  const white = plastic("#f3f4f6", true);
-  const grey = paintedMetal("#c9ccd2");
-  const dark = paintedMetal("#2d3038");
+export const ZipDrone: React.FC<ZipDroneProps> = ({ f = 0, hit, lift = 1, push = 0, docked = 0, winchLit = 0, lit = 0, ghost = 0 }) => {
+  const see = ghost > 0.05 ? xray(TECH.cyan, 0.25 + 0.45 * qz(ghost)) : null;
+  const white = see ?? plastic("#f3f4f6", true);
+  const grey = see ?? paintedMetal("#c9ccd2");
+  const dark = see ?? paintedMetal("#2d3038");
   const k = 1 + 0.05 * punch(f, hit);
   const L = ZIP.L;
   return (
@@ -86,8 +89,8 @@ export const ZipDrone: React.FC<ZipDroneProps> = ({ f = 0, hit, lift = 1, push =
       <mesh position={[L * 0.5, 0, 0]} rotation-z={-Math.PI / 2} material={white} {...sh}><coneGeometry args={[0.26, 0.42, 24]} /></mesh>
       <mesh position={[-L * 0.48, 0.04, 0]} rotation-z={Math.PI / 2} material={white} {...sh}><cylinderGeometry args={[0.1, 0.2, 0.6, 18]} /></mesh>
       {/* a dark sensor window on the nose and a blue stripe */}
-      <mesh position={[L * 0.47, 0.06, 0]} rotation-z={-0.5} material={glass("#23324a", { opacity: 0.9 })}><sphereGeometry args={[0.13, 18, 12]} /></mesh>
-      <BB args={[L * 0.7, 0.05, 0.54]} radius={0.02} position={[0, -0.02, 0]} material={paintedMetal("#2f6fd0")} />
+      <mesh position={[L * 0.47, 0.06, 0]} rotation-z={-0.5} material={see ?? glass("#23324a", { opacity: 0.9 })}><sphereGeometry args={[0.13, 18, 12]} /></mesh>
+      <BB args={[L * 0.7, 0.05, 0.54]} radius={0.02} position={[0, -0.02, 0]} material={see ?? paintedMetal("#2f6fd0")} />
       {/* the high straight wing */}
       <BB args={[0.5, 0.06, ZIP.span]} radius={0.03} position={[ZIP.wingX, 0.3, 0]} material={white} />
       <BB args={[0.12, 0.05, ZIP.span * 0.98]} radius={0.02} position={[ZIP.wingX - 0.26, 0.29, 0]} material={grey} />
@@ -111,7 +114,7 @@ export const ZipDrone: React.FC<ZipDroneProps> = ({ f = 0, hit, lift = 1, push =
       <mesh position={[0.05, ZIP.bellyY - 0.08, 0]} rotation-x={Math.PI / 2} material={winchLit > 0.02 ? glow("#7fe6ff", qz(winchLit)) : steel()}>
         <torusGeometry args={[0.08, 0.025, 8, 20]} />
       </mesh>
-      {docked > 0.02 && (
+      {docked > 0.02 && !see && (
         <group position={[0.05, ZIP.bellyY - 0.06, 0]} rotation-z={Math.PI / 2} scale={0.95}>
           <ZipDroid f={f} fans={0} bag={1} />
         </group>
