@@ -92,8 +92,8 @@ function waveH(x: number, z: number, t: number, chop: number): number {
 }
 
 /** the Arabian Sea: a moving surface at the tide's height `level`; `chop` scales the waves; translucent so the
- * stones it covers show through */
-export const HajiSea: React.FC<{ f: number; level: number; chop?: number }> = ({ f, level, chop = 1 }) => {
+ * stones it covers show through (`opacity`, default 0.88; lower shows a drowned path better) */
+export const HajiSea: React.FC<{ f: number; level: number; chop?: number; opacity?: number }> = ({ f, level, chop = 1, opacity = 0.88 }) => {
   const geo = useMemo(() => new THREE.PlaneGeometry(1500, 1000, 300, 200), []);
   const ripple = useMemo(() => canvasTex("ha-ripple", 512, 512, (g) => {
     g.fillStyle = "#808080"; g.fillRect(0, 0, 512, 512);
@@ -120,6 +120,7 @@ export const HajiSea: React.FC<{ f: number; level: number; chop?: number }> = ({
     const s = new THREE.MeshPhysicalMaterial({ map: tint, color: "#3f8597", roughness: 0.32, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.3, transparent: true, opacity: 0.88, bumpMap: ripple, bumpScale: 0.5 });
     return s;
   }, [ripple, tint]);
+  m.opacity = opacity;
   tint.offset.set((f * 0.0009) % 1, (f * 0.0005) % 1);
   ripple.offset.set((f * 0.0011) % 1, (f * 0.0007) % 1);
   useLayoutEffect(() => {
@@ -466,33 +467,88 @@ function cloudPuffTex(seed: string): THREE.CanvasTexture {
   });
 }
 
-/** fair-weather clouds over the Arabian Sea (world coords of the sea set), drifting */
-export const SeaClouds: React.FC<{ f: number }> = ({ f }) => {
-  const cl = useMemo(() => Array.from({ length: 80 }, (_, i) => {
-    const a = (i / 80) * TAU + random(`ca${i}`) * 0.2, r = 170 + random(`cr${i}`) * 100;
-    return { p: [250 + Math.cos(a) * r, 22 + random(`cy${i}`) * 110, Math.sin(a) * r] as V3, s: 60 + random(`cs${i}`) * 80, k: i % 4 };
+/** fair-weather clouds over the Arabian Sea (world coords of the sea set), drifting: a ring far out but inside the sky
+ * dome, high enough that a camera on the path or by the dargah never flies into one; `clear` ([x, z, r]) leaves a gap in
+ * the ring (where a shot looks up at the Moon) */
+export const SeaClouds: React.FC<{ f: number; clear?: [number, number, number] }> = ({ f, clear }) => {
+  const cl = useMemo(() => Array.from({ length: 64 }, (_, i) => {
+    const a = (i / 64) * TAU + random(`ca${i}`) * 0.12, r = 228 + random(`cr${i}`) * 26;
+    return { p: [250 + Math.cos(a) * r, 46 + random(`cy${i}`) * 52, Math.sin(a) * r] as V3, s: 30 + random(`cs${i}`) * 32, k: i % 4 };
   }), []);
-  // a bank of cumulus out over the sea beyond the dargah, where most shots look
-  const bank = useMemo(() => Array.from({ length: 30 }, (_, i) => ({ p: [440 + random(`bk${i}`) * 90, 30 + random(`bh${i}`) * 70, -170 + (i / 30) * 340 + random(`bz${i}`) * 10] as V3, s: 40 + random(`bs${i}`) * 50, k: (i + 1) % 4 })), []);
   return (
     <group>
-      {bank.map((c, i) => <sprite key={`b${i}`} position={[c.p[0], c.p[1], c.p[2] + f * 0.03]} scale={[c.s, c.s * 0.5, 1]}><spriteMaterial map={cloudPuffTex(`p${c.k}`)} transparent depthWrite={false} fog={false} toneMapped={false} /></sprite>)}
-      {cl.map((c, i) => <sprite key={i} position={[c.p[0] + f * 0.03, c.p[1], c.p[2]]} scale={[c.s, c.s * 0.5, 1]}><spriteMaterial map={cloudPuffTex(`p${c.k}`)} transparent depthWrite={false} fog={false} toneMapped={false} /></sprite>)}
+      {cl.map((c, i) => {
+        if (clear && Math.hypot(c.p[0] - clear[0], c.p[2] - clear[1]) < clear[2]) return null;
+        return <sprite key={i} position={[c.p[0], c.p[1], c.p[2] + f * 0.02]} scale={[c.s, c.s * 0.45, 1]}><spriteMaterial map={cloudPuffTex(`p${c.k}`)} transparent depthWrite={false} fog={false} toneMapped={false} opacity={0.92} /></sprite>;
+      })}
     </group>
   );
 };
 
-/** whitecaps scattered over the sea at the tide's height, each breaking and fading on its own cycle */
+function capTex(): THREE.CanvasTexture {
+  return canvasTex("ha-cap", 256, 64, (g) => {
+    g.clearRect(0, 0, 256, 64);
+    // a soft broken streak of foam, feathered at both ends and edges
+    for (let i = 0; i < 70; i++) {
+      const x = 24 + random(`cpx${i}`) * 208, y = 32 + (random(`cpy${i}`) - 0.5) * 18 - Math.sin((x / 256) * Math.PI) * 6, r = 5 + random(`cpr${i}`) * 9;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      const a = 0.5 * Math.sin((x / 256) * Math.PI);
+      gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+  });
+}
+
+/** whitecaps scattered over the sea at the tide's height, each a soft streak of foam that breaks and fades on its own
+ * cycle, turned a little each way so they never line up like road marks */
 export const Whitecaps: React.FC<{ f: number; level: number; chop?: number }> = ({ f, level, chop = 1 }) => {
-  const caps = useMemo(() => Array.from({ length: 1100 }, (_, i) => ({ x: -40 + random(`wx${i}`) * 640, z: (random(`wz${i}`) - 0.5) * 420, l: 2 + random(`wl${i}`) * 7, ph: random(`wp${i}`) * 80 })), []);
+  const caps = useMemo(() => Array.from({ length: 900 }, (_, i) => ({ x: -40 + random(`wx${i}`) * 640, z: (random(`wz${i}`) - 0.5) * 420, l: 2 + random(`wl${i}`) * 5, ph: random(`wp${i}`) * 80, yaw: (random(`wy${i}`) - 0.5) * 0.9 })), []);
+  const tex = useMemo(() => capTex(), []);
+  const mats = useMemo(() => Array.from({ length: 8 }, (_, j) => new THREE.MeshBasicMaterial({ map: tex, color: "#f3f7f7", transparent: true, opacity: (j + 1) / 8, depthWrite: false, toneMapped: false })), [tex]);
   return (
     <group>
       {caps.map((c, i) => {
-        if (Math.abs(c.z) < HA.pathW && c.x > 0 && c.x < HA.pathEnd) return null;
+        if (Math.abs(c.z) < HA.pathW + 2 && c.x > -2 && c.x < HA.pathEnd + 2) return null;
         const life = ((f + c.ph) % 80) / 80;
-        const o = Math.sin(life * Math.PI) * 0.75 * Math.min(1, chop);
+        const o = Math.sin(life * Math.PI) * 0.6 * Math.min(1, chop);
         if (o < 0.08) return null;
-        return <mesh key={i} rotation-x={-Math.PI / 2} position={[c.x + life * 3, level + 0.12 + waveH(c.x, c.z, f, chop), c.z]} material={basic("#f3f7f7", q(o, 10))}><planeGeometry args={[c.l * (0.6 + life), 0.5 + life * 0.6]} /></mesh>;
+        return <mesh key={i} rotation={[-Math.PI / 2, 0, c.yaw]} position={[c.x + life * 3, level + 0.1 + waveH(c.x, c.z, f, chop), c.z]} material={mats[Math.min(7, Math.floor(o * 8))]!}><planeGeometry args={[c.l * (0.7 + 0.6 * life), c.l * 0.28]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+/** a wave washing over the path between `x0` and `x1`: from frame `at` a thin sheet of sea water with a broken foam
+ * front runs across the stones from the `side` kerb in `len` frames, then drains back off them and fades */
+export const Surge: React.FC<{ f: number; at: number; x0: number; x1: number; len?: number; side?: 1 | -1 }> = ({ f, at, x0, x1, len = 22, side = -1 }) => {
+  const tex = useMemo(() => capTex(), []);
+  const n = 44;
+  const k = f - at;
+  const sheetMats = useMemo(() => Array.from({ length: 8 }, (_, j) => new THREE.MeshStandardMaterial({ color: "#2f6b7c", roughness: 0.35, metalness: 0, transparent: true, opacity: 0.06 + 0.05 * j, depthWrite: false })), []);
+  const foamMats = useMemo(() => Array.from({ length: 8 }, (_, j) => new THREE.MeshBasicMaterial({ map: tex, color: "#ffffff", transparent: true, opacity: (j + 1) / 10, depthWrite: false, toneMapped: false })), [tex]);
+  if (k < 0 || k > len * 2.6) return null;
+  const run = 1 - Math.pow(1 - clamp01(k / len), 3);
+  const drain = clamp01((k - len) / (len * 1.6));
+  const start = side * (HA.pathW / 2 + 1.2);
+  const span = HA.pathW + 1.6;
+  const dx = (x1 - x0) / n;
+  return (
+    <group>
+      {Array.from({ length: n }, (_, i) => {
+        const x = x0 + dx * (i + 0.5);
+        // a smooth, slowly wandering front (no per-strip steps)
+        const reach = clamp01(run * (0.86 + 0.09 * Math.sin(x * 0.33 + 1.3) + 0.05 * Math.sin(x * 0.9 + f * 0.05)) * (1 - 0.8 * drain));
+        const d = span * reach;
+        if (d < 0.05) return null;
+        const zMid = start - side * d / 2, zFront = start - side * d;
+        const so = Math.floor(clamp01(1 - drain) * 7.99);
+        const fo = Math.floor(clamp01((1 - drain) * (0.75 + 0.25 * Math.sin(f * 0.3 + x))) * 7.99);
+        return (
+          <group key={i}>
+            <mesh rotation-x={-Math.PI / 2} position={[x, PATH_Y + 0.05 + 0.05 * (1 - drain), zMid]} material={sheetMats[so]!}><planeGeometry args={[dx * 1.02, d]} /></mesh>
+            <mesh rotation={[-Math.PI / 2, 0, Math.sin(x * 1.7) * 0.12]} position={[x, PATH_Y + 0.12, zFront]} material={foamMats[fo]!}><planeGeometry args={[dx * 2.2, 0.7]} /></mesh>
+          </group>
+        );
       })}
     </group>
   );
@@ -637,7 +693,7 @@ export const Earth: React.FC<{ r?: number; spin: number; bulge: number; lit?: nu
         )}
       </group>
       {/* the water layer: two bulges along the Earth-Moon line, never turning with the planet */}
-      <mesh scale={[1 + 0.2 * b, 1 - 0.035 * b, 1 - 0.035 * b]} renderOrder={3}>
+      <mesh scale={[1 + 0.3 * b, 1 - 0.012 * b, 1 - 0.012 * b]} renderOrder={3}>
         <sphereGeometry args={[r * 1.03, 96, 64]} />
         <meshPhysicalMaterial color={lit > 0.5 ? "#62c7ff" : "#3fa6e8"} transparent opacity={0.12 + 0.16 * clamp01(lit) + 0.12 * k} roughness={0.15} clearcoat={1} depthWrite={false} emissive="#1d6fb0" emissiveIntensity={0.15 + 0.45 * clamp01(lit)} />
       </mesh>
