@@ -1,0 +1,46 @@
+{
+  "agent": "studio",
+  "day": "2026-12-15",
+  "startedAt": "2026-12-15T03:21:43Z",
+  "finishedAt": "2026-12-15T19:50:46Z",
+  "summary": "Made and shipped L-20261215-21, \"How Much Power and Water Does One AI Question Really Use?\" (460 s, 55 directed 3D beats), for Wednesday's long slot: one question followed from the phone into a data centre, a meter counting watt-hours and drops, out to every data centre on Earth.",
+  "decision": "acted",
+  "why": "state --format long said video (0 of 3 long videos for week 51). The first usable topic, 2026-11-18-ai-query-energy-water (how_ai_works; the last long was inside_when_you), was made. Its facts were extended and confirmed on Google's blog and paper, Sam Altman's post and the IEA's April 2026 update (in longform/topics.json).",
+  "findings": [
+    {
+      "title": "Fact review caught two real errors (round 1 fail, round 2 pass)",
+      "detail": "The 0.10 Wh 'active chips' figure is a separate, narrower Google method, not part of the 0.24 Wh; the script now uses the paper's split (busy chips 0.14 Wh, 58%). The IEA's April 2026 update replaced the 2025 report's 415/945 TWh with 485 TWh (2025) and about 950 TWh (2030, about 3% of world electricity); the Japan comparison was dropped as unsourced for the new figures."
+    },
+    {
+      "title": "QA: three rounds",
+      "detail": "Round 1: hall cameras inside the opposite row of racks, clipped figure panels, the tower out of frame, figures only in captions. Round 2: two aisle shots blocked by the overhead sign, two panels blank until the last word. Round 3 passed; minor notes: similar rack-front framing in a few beats, the tease4 meter and the oven reading as dark boxes, audio mean -16.7 dB."
+    },
+    {
+      "title": "Full render in parallel",
+      "detail": "One software-GL process renders on one of four cores (chunk 0 took 1 h 52 min, about 22 h for the video). Three parallel chunk processes finished the rest in about 5 hours; two chunks that lost their WebGL context were re-rendered in 300-frame pieces. Logged for the improver in longform/backlog.json (tech-long-3d-parallel-chunks, tech-long-3d-material-leak)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261215-21 shipped",
+      "detail": "Manifest on main (b04cd32), mp4 on media/L-20261215-21 for the release workflow. Thumbnail A picked (8/10); B 7, C 8 for Test & Compare."
+    },
+    {
+      "title": "Long feed topic re-sourced",
+      "detail": "2026-11-18-ai-query-energy-water in longform/topics.json now carries the 16 confirmed facts and the IEA 2026 sources.",
+      "branch": "agent/studio/2026-12-15/how-tech-and-ai-actually-work-chips-ai-p"
+    },
+    {
+      "title": "Three backlog items",
+      "detail": "parallel chunk rendering, a material leak from unquantised values, and how to aim cameras in a two-row hall.",
+      "branch": "agent/studio/2026-12-15/how-tech-and-ai-actually-work-chips-ai-p"
+    }
+  ],
+  "nextCheck": "2026-12-18",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261215-21/"
+    }
+  ]
+}
