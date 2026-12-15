@@ -1,0 +1,1019 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 60417,
+ "story": "ai_robots",
+ "shape": "timeline",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "datahall",
+  "key": "E",
+  "bpm": 64,
+  "look": {
+   "stage": "city",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Droid on a rope or a drone on your lawn: which would you trust with your order?",
+ "feed_id": "2026-12-15-zipline-droid-tether",
+ "facts": [
+  {
+   "label": "Platform 2 payload, pounds",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-15",
+   "source": "Zipline",
+   "url": "https://www.zipline.com/about/zipline-fact-sheet"
+  },
+  {
+   "label": "Platform 2 service radius, miles",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2026-12-15",
+   "source": "Zipline",
+   "url": "https://www.zipline.com/about/zipline-fact-sheet"
+  },
+  {
+   "label": "Platform 2 one-way range, miles",
+   "value": 24,
+   "unit": "count",
+   "as_of": "2026-12-15",
+   "source": "Zipline",
+   "url": "https://www.zipline.com/about/zipline-fact-sheet"
+  },
+  {
+   "label": "Platform 2 cruise speed, miles per hour",
+   "value": 70,
+   "unit": "count",
+   "as_of": "2026-12-15",
+   "source": "Zipline",
+   "url": "https://www.zipline.com/about/zipline-fact-sheet"
+  },
+  {
+   "label": "Platform 2 tethered delivery height, feet",
+   "value": 300,
+   "unit": "count",
+   "as_of": "2026-12-15",
+   "source": "Zipline",
+   "url": "https://www.zipline.com/about/zipline-fact-sheet"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 1.2,
+  "words": "Never *lands?*",
+  "tag": "Zipline",
+  "angle": "question",
+  "references": [
+   {
+    "id": "R0_bD8J7d0s",
+    "views": 2605492,
+    "what": "Zipline's own explainer of the Platform 2 drone lowering its droid to a home"
+   }
+  ],
+  "pattern": "the drone hovering high with the droid on its line below; ours shows our 3D drone over a street and asks in two words"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Zipline's drone delivers without ever landing.",
+   "events": {
+    "zipline": {
+     "word": "Zipline's"
+    },
+    "drone": {
+     "word": "drone"
+    },
+    "delivers": {
+     "word": "delivers"
+    },
+    "ever": {
+     "word": "ever"
+    },
+    "landing": {
+     "word": "landing"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "high over a suburban street at dusk, the white drone hanging still while a little droid hangs below it on a thin line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "delivers",
+      "size": "close",
+      "on": "droid"
+     },
+     {
+      "at": "landing",
+      "size": "medium",
+      "on": "hero"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zipline",
+      "what": "the drone hangs in the sky, its four lift rotors spinning, ZIPLINE writes on beside it"
+     },
+     {
+      "at": "drone",
+      "what": "the drone's winch lights and the line pays out a little"
+     },
+     {
+      "at": "delivers",
+      "what": "close on the droid sinking lower on the line, swinging, the bag inside lit"
+     },
+     {
+      "at": "ever",
+      "what": "the droid swings out wider on its line"
+     },
+     {
+      "at": "landing",
+      "what": "the street far below shows clear under the hovering drone"
+     }
+    ],
+    "things": [
+     "Zipline drone",
+     "droid on a tether",
+     "suburban street",
+     "houses",
+     "front step"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building"
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "zipline"
+    }
+   ]
+  },
+  {
+   "id": "drops",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "So how does the bag reach your door? A little droid drops out of its belly, on a line.",
+   "events": {
+    "so": {
+     "word": "So"
+    },
+    "bag": {
+     "word": "bag"
+    },
+    "door": {
+     "word": "door"
+    },
+    "little": {
+     "word": "little"
+    },
+    "droid": {
+     "word": "droid"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "belly": {
+     "word": "belly"
+    },
+    "line": {
+     "word": "line"
+    }
+   },
+   "params": {
+    "component": "Drops",
+    "place": [
+     "the same drone over the street, the droid sliding down its line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "droid",
+      "size": "close",
+      "on": "droid",
+      "move": "cut"
+     },
+     {
+      "at": "line",
+      "size": "medium",
+      "on": "low"
+     }
+    ],
+    "moments": [
+     {
+      "at": "so",
+      "what": "the winch lights and the droid starts sliding down its line"
+     },
+     {
+      "at": "bag",
+      "what": "the droid's skin glows and the bag shows inside it"
+     },
+     {
+      "at": "door",
+      "what": "the front step of the house far below lights"
+     },
+     {
+      "at": "little",
+      "what": "the droid drops faster down the line, big in frame"
+     },
+     {
+      "at": "droid",
+      "what": "close on the droid, DROID writes on beside it"
+     },
+     {
+      "at": "drops",
+      "what": "the line runs out of the winch, the droid falling"
+     },
+     {
+      "at": "belly",
+      "what": "the drone's belly bay lights where the droid came from"
+     },
+     {
+      "at": "line",
+      "what": "the line glows from winch to droid as the camera pulls out"
+     }
+    ],
+    "things": [
+     "drone",
+     "droid",
+     "tether",
+     "winch",
+     "delivery bag"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "The droid drops out of the drone's belly bay and slides down its glowing line with the bag inside it."
+   }
+  },
+  {
+   "id": "dock",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It took off from a dock on the side of a store, cruising over roofs at {fact4} miles an hour.",
+   "events": {
+    "took": {
+     "word": "took"
+    },
+    "dock": {
+     "word": "dock"
+    },
+    "store": {
+     "word": "store"
+    },
+    "roofs": {
+     "word": "roofs"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "side": {
+     "word": "side"
+    },
+    "cruising": {
+     "word": "cruising"
+    }
+   },
+   "params": {
+    "component": "Dock",
+    "place": [
+     "a dock arm off a store's back wall, the drone parked on its cradle",
+     "over the rooftops, the drone in flight"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "dock"
+     },
+     {
+      "at": "roofs",
+      "size": "close",
+      "on": "fly"
+     },
+     {
+      "at": "hour",
+      "size": "medium",
+      "on": "flyWide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "took",
+      "what": "the drone's lift rotors spin up and it lifts off the cradle"
+     },
+     {
+      "at": "dock",
+      "what": "the cradle's charging ring lights as the drone rises off it"
+     },
+     {
+      "at": "side",
+      "what": "the drone climbs clear of the dock arm, its four rotors lit"
+     },
+     {
+      "at": "store",
+      "what": "the store's loading hatch lights on the wall behind"
+     },
+     {
+      "at": "cruising",
+      "what": "the pusher propeller spins up and the drone tips forward into flight"
+     },
+     {
+      "at": "roofs",
+      "what": "close on the drone racing over the roofs, the speed sign beside it counting up"
+     },
+     {
+      "at": "hour",
+      "what": "the camera pulls back, roofs streaming below the drone"
+     }
+    ],
+    "things": [
+     "dock arm",
+     "store wall",
+     "charging cradle",
+     "drone",
+     "rooftops",
+     "speed sign"
+    ],
+    "fig": {
+     "speed": "{fact4}"
+    },
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "The drone's rotors lift it off the dock's cradle, then its rear propeller pushes it forward over the roofs."
+   }
+  },
+  {
+   "id": "reach",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each dock covers homes up to {fact2} miles away, and its droid carries up to {fact1} pounds.",
+   "events": {
+    "each": {
+     "word": "Each"
+    },
+    "dock": {
+     "word": "dock"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "homes": {
+     "word": "homes"
+    },
+    "away": {
+     "word": "away"
+    },
+    "droid": {
+     "word": "droid"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "pounds": {
+     "word": "pounds"
+    }
+   },
+   "params": {
+    "component": "Reach",
+    "place": [
+     "high over the town, a ring spreading out round the dock across the roofs",
+     "at the dock's loading hatch, the droid taking its bag"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "town"
+     },
+     {
+      "at": "covers",
+      "size": "close",
+      "on": "sign"
+     },
+     {
+      "at": "away",
+      "size": "medium",
+      "on": "town"
+     },
+     {
+      "at": "droid",
+      "size": "medium",
+      "on": "hatchWide",
+      "move": "cut"
+     },
+     {
+      "at": "carries",
+      "size": "close",
+      "on": "hatch"
+     },
+     {
+      "at": "pounds",
+      "size": "medium",
+      "on": "hatchWide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "what": "the dock's pin lights over the town"
+     },
+     {
+      "at": "dock",
+      "what": "a ring starts spreading out from the dock across the roofs"
+     },
+     {
+      "at": "covers",
+      "what": "the ring sweeps out over the houses, the distance sign riding its edge"
+     },
+     {
+      "at": "homes",
+      "what": "roofs inside the ring light up one after another"
+     },
+     {
+      "at": "away",
+      "what": "the ring settles at its full size"
+     },
+     {
+      "at": "droid",
+      "what": "cut to the droid under the loading hatch, its belly door open"
+     },
+     {
+      "at": "carries",
+      "what": "the bag lowers out of the hatch into the droid, the weight tag on it"
+     },
+     {
+      "at": "pounds",
+      "what": "the door closes over the bag and the droid swings"
+     }
+    ],
+    "things": [
+     "town from above",
+     "service ring",
+     "dock pin",
+     "distance sign",
+     "loading hatch",
+     "droid",
+     "bag with weight tag"
+    ],
+    "fig": {
+     "radius": "{fact2}",
+     "payload": "{fact1}"
+    },
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "A ring spreads out from the dock over the roofs, then the bag drops from the hatch into the droid's open belly and the door shuts."
+   }
+  },
+  {
+   "id": "hover",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Over your house, it stops {fact5} feet up, and just hangs there.",
+   "events": {
+    "over": {
+     "word": "Over"
+    },
+    "house": {
+     "word": "house"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "hangs": {
+     "word": "hangs"
+    }
+   },
+   "params": {
+    "component": "Hover",
+    "place": [
+     "beside the house at dusk, the drone hanging high above its roof with a height line drawn up to it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "top"
+     },
+     {
+      "at": "feet",
+      "size": "medium",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "over",
+      "what": "the drone slows to a stop over the roof"
+     },
+     {
+      "at": "house",
+      "what": "the house's windows light"
+     },
+     {
+      "at": "stops",
+      "what": "a height line pops up from the ground to the drone, the height card on it"
+     },
+     {
+      "at": "feet",
+      "what": "the camera pulls out to show the whole house and the drone far above"
+     },
+     {
+      "at": "hangs",
+      "what": "the drone holds still, rotors spinning, its nav lights blinking"
+     }
+    ],
+    "things": [
+     "house",
+     "drone",
+     "height line",
+     "height card"
+    ],
+    "fig": {
+     "height": "{fact5}"
+    },
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "studied": "R-callout-dimension-pop"
+   }
+  },
+  {
+   "id": "why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why not come down? That keeps its spinning rotors high above your yard.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "come": {
+     "word": "come"
+    },
+    "down": {
+     "word": "down"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "rotors": {
+     "word": "rotors"
+    },
+    "yard": {
+     "word": "yard"
+    }
+   },
+   "params": {
+    "component": "Why",
+    "place": [
+     "the front lawn, looking up past the roof at the drone in the sky"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lawn"
+     },
+     {
+      "at": "rotors",
+      "size": "close",
+      "on": "rotors"
+     },
+     {
+      "at": "yard",
+      "size": "wide",
+      "on": "lawnWide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "a ghost of the drone starts sinking toward the roof"
+     },
+     {
+      "at": "come",
+      "what": "the ghost drone drops to just over the roof, wind streaks blowing off the roof in its wash"
+     },
+     {
+      "at": "down",
+      "what": "the ghost drone hovers low over the lawn"
+     },
+     {
+      "at": "keeps",
+      "what": "the ghost lifts away and fades into the real drone high above"
+     },
+     {
+      "at": "rotors",
+      "what": "close on the four lift rotors spinning, each lit"
+     },
+     {
+      "at": "yard",
+      "what": "the camera drops back to the quiet lawn, the drone a small shape high above"
+     }
+    ],
+    "things": [
+     "front lawn",
+     "roof",
+     "trees",
+     "ghost drone",
+     "drone",
+     "lift rotors"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "A ghost drone sinks to just above the roof with its wash streaking off it, then rises back up into the real drone high in the sky."
+   }
+  },
+  {
+   "id": "lower",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its winch pays out the line, and the droid falls toward your front step.",
+   "events": {
+    "winch": {
+     "word": "winch"
+    },
+    "pays": {
+     "word": "pays"
+    },
+    "line": {
+     "word": "line"
+    },
+    "droid": {
+     "word": "droid"
+    },
+    "falls": {
+     "word": "falls"
+    },
+    "step": {
+     "word": "step"
+    }
+   },
+   "params": {
+    "component": "Lower",
+    "place": [
+     "along the line under the drone, following the droid down toward the house"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "winch"
+     },
+     {
+      "at": "droid",
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "step",
+      "size": "wide",
+      "on": "down"
+     }
+    ],
+    "moments": [
+     {
+      "at": "winch",
+      "what": "the winch spool lights under the drone's belly"
+     },
+     {
+      "at": "pays",
+      "what": "the spool spins and line runs out"
+     },
+     {
+      "at": "line",
+      "what": "the line glows down its length"
+     },
+     {
+      "at": "droid",
+      "what": "the droid drops past the camera, swinging"
+     },
+     {
+      "at": "falls",
+      "what": "the droid falls fast, the roof rushing up beneath it"
+     },
+     {
+      "at": "step",
+      "what": "the front step's doormat lights far below"
+     }
+    ],
+    "things": [
+     "winch",
+     "line",
+     "droid",
+     "roof",
+     "front step",
+     "doormat"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "The winch spool under the drone spins out line and the droid falls down it toward the doormat on the front step."
+   }
+  },
+  {
+   "id": "wind",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "But wind shoves a hanging line around. So the droid steers itself with its own small fans.",
+   "events": {
+    "wind": {
+     "word": "wind"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "line": {
+     "word": "line"
+    },
+    "around": {
+     "word": "around"
+    },
+    "steers": {
+     "word": "steers"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "fans": {
+     "word": "fans"
+    }
+   },
+   "params": {
+    "component": "Wind",
+    "place": [
+     "in the air beside the house, the droid swinging on its line in a gust"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "droid"
+     },
+     {
+      "at": "steers",
+      "size": "close",
+      "on": "fans"
+     },
+     {
+      "at": "fans",
+      "size": "medium",
+      "on": "droid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wind",
+      "what": "streaks of wind blow in across the frame"
+     },
+     {
+      "at": "shoves",
+      "what": "the line bows and the droid swings off to the side, away from the step"
+     },
+     {
+      "at": "line",
+      "what": "the line glows as it bends"
+     },
+     {
+      "at": "around",
+      "what": "the droid swings back the other way"
+     },
+     {
+      "at": "steers",
+      "what": "close on the droid as its side fan pushes a jet and it turns"
+     },
+     {
+      "at": "itself",
+      "what": "its rear fin swings and the droid holds straight in the wind"
+     },
+     {
+      "at": "fans",
+      "what": "the droid's two fans spin up, each lit"
+     }
+    ],
+    "things": [
+     "wind streaks",
+     "droid",
+     "line",
+     "side fans",
+     "tail fin"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "Wind bows the line and swings the droid away, then the droid's side fan pushes a jet and its fin turns, holding it straight."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "It slides sideways onto the doormat, sets your bag down, and rides the line back up.",
+   "events": {
+    "slides": {
+     "word": "slides"
+    },
+    "sideways": {
+     "word": "sideways"
+    },
+    "doormat": {
+     "word": "doormat"
+    },
+    "bag": {
+     "word": "bag"
+    },
+    "rides": {
+     "word": "rides"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the front step, the droid coming in sideways over the doormat"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "step"
+     },
+     {
+      "at": "bag",
+      "size": "close",
+      "on": "mat"
+     },
+     {
+      "at": "rides",
+      "size": "medium",
+      "on": "stepHigh"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slides",
+      "what": "the droid's fan pushes and it slides sideways through the air toward the step"
+     },
+     {
+      "at": "sideways",
+      "what": "it drifts right over the doormat, the line leaning"
+     },
+     {
+      "at": "doormat",
+      "what": "it lands on the doormat with a bump, the mat's ring lighting"
+     },
+     {
+      "at": "bag",
+      "what": "its belly door opens and the bag drops onto the mat"
+     },
+     {
+      "at": "rides",
+      "what": "the line pulls taut and the droid lifts off"
+     },
+     {
+      "at": "up",
+      "what": "the droid rises away up the line, the bag left on the mat"
+     }
+    ],
+    "things": [
+     "front step",
+     "doormat",
+     "droid",
+     "bag",
+     "line",
+     "front door"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building",
+    "shows": "The droid's side fan pushes it sideways onto the doormat, its door opens, the bag drops onto the mat and the droid is pulled back up its line."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Droid on a line or a drone on your lawn: which would you trust?",
+   "events": {
+    "droid": {
+     "word": "Droid"
+    },
+    "drone": {
+     "word": "drone"
+    },
+    "lawn": {
+     "word": "lawn"
+    },
+    "trust": {
+     "word": "trust"
+    },
+    "line": {
+     "word": "line"
+    },
+    "which": {
+     "word": "which"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back over the street at dusk, the droid climbing its line to the hovering drone"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "lawn",
+      "size": "wide",
+      "on": "street"
+     },
+     {
+      "at": "trust",
+      "size": "medium",
+      "on": "hero"
+     }
+    ],
+    "moments": [
+     {
+      "at": "droid",
+      "what": "the droid climbs its line toward the drone"
+     },
+     {
+      "at": "line",
+      "what": "the line lights as the droid climbs it"
+     },
+     {
+      "at": "drone",
+      "what": "a ghost drone appears sitting on a front lawn below"
+     },
+     {
+      "at": "lawn",
+      "what": "the ghost drone on the lawn lights, its rotors still"
+     },
+     {
+      "at": "which",
+      "what": "the droid rises the last stretch toward the belly bay, the winch lit"
+     },
+     {
+      "at": "trust",
+      "what": "the ghost fades, the droid touches the belly and drops away again on its line, as in the first frame"
+     }
+    ],
+    "things": [
+     "drone",
+     "droid",
+     "line",
+     "street",
+     "ghost drone on a lawn"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "ref": "Zipline Platform 2 fact sheet and launch coverage (TechCrunch, New Atlas, Mar 2023): the Zip hovers up to 300 ft over the home and lowers a small droid on a tether; the droid steers itself on the way down with its own fans and fin, sets the parcel down at a small spot and is reeled back up; the Zip docks at a dock on a building"
+   }
+  }
+ ]
+}
