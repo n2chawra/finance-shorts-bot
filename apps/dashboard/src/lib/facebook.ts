@@ -34,7 +34,18 @@ const IST_MS = 330 * 60_000;
 const dayOf = (t: number) => new Date(t + IST_MS).toISOString().slice(0, 10);
 const sum = (xs: (number | null)[]) => xs.reduce<number>((a, b) => a + (b ?? 0), 0);
 
-export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVideoIn[], stats: FbStatIn[], now = Date.now()): Facebook {
+/**
+ * The FacebookPageStat and FacebookStat filters for one channel's tab (auditor 2026-12-16): both tables hold every
+ * channel's rows (two Pages post Reels), so without the channel the header showed whichever Page was read last.
+ */
+export function facebookWhere(channel: string, since: Date) {
+  return { pages: { channelId: channel, at: { gte: since } }, stats: { channelId: channel, at: { gte: since } } };
+}
+
+export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVideoIn[], allStats: FbStatIn[], now = Date.now()): Facebook {
+  // only the listed Reels' readings count, so "read at" and the daily chart never move on another channel's Reel
+  const listed = new Set(videos.map((v) => v.id));
+  const stats = allStats.filter((s) => listed.has(s.videoId));
   const byVideo = new Map<string, FbStatIn[]>();
   for (const s of [...stats].sort((a, b) => a.at.getTime() - b.at.getTime())) {
     const list = byVideo.get(s.videoId) ?? [];
@@ -70,7 +81,7 @@ export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVid
       let total = 0;
       for (const list of byVideo.values()) {
         const upTo = list.filter((s) => dayOf(s.at.getTime()) <= day && s.plays !== null);
-        total += upTo.length ? upTo[upTo.length - 1].plays! : 0;
+        total += upTo[upTo.length - 1]?.plays ?? 0;
       }
       daily.push({ day, plays: total });
     }
