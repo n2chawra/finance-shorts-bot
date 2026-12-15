@@ -59,3 +59,12 @@ def test_parler_speed_as_one_number_applies_to_both_formats(monkeypatch):
     assert pack.parler_speed("long", "india-maps") == 1.2
     monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"parlerSpeed": "fast"})
     assert pack.parler_speed("short", "india-maps") == 1.0          # not a speed: Parler's own pace
+
+
+def test_parler_pace_challenger_speeds_only_its_on_side(monkeypatch):
+    from renderer.timeline import build
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {})
+    monkeypatch.setattr(pack, "current", lambda: "india-maps")
+    assert build.parler_pace({}, "short") == 1.0
+    assert build.parler_pace({"experiments": {"im-parler-pace": "off"}}, "short") == 1.0
+    assert build.parler_pace({"experiments": {"im-parler-pace": "on"}}, "short") == 1.25

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:52:51.072980+00:00",
+  "generatedAt": "2026-12-15T15:52:49.434240+00:00",
   "since": "2026-12-09",
   "minAgeDays": 3,
   "minN": 4,
@@ -16,7 +16,7 @@
     "medianVsSimilar": 0.575,
     "sharesPer1k": 0.53,
     "breakouts": 0,
-    "views": 26520.0
+    "views": 26532.0
   },
   "formats": {
     "machine_works": {
@@ -24,16 +24,16 @@
       "tier": "core",
       "group": null,
       "mix": 5,
-      "n": 3,
-      "medianViews": 494.0,
-      "medianStayed": 0.601,
-      "medianVsSimilar": 0.43,
+      "n": 4,
+      "medianViews": 456.5,
+      "medianStayed": 0.583,
+      "medianVsSimilar": 0.425,
       "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 1339.0,
+      "views": 1758.0,
       "breakoutIds": [],
-      "verdict": "pending",
-      "why": "3 of 4 Shorts at 3+ days"
+      "verdict": "kill",
+      "why": "no breakout, median views 456 <= baseline 1,144, vs similar length 0.42 <= 0.57"
     },
     "gadget_inside": {
       "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
@@ -41,12 +41,12 @@
       "group": null,
       "mix": 3,
       "n": 2,
-      "medianViews": 386.5,
+      "medianViews": 388.0,
       "medianStayed": 0.382,
       "medianVsSimilar": 0.405,
       "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 773.0,
+      "views": 776.0,
       "breakoutIds": [],
       "verdict": "pending",
       "why": "2 of 4 Shorts at 3+ days"
@@ -215,15 +215,6 @@
   ],
   "due": [
     {
-      "id": "machine_works",
-      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
-      "mix": 5,
-      "count": 3,
-      "deficit": 2.0,
-      "blocked": false,
-      "why": ""
-    },
-    {
       "id": "gadget_inside",
       "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
       "mix": 3,
@@ -242,11 +233,20 @@
       "why": ""
     },
     {
+      "id": "machine_works",
+      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
+      "mix": 5,
+      "count": 4,
+      "deficit": 1.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
       "id": "tech_icons",
       "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
       "mix": 3,
-      "count": 1,
-      "deficit": 2.0,
+      "count": 2,
+      "deficit": 1.0,
       "blocked": false,
       "why": ""
     },

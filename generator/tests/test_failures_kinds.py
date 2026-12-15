@@ -38,3 +38,18 @@ def test_pass_line_is_not_a_failure():
     from generator.failures import PASS_LINE
     assert PASS_LINE.search("14 figures computed from inputs; 3 cross-checked against closed-form formulas")
     assert not PASS_LINE.search("text 'X' runs outside the frame")
+
+
+def test_the_render_fingerprint_is_not_a_failure(tmp_path):
+    import json
+    from datetime import datetime, timezone
+    from generator.channels import cpath
+    from generator.failures import recent
+    d = cpath(tmp_path, "videos") / "v-20261215-11"
+    d.mkdir(parents=True)
+    now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+    d.joinpath("run.json").write_text(json.dumps([{"agent": "render", "status": "failed", "startedAt": now.isoformat(),
+                                                   "notes": ["fingerprint: e732a464ae8248c0.ee30216bd26898ee",
+                                                             "the hook runs 4.8 s; keep it to 4 s or less"]}]))
+    kinds = [g["kind"] for g in recent(tmp_path, now=now)]
+    assert kinds and not any(k.startswith("other") for k in kinds), kinds

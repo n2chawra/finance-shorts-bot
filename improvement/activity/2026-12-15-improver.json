@@ -1,0 +1,60 @@
+{
+  "agent": "improver",
+  "day": "2026-12-15",
+  "startedAt": "2026-12-15T15:47:27Z",
+  "finishedAt": "2026-12-15T15:55:25Z",
+  "summary": "Geography: the owner's two notes on shallow war Shorts are fixed at the source: alternate-history plans must list real stakes and empire plans must say how each place was won, and the script check enforces both from 16 Dec. How Tech: machine_works retired by its category verdict. India Maps: the Parler-pace challenger is coded behind its flag.",
+  "decision": "acted",
+  "why": "Owner notes come first (2 on 15 Dec). The How Tech category verdict landed tonight (kill after 4 Shorts). No weekly-loop experiment matured: every running test is short of 8 Shorts a side. Kaise Chalta Hai is in a topic sweep until 27 Dec and Craze & Crash is paused, so no challenger starts.",
+  "findings": [
+    {
+      "title": "Geography: geo-figures-as-quantity-2 waits",
+      "detail": "2 of 8 Shorts a side with 2 days of data, day 6 of 7 (it extends). Week of 7 Dec: median 48 h views 740 (n 9) vs 1,051 the week before; stayed 0.554 vs 0.556."
+    },
+    {
+      "title": "How Tech: tech-figure-close-first waits; machine_works killed",
+      "detail": "0 of 8 a side, day 2 of 7. Week of 7 Dec: median views 428.5 (n 10) vs 1,145; stayed 0.553 vs 0.555. machine_works: 4 Shorts, median 456 vs baseline 1,144, vs similar 0.42 vs 0.57, no breakout."
+    },
+    {
+      "title": "Disaster Desk: views fell to a median of 25",
+      "detail": "Week of 7 Dec median 48 h views 25 (n 9) vs 220; stayed 0.503 vs 0.495. dd-wide-to-medium 6 and 7 of 8 a side, day 12 of 14. The category tool says kill promo_why_it_failed (median 18 views over 4 Shorts), but this channel's formats have no mix, so the category loop doesn't apply."
+    },
+    {
+      "title": "India Maps: im-claim-hook-2 waits",
+      "detail": "2 and 4 of 8 a side, day 6 of 7 (it extends). Week of 7 Dec median 890 (n 9) vs 217.5; stayed 0.494 vs 0.498."
+    },
+    {
+      "title": "Kaise Chalta Hai and Craze & Crash wait",
+      "detail": "Kaise Chalta Hai: topic sweep until 27 Dec (week of 7 Dec median 1,246, stayed 0.526). Craze & Crash paused."
+    },
+    {
+      "title": "Main's tests pass",
+      "detail": "984 Python tests pass on main. The 'main's tests fail' alert that keeps How Tech red is stale; the auditor already raised it for the owner."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Geography: stakes and how, not sizes (owner notes cmxo70p3g, cmxo6uimk)",
+      "detail": "generator/planrules.py stakes_problems and spoken_stakes_problems, run at check-plan and number-check for videos from 16 Dec; plan-rules.json stakes for war_alt_history (topic.stakes) and war_empires (topic.how); formats.json beats; planner.md, writer.md, checklist.md; tests. 4311b6f.",
+      "branch": "agent/improver/2026-12-15"
+    },
+    {
+      "title": "Failures report ignores the render fingerprint",
+      "detail": "generator/failures.py: the render's 'fingerprint:' bookkeeping line was counted as a failure and topped every channel's list (28 videos). 57d5b49.",
+      "branch": "agent/improver/2026-12-15"
+    },
+    {
+      "title": "India Maps: im-parler-pace ready behind its flag",
+      "detail": "renderer/timeline/build.py parler_pace: Parler at 1.25x on the on side, the channel's own pace off; the proposal is now 'building' and starts as the next look cycle. 3923045.",
+      "branch": "agent/improver/2026-12-15",
+      "experiment": "im-parler-pace"
+    },
+    {
+      "title": "How Tech: machine_works retired (category verdict kill)",
+      "detail": "formats.json: machine_works retired; mix tech_icons 7, ai_robots 4, gadget_inside 3 (7 is the most one format can have without two in a row); logged in changes.json.",
+      "branch": "agent/improver/2026-12-15"
+    }
+  ],
+  "nextCheck": "2026-12-17",
+  "links": []
+}

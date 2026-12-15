@@ -995,6 +995,19 @@ def end_cast(pack: dict, logo: str | None) -> str | None:
     return None
 
 
+# India Maps' look challenger im-parler-pace (research 2026-12-15, queued in its cycle/backlog.json): on its "on" side
+# the Parler narrator speaks at 1.25x (the Kokoro-era ~160 words a minute), same pitch; the "off" side keeps the
+# channel's own Parler pace. Only the weekly loop turns it on (channels/india-maps/experiments.json).
+PARLER_PACE_TEST, PARLER_PACE_ON = "im-parler-pace", 1.25
+
+
+def parler_pace(script: dict, fmt: str) -> float:
+    own = channel_pack.parler_speed(fmt)
+    if (script.get("experiments") or {}).get(PARLER_PACE_TEST) == "on":
+        own = max(own, PARLER_PACE_ON)
+    return own
+
+
 def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     """Write out/timeline.json and out/audio.wav; return the timeline."""
     fmt = script.get("format", "long")
@@ -1042,7 +1055,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
             # a Parler narrator (Hindi) has its own speed over Parler's pace, not Kokoro's voiceSpeed (owner, 2026-12-12)
             # (its first line is slower too, but never under Parler's own pace, which the owner approved by ear)
             if who.startswith("parler:"):
-                own = channel_pack.parler_speed(fmt)
+                own = parler_pace(script, fmt)
                 b_speed = min(own, max(line_speed(own, fmt, first), 1.0))
             else:
                 b_speed = line_speed(speed, fmt, first)
