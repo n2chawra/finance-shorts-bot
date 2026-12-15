@@ -71,7 +71,9 @@ KINDS: list[tuple[str, str, str]] = [
 
 
 # a passing summary line the number check prints inside a failed step: not a failure
-PASS_LINE = re.compile(r"^\d+ figures computed from inputs")
+# (and the render's fingerprint of what it drew, bookkeeping logged with every render step: on 15 Dec it was the
+# "other render" kind at the top of every channel's list, 28 videos, though it never failed one)
+PASS_LINE = re.compile(r"^(\d+ figures computed from inputs|fingerprint: )")
 
 
 def _kind(agent: str, note: str) -> str:
