@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.346",
-    "checked": "2026-12-15",
+    "latest": "2.1.347",
+    "checked": "2026-12-16",
     "notes": [
       "2.1.330: WebFetch no longer freezes or returns empty on some pages; built-in chart mod; Enterprise sign-in. Nothing to change in the pipeline (read by tonight's geography research run, not fetched again to keep the run lean).",
       "2026-11-23: still 2.1.330 (30-day scheduled tasks, subagent and WebFetch fixes); nothing for the pipeline.",
@@ -24,7 +24,8 @@
       "2.1.340: admin effort lock, Vertex sign-in, gateway audit; fixes incl. Esc in a cloud session stopping background agents and messages missing from resumed sessions. Nothing to change in the pipeline.",
       "2026-12-11: 2.1.341 fixes scheduled tasks sometimes running in several sessions at once and background sessions repeating their first prompt after a restart (fewer duplicate routine runs); customHeadersHelper for gateways. Nothing to change; nothing for the owner.",
       "2026-12-12: 2.1.346 fixes commands with a timeout over 10 minutes being stopped early in cloud sessions (long renders in routines), cloud sessions re-running an old message after Stop, and subagents ending early after starting a Monitor. Nothing to change; nothing for the owner.",
-      "2026-12-15: still 2.1.346 (raw CHANGELOG.md read); nothing for the pipeline."
+      "2026-12-15: still 2.1.346 (raw CHANGELOG.md read); nothing for the pipeline.",
+      "2026-12-16: 2.1.347: /eval-builder, an allow prompt after auto mode blocks, SessionStart hooks no longer repeat CLAUDE_ENV_FILE lines at resume, subagents can write report*/summary*.md files, Artifact search. Nothing for the pipeline; nothing for the owner."
     ]
   },
   "sources": {
@@ -102,7 +103,8 @@
     "kegworth": "2026-12-03: 3 Shorts this month; every reference is below its channel's subscribers",
     "philadelphia-energy-solutions": "2026-12-03: 8 Shorts this month by my count; USCSB 2.26M on 432K; recheck",
     "hartford-civic-center": "2026-12-07: low demand (biggest 441K on a news channel; 6 copies this month at 1-38 views): skip",
-    "ula-vulcan-2026-11": "2026-12-11: ULA Vulcan failure ~3 weeks ago (Scott Manley 642K); outside the 14-day lane and long videos paused; a Short once an official finding names a cause"
+    "ula-vulcan-2026-11": "2026-12-11: ULA Vulcan failure ~3 weeks ago (Scott Manley 642K); outside the 14-day lane and long videos paused; a Short once an official finding names a cause",
+    "carlin-tunnel-2026-12-11": "I-80 Carlin Tunnel, Elko County NV, 11 Dec 2026: multi-vehicle crash and fire in the westbound tunnel, partial collapse, I-80 closed both ways, state of emergency (News 3 LV, 12-13 Dec). Demand is there: Current Reconstructions' 'Carlin Tunnel FIRE: What Happened Inside, Rebuilt in 3D' 187,695 on 479 subs in 1 day (15 Dec scan). Checked 2026-12-16: no toll confirmed, vehicle list only from one local update (5 semis incl. propane and fuel tankers, 1 U-Haul, 8 cars), no NTSB or NDOT page found. Not enough official figures and long videos are paused to 31 Dec: re-check nightly for an NTSB docket / NHP figures; a Short labelled preliminary once 3 official figures exist."
   },
   "crowded": {
     "apollo-13-oxygen-tank": "2026-11-24: 20+ Shorts on the tank and its 28 V switch, none above 3.6K views: crowded, skip",
@@ -142,6 +144,8 @@
     "learjet-greenacres-2026": "2026-12-14: still no NTSB preliminary on ERA27MA026 (6 weeks); demand huge (5.09M, 4.52M clock-title long videos; Short 10.6K on 16 subs); not added: open investigation",
     "oroville-spillway": "2026-12-15: demand old and big (Practical Engineering 5.36M, 5 y) but ~10 copies this month at 0-30 views (24.7K the one exception): dead pile, not added",
     "knickerbocker-1922": "2026-12-15: 13+ copies in 4 weeks at 0-422 views (Fascinating Horror 473K, 4 y): dead pile, not added",
-    "buffalo-creek-1972": "2026-12-15: Vicci Short 11.06M on 70.5K (157x); ~6 copies this month at 0-3.6K, 3 this week at 0-11: added with the dam-on-sludge cut-away angle"
+    "buffalo-creek-1972": "2026-12-15: Vicci Short 11.06M on 70.5K (157x); ~6 copies this month at 0-3.6K, 3 this week at 0-11: added with the dam-on-sludge cut-away angle",
+    "jfk-jr-1999": "2026-12-16: long 3D copies are live (Contrail 195,260 on 638 subs, AP Way 162,175 on 6,020, both 8 Dec) but 15+ Shorts tell the same spatial-disorientation angle ('No Horizon', 'When a Dive Felt Level', 'NTSB Breakdown'); a celebrity death also risks limited ads. Skip as a Short.",
+    "amtrak-188-106-into-50": "2026-12-16: 5+ long copies this month titled '106 mph into a 50 mph curve' at 33-958 views and 2 Shorts with the same title; only Fatal Chain (36K on 1.1K) broke out. Added our own angle (the westbound-only cab signal) instead."
   }
 }
