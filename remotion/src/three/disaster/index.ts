@@ -22,3 +22,4 @@ export * from "./Tower";
 export * from "./Windscreen";
 export * from "./Falcon";
 export * from "./Freight";
+export * from "./Refuse";
