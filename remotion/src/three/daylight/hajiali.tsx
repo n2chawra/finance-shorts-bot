@@ -117,7 +117,7 @@ export const HajiSea: React.FC<{ f: number; level: number; chop?: number; opacit
     }
   }, [70, 46]), []);
   const m = useMemo(() => {
-    const s = new THREE.MeshPhysicalMaterial({ map: tint, color: "#3f8597", roughness: 0.32, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.3, transparent: true, opacity: 0.88, bumpMap: ripple, bumpScale: 0.5 });
+    const s = new THREE.MeshPhysicalMaterial({ map: tint, color: "#3f8597", roughness: 0.5, metalness: 0.02, clearcoat: 0.12, clearcoatRoughness: 0.4, transparent: true, opacity: 0.88, bumpMap: ripple, bumpScale: 0.5 });
     return s;
   }, [ripple, tint]);
   m.opacity = opacity;
@@ -466,6 +466,47 @@ function cloudPuffTex(seed: string): THREE.CanvasTexture {
     g.globalCompositeOperation = "source-atop"; g.fillStyle = sh; g.fillRect(0, 0, 512, 256);
   });
 }
+
+/** a low bank of cumulus on the sea horizon beyond the islet (world x 510-540, inside the sky dome), below the Moon */
+export const HorizonClouds: React.FC<{ f: number }> = ({ f }) => {
+  const bank = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ p: [512 + random(`hk${i}`) * 26, 26 + random(`hh${i}`) * 26, -130 + (i / 26) * 260 + random(`hz${i}`) * 8] as V3, s: 28 + random(`hs${i}`) * 22, k: i % 4 })), []);
+  return (
+    <group>
+      {bank.map((c, i) => <sprite key={i} position={[c.p[0], c.p[1], c.p[2] + f * 0.015]} scale={[c.s, c.s * 0.45, 1]}><spriteMaterial map={cloudPuffTex(`p${c.k}`)} transparent depthWrite={false} fog={false} toneMapped={false} opacity={0.95} /></sprite>)}
+    </group>
+  );
+};
+
+/** a high deck of broken fair-weather cloud over the sea set (world coords, a disc of radius 280 round x = 250 at
+ * height `y`), with clear holes where shots look up through it at the Moon (`holes`: [x, z, r] at the deck) */
+export const CloudDeck: React.FC<{ f: number; y?: number; holes?: [number, number, number][] }> = ({ f, y = 100, holes = [] }) => {
+  const key = holes.map((h) => h.join(",")).join(";");
+  const tex = canvasTex(`ha-deck-${key}`, 1024, 1024, (g) => {
+    g.clearRect(0, 0, 1024, 1024);
+    const W = (x: number) => ((x - 250 + 280) / 560) * 1024, Z = (z: number) => ((280 - z) / 560) * 1024;
+    for (let i = 0; i < 1100; i++) {
+      const x = random(`dk${i}`) * 1024, yy = random(`dl${i}`) * 1024, r = 8 + random(`dm${i}`) * 30;
+      const gr = g.createRadialGradient(x, yy, 0, x, yy, r);
+      const a = 0.55 + random(`dn${i}`) * 0.45;
+      const shade = random(`dp${i}`) > 0.7;
+      gr.addColorStop(0, shade ? `rgba(176,186,202,${a})` : `rgba(255,255,255,${a})`); gr.addColorStop(0.6, shade ? `rgba(190,198,212,${a * 0.75})` : `rgba(240,244,250,${a * 0.8})`); gr.addColorStop(1, "rgba(220,228,238,0)");
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x, yy, r * 1.6, r, random(`do${i}`) * 0.6, 0, TAU); g.fill();
+    }
+    g.globalCompositeOperation = "destination-out";
+    for (const [hx, hz, hr] of holes) {
+      const gr = g.createRadialGradient(W(hx), Z(hz), 0, W(hx), Z(hz), (hr / 560) * 1024);
+      gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(0.75, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+    }
+    g.globalCompositeOperation = "source-over";
+  });
+  return (
+    <mesh rotation-x={Math.PI / 2} position={[250 + f * 0.01, y, 0]}>
+      <circleGeometry args={[280, 64]} />
+      <meshBasicMaterial map={tex} transparent depthWrite={false} fog={false} toneMapped={false} side={THREE.DoubleSide} />
+    </mesh>
+  );
+};
 
 /** fair-weather clouds over the Arabian Sea (world coords of the sea set), drifting: a ring far out but inside the sky
  * dome, high enough that a camera on the path or by the dargah never flies into one; `clear` ([x, z, r]) leaves a gap in
