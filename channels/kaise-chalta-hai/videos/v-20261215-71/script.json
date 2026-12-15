@@ -1,0 +1,715 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 31577,
+ "story": "famous_inside",
+ "shape": "the-tide-gate",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 96,
+  "look": {
+   "stage": "field",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Kya aap Haji Ali gaye ho? Comment mein batao",
+ "feed_id": "2026-12-09-haji-ali-low-tide",
+ "facts": [
+  {
+   "label": "Year Haji Ali Dargah was constructed",
+   "value": 1431,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "Incredible India",
+   "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/haji-ali-dargah",
+   "fixed": true
+  },
+  {
+   "label": "Distance of the islet off the mainland shore, metres",
+   "value": 500,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "Incredible India",
+   "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/haji-ali-dargah",
+   "fixed": true
+  },
+  {
+   "label": "Height of the dargah, feet",
+   "value": 85,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "Incredible India",
+   "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/haji-ali-dargah",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "हाजी अली",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "high",
+  "sec": 3.0,
+  "words": "रास्ता *गायब*!",
+  "tag": "Haji Ali",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "W7Ijg9nG6R0",
+    "views": 1263481,
+    "what": "the dargah in the middle of the sea"
+   }
+  ],
+  "pattern": "the reference shows the dargah from the shore; ours shows it alone in the sea with the path under water, three words over it"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "हाजी अली का रास्ता रोज़ समुद्र में क्यों डूब जाता है?",
+   "events": {
+    "हाजी": {
+     "word": "हाजी"
+    },
+    "रास्ता": {
+     "word": "रास्ता"
+    },
+    "समुद्र": {
+     "word": "समुद्र"
+    },
+    "डूब": {
+     "word": "डूब"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the stone causeway to Haji Ali in the morning sun: pilgrims walking out over the sea toward the white dargah on its rock, Mumbai's sea wall and towers behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "रास्ता",
+      "size": "wide"
+     },
+     {
+      "at": "डूब",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हाजी",
+      "what": "the white dargah and its minaret rise at the end of the path as the walkers stride toward it"
+     },
+     {
+      "at": "रास्ता",
+      "what": "the camera cranes up and the whole narrow stone path runs out across the sea"
+     },
+     {
+      "at": "समुद्र",
+      "what": "waves roll in along both sides of the path"
+     },
+     {
+      "at": "डूब",
+      "what": "the sea washes over the near paving stones and the walkers splash"
+     }
+    ],
+    "things": [
+     "stone causeway",
+     "white dargah",
+     "minaret",
+     "pilgrims walking",
+     "Arabian Sea waves",
+     "rock islet",
+     "Mumbai sea wall"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "people walk the long stone path to the dargah and the sea starts to wash over the stones behind them"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "path",
+   "role": "promise",
+   "say": "ये पत्थर का रास्ता किनारे से {fact2} मीटर दूर, चट्टान तक जाता है।",
+   "events": {
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "किनारे": {
+     "word": "किनारे"
+    },
+    "चट्टान": {
+     "word": "चट्टान"
+    },
+    "जाता": {
+     "word": "जाता"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Path",
+    "place": "the causeway's shore end at Mahalaxmi: the entrance with its name board, the stone paving running out to sea, the rock islet far off",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पत्थर",
+      "size": "close"
+     },
+     {
+      "at": "किनारे",
+      "size": "wide"
+     },
+     {
+      "at": "चट्टान",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पत्थर",
+      "what": "close on the grey paving stones as a walker's feet step across them"
+     },
+     {
+      "at": "किनारे",
+      "what": "the entrance board paints the distance and a measuring line draws from the shore to the islet"
+     },
+     {
+      "at": "चट्टान",
+      "what": "the camera flies out along the line to the dark rock under the dargah, waves breaking on it"
+     },
+     {
+      "at": "जाता",
+      "what": "the walkers reach the dargah's gate"
+     }
+    ],
+    "things": [
+     "paving stones",
+     "walker's feet",
+     "entrance name board",
+     "distance line",
+     "rock islet",
+     "dargah gate"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "fig": {
+     "dist": "{fact2}"
+    },
+    "studied": "dimension-text-callout"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rise",
+   "role": "build",
+   "say": "पर कुछ घंटों में पानी चढ़ता है, और पत्थर डूबने लगते हैं।",
+   "events": {
+    "घंटों": {
+     "word": "घंटों"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "चढ़ता": {
+     "word": "चढ़ता"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "डूबने": {
+     "word": "डूबने"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rise",
+    "place": "the middle of the causeway at water level: low stone kerbs, wet rock flats on both sides, the sea creeping in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "चढ़ता",
+      "size": "medium"
+     },
+     {
+      "at": "डूबने",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "घंटों",
+      "what": "the shadows swing as the sun moves on"
+     },
+     {
+      "at": "पानी",
+      "what": "the sea creeps over the rock flats toward the path"
+     },
+     {
+      "at": "चढ़ता",
+      "what": "the water climbs the side of the kerb"
+     },
+     {
+      "at": "पत्थर",
+      "what": "the paving stones darken wet one by one"
+     },
+     {
+      "at": "डूबने",
+      "what": "the water closes over the path and the walkers turn back to the shore"
+     }
+    ],
+    "things": [
+     "stone kerb",
+     "paving stones",
+     "rock flats",
+     "rising sea",
+     "walkers turning back"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "the sea level climbs the kerb and spreads across the paving until the path is under water"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "rush",
+     "at": "चढ़ता"
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "role": "build",
+   "say": "पर ये पानी ऊपर चढ़ाता कौन है?",
+   "events": {
+    "पानी": {
+     "word": "पानी"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "चढ़ाता": {
+     "word": "चढ़ाता"
+    },
+    "कौन": {
+     "word": "कौन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Moon",
+    "place": "the sky over the Arabian Sea beside the dargah's minaret, a pale daytime Moon high above the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पानी",
+      "what": "the sea swells up around the dargah's rock"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the camera tilts up past the minaret into the sky"
+     },
+     {
+      "at": "चढ़ाता",
+      "what": "blue arrows rise from the sea's surface"
+     },
+     {
+      "at": "कौन",
+      "what": "the pale Moon brightens at the top of the frame and long arrows stretch up to it"
+     }
+    ],
+    "things": [
+     "rising sea",
+     "blue force arrows",
+     "dargah minaret",
+     "pale daytime Moon"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "blue arrows rise out of the sea and stretch up to the pale Moon in the sky",
+    "studied": "force-diagram-overlay"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bulge",
+   "role": "build",
+   "say": "चाँद की खिंचाई से धरती का समुद्र उसकी तरफ उभर जाता है।",
+   "events": {
+    "खिंचाई": {
+     "word": "खिंचाई"
+    },
+    "धरती": {
+     "word": "धरती"
+    },
+    "समुद्र": {
+     "word": "समुद्र"
+    },
+    "उभर": {
+     "word": "उभर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Bulge",
+    "place": "the Earth and the Moon in space, sunlit from one side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "धरती",
+      "size": "medium"
+     },
+     {
+      "at": "उभर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "खिंचाई",
+      "what": "arrows stretch from the Earth's sea toward the Moon"
+     },
+     {
+      "at": "धरती",
+      "what": "the Earth turns into view, big in the frame"
+     },
+     {
+      "at": "समुद्र",
+      "what": "the blue water layer around the Earth lights up"
+     },
+     {
+      "at": "उभर",
+      "what": "the water layer stretches into an oval, bulging toward the Moon and on the far side"
+     }
+    ],
+    "things": [
+     "Earth",
+     "Moon",
+     "water layer",
+     "pull arrows",
+     "stars"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "arrows pull from the Earth's water toward the Moon and the blue water layer stretches into an oval bulge pointing at it"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "उभर"
+    }
+   ]
+  },
+  {
+   "id": "spin",
+   "role": "build",
+   "say": "धरती घूमती है, और मुंबई उस उभार के नीचे आ जाती है।",
+   "events": {
+    "घूमती": {
+     "word": "घूमती"
+    },
+    "मुंबई": {
+     "word": "मुंबई"
+    },
+    "उभार": {
+     "word": "उभार"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Spin",
+    "place": "the same Earth from closer above India, the bulge facing the Moon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मुंबई",
+      "size": "close"
+     },
+     {
+      "at": "नीचे",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "घूमती",
+      "what": "the Earth spins under the still bulge"
+     },
+     {
+      "at": "मुंबई",
+      "what": "a red pin marked मुंबई pops up on India's west coast"
+     },
+     {
+      "at": "उभार",
+      "what": "the pin rides into the bulge"
+     },
+     {
+      "at": "नीचे",
+      "what": "the water layer swells up over the pin"
+     }
+    ],
+    "things": [
+     "spinning Earth",
+     "India",
+     "Mumbai pin",
+     "water bulge",
+     "Moon"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "the Earth turns under the water bulge and the Mumbai pin slides into it, the water rising over it"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "high",
+   "role": "turn",
+   "say": "तब रास्ता पूरा डूब जाता है, दरगाह समुद्र में अकेली रह जाती है।",
+   "events": {
+    "रास्ता": {
+     "word": "रास्ता"
+    },
+    "डूब": {
+     "word": "डूब"
+    },
+    "दरगाह": {
+     "word": "दरगाह"
+    },
+    "अकेली": {
+     "word": "अकेली"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "High",
+    "place": "the sea at high tide between the shore and the islet: the causeway gone under the water, the dargah alone on its rock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दरगाह",
+      "size": "medium"
+     },
+     {
+      "at": "अकेली",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रास्ता",
+      "what": "the camera glides low over the water where the path was, its stones faint under the surface"
+     },
+     {
+      "at": "डूब",
+      "what": "a wave rolls over the last stones by the shore"
+     },
+     {
+      "at": "दरगाह",
+      "what": "the camera turns to the white dargah, waves slapping its rock"
+     },
+     {
+      "at": "अकेली",
+      "what": "the camera pulls back and the dargah stands alone in open sea"
+     }
+    ],
+    "things": [
+     "submerged causeway",
+     "waves",
+     "white dargah",
+     "rock islet",
+     "open sea"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "the whole path lies under the sea and the dargah stands alone on its rock with waves around it"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": "डूब"
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "role": "build",
+   "say": "चाँद आगे निकलता है, पानी उतरता है, और भीगा रास्ता लौट आता है।",
+   "events": {
+    "चाँद": {
+     "word": "चाँद"
+    },
+    "निकलता": {
+     "word": "निकलता"
+    },
+    "उतरता": {
+     "word": "उतरता"
+    },
+    "भीगा": {
+     "word": "भीगा"
+    },
+    "लौट": {
+     "word": "लौट"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Low",
+    "place": "the same sea from above the shore as the tide goes out, the pale Moon low over the water",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "उतरता",
+      "size": "medium"
+     },
+     {
+      "at": "लौट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चाँद",
+      "what": "the pale Moon slides on across the sky"
+     },
+     {
+      "at": "उतरता",
+      "what": "the sea drains down off the rocks"
+     },
+     {
+      "at": "भीगा",
+      "what": "the wet stones of the path come up out of the water, shining"
+     },
+     {
+      "at": "लौट",
+      "what": "walkers step back onto the path from the shore"
+     }
+    ],
+    "things": [
+     "pale Moon",
+     "falling sea",
+     "wet causeway",
+     "walkers"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)",
+    "shows": "the sea level drops and the wet stone path comes up out of the water, people stepping back onto it"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "हाजी अली जाने का समय, आज भी घड़ी नहीं, चाँद तय करता है।",
+   "events": {
+    "हाजी": {
+     "word": "हाजी"
+    },
+    "समय": {
+     "word": "समय"
+    },
+    "घड़ी": {
+     "word": "घड़ी"
+    },
+    "चाँद": {
+     "word": "चाँद"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "back on the causeway among the walkers, the dargah ahead and the Moon over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "घड़ी",
+      "size": "wide"
+     },
+     {
+      "at": "चाँद",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हाजी",
+      "what": "the walkers set off along the wet path toward the dargah"
+     },
+     {
+      "at": "समय",
+      "what": "the water's edge slides along the stones beside them"
+     },
+     {
+      "at": "घड़ी",
+      "what": "the camera rises to show the whole path and the pale Moon over the dargah"
+     },
+     {
+      "at": "चाँद",
+      "what": "the sea starts washing back toward the path as the view settles where the video began"
+     }
+    ],
+    "things": [
+     "walkers",
+     "wet causeway",
+     "dargah",
+     "pale Moon",
+     "sea edge"
+    ],
+    "ref": "Incredible India (Ministry of Tourism): the dargah stands on a small rock islet 500 m off the shore at Worli/Mahalaxmi, reached by a narrow causeway that can only be traversed at low tide; tides from the Moon's gravity (simplified: two bulges, no lag)"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

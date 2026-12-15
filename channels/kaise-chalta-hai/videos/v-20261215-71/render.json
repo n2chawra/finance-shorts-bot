@@ -1,0 +1,130 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 31577,
+  "duration_sec": 35,
+  "tempo": 1.2,
+  "style": {
+    "palette": "sky",
+    "genre": "acoustic",
+    "key": "G",
+    "bpm": 96,
+    "look": {
+      "stage": "field",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "voice": {
+    "name": "parler:Rohit",
+    "base_speed": 1.44,
+    "cast": {
+      "narrator": "parler:Rohit",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "हाजी अली का रास्ता रोज़ समुद्र में क्यों डूब जाता है?",
+        "start": 0.4,
+        "seconds": 3.28,
+        "window": 4.17,
+        "fill": 0.787
+      },
+      {
+        "scene": "path",
+        "text": "ये पत्थर का रास्ता किनारे से 500 मीटर दूर, चट्टान तक जाता है।",
+        "start": 4.47,
+        "seconds": 3.58,
+        "window": 4.33,
+        "fill": 0.827
+      },
+      {
+        "scene": "rise",
+        "text": "पर कुछ घंटों में पानी चढ़ता है, और पत्थर डूबने लगते हैं।",
+        "start": 8.8,
+        "seconds": 2.97,
+        "window": 3.7,
+        "fill": 0.803
+      },
+      {
+        "scene": "moon",
+        "text": "पर ये पानी ऊपर चढ़ाता कौन है?",
+        "start": 12.5,
+        "seconds": 1.87,
+        "window": 2.6,
+        "fill": 0.719
+      },
+      {
+        "scene": "bulge",
+        "text": "चाँद की खिंचाई से धरती का समुद्र उसकी तरफ उभर जाता है।",
+        "start": 15.1,
+        "seconds": 3.15,
+        "window": 3.9,
+        "fill": 0.808
+      },
+      {
+        "scene": "spin",
+        "text": "धरती घूमती है, और मुंबई उस उभार के नीचे आ जाती है।",
+        "start": 19.0,
+        "seconds": 2.78,
+        "window": 3.5,
+        "fill": 0.794
+      },
+      {
+        "scene": "high",
+        "text": "तब रास्ता पूरा डूब जाता है, दरगाह समुद्र में अकेली रह जाती है।",
+        "start": 22.5,
+        "seconds": 3.1,
+        "window": 3.87,
+        "fill": 0.801
+      },
+      {
+        "scene": "low",
+        "text": "चाँद आगे निकलता है, पानी उतरता है, और भीगा रास्ता लौट आता है।",
+        "start": 26.37,
+        "seconds": 3.64,
+        "window": 4.4,
+        "fill": 0.827
+      },
+      {
+        "scene": "payoff",
+        "text": "हाजी अली जाने का समय, आज भी घड़ी नहीं, चाँद तय करता है।",
+        "start": 30.77,
+        "seconds": 2.76,
+        "window": 3.5,
+        "fill": 0.789
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {},
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.0,
+    "lufs": -13.5,
+    "music_under_voice_db": 222.5,
+    "sfx_under_voice_db": 13.7
+  },
+  "craft_problems": [
+    "note: four shots in a row open medium (from 'hook'): vary the shot size",
+    "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+    "note: 5 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing"
+  ],
+  "liveliness": {
+    "median": 10.606,
+    "still_share": 0.0,
+    "longest_still_sec": 0.0
+  },
+  "liveliness_problems": []
+}
