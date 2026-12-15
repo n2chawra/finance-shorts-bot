@@ -243,6 +243,36 @@ const FLAGS: Record<string, Draw> = {
   Jordan: both(h([K, W, "#007a3d"]), ({ x, y, w, h: hh }) => (
     <g><polygon points={`${x},${y} ${x + w * 0.5},${y + hh / 2} ${x},${y + hh}`} fill="#ce1126" />{star(x + w * 0.17, y + hh / 2, hh * 0.08, W)}</g>
   )),
+  // added for v-20261215-11 (the fifteen former Soviet republics), simplified:
+  // Belarus: red over green with the white hoist band and its red pattern
+  Belarus: both(h(["#c8313e", "#4aa657"], [2, 1]), ({ x, y, w, h: hh }) => (
+    <g><rect x={x} y={y} width={w * 0.11} height={hh} fill={W} />
+      {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${x + w * 0.055},${y + (hh * (i + 0.1)) / 6} l${w * 0.04},${hh / 12} l${-w * 0.04},${hh / 12} l${-w * 0.04},${-hh / 12} Z`} fill="#c8313e" />)}</g>
+  )),
+  // Moldova: blue, yellow, red with the eagle's shield in the middle (a brown eagle shape on the yellow)
+  Moldova: both(v(["#0046ae", "#ffd200", "#cc092f"]), ({ x, y, w, h: hh }) => (
+    <g><path d={`M${x + w / 2},${y + hh * 0.3} l${w * 0.07},${hh * 0.08} l${-w * 0.02},${hh * 0.26} l${-w * 0.05},${hh * 0.07} l${-w * 0.05},${-hh * 0.07} l${-w * 0.02},${-hh * 0.26} Z`} fill="#9b6b2f" />
+      <rect x={x + w * 0.47} y={y + hh * 0.44} width={w * 0.06} height={hh * 0.14} fill="#cc092f" /></g>
+  )),
+  // Georgia: white with a red St George's cross and four small red crosses
+  Georgia: both(h([W]), ({ x, y, w, h: hh }) => {
+    const t = hh * 0.2, cx = x + w / 2, cy = y + hh / 2;
+    const small = (sx: number, sy: number, i: number) => <g key={i}><rect x={sx - hh * 0.07} y={sy - hh * 0.02} width={hh * 0.14} height={hh * 0.04} fill={R} /><rect x={sx - hh * 0.02} y={sy - hh * 0.07} width={hh * 0.04} height={hh * 0.14} fill={R} /></g>;
+    return <g><rect x={x} y={cy - t / 2} width={w} height={t} fill={R} /><rect x={cx - t / 2} y={y} width={t} height={hh} fill={R} />
+      {[[0.25, 0.22], [0.75, 0.22], [0.25, 0.78], [0.75, 0.78]].map(([a, b], i) => small(x + w * a!, y + hh * b!, i))}</g>;
+  }),
+  // added for v-20261215-12: Jamaica (a gold saltire, green top and bottom, black at the hoist and fly) and Malta
+  // (white and red halves, the George Cross in the canton, simplified)
+  Jamaica: ({ x, y, w, h: hh }) => (
+    <g><rect x={x} y={y} width={w} height={hh} fill="#009b3a" />
+      <polygon points={`${x},${y} ${x + w / 2},${y + hh / 2} ${x},${y + hh}`} fill={K} />
+      <polygon points={`${x + w},${y} ${x + w / 2},${y + hh / 2} ${x + w},${y + hh}`} fill={K} />
+      <path d={`M${x},${y} L${x + w},${y + hh} M${x + w},${y} L${x},${y + hh}`} stroke="#fed100" strokeWidth={hh * 0.13} /></g>
+  ),
+  Malta: both(v([W, "#cf142b"]), ({ x, y, w, h: hh }) => (
+    <g><rect x={x + w * 0.07} y={y + hh * 0.08} width={w * 0.14} height={hh * 0.2} fill="#b5b5b5" stroke="#cf142b" strokeWidth={hh * 0.015} />
+      <rect x={x + w * 0.125} y={y + hh * 0.1} width={w * 0.03} height={hh * 0.16} fill="#8a8a8a" /><rect x={x + w * 0.09} y={y + hh * 0.165} width={w * 0.1} height={hh * 0.03} fill="#8a8a8a" /></g>
+  )),
   Djibouti: both(h(["#6ab2e7", "#12ad2b"]), ({ x, y, w, h: hh }) => (
     <g><polygon points={`${x},${y} ${x + w * 0.43},${y + hh / 2} ${x},${y + hh}`} fill={W} />{star(x + w * 0.14, y + hh / 2, hh * 0.1, "#d7141a")}</g>
   )),
