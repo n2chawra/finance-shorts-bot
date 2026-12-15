@@ -326,7 +326,7 @@ export const HallRacks: React.FC<{ f: number; lit?: (row: number, i: number) => 
       return (
         <group key={`${row}-${i}`} position={P} rotation-y={row ? Math.PI : 0}>
           <mesh material={mat("brushed", "#15181e")} position={[0, RACK_H / 2, 0]}><boxGeometry args={[1.9, RACK_H, 2.6]} /></mesh>
-          <mesh position={[0, RACK_H / 2, 1.31]} material={mat("clay", "#10141b")}><planeGeometry args={[1.8, RACK_H - 0.3]} /></mesh>
+          <mesh position={[0, RACK_H / 2, 1.31]} material={mat("clay", "#06080c", { roughness: 1 })}><planeGeometry args={[1.8, RACK_H - 0.3]} /></mesh>
           {Array.from({ length: 10 }, (_, j) => (
             <mesh key={j} position={[-0.1 + 0.15 * ((j * 3 + i) % 3), 0.5 + j * 0.46, 1.32]} material={glow(R > 0 ? "#ffb347" : j >= 4 && j < 6 ? "#ffb340" : GREEN, q(0.25 + 0.75 * Math.max(L, R), 10))}>
               <boxGeometry args={[1.2, 0.12, 0.01]} />

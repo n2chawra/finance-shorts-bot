@@ -67,11 +67,11 @@ const Racks: React.FC<SceneProps> = (p) => {
   const heat = k("heat", 18), cold = k("cold", 18), fans = k("fans", 12), net = k("net", 20);
   const anchors: Record<string, Anchor> = {
     hall: { look: [0, 1.8, 0], dir: [1, 0.32, 0.18], d: 13 },
-    row: { look: [R1[0] - 1, 2.4, R1[2]], dir: [1, 0.3, 0.4], d: 8.5 },
+    row: { look: [R1[0] - 1, 2.4, -3.0], dir: [1.2, 0.9, 1], d: 7 },
     sign: { look: [0, 4.9, -1], dir: [0.2, 0.35, 1], d: 8.5 },
     far: { look: [0, 1, 0], dir: [0.25, 1.5, 0.7], d: 15 },
-    one: { look: [R1[0], 2.6, R1[2]], dir: [1, 0.25, 0.5], d: 6.4 },
-    idle: { look: [RI[0] - 1, 2.4, RI[2]], dir: [-1, 0.25, 0.5], d: 8.0 },
+    one: { look: [R1[0], 2.6, -3.0], dir: [0.6, 0.9, 1], d: 6 },
+    idle: { look: [RI[0] - 1, 2.4, -3.0], dir: [-1.2, 0.9, 1], d: 7 },
   };
   const pos = (on2: string): V3 => on2 === "sign" ? [0, 4.75, -0.95] : [R1[0], RACK_H + 0.5, R1[2] + 1.4];
   const signFlash = has("figs") && on("figs") ? Math.max(0, 1 - (f - at("figs")) / 20) : 0;

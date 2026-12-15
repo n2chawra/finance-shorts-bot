@@ -12,7 +12,7 @@ export default function ThumbTower(_: ThumbProps) {
   return (
     <group>
       <SkyDome tint="#0b1420" key2="ThumbTower" specks={2600} />
-      <ThumbCamera target={[1.2, 3.6, 0]} dist={13} yaw={0.3} pitch={0.18} fov={38} shift={0.3} range={10} />
+      <ThumbCamera target={[1.4, 4.4, 0]} dist={16} yaw={0.3} pitch={0.14} fov={38} shift={0.3} range={12} />
       <Dust f={0} spec={{ c: [0, 3, 0], r0: 5, r1: 16, size: 0.14, n: 900, color: "#a8d8ff" }} />
       <mesh position={[0, 0.1, 0]} material={mat("clay", "#1a1e26")}><boxGeometry args={[9, 0.2, 5]} /></mesh>
       <mesh position={[0, 2.5, -2.5]} material={mat("clay", "#20252e")}><boxGeometry args={[9, 5, 0.2]} /></mesh>

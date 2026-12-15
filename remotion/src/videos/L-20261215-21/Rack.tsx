@@ -34,10 +34,10 @@ const Rack: React.FC<SceneProps> = (p) => {
   const fans = k("fans", 12);
   const anchors: Record<string, Anchor> = {
     front: { look: [0, RACK_H / 2, 0], dir: [0.38, 0.15, 1], d: 7.0 },
-    top: { look: [0.6, RACK_H - 0.2, 0.6], dir: [0.3, 0.1, 1], d: 5.2 },
+    top: { look: [0.2, RACK_H + 0.1, 1.2], dir: [0.3, 0.12, 1], d: 6.4 },
     tray: { look: [0, rowY(SLIDE), 1.8], dir: [0.45, 1.0, 1], d: 3.6 },
     mid: { look: [0, SWITCH_Y, 1.1], dir: [0.3, 0.1, 1], d: 3.8 },
-    back: { look: [0, RACK_H / 2, -1.2], dir: [-0.45, 0.12, -1], d: 7 },
+    back: { look: [0, RACK_H / 2, -1.2], dir: [-0.45, 0.12, -1], d: 6 },
     foot: { look: [0, 1.8, 1.0], dir: [0.3, 0.2, 1], d: 4.4 },
   };
   const pos = (on2: string): V3 => on2 === "top" ? [0.2, RACK_H + 0.45, 1.3] : on2 === "side" ? [2.3, 3.4, 1.2] : on2 === "foot" ? [0, 0.45, 2.0] : [0.2, RACK_H + 0.45, 1.3];
@@ -45,7 +45,7 @@ const Rack: React.FC<SceneProps> = (p) => {
   return (
     <Shot p={p} b={b} anchors={anchors} seed="rack" backdrop={NIGHT} floor="reflect" bloom={1.2} light={0.9}
       dust={{ c: [0, 2.5, 0], r0: 5, r1: 16, size: 0.08, color: "#8fc2ff" }} fog={{ color: "#03050c", near: 12, far: 36 }}>
-      <group position={[0, 0, -8]}><HallRacks f={f} lit={() => 0.35} /></group>
+      <group position={[0, 0, -16]}><HallRacks f={f} lit={() => 0.35} /></group>
       <Hit f={f} hit={hitFrames(b)}><RackModel f={f} trays={Math.max(trays, k("front", 10) * 0.25, has("count") ? 0.5 : 0)} gpus={Math.max(k("gpus", 14), whole * 0.8)} switches={Math.max(k("lanes", 12) * 0.6, has("count") && on("count") ? 0.5 + 0.5 * Math.abs(Math.sin((f - at("count")) * 0.2)) : 0)}
         slide={k("slide", 28)} slideRow={SLIDE} lanes={lanes} mesh={Math.max(k("lanes", 12) * 0.7, work * 0.5)} cables={Math.max(k("cables", 20), k("spine", 14))} coolant={Math.max(k("coolant", 14), k("cool", 14), has("slide") ? 0.4 : 0)}
         whole={whole} dim={dim} sweep={sweep} trayCool={Math.max(k("plates", 14), k("cool", 14))} red={hot} /></Hit>

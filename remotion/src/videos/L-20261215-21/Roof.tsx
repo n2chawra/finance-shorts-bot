@@ -80,12 +80,12 @@ const Roof: React.FC<SceneProps> = (p) => {
     hall: { look: [0, 1.6, 0.5], dir: [0.2, 0.18, 1], d: 10 },
     pipes: { look: [4.6, 3, 2.3], dir: [0.7, 0.2, 1], d: 8.5 },
     tower: { look: [T[0], T[1] + 1.6, T[2]], dir: [0.25, 0.3, 1], d: 8.5 },
-    top: { look: [T[0] + 1.5, T[1] + TH + 2.5, T[2]], dir: [0.3, 0.05, 1], d: 10 },
+    top: { look: [T[0] + 0.6, T[1] + TH + 0.6, T[2]], dir: [0.3, 0.12, 1], d: 9 },
     glass: { look: [GL[0], GL[1] + 1.1, GL[2]], dir: [0.12, 0.22, 1], d: 5 },
     main: { look: [-3, 0.8, 4.5], dir: [0.25, 0.4, 1], d: 10 },
-    board: { look: [BAR[0], 3, BAR[2]], dir: [0.3, 0.12, 1], d: 8 },
+    board: { look: [BAR[0] + 1.2, 4.2, BAR[2]], dir: [0.3, 0.12, 1], d: 11 },
   };
-  const pos = (on2: string): V3 => on2 === "glass" ? [GL[0] + 2.1, GL[1] + 0.9, GL[2] + 0.2] : on2 === "board" ? [BAR[0], 6.2, BAR[2] + 0.3] : [0, BH + 2, 2];
+  const pos = (on2: string): V3 => on2 === "glass" ? [GL[0] + 2.1, GL[1] + 0.9, GL[2] + 0.2] : on2 === "board" ? [BAR[0], 5.5, BAR[2] + 0.6] : [0, BH + 2, 2];
   const city = React.useMemo(() => Array.from({ length: 1400 }, (_, i): V3 => [(rnd("ct", i) - 0.5) * 120, 0.1, -12 - rnd("ct", i + 1400) * 50]), []);
   return (
     <Shot p={p} b={b} anchors={anchors} seed="roof" backdrop={NIGHT} floor="reflect" bloom={1.2} light={0.85}
