@@ -1426,6 +1426,9 @@
         },
         "puts": {
           "word": "puts"
+        },
+        "watthours": {
+          "word": "watt-hours"
         }
       },
       "params": {
@@ -1483,6 +1486,11 @@
             "at": "puts",
             "do": "figt",
             "what": "the figure writes onto the panel"
+          },
+          {
+            "at": "watthours",
+            "do": "sweep",
+            "what": "a light sweeps up the rack"
           }
         ],
         "things": [
@@ -2854,7 +2862,7 @@
       "scene": "directed",
       "role": "build",
       "transition": "cut",
-      "say": "How much extra energy does that take? Google's data centres run at an average power usage effectiveness of {fact8}.",
+      "say": "How much extra energy does that take? Google's data centres run at an average power usage effectiveness of {fact8}, close to the ideal.",
       "events": {
         "start": {
           "sec": 0
@@ -2879,6 +2887,9 @@
         },
         "usage": {
           "word": "usage"
+        },
+        "ideal": {
+          "word": "ideal"
         }
       },
       "params": {
@@ -2936,6 +2947,11 @@
             "at": "effectiveness",
             "do": "figb",
             "what": "the figure writes onto the bar"
+          },
+          {
+            "at": "ideal",
+            "do": "pump",
+            "what": "the pumps keep turning"
           }
         ],
         "things": [
@@ -3637,6 +3653,9 @@
         "falling": {
           "word": "falling"
         },
+        "glass": {
+          "word": "glass"
+        },
         "time": {
           "word": "time"
         },
@@ -3684,6 +3703,11 @@
             "at": "falling",
             "do": "ripple",
             "what": "rings spread with each drop"
+          },
+          {
+            "at": "glass",
+            "do": "glass",
+            "what": "the glass on the ledge glows brighter"
           },
           {
             "at": "time",
@@ -5588,6 +5612,9 @@
         "double": {
           "word": "double"
         },
+        "and": {
+          "word": "and"
+        },
         "agencys": {
           "word": "agency's"
         },
@@ -5596,6 +5623,9 @@
         },
         "rises": {
           "word": "rises"
+        },
+        "about": {
+          "word": "about"
         },
         "terawatthours": {
           "word": "terawatt-hours"
@@ -5631,6 +5661,11 @@
             "what": "the sign board glows"
           },
           {
+            "at": "and",
+            "do": "lines",
+            "what": "the power lines glow"
+          },
+          {
             "at": "agencys",
             "do": "bar",
             "what": "the first bar stands on the board"
@@ -5649,6 +5684,11 @@
             "at": "rises",
             "do": "double",
             "what": "another whole row of halls rises"
+          },
+          {
+            "at": "about",
+            "do": "campus",
+            "what": "the campus lights brighten"
           },
           {
             "at": "terawatthours",
@@ -5721,6 +5761,9 @@
         "jumped": {
           "word": "jumped"
         },
+        "about": {
+          "word": "about"
+        },
         "companies": {
           "word": "companies"
         },
@@ -5786,6 +5829,11 @@
             "at": "jumped",
             "do": "grow",
             "what": "new halls rise"
+          },
+          {
+            "at": "about",
+            "do": "bar",
+            "what": "the first bar on the board glows"
           },
           {
             "at": "alone",
