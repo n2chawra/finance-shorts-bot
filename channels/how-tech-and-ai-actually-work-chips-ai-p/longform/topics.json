@@ -1437,6 +1437,198 @@
       "expires": "2027-12-10",
       "status": "new",
       "resourced": "2026-12-14: Wikipedia facts replaced with CompVis, Hugging Face, LAION and InfoQ"
+    },
+    {
+      "id": "2026-11-18-ai-query-energy-water",
+      "format": "long",
+      "title": "What One AI Question Really Costs in Power and Water",
+      "category": "ai",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "how_ai_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "What Happens Inside an AI Chip When You Ask a Question",
+        "views": 1024094,
+        "url": "https://youtube.com/watch?v=oBKrR3i6jWM",
+        "channel": "Silicon Up Close",
+        "channelSubs": 12700,
+        "outlier": 80.6
+      },
+      "hook": "One AI question uses about five drops of water. So why are data centres running short of power?",
+      "templates": [
+        "long_story"
+      ],
+      "angle": "Follow one prompt into a data centre: the chip's power, the cooling, the water. Google's measured figure per prompt, OpenAI's CEO's stated figure (named as his), then the IEA's total for all data centres. Sources named on screen; no scare framing.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: how-AI-works long, example title 3). Viewers asked what one AI question costs in compute, power and water (comment notes #3).",
+      "facts": [
+        {
+          "label": "Energy used by the median Gemini Apps text prompt, in watt-hours",
+          "value": 0.24,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Water used by the median Gemini Apps text prompt, in millilitres",
+          "value": 0.26,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "That water as drops, about",
+          "value": 5,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Energy an average ChatGPT query uses, in watt-hours (OpenAI CEO's figure)",
+          "value": 0.34,
+          "unit": "count",
+          "as_of": "2025-06-10",
+          "source": "OpenAI (Sam Altman)",
+          "url": "https://blog.samaltman.com/the-gentle-singularity",
+          "fixed": true
+        },
+        {
+          "label": "Seconds of TV watching that use the same energy as one median Gemini text prompt, less than",
+          "value": 9,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Times the median Gemini text prompt's energy fell over 12 months (May 2024 to May 2025)",
+          "value": 33,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Energy of the median Gemini text prompt drawn by the active AI accelerators, in watt-hours",
+          "value": 0.14,
+          "unit": "count",
+          "as_of": "2025-08-21",
+          "source": "Google",
+          "url": "https://arxiv.org/abs/2508.15734",
+          "fixed": true
+        },
+        {
+          "label": "Google's fleet-wide average data-centre power usage effectiveness (PUE)",
+          "value": 1.09,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Electricity used by all data centres worldwide in 2025, in terawatt-hours, about",
+          "value": 485,
+          "unit": "count",
+          "as_of": "2026-04-01",
+          "source": "IEA",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "fixed": true
+        },
+        {
+          "label": "Data centres' share of global electricity demand in 2030 in the IEA's updated projection, about",
+          "value": 3,
+          "unit": "percent",
+          "as_of": "2026-04-01",
+          "source": "IEA",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "fixed": true
+        },
+        {
+          "label": "Data centres' electricity in 2030 in the IEA's updated projection, in terawatt-hours, about",
+          "value": 950,
+          "unit": "count",
+          "as_of": "2026-04-01",
+          "source": "IEA",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "fixed": true
+        },
+        {
+          "label": "Year of the IEA's latest data-centre electricity estimate",
+          "value": 2025,
+          "unit": "year",
+          "as_of": "2026-04-01",
+          "source": "IEA",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "fixed": true
+        },
+        {
+          "label": "Times more energy-efficient Google's Ironwood TPU is than its first publicly available TPU",
+          "value": 30,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Year of the IEA's projection",
+          "value": 2030,
+          "unit": "year",
+          "as_of": "2026-04-01",
+          "source": "IEA",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "fixed": true
+        },
+        {
+          "label": "Share of the median Gemini text prompt's energy drawn by the active AI accelerators",
+          "value": 58,
+          "unit": "percent",
+          "as_of": "2025-08-21",
+          "source": "Google",
+          "url": "https://arxiv.org/abs/2508.15734",
+          "fixed": true
+        },
+        {
+          "label": "Growth in electricity used by AI-focused data centres in 2025",
+          "value": 50,
+          "unit": "percent",
+          "as_of": "2026-04-01",
+          "source": "IEA",
+          "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "IEA 2026 figures (485 TWh in 2025, about 950 TWh and about 3% of global electricity in 2030, AI-focused data centres +50% in 2025): iea.org returns 403 to fetchers, so confirm by web search (the IEA's own result)."
+      ],
+      "sources": [
+        "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+        "https://arxiv.org/abs/2508.15734",
+        "https://blog.samaltman.com/the-gentle-singularity",
+        "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+      ],
+      "facets": {
+        "visible": "signal",
+        "users": "everyone",
+        "scale": "megastructure",
+        "odd": false,
+        "era": "now",
+        "anglo": true
+      },
+      "search": "how much energy and water does one ai question use",
+      "studio_note": "Studio 2026-12-15: Google figures confirmed on its blog and paper (arXiv 2508.15734, Table 1), Altman's on his post, the IEA's April 2026 update by search (iea.org blocks fetching); replaces the 2025 report's 415/945 TWh."
     }
   ]
 }
