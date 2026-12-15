@@ -1,0 +1,413 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:11:50.053527+00:00",
+    "finishedAt": "2026-12-14T17:11:50.053527+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "style.genre must be one of circuit, datahall",
+      "description opens with 'why does a', already used by v-20261209-21",
+      "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign --video <id> --story machine_works`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:11:55.371118+00:00",
+    "finishedAt": "2026-12-14T17:11:55.371118+00:00",
+    "notes": [
+      "style.bpm must be 60–66 for datahall"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:11:57.936261+00:00",
+    "finishedAt": "2026-12-14T17:11:57.936261+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:14:21.270798+00:00",
+    "finishedAt": "2026-12-14T17:14:21.270798+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: '2026 Formula 1 car'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 2 questions in about 61 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:14:31.350710+00:00",
+    "finishedAt": "2026-12-14T17:14:31.350710+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: 'new-rules Formula 1 car'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:14:39.806604+00:00",
+    "finishedAt": "2026-12-14T17:14:39.806604+00:00",
+    "notes": [
+      "beat 'hook'.say contains a typed number; use a placeholder: 'On every straight, a 2026 Formula 1 car folds both its wings flat. Why throw away its grip?'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:14:46.048814+00:00",
+    "finishedAt": "2026-12-14T17:14:46.048814+00:00",
+    "notes": [
+      "beat 'hook'.say contains a typed number; use a placeholder: 'On every straight, a 2026 Formula One car folds both its wings flat. Why throw away its grip?'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:14:55.456291+00:00",
+    "finishedAt": "2026-12-14T17:14:55.456291+00:00",
+    "notes": [
+      "beat 'straight'.params.shows contains a typed number; use a placeholder: 'Both the front and rear flaps of the 2026 car swing flat on the straight, the drag arrow behind it shrinks and fades, and it speeds up.'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:14:59.562553+00:00",
+    "finishedAt": "2026-12-14T17:14:59.562553+00:00",
+    "notes": [
+      "the source line 'Data: Formula 1 (FIA 2026 regulations) · Jun 2024' is too wide for the frame (1219 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Formula'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:15:04.086609+00:00",
+    "finishedAt": "2026-12-14T17:15:04.086609+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:15:10.029236+00:00",
+    "finishedAt": "2026-12-14T17:15:10.029236+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:15:16.546373+00:00",
+    "finishedAt": "2026-12-14T17:15:16.546373+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:16:17.394113+00:00",
+    "finishedAt": "2026-12-14T17:16:17.394113+00:00",
+    "notes": [
+      "All 6 facts confirmed on formula1.com 6 Jun 2024 page (768 kg down 30 kg vs 2022 cars, 3400 mm wheelbase, 1900 mm width, downforce -30%, drag -55%) and its X/Z-mode explainer; no later amendment found (search: FIA refused weight increase, 30/55% unrevised; F1 27 Jan 2026 aero explainer confirms moving front+rear wings, Corner/Straight Mode, DRS within 1 s replaced). Mechanics, DRS description, tone and disclaimer OK. Notes: hook 'On every straight' slightly overstates (Straight Mode only on designated straights, later beat says 'long straights'); '30 kg lighter than before' is vs 2022 cars (vs 2025's 800 kg it is 32)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:21:45.749134+00:00",
+    "finishedAt": "2026-12-14T17:21:45.749134+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:24:01.654388+00:00",
+    "finishedAt": "2026-12-14T17:24:01.654388+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:26:08.697797+00:00",
+    "finishedAt": "2026-12-14T17:26:08.697797+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:28:24.316396+00:00",
+    "finishedAt": "2026-12-14T17:28:24.316396+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:30:23.315905+00:00",
+    "finishedAt": "2026-12-14T17:30:23.315905+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:32:28.646314+00:00",
+    "finishedAt": "2026-12-14T17:32:28.646314+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:34:13.117459+00:00",
+    "finishedAt": "2026-12-14T17:34:13.117459+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:35:58.568397+00:00",
+    "finishedAt": "2026-12-14T17:35:58.568397+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:37:47.040565+00:00",
+    "finishedAt": "2026-12-14T17:37:47.040565+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:39:27.067970+00:00",
+    "finishedAt": "2026-12-14T17:39:27.067970+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:41:07.227555+00:00",
+    "finishedAt": "2026-12-14T17:41:07.227555+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:43:02.718332+00:00",
+    "finishedAt": "2026-12-14T17:43:02.718332+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:44:50.985951+00:00",
+    "finishedAt": "2026-12-14T17:44:50.985951+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T17:46:29.339675+00:00",
+    "finishedAt": "2026-12-14T17:46:29.339675+00:00",
+    "notes": [
+      "Re-check after script change: hook now 'Why does this Formula One car flatten both wings?' (fixes the 'every straight' overstatement); straight 'On long straights, every driver's flaps lie flat' matches F1 2026 explainer (usable by all cars, designated straights); drs unchanged and accurate; scale 768 kg / 30 kg and screen -30% downforce / -55% drag match formula1.com 6 Jun 2024 page, no later amendment found. Note: '30 kg lighter than before' is vs 2022 cars (32 vs 2025's 800 kg)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T17:46:22.376839+00:00",
+    "finishedAt": "2026-12-14T17:59:36.667573+00:00",
+    "notes": [
+      "fingerprint: 0abfd233f8ebb733.94b990036af3bc9a",
+      "2.0 s with nothing new on screen in beat 'scale' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "3 of 13 stills are mostly empty background (at 15 s, 40 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: beat 'screen' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T18:01:49.451801+00:00",
+    "finishedAt": "2026-12-14T18:01:49.451801+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T18:03:19.652834+00:00",
+    "finishedAt": "2026-12-14T18:15:22.208768+00:00",
+    "notes": [
+      "fingerprint: 858dffb3af103685.a3ef3d09eea72d82",
+      "2.0 s with nothing new on screen in beat 'loop' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "4 of 13 stills are mostly empty background (at 5 s, 35 s, 40 s, 59 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: beat 'screen' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T18:16:08.368074+00:00",
+    "finishedAt": "2026-12-14T18:16:08.368074+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T18:17:39.895084+00:00",
+    "finishedAt": "2026-12-14T18:32:07.214027+00:00",
+    "notes": [
+      "fingerprint: 0e9083e109fe2e86.3c02b73671ef19a9",
+      "1.9 s with nothing new on screen in beat 'tunnel' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: beat 'screen' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T18:32:21.564642+00:00",
+    "finishedAt": "2026-12-14T18:32:21.564642+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T18:34:09.353266+00:00",
+    "finishedAt": "2026-12-14T18:46:50.709584+00:00",
+    "notes": [
+      "fingerprint: 3c5e2b4d4fd7c925.227d61ef779cb3c5",
+      "1.8 s with nothing new on screen in beat 'screen' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: four shots in a row open medium (from 'hook'): vary the shot size",
+      "note: beat 'screen' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T18:47:22.754654+00:00",
+    "finishedAt": "2026-12-14T18:47:22.754654+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-14T20:56:30.951875+00:00",
+    "finishedAt": "2026-12-14T20:56:30.951875+00:00",
+    "notes": [
+      "Reframed every beat so the car stays whole in the tall frame (was cut into shapes), calmer camera, rings of light on the acting part, DRS zone, readout and screen synced to the spoken numbers; mean 4.0 -> 7.5."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-14T21:06:09.270941+00:00",
+    "finishedAt": "2026-12-14T21:19:44.425966+00:00",
+    "notes": [
+      "fingerprint: b2644fd4c5b1e551.2c67c877ed4e1723",
+      "2.0 s with nothing new on screen in beat 'scale' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-14T21:20:03.962345+00:00",
+    "finishedAt": "2026-12-14T21:20:03.962345+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T21:20:05.226298+00:00",
+    "finishedAt": "2026-12-14T21:32:34.183699+00:00",
+    "notes": [
+      "fingerprint: bf33700f73190a90.2c67c877ed4e1723",
+      "59 s, ocean/datahall (preview only)",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-14T21:33:52.753542+00:00",
+    "finishedAt": "2026-12-14T21:33:52.753542+00:00",
+    "notes": [
+      "Directed 3D F1 Short, 59 s in 45-60: whole car named and framed from 0 s, line 2 keeps the hook's shot and pushes in on the front wing, six places (night circuit, wind tunnel, DRS straight, dusk straight, weighbridge garage, tunnel control room), 768 kg / -30 kg readout and -30%/-55% bars land on their words with the Data line, loops back to the hook frame; layout/craft clean, audio -1.0 peak; matches the level of v-20261127-21 and v-20261208-21",
+      "[minor] 0:02-0:04 hook and 0:33-0:35 straight: the flaps' flattening reads more from glow and ring than from the wing's shape (kit: a flap-angle side view would help)",
+      "[minor] 0:21-0:23 drs: the DRS board is cut at the top during the close and the opening slot itself is small",
+      "[minor] 0:44-0:46 screen: results screen sits blank for the first ~2 s while only the model moves",
+      "[minor] 0:14 tunnel: wing section is a plain dark slab in a sparse grey tunnel, emptier than the circuit shots; speed-dial needle drop is small",
+      "fingerprint: bf33700f73190a90.2c67c877ed4e1723"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-14T21:42:51.831310+00:00",
+    "finishedAt": "2026-12-15T00:13:51.438735+00:00",
+    "notes": [
+      "59 s, ocean/datahall, peak -1.0 dB, mean -16.5 dB",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-15T00:14:29.558505+00:00",
+    "finishedAt": "2026-12-15T00:14:29.558505+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

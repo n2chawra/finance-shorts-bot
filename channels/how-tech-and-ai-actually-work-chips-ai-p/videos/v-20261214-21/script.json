@@ -1,0 +1,902 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52731,
+ "story": "machine_works",
+ "shape": "before-after",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "datahall",
+  "key": "D",
+  "bpm": 64,
+  "look": {
+   "stage": "street",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Corner mode or straight mode: which one wins races?",
+ "feed_id": "2026-12-10-f1-2026-moving-wings",
+ "facts": [
+  {
+   "label": "Minimum weight of a 2026 car, kg",
+   "value": 768,
+   "unit": "count",
+   "as_of": "2024-06-06",
+   "source": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB"
+  },
+  {
+   "label": "Weight cut against the 2022 cars, kg",
+   "value": 30,
+   "unit": "count",
+   "as_of": "2024-06-06",
+   "source": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB"
+  },
+  {
+   "label": "Maximum wheelbase, mm",
+   "value": 3400,
+   "unit": "count",
+   "as_of": "2024-06-06",
+   "source": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB"
+  },
+  {
+   "label": "Width, mm",
+   "value": 1900,
+   "unit": "count",
+   "as_of": "2024-06-06",
+   "source": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB"
+  },
+  {
+   "label": "Downforce reduction",
+   "value": 30,
+   "unit": "percent",
+   "as_of": "2024-06-06",
+   "source": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB"
+  },
+  {
+   "label": "Drag reduction",
+   "value": 55,
+   "unit": "percent",
+   "as_of": "2024-06-06",
+   "source": "Formula 1",
+   "url": "https://www.formula1.com/en/latest/article/fia-unveils-formula-1-regulations-for-2026-and-beyond-featuring-more-agile.75qJiYOHXgeJqsVQtDr2UB"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "Wings go *flat*",
+  "tag": "Formula One",
+  "angle": "question",
+  "references": [
+   {
+    "id": "8RCMjdf6m9c",
+    "views": 349261,
+    "what": "a race car side-on with its rear wing flap opening, airflow lines over it"
+   }
+  ],
+  "pattern": "P1: the machine with its moving part caught mid-move; ours shows the new car at speed with both wing flaps swinging flat"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Why does this Formula One car flatten both wings?",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "does": {
+     "word": "does"
+    },
+    "this": {
+     "word": "this"
+    },
+    "formula": {
+     "word": "Formula"
+    },
+    "car": {
+     "word": "car"
+    },
+    "flatten": {
+     "word": "flatten"
+    },
+    "both": {
+     "word": "both"
+    },
+    "wings": {
+     "word": "wings"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a floodlit night circuit's main straight, the car racing past the floodlights toward camera"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "flatten",
+      "size": "close",
+      "on": "heroNear"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the car blasts down the straight, kerbs streaking past, wheels a blur"
+     },
+     {
+      "at": "does",
+      "what": "the car shifts up and kicks forward, the floodlights streaking past"
+     },
+     {
+      "at": "this",
+      "what": "it rides over the kerb, the floor bouncing"
+     },
+     {
+      "at": "car",
+      "what": "the car flicks across onto the racing line, kerbs sliding by"
+     },
+     {
+      "at": "flatten",
+      "what": "the rear wing flap swings from steep to flat"
+     },
+     {
+      "at": "both",
+      "what": "the front wing flaps swing flat too, close on the nose"
+     },
+     {
+      "at": "wings",
+      "what": "pull back: both flaps locked flat, the car surges and squats lower, the kerbs racing faster"
+     }
+    ],
+    "things": [
+     "new-rules race car",
+     "front wing flaps",
+     "rear wing flap",
+     "night track",
+     "kerbs",
+     "floodlights"
+    ],
+    "fig": {},
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "The car races down the straight; its rear flap, then its front flaps, swing from steep to flat and it surges faster."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "flap",
+   "role": "promise",
+   "say": "Its front flap swings steep for the corner, and the air rushing over it shoves the nose down.",
+   "events": {
+    "front": {
+     "word": "front"
+    },
+    "steep": {
+     "word": "steep"
+    },
+    "corner": {
+     "word": "corner"
+    },
+    "air": {
+     "word": "air"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Flap",
+    "place": [
+     "the same night circuit at the braking zone, close on the car's front wing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "heroNear"
+     },
+     {
+      "at": "front",
+      "size": "close",
+      "on": "frontWing"
+     },
+     {
+      "at": "nose",
+      "size": "medium",
+      "on": "nose3q"
+     }
+    ],
+    "moments": [
+     {
+      "at": "front",
+      "what": "the front wing flap lights at its hinge"
+     },
+     {
+      "at": "steep",
+      "what": "the flap swings up from flat to steep"
+     },
+     {
+      "at": "corner",
+      "what": "the car turns in, the kerb of the corner sweeping into frame"
+     },
+     {
+      "at": "air",
+      "what": "glowing streams of air flow over the wing and bend upward off the flap"
+     },
+     {
+      "at": "shoves",
+      "what": "blue arrows push down on the wing"
+     },
+     {
+      "at": "down",
+      "what": "the nose dips toward the asphalt and the front tyres squash"
+     }
+    ],
+    "things": [
+     "front wing",
+     "front flap",
+     "air streams",
+     "push-down arrows",
+     "front tyres",
+     "corner kerb"
+    ],
+    "fig": {},
+    "studied": "directional-particle-flow",
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "The front flap tilts steep, air streams bend upward off it, arrows push the wing down and the nose dips, tyres squashing."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "tunnel",
+   "role": "build",
+   "say": "That push is grip. But a steep wing also catches air like a sail: drag, and drag eats top speed.",
+   "events": {
+    "push": {
+     "word": "push"
+    },
+    "grip": {
+     "word": "grip"
+    },
+    "steep": {
+     "word": "steep"
+    },
+    "catches": {
+     "word": "catches"
+    },
+    "sail": {
+     "word": "sail"
+    },
+    "drag": {
+     "word": "drag"
+    },
+    "drag2": {
+     "word": "drag",
+     "nth": 2
+    },
+    "speed": {
+     "word": "speed"
+    }
+   },
+   "params": {
+    "component": "Tunnel",
+    "place": [
+     "a wind tunnel's test section, one wing section upside down in the smoke streams"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "foil"
+     },
+     {
+      "at": "catches",
+      "size": "close",
+      "on": "flapEdge"
+     },
+     {
+      "at": "drag",
+      "size": "medium",
+      "on": "foil"
+     }
+    ],
+    "moments": [
+     {
+      "at": "push",
+      "what": "smoke lines bend over the upside-down wing section"
+     },
+     {
+      "at": "grip",
+      "what": "a blue push arrow grows down out of the wing"
+     },
+     {
+      "at": "steep",
+      "what": "the wing tilts steeper"
+     },
+     {
+      "at": "catches",
+      "what": "the smoke piles up and swirls behind the steep flap"
+     },
+     {
+      "at": "sail",
+      "what": "the swirls behind the flap balloon out like a filled sail"
+     },
+     {
+      "at": "drag",
+      "what": "a red drag arrow grows backward off the wing"
+     },
+     {
+      "at": "drag2",
+      "what": "the red arrow thickens and the wing shudders back on its mount"
+     },
+     {
+      "at": "speed",
+      "what": "the tunnel speed dial needle sags"
+     }
+    ],
+    "things": [
+     "wing section",
+     "smoke streams",
+     "push arrow",
+     "drag arrow",
+     "tunnel walls",
+     "speed dial"
+    ],
+    "fig": {},
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "Smoke flows over the upside-down wing; a blue arrow pushes it down, then it tilts steeper, smoke swirls behind it and a red arrow drags it back."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "drs",
+   "role": "build",
+   "say": "So how did older cars get past? DRS: a slot in the rear wing that opened only within a second of the car ahead.",
+   "events": {
+    "older": {
+     "word": "older"
+    },
+    "past": {
+     "word": "past"
+    },
+    "drs": {
+     "word": "DRS"
+    },
+    "slot": {
+     "word": "slot"
+    },
+    "rear": {
+     "word": "rear"
+    },
+    "opened": {
+     "word": "opened"
+    },
+    "only": {
+     "word": "only"
+    },
+    "second": {
+     "word": "second"
+    },
+    "ahead": {
+     "word": "ahead"
+    }
+   },
+   "params": {
+    "component": "Drs",
+    "place": [
+     "a day-lit straight from behind and above, an older car chasing another nose to tail"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chase"
+     },
+     {
+      "at": "slot",
+      "size": "close",
+      "on": "rearWing"
+     },
+     {
+      "at": "only",
+      "size": "medium",
+      "on": "pair"
+     }
+    ],
+    "moments": [
+     {
+      "at": "older",
+      "what": "an older-shape car slides into the leading car's wake"
+     },
+     {
+      "at": "past",
+      "what": "it pulls out of the wake, alongside the leader's gearbox"
+     },
+     {
+      "at": "drs",
+      "what": "a DRS sign flashes on the trackside board"
+     },
+     {
+      "at": "slot",
+      "what": "the rear flap lifts open, a gap appearing in the wing"
+     },
+     {
+      "at": "opened",
+      "what": "air streams pour through the open slot"
+     },
+     {
+      "at": "rear",
+      "what": "the camera slides round the rear wing to see the open slot from the side"
+     },
+     {
+      "at": "only",
+      "what": "the car ahead eases back toward the chaser"
+     },
+     {
+      "at": "second",
+      "what": "the short gap to the car ahead lights as a bright line on the asphalt"
+     },
+     {
+      "at": "ahead",
+      "what": "pull back: the chaser closes in along the line"
+     }
+    ],
+    "things": [
+     "older race car",
+     "car ahead",
+     "rear wing with DRS slot",
+     "DRS board",
+     "gap line"
+    ],
+    "fig": {},
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "The chasing car's rear flap lifts and opens a slot only while it sits right behind the car ahead, and it closes the gap."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "straight",
+   "role": "turn",
+   "say": "So the new car goes further. On long straights, every driver's front and rear flaps both lie flat, and the drag falls away.",
+   "events": {
+    "new": {
+     "word": "new"
+    },
+    "further": {
+     "word": "further"
+    },
+    "straights": {
+     "word": "straights"
+    },
+    "driver": {
+     "word": "driver's",
+     "nth": 1
+    },
+    "front": {
+     "word": "front"
+    },
+    "rear": {
+     "word": "rear"
+    },
+    "both": {
+     "word": "both"
+    },
+    "drag": {
+     "word": "drag"
+    },
+    "away": {
+     "word": "away"
+    }
+   },
+   "params": {
+    "component": "Straight",
+    "place": [
+     "high over the long straight at dusk, the new car alone on it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "above"
+     },
+     {
+      "at": "front",
+      "size": "medium",
+      "on": "rear3q"
+     },
+     {
+      "at": "both",
+      "size": "close",
+      "on": "rearWingTop"
+     }
+    ],
+    "moments": [
+     {
+      "at": "new",
+      "what": "the new car powers out onto the straight"
+     },
+     {
+      "at": "further",
+      "what": "it swings across into the middle of the track"
+     },
+     {
+      "at": "straights",
+      "what": "the long straight lights up ahead of it"
+     },
+     {
+      "at": "driver",
+      "what": "the driver's helmet turns in the cockpit"
+     },
+     {
+      "at": "front",
+      "what": "the front flaps swing flat"
+     },
+     {
+      "at": "rear",
+      "what": "the rear flap swings flat"
+     },
+     {
+      "at": "both",
+      "what": "close on the rear wing as the flap locks flat"
+     },
+     {
+      "at": "drag",
+      "what": "the red drag arrow behind the car shrinks"
+     },
+     {
+      "at": "away",
+      "what": "the arrow fades and the car pulls away faster"
+     }
+    ],
+    "things": [
+     "new-rules race car",
+     "front flaps",
+     "rear flap",
+     "drag arrow",
+     "long straight",
+     "driver helmet"
+    ],
+    "fig": {},
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "Both the front and rear flaps of the new car swing flat on the straight, the drag arrow behind it shrinks and fades, and it speeds up."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "scale",
+   "role": "build",
+   "say": "The car shrank too: {fact1} kilograms on the scale, {fact2} kilograms lighter than before.",
+   "events": {
+    "shrank": {
+     "word": "shrank"
+    },
+    "too": {
+     "word": "too"
+    },
+    "kilograms": {
+     "word": "kilograms"
+    },
+    "scale": {
+     "word": "scale"
+    },
+    "lighter": {
+     "word": "lighter"
+    },
+    "before": {
+     "word": "before"
+    }
+   },
+   "params": {
+    "component": "Scale",
+    "place": [
+     "the scrutineering garage, the car rolled onto the weighbridge pads, the readout on the wall"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bay"
+     },
+     {
+      "sec": 2.6,
+      "size": "medium",
+      "on": "bay",
+      "move": "orbit"
+     },
+     {
+      "at": "kilograms",
+      "size": "close",
+      "on": "readout"
+     },
+     {
+      "at": "lighter",
+      "size": "medium",
+      "on": "ghost"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shrank",
+      "what": "the car rolls onto the four weighbridge pads, which sink a little"
+     },
+     {
+      "at": "too",
+      "what": "the front wheels drop onto the front pads and they sink"
+     },
+     {
+      "at": "kilograms",
+      "what": "the weight counts up on the readout"
+     },
+     {
+      "at": "scale",
+      "what": "pull back to the whole car on the pads"
+     },
+     {
+      "at": "lighter",
+      "what": "a ghost of the bigger older car appears around it"
+     },
+     {
+      "at": "before",
+      "what": "the ghost fades and the saving lands on the readout"
+     }
+    ],
+    "things": [
+     "weighbridge pads",
+     "new-rules race car",
+     "weight readout",
+     "ghost of the older car"
+    ],
+    "fig": {
+     "weight": "{fact1}",
+     "cut": "{fact2}"
+    },
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "The car rolls onto the weighbridge, the readout counts up to its weight, a ghost of the bigger old car shrinks away and the saving lands."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "screen",
+   "role": "payoff",
+   "say": "So what is flat worth? Against the cars before, the rules cut {fact5} of the downforce, but {fact6} of the drag.",
+   "events": {
+    "flat": {
+     "word": "flat"
+    },
+    "worth": {
+     "word": "worth"
+    },
+    "against": {
+     "word": "Against"
+    },
+    "before": {
+     "word": "before"
+    },
+    "rules": {
+     "word": "rules"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "of1": {
+     "word": "of",
+     "nth": 1
+    },
+    "downforce": {
+     "word": "downforce"
+    },
+    "but": {
+     "word": "but"
+    },
+    "of2": {
+     "word": "of",
+     "nth": 2
+    },
+    "drag": {
+     "word": "drag"
+    }
+   },
+   "params": {
+    "component": "Screen",
+    "place": [
+     "the wind tunnel control room, the car model on its balance behind the glass, the results screen in front"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "room"
+     },
+     {
+      "at": "rules",
+      "size": "close",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flat",
+      "what": "the model behind the glass folds its flaps flat"
+     },
+     {
+      "at": "worth",
+      "what": "the smoke behind the model straightens out"
+     },
+     {
+      "at": "against",
+      "what": "the results screen lights"
+     },
+     {
+      "at": "before",
+      "what": "dashed marks for the cars before light at the top of the screen"
+     },
+     {
+      "at": "rules",
+      "what": "two full bars rise on the screen"
+     },
+     {
+      "at": "cut",
+      "what": "both bars start to drop"
+     },
+     {
+      "at": "of1",
+      "what": "the downforce bar slides down"
+     },
+     {
+      "at": "downforce",
+      "what": "the downforce bar settles and its figure lands"
+     },
+     {
+      "at": "but",
+      "what": "the drag bar flashes"
+     },
+     {
+      "at": "of2",
+      "what": "the drag bar starts sliding down past the downforce bar"
+     },
+     {
+      "at": "drag",
+      "what": "the drag bar drops much further and its figure lands, the smoke behind the model slipping past cleanly"
+     }
+    ],
+    "things": [
+     "wind tunnel model",
+     "balance",
+     "results screen",
+     "downforce bar",
+     "drag bar",
+     "smoke"
+    ],
+    "fig": {
+     "down": "{fact5}",
+     "drag": "{fact6}"
+    },
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "Behind the glass the model's flaps fold flat; on the screen the downforce bar drops, then the drag bar drops much further."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Then the braking zone: both flaps snap back up for grip, until the next straight.",
+   "events": {
+    "braking": {
+     "word": "braking"
+    },
+    "zone": {
+     "word": "zone"
+    },
+    "snap": {
+     "word": "snap"
+    },
+    "grip": {
+     "word": "grip"
+    },
+    "next": {
+     "word": "next"
+    },
+    "straight": {
+     "word": "straight"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the night circuit's hairpin at the end of the straight, then the next straight"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "snap",
+      "size": "close",
+      "on": "heroNear"
+     },
+     {
+      "at": "next",
+      "size": "medium",
+      "on": "hero"
+     }
+    ],
+    "moments": [
+     {
+      "at": "braking",
+      "what": "the brake discs glow orange and the car pitches forward"
+     },
+     {
+      "at": "zone",
+      "what": "the hairpin's kerb swings in toward the car"
+     },
+     {
+      "at": "snap",
+      "what": "front and rear flaps snap up steep"
+     },
+     {
+      "at": "grip",
+      "what": "the car turns in, nose pressed down, through the hairpin"
+     },
+     {
+      "at": "next",
+      "what": "it powers out onto the next straight"
+     },
+     {
+      "at": "straight",
+      "what": "the flaps start to swing flat again, as in the first frame"
+     }
+    ],
+    "things": [
+     "new-rules race car",
+     "glowing brake discs",
+     "front and rear flaps",
+     "hairpin kerb",
+     "night track"
+    ],
+    "fig": {},
+    "ref": "formula1.com (6 Jun 2024, FIA 2026 rules): movable front and rear wings, a high-downforce corner mode and a low-drag straight mode, DRS dropped; minimum weight 768 kg (down 30 kg), wheelbase 3400 mm, width 1900 mm; downforce cut 30%, drag cut 55%. Generic 2026-shape car, no team livery.",
+    "shows": "The brakes glow, both flaps snap steep, the car turns through the hairpin and powers onto the next straight as the flaps begin to flatten."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  }
+ ]
+}
