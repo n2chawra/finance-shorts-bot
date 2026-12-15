@@ -222,8 +222,8 @@ function strataTex(): THREE.CanvasTexture {
 }
 
 const OIL = [
-  new THREE.MeshPhysicalMaterial({ color: "#7a4a12", emissive: "#3a1d04", emissiveIntensity: 0.5, roughness: 0.1, clearcoat: 1, transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide }),
-  new THREE.MeshPhysicalMaterial({ color: "#a8681c", emissive: "#4a2806", emissiveIntensity: 0.55, roughness: 0.1, clearcoat: 1, transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide }),
+  new THREE.MeshPhysicalMaterial({ color: "#6a3a0c", emissive: "#4a2306", emissiveIntensity: 0.7, roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.96, depthWrite: false, side: THREE.DoubleSide }),
+  new THREE.MeshPhysicalMaterial({ color: "#a8661a", emissive: "#6a3a0a", emissiveIntensity: 0.7, roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.96, depthWrite: false, side: THREE.DoubleSide }),
 ];
 const HALF = new THREE.CylinderGeometry(1, 1, 1, 32, 1, false, Math.PI / 2, Math.PI);
 const DOT = new THREE.SphereGeometry(1, 10, 8);
@@ -288,10 +288,17 @@ export const WellSection: React.FC<{ f: number; plungerY: number; flow?: FlowSta
       })}
       {/* the tubing up to the surface, cut open */}
       <Half y0={W.barrelTop} y1={0} r={W.tubeR} t={0.025} m={steelM} />
+      {/* the intake below the pump: a perforated tail pipe in the oil sand, full of oil, that the standing valve draws from */}
+      <Half y0={W.barrelBot - 2.4} y1={W.barrelBot} r={W.tubeR} t={0.022} m={steelM} />
+      <mesh position={[0, W.barrelBot - 1.2, -0.01]} scale={[W.tubeR - 0.03, 2.4, W.tubeR - 0.03]} geometry={HALF} material={OIL[0]} />
+      <mesh position={[0, W.barrelBot - 1.2, 0.004]} material={OIL[0]}><planeGeometry args={[2 * (W.tubeR - 0.03), 2.4]} /></mesh>
+      {Array.from({ length: 8 }, (_, i) => [-1, 1].map((sd) => <mesh key={`hole${i}${sd}`} position={[sd * W.tubeR, W.barrelBot - 0.3 - i * 0.27, 0.01]} material={mat("perf", "#1c120a", 0.9)}><circleGeometry args={[0.035, 10]} /></mesh>))}
       {/* the barrel */}
       <Half y0={W.barrelBot} y1={W.barrelTop} r={W.barrelR} t={0.035} m={barrelM} />
       {/* the oil */}
       {pieces.map((p, i) => <mesh key={`o${i}`} position={[0, (p.a + p.b) / 2, -0.01]} scale={[p.r, p.b - p.a, p.r]} geometry={HALF} material={OIL[p.k]} />)}
+      {/* the oil's cut face toward the viewer, so the column reads as solid oil */}
+      {pieces.map((p, i) => <mesh key={`of${i}`} position={[0, (p.a + p.b) / 2, 0.004]} material={OIL[p.k]}><planeGeometry args={[2 * p.r, p.b - p.a]} /></mesh>)}
       {flow && flow.parts.map((y, i) => <mesh key={`t${i}`} position={[(random(`px${i}`) * 2 - 1) * rOf(y) * 0.7, y, -random(`pz${i}`) * 0.1 - 0.02]} scale={y > W.barrelTop ? 0.014 : 0.02} geometry={DOT} material={SHINE} />)}
       {/* the rod string and the plunger with its travelling valve */}
       <Rod a={[0, plungerY + 0.9, 0.02]} b={[0, 0.4, 0.02]} r={0.035} m={mat("rodstr", "#5d5f62", 0.4, 0.8)} />

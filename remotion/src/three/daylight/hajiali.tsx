@@ -104,10 +104,23 @@ export const HajiSea: React.FC<{ f: number; level: number; chop?: number }> = ({
       g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 3, x + l, y); g.stroke();
     }
   }, [60, 40]), []);
+  const tint = useMemo(() => canvasTex("ha-seatint2", 1024, 1024, (g) => {
+    g.fillStyle = "#6f9aa6"; g.fillRect(0, 0, 1024, 1024);
+    // soft swells, then thin wave crests and troughs drawn as curves
+    for (let i = 0; i < 90; i++) { const x = random(`sg${i}`) * 1024, y = random(`sj${i}`) * 1024, r = 40 + random(`sk${i}`) * 120; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, random(`sl${i}`) > 0.5 ? "rgba(30,70,85,0.35)" : "rgba(160,200,210,0.3)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+    for (let i = 0; i < 2600; i++) {
+      const v = random(`st${i}`);
+      g.strokeStyle = v < 0.45 ? "rgba(18,48,60,0.55)" : v < 0.85 ? "rgba(150,195,205,0.55)" : "rgba(255,255,255,0.75)";
+      g.lineWidth = 1.5 + random(`sh${i}`) * 2.5;
+      const x = random(`su${i}`) * 1024, y = random(`sv${i}`) * 1024, l = 14 + random(`sw${i}`) * 50;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 4 - random(`sq${i}`) * 4, x + l, y); g.stroke();
+    }
+  }, [70, 46]), []);
   const m = useMemo(() => {
-    const s = new THREE.MeshPhysicalMaterial({ color: "#2e7487", roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.2, transparent: true, opacity: 0.84, bumpMap: ripple, bumpScale: 0.35 });
+    const s = new THREE.MeshPhysicalMaterial({ map: tint, color: "#3f8597", roughness: 0.32, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.3, transparent: true, opacity: 0.88, bumpMap: ripple, bumpScale: 0.5 });
     return s;
-  }, [ripple]);
+  }, [ripple, tint]);
+  tint.offset.set((f * 0.0009) % 1, (f * 0.0005) % 1);
   ripple.offset.set((f * 0.0011) % 1, (f * 0.0007) % 1);
   useLayoutEffect(() => {
     const pos = geo.attributes.position as THREE.BufferAttribute;
@@ -267,7 +280,18 @@ const Arches: React.FC<{ n: number; span: number; w: number; h: number; y: numbe
   const geo = useMemo(() => new THREE.ShapeGeometry(archShape(w, h), 12), [w, h]);
   return (
     <group position={at} rotation-y={yaw}>
-      {Array.from({ length: n }, (_, i) => <mesh key={i} geometry={geo} position={[-span / 2 + (span * (i + 0.5)) / n, y, 0.02]} material={mat("archin", "#6f6a60", 0.9)} />)}
+      {Array.from({ length: n }, (_, i) => {
+        const x = -span / 2 + (span * (i + 0.5)) / n;
+        return (
+          <group key={i} position={[x, y, 0.02]}>
+            <mesh geometry={geo} material={mat("archin", "#6f6a60", 0.9)} />
+            {/* a marble jali screen in the lower part of the arch: a lattice of bars */}
+            {Array.from({ length: 5 }, (_, j) => <mesh key={`v${j}`} position={[-w / 2 + (w * (j + 0.5)) / 5, (h - w / 2) * 0.45, 0.03]} material={mat("jali", "#ece6da", 0.5)}><boxGeometry args={[0.07, (h - w / 2) * 0.9, 0.04]} /></mesh>)}
+            {Array.from({ length: 6 }, (_, j) => <mesh key={`h${j}`} position={[0, ((h - w / 2) * (j + 0.5)) / 6, 0.03]} material={mat("jali", "#ece6da", 0.5)}><boxGeometry args={[w * 0.96, 0.07, 0.04]} /></mesh>)}
+            <mesh position={[0, h - w / 2, 0.05]} material={mat("archrim", "#d9d1c2", 0.5)}><torusGeometry args={[w / 2, 0.08, 6, 20, Math.PI]} /></mesh>
+          </group>
+        );
+      })}
     </group>
   );
 };
@@ -319,6 +343,10 @@ export const Dargah: React.FC = () => {
       {/* the arcaded hall */}
       <mesh position={[X, 3.7 + 4.5, 0]} castShadow receiveShadow material={mat("marble", "#f6f3ec", 0.35)}><BevelGeometry args={[24, 9, 20]} /></mesh>
       <mesh position={[X, 12.45, 0]} castShadow material={mat("marble", "#f6f3ec", 0.35)}><boxGeometry args={[25, 0.5, 21]} /></mesh>
+      {/* mouldings and a crenellated parapet */}
+      {[4.0, 10.6].map((y) => <mesh key={y} position={[X, y, 0]} castShadow material={mat("band", "#d9d2c4", 0.55)}><boxGeometry args={[24.4, 0.28, 20.4]} /></mesh>)}
+      {Array.from({ length: 22 }, (_, i) => [-1, 1].map((sd) => <mesh key={`cz${i}${sd}`} position={[X - 11.5 + i * (23 / 21), 13.05, sd * 10.3]} castShadow material={mat("marble", "#f6f3ec", 0.35)}><boxGeometry args={[0.5, 0.7, 0.3]} /></mesh>))}
+      {Array.from({ length: 18 }, (_, i) => <mesh key={`cx${i}`} position={[X - 12.3, 13.05, -9 + i * (18 / 17)]} castShadow material={mat("marble", "#f6f3ec", 0.35)}><boxGeometry args={[0.3, 0.7, 0.5]} /></mesh>)}
       <Arches n={5} span={22} w={2.6} h={5.6} y={4.2} at={[X - 12.02, 0, 0]} yaw={-Math.PI / 2} />
       <Arches n={5} span={22} w={2.6} h={5.6} y={4.2} at={[X, 0, 10.02]} yaw={0} />
       <Arches n={5} span={22} w={2.6} h={5.6} y={4.2} at={[X, 0, -10.02]} yaw={Math.PI} />
@@ -424,6 +452,87 @@ export const SkyMoon: React.FC<{ at: V3; r?: number; glow?: number; hit?: number
   );
 };
 
+function cloudPuffTex(seed: string): THREE.CanvasTexture {
+  return canvasTex(`ha-puff-${seed}`, 512, 256, (g) => {
+    g.clearRect(0, 0, 512, 256);
+    for (let i = 0; i < 26; i++) {
+      const x = 70 + random(`${seed}x${i}`) * 372, y = 90 + random(`${seed}y${i}`) * 90 - (Math.abs(x - 256) < 120 ? 30 : 0), r = 30 + random(`${seed}r${i}`) * 60;
+      const gr = g.createRadialGradient(x, y - r * 0.2, 0, x, y, r);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.7, "rgba(232,236,244,0.95)"); gr.addColorStop(0.9, "rgba(190,200,215,0.6)"); gr.addColorStop(1, "rgba(180,190,205,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+    const sh = g.createLinearGradient(0, 120, 0, 220); sh.addColorStop(0, "rgba(150,160,178,0)"); sh.addColorStop(1, "rgba(120,130,150,0.75)");
+    g.globalCompositeOperation = "source-atop"; g.fillStyle = sh; g.fillRect(0, 0, 512, 256);
+  });
+}
+
+/** fair-weather clouds over the Arabian Sea (world coords of the sea set), drifting */
+export const SeaClouds: React.FC<{ f: number }> = ({ f }) => {
+  const cl = useMemo(() => Array.from({ length: 80 }, (_, i) => {
+    const a = (i / 80) * TAU + random(`ca${i}`) * 0.2, r = 170 + random(`cr${i}`) * 100;
+    return { p: [250 + Math.cos(a) * r, 22 + random(`cy${i}`) * 110, Math.sin(a) * r] as V3, s: 60 + random(`cs${i}`) * 80, k: i % 4 };
+  }), []);
+  // a bank of cumulus out over the sea beyond the dargah, where most shots look
+  const bank = useMemo(() => Array.from({ length: 30 }, (_, i) => ({ p: [440 + random(`bk${i}`) * 90, 30 + random(`bh${i}`) * 70, -170 + (i / 30) * 340 + random(`bz${i}`) * 10] as V3, s: 40 + random(`bs${i}`) * 50, k: (i + 1) % 4 })), []);
+  return (
+    <group>
+      {bank.map((c, i) => <sprite key={`b${i}`} position={[c.p[0], c.p[1], c.p[2] + f * 0.03]} scale={[c.s, c.s * 0.5, 1]}><spriteMaterial map={cloudPuffTex(`p${c.k}`)} transparent depthWrite={false} fog={false} toneMapped={false} /></sprite>)}
+      {cl.map((c, i) => <sprite key={i} position={[c.p[0] + f * 0.03, c.p[1], c.p[2]]} scale={[c.s, c.s * 0.5, 1]}><spriteMaterial map={cloudPuffTex(`p${c.k}`)} transparent depthWrite={false} fog={false} toneMapped={false} /></sprite>)}
+    </group>
+  );
+};
+
+/** whitecaps scattered over the sea at the tide's height, each breaking and fading on its own cycle */
+export const Whitecaps: React.FC<{ f: number; level: number; chop?: number }> = ({ f, level, chop = 1 }) => {
+  const caps = useMemo(() => Array.from({ length: 1100 }, (_, i) => ({ x: -40 + random(`wx${i}`) * 640, z: (random(`wz${i}`) - 0.5) * 420, l: 2 + random(`wl${i}`) * 7, ph: random(`wp${i}`) * 80 })), []);
+  return (
+    <group>
+      {caps.map((c, i) => {
+        if (Math.abs(c.z) < HA.pathW && c.x > 0 && c.x < HA.pathEnd) return null;
+        const life = ((f + c.ph) % 80) / 80;
+        const o = Math.sin(life * Math.PI) * 0.75 * Math.min(1, chop);
+        if (o < 0.08) return null;
+        return <mesh key={i} rotation-x={-Math.PI / 2} position={[c.x + life * 3, level + 0.12 + waveH(c.x, c.z, f, chop), c.z]} material={basic("#f3f7f7", q(o, 10))}><planeGeometry args={[c.l * (0.6 + life), 0.5 + life * 0.6]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+/** wooden fishing boats riding the swell, each with a mast and a furled sail */
+export const Boats: React.FC<{ f: number; level: number }> = ({ f, level }) => (
+  <group>
+    {[[160, -70, 0.4], [300, 90, 2.2], [420, -140, 1.1], [90, 120, 3.0], [600, 40, 0.9], [560, -60, 2.6], [250, -30, 1.7]].map(([x, z, yaw], i) => {
+      const bob = Math.sin(f * 0.06 + i) * 0.25, roll = Math.sin(f * 0.05 + i * 2) * 0.06;
+      return (
+        <group key={i} position={[x!, level + 0.2 + bob, z!]} rotation={[roll, yaw!, 0]}>
+          <mesh castShadow material={mat(`hull${i % 3}`, ["#2f6f9a", "#b8442f", "#e3b23c"][i % 3]!, 0.6)}><boxGeometry args={[9, 1.4, 2.6]} /></mesh>
+          <mesh position={[0, 0.75, 0]} material={mat("deck", "#7a5a3a", 0.8)}><boxGeometry args={[8.6, 0.15, 2.3]} /></mesh>
+          <mesh position={[4.6, 0.4, 0]} rotation-z={0.5} material={mat(`hull${i % 3}`, ["#2f6f9a", "#b8442f", "#e3b23c"][i % 3]!, 0.6)}><boxGeometry args={[1.6, 1.2, 2.2]} /></mesh>
+          <mesh position={[-1, 2.0, 0]} material={mat("cabin", "#efe9dc", 0.6)}><boxGeometry args={[2.4, 1.6, 1.8]} /></mesh>
+          <mesh position={[1.5, 4, 0]} material={mat("mast", "#5a4632", 0.8)}><cylinderGeometry args={[0.08, 0.1, 6.5, 6]} /></mesh>
+          <mesh position={[1.5, 6.6, 0]} rotation-z={0.3} material={mat("flag", "#e85a2a", 0.7)}><boxGeometry args={[1.2, 0.6, 0.04]} /></mesh>
+        </group>
+      );
+    })}
+  </group>
+);
+
+/** a seagull gliding round a centre, wings flapping */
+export const Gulls: React.FC<{ f: number; at: V3; n?: number }> = ({ f, at, n = 6 }) => (
+  <group position={at}>
+    {Array.from({ length: n }, (_, i) => {
+      const a = f * (0.008 + 0.002 * (i % 3)) + i * 1.1, r = 8 + i * 3;
+      const flap = Math.sin(f * 0.35 + i) * 0.5;
+      return (
+        <group key={i} position={[Math.cos(a) * r, (i % 3) * 2.5 + Math.sin(f * 0.05 + i), Math.sin(a) * r]} rotation-y={-a}>
+          <mesh material={mat("gull", "#f4f4f0", 0.7)}><capsuleGeometry args={[0.12, 0.45, 3, 6]} /></mesh>
+          {[-1, 1].map((s) => <mesh key={s} position={[0, 0, s * 0.45]} rotation-x={s * flap} material={mat("gullw", "#e6e6e2", 0.7)}><boxGeometry args={[0.35, 0.03, 0.9]} /></mesh>)}
+        </group>
+      );
+    })}
+  </group>
+);
+
 // ---- the Earth and the Moon in space --------------------------------------------------------------------
 
 const LAND: [number, number][][] = [
@@ -458,7 +567,7 @@ function earthTex(): THREE.CanvasTexture {
       g.beginPath();
       poly.forEach(([lo, la], i) => { const [x, y] = P(lo, la); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); });
       g.closePath();
-      g.fillStyle = "#6f8a45"; g.fill();
+      g.fillStyle = "#5f8a3a"; g.fill();
       g.lineWidth = 3; g.strokeStyle = "#c9b98a"; g.stroke();
     }
     // deserts and mountains as soft patches
@@ -471,7 +580,7 @@ function earthTex(): THREE.CanvasTexture {
 function cloudTex(): THREE.CanvasTexture {
   return canvasTex("ha-clouds", 1024, 512, (g) => {
     g.clearRect(0, 0, 1024, 512);
-    for (let i = 0; i < 220; i++) { const x = random(`cx${i}`) * 1024, y = 60 + random(`cy${i}`) * 392, r = 6 + random(`cr${i}`) * 26; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(255,255,255,0.75)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r * 0.6, 2 * r, 1.2 * r); }
+    for (let i = 0; i < 160; i++) { const x = random(`cx${i}`) * 1024, y = 60 + random(`cy${i}`) * 392, r = 5 + random(`cr${i}`) * 20; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(255,255,255,0.7)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * 0.55, 0, 0, TAU); g.fill(); }
   });
 }
 function labelTex(text: string): THREE.CanvasTexture {
@@ -512,7 +621,7 @@ export const Earth: React.FC<{ r?: number; spin: number; bulge: number; lit?: nu
     <group>
       <group rotation-y={spin}>
         <mesh castShadow receiveShadow><sphereGeometry args={[r, 96, 64]} /><meshStandardMaterial map={tex} roughness={0.7} metalness={0} /></mesh>
-        <mesh rotation-y={f * 0.0008}><sphereGeometry args={[r * 1.012, 64, 48]} /><meshStandardMaterial map={ct} transparent opacity={0.55} depthWrite={false} roughness={1} /></mesh>
+        <mesh rotation-y={f * 0.0008}><sphereGeometry args={[r * 1.012, 64, 48]} /><meshStandardMaterial map={ct} transparent opacity={0.4} depthWrite={false} roughness={1} /></mesh>
         {pk > 0 && (
           <group position={pPos} quaternion={qn} scale={(0.3 + 0.7 * pk) * (1 + 0.4 * k)}>
             <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.04, 0.04, 1, 8]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
@@ -530,7 +639,7 @@ export const Earth: React.FC<{ r?: number; spin: number; bulge: number; lit?: nu
       {/* the water layer: two bulges along the Earth-Moon line, never turning with the planet */}
       <mesh scale={[1 + 0.2 * b, 1 - 0.035 * b, 1 - 0.035 * b]} renderOrder={3}>
         <sphereGeometry args={[r * 1.03, 96, 64]} />
-        <meshPhysicalMaterial color={lit > 0.5 ? "#62c7ff" : "#3fa6e8"} transparent opacity={0.22 + 0.2 * clamp01(lit) + 0.15 * k} roughness={0.15} clearcoat={1} depthWrite={false} emissive="#1d6fb0" emissiveIntensity={0.25 + 0.6 * clamp01(lit)} />
+        <meshPhysicalMaterial color={lit > 0.5 ? "#62c7ff" : "#3fa6e8"} transparent opacity={0.12 + 0.16 * clamp01(lit) + 0.12 * k} roughness={0.15} clearcoat={1} depthWrite={false} emissive="#1d6fb0" emissiveIntensity={0.15 + 0.45 * clamp01(lit)} />
       </mesh>
     </group>
   );
@@ -542,6 +651,21 @@ export const SpaceMoon: React.FC<{ at: V3; r?: number }> = ({ at, r = 1.4 }) => 
   return <mesh position={at} castShadow><sphereGeometry args={[r, 48, 32]} /><meshStandardMaterial map={t} roughness={0.95} color="#d9dde2" /></mesh>;
 };
 
+function spaceTex(): THREE.CanvasTexture {
+  return canvasTex("ha-space", 2048, 1024, (g) => {
+    g.fillStyle = "#03060d"; g.fillRect(0, 0, 2048, 1024);
+    // the Milky Way: a soft band of light and dust across the sky
+    for (let i = 0; i < 900; i++) {
+      const x = random(`mw${i}`) * 2048, y = 512 + Math.sin(x / 2048 * TAU) * 220 + (random(`mv${i}`) - 0.5) * 260, r = 10 + random(`mr${i}`) * 60;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      const c = random(`mc${i}`) > 0.8 ? "120,90,140" : random(`mc${i}`) > 0.4 ? "150,160,190" : "60,70,110";
+      gr.addColorStop(0, `rgba(${c},0.16)`); gr.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+    for (let i = 0; i < 6000; i++) { const b = 120 + Math.floor(random(`sb${i}`) * 135); g.fillStyle = `rgb(${b},${b},${Math.min(255, b + 20)})`; const s = random(`sz${i}`) > 0.97 ? 3 : random(`sz${i}`) > 0.8 ? 2 : 1; g.fillRect(random(`sx${i}`) * 2048, random(`sy${i}`) * 1024, s, s); }
+  });
+}
+
 /** black space with stars, as a big sphere round the scene (no fog) */
 export const Stars: React.FC<{ r?: number }> = ({ r = 220 }) => {
   const pts = useMemo(() => Array.from({ length: 500 }, (_, i) => {
@@ -550,7 +674,7 @@ export const Stars: React.FC<{ r?: number }> = ({ r = 220 }) => {
   }), [r]);
   return (
     <group>
-      <mesh><sphereGeometry args={[r, 32, 16]} /><meshBasicMaterial color="#03060d" side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>
+      <mesh><sphereGeometry args={[r, 48, 24]} /><meshBasicMaterial map={spaceTex()} side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>
       {pts.map((s, i) => <mesh key={i} position={s.p}><sphereGeometry args={[s.s, 6, 4]} /><meshBasicMaterial color="#e8eefc" fog={false} toneMapped={false} /></mesh>)}
     </group>
   );
