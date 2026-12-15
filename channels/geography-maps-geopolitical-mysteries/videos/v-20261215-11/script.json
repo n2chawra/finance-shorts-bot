@@ -1,0 +1,826 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "war_alt_history",
+ "shape": "the-merge",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "explorer",
+  "key": "A",
+  "bpm": 76,
+  "look": {
+   "stage": "desert",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "40-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "One flag or fifteen: which map makes more sense to you? Comment",
+ "feed_id": "2026-12-08-if-ussr-never-broke-up",
+ "facts": [
+  {
+   "label": "Soviet Union's area, square km",
+   "value": 22400000,
+   "unit": "km2",
+   "as_of": "1991-12-26",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://www.britannica.com/place/Soviet-Union",
+   "fixed": true
+  },
+  {
+   "label": "Republics of the Soviet Union",
+   "value": 15,
+   "unit": "count",
+   "as_of": "1991-12-26",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://www.britannica.com/place/Soviet-Union",
+   "fixed": true
+  },
+  {
+   "label": "United States's surface area, square km",
+   "value": 9833517,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Canada's surface area, square km",
+   "value": 9984670,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "us",
+   "kind": "rate",
+   "part": 9833517,
+   "whole": 22400000,
+   "facts": {
+    "part": 3,
+    "whole": 1
+   }
+  },
+  {
+   "name": "ca",
+   "kind": "rate",
+   "part": 9984670,
+   "whole": 22400000,
+   "facts": {
+    "part": 4,
+    "whole": 1
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "glue",
+  "sec": 2.4,
+  "words": "The USSR *never* split",
+  "figure": "{fact1}",
+  "tag": "Thought experiment",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "htWNb7XmPkk",
+    "views": 837950,
+    "what": "the format's best Short: a real map redrawn the way history almost went, as a thought experiment"
+   }
+  ],
+  "pattern": "a map redrawn the way it almost was; ours glues the fifteen republics back into one red country across Eurasia under its area sign"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Thought experiment: what if the Soviet Union never broke up?",
+   "events": {
+    "thought": {
+     "word": "Thought"
+    },
+    "soviet": {
+     "word": "Soviet"
+    },
+    "never": {
+     "word": "never"
+    },
+    "broken": {
+     "word": "broke"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "Eurasia on the old map, the fifteen former republics already one red country with the Soviet flag in it, a THOUGHT EXPERIMENT sign over Moscow",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "never",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "thought",
+      "what": "a THOUGHT EXPERIMENT sign drops over Moscow and swings"
+     },
+     {
+      "at": "soviet",
+      "what": "a gold line runs round the whole red Soviet Union"
+     },
+     {
+      "at": "never",
+      "what": "the camera pushes in toward Moscow as the red land pulses"
+     },
+     {
+      "at": "broken",
+      "what": "cracks shoot across the red land, then seal shut again"
+     }
+    ],
+    "things": [
+     "Soviet Union in its flag",
+     "THOUGHT EXPERIMENT sign",
+     "cracks",
+     "Moscow pin"
+    ],
+    "moment": "none: a thought experiment drawn over today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "split",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Estonia to Kazakhstan: the real one split apart into {fact2} separate countries.",
+   "events": {
+    "estonia": {
+     "word": "Estonia"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "split": {
+     "word": "split"
+    },
+    "separate": {
+     "word": "separate"
+    },
+    "countries": {
+     "word": "countries"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Split",
+    "place": "the same red land, the camera sliding from the Baltic coast at Estonia down to the steppe of Kazakhstan",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kazakhstan",
+      "size": "medium"
+     },
+     {
+      "at": "split",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "estonia",
+      "what": "Estonia's flag pops up on a pole on the Baltic coast"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "the camera slides south-east and Kazakhstan's flag pops up on the steppe"
+     },
+     {
+      "at": "split",
+      "what": "the red fill shatters and fades, leaving the land bare"
+     },
+     {
+      "at": "separate",
+      "what": "fifteen flags on poles spring up one after another across the land"
+     },
+     {
+      "at": "countries",
+      "what": "a sign with the count drops in the middle"
+     }
+    ],
+    "things": [
+     "Estonia flag",
+     "Kazakhstan flag",
+     "fifteen flag poles",
+     "count sign"
+    ],
+    "moment": "none: the breakup is shown as flags; no border is redrawn",
+    "fig": {
+     "count": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "glue",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Glue them back together, and one country would cover {fact1}.",
+   "events": {
+    "glue": {
+     "word": "Glue"
+    },
+    "back": {
+     "word": "back"
+    },
+    "together": {
+     "word": "together"
+    },
+    "one": {
+     "word": "one"
+    },
+    "cover": {
+     "word": "cover"
+    },
+    "country": {
+     "word": "country"
+    },
+    "ring": {
+     "sec": 3.9
+    },
+    "away": {
+     "sec": 4.5
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Glue",
+    "place": "the whole of the former Soviet land from above, a glue bottle squeezing red over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "cover",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "glue",
+      "what": "a big glue bottle tips over the land"
+     },
+     {
+      "at": "back",
+      "what": "the flags fold down one by one as red glue spreads from the west"
+     },
+     {
+      "at": "together",
+      "what": "the red spreads east across the whole land, republic by republic"
+     },
+     {
+      "at": "one",
+      "what": "the Soviet flag springs up at Moscow"
+     },
+     {
+      "at": "country",
+      "what": "the whole red land hops as one country, its outline pulsing"
+     },
+     {
+      "at": "cover",
+      "what": "an area sign drops onto Siberia with the figure"
+     },
+     {
+      "at": "ring",
+      "what": "a gold line runs round the outside of the whole red land as the sign swings"
+     },
+     {
+      "at": "away",
+      "what": "the glue bottle lifts away off the top of the frame"
+     }
+    ],
+    "things": [
+     "glue bottle",
+     "red union spreading",
+     "Soviet flag",
+     "area sign"
+    ],
+    "moment": "none: the union is painted over the map; the land doesn't change",
+    "fig": {
+     "area": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "crown",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "That's bigger than today's Russia, already the biggest country on Earth.",
+   "events": {
+    "bigger": {
+     "word": "bigger"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "earth": {
+     "word": "Earth"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Crown",
+    "place": "the red land seen from over the North Pole, a gold crown hanging above Siberia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "biggest",
+      "size": "close"
+     },
+     {
+      "at": "earth",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bigger",
+      "what": "the red land swells and its outline pulses"
+     },
+     {
+      "at": "russia",
+      "what": "a RUSSIA TODAY tag drops onto Siberia, inside the red"
+     },
+     {
+      "at": "biggest",
+      "what": "a gold crown drops from the top of the frame onto the red land"
+     },
+     {
+      "at": "earth",
+      "what": "the crown settles with a thud and sparkles as the camera eases back"
+     }
+    ],
+    "things": [
+     "red Soviet land",
+     "RUSSIA TODAY tag",
+     "gold crown"
+    ],
+    "moment": "none: a size compared; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "span",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "It would stretch from the Baltic Sea, across two continents, to the Pacific. So how big is that?",
+   "events": {
+    "stretch": {
+     "word": "stretch"
+    },
+    "baltic": {
+     "word": "Baltic"
+    },
+    "continents": {
+     "word": "continents"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "big": {
+     "word": "big"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Span",
+    "place": "a ship's route along the red country's edge: the Baltic Sea at its west end to the Pacific coast of Kamchatka",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "continents",
+      "size": "wide"
+     },
+     {
+      "at": "pacific",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stretch",
+      "what": "a tape measure hooks onto the Baltic coast and starts to unroll east"
+     },
+     {
+      "at": "baltic",
+      "what": "BALTIC SEA writes on over the water"
+     },
+     {
+      "at": "continents",
+      "what": "EUROPE and ASIA labels pop on either side of the Urals as the tape crosses"
+     },
+     {
+      "at": "pacific",
+      "what": "the tape snaps onto the Pacific coast and PACIFIC writes on"
+     },
+     {
+      "at": "big",
+      "what": "a question mark pops on the tape's end and wobbles"
+     }
+    ],
+    "things": [
+     "tape measure",
+     "BALTIC SEA label",
+     "EUROPE and ASIA labels",
+     "PACIFIC label"
+    ],
+    "moment": "none: a distance shown with a tape; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "usa",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Drop the United States on it, from coast to coast, and it covers just {us_pct}.",
+   "events": {
+    "drop": {
+     "word": "Drop"
+    },
+    "united": {
+     "word": "United"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "just": {
+     "word": "just"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "left": {
+     "sec": 4.4
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Usa",
+    "place": "Siberia on the red map, the United States' real outline dropped onto it at true scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "covers",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drop",
+      "what": "the United States' outline falls out of the sky toward Siberia"
+     },
+     {
+      "at": "united",
+      "what": "it lands with a thud and its flag fills it"
+     },
+     {
+      "at": "coast",
+      "what": "pins pop on its east and west coasts"
+     },
+     {
+      "at": "covers",
+      "what": "a meter beside it fills to the share"
+     },
+     {
+      "at": "just",
+      "what": "the share sign on the meter punches"
+     },
+     {
+      "at": "left",
+      "what": "a gold pen ring circles the red land still uncovered west of the USA"
+     }
+    ],
+    "things": [
+     "United States outline in its flag",
+     "coast pins",
+     "share meter",
+     "red Soviet land"
+    ],
+    "moment": "none: a country laid on another at true scale; the land doesn't change",
+    "fig": {
+     "us": "{us_pct}"
+    },
+    "studied": "geographic-comparison-overlay"
+   }
+  },
+  {
+   "id": "ask",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Canada is even bigger than the United States. Could it cover the rest?",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "could": {
+     "word": "Could"
+    },
+    "rest": {
+     "word": "rest"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ask",
+    "place": "across the Bering Strait: Canada on its own continent beside the red land and the United States sitting on Siberia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "could",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "Canada traces round in its flag"
+     },
+     {
+      "at": "bigger",
+      "what": "Canada lifts off its continent and grows a shadow"
+     },
+     {
+      "at": "could",
+      "what": "the camera swings over the bare red land still uncovered"
+     },
+     {
+      "at": "rest",
+      "what": "a question mark drops onto the bare land and wobbles"
+     }
+    ],
+    "things": [
+     "Canada in its flag",
+     "United States on Siberia",
+     "bare red land",
+     "question mark"
+    ],
+    "moment": "none: a country lifted off the map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "canada",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Slide Canada on too, and it adds another {ca_pct}.",
+   "events": {
+    "slide": {
+     "word": "Slide"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "adds": {
+     "word": "adds"
+    },
+    "another": {
+     "word": "another"
+    },
+    "gap": {
+     "sec": 3.0
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Slide",
+    "place": "western Russia and Kazakhstan on the red map, Canada's outline sliding in beside the United States",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "adds",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slide",
+      "what": "Canada's outline slides west across the map"
+     },
+     {
+      "at": "canada",
+      "what": "it settles on the western half of the red land, flag filled"
+     },
+     {
+      "at": "adds",
+      "what": "the meter's second layer climbs on top of the first"
+     },
+     {
+      "at": "another",
+      "what": "the Canada share sign punches"
+     },
+     {
+      "at": "gap",
+      "what": "a gold pen ring circles the red land still showing in Central Asia"
+     }
+    ],
+    "things": [
+     "Canada outline in its flag",
+     "United States outline",
+     "two-layer meter",
+     "red Soviet land"
+    ],
+    "moment": "none: countries laid on another at true scale; the land doesn't change",
+    "fig": {
+     "ca": "{ca_pct}",
+     "us": "{us_pct}"
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And even together, the two biggest countries in the Americas leave red land bare.",
+   "events": {
+    "together": {
+     "word": "together"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "americas": {
+     "word": "Americas"
+    },
+    "red": {
+     "word": "red"
+    },
+    "bare": {
+     "word": "bare"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "the whole red land pulled back wide, the United States and Canada lying on it and red land showing round them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "americas",
+      "size": "wide"
+     },
+     {
+      "at": "bare",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "together",
+      "what": "the United States and Canada outlines hop together"
+     },
+     {
+      "at": "biggest",
+      "what": "a crown wobbles over the two of them"
+     },
+     {
+      "at": "americas",
+      "what": "the camera pulls back to the whole red country"
+     },
+     {
+      "at": "red",
+      "what": "every patch of red land left uncovered glows and pulses"
+     },
+     {
+      "at": "bare",
+      "what": "BARE stamps slam onto the uncovered land in the south-west and the far east"
+     }
+    ],
+    "things": [
+     "United States outline",
+     "Canada outline",
+     "glowing bare land",
+     "BARE stamps",
+     "crown"
+    ],
+    "moment": "none: countries laid on another; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "But it did break up. Gluing it back is only a thought experiment.",
+   "events": {
+    "break": {
+     "word": "break"
+    },
+    "gluing": {
+     "word": "Gluing"
+    },
+    "back": {
+     "word": "back"
+    },
+    "thought": {
+     "word": "thought"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "today's Eurasia on the old map, the outlines lifted away, fifteen flags standing, then the red union again",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "thought",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "break",
+      "what": "the two outlines fly off, the red fades and fifteen flags spring up"
+     },
+     {
+      "at": "gluing",
+      "what": "the glue bottle tips again and the flags fold down"
+     },
+     {
+      "at": "back",
+      "what": "the red Soviet Union spreads back across the land"
+     },
+     {
+      "at": "thought",
+      "what": "the THOUGHT EXPERIMENT sign drops over Moscow: the first frame again"
+     }
+    ],
+    "things": [
+     "fifteen flags",
+     "glue bottle",
+     "red Soviet Union",
+     "THOUGHT EXPERIMENT sign"
+    ],
+    "moment": "none: a thought experiment drawn over today's map; the land doesn't change",
+    "fig": {}
+   }
+  }
+ ],
+ "narrator": "bm_fable"
+}
