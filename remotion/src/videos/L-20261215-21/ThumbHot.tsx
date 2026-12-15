@@ -2,7 +2,7 @@
 // one AI rack glowing hot on a dark stage, red heat rising off it, water drops falling past it and vapour above.
 import React from "react";
 import type { ThumbProps } from "../../studio/thumb";
-import { glow, rnd, TECH, ThumbCamera, type V3 } from "../../three/index";
+import { rnd, TECH, ThumbCamera, type V3 } from "../../three/index";
 import { Dots, Dust, FloorGrid, SkyDome } from "./kit";
 import { Rack, RACK_H } from "./chip";
 
@@ -12,7 +12,7 @@ export default function ThumbHot(_: ThumbProps) {
   return (
     <group>
       <SkyDome tint="#1a0c0c" key2="ThumbHot" specks={2200} />
-      <ThumbCamera target={[0.4, RACK_H / 2, 0.5]} dist={7.0} yaw={0.4} pitch={0.1} fov={38} shift={0.32} range={6} />
+      <ThumbCamera target={[0.4, RACK_H / 2, 0.5]} dist={9.0} yaw={0.4} pitch={0.08} fov={38} shift={0.32} range={7} />
       <Dust f={0} spec={{ c: [0, 2, 0], r0: 4, r1: 12, size: 0.2, n: 600, color: "#ffc0a0" }} />
       <Rack f={0} trays={1} gpus={1} switches={0.6} lanes={0.6} whole={1} coolant={1} trayCool={1} red={1} />
       <Dots pts={heat} color="#ff6a4a" size={0.9} o={0.55} />
@@ -20,7 +20,6 @@ export default function ThumbHot(_: ThumbProps) {
       <FloorGrid x0={-12} x1={12} z0={-10} z1={10} y={-0.01} step={0.5} color="#6a3a30" o={0.6} />
       <pointLight position={[0, 3, 2.5]} intensity={6} distance={7} color="#ff7a4a" />
       <pointLight position={[2.5, 3, 2]} intensity={4} distance={8} color={TECH.cyan} />
-      <mesh position={[0, RACK_H + 0.1, 0]} material={glow("#ff6a4a", 0.25)}><sphereGeometry args={[1.6, 24, 16]} /></mesh>
     </group>
   );
 }
