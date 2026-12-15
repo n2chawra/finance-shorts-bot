@@ -3631,7 +3631,7 @@
    "id": "2026-12-06-wheaton-escalator-230ft",
    "category": "escalators",
    "stories": [
-    "machine_works"
+    "gadget_inside"
    ],
    "subject": [
     "Wheaton",
@@ -3700,7 +3700,12 @@
     "era": "now",
     "anglo": true
    },
-   "oddity": "One unbroken staircase climbing 115 feet out of a hole"
+   "oddity": "One unbroken staircase climbing 115 feet out of a hole",
+   "retagged": {
+    "from": "machine_works",
+    "on": "2026-12-16",
+    "why": "machine_works retired 15 Dec; a zipper and an escalator are everyday objects named in gadget_inside's rules"
+   }
   },
   {
    "format": "short",
@@ -3791,7 +3796,7 @@
    "id": "2026-12-06-sundback-zipper-slider",
    "category": "clothing",
    "stories": [
-    "machine_works"
+    "gadget_inside"
    ],
    "subject": [
     "zipper",
@@ -3870,7 +3875,12 @@
     "era": "past",
     "anglo": true
    },
-   "oddity": "Two rows of teeth snapping together inside a slider the size of a fingernail"
+   "oddity": "Two rows of teeth snapping together inside a slider the size of a fingernail",
+   "retagged": {
+    "from": "machine_works",
+    "on": "2026-12-16",
+    "why": "machine_works retired 15 Dec; a zipper and an escalator are everyday objects named in gadget_inside's rules"
+   }
   },
   {
    "format": "short",
@@ -4089,7 +4099,7 @@
    ],
    "found": "2026-12-07",
    "expires": "2027-03-07",
-   "status": "new",
+   "status": "rejected",
    "priority": "normal",
    "id": "2026-12-07-tower-bridge-bascules",
    "category": "bridges",
@@ -4177,7 +4187,8 @@
     "era": "past",
     "anglo": true
    },
-   "oddity": "A road splitting in two and both halves swinging up into the sky"
+   "oddity": "A road splitting in two and both halves swinging up into the sky",
+   "reason": "machine_works retired by its category verdict on 15 Dec (mix 0); no other format fits this subject"
   },
   {
    "format": "short",
@@ -4272,7 +4283,7 @@
    ],
    "found": "2026-12-07",
    "expires": "2027-03-07",
-   "status": "new",
+   "status": "rejected",
    "priority": "normal",
    "id": "2026-12-07-falkirk-wheel-half-turn",
    "category": "canals",
@@ -4352,7 +4363,8 @@
     "era": "now",
     "anglo": true
    },
-   "oddity": "Two boats riding a giant turning wheel, one up and one down"
+   "oddity": "Two boats riding a giant turning wheel, one up and one down",
+   "reason": "machine_works retired by its category verdict on 15 Dec (mix 0); no other format fits this subject"
   },
   {
    "format": "short",
@@ -4546,7 +4558,7 @@
    ],
    "found": "2026-12-09",
    "expires": "2027-03-09",
-   "status": "new",
+   "status": "rejected",
    "priority": "normal",
    "id": "2026-12-09-hms-qe-anchor-chain",
    "category": "ships",
@@ -4636,7 +4648,8 @@
     "era": "now",
     "anglo": true
    },
-   "oddity": "A tiny anchor on the seabed holding a giant carrier by a chain lying flat"
+   "oddity": "A tiny anchor on the seabed holding a giant carrier by a chain lying flat",
+   "reason": "machine_works retired by its category verdict on 15 Dec (mix 0); no other format fits this subject"
   },
   {
    "format": "short",
@@ -5923,7 +5936,7 @@
    ],
    "found": "2026-12-11",
    "expires": "2027-03-11",
-   "status": "new",
+   "status": "rejected",
    "id": "2026-12-11-cat-797f-20-cylinders",
    "priority": "normal",
    "category": "vehicles",
@@ -6012,7 +6025,8 @@
     "era": "now",
     "anglo": true
    },
-   "oddity": "A tyre taller than the man standing next to it"
+   "oddity": "A tyre taller than the man standing next to it",
+   "reason": "machine_works retired by its category verdict on 15 Dec (mix 0); no other format fits this subject"
   },
   {
    "id": "2026-12-12-perseverance-sky-crane",
@@ -6338,6 +6352,280 @@
     "https://www.youtube.com/watch?v=R0_bD8J7d0s",
     "https://techcrunch.com/2023/03/15/zipline-unveils-cute-little-droid-to-make-drone-delivery-more-accurate",
     "https://newatlas.com/drones/droid-zipline-platform-2-drone-delivery"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "priority": "normal",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-16",
+   "expires": "2027-03-16",
+   "status": "new",
+   "stories": [
+    "tech_icons"
+   ],
+   "id": "2026-12-16-asml-stage-32g",
+   "category": "chips",
+   "subject": [
+    "ASML",
+    "High NA",
+    "EXE"
+   ],
+   "title": "How ASML's newest chip machine whips its pattern back and forth at 32g while the wafer runs the other way",
+   "demand": {
+    "title": "The Closest Thing We Have to Alien Technology",
+    "views": 72359588,
+    "url": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
+    "channel": "Veritasium",
+    "channelSubs": 21500000,
+    "outlier": 3.37
+   },
+   "hook": "This table moves faster than a fighter pilot could survive.",
+   "angle": "Frame 0: inside a cut-open ASML EXE scanner, the reticle stage (the mask holder) slamming from one end to the other while the wafer table under the lens slides the opposite way, a strip of the chip pattern printing where they cross. Why: the light can only print one thin slit at a time, so the mask and the wafer sweep past it together, in sync to nanometres, then snap back for the next field. Figures on things: '32g' on the reticle stage's gauge, '8g' on the wafer table, '0.55 NA' on the lens barrel, '185' on the wafers-per-hour counter. Code computes reticle ÷ wafer (4x) for the 'four times faster' line. Payoff that moves: both stages stopping dead and reversing in the same instant. End on the reticle at the far end, about to slam back: loop. 3D recreation, tagged 'illustration, not to scale'. Never compare g to a fighter pilot on screen unless the fact reviewer sources a pilot g figure; otherwise the hook becomes 'This table moves 32 times harder than gravity.'",
+   "angle_vs_crowd": "This week's ASML copies (5+ Shorts, long copies at 1-4 views) all retell the tin droplets and the laser; none show the two stages sweeping against each other, which is the moving part.",
+   "why_now": "tech_icons is 5 behind its new mix of 7 in 14 (machine_works retired 15 Dec) with only 2 open topics; ASML is named in the format's rules; Veritasium's ASML film has 72.4M views on 21.5M subscribers.",
+   "oddity": "A machine part throwing itself from end to end faster than anything in a car crash, while the wafer under it runs the other way.",
+   "facets": {
+    "visible": "motion",
+    "users": "few",
+    "scale": "vehicle",
+    "odd": true,
+    "era": "now",
+    "anglo": false
+   },
+   "facts": [
+    {
+     "label": "High NA EXE reticle stage acceleration, g",
+     "value": 32,
+     "unit": "count",
+     "as_of": "2024-01-25",
+     "source": "ASML",
+     "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+     "latest": true,
+     "checked": "2026-12-16"
+    },
+    {
+     "label": "High NA EXE wafer stage acceleration, g",
+     "value": 8,
+     "unit": "count",
+     "as_of": "2024-01-25",
+     "source": "ASML",
+     "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+     "latest": true,
+     "checked": "2026-12-16"
+    },
+    {
+     "label": "High NA EXE numerical aperture",
+     "value": 0.55,
+     "unit": "count",
+     "as_of": "2024-01-25",
+     "source": "ASML",
+     "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+     "latest": true,
+     "checked": "2026-12-16"
+    },
+    {
+     "label": "EXE:5000 wafers printed per hour (more than)",
+     "value": 185,
+     "unit": "count",
+     "as_of": "2024-01-25",
+     "source": "ASML",
+     "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+     "latest": true,
+     "checked": "2026-12-16"
+    }
+   ],
+   "verify": [
+    "ASML '5 things you should know about High NA EUV lithography' (25 Jan 2024, read 16 Dec 2026): 'The wafer stage in an EXE system accelerates at 8g, twice as fast as the NXE's wafer stage'; 'the EXE's reticle stage accelerates four times faster than the NXE's – 32g'; NA 'from 0.33 in our NXE systems to 0.55 in EXE systems'; 'can print more than 185 wafers per hour'.",
+    "That the reticle and wafer move in opposite directions while scanning: ASML's 'mechanics and mechatronics' page (search text: 'synchronize while accelerating ... in opposite directions'). If not confirmed, show them moving in sync without saying 'opposite'.",
+    "The 185 wafers/hour figure is for 2024; ASML's 220 target is a roadmap, not used."
+   ],
+   "sources": [
+    "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+    "https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics",
+    "https://www.youtube.com/watch?v=MiUHjLxm3V0"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "priority": "normal",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-16",
+   "expires": "2027-03-16",
+   "status": "new",
+   "stories": [
+    "tech_icons"
+   ],
+   "id": "2026-12-16-concorde-fuel-moves-tail",
+   "category": "planes",
+   "subject": [
+    "Concorde"
+   ],
+   "title": "How Concorde pumped 20 tons of fuel toward its tail to fly at Mach 2, and pumped it back to land",
+   "demand": {
+    "title": "Concorde droop nose and visor test",
+    "views": 1892167,
+    "url": "https://www.youtube.com/watch?v=RxHa1GX0CDI",
+    "channel": "Gordon Roxburgh",
+    "channelSubs": 17300,
+    "outlier": 109.4
+   },
+   "hook": "Concorde moved its own weight backwards to go supersonic.",
+   "angle": "Frame 0: a cut-away Concorde climbing, fuel glowing as it flows from the front trim tanks down the belly into the tail tank (tank 11). Why: as it speeds through Mach 1 the wing's lift moves back and pitches the nose down; instead of a tailplane fighting it, the engineer moves the weight back to match. Figures on things: '20 t' on the fuel-flow gauge, '6 ft' on a ruler under the centre-of-gravity marker sliding along the fuselage, 'Mach 2' on the machmeter. Payoff that moves: the CG marker and the lift marker sliding back together until they line up, nose level. Then descent: the fuel runs forward again. End on the fuel back in the front tanks, loop. 3D recreation, tagged 'illustration'. Fuel figures and tank numbers only as the source gives them.",
+   "angle_vs_crowd": "This week's Concorde Shorts (5+) all retell the drooping nose; long copies get 0-95 views. The fuel that walks to the tail is the less-told moving part.",
+   "why_now": "tech_icons is 5 behind; planes is our best category (1.13x) and Concorde is the most famous airliner; the droop-nose test clip has 1.89M views on 17.3K subscribers.",
+   "oddity": "Fuel running backwards along a plane's belly into its tail while it climbs.",
+   "facets": {
+    "visible": "motion",
+    "users": "few",
+    "scale": "vehicle",
+    "odd": true,
+    "era": "past",
+    "anglo": true
+   },
+   "facts": [
+    {
+     "label": "Fuel moved during the supersonic acceleration, tons",
+     "value": 20,
+     "unit": "count",
+     "as_of": "2026-12-16",
+     "source": "Heritage Concorde",
+     "url": "https://www.heritageconcorde.com/fuel-transfer",
+     "fixed": true
+    },
+    {
+     "label": "Shift of the centre of gravity, feet",
+     "value": 6,
+     "unit": "count",
+     "as_of": "2026-12-16",
+     "source": "Heritage Concorde",
+     "url": "https://www.heritageconcorde.com/fuel-transfer",
+     "fixed": true
+    },
+    {
+     "label": "Cruise Mach number the transfer prepares for",
+     "value": 2,
+     "unit": "count",
+     "as_of": "2026-12-16",
+     "source": "Heritage Concorde",
+     "url": "https://www.heritageconcorde.com/fuel-transfer",
+     "fixed": true
+    },
+    {
+     "label": "Pumps in the aft trim tank (tank 11)",
+     "value": 4,
+     "unit": "count",
+     "as_of": "2026-12-16",
+     "source": "Heritage Concorde",
+     "url": "https://www.heritageconcorde.com/fuel-transfer",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "Heritage Concorde fuel-transfer page (read 16 Dec 2026): 'around 20 tons of fuel is moved and this results in a shift of the CG by 6ft (2meters)'; transfer continues 'during the acceleration through Mach 1 and onto eventual Mach 2'; 'The aft trim tank (Tank number 11) has four pumps'.",
+    "Second source for 20 tons / 6 ft: aerospaceweb.org Concorde History II or PBS NOVA 'Supersonic' fuel page.",
+    "The reason (centre of lift moves rearward near Mach 1): PBS NOVA or HowStuffWorks Concorde page; show it simply, no invented figure."
+   ],
+   "sources": [
+    "https://www.heritageconcorde.com/fuel-transfer",
+    "https://www.pbs.org/wgbh/nova/supersonic/fuel.html",
+    "https://aerospaceweb.org/question/planes/q0199.shtml",
+    "https://www.youtube.com/watch?v=RxHa1GX0CDI"
+   ]
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "priority": "normal",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-16",
+   "expires": "2027-03-16",
+   "status": "new",
+   "stories": [
+    "tech_icons"
+   ],
+   "id": "2026-12-16-tesla-giga-press-one-shot",
+   "category": "factories",
+   "subject": [
+    "Giga Press",
+    "Tesla"
+   ],
+   "title": "How Tesla's Giga Press squeezes a Model Y's whole rear floor into one piece instead of 70",
+   "demand": {
+    "title": "How Tesla Cars Are Made So Fast - Meet the GIGA PRESS",
+    "views": 1984474,
+    "url": "https://www.youtube.com/watch?v=fydlvpDZrAw",
+    "channel": "Tech Charge",
+    "channelSubs": 62700,
+    "outlier": 31.6
+   },
+   "hook": "This machine makes half a car's floor in one squeeze.",
+   "angle": "Frame 0: the Giga Press's two die halves, each the size of a car, closing on each other with a thud; molten aluminium shoots in and a still-glowing rear underbody is pulled out by a robot arm. Then the old way beside it: 70 stamped pieces flying in and being welded by a crowd of robots. Figures on things: '6,118 t' on the clamp-force readout, '70' on the parts bin of the old way, '1' on the new part's tag, '300' on the robot counter (said as Tesla's figure). Payoff that moves: the 70 pieces collapsing into the one casting. End on the dies opening again: loop. 3D recreation, tagged 'illustration'.",
+   "angle_vs_crowd": "This week: one Giga Press Short and a 37 s video with 16 views; the long copies (1K views) are about Berlin upgrades. Not crowded.",
+   "why_now": "tech_icons is 5 behind; Tesla is named in the format's rules and Tesla's battery can was one of our better brand Shorts (1,250 views). Exploration: category factories is untried and scale=room is a losing value (about 1 in 5 topics on purpose).",
+   "oddity": "A press as big as a house closing on molten metal and pulling out a car floor that is still glowing.",
+   "facets": {
+    "visible": "motion",
+    "users": "many",
+    "scale": "room",
+    "odd": true,
+    "era": "now",
+    "anglo": true
+   },
+   "facts": [
+    {
+     "label": "Parts the Model Y rear underbody used to be made of",
+     "value": 70,
+     "unit": "count",
+     "as_of": "2021-02-04",
+     "source": "Electrek",
+     "url": "https://electrek.co/2021/02/04/tesla-video-giga-press-in-action-producing-giant-single-piece-rear-body/",
+     "fixed": true
+    },
+    {
+     "label": "Robots the single casting removes the need for, according to Tesla CEO",
+     "value": 300,
+     "unit": "count",
+     "as_of": "2021-02-04",
+     "source": "Electrek",
+     "url": "https://electrek.co/2021/02/04/tesla-video-giga-press-in-action-producing-giant-single-piece-rear-body/",
+     "fixed": true
+    },
+    {
+     "label": "Giga Press OL 6100 CS clamping force, tonnes",
+     "value": 6118,
+     "unit": "count",
+     "as_of": "2026-12-16",
+     "source": "IDRA",
+     "url": "https://idragroup.com/sites/default/files/download/idra-catalogo-gigapress-en_0.pdf",
+     "fixed": true
+    }
+   ],
+   "verify": [
+    "Electrek 4 Feb 2021 (read 16 Dec 2026): the Model Y rear underbody 'used to be made of 70 parts'; one part removes 'the need for around 300 robots,' per CEO Elon Musk (say it as Tesla's figure); clamping force '55,000 to 61,000 kilonewtons (5,600 to 6,200 tf)'.",
+    "InsideEVs 5 Feb 2021 (read 16 Dec 2026): 'without the megacasting method, these underbodies would be made up of over 70 parts' (second source for 70).",
+    "IDRA Gigapress catalogue PDF: OL 6100 CS '60.000' kN, '6.118' ton (from web search text; the PDF returned 503 on 16 Dec). If the fact reviewer can't reach it, use Electrek's range instead and drop the single figure.",
+    "Tech Charge's subscriber count read from the channel page (62.7K; a second number on the page was 1.81K): re-check at plan time."
+   ],
+   "sources": [
+    "https://electrek.co/2021/02/04/tesla-video-giga-press-in-action-producing-giant-single-piece-rear-body/",
+    "https://insideevs.com/news/486182/tesla-model-y-giga-press-in-action-up-close/",
+    "https://idragroup.com/sites/default/files/download/idra-catalogo-gigapress-en_0.pdf",
+    "https://www.youtube.com/watch?v=fydlvpDZrAw"
    ]
   }
  ]
