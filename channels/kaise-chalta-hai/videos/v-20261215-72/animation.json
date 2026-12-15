@@ -1,0 +1,15 @@
+{
+  "beats": [
+    {"id": "hook", "before": 5, "score": 8, "problems": [], "changed": "the close on 'सिर' now shows the whole horse head with its bridle and rod down to the well head, instead of a cut-off blue slab filling the frame"},
+    {"id": "rod", "before": 6, "score": 7, "problems": ["three size changes in one beat (surface close, dive, pump)"], "changed": "opens on the whole horse head, the crank no longer jumps at the match cut, and it ends close enough on the pump that the up-and-down stroke reads"},
+    {"id": "still", "before": 6, "score": 8, "problems": [], "changed": "on 'खींचे कौन?' the camera rises out of the well to the parked pump standing over it, instead of an empty pipe"},
+    {"id": "motor", "before": 5, "score": 7, "problems": ["the counterweight close is still blocky", "motor body hides its own pulley"], "changed": "a higher view over the motor shows the belts, the pulleys now carry spokes so their spin reads, and the counterweight close keeps the whole crank and gearbox in frame"},
+    {"id": "piston", "before": 5, "score": 8, "problems": [], "changed": "camera rides with the plunger in two eased pushes (no jumps); the plunger now reads as a steel sleeve with the ball valve inside, no longer hidden behind the oil"},
+    {"id": "down", "before": 4, "score": 8, "problems": [], "changed": "the plunger no longer crashes into the bottom valve's cage; the camera follows it down, pushes in as the ball lifts and eases back to show the oil above"},
+    {"id": "up", "before": 6, "score": 8, "problems": [], "changed": "picks up exactly where the down stroke stopped; two eased moves instead of three; steel plunger visible as the ball seats and the column rises"},
+    {"id": "second", "before": 6, "score": 7, "problems": ["the oil seeping from the rock floats as large loose bubbles"], "changed": "continues the up stroke without the plunger teleporting, and glides down to the bottom valve without the jump"},
+    {"id": "payoff", "before": 5, "score": 7, "problems": ["three size changes in one beat"], "changed": "the pull-back keeps the hand pump in front of the giant pump, then moves along the front to the opening view, never panning across empty ground"}
+  ],
+  "rounds": 5,
+  "summary": "Mean 5.3 -> 7.6. Fixed the cut-off horse-head close in the hook, the plunger hitting the standing valve, camera jumps in the pump beats (the camera now rides with the plunger), plunger teleports across match cuts, the payoff's pan over empty ground, and the still beat's empty ending (now shows the parked pump). Kit (pumpjack.tsx): the plunger shows as a steel sleeve, no longer covered by the oil, and the pulleys have spokes. Still weak: blocky counterweights and loose seep bubbles in the oil sand."
+}
