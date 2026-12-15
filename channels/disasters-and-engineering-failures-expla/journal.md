@@ -24,3 +24,4 @@
 2026-12-12 waited: dd-wide-to-medium 4 of 8 a side, day 9 of 14; dd-long-title-3d 0 of 4 long, because the data isn't in. Re-check 2026-12-15.
 2026-12-13 waited: dd-wide-to-medium 4 of 8 a side, day 10 of 14; dd-long-title-3d 0 of 4 long, because the data isn't in. Re-check 2026-12-15.
 2026-12-14 waited: dd-wide-to-medium 6 of 8 a side, day 11 of 14 (judged on stayed to watch as registered; left as is mid-test); dd-long-title-3d 0 of 4 long a side; categories pending. Re-check 2026-12-17.
+2026-12-15 waited: dd-wide-to-medium 6 and 7 of 8 Shorts a side, day 12 of 14; dd-long-title-3d no long video on its on side yet. The category tool says kill promo_why_it_failed (median 18 views), but this channel's formats carry no mix, so the category loop does not apply; noted for research. Re-check 2026-12-17.
