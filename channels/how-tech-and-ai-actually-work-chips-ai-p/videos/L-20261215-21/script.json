@@ -4251,6 +4251,9 @@
         "question": {
           "word": "question"
         },
+        "about": {
+          "word": "about"
+        },
         "chatgpt": {
           "word": "chatgpt"
         }
@@ -4310,6 +4313,11 @@
             "at": "question",
             "do": "level",
             "what": "the beam steadies"
+          },
+          {
+            "at": "about",
+            "do": "pan",
+            "what": "the left phone's pan lifts a little against it"
           },
           {
             "at": "chatgpt",
@@ -6318,16 +6326,28 @@
   "thumbnail": {
     "layout": "custom",
     "engine": "3d",
-    "component": "ThumbDrop",
-    "pattern_id": "P3",
-    "words": "TINY OR *HUGE?*",
+    "component": "ThumbTower",
+    "pattern_id": "P6",
+    "words": "WHERE IT *GOES*",
+    "ring": {
+      "at": [
+        0.7,
+        0.16
+      ],
+      "r": 0.12
+    },
     "things": [
-      "one huge glowing water drop",
-      "a data-centre building pouring vapour"
+      "a data-centre building cut open",
+      "its roof cooling tower"
     ],
-    "pattern": "a scale contrast: one water drop as big as a building in front of a data centre whose roof tower steams into the night, words left",
-    "mark": "a flat-roofed data-centre hall with lit rack windows and a square cooling tower on its roof, vapour rising off it",
+    "pattern": "one labelled secret: the building cut open, its hall of racks lit, one ring round the roof tower where the water leaves as vapour",
+    "mark": "a cut-open data-centre hall: two rows of lit racks, a red and a blue pipe up to a cooling tower on the roof, water raining inside it",
     "references": [
+      {
+        "id": "oBKrR3i6jWM",
+        "views": 1024094,
+        "what": "one chip cut open and lit warm on a dark ground, INSIDE ONE CHIP in two stacked lines"
+      },
       {
         "id": "mvod11IL-Zc",
         "views": 692335,
@@ -6337,15 +6357,10 @@
         "id": "b0C56yqIkbk",
         "views": 2088044,
         "what": "a laptop with a glowing AI chip wrapped in a swirl of water on black, a three-word question"
-      },
-      {
-        "id": "oBKrR3i6jWM",
-        "views": 1024094,
-        "what": "one chip cut open and lit warm on a dark ground, INSIDE ONE CHIP in two stacked lines"
       }
     ],
     "score": 8,
-    "why": "provisional: rated after the feed check"
+    "why": "1,2,4,5,6,7,8,10 = 8; missed 3 (at feed size the ring reads round the tower's fan housing, the vapour plume beside it is faint) and 9 (the building's right end runs toward the bottom-right corner). In the feed it is the only cut-open 3D building among photos and a presenter, and WHERE IT GOES poses the title's water question without answering it"
   },
   "thumbnails": [
     {
@@ -6377,34 +6392,22 @@
           "what": "a data-centre building with an arrow up to its per-prompt water figure and a big verdict word"
         }
       ],
-      "score": 8,
-      "why": "provisional: rated after the feed check"
+      "score": 7,
+      "why": "1,2,4,6,7,9,10 = 7; missed 3 and 5 (at feed size the falling drops read as background bokeh, so DRINKS isn't shown happening) and 8 (no water visibly leaves the rack). Strong glowing hero in the feed; the QA reviewer's favourite before the drop fix"
     },
     {
       "layout": "custom",
       "engine": "3d",
-      "component": "ThumbTower",
-      "pattern_id": "P6",
-      "words": "WHERE IT *GOES*",
-      "ring": {
-        "at": [
-          0.7,
-          0.16
-        ],
-        "r": 0.12
-      },
+      "component": "ThumbDrop",
+      "pattern_id": "P3",
+      "words": "TINY OR *HUGE?*",
       "things": [
-        "a data-centre building cut open",
-        "its roof cooling tower"
+        "one huge glowing water drop",
+        "a data-centre building pouring vapour"
       ],
-      "pattern": "one labelled secret: the building cut open, its hall of racks lit, one ring round the roof tower where the water leaves as vapour",
-      "mark": "a cut-open data-centre hall: two rows of lit racks, a red and a blue pipe up to a cooling tower on the roof, water raining inside it",
+      "pattern": "a scale contrast: one water drop as big as a building in front of a data centre whose roof tower steams into the night, words left",
+      "mark": "a flat-roofed data-centre hall with lit rack windows and a square cooling tower on its roof, vapour rising off it",
       "references": [
-        {
-          "id": "oBKrR3i6jWM",
-          "views": 1024094,
-          "what": "one chip cut open and lit warm on a dark ground, INSIDE ONE CHIP in two stacked lines"
-        },
         {
           "id": "mvod11IL-Zc",
           "views": 692335,
@@ -6414,10 +6417,15 @@
           "id": "b0C56yqIkbk",
           "views": 2088044,
           "what": "a laptop with a glowing AI chip wrapped in a swirl of water on black, a three-word question"
+        },
+        {
+          "id": "oBKrR3i6jWM",
+          "views": 1024094,
+          "what": "one chip cut open and lit warm on a dark ground, INSIDE ONE CHIP in two stacked lines"
         }
       ],
       "score": 8,
-      "why": "provisional: rated after the feed check"
+      "why": "1,3,4,5,6,7,8,10 = 8; missed 2 (the drop fills about a third of the frame) and 9 (the drop's ring runs near the bottom edge). Clear scale contrast at feed size; not used as the cover because its hash is close to the Starship video's cover"
     }
   ],
   "thumbnail_pick": "a",

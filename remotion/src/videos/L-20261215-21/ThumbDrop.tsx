@@ -12,7 +12,7 @@ export default function ThumbDrop(_: ThumbProps) {
   return (
     <group>
       <SkyDome tint="#0a1426" key2="ThumbDrop" specks={2600} />
-      <ThumbCamera target={[1.6, 2.2, 0]} dist={7.4} yaw={0.12} pitch={0.08} fov={38} shift={0.3} range={7} />
+      <ThumbCamera target={[1.6, 2.6, 0]} dist={7.0} yaw={-0.35} pitch={0.32} fov={38} shift={0.3} range={7} />
       <Dust f={0} spec={{ c: [0, 2, 0], r0: 4, r1: 12, size: 0.12, n: 900, color: "#a8d8ff" }} />
       <Dots pts={city} color="#ffd59a" size={0.3} o={0.7} />
       {/* the building and its cooling tower, behind */}
