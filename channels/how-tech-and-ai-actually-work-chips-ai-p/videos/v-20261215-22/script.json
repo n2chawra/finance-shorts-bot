@@ -1,0 +1,956 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 27391,
+  "story": "tech_icons",
+  "shape": "chain-reaction",
+  "currency": "USD",
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "C",
+    "bpm": 70,
+    "look": {
+      "stage": "night",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Arms on a tower or legs on the rocket: which would you build?",
+  "feed_id": "2026-12-09-spacex-chopsticks-catch",
+  "facts": [
+    {
+      "label": "Raptor engines on the Super Heavy booster",
+      "value": 33,
+      "unit": "count",
+      "as_of": "2026-12-09",
+      "source": "SpaceX",
+      "url": "https://www.spacex.com/vehicles/starship",
+      "fixed": true
+    },
+    {
+      "label": "Engines in its centre that steer it (maneuverable)",
+      "value": 13,
+      "unit": "count",
+      "as_of": "2026-12-09",
+      "source": "SpaceX",
+      "url": "https://www.spacex.com/vehicles/starship",
+      "fixed": true
+    },
+    {
+      "label": "Year of the first booster catch by the tower's arms (Flight 5)",
+      "value": 2024,
+      "unit": "year",
+      "as_of": "2024-10-13",
+      "source": "SpaceX",
+      "url": "https://www.spacex.com/launches/starship-flight-5",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "promise",
+    "sec": 2.5,
+    "words": "Caught by *arms?*",
+    "tag": "SpaceX",
+    "angle": "question",
+    "references": [
+      {
+        "id": "RYUr-5PYA7s",
+        "views": 2347336,
+        "what": "news footage of the booster caught by the tower's arms"
+      }
+    ],
+    "pattern": "the booster held in the tower's arms at night; ours shows our 3D tower and booster and asks in three words"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "SpaceX's biggest booster doesn't land on legs.",
+      "events": {
+        "spacex": {
+          "word": "SpaceX's"
+        },
+        "biggest": {
+          "word": "biggest"
+        },
+        "booster": {
+          "word": "booster"
+        },
+        "land": {
+          "word": "land"
+        },
+        "legs": {
+          "word": "legs"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the launch pad at night, the steel booster dropping toward the tower on its lit engines, the two arms open beside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hero"
+          },
+          {
+            "at": "booster",
+            "size": "medium",
+            "on": "low"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spacex",
+            "what": "the booster drops toward the tower, SPACEX writes on beside it"
+          },
+          {
+            "at": "biggest",
+            "what": "its engine flames flare as it slows"
+          },
+          {
+            "at": "booster",
+            "what": "the camera glides down a little to its base as it sinks beside the open arms"
+          },
+          {
+            "at": "land",
+            "what": "ghost landing legs fold out under its base"
+          },
+          {
+            "at": "legs",
+            "what": "the ghost legs turn red and fold away: no legs, only flames"
+          }
+        ],
+        "things": [
+          "Super Heavy booster",
+          "catch tower",
+          "two arms",
+          "launch pad",
+          "engine flames"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt"
+      },
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": "spacex"
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Its launch tower reaches out and catches it, with two giant arms.",
+      "events": {
+        "launch": {
+          "word": "launch"
+        },
+        "tower": {
+          "word": "tower"
+        },
+        "reaches": {
+          "word": "reaches"
+        },
+        "catches": {
+          "word": "catches"
+        },
+        "giant": {
+          "word": "giant"
+        },
+        "arms": {
+          "word": "arms"
+        }
+      },
+      "params": {
+        "component": "Promise",
+        "place": [
+          "the same pad at night, the tower beside the falling booster"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "low"
+          },
+          {
+            "at": "reaches",
+            "size": "close",
+            "on": "arms"
+          }
+        ],
+        "moments": [
+          {
+            "at": "launch",
+            "what": "the tower's two arms start to swing in toward the booster"
+          },
+          {
+            "at": "tower",
+            "what": "the tower's beacon flashes and its arms light"
+          },
+          {
+            "at": "reaches",
+            "what": "the arms swing further in"
+          },
+          {
+            "at": "catches",
+            "what": "the booster settles down between the arms as they close round it"
+          },
+          {
+            "at": "giant",
+            "what": "the arms close shut"
+          },
+          {
+            "at": "arms",
+            "what": "close on the two arms holding the booster's top"
+          }
+        ],
+        "things": [
+          "catch tower",
+          "two arms",
+          "booster",
+          "launch mount"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt",
+        "shows": "The tower's two arms swing in on their hinges and close round the falling booster's top."
+      }
+    },
+    {
+      "id": "engines",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Under its skirt sit {fact1} engines. Coming home, only the middle ones fire, and {fact2} of them can swivel.",
+      "events": {
+        "skirt": {
+          "word": "skirt"
+        },
+        "engines": {
+          "word": "engines"
+        },
+        "coming": {
+          "word": "Coming"
+        },
+        "middle": {
+          "word": "middle"
+        },
+        "fire": {
+          "word": "fire"
+        },
+        "swivel": {
+          "word": "swivel"
+        },
+        "sit": {
+          "word": "sit"
+        },
+        "home": {
+          "word": "home"
+        },
+        "only": {
+          "word": "only"
+        },
+        "them": {
+          "word": "them"
+        },
+        "under": {
+          "word": "Under"
+        }
+      },
+      "params": {
+        "component": "Engines",
+        "place": [
+          "under the booster's base, looking up at its engine rings through a see-through skirt"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "base"
+          },
+          {
+            "at": "sit",
+            "size": "close",
+            "on": "rings"
+          },
+          {
+            "at": "fire",
+            "size": "medium",
+            "on": "base"
+          }
+        ],
+        "moments": [
+          {
+            "at": "under",
+            "what": "the camera looks up at the booster's base as it slides overhead"
+          },
+          {
+            "at": "skirt",
+            "what": "the skirt turns to glass and the engine rings show inside"
+          },
+          {
+            "at": "sit",
+            "what": "the inner ring of engines lights"
+          },
+          {
+            "at": "engines",
+            "what": "every engine lights in turn, the count sign beside them"
+          },
+          {
+            "at": "coming",
+            "what": "the outer ring goes dark"
+          },
+          {
+            "at": "home",
+            "what": "the booster tips slightly as it falls, the camera following its base"
+          },
+          {
+            "at": "only",
+            "what": "the inner ring dims to wait, the middle three stay lit"
+          },
+          {
+            "at": "middle",
+            "what": "the middle engines glow blue"
+          },
+          {
+            "at": "fire",
+            "what": "their flames light"
+          },
+          {
+            "at": "swivel",
+            "what": "the middle engines tilt one way and the other, the count sign on them"
+          },
+          {
+            "at": "them",
+            "what": "the middle engines start to rock in their mounts"
+          }
+        ],
+        "things": [
+          "engine skirt",
+          "engine bells",
+          "centre engines",
+          "count signs"
+        ],
+        "fig": {
+          "engines": "{fact1}",
+          "centre": "{fact2}"
+        },
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt",
+        "shows": "The skirt turns to glass, the outer ring of engines goes dark and the middle engines fire and tilt from side to side.",
+        "studied": "R-x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "steer",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Swivelling, they tip the flames and push the booster sideways, into the gap between the open arms.",
+      "events": {
+        "swivelling": {
+          "word": "Swivelling"
+        },
+        "tip": {
+          "word": "tip"
+        },
+        "flames": {
+          "word": "flames"
+        },
+        "push": {
+          "word": "push"
+        },
+        "sideways": {
+          "word": "sideways"
+        },
+        "gap": {
+          "word": "gap"
+        },
+        "arms": {
+          "word": "arms"
+        }
+      },
+      "params": {
+        "component": "Steer",
+        "place": [
+          "above the pad, the booster sliding sideways toward the tower on tilted flames"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "scene"
+          },
+          {
+            "at": "gap",
+            "size": "medium",
+            "on": "gap"
+          }
+        ],
+        "moments": [
+          {
+            "at": "swivelling",
+            "what": "the middle engines tilt"
+          },
+          {
+            "at": "tip",
+            "what": "the flames lean over"
+          },
+          {
+            "at": "flames",
+            "what": "the flames push against the air, glowing"
+          },
+          {
+            "at": "push",
+            "what": "the booster slides sideways"
+          },
+          {
+            "at": "sideways",
+            "what": "it drifts across toward the tower"
+          },
+          {
+            "at": "gap",
+            "what": "the gap between the open arms lights"
+          },
+          {
+            "at": "arms",
+            "what": "the booster lines up in the gap, between the arms"
+          }
+        ],
+        "things": [
+          "booster",
+          "tilted engine flames",
+          "tower",
+          "open arms"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt",
+        "shows": "The middle engines tilt their flames and push the booster sideways until it hangs in the gap between the tower's open arms."
+      }
+    },
+    {
+      "id": "carriage",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The arms ride a carriage up the tower, to meet the booster at just the right height.",
+      "events": {
+        "arms": {
+          "word": "arms"
+        },
+        "ride": {
+          "word": "ride"
+        },
+        "carriage": {
+          "word": "carriage"
+        },
+        "tower": {
+          "word": "tower"
+        },
+        "meet": {
+          "word": "meet"
+        },
+        "height": {
+          "word": "height"
+        },
+        "up": {
+          "word": "up"
+        },
+        "right": {
+          "word": "right"
+        },
+        "booster": {
+          "word": "booster"
+        },
+        "the": {
+          "word": "the"
+        }
+      },
+      "params": {
+        "component": "Carriage",
+        "place": [
+          "up the tower's lattice face, the arm carriage climbing its track"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "towerWide"
+          },
+          {
+            "at": "meet",
+            "size": "medium",
+            "on": "meet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "arms",
+            "what": "the two open arms on the tower light"
+          },
+          {
+            "at": "the",
+            "what": "the carriage's locks release with a jolt"
+          },
+          {
+            "at": "ride",
+            "what": "the carriage starts to climb"
+          },
+          {
+            "at": "carriage",
+            "what": "the carriage slides up the track"
+          },
+          {
+            "at": "up",
+            "what": "the arms rise past the tower's floors"
+          },
+          {
+            "at": "tower",
+            "what": "the camera pulls out up the tower's length"
+          },
+          {
+            "at": "booster",
+            "what": "the booster's flames flare as it slows"
+          },
+          {
+            "at": "meet",
+            "what": "the booster sinks to the arms' level"
+          },
+          {
+            "at": "right",
+            "what": "the arms swing in a little toward the booster's top"
+          },
+          {
+            "at": "height",
+            "what": "the carriage stops at the booster's top, a guide line between them"
+          }
+        ],
+        "things": [
+          "tower lattice",
+          "arm carriage",
+          "two arms",
+          "booster top"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt",
+        "shows": "The carriage slides up the tower with both arms on it and stops level with the top of the falling booster."
+      }
+    },
+    {
+      "id": "first",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "In {fact3}, they caught one on SpaceX's very first try. So how do two arms hold a whole rocket?",
+      "events": {
+        "caught": {
+          "word": "caught"
+        },
+        "very": {
+          "word": "very"
+        },
+        "first": {
+          "word": "first"
+        },
+        "try": {
+          "word": "try"
+        },
+        "arms": {
+          "word": "arms"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "in": {
+          "word": "In"
+        },
+        "they": {
+          "word": "they"
+        },
+        "how": {
+          "word": "how"
+        },
+        "hold": {
+          "word": "hold"
+        },
+        "whole": {
+          "word": "whole"
+        }
+      },
+      "params": {
+        "component": "First",
+        "place": [
+          "the pad from across the water at night, the booster held in the tower"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "catch"
+          },
+          {
+            "at": "first",
+            "size": "medium",
+            "on": "pad"
+          }
+        ],
+        "moments": [
+          {
+            "at": "in",
+            "what": "the year sign writes on over the pad"
+          },
+          {
+            "at": "they",
+            "what": "the arms start to swing in round the booster"
+          },
+          {
+            "at": "caught",
+            "what": "the arms clamp shut round the booster on the tower"
+          },
+          {
+            "at": "very",
+            "what": "the year sign over the pad flashes"
+          },
+          {
+            "at": "first",
+            "what": "the camera pulls back to the whole tower and booster"
+          },
+          {
+            "at": "try",
+            "what": "steam drifts off the booster's engines"
+          },
+          {
+            "at": "arms",
+            "what": "the two arms light"
+          },
+          {
+            "at": "how",
+            "what": "the arms ease open a little"
+          },
+          {
+            "at": "hold",
+            "what": "the arms close again, the booster jolting on them"
+          },
+          {
+            "at": "whole",
+            "what": "the booster lights from base to top"
+          },
+          {
+            "at": "rocket",
+            "what": "the camera settles wide on the whole rocket in the tower"
+          }
+        ],
+        "things": [
+          "catch tower",
+          "booster held in the arms",
+          "year sign",
+          "sea"
+        ],
+        "fig": {
+          "year": "{fact3}"
+        },
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt"
+      }
+    },
+    {
+      "id": "pins",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "They never squeeze the steel tank. They swing shut just under two small pins near its top.",
+      "events": {
+        "never": {
+          "word": "never"
+        },
+        "squeeze": {
+          "word": "squeeze"
+        },
+        "tank": {
+          "word": "tank"
+        },
+        "swing": {
+          "word": "swing"
+        },
+        "pins": {
+          "word": "pins"
+        },
+        "top": {
+          "word": "top"
+        },
+        "steel": {
+          "word": "steel"
+        },
+        "shut": {
+          "word": "shut"
+        },
+        "small": {
+          "word": "small"
+        }
+      },
+      "params": {
+        "component": "Pins",
+        "place": [
+          "up close at the booster's top beside the tower, the arms closing in"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "top"
+          },
+          {
+            "at": "small",
+            "size": "close",
+            "on": "pin"
+          }
+        ],
+        "moments": [
+          {
+            "at": "never",
+            "what": "the arms stop short of the tank, a gap glowing between"
+          },
+          {
+            "at": "squeeze",
+            "what": "the steel tank lights, untouched"
+          },
+          {
+            "at": "steel",
+            "what": "the arms ease back out from the tank"
+          },
+          {
+            "at": "tank",
+            "what": "the arms open a little"
+          },
+          {
+            "at": "swing",
+            "what": "the arms swing shut under the pins"
+          },
+          {
+            "at": "shut",
+            "what": "the arms lock closed with a jolt"
+          },
+          {
+            "at": "small",
+            "what": "the booster sinks a hair toward the arms"
+          },
+          {
+            "at": "pins",
+            "what": "the two pins light on the booster's sides"
+          },
+          {
+            "at": "top",
+            "what": "the camera rises to the booster's top, the pins over the arms"
+          }
+        ],
+        "things": [
+          "booster top",
+          "catch pins",
+          "two arms",
+          "steel tank"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt",
+        "shows": "The arms swing shut just below the two pins sticking out of the booster's top, never touching the tank."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "The pins drop onto rails along the arms, and the whole booster hangs there, engines steaming.",
+      "events": {
+        "pins": {
+          "word": "pins"
+        },
+        "drop": {
+          "word": "drop"
+        },
+        "rails": {
+          "word": "rails"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "hangs": {
+          "word": "hangs"
+        },
+        "steaming": {
+          "word": "steaming"
+        },
+        "arms": {
+          "word": "arms"
+        },
+        "there": {
+          "word": "there"
+        },
+        "engines": {
+          "word": "engines"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "at the pins on the arms, then the whole booster hanging in the tower"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "pin"
+          },
+          {
+            "at": "whole",
+            "size": "medium",
+            "on": "hang"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pins",
+            "what": "the pins light over the arms' rails"
+          },
+          {
+            "at": "drop",
+            "what": "the booster sinks and its pins drop onto the rails"
+          },
+          {
+            "at": "rails",
+            "what": "the rails flash as they take its weight"
+          },
+          {
+            "at": "whole",
+            "what": "the camera pulls out to the whole booster"
+          },
+          {
+            "at": "hangs",
+            "what": "the booster hangs still in the arms, swaying once"
+          },
+          {
+            "at": "steaming",
+            "what": "steam drifts off its engines below"
+          },
+          {
+            "at": "arms",
+            "what": "the arms dip a little as they take the booster's weight"
+          },
+          {
+            "at": "there",
+            "what": "the booster swings back to still"
+          },
+          {
+            "at": "engines",
+            "what": "the engines glow as they cool"
+          }
+        ],
+        "things": [
+          "catch pins",
+          "arm rails",
+          "booster",
+          "tower",
+          "steam"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt",
+        "shows": "The booster sinks, its two pins drop onto the rails on top of the arms, and it hangs there swaying once."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Arms on a tower or legs on the rocket: which would you build?",
+      "events": {
+        "arms": {
+          "word": "Arms"
+        },
+        "tower": {
+          "word": "tower"
+        },
+        "legs": {
+          "word": "legs"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "build": {
+          "word": "build"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the pad at night, the booster lifting off the arms and dropping back toward the tower as in the first frame"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "arms"
+          },
+          {
+            "at": "legs",
+            "size": "medium",
+            "on": "mid"
+          }
+        ],
+        "moments": [
+          {
+            "at": "arms",
+            "what": "the arms light around the booster"
+          },
+          {
+            "at": "tower",
+            "what": "the tower's beacon flashes"
+          },
+          {
+            "at": "legs",
+            "what": "the camera glides back to the whole booster as ghost landing legs fold out under it"
+          },
+          {
+            "at": "rocket",
+            "what": "the ghost legs fade"
+          },
+          {
+            "at": "build",
+            "what": "the arms swing open and the booster lifts back up above them, engines lit, as in the first frame"
+          }
+        ],
+        "things": [
+          "booster",
+          "tower",
+          "arms",
+          "ghost landing legs"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "SpaceX Starship page (Super Heavy: 33 Raptor engines, 13 maneuverable in the centre, 20 round the perimeter) and Starship Flight 5 (13 Oct 2024): the booster's landing burn steers it to the launch and catch tower, whose two arms on a moving carriage close and catch it by its catch pins on the first attempt"
+      }
+    }
+  ]
+}
