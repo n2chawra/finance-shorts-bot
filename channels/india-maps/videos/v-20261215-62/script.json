@@ -1,0 +1,480 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38214,
+ "story": "borders_strategy",
+ "shape": "reveal",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "field",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Us ghar mein aap kahan sote? Comment karo",
+ "feed_id": "2026-12-08-longwa-house-two-countries",
+ "facts": [
+  {
+   "label": "India-Myanmar border, Arunachal Pradesh stretch, km",
+   "value": 520,
+   "unit": "km",
+   "as_of": "2024-02-06",
+   "source": "Ministry of Home Affairs",
+   "url": "https://www.thehansindia.com/posts/index/Hans/2017-07-09/India-Myanmar-Border-Management/311243",
+   "fixed": true
+  },
+  {
+   "label": "India-Myanmar border, Nagaland stretch, km",
+   "value": 215,
+   "unit": "km",
+   "as_of": "2024-02-06",
+   "source": "Ministry of Home Affairs",
+   "url": "https://www.thehansindia.com/posts/index/Hans/2017-07-09/India-Myanmar-Border-Management/311243",
+   "fixed": true
+  },
+  {
+   "label": "India-Myanmar border, Manipur stretch, km",
+   "value": 398,
+   "unit": "km",
+   "as_of": "2024-02-06",
+   "source": "Ministry of Home Affairs",
+   "url": "https://www.thehansindia.com/posts/index/Hans/2017-07-09/India-Myanmar-Border-Management/311243",
+   "fixed": true
+  },
+  {
+   "label": "India-Myanmar border, Mizoram stretch, km",
+   "value": 510,
+   "unit": "km",
+   "as_of": "2024-02-06",
+   "source": "Ministry of Home Affairs",
+   "url": "https://www.thehansindia.com/posts/index/Hans/2017-07-09/India-Myanmar-Border-Management/311243",
+   "fixed": true
+  },
+  {
+   "label": "Total India-Myanmar border, km",
+   "value": 1643,
+   "unit": "km",
+   "as_of": "2024-02-06",
+   "source": "Ministry of Home Affairs",
+   "url": "https://www.outlookindia.com/national/india-myanmar-fencing-amit-shah-fmr",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "लोंगवा",
+ "studied_skip": "borders drawn with the map's own trace and BorderLine on their words; no territory changes hands",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "Ek ghar, *do desh*",
+  "figure": "",
+  "tag": "Longwa",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Nagaland and Myanmar on India's official map with a cooking pot and a bed either side of the border line"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "लोंगवा में खाना म्यांमार में, नींद भारत में?",
+   "events": {
+    "longwa": {
+     "word": "लोंगवा"
+    },
+    "khana": {
+     "word": "खाना"
+    },
+    "myanmar": {
+     "word": "म्यांमार"
+    },
+    "neend": {
+     "word": "नींद"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's official map close on Nagaland, painted, with Myanmar beside it under its flag; Longwa's pin on the border line, a cooking pot on the Myanmar side and a bed on the India side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "longwa",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "longwa",
+      "what": "Nagaland traces bright, Longwa's pin drops on the border and the camera pushes in"
+     },
+     {
+      "at": "khana",
+      "what": "a steaming cooking pot drops on the Myanmar side of the line"
+     },
+     {
+      "at": "myanmar",
+      "what": "Myanmar's flag waves up inside Myanmar"
+     },
+     {
+      "at": "neend",
+      "what": "a bed with a pillow drops on the India side of the line"
+     }
+    ],
+    "things": [
+     "india official map",
+     "nagaland",
+     "myanmar with its flag",
+     "longwa pin",
+     "cooking pot",
+     "bed",
+     "border line"
+    ],
+    "fig": {},
+    "labels": {
+     "longwa": "लोंगवा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "longwa"
+    }
+   ]
+  },
+  {
+   "id": "border",
+   "role": "promise",
+   "transition": "match",
+   "say": "नागालैंड की म्यांमार वाली सीमा, {fact2} लंबी है।",
+   "events": {
+    "nagaland2": {
+     "word": "नागालैंड"
+    },
+    "seema": {
+     "word": "सीमा"
+    },
+    "lambi": {
+     "word": "लंबी"
+    }
+   },
+   "params": {
+    "component": "Border",
+    "place": "India's official map, Nagaland close: its border with Myanmar draws itself as a bright line from north to south, a sign on it with its length",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "seema",
+      "size": "medium"
+     },
+     {
+      "sec": 2.6,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nagaland2",
+      "what": "Nagaland pulses, the pot and bed shrink back into Longwa's pin"
+     },
+     {
+      "at": "seema",
+      "what": "the Nagaland stretch of the Myanmar border draws itself bright, north to south"
+     },
+     {
+      "at": "lambi",
+      "what": "a length sign drops on the line with its figure"
+     }
+    ],
+    "things": [
+     "nagaland",
+     "nagaland border stretch",
+     "length sign",
+     "longwa pin"
+    ],
+    "fig": {
+     "len": "{fact2}"
+    },
+    "labels": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "line",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर लोंगवा में यही लकीर, एक घर के बीच से गुज़रती है।",
+   "events": {
+    "par": {
+     "word": "पर"
+    },
+    "longwa2": {
+     "word": "लोंगवा"
+    },
+    "lakeer": {
+     "word": "लकीर"
+    },
+    "ghar": {
+     "word": "घर"
+    },
+    "beech": {
+     "word": "बीच"
+    }
+   },
+   "params": {
+    "component": "Line",
+    "place": "India's official map close on Nagaland's lit stretch of the Myanmar border, diving to Longwa's pin where a thatched house rises on the line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "longwa2",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "the camera starts down the Nagaland stretch towards Longwa"
+     },
+     {
+      "at": "longwa2",
+      "what": "the camera dives to Longwa's pin"
+     },
+     {
+      "at": "lakeer",
+      "what": "the border line under the pin flashes"
+     },
+     {
+      "at": "ghar",
+      "what": "a thatched house rises right on the line"
+     },
+     {
+      "at": "beech",
+      "what": "the border line runs down through the middle of the house, splitting it"
+     }
+    ],
+    "things": [
+     "nagaland border stretch",
+     "longwa pin",
+     "thatched house",
+     "border line"
+    ],
+    "fig": {},
+    "labels": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "house",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "ये गाँव के मुखिया का घर है। वो खुद कहते हैं, मैं खाना म्यांमार में खाता हूँ, और सोता भारत में।",
+   "events": {
+    "mukhiya": {
+     "word": "मुखिया"
+    },
+    "khud": {
+     "word": "खुद"
+    },
+    "khana2": {
+     "word": "खाना"
+    },
+    "myanmar2": {
+     "word": "म्यांमार"
+    },
+    "sota": {
+     "word": "सोता"
+    },
+    "bharat": {
+     "word": "भारत"
+    }
+   },
+   "params": {
+    "component": "House",
+    "place": "Longwa at street height on a green hill: the chief's long thatched house with the border drawn on the ground through its middle, the kitchen fire on the Myanmar side, a bed on the India side, both flags on poles",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "khana2",
+      "size": "close"
+     },
+     {
+      "at": "sota",
+      "size": "close"
+     },
+     {
+      "at": "bharat",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mukhiya",
+      "what": "the long thatched house stands on the hill with the border painted on the ground through its door"
+     },
+     {
+      "at": "khud",
+      "what": "the chief steps out of the door onto the line"
+     },
+     {
+      "at": "khana2",
+      "what": "the camera moves to the kitchen side where the fire flares under a pot"
+     },
+     {
+      "at": "myanmar2",
+      "what": "Myanmar's flag waves up on its pole"
+     },
+     {
+      "at": "sota",
+      "what": "the camera slides across the line to the bed side, the lamp lights"
+     },
+     {
+      "at": "bharat",
+      "what": "India's flag waves up on its pole"
+     }
+    ],
+    "things": [
+     "longhouse",
+     "border line on ground",
+     "kitchen fire",
+     "cooking pot",
+     "bed",
+     "two flag poles",
+     "village chief"
+    ],
+    "fig": {},
+    "labels": {
+     "myanmar": "म्यांमार",
+     "india": "भारत"
+    },
+    "moment": "none: a village scene at street height, not a map event"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "ये लकीर अरुणाचल से मिज़ोरम तक, कुल {fact5}। आप होते, तो किस तरफ़ सोते?",
+   "events": {
+    "lakeer2": {
+     "word": "लकीर"
+    },
+    "arunachal": {
+     "word": "अरुणाचल"
+    },
+    "mizoram": {
+     "word": "मिज़ोरम"
+    },
+    "kul": {
+     "word": "कुल"
+    },
+    "aap": {
+     "word": "आप"
+    },
+    "taraf": {
+     "word": "तरफ़"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "the chief's house shrinking into Longwa's pin as the camera pulls up over the whole north-east; the border's light runs from Arunachal Pradesh to Mizoram with the total on a road sign, then the camera dives back to Longwa's pot and bed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "lakeer2",
+      "size": "wide"
+     },
+     {
+      "sec": 3.6,
+      "size": "wide"
+     },
+     {
+      "sec": 4.8,
+      "size": "wide"
+     },
+     {
+      "at": "aap",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lakeer2",
+      "what": "the house shrinks into Longwa's pin as the camera pulls up"
+     },
+     {
+      "at": "arunachal",
+      "what": "the border's light starts at Arunachal Pradesh, which lights up"
+     },
+     {
+      "at": "mizoram",
+      "what": "the light reaches Mizoram, lighting Nagaland, Manipur and Mizoram on the way"
+     },
+     {
+      "at": "kul",
+      "what": "the total sign drops on the border"
+     },
+     {
+      "at": "aap",
+      "what": "the camera dives back to Longwa and the bed and pot pop back either side of the line"
+     },
+     {
+      "at": "taraf",
+      "what": "the bed and the pot bounce in turn"
+     }
+    ],
+    "things": [
+     "four north-east states",
+     "myanmar border",
+     "total sign",
+     "longwa pin",
+     "cooking pot",
+     "bed"
+    ],
+    "fig": {
+     "total": "{fact5}"
+    },
+    "labels": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

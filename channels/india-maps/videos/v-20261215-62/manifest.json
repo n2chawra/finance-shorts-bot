@@ -1,0 +1,481 @@
+{
+  "id": "v-20261215-62",
+  "createdAt": "2026-12-15T04:02:37.466176+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Longwa, Nagaland: the village chief's house the India-Myanmar border runs through, on a 1,643 km border shared by four states",
+    "category": "borders-strategy",
+    "reach": "local",
+    "feed_id": "2026-12-08-longwa-house-two-countries",
+    "map_answer": "India's eastern border with Myanmar drawing itself down four states (Arunachal Pradesh, Nagaland, Manipur, Mizoram) with each stretch's length on a sign, then the camera diving into Nagaland's Mon district to Longwa, where the border line runs through the village chief's house",
+    "facets": {
+      "places": [
+        "Longwa",
+        "Nagaland",
+        "Myanmar"
+      ],
+      "region": "south_asia",
+      "scale": "local",
+      "fame": "obscure",
+      "change": "oddity",
+      "stakes": "local",
+      "era": "now",
+      "anglo": false
+    }
+  },
+  "title": "Myanmar mein khana, India mein neend? Longwa 🏠",
+  "description": "Nagaland ke Longwa gaon mein ek ghar ke beech se India-Myanmar border kaise guzarta hai?\nSources: Ministry of Home Affairs.\nनक्शे सरल किए गए हैं; भारत की सीमाएँ भारत के आधिकारिक नक्शे के अनुसार। Maps simplified; India's borders as on India's official map. Facts from the sources named in the description. \"अगर\" (what-if) वीडियो काल्पनिक हैं, असली आँकड़ों पर; What-if videos are hypothetical, built on real figures.",
+  "hashtags": [
+    "#Shorts",
+    "#IndiaMap",
+    "#Longwa",
+    "#Nagaland",
+    "#Myanmar"
+  ],
+  "hookStyle": "question",
+  "cta": "Us ghar mein aap kahan sote? Comment karo",
+  "seed": 38214,
+  "style": {
+    "palette": "forest",
+    "genre": "monsoon",
+    "key": "D",
+    "bpm": 96,
+    "look": {
+      "stage": "field",
+      "header": "chalk",
+      "holder": "sign",
+      "entrance": "draw"
+    },
+    "voice": "parler:Rohit",
+    "arms": {
+      "length": "25-50",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "parler:Rohit",
+    "base_speed": 1.5,
+    "cast": {
+      "narrator": "parler:Rohit",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "लोंगवा में खाना म्यांमार में, नींद भारत में?",
+        "start": 0.4,
+        "seconds": 2.89,
+        "window": 3.77,
+        "fill": 0.767
+      },
+      {
+        "scene": "border",
+        "text": "नागालैंड की म्यांमार वाली सीमा, 215 km लंबी है।",
+        "start": 4.07,
+        "seconds": 4.43,
+        "window": 5.2,
+        "fill": 0.852
+      },
+      {
+        "scene": "line",
+        "text": "पर लोंगवा में यही लकीर, एक घर के बीच से गुज़रती है।",
+        "start": 9.27,
+        "seconds": 3.3,
+        "window": 4.07,
+        "fill": 0.811
+      },
+      {
+        "scene": "house",
+        "text": "ये गाँव के मुखिया का घर है। वो खुद कहते हैं, मैं खाना म्यांमार में खाता हूँ, और सोता भारत में।",
+        "start": 13.33,
+        "seconds": 5.72,
+        "window": 6.47,
+        "fill": 0.884
+      },
+      {
+        "scene": "loop",
+        "text": "ये लकीर अरुणाचल से मिज़ोरम तक, कुल 1,643 km। आप होते, तो किस तरफ़ सोते?",
+        "start": 19.8,
+        "seconds": 7.54,
+        "window": 8.3,
+        "fill": 0.908
+      }
+    ]
+  },
+  "durationSec": 28,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.4,
+    "lufs": -14.2,
+    "music_under_voice_db": 30.0,
+    "sfx_under_voice_db": 13.0
+  },
+  "experiments": {
+    "im-claim-hook-2": "off"
+  },
+  "heard": {
+    "hookVoice": "parler:Rohit",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 0 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-check after restructure (hook, border, line, house, loop): new 'line' beat true (Longwa is on Nagaland's stretch; border runs through the Angh's house per Outlook Traveller, AP via The Star 2025); new loop 'Arunachal to Mizoram, total 1,643 km' true (Outlook India, Amit Shah 6 Feb 2024; MHA annual reports list the four states); 215 km confirmed on MHA reports; chief's quote still attributed; hook still a question. Note: facts 1, 3, 4 are no longer said and can be dropped from script facts."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Restructured Longwa Short reads as one story: frame 0 has the pot and bed either side of Longwa's pin; Nagaland's 215 km on its sign; the line dives to the thatched house on the border; the chief at his split house with both flags, bed and fire; the 1,643 km total once in the loop and back to the hook frame. 28 s, layout and craft clean, audio on target. Fresh animation.json scores this script (mean 7.6) and matches the stills.",
+        "[minor] loop 20-25 s: the pull-up from the house and the dive back to Longwa are still big zooms (the animator flags it too). Smaller camera steps would read smoother.",
+        "[minor] The video has about three places (Nagaland map, Longwa street, wide north-east map). Each beat changes picture, but a fourth place (e.g. a close inside the house at the border line) would match our best.",
+        "fingerprint: b13170aee447cdb3.c08e788ae02e37a3"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-15T02:11:25.922056+00:00",
+      "finishedAt": "2026-12-15T02:11:25.922056+00:00",
+      "notes": [
+        "music genre 'monsoon' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T02:12:23.627498+00:00",
+      "finishedAt": "2026-12-15T02:12:23.627498+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-15T02:13:27.424103+00:00",
+      "finishedAt": "2026-12-15T02:13:27.424103+00:00",
+      "notes": [
+        "Facts confirmed: 1,643 km total on Outlook India (Amit Shah, 6 Feb 2024; also Irish Times, India TV); state stretches 520/215/398/510 km not on the cited Hans India page but confirmed by search on MHA's own annual reports (mha.gov.in AnnualReport 2019-20, 2023-24: 'passes through Arunachal Pradesh (520 km), Nagaland (215 km), Manipur (398 km) and Mizoram (510 km)'); chief's quote 'I eat in Myanmar and sleep in India' is Longwa's Angh Tonyei Phawang (AP via The Star, 28 Feb 2025), border through his house per Outlook Traveller; attributed as his own words; no FMR/security claim; official map only; disclaimer ends description. Note: point facts 1-4 url at the MHA annual report next time."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T02:34:29.544140+00:00",
+      "finishedAt": "2026-12-15T02:43:56.617343+00:00",
+      "notes": [
+        "fingerprint: 70007b8581ac2600.e07a200c0bf641fc",
+        "1.9 s with nothing new on screen in beat 'whole' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 4.8 s; keep it to 4 s or less",
+        "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "warning: beat 'whole' runs 7.9 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-15T02:44:24.302294+00:00",
+      "finishedAt": "2026-12-15T02:44:24.302294+00:00",
+      "notes": [
+        "beat 'whole'.events.seema3: the word 'सीमा' is said 0 time(s) in this beat's line, not 1",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T02:45:47.623205+00:00",
+      "finishedAt": "2026-12-15T02:45:47.623205+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-15T02:47:15.738245+00:00",
+      "finishedAt": "2026-12-15T02:47:15.738245+00:00",
+      "notes": [
+        "Re-check after hook shortened to 'लोंगवा में खाना म्यांमार में, नींद भारत में?': still a question previewing the Angh's own quote (Tonyei Phawang, AP via The Star 2025), attributed in the house beat; Nagaland is named in the border beat; no new claim. All facts as before: 1,643 km total (Outlook India, Amit Shah 6 Feb 2024); 520/215/398/510 km confirmed by search on MHA annual reports; disclaimer ends description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T02:47:08.125464+00:00",
+      "finishedAt": "2026-12-15T02:52:43.270584+00:00",
+      "notes": [
+        "fingerprint: 390d07f07e153284.78228a111e5ee1ec",
+        "39 s, forest/monsoon (preview only)",
+        "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "warning: beat 'whole' runs 7.9 s with 3.9 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:09:39.878115+00:00",
+      "finishedAt": "2026-12-15T03:09:39.878115+00:00",
+      "notes": [
+        "Mean 5.4 → 7.6: signs drop on their spoken figures, each state's border stretch draws on, the chief steps out and talks, the loop closes on the hook frame, the South camera jump is fixed; Whole's dive is still a big zoom."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:09:55.327609+00:00",
+      "finishedAt": "2026-12-15T03:12:36.710389+00:00",
+      "notes": [
+        "fingerprint: 390d07f07e153284.2437b7e279de29fe",
+        "text '510 km' at 17.4 s is 27 px, below the 44 px minimum",
+        "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "warning: beat 'whole' runs 7.9 s with 3.9 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:12:46.947157+00:00",
+      "finishedAt": "2026-12-15T03:15:07.091004+00:00",
+      "notes": [
+        "fingerprint: 390d07f07e153284.992a8db9a294639e",
+        "39 s, forest/monsoon (preview only)",
+        "note: 15 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 49% of the video; between 50% and 85%",
+        "warning: beat 'whole' runs 7.9 s with 3.9 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:15:49.199139+00:00",
+      "finishedAt": "2026-12-15T03:15:49.199139+00:00",
+      "notes": [
+        "[script] Repeats lesson 3, which is also the lesson-2 pattern (the answer waits). The hook asks how Longwa eats in Myanmar and sleeps in India, then beats arunachal and south (9-19 s: 'उत्तर में अरुणाचल प्रदेश की सीमा, 520 km', 'दक्षिण में मणिपुर, 398 km, और मिज़ोरम, 510 km') leave Nagaland and Longwa for three other states' border lengths nobody asked about. The 10 s and 15 s stills ride away from Longwa's pin to orange Arunachal and blue/purple Manipur/Mizoram, and the answer (the line through the chief's house) waits until 22-33 s. Fix: keep beats 2-4 on Longwa: the line through the village and the house, Mon district, the chief. The four-state 1,643 km pile-on comes after the house, in one line at most.",
+        "[minor] 0.0 s: frame 0 shows only Nagaland, Longwa's pin and the Myanmar flag fill. The pot and bed the question is about arrive about 1-2 s in (lesson 4: put them on frame 0, as the 35 s still does).",
+        "[minor] 10.0 s: Arunachal starts as a plain orange disc before its shape paints in. It reads as a placeholder for a moment.",
+        "[minor] 20.0 s: the caption's greyed upcoming words ('1,643 km की') sit over the Myanmar flag's white star and are hard to read until they light up.",
+        "[minor] house beat 27-29 s: the first third is an empty hill with two bare poles and a dashed line. The house and chief come in later; the beat could open on the house.",
+        "[minor] render.json craft note: 15 s without a close or extreme shot (the map rides from 4 s to 19 s). A close on the Longwa pin or the house would fix it along with the script change.",
+        "[minor] animation.json scores arunachal 7 and south 8. The animation in them is fine, but they are the beats that break lesson 3; the animator scores motion, not story."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:17:12.569244+00:00",
+      "finishedAt": "2026-12-15T03:17:12.569244+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 0 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:22:00.026224+00:00",
+      "finishedAt": "2026-12-15T03:22:00.026224+00:00",
+      "notes": [
+        "Re-check after restructure (hook, border, line, house, loop): new 'line' beat true (Longwa is on Nagaland's stretch; border runs through the Angh's house per Outlook Traveller, AP via The Star 2025); new loop 'Arunachal to Mizoram, total 1,643 km' true (Outlook India, Amit Shah 6 Feb 2024; MHA annual reports list the four states); 215 km confirmed on MHA reports; chief's quote still attributed; hook still a question. Note: facts 1, 3, 4 are no longer said and can be dropped from script facts."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:24:23.848695+00:00",
+      "finishedAt": "2026-12-15T03:31:09.135345+00:00",
+      "notes": [
+        "fingerprint: 00e7fedfc51b9b49.967c093a3ca9bada",
+        "1.9 s with nothing new on screen in beat 'loop' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 0 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 32% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:34:39.045468+00:00",
+      "finishedAt": "2026-12-15T03:36:40.714173+00:00",
+      "notes": [
+        "fingerprint: b13170aee447cdb3.967c093a3ca9bada",
+        "28 s, forest/monsoon (preview only)",
+        "note: 0 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 32% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:37:11.484679+00:00",
+      "finishedAt": "2026-12-15T03:37:11.484679+00:00",
+      "notes": [
+        "[script] The lesson-3 fix landed: beats hook, border, line and house stay on Nagaland and Longwa, the house answers the hook at 13-19 s, the four-state 1,643 km total is one line in the loop, frame 0 has the pot and bed, and the last frame matches the first. One blocker is left. animation.json (03:09) still scores the old seven beats (arunachal, south, whole) and was not redone for this script (hook, border, line, house, loop; script 03:31, stills 03:36). qa_reviewer.md says QA can't pass a Short without the animator, so rerun the animator (python -m generator.run strips v-20261215-62 --channel india-maps, then animator.md) on these five beats, re-render the stills and send it back. I will not fail it again on the minor notes below.",
+        "[minor] line beat (9.3-12.6 s): its first two thirds (10 s still) are the same Nagaland close-up as border's (5 s), so the house rising on the line only shows at the end. Start the dive to Longwa on 'लोंगवा' so the two beats differ.",
+        "[minor] house beat (13.3-15 s): it still opens on an empty hill with two bare poles before the house and chief come in. Open on the house.",
+        "[minor] loop 25 s: the caption's greyed 'आप होते,' sits over the Myanmar flag's white star, so it's hard to read until it lights up.",
+        "[minor] Only about three places (Nagaland map, Longwa street, north-east wide map), but each beat changes picture and the map stills read on mute."
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:46:18.487149+00:00",
+      "finishedAt": "2026-12-15T03:46:18.487149+00:00",
+      "notes": [
+        "Mean 6.6 → 7.6 on the restructured beats: Line dives to Longwa by 'लोंगवा', House opens on the house with poles rising with their flags, Loop's caption clear of Myanmar's star and its last frame matches the hook; Loop's dives are still big zooms."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:47:29.765203+00:00",
+      "finishedAt": "2026-12-15T03:49:28.940220+00:00",
+      "notes": [
+        "fingerprint: b13170aee447cdb3.c08e788ae02e37a3",
+        "28 s, forest/monsoon (preview only)",
+        "note: 0 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 32% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:49:44.404372+00:00",
+      "finishedAt": "2026-12-15T03:49:44.404372+00:00",
+      "notes": [
+        "Restructured Longwa Short reads as one story: frame 0 has the pot and bed either side of Longwa's pin; Nagaland's 215 km on its sign; the line dives to the thatched house on the border; the chief at his split house with both flags, bed and fire; the 1,643 km total once in the loop and back to the hook frame. 28 s, layout and craft clean, audio on target. Fresh animation.json scores this script (mean 7.6) and matches the stills.",
+        "[minor] loop 20-25 s: the pull-up from the house and the dive back to Longwa are still big zooms (the animator flags it too). Smaller camera steps would read smoother.",
+        "[minor] The video has about three places (Nagaland map, Longwa street, wide north-east map). Each beat changes picture, but a fourth place (e.g. a close inside the house at the border line) would match our best.",
+        "fingerprint: b13170aee447cdb3.c08e788ae02e37a3"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:57:19.376955+00:00",
+      "finishedAt": "2026-12-15T04:02:07.719476+00:00",
+      "notes": [
+        "28 s, forest/monsoon, peak -1.0 dB, mean -17.4 dB",
+        "note: 0 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'house' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 32% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-15T04:02:34.268737+00:00",
+      "finishedAt": "2026-12-15T04:02:34.268737+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-15T04:02:37.466516+00:00",
+      "finishedAt": "2026-12-15T04:02:37.466516+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261215-62",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261215-62"
+  },
+  "animation": {
+    "score": 7.6,
+    "min": 7,
+    "beats": 5,
+    "reworked": 3,
+    "rounds": 2,
+    "top": [
+      {
+        "id": "line",
+        "before": 5,
+        "after": 8,
+        "changed": "the camera now dives straight in to Longwa by 'लोंगवा' instead of repeating the Nagaland view; a pulse of light runs down the line on 'लकीर'; the house is bigger, smoke curls from its roof and the line through it flows",
+        "beforeImg": "channels/india-maps/videos/v-20261215-62/animator/line-before.jpg",
+        "afterImg": "channels/india-maps/videos/v-20261215-62/animator/line-after.jpg"
+      },
+      {
+        "id": "house",
+        "before": 7,
+        "after": 8,
+        "changed": "opens on the house (no empty hill) and it punches on 'मुखिया'; the flag poles shoot up with their flags instead of standing bare",
+        "beforeImg": "channels/india-maps/videos/v-20261215-62/animator/house-before.jpg",
+        "afterImg": "channels/india-maps/videos/v-20261215-62/animator/house-after.jpg"
+      },
+      {
+        "id": "loop",
+        "before": 6,
+        "after": 7,
+        "changed": "Myanmar's flag dims onto a dark ground while the whole north-east is in frame, so the caption no longer sits on its white star; camera moves split into eased steps; the other states clear at the end so the last frame matches the hook",
+        "beforeImg": "channels/india-maps/videos/v-20261215-62/animator/loop-before.jpg",
+        "afterImg": "channels/india-maps/videos/v-20261215-62/animator/loop-after.jpg"
+      }
+    ]
+  }
+}
