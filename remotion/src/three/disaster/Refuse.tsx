@@ -30,7 +30,7 @@ export function hollowHeight(x: number, z: number): number {
   return hollowFloor(x) - 0.05 + wall + n;
 }
 
-const COAL = "#1d1c1b", COAL_HI = "#2c2a27", SLUDGE = "#6f7377", SLUDGE_DK = "#55595d";
+const COAL = "#1d1c1b", COAL_HI = "#2c2a27", SLUDGE = "#4c4f52", SLUDGE_DK = "#3b3e41";
 
 /** One slice of the embankment between z0 and z1: top lowered by `drop`, the lower downstream face pushed out by `out`. */
 function sliceGeometry(z0: number, z1: number, drop: number, gone: number, out: number): THREE.BufferGeometry {
@@ -71,12 +71,12 @@ export const RefuseDam: React.FC<{ breach?: number; slump?: number; hot?: number
     <group>
       {slices.map((s, i) => <mesh key={i} geometry={s.geo} material={coal} castShadow receiveShadow />)}
       {/* loose lumps of coal waste on both faces, seeded */}
-      {Array.from({ length: 220 }, (_, i) => {
+      {Array.from({ length: 420 }, (_, i) => {
         const up = i % 3 === 0;
         const y = 0.15 + random(`rd-y${i}`) * (DH - 0.3), z = -LEN / 2 + 0.3 + random(`rd-z${i}`) * (LEN - 0.6);
         if (breach > 0.02 && Math.abs(z - BREACH_Z) < 0.9 + 2.8 * breach) return null;
         const x = up ? -refuseFaceX(y) + 0.03 : refuseFaceX(y) - 0.02 + (y < DH * 0.4 ? slump * 1.3 * Math.exp(-((z - BREACH_Z) ** 2) / 9) : 0);
-        return <mesh key={i} position={[x, y, z]} material={lump} rotation={[random(`rd-a${i}`) * 3, random(`rd-b${i}`) * 3, 0]}><dodecahedronGeometry args={[0.05 + 0.07 * random(`rd-r${i}`), 0]} /></mesh>;
+        return <mesh key={i} position={[x, y, z]} material={lump} rotation={[random(`rd-a${i}`) * 3, random(`rd-b${i}`) * 3, 0]}><dodecahedronGeometry args={[0.035 + 0.045 * random(`rd-r${i}`), 0]} /></mesh>;
       })}
       {/* the crest: a dirt haul road */}
       {breach < 0.05 ? <mesh position={[0, DH + 0.012, 0]} rotation-x={-Math.PI / 2}><planeGeometry args={[CREST * 1.7, LEN]} /><meshStandardMaterial color="#3b3833" roughness={0.95} /></mesh> : null}
@@ -148,8 +148,15 @@ export const SludgeFlat: React.FC<{ t: number; heave?: number; x1?: number }> = 
     <group>
       <mesh position={[x0 + w / 2, 0.03, 0]} rotation-x={-Math.PI / 2} receiveShadow>
         <planeGeometry args={[w, LEN + 2]} />
-        <meshStandardMaterial color={SLUDGE} roughness={0.28} metalness={0.12} />
+        <meshStandardMaterial color={SLUDGE} roughness={1} metalness={0} envMapIntensity={0.2} />
       </mesh>
+      {/* darker wet patches and drying crust, seeded */}
+      {Array.from({ length: 46 }, (_, i) => (
+        <mesh key={`p${i}`} position={[x0 + 0.3 + random(`sp-x${i}`) * (w - 0.6), 0.036 + i * 0.0004, (random(`sp-z${i}`) - 0.5) * LEN]} rotation-x={-Math.PI / 2} scale={[1, 0.4 + random(`sp-s${i}`) * 0.8, 1]}>
+          <circleGeometry args={[0.25 + random(`sp-r${i}`) * 0.6, 14]} />
+          <meshStandardMaterial color={i % 3 ? "#35383b" : "#6a6a62"} roughness={1} envMapIntensity={0.2} />
+        </mesh>
+      ))}
       {Array.from({ length: 34 }, (_, i) => {
         const x = x0 + 0.4 + random(`sf-x${i}`) * (w - 0.8), z = (random(`sf-z${i}`) - 0.5) * LEN;
         const r = 0.2 + 0.5 * ((t * 0.01 + random(`sf-p${i}`)) % 1);
