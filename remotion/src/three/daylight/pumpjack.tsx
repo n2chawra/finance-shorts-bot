@@ -110,6 +110,15 @@ export const OilField: React.FC<{ f: number; sunAt?: V3 }> = ({ f, sunAt = [260,
   );
 };
 
+/** bright spokes on both faces of a pulley (a cylinder on its own y axis), so its spin reads */
+const Spokes: React.FC<{ r: number; h: number; m: THREE.Material }> = ({ r, h, m }) => (
+  <>
+    {[0, 1, 2].flatMap((i) => [-1, 1].map((s) => (
+      <mesh key={`${i}${s}`} position={[0, s * (h / 2 + 0.004), 0]} rotation-y={(i * Math.PI) / 3} material={m}><boxGeometry args={[r * 1.8, 0.008, r * 0.16]} /></mesh>
+    )))}
+  </>
+);
+
 // ---- the unit --------------------------------------------------------------------------------------------------
 
 const BLUE = "#2f5f8f";
@@ -182,8 +191,8 @@ export const PumpJack: React.FC<{ th: number; f: number; far?: boolean; ghost?: 
       {!far && (
         <group>
           <mesh position={[-6.1, 1.0, -0.55]} rotation-x={Math.PI / 2} castShadow material={mat("motor", "#3f6d4b", 0.5, 0.4, o)}><cylinderGeometry args={[0.45, 0.45, 1.1, 20]} /></mesh>
-          <mesh position={[-6.1, 1.0, -1.2]} rotation-x={Math.PI / 2} rotation-y={f * 0.4} castShadow material={dark}><cylinderGeometry args={[0.22, 0.22, 0.14, 16]} /></mesh>
-          <mesh position={[G[0], G[1], -1.2]} rotation-x={Math.PI / 2} rotation-y={th * 6} castShadow material={dark}><cylinderGeometry args={[0.75, 0.75, 0.14, 28]} /></mesh>
+          <mesh position={[-6.1, 1.0, -1.2]} rotation-x={Math.PI / 2} rotation-y={f * 0.4} castShadow material={dark}><cylinderGeometry args={[0.22, 0.22, 0.14, 16]} /><Spokes r={0.22} h={0.14} m={steelM} /></mesh>
+          <mesh position={[G[0], G[1], -1.2]} rotation-x={Math.PI / 2} rotation-y={th * 6} castShadow material={dark}><cylinderGeometry args={[0.75, 0.75, 0.14, 28]} /><Spokes r={0.75} h={0.14} m={steelM} /></mesh>
           <Rod a={[-6.1, 1.22, -1.2]} b={[G[0], G[1] + 0.75, -1.2]} r={0.03} m={mat("belt", "#151515", 0.8, 0, o)} />
           <Rod a={[-6.1, 0.78, -1.2]} b={[G[0], G[1] - 0.75, -1.2]} r={0.03} m={mat("belt", "#151515", 0.8, 0, o)} />
         </group>
@@ -271,6 +280,15 @@ export const WellSection: React.FC<{ f: number; plungerY: number; flow?: FlowSta
     if (a < W.barrelTop && b > W.barrelTop) { pieces.push({ a, b: W.barrelTop, r: rOf(a), k }); a = W.barrelTop; }
     if (b > a) pieces.push({ a, b, r: rOf(a + 1e-4), k });
   }
+  // inside the hollow plunger the oil is narrower, so its steel walls show on both sides instead of being covered
+  const pa = plungerY, pb = plungerY + 0.9, rIn = W.barrelR - 0.12;
+  for (let i = pieces.length - 1; i >= 0; i--) {
+    const q = pieces[i]!;
+    if (q.b <= pa || q.a >= pb || q.a >= W.barrelTop) continue;
+    const parts = [{ a: q.a, b: Math.min(q.b, pa), r: q.r }, { a: Math.max(q.a, pa), b: Math.min(q.b, pb), r: rIn }, { a: Math.max(q.a, pb), b: q.b, r: q.r }]
+      .filter((x) => x.b - x.a > 1e-4).map((x) => ({ ...x, k: q.k }));
+    pieces.splice(i, 1, ...parts);
+  }
   const pv = flow?.pv ?? 0, foot = flow?.foot ?? 0;
   return (
     <group>
@@ -303,7 +321,7 @@ export const WellSection: React.FC<{ f: number; plungerY: number; flow?: FlowSta
       {/* the rod string and the plunger with its travelling valve */}
       <Rod a={[0, plungerY + 0.9, 0.02]} b={[0, 0.4, 0.02]} r={0.035} m={mat("rodstr", "#5d5f62", 0.4, 0.8)} />
       <group position={[0, plungerY, 0]}>
-        <mesh position={[0, 0.45, 0]} scale={[W.barrelR - 0.045, 0.9, W.barrelR - 0.045]} geometry={HALF} castShadow material={mat("plunger", "#dfe3e8", 0.1, 1)} />
+        <mesh position={[0, 0.45, 0]} scale={[W.barrelR - 0.045, 0.9, W.barrelR - 0.045]} geometry={HALF} castShadow material={mat("plunger", "#d5dae0", 0.35, 0.55)} />
         <BallValve y={0.02} r={0.2} lift={pv} glow={glowT} />
       </group>
       {/* the standing valve at the barrel's foot */}
