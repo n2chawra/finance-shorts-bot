@@ -1,0 +1,874 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 73104,
+ "story": "war_empires",
+ "shape": "reveal",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "atlas",
+  "key": "E",
+  "bpm": 92,
+  "look": {
+   "stage": "night",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "40-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Canada or India: which piece surprised you more? Comment",
+ "feed_id": "2026-12-09-british-empire-peak",
+ "facts": [
+  {
+   "label": "British Empire's area at its largest, square km",
+   "value": 34000000,
+   "unit": "km2",
+   "as_of": "1922",
+   "source": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/largest-empire-(absolute)",
+   "fixed": true
+  },
+  {
+   "label": "United Kingdom's surface area, square km",
+   "value": 244378,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "uk",
+   "kind": "rate",
+   "part": 244378,
+   "whole": 34000000,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "x",
+   "kind": "compare",
+   "a": "uk.whole",
+   "b": "uk.part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "red",
+  "sec": 3.0,
+  "words": "Ruled from *one* island",
+  "figure": "{fact1}",
+  "tag": "At its peak",
+  "angle": "claim",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "tFhUMBMxWbU",
+    "views": 2600000,
+    "what": "the plan's demand Short: the British Empire's lands filled in on a world map"
+   }
+  ],
+  "pattern": "the empire's lands in one colour on a world map; ours keeps the small British Isles in its Union Jack at the centre of the red"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "The British Empire was ruled from one small island.",
+   "events": {
+    "british": {
+     "word": "British"
+    },
+    "empire": {
+     "word": "Empire"
+    },
+    "ruled": {
+     "word": "ruled"
+    },
+    "small": {
+     "word": "small"
+    },
+    "island": {
+     "word": "island"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "close on the British Isles on the old map, Great Britain in its Union Jack, red already spreading out over the sea lanes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ruled",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "british",
+      "what": "the United Kingdom traces round in its Union Jack"
+     },
+     {
+      "at": "empire",
+      "what": "red pours out from Britain toward Ireland and the Atlantic"
+     },
+     {
+      "at": "ruled",
+      "what": "the camera starts pulling back as red reaches Canada's coast"
+     },
+     {
+      "at": "small",
+      "what": "a small ring circles Britain"
+     },
+     {
+      "at": "island",
+      "what": "an ISLAND tag drops onto Britain"
+     }
+    ],
+    "things": [
+     "United Kingdom in its flag",
+     "red empire spreading",
+     "ring",
+     "ISLAND tag"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "red",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Its red covered about {fact1}, with land on every inhabited continent.",
+   "events": {
+    "its": {
+     "word": "Its"
+    },
+    "red": {
+     "word": "red"
+    },
+    "covered": {
+     "word": "covered"
+    },
+    "land": {
+     "word": "land"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "gulf": {
+     "sec": 2.4
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Red",
+    "place": "the whole world on the old map, every land Britain held in 1922 filled red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "covered",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "its",
+      "what": "the red spreads on from Britain across the oceans"
+     },
+     {
+      "at": "red",
+      "what": "the red reaches India and Africa"
+     },
+     {
+      "at": "covered",
+      "what": "an area sign drops in the Atlantic with the figure"
+     },
+     {
+      "at": "land",
+      "what": "the red reaches Australia and New Zealand"
+     },
+     {
+      "at": "continent",
+      "what": "pins pop on each continent's red land"
+     },
+     {
+      "at": "gulf",
+      "what": "the red spreads on round the Persian Gulf and down to Malaya"
+     }
+    ],
+    "things": [
+     "red empire on the world map",
+     "area sign",
+     "continent pins"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {
+     "area": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "canada",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Canada, all of it, from the Atlantic coast to the Pacific.",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "all": {
+     "word": "all"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "pacific": {
+     "word": "Pacific"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Canada",
+    "place": "close on Canada, its whole width filled in its flag inside the red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "atlantic",
+      "size": "close"
+     },
+     {
+      "at": "pacific",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "Canada traces round in its flag"
+     },
+     {
+      "at": "all",
+      "what": "Canada lifts slightly off the map"
+     },
+     {
+      "at": "atlantic",
+      "what": "a pin pops on the Atlantic coast"
+     },
+     {
+      "at": "pacific",
+      "what": "the camera pans west and a pin pops on the Pacific coast"
+     }
+    ],
+    "things": [
+     "Canada in its flag",
+     "Atlantic pin",
+     "Pacific pin"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "india",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "India, which then took in today's Pakistan, Bangladesh and Myanmar.",
+   "events": {
+    "india": {
+     "word": "India"
+    },
+    "then": {
+     "word": "then"
+    },
+    "pakistan": {
+     "word": "Pakistan"
+    },
+    "bangladesh": {
+     "word": "Bangladesh"
+    },
+    "myanmar": {
+     "word": "Myanmar"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "India",
+    "place": "close on South Asia, British India one red fill, today's four countries marked by their flags on poles",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "pakistan",
+      "size": "medium"
+     },
+     {
+      "at": "myanmar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "india",
+      "what": "a flag of India springs up on its pole in the red and a ring draws round it"
+     },
+     {
+      "at": "then",
+      "what": "the red of 1922 glows across the whole region"
+     },
+     {
+      "at": "pakistan",
+      "what": "Pakistan's flag springs up on its pole"
+     },
+     {
+      "at": "bangladesh",
+      "what": "Bangladesh's flag springs up on its pole"
+     },
+     {
+      "at": "myanmar",
+      "what": "the camera slides east and Myanmar's flag springs up"
+     }
+    ],
+    "things": [
+     "India in its flag",
+     "Pakistan in its flag",
+     "Bangladesh in its flag",
+     "Myanmar in its flag"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "africa",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "In Africa, it held Nigeria, Kenya and South Africa. So what else was red?",
+   "events": {
+    "africa": {
+     "word": "Africa"
+    },
+    "held": {
+     "word": "held"
+    },
+    "nigeria": {
+     "word": "Nigeria"
+    },
+    "kenya": {
+     "word": "Kenya"
+    },
+    "south": {
+     "word": "South"
+    },
+    "red": {
+     "word": "red"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Africa",
+    "place": "Africa on the old map, the lands Britain held in red down its length",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nigeria",
+      "size": "medium"
+     },
+     {
+      "at": "red",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "the red lands in Africa pulse"
+     },
+     {
+      "at": "held",
+      "what": "the camera moves in on West Africa"
+     },
+     {
+      "at": "nigeria",
+      "what": "Nigeria lights in its flag"
+     },
+     {
+      "at": "kenya",
+      "what": "the camera swings east and Kenya lights in its flag"
+     },
+     {
+      "at": "south",
+      "what": "South Africa lights in its flag at the bottom"
+     },
+     {
+      "at": "red",
+      "what": "the red lands between them fill in one after another"
+     }
+    ],
+    "things": [
+     "Nigeria in its flag",
+     "Kenya in its flag",
+     "South Africa in its flag",
+     "red African lands"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "oceania",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then Australia and New Zealand, on the far side of the world.",
+   "events": {
+    "then": {
+     "word": "Then"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "zealand": {
+     "word": "Zealand"
+    },
+    "far": {
+     "word": "far"
+    },
+    "world": {
+     "word": "world"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Oceania",
+    "place": "Australia and New Zealand on the old map, far across the Indian Ocean",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "far",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "then",
+      "what": "the camera whips south-east to Australia"
+     },
+     {
+      "at": "australia",
+      "what": "Australia traces round in its flag"
+     },
+     {
+      "at": "zealand",
+      "what": "New Zealand traces round in its flag"
+     },
+     {
+      "at": "far",
+      "what": "a dashed line runs from Britain all the way to Australia as the camera pulls out"
+     },
+     {
+      "at": "world",
+      "what": "a ship sails along the line"
+     }
+    ],
+    "things": [
+     "Australia in its flag",
+     "New Zealand in its flag",
+     "dashed sea route",
+     "ship"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {},
+    "studied": "map-whip-transition"
+   }
+  },
+  {
+   "id": "islands",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And islands in every ocean, from Jamaica to Malta.",
+   "events": {
+    "islands": {
+     "word": "islands"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "jamaica": {
+     "word": "Jamaica"
+    },
+    "malta": {
+     "word": "Malta"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Islands",
+    "place": "the Caribbean and the Mediterranean on the old map, small islands ringed in red",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jamaica",
+      "size": "close"
+     },
+     {
+      "at": "malta",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "islands",
+      "what": "red rings pop round small islands across the oceans"
+     },
+     {
+      "at": "ocean",
+      "what": "the rings pulse one after another"
+     },
+     {
+      "at": "jamaica",
+      "what": "close on Jamaica: it lights in its flag"
+     },
+     {
+      "at": "malta",
+      "what": "the camera whips to Malta: it lights in its flag"
+     }
+    ],
+    "things": [
+     "island rings",
+     "Jamaica in its flag",
+     "Malta in its flag"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "ask",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So how small is the country that ran it all?",
+   "events": {
+    "so": {
+     "word": "So"
+    },
+    "small": {
+     "word": "small"
+    },
+    "ran": {
+     "word": "ran"
+    },
+    "all": {
+     "word": "all"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Ask",
+    "place": "back over the North Atlantic: the red world behind, the British Isles in the middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "country",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "so",
+      "what": "the camera swings back north over the Atlantic"
+     },
+     {
+      "at": "small",
+      "what": "the red empire dims"
+     },
+     {
+      "at": "country",
+      "what": "Great Britain glows in its Union Jack"
+     },
+     {
+      "at": "ran",
+      "what": "a question mark drops beside it"
+     },
+     {
+      "at": "all",
+      "what": "the question mark wobbles"
+     }
+    ],
+    "things": [
+     "dimmed red empire",
+     "United Kingdom in its flag",
+     "question mark"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  },
+  {
+   "id": "uk",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The United Kingdom covers only {fact2}.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "kingdom": {
+     "word": "Kingdom"
+    },
+    "covers": {
+     "word": "covers"
+    },
+    "only": {
+     "word": "only"
+    },
+    "dots": {
+     "sec": 2.3
+    },
+    "settle": {
+     "sec": 3.1
+    },
+    "tick": {
+     "sec": 4.2
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Uk",
+    "place": "close on the United Kingdom, its outline lifting off the map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "covers",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the United Kingdom lifts off the map"
+     },
+     {
+      "at": "kingdom",
+      "what": "its Union Jack ripples across it"
+     },
+     {
+      "at": "covers",
+      "what": "an area sign drops beside it"
+     },
+     {
+      "at": "only",
+      "what": "the sign punches"
+     },
+     {
+      "at": "dots",
+      "what": "dots spread across the United Kingdom as the area on the sign counts up"
+     },
+     {
+      "at": "settle",
+      "what": "the United Kingdom settles back down onto the map with a bump"
+     },
+     {
+      "at": "tick",
+      "what": "the area sign swings as the camera eases out"
+     }
+    ],
+    "things": [
+     "United Kingdom cut-out",
+     "area sign"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {
+     "area": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "The empire it ran was {x_ratio} its size.",
+   "events": {
+    "empire": {
+     "word": "empire"
+    },
+    "ran": {
+     "word": "ran"
+    },
+    "size": {
+     "word": "size"
+    },
+    "roll": {
+     "sec": 2.0
+    },
+    "after": {
+     "sec": 3.6
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "place": "the whole world again, the red empire bright, the little United Kingdom cut-out laid in the Atlantic beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ran",
+      "size": "wide"
+     },
+     {
+      "at": "size",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "empire",
+      "what": "the red empire flashes bright across the world"
+     },
+     {
+      "at": "ran",
+      "what": "the camera pulls back and the UK cut-out slides out into the Atlantic"
+     },
+     {
+      "at": "roll",
+      "what": "copies of the UK's outline pop onto the red lands one after another as a counter on the stamp rolls up"
+     },
+     {
+      "at": "size",
+      "what": "a big stamp with the ratio slams beside the cut-out"
+     },
+     {
+      "at": "after",
+      "what": "every UK copy on the red lands flashes white together"
+     }
+    ],
+    "things": [
+     "red empire",
+     "UK cut-out",
+     "ratio stamp",
+     "UK outline copies"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {
+     "ratio": "{x_ratio}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "All that red, from one small island.",
+   "events": {
+    "red": {
+     "word": "red"
+    },
+    "one": {
+     "word": "one"
+    },
+    "small": {
+     "word": "small"
+    },
+    "island": {
+     "word": "island"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "the red world folding back toward Britain until the camera is close on the island again",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "island",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "red",
+      "what": "the red empire pulses once"
+     },
+     {
+      "at": "one",
+      "what": "the camera dives back toward Britain"
+     },
+     {
+      "at": "small",
+      "what": "the UK cut-out drops back into place"
+     },
+     {
+      "at": "island",
+      "what": "Britain traces in its Union Jack: the first frame again"
+     }
+    ],
+    "things": [
+     "red empire",
+     "UK cut-out",
+     "United Kingdom in its flag"
+    ],
+    "moment": "none: lands coloured on today's map; the land doesn't change",
+    "fig": {}
+   }
+  }
+ ],
+ "narrator": "bm_fable"
+}
