@@ -19,7 +19,7 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-map-whip-transition** (transition, seen in 1 study): when when moving between distant geographic regions: Apply high speed horizontal pan blur combined with 15% quick zoom out and zoom in to smooth location cuts.. Our kit: MapWhip, camera zoom punch, transition whip, transition zoom-through
 - **R-textured-country-fill** (map, seen in 1 study): when when country or region is first named: Overlay semi-transparent colored pattern inside border vector with glowing stroke perimeter.. Our kit: TexturedTerritory
 - **R-mechanical-cutaway-explain** (camera, seen in 1 study): when When explaining how internal components work: Macro depth-of-field shot focused on contacts. Animate metal arm rotation and spring compression on click.. Our kit: MechanismMacro
-- **R-real-world-context-shift** (transition, seen in 1 study): when When transitioning from theoretical concept to daily use: Pan camera continuously off breadboard into textured 3D character bedroom environment.. Build first: A transition piece in remotion/src/flat/ that does "Abstract schema to narrative scene": Pan camera continuously off breadboard into textured 3D character bedroom environment.
+- **R-real-world-context-shift** (transition, seen in 1 study): when When transitioning from theoretical concept to daily use: Pan camera continuously off breadboard into textured 3D character bedroom environment.. Our kit: MapToGround
 
 ## Owner asked / Gemini answered
 
