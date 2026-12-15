@@ -1,0 +1,889 @@
+{
+  "id": "L-20261215-21",
+  "createdAt": "2026-12-15T19:45:09.966103+00:00",
+  "status": "qa_passed",
+  "format": "long",
+  "template": "long_story",
+  "topic": {
+    "title": "What One AI Question Really Costs in Power and Water",
+    "category": "ai",
+    "feed_id": "2026-11-18-ai-query-energy-water",
+    "reach": "global"
+  },
+  "title": "How Much Power and Water Does One AI Question Really Use?",
+  "description": "Every question you ask an AI uses a little electricity and a little water. Google has measured how much, for one typical question to its Gemini app.\nWe follow that question in 3D from your phone to the chip that answers it, the servers and idle machines around it, the cooling that carries the heat away and the water that boils off on the roof, then add up every data centre on Earth with the International Energy Agency's figures.\n\nChapters:\n0:00 One question, one meter\n0:37 The chip\n1:47 Everything around the chip\n2:45 The heat\n3:40 The water\n4:46 How small is it?\n5:38 Why it keeps shrinking\n6:15 Every data centre on Earth\n\nSources: Google, OpenAI (Sam Altman), IEA.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#AI",
+    "#DataCenter",
+    "#HowItWorks",
+    "#Energy",
+    "#Gemini"
+  ],
+  "hookStyle": "conflict",
+  "cta": "What should we follow next? Tell us below.",
+  "seed": 121521,
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 72,
+    "voice": "am_michael"
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.15,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Every question you ask an AI is answered by a machine that burns electricity and drinks water. Each costs almost nothing, so why is the world's data-centre power use set to roughly double?",
+        "start": 0.27,
+        "seconds": 11.93,
+        "window": 12.4,
+        "fill": 0.962
+      },
+      {
+        "scene": "hook2",
+        "text": "Your answer isn't made in your phone. It comes from far away, a hall full of chips, and that building keeps a meter running.",
+        "start": 12.67,
+        "seconds": 7.36,
+        "window": 7.83,
+        "fill": 0.94
+      },
+      {
+        "scene": "hook3",
+        "text": "Google has read that meter for a typical Gemini question: 0.24 watt-hours. That's tiny. The surprise is where the water goes, and how fast it adds up.",
+        "start": 20.5,
+        "seconds": 10.78,
+        "window": 11.13,
+        "fill": 0.969
+      },
+      {
+        "scene": "route",
+        "text": "So let's follow your question inside and count what it really costs, all the way out to the whole planet.",
+        "start": 31.63,
+        "seconds": 6.0,
+        "window": 6.5,
+        "fill": 0.923
+      },
+      {
+        "scene": "c_hall",
+        "text": "Where does it land first? Over the network, in a data centre: a hall of tall racks, humming day and night, with coolant pipes running overhead.",
+        "start": 38.13,
+        "seconds": 8.12,
+        "window": 8.67,
+        "fill": 0.937
+      },
+      {
+        "scene": "c_why",
+        "text": "Couldn't your phone answer it alone? A big AI model is far too large to fit in a phone's memory, so it lives here, spread across many chips at once.",
+        "start": 46.8,
+        "seconds": 9.14,
+        "window": 9.8,
+        "fill": 0.933
+      },
+      {
+        "scene": "c_rack",
+        "text": "Inside one rack, flat trays are stacked from the floor to the top, and every tray carries AI chips built for one job: multiplying numbers, enormous amounts of them.",
+        "start": 56.6,
+        "seconds": 10.64,
+        "window": 11.2,
+        "fill": 0.95
+      },
+      {
+        "scene": "c_tray",
+        "text": "Slide a tray out and lift the plate off a chip. That's where your question is actually worked on, as long lists of numbers.",
+        "start": 67.8,
+        "seconds": 7.07,
+        "window": 7.53,
+        "fill": 0.939
+      },
+      {
+        "scene": "c_work",
+        "text": "And the chip itself? Your words arrive as numbers, and it multiplies them by the model's own learned numbers, time after time, to choose each word of the answer.",
+        "start": 75.33,
+        "seconds": 10.01,
+        "window": 10.53,
+        "fill": 0.951
+      },
+      {
+        "scene": "c_power",
+        "text": "Every multiplication flips tiny switches inside the silicon, and every flip takes a little electricity from the wall.",
+        "start": 85.87,
+        "seconds": 6.91,
+        "window": 7.4,
+        "fill": 0.934
+      },
+      {
+        "scene": "c_meter",
+        "text": "So how much does the chip use for one question? Google's own paper puts the busy chips at 0.14 watt-hours.",
+        "start": 93.27,
+        "seconds": 7.59,
+        "window": 8.17,
+        "fill": 0.929
+      },
+      {
+        "scene": "tease1",
+        "text": "But Google says counting the chips alone substantially underestimates the cost. So where's the rest?",
+        "start": 101.43,
+        "seconds": 5.9,
+        "window": 6.3,
+        "fill": 0.937
+      },
+      {
+        "scene": "s_cpu",
+        "text": "Look at the rest of the tray. Next to the AI chips sits an ordinary processor with its memory, handing them work and running the machine.",
+        "start": 107.73,
+        "seconds": 8.09,
+        "window": 8.47,
+        "fill": 0.955
+      },
+      {
+        "scene": "s_cpuuse",
+        "text": "Those parts never stop drawing power either, even between questions.",
+        "start": 116.2,
+        "seconds": 4.22,
+        "window": 4.67,
+        "fill": 0.904
+      },
+      {
+        "scene": "s_idle",
+        "text": "Then there are the spare machines. Google keeps chips switched on and waiting, so a sudden rush of questions never has to queue.",
+        "start": 120.87,
+        "seconds": 7.14,
+        "window": 7.63,
+        "fill": 0.936
+      },
+      {
+        "scene": "s_idle2",
+        "text": "Why count a chip that isn't working? Because a waiting chip still burns electricity, and your question is part of why it's kept ready.",
+        "start": 128.5,
+        "seconds": 7.94,
+        "window": 8.33,
+        "fill": 0.953
+      },
+      {
+        "scene": "s_building",
+        "text": "And the building itself uses power too: fans, pumps, lights, and the cooling that keeps every rack from overheating.",
+        "start": 136.83,
+        "seconds": 7.09,
+        "window": 7.6,
+        "fill": 0.933
+      },
+      {
+        "scene": "s_total",
+        "text": "Add all of that up, and Google's figure for a typical question is 0.24 watt-hours.",
+        "start": 144.43,
+        "seconds": 5.86,
+        "window": 6.43,
+        "fill": 0.911
+      },
+      {
+        "scene": "s_share",
+        "text": "So the busy chips account for about 58% of it. The rest is everything around them, keeping them fed, cool and ready.",
+        "start": 150.87,
+        "seconds": 7.76,
+        "window": 8.27,
+        "fill": 0.938
+      },
+      {
+        "scene": "tease2",
+        "text": "And almost every watt-hour comes out the far side as something the building has to get rid of. What is it?",
+        "start": 159.13,
+        "seconds": 6.21,
+        "window": 6.57,
+        "fill": 0.945
+      },
+      {
+        "scene": "h_heat",
+        "text": "Heat. Nearly all the electricity a chip uses turns into warmth, right there on the silicon.",
+        "start": 165.7,
+        "seconds": 5.55,
+        "window": 6.1,
+        "fill": 0.91
+      },
+      {
+        "scene": "h_plate",
+        "text": "So cold liquid flows through a metal plate pressed onto the chip, soaks up that heat, and carries it away, warm.",
+        "start": 171.8,
+        "seconds": 6.64,
+        "window": 7.2,
+        "fill": 0.922
+      },
+      {
+        "scene": "h_air",
+        "text": "Couldn't a fan blow air over them, like the one in a laptop? These racks pack so many hot chips together that a breeze alone can't carry the heat away fast enough.",
+        "start": 179.0,
+        "seconds": 9.51,
+        "window": 10.0,
+        "fill": 0.951
+      },
+      {
+        "scene": "h_out",
+        "text": "And the warm water? It's pumped out of the hall, through pipes, up to coolers that dump the heat outside.",
+        "start": 189.0,
+        "seconds": 6.01,
+        "window": 6.33,
+        "fill": 0.949
+      },
+      {
+        "scene": "h_pue",
+        "text": "How much extra energy does that take? Google's data centres run at an average power usage effectiveness of 1.09, close to the ideal.",
+        "start": 195.33,
+        "seconds": 9.6,
+        "window": 10.1,
+        "fill": 0.95
+      },
+      {
+        "scene": "h_pue2",
+        "text": "That means about 92% of the power coming in reaches the computers. The rest goes to cooling, lights, and losses along the way.",
+        "start": 205.43,
+        "seconds": 8.25,
+        "window": 8.83,
+        "fill": 0.934
+      },
+      {
+        "scene": "tease3",
+        "text": "But many of these coolers don't only use power. They drink water too. And where does it all go?",
+        "start": 214.27,
+        "seconds": 5.8,
+        "window": 6.2,
+        "fill": 0.935
+      },
+      {
+        "scene": "w_tower",
+        "text": "Many data centres cool with a tower like this: warm water is sprayed down through it, while a big fan pulls air up the other way.",
+        "start": 220.47,
+        "seconds": 7.58,
+        "window": 8.17,
+        "fill": 0.928
+      },
+      {
+        "scene": "w_evap",
+        "text": "A little of that water evaporates, and evaporating carries heat away with it, the same way sweat cools your skin.",
+        "start": 228.63,
+        "seconds": 6.66,
+        "window": 7.03,
+        "fill": 0.947
+      },
+      {
+        "scene": "w_gone",
+        "text": "Is that water recycled? Not the vapour. It drifts off into the sky, so more has to be piped in from the street to replace it.",
+        "start": 235.67,
+        "seconds": 7.64,
+        "window": 8.03,
+        "fill": 0.951
+      },
+      {
+        "scene": "w_count",
+        "text": "Google worked out the water for a typical question too: 0.26 millilitres.",
+        "start": 243.7,
+        "seconds": 5.31,
+        "window": 5.8,
+        "fill": 0.916
+      },
+      {
+        "scene": "w_drops",
+        "text": "That's about 5 drops. Picture them falling into a glass, one question at a time, from every question asked.",
+        "start": 249.5,
+        "seconds": 7.02,
+        "window": 7.4,
+        "fill": 0.949
+      },
+      {
+        "scene": "w_avg",
+        "text": "Is it the same in every building? No. Google worked its figure out from the average water its whole fleet of data centres uses for each unit of energy.",
+        "start": 256.9,
+        "seconds": 9.55,
+        "window": 10.1,
+        "fill": 0.946
+      },
+      {
+        "scene": "tease4",
+        "text": "A few drops and a fraction of a watt-hour sounds like nothing at all. But small compared with what?",
+        "start": 267.0,
+        "seconds": 5.91,
+        "window": 6.4,
+        "fill": 0.923
+      },
+      {
+        "scene": "recap",
+        "text": "So far, for one typical question: a busy chip, the machines keeping it ready, a building to cool, and water lost as vapour. Together, 0.24 watt-hours and 0.26 millilitres.",
+        "start": 273.4,
+        "seconds": 13.05,
+        "window": 13.7,
+        "fill": 0.953
+      },
+      {
+        "scene": "b_tv",
+        "text": "Google compares the energy to a television: a typical question uses about as much as watching TV for less than 9 seconds.",
+        "start": 287.1,
+        "seconds": 8.27,
+        "window": 8.87,
+        "fill": 0.932
+      },
+      {
+        "scene": "b_openai",
+        "text": "OpenAI's boss, Sam Altman, gave a figure for an average ChatGPT question too: about 0.34 watt-hours.",
+        "start": 295.97,
+        "seconds": 8.74,
+        "window": 9.3,
+        "fill": 0.94
+      },
+      {
+        "scene": "b_oven",
+        "text": "He compared it to an oven running for a little over a second, or an efficient light bulb left on for a couple of minutes.",
+        "start": 305.27,
+        "seconds": 6.76,
+        "window": 7.37,
+        "fill": 0.917
+      },
+      {
+        "scene": "b_same",
+        "text": "Separate companies, different ways of measuring, and both still land in the same tiny range.",
+        "start": 312.63,
+        "seconds": 5.31,
+        "window": 5.93,
+        "fill": 0.895
+      },
+      {
+        "scene": "b_catch",
+        "text": "Here's the catch, though. Google's figure is for a typical text question. Making pictures or video isn't part of it.",
+        "start": 318.57,
+        "seconds": 7.07,
+        "window": 7.47,
+        "fill": 0.946
+      },
+      {
+        "scene": "b_check",
+        "text": "And no outside auditor has checked it. Google says so itself, at the bottom of its own report.",
+        "start": 326.03,
+        "seconds": 5.75,
+        "window": 6.07,
+        "fill": 0.947
+      },
+      {
+        "scene": "tease5",
+        "text": "Still, Google says that same question cost far more energy just a year earlier. What changed?",
+        "start": 332.1,
+        "seconds": 5.79,
+        "window": 6.3,
+        "fill": 0.919
+      },
+      {
+        "scene": "d_drop",
+        "text": "Within a single year, Google says, the energy for its typical text question fell 33 times over.",
+        "start": 338.4,
+        "seconds": 6.44,
+        "window": 6.87,
+        "fill": 0.937
+      },
+      {
+        "scene": "d_moe",
+        "text": "How? Partly smarter models. Some wake up only the small part of themselves that a question actually needs.",
+        "start": 345.27,
+        "seconds": 6.49,
+        "window": 7.07,
+        "fill": 0.918
+      },
+      {
+        "scene": "d_chip",
+        "text": "Partly better chips. Google says its newest AI chip, Ironwood, is about 30 times more energy-efficient than its first public one.",
+        "start": 352.33,
+        "seconds": 8.52,
+        "window": 8.93,
+        "fill": 0.954
+      },
+      {
+        "scene": "d_idle",
+        "text": "And partly fewer chips left idle: software shifts the work around as demand rises and falls, so less power is spent just waiting.",
+        "start": 361.27,
+        "seconds": 8.27,
+        "window": 8.8,
+        "fill": 0.94
+      },
+      {
+        "scene": "tease6",
+        "text": "So each question keeps getting cheaper. Then why is the total heading the other way?",
+        "start": 370.07,
+        "seconds": 4.95,
+        "window": 5.37,
+        "fill": 0.922
+      },
+      {
+        "scene": "p_many",
+        "text": "Because nobody asks just one question. Huge numbers of people use these apps every day, and the data centres behind them keep multiplying.",
+        "start": 375.43,
+        "seconds": 8.71,
+        "window": 9.23,
+        "fill": 0.944
+      },
+      {
+        "scene": "p_2024",
+        "text": "Add up every data centre on Earth, not just the AI ones, and the International Energy Agency says they used about 485 terawatt-hours of electricity in 2025.",
+        "start": 384.67,
+        "seconds": 12.37,
+        "window": 12.83,
+        "fill": 0.964
+      },
+      {
+        "scene": "p_2030",
+        "text": "And by 2030, in the agency's latest projection, that rises to about 950 terawatt-hours. Roughly double.",
+        "start": 397.5,
+        "seconds": 8.55,
+        "window": 8.97,
+        "fill": 0.953
+      },
+      {
+        "scene": "p_ai",
+        "text": "And the fastest-growing part? The agency says electricity used by AI-focused data centres jumped about 50% in 2025 alone, as companies build ever larger halls of these chips.",
+        "start": 406.47,
+        "seconds": 13.19,
+        "window": 13.8,
+        "fill": 0.956
+      },
+      {
+        "scene": "payoff",
+        "text": "So how big is that by then? Around 3% of all the electricity the whole world uses. Built out of questions that each cost a few drops.",
+        "start": 420.27,
+        "seconds": 8.72,
+        "window": 9.37,
+        "fill": 0.931
+      },
+      {
+        "scene": "p_why",
+        "text": "That's the answer to the riddle from the start: every single question is tiny, and the pile of them is enormous.",
+        "start": 429.63,
+        "seconds": 6.49,
+        "window": 7.1,
+        "fill": 0.914
+      },
+      {
+        "scene": "back",
+        "text": "So next time you type a question, picture the trip: a chip at work, servers waiting beside it, heat leaving through the roof, and a few drops drifting away as vapour.",
+        "start": 436.73,
+        "seconds": 9.91,
+        "window": 10.4,
+        "fill": 0.953
+      },
+      {
+        "scene": "loop",
+        "text": "Where should we follow a question next? Tell us below. And remember: every question you ask an AI is answered by a machine that burns electricity and drinks water.",
+        "start": 447.13,
+        "seconds": 9.87,
+        "window": 10.37,
+        "fill": 0.952
+      }
+    ]
+  },
+  "durationSec": 460,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.7,
+    "lufs": -15.0,
+    "music_under_voice_db": 26.1,
+    "sfx_under_voice_db": 14.2
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: all 16 facts confirmed. The Google blog page shows 0.24 Wh, 0.26 mL/~5 drops, under 9 s of TV, 33x, PUE 1.09, Ironwood 30x and no third-party verification. arXiv 2508.15734 shows 0.14 Wh / 58% for the active accelerators. Altman's blog shows 0.34 Wh, the oven and the bulb. iea.org returns 403, so the IEA Key Questions on Energy and AI (Apr 2026) figures were confirmed by search on IEA's own pages: 485 TWh in 2025, ~950 TWh and ~3% in 2030, AI-focused +50% in 2025. Topic verify item met; 'roughly double' correct; no leftover 42%/415/945/Japan; disclaimer present."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: route/c_why now readable rack-front shots with the question dot, s_total writes 0.24 and d_drop 33 on the rack panel; earlier fixes (c_meter, h_pue, w_evap/w_gone, payoff 3%, p_2024/p_2030 boards, p_why) hold; layout_problems empty, 460 s.",
+        "[minor] route (~34-37 s), c_hall open (~40 s) and c_why (~49-56 s) use near-identical rack-front framings; s_idle2/d_idle/tease6 rack fronts also look alike - vary distance or angle next time.",
+        "[minor] 20 s / 285 s phone text cut at the left edge; tease4 265-270 s meter and b_oven 305-310 s oven are plain black boxes.",
+        "[minor] audio mean -16.7 dB vs about -18; description Chapters lists only 0:00 (render.json has 8).",
+        "[minor] thumbnails: A (WHERE IT GOES) is the one I would click; B's drops still read as bokeh; C's drop has a hard cone tip.",
+        "fingerprint: 58ec3fb78a297a9b.37423c9e82068dd8"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:25:17.360832+00:00",
+      "finishedAt": "2026-12-15T03:25:17.360832+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:52:45.131084+00:00",
+      "finishedAt": "2026-12-15T03:52:45.131084+00:00",
+      "notes": [
+        "facts[4] (9 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+        "facts[5] (33 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+        "facts[6] (0.1 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+        "facts[7] (1.09 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+        "facts[8] (415 count, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+        "facts[9] (1.5 percent, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+        "facts[10] (945 count, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+        "facts[11] (2024 year, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+        "facts[12] (30 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+        "facts[13] (2030 year, 2025-04-10) is not one of the feed topic's facts; copy them exactly"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:52:58.471580+00:00",
+      "finishedAt": "2026-12-15T03:52:58.471580+00:00",
+      "notes": [
+        "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:52:59.909968+00:00",
+      "finishedAt": "2026-12-15T03:52:59.909968+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:54:21.873368+00:00",
+      "finishedAt": "2026-12-15T03:54:21.873368+00:00",
+      "notes": [
+        "s_share: 'the busy chips account for only about 42% of it' is false. Google's technical paper (arXiv 2508.15734) splits the 0.24 Wh as active AI accelerators 0.14 Wh (58%), host CPU+DRAM 0.06 (25%), idle machines 0.02 (10%), overhead 0.02 (8%). The 0.10 Wh is a separate, narrower 'existing approach' (accelerators only, top-10% most efficient data centres, benchmark-like), not a part of 0.24. Drop the 42% share (maths 'active') or replace it with the paper's 58% as a sourced fact.",
+        "c_meter / tease1: 'Counting only the busy chips, Google measured 0.1 Wh' presents an optimistic narrower method as a measurement of the same question. Say it is the narrower method other estimates use (busy chips only, in the most efficient halls), and that Google says it 'substantially underestimates' the real footprint (not 'leaves most of the cost out').",
+        "p_2024 / p_share / p_2030 / payoff / hook: the IEA figures (415 TWh and 1.5% in 2024, 945 TWh in 2030, from Energy and AI, Apr 2025) are superseded by IEA 'Key Questions on Energy and AI' (Apr 2026): about 485 TWh in 2025, about 950 TWh in 2030. The topic's verify item required confirming these and adding them as facts; not done. Use the 2026 figures (url iea.org/reports/key-questions-on-energy-and-ai/executive-summary, confirmed by search since iea.org returns 403); 485 to 950 is 'roughly double', not 'more than double' (fix hook and p_2030). The Japan comparison in payoff is not a sourced fact: source it from the 2026 report or drop it. Update the description's Sources line."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:55:45.389956+00:00",
+      "finishedAt": "2026-12-15T03:55:45.389956+00:00",
+      "notes": [
+        "the source line 'Data: Google Cloud blog · Sam Altman, The Gentle Singularity · Google (Measuring the environmental impact of delivering AI at Google scale, arXiv) · IEA (Key Questions on Energy and AI) · Apr 2026' is too wide for the frame (3229 of 1784 px at 30 px): shorten each facts[].source to the publisher (e.g. 'Google Cloud blog'), one name per publisher"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:55:46.421634+00:00",
+      "finishedAt": "2026-12-15T03:55:46.421634+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:57:33.163218+00:00",
+      "finishedAt": "2026-12-15T03:57:33.163218+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-15T03:59:46.297883+00:00",
+      "finishedAt": "2026-12-15T03:59:46.297883+00:00",
+      "notes": [
+        "Re-review: all 16 facts confirmed. The Google blog page shows 0.24 Wh, 0.26 mL/~5 drops, under 9 s of TV, 33x, PUE 1.09, Ironwood 30x and no third-party verification. arXiv 2508.15734 shows 0.14 Wh / 58% for the active accelerators. Altman's blog shows 0.34 Wh, the oven and the bulb. iea.org returns 403, so the IEA Key Questions on Energy and AI (Apr 2026) figures were confirmed by search on IEA's own pages: 485 TWh in 2025, ~950 TWh and ~3% in 2030, AI-focused +50% in 2025. Topic verify item met; 'roughly double' correct; no leftover 42%/415/945/Japan; disclaimer present."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T03:59:15.885985+00:00",
+      "finishedAt": "2026-12-15T04:47:28.375167+00:00",
+      "notes": [
+        "fingerprint: cb5336b5e5b5882d.3bda1cc1d45463a7",
+        "3.7 s with nothing new on screen in beat 'b_openai' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "16 of 92 stills are mostly empty background (at 5 s, 10 s, 45 s, 70 s, 75 s, 125 s): fill the frame (a set, the cast big, money as a thing)",
+        "thumbnail.png is empty at phone size (edges 0.144, 0.15-0.5): fill it with the story",
+        "thumbnail A: references H_c6MWk7PQc are not among this topic's own videos (python -m renderer.thumbs refs <id>): model the thumbnail on what gets clicked on this topic (owner, 2026-11-11)",
+        "thumbnail B: references H_c6MWk7PQc are not among this topic's own videos (python -m renderer.thumbs refs <id>): model the thumbnail on what gets clicked on this topic (owner, 2026-11-11)",
+        "the cover looks like L-20261127-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device",
+        "note: the promise starts at 32.5 s; by 30 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T04:56:24.488955+00:00",
+      "finishedAt": "2026-12-15T04:56:24.488955+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T05:47:58.561587+00:00",
+      "finishedAt": "2026-12-15T06:39:45.029204+00:00",
+      "notes": [
+        "fingerprint: 84cd0c6b8e98b243.71ab3a8a43f1c68d",
+        "3.3 s with nothing new on screen in beat 'p_2024' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "thumbnail.png is empty at phone size (edges 0.119, 0.15-0.5): fill it with the story",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-15T06:42:01.240633+00:00",
+      "finishedAt": "2026-12-15T06:42:01.240633+00:00",
+      "notes": [
+        "[script] Camera clips into a rack face (frame filled by a grey slab with green/amber bars, nothing nameable): route ~34-37 s, c_why ~50-55 s, s_idle2 ~134-136 s, d_idle ~363-368 s, tease6 ~369-372 s. Same broken shot returns 5 times for different lines (rule S). Pull the camera out so the rack/hall reads and give each beat its own shot.",
+        "[script] s_share ~154-155 s: frame is plain teal with nothing in it (camera inside geometry) - empty frame mid-beat.",
+        "[script] Rack top-panel figure cut off the top-left edge: c_meter ~99-101 s ('0.14' clipped), s_total ~149-150 s (board above frame, 0.24 only in caption), d_drop ~342-343 s ('33 times' off frame). Frame the panel fully.",
+        "[script] h_pue ~200-203 s: camera ends inside the glowing pipe column; the power bar split and the 1.09 figure are not on screen.",
+        "[script] w_evap ~229-233 s: tower out of frame, only night sky and a ring - the evaporation the line explains is not shown; w_gone ~234-238 s opens the same way (tower barely at the bottom edge).",
+        "[script] payoff ~419-427 s: the 3% figure is on no thing and the 'green slice of a country's lights' isn't readable - only a dot field; the story's key figure lives in the caption alone.",
+        "[script] p_why ~428-434 s repeats p_many's power-station + campus wide shot (375 s, also p_ai 405 s, payoff 425 s) for a different line (rule S; code note: Grid 61 s in a row).",
+        "[script] Thumbnail B (IT DRINKS): the red heat shape is cropped at the top edge and no water is readable (drops read as bokeh); show the drops falling past the rack.",
+        "[script] Thumbnail C (WHERE IT GOES): the tower is cropped above the top edge and the red ring circles a blank pipe corner, not the vapour leaving - the 'secret' is unreadable small. Frame the tower and ring the vapour plume.",
+        "[minor] 20 s and 285 s: phone question text cut at the left edge (background UI, readable enough).",
+        "[minor] tease4 265-270 s: meter drawn as a blank black slab beside the glass.",
+        "[minor] audio mean -16.6 dB vs about -18 target.",
+        "[minor] description lists only '0:00' under Chapters; render.json has 8 chapters - ship should write them all."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T06:47:18.094351+00:00",
+      "finishedAt": "2026-12-15T06:47:18.094351+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T06:47:21.921394+00:00",
+      "finishedAt": "2026-12-15T07:38:28.450533+00:00",
+      "notes": [
+        "fingerprint: 0b75a785d478eb4b.15a8213c26357d20",
+        "3.2 s with nothing new on screen in beat 'b_openai' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the cover looks like L-20261211-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T07:41:56.371276+00:00",
+      "finishedAt": "2026-12-15T07:41:56.371276+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T07:42:00.099339+00:00",
+      "finishedAt": "2026-12-15T08:30:10.194070+00:00",
+      "notes": [
+        "fingerprint: 697293c489e2bde9.e50ffb9c208c3e7c",
+        "3.2 s with nothing new on screen in beat 'c_meter' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T08:32:02.416532+00:00",
+      "finishedAt": "2026-12-15T08:32:02.416532+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-15T08:32:03.467123+00:00",
+      "finishedAt": "2026-12-15T09:17:51.564078+00:00",
+      "notes": [
+        "fingerprint: 2177abdfa4d130d8.e50ffb9c208c3e7c",
+        "3.5 s with nothing new on screen in beat 'h_pue' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-15T09:19:36.876538+00:00",
+      "finishedAt": "2026-12-15T09:19:36.876538+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T09:19:37.672991+00:00",
+      "finishedAt": "2026-12-15T10:05:31.489108+00:00",
+      "notes": [
+        "fingerprint: ddb29daa0147be33.e50ffb9c208c3e7c",
+        "460 s, night/circuit (preview only)",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-15T10:06:54.361625+00:00",
+      "finishedAt": "2026-12-15T10:06:54.361625+00:00",
+      "notes": [
+        "[script] route ~34-37.6 s and c_why ~49-55.9 s: the new top-down aisle camera still ends inside a rack - frames are near-black slabs with one green sliver (stills 35, 50, 55 s; motion strip 50%/90% of both beats). Not fixed: pull the camera up/out so the aisle of racks reads.",
+        "[script] s_total ~148-150 s and d_drop ~343-344.5 s: the rack's top panel is now framed but blank - 0.24 and 33x are only in the captions (c_meter shows its 0.14 correctly). Write each beat's figure on the panel.",
+        "[minor] s_idle2 (128-136 s), d_idle (~363-368 s) and tease6 (~369-372 s) are now readable low-angle rack fronts but look alike; vary one.",
+        "[minor] s_share ~155 s mid-beat is a blurred orange rack close-up.",
+        "[minor] thumbnail B: drops still read as bokeh more than water; C's drop has a hard cone tip. A (WHERE IT GOES, tower and vapour ringed) is the one I would click.",
+        "[minor] 20 s / 285 s phone text cut at the left edge; tease4 265-270 s meter is a blank black slab; audio mean -16.7 dB vs about -18; description Chapters lists only 0:00."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T10:10:24.503339+00:00",
+      "finishedAt": "2026-12-15T10:57:15.135257+00:00",
+      "notes": [
+        "fingerprint: 58ec3fb78a297a9b.e50ffb9c208c3e7c",
+        "460 s, night/circuit (preview only)",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T11:01:08.344765+00:00",
+      "finishedAt": "2026-12-15T11:49:11.033689+00:00",
+      "notes": [
+        "fingerprint: 58ec3fb78a297a9b.37423c9e82068dd8",
+        "460 s, night/circuit (preview only)",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-15T11:49:45.712114+00:00",
+      "finishedAt": "2026-12-15T11:49:45.712114+00:00",
+      "notes": [
+        "Round 3: route/c_why now readable rack-front shots with the question dot, s_total writes 0.24 and d_drop 33 on the rack panel; earlier fixes (c_meter, h_pue, w_evap/w_gone, payoff 3%, p_2024/p_2030 boards, p_why) hold; layout_problems empty, 460 s.",
+        "[minor] route (~34-37 s), c_hall open (~40 s) and c_why (~49-56 s) use near-identical rack-front framings; s_idle2/d_idle/tease6 rack fronts also look alike - vary distance or angle next time.",
+        "[minor] 20 s / 285 s phone text cut at the left edge; tease4 265-270 s meter and b_oven 305-310 s oven are plain black boxes.",
+        "[minor] audio mean -16.7 dB vs about -18; description Chapters lists only 0:00 (render.json has 8).",
+        "[minor] thumbnails: A (WHERE IT GOES) is the one I would click; B's drops still read as bokeh; C's drop has a hard cone tip.",
+        "fingerprint: 58ec3fb78a297a9b.37423c9e82068dd8"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-15T13:53:13.614159+00:00",
+      "finishedAt": "2026-12-15T13:53:13.614159+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-15T18:47:06.545834+00:00",
+      "finishedAt": "2026-12-15T19:44:42.563490+00:00",
+      "notes": [
+        "460 s, night/circuit, peak -1.0 dB, mean -16.7 dB",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-15T19:45:09.966387+00:00",
+      "finishedAt": "2026-12-15T19:45:09.966387+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-L-20261215-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/L-20261215-21"
+  },
+  "thumbnails": [
+    {
+      "file": "thumbnail.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "one labelled secret: the building cut open, its hall of racks lit, one ring round the roof tower where the water leaves as vapour",
+      "score": 8,
+      "why": "1,2,4,5,6,7,8,10 = 8; missed 3 (at feed size the ring reads round the tower's fan housing, the vapour plume beside it is faint) and 9 (the building's right end runs toward the bottom-right corner). In the feed it is the only cut-open 3D building among photos and a presenter, and WHERE IT GOES poses the title's water question without answering it",
+      "picked": true
+    },
+    {
+      "file": "thumbnail-b.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "the hero object glowing on a dark stage with a verdict word: one AI rack glowing red hot, heat rising off it, drops of water falling beside it",
+      "score": 7,
+      "why": "1,2,4,6,7,9,10 = 7; missed 3 and 5 (at feed size the falling drops read as background bokeh, so DRINKS isn't shown happening) and 8 (no water visibly leaves the rack). Strong glowing hero in the feed; the QA reviewer's favourite before the drop fix",
+      "picked": false
+    },
+    {
+      "file": "thumbnail-c.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "a scale contrast: one water drop as big as a building in front of a data centre whose roof tower steams into the night, words left",
+      "score": 8,
+      "why": "1,3,4,5,6,7,8,10 = 8; missed 2 (the drop fills about a third of the frame) and 9 (the drop's ring runs near the bottom edge). Clear scale contrast at feed size; not used as the cover because its hash is close to the Starship video's cover",
+      "picked": false
+    }
+  ],
+  "thumbnailModel": {
+    "pattern": "one labelled secret: the building cut open, its hall of racks lit, one ring round the roof tower where the water leaves as vapour",
+    "references": [
+      "oBKrR3i6jWM",
+      "mvod11IL-Zc",
+      "b0C56yqIkbk"
+    ]
+  }
+}
