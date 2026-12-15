@@ -9,6 +9,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
+import { canvasTexture } from "../textures";
 
 /** refuse dam proportions: height, crest and base half-widths, length along z, the breach's z */
 export const REFUSE_DAM = { DH: 3, CREST: 0.5, BASE: 4.2, LEN: 14, BREACH_Z: 1.6 } as const;
@@ -30,7 +31,38 @@ export function hollowHeight(x: number, z: number): number {
   return hollowFloor(x) - 0.05 + wall + n;
 }
 
-const COAL = "#1d1c1b", COAL_HI = "#2c2a27", SLUDGE = "#4c4f52", SLUDGE_DK = "#3b3e41";
+/** Coal-waste surface, drawn once: black clods, charcoal and slate fragments, grey ash streaks running down the slope
+ *  (`map`), and the same clods as relief (`bump`). Seeded, no image files. */
+function coalTexture(kind: "map" | "bump"): THREE.CanvasTexture {
+  const t = canvasTexture(`refuse-coal|${kind}`, 512, 512, (g) => {
+    const S = 512;
+    g.fillStyle = kind === "map" ? "#1b1a18" : "#555";
+    g.fillRect(0, 0, S, S);
+    const map = ["#0e0d0c", "#262421", "#2f2c28", "#141312", "#3a3631", "#1f1d1a"];
+    for (let i = 0; i < 2600; i++) {
+      const x = random(`rc-x${i}`) * S, y = random(`rc-y${i}`) * S, r = 1.5 + Math.pow(random(`rc-r${i}`), 2.2) * 16;
+      const c = random(`rc-c${i}`);
+      g.fillStyle = kind === "map" ? map[Math.floor(c * map.length)]! : `rgb(${Math.round(70 + 150 * c)},${Math.round(70 + 150 * c)},${Math.round(70 + 150 * c)})`;
+      g.beginPath();
+      g.ellipse(x, y, r, r * (0.55 + 0.4 * random(`rc-e${i}`)), random(`rc-a${i}`) * 3, 0, Math.PI * 2);
+      g.fill();
+    }
+    if (kind === "map") {
+      // a few faint ash flecks (no long strokes: they read as planks)
+      for (let i = 0; i < 40; i++) {
+        const x = random(`rs-x${i}`) * S, y = random(`rs-y${i}`) * S, l = 4 + random(`rs-l${i}`) * 10;
+        g.strokeStyle = `rgba(110,106,98,${0.12 + 0.18 * random(`rs-o${i}`)})`;
+        g.lineWidth = 1 + random(`rs-w${i}`) * 3;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + (random(`rs-d${i}`) - 0.5) * 12, y + l); g.stroke();
+      }
+    }
+  }, kind === "map");
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(0.22, 0.22);
+  return t;
+}
+
+const COAL_HI = "#2c2a27", SLUDGE = "#4c4f52", SLUDGE_DK = "#3b3e41";
 
 /** One slice of the embankment between z0 and z1: top lowered by `drop`, the lower downstream face pushed out by `out`. */
 function sliceGeometry(z0: number, z1: number, drop: number, gone: number, out: number): THREE.BufferGeometry {
@@ -45,6 +77,11 @@ function sliceGeometry(z0: number, z1: number, drop: number, gone: number, out: 
   s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false });
   g.translate(0, 0, z0);
+  // world-space UVs (along the dam, and down the slope) so the coal surface runs on across the slices
+  const p = g.attributes.position as THREE.BufferAttribute;
+  const uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getZ(i); uv[i * 2 + 1] = p.getY(i) * 0.8 - Math.abs(p.getX(i)) * 0.6; }
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
   g.computeVertexNormals();
   return g;
 }
@@ -52,23 +89,26 @@ function sliceGeometry(z0: number, z1: number, drop: number, gone: number, out: 
 /** RefuseDam: black coal waste across the hollow. `breach` 0..1 opens it round BREACH_Z; `slump` 0..1 pushes the
  *  lower downstream face out over the sludge near the breach; `hot` tints the foot amber; `fail` reds the crest. */
 export const RefuseDam: React.FC<{ breach?: number; slump?: number; hot?: number; fail?: number }> = ({ breach = 0, slump = 0, hot = 0, fail = 0 }) => {
-  const n = 40, dz = LEN / n;
+  const n = 80, dz = LEN / n;
   const q = (x: number) => Math.round(k01(x) * 40) / 40;
   const bq = q(breach), sq = q(slump);
-  const slices = useMemo(() => Array.from({ length: n }, (_, i) => {
+  // intact (no breach, no slump): one seamless body, so no seams between slices show on the face
+  const whole = useMemo(() => (bq <= 0 && sq <= 0 ? sliceGeometry(-LEN / 2, LEN / 2, 0, 0, 0) : null), [bq, sq]);
+  const slices = useMemo(() => whole ? [] : Array.from({ length: n }, (_, i) => {
     const z0 = -LEN / 2 + i * dz, zc = z0 + dz / 2;
     const w = 0.6 + 2.6 * bq;
     const d = Math.abs(zc - BREACH_Z);
     const drop = bq <= 0 ? 0 : DH * Math.min(1, bq * 1.6) * (d < w ? 1 : Math.exp(-((d - w) ** 2) / 0.6));
     const gone = d < w * 0.8 ? bq : 0;
     const out = sq * Math.exp(-(d ** 2) / 9);
-    return { geo: sliceGeometry(z0, z0 + dz + 0.002, Math.round(drop * 40) / 40, Math.round(gone * 20) / 20, Math.round(out * 20) / 20) };
-  }), [bq, sq, dz]);
-  const coal = useMemo(() => new THREE.MeshStandardMaterial({ color: COAL, roughness: 0.82, metalness: 0.08 }), []);
+    return { geo: sliceGeometry(z0, z0 + dz + 0.002, Math.round(drop * 40) / 40, Math.round(gone * 20) / 20, Math.round(out * 40) / 40) };
+  }), [bq, sq, dz, whole]);
+  const coal = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c9c4bc", map: coalTexture("map"), bumpMap: coalTexture("bump"), bumpScale: 1.2, roughness: 0.88, metalness: 0.05 }), []);
   const lump = useMemo(() => new THREE.MeshStandardMaterial({ color: COAL_HI, roughness: 0.6, metalness: 0.15 }), []);
   const redCrest = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ff3b30", emissive: "#ff3b30", emissiveIntensity: 0.6, roughness: 0.6 }), []);
   return (
     <group>
+      {whole ? <mesh geometry={whole} material={coal} castShadow receiveShadow /> : null}
       {slices.map((s, i) => <mesh key={i} geometry={s.geo} material={coal} castShadow receiveShadow />)}
       {/* loose lumps of coal waste on both faces, seeded */}
       {Array.from({ length: 420 }, (_, i) => {
@@ -173,7 +213,7 @@ export const SludgeFlat: React.FC<{ t: number; heave?: number; x1?: number }> = 
         return (
           <mesh key={`h${i}`} position={[BASE + 0.4 + heave * 2.2 * a, 0.03, z]} scale={[0.9 * heave * a + 0.05, 0.35 * heave * a + 0.02, 0.5]} castShadow>
             <sphereGeometry args={[1, 14, 10]} />
-            <meshStandardMaterial color={SLUDGE_DK} roughness={0.25} metalness={0.15} />
+            <meshStandardMaterial color={SLUDGE_DK} roughness={0.62} metalness={0} envMapIntensity={0.35} />
           </mesh>
         );
       }) : null}
@@ -208,6 +248,35 @@ export const OverflowPipe: React.FC<{ z: number; t: number; trickle?: number; li
         );
       }) : null}
     </group>
+  );
+};
+
+/** FloodRibbon (added 2026-12-15): the surface of a flood released from a refuse dam's breach at `z`, running from the
+ *  dam's foot down the hollow floor to `front` (x): one smooth ribbon widening as the hollow opens out, its edges
+ *  softly ragged; `k` 0..1 its depth and width. Rebuilt only when the front moves a quarter unit. */
+export const FloodRibbon: React.FC<{ k: number; front: number; z?: number; color?: string }> = ({ k, front, z = BREACH_Z, color = "#1e1b17" }) => {
+  const fq = Math.round(front * 4) / 4, kq = Math.round(k * 20) / 20;
+  const geo = useMemo(() => {
+    const n = 90, pos: number[] = [], idx: number[] = [];
+    for (let i = 0; i <= n; i++) {
+      const x = BASE - 0.4 + (i / n) * Math.max(0.1, fq - BASE + 0.4);
+      const w = (2.2 + 5.5 * Math.min(1, Math.max(0, (x - BASE) / 30))) * kq;
+      const zc = z * (1 - x / 60), y = hollowFloor(x) + 0.32 * kq;
+      const j = 0.25 * Math.sin(x * 1.7) * kq;
+      pos.push(x, y, zc - w - j, x, y, zc + w + j);
+      if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }, [fq, kq, z]);
+  if (k <= 0.01) return null;
+  return (
+    <mesh geometry={geo} receiveShadow>
+      <meshStandardMaterial color={color} roughness={0.3} metalness={0.05} side={2} />
+    </mesh>
   );
 };
 
