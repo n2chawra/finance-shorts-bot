@@ -275,7 +275,7 @@ export const FloodRibbon: React.FC<{ k: number; front: number; z?: number; color
   if (k <= 0.01) return null;
   return (
     <mesh geometry={geo} receiveShadow>
-      <meshStandardMaterial color={color} roughness={0.3} metalness={0.05} side={2} />
+      <meshStandardMaterial color={color} roughness={0.72} metalness={0} envMapIntensity={0.25} side={2} />
     </mesh>
   );
 };
