@@ -1,0 +1,286 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-15T03:25:17.360832+00:00",
+    "finishedAt": "2026-12-15T03:25:17.360832+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-15T03:52:45.131084+00:00",
+    "finishedAt": "2026-12-15T03:52:45.131084+00:00",
+    "notes": [
+      "facts[4] (9 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+      "facts[5] (33 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+      "facts[6] (0.1 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+      "facts[7] (1.09 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+      "facts[8] (415 count, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[9] (1.5 percent, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[10] (945 count, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[11] (2024 year, 2025-04-10) is not one of the feed topic's facts; copy them exactly",
+      "facts[12] (30 count, 2025-08-22) is not one of the feed topic's facts; copy them exactly",
+      "facts[13] (2030 year, 2025-04-10) is not one of the feed topic's facts; copy them exactly"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T03:52:58.471580+00:00",
+    "finishedAt": "2026-12-15T03:52:58.471580+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-15T03:52:59.909968+00:00",
+    "finishedAt": "2026-12-15T03:52:59.909968+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-15T03:54:21.873368+00:00",
+    "finishedAt": "2026-12-15T03:54:21.873368+00:00",
+    "notes": [
+      "s_share: 'the busy chips account for only about 42% of it' is false. Google's technical paper (arXiv 2508.15734) splits the 0.24 Wh as active AI accelerators 0.14 Wh (58%), host CPU+DRAM 0.06 (25%), idle machines 0.02 (10%), overhead 0.02 (8%). The 0.10 Wh is a separate, narrower 'existing approach' (accelerators only, top-10% most efficient data centres, benchmark-like), not a part of 0.24. Drop the 42% share (maths 'active') or replace it with the paper's 58% as a sourced fact.",
+      "c_meter / tease1: 'Counting only the busy chips, Google measured 0.1 Wh' presents an optimistic narrower method as a measurement of the same question. Say it is the narrower method other estimates use (busy chips only, in the most efficient halls), and that Google says it 'substantially underestimates' the real footprint (not 'leaves most of the cost out').",
+      "p_2024 / p_share / p_2030 / payoff / hook: the IEA figures (415 TWh and 1.5% in 2024, 945 TWh in 2030, from Energy and AI, Apr 2025) are superseded by IEA 'Key Questions on Energy and AI' (Apr 2026): about 485 TWh in 2025, about 950 TWh in 2030. The topic's verify item required confirming these and adding them as facts; not done. Use the 2026 figures (url iea.org/reports/key-questions-on-energy-and-ai/executive-summary, confirmed by search since iea.org returns 403); 485 to 950 is 'roughly double', not 'more than double' (fix hook and p_2030). The Japan comparison in payoff is not a sourced fact: source it from the 2026 report or drop it. Update the description's Sources line."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-15T03:55:45.389956+00:00",
+    "finishedAt": "2026-12-15T03:55:45.389956+00:00",
+    "notes": [
+      "the source line 'Data: Google Cloud blog · Sam Altman, The Gentle Singularity · Google (Measuring the environmental impact of delivering AI at Google scale, arXiv) · IEA (Key Questions on Energy and AI) · Apr 2026' is too wide for the frame (3229 of 1784 px at 30 px): shorten each facts[].source to the publisher (e.g. 'Google Cloud blog'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-15T03:55:46.421634+00:00",
+    "finishedAt": "2026-12-15T03:55:46.421634+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T03:57:33.163218+00:00",
+    "finishedAt": "2026-12-15T03:57:33.163218+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-15T03:59:46.297883+00:00",
+    "finishedAt": "2026-12-15T03:59:46.297883+00:00",
+    "notes": [
+      "Re-review: all 16 facts confirmed. The Google blog page shows 0.24 Wh, 0.26 mL/~5 drops, under 9 s of TV, 33x, PUE 1.09, Ironwood 30x and no third-party verification. arXiv 2508.15734 shows 0.14 Wh / 58% for the active accelerators. Altman's blog shows 0.34 Wh, the oven and the bulb. iea.org returns 403, so the IEA Key Questions on Energy and AI (Apr 2026) figures were confirmed by search on IEA's own pages: 485 TWh in 2025, ~950 TWh and ~3% in 2030, AI-focused +50% in 2025. Topic verify item met; 'roughly double' correct; no leftover 42%/415/945/Japan; disclaimer present."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-15T03:59:15.885985+00:00",
+    "finishedAt": "2026-12-15T04:47:28.375167+00:00",
+    "notes": [
+      "fingerprint: cb5336b5e5b5882d.3bda1cc1d45463a7",
+      "3.7 s with nothing new on screen in beat 'b_openai' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "16 of 92 stills are mostly empty background (at 5 s, 10 s, 45 s, 70 s, 75 s, 125 s): fill the frame (a set, the cast big, money as a thing)",
+      "thumbnail.png is empty at phone size (edges 0.144, 0.15-0.5): fill it with the story",
+      "thumbnail A: references H_c6MWk7PQc are not among this topic's own videos (python -m renderer.thumbs refs <id>): model the thumbnail on what gets clicked on this topic (owner, 2026-11-11)",
+      "thumbnail B: references H_c6MWk7PQc are not among this topic's own videos (python -m renderer.thumbs refs <id>): model the thumbnail on what gets clicked on this topic (owner, 2026-11-11)",
+      "the cover looks like L-20261127-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device",
+      "note: the promise starts at 32.5 s; by 30 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T04:56:24.488955+00:00",
+    "finishedAt": "2026-12-15T04:56:24.488955+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-15T05:47:58.561587+00:00",
+    "finishedAt": "2026-12-15T06:39:45.029204+00:00",
+    "notes": [
+      "fingerprint: 84cd0c6b8e98b243.71ab3a8a43f1c68d",
+      "3.3 s with nothing new on screen in beat 'p_2024' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "thumbnail.png is empty at phone size (edges 0.119, 0.15-0.5): fill it with the story",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-15T06:42:01.240633+00:00",
+    "finishedAt": "2026-12-15T06:42:01.240633+00:00",
+    "notes": [
+      "[script] Camera clips into a rack face (frame filled by a grey slab with green/amber bars, nothing nameable): route ~34-37 s, c_why ~50-55 s, s_idle2 ~134-136 s, d_idle ~363-368 s, tease6 ~369-372 s. Same broken shot returns 5 times for different lines (rule S). Pull the camera out so the rack/hall reads and give each beat its own shot.",
+      "[script] s_share ~154-155 s: frame is plain teal with nothing in it (camera inside geometry) - empty frame mid-beat.",
+      "[script] Rack top-panel figure cut off the top-left edge: c_meter ~99-101 s ('0.14' clipped), s_total ~149-150 s (board above frame, 0.24 only in caption), d_drop ~342-343 s ('33 times' off frame). Frame the panel fully.",
+      "[script] h_pue ~200-203 s: camera ends inside the glowing pipe column; the power bar split and the 1.09 figure are not on screen.",
+      "[script] w_evap ~229-233 s: tower out of frame, only night sky and a ring - the evaporation the line explains is not shown; w_gone ~234-238 s opens the same way (tower barely at the bottom edge).",
+      "[script] payoff ~419-427 s: the 3% figure is on no thing and the 'green slice of a country's lights' isn't readable - only a dot field; the story's key figure lives in the caption alone.",
+      "[script] p_why ~428-434 s repeats p_many's power-station + campus wide shot (375 s, also p_ai 405 s, payoff 425 s) for a different line (rule S; code note: Grid 61 s in a row).",
+      "[script] Thumbnail B (IT DRINKS): the red heat shape is cropped at the top edge and no water is readable (drops read as bokeh); show the drops falling past the rack.",
+      "[script] Thumbnail C (WHERE IT GOES): the tower is cropped above the top edge and the red ring circles a blank pipe corner, not the vapour leaving - the 'secret' is unreadable small. Frame the tower and ring the vapour plume.",
+      "[minor] 20 s and 285 s: phone question text cut at the left edge (background UI, readable enough).",
+      "[minor] tease4 265-270 s: meter drawn as a blank black slab beside the glass.",
+      "[minor] audio mean -16.6 dB vs about -18 target.",
+      "[minor] description lists only '0:00' under Chapters; render.json has 8 chapters - ship should write them all."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T06:47:18.094351+00:00",
+    "finishedAt": "2026-12-15T06:47:18.094351+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-15T06:47:21.921394+00:00",
+    "finishedAt": "2026-12-15T07:38:28.450533+00:00",
+    "notes": [
+      "fingerprint: 0b75a785d478eb4b.15a8213c26357d20",
+      "3.2 s with nothing new on screen in beat 'b_openai' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "the cover looks like L-20261211-21's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T07:41:56.371276+00:00",
+    "finishedAt": "2026-12-15T07:41:56.371276+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-15T07:42:00.099339+00:00",
+    "finishedAt": "2026-12-15T08:30:10.194070+00:00",
+    "notes": [
+      "fingerprint: 697293c489e2bde9.e50ffb9c208c3e7c",
+      "3.2 s with nothing new on screen in beat 'c_meter' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T08:32:02.416532+00:00",
+    "finishedAt": "2026-12-15T08:32:02.416532+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-15T08:32:03.467123+00:00",
+    "finishedAt": "2026-12-15T09:17:51.564078+00:00",
+    "notes": [
+      "fingerprint: 2177abdfa4d130d8.e50ffb9c208c3e7c",
+      "3.5 s with nothing new on screen in beat 'h_pue' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-15T09:19:36.876538+00:00",
+    "finishedAt": "2026-12-15T09:19:36.876538+00:00",
+    "notes": [
+      "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-15T09:19:37.672991+00:00",
+    "finishedAt": "2026-12-15T10:05:31.489108+00:00",
+    "notes": [
+      "fingerprint: ddb29daa0147be33.e50ffb9c208c3e7c",
+      "460 s, night/circuit (preview only)",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-15T10:06:54.361625+00:00",
+    "finishedAt": "2026-12-15T10:06:54.361625+00:00",
+    "notes": [
+      "[script] route ~34-37.6 s and c_why ~49-55.9 s: the new top-down aisle camera still ends inside a rack - frames are near-black slabs with one green sliver (stills 35, 50, 55 s; motion strip 50%/90% of both beats). Not fixed: pull the camera up/out so the aisle of racks reads.",
+      "[script] s_total ~148-150 s and d_drop ~343-344.5 s: the rack's top panel is now framed but blank - 0.24 and 33x are only in the captions (c_meter shows its 0.14 correctly). Write each beat's figure on the panel.",
+      "[minor] s_idle2 (128-136 s), d_idle (~363-368 s) and tease6 (~369-372 s) are now readable low-angle rack fronts but look alike; vary one.",
+      "[minor] s_share ~155 s mid-beat is a blurred orange rack close-up.",
+      "[minor] thumbnail B: drops still read as bokeh more than water; C's drop has a hard cone tip. A (WHERE IT GOES, tower and vapour ringed) is the one I would click.",
+      "[minor] 20 s / 285 s phone text cut at the left edge; tease4 265-270 s meter is a blank black slab; audio mean -16.7 dB vs about -18; description Chapters lists only 0:00."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-15T10:10:24.503339+00:00",
+    "finishedAt": "2026-12-15T10:57:15.135257+00:00",
+    "notes": [
+      "fingerprint: 58ec3fb78a297a9b.e50ffb9c208c3e7c",
+      "460 s, night/circuit (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-15T11:01:08.344765+00:00",
+    "finishedAt": "2026-12-15T11:49:11.033689+00:00",
+    "notes": [
+      "fingerprint: 58ec3fb78a297a9b.37423c9e82068dd8",
+      "460 s, night/circuit (preview only)",
+      "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: Grid draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-15T11:49:45.712114+00:00",
+    "finishedAt": "2026-12-15T11:49:45.712114+00:00",
+    "notes": [
+      "Round 3: route/c_why now readable rack-front shots with the question dot, s_total writes 0.24 and d_drop 33 on the rack panel; earlier fixes (c_meter, h_pue, w_evap/w_gone, payoff 3%, p_2024/p_2030 boards, p_why) hold; layout_problems empty, 460 s.",
+      "[minor] route (~34-37 s), c_hall open (~40 s) and c_why (~49-56 s) use near-identical rack-front framings; s_idle2/d_idle/tease6 rack fronts also look alike - vary distance or angle next time.",
+      "[minor] 20 s / 285 s phone text cut at the left edge; tease4 265-270 s meter and b_oven 305-310 s oven are plain black boxes.",
+      "[minor] audio mean -16.7 dB vs about -18; description Chapters lists only 0:00 (render.json has 8).",
+      "[minor] thumbnails: A (WHERE IT GOES) is the one I would click; B's drops still read as bokeh; C's drop has a hard cone tip.",
+      "fingerprint: 58ec3fb78a297a9b.37423c9e82068dd8"
+    ]
+  }
+]
