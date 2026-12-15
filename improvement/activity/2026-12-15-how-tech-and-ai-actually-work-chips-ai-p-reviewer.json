@@ -1,0 +1,21 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-15",
+  "startedAt": "2026-12-15T16:37:58Z",
+  "finishedAt": "2026-12-15T16:41:00Z",
+  "summary": "How Tech Works: watched 6 Shorts from 7-13 Dec next to their drops; raised lesson 1 (line 2 shows the part it names, large) and lesson 2 (no second question before 10 s) after new repeats, and updated both owner notifications.",
+  "decision": "acted",
+  "why": "Line 2 is still the biggest drop and its size follows the named part: DualSense -22.5 (stayed 42.3% vs 57.3% median), GoldenPass -22.1 and hovercraft -20.4 (which passed the new second-beat code rule) showed the part small or missing; Boeing -10.2 and Mazda -14.2 showed it filling the frame. Boeing lost its biggest share (-15.1 at 10.8 s) on 'Why? Its body is 66 inches longer...'.",
+  "findings": [
+    {"title": "Line 2: part size beats place", "detail": "v-20261210-21 -22.5 at 6.3 s, v-20261207-21 -22.1 at 6.2 s, v-20261211-22 -20.4 at 5.6 s (same craft, lift fan tiny); v-20261206-22 -14.2 (new stage, rotor fills frame), v-20261208-21 -10.2."},
+    {"title": "The code rule misses size", "detail": "v-20261211-22 was made under renderer/craft.py second_beat_problems and passed it, yet lost 20.4 points on line 2."},
+    {"title": "Second question before 10 s again", "detail": "v-20261208-21 -15.1 at 10.8 s on 'Why? Its body is 66 inches longer...'; v-20261207-21 -9.4 at 10.6 s."},
+    {"title": "Endings split the other way", "detail": "Question endings median end hold 0.34 vs 0.16 for long statement endings this fortnight; recorded on tech-end-on-the-picture, still a test."}
+  ],
+  "changes": [
+    {"title": "Lessons 1 and 2 raised", "detail": "channels/how-tech-and-ai-actually-work-chips-ai-p/prompts/lessons.md", "branch": "agent/reviewer/2026-12-15/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog evidence on two challengers", "detail": "tech-mechanism-close-first and tech-end-on-the-picture in cycle/backlog.json", "branch": "agent/reviewer/2026-12-15/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-22",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/review/2026-12-15.md"}]
+}
