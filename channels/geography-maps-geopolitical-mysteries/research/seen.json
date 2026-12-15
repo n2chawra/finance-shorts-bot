@@ -1,7 +1,7 @@
 {
   "claudeCode": {
-    "latest": "2.1.346",
-    "checked": "2026-12-15",
+    "latest": "2.1.347",
+    "checked": "2026-12-16",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -25,7 +25,8 @@
       "2.1.340: admin effort lock, gateway audit fields, many desktop/cloud fixes (Esc no longer stops background agents in cloud sessions). Nothing for the pipeline.",
       "2.1.341: fixes scheduled tasks sometimes running in several sessions at once (could explain any doubled routine run), customHeadersHelper for gateways. Nothing to change.",
       "2.1.345: subagents in scheduled tasks no longer get the whole task; one-time/API-triggered runs retried on startup problems; fast mode now says it draws from usage credits (never turn it on in routines). Nothing to change in code.",
-      "2.1.346: cloud-session commands with a timeout over 10 minutes no longer stopped early (helps long renders); subagents no longer end early after starting a Monitor. Nothing to change."
+      "2.1.346: cloud-session commands with a timeout over 10 minutes no longer stopped early (helps long renders); subagents no longer end early after starting a Monitor. Nothing to change.",
+      "2.1.347: /eval-builder for /code-review, auto-mode allow prompt, rm-home guard, subagents can write report*/summary*/findings*.md files, Artifact search. Nothing for the pipeline on the Pro plan."
     ]
   },
   "sources": {
@@ -125,7 +126,9 @@
     "https://youtube.com/shorts/Wkrstvu-J00",
     "https://youtube.com/shorts/6ZLx4y6wYEQ",
     "https://www.youtube.com/watch?v=qMkYlIA7mgw",
-    "https://youtube.com/shorts/hTzs5vGDa18"
+    "https://youtube.com/shorts/hTzs5vGDa18",
+    "https://youtube.com/shorts/vX6au3X56Ls",
+    "https://youtube.com/shorts/mTUwt-vtFPg"
   ],
   "teardowns": {
     "2026-11-22": [
