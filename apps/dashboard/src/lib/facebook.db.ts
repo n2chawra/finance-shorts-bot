@@ -4,21 +4,21 @@
  * Short's YouTube views (the live counter, else the Analytics days).
  */
 import { currentChannel } from "./channel-scope";
-import { buildFacebook, type Facebook } from "./facebook";
+import { buildFacebook, facebookWhere, type Facebook } from "./facebook";
 import { prisma } from "./prisma";
 
 const STATS_DAYS = 60;
 
 export async function getFacebook(): Promise<Facebook> {
   const channel = await currentChannel();
-  const since = new Date(Date.now() - STATS_DAYS * 86_400_000);
+  const where = facebookWhere(channel, new Date(Date.now() - STATS_DAYS * 86_400_000));
   const [rows, pages, stats] = await Promise.all([
     prisma.$queryRaw<{ id: string; title: string; durationSec: number; reelId: string; postedAt: string | null; manual: boolean | null }[]>`
       SELECT id, title, "durationSec", style->'facebook'->>'postId' AS "reelId", style->'facebook'->>'postedAt' AS "postedAt",
              (style->'facebook'->>'manual')::boolean AS manual
       FROM "Video" WHERE "channelId" = ${channel} AND "deletedAt" IS NULL AND style->'facebook'->>'postId' IS NOT NULL`,
-    prisma.facebookPageStat.findMany({ where: { at: { gte: since } }, orderBy: { at: "asc" }, select: { name: true, link: true, times: true, at: true, followers: true } }),
-    prisma.facebookStat.findMany({ where: { at: { gte: since } }, select: { videoId: true, at: true, plays: true, reach: true, avgWatchMs: true, likes: true, comments: true, shares: true, followers: true } }),
+    prisma.facebookPageStat.findMany({ where: where.pages, orderBy: { at: "asc" }, select: { name: true, link: true, times: true, at: true, followers: true } }),
+    prisma.facebookStat.findMany({ where: where.stats, select: { videoId: true, at: true, plays: true, reach: true, avgWatchMs: true, likes: true, comments: true, shares: true, followers: true } }),
   ]);
   const ids = rows.map((r) => r.id);
   const uploads = ids.length ? await prisma.upload.findMany({ where: { videoId: { in: ids } }, select: { id: true, videoId: true, liveViews: true } }) : [];

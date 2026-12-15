@@ -1,0 +1,20 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-16",
+  "startedAt": "2026-12-15T15:32:58Z",
+  "finishedAt": "2026-12-15T15:42:04Z",
+  "summary": "I fixed the Facebook tab, which showed another channel's Page and followers, and wrote 2 new video analyses. The data audit was 22 h old, so the dashboard-vs-YouTube check was skipped.",
+  "decision": "acted",
+  "why": "The Facebook tab read every channel's Page and Reel readings; with two Pages posting, the header showed whichever was read last. Two new tests fail on the old code. The newest data audit is from 14 Dec 17:44 UTC (over the 6 h limit).",
+  "findings": [
+    {"title": "Facebook tab mixed channels (dd-016, fixed)", "detail": "All channels: FacebookPageStat and FacebookStat were read without the channel, so Page name, followers and 'Read …' could come from Kaise Chalta Hai or Naksha Bharat on any channel's tab."},
+    {"title": "Data audit late for the third night", "detail": "All channels: the 14 Dec audit was 22 h old at 15:40 UTC; its one error (India Maps v-20261214-62, 849 vs 917 views) was not followed up."},
+    {"title": "How Tech Works still shows a stale 'main's tests fail' alert", "detail": "How Tech Works: every check on main passes (Python 984, workers 312, dashboard tsc + lint)."}
+  ],
+  "changes": [
+    {"title": "Facebook tab reads only the selected channel", "detail": "All channels: lib/facebook.db.ts filters both tables by channel; buildFacebook ignores readings of Reels it doesn't list. Test: workers/tests/dashboard-facebook.test.ts.", "branch": "agent/auditor/2026-12-16"},
+    {"title": "2 video analyses", "detail": "Geography v-20261212-11 (okay) and How Tech v-20261211-21 (miss).", "branch": "agent/auditor/2026-12-16"}
+  ],
+  "nextCheck": "2026-12-17",
+  "links": [{"label": "Report", "url": "improvement/auditor/2026-12-16.md"}]
+}
