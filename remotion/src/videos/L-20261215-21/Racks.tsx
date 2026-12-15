@@ -107,13 +107,13 @@ const Racks: React.FC<SceneProps> = (p) => {
         const u = ((f * 0.01 + i / 16) % 1);
         return <mesh key={i} position={[18 - u * 36, 0.25, (rnd("cm", i) - 0.5) * 3]} material={glow("#9fd4ff", q(0.22 * cold))}><sphereGeometry args={[0.6, 10, 6]} /></mesh>;
       })}
-      {/* the overhead sign */}
-      <group>
+      {/* the overhead sign, hung only in a beat that writes on it */}
+      {(b.prm.sign || has("figs") || (b.prm.labels ?? []).some((l) => l.on === "sign")) && <group>
         <Beam a={[-1.2, 5.9, -1]} b={[-1.2, 7.5, -1]} r={0.02} color="#3a3f48" o={1} />
         <Beam a={[1.2, 5.9, -1]} b={[1.2, 7.5, -1]} r={0.02} color="#3a3f48" o={1} />
         <mesh material={mat("brushed", "#1d222b")} position={[0, 5.0, -1.05]}><boxGeometry args={[3.8, 2.1, 0.08]} /></mesh>
         <mesh position={[0, 3.92, -1.0]} material={glow(TECH.cyan, q(0.3 + 0.7 * signFlash))}><boxGeometry args={[3.7, 0.04, 0.02]} /></mesh>
-      </group>
+      </group>}
       <Meter b={b} position={[-4.2, 5.2, 0.4]} r={0.9} />
       <Outline c={[R1[0], RACK_H / 2, R1[2]]} s={[2.2, RACK_H + 0.2, 2.9]} k={q(k("one", 14) * 0.6)} color={GREEN} r={0.035} />
       <Words b={b} pos={pos} px={44} signAt={() => [0, 5.55, -0.95]} signH={0.55} />
