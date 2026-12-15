@@ -532,6 +532,8 @@ def run_number_check(vid: str, root: Path = ROOT) -> list[str]:
     spine = story.script_problems(script, [_read_script(e["id"], root) for e in entries[-10:]])
     if script.get("arms"):   # the title asks, the payoff answers (owner, 2026-11-16)
         spine += story.title_reveal_problems(script, plan.get("title"))
+    # the channel's plan rules, said in the script (geography: stakes and how, not only size; owner 2026-12-15)
+    spine += planrules.check_script(vid, plan, script, root)
     if plan.get("shape") is not None and script.get("shape") != shapes.shape_id(plan["shape"]):
         spine.append(f"script.shape must be the plan's shape ({shapes.shape_id(plan['shape'])!r}): the spine is checked by it")
     # the variant system's style and length checks (generator/story.py) read script.arms

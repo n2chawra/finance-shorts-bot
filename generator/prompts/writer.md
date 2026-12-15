@@ -302,6 +302,14 @@ A plan about a war, an empire or a disputed place follows the channel profile's 
   sourced fact, in equal measure; none is stated as the truth.
 - **Thought experiments say so**: an alternate history or "the map decides" says it in the first two lines
   ("Imagine…", "a thought experiment") and on screen. Military figures only from the plan's sourced facts.
+- **Stakes and how, not sizes** (owner, 2026-12-15, v-20261215-11 and -12: "just telling size difference ...
+  how big an army it would have, what route it would cover, how powerful it would have been: these make the
+  viewer stay"; "telling how it did it is the engaging part"). An alternate history gives each of the plan's
+  `topic.stakes` its own line: what it would have (army, fleet, ports, oil, people: sourced facts, or a sum
+  computed from them), where it could reach, where it would rank among today's powers, what changes for the
+  viewer's country. An empire gives each place in `topic.how` its line of how it was won (traded then ruled,
+  bought, taken in a named war, a treaty), dated. Say size or area once; at most a third of the lines after
+  the hook may measure (`generator/planrules.py`, checked at number-check).
 
 ## Real people and real figures (feed topics with facts)
 

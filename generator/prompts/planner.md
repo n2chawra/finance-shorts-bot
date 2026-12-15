@@ -265,6 +265,14 @@ the map the answer is (a border, a route, a shape, a distance, where a place sit
 topic's own `map_answer` when it has one). If the answer is a machine, a law, a habit or a cut-away, pick
 another topic: check-plan fails it (`generator/planrules.py`).
 
+Its `stakes` rule (owner, 2026-12-15) names formats whose plan says what the story is made of before a script
+is written. `war_alt_history` → `topic.stakes`: 3+ one-line consequences of the change (what it would have:
+its army, fleet, ports, oil, people, each from a sourced fact you put in `facts`; where it could reach: a sea
+route, a strait, a border; where it would rank among today's powers; what changes for the viewer's country),
+at most one a size comparison. `war_empires` → `topic.how`: 3+ `{place, how}`, how each big piece was won in
+one dated line ("the East India Company traded, then ruled after Plassey in 1757"), never its size. If the
+topic has no such stakes or hows you can source, pick another topic.
+
 **Topic fit** (the geography channel, owner 2026-12-04: "not just the category but what is in the topic").
 Feed topics carry `facets` (`generator/facets.py`: the place's region, scale and fame, what happens on the map,
 who it affects, when, whether it touches the US/UK/Canada/Australia). Every day `generator/topicfit.py` learns
