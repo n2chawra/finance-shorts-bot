@@ -76,7 +76,7 @@ const Roof: React.FC<SceneProps> = (p) => {
   const flash = (n: string) => (has(n) && on(n) ? Math.max(0, 1 - (f - at(n)) / 20) : 0);
   const fly = (f * fanSpeed) % (Math.PI * 2);
   const anchors: Record<string, Anchor> = {
-    all: { look: [-1, 3.6, 0], dir: [0.35, 0.38, 1], d: 24 },
+    all: { look: [0, 3.8, 0], dir: [0.35, 0.3, 1], d: 14 },
     hall: { look: [0, 1.6, 0.5], dir: [0.2, 0.18, 1], d: 10 },
     pipes: { look: [4.6, 3, 2.3], dir: [0.7, 0.2, 1], d: 8.5 },
     tower: { look: [T[0], T[1] + 1.6, T[2]], dir: [0.25, 0.3, 1], d: 8.5 },
@@ -86,12 +86,12 @@ const Roof: React.FC<SceneProps> = (p) => {
     board: { look: [BAR[0], 3, BAR[2]], dir: [0.3, 0.12, 1], d: 8 },
   };
   const pos = (on2: string): V3 => on2 === "glass" ? [GL[0] + 2.1, GL[1] + 0.9, GL[2] + 0.2] : on2 === "board" ? [BAR[0], 6.2, BAR[2] + 0.3] : [0, BH + 2, 2];
-  const city = React.useMemo(() => Array.from({ length: 500 }, (_, i): V3 => [(rnd("ct", i) - 0.5) * 140, 0.1, -25 - rnd("ct", i + 500) * 60]), []);
+  const city = React.useMemo(() => Array.from({ length: 1400 }, (_, i): V3 => [(rnd("ct", i) - 0.5) * 120, 0.1, -12 - rnd("ct", i + 1400) * 50]), []);
   return (
     <Shot p={p} b={b} anchors={anchors} seed="roof" backdrop={NIGHT} floor="reflect" bloom={1.2} light={0.85}
       dust={{ c: [0, 4, 0], r0: 8, r1: 26, size: 0.1, color: "#9fc8ff" }} fog={{ color: "#03050c", near: 22, far: 90 }}>
       <FloorGrid x0={-14} x1={14} z0={-6} z1={8} y={0.003} step={0.8} color="#1e2a40" o={0.5} />
-      <Dots pts={city} color="#ffd59a" size={0.35} o={0.7} />
+      <Dots pts={city} color="#ffd59a" size={0.8} o={0.85} />
       <Hit f={f} hit={hitFrames(b)}>
         {/* the building: floor, back wall, side walls with windows, the roof slab; the front cut away */}
         <mesh position={[0, 0.1, 0]} material={mat("clay", "#1a1e26")}><boxGeometry args={[BW, 0.2, BD]} /></mesh>

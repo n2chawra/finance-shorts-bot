@@ -36,7 +36,7 @@ const Racks: React.FC<SceneProps> = (p) => {
   };
   // the spares' amber standby glow rides on the `red` channel's tint
   const idleP = has("idle") && on("idle") ? 0.5 + 0.5 * Math.abs(Math.sin((f - at("idle")) * 0.08)) : 1;
-  const red = (row: number, i: number) => (row === 0 && SPARE.includes(i) ? wait * 0.45 * (i === SPARE[1] ? idleP : 1) : 0);
+  const red = (row: number, i: number) => (row === 0 && SPARE.includes(i) ? wait * 0.9 * (i === SPARE[1] ? idleP : 1) : 0);
   const links = Math.max(k("link", 30), k("join", 24) * 0.6, all, k("flow", 10));
   const dotFrom: V3 = [22, 4, 0], dotTo: V3 = [R1[0], 3.2, R1[2] + 1.6];
   const dot = has("dot") && on("dot") ? lerpV(dotFrom, dotTo, k("dot", 34)) : null;
@@ -67,11 +67,11 @@ const Racks: React.FC<SceneProps> = (p) => {
   const heat = k("heat", 18), cold = k("cold", 18), fans = k("fans", 12), net = k("net", 20);
   const anchors: Record<string, Anchor> = {
     hall: { look: [0, 1.8, 0], dir: [1, 0.32, 0.18], d: 13 },
-    row: { look: [R1[0] - 1, 2.2, R1[2]], dir: [0.4, 0.15, 1], d: 7.2 },
-    sign: { look: [0, 4.9, -1], dir: [0.3, -0.1, 1], d: 4.4 },
+    row: { look: [R1[0] - 1, 2.4, R1[2]], dir: [1, 0.3, 0.4], d: 8.5 },
+    sign: { look: [0, 4.9, -1], dir: [0.2, 0.35, 1], d: 8.5 },
     far: { look: [0, 1, 0], dir: [0.25, 1.5, 0.7], d: 15 },
-    one: { look: [R1[0], 2.6, R1[2]], dir: [0.3, 0.15, 1], d: 6.4 },
-    idle: { look: [RI[0], 2.4, RI[2]], dir: [-0.35, 0.15, 1], d: 6.2 },
+    one: { look: [R1[0], 2.6, R1[2]], dir: [1, 0.25, 0.5], d: 6.4 },
+    idle: { look: [RI[0] - 1, 2.4, RI[2]], dir: [-1, 0.25, 0.5], d: 8.0 },
   };
   const pos = (on2: string): V3 => on2 === "sign" ? [0, 4.75, -0.95] : [R1[0], RACK_H + 0.5, R1[2] + 1.4];
   const signFlash = has("figs") && on("figs") ? Math.max(0, 1 - (f - at("figs")) / 20) : 0;

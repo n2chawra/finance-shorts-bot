@@ -55,7 +55,8 @@ export function dieFloorTexture(inner: "left" | "right", lit = 0) {
 /** The phone's chat screen: a question typing in a bubble (`chars` of `text`), then `lines` answer lines streaming. */
 export function chatTexture(text: string, chars: number, lines: number, caret: boolean) {
   return canvasTexture(`L1521-chat-${chars}-${lines}-${caret ? 1 : 0}-${text.length}`, 600, 1240, (g) => {
-    g.fillStyle = "#0b0f19"; g.fillRect(0, 0, 600, 1240);
+    g.fillStyle = "#16203a"; g.fillRect(0, 0, 600, 1240);
+    g.fillStyle = "rgba(120,160,230,0.10)"; for (let i = 0; i < 14; i++) { g.fillRect(40, 380 + i * 52, 520, 30); }
     g.fillStyle = "#151b2b"; g.fillRect(0, 0, 600, 110);
     g.fillStyle = "#cfd8ea"; g.font = "600 38px Poppins, sans-serif"; g.fillText("AI chat", 40, 72);
     g.fillStyle = GREEN; g.beginPath(); g.arc(540, 58, 16, 0, Math.PI * 2); g.fill();
@@ -314,17 +315,6 @@ export const Rack: React.FC<RackProps> = ({ f = 0, trays = 0, gpus = 0, switches
 };
 
 // ------------------------------------------------------------------ the hall
-/** A low-detail rack: a dark cabinet with a front face of tray lines and status lights. */
-function rackFaceTexture(seed: number) {
-  return canvasTexture(`L1521-rackface-${seed}`, 128, 512, (g) => {
-    g.fillStyle = "#0c0f14"; g.fillRect(0, 0, 128, 512);
-    for (let i = 0; i < 31; i++) {
-      const y = 12 + i * 15.8;
-      g.fillStyle = i >= 10 && i < 19 ? "#232830" : "#1a1e25"; g.fillRect(6, y, 116, 13);
-      for (let k = 0; k < 4; k++) { if (rnd(`led${seed}`, i * 4 + k) > 0.45) { g.fillStyle = i >= 10 && i < 19 ? "#ffb340" : "#76b900"; g.fillRect(14 + k * 26, y + 4, 14, 5); } }
-    }
-  });
-}
 export const HALL = { n: 9, gap: 2.2, row: 4.6 } as const;
 export const hallRack = (row: 0 | 1, i: number): V3 => [(i - (HALL.n - 1) / 2) * HALL.gap, 0, row ? HALL.row : -HALL.row];
 export const HallRacks: React.FC<{ f: number; lit?: (row: number, i: number) => number; red?: (row: number, i: number) => number; links?: number; net?: number; skip?: [number, number] }> = ({ f, lit, red, links = 0, net = 0, skip }) => (
@@ -336,9 +326,12 @@ export const HallRacks: React.FC<{ f: number; lit?: (row: number, i: number) => 
       return (
         <group key={`${row}-${i}`} position={P} rotation-y={row ? Math.PI : 0}>
           <mesh material={mat("brushed", "#15181e")} position={[0, RACK_H / 2, 0]}><boxGeometry args={[1.9, RACK_H, 2.6]} /></mesh>
-          <mesh position={[0, RACK_H / 2, 1.31]} material={mat("clay", "#ffffff", { map: rackFaceTexture(i % 4), emissive: R > 0 ? "#ffb347" : "#ffffff", emissiveMap: rackFaceTexture(i % 4), emissiveIntensity: 0.35 + 1.2 * Math.max(L, R) })}>
-            <planeGeometry args={[1.8, RACK_H - 0.3]} />
-          </mesh>
+          <mesh position={[0, RACK_H / 2, 1.31]} material={mat("clay", "#10141b")}><planeGeometry args={[1.8, RACK_H - 0.3]} /></mesh>
+          {Array.from({ length: 10 }, (_, j) => (
+            <mesh key={j} position={[-0.1 + 0.15 * ((j * 3 + i) % 3), 0.5 + j * 0.46, 1.32]} material={glow(R > 0 ? "#ffb347" : j >= 4 && j < 6 ? "#ffb340" : GREEN, q(0.25 + 0.75 * Math.max(L, R), 10))}>
+              <boxGeometry args={[1.2, 0.12, 0.01]} />
+            </mesh>
+          ))}
           {L > 0 && <Outline c={[0, RACK_H / 2, 0]} s={[2.0, RACK_H + 0.05, 2.7]} k={L * 0.8} color={GREEN} r={0.02} />}
           {R > 0 && <Outline c={[0, RACK_H / 2, 0]} s={[2.0, RACK_H + 0.05, 2.7]} k={R} color="#ffb347" r={0.02} />}
         </group>

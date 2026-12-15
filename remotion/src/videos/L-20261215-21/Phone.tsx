@@ -53,10 +53,10 @@ const Phone: React.FC<SceneProps> = (p) => {
   }) : [];
   const anchors: Record<string, Anchor> = {
     desk: { look: [0, 1.4, 0], dir: [0.15, 0.4, 1], d: 9.5 },
-    phone: { look: [0.2, 1.6, 0], dir: [0.25, 0.2, 1], d: 6.2 },
-    screen: { look: [0, 1.75, 0.1], dir: [0.12, 0.06, 1], d: 3.4 },
-    meter: { look: [METER[0] - 0.2, METER[1], METER[2]], dir: [-0.05, 0.05, 1], d: 3.2 },
-    glass: { look: [GLASS[0], 1.0, GLASS[2]], dir: [0.15, 0.25, 1], d: 3.6 },
+    phone: { look: [0.2, 1.6, 0], dir: [0.25, 0.2, 1], d: 7.0 },
+    screen: { look: [0.1, 2.3, 0.1], dir: [0.18, 0.08, 1], d: 5.2 },
+    meter: { look: [METER[0] - 0.6, METER[1], METER[2]], dir: [-0.05, 0.05, 1], d: 5.2 },
+    glass: { look: [GLASS[0] + 0.5, 1.2, GLASS[2]], dir: [0.15, 0.25, 1], d: 5.0 },
     far: { look: [HALL_AT[0], HALL_AT[1] + 2, HALL_AT[2]], dir: [0.25, 0.45, 1], d: 24 },
   };
   const pos = (on2: string): V3 => on2 === "glass" ? [GLASS[0], 2.0, GLASS[2] + 0.4] : on2 === "meter" ? [METER[0], METER[1] - 1.25, METER[2] + 0.2] : [0, 3.6, 0.3];

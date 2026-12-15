@@ -8,7 +8,7 @@
 import React from "react";
 import type { SceneProps } from "../../scenes/kit";
 import { glow, mat, rnd, TECH, type V3 } from "../../three/index";
-import { Beam, Dots, lerpV, NIGHT, q, Ripples, Shot, SignBoard, useBeat, Words, type Anchor, Hit, hitFrames } from "./kit";
+import { Beam, Dots, FloorGrid, lerpV, NIGHT, q, Ripples, Shot, SignBoard, useBeat, Words, type Anchor, Hit, hitFrames } from "./kit";
 import { GREEN } from "./chip";
 
 const PLANT: V3 = [-16, 0, -2];
@@ -49,11 +49,11 @@ const Grid: React.FC<SceneProps> = (p) => {
   const lone = has("one") && on("one") ? [lerpV([CAMPUS[0] - 10, 0.3, 2], [CAMPUS[0] - 10, 6, 2], k("one", 40))] : [];
   // the city lights along a coast
   const city = k("city", 16), country = k("country", 40), countryLit = flash("countrylit", 30), share = k("share", 14);
-  const coast = React.useMemo(() => Array.from({ length: 900 }, (_, i): V3 => {
-    const t = rnd("cs", i), x = -80 + t * 160, z = -30 - 22 * Math.sin(t * 5) - rnd("cs", i + 900) * 30;
+  const coast = React.useMemo(() => Array.from({ length: 2000 }, (_, i): V3 => {
+    const t = rnd("cs", i), x = -70 + t * 140, z = -14 - 10 * Math.sin(t * 5) - rnd("cs", i + 2000) * 40;
     return [x, 0.15, z];
   }), []);
-  const nCity = Math.floor(260 + 640 * country);
+  const nCity = Math.floor(700 + 1300 * country);
   const cityPts = city > 0.02 || has("country") ? coast.slice(0, nCity) : [];
   const greenPts = share > 0.02 ? cityPts.filter((_, i) => i % 60 === 0) : [];
   const beadPts = beads > 0.02 ? PYLONS.slice(0, -1).flatMap((a, i) => Array.from({ length: 5 }, (_, j): V3 => {
@@ -62,21 +62,22 @@ const Grid: React.FC<SceneProps> = (p) => {
   })) : [];
   const dropT = has("drop") && on("drop") ? Math.min(1, (f - at("drop")) / 24) : -1;
   const anchors: Record<string, Anchor> = {
-    all: { look: [-1, 2.5, -1], dir: [0.05, 0.38, 1], d: 34 },
+    all: { look: [0, 2.5, -1], dir: [0.05, 0.3, 1], d: 24 },
     plant: { look: [PLANT[0], 3.5, PLANT[2]], dir: [0.35, 0.22, 1], d: 13 },
-    campus: { look: [CAMPUS[0], 1.2, CAMPUS[2] - 1], dir: [-0.25, 0.4, 1], d: 15 },
-    board: { look: [BOARD[0], 3.2, BOARD[2]], dir: [0.12, 0.08, 1], d: 8.5 },
-    city: { look: [0, 0, -42], dir: [0, 0.75, 1], d: 46 },
-    sky: { look: [0, 7, -12], dir: [0.1, 0.05, 1], d: 32 },
+    campus: { look: [CAMPUS[0], 1.2, CAMPUS[2] - 1], dir: [-0.25, 0.4, 1], d: 11 },
+    board: { look: [BOARD[0], 3.6, BOARD[2]], dir: [0.12, 0.08, 1], d: 11 },
+    city: { look: [0, 0, -34], dir: [0, 0.5, 1], d: 30 },
+    sky: { look: [0, 5, -10], dir: [0.1, 0.12, 1], d: 24 },
   };
   const pos = (on2: string): V3 => on2 === "board" ? [BOARD[0] - 1.2, 4.55, BOARD[2] + 0.12] : on2 === "boardnew" ? [BOARD[0] + 1.3, 4.55, BOARD[2] + 0.12] : [0, 9, -16];
   return (
     <Shot p={p} b={b} anchors={anchors} seed="grid" backdrop={NIGHT} floor={false} bloom={1.25} light={0.7}
       dust={{ c: [0, 4, -6], r0: 10, r1: 40, size: 0.14, color: "#9fc8ff" }} fog={{ color: "#03050c", near: 30, far: 140 }}>
       {/* the land */}
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0, -20]} material={mat("clay", "#0b1018", { roughness: 0.9 })}><planeGeometry args={[220, 140]} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[0, 0, -20]}><planeGeometry args={[220, 140]} /><meshBasicMaterial color="#070b14" /></mesh>
       <Beam a={[-40, 0.02, 4.8]} b={[40, 0.02, 4.8]} r={0.25} color="#1b2230" o={1} />
-      <Dots pts={cityPts} color="#ffd59a" size={0.7 + 0.5 * countryLit} o={q(Math.max(city, country, 0.4) * dim)} />
+      <FloorGrid x0={-60} x1={60} z0={-60} z1={10} y={0.02} step={2} color="#1e2a40" o={0.7} />
+      <Dots pts={cityPts} color="#ffd59a" size={1.1 + 0.6 * countryLit} o={q(Math.max(city, country, 0.55) * dim)} />
       <Dots pts={greenPts} color={GREEN} size={1.3} o={q(share)} />
       <Hit f={f} hit={hitFrames(b)}>
         {/* the power station */}

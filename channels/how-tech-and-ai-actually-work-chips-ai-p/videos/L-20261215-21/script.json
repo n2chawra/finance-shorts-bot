@@ -318,7 +318,7 @@
       "scene": "directed",
       "role": "hook",
       "transition": "cut",
-      "say": "Your answer isn't made in your phone. It's worked out far away, in a hall full of chips, and that building keeps a meter running.",
+      "say": "Your answer isn't made in your phone. It comes from far away, a hall full of chips, and that building keeps a meter running.",
       "events": {
         "start": {
           "sec": 0
@@ -441,9 +441,9 @@
     {
       "id": "hook3",
       "scene": "directed",
-      "role": "hook",
+      "role": "promise",
       "transition": "cut",
-      "say": "Google has read that meter for a typical question to its Gemini app: {fact1} watt-hours. That's tiny. The surprise is where the water goes, and how fast it all adds up.",
+      "say": "Google has read that meter for a typical Gemini question: {fact1} watt-hours. That's tiny. The surprise is where the water goes, and how fast it adds up.",
       "events": {
         "start": {
           "sec": 0
@@ -590,7 +590,7 @@
     {
       "id": "route",
       "scene": "directed",
-      "role": "promise",
+      "role": "build",
       "transition": "cut",
       "say": "So let's follow your question inside and count what it really costs, all the way out to the whole planet.",
       "events": {
@@ -4239,11 +4239,17 @@
         "boss": {
           "word": "boss"
         },
+        "sam": {
+          "word": "sam"
+        },
         "figure": {
           "word": "figure"
         },
         "average": {
           "word": "average"
+        },
+        "question": {
+          "word": "question"
         },
         "chatgpt": {
           "word": "chatgpt"
@@ -4286,6 +4292,11 @@
             "what": "the right pan dips"
           },
           {
+            "at": "sam",
+            "do": "tilt",
+            "what": "the beam rocks under the new weight"
+          },
+          {
             "at": "figure",
             "do": "meter",
             "what": "the meter lights"
@@ -4294,6 +4305,11 @@
             "at": "average",
             "do": "spin",
             "what": "its needle swings to a small mark"
+          },
+          {
+            "at": "question",
+            "do": "level",
+            "what": "the beam steadies"
           },
           {
             "at": "chatgpt",
@@ -6315,9 +6331,9 @@
         "what": "a laptop with a glowing AI chip wrapped in a swirl of water on black, a three-word question"
       },
       {
-        "id": "H_c6MWk7PQc",
-        "views": 6297720,
-        "what": "a presenter beside a huge red-boxed per-question water figure with 'this is a lie'"
+        "id": "oBKrR3i6jWM",
+        "views": 1024094,
+        "what": "one chip cut open and lit warm on a dark ground, INSIDE ONE CHIP in two stacked lines"
       }
     ],
     "score": 8,
@@ -6348,9 +6364,9 @@
           "what": "one chip cut open and lit warm on a dark ground, INSIDE ONE CHIP in two stacked lines"
         },
         {
-          "id": "H_c6MWk7PQc",
-          "views": 6297720,
-          "what": "a presenter beside a huge red-boxed per-question water figure with 'this is a lie'"
+          "id": "mvod11IL-Zc",
+          "views": 692335,
+          "what": "a data-centre building with an arrow up to its per-prompt water figure and a big verdict word"
         }
       ],
       "score": 8,
