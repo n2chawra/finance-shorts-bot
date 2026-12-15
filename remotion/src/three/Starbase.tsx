@@ -124,10 +124,10 @@ export const SuperHeavy: React.FC<SuperHeavyProps> = ({ f = 0, hit, engines = "n
 
 export const CATCH_TOWER = { x: -4.2, w: 2.6, h: 32, face: -2.9, armLen: 6.2, armZ: 1.5 };
 
-export type CatchTowerProps = { f?: number; hit?: number | number[]; armY?: number; close?: number; armLit?: number; railLit?: number };
+export type CatchTowerProps = { f?: number; hit?: number | number[]; armY?: number; close?: number; armLit?: number; railLit?: number; truss?: boolean };
 
 /** The lattice catch tower beside the mount, with its two arms on a carriage at `armY`. */
-export const CatchTower: React.FC<CatchTowerProps> = ({ f = 0, hit, armY = 18, close = 0, armLit = 0, railLit = 0 }) => {
+export const CatchTower: React.FC<CatchTowerProps> = ({ f = 0, hit, armY = 18, close = 0, armLit = 0, railLit = 0, truss = false }) => {
   const W = CATCH_TOWER.w, H = CATCH_TOWER.h;
   const leg = paintedMetal("#3f434b");
   const brace = steel("#8d939b");
@@ -136,6 +136,7 @@ export const CatchTower: React.FC<CatchTowerProps> = ({ f = 0, hit, armY = 18, c
   const levels = Array.from({ length: 16 }, (_, i) => (i + 1) * (H / 16));
   const armM = armLit > 0.02 ? glow("#7fe6ff", 0.45 + 0.55 * qz(armLit)) : paintedMetal("#d8dade");
   const railM = railLit > 0.02 ? glow("#ffd36a", 0.6 + 0.4 * qz(railLit)) : steel("#9ea3aa");
+  const trussM = armLit > 0.02 ? glow("#7fe6ff", 0.3 + 0.4 * qz(armLit)) : steel("#9aa0a8");
   const open = 0.95 * (1 - c01(close));
   return (
     <group>
@@ -160,13 +161,19 @@ export const CatchTower: React.FC<CatchTowerProps> = ({ f = 0, hit, armY = 18, c
         <BB args={[0.7, 1.4, W + 0.8]} radius={0.05} material={paintedMetal("#3a3e46")} />
         {[-1, 1].map((s) => (
           <group key={s} position={[0.2, 0, s * CATCH_TOWER.armZ]} rotation-y={-s * open} scale={1 + 0.02 * k}>
-            {/* the arm: a long truss box, its inner rail where the pins land */}
-            <BB args={[CATCH_TOWER.armLen, 0.9, 0.5]} radius={0.06} position={[CATCH_TOWER.armLen / 2, 0, 0]} material={armM} />
-            {Array.from({ length: 6 }, (_, i) => (
-              <mesh key={i} position={[0.5 + i * 1.0, 0, s * 0.26]} rotation-z={(i % 2 ? 1 : -1) * 0.7} material={paintedMetal("#6c7179")}>
-                <boxGeometry args={[0.06, 1.1, 0.02]} />
-              </mesh>
-            ))}
+            {truss ? (
+              <TrussArm len={CATCH_TOWER.armLen} chord={armM} brace={trussM} side={s} />
+            ) : (
+              <>
+                {/* the arm: a long truss box, its inner rail where the pins land */}
+                <BB args={[CATCH_TOWER.armLen, 0.9, 0.5]} radius={0.06} position={[CATCH_TOWER.armLen / 2, 0, 0]} material={armM} />
+                {Array.from({ length: 6 }, (_, i) => (
+                  <mesh key={i} position={[0.5 + i * 1.0, 0, s * 0.26]} rotation-z={(i % 2 ? 1 : -1) * 0.7} material={paintedMetal("#6c7179")}>
+                    <boxGeometry args={[0.06, 1.1, 0.02]} />
+                  </mesh>
+                ))}
+              </>
+            )}
             <BB args={[CATCH_TOWER.armLen * 0.55, 0.08, 0.3]} radius={0.02} position={[CATCH_TOWER.armLen * 0.62, 0.48, -s * 0.12]} material={railM} />
             <mesh position={[0, 0, 0]} material={steel()}><cylinderGeometry args={[0.18, 0.18, 1.2, 16]} /></mesh>
           </group>
@@ -175,6 +182,28 @@ export const CatchTower: React.FC<CatchTowerProps> = ({ f = 0, hit, armY = 18, c
     </group>
   );
 };
+/** One chopstick as the real ones are built: an open steel truss (top and bottom chords, posts and diagonals), a
+ * closed box at the root, and a pad at the tip; seen through, so it reads as a lattice arm, not a slab. Along +x from
+ * its pivot; `side` (±1) puts the inner face toward the booster. */
+const TrussArm: React.FC<{ len: number; chord: THREE.Material; brace: THREE.Material; side: number }> = ({ len, chord, brace, side }) => {
+  const n = 7, h = 0.38, w = 0.2;
+  const xs = Array.from({ length: n + 1 }, (_, i) => 0.7 + (i * (len - 0.9)) / n);
+  return (
+    <group>
+      <BB args={[0.9, 0.95, 0.55]} radius={0.05} position={[0.45, 0, 0]} material={chord} />
+      {[h, -h].map((y) => [w, -w].map((z) => <BB key={`${y}${z}`} args={[len - 0.6, 0.12, 0.12]} radius={0.02} position={[0.6 + (len - 0.6) / 2, y, z]} material={chord} />))}
+      {xs.map((x, i) => (
+        <group key={i}>
+          {[w, -w].map((z) => <CraneRod key={z} a={[x, -h, z]} b={[x, h, z]} r={0.035} material={brace} />)}
+          {i < n && [w, -w].map((z) => <CraneRod key={`d${z}`} a={[x, i % 2 ? h : -h, z]} b={[xs[i + 1]!, i % 2 ? -h : h, z]} r={0.03} material={brace} />)}
+          {[h, -h].map((y) => <CraneRod key={`t${y}`} a={[x, y, w]} b={[x, y, -w]} r={0.025} material={brace} />)}
+        </group>
+      ))}
+      <BB args={[0.25, 0.95, 0.5]} radius={0.04} position={[len - 0.1, 0, -side * 0.05]} material={chord} />
+    </group>
+  );
+};
+
 /** The booster's base height so its pins sit on the closed arms' rails at `armY`. */
 export const caughtY = (armY: number) => armY + 0.52 - SH.pinY + 0.12;
 
