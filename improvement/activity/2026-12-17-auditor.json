@@ -1,0 +1,46 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-17",
+  "startedAt": "2026-12-16T15:32:55Z",
+  "finishedAt": "2026-12-16T15:37:54Z",
+  "summary": "Main's Python tests were failing after today's How Tech pace change; I updated the stale test so agent branches can merge again. Data audit clean on all six channels; 5 new video analyses written.",
+  "decision": "acted",
+  "why": "renderer/tests/test_timeline.py expected How Tech's old 1.0 Short pace after commit e29593d set 1.3, so every agent branch would fail the merge's tests. The 16 Dec data audit has no errors or warnings.",
+  "findings": [
+    {
+      "title": "Main's tests failed (all channels)",
+      "detail": "One renderer test still expected How Tech Shorts at 1.0x after the owner's 1.3x pace change (e29593d). Fixed on agent/auditor/2026-12-17."
+    },
+    {
+      "title": "Data audit clean (all channels)",
+      "detail": "Generated 16 Dec 13:40 UTC; only info items (live counters not refreshed): Geography 2, Craze & Crash 8, Disaster Desk 4, Kaise Chalta Hai 3."
+    },
+    {
+      "title": "Animator calibration file has no guard (all channels)",
+      "detail": "A malformed prompts/animation-calibration.json would stop strips, the animator's record and ship for that channel. Low; recorded as gen-015."
+    },
+    {
+      "title": "How Tech v-20261213-21 is a miss",
+      "detail": "250 views after nearly 3 days against an 847 median; 64.2% viewed but only 27% held after the hook."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Pace test follows the owner's 1.3x How Tech note",
+      "detail": "renderer/tests/test_timeline.py expects 1.3, keeps the slower-channel.json case and checks a faster 1.4 still wins.",
+      "branch": "agent/auditor/2026-12-17"
+    },
+    {
+      "title": "5 video analyses",
+      "detail": "Geography v-20261214-12, How Tech v-20261213-21, India Maps v-20261214-61 and -62, Kaise Chalta Hai v-20261214-72.",
+      "branch": "agent/auditor/2026-12-17"
+    }
+  ],
+  "nextCheck": "2026-12-18",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-17.md"
+    }
+  ]
+}
