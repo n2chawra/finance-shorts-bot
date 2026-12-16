@@ -12,6 +12,7 @@
  * Backfill (the workflow's manual inputs): `FB_PAGE=<slug>` processes only that page; `FB_ALL_AGES=1` takes every
  * ready Short however old (up to BACKFILL_TAKE), oldest first so the page's feed ends with the newest, and checks
  * each Reel's processing status once instead of polling. Use it with FB_POST_NOW=<n> to post n of them.
+ * `FB_IDS=<id,id,…>` posts exactly those Shorts now, each on its channel's page (the page reset of 2026-12-16).
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -88,6 +89,7 @@ async function main(): Promise<void> {
   const postNow = Math.max(0, Number(process.env.FB_POST_NOW || 0) || 0);
   const onlyPage = (process.env.FB_PAGE || "").trim();
   const allAges = process.env.FB_ALL_AGES === "1";
+  const ids = (process.env.FB_IDS || "").split(",").map((x) => x.trim()).filter(Boolean);
   if (onlyPage && !cfg.pages[onlyPage]) throw new Error(`FB_PAGE=${onlyPage} isn't a page in config/facebook.json`);
   if (allAges) console.log(`Backfill: every ready Short, oldest first${postNow ? `, ${postNow} per page` : " (set post_now to post them)"}`);
   const now = new Date();
@@ -103,6 +105,18 @@ async function main(): Promise<void> {
       const ch = await prisma.channel.findUnique({ where: { id: slug }, select: { status: true, settings: true } });
       if (!ch || ch.status !== "active") { console.log(`${slug}: channel ${ch?.status ?? "missing"}, skipped`); continue; }
       try {
+        if (ids.length) {
+          // FB_IDS: exactly these Shorts of this channel, in the order given, now (the reset's top Shorts)
+          const rows = await prisma.video.findMany({ where: { channelId: slug, id: { in: ids } }, select: { id: true, title: true, description: true, tags: true, style: true, durationSec: true } });
+          const picked: Candidate[] = ids.flatMap((id) => rows.filter((r) => r.id === id));
+          console.log(`${picked.length} chosen Short(s) for this page`);
+          const disclaimer = channelSettings(base, ch.settings).disclaimer;
+          for (const [i, v] of picked.entries()) {
+            if (isPosted(v.style)) { console.log(`${v.id}: already on Facebook`); continue; }
+            if (!(await postOne(prisma, cfg, page, token, v, disclaimer, `now ${now.toISOString()} #${i + 1}`))) failed++;
+          }
+          continue;
+        }
         const shorts = await recentShorts(prisma, slug, allAges);
         // a slot is taken by any Short posted in it, however old the Short (not only the recent ones above)
         const slots = dueSlots(page.times, now);

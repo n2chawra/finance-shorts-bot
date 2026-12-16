@@ -48,12 +48,12 @@ export const fbOf = (style: unknown): FbStyle => ((style ?? {}) as { facebook?: 
 export const isPosted = (style: unknown) => Boolean(fbOf(style).postId);
 
 /** Graph API call; POST bodies carry the token so it never lands in a URL or a log. */
-async function graph(cfg: FbConfig, method: "GET" | "POST", p: string, params: Record<string, string>, token: string): Promise<Record<string, unknown>> {
+export async function graph(cfg: FbConfig, method: "GET" | "POST" | "DELETE", p: string, params: Record<string, string>, token: string): Promise<Record<string, unknown>> {
   const base = `https://graph.facebook.com/${cfg.graphVersion}/${p}`;
   const body = new URLSearchParams({ ...params, access_token: token });
   const res = method === "GET"
     ? await fetch(`${base}?${body}`)
-    : await fetch(base, { method: "POST", body });
+    : await fetch(base, { method, body });
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok || json.error) {
     const err = (json.error ?? {}) as { message?: string; code?: number };

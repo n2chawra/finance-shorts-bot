@@ -29,6 +29,15 @@ on:
         type: boolean
         required: false
         default: false
+      reset:
+        description: "Empty the pages first (workers/facebook-reset.ts): dry = list only, yes = delete every video and post"
+        type: choice
+        options: ["no", "dry", "yes"]
+        default: "no"
+      ids:
+        description: "Post exactly these Shorts now (comma-separated video ids), each on its channel's page"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -52,6 +61,8 @@ jobs:
       FB_STATS_NOW: ${{ inputs.stats_now && '1' || '0' }}
       FB_PAGE: ${{ inputs.page || '' }}
       FB_ALL_AGES: ${{ inputs.all_ages && '1' || '0' }}
+      FB_RESET: ${{ inputs.reset || 'no' }}
+      FB_IDS: ${{ inputs.ids || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,7 +74,12 @@ jobs:
       - run: npm run generate
       # the Facebook stats tables (apps/dashboard/prisma/migrations); a no-op once applied
       - run: npm run migrate
+      - name: Reset pages
+        if: inputs.reset == 'dry' || inputs.reset == 'yes'
+        shell: bash
+        run: npm run facebook-reset | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Post Reels
+        if: inputs.reset != 'dry'
         shell: bash
         run: npm run facebook | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Read stats
