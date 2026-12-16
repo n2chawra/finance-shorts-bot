@@ -35,18 +35,18 @@
         }
       },
       "health": {
-        "at": "2026-12-16T08:44:21.457Z",
-        "color": "amber",
-        "reason": "1 day of Shorts ready",
+        "at": "2026-12-16T11:28:34.478Z",
+        "color": "red",
+        "reason": "1 Short ready: under a day",
         "stayed": 0.5367604824813326,
-        "bufferDays": 1,
+        "bufferDays": 0.5,
         "usageShare": 0.12,
         "stayedBefore": 0.5716965686608909,
         "weeksUnderFloor": 0
       },
-      "backlog": 3,
+      "backlog": 2,
       "backlogByFormat": {
-        "short": 2,
+        "short": 1,
         "long": 1
       }
     },
@@ -85,7 +85,7 @@
         }
       },
       "health": {
-        "at": "2026-12-16T08:44:21.457Z",
+        "at": "2026-12-16T11:28:34.478Z",
         "color": "red",
         "reason": "main's tests fail, so no agent branch can merge; 1 Short ready: under a day",
         "stayed": 0.5510604170379612,
@@ -94,10 +94,10 @@
         "stayedBefore": 0.5769436736283531,
         "weeksUnderFloor": 0
       },
-      "backlog": 2,
+      "backlog": 1,
       "backlogByFormat": {
         "short": 1,
-        "long": 1
+        "long": 0
       }
     },
     "business-documentaries-rise-and-fall-of": {
@@ -130,7 +130,7 @@
         }
       },
       "health": {
-        "at": "2026-12-16T08:44:21.457Z",
+        "at": "2026-12-16T11:28:34.478Z",
         "color": "amber",
         "reason": "paused; making videos is paused",
         "stayed": 0.4601566098572087,
@@ -147,14 +147,14 @@
     },
     "disasters-and-engineering-failures-expla": {
       "name": "Disasters and engineering failures explained",
-      "status": "active",
+      "status": "paused",
       "settings": {
         "longPerWeek": 0,
         "uploadTimes": [
           "22:55",
           "05:37"
         ],
-        "uploadsPaused": false,
+        "uploadsPaused": true,
         "longUploadDays": [
           1,
           3,
@@ -164,7 +164,7 @@
           "22:47"
         ],
         "dailyVideoTarget": 2,
-        "generationPaused": false,
+        "generationPaused": true,
         "trendUploadTimes": []
       },
       "setup": {
@@ -175,9 +175,9 @@
         }
       },
       "health": {
-        "at": "2026-12-16T08:44:21.457Z",
+        "at": "2026-12-16T11:28:34.478Z",
         "color": "red",
-        "reason": "Disasters and engineering failures explained: The upload queue is empty; 0 Shorts ready: under a day",
+        "reason": "Disasters and engineering failures explained: The upload queue is empty",
         "stayed": 0.5072142064372919,
         "bufferDays": 0,
         "usageShare": 0.09,
@@ -212,7 +212,7 @@
         }
       },
       "health": {
-        "at": "2026-12-16T08:44:21.457Z",
+        "at": "2026-12-16T11:28:34.478Z",
         "color": "red",
         "reason": "0 Shorts ready: under a day",
         "stayed": 0.517531269222883,
@@ -252,7 +252,7 @@
         }
       },
       "health": {
-        "at": "2026-12-16T08:44:21.457Z",
+        "at": "2026-12-16T11:28:34.478Z",
         "color": "red",
         "reason": "1 Short ready: under a day",
         "stayed": 0.5293929712460064,
