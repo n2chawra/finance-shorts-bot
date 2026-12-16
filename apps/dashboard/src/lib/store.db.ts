@@ -13,7 +13,7 @@ import { currentChannel } from "./channel-scope";
 import { CHANNEL_KEYS } from "./channels";
 import { dispatchPublish } from "./dispatch";
 import { NO_PICK, canMarkStale, skipToEnd, uploadNow } from "./queue-actions";
-import { AnimationSchema, EditorNoteSchema, SettingsSchema, mostLoved } from "./schemas";
+import { AnimationSchema, EditorNoteSchema, StoryScoreSchema, SettingsSchema, mostLoved } from "./schemas";
 import { picksToClear } from "./queue-order";
 import { runEndMs } from "./run-span";
 import { feedIndex, originOf, snapshotOf } from "./origin";
@@ -58,7 +58,7 @@ function toVideo(v: VideoRow, feeds?: Map<string, Record<string, unknown>>): Vid
     id: v.id, templateId: v.templateId, topic: { title: v.topic.title, category: v.topic.category }, status: v.status,
     format: v.format === "long" ? "long" : "short",
     failReason: v.failReason, title: v.title, description: v.description, tags: v.tags, durationSec: v.durationSec,
-    style: { palette: style.palette ?? "—", genre: style.genre ?? "—", key: style.key ?? "—", bpm: style.bpm ?? 0, voice: style.voice ?? null, source: style.source ?? null, thumbs: style.thumbs ?? null, thumbTest: style.thumbTest ?? null, thumbPick: style.thumbPick ?? null, animation: withAnimUrls(v.id, AnimationSchema.safeParse(style.animation).data ?? null) },
+    style: { palette: style.palette ?? "—", genre: style.genre ?? "—", key: style.key ?? "—", bpm: style.bpm ?? 0, voice: style.voice ?? null, source: style.source ?? null, thumbs: style.thumbs ?? null, thumbTest: style.thumbTest ?? null, thumbPick: style.thumbPick ?? null, animation: withAnimUrls(v.id, AnimationSchema.safeParse(style.animation).data ?? null), story: StoryScoreSchema.safeParse(style.story).data ?? null },
     thumbnailUrl: `/api/media/${v.id}/thumbnail`, previewUrl: `/api/media/${v.id}/preview`, fileUrl: `/api/media/${v.id}/video`,
     createdAt: v.createdAt.toISOString(), queuePosition: v.queuePosition,
     editorRank: v.editorRank, editorScore: v.editorScore,

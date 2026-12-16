@@ -5,6 +5,11 @@ export function animTone(score: number): "critical" | "warning" | "good" {
   return score < 6 ? "critical" : score >= 8 ? "good" : "warning";
 }
 
+/** The story editor's score as a colour: low under 7 (the floor a Short can ship at), high from 8 (its target). */
+export function storyTone(score: number): "critical" | "warning" | "good" {
+  return score < 7 ? "critical" : score >= 8 ? "good" : "warning";
+}
+
 /** "7.4": one decimal, as the manifest gives it. */
 export const fmtAnim = (score: number) => score.toFixed(1);
 

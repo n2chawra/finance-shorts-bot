@@ -46,7 +46,7 @@ ALLOW: dict[str, list[str]] = {
     "studio": ["improvement/longform/*", "improvement/activity/*-studio.json", "improvement/notifications/studio.json", "improvement/feedback-acks/studio.json"],
     # the monthly review writes its review, next month's focus and setting proposals; it never changes code or settings
     # watches our recent Shorts twice a week and writes lessons the writer follows (owner, 2026-11-12); never code
-    "reviewer": ["generator/prompts/lessons.md", "improvement/review/*", "improvement/cycle/backlog.json",
+    "reviewer": ["generator/prompts/lessons.md", "channels/*/prompts/story-lessons.md", "improvement/review/*", "improvement/cycle/backlog.json",
                  "improvement/activity/*-reviewer.json", "improvement/notifications/reviewer.json", "improvement/feedback-acks/reviewer.json"],
     "monthly": ["improvement/monthly/*", "improvement/activity/*-monthly.json", "improvement/notifications/monthly.json", "improvement/feedback-acks/monthly.json"],
 }

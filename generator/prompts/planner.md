@@ -292,6 +292,29 @@ Categories in use: `compounding`, `investing`, `index_funds`, `retirement`, `cre
 `spending`, `subscriptions`, `tax`, `insurance`, `housing`, `gold`, `salary`, `car`, `business`, `wealth`; India stories also `sip`, `fd`,
 `ppf`, `nps`, `emi`, `home_loan`. Add a new one only if none fits.
 
+## Three angles (Shorts; owner, 2026-12-16)
+
+One topic holds many stories, and the obvious one is rarely the one viewers stay for (owner, on "What if the
+Soviet Union had never broken up?" told as a size comparison: "there is so much to talk about but it chose size
+comparison"). Before the openings, draft **three genuinely different stories** about the plan's topic: a different
+question each answers and a different payoff fact, not three wordings of one idea. Think first about who watches
+this format (the profile, the format's reference videos, our comments and the owner's notes) and what would make
+them say "wow" or comment; at least one angle should be the one a top creator in this niche would tell, not the
+one easiest to draw. Each angle keeps the plan's topic, subject, format and the channel's rules (a conflict plan's
+neutrality, a `stakes` or `how` rule), and its `key_facts` come from the feed topic's facts or are facts you can
+source. Write `channels/<channel>/videos/<id>/angles.json`:
+
+```json
+{"options": [
+  {"key": "A", "angle": "one sentence: the story this video tells", "why_viewers_care": "what the viewer gets that they didn't know", "key_facts": ["the facts it is built on"]},
+  {"key": "B", "angle": "...", "why_viewers_care": "...", "key_facts": ["..."]},
+  {"key": "C", "angle": "...", "why_viewers_care": "...", "key_facts": ["..."]}
+]}
+```
+
+A fresh story editor picks one (routine step 2a, `generator/prompts/story_editor.md` Part A); the openings and the
+script follow it.
+
 ## Check
 
 Run `python -m generator.run check-plan <id> --channel <channel>`. If it prints `FAIL:` lines, fix the plan and run it

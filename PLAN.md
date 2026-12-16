@@ -165,6 +165,16 @@ reworks the weakest, records `animation.json`; QA can't pass without it.
 - [x] Animation score in ingest and on the dashboard
 - [ ] First week: compare its scores with the owner's notes; tune the checklist
 
+## M15 — Story editor in the video run (owner, 2026-12-16: "never deliver a great topic with a poor script")
+A fresh agent picks the strongest of three angles at plan time, then scores the script on seven dimensions and rewrites
+it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on every channel from 2026-12-17.
+- [x] `generator/story_review.py`, `angles.json` + `story.json` checks, fact-review gate, manifest `story`
+- [x] `generator/prompts/story_editor.md`, routine steps 2a and 3a, planner angles, writer + reviewer hooks, `story-lessons.md` per channel
+- [x] Story score in ingest and on the dashboard
+- [x] Tested on the Soviet Short (v-20261215-11) and calibrated on the geography channel's best and worst Shorts
+- [ ] First week: does the score predict stayed-to-watch? Tune the rubric
+- [ ] Long videos (Studio) once it works on Shorts
+
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload
 - Thumbnail A/B testing

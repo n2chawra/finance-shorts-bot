@@ -99,10 +99,20 @@ videos (the planner's "A promo channel" section and the channel's recipe). Read 
 beat code in `remotion/src/videos/<L-id>/` before writing: the facts, places and vehicle are the long video's, cut to
 9:16 and 30–50 s. `mode` is `idle` when every recent long video already has its promos: report it and stop.
 
+## 2a. Three angles, one picked by a fresh Story agent (Shorts; owner, 2026-12-16)
+
+A great topic told the obvious way loses viewers (owner, 2026-12-16, on "What if the Soviet Union had never broken
+up?" told as a size comparison: "We must never deliver a great topic with a poor script"). The planner drafts three
+genuinely different angles into `channels/<channel>/videos/<id>/angles.json` (`generator/prompts/planner.md`,
+"Three angles"). Then spawn one subagent with fresh context and give it only the video id, the channel and the
+instruction to read `generator/prompts/story_editor.md` and follow **Part A**. It writes `picked` and `why` into
+`angles.json`. Everything after this follows the picked angle: the openings, the writer, the director. One round
+only; never argue with the pick.
+
 ## 2b. Three openings, one picked by a fresh reviewer (Shorts; owner, 2026-11-12)
 
 Most viewers decide in the first second. Before writing the script, draft **three different
-openings** for the plan's fact and write them to `channels/<channel>/videos/<id>/openings.json`:
+openings** for the plan's fact, told from the picked angle (2a), and write them to `channels/<channel>/videos/<id>/openings.json`:
 `{"options": [{"key": "A", "title": "...", "first_line": "...", "first_frame": "..."}, ...]}`: each a
 title, the hook's first spoken sentence and one sentence describing the first frame, each following
 the writer's fixed recipe, and different from each other in how they open (lead with the figure,
@@ -117,6 +127,27 @@ First read `generator/prompts/checklist.md` and run `python -m generator.run fai
 the mistakes the last runs made, each with its fix (2026-10-29: videos took up to twelve failed
 steps to ship). Then follow `generator/prompts/writer.md`. It ends with the number check, which is
 code and must print `ok`.
+
+## 3a. Story editor (a subagent with fresh context; every Short, owner 2026-12-16)
+
+The writer makes the script correct; the story editor makes it worth watching ("Will the script or story actually
+engage users, or is it just a school-level script?"). Once the number check prints `ok`, spawn one subagent with
+fresh context (not the one from 2a). Give it only the video id, the channel and the instruction to read
+`generator/prompts/story_editor.md` and follow **Part B** exactly. It scores the script on seven dimensions, rewrites
+the weak beats itself, re-runs the number check and scores again, until the overall score is at least 8 (at most 3
+rounds); it writes `story.json` and records `story_editor`. Use its script as it leaves it: don't undo its
+rewrites.
+
+- **Passed** (at least 8, or at least 7 after 3 rounds): go on to 3b with its script. Facts it added went into the
+  feed topic in `research/topics.json` (`"added_by": "story_editor <id>"`) and the script's `facts`; the fact
+  reviewer (section 4) checks them like any other.
+- **Under 7 after 3 rounds**: mark the video failed with the reason it gives
+  (`python -m generator.run fail <id> --reason "story editor: …" --channel <channel>`, the failure path below); a
+  failed video is not in history, so its topic returns to the feed. Go back to the loop (section 1a).
+- A story lesson it wrote (`channels/<channel>/prompts/story-lessons.md`) is committed with the video.
+
+A fresh story editor per video; never skip it to save time. A later fix from the fact reviewer or QA changes only
+what they named and keeps the story editor's angle and payoff.
 
 ## 3b. Direct (you; owner, 2026-11-13: "now new videos are made like this")
 
@@ -257,7 +288,7 @@ If it fails the video, fix each problem according to its tag, render the stills 
 
 ## 7. Ship
 
-When number check, fact review and QA review have all passed:
+When number check, story editor, fact review and QA review have all passed:
 
 ```
 python -m generator.run ship <id> --commit --push --media-branch --channel <channel>
@@ -279,7 +310,8 @@ themselves, so do not try `gh release` or the `--release` flag.
   a later run cannot recover it.
 ### If the video cannot be made to pass
 
-After the limits above are used up (three plan attempts, two rewrites, five QA rounds / re-renders), first
+After the limits above are used up (three plan attempts, two rewrites, three story-editor rounds under 7, five QA
+rounds / re-renders), first
 undo any template repair that did not lead to a pass (`git checkout -- renderer`), then:
 
 ```
@@ -310,7 +342,9 @@ at the top candidates, and commit `channels/<channel>/editor/ranking.json`. One 
 - Never commit an mp4 or wav file to `main`. The only place an mp4 goes is the `media/<id>` branch that `ship` creates.
 - Do not use any connector. The only web access in a video run is the fact reviewer confirming
   sourced facts (`fact_reviewer.md`: the fact's page, or web search when that page can't be
-  reached). Everything else you need is in the repository.
+  reached) and the story editor finding sourced facts for a stronger story (`story_editor.md`; owner,
+  2026-12-16: each one goes into the feed topic and the script's `facts` with its URL, and the fact
+  reviewer confirms it). Everything else you need is in the repository.
 - **Stop the whole run only for a run-level blocker**: no working Python or ffmpeg after the
   install attempts in section 0, `state` failing, or pushing to `main` failing after the retry in
   section 7. Report it with the exact error text. Anything that blocks a single video is not a
@@ -322,8 +356,9 @@ at the top candidates, and commit `channels/<channel>/editor/ranking.json`. One 
 End with a short report, because the run's status light does not show whether the task worked:
 
 - mode, and the video id or template name
-- for a video: template, topic, title, and the result of each step (plan, number check, fact
-  review, render, QA review, ship), with how many rewrites or re-renders were needed
+- for a video: template, topic, title, and the result of each step (plan, angle pick, number check,
+  story editor with its score before → after, fact review, render, QA review, ship), with how many
+  rewrites or re-renders were needed
 - one block per video attempted in this run (shipped or failed), and how many of the daily target are now made
 - any template repair (what was wrong, what you changed)
 - whether the push to `main` and the push of `media/<id>` succeeded

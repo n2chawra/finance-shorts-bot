@@ -46,6 +46,19 @@ export const Animation = z.object({
 });
 export type Animation = z.infer<typeof Animation>;
 
+/** The story editor's scores for one Short (generator/story_review.py, 2026-12-16), kept by ingest as Video.style.story:
+ * the overall score (mean of the six, 1 decimal), each part, rewrite rounds, the verdict (pass at 8+, ship at 7+ after 3
+ * rounds), the most surprising true thing in the script and the angle picked at plan time. */
+export const StoryScore = z.object({
+  score: z.number().min(1).max(10),
+  scores: z.object({ hook: z.number(), angle: z.number(), insight: z.number(), stakes: z.number(), surprise: z.number(), curiosity: z.number(), specific: z.number() }),
+  rounds: z.number().int().nonnegative(),
+  verdict: z.enum(["pass", "ship", "continue", "fail"]),
+  wow: z.string().optional().catch(undefined),
+  angle: z.string().optional().catch(undefined),
+});
+export type StoryScore = z.infer<typeof StoryScore>;
+
 /** videos/<id>/manifest.json for a video that passed every check (written by `generator.run ship`). */
 export const ShippedManifest = z.object({
   id: z.string().regex(VIDEO_ID),
@@ -82,6 +95,8 @@ export const ShippedManifest = z.object({
   /** The animator step's grades (2026-12-11): mean beat score (1 decimal), the lowest beat, beats graded and beats it
    * reworked. Older manifests have none; a malformed one is dropped rather than holding the video back. */
   animation: Animation.optional().catch(undefined),
+  /** The story editor's scores (2026-12-16). Older manifests and long videos have none; a malformed one is dropped. */
+  story: StoryScore.optional().catch(undefined),
 });
 
 /** Manifest of a video that was given up on (written by `generator.run fail`). */

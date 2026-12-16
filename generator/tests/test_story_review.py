@@ -1,0 +1,192 @@
+"""The story editor step (2026-12-16): a fresh agent picks the strongest of three angles at plan time, then scores the
+script and rewrites it until the overall score is at least 8 (at most 3 rounds). Its reports are checked, the fact
+review waits for it on new Shorts, and ship records its scores."""
+import json
+from pathlib import Path
+
+import pytest
+
+from generator import run, story_review as sr
+
+from .conftest import make_plan
+from .test_run import fake_render, no_story_spine, script_for, settings  # noqa: F401  (autouse fixtures)
+
+pytestmark = pytest.mark.usefixtures("packless")
+
+NEW = "v-20261217-05"
+OLD = "v-20261216-05"
+
+
+def put(root: Path, vid: str, name: str, data: object) -> Path:
+    d = root / "videos" / vid
+    d.mkdir(parents=True, exist_ok=True)
+    (d / name).write_text(json.dumps(data), encoding="utf-8")
+    return d
+
+
+def scores(n: int = 8) -> dict:
+    return {k: n for k in sr.SCORES}
+
+
+def report(n: int = 8, rounds: int = 1, **over) -> dict:
+    return {"audience": "map nerds who want the why", "wow": "the border moved 40 km in one night",
+            "scores": scores(n), "overall": float(n),
+            "beats": [{"beat": "hook", "score": 8, "why": "a question", "fix": ""},
+                      {"beat": "outro", "score": 7, "why": "flat ending", "fix": "end on the surprise"}],
+            "rounds": [{"round": i + 1, "overall": float(n), "changed": ["outro"]} for i in range(rounds)], **over}
+
+
+def angles(**over) -> dict:
+    return {"options": [{"key": k, "angle": f"angle {k}", "why_viewers_care": "stakes", "key_facts": ["a fact"]}
+                        for k in sr.KEYS], "picked": "B", "why": "the most surprising", **over}
+
+
+def short(root: Path, vid: str) -> Path:
+    plan = make_plan()
+    put(root, vid, "plan.json", plan)
+    return put(root, vid, "script.json", script_for(plan))
+
+
+def with_reports(d: Path, rep: dict | None = None, ang: dict | None = None) -> None:
+    (d / "story.json").write_text(json.dumps(rep or report()))
+    (d / "angles.json").write_text(json.dumps(ang or angles()))
+
+
+# ---------------- the reports ----------------
+
+def test_valid_reports_pass_and_the_manifest_entry_sums_them(root: Path) -> None:
+    d = short(root, NEW)
+    with_reports(d)
+    assert sr.problems(NEW, root) == []
+    assert sr.manifest_entry(report(), angles()) == {"score": 8.0, "scores": scores(8), "rounds": 1, "verdict": "pass",
+                                                     "wow": "the border moved 40 km in one night", "angle": "angle B"}
+
+
+def test_every_beat_once_scores_in_range_and_overall_the_mean(root: Path) -> None:
+    d = short(root, NEW)
+    bad = report(audience="", overall=9.0)
+    bad["scores"]["stakes"] = 11
+    bad["beats"] = [{"beat": "hook", "score": 0, "why": "x", "fix": None},
+                    {"beat": "hook", "score": 5, "why": "x", "fix": ""},
+                    {"beat": "b9", "score": 5, "why": "x", "fix": ""}]
+    with_reports(d, bad)
+    out = " | ".join(sr.problems(NEW, root))
+    for want in ("`audience`", "scores.stakes", "hook: `score`", "hook: `fix`", "hook: listed twice", "b9: not a beat",
+                 "missing from story.json: outro"):
+        assert want in out, want
+    mismatch = report()
+    mismatch["scores"]["angle"] = 1                       # mean 7.0, overall says 8
+    with_reports(d, mismatch)
+    assert any("not the mean" in p for p in sr.problems(NEW, root))
+    mismatch["overall"] = 7.0
+    assert any("last round's overall" in p for p in sr.validate(mismatch, ["hook", "outro"]))
+    mismatch["rounds"][-1]["overall"] = 7.0
+    assert sr.validate(mismatch, ["hook", "outro"]) == []
+    assert any("`rounds`" in p for p in sr.validate(report(rounds=4), ["hook", "outro"]))
+    assert any("`rounds`" in p for p in sr.validate(report(rounds=0), ["hook", "outro"]))
+    (d / "story.json").write_text("{not json")
+    assert "not valid JSON" in sr.problems(NEW, root)[0]
+    (d / "story.json").unlink()
+    assert "no story.json" in sr.problems(NEW, root)[0]
+
+
+def test_bad_angles_fail() -> None:
+    assert sr.validate_angles(angles()) == []
+    two = angles()
+    two["options"] = two["options"][:2]
+    assert any("exactly 3" in p for p in sr.validate_angles(two))
+    dup = angles()
+    dup["options"][2] |= {"key": "A", "angle": "Angle  a"}
+    out = " | ".join(sr.validate_angles(dup))
+    assert "key listed twice" in out and "the same angle" in out
+    assert any("`picked`" in p for p in sr.validate_angles(angles(picked="D")))
+    assert any("`why`" in p for p in sr.validate_angles(angles(why=" ")))
+    nofacts = angles()
+    nofacts["options"][0]["key_facts"] = []
+    assert any("`key_facts`" in p for p in sr.validate_angles(nofacts))
+
+
+def test_missing_angles_fail(root: Path) -> None:
+    d = short(root, NEW)
+    with_reports(d)
+    (d / "angles.json").unlink()
+    assert any("no angles.json" in p for p in sr.problems(NEW, root))
+
+
+def test_must_continue_and_verdict_boundaries() -> None:
+    def at(mean_scores: list[int], rounds: int) -> dict:
+        r = report(rounds=rounds)
+        r["scores"] = dict(zip(sr.SCORES, mean_scores))
+        r["overall"] = sr.overall(r)
+        return r
+    eight = at([8] * 7, 1)
+    assert not sr.must_continue(eight) and sr.verdict(eight) == "pass"
+    under = at([8, 8, 8, 8, 8, 8, 7], 2)                 # 7.86 with a round left
+    assert sr.must_continue(under) and sr.verdict(under) == "continue"
+    seven = at([7] * 7, 3)
+    assert not sr.must_continue(seven) and sr.verdict(seven) == "ship"
+    low = at([7, 7, 7, 7, 7, 7, 6], 3)                   # 6.86 after 3 rounds
+    assert sr.verdict(low) == "fail"
+
+
+# ---------------- the gates ----------------
+
+def test_fact_review_waits_for_the_story_editor_on_a_new_short(root: Path) -> None:
+    d = short(root, NEW)
+    run.log_step(NEW, "planner", True, [], root)
+    assert run.needs_story(NEW, root)
+    with pytest.raises(ValueError, match="the story editor must pass before the fact review"):
+        run.record(NEW, "fact_review", True, ["ok"], root)
+    run.record(NEW, "fact_review", False, ["a claim is wrong"], root)     # a fact-review failure is never blocked
+    with pytest.raises(ValueError, match="no story.json"):
+        run.record(NEW, "story_editor", True, [], root)
+    low = report(n=7, rounds=1)
+    with_reports(d, low)
+    with pytest.raises(ValueError, match="under 8.0: rewrite"):
+        run.record(NEW, "story_editor", True, [], root)
+    fail = report(n=6, rounds=3)
+    with_reports(d, fail)
+    with pytest.raises(ValueError, match="fail the video"):
+        run.record(NEW, "story_editor", True, [], root)
+    run.record(NEW, "story_editor", False, ["6.0 after 3 rounds"], root)   # recording the failure is allowed
+    with pytest.raises(ValueError, match="the story editor must pass"):
+        run.record(NEW, "fact_review", True, ["ok"], root)
+    with_reports(d, report(n=7, rounds=3))                                 # 7 after 3 rounds: ships with its score
+    run.record(NEW, "story_editor", True, ["7.0 after 3 rounds"], root)
+    run.record(NEW, "fact_review", True, ["ok"], root)
+
+
+def test_old_and_long_videos_are_exempt(root: Path) -> None:
+    short(root, OLD)                                    # dated before the story editor by its id
+    run.record(OLD, "fact_review", True, ["ok"], root)
+    other = "v-remake-old"                              # no date in the id: its run log's first step says when
+    short(root, other)
+    (root / "videos" / other / "run.json").write_text(json.dumps([{"agent": "planner", "status": "ok", "notes": [],
+                                                                    "startedAt": "2026-12-15T03:00:00+00:00"}]))
+    assert not run.needs_story(other, root)
+    long_id = "L-20261220-41"
+    put(root, long_id, "plan.json", make_plan(template="long_story"))
+    assert not run.needs_story(long_id, root)
+
+
+def test_ship_records_the_story_scores(root: Path) -> None:
+    settings(root, lengthMinSec=30, lengthMaxSec=45)
+    vid = "v-20261217-06"
+    d = short(root, vid)
+    assert run.check_plan(vid, root) == []
+    assert run.run_number_check(vid, root) == []
+    with_reports(d, report(n=9))
+    run.record(vid, "story_editor", True, ["9.0"], root)
+    run.record(vid, "fact_review", True, ["ok"], root)
+    assert run.render(vid, preview=True, root=root) == []
+    (d / "animation.json").write_text(json.dumps({"beats": [{"id": b, "score": 8, "problems": [], "changed": ""}
+                                                            for b in ("hook", "outro")], "rounds": 0, "summary": "fine"}))
+    (d / "strips").mkdir()
+    for b in ("hook", "outro"):
+        (d / "strips" / f"{b}.png").write_bytes(b"png")
+    (d / "strips" / "metrics.json").write_text("{}")
+    run.record(vid, "animator", True, ["ok"], root)
+    run.record(vid, "qa_review", True, ["ok"], root)
+    (d / "video.mp4").write_bytes(b"x")
+    entry = run.ship(vid, root=root)["story"]
+    assert entry["score"] == 9.0 and entry["verdict"] == "pass" and entry["rounds"] == 1 and entry["angle"] == "angle B"

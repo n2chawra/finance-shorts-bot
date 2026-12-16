@@ -38,7 +38,7 @@ from renderer.engine.formatting import CURRENCIES
 from improvement import arms
 from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
-from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, topics, variety
+from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, story_review, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
 from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit
@@ -48,7 +48,9 @@ CHECKERS = ("number_check", "fact_review", "qa_review")
 MIN_VOICE_FILL = 0.55   # a long section left more than ~half silent is a thin script
 TEMPLATES = {"long_story": "long", "short_story": "short"}   # every template, with its format; drawn by Remotion
 TREND_EXTRA_PER_DAY = 1  # extra Shorts a day for a breaking or trending topic, past the daily target
-AGENTS = ("planner", "writer", *CHECKERS, "animator", "render", "ship")
+# the story editor scores and rewrites a Short's script after the writer and the number check, before the fact
+# review (generator/prompts/story_editor.md, owner 2026-12-16)
+AGENTS = ("planner", "writer", "story_editor", *CHECKERS, "animator", "render", "ship")
 # the animator reworks a Short's weakest beats before QA (generator/prompts/animator.md); Shorts planned before it
 # existed are exempt, so their re-renders still pass QA
 ANIMATOR_SINCE = "2026-12-11"
@@ -558,6 +560,12 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
     if agent not in AGENTS:
         raise ValueError(f"agent must be one of {', '.join(AGENTS)}")
     _read(_dir(vid, root) / "plan.json")
+    if agent == "story_editor" and passed and (bad := story_problems(vid, root)):
+        raise ValueError(f"the story editor can't pass {vid}: " + "; ".join(bad))
+    if agent == "fact_review" and passed and needs_story(vid, root) and not any(
+            s["agent"] == "story_editor" and s["status"] == "ok" for s in _steps(vid, root)):
+        raise ValueError(f"the story editor must pass before the fact review: see generator/prompts/story_editor.md "
+                         f"(angles.json, story.json, then `record {vid} story_editor --passed`)")
     if agent == "animator" and passed and (bad := animator_problems(vid, root)):
         raise ValueError(f"the animator can't pass {vid}: " + "; ".join(bad))
     if agent == "animator" and passed:
@@ -580,19 +588,56 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
 
 # ---------------- the animator (2026-12-11) ----------------
 
-def needs_animator(vid: str, root: Path = ROOT) -> bool:
-    """Whether QA waits for the animator: a Short planned since ANIMATOR_SINCE. Long videos, and Shorts made before
-    the animator existed (by the date in their id, or their run log's first step), are exempt."""
+def _short_since(vid: str, since: str, root: Path, id_decides: bool = False) -> bool:
+    """A Short planned on or after `since` (YYYY-MM-DD): by the date in its id, or else its run log's first step
+    (`id_decides`: a dated id alone decides). Long videos are never one."""
     d = _dir(vid, root)
     plan = _read(d / "plan.json") if (d / "plan.json").is_file() else _read_script(vid, root)
     if vid.startswith("L-") or plan_format(plan) != "short":
         return False
-    since = ANIMATOR_SINCE.replace("-", "")
-    if (m := re.match(r"v-(\d{8})-", vid)) and m.group(1) < since:
-        return False
+    if m := re.match(r"v-(\d{8})-", vid):
+        if m.group(1) < since.replace("-", ""):
+            return False
+        if id_decides:
+            return True
     steps = _steps(vid, root)
     first = steps[0].get("startedAt") if steps else None
-    return not (first and history.ist_day(first) < ANIMATOR_SINCE)
+    return not (first and history.ist_day(first) < since)
+
+
+def needs_animator(vid: str, root: Path = ROOT) -> bool:
+    """Whether QA waits for the animator: a Short planned since ANIMATOR_SINCE. Long videos, and Shorts made before
+    the animator existed (by the date in their id, or their run log's first step), are exempt."""
+    return _short_since(vid, ANIMATOR_SINCE, root)
+
+
+# ---------------- the story editor (2026-12-16) ----------------
+
+def needs_story(vid: str, root: Path = ROOT) -> bool:
+    """Whether the fact review waits for the story editor: a Short whose id is dated on or after
+    story_review.STORY_SINCE, or (an id without a date) whose run log starts on or after it. Long videos (exempt for
+    now) and Shorts made before it existed are exempt."""
+    s = story_review.STORY_SINCE
+    return _short_since(vid, f"{s[:4]}-{s[4:6]}-{s[6:]}", root, id_decides=True)
+
+
+def story_problems(vid: str, root: Path = ROOT) -> list[str]:
+    """Why `record <id> story_editor --passed` must refuse: no valid story.json or angles.json, the score under
+    TARGET with rounds left, or a "fail" verdict."""
+    out = story_review.problems(vid, root)
+    if out:
+        return out
+    data = story_review.load(vid, root) or {}
+    v, o = story_review.verdict(data), story_review.overall(data)
+    if v == "continue":
+        out.append(f"the overall score is {o:.1f}, under {story_review.TARGET}: rewrite the weakest beats again "
+                   f"(round {story_review.rounds_done(data) + 1} of at most {story_review.MAX_ROUNDS}, "
+                   f"generator/prompts/story_editor.md)")
+    elif v == "fail":
+        out.append(f"the overall score is {o:.1f} after {story_review.MAX_ROUNDS} rounds, under {story_review.FLOOR}: "
+                   f"record the story editor failed, then fail the video with `python -m generator.run fail {vid} "
+                   f"--reason \"story score {o:.1f}\"`; its topic goes back to the feed")
+    return out
 
 
 def strips_dir(vid: str, root: Path = ROOT) -> Path:
@@ -1086,6 +1131,8 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
         manifest["promoOf"] = plan["promo_of"]   # the publisher sends it once its long video is up (generator/promo.py)
     if animation.path(vid, root).is_file() and not animation.problems(vid, root):   # the animator's scores (2026-12-11)
         manifest["animation"] = animation.manifest_entry(animation.load(vid, root), vid, root)
+    if story_review.path(vid, root).is_file() and not story_review.problems(vid, root):   # the story editor's scores (2026-12-16)
+        manifest["story"] = story_review.manifest_entry(story_review.load(vid, root), story_review.load_angles(vid, root))
     if (th := script.get("thumbnail")) and fmt == "long":   # three thumbnails, Studio's scores and pick (owner, 2026-11-11)
         manifest["thumbnails"] = thumbs.manifest_entries(script)
         manifest["thumbnailModel"] = {"pattern": th.get("pattern"), "references": [r.get("id") for r in th.get("references") or [] if isinstance(r, dict)]}
@@ -1199,6 +1246,11 @@ def commit_video(vid: str, message: str, push: bool = False, root: Path = ROOT) 
     licences = channels.channel_root(None, root) / "media" / "licences.json"
     if licences.is_file():   # the licence log of the media it used (the files stay in the cache)
         paths.append(licences.relative_to(root).as_posix())
+    # the story editor's sourced facts ("added_by": "story_editor <id>") and its lessons (2026-12-16); `git add` of
+    # an unchanged file adds nothing
+    for f in (cpath(root, topics.FILES["short"]), channels.channel_root(None, root) / "prompts" / "story-lessons.md"):
+        if f.is_file():
+            paths.append(f.resolve().relative_to(root.resolve()).as_posix())
     subprocess.run(["git", "add", *paths], cwd=root, check=True)
     subprocess.run(["git", "commit", "-q", "-m", message], cwd=root, check=True)
     if push:

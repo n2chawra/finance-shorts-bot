@@ -14,7 +14,7 @@ import { FeedbackThread } from "@/components/feedback-thread";
 import { useToast } from "@/components/toast";
 import { fmtRelative, titleCase } from "@/lib/format";
 import { useAddFeedback, useFeedback, usePatchFeedback } from "@/lib/queries";
-import { animTone, fmtAnim } from "@/lib/animation";
+import { animTone, fmtAnim, storyTone } from "@/lib/animation";
 import { isTaste } from "@/lib/recent";
 import { FEEDBACK_AREAS, type Feedback, type Video } from "@/lib/schemas";
 
@@ -34,6 +34,18 @@ export function AnimBadge({ v }: { v: Pick<Video, "style"> }) {
   return (
     <Tip label={`Animation: mean ${fmtAnim(a.score)} over ${a.beats} beats, lowest beat ${a.min}, ${a.reworked} reworked by the animator`}>
       <span className="inline-flex"><Badge tone={animTone(a.score)}>Anim {fmtAnim(a.score)}</Badge></span>
+    </Tip>
+  );
+}
+
+/** The story editor's overall score ("Story 8.2"), red under 7, green from 8; the six parts and the angle on hover. */
+export function StoryBadge({ v }: { v: Pick<Video, "style"> }) {
+  const s = v.style.story;
+  if (!s) return null;
+  const parts = Object.entries(s.scores).map(([k, n]) => `${k} ${n}`).join(", ");
+  return (
+    <Tip label={`Story: ${fmtAnim(s.score)} (${parts}) after ${s.rounds} round${s.rounds === 1 ? "" : "s"}${s.angle ? `. Angle: ${s.angle}` : ""}`}>
+      <span className="inline-flex"><Badge tone={storyTone(s.score)}>Story {fmtAnim(s.score)}</Badge></span>
     </Tip>
   );
 }

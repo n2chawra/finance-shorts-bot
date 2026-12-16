@@ -11,7 +11,7 @@ import { DataTable, LineChart } from "@/components/charts";
 import { ActionMenu, Badge, Card, ConfirmButton, buttonClass, Empty, ErrorNote, Loading, type MenuItem, Num, ResultBadge, Stagger, Stat, StatusBadge, tabClass, tabListClass } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtDuration, fmtNum, fmtRelative, titleCase, fileSlug } from "@/lib/format";
-import { animTone, fmtAnim } from "@/lib/animation";
+import { animTone, fmtAnim, storyTone } from "@/lib/animation";
 import { postingPlan } from "@/lib/posting-plan";
 import { queueNumber } from "@/lib/queue-order";
 import { useQueue, useSettings, useThumbWinner, useVideo, useVideoAction, useVideos } from "@/lib/queries";
@@ -228,6 +228,15 @@ export default function VideoPage() {
               <Row k="Upload">{v.upload ? `${titleCase(v.upload.state)} · ${v.upload.attempts} attempt${v.upload.attempts === 1 ? "" : "s"}` : "—"}</Row>
               <Row k="YouTube">{v.upload?.youtubeId ? <a className="font-medium text-brand-text hover:underline" href={long ? `https://youtube.com/watch?v=${v.upload.youtubeId}` : `https://youtube.com/shorts/${v.upload.youtubeId}`} target="_blank" rel="noreferrer">Open ↗</a> : <span className="text-muted">No link yet</span>}</Row>
               <Row k="Style">{titleCase(v.style.palette)} · {titleCase(v.style.genre)}, {v.style.key}, {v.style.bpm} BPM</Row>
+              {v.style.story && (
+                <Row k="Story">
+                  <span className="block text-right leading-tight">
+                    <span className="inline-flex items-center gap-1.5"><Badge tone={storyTone(v.style.story.score)}>{fmtAnim(v.style.story.score)} / 10</Badge></span>
+                    <span className="mt-0.5 block text-[11px] font-normal text-muted">{Object.entries(v.style.story.scores).map(([k, n]) => `${titleCase(k)} ${n}`).join(" · ")}{v.style.story.rounds ? ` · ${v.style.story.rounds} round${v.style.story.rounds === 1 ? "" : "s"}` : ""}</span>
+                    {v.style.story.angle && <span className="mt-0.5 block text-[11px] font-normal text-muted">Angle: {v.style.story.angle}</span>}
+                  </span>
+                </Row>
+              )}
               {v.style.animation && (
                 <Row k="Animation">
                   <span className="block text-right leading-tight">

@@ -163,7 +163,7 @@ next run. Two earlier channels were removed this way on 2026-11-23.
 ```
 Claude Code routines (cloud, per channel: a video run makes the day's Shorts in one session;
                       a spare run makes up any shortfall; Scout + Studio make long videos)
-  └─ planner → writer → number check → fact review → director → stills → animator → QA review → render
+  └─ planner → story editor (angle) → writer → number check → story editor (script) → fact review → director → stills → animator → QA review → render
   └─ commits channels/<slug>/videos/<id>/manifest.json + thumbnail.png
   └─ uploads video.mp4 as a GitHub Release asset (tag: video-<id>)
         │
@@ -316,6 +316,15 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
    Numbers are inputs, not results.
 4. **Number check (code)**: computes every displayed figure; rejects hard-coded results. Max 2
    rewrites, then failed.
+4b. **Story editor (separate agent, every Short; owner, 2026-12-16)**: `generator/prompts/story_editor.md`. At plan
+   time the planner drafts three angles (`angles.json`) and a fresh story editor picks the strongest; after the
+   number check a fresh one scores the script 1-10 on hook, angle, insight, stakes, surprise, curiosity and specific
+   (never the "school report": the Soviet Short that compared sizes instead of telling what would change), rewrites
+   the weak beats (sourced facts from the web allowed, added to the feed topic) and re-scores, until the mean is at
+   least 8 (at most 3 rounds; 7+ ships with its score, under 7 the video fails and the topic returns to the feed).
+   Writes `story.json` (`generator/story_review.py`); the fact review can't pass a Short from 2026-12-17 without it;
+   the score goes in the manifest and on the dashboard. It thinks per topic and audience, not by category rules, and
+   keeps `prompts/story-lessons.md`, which the reviewer checks weekly against real stayed-to-watch.
 5. **Fact review (separate agent, fresh context)**: checks every claim and sourced fact, the field's
    rules, tone and disclaimer.
 5b. **Director (agent)**: every beat becomes a directed shot on the channel's kit, then `lint`.

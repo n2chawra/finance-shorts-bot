@@ -58,6 +58,16 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
   most were about something the viewer buys, owns or watches.
   - **The opening is already chosen**: use the title, first line and first frame picked in
     `channels/<channel>/videos/<id>/openings.json` (routine step 2b).
+  - **Write to the picked angle** (owner, 2026-12-16): `channels/<channel>/videos/<id>/angles.json` → `picked`
+    names the story this video tells and the facts it is built on; every beat serves it. Read
+    `channels/<channel>/prompts/story-lessons.md` first: what the story editor found weak in our earlier scripts.
+  - **Never the school report** (owner, 2026-12-16: "Will the script or story actually engage users, or is it
+    just a school-level script?"). True facts in the obvious order are not a story. `v-20261215-11` had a great
+    topic (what if the Soviet Union never broke up) and spent its lines laying the United States and Canada on
+    it; a viewer called it the dumbest way to show the split. Ask what this audience actually wants to know about
+    the topic (for that one: what would really be different for armies, routes, power and their own country) and
+    write that. A fresh story editor scores the script after the number check and rewrites what reads like a
+    report (routine step 3a).
   - **Look at the bar first** (the channel's reference videos): the channel's 3 best published Shorts by `stayed` (engaged views ÷ views) in `channels/<channel>/metrics/videos.json` (entries with `format: "short"`): each one's `channels/<channel>/videos/<id>/script.json` and `preview.png` and its code in `remotion/src/videos/<id>/` (no published Short yet: the channel's newest shipped Short in `channels/<channel>/videos/`)
     (`generator/prompts/director.md`, "The bar", prints their ids). Draw at least that well: as full, as big,
     as clear. Copy how they work, never their pictures.

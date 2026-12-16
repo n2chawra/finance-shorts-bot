@@ -20,6 +20,19 @@ export const AnimationSchema = z.object({
 });
 export type Animation = z.infer<typeof AnimationSchema>;
 
+/** The story editor's scores for one Short (manifest `story`, kept by ingest as Video.style.story; 2026-12-16): the
+ * overall score (mean of six parts), each part, rewrite rounds, the verdict, the script's most surprising true thing
+ * and the angle picked at plan time. */
+export const StoryScoreSchema = z.object({
+  score: z.number(),
+  scores: z.object({ hook: z.number(), angle: z.number(), insight: z.number(), stakes: z.number(), surprise: z.number(), curiosity: z.number(), specific: z.number() }),
+  rounds: z.number().int(),
+  verdict: z.string(),
+  wow: z.string().nullish().catch(null),
+  angle: z.string().nullish().catch(null),
+});
+export type StoryScore = z.infer<typeof StoryScoreSchema>;
+
 export const StyleSchema = z.object({
   palette: z.string(),
   genre: z.string(),
@@ -41,6 +54,8 @@ export const StyleSchema = z.object({
   promoOf: z.string().nullish(),
   /** the animator step's grades (generator, 2026-12-11): mean beat score 1–10, the lowest beat, beats it reworked */
   animation: AnimationSchema.nullish(),
+  /** the story editor's scores (generator, 2026-12-16): overall 1–10 over six parts, rounds, verdict, angle */
+  story: StoryScoreSchema.nullish(),
 });
 
 export const QaCheckSchema = z.object({
