@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-16",
+  "startedAt": "2026-12-16T16:31:53Z",
+  "finishedAt": "2026-12-16T16:42:51Z",
+  "summary": "Fixed the flaky Study smoke test that blocked yesterday's dashboard branch. Swept every page on all six live channels and found nothing broken.",
+  "decision": "acted",
+  "why": "The 2026-12-15 branch was blocked because the study test saw its fixed link twice: sample data keeps every study in server memory across the desktop and phone runs. Each run now uses its own link. tsc, lint and build pass; smoke tests 184 passed, 6 skipped.",
+  "findings": [
+    {"title": "Study smoke test was flaky by design", "detail": "A fixed link was added once by each project against the same server, so the second project saw it twice (strict-mode violation)."},
+    {"title": "Milestone toast covers the Overview title on a phone", "detail": "Logged as an idea: show it at the bottom, above the tab bar.", "link": "https://www.ssw.com.au/rules/toast-notifications"}
+  ],
+  "changes": [
+    {"title": "Study smoke test uses a unique link per run", "detail": "Checks the new study appears exactly once (fa7d2dc).", "branch": "agent/dashboard/2026-12-16"}
+  ],
+  "nextCheck": "2026-12-17",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-16.md"}]
+}
