@@ -4944,26 +4944,29 @@
       "facts": [
         {
           "label": "Suriname's forest area, % of land area",
-          "value": 94.5,
+          "value": 91.5,
           "unit": "%",
-          "as_of": "2022",
+          "as_of": "2024",
           "source": "World Bank, Forest area (% of land area), AG.LND.FRST.ZS",
-          "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
-          "fixed": true
+          "url": "https://api.worldbank.org/v2/country/SUR/indicator/AG.LND.FRST.ZS?format=json&mrv=1",
+          "latest": true,
+          "checked": "2026-12-17"
         },
         {
           "label": "United States' forest area, % of land area",
-          "value": 33.9,
+          "value": 33.8,
           "unit": "%",
-          "as_of": "2022",
+          "as_of": "2024",
           "source": "World Bank, Forest area (% of land area), AG.LND.FRST.ZS",
-          "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
-          "fixed": false
+          "url": "https://api.worldbank.org/v2/country/USA/indicator/AG.LND.FRST.ZS?format=json&mrv=1",
+          "latest": true,
+          "checked": "2026-12-17"
         }
       ],
       "verify": [
         "Both values were found through secondary sites citing the World Bank; copy the exact values from data.worldbank.org (latest year) before scripting",
-        "Mark `latest: true` with `checked` once confirmed (facts over a year old need it)"
+        "Mark `latest: true` with `checked` once confirmed (facts over a year old need it)",
+        "Forest shares updated to the World Bank's 2024 release (17 Dec 2026): Suriname 91.5 (was 94.5 for 2022 in the older release), US 33.8; any table must use the same 2024 release"
       ],
       "sources": [
         "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
@@ -8053,6 +8056,251 @@
         "stakes": "powers",
         "era": "past",
         "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-17",
+      "expires": "2027-03-17",
+      "status": "new",
+      "id": "2026-12-17-weirdest-country-shape",
+      "title": "Which country has the weirdest shape?",
+      "category": "shape play",
+      "stories": [
+        "shape_play"
+      ],
+      "subject": [
+        "weirdest",
+        "shape"
+      ],
+      "demand": {
+        "title": "The WEIRDEST Shaped Countries on Earth! (Part 2)",
+        "views": 1600000,
+        "url": "https://youtube.com/shorts/TOeuA_cKifs",
+        "channel": "World Ji Ke",
+        "channelSubs": 80000,
+        "outlier": 20.0
+      },
+      "hook": "Score every country's outline against a perfect circle, and one country loses by a mile.",
+      "angle": "Not an opinion list: every outline is scored by code for how far it is from a circle (area against the square of its border length, the Polsby-Popper score) from one Natural Earth resolution, and the map says it is simplified. Famous odd shapes first (Chile's ribbon, Norway's coast, the Gambia inside Senegal, Croatia's crescent), the US scored for the viewer, the computed weirdest last; the roundest country as the contrast.",
+      "angle_vs_crowd": "Copies this week: 26K (Most Weird Country Shape, 3 days), 6.9K, 1.2K; at or above our ~1K median, so demand. Ours scores the shapes instead of asserting them.",
+      "why_now": "shape_play has 2 open topics (non-trial formats keep 3); the reference is 3 weeks old at 1.6M on 80K subscribers (20x).",
+      "map_answer": "each outline lifts off the world map and sits inside a circle of the same area; the share it fills drops on a gauge, the weirdest last and the roundest beside it",
+      "facts": [
+        {
+          "label": "Chile's surface area, square km",
+          "value": 756102,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Every score and rank is computed from Natural Earth outlines at one resolution, never typed; say on screen that the map is simplified (border length depends on the map's detail)",
+        "The ranking's winner is whatever the code computes; the hook names no country"
+      ],
+      "sources": [
+        "https://youtube.com/shorts/TOeuA_cKifs",
+        "https://youtube.com/shorts/wCuB9QQwQGw"
+      ],
+      "facets": {
+        "places": [
+          "Chile",
+          "Norway",
+          "Gambia",
+          "Croatia"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "famous",
+        "change": "oddity",
+        "stakes": "world",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-17",
+      "expires": "2027-03-17",
+      "status": "new",
+      "id": "2026-12-17-ottoman-1683-todays-countries",
+      "title": "How many of today's countries lay inside the Ottoman Empire of 1683?",
+      "category": "empires",
+      "stories": [
+        "war_empires"
+      ],
+      "subject": [
+        "Ottoman Empire"
+      ],
+      "conflict": true,
+      "demand": {
+        "title": "The Ottoman Empire #history #edit #ottomanempire #turkey #shorts",
+        "views": 3600000,
+        "url": "https://youtube.com/shorts/ohMsbCgABuk",
+        "channel": "Mapfusion",
+        "channelSubs": 146000,
+        "outlier": 24.7
+      },
+      "hook": "In 1683 one empire ruled land that is now split between dozens of countries. Count them.",
+      "angle": "Not the 'how big at its peak' told by our British Empire Short (v-20261215-12): today's borders drawn first, then the 1683 extent laid over them; each country whose land lay inside lights up one by one and a counter computed by code from the drawn extent climbs (from Hungary and the Balkans through Iraq and Egypt to Algeria and the Arabian coast). Then today's Türkiye alone, beside the outline at true scale, the ratio computed from the two areas. Map-only, neutral words (ruled, held), vassal lands drawn lighter, no battles, no tolls.",
+      "angle_vs_crowd": "Copies this week: 21K (greatest extent, 2 days), 3.1K ('How 1 Empire Became 17 Countries', 1 day), 2.9K, 2.4K, 2.1K, 1.5K; all at or above our ~1K median, so demand. Ours counts today's countries from the drawn extent instead of a timelapse.",
+      "why_now": "war_empires has 2 open topics (non-trial formats keep 3); the Ottoman peak is one of the niche's biggest empire maps (3.6M on 146K; 276K on 109K; 136K on 1.9K).",
+      "map_answer": "today's political map, the 1683 extent laid over it, and each modern country inside lighting up as a counter on a sign climbs; then Türkiye lifted out beside the outline at true scale",
+      "facts": [
+        {
+          "label": "Ottoman Empire's area at its greatest extent, square km",
+          "value": 5200000,
+          "unit": "km2",
+          "as_of": "1683",
+          "source": "WorldAtlas, How Big Was the Ottoman Empire at Its Peak? (10 Aug 2026)",
+          "url": "https://www.worldatlas.com/ancient-world/how-big-was-the-ottoman-empire-at-its-peak.html",
+          "fixed": true
+        },
+        {
+          "label": "Türkiye's surface area, square km",
+          "value": 785350,
+          "unit": "km2",
+          "as_of": "2024",
+          "source": "World Bank, Surface area (AG.SRF.TOTL.K2)",
+          "url": "https://api.worldbank.org/v2/country/TUR/indicator/AG.SRF.TOTL.K2?format=json&mrv=1",
+          "latest": true,
+          "checked": "2026-12-17"
+        }
+      ],
+      "verify": [
+        "5.2 million square km in 1683 is an estimate (Taagepera 1997 gives the same); say 'about' and that borders then were loose",
+        "The ratio is computed from the two facts, never typed",
+        "Neutral words only (ruled, held); 'Türkiye' as the UN name; no religious framing, no battles, no tolls",
+        "Vassal and tributary lands drawn lighter, labelled as such",
+        "The count of today's countries is computed from the drawn 1683 extent (any part inside counts, said on screen), never typed; the 3.1K copy says 17 for the Middle East alone"
+      ],
+      "sources": [
+        "https://www.worldatlas.com/ancient-world/how-big-was-the-ottoman-empire-at-its-peak.html",
+        "https://youtube.com/shorts/ohMsbCgABuk",
+        "https://youtube.com/shorts/Vy1CAuOUzZQ",
+        "https://youtube.com/shorts/HzOFtmgtGbI"
+      ],
+      "facets": {
+        "places": [
+          "Ottoman Empire",
+          "Türkiye",
+          "Vienna"
+        ],
+        "region": "middle_east",
+        "scale": "continent",
+        "fame": "famous",
+        "change": "overlay",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-17",
+      "expires": "2027-03-17",
+      "status": "new",
+      "id": "2026-12-17-spanish-armada-lands",
+      "title": "What if the Spanish Armada had landed in England in 1588?",
+      "category": "alternate history",
+      "stories": [
+        "war_alt_history"
+      ],
+      "subject": [
+        "Spanish Armada"
+      ],
+      "conflict": true,
+      "demand": {
+        "title": "What if the Spanish Armada Succeeded? #history #hoi4 #whatif #spain",
+        "views": 201000,
+        "url": "https://youtube.com/shorts/znUjKBWgKUc",
+        "channel": "Rewriting History",
+        "channelSubs": 575,
+        "outlier": 349.6
+      },
+      "hook": "A thought experiment: in 1588 the Armada only had to reach an army waiting across the Channel. What if it had?",
+      "angle": "A thought experiment told on the map: the real plan (the fleet sails up the Channel to meet Parma's army in Flanders, then crosses), the real fork (driven off at Gravelines, the fleet could not turn back down the Channel and went home the long way, north around Scotland and down Ireland's Atlantic coast, where about 19 ships were wrecked), the long way home measured by code against the short crossing it never made. Then the one change: it crosses. Ends on the real map. Ships, not people: no tolls.",
+      "angle_vs_crowd": "Copies this month: 2.5K, 1.6K, 1.3K (1 day), at or above our ~1K median; few copies, so the story is open. The route home around Britain is the less-told turn.",
+      "why_now": "war_alt_history has 2 open topics (non-trial formats keep 3); the reference is a breakout at 350x its channel.",
+      "map_answer": "the Armada's crescent sailing up the Channel to Gravelines, the short crossing to Kent drawn dashed, then the real route north around Scotland and Ireland traced and measured on a ship's log",
+      "facts": [
+        {
+          "label": "Year the Spanish Armada sailed against England",
+          "value": 1588,
+          "unit": "year",
+          "as_of": "1588",
+          "source": "Royal Museums Greenwich, Research guide: charts of the Spanish Armada",
+          "url": "https://www.rmg.co.uk/collections/research-guides/research-guide-p3-charts-spanish-armada-robert-adams-museum",
+          "fixed": true
+        },
+        {
+          "label": "Armada ships wrecked on and around the coasts of Scotland and Ireland",
+          "value": 19,
+          "unit": "count",
+          "as_of": "1588",
+          "source": "Royal Museums Greenwich, Research guide: charts of the Spanish Armada",
+          "url": "https://www.rmg.co.uk/collections/research-guides/research-guide-p3-charts-spanish-armada-robert-adams-museum",
+          "fixed": true
+        },
+        {
+          "label": "United Kingdom's surface area, square km",
+          "value": 244378,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Thought experiment said in the first line and on screen",
+        "The wreck count (about 19) as RMG gives it; other sources differ, so 'about'",
+        "Route length computed from the drawn route, never typed",
+        "No deaths or tolls; neutral words; no winner of the imagined invasion, only what the map changes"
+      ],
+      "sources": [
+        "https://www.rmg.co.uk/collections/research-guides/research-guide-p3-charts-spanish-armada-robert-adams-museum",
+        "https://youtube.com/shorts/znUjKBWgKUc",
+        "https://youtube.com/shorts/OZYpqIZF5o8"
+      ],
+      "facets": {
+        "places": [
+          "England",
+          "Spain",
+          "Scotland",
+          "Ireland"
+        ],
+        "region": "europe",
+        "scale": "region",
+        "fame": "famous",
+        "change": "route",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
       }
     }
   ]
