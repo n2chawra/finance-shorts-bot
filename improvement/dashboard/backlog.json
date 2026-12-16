@@ -758,10 +758,15 @@
       "id": "smoke-study-load",
       "kind": "bug",
       "title": "'study page takes a link' failed once on phone under full-run load",
-      "detail": "Failed once in a full local run on 2026-11-21 (phone-dark), passed 3/3 alone and in the next full run. Same pattern as smoke-stat-cards-load: if it fails again, capture which assertion timed out before changing anything.",
+      "detail": "Failed once in a full local run on 2026-11-21 (phone-dark), passed 3/3 alone and in the next full run. Same pattern as smoke-stat-cards-load: if it fails again, capture which assertion timed out before changing anything. 2026-12-15: failed again in the Agent merge run and blocked that night's branch: strict-mode violation, the fixed link showed twice because sample data keeps every study in server memory and the desktop run had already added it. Fixed 2026-12-16: each run submits its own link and the test checks it appears exactly once.",
       "page": "study",
       "found": "2026-11-21",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-16",
+      "lastTouched": {
+        "component": "e2e/smoke.spec.ts (study test)",
+        "day": "2026-12-16"
+      }
     },
     {
       "id": "calendar-chips-clipped",
@@ -1343,6 +1348,16 @@
       "page": "growth",
       "found": "2026-12-14",
       "status": "open"
+    },
+    {
+      "id": "overview-milestone-toast-phone",
+      "kind": "idea",
+      "title": "Overview: on a phone, show the milestone toast above the bottom bar, not over the page title",
+      "detail": "On a phone the 'just passed 1K views' toast lands at the top and covers the Overview heading and greeting until dismissed. Design-system guidance (SSW toast rules, Volvo, EUI) puts mobile toasts at the bottom centre, clear of the bottom navigation, one at a time. Benefit: the owner sees the greeting and status chips on first glance.",
+      "page": "overview",
+      "found": "2026-12-16",
+      "status": "open",
+      "link": "https://www.ssw.com.au/rules/toast-notifications"
     }
   ]
 }
