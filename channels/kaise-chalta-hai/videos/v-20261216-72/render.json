@@ -1,0 +1,129 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 64517,
+  "duration_sec": 37,
+  "tempo": 1.2,
+  "style": {
+    "palette": "ember",
+    "genre": "acoustic",
+    "key": "A",
+    "bpm": 100,
+    "look": {
+      "stage": "desert",
+      "header": "strip",
+      "holder": "blackboard",
+      "entrance": "pop"
+    }
+  },
+  "voice": {
+    "name": "parler:Rohit",
+    "base_speed": 1.44,
+    "cast": {
+      "narrator": "parler:Rohit",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "असली रेंज पर गोली की आवाज़ बाद में क्यों आती है?",
+        "start": 0.4,
+        "seconds": 2.82,
+        "window": 3.7,
+        "fill": 0.762
+      },
+      {
+        "scene": "film",
+        "text": "फ़िल्मों में उल्टा होता है, पहले धाँय, फिर निशाना बजता है।",
+        "start": 4.0,
+        "seconds": 2.8,
+        "window": 3.53,
+        "fill": 0.793
+      },
+      {
+        "scene": "muzzle",
+        "text": "पर इंसास की गोली नली से 915 मीटर प्रति सेकंड से निकलती है।",
+        "start": 7.53,
+        "seconds": 3.94,
+        "window": 4.67,
+        "fill": 0.844
+      },
+      {
+        "scene": "sound",
+        "text": "और धमाके की आवाज़, हवा में सिर्फ़ 343 मीटर प्रति सेकंड चलती है।",
+        "start": 12.2,
+        "seconds": 4.04,
+        "window": 4.77,
+        "fill": 0.847
+      },
+      {
+        "scene": "race",
+        "text": "400 मीटर दूर की प्लेट तक, गोली बहुत आगे निकल जाती है।",
+        "start": 16.97,
+        "seconds": 3.11,
+        "window": 3.83,
+        "fill": 0.812
+      },
+      {
+        "scene": "plate",
+        "text": "प्लेट बज जाती है, और आवाज़ अभी रास्ते में ही है।",
+        "start": 20.8,
+        "seconds": 2.3,
+        "window": 3.13,
+        "fill": 0.735
+      },
+      {
+        "scene": "crack",
+        "text": "तो प्लेट के पास, धमाके से पहले ये चटाक किसका है?",
+        "start": 23.93,
+        "seconds": 2.8,
+        "window": 3.77,
+        "fill": 0.743
+      },
+      {
+        "scene": "cone",
+        "text": "गोली की नोक हवा को धकेलकर एक शंकु बनाती है, छोटा सा सोनिक बूम।",
+        "start": 27.7,
+        "seconds": 3.78,
+        "window": 4.53,
+        "fill": 0.834
+      },
+      {
+        "scene": "payoff",
+        "text": "गोली अपनी ही आवाज़ से आगे भागती है, इसलिए प्लेट पहले बजती है।",
+        "start": 32.23,
+        "seconds": 3.57,
+        "window": 4.3,
+        "fill": 0.83
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {},
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.9,
+    "lufs": -13.5,
+    "music_under_voice_db": 222.5,
+    "sfx_under_voice_db": 19.0
+  },
+  "craft_problems": [
+    "note: four shots in a row open medium (from 'hook'): vary the shot size",
+    "note: 5 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing"
+  ],
+  "liveliness": {
+    "median": 15.904,
+    "still_share": 0.0,
+    "longest_still_sec": 0.0
+  },
+  "liveliness_problems": []
+}

@@ -1,0 +1,716 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 64517,
+ "story": "film_vs_real",
+ "shape": "the-race",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 100,
+  "look": {
+   "stage": "desert",
+   "header": "strip",
+   "holder": "blackboard",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Film wala ya asli: aapne kaunsa suna hai? Comment karo",
+ "feed_id": "2026-12-11-bullet-before-sound",
+ "facts": [
+  {
+   "label": "INSAS rifle muzzle velocity, metres per second",
+   "value": 915,
+   "unit": "count",
+   "as_of": "2016-01-01",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/INSAS_rifle",
+   "fixed": true
+  },
+  {
+   "label": "INSAS rifle effective firing range, metres",
+   "value": 400,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/INSAS_rifle",
+   "fixed": true
+  },
+  {
+   "label": "Speed of sound in dry air at 20 degrees Celsius, metres per second",
+   "value": 343,
+   "unit": "count",
+   "as_of": "2026-12-11",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "गोली",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "plate",
+  "sec": 1.5,
+  "words": "गोली *पहले*, आवाज़ बाद!",
+  "tag": "INSAS",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "KAWnmw-QJPE",
+    "views": 2500000,
+    "what": "a sniper bullet arriving before its sound"
+   }
+  ],
+  "pattern": "the reference shows a sniper; ours shows the steel plate swinging while the ring of sound is still on the range"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "असली रेंज पर गोली की आवाज़ बाद में क्यों आती है?",
+   "events": {
+    "रेंज": {
+     "word": "रेंज"
+    },
+    "गोली": {
+     "word": "गोली"
+    },
+    "आवाज़": {
+     "word": "आवाज़"
+    },
+    "बाद": {
+     "word": "बाद"
+    },
+    "असली": {
+     "word": "असली"
+    },
+    "आती": {
+     "word": "आती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "an army firing range at dawn: a soldier lying behind his rifle on the firing mat, the long dusty lane, a white steel plate on chains in front of the earth berm far away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गोली",
+      "size": "wide"
+     },
+     {
+      "at": "बाद",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "असली",
+      "what": "the white steel plate hangs still on its chains, dust drifting"
+     },
+     {
+      "at": "रेंज",
+      "what": "the far steel plate rings and swings on its chains, a puff of dust off it"
+     },
+     {
+      "at": "गोली",
+      "what": "the camera pulls back down the range to the soldier and his rifle, muzzle smoke still curling"
+     },
+     {
+      "at": "आवाज़",
+      "what": "a pale ring of sound is still rolling out across the ground from the muzzle"
+     },
+     {
+      "at": "बाद",
+      "what": "the ring reaches the plate long after it has swung"
+     },
+     {
+      "at": "आती",
+      "what": "the ring washes over the plate and the berm, lifting a skin of dust"
+     }
+    ],
+    "things": [
+     "steel plate on chains",
+     "earth berm",
+     "soldier lying behind his rifle",
+     "firing mat",
+     "muzzle smoke",
+     "sound ring"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the plate swings first; the ring of sound from the muzzle reaches it only afterwards"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "film",
+   "role": "promise",
+   "say": "फ़िल्मों में उल्टा होता है, पहले धाँय, फिर निशाना बजता है।",
+   "events": {
+    "फ़िल्मों": {
+     "word": "फ़िल्मों"
+    },
+    "उल्टा": {
+     "word": "उल्टा"
+    },
+    "धाँय": {
+     "word": "धाँय"
+    },
+    "निशाना": {
+     "word": "निशाना"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Film",
+    "place": "the same range shown the film way: black film bars close in, the picture warms, a clapperboard snaps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "धाँय",
+      "size": "wide"
+     },
+     {
+      "at": "निशाना",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फ़िल्मों",
+      "what": "black film bars slide in and a clapperboard snaps in front of the range"
+     },
+     {
+      "at": "उल्टा",
+      "what": "the picture turns warm like an old film"
+     },
+     {
+      "at": "धाँय",
+      "what": "the bang's ring bursts out from the muzzle first, red"
+     },
+     {
+      "at": "निशाना",
+      "what": "only then does the plate ring as the ring reaches it"
+     }
+    ],
+    "things": [
+     "film bars",
+     "clapperboard",
+     "red sound ring",
+     "steel plate"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "in the film version the red ring of the bang reaches the plate first and only then the plate swings"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "muzzle",
+   "role": "build",
+   "say": "पर इंसास की गोली नली से {fact1} मीटर प्रति सेकंड से निकलती है।",
+   "events": {
+    "इंसास": {
+     "word": "इंसास"
+    },
+    "गोली": {
+     "word": "गोली"
+    },
+    "नली": {
+     "word": "नली"
+    },
+    "प्रति": {
+     "word": "प्रति"
+    },
+    "निकलती": {
+     "word": "निकलती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Muzzle",
+    "place": "at the rifle's muzzle on the firing point, a chronograph on its tripod just in front",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नली",
+      "size": "close"
+     },
+     {
+      "at": "निकलती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इंसास",
+      "what": "close along the rifle on its bipod, the soldier's cheek on the stock"
+     },
+     {
+      "at": "गोली",
+      "what": "his finger tightens and the rifle settles on the sandbags"
+     },
+     {
+      "at": "नली",
+      "what": "the muzzle flashes and the copper bullet leaves the barrel, spinning"
+     },
+     {
+      "at": "प्रति",
+      "what": "the bullet crosses the chronograph's first screen and it flashes"
+     },
+     {
+      "at": "निकलती",
+      "what": "the bullet crosses the second screen and the readout lights with the speed"
+     }
+    ],
+    "things": [
+     "INSAS rifle on bipod",
+     "muzzle flash",
+     "copper bullet",
+     "chronograph",
+     "readout"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the bullet leaves the muzzle, flies over the chronograph's two screens and the readout shows its speed",
+    "fig": {
+     "speed": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "sound",
+   "role": "build",
+   "say": "और धमाके की आवाज़, हवा में सिर्फ़ {fact3} मीटर प्रति सेकंड चलती है।",
+   "events": {
+    "धमाके": {
+     "word": "धमाके"
+    },
+    "आवाज़": {
+     "word": "आवाज़"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "सिर्फ़": {
+     "word": "सिर्फ़"
+    },
+    "चलती": {
+     "word": "चलती"
+    },
+    "प्रति": {
+     "word": "प्रति"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Sound",
+    "place": "the firing point from above and behind: the bang spreading as a dome of pressed air",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "हवा",
+      "size": "wide"
+     },
+     {
+      "at": "प्रति",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "धमाके",
+      "what": "a dome of pressed air bursts out of the muzzle"
+     },
+     {
+      "at": "आवाज़",
+      "what": "the dome's bright edge rolls over the firing mat and the soldier's boots"
+     },
+     {
+      "at": "हवा",
+      "what": "the camera rises as the dome rolls out across the range, dust lifting where its edge passes"
+     },
+     {
+      "at": "सिर्फ़",
+      "what": "its edge reaches the first lane posts and they shiver in the pressed air"
+     },
+     {
+      "at": "प्रति",
+      "what": "the camera comes round to the lane board as the dome's edge nears it"
+     },
+     {
+      "at": "चलती",
+      "what": "the lane board beside the firing point lights with the sound's speed as the ring passes it"
+     }
+    ],
+    "things": [
+     "sound dome",
+     "dust lifting",
+     "lane board"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the bang spreads from the muzzle as a dome of air rolling out over the ground; a board shows its speed",
+    "fig": {
+     "sound": "{fact3}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "race",
+   "role": "build",
+   "say": "{fact2} मीटर दूर की प्लेट तक, गोली बहुत आगे निकल जाती है।",
+   "events": {
+    "प्लेट": {
+     "word": "प्लेट"
+    },
+    "गोली": {
+     "word": "गोली"
+    },
+    "आगे": {
+     "word": "आगे"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Race",
+    "place": "the whole range seen high from the side: the firing point, the lane posts and the plate at the far end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "गोली",
+      "size": "wide"
+     },
+     {
+      "at": "आगे",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "प्लेट",
+      "what": "the far plate's distance board lights at the end of the range"
+     },
+     {
+      "at": "गोली",
+      "what": "the bullet's bright streak races down the lane"
+     },
+     {
+      "at": "आगे",
+      "what": "the streak pulls far ahead of the sound ring, which lags behind near the firing point"
+     }
+    ],
+    "things": [
+     "distance board",
+     "bullet streak",
+     "sound ring",
+     "lane posts"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the bullet's streak runs down the range far ahead of the slower ring of sound",
+    "fig": {
+     "dist": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "plate",
+   "role": "build",
+   "say": "प्लेट बज जाती है, और आवाज़ अभी रास्ते में ही है।",
+   "events": {
+    "प्लेट": {
+     "word": "प्लेट"
+    },
+    "बज": {
+     "word": "बज"
+    },
+    "आवाज़": {
+     "word": "आवाज़"
+    },
+    "रास्ते": {
+     "word": "रास्ते"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Plate",
+    "place": "at the steel plate in front of the berm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बज",
+      "size": "close"
+     },
+     {
+      "at": "रास्ते",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "प्लेट",
+      "what": "the bullet streak arrives at the plate"
+     },
+     {
+      "at": "बज",
+      "what": "the plate flashes, rings and swings on its chains, dust and paint flying"
+     },
+     {
+      "at": "आवाज़",
+      "what": "the camera turns back up the range"
+     },
+     {
+      "at": "रास्ते",
+      "what": "the ring of the bang is still out on the lane, rolling toward the plate"
+     }
+    ],
+    "things": [
+     "steel plate",
+     "chains",
+     "dust",
+     "sound ring on the lane"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the bullet hits and the plate swings while the ring of the bang is still out on the range"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "clink",
+     "at": "बज"
+    }
+   ]
+  },
+  {
+   "id": "crack",
+   "role": "turn",
+   "say": "तो प्लेट के पास, धमाके से पहले ये चटाक किसका है?",
+   "events": {
+    "प्लेट": {
+     "word": "प्लेट"
+    },
+    "धमाके": {
+     "word": "धमाके"
+    },
+    "चटाक": {
+     "word": "चटाक"
+    },
+    "किसका": {
+     "word": "किसका"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Crack",
+    "place": "beside the plate at the berm, looking back up the range as the next round comes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "चटाक",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "प्लेट",
+      "what": "the plate settles on its chains"
+     },
+     {
+      "at": "धमाके",
+      "what": "far off, a new muzzle flash at the firing point"
+     },
+     {
+      "at": "चटाक",
+      "what": "a sharp ring of air snaps past the camera as the bullet goes by"
+     },
+     {
+      "at": "किसका",
+      "what": "the ring of the bang is still far up the lane"
+     }
+    ],
+    "things": [
+     "steel plate",
+     "muzzle flash far away",
+     "snap of air",
+     "sound ring far away"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "near the plate a sharp ring of air snaps past with the bullet, long before the ring of the bang arrives"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "cone",
+   "role": "build",
+   "say": "गोली की नोक हवा को धकेलकर एक शंकु बनाती है, छोटा सा सोनिक बूम।",
+   "events": {
+    "नोक": {
+     "word": "नोक"
+    },
+    "धकेलकर": {
+     "word": "धकेलकर"
+    },
+    "शंकु": {
+     "word": "शंकु"
+    },
+    "सोनिक": {
+     "word": "सोनिक"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Cone",
+    "place": "riding beside the bullet in flight over the range, slowed right down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "शंकु",
+      "size": "medium"
+     },
+     {
+      "at": "सोनिक",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नोक",
+      "what": "the spinning copper bullet fills the frame in flight"
+     },
+     {
+      "at": "धकेलकर",
+      "what": "its nose shoves the air aside in a pale band"
+     },
+     {
+      "at": "शंकु",
+      "what": "the pressed air spreads back from the nose into a cone that rides with it"
+     },
+     {
+      "at": "सोनिक",
+      "what": "rings slide down the cone and snap outward: the crack"
+     }
+    ],
+    "things": [
+     "copper bullet",
+     "pressed air at the nose",
+     "shock cone",
+     "rings"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the bullet's nose pushes the air into a cone that travels with it, rings sliding down the cone and snapping outward",
+    "studied": "force-diagram-overlay"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "गोली अपनी ही आवाज़ से आगे भागती है, इसलिए प्लेट पहले बजती है।",
+   "events": {
+    "गोली": {
+     "word": "गोली"
+    },
+    "आवाज़": {
+     "word": "आवाज़"
+    },
+    "आगे": {
+     "word": "आगे"
+    },
+    "प्लेट": {
+     "word": "प्लेट"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "back on the range at dawn, from the firing point to the plate",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "आगे",
+      "size": "wide"
+     },
+     {
+      "at": "प्लेट",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गोली",
+      "what": "the soldier fires again and the streak leaves the muzzle"
+     },
+     {
+      "at": "आवाज़",
+      "what": "the ring of the bang rolls out behind it"
+     },
+     {
+      "at": "आगे",
+      "what": "the camera follows the streak down the range, the ring left behind"
+     },
+     {
+      "at": "प्लेट",
+      "what": "the plate rings and swings, the view where the video began"
+     }
+    ],
+    "things": [
+     "soldier and rifle",
+     "bullet streak",
+     "sound ring",
+     "steel plate"
+    ],
+    "ref": "Wikipedia INSAS rifle infobox (muzzle velocity 915 m/s, effective range 400 m, OFB) and Speed of sound (343 m/s in dry air at 20 C); a supersonic bullet drags a conical shock wave (a small sonic boom, the 'crack'), so near the target the crack and the hit come before the muzzle's bang; the bullet slows over the range and is drawn in slow motion, not to scale. No person is aimed at or hit.",
+    "shows": "the streak outruns the ring of sound down the range and the plate swings before the ring gets there"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}

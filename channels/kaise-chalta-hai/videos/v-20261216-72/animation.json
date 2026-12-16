@@ -1,0 +1,24 @@
+{
+  "beats": [
+    {"id": "hook", "before": 4, "score": 7, "problems": ["looking back up the range, the bang's wall of air is too far off to read in 3D; the rangefinder strip carries it", "the plate is seen from behind as a grey disc"],
+     "changed": "No more 380 m camera flight to a soldier it never showed: the plate rings, the camera swings behind it to look up the lane, and a rangefinder strip shows the bang's blue arcs still crawling toward the struck plate"},
+    {"id": "film", "before": 4, "score": 7, "problems": ["the far red flash and red wave are faint in 3D", "plate seen from behind"],
+     "changed": "Clapper snaps in front of the lens, the picture warms, and the strip shows the film's wrong order: the blue arcs reach the plate first with the bullet's dot lagging, and the plate rings as they arrive"},
+    {"id": "muzzle", "before": 3, "score": 7, "problems": ["the glide from the soldier to the muzzle passes a plain sandbag frame", "3 size changes"],
+     "changed": "Whole soldier first, then one glide down to the muzzle riding beside the copper bullet as it crosses the sky screens; the readout (it was hidden inside its box) now lights 915 m/s on the spoken number and holds"},
+    {"id": "sound", "before": 6, "score": 8, "problems": [],
+     "changed": "The bang's dome now reads from above: rings of latitude and a bright ground band rolling over the mat and lane; no haze when the camera is inside it"},
+    {"id": "race", "before": 3, "score": 8, "problems": [],
+     "changed": "Soldier and the 400 m board in one frame, a dashed line to the plate, then the camera chases the bullet down the lane while the strip shows the gold dot far ahead of the sound's arcs"},
+    {"id": "plate", "before": 5, "score": 7, "problems": ["looking back, the wave on the lane is not visible in 3D; only the strip shows it"],
+     "changed": "The race's bullet actually arrives and strikes on 'बज' (it was a streak with no bullet), close push on the ringing plate, and the strip's arcs still crawling while the camera looks back up the lane"},
+    {"id": "crack", "before": 3, "score": 7, "problems": ["after the bullet passes, the shot up the lane is quiet"],
+     "changed": "Camera stands over the bullet's line near the plate; the bullet slows for its last stretch so its cone is seen and a ring of air bursts at the lens on 'चटाक', with the strip showing the bang still far back"},
+    {"id": "cone", "before": 5, "score": 8, "problems": [],
+     "changed": "Whole bullet in frame (it filled the frame as a rod), air motes shoved aside by the nose, then a pull back to the full cone with rings snapping out on 'बूम'; the cone itself was drawn back to front in the kit"},
+    {"id": "payoff", "before": 4, "score": 8, "problems": [],
+     "changed": "Soldier fires, the dome spreads behind the bullet, the camera chases it down the lane and lands on the opening view as the plate rings, the strip showing the sound still far back"}
+  ],
+  "rounds": 6,
+  "summary": "Mean 4.1 to 7.4 after six rounds. The race between bullet and bang never showed at the range's real scale (380 m in a portrait frame), so a rangefinder strip (props.tsx RaceMap) now carries it in hook, film, race, plate, crack and payoff; kit fixes in range.tsx: readout screen was inside its box, shock cone drawn apex-backward, a stray vertical ring in SoundDome, plus SoundDome glow/shell/wall, Streak far, Chronograph readoutAt, AirMotes. Still weak: a far sound wavefront is unreadable in 3D from the plate (the kit has no wave that reads at 100+ m), and the plate's back is a grey disc in the look-back shots."
+}
