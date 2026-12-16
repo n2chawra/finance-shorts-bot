@@ -197,6 +197,8 @@ kit gets the same life: an entrance with weight, a reaction on `hit`, idle life,
 | `Bubbles` | bubbles rising from a point on the story clock |
 | `Splash` | a splash crown and foam rings as `p` goes 0 → 1 |
 | `Submarine` | a small submarine surfacing (`k`), its hatch opening (`hatch`) |
+| `Moon` | the Moon full face (2026-12-16, v-20261216-61): grey disc of radius `r`, maria, seeded craters with rim light, limb darkening, a halo that breathes with `t` and flashes on `glow`; `k` fades it in |
+| `Starfield` | seeded twinkling stars over a `w` x `h` box (`t` twinkles, `k` fades in) |
 
 ## `mechanism.tsx` (study rule, 2026-12-08)
 

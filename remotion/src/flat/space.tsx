@@ -189,3 +189,79 @@ export const Submarine: React.FC<{ x: number; y: number; s: number; k?: number; 
     </g>
   );
 };
+
+/**
+ * The Moon seen full face (2026-12-16, for v-20261216-61): a grey disc of radius `r` at (`x`, `y`) with dark maria,
+ * seeded craters (rim light on the upper left, shadow lower right), a soft limb darkening and a cool glow round it.
+ * `t` turns the face very slowly (the craters drift a little) and breathes the glow; `glow` 0..1 brightens the halo
+ * (a flash on a word); `k` 0..1 fades it in. Pure function of its props.
+ * `<Moon x={700} y={900} r={420} t={m.t} glow={m.pulse(f, 12)} />`
+ */
+export const Moon: React.FC<{ x: number; y: number; r: number; t?: number; k?: number; glow?: number; seed?: string }> = ({
+  x, y, r, t = 0, k = 1, glow = 0, seed = "moon",
+}) => {
+  if (k <= 0 || r <= 0) return null;
+  const id = `moon${seed.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const R = rngLocal(seed);
+  const maria = Array.from({ length: 7 }, () => ({ a: R() * Math.PI * 2, d: 0.15 + R() * 0.55, s: 0.16 + R() * 0.2, e: 0.7 + R() * 0.5 }));
+  const craters = Array.from({ length: 26 }, () => ({ a: R() * Math.PI * 2, d: Math.sqrt(R()) * 0.86, s: 0.025 + R() * R() * 0.09 }));
+  const spin = t * 0.0009;
+  const halo = 0.35 + 0.08 * Math.sin(t / 40) + 0.5 * clamp01(glow);
+  return (
+    <g opacity={clamp01(k)}>
+      <defs>
+        <radialGradient id={`${id}g`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.82" stopColor="#dfe8ff" stopOpacity={halo} />
+          <stop offset="1" stopColor="#dfe8ff" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id={`${id}f`} cx="0.38" cy="0.34" r="0.75">
+          <stop offset="0" stopColor="#f1efe8" />
+          <stop offset="0.7" stopColor="#c9c6bd" />
+          <stop offset="1" stopColor="#8f8c86" />
+        </radialGradient>
+        <clipPath id={`${id}c`}><circle cx={x} cy={y} r={r} /></clipPath>
+      </defs>
+      <circle cx={x} cy={y} r={r * 1.22} fill={`url(#${id}g)`} />
+      <circle cx={x} cy={y} r={r} fill={`url(#${id}f)`} stroke={INK} strokeWidth={Math.max(3, r * 0.012)} />
+      <g clipPath={`url(#${id}c)`}>
+        {maria.map((q, i) => {
+          const a = q.a + spin, cx = x + Math.cos(a) * q.d * r, cy = y + Math.sin(a) * q.d * r * 0.9;
+          return <ellipse key={`m${i}`} cx={cx} cy={cy} rx={q.s * r} ry={q.s * r * q.e} fill="#8d8a84" opacity={0.42} />;
+        })}
+        {craters.map((c, i) => {
+          const a = c.a + spin, cx = x + Math.cos(a) * c.d * r, cy = y + Math.sin(a) * c.d * r, s = c.s * r;
+          return (
+            <g key={`c${i}`}>
+              <circle cx={cx} cy={cy} r={s} fill={shade("#bdb9b0", -0.12)} />
+              <path d={`M ${cx - s} ${cy} A ${s} ${s} 0 0 1 ${cx + s} ${cy}`} fill="none" stroke="#6f6c66" strokeWidth={Math.max(1.5, s * 0.22)} opacity={0.7} />
+              <path d={`M ${cx + s} ${cy} A ${s} ${s} 0 0 1 ${cx - s} ${cy}`} fill="none" stroke="#f6f4ee" strokeWidth={Math.max(1.5, s * 0.18)} opacity={0.8} />
+            </g>
+          );
+        })}
+        <circle cx={x} cy={y} r={r} fill="none" stroke="#3a3f55" strokeWidth={r * 0.16} opacity={0.22} />
+      </g>
+    </g>
+  );
+};
+
+/** Twinkling stars scattered over `w` x `h` from (`x`, `y`), seeded; `t` twinkles them, `k` fades them in. */
+export const Starfield: React.FC<{ x?: number; y?: number; w: number; h: number; t: number; n?: number; k?: number; seed?: string }> = ({
+  x = 0, y = 0, w, h, t, n = 90, k = 1, seed = "stars",
+}) => {
+  if (k <= 0) return null;
+  const R = rngLocal(seed);
+  return (
+    <g data-probe="skip" opacity={clamp01(k)}>
+      {Array.from({ length: n }, (_, i) => {
+        const sx = x + R() * w, sy = y + R() * h, s = 1.2 + R() * R() * 3.6, ph = R() * 60;
+        const o = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin((t + ph) / (9 + (i % 7))));
+        return <circle key={i} cx={sx} cy={sy} r={s} fill="#ffffff" opacity={o} />;
+      })}
+    </g>
+  );
+};
+
+const rngLocal = (seed: string) => {
+  let s = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+};
