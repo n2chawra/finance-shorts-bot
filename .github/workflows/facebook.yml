@@ -9,6 +9,11 @@ name: Facebook
 on:
   schedule:
     - cron: "23 * * * *"
+  # GitHub drops most scheduled runs on this repo (2 of ~48 hourly runs on 14-16 Dec 2026, so most slots went
+  # unposted). Publish is kept alive by the dashboard's Netlify heartbeat, so run after every Publish too.
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
   workflow_dispatch:
     inputs:
       post_now:
