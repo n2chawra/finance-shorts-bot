@@ -285,6 +285,15 @@ const FLAGS: Record<string, Draw> = {
   Nigeria: v([G, W, G]),
   "Côte d'Ivoire": v([O, W, "#009e60"]),
   Guinea: v(["#ce1126", "#fcd116", "#009460"]),
+  // Guinea-Bissau (v-20261217-11): a red band at the hoist with a black star, yellow over green to the fly
+  "Guinea-Bissau": both(h(["#fcd116", "#009e49"]), ({ x, y, w, h: hh }) => (
+    <g>
+      <rect x={x} y={y} width={w / 3} height={hh} fill="#ce1126" />
+      {star(x + w / 6, y + hh / 2, hh * 0.17, K)}
+    </g>
+  )),
+  // Equatorial Guinea (v-20261217-11): green, white, red stripes, a blue triangle at the hoist (the arms left out)
+  "Eq. Guinea": both(h(["#3e9a00", W, "#e32118"]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.2},${y + hh / 2} ${x},${y + hh}`} fill="#0073ce" />),
   Senegal: both(v(["#00853f", "#fdef42", "#e31b23"]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.16, "#00853f")),
   Gambia: h(["#ce1126", W, "#0c1c8c", W, "#3a7728"], [6, 1, 4, 1, 6]),
   "Sierra Leone": h(["#1eb53a", W, "#0072c6"]),
