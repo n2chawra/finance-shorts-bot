@@ -376,15 +376,18 @@ def test_a_channels_bed_level_and_duck_per_format(tmp_path: Path, monkeypatch) -
 
 
 def test_owner_pace_note_speeds_up_a_channels_own_short_voice(monkeypatch):
-    """The tech channel's pace note (owner, 2026-11-19), applied at once: its Shorts speak at 1.0, not 0.92."""
+    """The tech channel's pace notes (owner, 2026-11-19 and 2026-12-16), applied at once: its Shorts speak at 1.3,
+    not 0.92."""
     from generator import pack
     monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"voiceSpeed": {"short": 0.92, "long": 0.97}})
     tech = "how-tech-and-ai-actually-work-chips-ai-p"
-    assert pack.voice_speed("short", tech) == 1.0
+    assert pack.voice_speed("short", tech) == pack.OWNER_PACE[tech]["short"] == 1.3
     assert pack.voice_speed("long", tech) == pack.MIN_SPEED["long"]   # 0.97 is under the floor for every channel (2026-11-23)
     assert pack.voice_speed("short", "india-maps") == pack.MIN_SPEED["short"]   # no note, but the floor (geography got a note on 3 Dec)
     monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"voiceSpeed": {"short": 1.1}})
-    assert pack.voice_speed("short", tech) == 1.1          # the owner's own faster setting wins
+    assert pack.voice_speed("short", tech) == 1.3          # a slower channel.json pace never undoes the note
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=None: {"voiceSpeed": {"short": 1.4}})
+    assert pack.voice_speed("short", tech) == 1.4          # the owner's own faster setting wins
 
 
 def test_dive_colours_and_line_badges_are_not_typed_figures():

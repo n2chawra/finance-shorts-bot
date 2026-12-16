@@ -1404,6 +1404,42 @@
       "severity": "medium",
       "found": "2026-12-16",
       "status": "fixed"
+    },
+    {
+      "id": "gen-014",
+      "kind": "bug",
+      "title": "Main's Python tests failed after the How Tech pace note",
+      "detail": "Commit e29593d (16 Dec) raised OWNER_PACE for how-tech Shorts to 1.3 in generator/pack.py and updated generator/tests/test_pack.py, but renderer/tests/test_timeline.py::test_owner_pace_note_speeds_up_a_channels_own_short_voice still expected 1.0 (and 1.1 for a faster channel.json pace, now slower than the note). Every agent branch merged after 14:25 UTC would fail the merge's tests. Fixed: the test now expects the note's 1.3, keeps the 'a slower channel.json never undoes the note' case and checks a faster 1.4 still wins.",
+      "files": [
+        "renderer/tests/test_timeline.py"
+      ],
+      "severity": "high",
+      "found": "2026-12-17",
+      "status": "fixed"
+    },
+    {
+      "id": "gen-015",
+      "kind": "bug",
+      "title": "A malformed animation-calibration.json stops strips, the animator's record and ship",
+      "detail": "generator/animation.py calibration() json.loads the channel's prompts/animation-calibration.json without a guard; offset() runs in short_of_target, calibration_note (strips) and manifest_entry (ship), so one bad edit to that file fails every Short of the channel at those steps. The improver appends to it (guard-checked) so a bad write is unlikely. Fix idea: treat unreadable JSON as no ratings and print a warning, with a test. Not fixed tonight: code from 16 Dec, low.",
+      "files": [
+        "generator/animation.py"
+      ],
+      "severity": "low",
+      "found": "2026-12-17",
+      "status": "open"
+    },
+    {
+      "id": "gen-q02",
+      "kind": "quality",
+      "title": "animation.manifest_entry repeats calibrated()",
+      "detail": "manifest_entry computes max(round(raw - offset, 1), 1.0) inline although calibrated() does the same (and calibrated() is now used only by tests since short_of_target caps the offset at MAX_PUSH). Use calibrated() there. Deferred: code from 16 Dec (3-day rule).",
+      "files": [
+        "generator/animation.py"
+      ],
+      "severity": "low",
+      "found": "2026-12-17",
+      "status": "open"
     }
   ]
 }
