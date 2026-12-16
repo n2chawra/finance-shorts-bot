@@ -38,6 +38,13 @@
       "at": "2026-12-12",
       "note": "From the next video the Parler narrator speaks at 1.25x its own pace, same pitch (it ignored the old voiceSpeed setting, which was Kokoro's). The hook line stays a little slower (about 1.03x) so the first words aren't rushed. Videos will run about 20% shorter for the same words (about 33-36 s), still inside the 30-45 s band. To change it later, set parlerSpeed {\"short\": x} in channel.json.",
       "commit": "cbc35db"
+    },
+    {
+      "id": "cmxq03neb0001l40935tlyqdy",
+      "action": "fixed",
+      "at": "2026-12-16",
+      "note": "Your 5/10 against the animator's own 7.3 is now recorded in the channel's animation calibration: the animator sees it before it scores, its prompt shows concretely what a 5 looks like in this video (the soft white jawan, pink heat tint, abstract cylinder, barely-visible shell) versus a 7, and code takes its 2.3-point over-scoring off its mean, so it must reach what you would call 7.5, not its own 7.5. Each new rating you give an animation is added to the record and resets the correction.",
+      "commit": "f5ddff95e"
     }
   ]
 }
