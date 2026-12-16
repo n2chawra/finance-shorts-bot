@@ -34,6 +34,8 @@ TOP = 3             # before/after pictures on the dashboard
 PICS = "animator"
 CALIBRATION = "animation-calibration.json"   # channels/<slug>/prompts/: owner ratings vs the animator's
 RECENT = 5          # the offset is the mean gap of the owner's last RECENT ratings
+MAX_PUSH = 1.0      # at most this much of the offset raises the rework target (owner, 2026-12-16: "don't push the
+                    # scoring so much that videos don't get created"); the dashboard score still takes the full offset
 
 
 def path(vid: str, root: Path = ROOT) -> Path:
@@ -140,16 +142,18 @@ def calibration_note(root: Path = ROOT) -> str:
         lines.append(f"  {r.get('video', '?')} ({r.get('date', '?')}): you said {float(r['animator']):g}, "
                      f"the owner said {float(r['owner']):g}: \"{r.get('words', '')}\"")
     if off := offset(root):
-        lines.append(f"  your mean is cut by {off:g} before the {TARGET} target: a raw {TARGET + off:g} is the owner's {TARGET}")
+        push = min(off, MAX_PUSH)
+        lines.append(f"  you over-score by about {off:g}: score as the owner would. To stop reworking, your mean must reach "
+                     f"{TARGET + push:g} ({TARGET} plus at most {MAX_PUSH:g}); the dashboard shows your mean less {off:g}")
     return "\n".join(lines)
 
 
 def short_of_target(data: dict, root: Path = ROOT) -> str:
     """Why the animator must keep going (empty: it may stop): calibrated mean under TARGET with rounds left."""
     rounds = data.get("rounds") if isinstance(data.get("rounds"), int) else 0
-    if (m := calibrated(data, root)) < TARGET and rounds < MAX_ROUNDS:
-        off = offset(root)
-        cut = f" (your {mean(data):.1f} less {off:g}, your recorded over-scoring vs the owner)" if off else ""
+    off = min(offset(root), MAX_PUSH)
+    if (m := max(round(mean(data) - off, 1), 1.0)) < TARGET and rounds < MAX_ROUNDS:
+        cut = f" (your {mean(data):.1f} less {off:g} of your recorded over-scoring vs the owner)" if off else ""
         return (f"the mean score is {m:.1f}{cut}, under {TARGET}: rework the weakest beats again "
                 f"(round {rounds + 1} of at most {MAX_ROUNDS}, generator/prompts/animator.md)")
     return ""

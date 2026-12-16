@@ -66,9 +66,10 @@ What that video looked like, so you know a 5 when you see one:
   broken (1–4) to basic (5–6). Only a picture that now shows the line well, with real detail, earns 7.
 - When unsure between two scores, take the lower.
 
-`record` and the manifest take your recorded over-scoring off your mean (`generator/animation.py` `offset`: the
-mean gap of the owner's last 5 ratings on this channel; `strips` prints it). With a gap of 2.3, your raw mean must
-reach 9.8 for the 7.5 target. Don't subtract it yourself and don't inflate to beat it: score each beat as the
+The manifest and dashboard take your recorded over-scoring off your mean (`generator/animation.py` `offset`: the
+mean gap of the owner's last 5 ratings on this channel; `strips` prints it). The rework target rises by at most 1
+point of it (`MAX_PUSH`; owner, 2026-12-16: "don't push the scoring so much that videos don't get created"): with a
+gap of 2.3, your raw mean must reach 8.5 to stop before round 6. Don't subtract it yourself and don't inflate to beat it: score each beat as the
 owner would, by the anchors above; the gap shrinks as the owner's next ratings agree with yours.
 
 Judge each beat on all of these (each comes from an owner note or a studied video):

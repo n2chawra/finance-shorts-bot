@@ -171,9 +171,11 @@ def test_the_owners_ratings_take_the_animators_over_scoring_off_its_mean(root: P
     good = report(beats=[{"id": "hook", "score": 9, "problems": [], "changed": ""},
                          {"id": "outro", "score": 9, "problems": [], "changed": ""}])
     assert animation.calibrated(good, root) == 6.7
-    assert "less 2.3" in animation.short_of_target(good, root)          # a raw 9 is the owner's 6.7: keep going
-    assert animation.short_of_target(good | {"rounds": animation.MAX_ROUNDS}, root) == ""
-    assert animation.short_of_target(report(beats=[{**b, "score": 10} for b in good["beats"]]), root) == ""
+    # the rework target rises by at most MAX_PUSH (owner, 2026-12-16: don't push so hard that videos don't get made)
+    eights = report(beats=[{**b, "score": 8} for b in good["beats"]])
+    assert "less 1" in animation.short_of_target(eights, root)          # a raw 8 counts as 7.0: keep going
+    assert animation.short_of_target(eights | {"rounds": animation.MAX_ROUNDS}, root) == ""
+    assert animation.short_of_target(good, root) == ""                  # a raw 9 counts as 8.0: done
     entry = animation.manifest_entry(good, root=root)
     assert (entry["score"], entry["raw"], entry["offset"], entry["min"]) == (6.7, 9.0, 2.3, 9)
     note = animation.calibration_note(root)
@@ -191,10 +193,10 @@ def test_record_refuses_until_the_calibrated_mean_reaches_the_target(root: Path)
     d = short(root, NEW)
     with_strips(d)
     calibrate(root, (5, 7.5))
-    nines = report(beats=[{"id": b, "score": 9, "problems": [], "changed": ""} for b in ("hook", "outro")])
-    (d / "animation.json").write_text(json.dumps(nines))
+    eights = report(beats=[{"id": b, "score": 8, "problems": [], "changed": ""} for b in ("hook", "outro")])
+    (d / "animation.json").write_text(json.dumps(eights))
     assert any("under 7.5" in p for p in run.animator_problems(NEW, root))
-    (d / "animation.json").write_text(json.dumps(report(beats=[{**b, "score": 10} for b in nines["beats"]])))
+    (d / "animation.json").write_text(json.dumps(report(beats=[{**b, "score": 9} for b in eights["beats"]])))
     assert run.animator_problems(NEW, root) == []
 
 
