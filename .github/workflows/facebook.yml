@@ -30,9 +30,9 @@ on:
         required: false
         default: false
       reset:
-        description: "Empty the pages first (workers/facebook-reset.ts): dry = list only, yes = delete every video and post"
+        description: "Empty the pages first (workers/facebook-reset.ts): dry = list only, yes = delete every video and post, leftovers = delete what a rate-limited reset left, keep Reels posted since"
         type: choice
-        options: ["no", "dry", "yes"]
+        options: ["no", "dry", "yes", "leftovers"]
         default: "no"
       ids:
         description: "Post exactly these Shorts now (comma-separated video ids), each on its channel's page"
@@ -75,7 +75,7 @@ jobs:
       # the Facebook stats tables (apps/dashboard/prisma/migrations); a no-op once applied
       - run: npm run migrate
       - name: Reset pages
-        if: inputs.reset == 'dry' || inputs.reset == 'yes'
+        if: inputs.reset == 'dry' || inputs.reset == 'yes' || inputs.reset == 'leftovers'
         shell: bash
         run: npm run facebook-reset | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Post Reels
