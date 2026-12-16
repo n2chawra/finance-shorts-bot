@@ -19,3 +19,4 @@
 2026-12-13 acted: owner fixed the guard (a89109b); study/built.json now records the built study pieces, so the remap hands them to the director.
 2026-12-14 waited: topic sweep until 2026-12-27, so no challenger starts; categories pending. Re-check 2026-12-27.
 2026-12-15 waited: topic sweep until 2026-12-27, so no challenger starts; categories pending (at most 2 of 4 Shorts per format). Re-check 2026-12-27.
+2026-12-16 waited: topic sweep until 2026-12-27, so no challenger starts; categories pending. Re-check 2026-12-27.

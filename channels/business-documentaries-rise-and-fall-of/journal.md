@@ -24,3 +24,4 @@
 2026-12-13 waited: channel paused, nothing starts while paused. Re-check when resumed.
 2026-12-14 waited: channel paused, no Shorts made, no challenger started; categories pending. Re-check when unpaused.
 2026-12-15 waited: channel paused, no Shorts made, nothing starts while paused; categories all pending. Re-check when unpaused.
+2026-12-16 waited: paused, no experiment running; categories pending. Re-check 2026-12-23.

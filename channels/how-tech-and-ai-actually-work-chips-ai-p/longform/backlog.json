@@ -401,7 +401,8 @@
    "route": "adopt",
    "priority": "high",
    "found": "2026-12-15",
-   "status": "open"
+   "status": "done",
+   "done": "2026-12-16: renderer/remotion.py video() renders a software-GL (swangle) 3D video's missing chunks in up to 3 processes (one tab each) and retries a failed chunk as 300-frame pieces in fresh browsers, then joins them (16e810f)."
   },
   {
    "id": "tech-long-3d-material-leak",
@@ -412,7 +413,8 @@
    "route": "adopt",
    "priority": "normal",
    "found": "2026-12-15",
-   "status": "open"
+   "status": "done",
+   "done": "2026-12-16: fixed at the source instead of a lint: mat()/glow() in remotion/src/three/Proc.tsx snap every number in their parameters to 0.01, so an animated value reuses at most ~100 materials instead of one per frame; typed constants draw as before (0d85d8c)."
   },
   {
    "id": "tech-long-hall-cameras",

@@ -21,3 +21,4 @@
 2026-12-13 acted: owner fixed the guard (a89109b); study/built.json now records the built study pieces, so the remap hands them to the director.
 2026-12-14 waited: im-claim-hook-2 2 of 8 a side, day 5 of 7; categories pending, no early stops. Re-check 2026-12-16.
 2026-12-15 acted: im-parler-pace (research, high) code path ready behind its flag (renderer/timeline/build.py parler_pace, Parler at 1.25x on the on side); it starts as the next look cycle. waited: im-claim-hook-2 2 and 4 of 8 a side, day 6 of 7, so it extends. Re-check 2026-12-17.
+2026-12-16 acted: im-claim-hook-2 extended (3 on vs 6 off at day 7, no clear difference in stayed to watch; maxDays 14); im-parler-pace waits as the next look cycle; categories pending. Re-check 2026-12-18.
