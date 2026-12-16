@@ -73,8 +73,11 @@ async function main(): Promise<void> {
       console.log(`${posts.length} posts left; keeping ${kept.length} profile picture/cover photo post(s)`);
       for (const p of posts) {
         if (mode === "dry" || keepPost(p)) continue;
-        // a kept Reel's own post (id `<page>_<video>`) stays with it
+        // a kept Reel's own post stays with it. Its post id is not `<page>_<video>`, so on 16 Dec this step deleted
+        // A Billion Switches' 3 kept Reels through their posts: leftovers never deletes a video post (a leftover
+        // video went with its own DELETE above).
         if ([...keep].some((k) => p.id.endsWith(`_${k}`))) continue;
+        if (mode === "leftovers" && /video|reel/i.test(p.status_type ?? "")) continue;
         try { await graph(cfg, "DELETE", p.id, {}, token); gonePosts++; } catch (e) {
           failed++; console.log(`::warning::${slug}: post ${p.id} not deleted: ${e instanceof Error ? e.message : e}`);
         }
