@@ -176,6 +176,20 @@ function ChannelSwitcher({ onNavigate, compact = false }: { onNavigate?: () => v
   const router = useRouter();
   // the browser tab names the channel on screen (it once said the first channel's name on every channel)
   useEffect(() => { if (current && !compact) document.title = `${brand.name} · Studio`; }, [current, brand.name, compact]);
+  // paused channels are listed under their own label below the running ones (owner, 2026-12-16)
+  const shown = (data?.channels ?? []).filter((c) => c.status !== "deleting");
+  const item = (c: (typeof shown)[number]) => {
+    const b = channelBrand(c.id, c.name);
+    return (
+      <DropdownMenu.Item key={c.id} onSelect={() => { if (c.id !== data?.current) switchTo(c.id); onNavigate?.(); }}
+        className="flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-[13px] outline-none data-[highlighted]:bg-surface-3">
+        <ChannelLogo brand={b} className="size-5 rounded-md" />
+        <span className="flex-1 truncate" title={c.name}>{b.name}</span>
+        <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${c.health ? { green: "bg-good", amber: "bg-warning", red: "bg-critical" }[c.health.color] : c.status === "active" ? "bg-good" : c.status === "paused" ? "bg-warning" : "bg-info"}`} />
+        {c.id === data?.current ? <Check aria-hidden className="size-3.5 text-brand" /> : <span aria-hidden className="size-3.5" />}
+      </DropdownMenu.Item>
+    );
+  };
   return (
     <DropdownMenu.Root modal={false}>
       {compact ? (
@@ -195,18 +209,12 @@ function ChannelSwitcher({ onNavigate, compact = false }: { onNavigate?: () => v
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="start" sideOffset={6} collisionPadding={8} className="z-50 w-[248px] animate-pop rounded-xl border border-ring bg-surface p-1 shadow-pop">
           <DropdownMenu.Label className="px-2 py-1.5 text-[11px] font-medium text-muted">Channels</DropdownMenu.Label>
-          {(data?.channels ?? []).filter((c) => c.status !== "deleting").map((c) => {
-            const b = channelBrand(c.id, c.name);
-            return (
-              <DropdownMenu.Item key={c.id} onSelect={() => { if (c.id !== data?.current) switchTo(c.id); onNavigate?.(); }}
-                className="flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-[13px] outline-none data-[highlighted]:bg-surface-3">
-                <ChannelLogo brand={b} className="size-5 rounded-md" />
-                <span className="flex-1 truncate" title={c.name}>{b.name}</span>
-                <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${c.health ? { green: "bg-good", amber: "bg-warning", red: "bg-critical" }[c.health.color] : c.status === "active" ? "bg-good" : c.status === "paused" ? "bg-warning" : "bg-info"}`} />
-                {c.id === data?.current ? <Check aria-hidden className="size-3.5 text-brand" /> : <span aria-hidden className="size-3.5" />}
-              </DropdownMenu.Item>
-            );
-          })}
+          {shown.filter((c) => c.status !== "paused").map(item)}
+          {shown.some((c) => c.status === "paused") && <>
+            <DropdownMenu.Separator className="my-1 h-px bg-line" />
+            <DropdownMenu.Label className="px-2 py-1.5 text-[11px] font-medium text-muted">Paused</DropdownMenu.Label>
+            {shown.filter((c) => c.status === "paused").map(item)}
+          </>}
           <DropdownMenu.Separator className="my-1 h-px bg-line" />
           <DropdownMenu.Item onSelect={() => { router.push("/channels"); onNavigate?.(); }}
             className="flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-[13px] outline-none data-[highlighted]:bg-surface-3">

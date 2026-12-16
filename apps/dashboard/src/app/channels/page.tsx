@@ -426,6 +426,9 @@ function OneTimeSetup() {
 export default function ChannelsPage() {
   const { data, isLoading, error } = useChannels();
   const { data: platform } = useSettings();
+  // paused channels get their own section below the running ones (owner, 2026-12-16: "so that it doesn't mix up with others")
+  const running = data?.channels.filter((c) => c.status !== "paused") ?? [];
+  const paused = data?.channels.filter((c) => c.status === "paused") ?? [];
   return (
     <>
       <Suspense><Notice /></Suspense>
@@ -435,7 +438,13 @@ export default function ChannelsPage() {
       {data && <QuotaLine channels={data.channels} platform={platform} />}
       {data && (
         <Stagger className="flex flex-col gap-5">
-          {data.channels.map((c) => (c.status === "deleting" ? <DeletingCard key={c.id} c={c} /> : <ChannelCard key={c.id} c={c} current={c.id === data.current} />))}
+          {running.map((c) => (c.status === "deleting" ? <DeletingCard key={c.id} c={c} /> : <ChannelCard key={c.id} c={c} current={c.id === data.current} />))}
+          {paused.length > 0 && (
+            <section aria-labelledby="paused-channels" data-testid="paused-channels" className="flex flex-col gap-5 border-t border-line pt-5">
+              <h2 id="paused-channels" className="text-[16px] font-semibold tracking-[-0.01em]">Paused <span className="text-[13px] font-normal text-muted">· {paused.length} channel{paused.length === 1 ? "" : "s"}, nothing made or uploaded until you resume</span></h2>
+              {paused.map((c) => <ChannelCard key={c.id} c={c} current={c.id === data.current} />)}
+            </section>
+          )}
           <AddChannel />
           <OneTimeSetup />
         </Stagger>

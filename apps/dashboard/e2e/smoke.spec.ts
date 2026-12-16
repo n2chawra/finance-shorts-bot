@@ -1190,3 +1190,43 @@ test("categories name each category's detail, not its short label cut to 'Flags:
   expect(stubs, "detail squeezed to a stub").toEqual([]);
 });
 
+
+test("a paused channel sits in its own section on Channels, All channels and the switcher, apart from the live ones", async ({ page }) => {
+  // owner, 2026-12-16: "so that it doesn't mix up with others"
+  const paused = <T extends { id: string; name: string }>(c: T) => ({ ...c, id: "paused-sample", name: "Paused Sample", status: "paused" });
+  await page.route("**/api/channels", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    const res = await route.fetch();
+    const data = await res.json() as { channels: { id: string; name: string; status: string }[] };
+    data.channels.splice(1, 0, paused(data.channels.find((c) => c.status === "active")!));
+    await route.fulfill({ response: res, json: data });
+  });
+  await page.route("**/api/portfolio", async (route) => {
+    const res = await route.fetch();
+    const data = await res.json() as { channels: { id: string; name: string; verdict: { call: string } }[]; today: { channelId: string }[] };
+    data.channels.splice(1, 0, paused(data.channels.find((c) => c.verdict.call !== "Setting up")!));
+    data.today.push({ ...data.today[0], channelId: "paused-sample" });
+    await route.fulfill({ response: res, json: data });
+  });
+  await signIn(page);
+
+  await page.goto("/channels");
+  const section = page.getByTestId("paused-channels");
+  await expect(section.getByRole("heading", { name: "Paused Sample" })).toBeVisible({ timeout: 30_000 });
+  const heads = await page.locator("h2").allTextContents();
+  const at = heads.indexOf((await page.locator("#paused-channels").textContent())!);
+  expect(at, "the live channels come before the Paused section").toBeGreaterThan(0);
+  expect(heads.slice(0, at).some((t) => t.includes("Paused Sample")), "a paused card among the running ones").toBe(false);
+
+  await page.goto("/portfolio");
+  await expect(page.getByTestId("paused-channels").getByTestId("portfolio-paused-sample")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("today-paused-sample")).toHaveCount(0);
+  await expect(page.getByRole("row", { name: /Paused Sample/ })).toHaveCount(0);
+
+  await page.getByRole("button", { name: /Switch channel/ }).filter({ visible: true }).first().click();
+  const items = await page.getByRole("menu").evaluate((m) => Array.from(m.children).map((c) => c.textContent ?? ""));
+  const label = items.indexOf("Paused");
+  expect(label, "no Paused label in the switcher").toBeGreaterThan(0);
+  expect(items.slice(label).some((t) => t.includes("Paused Sample")), "the paused channel under the Paused label").toBe(true);
+  expect(items.slice(0, label).some((t) => t.includes("Paused Sample")), "the paused channel among the running ones").toBe(false);
+});

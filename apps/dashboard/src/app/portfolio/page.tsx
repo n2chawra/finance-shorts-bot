@@ -299,19 +299,32 @@ export default function PortfolioPage() {
   if (isLoading) return <Loading />;
   if (error || !data) return <ErrorNote error={error} />;
   const colors = channelColors(data.channels.map((c) => c.id));
-  const live = data.channels.filter((c) => c.verdict.call !== "Setting up");
+  // paused channels sit in their own row and stay out of today's strip and the side-by-side comparisons
+  // (owner, 2026-12-16: "so that it doesn't mix up with others")
+  const paused = data.channels.filter((c) => c.status === "paused");
+  const running = data.channels.filter((c) => c.status !== "paused");
+  const live = running.filter((c) => c.verdict.call !== "Setting up");
   const through = live.map((c) => c.statsThrough).filter(Boolean).sort().at(-1);
+  const setup = running.length - live.length;
   return (
     <Stagger>
       <PageHeader title="All channels" sub={<>Every channel side by side{through ? ` · Analytics through ${fmtDayKey(through)}` : ""} · updated {fmtRelative(data.generatedAt)}</>}>
-        <Badge tone="info" icon={LayoutGrid}>{live.length} live · {data.channels.length - live.length} in setup</Badge>
+        <Badge tone="info" icon={LayoutGrid}>{[`${live.length} live`, setup && `${setup} in setup`, paused.length && `${paused.length} paused`].filter(Boolean).join(" · ")}</Badge>
       </PageHeader>
       {data.channels.length === 0 ? <Empty title="No channels yet">{data.source === "sample" ? "Sample mode: connect a database to see channels." : "Add a channel on the Channels page."}</Empty> : (
         <>
-          <TodayStrip today={data.today} channels={data.channels} />
+          <TodayStrip today={data.today} channels={running} />
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {data.channels.map((c) => <ChannelCard key={c.id} c={c} color={colors.get(c.id)!} />)}
+            {running.map((c) => <ChannelCard key={c.id} c={c} color={colors.get(c.id)!} />)}
           </div>
+          {paused.length > 0 && (
+            <section aria-labelledby="paused-channels" data-testid="paused-channels" className="mt-5 border-t border-line pt-5">
+              <h2 id="paused-channels" className="mb-3 text-[16px] font-semibold tracking-[-0.01em]">Paused <span className="text-[13px] font-normal text-muted">· not in today&apos;s uploads or the comparisons below</span></h2>
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {paused.map((c) => <ChannelCard key={c.id} c={c} color={colors.get(c.id)!} />)}
+              </div>
+            </section>
+          )}
           {live.length > 0 && <>
             <Comparison live={live} colors={colors} days={data.days} daily={data.daily} />
             <Working live={live} colors={colors} />
