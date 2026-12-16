@@ -1,0 +1,59 @@
+{
+  "agent": "improver",
+  "day": "2026-12-16",
+  "startedAt": "2026-12-16T15:47:37Z",
+  "finishedAt": "2026-12-16T16:09:44Z",
+  "summary": "Two weekly-loop tests extended (Geography's geo-figures-as-quantity-2, India Maps' im-claim-hook-2). How Tech long videos: 3D chunks now render in 3 processes with a piece-by-piece retry, and animated 3D materials no longer pile up one a frame.",
+  "decision": "acted",
+  "why": "No owner notes open. The evaluator said extend on two tests at day 7 (too few Shorts for a verdict) and wait on the rest. Studio's two render notes from L-20261215-21 (a chunk took 1 h 52 min alone; long chunks lost their WebGL context) were open adopt items in my lane.",
+  "findings": [
+    {
+      "title": "Geography: geo-figures-as-quantity-2 extends",
+      "detail": "3 Shorts on, 5 off with two days of data at day 7; no clear difference in held after the hook. Now maxDays 14."
+    },
+    {
+      "title": "India Maps: im-claim-hook-2 extends",
+      "detail": "3 on, 6 off at day 7; no clear difference in stayed to watch. Now maxDays 14."
+    },
+    {
+      "title": "Disaster Desk: dd-wide-to-medium almost judged",
+      "detail": "7 of 8 on, 8 off, day 13 of 14; verdict expected tomorrow."
+    },
+    {
+      "title": "How Tech: tech-figure-close-first waits",
+      "detail": "0 of 8 a side with two days of data, day 3 of 7."
+    },
+    {
+      "title": "Categories",
+      "detail": "No new verdicts. How Tech machine_works already retired yesterday; Disaster Desk promo_why_it_failed reads kill but that channel's formats carry no mix. Geography has 2 of 3 war Shorts out (v-20261215-11, -12), so the ad check comes with the third."
+    },
+    {
+      "title": "Impact (median 48 h views, 14 days before -> after)",
+      "detail": "How Tech tech-credit-author-doubled 1070 -> 486 (3 other changes that week); Kaise Chalta Hai no-whoosh-on-match 789 -> 1031; India Maps keralam-label 419 -> 657; Disaster Desk long-narrator-rotation 254 -> 134."
+    }
+  ],
+  "changes": [
+    {
+      "title": "3D long renders in parallel, with retry",
+      "detail": "renderer/remotion.py video(): a software-GL video renders its missing chunks in up to 3 processes and a failed chunk is redone as 300-frame pieces in fresh browsers (How Tech backlog tech-long-3d-parallel-chunks; 5 tests).",
+      "branch": "agent/improver/2026-12-16"
+    },
+    {
+      "title": "3D materials stop leaking",
+      "detail": "remotion/src/three/Proc.tsx mat()/glow() snap numbers to 0.01, so an animated value reuses at most ~100 materials; typed constants are unchanged, How Tech stills checked (tech-long-3d-material-leak; 3 tests).",
+      "branch": "agent/improver/2026-12-16"
+    },
+    {
+      "title": "Weekly-loop extends",
+      "detail": "geo-figures-as-quantity-2 and im-claim-hook-2 extended to 14 days.",
+      "branch": "agent/improver/2026-12-16",
+      "experiment": "geo-figures-as-quantity-2, im-claim-hook-2"
+    },
+    {
+      "title": "How Tech study rule recorded",
+      "detail": "callout-dimension-pop maps to DimensionCallout (built 11 Dec in three/Studied3.tsx, missing from built.json).",
+      "branch": "agent/improver/2026-12-16"
+    }
+  ],
+  "nextCheck": "2026-12-17"
+}
