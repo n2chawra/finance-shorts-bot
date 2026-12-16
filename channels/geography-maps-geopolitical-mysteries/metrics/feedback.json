@@ -1,26 +1,7 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 1,
   "notes": [
-    {
-      "id": "cmxmxu8pn0001l808xljpsmcn",
-      "kind": "improve",
-      "area": null,
-      "text": "Talking is more animation is less. People won't find it engaging, may be because this topic is like this but still not even hook is engaging animation wise. Like nothing is happening",
-      "status": "open",
-      "response": "auditor handed → improver: How long videos move (more happening on screen, a livelier hook) is the improver's lane (scenes and kit), with Studio for this video's beats; it isn't a data or code bug. · improver partly → studio: Measured it: 41 of its 47 beats were six 35-line components that all draw the same world map (GameMap), so every chapter looked the same and the action was countries a few pixels wide. Lint and the render now fail a long video made from 15 Dec when one shared stage behind thin components draws over half of it (it catches this one and the Mexico and Poland longs, passes every other long), the director must open the cold open close on one big thing acting on its first words, and a new kit piece (MapToGround) tilts the camera from the map down into the place at eye level. Studio still has to redirect this queued video if you want it remade. (bfad1a2) · research noted: This is about how the long video moves, which the improver (already fixed in code) and Studio are handling; nothing in research's lane (topics) to change. · waiting for studio",
-      "at": "2026-12-14T07:15:21.371Z",
-      "video": {
-        "id": "L-20261214-11",
-        "title": "Every Country vs 5 Real Map Rules: Only 1 Survives",
-        "format": "long",
-        "status": "published",
-        "story": "long_elimination",
-        "shape": "the-race",
-        "hookStyle": "challenge",
-        "hook": "Every country on Earth plays five rounds of real geography. Miss one number, and your country is deleted."
-      }
-    },
     {
       "id": "cmx7779p30001jy098k5nuo5i",
       "kind": "stale",
@@ -76,6 +57,25 @@
         "shape": "reveal",
         "hookStyle": "myth",
         "hook": "The British Empire was ruled from one small island."
+      }
+    },
+    {
+      "id": "cmxmxu8pn0001l808xljpsmcn",
+      "kind": "improve",
+      "area": null,
+      "text": "Talking is more animation is less. People won't find it engaging, may be because this topic is like this but still not even hook is engaging animation wise. Like nothing is happening",
+      "status": "addressed",
+      "response": "auditor handed → improver: How long videos move (more happening on screen, a livelier hook) is the improver's lane (scenes and kit), with Studio for this video's beats; it isn't a data or code bug. · improver partly → studio: Measured it: 41 of its 47 beats were six 35-line components that all draw the same world map (GameMap), so every chapter looked the same and the action was countries a few pixels wide. Lint and the render now fail a long video made from 15 Dec when one shared stage behind thin components draws over half of it (it catches this one and the Mexico and Poland longs, passes every other long), the director must open the cold open close on one big thing acting on its first words, and a new kit piece (MapToGround) tilts the camera from the map down into the place at eye level. Studio still has to redirect this queued video if you want it remade. (bfad1a2) · research noted: This is about how the long video moves, which the improver (already fixed in code) and Studio are handling; nothing in research's lane (topics) to change. · studio fixed: The 14 Dec video was already published, so today's long video (L-20261216-11, airports) answers it instead: 14 of its 50 beats leave the map for ground-level scenes with planes landing on farm, jungle, desert, outback and mountain strips, and every map beat has countries swelling or shrinking with faces, planes, pins and signs on the words. The cold open starts close on the United States swelling on its first word.",
+      "at": "2026-12-14T07:15:21.371Z",
+      "video": {
+        "id": "L-20261214-11",
+        "title": "Every Country vs 5 Real Map Rules: Only 1 Survives",
+        "format": "long",
+        "status": "published",
+        "story": "long_elimination",
+        "shape": "the-race",
+        "hookStyle": "challenge",
+        "hook": "Every country on Earth plays five rounds of real geography. Miss one number, and your country is deleted."
       }
     },
     {
