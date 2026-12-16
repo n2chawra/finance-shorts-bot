@@ -22,7 +22,7 @@ import { PrismaClient, type Prisma } from "@prisma/client";
 
 import { channelSettings } from "./lib/channel-auth.ts";
 import {
-  MAX_REEL_SEC, MAX_TRIES, caption, dueSlots, fbOf, isPosted, loadConfig, postReel, reelStatus,
+  MAX_REEL_SEC, MAX_TRIES, caption, dueSlots, fbOf, graph, isPosted, loadConfig, postReel, reelStatus,
   type FbConfig, type FbPage, type FbStyle,
 } from "./lib/facebook.ts";
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
@@ -112,7 +112,12 @@ async function main(): Promise<void> {
           console.log(`${picked.length} chosen Short(s) for this page`);
           const disclaimer = channelSettings(base, ch.settings).disclaimer;
           for (const [i, v] of picked.entries()) {
-            if (isPosted(v.style)) { console.log(`${v.id}: already on Facebook`); continue; }
+            if (isPosted(v.style)) {
+              // a Reel deleted on Facebook (the leftovers reset of 16 Dec took 3) is posted again; one still there stays
+              const gone = await graph(cfg, "GET", fbOf(v.style).postId!, { fields: "id" }, token).then(() => false, () => true);
+              if (!gone) { console.log(`${v.id}: already on Facebook`); continue; }
+              console.log(`${v.id}: its Reel ${fbOf(v.style).postId} is gone from Facebook, posting it again`);
+            }
             if (!(await postOne(prisma, cfg, page, token, v, disclaimer, `now ${now.toISOString()} #${i + 1}`))) failed++;
           }
           continue;
