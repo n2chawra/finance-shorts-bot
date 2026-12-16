@@ -1,1 +1,18 @@
-{"notifications": []}
+{
+  "notifications": [
+    {
+      "key": "kch-lesson-figure-beat-repeated",
+      "severity": "warning",
+      "title": "Kaise Chalta Hai keeps opening line 2 on a figure (lesson #2 repeated twice)",
+      "detail": "Since the lesson was written on 5 Dec, v-20261209-71 ('माइनस 20 डिग्री पर…', −29.6% at 5.4 s) and v-20261210-72 ('40 ऐसे गेट हैं', −25.8% at 6.0 s) both put a figure as line 2 and lost a quarter of viewers there. The writer reads lessons.md but isn't following it.",
+      "fix": "1. Ask the improver (a dashboard note on the channel) to make it a check: a Short's beat 2 whose line starts with or is mainly a figure placeholder fails check_script. 2. Nothing else is needed from you."
+    },
+    {
+      "key": "kch-lesson-second-question-repeated",
+      "severity": "warning",
+      "title": "Kaise Chalta Hai keeps re-asking the question in line 2 (lesson #3 repeated twice)",
+      "detail": "Since the lesson was written (2 Dec, extended 5 Dec), v-20261206-71 ('…फिर इसे थामे कौन है?', −15.0% at 5.4 s) and v-20261207-71 ('…क्यों खड़ा है?', −17.4% at 5.1 s) ended line 2 on a question again.",
+      "fix": "1. Ask the improver (a dashboard note on the channel) to make it a check: a Short's beat 2 line may not end on a question mark when line 1 already asks one. 2. Nothing else is needed from you."
+    }
+  ]
+}

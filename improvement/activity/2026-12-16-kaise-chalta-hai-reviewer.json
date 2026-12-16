@@ -1,0 +1,46 @@
+{
+  "agent": "reviewer",
+  "day": "2026-12-16",
+  "startedAt": "2026-12-16T16:38:12Z",
+  "finishedAt": "2026-12-16T16:41:03Z",
+  "summary": "Kaise Chalta Hai: reviewed 6 Shorts of 6–16 Dec and the 4–8 s drop on all 10 with retention. Added one lesson (line 2 must not give the answer away or recite a school fact) and raised two that were repeated.",
+  "decision": "acted",
+  "why": "Every Short lost 15–32% at 4–8 s except the power-line Short (−7.9%), whose line 2 was a what-if. The worst drops came where line 2 answered the hook (cannula −32.3%, IMEI −24.8%) or recited a school fact (dialysis −26.1%, LPG −24.3%), even though they passed the beat-2 motion check.",
+  "findings": [
+    {
+      "title": "Line 2 answering the hook cost up to a third of viewers",
+      "detail": "v-20261211-72 cannula: 'नली नरम प्लास्टिक की है…' at 3.4 s, −32.3% at 5.5 s, the channel's biggest drop."
+    },
+    {
+      "title": "Lessons #2 and #3 repeated twice each after they were written",
+      "detail": "Figure line 2 in 209 (−29.6%) and 210-72 (−25.8%); question line 2 in 206 (−15.0%) and 207 (−17.4%). Owner notifications raised."
+    },
+    {
+      "title": "A what-if line 2 held",
+      "detail": "v-20261212-72 power lines: 'तार सीधा खींच दें…' lost only 7.9%; queued as challenger kch-beat2-what-if."
+    },
+    {
+      "title": "Story scores not checkable yet",
+      "detail": "No published Short has story.json yet; first check next run."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Lesson #1 added; #2 and #3 raised",
+      "detail": "channels/kaise-chalta-hai/prompts/lessons.md",
+      "branch": "agent/reviewer/2026-12-16/kaise-chalta-hai"
+    },
+    {
+      "title": "Challenger kch-beat2-what-if queued",
+      "detail": "channels/kaise-chalta-hai/cycle/backlog.json",
+      "branch": "agent/reviewer/2026-12-16/kaise-chalta-hai"
+    }
+  ],
+  "nextCheck": "2026-12-23",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/kaise-chalta-hai/review/2026-12-16.md"
+    }
+  ]
+}
