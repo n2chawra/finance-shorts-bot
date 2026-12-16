@@ -1,0 +1,743 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61907,
+ "story": "india_and_world",
+ "shape": "the-balance",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "ember",
+  "genre": "monsoon",
+  "key": "G",
+  "bpm": 92,
+  "look": {
+   "stage": "studio",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "EU ya Latin America: kahan ghoomna pasand karoge? Comment",
+ "feed_id": "2026-12-08-india-vs-eu-and-latin-america",
+ "facts": [
+  {
+   "label": "India's population, 2024",
+   "value": 1450935791,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN",
+   "fixed": true
+  },
+  {
+   "label": "European Union population, 1 January 2025",
+   "value": 450400000,
+   "unit": "count",
+   "as_of": "2025-01-01",
+   "source": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250711-1",
+   "fixed": true
+  },
+  {
+   "label": "EU member countries",
+   "value": 27,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250711-1",
+   "fixed": true
+  },
+  {
+   "label": "Latin America and the Caribbean population, 2024 (thousands x 1000)",
+   "value": 663466000,
+   "unit": "count",
+   "as_of": "2024-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/vitstats/seratab1.pdf",
+   "fixed": true
+  }
+ ],
+ "hook_names": "ईयू",
+ "maths": [
+  {
+   "name": "eu",
+   "kind": "rate",
+   "part": 450400000,
+   "whole": 1450935791,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "la",
+   "kind": "rate",
+   "part": 663466000,
+   "whole": 1450935791,
+   "facts": {
+    "part": 4,
+    "whole": 1
+   }
+  },
+  {
+   "name": "euc",
+   "kind": "compare",
+   "a": "eu.whole",
+   "b": "eu.part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "turn",
+  "sec": 2.0,
+  "words": "Bhaari *kaun*?",
+  "tag": "India vs EU + Latin",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of a locked brass balance, India's saffron people on one pan and the EU's blue and Latin America's green on the other"
+ },
+ "studied_skip": "people weighed on a balance; no territory changes hands, no portraits, dates or small sub-regions",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "भारत के सामने ईयू और लैटिन अमेरिका?",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "saamne": {
+     "word": "सामने"
+    },
+    "eu": {
+     "word": "ईयू"
+    },
+    "latin": {
+     "word": "लैटिन"
+    },
+    "america": {
+     "word": "अमेरिका?"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "the world map over a brass balance: India saffron, the EU and Latin America waiting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "america",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "India's people fly off the map as saffron dots and pour into the left pan"
+     },
+     {
+      "at": "saamne",
+      "what": "a red lock clamps the beam level"
+     },
+     {
+      "at": "eu",
+      "what": "the EU's countries paint blue and trace round"
+     },
+     {
+      "at": "latin",
+      "what": "Latin America paints green and traces round, and the empty right pan glows"
+     },
+     {
+      "at": "america",
+      "what": "a question mark pops over the pivot and the beam rocks against its lock"
+     }
+    ],
+    "things": [
+     "world map",
+     "india",
+     "eu",
+     "latin america",
+     "balance",
+     "lock",
+     "people dots",
+     "question mark"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "bharat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "eu",
+   "role": "promise",
+   "transition": "match",
+   "say": "यूरोपियन यूनियन के {fact3} देश मिलाकर, भारत के सिर्फ़ {eu_pct} लोग।",
+   "events": {
+    "european": {
+     "word": "यूरोपियन"
+    },
+    "desh": {
+     "word": "देश"
+    },
+    "milakar": {
+     "word": "मिलाकर,"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "sirf": {
+     "word": "सिर्फ़"
+    },
+    "log": {
+     "word": "लोग।"
+    }
+   },
+   "params": {
+    "component": "Europe",
+    "place": "close over Europe on the map, the EU's countries blue, the balance below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "european",
+      "size": "close"
+     },
+     {
+      "at": "milakar",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "european",
+      "what": "the camera flies to Europe and the EU traces round"
+     },
+     {
+      "at": "desh",
+      "what": "the EU's countries paint blue one after another and the count sign drops"
+     },
+     {
+      "at": "milakar",
+      "what": "the EU's people fly down as blue dots into the right pan"
+     },
+     {
+      "at": "bharat",
+      "what": "the balance strains against its lock"
+     },
+     {
+      "at": "sirf",
+      "what": "the share sign drops over the right pan"
+     },
+     {
+      "at": "log",
+      "what": "the share sign bumps"
+     }
+    ],
+    "things": [
+     "europe",
+     "eu countries",
+     "count sign",
+     "people dots",
+     "balance",
+     "share sign"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part",
+     "count": "{fact3}",
+     "pct": "{eu_pct}"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "names",
+   "role": "build",
+   "transition": "match",
+   "say": "जर्मनी, फ़्रांस, इटली, स्पेन, सबके लोग इसी पलड़े में। फिर भी हल्का?",
+   "events": {
+    "germany": {
+     "word": "जर्मनी,"
+    },
+    "france": {
+     "word": "फ़्रांस,"
+    },
+    "italy": {
+     "word": "इटली,"
+    },
+    "spain": {
+     "word": "स्पेन,"
+    },
+    "sabke": {
+     "word": "सबके"
+    },
+    "palde": {
+     "word": "पलड़े"
+    },
+    "halka": {
+     "word": "हल्का?"
+    }
+   },
+   "params": {
+    "component": "Names",
+    "place": "close on western Europe, Germany, France, Italy and Spain in their flags, the balance's right pan below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sabke",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "germany",
+      "what": "Germany lifts and fills with its flag"
+     },
+     {
+      "at": "france",
+      "what": "France lifts and fills with its flag"
+     },
+     {
+      "at": "italy",
+      "what": "Italy lifts and fills with its flag"
+     },
+     {
+      "at": "spain",
+      "what": "Spain lifts and fills with its flag"
+     },
+     {
+      "at": "sabke",
+      "what": "a stream of blue dots pours from the four countries down into the right pan"
+     },
+     {
+      "at": "palde",
+      "what": "the right pan bobs as they land"
+     },
+     {
+      "at": "halka",
+      "what": "a question mark pops on the locked beam"
+     }
+    ],
+    "things": [
+     "germany",
+     "france",
+     "italy",
+     "spain",
+     "flags",
+     "people dots",
+     "balance",
+     "question mark"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "germany"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "latin",
+   "role": "build",
+   "transition": "match",
+   "say": "फिर लैटिन अमेरिका, मेक्सिको से अर्जेंटीना तक: भारत के {la_pct}।",
+   "events": {
+    "phir": {
+     "word": "फिर"
+    },
+    "latin": {
+     "word": "लैटिन"
+    },
+    "mexico": {
+     "word": "मेक्सिको"
+    },
+    "argentina": {
+     "word": "अर्जेंटीना"
+    },
+    "tak": {
+     "word": "तक:"
+    }
+   },
+   "params": {
+    "component": "Latin",
+    "place": "the map swings west over the Atlantic to Latin America, Mexico down to Argentina",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "phir",
+      "size": "wide"
+     },
+     {
+      "at": "mexico",
+      "size": "medium"
+     },
+     {
+      "sec": 4.1,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phir",
+      "what": "the camera swings west across the Atlantic"
+     },
+     {
+      "at": "latin",
+      "what": "Latin America traces round and paints green"
+     },
+     {
+      "at": "mexico",
+      "what": "a pin and tag drop on Mexico and green dots start flying to the right pan"
+     },
+     {
+      "at": "argentina",
+      "what": "a pin and tag drop on Argentina"
+     },
+     {
+      "at": "tak",
+      "what": "the green dots land on top of the blue in the right pan, the balance straining, and the share sign drops"
+     }
+    ],
+    "things": [
+     "latin america",
+     "mexico pin",
+     "argentina pin",
+     "people dots",
+     "balance",
+     "share sign"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part",
+     "pct": "{la_pct}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "mexico"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "अब दोनों एक पलड़े पर, भारत अकेला दूसरे पर। झुकेगा किधर?",
+   "events": {
+    "ab": {
+     "word": "अब"
+    },
+    "dono": {
+     "word": "दोनों"
+    },
+    "palde": {
+     "word": "पलड़े"
+    },
+    "akela": {
+     "word": "अकेला"
+    },
+    "doosre": {
+     "word": "दूसरे"
+    },
+    "jhukega": {
+     "word": "झुकेगा"
+    },
+    "kidhar": {
+     "word": "किधर?"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": "close on the locked brass balance, the map dim above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ab",
+      "size": "close"
+     },
+     {
+      "at": "kidhar",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ab",
+      "what": "the map dims and the camera pushes down onto the balance"
+     },
+     {
+      "at": "dono",
+      "what": "the right pan's blue and green heap glows"
+     },
+     {
+      "at": "palde",
+      "what": "the right pan's chains strain and it bobs"
+     },
+     {
+      "at": "akela",
+      "what": "India's saffron heap glows"
+     },
+     {
+      "at": "doosre",
+      "what": "India's pan bobs"
+     },
+     {
+      "at": "jhukega",
+      "what": "the lock rattles on the pivot"
+     },
+     {
+      "at": "kidhar",
+      "what": "a question mark pops over the pivot"
+     }
+    ],
+    "things": [
+     "balance",
+     "lock",
+     "people dots",
+     "question mark"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "jhukega"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "भारत की तरफ़! अकेले भारत में, यूरोपियन यूनियन से {euc_ratio} लोग।",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "taraf": {
+     "word": "तरफ़!"
+    },
+    "akele": {
+     "word": "अकेले"
+    },
+    "bharat2": {
+     "word": "भारत",
+     "nth": 2
+    },
+    "european": {
+     "word": "यूरोपियन"
+    },
+    "log": {
+     "word": "लोग।"
+    },
+    "union": {
+     "word": "यूनियन"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": "the balance tipping hard to India's side under the world map",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "akele",
+      "size": "medium"
+     },
+     {
+      "at": "log",
+      "size": "medium"
+     },
+     {
+      "sec": 4.2,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "the lock snaps off and the beam slams down on India's side"
+     },
+     {
+      "at": "taraf",
+      "what": "India's pan thumps with a dust puff"
+     },
+     {
+      "at": "bharat2",
+      "what": "a भारी stamp slams on India's pan"
+     },
+     {
+      "at": "european",
+      "what": "the EU traces round on the map above"
+     },
+     {
+      "at": "union",
+      "what": "the EU's blue heap in the right pan glows"
+     },
+     {
+      "at": "log",
+      "what": "the ratio sign drops and bumps"
+     }
+    ],
+    "things": [
+     "balance",
+     "lock",
+     "stamp",
+     "people dots",
+     "ratio sign",
+     "world map"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part",
+     "ratio": "{euc_ratio}"
+    }
+   },
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "bharat"
+    }
+   ],
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप कहाँ घूमेंगे, यूरोप या लैटिन अमेरिका? कमेंट कीजिए। और याद रखिए,",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "ghoomenge": {
+     "word": "घूमेंगे,"
+    },
+    "europe": {
+     "word": "यूरोप"
+    },
+    "latin": {
+     "word": "लैटिन"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "yaad": {
+     "word": "याद"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "the whole world map with a plane flying from India to Europe and on to Latin America, the balance below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "aap",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the camera rises to the whole world map"
+     },
+     {
+      "at": "ghoomenge",
+      "what": "a plane takes off from India"
+     },
+     {
+      "at": "europe",
+      "what": "the plane reaches Europe and its tag pops"
+     },
+     {
+      "at": "latin",
+      "what": "the plane flies on to Latin America and its tag pops"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "yaad",
+      "what": "the pans empty and the lock clamps the level beam again, the first frame"
+     }
+    ],
+    "things": [
+     "world map",
+     "plane",
+     "balance",
+     "comment bubble",
+     "tags"
+    ],
+    "fig": {
+     "india": "@eu.whole",
+     "eu": "@eu.part",
+     "la": "@la.part"
+    }
+   },
+   "sfx": [],
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "parler:Rohit"
+}
