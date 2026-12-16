@@ -1,14 +1,14 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 0,
   "notes": [
     {
       "id": "cmxpzvf1u0001jp09j8w2d7gh",
       "kind": "improve",
       "area": "pace",
       "text": "Increase the pace by 1.3x",
-      "status": "open",
-      "response": null,
+      "status": "addressed",
+      "response": "improver fixed: Done straight away: How Tech Works Shorts now speak at 1.3 instead of 1.0 (about 213 words a minute instead of 164), and the recipe has writers write 160-210 words for the same 45-60 s. (e29593dda)",
       "at": "2026-12-16T10:35:34.002Z",
       "video": {
         "id": "v-20261215-22",
@@ -19,25 +19,6 @@
         "shape": "chain-reaction",
         "hookStyle": "secret",
         "hook": "SpaceX's biggest booster doesn't land on legs."
-      }
-    },
-    {
-      "id": "cmx76n0nl0001jt0910it9c3u",
-      "kind": "stale",
-      "area": null,
-      "text": "dont like the topic. its good but dont feel people would watch it.",
-      "status": "open",
-      "response": null,
-      "at": "2026-12-03T06:37:21.856Z",
-      "video": {
-        "id": "v-20261203-22",
-        "title": "How Marconi Sent Radio Over the Curve of the Earth",
-        "format": "short",
-        "status": "rejected",
-        "story": "invention_story",
-        "shape": "before-after",
-        "hookStyle": "myth",
-        "hook": "Marconi's kite caught an impossible signal."
       }
     },
     {
@@ -87,6 +68,25 @@
       "response": "auditor handed → improver: Accurate models, purposeful animation and picture-to-word sync are scene, director and QA work in the improver's lane (Studio answered its part for long videos); there is no data or code bug behind it. · dashboard handed → improver: The 'AI slop' note is about how the videos look, animate and match the narration (accurate models, purposeful shots, sync, editing), which is scene, kit, director and QA work in the improver's lane; the dashboard can't change it. · improver fixed: Fixed at the source for every channel: the director has a new rule 16 'Never AI slop' (every model of a real thing follows its published layout and names it in params.ref; every moment is a change the line names, never a glint on a word; a new picture every sentence; no more than ~25 s on one component in a long video; the camera moves only to show the next thing), QA now rejects slop as a big problem (item S: a wrong model, two sentences over one unchanging picture, decorative moments, a repeated shot), and the build gate below stops the padding that made L-20261208-21 feel empty. (af21fad) · studio partly → improver: In the NVIDIA long video (L-20261208-21) every model follows NVIDIA's published layout (two dies side by side, memory stacks on their top and bottom edges, compute trays above and below the NVLink switch trays, the cable spine at the back), each beat shows the step its line explains on its own words, the camera only moves on a word, and the fact reviewer had 'lenses' corrected to 'optics' for EUV; the kit-wide changes (scene pieces, camera habits, QA checks) are the improver's.",
       "at": "2026-12-07T09:21:32.200Z",
       "video": null
+    },
+    {
+      "id": "cmx76n0nl0001jt0910it9c3u",
+      "kind": "stale",
+      "area": null,
+      "text": "dont like the topic. its good but dont feel people would watch it.",
+      "status": "addressed",
+      "response": "research fixed: Already stopped: since 9 Dec invention stories get no Shorts (mix 0, check-plan fails a plan in that format, c2799cb), and since 5 Dec a topic whose payoff is an invisible signal, like Marconi's radio, ranks low (2d35ff8). Shorts now go to machines, robots, gadgets and famous hardware you can watch move. (c2799cb)",
+      "at": "2026-12-03T06:37:21.856Z",
+      "video": {
+        "id": "v-20261203-22",
+        "title": "How Marconi Sent Radio Over the Curve of the Earth",
+        "format": "short",
+        "status": "rejected",
+        "story": "invention_story",
+        "shape": "before-after",
+        "hookStyle": "myth",
+        "hook": "Marconi's kite caught an impossible signal."
+      }
     },
     {
       "id": "cmx70ial90001l409ahnfxa8t",

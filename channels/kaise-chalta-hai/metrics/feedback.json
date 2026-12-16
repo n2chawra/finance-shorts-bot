@@ -1,14 +1,14 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 0,
   "notes": [
     {
       "id": "cmxq03neb0001l40935tlyqdy",
       "kind": "improve",
       "area": null,
       "text": "Very poor animation . I rate it 5/10. Make sure animators knows I rated it compared to his ratings so that it know how much to improve to actually call it more than 7.",
-      "status": "open",
-      "response": null,
+      "status": "addressed",
+      "response": "improver fixed: Your 5/10 against the animator's own 7.3 is now recorded in the channel's animation calibration: the animator sees it before it scores, its prompt shows concretely what a 5 looks like in this video (the soft white jawan, pink heat tint, abstract cylinder, barely-visible shell) versus a 7, and code takes its 2.3-point over-scoring off its mean, so it must reach what you would call 7.5, not its own 7.5. Each new rating you give an animation is added to the record and resets the correction. (df8ed50c5)",
       "at": "2026-12-16T10:41:58.068Z",
       "video": {
         "id": "v-20261216-71",
@@ -19,25 +19,6 @@
         "shape": "the-still-air",
         "hookStyle": "challenge",
         "hook": "सियाचिन में कपड़े गर्मी नहीं बनाते तो जवान ज़िंदा कैसे?"
-      }
-    },
-    {
-      "id": "cmx4irddg0001l409qiqz39u0",
-      "kind": "stale",
-      "area": null,
-      "text": "Topic is very bad .",
-      "status": "open",
-      "response": null,
-      "at": "2026-12-01T09:53:21.813Z",
-      "video": {
-        "id": "v-20261201-73",
-        "title": "How Does a Safety Pin Stay Shut? (3D Animation)",
-        "format": "short",
-        "status": "rejected",
-        "story": "invention_story",
-        "shape": "the-workbench",
-        "hookStyle": "question",
-        "hook": "बस एक तार है, फिर ये पिन बंद कैसे रहती है?"
       }
     },
     {
@@ -87,6 +68,25 @@
       "response": "auditor handed → improver: Engaging storytelling is the recipe and writer's job (improver); the topic part is research's topic feed, which sees this note too. · dashboard noted: This is about the story and the topics, not the dashboard: the improver has fixed the storytelling rule and research is dropping small topics, so nothing for the dashboard to change. · improver partly → research: Engaging story: writers now open on something the viewer uses daily and never wondered about, and keep them waiting for the next fix to the last problem until the payoff. Bigger 'wow, that's how it's made' topics are research's: handed to research to fill the feed with big machines and builds people know. (e92282a) · research fixed: Topics part done: rejected 9 small-object topics (pressure-cooker whistle, fan regulator, door lock, sewing machine, jack, freewheel, bicycle chain, watch, zipper) and added 4 big builds people know: Kolkata's metro under the Hooghly, Atal Setu's sea pillars, ISRO's LVM3 dropping its stages, Mumbai's 12-metre tunnel drill. The story part was fixed by the improver (e92282a).",
       "at": "2026-12-01T11:20:26.494Z",
       "video": null
+    },
+    {
+      "id": "cmx4irddg0001l409qiqz39u0",
+      "kind": "stale",
+      "area": null,
+      "text": "Topic is very bad .",
+      "status": "addressed",
+      "response": "research fixed: Already covered by the 9 Dec topic overhaul (60c6088): every topic must carry a stakes lane (danger, body, India's systems, famous names, film, defence), and an everyday object only comes in with a stakes angle. Small no-stakes objects like the safety pin were removed from the feed on 2 Dec (b8647c4), and none are left in it. (60c6088)",
+      "at": "2026-12-01T09:53:21.813Z",
+      "video": {
+        "id": "v-20261201-73",
+        "title": "How Does a Safety Pin Stay Shut? (3D Animation)",
+        "format": "short",
+        "status": "rejected",
+        "story": "invention_story",
+        "shape": "the-workbench",
+        "hookStyle": "question",
+        "hook": "बस एक तार है, फिर ये पिन बंद कैसे रहती है?"
+      }
     },
     {
       "id": "cmx4iql5w0001l509vgx7j6hl",

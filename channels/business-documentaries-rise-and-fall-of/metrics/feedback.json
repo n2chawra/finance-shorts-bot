@@ -1,14 +1,14 @@
 {
   "note": "The owner's feedback from the dashboard (choices, stale videos, notes on a video or the channel). Written by the ingest workflow. Read by generator.run state (owner_feedback), the editor, the improver and research. Every agent answers the notes in its lane in improvement/feedback-acks/<agent>.json (agents/policy.md).",
-  "open": 2,
+  "open": 0,
   "notes": [
     {
       "id": "cmx02jq3p0003ii097jqm0jmh",
       "kind": "stale",
       "area": null,
       "text": "Crowded story: about 25 other videos on Airbnb's cereal boxes went up this week, nearly all under 1K views. Make less-told stories.",
-      "status": "open",
-      "response": null,
+      "status": "addressed",
+      "response": "research fixed: Fixed the same day: every open topic's same-story videos of the last 7 and 30 days are now counted nightly, and since 3 Dec a crowded story whose copies get few views sinks in the topic score, so a plan on one must name its own angle (37a8716, reworked in 81982cc). The Airbnb cereal topic is already used, so it can't be picked again. (37a8716)",
       "at": "2026-11-28T07:08:26.516Z",
       "video": {
         "id": "v-20261128-31",
@@ -26,8 +26,8 @@
       "kind": "stale",
       "area": null,
       "text": "Crowded story: about 20 other videos on LEGO's 2003 near-bankruptcy went up this week, nearly all under 1K views. Make less-told stories.",
-      "status": "open",
-      "response": null,
+      "status": "addressed",
+      "response": "research fixed: Same fix as the Airbnb note: crowded stories with weak copies now rank low and research checks a story's recent count before adding it (37a8716, 81982cc). The LEGO 2003 topic is used and can't come back; counts restart when the channel is unpaused. (37a8716)",
       "at": "2026-11-28T07:08:02.470Z",
       "video": {
         "id": "v-20261128-32",
