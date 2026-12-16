@@ -1,0 +1,78 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "plain white model, no livery or panel detail"
+      ],
+      "changed": "whole Concorde from ahead and above (nose low, delta across the frame) over a calm cloud sea; on 'move' an orange stream of fuel races down the belly to the tail as the front tanks drain, the tons counting beside the tail; one slow push"
+    },
+    {
+      "id": "lift",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the seesaw rock is small from this angle; the curved arrows carry it"
+      ],
+      "changed": "same view as the hook; the plane rocks with a curved arrow at the nose, the amber weight drops on 'weight', a ring marks the point, a blue lift line and arrows rise off the wing on 'lift', the wing lights on 'wing'"
+    },
+    {
+      "id": "slide",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "nose dip itself is subtle; the red arc carries it"
+      ],
+      "changed": "hero view; Mach ring bursts off the nose on 'sound', the blue lift line slides back along the wing leaving the weight in front of it, then back out as a red arc tips the nose down"
+    },
+    {
+      "id": "elevons",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the ghost tailplane is faint"
+      ],
+      "changed": "new rear view over the tail: a ghost tailplane appears and is gone on 'none', the elevons light and swing up (one push in, one back out), red drag streaks pour off them, the tanks show draining"
+    },
+    {
+      "id": "pumps",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the engineer's panel is a simple slab of gauges"
+      ],
+      "changed": "a red ghost tailplane blinks with NO TAILPLANE, the nose sags under a red arc; the whole fuel panel in frame with the switch flipping and the balance needle swinging; back on the whole plane as the front tanks pump fuel down the belly into the tail"
+    },
+    {
+      "id": "tank",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the pumps read as glowing drums, not machinery"
+      ],
+      "changed": "from behind the tail with the fin see-through: the tail tank fills, its four pumps light one by one beside the count, then the camera pulls back to the whole plane with the stream running its length"
+    },
+    {
+      "id": "payoff",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "nose-up and elevons folding are small moments at the edges of the frame"
+      ],
+      "changed": "hero view: the amber weight slides back along a ruler from a ghost of where it started, lands on the blue lift line with a ring, '6 feet back' beside it, then a green nose-up arc and the drag streaks die"
+    },
+    {
+      "id": "loop",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the landing itself (nose droop) barely shows"
+      ],
+      "changed": "hero view: the shock cone falls away, the lift line slides forward, the fuel runs back up the belly in orange and fills the front tanks, and the camera eases back to the hook's first frame"
+    }
+  ],
+  "rounds": 6,
+  "summary": "Rebuilt every beat around one hero view (the whole Concorde from ahead and above, so the delta wing fills a tall frame) and a rear view for the elevons and tail tank; lift and balance now read from above as a blue line across the wing and an amber weight; fuel is a deep orange stream; the cloud sea sits below the plane instead of blocking it. Kit (additive, Concorde.tsx): onTop/markerScale/dotR/pumpScale/rearPumpZ/finSee/ghostColor/ghostMax/fuelColor on Concorde, z0/zSpan/span/size/opacity/stretch on SkyDeck. Still basic: the Concorde model is plain white with little surface detail, and a seesaw (pitch) motion is hard to read from above."
+}

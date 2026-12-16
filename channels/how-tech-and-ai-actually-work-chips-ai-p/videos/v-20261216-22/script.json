@@ -1,0 +1,876 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 73914,
+  "story": "tech_icons",
+  "shape": "reveal",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 72,
+    "look": {
+      "stage": "desert",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Pump the fuel or add a bigger tail: which fix would you pick?",
+  "feed_id": "2026-12-16-concorde-fuel-moves-tail",
+  "facts": [
+    {
+      "label": "Fuel moved during the supersonic acceleration, tons",
+      "value": 20,
+      "unit": "count",
+      "as_of": "2026-12-16",
+      "source": "Heritage Concorde",
+      "url": "https://www.heritageconcorde.com/fuel-transfer",
+      "fixed": true
+    },
+    {
+      "label": "Shift of the centre of gravity, feet",
+      "value": 6,
+      "unit": "count",
+      "as_of": "2026-12-16",
+      "source": "Heritage Concorde",
+      "url": "https://www.heritageconcorde.com/fuel-transfer",
+      "fixed": true
+    },
+    {
+      "label": "Cruise Mach number the transfer prepares for",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2026-12-16",
+      "source": "Heritage Concorde",
+      "url": "https://www.heritageconcorde.com/fuel-transfer",
+      "fixed": true
+    },
+    {
+      "label": "Pumps in the aft trim tank (tank 11)",
+      "value": 4,
+      "unit": "count",
+      "as_of": "2026-12-16",
+      "source": "Heritage Concorde",
+      "url": "https://www.heritageconcorde.com/fuel-transfer",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "pumps",
+    "sec": 3.0,
+    "words": "Fuel *to the tail?*",
+    "tag": "Concorde",
+    "angle": "question",
+    "references": [
+      {
+        "id": "RxHa1GX0CDI",
+        "views": 1892167,
+        "what": "Concorde on the ground with its droop nose lowered"
+      }
+    ],
+    "pattern": "the reference shows the famous droop-nose profile; ours shows our 3D Concorde cut open with fuel running to the tail and asks in three words"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Why did Concorde move {fact1} tons of fuel mid-flight?",
+      "events": {
+        "why": {
+          "word": "Why"
+        },
+        "concorde": {
+          "word": "Concorde"
+        },
+        "moved": {
+          "word": "move"
+        },
+        "backwards": {
+          "word": "fuel"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the dusk sky, Concorde climbing seen from ahead and above, its belly cut away"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "plane"
+          },
+          {
+            "at": "backwards",
+            "size": "close",
+            "on": "tail"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "Concorde climbs through the dusk, cut away, fuel glowing in its front tanks"
+          },
+          {
+            "at": "concorde",
+            "what": "CONCORDE writes on beside it as it rises into frame"
+          },
+          {
+            "at": "moved",
+            "what": "a glowing stream of fuel starts down its belly toward the tail"
+          },
+          {
+            "at": "backwards",
+            "what": "the tail tank fills, its gauge counting the tons"
+          }
+        ],
+        "things": [
+          "Concorde",
+          "front trim tanks",
+          "belly fuel pipe",
+          "tail tank",
+          "fuel gauge"
+        ],
+        "fig": {
+          "tons": "{fact1}"
+        },
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag."
+      }
+    },
+    {
+      "id": "lift",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Like a seesaw, its weight balances on one point, where the lift of its wing pushes up.",
+      "events": {
+        "wing": {
+          "word": "wing"
+        },
+        "point": {
+          "word": "point"
+        },
+        "lift": {
+          "word": "lift"
+        },
+        "weight": {
+          "word": "weight"
+        },
+        "balances": {
+          "word": "balances"
+        },
+        "like": {
+          "word": "Like"
+        }
+      },
+      "params": {
+        "component": "Lift",
+        "place": [
+          "high blue sky, Concorde seen from above its other wing"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "wing"
+          },
+          {
+            "at": "weight",
+            "size": "close",
+            "on": "markers"
+          },
+          {
+            "at": "balances",
+            "size": "medium",
+            "on": "wing"
+          }
+        ],
+        "moments": [
+          {
+            "at": "like",
+            "what": "the whole plane tips nose-down then nose-up, rocking like a seesaw"
+          },
+          {
+            "at": "wing",
+            "what": "the delta wing lights from tip to root"
+          },
+          {
+            "at": "point",
+            "what": "a blue lift arrow pushes up under the wing's middle"
+          },
+          {
+            "at": "lift",
+            "what": "CENTRE OF LIFT writes on beside it"
+          },
+          {
+            "at": "weight",
+            "what": "an amber weight marker drops onto the fuselage"
+          },
+          {
+            "at": "balances",
+            "what": "the two markers line up and the plane flies level"
+          }
+        ],
+        "things": [
+          "delta wing",
+          "lift arrow",
+          "weight marker"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "The lift arrow pushes up under the wing and the weight marker sits on it, so the plane flies level.",
+        "studied": "color-glowing-focus"
+      }
+    },
+    {
+      "id": "slide",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "But past the speed of sound, that lift slides back along the wing, and the nose starts tipping down.",
+      "events": {
+        "sound": {
+          "word": "sound"
+        },
+        "lift": {
+          "word": "lift"
+        },
+        "slides": {
+          "word": "slides"
+        },
+        "nose": {
+          "word": "nose"
+        },
+        "tipping": {
+          "word": "tipping"
+        },
+        "past": {
+          "word": "past"
+        },
+        "along": {
+          "word": "along"
+        }
+      },
+      "params": {
+        "component": "Slide",
+        "place": [
+          "high blue sky, Concorde level beside the camera in three-quarter view, the horizon clouds behind"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "wing"
+          },
+          {
+            "at": "slides",
+            "size": "close",
+            "on": "markers"
+          },
+          {
+            "at": "tipping",
+            "size": "medium",
+            "on": "nose"
+          }
+        ],
+        "moments": [
+          {
+            "at": "past",
+            "what": "the cloud deck below starts streaming by faster as the plane surges"
+          },
+          {
+            "at": "sound",
+            "what": "a shock cone snaps onto the nose as it passes the speed of sound"
+          },
+          {
+            "at": "lift",
+            "what": "the blue lift arrow pulses"
+          },
+          {
+            "at": "slides",
+            "what": "the lift arrow slides back along the wing"
+          },
+          {
+            "at": "along",
+            "what": "the wing glows blue behind the arrow as it travels"
+          },
+          {
+            "at": "nose",
+            "what": "the nose dips"
+          },
+          {
+            "at": "tipping",
+            "what": "the plane pitches down, a red arc under the nose"
+          }
+        ],
+        "things": [
+          "shock cone",
+          "lift arrow",
+          "nose"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "Past the speed of sound the lift arrow slides back along the wing and the plane's nose tips down."
+      }
+    },
+    {
+      "id": "elevons",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Most jets fix that with a tail wing. Concorde has none, only hinged edges on its wing, and holding them bent at Mach {fact3} adds drag that burns the fuel it needs to cross the Atlantic.",
+      "events": {
+        "jets": {
+          "word": "jets"
+        },
+        "tail": {
+          "word": "tail"
+        },
+        "none": {
+          "word": "none"
+        },
+        "flaps": {
+          "word": "edges"
+        },
+        "bent": {
+          "word": "bent"
+        },
+        "drag": {
+          "word": "drag"
+        },
+        "atlantic": {
+          "word": "Atlantic"
+        },
+        "holding": {
+          "word": "holding"
+        },
+        "burns": {
+          "word": "burns"
+        },
+        "concorde": {
+          "word": "Concorde"
+        },
+        "hinged": {
+          "word": "hinged"
+        },
+        "fix": {
+          "word": "fix"
+        },
+        "needs": {
+          "word": "needs"
+        }
+      },
+      "params": {
+        "component": "Elevons",
+        "place": [
+          "behind Concorde's tail fin and delta wing in flight"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "tail"
+          },
+          {
+            "at": "flaps",
+            "size": "close",
+            "on": "elevons"
+          },
+          {
+            "at": "drag",
+            "size": "medium",
+            "on": "tail"
+          }
+        ],
+        "moments": [
+          {
+            "at": "jets",
+            "what": "a ghost airliner tail with its tailplane appears behind Concorde's fin"
+          },
+          {
+            "at": "fix",
+            "what": "the ghost tailplane's edge lights as it gets ready to push"
+          },
+          {
+            "at": "tail",
+            "what": "the ghost tailplane tilts to push the nose up"
+          },
+          {
+            "at": "concorde",
+            "what": "the camera's view snaps to Concorde's own bare fin as the ghost flickers"
+          },
+          {
+            "at": "none",
+            "what": "the ghost fades: Concorde's fin stands alone"
+          },
+          {
+            "at": "hinged",
+            "what": "hinge lines glow along the wing's back edge"
+          },
+          {
+            "at": "flaps",
+            "what": "the elevons along the wing's back edge light"
+          },
+          {
+            "at": "holding",
+            "what": "the elevons start to lift against the airflow"
+          },
+          {
+            "at": "bent",
+            "what": "the elevons tilt up and stay there"
+          },
+          {
+            "at": "drag",
+            "what": "red drag streaks pour off the bent elevons, the Mach sign shaking"
+          },
+          {
+            "at": "burns",
+            "what": "the drag streaks stretch longer and the engines' glow flares"
+          },
+          {
+            "at": "needs",
+            "what": "the front tanks' fuel shows through the skin, its level dropping"
+          },
+          {
+            "at": "atlantic",
+            "what": "the skin turns see-through and the front tanks drain faster as the drag pours off"
+          }
+        ],
+        "things": [
+          "ghost tailplane",
+          "tail fin",
+          "elevons",
+          "drag streaks",
+          "Mach sign"
+        ],
+        "fig": {
+          "mach": "{fact3}"
+        },
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "The elevons bend up into the airflow, red drag streaks pour off them, and the see-through front tanks drain faster."
+      }
+    },
+    {
+      "id": "pumps",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "So with no tail, how does it lift its nose? The flight engineer moves the weight. Pumps in the front tanks push fuel down the belly into a tank in the tail.",
+      "events": {
+        "crew": {
+          "word": "engineer"
+        },
+        "weight": {
+          "word": "weight"
+        },
+        "pumps": {
+          "word": "Pumps"
+        },
+        "front": {
+          "word": "front"
+        },
+        "belly": {
+          "word": "belly"
+        },
+        "tail": {
+          "word": "tail",
+          "nth": 2
+        },
+        "nose": {
+          "word": "nose"
+        },
+        "notail": {
+          "word": "tail"
+        }
+      },
+      "params": {
+        "component": "Pumps",
+        "place": [
+          "Concorde at speed, nose sagging",
+          "the flight engineer's fuel panel",
+          "the cut-away fuselage from the front tanks back to the tail"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "plane"
+          },
+          {
+            "at": "crew",
+            "size": "close",
+            "on": "panel",
+            "move": "cut"
+          },
+          {
+            "at": "pumps",
+            "size": "close",
+            "on": "front",
+            "move": "cut"
+          },
+          {
+            "at": "belly",
+            "size": "medium",
+            "on": "belly"
+          }
+        ],
+        "moments": [
+          {
+            "at": "notail",
+            "what": "the bare fin flashes white: nothing behind it to lift the nose"
+          },
+          {
+            "at": "nose",
+            "what": "the plane's nose sags again, a red arc under it"
+          },
+          {
+            "at": "crew",
+            "what": "the flight engineer's panel lights, a fuel-transfer switch flipping"
+          },
+          {
+            "at": "weight",
+            "what": "the amber weight marker glows"
+          },
+          {
+            "at": "pumps",
+            "what": "the front tanks' pumps spin up"
+          },
+          {
+            "at": "front",
+            "what": "the front tanks start to drain"
+          },
+          {
+            "at": "belly",
+            "what": "fuel races down the pipe along the belly"
+          },
+          {
+            "at": "tail",
+            "what": "the tail tank starts to fill"
+          }
+        ],
+        "things": [
+          "engineer's panel",
+          "front tanks",
+          "pumps",
+          "belly pipe",
+          "tail tank"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "Pumps in the front tanks spin, fuel leaves them and runs down the belly pipe into the tail tank, which fills."
+      }
+    },
+    {
+      "id": "tank",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "The tail tank fills, with {fact4} pumps of its own, and the fuel keeps flowing the whole way as the plane speeds up.",
+      "events": {
+        "tail": {
+          "word": "tail"
+        },
+        "pumps": {
+          "word": "pumps"
+        },
+        "fuel": {
+          "word": "fuel"
+        },
+        "flowing": {
+          "word": "flowing"
+        },
+        "speeds": {
+          "word": "speeds"
+        },
+        "fills": {
+          "word": "fills"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "own": {
+          "word": "own"
+        }
+      },
+      "params": {
+        "component": "Tank",
+        "place": [
+          "inside Concorde's tail, the aft trim tank filling"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "tank"
+          },
+          {
+            "at": "pumps",
+            "size": "close",
+            "on": "pumps"
+          },
+          {
+            "at": "flowing",
+            "size": "medium",
+            "on": "tank"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tail",
+            "what": "close on the tail tank inside the fin's root"
+          },
+          {
+            "at": "fills",
+            "what": "a wave of fuel surges into the tank from the pipe"
+          },
+          {
+            "at": "pumps",
+            "what": "its pumps light one by one, the count on the tank"
+          },
+          {
+            "at": "own",
+            "what": "the four pumps' glow pulses together"
+          },
+          {
+            "at": "fuel",
+            "what": "fuel pours in from the belly pipe"
+          },
+          {
+            "at": "flowing",
+            "what": "the level climbs inside the tank"
+          },
+          {
+            "at": "whole",
+            "what": "the fuel dots race the length of the belly pipe"
+          },
+          {
+            "at": "speeds",
+            "what": "the Mach sign climbs as the shock cone tightens"
+          }
+        ],
+        "things": [
+          "tail tank",
+          "pumps",
+          "fuel level",
+          "Mach sign"
+        ],
+        "fig": {
+          "pumps": "{fact4}"
+        },
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "Fuel from the belly pipe pours into the tail tank and its level climbs."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "By Mach {fact3}, the balance point has slid {fact2} feet back, right under the lift. Nose up, wing edges flat, no extra drag.",
+      "events": {
+        "balance": {
+          "word": "balance"
+        },
+        "slid": {
+          "word": "slid"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "lift": {
+          "word": "lift"
+        },
+        "level": {
+          "word": "up"
+        },
+        "edges": {
+          "word": "edges"
+        },
+        "drag": {
+          "word": "drag"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "high over the curve of the Earth, Concorde in three-quarter side view"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "plane"
+          },
+          {
+            "at": "slid",
+            "size": "close",
+            "on": "ruler"
+          },
+          {
+            "at": "lift",
+            "size": "medium",
+            "on": "plane"
+          }
+        ],
+        "moments": [
+          {
+            "at": "balance",
+            "what": "the amber balance marker glows on the fuselage"
+          },
+          {
+            "at": "slid",
+            "what": "it slides back along the fuselage over a ruler"
+          },
+          {
+            "at": "feet",
+            "what": "the ruler's figure lands under it"
+          },
+          {
+            "at": "lift",
+            "what": "the marker stops right on top of the blue lift arrow"
+          },
+          {
+            "at": "level",
+            "what": "the nose lifts level"
+          },
+          {
+            "at": "edges",
+            "what": "the elevons fold flat"
+          },
+          {
+            "at": "drag",
+            "what": "the red drag streaks vanish"
+          }
+        ],
+        "things": [
+          "balance marker",
+          "ruler",
+          "lift arrow",
+          "elevons"
+        ],
+        "fig": {
+          "shift": "{fact2}",
+          "mach": "{fact3}"
+        },
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "The weight marker slides back along the fuselage until it sits on the lift arrow, and the nose comes up level."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Slowing down to land, the lift slides forward again, so the fuel runs back to the front, ready to move all over again.",
+      "events": {
+        "slowing": {
+          "word": "Slowing"
+        },
+        "forward": {
+          "word": "forward"
+        },
+        "fuel": {
+          "word": "fuel"
+        },
+        "front": {
+          "word": "front"
+        },
+        "again": {
+          "word": "again",
+          "nth": 2
+        },
+        "land": {
+          "word": "land"
+        },
+        "ready": {
+          "word": "ready"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "Concorde descending at dusk over a runway and farmland, in three-quarter side view"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "plane"
+          },
+          {
+            "at": "fuel",
+            "size": "close",
+            "on": "belly"
+          },
+          {
+            "at": "again",
+            "size": "medium",
+            "on": "plane"
+          }
+        ],
+        "moments": [
+          {
+            "at": "slowing",
+            "what": "the shock cone falls away as the plane slows"
+          },
+          {
+            "at": "land",
+            "what": "the nose droops down for landing"
+          },
+          {
+            "at": "forward",
+            "what": "the lift arrow slides forward"
+          },
+          {
+            "at": "fuel",
+            "what": "the fuel runs back up the belly pipe"
+          },
+          {
+            "at": "front",
+            "what": "the front tanks fill again"
+          },
+          {
+            "at": "ready",
+            "what": "the front tanks' pumps light, ready for the next flight"
+          },
+          {
+            "at": "again",
+            "what": "the camera settles on the plane as in the first frame"
+          }
+        ],
+        "things": [
+          "shock cone",
+          "lift arrow",
+          "belly pipe",
+          "front tanks",
+          "runway"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Heritage Concorde fuel transfer: front trim tanks 9 and 10 in the forward wing roots and fuselage, aft trim tank 11 in the tail with four pumps; about 20 tons moved aft during acceleration through Mach 1 to Mach 2, shifting the centre of gravity about 6 ft, moved forward again in deceleration; the centre of lift moves aft at supersonic speed; Concorde trims with wing elevons (no tailplane), and elevon trim costs drag.",
+        "shows": "The lift arrow slides forward and the fuel runs back up the belly pipe into the front tanks."
+      }
+    }
+  ]
+}
