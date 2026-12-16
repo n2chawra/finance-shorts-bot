@@ -18,3 +18,23 @@ Think: before writing a what-if, ask what the viewer is really wondering: who wo
 seas, routes and resources would change hands, where it would rank among today's powers, what it would mean for
 the viewer's own country. Size is the first thing anyone can see on a map, so it is the least surprising thing to
 say. Measure once if it helps; spend the lines on the consequences, each from a sourced fact.
+
+## 2. what_if_world: explain the one idea once, stay on one place, and pay off with what it means, not a size (16 Dec 2026)
+Seen in: v-20261203-12, "What if Kiribati's sea zone turned into land?" (owner, stale: "topic is good, video is
+bad ... don't like the way you explain the topic"). Three things in how it explained:
+- The idea came late and vague. The hook asks about a "sea zone", then the viewer gets a ratio
+  ("the sea it controls is {kir_years} times the size of its land") before beat 3 says what the zone is ("a belt of
+  sea its country controls"), never how wide it is or why a coral speck gets so much of it.
+- It wandered off the subject. After two Kiribati beats it leaves for the whole world ("Australia swells, Brazil and
+  Chile push out"), then France ("the strangest new shape of all"), then comes back ("So back to Kiribati"), so the
+  middle third answers a question nobody asked.
+- The payoff is a size again, and the ending doesn't land. "How big does a country made of coral get?" is answered
+  with "{kaz_ratio} the size of Kazakhstan", then "Would you rather rule France or Kiribati?", a question the video
+  never set up. What makes the zone matter (whose fish, whose seabed, what it earns or what threatens it) never
+  comes up, the same mistake as lesson 1.
+Think: in the first two lines, say the one rule the video runs on in plain words (each coast owns the sea out to a
+set distance, so one island owns a huge circle) so every later line builds on it. Keep the camera on the topic's
+own place, and bring in another country only if it makes that place's story sharper. Before the payoff, ask what the
+viewer would find surprising about this zone besides its size (what it pays for, who wants it, what happens if the
+islands go under), find a sourced fact for it, and end on that. Make the closing question come out of what the
+video just showed.
