@@ -1,0 +1,94 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 4,
+      "score": 8,
+      "problems": [
+        "the jawan model is still a soft white figure; the wide shot of the post is mostly bare snow"
+      ],
+      "changed": "camera no longer jumps close-wide-close-wide: one slow pull back to the post and flag on 'सियाचिन', a push in on 'गर्मी', then holds; frost now spreads as blue ice crystals; breath puffs beside his face, not over it"
+    },
+    {
+      "id": "wind",
+      "before": 4,
+      "score": 8,
+      "problems": [
+        "the heat glow tints the whole suit pink rather than glowing from inside"
+      ],
+      "changed": "the jawan stays whole in frame with open sky downwind; his heat now tears off his back as bright orange streaks that turn blue as they blow away"
+    },
+    {
+      "id": "ice",
+      "before": 6,
+      "score": 7,
+      "problems": [
+        "the trouser leg above the boot is a plain column"
+      ],
+      "changed": "heat now runs down out of the sole as orange streaks turning blue in the ice, and soaks into a soft plume instead of a flat pink oval"
+    },
+    {
+      "id": "base",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the close on the sweat is still tight on the cut face"
+      ],
+      "changed": "a mitten at the far end makes the cylinder read as an arm; two eased camera moves instead of three jumps; the close is looser"
+    },
+    {
+      "id": "fleece",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "heat dots stopping at the bubbles is small on screen"
+      ],
+      "changed": "camera eases back as the fleece puffs up so it stays whole, pushes in on the fibres, eases back on 'फँस'; heat starts only once the air is in"
+    },
+    {
+      "id": "shell",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the shell closing over the fleece is still subtle; its zip barely shows"
+      ],
+      "changed": "three-quarter view so the shell is seen sliding over the fleece (now with a zip); blue wind streaks part round the shell and turn along it; one push in to the still bubbles"
+    },
+    {
+      "id": "boots",
+      "before": 6,
+      "score": 8,
+      "problems": [],
+      "changed": "looser close on the sole; the stamp kicks up fine snow, not big white balls; the falling heat dots are bigger, so they are seen stopping on the air cells"
+    },
+    {
+      "id": "wet",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "water filling the pockets is drawn as blue beads next to the bubbles"
+      ],
+      "changed": "blue water now fills the fleece's pockets as it darkens, and on 'धकेल' the bubbles swell and are shoved out toward the camera; camera eases instead of jumping"
+    },
+    {
+      "id": "drain",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the skin turning cold is small in the wide"
+      ],
+      "changed": "one long eased pull out (no jump); heat now pours off every side of the wet arm as bright orange streaks turning blue"
+    },
+    {
+      "id": "payoff",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the board lights only slightly on the height"
+      ],
+      "changed": "the altitude board is whole and readable in the opening wide (it was cut to ',450'); one glide down to the jawan and a settle into the hook's first view, no jumps"
+    }
+  ],
+  "rounds": 6,
+  "summary": "6 rounds; mean 4.8 to 7.3 (target 7.5 not reached). Fixed the jumping cameras in every beat (a new eased flowCam in props.tsx), the cut-off board and jawan, and the unreadable shell beat. Kit additions in three/daylight/siachen.tsx: frost crystals on the Jawan, streaked and tinted HeatWisps, wind streaks that part round a cylinder, a mitten, water in the soaked fleece and a zip on the Sleeve, a soft heat plume in the ice. Still weak: the Jawan model itself (soft white figure, heat glow tints the suit pink) and the shell closing is subtle."
+}

@@ -1,0 +1,137 @@
+{
+  "template": "short_story",
+  "renderer": "remotion",
+  "seed": 37162,
+  "duration_sec": 38,
+  "tempo": 1.2,
+  "style": {
+    "palette": "ocean",
+    "genre": "acoustic",
+    "key": "E",
+    "bpm": 92,
+    "look": {
+      "stage": "city",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "drop"
+    }
+  },
+  "voice": {
+    "name": "parler:Rohit",
+    "base_speed": 1.44,
+    "cast": {
+      "narrator": "parler:Rohit",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "सियाचिन में कपड़े गर्मी नहीं बनाते तो जवान ज़िंदा कैसे?",
+        "start": 0.4,
+        "seconds": 3.53,
+        "window": 4.4,
+        "fill": 0.802
+      },
+      {
+        "scene": "wind",
+        "text": "हवा उसकी गर्मी हर पल उड़ा ले जाती है।",
+        "start": 4.7,
+        "seconds": 2.03,
+        "window": 2.8,
+        "fill": 0.725
+      },
+      {
+        "scene": "ice",
+        "text": "और पैरों के नीचे की बर्फ़, गर्मी चूस लेती है।",
+        "start": 7.5,
+        "seconds": 2.42,
+        "window": 3.17,
+        "fill": 0.763
+      },
+      {
+        "scene": "base",
+        "text": "तो पहली परत, पसीने को त्वचा से दूर खींचती है।",
+        "start": 10.67,
+        "seconds": 2.46,
+        "window": 3.33,
+        "fill": 0.739
+      },
+      {
+        "scene": "fleece",
+        "text": "दूसरी परत के रेशों में, हवा छोटी-छोटी जेबों में फँस जाती है।",
+        "start": 14.0,
+        "seconds": 3.26,
+        "window": 4.2,
+        "fill": 0.776
+      },
+      {
+        "scene": "shell",
+        "text": "ऊपर की परत हवा को रोकती है, ताकि फँसी हवा उड़ न जाए।",
+        "start": 18.2,
+        "seconds": 2.9,
+        "window": 3.63,
+        "fill": 0.799
+      },
+      {
+        "scene": "boots",
+        "text": "जूतों के मोटे तलवे में भी हवा भरी है, बर्फ़ के ऊपर एक दीवार।",
+        "start": 21.83,
+        "seconds": 3.15,
+        "window": 3.87,
+        "fill": 0.814
+      },
+      {
+        "scene": "wet",
+        "text": "पर पसीने से एक परत भीग जाए, तो पानी हवा को बाहर धकेल देता है।",
+        "start": 25.7,
+        "seconds": 3.35,
+        "window": 4.3,
+        "fill": 0.779
+      },
+      {
+        "scene": "drain",
+        "text": "और गर्मी तेज़ी से बाहर बह निकलती है।",
+        "start": 30.0,
+        "seconds": 1.75,
+        "window": 2.53,
+        "fill": 0.692
+      },
+      {
+        "scene": "payoff",
+        "text": "5,450 मीटर पर उसे ज़िंदा रखती है, वो हवा जो हिलती ही नहीं।",
+        "start": 32.53,
+        "seconds": 4.23,
+        "window": 5.0,
+        "fill": 0.846
+      }
+    ]
+  },
+  "layout_problems": [],
+  "experiments": {},
+  "chapters": [
+    {
+      "title": "Intro",
+      "start": 0.0
+    }
+  ],
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.7,
+    "lufs": -13.3,
+    "music_under_voice_db": 222.7,
+    "sfx_under_voice_db": 19.5
+  },
+  "craft_problems": [
+    "note: four shots in a row open medium (from 'ice'): vary the shot size",
+    "note: 5 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing"
+  ],
+  "liveliness": {
+    "median": 10.731,
+    "still_share": 0.0,
+    "longest_still_sec": 0.0
+  },
+  "liveliness_problems": []
+}
