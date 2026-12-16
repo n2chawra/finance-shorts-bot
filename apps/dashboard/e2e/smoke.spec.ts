@@ -692,7 +692,7 @@ test("no page scrolls sideways on a phone", async ({ page, isMobile }) => {
   }
 });
 
-test("the study page takes a link and shows what was learned and applied", async ({ page }) => {
+test("the study page takes a link and shows what was learned and applied", async ({ page }, testInfo) => {
   await signIn(page);
   await page.goto("/study");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Study", { timeout: 30_000 });
@@ -705,9 +705,13 @@ test("the study page takes a link and shows what was learned and applied", async
   await page.getByLabel("YouTube link").fill("not a link");
   await page.getByRole("button", { name: "Study it" }).click();
   await expect(page.getByText("That isn't a YouTube video link").first()).toBeVisible();
-  await page.getByLabel("YouTube link").fill("https://youtube.com/shorts/abcdefghijk");
+  // a link of its own per run: sample data keeps every study in server memory, so a fixed link added by
+  // the desktop run showed twice on the phone run (strict-mode failure that blocked 2026-12-15's merge)
+  const link = `https://youtube.com/shorts/${`${testInfo.project.name.slice(0, 2)}${Date.now().toString(36)}`.padEnd(11, "x").slice(0, 11)}`;
+  await page.getByLabel("YouTube link").fill(link);
   await page.getByRole("button", { name: "Study it" }).click();
-  await expect(page.getByText("https://youtube.com/shorts/abcdefghijk")).toBeVisible();
+  await expect(page.getByText(link)).toHaveCount(1);
+  await expect(page.getByText(link)).toBeVisible();
 });
 
 test("calendar shows likes on each published video and a weekly likes total under the views", async ({ page }) => {
