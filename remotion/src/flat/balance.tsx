@@ -35,7 +35,7 @@ const Heap: React.FC<{ cx: number; cy: number; pw: number; n: number; shown: num
 
 /**
  * `<Balance x={540} y={1050} w={330} tilt={-12} left={145} right={111} kl={1} kr={k} t={m.t} leftColor="#f2a33a" />`
- * `labelL`/`labelR`: names under the pans (Devanagari, at least 44 px).
+ * `labelL`/`labelR`: names on the pans' fronts (Devanagari, at least 44 px).
  */
 export const Balance: React.FC<{
   x: number; y: number; w: number; tilt: number; t: number;
@@ -45,7 +45,7 @@ export const Balance: React.FC<{
   const swing = tilt + 3 * Math.sin(t / 7) * clamp01(hit);
   const a = (swing * Math.PI) / 180;
   const ends: [number, number][] = [[x - w * Math.cos(a), y - w * Math.sin(a)], [x + w * Math.cos(a), y + w * Math.sin(a)]];
-  const pw = w * 0.82, ch = w * 0.62, r = Math.max(7, Math.min(13, pw / 18));
+  const pw = w * 0.86, ch = w * 0.62, r = Math.max(5, Math.min(9, pw / 30));
   const pan = (side: 0 | 1) => {
     const [ex, ey] = ends[side]!, py = ey + ch;
     const n = side ? right : left, shown = (side ? kr : kl) * n;
@@ -66,7 +66,7 @@ export const Balance: React.FC<{
         })}
         <path d={`M ${ex - pw / 2 - 14} ${py} L ${ex + pw / 2 + 14} ${py} Q ${ex + pw / 2} ${py + 70} ${ex} ${py + 74} Q ${ex - pw / 2} ${py + 70} ${ex - pw / 2 - 14} ${py} Z`} fill="#d9a441" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         <path d={`M ${ex - pw / 2} ${py + 12} Q ${ex} ${py + 30} ${ex + pw / 2} ${py + 12}`} fill="none" stroke="#f6d27a" strokeWidth={6} opacity={0.8} />
-        {(side ? labelR : labelL) ? <Txt x={ex} y={py + 130} size={48} fill="#ffffff" stroke={INK} weight={900}>{side ? labelR : labelL}</Txt> : null}
+        {(side ? labelR : labelL) ? <Txt x={ex} y={py + 44} size={44} fill={INK} weight={900}>{side ? labelR : labelL}</Txt> : null}
       </g>
     );
   };
