@@ -18,14 +18,24 @@ function env(): { token: string; repo: string } | null {
 
 const headers = (token: string) => ({ authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" });
 
-/** When the newest Publish run started, and whether it is still going. */
-export async function latestPublishRun(): Promise<{ at: number; active: boolean } | null> {
+/** When the newest run of a workflow (Publish by default) started, and whether it is still going. */
+export async function latestPublishRun(file = WORKFLOW): Promise<{ at: number; active: boolean } | null> {
   const e = env();
   if (!e) return null;
-  const res = await fetch(`${API}/repos/${e.repo}/actions/workflows/${WORKFLOW}/runs?per_page=1`, { headers: headers(e.token), cache: "no-store" });
+  const res = await fetch(`${API}/repos/${e.repo}/actions/workflows/${file}/runs?per_page=1`, { headers: headers(e.token), cache: "no-store" });
   if (!res.ok) throw new Error(`GitHub runs list: ${res.status}`);
   const run = ((await res.json()) as { workflow_runs?: { created_at: string; status: string }[] }).workflow_runs?.[0];
   return run ? { at: Date.parse(run.created_at), active: run.status !== "completed" } : null;
+}
+
+/** Start a workflow unless a run of it started in the last `minGapMin` minutes or is still going (the heartbeat). */
+export async function dispatchIfIdle(file: string, minGapMin: number, inputs: Record<string, string> = {}): Promise<Result> {
+  const e = env();
+  if (!e) return { dispatched: false, why: "GITHUB_ACTIONS_TOKEN or GITHUB_REPOSITORY is not set" };
+  const last = await latestPublishRun(file);
+  if (last?.active) return { dispatched: false, why: `a ${file} run is already going` };
+  if (last && Date.now() - last.at < minGapMin * 60_000) return { dispatched: false, why: `${file} ran ${Math.round((Date.now() - last.at) / 60_000)} min ago` };
+  return dispatchWorkflow(file, inputs);
 }
 
 /** Dispatch Publish now. `minGapMin` skips it when a run started that recently (or is still running). */
