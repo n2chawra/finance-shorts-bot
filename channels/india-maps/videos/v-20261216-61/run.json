@@ -1,0 +1,191 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-16T01:41:50.613441+00:00",
+    "finishedAt": "2026-12-16T01:41:50.613441+00:00",
+    "notes": [
+      "style.bpm must be 100–112 for tanpura"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-16T01:41:53.940751+00:00",
+    "finishedAt": "2026-12-16T01:41:53.940751+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-16T01:44:37.739448+00:00",
+    "finishedAt": "2026-12-16T01:44:37.739448+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "the hook doesn't say what the Short is about in words this check can read: set `hook_names` to the words of the hook that name the subject (the machine, place or person; got hook 'भारत के मैप के आगे, चाँद असल में कितना बड़ा है?'), as in \"डायलिसिस मशीन में खून बाहर जाता है, फिर साफ़ होकर कैसे लौटता है?\" with \"hook_names\": \"डायलिसिस मशीन\". A viewer who doesn't hear what is being explained swipes (owner, 2026-12-10)",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-16T01:44:46.428402+00:00",
+    "finishedAt": "2026-12-16T01:44:46.428402+00:00",
+    "notes": [
+      "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-16T01:53:24.174037+00:00",
+    "finishedAt": "2026-12-16T01:53:24.174037+00:00",
+    "notes": [
+      "Facts confirmed: Moon equatorial radius 1738.1 km on the NASA NSSDC Moon Fact Sheet page (fetched); India 3,214 km N-S and 2,933 km E-W by search (knowindia.india.gov.in/profile result itself, plus NCERT Class 11 Geography ch.1 and cgijaffna.gov.in fact sheet; knowindia host not reachable from the session). Claims hold: 2 radii 3,476 km > 3,214 km so the Moon runs past Kanyakumari; one radius = 54% of India's length. Official map, no dispute, no advice, disclaimer ends the description. Notes: figures command fails on beat 'radius' (a moment with sec 2.6 instead of at: a named event) - director must fix before render; thumbnail shows the radius 1,738.1 km under 'Chaand kitna bada?' and could read as the Moon's full width - consider labelling it as the radius; mr_part/mr_whole format as rupees, so never show them on screen."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-16T01:52:35.156505+00:00",
+    "finishedAt": "2026-12-16T01:59:34.657534+00:00",
+    "notes": [
+      "fingerprint: 3acc187888c8cb6e.36ee3cf0830d9ad8",
+      "3.0 s with nothing new on screen in beat 'radius' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "11 of 11 stills are mostly empty background (at 0 s, 5 s, 10 s, 15 s, 20 s, 25 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-16T02:06:50.274127+00:00",
+    "finishedAt": "2026-12-16T02:09:13.308555+00:00",
+    "notes": [
+      "fingerprint: 6d46ad44cc779d51.f09956353886fcec",
+      "text 'कच्छ' at 20.3 s runs outside the frame",
+      "6 of 11 stills are mostly empty background (at 0 s, 25 s, 30 s, 35 s, 40 s, 47 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-16T02:10:59.683065+00:00",
+    "finishedAt": "2026-12-16T02:13:19.915141+00:00",
+    "notes": [
+      "fingerprint: 6d46ad44cc779d51.fd6a4995ca7926e4",
+      "4 of 11 stills are mostly empty background (at 0 s, 25 s, 35 s, 47 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:13:27.004139+00:00",
+    "finishedAt": "2026-12-16T02:15:47.684563+00:00",
+    "notes": [
+      "fingerprint: 6d46ad44cc779d51.c257e955c6a4ba89",
+      "47 s, ocean/tanpura (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:15:56.272629+00:00",
+    "finishedAt": "2026-12-16T02:18:12.311299+00:00",
+    "notes": [
+      "fingerprint: 6d46ad44cc779d51.6b8ada0cb3b4a7ef",
+      "47 s, ocean/tanpura (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:32:21.543035+00:00",
+    "finishedAt": "2026-12-16T02:32:21.543035+00:00",
+    "notes": [
+      "Reworked every beat: camera jumps removed, radius sweeps the Moon's rim, the half-Moon bar flies from the Moon onto India, payoff stamp on its word and a gold rim round the laid Moon, rocket from Kerala to the Moon in the loop. Mean 5.7 to 7.6."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:33:55.834207+00:00",
+    "finishedAt": "2026-12-16T02:36:22.094832+00:00",
+    "notes": [
+      "fingerprint: 6d46ad44cc779d51.98cd2f7fdc27403d",
+      "47 s, ocean/tanpura (preview only)",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:37:06.146129+00:00",
+    "finishedAt": "2026-12-16T02:37:06.146129+00:00",
+    "notes": [
+      "Directed throughout at the level of v-20261205-61: India and the Moon at true scale, radius ruler on the Moon (beat 2 stays on the hook's Moon with its fact), length and width rulers with pins and boards, the radius lifted as bars down India past Kanyakumari, whole Moon laid over India, loop back to the half-in Moon; figures 1,738.1/3,214/2,933 km sourced, 54% computed and right; disclaimer in description; 47 s in 25-50; layout_problems empty.",
+      "[minor] 0:40 the बड़ा stamp and the Moon overlay half-cover the कन्याकुमारी tag (readable as the stamp lands)",
+      "[minor] thumbnail shows the radius board blurred mid count-up behind the title; a settled 1,738.1 km board or none would be cleaner",
+      "[minor] radius line runs 5.5 s, a little over lesson 1's under-5 s second line",
+      "[minor] craft note: 21 s without a close shot (india/width/half); audio mean -16.7 dB, a touch hot of -18",
+      "fingerprint: 6d46ad44cc779d51.98cd2f7fdc27403d"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:37:34.730457+00:00",
+    "finishedAt": "2026-12-16T02:45:59.417912+00:00",
+    "notes": [
+      "47 s, ocean/tanpura, peak -1.0 dB, mean -16.7 dB",
+      "note: 21 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the turn starts at 48% of the video; between 50% and 85%",
+      "warning: beat 'radius' runs 6.2 s with 3.4 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-16T02:46:08.433944+00:00",
+    "finishedAt": "2026-12-16T02:46:08.433944+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
