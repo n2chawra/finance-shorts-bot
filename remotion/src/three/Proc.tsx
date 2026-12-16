@@ -51,8 +51,19 @@ const WEAR: Record<Preset, Finish> = {
 };
 
 const cache = new Map<string, THREE.Material>();
+/** Numbers in `extra` snap to a 0.01 grid (2026-12-16, How Tech backlog tech-long-3d-material-leak): a value animated
+ * every frame (`glow(c, 0.5 + 0.2 * k)`) used to build a new material per frame until a long 3D chunk lost its WebGL
+ * context (L-20261215-21). Typed constants (0.55, 2.2) sit on the grid already, so they draw exactly as before. */
+const snap = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? Math.round(x * 100) / 100 : x);
+export function snapped(extra?: THREE.MeshPhysicalMaterialParameters): THREE.MeshPhysicalMaterialParameters | undefined {
+  if (!extra) return extra;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(extra)) out[k] = snap(v);
+  return out as THREE.MeshPhysicalMaterialParameters;
+}
 /** A preset material, optionally recoloured: `mat("pcb")`, `mat("gold")`, `mat("white", "#ff0")`. */
-export function mat(preset: Preset, color?: string, extra?: THREE.MeshPhysicalMaterialParameters): THREE.Material {
+export function mat(preset: Preset, color?: string, rawExtra?: THREE.MeshPhysicalMaterialParameters): THREE.Material {
+  const extra = snapped(rawExtra);
   const key = `${preset}|${color ?? ""}|${extra ? JSON.stringify(extra) : ""}`;
   let m = cache.get(key);
   if (!m) {
