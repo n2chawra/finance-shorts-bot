@@ -1,0 +1,7001 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261216-11",
+ "seed": 216111,
+ "title": "Countries Sized by Their Airports: The World Map Redrawn",
+ "story": "long_world_rule",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "A",
+  "bpm": 84
+ },
+ "feed_id": "2026-12-08-sized-by-airports",
+ "hook_style": "question",
+ "cta": "Did your country grow or shrink? Say it below",
+ "shape": "the-recolour",
+ "structure": {
+  "progress": {
+   "kind": "steps",
+   "steps": [
+    "North America",
+    "South America",
+    "Europe",
+    "Africa",
+    "Asia",
+    "Oceania"
+   ]
+  }
+ },
+ "facts": [
+  {
+   "label": "Airports in the United States (2025 est.)",
+   "value": 16116,
+   "unit": "count",
+   "as_of": "2025",
+   "url": "https://github.com/factbook/factbook.json/blob/master/north-america/us.json",
+   "source": "CIA World Factbook"
+  },
+  {
+   "label": "Airports in Brazil (2025 est.)",
+   "value": 5297,
+   "unit": "count",
+   "as_of": "2025",
+   "url": "https://github.com/factbook/factbook.json/blob/master/south-america/br.json",
+   "source": "CIA World Factbook"
+  }
+ ],
+ "tables": [
+  {
+   "name": "airports",
+   "label": "Airports, paved and unpaved (2025)",
+   "unit": "count",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "values": {
+    "Chile": 379,
+    "Paraguay": 83,
+    "Uruguay": 65,
+    "Bolivia": 201,
+    "Ecuador": 317,
+    "Suriname": 55,
+    "Brazil": 5297,
+    "Peru": 174,
+    "Guyana": 55,
+    "Venezuela": 509,
+    "Colombia": 661,
+    "Argentina": 764,
+    "Bhutan": 4,
+    "Sri Lanka": 18,
+    "Pakistan": 117,
+    "Bangladesh": 17,
+    "Nepal": 51,
+    "Maldives": 20,
+    "Afghanistan": 68,
+    "India": 315,
+    "Eritrea": 11,
+    "Gabon": 42,
+    "Rwanda": 8,
+    "Gambia": 1,
+    "Côte d'Ivoire": 29,
+    "Dem. Rep. Congo": 273,
+    "South Africa": 573,
+    "Morocco": 48,
+    "Mauritania": 25,
+    "São Tomé and Principe": 2,
+    "Nigeria": 50,
+    "Congo": 56,
+    "Eq. Guinea": 7,
+    "Sierra Leone": 8,
+    "Madagascar": 93,
+    "Zimbabwe": 144,
+    "Comoros": 3,
+    "Sudan": 45,
+    "Kenya": 368,
+    "Guinea": 16,
+    "Mali": 30,
+    "Senegal": 20,
+    "S. Sudan": 89,
+    "Angola": 107,
+    "Somalia": 40,
+    "Tanzania": 206,
+    "Burundi": 6,
+    "Liberia": 19,
+    "Algeria": 95,
+    "Niger": 26,
+    "Burkina Faso": 49,
+    "Togo": 7,
+    "Benin": 10,
+    "Malawi": 27,
+    "Lesotho": 34,
+    "Egypt": 73,
+    "Cameroon": 37,
+    "Central African Rep.": 43,
+    "Ethiopia": 58,
+    "Uganda": 39,
+    "Namibia": 259,
+    "Chad": 44,
+    "eSwatini": 16,
+    "Libya": 75,
+    "Mozambique": 92,
+    "Ghana": 11,
+    "Seychelles": 16,
+    "Cabo Verde": 10,
+    "Zambia": 120,
+    "Mauritius": 5,
+    "Tunisia": 14,
+    "Djibouti": 10,
+    "Guinea-Bissau": 7,
+    "Botswana": 122,
+    "Canada": 1459,
+    "United States of America": 16116,
+    "Mexico": 1580,
+    "Singapore": 9,
+    "Mongolia": 37,
+    "Myanmar": 74,
+    "Indonesia": 556,
+    "Timor-Leste": 11,
+    "Papua New Guinea": 569,
+    "North Korea": 81,
+    "Japan": 280,
+    "Vietnam": 36,
+    "Malaysia": 100,
+    "Philippines": 256,
+    "Laos": 20,
+    "China": 552,
+    "Thailand": 105,
+    "Brunei": 2,
+    "Cambodia": 12,
+    "South Korea": 92,
+    "Turkmenistan": 23,
+    "Russia": 905,
+    "Armenia": 11,
+    "Kyrgyzstan": 28,
+    "Uzbekistan": 74,
+    "Georgia": 21,
+    "Azerbaijan": 32,
+    "Tajikistan": 19,
+    "Kazakhstan": 132,
+    "Sweden": 206,
+    "Portugal": 128,
+    "Czechia": 252,
+    "Norway": 146,
+    "Italy": 655,
+    "Albania": 3,
+    "Belgium": 48,
+    "Belarus": 46,
+    "Croatia": 45,
+    "Moldova": 10,
+    "Luxembourg": 3,
+    "San Marino": 1,
+    "Montenegro": 5,
+    "United Kingdom": 1057,
+    "Slovakia": 116,
+    "France": 1218,
+    "Austria": 62,
+    "Iceland": 82,
+    "Estonia": 34,
+    "Bulgaria": 107,
+    "Ireland": 100,
+    "Romania": 103,
+    "Serbia": 46,
+    "Macedonia": 13,
+    "Finland": 98,
+    "Bosnia and Herz.": 20,
+    "Spain": 365,
+    "Latvia": 55,
+    "Greece": 82,
+    "Cyprus": 14,
+    "Malta": 1,
+    "Netherlands": 44,
+    "Hungary": 109,
+    "Germany": 840,
+    "Poland": 318,
+    "Ukraine": 152,
+    "Denmark": 102,
+    "Slovenia": 42,
+    "Switzerland": 66,
+    "Lithuania": 64,
+    "Solomon Is.": 36,
+    "New Zealand": 206,
+    "Fiji": 26,
+    "Nauru": 1,
+    "Palau": 3,
+    "Micronesia": 7,
+    "Vanuatu": 31,
+    "Tonga": 6,
+    "Australia": 2257,
+    "Samoa": 4,
+    "Marshall Is.": 33,
+    "Kiribati": 21,
+    "Haiti": 17,
+    "Dominica": 2,
+    "Bahamas": 54,
+    "Jamaica": 20,
+    "Trinidad and Tobago": 3,
+    "Grenada": 2,
+    "Honduras": 129,
+    "Saint Lucia": 2,
+    "Cuba": 120,
+    "Costa Rica": 132,
+    "Nicaragua": 39,
+    "Antigua and Barb.": 4,
+    "Belize": 27,
+    "St. Kitts and Nevis": 2,
+    "Panama": 77,
+    "El Salvador": 27,
+    "St. Vin. and Gren.": 5,
+    "Barbados": 1,
+    "Dominican Rep.": 32,
+    "Guatemala": 58,
+    "Turkey": 116,
+    "Saudi Arabia": 90,
+    "Kuwait": 6,
+    "Oman": 37,
+    "United Arab Emirates": 42,
+    "Iran": 177,
+    "Qatar": 8,
+    "Bahrain": 3,
+    "Syria": 42,
+    "Yemen": 37,
+    "Jordan": 18,
+    "Lebanon": 8,
+    "Israel": 40,
+    "Iraq": 73
+   }
+  }
+ ],
+ "maths": [
+  {
+   "name": "r",
+   "kind": "rate",
+   "part": 5297,
+   "whole": 16116,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "On this map, the United States swells across its whole continent.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "continent": {
+     "word": "continent"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "North America close, the United States swelling over its neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "continent",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the United States starts to swell on the map, grinning, its border bulging out over the land around it"
+     },
+     {
+      "at": "swells",
+      "what": "the US keeps swelling, pushing its outline past the Great Lakes and the Rio Grande"
+     },
+     {
+      "at": "continent",
+      "what": "the camera pulls back to the whole of North America as small planes land on the swollen country"
+     }
+    ],
+    "things": [
+     "united states",
+     "swelling outline",
+     "dashed true border",
+     "small planes"
+    ],
+    "chapter": "Intro",
+    "hud": {
+     "step": 1,
+     "card": {
+      "name": "United States of America",
+      "title": "UNITED STATES"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -97,
+       39
+      ],
+      "s": 900
+     },
+     {
+      "at": "continent",
+      "c": [
+       -100,
+       42
+      ],
+      "s": 600
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": "united",
+      "from": 0.5,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "swells",
+      "via": [
+       [
+        -125,
+        47
+       ],
+       [
+        -100,
+        40
+       ]
+      ],
+      "dur": 50
+     },
+     {
+      "do": "plane",
+      "at": "continent",
+      "via": [
+       [
+        -70,
+        30
+       ],
+       [
+        -88,
+        37
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "label",
+      "at": "united",
+      "name": "United States of America"
+     }
+    ]
+   }
+  },
+  {
+   "id": "open-russia",
+   "scene": "directed",
+   "role": "level",
+   "say": "Russia, the biggest country on Earth, shrinks to a sliver.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "sliver": {
+     "word": "sliver"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Russia across the top of Asia, shrinking inside its own dashed outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shrinks",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "the camera whips to Russia filling the frame, its face worried"
+     },
+     {
+      "at": "biggest",
+      "what": "a long ruler stretches across Russia from end to end"
+     },
+     {
+      "at": "shrinks",
+      "what": "Russia starts shrinking toward its middle, frowning, a dashed ghost of its real outline left behind"
+     },
+     {
+      "at": "sliver",
+      "what": "it ends as a thin band in the middle of an empty dashed outline"
+     }
+    ],
+    "things": [
+     "russia",
+     "ruler",
+     "dashed ghost outline"
+    ],
+    "hud": {
+     "card": {
+      "name": "Russia",
+      "title": "RUSSIA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       95,
+       60
+      ],
+      "s": 420
+     },
+     {
+      "at": "shrinks",
+      "c": [
+       90,
+       57
+      ],
+      "s": 520
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": "russia",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "ruler",
+      "at": "biggest",
+      "via": [
+       [
+        40,
+        44
+       ],
+       [
+        160,
+        50
+       ]
+      ],
+      "dur": 25
+     },
+     {
+      "do": "label",
+      "at": "russia",
+      "name": "Russia"
+     }
+    ]
+   },
+   "transition": "whip"
+  },
+  {
+   "id": "open-why",
+   "scene": "directed",
+   "role": "level",
+   "say": "This thought experiment runs on real numbers: the United States has {fact1} airports, and Russia has fewer than Britain.",
+   "events": {
+    "thought": {
+     "word": "thought"
+    },
+    "real": {
+     "word": "real"
+    },
+    "united": {
+     "word": "United"
+    },
+    "airports": {
+     "word": "airports"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "fewer": {
+     "word": "fewer"
+    },
+    "britain": {
+     "word": "Britain"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Atlantic between North America and Europe, the US swollen, Britain growing, Russia shrunk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "united",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "thought",
+      "what": "a stamp lands on the map: THOUGHT EXPERIMENT"
+     },
+     {
+      "at": "real",
+      "what": "a ledger of real counts drops in on the Atlantic"
+     },
+     {
+      "at": "united",
+      "what": "the camera swings west to the swollen United States"
+     },
+     {
+      "at": "airports",
+      "what": "airport pins rain down onto the United States, the sign over it counting up"
+     },
+     {
+      "at": "russia",
+      "what": "the camera swings east over Europe to the shrunken Russia"
+     },
+     {
+      "at": "fewer",
+      "what": "Russia's few pins drop in, a small cluster"
+     },
+     {
+      "at": "britain",
+      "what": "Britain swells next to it, its pins raining in, more than Russia's"
+     }
+    ],
+    "things": [
+     "thought experiment stamp",
+     "factbook ledger",
+     "us sign",
+     "airport pins",
+     "britain",
+     "russia"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -40,
+       45
+      ],
+      "s": 330
+     },
+     {
+      "at": "united",
+      "c": [
+       -95,
+       40
+      ],
+      "s": 520
+     },
+     {
+      "at": "russia",
+      "c": [
+       40,
+       55
+      ],
+      "s": 380
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America",
+       "Russia"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "United Kingdom"
+      ],
+      "at": "britain",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "stamp",
+      "at": "thought",
+      "text": "THOUGHT EXPERIMENT",
+      "xy": [
+       960,
+       300
+      ]
+     },
+     {
+      "do": "ledger",
+      "at": "real",
+      "ll": [
+       -38,
+       40
+      ]
+     },
+     {
+      "do": "pins",
+      "at": "airports",
+      "name": "United States of America"
+     },
+     {
+      "do": "sign",
+      "at": "airports",
+      "ll": [
+       -100,
+       40
+      ],
+      "fig": "us"
+     },
+     {
+      "do": "pins",
+      "at": "fewer",
+      "name": "Russia"
+     },
+     {
+      "do": "pins",
+      "at": "britain",
+      "name": "United Kingdom"
+     },
+     {
+      "do": "label",
+      "at": "united",
+      "name": "United States of America"
+     },
+     {
+      "do": "label",
+      "at": "britain",
+      "name": "United Kingdom"
+     },
+     {
+      "do": "label",
+      "at": "russia",
+      "name": "Russia"
+     }
+    ],
+    "fig": {
+     "us": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "open-png",
+   "scene": "directed",
+   "role": "level",
+   "say": "And one mountain country in the Pacific grows bigger than China.",
+   "events": {
+    "mountain": {
+     "word": "mountain"
+    },
+    "country": {
+     "word": "country"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "params": {
+    "component": "Mountain",
+    "place": "a steep grass airstrip high on a jungle mountainside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme"
+     },
+     {
+      "at": "grows",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mountain",
+      "what": "a steep green mountainside fills the frame, a grass strip cut up its slope"
+     },
+     {
+      "at": "country",
+      "what": "a small plane drops out of the clouds toward the strip"
+     },
+     {
+      "at": "pacific",
+      "what": "it touches down uphill, bouncing on the grass"
+     },
+     {
+      "at": "grows",
+      "what": "the plane rolls to a stop at the top as villagers run to meet it"
+     },
+     {
+      "at": "china",
+      "what": "the clouds part over the next ridge, more strips on more peaks"
+     }
+    ],
+    "things": [
+     "mountain strip",
+     "small plane",
+     "villagers",
+     "clouds",
+     "far ridges"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "approach",
+      "at": "country"
+     },
+     {
+      "do": "land",
+      "at": "pacific"
+     },
+     {
+      "do": "stop",
+      "at": "grows"
+     },
+     {
+      "do": "reveal",
+      "at": "china"
+     }
+    ]
+   }
+  },
+  {
+   "id": "question",
+   "scene": "directed",
+   "role": "promise",
+   "say": "So what does the world look like when every country is only as big as its share of the world's airports?",
+   "events": {
+    "world": {
+     "word": "world"
+    },
+    "country": {
+     "word": "country"
+    },
+    "only": {
+     "word": "only"
+    },
+    "share": {
+     "word": "share"
+    },
+    "airports": {
+     "word": "airports"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole world map, every country resizing at once",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "airports",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "the whole world map at its real size, every country calm"
+     },
+     {
+      "at": "country",
+      "what": "every country's face looks up"
+     },
+     {
+      "at": "only",
+      "what": "a small plane sets off across the Atlantic, its dotted trail drawing"
+     },
+     {
+      "at": "share",
+      "what": "every country starts to resize at once, growers swelling red, shrinkers going blue"
+     },
+     {
+      "at": "airports",
+      "what": "the world settles into its new shape, dashed real outlines under it all"
+     }
+    ],
+    "things": [
+     "world map",
+     "every country",
+     "dashed ghosts",
+     "faces"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       15
+      ],
+      "s": 300
+     },
+     {
+      "at": "airports",
+      "c": [
+       10,
+       18
+      ],
+      "s": 320
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": "share",
+      "from": 0,
+      "dur": 60
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "only",
+      "via": [
+       [
+        -70,
+        35
+       ],
+       [
+        -10,
+        45
+       ]
+      ],
+      "dur": 60
+     }
+    ]
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "level",
+   "say": "Six regions, one rule, and code resizes every country by the count. But first, what counts as an airport?",
+   "events": {
+    "regions": {
+     "word": "regions"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "code": {
+     "word": "code"
+    },
+    "resizes": {
+     "word": "resizes"
+    },
+    "first": {
+     "word": "first"
+    },
+    "counts": {
+     "word": "counts"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the resized world map with the six regions tagged",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "first",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "regions",
+      "what": "six region tags drop onto the map one by one: North America, South America, Europe, Africa, Asia, Oceania"
+     },
+     {
+      "at": "rule",
+      "what": "a ruler slides across the bottom of the map"
+     },
+     {
+      "at": "code",
+      "what": "a plane flies a lap round the world, ticking each region"
+     },
+     {
+      "at": "resizes",
+      "what": "the regions pulse as the plane passes"
+     },
+     {
+      "at": "first",
+      "what": "the camera pushes in toward the Atlantic"
+     },
+     {
+      "at": "counts",
+      "what": "a big question mark rises over the ocean"
+     }
+    ],
+    "things": [
+     "six region tags",
+     "ruler",
+     "plane on a lap",
+     "question mark"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       18
+      ],
+      "s": 320
+     },
+     {
+      "at": "first",
+      "c": [
+       -30,
+       25
+      ],
+      "s": 420
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "regions",
+      "at": "regions"
+     },
+     {
+      "do": "ruler",
+      "at": "rule",
+      "via": [
+       [
+        -150,
+        -48
+       ],
+       [
+        170,
+        -48
+       ]
+      ],
+      "dur": 25
+     },
+     {
+      "do": "plane",
+      "at": "code",
+      "via": [
+       [
+        -100,
+        45
+       ],
+       [
+        -60,
+        -10
+       ],
+       [
+        15,
+        50
+       ],
+       [
+        20,
+        5
+       ],
+       [
+        90,
+        35
+       ],
+       [
+        135,
+        -25
+       ]
+      ],
+      "dur": 70
+     },
+     {
+      "do": "question",
+      "at": "counts",
+      "ll": [
+       -35,
+       25
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "count-air",
+   "scene": "directed",
+   "role": "level",
+   "say": "The CIA World Factbook counts every airfield you can recognise from the air.",
+   "events": {
+    "factbook": {
+     "word": "Factbook"
+    },
+    "counts": {
+     "word": "counts"
+    },
+    "airfield": {
+     "word": "airfield"
+    },
+    "recognise": {
+     "word": "recognise"
+    },
+    "air": {
+     "word": "air"
+    }
+   },
+   "params": {
+    "component": "FromAir",
+    "place": "the cockpit of a small plane, the ground sliding past below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "airfield",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "factbook",
+      "what": "a pilot in a small plane's cockpit flips open the Factbook on her knee"
+     },
+     {
+      "at": "counts",
+      "what": "she looks down: the ground slides past under the window"
+     },
+     {
+      "at": "airfield",
+      "what": "a runway appears on the ground below and a tick ring snaps round it"
+     },
+     {
+      "at": "recognise",
+      "what": "the pilot points down at it"
+     },
+     {
+      "at": "air",
+      "what": "the plane banks and the next field slides into view"
+     }
+    ],
+    "things": [
+     "cockpit",
+     "pilot",
+     "factbook",
+     "runway below",
+     "tick ring"
+    ],
+    "chapter": "What counts as an airport",
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "book",
+      "at": "factbook"
+     },
+     {
+      "do": "look",
+      "at": "counts"
+     },
+     {
+      "do": "strip",
+      "at": "airfield",
+      "kind": "paved"
+     },
+     {
+      "do": "point",
+      "at": "recognise"
+     },
+     {
+      "do": "bank",
+      "at": "air"
+     }
+    ]
+   },
+   "transition": "zoom-through"
+  },
+  {
+   "id": "count-kinds",
+   "scene": "directed",
+   "role": "level",
+   "say": "A long concrete runway counts. So does a strip of grass, dirt, sand or gravel.",
+   "events": {
+    "concrete": {
+     "word": "concrete"
+    },
+    "grass": {
+     "word": "grass"
+    },
+    "dirt": {
+     "word": "dirt"
+    },
+    "sand": {
+     "word": "sand"
+    },
+    "gravel": {
+     "word": "gravel"
+    }
+   },
+   "params": {
+    "component": "FromAir",
+    "place": "below the cockpit window: strip after strip passing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "grass",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "concrete",
+      "what": "a long concrete runway with white markings slides under the window, ringed"
+     },
+     {
+      "at": "grass",
+      "what": "a green grass strip slides in, ringed"
+     },
+     {
+      "at": "dirt",
+      "what": "a brown dirt strip, ringed"
+     },
+     {
+      "at": "sand",
+      "what": "a pale sand strip in the dunes, ringed"
+     },
+     {
+      "at": "gravel",
+      "what": "a grey gravel strip, ringed, the pilot ticking her list"
+     }
+    ],
+    "things": [
+     "concrete runway",
+     "grass strip",
+     "dirt strip",
+     "sand strip",
+     "gravel strip"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "strip",
+      "at": "concrete",
+      "kind": "paved"
+     },
+     {
+      "do": "strip",
+      "at": "grass",
+      "kind": "grass"
+     },
+     {
+      "do": "strip",
+      "at": "dirt",
+      "kind": "dirt"
+     },
+     {
+      "do": "strip",
+      "at": "sand",
+      "kind": "sand"
+     },
+     {
+      "do": "strip",
+      "at": "gravel",
+      "kind": "gravel"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "count-closed",
+   "scene": "directed",
+   "role": "level",
+   "say": "Even a closed or abandoned field can still be on the list.",
+   "events": {
+    "closed": {
+     "word": "closed"
+    },
+    "abandoned": {
+     "word": "abandoned"
+    },
+    "still": {
+     "word": "still"
+    },
+    "list": {
+     "word": "list"
+    }
+   },
+   "params": {
+    "component": "FromAir",
+    "place": "below the cockpit window: an abandoned strip with an X on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "list",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "closed",
+      "what": "an old strip with a big yellow X painted on it slides past"
+     },
+     {
+      "at": "abandoned",
+      "what": "weeds and a rusting hangar beside it"
+     },
+     {
+      "at": "still",
+      "what": "a ring snaps round it anyway"
+     },
+     {
+      "at": "list",
+      "what": "the pilot adds it to her list and shrugs"
+     }
+    ],
+    "things": [
+     "closed strip",
+     "yellow x",
+     "rusting hangar",
+     "pilot's list"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "strip",
+      "at": "closed",
+      "kind": "closed"
+     },
+     {
+      "do": "rust",
+      "at": "abandoned"
+     },
+     {
+      "do": "ring",
+      "at": "still"
+     },
+     {
+      "do": "shrug",
+      "at": "list"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "count-places",
+   "scene": "directed",
+   "role": "level",
+   "say": "So this isn't a count of big airports with terminals. It counts places where a plane can land.",
+   "events": {
+    "big": {
+     "word": "big"
+    },
+    "terminals": {
+     "word": "terminals"
+    },
+    "counts": {
+     "word": "counts"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "places": {
+     "word": "places"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "params": {
+    "component": "Terminal",
+    "place": "a giant city airport next to a farm's grass strip",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "places",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "big",
+      "what": "a giant airport terminal with jets at its gates fills the left of the frame"
+     },
+     {
+      "at": "terminals",
+      "what": "a jet pushes back from a gate"
+     },
+     {
+      "at": "counts",
+      "what": "the camera slides right along the fence"
+     },
+     {
+      "at": "plane",
+      "what": "a small plane comes in low over the farm"
+     },
+     {
+      "at": "places",
+      "what": "a grass strip on a farm appears beside the airport"
+     },
+     {
+      "at": "land",
+      "what": "a small plane lands on the grass strip, a tick mark going up for each"
+     }
+    ],
+    "things": [
+     "terminal",
+     "jets",
+     "grass strip",
+     "small plane",
+     "tally board"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "approach",
+      "at": "plane"
+     },
+     {
+      "do": "jets",
+      "at": "big"
+     },
+     {
+      "do": "push",
+      "at": "terminals"
+     },
+     {
+      "do": "pan",
+      "at": "counts"
+     },
+     {
+      "do": "farm",
+      "at": "places"
+     },
+     {
+      "do": "land",
+      "at": "land"
+     }
+    ]
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "na-us",
+   "scene": "directed",
+   "role": "level",
+   "say": "Start in North America. The United States has {fact1}, by far the most of any country.",
+   "events": {
+    "north": {
+     "word": "North"
+    },
+    "start": {
+     "word": "Start"
+    },
+    "united": {
+     "word": "United"
+    },
+    "has": {
+     "word": "has"
+    },
+    "most": {
+     "word": "most"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "North America, the United States filling with airport pins",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "united",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "the map flies in to North America, the first region tag lighting"
+     },
+     {
+      "at": "start",
+      "what": "a small plane flies in over the Pacific coast"
+     },
+     {
+      "at": "united",
+      "what": "the United States traces round its border"
+     },
+     {
+      "at": "has",
+      "what": "airport pins rain onto the United States, the sign over Kansas counting up"
+     },
+     {
+      "at": "most",
+      "what": "the US swells, grinning, its plate popping up"
+     }
+    ],
+    "things": [
+     "north america",
+     "united states",
+     "airport pins",
+     "sign"
+    ],
+    "chapter": "North America",
+    "hud": {
+     "step": 1,
+     "card": {
+      "name": "United States of America",
+      "title": "UNITED STATES"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -100,
+       40
+      ],
+      "s": 480
+     },
+     {
+      "at": "united",
+      "c": [
+       -98,
+       39
+      ],
+      "s": 700
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": "most",
+      "from": 0,
+      "dur": 40,
+      "labels": [
+       "United States of America"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "start",
+      "via": [
+       [
+        -135,
+        42
+       ],
+       [
+        -110,
+        40
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "trace",
+      "at": "united",
+      "name": "United States of America"
+     },
+     {
+      "do": "pins",
+      "at": "has",
+      "name": "United States of America"
+     },
+     {
+      "do": "sign",
+      "at": "has",
+      "ll": [
+       -99,
+       38
+      ],
+      "fig": "us"
+     }
+    ],
+    "fig": {
+     "us": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "na-farm",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why so many? Plenty are small private strips on farms and ranches, with a hangar and a windsock.",
+   "events": {
+    "many": {
+     "word": "many"
+    },
+    "small": {
+     "word": "small"
+    },
+    "private": {
+     "word": "private"
+    },
+    "farms": {
+     "word": "farms"
+    },
+    "ranches": {
+     "word": "ranches"
+    },
+    "hangar": {
+     "word": "hangar"
+    },
+    "windsock": {
+     "word": "windsock"
+    }
+   },
+   "params": {
+    "component": "Farm",
+    "place": "a farm strip in the American plains beside a red barn and corn",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "hangar",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "many",
+      "what": "a farm in the plains: a red barn, corn rows, a long grass strip"
+     },
+     {
+      "at": "small",
+      "what": "a small plane comes in low over the corn"
+     },
+     {
+      "at": "private",
+      "what": "it touches down on the grass strip"
+     },
+     {
+      "at": "farms",
+      "what": "the farmer waves from the barn"
+     },
+     {
+      "at": "ranches",
+      "what": "cattle look up from the fence"
+     },
+     {
+      "at": "hangar",
+      "what": "the hangar doors slide open"
+     },
+     {
+      "at": "windsock",
+      "what": "the windsock swings round in the breeze"
+     }
+    ],
+    "things": [
+     "red barn",
+     "corn rows",
+     "grass strip",
+     "small plane",
+     "farmer",
+     "cattle",
+     "hangar",
+     "windsock"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "approach",
+      "at": "small"
+     },
+     {
+      "do": "land",
+      "at": "private"
+     },
+     {
+      "do": "wave",
+      "at": "farms"
+     },
+     {
+      "do": "cows",
+      "at": "ranches"
+     },
+     {
+      "do": "hangar",
+      "at": "hangar"
+     },
+     {
+      "do": "sock",
+      "at": "windsock"
+     }
+    ]
+   }
+  },
+  {
+   "id": "na-swell",
+   "scene": "directed",
+   "role": "level",
+   "say": "So on our map, the United States swells and spills over its borders into Canada and Mexico.",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "spills": {
+     "word": "spills"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "mexico": {
+     "word": "Mexico"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the United States swelling over its neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "canada",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "back on the map, the US at its real size"
+     },
+     {
+      "at": "swells",
+      "what": "the US swells, grinning"
+     },
+     {
+      "at": "spills",
+      "what": "its outline pushes over the border lines"
+     },
+     {
+      "at": "canada",
+      "what": "it spills north over the edge of Canada, which ducks"
+     },
+     {
+      "at": "mexico",
+      "what": "and south over Mexico"
+     }
+    ],
+    "things": [
+     "united states",
+     "canada",
+     "mexico",
+     "border lines"
+    ],
+    "hud": {
+     "card": {
+      "name": "United States of America",
+      "title": "UNITED STATES"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -100,
+       40
+      ],
+      "s": 560
+     },
+     {
+      "at": "canada",
+      "c": [
+       -95,
+       50
+      ],
+      "s": 700
+     },
+     {
+      "at": "mexico",
+      "c": [
+       -100,
+       30
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": "swells",
+      "from": 0,
+      "dur": 45
+     }
+    ],
+    "acts": [
+     {
+      "do": "ring",
+      "at": "canada",
+      "ll": [
+       -95,
+       50
+      ]
+     },
+     {
+      "do": "ring",
+      "at": "mexico",
+      "ll": [
+       -102,
+       24
+      ]
+     },
+     {
+      "do": "label",
+      "at": "canada",
+      "name": "Canada"
+     },
+     {
+      "do": "label",
+      "at": "mexico",
+      "name": "Mexico"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "na-mexico",
+   "scene": "directed",
+   "role": "level",
+   "say": "Mexico grows too, with one of the biggest counts on the planet.",
+   "events": {
+    "mexico": {
+     "word": "Mexico"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "planet": {
+     "word": "planet"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Mexico swelling below the United States",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "grows",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mexico",
+      "what": "the camera slides south to Mexico"
+     },
+     {
+      "at": "grows",
+      "what": "Mexico swells, grinning, its plate popping up with its count"
+     },
+     {
+      "at": "biggest",
+      "what": "airport pins rain over Mexico"
+     },
+     {
+      "at": "planet",
+      "what": "a small plane lands in its north"
+     }
+    ],
+    "things": [
+     "mexico",
+     "plate",
+     "airport pins",
+     "small plane"
+    ],
+    "hud": {
+     "card": {
+      "name": "Mexico",
+      "title": "MEXICO"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -100,
+       30
+      ],
+      "s": 620
+     },
+     {
+      "at": "grows",
+      "c": [
+       -102,
+       23
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Mexico"
+      ],
+      "at": "grows",
+      "from": 0,
+      "dur": 35,
+      "labels": [
+       "Mexico"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "pins",
+      "at": "biggest",
+      "name": "Mexico"
+     },
+     {
+      "do": "plane",
+      "at": "planet",
+      "via": [
+       [
+        -112,
+        32
+       ],
+       [
+        -106,
+        28
+       ]
+      ],
+      "dur": 30
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "na-canada",
+   "scene": "directed",
+   "role": "level",
+   "say": "But Canada, the giant to the north, shrinks. Why would a country with so many airports shrink?",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "north": {
+     "word": "north"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "why": {
+     "word": "Why"
+    },
+    "many": {
+     "word": "many"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Canada shrinking inside its huge dashed outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shrinks",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "the camera rises north over Canada, huge across the top"
+     },
+     {
+      "at": "north",
+      "what": "Canada's border traces round"
+     },
+     {
+      "at": "giant",
+      "what": "Canada's plate pops up with its count"
+     },
+     {
+      "at": "shrinks",
+      "what": "Canada shrinks toward its middle, frowning, a big empty dashed outline left behind"
+     },
+     {
+      "at": "why",
+      "what": "a question mark rises over the empty north"
+     },
+     {
+      "at": "many",
+      "what": "Canada's pins drop in, spread far apart"
+     }
+    ],
+    "things": [
+     "canada",
+     "plate",
+     "dashed outline",
+     "question mark",
+     "pins"
+    ],
+    "hud": {
+     "card": {
+      "name": "Canada",
+      "title": "CANADA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -98,
+       60
+      ],
+      "s": 430
+     },
+     {
+      "at": "shrinks",
+      "c": [
+       -98,
+       58
+      ],
+      "s": 520
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America",
+       "Mexico"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Canada"
+      ],
+      "at": "shrinks",
+      "from": 0,
+      "dur": 45,
+      "labels": [
+       "Canada"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "trace",
+      "at": "north",
+      "name": "Canada"
+     },
+     {
+      "do": "question",
+      "at": "why",
+      "ll": [
+       -120,
+       72
+      ]
+     },
+     {
+      "do": "pins",
+      "at": "many",
+      "name": "Canada"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "na-north",
+   "scene": "directed",
+   "role": "level",
+   "say": "Because on this map, size is the share of airports, not land. Canada's strips are spread across a land so vast they barely fill it.",
+   "events": {
+    "size": {
+     "word": "size"
+    },
+    "share": {
+     "word": "share"
+    },
+    "land": {
+     "word": "land"
+    },
+    "strips": {
+     "word": "strips"
+    },
+    "spread": {
+     "word": "spread"
+    },
+    "vast": {
+     "word": "vast"
+    },
+    "fill": {
+     "word": "fill"
+    }
+   },
+   "params": {
+    "component": "North",
+    "place": "a gravel airstrip by a small town in Canada's snowy north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "vast",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "size",
+      "what": "a gravel strip by a few houses in the snowy north, a small plane on it"
+     },
+     {
+      "at": "share",
+      "what": "the plane takes off over the houses"
+     },
+     {
+      "at": "land",
+      "what": "the camera pulls back: snow and forest in every direction"
+     },
+     {
+      "at": "strips",
+      "what": "a second tiny strip appears far off across the snow"
+     },
+     {
+      "at": "spread",
+      "what": "a third, even further away"
+     },
+     {
+      "at": "vast",
+      "what": "the camera keeps pulling back over the empty white land"
+     },
+     {
+      "at": "fill",
+      "what": "the strips are dots in all that white"
+     }
+    ],
+    "things": [
+     "gravel strip",
+     "small houses",
+     "small plane",
+     "snow",
+     "pine forest",
+     "far strips"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "takeoff",
+      "at": "share"
+     },
+     {
+      "do": "pull",
+      "at": "land"
+     },
+     {
+      "do": "farA",
+      "at": "strips"
+     },
+     {
+      "do": "farB",
+      "at": "spread"
+     },
+     {
+      "do": "pullB",
+      "at": "vast"
+     }
+    ]
+   }
+  },
+  {
+   "id": "na-carib",
+   "scene": "directed",
+   "role": "level",
+   "say": "Out in the Caribbean, the Bahamas puff up island by island, and Cuba and Jamaica grow too.",
+   "events": {
+    "caribbean": {
+     "word": "Caribbean"
+    },
+    "bahamas": {
+     "word": "Bahamas"
+    },
+    "puff": {
+     "word": "puff"
+    },
+    "island": {
+     "word": "island"
+    },
+    "cuba": {
+     "word": "Cuba"
+    },
+    "jamaica": {
+     "word": "Jamaica"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Caribbean islands swelling out of the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bahamas",
+      "size": "close"
+     },
+     {
+      "at": "jamaica",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caribbean",
+      "what": "the camera sweeps south-east over the Caribbean Sea"
+     },
+     {
+      "at": "bahamas",
+      "what": "the Bahamas' islands swell, grinning"
+     },
+     {
+      "at": "puff",
+      "what": "the Bahamas' plate pops up with its count"
+     },
+     {
+      "at": "island",
+      "what": "a small plane hops from island to island"
+     },
+     {
+      "at": "cuba",
+      "what": "Cuba swells"
+     },
+     {
+      "at": "jamaica",
+      "what": "Jamaica swells"
+     }
+    ],
+    "things": [
+     "bahamas",
+     "cuba",
+     "jamaica",
+     "island-hopping plane"
+    ],
+    "hud": {
+     "card": {
+      "name": "Bahamas",
+      "title": "BAHAMAS"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -80,
+       22
+      ],
+      "s": 1100
+     },
+     {
+      "at": "bahamas",
+      "c": [
+       -77,
+       24
+      ],
+      "s": 1500
+     },
+     {
+      "at": "jamaica",
+      "c": [
+       -78,
+       20
+      ],
+      "s": 1200
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America",
+       "Mexico"
+      ],
+      "at": null,
+      "from": 0.6
+     },
+     {
+      "names": [
+       "Bahamas"
+      ],
+      "at": "bahamas",
+      "from": 0,
+      "dur": 30,
+      "labels": [
+       "Bahamas"
+      ]
+     },
+     {
+      "names": [
+       "Cuba"
+      ],
+      "at": "cuba",
+      "from": 0,
+      "dur": 25
+     },
+     {
+      "names": [
+       "Jamaica"
+      ],
+      "at": "jamaica",
+      "from": 0,
+      "dur": 25
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "island",
+      "via": [
+       [
+        -79,
+        26.5
+       ],
+       [
+        -77,
+        24.5
+       ],
+       [
+        -75,
+        23
+       ]
+      ],
+      "dur": 40
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "sa-q",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now South America. Which country has the second most airports in the world?",
+   "events": {
+    "south": {
+     "word": "South"
+    },
+    "which": {
+     "word": "Which"
+    },
+    "country": {
+     "word": "country"
+    },
+    "airports": {
+     "word": "airports"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "South America at its real size",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "which",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "the camera flies south to South America, the second region tag lighting"
+     },
+     {
+      "at": "which",
+      "what": "a question mark bounces across the continent"
+     },
+     {
+      "at": "country",
+      "what": "every country's face looks up, hopeful"
+     },
+     {
+      "at": "airports",
+      "what": "pins start falling over the Amazon"
+     }
+    ],
+    "things": [
+     "south america",
+     "question mark",
+     "faces",
+     "pins"
+    ],
+    "chapter": "South America",
+    "hud": {
+     "step": 2,
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -62,
+       -10
+      ],
+      "s": 520
+     },
+     {
+      "at": "which",
+      "c": [
+       -60,
+       -15
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Brazil",
+       "Argentina",
+       "Chile",
+       "Peru",
+       "Bolivia",
+       "Colombia",
+       "Venezuela",
+       "Ecuador",
+       "Paraguay",
+       "Uruguay",
+       "Guyana",
+       "Suriname"
+      ],
+      "at": null,
+      "from": 0,
+      "dur": 1,
+      "noface": false
+     }
+    ],
+    "acts": [
+     {
+      "do": "question",
+      "at": "which",
+      "ll": [
+       -60,
+       -12
+      ]
+     },
+     {
+      "do": "pins",
+      "at": "airports",
+      "name": "Brazil"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sa-brazil",
+   "scene": "directed",
+   "role": "level",
+   "say": "Brazil, with {fact2}. That's {r_pct} of the American count, but more than the rest of South America put together.",
+   "events": {
+    "brazil": {
+     "word": "Brazil"
+    },
+    "american": {
+     "word": "American"
+    },
+    "thats": {
+     "word": "That's"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "south": {
+     "word": "South"
+    },
+    "together": {
+     "word": "together"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Brazil swelling across South America, its sign over the Amazon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rest",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brazil",
+      "what": "Brazil traces round its border and swells, grinning, its sign counting up"
+     },
+     {
+      "at": "american",
+      "what": "a small copy of the US sign flies in beside it, bigger"
+     },
+     {
+      "at": "thats",
+      "what": "a share tag drops beside Brazil's sign"
+     },
+     {
+      "at": "rest",
+      "what": "the rest of South America's plates pop up one by one"
+     },
+     {
+      "at": "south",
+      "what": "the plates of the rest of South America pop up with their counts"
+     },
+     {
+      "at": "together",
+      "what": "their pins pile together into one heap beside Brazil's, smaller"
+     }
+    ],
+    "things": [
+     "brazil",
+     "sign",
+     "us sign",
+     "plates",
+     "pin heaps"
+    ],
+    "hud": {
+     "card": {
+      "name": "Brazil",
+      "title": "BRAZIL"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -55,
+       -12
+      ],
+      "s": 720
+     },
+     {
+      "at": "rest",
+      "c": [
+       -62,
+       -18
+      ],
+      "s": 560
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Brazil"
+      ],
+      "at": "brazil",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "label",
+      "at": "south",
+      "name": "Argentina"
+     },
+     {
+      "do": "label",
+      "at": "south",
+      "name": "Colombia"
+     },
+     {
+      "do": "sign",
+      "at": "thats",
+      "ll": [
+       -38,
+       -18
+      ],
+      "fig": "pct",
+      "small": true
+     },
+     {
+      "do": "trace",
+      "at": "brazil",
+      "name": "Brazil"
+     },
+     {
+      "do": "sign",
+      "at": "brazil",
+      "ll": [
+       -55,
+       -9
+      ],
+      "fig": "br"
+     },
+     {
+      "do": "sign",
+      "at": "american",
+      "ll": [
+       -35,
+       8
+      ],
+      "fig": "us",
+      "small": true
+     },
+     {
+      "do": "pins",
+      "at": "rest",
+      "name": "Argentina"
+     },
+     {
+      "do": "pins",
+      "at": "rest",
+      "name": "Colombia"
+     },
+     {
+      "do": "pins",
+      "at": "rest",
+      "name": "Venezuela"
+     },
+     {
+      "do": "pins",
+      "at": "rest",
+      "name": "Chile"
+     }
+    ],
+    "fig": {
+     "br": "{fact2}",
+     "us": "{fact1}",
+     "pct": "{r_pct}"
+    }
+   },
+   "transition": "match"
+  },
+  {
+   "id": "sa-jungle",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why? In the Amazon and on Brazil's huge farms, a dirt strip is often the fastest way in.",
+   "events": {
+    "amazon": {
+     "word": "Amazon"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "farms": {
+     "word": "farms"
+    },
+    "dirt": {
+     "word": "dirt"
+    },
+    "fastest": {
+     "word": "fastest"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Jungle",
+    "place": "a red dirt airstrip cut into the Amazon rainforest beside a river and a soy farm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "fastest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "amazon",
+      "what": "the rainforest canopy, a red dirt strip cut into it beside a wide brown river"
+     },
+     {
+      "at": "huge",
+      "what": "a soybean field stretches away on the far side, a combine rolling through it"
+     },
+     {
+      "at": "farms",
+      "what": "a farm truck drives up to the strip"
+     },
+     {
+      "at": "dirt",
+      "what": "a bush plane drops over the trees"
+     },
+     {
+      "at": "fastest",
+      "what": "it lands on the red dirt, throwing up dust"
+     },
+     {
+      "at": "way",
+      "what": "a riverboat chugs past, slower"
+     }
+    ],
+    "things": [
+     "rainforest",
+     "red dirt strip",
+     "river",
+     "riverboat",
+     "soy field",
+     "combine",
+     "bush plane",
+     "truck"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "combine",
+      "at": "huge"
+     },
+     {
+      "do": "truck",
+      "at": "farms"
+     },
+     {
+      "do": "approach",
+      "at": "dirt"
+     },
+     {
+      "do": "land",
+      "at": "fastest"
+     },
+     {
+      "do": "boat",
+      "at": "way"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sa-rest",
+   "scene": "directed",
+   "role": "level",
+   "say": "Colombia and Venezuela grow a little, but the biggest grower here is small Ecuador.",
+   "events": {
+    "colombia": {
+     "word": "Colombia"
+    },
+    "venezuela": {
+     "word": "Venezuela"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "little": {
+     "word": "little"
+    },
+    "ecuador": {
+     "word": "Ecuador"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "northern South America, Colombia, Venezuela and Ecuador swelling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ecuador",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "colombia",
+      "what": "Colombia swells, grinning"
+     },
+     {
+      "at": "venezuela",
+      "what": "Venezuela swells beside it"
+     },
+     {
+      "at": "biggest",
+      "what": "the camera pushes in on the coast below them"
+     },
+     {
+      "at": "little",
+      "what": "a small plane crosses the Andes toward Ecuador"
+     },
+     {
+      "at": "ecuador",
+      "what": "Ecuador swells the most, its face beaming, its plate popping up"
+     }
+    ],
+    "things": [
+     "colombia",
+     "venezuela",
+     "ecuador",
+     "plate"
+    ],
+    "hud": {
+     "card": {
+      "name": "Ecuador",
+      "title": "ECUADOR"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -72,
+       4
+      ],
+      "s": 1000
+     },
+     {
+      "at": "ecuador",
+      "c": [
+       -78,
+       -1.5
+      ],
+      "s": 1500
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Brazil"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Colombia"
+      ],
+      "at": "colombia",
+      "from": 0,
+      "dur": 25
+     },
+     {
+      "names": [
+       "Venezuela"
+      ],
+      "at": "venezuela",
+      "from": 0,
+      "dur": 25
+     },
+     {
+      "names": [
+       "Ecuador"
+      ],
+      "at": "ecuador",
+      "from": 0,
+      "dur": 30,
+      "labels": [
+       "Ecuador"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "little",
+      "via": [
+       [
+        -74,
+        4.6
+       ],
+       [
+        -78.5,
+        -0.2
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "label",
+      "at": "colombia",
+      "name": "Colombia"
+     },
+     {
+      "do": "label",
+      "at": "venezuela",
+      "name": "Venezuela"
+     }
+    ]
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "sa-andes",
+   "scene": "directed",
+   "role": "level",
+   "say": "Down the Andes, Peru, Bolivia and Argentina all shrink.",
+   "events": {
+    "andes": {
+     "word": "Andes"
+    },
+    "peru": {
+     "word": "Peru"
+    },
+    "bolivia": {
+     "word": "Bolivia"
+    },
+    "argentina": {
+     "word": "Argentina"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Andes down the west of South America, three countries shrinking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "argentina",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "andes",
+      "what": "the camera follows the Andes south"
+     },
+     {
+      "at": "peru",
+      "what": "Peru shrinks, frowning"
+     },
+     {
+      "at": "bolivia",
+      "what": "Bolivia shrinks"
+     },
+     {
+      "at": "argentina",
+      "what": "Argentina shrinks, leaving a long dashed outline down to the tip"
+     }
+    ],
+    "things": [
+     "andes",
+     "peru",
+     "bolivia",
+     "argentina",
+     "dashed outlines"
+    ],
+    "hud": {
+     "card": {
+      "name": "Argentina",
+      "title": "ARGENTINA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -72,
+       -10
+      ],
+      "s": 900
+     },
+     {
+      "at": "argentina",
+      "c": [
+       -65,
+       -30
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Brazil",
+       "Colombia",
+       "Venezuela",
+       "Ecuador"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Peru"
+      ],
+      "at": "peru",
+      "from": 0,
+      "dur": 25
+     },
+     {
+      "names": [
+       "Bolivia"
+      ],
+      "at": "bolivia",
+      "from": 0,
+      "dur": 25
+     },
+     {
+      "names": [
+       "Argentina"
+      ],
+      "at": "argentina",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "andes",
+      "via": [
+       [
+        -77,
+        -5
+       ],
+       [
+        -70,
+        -25
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "label",
+      "at": "peru",
+      "name": "Peru"
+     },
+     {
+      "do": "label",
+      "at": "bolivia",
+      "name": "Bolivia"
+     },
+     {
+      "do": "label",
+      "at": "argentina",
+      "name": "Argentina"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "eu-cross",
+   "scene": "directed",
+   "role": "level",
+   "say": "Cross the Atlantic, and Europe does something strange.",
+   "events": {
+    "cross": {
+     "word": "Cross"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "strange": {
+     "word": "strange"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "a flight across the Atlantic to Europe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "europe",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cross",
+      "what": "a small plane sets off from Brazil across the Atlantic, its dotted trail drawing behind it"
+     },
+     {
+      "at": "atlantic",
+      "what": "it crosses the ocean north-east"
+     },
+     {
+      "at": "europe",
+      "what": "Europe comes into view, the third region tag lighting"
+     },
+     {
+      "at": "strange",
+      "what": "every European country's face looks up, puffing its cheeks"
+     }
+    ],
+    "things": [
+     "small plane",
+     "dotted trail",
+     "atlantic",
+     "europe"
+    ],
+    "chapter": "Europe",
+    "hud": {
+     "step": 3,
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -30,
+       15
+      ],
+      "s": 380
+     },
+     {
+      "at": "europe",
+      "c": [
+       10,
+       50
+      ],
+      "s": 800
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 0,
+      "dur": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "cross",
+      "via": [
+       [
+        -38,
+        -8
+       ],
+       [
+        -20,
+        20
+       ],
+       [
+        -5,
+        45
+       ]
+      ],
+      "dur": 70
+     }
+    ]
+   }
+  },
+  {
+   "id": "eu-uk",
+   "scene": "directed",
+   "role": "level",
+   "say": "The United Kingdom swells more than any other big country in Europe.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "other": {
+     "word": "other"
+    },
+    "big": {
+     "word": "big"
+    },
+    "europe": {
+     "word": "Europe"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Britain swelling over the North Sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "swells",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the camera pushes in on Britain, its border tracing round"
+     },
+     {
+      "at": "swells",
+      "what": "Britain swells over the sea, grinning, its plate popping up"
+     },
+     {
+      "at": "other",
+      "what": "a ring opens round Britain"
+     },
+     {
+      "at": "big",
+      "what": "France, Germany and Italy's faces turn to look"
+     },
+     {
+      "at": "europe",
+      "what": "Britain's swollen outline pushes out over the North Sea"
+     }
+    ],
+    "things": [
+     "united kingdom",
+     "plate",
+     "north sea",
+     "neighbours' faces"
+    ],
+    "hud": {
+     "card": {
+      "name": "United Kingdom",
+      "title": "UNITED KINGDOM"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       0,
+       52
+      ],
+      "s": 1300
+     },
+     {
+      "at": "swells",
+      "c": [
+       -2,
+       54
+      ],
+      "s": 1700
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United Kingdom"
+      ],
+      "at": "swells",
+      "from": 0,
+      "dur": 40,
+      "labels": [
+       "United Kingdom"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "ring",
+      "at": "other",
+      "ll": [
+       -2,
+       54
+      ]
+     },
+     {
+      "do": "trace",
+      "at": "united",
+      "name": "United Kingdom"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "eu-field",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why? Britain is dotted with grass airfields and old wartime bases, many now home to flying clubs.",
+   "events": {
+    "britain": {
+     "word": "Britain"
+    },
+    "grass": {
+     "word": "grass"
+    },
+    "wartime": {
+     "word": "wartime"
+    },
+    "bases": {
+     "word": "bases"
+    },
+    "flying": {
+     "word": "flying"
+    },
+    "clubs": {
+     "word": "clubs"
+    }
+   },
+   "params": {
+    "component": "Field",
+    "place": "a grass airfield in the English countryside with an old wartime hangar and a clubhouse",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "clubs",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "britain",
+      "what": "green English fields with hedgerows, a grass strip running through them"
+     },
+     {
+      "at": "grass",
+      "what": "a small plane taxis along the grass"
+     },
+     {
+      "at": "wartime",
+      "what": "an old curved wartime hangar stands at the edge of the field"
+     },
+     {
+      "at": "bases",
+      "what": "an old control tower beside it, its windows lit"
+     },
+     {
+      "at": "flying",
+      "what": "the plane takes off over the hedges"
+     },
+     {
+      "at": "clubs",
+      "what": "club members wave from the clubhouse, a flag flapping"
+     }
+    ],
+    "things": [
+     "green fields",
+     "hedgerows",
+     "grass strip",
+     "small plane",
+     "wartime hangar",
+     "control tower",
+     "clubhouse",
+     "sheep"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "taxi",
+      "at": "grass"
+     },
+     {
+      "do": "hangar",
+      "at": "wartime"
+     },
+     {
+      "do": "tower",
+      "at": "bases"
+     },
+     {
+      "do": "takeoff",
+      "at": "flying"
+     },
+     {
+      "do": "wave",
+      "at": "clubs"
+     }
+    ]
+   }
+  },
+  {
+   "id": "eu-big",
+   "scene": "directed",
+   "role": "level",
+   "say": "France, Germany and Italy puff up behind it, and Czechia and Slovakia swell in the middle.",
+   "events": {
+    "france": {
+     "word": "France"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "czechia": {
+     "word": "Czechia"
+    },
+    "slovakia": {
+     "word": "Slovakia"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "western and central Europe swelling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "czechia",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "france",
+      "what": "France swells, grinning"
+     },
+     {
+      "at": "germany",
+      "what": "Germany swells"
+     },
+     {
+      "at": "italy",
+      "what": "Italy swells down the Mediterranean"
+     },
+     {
+      "at": "czechia",
+      "what": "Czechia swells in the middle of Europe"
+     },
+     {
+      "at": "slovakia",
+      "what": "Slovakia swells beside it, the two pushing at each other"
+     }
+    ],
+    "things": [
+     "france",
+     "germany",
+     "italy",
+     "czechia",
+     "slovakia"
+    ],
+    "hud": {
+     "card": {
+      "name": "Czechia",
+      "title": "CZECHIA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       6,
+       47
+      ],
+      "s": 1100
+     },
+     {
+      "at": "czechia",
+      "c": [
+       16,
+       49.5
+      ],
+      "s": 1600
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United Kingdom"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "France"
+      ],
+      "at": "france",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Germany"
+      ],
+      "at": "germany",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Italy"
+      ],
+      "at": "italy",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Czechia"
+      ],
+      "at": "czechia",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Slovakia"
+      ],
+      "at": "slovakia",
+      "from": 0,
+      "dur": 22
+     }
+    ],
+    "acts": [
+     {
+      "do": "label",
+      "at": "france",
+      "name": "France"
+     },
+     {
+      "do": "label",
+      "at": "germany",
+      "name": "Germany"
+     },
+     {
+      "do": "label",
+      "at": "italy",
+      "name": "Italy"
+     },
+     {
+      "do": "label",
+      "at": "czechia",
+      "name": "Czechia"
+     },
+     {
+      "do": "label",
+      "at": "slovakia",
+      "name": "Slovakia"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "eu-russia",
+   "scene": "directed",
+   "role": "level",
+   "say": "And Russia, so much bigger than Britain, has fewer airports, so it collapses to a fraction of its size.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "fewer": {
+     "word": "fewer"
+    },
+    "airports": {
+     "word": "airports"
+    },
+    "collapses": {
+     "word": "collapses"
+    },
+    "fraction": {
+     "word": "fraction"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Russia shrinking beside the swollen United Kingdom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "collapses",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "the camera pulls east to Russia at its real size, huge"
+     },
+     {
+      "at": "bigger",
+      "what": "Britain's outline is lifted and laid beside Russia, tiny"
+     },
+     {
+      "at": "fewer",
+      "what": "Russia's pins drop in, fewer than Britain's"
+     },
+     {
+      "at": "airports",
+      "what": "a small plane lands near Moscow"
+     },
+     {
+      "at": "collapses",
+      "what": "Russia collapses toward its middle, crying"
+     },
+     {
+      "at": "fraction",
+      "what": "a big empty dashed outline is left round it"
+     }
+    ],
+    "things": [
+     "russia",
+     "britain's outline",
+     "pins",
+     "dashed outline"
+    ],
+    "hud": {
+     "card": {
+      "name": "Russia",
+      "title": "RUSSIA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       58
+      ],
+      "s": 400
+     },
+     {
+      "at": "collapses",
+      "c": [
+       75,
+       58
+      ],
+      "s": 470
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United Kingdom",
+       "France",
+       "Germany",
+       "Italy",
+       "Spain",
+       "Portugal",
+       "Poland",
+       "Czechia",
+       "Slovakia",
+       "Austria",
+       "Switzerland",
+       "Belgium",
+       "Netherlands",
+       "Denmark",
+       "Ireland",
+       "Norway",
+       "Sweden",
+       "Finland",
+       "Hungary",
+       "Romania",
+       "Bulgaria",
+       "Greece",
+       "Ukraine",
+       "Belarus",
+       "Lithuania",
+       "Latvia",
+       "Estonia",
+       "Serbia",
+       "Croatia",
+       "Slovenia",
+       "Bosnia and Herz.",
+       "Albania",
+       "Macedonia",
+       "Montenegro",
+       "Moldova",
+       "Iceland"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": "collapses",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "airports",
+      "via": [
+       [
+        30,
+        50
+       ],
+       [
+        37.6,
+        55.7
+       ]
+      ],
+      "dur": 30
+     },
+     {
+      "do": "lift",
+      "at": "bigger",
+      "name": "United Kingdom",
+      "to": [
+       60,
+       62
+      ]
+     },
+     {
+      "do": "pins",
+      "at": "fewer",
+      "name": "Russia"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So far, America, Brazil and Europe swell, while Canada, Russia and the Andes shrink. But one big country with a huge count is about to shrink anyway. Which one?",
+   "events": {
+    "far": {
+     "word": "far"
+    },
+    "america": {
+     "word": "America"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "swell": {
+     "word": "swell"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "andes": {
+     "word": "Andes"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "anyway": {
+     "word": "anyway"
+    },
+    "which": {
+     "word": "Which"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the half-resized world map, the Americas and Europe done",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "huge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "what": "the camera slides over the Atlantic toward the Americas"
+     },
+     {
+      "at": "america",
+      "what": "the swollen United States glows"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil glows"
+     },
+     {
+      "at": "europe",
+      "what": "Europe glows"
+     },
+     {
+      "at": "swell",
+      "what": "the three growers pulse together"
+     },
+     {
+      "at": "canada",
+      "what": "Canada's shrunken shape flashes blue"
+     },
+     {
+      "at": "russia",
+      "what": "Russia flashes blue"
+     },
+     {
+      "at": "andes",
+      "what": "the Andes countries flash blue"
+     },
+     {
+      "at": "shrink",
+      "what": "the three shrinkers dim"
+     },
+     {
+      "at": "huge",
+      "what": "the camera turns toward the bottom right of the map"
+     },
+     {
+      "at": "anyway",
+      "what": "a big question mark drops over the Indian Ocean"
+     },
+     {
+      "at": "which",
+      "what": "the question mark wobbles"
+     }
+    ],
+    "things": [
+     "world map",
+     "growers glowing",
+     "shrinkers flashing",
+     "question mark"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -30,
+       20
+      ],
+      "s": 300
+     },
+     {
+      "at": "huge",
+      "c": [
+       60,
+       0
+      ],
+      "s": 300
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America",
+       "Canada",
+       "Mexico",
+       "Cuba",
+       "Bahamas",
+       "Jamaica",
+       "Haiti",
+       "Dominican Rep.",
+       "Guatemala",
+       "Honduras",
+       "Nicaragua",
+       "Costa Rica",
+       "Panama",
+       "Belize",
+       "El Salvador",
+       "Brazil",
+       "Argentina",
+       "Chile",
+       "Peru",
+       "Bolivia",
+       "Colombia",
+       "Venezuela",
+       "Ecuador",
+       "Paraguay",
+       "Uruguay",
+       "Guyana",
+       "Suriname",
+       "United Kingdom",
+       "France",
+       "Germany",
+       "Italy",
+       "Spain",
+       "Portugal",
+       "Poland",
+       "Czechia",
+       "Slovakia",
+       "Austria",
+       "Switzerland",
+       "Belgium",
+       "Netherlands",
+       "Denmark",
+       "Ireland",
+       "Norway",
+       "Sweden",
+       "Finland",
+       "Hungary",
+       "Romania",
+       "Bulgaria",
+       "Greece",
+       "Ukraine",
+       "Belarus",
+       "Lithuania",
+       "Latvia",
+       "Estonia",
+       "Serbia",
+       "Croatia",
+       "Slovenia",
+       "Bosnia and Herz.",
+       "Albania",
+       "Macedonia",
+       "Montenegro",
+       "Moldova",
+       "Iceland",
+       "Russia"
+      ],
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "america",
+      "name": "United States of America"
+     },
+     {
+      "do": "glow",
+      "at": "brazil",
+      "name": "Brazil"
+     },
+     {
+      "do": "glow",
+      "at": "europe",
+      "name": "France"
+     },
+     {
+      "do": "glow",
+      "at": "canada",
+      "name": "Canada"
+     },
+     {
+      "do": "glow",
+      "at": "russia",
+      "name": "Russia"
+     },
+     {
+      "do": "glow",
+      "at": "andes",
+      "name": "Argentina"
+     },
+     {
+      "do": "question",
+      "at": "anyway",
+      "ll": [
+       80,
+       -10
+      ]
+     },
+     {
+      "do": "label",
+      "at": "america",
+      "name": "United States of America"
+     },
+     {
+      "do": "label",
+      "at": "russia",
+      "name": "Russia"
+     },
+     {
+      "do": "label",
+      "at": "canada",
+      "name": "Canada"
+     },
+     {
+      "do": "label",
+      "at": "brazil",
+      "name": "Brazil"
+     }
+    ]
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "af-sahara",
+   "scene": "directed",
+   "role": "level",
+   "say": "First, Africa. Across the Sahara, the desert countries shrink more than almost anywhere on the map.",
+   "events": {
+    "africa": {
+     "word": "Africa"
+    },
+    "sahara": {
+     "word": "Sahara"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "desert": {
+     "word": "desert"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "anywhere": {
+     "word": "anywhere"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Sahara across northern Africa, its countries shrinking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "desert",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "the camera flies to Africa, the fourth region tag lighting"
+     },
+     {
+      "at": "sahara",
+      "what": "a sandstorm sweeps across the north of Africa"
+     },
+     {
+      "at": "countries",
+      "what": "a small plane crosses the desert, far from any strip"
+     },
+     {
+      "at": "desert",
+      "what": "Niger, Mali, Chad, Algeria and Libya shrink, frowning"
+     },
+     {
+      "at": "shrink",
+      "what": "they shrink to small blobs inside their huge dashed outlines"
+     },
+     {
+      "at": "anywhere",
+      "what": "the sand settles over the empty desert"
+     }
+    ],
+    "things": [
+     "sahara",
+     "sandstorm",
+     "niger",
+     "mali",
+     "chad",
+     "algeria",
+     "libya"
+    ],
+    "chapter": "Africa",
+    "hud": {
+     "step": 4,
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       15,
+       5
+      ],
+      "s": 520
+     },
+     {
+      "at": "desert",
+      "c": [
+       8,
+       20
+      ],
+      "s": 700
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Niger",
+       "Mali",
+       "Chad",
+       "Algeria",
+       "Libya",
+       "Mauritania",
+       "Sudan",
+       "Egypt"
+      ],
+      "at": "desert",
+      "from": 0,
+      "dur": 45
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "countries",
+      "via": [
+       [
+        -10,
+        25
+       ],
+       [
+        20,
+        18
+       ]
+      ],
+      "dur": 50
+     },
+     {
+      "do": "sand",
+      "at": "sahara",
+      "ll": [
+       5,
+       22
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "af-desert",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why so small? Niger, Mali and Chad are enormous, but their airstrips are few and far apart.",
+   "events": {
+    "small": {
+     "word": "small"
+    },
+    "niger": {
+     "word": "Niger"
+    },
+    "chad": {
+     "word": "Chad"
+    },
+    "enormous": {
+     "word": "enormous"
+    },
+    "airstrips": {
+     "word": "airstrips"
+    },
+    "apart": {
+     "word": "apart"
+    }
+   },
+   "params": {
+    "component": "Desert",
+    "place": "a lonely sand airstrip in the Sahara dunes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "airstrips",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "small",
+      "what": "golden dunes under a white sky, one lonely sand strip in the middle"
+     },
+     {
+      "at": "niger",
+      "what": "a camel caravan walks along the dunes"
+     },
+     {
+      "at": "chad",
+      "what": "a small plane drops toward the strip"
+     },
+     {
+      "at": "enormous",
+      "what": "it lands in a cloud of sand"
+     },
+     {
+      "at": "airstrips",
+      "what": "the camera pulls back up: dunes in every direction"
+     },
+     {
+      "at": "apart",
+      "what": "far away, a second strip is a thin line in the sand"
+     }
+    ],
+    "things": [
+     "dunes",
+     "sand strip",
+     "camel caravan",
+     "small plane",
+     "far strip"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "camels",
+      "at": "niger"
+     },
+     {
+      "do": "approach",
+      "at": "chad"
+     },
+     {
+      "do": "land",
+      "at": "enormous"
+     },
+     {
+      "do": "pull",
+      "at": "airstrips"
+     },
+     {
+      "do": "farA",
+      "at": "apart"
+     }
+    ]
+   }
+  },
+  {
+   "id": "af-south",
+   "scene": "directed",
+   "role": "level",
+   "say": "In the south, South Africa grows, and Kenya grows too, with strips that fly visitors out to its parks.",
+   "events": {
+    "south": {
+     "word": "South"
+    },
+    "kenya": {
+     "word": "Kenya"
+    },
+    "visitors": {
+     "word": "visitors"
+    },
+    "strips": {
+     "word": "strips"
+    },
+    "parks": {
+     "word": "parks"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "southern and eastern Africa, South Africa and Kenya swelling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "parks",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "the camera glides south down Africa"
+     },
+     {
+      "at": "south",
+      "what": "South Africa swells, grinning, its plate popping up"
+     },
+     {
+      "at": "kenya",
+      "what": "the camera slides up to East Africa and Kenya swells"
+     },
+     {
+      "at": "visitors",
+      "what": "a small plane flies from Nairobi out over the savanna"
+     },
+     {
+      "at": "strips",
+      "what": "airport pins drop onto Kenya"
+     },
+     {
+      "at": "parks",
+      "what": "it lands at a strip in the grassland, giraffes beside it"
+     }
+    ],
+    "things": [
+     "south africa",
+     "kenya",
+     "plate",
+     "small plane",
+     "giraffes"
+    ],
+    "hud": {
+     "card": {
+      "name": "Kenya",
+      "title": "KENYA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       25,
+       -20
+      ],
+      "s": 650
+     },
+     {
+      "at": "kenya",
+      "c": [
+       37,
+       0
+      ],
+      "s": 1000
+     },
+     {
+      "at": "parks",
+      "c": [
+       35.5,
+       -1.3
+      ],
+      "s": 1500
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Niger",
+       "Mali",
+       "Chad",
+       "Algeria",
+       "Libya",
+       "Mauritania",
+       "Sudan",
+       "Egypt"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "South Africa"
+      ],
+      "at": "south",
+      "from": 0,
+      "dur": 30,
+      "labels": [
+       "South Africa"
+      ]
+     },
+     {
+      "names": [
+       "Kenya"
+      ],
+      "at": "kenya",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "pins",
+      "at": "strips",
+      "name": "Kenya"
+     },
+     {
+      "do": "plane",
+      "at": "visitors",
+      "via": [
+       [
+        36.8,
+        -1.3
+       ],
+       [
+        35.1,
+        -1.4
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "giraffe",
+      "at": "parks",
+      "ll": [
+       35.0,
+       -1.5
+      ]
+     },
+     {
+      "do": "label",
+      "at": "kenya",
+      "name": "Kenya"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "af-me",
+   "scene": "directed",
+   "role": "level",
+   "say": "Across the Red Sea, Saudi Arabia and Iran shrink, while little Israel and Bahrain grow.",
+   "events": {
+    "sea": {
+     "word": "Sea"
+    },
+    "arabia": {
+     "word": "Arabia"
+    },
+    "iran": {
+     "word": "Iran"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "israel": {
+     "word": "Israel"
+    },
+    "bahrain": {
+     "word": "Bahrain"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Middle East, the big desert countries shrinking, the small ones growing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "israel",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sea",
+      "what": "the camera crosses the Red Sea to Arabia"
+     },
+     {
+      "at": "arabia",
+      "what": "Saudi Arabia shrinks, frowning"
+     },
+     {
+      "at": "iran",
+      "what": "Iran shrinks"
+     },
+     {
+      "at": "shrink",
+      "what": "their dashed real outlines stay round them, empty"
+     },
+     {
+      "at": "israel",
+      "what": "Israel swells on the Mediterranean coast"
+     },
+     {
+      "at": "bahrain",
+      "what": "Bahrain swells out of the Gulf, a magnifier opening on it"
+     }
+    ],
+    "things": [
+     "saudi arabia",
+     "iran",
+     "israel",
+     "bahrain",
+     "magnifier"
+    ],
+    "hud": {
+     "card": {
+      "name": "Bahrain",
+      "title": "BAHRAIN"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       45,
+       26
+      ],
+      "s": 900
+     },
+     {
+      "at": "israel",
+      "c": [
+       37,
+       31
+      ],
+      "s": 1400
+     },
+     {
+      "at": "bahrain",
+      "c": [
+       48,
+       27
+      ],
+      "s": 1100
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Niger",
+       "Mali",
+       "Chad",
+       "Algeria",
+       "Libya",
+       "Mauritania",
+       "Sudan",
+       "Egypt",
+       "South Africa",
+       "Kenya",
+       "Namibia",
+       "Botswana",
+       "Zimbabwe",
+       "Tanzania",
+       "Zambia",
+       "Angola",
+       "Mozambique"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Saudi Arabia"
+      ],
+      "at": "arabia",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Iran"
+      ],
+      "at": "iran",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Israel"
+      ],
+      "at": "israel",
+      "from": 0,
+      "dur": 25
+     },
+     {
+      "names": [
+       "Bahrain"
+      ],
+      "at": "bahrain",
+      "from": 0,
+      "dur": 25
+     }
+    ],
+    "acts": [
+     {
+      "do": "mag",
+      "at": "bahrain",
+      "ll": [
+       50.55,
+       26.05
+      ]
+     },
+     {
+      "do": "label",
+      "at": "arabia",
+      "name": "Saudi Arabia"
+     },
+     {
+      "do": "label",
+      "at": "iran",
+      "name": "Iran"
+     },
+     {
+      "do": "label",
+      "at": "israel",
+      "name": "Israel"
+     },
+     {
+      "do": "label",
+      "at": "bahrain",
+      "name": "Bahrain"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "as-intro",
+   "scene": "directed",
+   "role": "turn",
+   "say": "Now Asia, home to most of the world's people. Surely China and India grow?",
+   "events": {
+    "asia": {
+     "word": "Asia"
+    },
+    "people": {
+     "word": "people"
+    },
+    "china": {
+     "word": "China"
+    },
+    "india": {
+     "word": "India"
+    },
+    "grow": {
+     "word": "grow"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Asia at its real size, crowds filling China and India",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "china",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "asia",
+      "what": "the camera flies east to Asia, the fifth region tag lighting"
+     },
+     {
+      "at": "people",
+      "what": "crowds of tiny people fill China and India"
+     },
+     {
+      "at": "china",
+      "what": "China looks up, hopeful"
+     },
+     {
+      "at": "india",
+      "what": "India looks up too"
+     },
+     {
+      "at": "grow",
+      "what": "a question mark hangs between them"
+     }
+    ],
+    "things": [
+     "asia",
+     "crowds",
+     "china",
+     "india",
+     "question mark"
+    ],
+    "chapter": "Asia",
+    "hud": {
+     "step": 5,
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       95,
+       30
+      ],
+      "s": 500
+     },
+     {
+      "at": "china",
+      "c": [
+       92,
+       28
+      ],
+      "s": 650
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Saudi Arabia",
+       "Iran",
+       "Israel",
+       "Bahrain",
+       "Iraq",
+       "Syria",
+       "Jordan",
+       "Oman",
+       "Yemen",
+       "United Arab Emirates",
+       "Qatar",
+       "Kuwait",
+       "Turkey",
+       "Niger",
+       "Mali",
+       "Chad",
+       "Algeria",
+       "Libya",
+       "Mauritania",
+       "Sudan",
+       "Egypt",
+       "South Africa",
+       "Kenya",
+       "Namibia",
+       "Botswana",
+       "Zimbabwe",
+       "Tanzania",
+       "Zambia",
+       "Angola",
+       "Mozambique"
+      ],
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "crowd",
+      "at": "people",
+      "name": "China"
+     },
+     {
+      "do": "crowd",
+      "at": "people",
+      "name": "India"
+     },
+     {
+      "do": "question",
+      "at": "grow",
+      "ll": [
+       92,
+       30
+      ]
+     },
+     {
+      "do": "label",
+      "at": "china",
+      "name": "China"
+     },
+     {
+      "do": "label",
+      "at": "india",
+      "name": "India"
+     }
+    ]
+   }
+  },
+  {
+   "id": "as-shrink",
+   "scene": "directed",
+   "role": "level",
+   "say": "They both shrink, to well under their real size.",
+   "events": {
+    "both": {
+     "word": "both"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "well": {
+     "word": "well"
+    },
+    "real": {
+     "word": "real"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "China and India shrinking inside their real outlines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "real",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "both",
+      "what": "China and India both start to shrink, their crowds squeezing in"
+     },
+     {
+      "at": "shrink",
+      "what": "they frown as they shrink inside their dashed outlines"
+     },
+     {
+      "at": "well",
+      "what": "their plates pop up with their counts"
+     },
+     {
+      "at": "real",
+      "what": "the dashed real outlines glow round the shrunken shapes"
+     }
+    ],
+    "things": [
+     "china",
+     "india",
+     "plates",
+     "dashed outlines"
+    ],
+    "hud": {
+     "card": {
+      "name": "China",
+      "title": "CHINA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       92,
+       28
+      ],
+      "s": 650
+     },
+     {
+      "at": "real",
+      "c": [
+       100,
+       32
+      ],
+      "s": 850
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Saudi Arabia",
+       "Iran",
+       "Israel",
+       "Bahrain",
+       "Iraq",
+       "Syria",
+       "Jordan",
+       "Oman",
+       "Yemen",
+       "United Arab Emirates",
+       "Qatar",
+       "Kuwait",
+       "Turkey",
+       "Niger",
+       "Mali",
+       "Chad",
+       "Algeria",
+       "Libya",
+       "Mauritania",
+       "Sudan",
+       "Egypt",
+       "South Africa",
+       "Kenya",
+       "Namibia",
+       "Botswana",
+       "Zimbabwe",
+       "Tanzania",
+       "Zambia",
+       "Angola",
+       "Mozambique"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "China",
+       "India"
+      ],
+      "at": "both",
+      "from": 0,
+      "dur": 45,
+      "labels": [
+       "China",
+       "India"
+      ]
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "as-why",
+   "scene": "directed",
+   "role": "level",
+   "say": "Why? This rule counts places to land, not passengers. A giant airport counts once, just like a grass strip.",
+   "events": {
+    "rule": {
+     "word": "rule"
+    },
+    "places": {
+     "word": "places"
+    },
+    "passengers": {
+     "word": "passengers"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "once": {
+     "word": "once"
+    },
+    "grass": {
+     "word": "grass"
+    },
+    "strip": {
+     "word": "strip"
+    }
+   },
+   "params": {
+    "component": "Terminal",
+    "place": "a giant airport terminal next to a grass strip, each with a tally board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "strip",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rule",
+      "what": "the giant airport again, jets lined up at a long terminal"
+     },
+     {
+      "at": "places",
+      "what": "crowds of passengers stream into the terminal"
+     },
+     {
+      "at": "passengers",
+      "what": "a jet takes off full"
+     },
+     {
+      "at": "giant",
+      "what": "a single tick mark is chalked on the board under the giant airport"
+     },
+     {
+      "at": "once",
+      "what": "the tick mark bounces"
+     },
+     {
+      "at": "grass",
+      "what": "the camera slides right to the farm's grass strip"
+     },
+     {
+      "at": "strip",
+      "what": "it gets one tick mark too, the same"
+     }
+    ],
+    "things": [
+     "terminal",
+     "jets",
+     "passengers",
+     "tally board",
+     "grass strip"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "jets",
+      "at": "rule"
+     },
+     {
+      "do": "crowd",
+      "at": "places"
+     },
+     {
+      "do": "takeoff",
+      "at": "passengers"
+     },
+     {
+      "do": "tick",
+      "at": "giant"
+     },
+     {
+      "do": "pan",
+      "at": "grass"
+     },
+     {
+      "do": "tickB",
+      "at": "strip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "as-east",
+   "scene": "directed",
+   "role": "level",
+   "say": "Japan, South Korea and the Philippines grow, but Mongolia almost disappears.",
+   "events": {
+    "japan": {
+     "word": "Japan"
+    },
+    "korea": {
+     "word": "Korea"
+    },
+    "philippines": {
+     "word": "Philippines"
+    },
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "disappears": {
+     "word": "disappears"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "East Asia, the islands growing and Mongolia shrinking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "mongolia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "japan",
+      "what": "the camera sweeps out to East Asia: Japan swells, grinning"
+     },
+     {
+      "at": "korea",
+      "what": "South Korea swells"
+     },
+     {
+      "at": "philippines",
+      "what": "the Philippines swell out of the sea"
+     },
+     {
+      "at": "mongolia",
+      "what": "Mongolia shrinks, frowning"
+     },
+     {
+      "at": "disappears",
+      "what": "it shrinks to a small blob in a huge empty outline"
+     }
+    ],
+    "things": [
+     "japan",
+     "south korea",
+     "philippines",
+     "mongolia"
+    ],
+    "hud": {
+     "card": {
+      "name": "Mongolia",
+      "title": "MONGOLIA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       130,
+       30
+      ],
+      "s": 800
+     },
+     {
+      "at": "mongolia",
+      "c": [
+       108,
+       44
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "China",
+       "India"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Japan"
+      ],
+      "at": "japan",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "South Korea"
+      ],
+      "at": "korea",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Philippines"
+      ],
+      "at": "philippines",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Mongolia"
+      ],
+      "at": "mongolia",
+      "from": 0,
+      "dur": 40,
+      "labels": [
+       "Mongolia"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "label",
+      "at": "korea",
+      "name": "South Korea"
+     },
+     {
+      "do": "label",
+      "at": "japan",
+      "name": "Japan"
+     },
+     {
+      "do": "label",
+      "at": "philippines",
+      "name": "Philippines"
+     }
+    ]
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "as-kaz",
+   "scene": "directed",
+   "role": "level",
+   "say": "Kazakhstan, the biggest landlocked country, shrinks hard too.",
+   "events": {
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "landlocked": {
+     "word": "landlocked"
+    },
+    "hard": {
+     "word": "hard"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Kazakhstan in Central Asia shrinking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hard",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kazakhstan",
+      "what": "the camera slides west to Kazakhstan in the middle of Asia"
+     },
+     {
+      "at": "biggest",
+      "what": "its border traces round, huge"
+     },
+     {
+      "at": "landlocked",
+      "what": "no sea anywhere round it"
+     },
+     {
+      "at": "hard",
+      "what": "it shrinks hard, frowning, its plate popping up"
+     }
+    ],
+    "things": [
+     "kazakhstan",
+     "plate",
+     "dashed outline"
+    ],
+    "hud": {
+     "card": {
+      "name": "Kazakhstan",
+      "title": "KAZAKHSTAN"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       75,
+       45
+      ],
+      "s": 800
+     },
+     {
+      "at": "hard",
+      "c": [
+       68,
+       48
+      ],
+      "s": 1000
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "China",
+       "India",
+       "Mongolia",
+       "Japan",
+       "South Korea",
+       "Philippines"
+      ],
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Kazakhstan"
+      ],
+      "at": "hard",
+      "from": 0,
+      "dur": 35,
+      "labels": [
+       "Kazakhstan"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "trace",
+      "at": "biggest",
+      "name": "Kazakhstan"
+     }
+    ],
+    "moment": "none: 'landlocked' only describes Kazakhstan (no sea round it); nothing on the map closes or floods, the country shrinks by the sized-by kit"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "as-maldives",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the Maldives? Its islands are so small that a few runways make it balloon. One island is almost all runway.",
+   "events": {
+    "maldives": {
+     "word": "Maldives"
+    },
+    "islands": {
+     "word": "islands"
+    },
+    "small": {
+     "word": "small"
+    },
+    "runways": {
+     "word": "runways"
+    },
+    "balloon": {
+     "word": "balloon"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "runway": {
+     "word": "runway"
+    }
+   },
+   "params": {
+    "component": "Island",
+    "place": "a Maldives atoll, a tiny island that is almost all runway",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "runway",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "maldives",
+      "what": "a turquoise sea, a ring of tiny islands"
+     },
+     {
+      "at": "islands",
+      "what": "palm trees sway on a sandbar island"
+     },
+     {
+      "at": "small",
+      "what": "a seaplane skims down beside it"
+     },
+     {
+      "at": "runways",
+      "what": "the camera slides to a long thin island that is nearly all runway"
+     },
+     {
+      "at": "balloon",
+      "what": "a jet comes in to land"
+     },
+     {
+      "at": "almost",
+      "what": "it lands, the runway ending right at the water"
+     },
+     {
+      "at": "runway",
+      "what": "it stops just short of the sea, spray in the air"
+     }
+    ],
+    "things": [
+     "turquoise sea",
+     "palm islands",
+     "seaplane",
+     "runway island",
+     "jet"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "palms",
+      "at": "islands"
+     },
+     {
+      "do": "seaplane",
+      "at": "small"
+     },
+     {
+      "do": "pan",
+      "at": "runways"
+     },
+     {
+      "do": "approach",
+      "at": "balloon"
+     },
+     {
+      "do": "land",
+      "at": "almost"
+     },
+     {
+      "do": "stop",
+      "at": "runway"
+     }
+    ]
+   }
+  },
+  {
+   "id": "oc-aus",
+   "scene": "directed",
+   "role": "level",
+   "say": "Finally, Oceania. Australia has more airports than almost any country. So surely it grows?",
+   "events": {
+    "oceania": {
+     "word": "Oceania"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "airports": {
+     "word": "airports"
+    },
+    "surely": {
+     "word": "surely"
+    },
+    "grows": {
+     "word": "grows"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Australia at its real size filling with pins",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "airports",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "oceania",
+      "what": "the camera flies down to Australia, the last region tag lighting"
+     },
+     {
+      "at": "australia",
+      "what": "Australia's border traces round"
+     },
+     {
+      "at": "airports",
+      "what": "pins rain onto Australia, its plate popping up with its count"
+     },
+     {
+      "at": "surely",
+      "what": "Australia grins, ready"
+     },
+     {
+      "at": "grows",
+      "what": "it swells a little"
+     }
+    ],
+    "things": [
+     "australia",
+     "pins",
+     "plate"
+    ],
+    "chapter": "Oceania",
+    "hud": {
+     "step": 6,
+     "card": {
+      "name": "Australia",
+      "title": "AUSTRALIA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       140,
+       -20
+      ],
+      "s": 600
+     },
+     {
+      "at": "airports",
+      "c": [
+       134,
+       -25
+      ],
+      "s": 780
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "except": [
+       "Australia",
+       "Papua New Guinea",
+       "New Zealand",
+       "Fiji",
+       "Vanuatu",
+       "Solomon Is.",
+       "Indonesia"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "trace",
+      "at": "australia",
+      "name": "Australia"
+     },
+     {
+      "do": "pins",
+      "at": "airports",
+      "name": "Australia"
+     },
+     {
+      "do": "label",
+      "at": "airports",
+      "name": "Australia"
+     }
+    ]
+   }
+  },
+  {
+   "id": "oc-shrink",
+   "scene": "directed",
+   "role": "level",
+   "say": "No. It shrinks.",
+   "events": {
+    "no": {
+     "word": "No"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Australia shrinking inside its real outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shrinks",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "no",
+      "what": "Australia's grin drops"
+     },
+     {
+      "at": "shrinks",
+      "what": "it shrinks, frowning, inside its dashed outline"
+     }
+    ],
+    "things": [
+     "australia",
+     "dashed outline"
+    ],
+    "hud": {
+     "card": {
+      "name": "Australia",
+      "title": "AUSTRALIA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       134,
+       -25
+      ],
+      "s": 780
+     },
+     {
+      "at": "shrinks",
+      "c": [
+       134,
+       -25
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "except": [
+       "Australia",
+       "Papua New Guinea",
+       "New Zealand",
+       "Fiji",
+       "Vanuatu",
+       "Solomon Is.",
+       "Indonesia"
+      ]
+     },
+     {
+      "names": [
+       "Australia"
+      ],
+      "at": "shrinks",
+      "from": 0,
+      "dur": 30,
+      "labels": [
+       "Australia"
+      ]
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "oc-outback",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its outback cattle stations have strips where the flying doctor lands, but the land is so big they barely cover it.",
+   "events": {
+    "outback": {
+     "word": "outback"
+    },
+    "cattle": {
+     "word": "cattle"
+    },
+    "strips": {
+     "word": "strips"
+    },
+    "doctor": {
+     "word": "doctor"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "big": {
+     "word": "big"
+    },
+    "barely": {
+     "word": "barely"
+    }
+   },
+   "params": {
+    "component": "Outback",
+    "place": "an outback cattle station's red dirt strip under a huge sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "doctor",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "outback",
+      "what": "red outback earth, a homestead with a windmill and a dirt strip"
+     },
+     {
+      "at": "cattle",
+      "what": "cattle wander past the windmill"
+     },
+     {
+      "at": "strips",
+      "what": "a white plane with a red stripe drops toward the strip"
+     },
+     {
+      "at": "doctor",
+      "what": "it lands, red dust rolling behind it"
+     },
+     {
+      "at": "lands",
+      "what": "the doctor steps out with a bag, a rancher hurrying over"
+     },
+     {
+      "at": "big",
+      "what": "the camera rises: red land to the horizon"
+     },
+     {
+      "at": "barely",
+      "what": "kangaroos bound away across the empty land"
+     }
+    ],
+    "things": [
+     "red earth",
+     "homestead",
+     "windmill",
+     "dirt strip",
+     "flying doctor plane",
+     "cattle",
+     "kangaroos",
+     "rancher"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "cows",
+      "at": "cattle"
+     },
+     {
+      "do": "approach",
+      "at": "strips"
+     },
+     {
+      "do": "land",
+      "at": "doctor"
+     },
+     {
+      "do": "doctor",
+      "at": "lands"
+     },
+     {
+      "do": "pull",
+      "at": "big"
+     },
+     {
+      "do": "roos",
+      "at": "barely"
+     }
+    ]
+   }
+  },
+  {
+   "id": "oc-png",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now look just north of Australia, at Papua New Guinea.",
+   "events": {
+    "look": {
+     "word": "look"
+    },
+    "north": {
+     "word": "north"
+    },
+    "papua": {
+     "word": "Papua"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the island of New Guinea north of Australia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "papua",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "look",
+      "what": "the camera rises north off Australia"
+     },
+     {
+      "at": "north",
+      "what": "the island of New Guinea comes into view"
+     },
+     {
+      "at": "papua",
+      "what": "Papua New Guinea's eastern half traces round, its face curious"
+     }
+    ],
+    "things": [
+     "new guinea",
+     "papua new guinea",
+     "torres strait"
+    ],
+    "hud": {
+     "card": {
+      "name": "Papua New Guinea",
+      "title": "PAPUA NEW GUINEA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       138,
+       -18
+      ],
+      "s": 900
+     },
+     {
+      "at": "papua",
+      "c": [
+       146,
+       -6
+      ],
+      "s": 1600
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "except": [
+       "Papua New Guinea",
+       "Indonesia"
+      ]
+     }
+    ],
+    "acts": [
+     {
+      "do": "trace",
+      "at": "papua",
+      "name": "Papua New Guinea"
+     },
+     {
+      "do": "label",
+      "at": "papua",
+      "name": "Papua New Guinea"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "oc-strips",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its mountains and jungle cut many villages off from any road, so small planes land on steep grass strips.",
+   "events": {
+    "mountains": {
+     "word": "mountains"
+    },
+    "jungle": {
+     "word": "jungle"
+    },
+    "villages": {
+     "word": "villages"
+    },
+    "road": {
+     "word": "road"
+    },
+    "planes": {
+     "word": "planes"
+    },
+    "land": {
+     "word": "land"
+    },
+    "steep": {
+     "word": "steep"
+    }
+   },
+   "params": {
+    "component": "Mountain",
+    "place": "a steep grass airstrip on a mountainside in Papua New Guinea's highlands",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "steep",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mountains",
+      "what": "the steep jungle mountainside again, clouds drifting over the ridges"
+     },
+     {
+      "at": "jungle",
+      "what": "the jungle sways"
+     },
+     {
+      "at": "villages",
+      "what": "a village of stilt houses on a ridge"
+     },
+     {
+      "at": "road",
+      "what": "a track ends in the trees, going nowhere"
+     },
+     {
+      "at": "planes",
+      "what": "a small plane drops in over the ridge"
+     },
+     {
+      "at": "land",
+      "what": "it touches down uphill on the steep strip"
+     },
+     {
+      "at": "steep",
+      "what": "it brakes to a stop at the top, villagers running over with sacks"
+     }
+    ],
+    "things": [
+     "mountain ridges",
+     "jungle",
+     "stilt houses",
+     "track ending",
+     "small plane",
+     "steep grass strip",
+     "villagers"
+    ],
+    "hud": {
+     "card": false
+    },
+    "acts": [
+     {
+      "do": "village",
+      "at": "villages"
+     },
+     {
+      "do": "track",
+      "at": "road"
+     },
+     {
+      "do": "approach",
+      "at": "planes"
+     },
+     {
+      "do": "land",
+      "at": "land"
+     },
+     {
+      "do": "stop",
+      "at": "steep"
+     }
+    ]
+   }
+  },
+  {
+   "id": "oc-payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "Papua New Guinea has more airports than China. So on our map, it grows bigger than China itself.",
+   "events": {
+    "papua": {
+     "word": "Papua"
+    },
+    "more": {
+     "word": "more"
+    },
+    "airports": {
+     "word": "airports"
+    },
+    "china": {
+     "word": "China"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "itself": {
+     "word": "itself"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Papua New Guinea swelling while China, shrunk, sits far to the north",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "grows",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "papua",
+      "what": "back on the map, Papua New Guinea glows, its pins raining in"
+     },
+     {
+      "at": "more",
+      "what": "its plate pops up with its count"
+     },
+     {
+      "at": "airports",
+      "what": "fewer pins rain onto China"
+     },
+     {
+      "at": "china",
+      "what": "China's plate pops up far to the north-west, its count a little lower"
+     },
+     {
+      "at": "grows",
+      "what": "Papua New Guinea swells, grinning, as the camera pulls back"
+     },
+     {
+      "at": "itself",
+      "what": "it sits bigger than the shrunken China across the sea, both plates up"
+     }
+    ],
+    "things": [
+     "papua new guinea",
+     "plates",
+     "pins",
+     "china"
+    ],
+    "hud": {
+     "card": {
+      "name": "Papua New Guinea",
+      "title": "PAPUA NEW GUINEA"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       146,
+       -6
+      ],
+      "s": 1400
+     },
+     {
+      "at": "grows",
+      "c": [
+       130,
+       5
+      ],
+      "s": 520
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "except": [
+       "Papua New Guinea"
+      ]
+     },
+     {
+      "names": [
+       "Papua New Guinea"
+      ],
+      "at": "grows",
+      "from": 0,
+      "dur": 40,
+      "labels": []
+     }
+    ],
+    "acts": [
+     {
+      "do": "pins",
+      "at": "airports",
+      "name": "China"
+     },
+     {
+      "do": "pins",
+      "at": "papua",
+      "name": "Papua New Guinea"
+     },
+     {
+      "do": "label",
+      "at": "more",
+      "name": "Papua New Guinea"
+     },
+     {
+      "do": "label",
+      "at": "china",
+      "name": "China"
+     }
+    ]
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "oc-islands",
+   "scene": "directed",
+   "role": "level",
+   "say": "Around it, New Zealand, Fiji, Vanuatu and the Marshall Islands puff up out of the Pacific.",
+   "events": {
+    "zealand": {
+     "word": "Zealand"
+    },
+    "fiji": {
+     "word": "Fiji"
+    },
+    "vanuatu": {
+     "word": "Vanuatu"
+    },
+    "marshall": {
+     "word": "Marshall"
+    },
+    "pacific": {
+     "word": "Pacific"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the South Pacific, island countries swelling out of the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "marshall",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zealand",
+      "what": "New Zealand swells, grinning"
+     },
+     {
+      "at": "fiji",
+      "what": "Fiji swells out of the sea"
+     },
+     {
+      "at": "vanuatu",
+      "what": "Vanuatu swells"
+     },
+     {
+      "at": "marshall",
+      "what": "the Marshall Islands swell, a magnifier opening on them"
+     },
+     {
+      "at": "pacific",
+      "what": "a small plane hops across the Pacific between them"
+     }
+    ],
+    "things": [
+     "new zealand",
+     "fiji",
+     "vanuatu",
+     "marshall islands",
+     "magnifier",
+     "small plane"
+    ],
+    "hud": {
+     "card": {
+      "name": "Fiji",
+      "title": "FIJI"
+     }
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       170,
+       -20
+      ],
+      "s": 650
+     },
+     {
+      "at": "marshall",
+      "c": [
+       168,
+       -2
+      ],
+      "s": 700
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "except": [
+       "New Zealand",
+       "Fiji",
+       "Vanuatu",
+       "Marshall Is."
+      ]
+     },
+     {
+      "names": [
+       "New Zealand"
+      ],
+      "at": "zealand",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Fiji"
+      ],
+      "at": "fiji",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Vanuatu"
+      ],
+      "at": "vanuatu",
+      "from": 0,
+      "dur": 22
+     },
+     {
+      "names": [
+       "Marshall Is."
+      ],
+      "at": "marshall",
+      "from": 0,
+      "dur": 22
+     }
+    ],
+    "acts": [
+     {
+      "do": "mag",
+      "at": "marshall",
+      "ll": [
+       171.2,
+       7.1
+      ]
+     },
+     {
+      "do": "plane",
+      "at": "pacific",
+      "via": [
+       [
+        174,
+        -38
+       ],
+       [
+        178,
+        -18
+       ],
+       [
+        168,
+        -16
+       ],
+       [
+        171,
+        7
+       ]
+      ],
+      "dur": 50
+     },
+     {
+      "do": "label",
+      "at": "zealand",
+      "name": "New Zealand"
+     },
+     {
+      "do": "label",
+      "at": "fiji",
+      "name": "Fiji"
+     },
+     {
+      "do": "label",
+      "at": "vanuatu",
+      "name": "Vanuatu"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "yours",
+   "scene": "directed",
+   "role": "level",
+   "say": "And yours? On this map, small busy countries tend to swell, while huge empty ones tend to shrink. Find your country and check.",
+   "events": {
+    "yours": {
+     "word": "yours"
+    },
+    "small": {
+     "word": "small"
+    },
+    "busy": {
+     "word": "busy"
+    },
+    "swell": {
+     "word": "swell"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "find": {
+     "word": "Find"
+    },
+    "check": {
+     "word": "check"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the resized world, a magnifying glass searching it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "huge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yours",
+      "what": "a magnifying glass sweeps in over the resized world"
+     },
+     {
+      "at": "small",
+      "what": "the small swollen countries of Europe pulse red"
+     },
+     {
+      "at": "busy",
+      "what": "planes criss-cross over them"
+     },
+     {
+      "at": "swell",
+      "what": "their faces grin"
+     },
+     {
+      "at": "huge",
+      "what": "the camera swings east to the shrunken giants of Asia and the Sahara"
+     },
+     {
+      "at": "empty",
+      "what": "they flash blue in their empty dashed outlines"
+     },
+     {
+      "at": "shrink",
+      "what": "their faces frown"
+     },
+     {
+      "at": "find",
+      "what": "the glass stops and hovers"
+     },
+     {
+      "at": "check",
+      "what": "a pin drops into the glass"
+     }
+    ],
+    "things": [
+     "world map",
+     "magnifying glass",
+     "small growers",
+     "big shrinkers",
+     "planes"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       0,
+       40
+      ],
+      "s": 420
+     },
+     {
+      "at": "huge",
+      "c": [
+       60,
+       30
+      ],
+      "s": 420
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "glass",
+      "at": "yours"
+     },
+     {
+      "do": "glow",
+      "at": "small",
+      "name": "Germany"
+     },
+     {
+      "do": "plane",
+      "at": "busy",
+      "via": [
+       [
+        -5,
+        52
+       ],
+       [
+        12,
+        48
+       ],
+       [
+        20,
+        42
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "glow",
+      "at": "huge",
+      "name": "Russia"
+     },
+     {
+      "do": "glow",
+      "at": "empty",
+      "name": "Niger"
+     },
+     {
+      "do": "ring",
+      "at": "find",
+      "ll": [
+       40,
+       30
+      ]
+     },
+     {
+      "do": "pins",
+      "at": "check",
+      "name": "Kazakhstan"
+     }
+    ]
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "top-q",
+   "scene": "directed",
+   "role": "level",
+   "say": "When the whole world is resized, who ends up the biggest?",
+   "events": {
+    "whole": {
+     "word": "whole"
+    },
+    "resized": {
+     "word": "resized"
+    },
+    "biggest": {
+     "word": "biggest"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole world map, every country resized",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "biggest",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "whole",
+      "what": "the camera pulls back to the whole resized world"
+     },
+     {
+      "at": "resized",
+      "what": "every country settles into its new size, faces on"
+     },
+     {
+      "at": "biggest",
+      "what": "a spotlight sweeps across the map"
+     }
+    ],
+    "things": [
+     "world map",
+     "every country",
+     "spotlight"
+    ],
+    "chapter": "The top three",
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       0
+      ],
+      "s": 360
+     },
+     {
+      "at": "biggest",
+      "c": [
+       10,
+       15
+      ],
+      "s": 300
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "spot",
+      "at": "biggest"
+     }
+    ]
+   }
+  },
+  {
+   "id": "top-three",
+   "scene": "directed",
+   "role": "level",
+   "say": "Biggest of all is the United States, then Brazil, and then Australia, still a giant even after it shrank.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "even": {
+     "word": "even"
+    },
+    "shrank": {
+     "word": "shrank"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the resized world, the three biggest lit gold, silver and bronze",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "giant",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the US lights up gold, a podium step rising under its plate"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil lights up silver"
+     },
+     {
+      "at": "australia",
+      "what": "Australia lights up bronze"
+     },
+     {
+      "at": "giant",
+      "what": "the camera pushes toward Australia"
+     },
+     {
+      "at": "even",
+      "what": "Australia's shrunken shape bounces"
+     },
+     {
+      "at": "shrank",
+      "what": "Australia's dashed real outline flashes round it"
+     }
+    ],
+    "things": [
+     "united states",
+     "brazil",
+     "australia",
+     "podium plates"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -30,
+       5
+      ],
+      "s": 300
+     },
+     {
+      "at": "giant",
+      "c": [
+       120,
+       -15
+      ],
+      "s": 420
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "even",
+      "name": "Australia"
+     },
+     {
+      "do": "medal",
+      "at": "united",
+      "name": "United States of America",
+      "rank": "gold"
+     },
+     {
+      "do": "medal",
+      "at": "brazil",
+      "name": "Brazil",
+      "rank": "silver"
+     },
+     {
+      "do": "medal",
+      "at": "australia",
+      "name": "Australia",
+      "rank": "bronze"
+     },
+     {
+      "do": "ghostflash",
+      "at": "shrank",
+      "name": "Australia"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "top-back",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now let every country fall back to its real size, and the map you know comes home.",
+   "events": {
+    "every": {
+     "word": "every"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "real": {
+     "word": "real"
+    },
+    "map": {
+     "word": "map"
+    },
+    "home": {
+     "word": "home"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the world map going back to its real shape",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "map",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "every country's face looks up"
+     },
+     {
+      "at": "fall",
+      "what": "every country falls back toward its real size"
+     },
+     {
+      "at": "real",
+      "what": "the dashed outlines fill in again"
+     },
+     {
+      "at": "map",
+      "what": "the familiar world map, every country back"
+     },
+     {
+      "at": "home",
+      "what": "planes take off from every continent at once"
+     }
+    ],
+    "things": [
+     "world map",
+     "every country",
+     "planes"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       15
+      ],
+      "s": 300
+     },
+     {
+      "at": "map",
+      "c": [
+       10,
+       18
+      ],
+      "s": 320
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "to": 0,
+      "back": "fall"
+     }
+    ],
+    "acts": [
+     {
+      "do": "plane",
+      "at": "home",
+      "via": [
+       [
+        -100,
+        40
+       ],
+       [
+        -40,
+        50
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "plane",
+      "at": "home",
+      "via": [
+       [
+        -50,
+        -10
+       ],
+       [
+        10,
+        10
+       ]
+      ],
+      "dur": 40
+     },
+     {
+      "do": "plane",
+      "at": "home",
+      "via": [
+       [
+        135,
+        -25
+       ],
+       [
+        110,
+        5
+       ]
+      ],
+      "dur": 40
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "level",
+   "say": "Every count was hiding in plain sight, on the map all along. So, did your country grow or shrink? Tell us below.",
+   "events": {
+    "count": {
+     "word": "count"
+    },
+    "hiding": {
+     "word": "hiding"
+    },
+    "plain": {
+     "word": "plain"
+    },
+    "map": {
+     "word": "map"
+    },
+    "country": {
+     "word": "country"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "tell": {
+     "word": "Tell"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the world map again, the United States starting to swell",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "tell",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "count",
+      "what": "airport pins pop up across every continent"
+     },
+     {
+      "at": "hiding",
+      "what": "a magnifying glass sweeps across the map"
+     },
+     {
+      "at": "plain",
+      "what": "more pins pop up across Asia"
+     },
+     {
+      "at": "map",
+      "what": "the glass stops over Europe"
+     },
+     {
+      "at": "country",
+      "what": "every country turns to look at the viewer"
+     },
+     {
+      "at": "grow",
+      "what": "the US starts to swell again, the first frame coming back"
+     },
+     {
+      "at": "tell",
+      "what": "the camera pushes in on North America"
+     }
+    ],
+    "things": [
+     "world map",
+     "pins",
+     "magnifying glass",
+     "united states"
+    ],
+    "hud": {
+     "card": false
+    },
+    "data": "@table.airports",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       18
+      ],
+      "s": 320
+     },
+     {
+      "at": "tell",
+      "c": [
+       -97,
+       39
+      ],
+      "s": 800
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": "grow",
+      "from": 0,
+      "dur": 50
+     }
+    ],
+    "acts": [
+     {
+      "do": "pins",
+      "at": "plain",
+      "name": "India"
+     },
+     {
+      "do": "pins",
+      "at": "count",
+      "name": "Brazil"
+     },
+     {
+      "do": "pins",
+      "at": "count",
+      "name": "France"
+     },
+     {
+      "do": "pins",
+      "at": "count",
+      "name": "Australia"
+     },
+     {
+      "do": "glass",
+      "at": "hiding"
+     }
+    ]
+   },
+   "transition": "match"
+  },
+  {
+   "id": "end",
+   "scene": "end",
+   "role": "end",
+   "params": {
+    "cta": "Did your country grow or shrink? Say it below",
+    "follow": "Follow for more maps",
+    "assumption": "Each country's map area set by its share of the airports in the CIA World Factbook's final edition",
+    "backdrop": "last"
+   }
+  }
+ ],
+ "studied_skip": "a world-rule cartogram: the study rules for this format (the HUD, faces on the resized countries, insets) are built into the sized-by kit",
+ "thumbnail": {
+  "layout": "custom",
+  "component": "Thumb",
+  "words": "Russia *shrank*",
+  "things": [
+   "the resized world map, the swollen United States grinning red",
+   "Russia shrunk inside its dashed outline"
+  ],
+  "pattern": "the changed world map fills the frame, one country swollen in a strong colour, two huge words",
+  "unique": "The reference sheet could not run: this session's network refuses www.youtube.com and i.ytimg.com, and the topic has no market search yet; the demand video (a 'sized by McDonald's' world map) is the family's pattern: the resized world map filling the frame. Designed from that pattern and the channel's own long thumbnails.",
+  "score": 8,
+  "why": "Reads at phone size: Russia's blue scrap crying inside its huge dashed outline on a dark sea, two huge words that add the shock to the title without repeating it, and it promises a real moment of the video (the cold open)."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "component": "ThumbB",
+   "words": "Bigger than *China*",
+   "things": [
+    "Papua New Guinea swollen and grinning",
+    "China shrunk inside its dashed outline"
+   ],
+   "pattern": "two shapes at their new sizes, the small one unexpectedly bigger, a ring and stacked words",
+   "unique": "The reference sheet could not run: this session's network refuses www.youtube.com and i.ytimg.com, and the topic has no market search yet; the demand video (a 'sized by McDonald's' world map) is the family's pattern: the resized world map filling the frame. Designed from that pattern and the channel's own long thumbnails.",
+   "score": 6,
+   "why": "The comparison is the video's payoff, but at phone size Papua New Guinea is a small red shape low on the frame and China looks about the same size, so the words have to do the work."
+  },
+  {
+   "layout": "custom",
+   "component": "ThumbC",
+   "who": "rohan",
+   "pose": "stand",
+   "expression": "shock",
+   "words": "Airport *giant*",
+   "things": [
+    "North America with the United States swollen over its neighbours"
+   ],
+   "pattern": "a reacting face beside the changed map, words across the top",
+   "unique": "The reference sheet could not run: this session's network refuses www.youtube.com and i.ytimg.com, and the topic has no market search yet; the demand video (a 'sized by McDonald's' world map) is the family's pattern: the resized world map filling the frame. Designed from that pattern and the channel's own long thumbnails.",
+   "score": 7,
+   "why": "A big shocked face beside the swollen red United States reads instantly; the words match the title, but the swollen US alone says less about the twist than A's shrunken Russia."
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "bf_emma"
+}
