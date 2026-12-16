@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -318,6 +319,53 @@ def frames(timeline: Path, out: Path, frames: list[int], *, scale: float = 1.0, 
     return sorted(out.glob("f*.jpg"))
 
 
+GL_PROCS = 3        # render processes at once for a software-GL (swangle) 3D video
+RETRY_PIECE = 300   # a failed chunk is rendered again in pieces this long, each in a fresh browser
+
+
+def gl_procs(jobs: int, cores: int = CORES) -> int:
+    """How many chunk renders run at once: one, except a software-GL 3D video with chunks left, which
+    gets up to GL_PROCS processes, leaving a core for ffmpeg and the system."""
+    if os.environ.get("REMOTION_GL") != "swangle" or jobs < 2:
+        return 1
+    return max(1, min(GL_PROCS, jobs, cores - 1))
+
+
+def _render_range(timeline: Path, tmp: Path, start: int, end: int, *, label: str, concurrency: int,
+                  bundle_dir: Path | None) -> None:
+    args = ["video", "--timeline", str(timeline), "--out", str(tmp), "--from", str(start), "--to", str(end),
+            "--concurrency", str(concurrency)]
+    if bundle_dir:
+        args += ["--bundle", str(bundle_dir)]
+    _node(args, lambda line: print(f"  {label} {line}", flush=True) if line.startswith(("progress 0.5", "done")) else None)
+
+
+def _render_part(timeline: Path, part: Path, start: int, end: int, *, label: str, concurrency: int,
+                 bundle_dir: Path | None, piece: int = RETRY_PIECE) -> None:
+    """Render frames start..end into `part`. If that fails (a 3D chunk can lose its WebGL context part
+    way, L-20261215-21), render it again as `piece`-frame pieces, each in a fresh browser, and join them."""
+    tmp = part.with_suffix(".tmp.mp4")
+    try:
+        _render_range(timeline, tmp, start, end, label=label, concurrency=concurrency, bundle_dir=bundle_dir)
+    except RuntimeError as e:
+        if end - start + 1 <= piece:
+            raise
+        print(f"{label} failed ({str(e).splitlines()[0]}); rendering it again in {piece}-frame pieces", flush=True)
+        pieces = []
+        for k, s0 in enumerate(range(start, end + 1, piece)):
+            e0 = min(end, s0 + piece - 1)
+            pp = part.with_name(f"{part.stem}-p{k:02d}-{s0}-{e0}.mp4")
+            if not pp.exists():
+                ptmp = pp.with_suffix(".tmp.mp4")
+                _render_range(timeline, ptmp, s0, e0, label=f"{label}.{k}", concurrency=concurrency, bundle_dir=bundle_dir)
+                ptmp.replace(pp)
+            pieces.append(pp)
+        listing = part.with_name(f"{part.stem}-pieces.txt")
+        listing.write_text("".join(f"file '{p.name}'\n" for p in pieces), encoding="utf-8")
+        _ffmpeg(["-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(tmp)])
+    tmp.replace(part)
+
+
 def video(timeline: Path, out: Path, *, chunk: int = 1200, bundle_dir: Path | None = None,
           concurrency: int = CORES) -> Path:
     """Silent mp4 of the whole timeline, rendered `chunk` frames at a time and joined without
@@ -334,20 +382,32 @@ def video(timeline: Path, out: Path, *, chunk: int = 1200, bundle_dir: Path | No
     # chunks belong to this picture only: a cut-off render resumes them, a changed script never does
     parts_dir = out.parent/f"{out.stem}-parts-{key}"
     parts_dir.mkdir(parents=True, exist_ok=True)
+    jobs: list[tuple[int, int, int, Path]] = []
     parts = []
     for i, start in enumerate(range(0, total, chunk)):
         end = min(total, start + chunk) - 1
         part = parts_dir/f"part{i:03d}-{start}-{end}.mp4"
         if not part.exists():
-            tmp = part.with_suffix(".tmp.mp4")
-            args = ["video", "--timeline", str(timeline), "--out", str(tmp), "--from", str(start), "--to", str(end),
-                    "--concurrency", str(concurrency)]
-            if bundle_dir:
-                args += ["--bundle", str(bundle_dir)]
-            print(f"chunk {i}: frames {start}-{end} of {total}", flush=True)
-            _node(args, lambda line: print(f"  chunk {i} {line}", flush=True) if line.startswith(("progress 0.5", "done")) else None)
-            tmp.replace(part)
+            jobs.append((i, start, end, part))
         parts.append(part)
+    procs = gl_procs(len(jobs))
+    each = max(1, concurrency // procs)
+
+    def one(job: tuple[int, int, int, Path]) -> None:
+        i, start, end, part = job
+        print(f"chunk {i}: frames {start}-{end} of {total}", flush=True)
+        _render_part(timeline, part, start, end, label=f"chunk {i}", concurrency=each, bundle_dir=bundle_dir)
+
+    if procs > 1:
+        # a software-GL 3D video runs through one Chrome GPU process at one core: separate render
+        # processes use the other cores (L-20261215-21: 1 h 52 min a chunk alone, ~3x faster in three)
+        print(f"video: {len(jobs)} chunks in {procs} render processes (software GL)", flush=True)
+        with ThreadPoolExecutor(max_workers=procs) as pool:
+            for f in [pool.submit(one, j) for j in jobs]:
+                f.result()
+    else:
+        for j in jobs:
+            one(j)
     listing = parts_dir/"parts.txt"
     listing.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
     _ffmpeg(["-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(out)])
