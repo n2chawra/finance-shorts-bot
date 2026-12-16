@@ -59,7 +59,7 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
 
 ## Length and pace
 
-- **Shorts: 45–60 s**, about 150 words a minute (110–150 words), a new picture every 3–5 s (the references
+- **Shorts: 45–60 s**, about 210 words a minute (owner, 2026-12-16: "increase the pace by 1.3x"; 160–210 words), a new picture every 3–5 s (the references
   median 5.6 s; we run faster), the payoff at about half to two thirds, the last line looping into the
   first frame.
 - **Long: 7–8 minutes** (owner, 2026-11-18), about 155 words a minute. A big comparison within 10 s; a route map of the

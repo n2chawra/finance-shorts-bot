@@ -171,3 +171,9 @@ def test_parler_rohit_is_a_voice_for_hindi_channels_only():
     problems = pack.pack_problems(english)
     assert any("'parler:Rohit' speaks hi" in p for p in problems)
     assert not pack.voice_ok("parler:Nobody")
+
+
+def test_how_tech_short_pace_note():
+    """Owner, 2026-12-16 on v-20261215-22: "Increase the pace by 1.3x" -> How Tech Shorts 1.0 * 1.3 = 1.3."""
+    from generator import pack
+    assert pack.voice_speed("short", "how-tech-and-ai-actually-work-chips-ai-p") == 1.3
