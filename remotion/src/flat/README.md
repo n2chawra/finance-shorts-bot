@@ -187,6 +187,13 @@ lists the spoken stems each serves; `renderer/life.py` reads it, and `generator.
 line says one of them but draws a stand-in (a glow, a recolour, a label, a circle, a stamp). A piece you add to the
 kit gets the same life: an entrance with weight, a reaction on `hit`, idle life, an exit on `out`.
 
+## `balance.tsx` (a balance scale, 2026-12-16, v-20261216-62)
+
+| Piece | What it draws |
+|---|---|
+| `Balance` | a brass balance: a beam tipped by `tilt` (degrees, + = right pan down) with a swing on `hit`, two pans on chains each holding a heap of people dots (`left`, `right` counts from params; `kl`/`kr` 0..1 pour them in; `rightColors` splits the right heap into coloured parts), `labelL`/`labelR` under the pans |
+| `panAt(x, y, w, tilt, side)` | a pan's screen point, for things that fly into it |
+
 ## `space.tsx` (spacecraft, 2026-12-07, v-20261207-11)
 
 | Piece | What it draws |
