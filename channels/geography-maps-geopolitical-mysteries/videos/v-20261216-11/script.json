@@ -1,0 +1,547 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 57203,
+ "story": "shape_play",
+ "shape": "the-picture",
+ "currency": "USD",
+ "style": {
+  "palette": "mint",
+  "genre": "explorer",
+  "key": "G",
+  "bpm": 78,
+  "look": {
+   "stage": "field",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "15-30",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Chicken or crocodile: which is the better match? Comment",
+ "feed_id": "2026-12-12-countries-look-like-animals",
+ "facts": [
+  {
+   "label": "Slovenia's surface area, square km",
+   "value": 20273,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "studied_skip": "shape play on paper cut-outs lifted off the map: no country is named as a map fill, nothing is counted or totalled, no area compared to a familiar place",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "Which is a *chicken*?",
+  "tag": "Real countries",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "suemaFAmj2U",
+    "views": 1271816,
+    "what": "the plan's demand Short: real country outlines read as animals"
+   }
+  ],
+  "pattern": "a real outline dressed as an animal filling the frame; ours is Cuba's crocodile on a blue Caribbean with a hidden hen's question mark"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Cuba is a crocodile. Which country is a chicken?",
+   "events": {
+    "cuba": {
+     "word": "Cuba"
+    },
+    "crocodile": {
+     "word": "crocodile"
+    },
+    "which": {
+     "word": "Which"
+    },
+    "chicken": {
+     "word": "chicken"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "a day-blue map of the Caribbean: Cuba's real outline lifted off it as a paper crocodile crawling over the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "which",
+      "size": "close"
+     },
+     {
+      "at": "chicken",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cuba",
+      "what": "Cuba's cut-out, already an eyed crocodile with stubby legs, hops and its CUBA tag pops"
+     },
+     {
+      "at": "crocodile",
+      "what": "the crocodile's jaw at the eastern tip snaps open and shut, its legs paddle"
+     },
+     {
+      "at": "which",
+      "what": "the camera pushes in on the crocodile's eye, which blinks"
+     },
+     {
+      "at": "chicken",
+      "what": "a dark mystery cut-out with a red comb and a gold question mark drops in above the sea"
+     }
+    ],
+    "things": [
+     "Cuba crocodile cut-out",
+     "crocodile eye and teeth",
+     "stubby legs",
+     "mystery hen silhouette",
+     "question mark tag",
+     "Caribbean map"
+    ],
+    "moment": "none: the outline is lifted off the map and dressed; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "claw",
+   "role": "promise",
+   "transition": "match",
+   "say": "Its snout points at Haiti, and Haiti is a crab, its claw wide open.",
+   "events": {
+    "snout": {
+     "word": "snout"
+    },
+    "haiti": {
+     "word": "Haiti",
+     "nth": 2
+    },
+    "claw": {
+     "word": "claw"
+    },
+    "crab": {
+     "word": "crab"
+    }
+   },
+   "params": {
+    "component": "Claw",
+    "place": "the same Caribbean map, panned east along the crocodile to the strait between Cuba and Haiti",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "haiti",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "snout",
+      "what": "the crocodile's snout swings east and its jaw opens toward Haiti"
+     },
+     {
+      "at": "haiti",
+      "what": "Haiti's border traces on and the country lifts off Hispaniola, its HAITI tag pops"
+     },
+     {
+      "at": "crab",
+      "what": "two eye stalks pop up on Haiti's cut-out"
+     },
+     {
+      "at": "claw",
+      "what": "Haiti's two peninsulas pinch shut and open like a claw, three times"
+     }
+    ],
+    "things": [
+     "Cuba crocodile",
+     "Haiti crab claw cut-out",
+     "eye stalks",
+     "Hispaniola"
+    ],
+    "moment": "none: the outline is lifted off the map and dressed; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "snake",
+   "role": "build",
+   "transition": "cut",
+   "say": "Chile is a snake, sliding down most of South America's west coast.",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "snake": {
+     "word": "snake"
+    },
+    "sliding": {
+     "word": "sliding"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "most": {
+     "word": "most"
+    }
+   },
+   "params": {
+    "component": "Snake",
+    "place": "the west coast of South America, the Andes edge, with Chile's long strip lifted off it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "sliding",
+      "size": "medium"
+     },
+     {
+      "at": "coast",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile's strip traces on and lifts off the coast, its CHILE tag pops"
+     },
+     {
+      "at": "snake",
+      "what": "a snake head with eyes and a flicking forked tongue grows on Chile's northern tip"
+     },
+     {
+      "at": "sliding",
+      "what": "the snake sways and slides down the coast, the camera following its head"
+     },
+     {
+      "at": "most",
+      "what": "at Chile's northern end, where its coast begins at the Peru border, the snake rears its head and blinks"
+     },
+     {
+      "at": "coast",
+      "what": "the camera pulls back to the continent, the snake lying along the Pacific coast from the Peru border south"
+     }
+    ],
+    "things": [
+     "Chile snake cut-out",
+     "forked tongue",
+     "South America map",
+     "CHILE tag",
+     "Peru border"
+    ],
+    "moment": "none: the outline is lifted off the map and dressed; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "seahorse",
+   "role": "build",
+   "transition": "cut",
+   "say": "Vietnam curls into a seahorse, its snout out to sea.",
+   "events": {
+    "vietnam": {
+     "word": "Vietnam"
+    },
+    "curls": {
+     "word": "curls"
+    },
+    "seahorse": {
+     "word": "seahorse"
+    },
+    "snout": {
+     "word": "snout"
+    }
+   },
+   "params": {
+    "component": "Seahorse",
+    "place": "the South China Sea coast of Southeast Asia, Vietnam's S-curve lifted off it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "seahorse",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "vietnam",
+      "what": "Vietnam's S-shaped strip traces on and lifts off, VIETNAM tag pops"
+     },
+     {
+      "at": "curls",
+      "what": "the cut-out turns and curls upright like a seahorse"
+     },
+     {
+      "at": "seahorse",
+      "what": "an eye, a fluttering fin and a curled tail tip grow on it"
+     },
+     {
+      "at": "snout",
+      "what": "bubbles rise from its snout as it bobs out over the sea"
+     }
+    ],
+    "things": [
+     "Vietnam seahorse cut-out",
+     "fin",
+     "bubbles",
+     "South China Sea"
+    ],
+    "moment": "none: the outline is lifted off the map and dressed; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "hunt",
+   "role": "turn",
+   "transition": "cut",
+   "say": "So where's the chicken? Hiding in Europe, right under Austria.",
+   "events": {
+    "chicken": {
+     "word": "chicken"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "austria": {
+     "word": "Austria"
+    }
+   },
+   "params": {
+    "component": "Hunt",
+    "place": "the Alps on a map of central Europe, a magnifying glass sweeping over the mountains",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "europe",
+      "size": "medium"
+     },
+     {
+      "at": "austria",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chicken",
+      "what": "the mystery hen cut-out with its question mark drops onto Europe"
+     },
+     {
+      "at": "europe",
+      "what": "a magnifying glass sweeps across the map from Italy toward the Alps"
+     },
+     {
+      "at": "austria",
+      "what": "Austria's border traces on and the glass stops just below it, over a small country"
+     }
+    ],
+    "things": [
+     "mystery hen cut-out",
+     "magnifying glass",
+     "Austria",
+     "the Alps"
+    ],
+    "moment": "none: the map is searched; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "hen",
+   "role": "payoff",
+   "transition": "match",
+   "say": "It's Slovenia, just {fact1} in all: a running hen, with a comb, a beak and a tail.",
+   "events": {
+    "slovenia": {
+     "word": "Slovenia"
+    },
+    "running": {
+     "word": "running"
+    },
+    "comb": {
+     "word": "comb"
+    },
+    "beak": {
+     "word": "beak"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "just": {
+     "word": "just"
+    },
+    "hen": {
+     "word": "hen"
+    },
+    "all": {
+     "word": "all"
+    }
+   },
+   "params": {
+    "component": "Hen",
+    "place": "just under Austria: Slovenia's real outline lifted off the map and running as a hen",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slovenia",
+      "size": "close"
+     },
+     {
+      "sec": 2.1,
+      "size": "close"
+     },
+     {
+      "at": "tail",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slovenia",
+      "what": "the question mark bursts and Slovenia's cut-out lifts off the map in its flag, SLOVENIA tag pops, a sign on a post beside it shows its area"
+     },
+     {
+      "at": "just",
+      "what": "the area rolls up on a signpost beside the hen: the whole hen is the country the figure counts"
+     },
+     {
+      "at": "all",
+      "what": "the hen drops back onto the map with a thud and a dust ring, the whole outline the area counts"
+     },
+     {
+      "at": "running",
+      "what": "two legs grow under it and run"
+     },
+     {
+      "at": "hen",
+      "what": "the hen hops and an eye opens at its eastern end"
+     },
+     {
+      "at": "comb",
+      "what": "a red comb pops on its northeast corner"
+     },
+     {
+      "at": "beak",
+      "what": "a yellow beak pokes out and pecks"
+     },
+     {
+      "at": "tail",
+      "what": "tail feathers fan out at its western end"
+     }
+    ],
+    "things": [
+     "Slovenia hen cut-out",
+     "comb",
+     "beak",
+     "tail feathers",
+     "running legs",
+     "Austria",
+     "area sign"
+    ],
+    "moment": "none: the outline is lifted off the map and dressed; the land doesn't change",
+    "fig": {
+     "area": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "cut",
+   "say": "So which is the better match: the chicken, or the",
+   "events": {
+    "better": {
+     "word": "better"
+    },
+    "chicken": {
+     "word": "chicken"
+    },
+    "the": {
+     "word": "the",
+     "nth": 3
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "the hen runs across the Atlantic toward the Caribbean, where the crocodile waits",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "chicken",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "better",
+      "what": "two scorecards flip up, one over the hen, one over the crocodile"
+     },
+     {
+      "at": "chicken",
+      "what": "the hen runs west across the ocean, the camera pulling out"
+     },
+     {
+      "at": "the",
+      "what": "the camera lands on Cuba's crocodile, back to the first frame"
+     }
+    ],
+    "things": [
+     "Slovenia hen",
+     "Cuba crocodile",
+     "two scorecards",
+     "Atlantic"
+    ],
+    "moment": "none: the outlines travel; the land doesn't change",
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "bf_alice"
+}
