@@ -10,6 +10,8 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
+- **R-rapid-number-countup** (figure, seen in 1 study): when When stating precise large quantities: Animate rapid counter overlay synced with voiceover resolution frame.. Our kit: CountPop
+- **R-step-by-step-disproval** (hook, seen in 1 study): when When addressing a hypothetical grand question: Break complex goal into sequential logical hurdles (Reach ocean -> Cross ocean -> Supply army -> Conquer land).. Our kit: camera zoom punch, moments on a spoken word
 - **R-character-cage-drop** (character, seen in 1 study): when When describing political imprisonment or overthrow: Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact.. Our kit: CageDrop
 - **R-flag-map-fill** (map, seen in 1 study): when When naming a country or empire taking over territory: Mask country vector outline with high-res flag texture. Apply stroke draw-on over 0.2s then pop flag texture fill with subtle drop shadow.. Our kit: FlagFill
 - **R-map-breakout-burst** (map, seen in 1 study): when When describing empire dissolution or country separation: Separate multi-part vector map into distinct layers. Scale outward 110% with circular radial explosion lines and camera pull-out.. Our kit: Breakout, camera pull, fx pull
@@ -23,6 +25,11 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Owner asked / Gemini answered
 
+### Why the USA Is Almost Impossible to Invade (owner asked: How script is so engaging . Rather than telling basic things it says things which are engaging for user to hear and see.)
+- Script breaks complex geopolitics into step-by-step physical obstacles (oceans, land, logistics).
+- Uses punchy 'turn' phrases like 'But here's where things get interesting' to hold curiosity.
+- Replaces vague claims with precise facts, metrics, and visual sync on keywords.
+
 ### Portugal Lost Brazil to the King's Own Son (owner asked: Character used, sound effects , how to animate everything which is said to keep viewers engaging)
 - Cute 2D cartoon avatars (Tsar, Uncle Sam, Gorbachev, Pedro) with exaggerated facial expressions.
 - Pop sounds for character entry, cash register/coin chimes for sales, sub-bass swooshes for whip transitions, and metallic clicks for locks.
@@ -32,8 +39,3 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - Camera transitions use fast whip-pans and rapid scale punches tied directly to keyword spoken triggers.
 - Territories dynamically light up with textured color fills, glow strokes, and pop-in pin markers.
 - Quantitative claims are visually reinforced with animated counters and floating dimension callout lines.
-
-### How Two Switches Control One Light (owner asked: How 3d animation is done. This is how a 3d animation should look like in terms of animation , pace and feel.)
-- High quality 3D animation relies on clear mechanical physics, tangible materials (wood, copper, plastic), and expressive lighting.
-- Pacing matches narrative steps: slow close-ups during mechanism reveals, steady orbits during functional demonstrations.
-- Particle effects visually translate invisible forces like electricity.
