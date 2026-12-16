@@ -7,4 +7,13 @@ format), "Seen in" with video ids, lines, scores, stayed to watch and the commen
 "Think" line saying what to ask next time. The planner's angles, the writer and the story editor read it before
 every Short. At most 15 lessons; merge rather than add.
 
-No lessons yet.
+## 1. Pay off the hook's own picture, and put the record in the hook, not line 2
+Seen in: v-20261216-21 (Wheaton escalator, gadget_inside, story editor 2026-12-16). The hook showed a step "folds flat
+and vanishes" under the comb, but the script never said why it folds; line 2 spent itself on a record and a count
+("Each step on the longest escalator in the Americas climbs {fact2} feet") and line 3 re-asked ("So how do these stay
+flat?"), the line-2 patterns `lessons.md` #2 already ties to 20-point drops. Rewritten: the record went into the hook,
+line 2 follows the moving step, the comb beat names the fold ("That's the fold you saw"), and the payoff adds the
+hidden mechanism (the returning steps balance the climbing ones).
+Think: what did the hook's picture promise the viewer would understand, and which line names it? Is the record or
+count in line 2 something the viewer feels, or could it live in the hook?
+

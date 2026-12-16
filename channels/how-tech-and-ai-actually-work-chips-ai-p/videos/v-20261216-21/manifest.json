@@ -1,0 +1,528 @@
+{
+  "id": "v-20261216-21",
+  "createdAt": "2026-12-16T21:26:58.453519+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How the longest escalator in the Americas keeps every step flat for 230 feet",
+    "category": "escalators",
+    "reach": "global",
+    "feed_id": "2026-12-06-wheaton-escalator-230ft",
+    "facets": {
+      "visible": "motion",
+      "users": "everyone",
+      "scale": "megastructure",
+      "odd": true,
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "One unbroken staircase climbing 115 feet out of a hole"
+  },
+  "title": "Wheaton's Escalator: Where Do the Steps Go at the Top?",
+  "description": "What keeps 230 feet of escalator steps level all the way up? Two hidden wheel tracks.\nThe Wheaton Metro escalator in 3D: the step's two wheels, the tracks that keep it level, and where every step folds flat and goes back down.\nSources: Montgomery Community Media.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Escalator",
+    "#WashingtonMetro",
+    "#HowItWorks",
+    "#Engineering"
+  ],
+  "hookStyle": "question",
+  "cta": "Stand still or walk up all {fact1} feet: what do you do?",
+  "seed": 51837,
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "G",
+    "bpm": 66,
+    "look": {
+      "stage": "city",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Where does every step of the Americas' longest escalator go?",
+        "start": 0.4,
+        "seconds": 3.81,
+        "window": 4.43,
+        "fill": 0.86
+      },
+      {
+        "scene": "climb",
+        "text": "Follow one step up from the bottom. It climbs 115 feet, and its tread never tips you backwards.",
+        "start": 4.73,
+        "seconds": 5.84,
+        "window": 6.37,
+        "fill": 0.917
+      },
+      {
+        "scene": "tilt",
+        "text": "Bolt a step to that slope and it tilts, and you'd ride up leaning back. So why don't these?",
+        "start": 11.1,
+        "seconds": 4.75,
+        "window": 5.27,
+        "fill": 0.901
+      },
+      {
+        "scene": "cart",
+        "text": "Each step is a little cart on four wheels: one pair at the front, one at the back.",
+        "start": 16.37,
+        "seconds": 4.36,
+        "window": 4.73,
+        "fill": 0.922
+      },
+      {
+        "scene": "tracks",
+        "text": "The front wheels ride one track, the back wheels a second. On the slope, that second track runs higher, holding up the back of each step so the tread stays flat.",
+        "start": 21.1,
+        "seconds": 8.45,
+        "window": 9.03,
+        "fill": 0.936
+      },
+      {
+        "scene": "chain",
+        "text": "A chain links every cart, and a motor drives the whole loop up all 230 feet.",
+        "start": 30.13,
+        "seconds": 4.92,
+        "window": 5.4,
+        "fill": 0.911
+      },
+      {
+        "scene": "comb",
+        "text": "That's where it goes: the two tracks squeeze together, the steps sink flat as a floor, and slide under the comb.",
+        "start": 35.53,
+        "seconds": 5.46,
+        "window": 6.07,
+        "fill": 0.9
+      },
+      {
+        "scene": "under",
+        "text": "But it never stops. It flips over and rides back down underneath you, upside down. Each step you stand on is balanced by one travelling back below, so the motor lifts the people, not the steps.",
+        "start": 41.6,
+        "seconds": 10.81,
+        "window": 11.47,
+        "fill": 0.942
+      },
+      {
+        "scene": "loop",
+        "text": "At the bottom it flips back, slides out from under the comb, and climbs to the top again.",
+        "start": 53.07,
+        "seconds": 4.58,
+        "window": 5.0,
+        "fill": 0.916
+      }
+    ]
+  },
+  "durationSec": 58,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -14.5,
+    "music_under_voice_db": 26.5,
+    "sfx_under_voice_db": 15.6
+  },
+  "experiments": {
+    "tech-figure-close-first": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review of new hook 'Where does every step of the Americas' longest escalator go?': accurate (Wheaton is the Western Hemisphere's longest single-span escalator per MCM 22 Mar 2023 and WMATA; never 'world'); climb unchanged; 230/115 ft confirmed; chain beat generic; disclaimer present. Style note: comb's 'That's the swallow' now refers to a word the hook no longer says."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the three big problems are fixed. In climb, the 115 plate is clear of the source line and leaves before the side cut. In climb, the red what-if rider stands apart from the blue one. In under, the rider is clear of the ILLUSTRATION tag. Layout problems are empty, the video is 58 s, and audio is on target.",
+        "[minor] 0:04 line 2 cuts from the top-landing view to a rear view from the bottom of the same escalator. The rider and step are big and moving.",
+        "[minor] 0:42-0:45 and 0:53-0:55: the step's flip is small in the grey sprocket close-ups.",
+        "[minor] 0:30 the chain beat opens close to the last tracks frame until the motor shot. The craft notes on shot sizes stand.",
+        "fingerprint: 716539693d7ce353.8c0dcaa60d52c422"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-16T16:18:23.414859+00:00",
+      "finishedAt": "2026-12-16T16:18:23.414859+00:00",
+      "notes": [
+        "description opens with 'why don t', already used by v-20261205-21",
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign --video <id> --story gadget_inside`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:18:26.983536+00:00",
+      "finishedAt": "2026-12-16T16:18:26.983536+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:19:30.660479+00:00",
+      "finishedAt": "2026-12-16T16:19:30.660479+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-16T16:20:08.462824+00:00",
+      "finishedAt": "2026-12-16T16:20:08.462824+00:00",
+      "notes": [
+        "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'follow-the-flow' video: the word is for the levels shape",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: 1 questions in about 56 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-16T16:27:28.618251+00:00",
+      "finishedAt": "2026-12-16T16:27:28.618251+00:00",
+      "notes": [
+        "thumbnail.words: four words at most, it is read at a glance",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: \"level\" is said 1 times in a 'follow-the-flow' video: the word is for the levels shape",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:27:34.296551+00:00",
+      "finishedAt": "2026-12-16T16:27:34.296551+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-16T16:29:10.841195+00:00",
+      "finishedAt": "2026-12-16T16:29:10.841195+00:00",
+      "notes": [
+        "beat 'chain'.say contains a typed number; use a placeholder: \"A chain links every cart, and one motor at the top hauls the whole loop up all 230 feet of Wheaton's shaft.\"",
+        "the picture shows figures the voice never says (climb {fact2}, chain {fact1}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: 1 questions in about 62 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:29:27.092499+00:00",
+      "finishedAt": "2026-12-16T16:29:27.092499+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:29:48.729986+00:00",
+      "finishedAt": "2026-12-16T16:29:48.729986+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:30:09.332695+00:00",
+      "finishedAt": "2026-12-16T16:30:09.332695+00:00",
+      "notes": []
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-16T16:37:33.919745+00:00",
+      "finishedAt": "2026-12-16T16:37:33.919745+00:00",
+      "notes": [
+        "Beat 'chain' (say + picture): 'one motor at the top hauls the whole loop all 230 feet' is a specific, unconfirmed claim about the Wheaton escalators. A single top drive is the standard small-escalator layout, but high-rise transit escalators of Wheaton's era (Westinghouse modular design, patent EP0138372) put two or more drive units on the incline to share the load; no source found shows how Wheaton is driven. Fix: drop 'one' and 'at the top' (e.g. 'A chain links every cart, and a motor drives the whole loop up all {fact1} feet'), and keep the chain beat's place/picture generic or tag it 'typical escalator', not Wheaton's machine room."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:38:10.481895+00:00",
+      "finishedAt": "2026-12-16T16:38:10.481895+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:42:07.268599+00:00",
+      "finishedAt": "2026-12-16T16:42:07.268599+00:00",
+      "notes": [
+        "Re-review after fixes: 230 ft length / 115 ft rise confirmed on the cited MCM page (22 Mar 2023; WTOP Sep 2025 citing WMATA agrees); 'Americas' longest' matches 'Western Hemisphere'; chain beat no longer claims Wheaton's drive layout (generic motor, place tagged typical escalator); step mechanism (two wheel pairs on two tracks, flattening at landings, comb, inverted return) is the standard design; description ends with the disclaimer. Note: 'the motor lifts the people, not the steps' holds for lifting against gravity, though friction still takes real power."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-16T16:41:57.522888+00:00",
+      "finishedAt": "2026-12-16T16:55:18.091417+00:00",
+      "notes": [
+        "fingerprint: 942275c55c6dc9a9.a8818418a360ec96",
+        "climb (beat 2): nothing changes until \"step\"; the second beat is every channel's biggest drop, so its first change lands on \"Follow one\" (a moment, camera key, layer or overlay `at` one of its first 2 words; generator/prompts/director.md \"The second beat\")",
+        "the hook runs 4.8 s; keep it to 4 s or less",
+        "note: beat 'under' holds one shot size for 6.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:58:30.588304+00:00",
+      "finishedAt": "2026-12-16T16:58:30.588304+00:00",
+      "notes": [
+        "Re-review of new hook 'Where does every step of the Americas' longest escalator go?': accurate (Wheaton is the Western Hemisphere's longest single-span escalator per MCM 22 Mar 2023 and WMATA; never 'world'); climb unchanged; 230/115 ft confirmed; chain beat generic; disclaimer present. Style note: comb's 'That's the swallow' now refers to a word the hook no longer says."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-16T16:58:24.259043+00:00",
+      "finishedAt": "2026-12-16T17:12:24.764982+00:00",
+      "notes": [
+        "fingerprint: 9d9913eb3d4f3a01.f8b61f2da46eb36d",
+        "58 s, ember/datahall (preview only)",
+        "note: beat 'under' holds one shot size for 6.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-16T18:47:02.349910+00:00",
+      "finishedAt": "2026-12-16T18:47:02.349910+00:00",
+      "notes": [
+        "Reworked all 9 beats over 6 rounds (mean 3.7 -> 6.4): the camera pulled back so the escalator reads, a follow shot into a tunnel portal, a red what-if step, wheel and track colour coding, and arrows for the whole loop. Still basic: plain box steps in the side cutaways; comb, chain and loop close-ups crowded or glary."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-16T18:48:49.933604+00:00",
+      "finishedAt": "2026-12-16T18:59:27.299700+00:00",
+      "notes": [
+        "fingerprint: 716539693d7ce353.7294cb7c7582a724",
+        "5 of 13 stills are mostly empty background (at 15 s, 30 s, 35 s, 50 s, 58 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'climb' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'tracks' holds one shot size for 9.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'under' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-16T19:05:28.865927+00:00",
+      "finishedAt": "2026-12-16T19:18:37.979448+00:00",
+      "notes": [
+        "fingerprint: 716539693d7ce353.e82ece2afd2bc488",
+        "58 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'climb' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'tracks' holds one shot size for 9.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'under' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-16T19:20:54.186579+00:00",
+      "finishedAt": "2026-12-16T19:20:54.186579+00:00",
+      "notes": [
+        "[script] climb beat, 0:08-0:11: the '115 feet up' height plate sits under the 'Data: Montgomery Community Media' source line (text over text). From 0:10 the side shot pushes it into the top edge, so the beat's sourced figure can't be read. Move the plate clear of the source line and inside the frame (Climb beat code).",
+        "[script] climb beat, 0:10-0:11 ('tips you backwards'): the red what-if rider is drawn in front of the blue rider, overlapping him. The tilted-versus-level comparison doesn't read. Place the ghost step and its rider beside the real step, apart from it.",
+        "[script] under beat, 0:46-0:48 ('upside down' / 'Each step you stand'): the rider's head is under the ILLUSTRATION tag at the top edge (text over a face). Lower the rider or frame wider.",
+        "[minor] The animator scored climb 7 although it has the plate and rider overlap, so its scores can't be fully trusted on this video.",
+        "[minor] 0:04 line 2 cuts from the top-landing view to a rear view from the bottom. It's the same escalator, and the rider and step are big and moving, but lesson 1 prefers keeping the hook's camera.",
+        "[minor] 0:42-0:45 under 'It flips over and rides back down' and 0:53-0:55 loop 'flips back': the flipping step is small in a grey sprocket close-up. The flip itself barely reads.",
+        "[minor] 0:30 the chain beat opens on a slope cutaway close to the last tracks frame until the motor shot. The craft notes (shot size held over 6 s in climb, tracks and under; 23 s without a close shot) stand."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-16T19:23:18.467414+00:00",
+      "finishedAt": "2026-12-16T19:37:05.751582+00:00",
+      "notes": [
+        "fingerprint: 716539693d7ce353.8c0dcaa60d52c422",
+        "58 s, ember/datahall (preview only)",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'climb' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'tracks' holds one shot size for 9.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'under' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-16T19:41:50.594373+00:00",
+      "finishedAt": "2026-12-16T19:41:50.594373+00:00",
+      "notes": [
+        "Round 2: the three big problems are fixed. In climb, the 115 plate is clear of the source line and leaves before the side cut. In climb, the red what-if rider stands apart from the blue one. In under, the rider is clear of the ILLUSTRATION tag. Layout problems are empty, the video is 58 s, and audio is on target.",
+        "[minor] 0:04 line 2 cuts from the top-landing view to a rear view from the bottom of the same escalator. The rider and step are big and moving.",
+        "[minor] 0:42-0:45 and 0:53-0:55: the step's flip is small in the grey sprocket close-ups.",
+        "[minor] 0:30 the chain beat opens close to the last tracks frame until the motor shot. The craft notes on shot sizes stand.",
+        "fingerprint: 716539693d7ce353.8c0dcaa60d52c422"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-16T19:42:01.903431+00:00",
+      "finishedAt": "2026-12-16T21:26:06.020094+00:00",
+      "notes": [
+        "58 s, ember/datahall, peak -1.0 dB, mean -16.3 dB",
+        "note: four shots in a row open medium (from 'hook'): vary the shot size",
+        "note: 23 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'climb' holds one shot size for 6.4 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'tracks' holds one shot size for 9.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'under' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'under' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-16T21:26:58.453762+00:00",
+      "finishedAt": "2026-12-16T21:26:58.453762+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261216-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261216-21"
+  },
+  "animation": {
+    "score": 6.4,
+    "min": 6,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6,
+    "top": [
+      {
+        "id": "climb",
+        "before": 4,
+        "after": 7,
+        "changed": "An eye-height follow shot behind the rider up the climb into a tunnel mouth, with the height plate ahead. On 'tips' it cuts to the side: a red copy of the step tilts back next to the level real one (the old ghost was never in frame).",
+        "beforeImg": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261216-21/animator/climb-before.jpg",
+        "afterImg": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261216-21/animator/climb-after.jpg"
+      },
+      {
+        "id": "tilt",
+        "before": 4,
+        "after": 7,
+        "changed": "One medium shot with the step and a detailed rider large in frame: the bolts flash, the beam swings up and the rider leans back. On 'these' a real section rides in, with cyan and amber tracks, level treads and an upright rider.",
+        "beforeImg": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261216-21/animator/tilt-before.jpg",
+        "afterImg": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261216-21/animator/tilt-after.jpg"
+      },
+      {
+        "id": "cart",
+        "before": 4,
+        "after": 7,
+        "changed": "The step is set side-on at its front corner with all four wheels in view (the old shot was a cropped slab). It turns slowly, the front pair glows cyan and the back pair amber, and both labels sit clear of the captions.",
+        "beforeImg": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261216-21/animator/cart-before.jpg",
+        "afterImg": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/v-20261216-21/animator/cart-after.jpg"
+      }
+    ]
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 7,
+      "surprise": 9,
+      "curiosity": 8,
+      "specific": 8
+    },
+    "rounds": 2,
+    "verdict": "pass",
+    "wow": "Half the steps are hidden: every step you stand on is balanced by one riding back down upside down beneath you, so the motor mostly lifts just the people.",
+    "angle": "Every step on Wheaton's 230-foot escalator is a little cart with two pairs of wheels on two separate tracks; where the tracks spread apart the step stays level on a slope, and at the top the tracks close, the step flattens into the floor and rides back down upside down underneath you."
+  }
+}

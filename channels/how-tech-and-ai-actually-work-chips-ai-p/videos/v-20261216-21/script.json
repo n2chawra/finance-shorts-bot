@@ -1,0 +1,816 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 51837,
+  "story": "gadget_inside",
+  "shape": "follow-the-flow",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "G",
+    "bpm": 66,
+    "look": {
+      "stage": "city",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Stand still or walk up all {fact1} feet: what do you do?",
+  "feed_id": "2026-12-06-wheaton-escalator-230ft",
+  "facts": [
+    {
+      "label": "Length in feet of each Wheaton station escalator",
+      "value": 230,
+      "unit": "count",
+      "as_of": "2023-03-22",
+      "source": "Montgomery Community Media",
+      "url": "https://www.mymcmedia.org/wheaton-metro-station-boasts-longest-escalator-in-the-western-hemisphere",
+      "fixed": true
+    },
+    {
+      "label": "Vertical rise in feet of each Wheaton station escalator",
+      "value": 115,
+      "unit": "count",
+      "as_of": "2023-03-22",
+      "source": "Montgomery Community Media",
+      "url": "https://www.mymcmedia.org/wheaton-metro-station-boasts-longest-escalator-in-the-western-hemisphere",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "comb",
+    "sec": 1.5,
+    "words": "Where do *steps* go?",
+    "tag": "Wheaton Metro",
+    "angle": "question",
+    "references": [
+      {
+        "id": "WJ3j2WFAzfM",
+        "views": 718000,
+        "what": "a cutaway escalator with its steps and chain drawn on the return run"
+      }
+    ],
+    "pattern": "the cutaway shows the hidden loop of steps; ours shows our 3D escalator's top with a step sliding under the comb and asks in five words"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Where does every step of the Americas' longest escalator go?",
+      "events": {
+        "top": {
+          "word": "Where"
+        },
+        "folds": {
+          "word": "step"
+        },
+        "wheatons": {
+          "word": "longest"
+        },
+        "vanishes": {
+          "word": "escalator"
+        },
+        "go": {
+          "word": "go"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the top landing of the Wheaton Metro escalator, looking down the long climb",
+          "the whole escalator dropping away down its concrete tube"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "landing"
+          },
+          {
+            "at": "top",
+            "size": "wide",
+            "on": "climb"
+          }
+        ],
+        "moments": [
+          {
+            "at": "top",
+            "what": "steps glide up out of the climb toward the yellow comb, already moving; the camera starts a slow crane back and up"
+          },
+          {
+            "at": "folds",
+            "what": "the lit step sinks into line at the top, flat as the floor"
+          },
+          {
+            "at": "wheatons",
+            "what": "the crane has risen far enough that the whole long escalator drops away down its tube; the WHEATON sign writes on the tube wall"
+          },
+          {
+            "at": "vanishes",
+            "what": "the lit step slides in under the comb's teeth and is gone"
+          },
+          {
+            "at": "go",
+            "what": "the WHEATON sign writes on over the top of the tube"
+          }
+        ],
+        "things": [
+          "escalator steps",
+          "yellow comb plate",
+          "station sign",
+          "handrail",
+          "concrete shaft"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM)."
+      }
+    },
+    {
+      "id": "climb",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "match",
+      "say": "Follow one step up from the bottom. It climbs {fact2} feet, and its tread never tips you backwards.",
+      "events": {
+        "step": {
+          "word": "step"
+        },
+        "climbs": {
+          "word": "climbs"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "tips": {
+          "word": "tips"
+        },
+        "backwards": {
+          "word": "backwards"
+        },
+        "follow": {
+          "word": "Follow"
+        }
+      },
+      "params": {
+        "component": "Climb",
+        "place": [
+          "the escalator cut open side-on in its tube, a rider on one lit step at the bottom"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "rider"
+          },
+          {
+            "at": "tips",
+            "size": "medium",
+            "on": "side",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "follow",
+            "what": "the bottom step lights up under its rider"
+          },
+          {
+            "at": "step",
+            "what": "the lit step with its rider starts up the slope"
+          },
+          {
+            "at": "climbs",
+            "what": "the height plate at the top landing writes on, its figure counting up"
+          },
+          {
+            "at": "feet",
+            "what": "the height plate glows white as the rider keeps climbing toward it"
+          },
+          {
+            "at": "tips",
+            "what": "a red what-if step bolted to the slope tips back beside the real one, its rider leaning backwards"
+          },
+          {
+            "at": "backwards",
+            "what": "the red copy shrinks away; the real step rides on, level"
+          }
+        ],
+        "things": [
+          "escalator in cutaway",
+          "lit step",
+          "rider",
+          "rise sign",
+          "rise bracket",
+          "ghost step"
+        ],
+        "fig": {
+          "rise": "{fact2}"
+        },
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM)."
+      }
+    },
+    {
+      "id": "tilt",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Bolt a step to that slope and it tilts, and you'd ride up leaning back. So why don't these?",
+      "events": {
+        "bolt": {
+          "word": "Bolt"
+        },
+        "slope": {
+          "word": "slope"
+        },
+        "tilts": {
+          "word": "tilts"
+        },
+        "how": {
+          "word": "leaning"
+        },
+        "flat": {
+          "word": "these"
+        }
+      },
+      "params": {
+        "component": "Tilt",
+        "place": [
+          "a test rig in a dark workshop: one steel beam and a single escalator step"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "rig"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bolt",
+            "what": "a step drops onto the flat beam and its bolts flash"
+          },
+          {
+            "at": "slope",
+            "what": "the beam swings up to the escalator's angle"
+          },
+          {
+            "at": "tilts",
+            "what": "the bolted step tilts with it, its rider leaning back"
+          },
+          {
+            "at": "how",
+            "what": "the rider sways back further and reaches forward; the level stays red"
+          },
+          {
+            "at": "flat",
+            "what": "the rig rides away and a real section rides up in its place: two tracks, level treads, an upright rider, the level green"
+          }
+        ],
+        "things": [
+          "steel beam",
+          "bolted step",
+          "rider",
+          "level gauge",
+          "second step on wheels"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "shows": "The beam tilts up and the step bolted to it tilts too, throwing its rider back, while a step on wheels beside it stays level."
+      }
+    },
+    {
+      "id": "cart",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Each step is a little cart on four wheels: one pair at the front, one at the back.",
+      "events": {
+        "cart": {
+          "word": "cart"
+        },
+        "wheels": {
+          "word": "wheels"
+        },
+        "front": {
+          "word": "front"
+        },
+        "back": {
+          "word": "back"
+        }
+      },
+      "params": {
+        "component": "Cart",
+        "place": [
+          "one step lifted out of the escalator onto a turntable in the workshop"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "step"
+          },
+          {
+            "at": "wheels",
+            "size": "close",
+            "on": "wheels"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cart",
+            "what": "the step lifts out of the line and turns side-on"
+          },
+          {
+            "at": "wheels",
+            "what": "its four wheels spin up"
+          },
+          {
+            "at": "front",
+            "what": "the front pair glows cyan and FRONT WHEELS writes on"
+          },
+          {
+            "at": "back",
+            "what": "the back pair glows amber and BACK WHEELS writes on"
+          }
+        ],
+        "things": [
+          "one escalator step",
+          "four wheels",
+          "turntable",
+          "labels"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "studied": "color-glowing-focus"
+      }
+    },
+    {
+      "id": "tracks",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The front wheels ride one track, the back wheels a second. On the slope, that second track runs higher, holding up the back of each step so the tread stays flat.",
+      "events": {
+        "ride": {
+          "word": "ride"
+        },
+        "track": {
+          "word": "track"
+        },
+        "second": {
+          "word": "second"
+        },
+        "slope": {
+          "word": "slope"
+        },
+        "higher": {
+          "word": "higher"
+        },
+        "holding": {
+          "word": "holding"
+        },
+        "flat": {
+          "word": "flat"
+        },
+        "runs": {
+          "word": "runs"
+        },
+        "each": {
+          "word": "each"
+        }
+      },
+      "params": {
+        "component": "Tracks",
+        "place": [
+          "the bottom bend, cut open side-on, where the flat landing turns into the climb"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "bend"
+          },
+          {
+            "at": "slope",
+            "size": "medium",
+            "on": "slope"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ride",
+            "what": "the near truss turns see-through and the steps roll in"
+          },
+          {
+            "at": "track",
+            "what": "the cyan track lights under the front wheels"
+          },
+          {
+            "at": "second",
+            "what": "the amber track lights under the back wheels"
+          },
+          {
+            "at": "slope",
+            "what": "the steps roll onto the climb, the amber track rising above the cyan one"
+          },
+          {
+            "at": "runs",
+            "what": "the amber track glows brighter all the way up the climb"
+          },
+          {
+            "at": "higher",
+            "what": "a bracket marks one step's rise between the two tracks"
+          },
+          {
+            "at": "each",
+            "what": "the held step's back lifts on its amber wheels, the step punching level"
+          },
+          {
+            "at": "holding",
+            "what": "the back wheels push up on the amber track"
+          },
+          {
+            "at": "flat",
+            "what": "a level line glows along each tread as they climb"
+          }
+        ],
+        "things": [
+          "two wheel tracks",
+          "steps on wheels",
+          "truss cutaway",
+          "gap bracket",
+          "level line"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "shows": "Steps roll from the flat landing onto the slope; the amber back-wheel track climbs above the cyan front-wheel track, holding each step's back up so its tread stays level.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "chain",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "A chain links every cart, and a motor drives the whole loop up all {fact1} feet.",
+      "events": {
+        "chain": {
+          "word": "chain"
+        },
+        "links": {
+          "word": "links"
+        },
+        "motor": {
+          "word": "motor"
+        },
+        "hauls": {
+          "word": "drives"
+        },
+        "all": {
+          "word": "all"
+        },
+        "feet": {
+          "word": "feet"
+        }
+      },
+      "params": {
+        "component": "Chain",
+        "place": [
+          "a typical escalator's drive under the top landing: the motor, the drive sprocket and the step chain"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "chain"
+          },
+          {
+            "at": "motor",
+            "size": "medium",
+            "on": "motor"
+          },
+          {
+            "at": "all",
+            "size": "wide",
+            "on": "loop"
+          }
+        ],
+        "moments": [
+          {
+            "at": "chain",
+            "what": "the chain lights link by link along the step axles"
+          },
+          {
+            "at": "links",
+            "what": "the steps ride on the glowing chain"
+          },
+          {
+            "at": "motor",
+            "what": "the motor lights and its shaft spins"
+          },
+          {
+            "at": "hauls",
+            "what": "the sprocket turns and drags the chain round"
+          },
+          {
+            "at": "all",
+            "what": "the length plate on the truss lands, its figure counting up"
+          },
+          {
+            "at": "feet",
+            "what": "the camera pulls back along the whole loop"
+          }
+        ],
+        "things": [
+          "step chain",
+          "drive sprocket",
+          "motor",
+          "length plate",
+          "truss"
+        ],
+        "fig": {
+          "length": "{fact1}"
+        },
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "shows": "The motor spins, its chain turns the big sprocket, and the sprocket's teeth pull the step chain round so every step moves."
+      }
+    },
+    {
+      "id": "comb",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "That's where it goes: the two tracks squeeze together, the steps sink flat as a floor, and slide under the comb.",
+      "events": {
+        "top": {
+          "word": "goes"
+        },
+        "tracks": {
+          "word": "tracks"
+        },
+        "level": {
+          "word": "together"
+        },
+        "sink": {
+          "word": "sink"
+        },
+        "floor": {
+          "word": "floor"
+        },
+        "comb": {
+          "word": "comb"
+        }
+      },
+      "params": {
+        "component": "Comb",
+        "place": [
+          "the top bend cut open side-on, where the climb levels into the landing"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "bend"
+          },
+          {
+            "at": "sink",
+            "size": "close",
+            "on": "comb"
+          }
+        ],
+        "moments": [
+          {
+            "at": "top",
+            "what": "the lit step reaches the top bend"
+          },
+          {
+            "at": "tracks",
+            "what": "both tracks light, cyan and amber"
+          },
+          {
+            "at": "level",
+            "what": "the amber track drops down to meet the cyan one"
+          },
+          {
+            "at": "sink",
+            "what": "the risers shrink as the steps sink into line"
+          },
+          {
+            "at": "floor",
+            "what": "the treads lie flat in a row like a floor"
+          },
+          {
+            "at": "comb",
+            "what": "the lit step slides under the comb's teeth"
+          }
+        ],
+        "things": [
+          "two tracks",
+          "flattening steps",
+          "comb plate",
+          "landing floor"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "shows": "The amber track drops to the cyan one's level, the steps' risers close up into a flat floor, and the floor slides under the comb."
+      }
+    },
+    {
+      "id": "under",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "But it never stops. It flips over and rides back down underneath you, upside down. Each step you stand on is balanced by one travelling back below, so the motor lifts the people, not the steps.",
+      "events": {
+        "stops": {
+          "word": "stops"
+        },
+        "flips": {
+          "word": "flips"
+        },
+        "underneath": {
+          "word": "underneath"
+        },
+        "upside": {
+          "word": "upside"
+        },
+        "stand": {
+          "word": "stand"
+        },
+        "below": {
+          "word": "below"
+        },
+        "people": {
+          "word": "people"
+        },
+        "balanced": {
+          "word": "balanced"
+        }
+      },
+      "params": {
+        "component": "Under",
+        "place": [
+          "round the top sprocket and down the return run, under the riders"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "sprocket"
+          },
+          {
+            "at": "underneath",
+            "size": "medium",
+            "on": "return"
+          },
+          {
+            "at": "balanced",
+            "size": "wide",
+            "on": "loop",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "stops",
+            "what": "the sprocket keeps turning under the landing"
+          },
+          {
+            "at": "flips",
+            "what": "the lit step swings round the sprocket and turns upside down"
+          },
+          {
+            "at": "underneath",
+            "what": "it heads back down under the climbing steps"
+          },
+          {
+            "at": "upside",
+            "what": "its wheels now on top, its tread facing down"
+          },
+          {
+            "at": "stand",
+            "what": "the riders' steps climb on right over the returning step"
+          },
+          {
+            "at": "balanced",
+            "what": "cut to the whole loop from behind the bottom landing: a cyan arrow draws up the climb over the riders, GOING UP"
+          },
+          {
+            "at": "below",
+            "what": "an amber arrow draws back down along the return run underneath, COMING BACK: the two halves the same length"
+          },
+          {
+            "at": "people",
+            "what": "the riders light green and lift arrows rise over them: the only load the motor feels"
+          }
+        ],
+        "things": [
+          "drive sprocket",
+          "upside-down steps",
+          "return run",
+          "rider",
+          "climbing steps"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "shows": "The lit step swings round the sprocket, turns upside down and rides back down underneath; a rider's step above and the returning step below it light as a pair."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "At the bottom it flips back, slides out from under the comb, and climbs to the top again.",
+      "events": {
+        "bottom": {
+          "word": "bottom"
+        },
+        "flips": {
+          "word": "flips"
+        },
+        "rises": {
+          "word": "slides"
+        },
+        "climbs": {
+          "word": "climbs"
+        },
+        "top": {
+          "word": "top"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the bottom landing's return wheel, then up the climb to the top landing"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "bottom"
+          },
+          {
+            "at": "climbs",
+            "size": "wide",
+            "on": "slope"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bottom",
+            "what": "the upside-down step reaches the bottom wheel"
+          },
+          {
+            "at": "flips",
+            "what": "it swings round and comes up the right way"
+          },
+          {
+            "at": "rises",
+            "what": "it slides out from under the bottom comb"
+          },
+          {
+            "at": "climbs",
+            "what": "it rides up the climb with the rest"
+          },
+          {
+            "at": "top",
+            "what": "the lit step rides on up the climb toward the top landing where the video began"
+          }
+        ],
+        "things": [
+          "return wheel",
+          "bottom comb",
+          "steps",
+          "top comb"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Otis and Schindler escalator descriptions: each step has two pairs of wheels; the front (chain) wheels are linked by the step chain and ride one track, the back (trailer) wheels ride a second track that runs higher on the incline so the tread stays level; at the landings the tracks meet, the steps flatten, pass under the comb, turn round the drive sprocket (motor at the top) and return upside down underneath. Wheaton: one span, 230 ft long, 115 ft rise (MCM).",
+        "shows": "The upside-down step swings round the bottom wheel, comes up the right way, slides out from under the comb and rides up the climb."
+      }
+    }
+  ]
+}
