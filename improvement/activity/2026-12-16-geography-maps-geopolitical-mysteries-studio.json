@@ -1,0 +1,35 @@
+{
+  "agent": "studio",
+  "day": "2026-12-16",
+  "startedAt": "2026-12-16T04:06:25Z",
+  "finishedAt": "2026-12-16T05:38:45Z",
+  "summary": "Made and shipped L-20261216-11 'Countries Sized by Their Airports: The World Map Redrawn' (4:09, the due world-rule format, 50 directed beats), every country resized by its share of the Factbook's airports.",
+  "decision": "acted",
+  "why": "state --format long said video (1 of 3 long videos for week 51); long_world_rule was the due format and the airports topic its first usable one.",
+  "findings": [
+    {
+      "title": "Sizes computed from the Factbook table",
+      "detail": "The kit's sizeFactors on the topic's airport table: US x2.19, UK x3.46, Russia x0.39, Canada x0.64, Australia x0.91, Papua New Guinea x1.86 (569 airports, more than China's 552), Mongolia x0.26, the Sahara countries the smallest. Spoken figures: US 16,116, Brazil 5,297, Brazil = 33% of the US (rate maths)."
+    },
+    {
+      "title": "Answering the owner's 14 Dec note",
+      "detail": "14 of 50 beats leave the map for ground-level scenes with small planes landing (farm strip, Canada's north, Amazon dirt strip, English grass field, Sahara, Maldives runway island, outback station, Papua New Guinea mountain strip, a cockpit view of what counts, a giant terminal vs a grass strip); map beats have countries swelling and shrinking with faces, planes, pins, signs and plates on the words. 264+ moments for 787 words."
+    },
+    {
+      "title": "Fact review failed once, then passed",
+      "detail": "Both facts cited the retired live cia.gov page; re-cited to the final-edition factbook.json copy (feed topic and script). 21 table values and every grows/shrinks line were checked."
+    },
+    {
+      "title": "QA failed twice, then passed",
+      "detail": "Round 1: frame 0 unchanged, overlapping plates (Canada, Caribbean, Brazil, PNG), medal over Australia's plate, dark end-card text on the light palette (fixed by switching to the dark ocean palette, no shared code changed). Round 1 also asked to cut the ground scenes to 5; kept them, citing director.md's 11/14 Dec owner rules, and QA withdrew it. Round 2: Russia's shrink was hidden under the ruler and plate; fixed. Round 3 passed with minor notes."
+    }
+  ],
+  "changes": [],
+  "nextCheck": "2026-12-17",
+  "links": [
+    {
+      "label": "Video",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261216-11/manifest.json"
+    }
+  ]
+}
