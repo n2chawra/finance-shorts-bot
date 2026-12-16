@@ -1,0 +1,700 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30817,
+ "story": "war_map_decides",
+ "shape": "the-barriers",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "city",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "40-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Jungle or ocean: which is the bigger wall? Comment",
+ "feed_id": "2026-12-12-mexico-brazil-jungle-decides",
+ "facts": [
+  {
+   "label": "Mexico's surface area, square km",
+   "value": 1964375,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Brazil's surface area, square km",
+   "value": 8510417,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "studied_skip": "told on one route across the map: the only figures are two sourced areas painted in as countries, no counter, no overlay of a familiar place",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.2,
+  "words": "Road *ends* here",
+  "tag": "Mexico → Brazil",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "QFN0hxZPL9s",
+    "views": 619622,
+    "what": "the plan's demand Short: two powers that never fought, on the map"
+   }
+  ],
+  "pattern": "a highway on the map snapping off at a jungle wall; ours is the Darién Gap between Mexico and Brazil"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Mexico's road to Brazil ends in a jungle.",
+   "events": {
+    "road": {
+     "word": "road"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "jungle": {
+     "word": "jungle"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "Central America from above: a highway drawing itself south from Mexico toward Panama, a truck at its tip, Brazil glowing far to the south-east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jungle",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "road",
+      "what": "the highway draws south from Mexico with a truck riding its tip"
+     },
+     {
+      "at": "ends",
+      "what": "the road snaps off with a red cracked-road X at Panama's edge, the truck jolting to a halt"
+     },
+     {
+      "at": "jungle",
+      "what": "a wall of rainforest trees swells up across the gap as the camera pushes in"
+     }
+    ],
+    "things": [
+     "highway",
+     "truck",
+     "rainforest trees",
+     "cracked-road marker",
+     "question mark",
+     "Brazil glow"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Why? The highway quits in Panama, at the Darién Gap. So, a thought experiment: if Mexico and Brazil ever fought, the map decides.",
+   "events": {
+    "highway": {
+     "word": "highway"
+    },
+    "panama": {
+     "word": "Panama"
+    },
+    "darin": {
+     "word": "Darién"
+    },
+    "thought": {
+     "word": "thought"
+    },
+    "mexico": {
+     "word": "Mexico"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "decides": {
+     "word": "decides"
+    },
+    "why": {
+     "word": "Why"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Gap",
+    "place": "close on the Darién Gap between Panama and Colombia: the road's broken end at the jungle's edge, swamp beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "thought",
+      "size": "medium"
+     },
+     {
+      "at": "decides",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "a big question mark drops onto the jungle and bounces"
+     },
+     {
+      "at": "highway",
+      "what": "the broken highway end pulses red where the asphalt stops"
+     },
+     {
+      "at": "panama",
+      "what": "Panama's border traces on and fills with its flag"
+     },
+     {
+      "at": "darin",
+      "what": "a DARIÉN GAP sign drops into the jungle and swings"
+     },
+     {
+      "at": "thought",
+      "what": "a THOUGHT EXPERIMENT stamp slams onto the corner of the map"
+     },
+     {
+      "at": "mexico",
+      "what": "Mexico fills with its flag at the top of the frame"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil fills with its flag at the bottom"
+     },
+     {
+      "at": "decides",
+      "what": "the camera pulls out to both countries, the jungle strip glowing between them"
+     }
+    ],
+    "things": [
+     "broken highway",
+     "Darién Gap sign",
+     "Panama flag",
+     "thought experiment stamp",
+     "Mexico flag",
+     "Brazil flag"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "giant",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Brazil is the giant: {fact2}, against Mexico's {fact1}.",
+   "events": {
+    "giant": {
+     "word": "giant"
+    },
+    "against": {
+     "word": "against"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Giant",
+    "place": "the whole of Latin America: Brazil and Mexico painted in as their areas roll up on signs planted in each",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "giant",
+      "size": "medium"
+     },
+     {
+      "at": "against",
+      "size": "medium"
+     },
+     {
+      "sec": 1.5,
+      "size": "close"
+     },
+     {
+      "sec": 2.9,
+      "size": "medium"
+     },
+     {
+      "sec": 4.3,
+      "size": "close"
+     },
+     {
+      "sec": 5.7,
+      "size": "medium"
+     },
+     {
+      "sec": 7.1,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "giant",
+      "what": "Brazil paints in from its middle in its flag colours as its area sign rolls up on a post in the Amazon"
+     },
+     {
+      "at": "against",
+      "what": "the camera slides north to Mexico, which paints in as its smaller area rolls up on its own sign"
+     }
+    ],
+    "things": [
+     "Brazil paint fill",
+     "Mexico paint fill",
+     "area signposts"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {
+     "brazil": "{fact2}",
+     "mexico": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "between",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "But a giant still has to get there. Between them lie Central America, the Darién jungle and the Amazon.",
+   "events": {
+    "giant": {
+     "word": "giant"
+    },
+    "central": {
+     "word": "Central"
+    },
+    "darin": {
+     "word": "Darién"
+    },
+    "amazon": {
+     "word": "Amazon"
+    },
+    "there": {
+     "word": "there"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Between",
+    "place": "the land bridge from Mexico to Brazil: the thin isthmus of Central America, the Darién, the Amazon basin",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "darin",
+      "size": "close"
+     },
+     {
+      "at": "amazon",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "giant",
+      "what": "Brazil's flag-filled shape lifts and slides toward Mexico, then stops short"
+     },
+     {
+      "at": "there",
+      "what": "Brazil drops back into place with a thud and a BRAZIL tag hops on it"
+     },
+     {
+      "at": "central",
+      "what": "the seven Central American countries light up one by one along the isthmus"
+     },
+     {
+      "at": "darin",
+      "what": "rainforest trees sprout across the Darién"
+     },
+     {
+      "at": "amazon",
+      "what": "the Amazon river draws itself east across Brazil and the forest darkens round it"
+     }
+    ],
+    "things": [
+     "isthmus",
+     "Central America lights",
+     "Darién trees",
+     "Amazon river",
+     "Brazil lift"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "noroad",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The Darién has no road at all, just swamp and rainforest, so nothing on wheels gets through.",
+   "events": {
+    "road": {
+     "word": "road"
+    },
+    "swamp": {
+     "word": "swamp"
+    },
+    "rainforest": {
+     "word": "rainforest"
+    },
+    "wheels": {
+     "word": "wheels"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "NoRoad",
+    "place": "inside the Darién at street height: the road's end, a muddy swamp, tall rainforest, a truck stuck at the edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "swamp",
+      "size": "close"
+     },
+     {
+      "at": "wheels",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "road",
+      "what": "the asphalt crumbles to an end under a ROAD ENDS sign"
+     },
+     {
+      "at": "swamp",
+      "what": "brown swamp water ripples across the path"
+     },
+     {
+      "at": "rainforest",
+      "what": "tall trees and vines rise and close over the way"
+     },
+     {
+      "at": "wheels",
+      "what": "a truck rolls up, its wheels spin and sink in the mud"
+     }
+    ],
+    "things": [
+     "road end",
+     "ROAD ENDS sign",
+     "swamp",
+     "rainforest trees",
+     "truck"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "sea",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "By land, the map shuts both of them out. That leaves the sea.",
+   "events": {
+    "land": {
+     "word": "land"
+    },
+    "shuts": {
+     "word": "shuts"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "leaves": {
+     "word": "leaves"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Sea",
+    "place": "Latin America from above: the land routes crossed out, the Caribbean and Atlantic lighting up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shuts",
+      "size": "medium"
+     },
+     {
+      "at": "sea",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "land",
+      "what": "dashed land routes from Mexico south draw toward Brazil"
+     },
+     {
+      "at": "shuts",
+      "what": "each route snaps at the Darién with a red X, a barrier gate swinging shut"
+     },
+     {
+      "at": "leaves",
+      "what": "the dashed land routes fade off the map one by one"
+     },
+     {
+      "at": "sea",
+      "what": "the sea turns bright blue and waves ripple across the Caribbean and Atlantic"
+     }
+    ],
+    "things": [
+     "land routes",
+     "red X",
+     "barrier gate",
+     "bright sea"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "ships",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And by sea, Mexico's ships must sail all the way around: across the Caribbean, past Venezuela, down to Brazil's coast.",
+   "events": {
+    "ships": {
+     "word": "ships"
+    },
+    "around": {
+     "word": "around"
+    },
+    "caribbean": {
+     "word": "Caribbean"
+    },
+    "venezuela": {
+     "word": "Venezuela"
+    },
+    "coast": {
+     "word": "coast"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Ships",
+    "place": "the sea route from Mexico's Gulf coast round through the Caribbean, past Venezuela, to Brazil's northern coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "caribbean",
+      "size": "medium"
+     },
+     {
+      "at": "coast",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ships",
+      "what": "three ships leave Mexico's Gulf coast"
+     },
+     {
+      "at": "around",
+      "what": "the route bends east and the camera follows the lead ship"
+     },
+     {
+      "at": "caribbean",
+      "what": "the ships cross the Caribbean, a CARIBBEAN label on the water"
+     },
+     {
+      "at": "venezuela",
+      "what": "Venezuela's coast traces on as they pass it"
+     },
+     {
+      "at": "coast",
+      "what": "they arrive off Brazil's northern coast and the whole long route glows"
+     }
+    ],
+    "things": [
+     "ships",
+     "sea route",
+     "Caribbean label",
+     "Venezuela coast",
+     "Brazil coast"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "So the map's answer isn't who's bigger. The jungle decides, and it favours whoever never has to cross it.",
+   "events": {
+    "answer": {
+     "word": "answer"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "jungle": {
+     "word": "jungle"
+    },
+    "favours": {
+     "word": "favours"
+    },
+    "cross": {
+     "word": "cross"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "back over the Darién from above: the jungle strip between the two halves of the Americas",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jungle",
+      "size": "close"
+     },
+     {
+      "at": "cross",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "answer",
+      "what": "a scale appears over the map with Brazil's and Mexico's flags on its pans"
+     },
+     {
+      "at": "bigger",
+      "what": "a red line strikes through a BIGGER? card"
+     },
+     {
+      "at": "jungle",
+      "what": "the Darién's trees swell and glow green across the frame"
+     },
+     {
+      "at": "favours",
+      "what": "a green shield settles over the jungle"
+     },
+     {
+      "at": "cross",
+      "what": "an arrow tries to cross the jungle and bounces back"
+     }
+    ],
+    "things": [
+     "scale",
+     "BIGGER card",
+     "Darién trees",
+     "green shield",
+     "bouncing arrow"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Which is exactly why",
+   "events": {
+    "exactly": {
+     "word": "exactly"
+    },
+    "why": {
+     "word": "why"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "pulling back up to Central America, the highway running south from Mexico as in the first frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "why",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "exactly",
+      "what": "the camera lifts north along the road"
+     },
+     {
+      "at": "why",
+      "what": "the truck is back at Mexico, the road ready to draw south again"
+     }
+    ],
+    "things": [
+     "highway",
+     "truck",
+     "Central America"
+    ],
+    "moment": "none: the land doesn't change; the story is a route and what blocks it",
+    "fig": {}
+   }
+  }
+ ],
+ "narrator": "bm_george"
+}
