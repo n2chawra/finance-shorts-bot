@@ -8,18 +8,18 @@
       "fix": "1. Review and merge branch claude/factbook-tables-1797229635 into main (2 commits, tests pass: 482). 2. Ignore the older claude/factbook-tables-1797221917 (same work before a rebase). 3. Optional: delete the backup branch claude/studio-L-20261214-11-wip-1797223646."
     },
     {
-      "key": "pick-thumbnail-l-20261214-11",
-      "severity": "info",
-      "title": "Check the thumbnail of L-20261214-11",
-      "detail": "Studio picked A ('Last one standing', the last country glowing under a question mark, 8/10). The QA reviewer would click B ('So close', Algeria's near miss with a shocked face), because A's shape is recognisably China. The cold open also shows China before round 1.",
-      "fix": "1. On the dashboard open L-20261214-11 and use 'Pick the thumbnail' if you prefer B. 2. After it is published you can A/B all three in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
-    },
-    {
       "key": "allow-cia-youtube",
       "severity": "info",
       "title": "Allow www.cia.gov and YouTube's image host for fuller checks",
       "detail": "The fact reviewer confirmed the Factbook values by search because www.cia.gov is blocked, and the thumbnail reference sheet couldn't run because www.youtube.com and i.ytimg.com are blocked. Nothing is stopped by this now.",
       "fix": "1. In claude.ai/code, open the environment used by the geography routines -> Network access. 2. Allow www.cia.gov, www.youtube.com and i.ytimg.com (or full access)."
+    },
+    {
+      "key": "thumbs-l-20261216-11",
+      "severity": "info",
+      "title": "Check the thumbnail of L-20261216-11",
+      "detail": "Studio picked A ('Russia shrank': Russia shrunk and crying inside its huge dashed outline, 8/10); QA would click A too. B ('Bigger than China') is weak: Papua New Guinea reads small. C ('Airport giant') is a shocked face beside the swollen US (7/10). The reference sheet couldn't run (YouTube is blocked here), so they were designed from the channel's own long thumbnails.",
+      "fix": "1. On the dashboard open L-20261216-11 and use 'Pick the thumbnail' if you prefer C. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
     }
   ]
 }
