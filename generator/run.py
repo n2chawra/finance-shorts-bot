@@ -647,7 +647,7 @@ def strips_dir(vid: str, root: Path = ROOT) -> Path:
 def animator_problems(vid: str, root: Path = ROOT) -> list[str]:
     """Why `record <id> animator --passed` must refuse: no valid animation.json, or no strips to have read."""
     out = animation.problems(vid, root)
-    if not out and (more := animation.short_of_target(animation.load(vid, root) or {})):
+    if not out and (more := animation.short_of_target(animation.load(vid, root) or {}, root)):
         out.append(more)   # keep improving until the mean is at least 7.5 (owner, 2026-12-12)
     s = strips_dir(vid, root)
     if not (s / "metrics.json").is_file():
@@ -729,6 +729,8 @@ def strips(vid: str, beats: list[str] | None = None, fps: float | None = None, r
     if not os.environ.get("STRIPS_KEEP"):   # (kept for calibrating renderer/strips.py)
         shutil.rmtree(work, ignore_errors=True)
     print("\n".join(lines))
+    if note := animation.calibration_note(root):   # how the owner rated past animation (2026-12-16)
+        print(note)
     print(f"strips: {out} ({t2 - t1:.0f} s drawing, {time.monotonic() - t0:.0f} s in all)")
     return result
 

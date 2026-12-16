@@ -360,3 +360,20 @@ def test_the_improver_records_built_study_pieces_but_never_the_study_results(rep
     change(repo, f"channels/{slug}/study/rules.json", "[]\n")
     reasons = guard.check("improver", "main", "HEAD")["reasons"]
     assert any(x.startswith(f"channels/{slug}/study/rules.json: protected") for x in reasons), reasons
+
+
+def test_owner_animation_ratings_are_append_only(repo: Path) -> None:
+    """Owner, 2026-12-16: the improver adds the owner's animation ratings, never edits or drops one."""
+    slug = LIVE[0]
+    cal = f"channels/{slug}/prompts/animation-calibration.json"
+    row = lambda v, owner, fid: {"video": v, "owner": owner, "animator": 7.3, "feedback": fid}  # noqa: E731
+    change(repo, f"channels/{slug}/metrics/feedback.json", json.dumps({"notes": [{"id": "n1"}, {"id": "n2"}]}))
+    change(repo, cal, json.dumps({"ratings": [row("v1", 5, "n1")]}))
+    sh(repo, "checkout", "-q", "main"); sh(repo, "merge", "-q", "agent/improver/x")
+    sh(repo, "checkout", "-q", "-b", "agent/improver/y")
+    change(repo, cal, json.dumps({"ratings": [row("v1", 5, "n1"), row("v2", 6, "n2")]}))
+    assert guard.check("improver", "main", "HEAD")["ok"]
+    change(repo, cal, json.dumps({"ratings": [row("v1", 7, "n1"), row("v2", 6, "n2")]}))
+    assert any("append-only" in r for r in guard.check("improver", "main", "HEAD")["reasons"])
+    change(repo, cal, json.dumps({"ratings": [row("v1", 5, "n1"), row("v3", 6, "made-up")]}))
+    assert any("owner note" in r for r in guard.check("improver", "main", "HEAD")["reasons"])

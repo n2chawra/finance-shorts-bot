@@ -60,6 +60,11 @@ an answer tonight, before anything else:
   habit), fix it **at its source**: the prompt or recipe that produces it (`generator/prompts/*.md`, the
   template READMEs), the check that should catch it (`generator/story.py`, `renderer/craft.py`, a lint),
   or the scene code. One commit per note, tests passing.
+- A note that rates a video's animation (a score, or "very poor", "basic", "great" about how it moves; owner,
+  2026-12-16): append a row to `channels/<channel>/prompts/animation-calibration.json` (`video`, `date`, `owner`
+  as a 1-10 number, `animator` = that video's manifest `animation.raw`, else `animation.score`, `feedback` = the
+  note id, `words`, `why` = what you see wrong in its strips). The animator's scores are calibrated from it
+  (`generator/animation.py` `offset`), then fix the habits it names as usual.
 - Part of it in another agent's lane (a dashboard page, topics, a data bug): do your part, answer
   `partly` with `to` that agent. None of it yours: `handed`. `needs owner` only for what no agent may do.
 Record every answer in `channels/<channel>/feedback-acks/improver.json` (format in the policy; keep earlier

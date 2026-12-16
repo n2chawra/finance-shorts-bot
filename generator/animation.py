@@ -11,6 +11,12 @@ TARGET (owner, 2026-12-12: "keep improving till the rating is at least 7.5"), at
 At `record`, the three biggest gains get before/after frame rows in videos/<id>/animator/ for the dashboard
 (`save_pictures`; the rows come from `strips`: strips/first/ the first look, strips/rows/ the latest). `record <id> animator --passed` refuses an invalid report, and QA can't
 pass a new Short before the animator has (generator/run.py `record`); ship puts `manifest_entry` in the manifest.
+
+Calibration (owner, 2026-12-16, on v-20261216-71: "I rate it 5/10. Make sure animators knows I rated it compared to
+his ratings"): channels/<slug>/prompts/animation-calibration.json lists the owner's ratings of finished Shorts next
+to the animator's mean for them. The animator's recent over-scoring (`offset`: the mean gap of the last RECENT
+ratings, never below 0) is taken off its mean before the TARGET check and in the manifest, so its 7.5 means the
+owner's 7.5. `strips` prints the calibration so the animator sees it before it scores.
 """
 from __future__ import annotations
 
@@ -26,6 +32,8 @@ TARGET = 7.5        # the video's mean beat score the animator works up to (owne
 MAX_ROUNDS = 6      # a stop so one Short can't eat the run's usage; past it, the report says what is still weak
 TOP = 3             # before/after pictures on the dashboard
 PICS = "animator"
+CALIBRATION = "animation-calibration.json"   # channels/<slug>/prompts/: owner ratings vs the animator's
+RECENT = 5          # the offset is the mean gap of the owner's last RECENT ratings
 
 
 def path(vid: str, root: Path = ROOT) -> Path:
@@ -89,11 +97,60 @@ def validate(data: object, beats: list[str]) -> list[str]:
     return out
 
 
-def short_of_target(data: dict) -> str:
-    """Why the animator must keep going (empty: it may stop): mean under TARGET with rounds left."""
+def calibration_path(root: Path = ROOT) -> Path:
+    """channels/<slug>/prompts/animation-calibration.json (next to the channel's videos/ folder)."""
+    return cpath(root, "videos").parent / "prompts" / CALIBRATION
+
+
+def calibration(root: Path = ROOT) -> list[dict]:
+    """The owner's animation ratings: [{video, date, owner, animator, words}], oldest first; [] when none."""
+    f = calibration_path(root)
+    if not f.is_file():
+        return []
+    data = json.loads(f.read_text(encoding="utf-8"))
+    rows = data.get("ratings") if isinstance(data, dict) else None
+    return [r for r in rows or [] if isinstance(r, dict) and _num(r.get("owner")) and _num(r.get("animator"))]
+
+
+def _num(x: object) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def offset(root: Path = ROOT) -> float:
+    """How far the animator's means ran above the owner's ratings, on average over the last RECENT (0 if under)."""
+    rows = calibration(root)[-RECENT:]
+    if not rows:
+        return 0.0
+    gap = sum(float(r["animator"]) - float(r["owner"]) for r in rows) / len(rows)
+    return round(max(gap, 0.0), 1)
+
+
+def calibrated(data: dict, root: Path = ROOT) -> float:
+    """The animator's mean less its recorded over-scoring: what the owner would likely rate the video."""
+    return max(round(mean(data) - offset(root), 1), 1.0)
+
+
+def calibration_note(root: Path = ROOT) -> str:
+    """The lines `strips` prints so the animator sees how the owner rated its past work."""
+    rows = calibration(root)
+    if not rows:
+        return ""
+    lines = [f"calibration ({_rel(calibration_path(root), root)}): the owner's rating is the truth"]
+    for r in rows[-RECENT:]:
+        lines.append(f"  {r.get('video', '?')} ({r.get('date', '?')}): you said {float(r['animator']):g}, "
+                     f"the owner said {float(r['owner']):g}: \"{r.get('words', '')}\"")
+    if off := offset(root):
+        lines.append(f"  your mean is cut by {off:g} before the {TARGET} target: a raw {TARGET + off:g} is the owner's {TARGET}")
+    return "\n".join(lines)
+
+
+def short_of_target(data: dict, root: Path = ROOT) -> str:
+    """Why the animator must keep going (empty: it may stop): calibrated mean under TARGET with rounds left."""
     rounds = data.get("rounds") if isinstance(data.get("rounds"), int) else 0
-    if (m := mean(data)) < TARGET and rounds < MAX_ROUNDS:
-        return (f"the mean score is {m:.1f}, under {TARGET}: rework the weakest beats again "
+    if (m := calibrated(data, root)) < TARGET and rounds < MAX_ROUNDS:
+        off = offset(root)
+        cut = f" (your {mean(data):.1f} less {off:g}, your recorded over-scoring vs the owner)" if off else ""
+        return (f"the mean score is {m:.1f}{cut}, under {TARGET}: rework the weakest beats again "
                 f"(round {rounds + 1} of at most {MAX_ROUNDS}, generator/prompts/animator.md)")
     return ""
 
@@ -157,7 +214,10 @@ def manifest_entry(data: dict, vid: str | None = None, root: Path = ROOT) -> dic
     """{score: mean rounded to 0.1, min, beats, reworked, rounds, top} of a valid report; `top` lists the biggest
     gains with their before/after pictures (repo paths) when `save_pictures` made them."""
     scores = [int(b["score"]) for b in data["beats"]]
-    entry = {"score": round(sum(scores) / len(scores), 1), "min": min(scores), "beats": len(scores),
+    off = offset(root)
+    raw = round(sum(scores) / len(scores), 1)
+    entry = {"score": max(round(raw - off, 1), 1.0), "min": min(scores),
+             "beats": len(scores),
              "reworked": sum(1 for b in data["beats"] if str(b.get("changed") or "").strip()),
              "rounds": int(data.get("rounds") or 0)}
     top = []
@@ -171,4 +231,6 @@ def manifest_entry(data: dict, vid: str | None = None, root: Path = ROOT) -> dic
         top.append(row)
     if top:
         entry["top"] = top
+    if off:
+        entry |= {"raw": raw, "offset": off}   # score is calibrated to the owner's eye (2026-12-16)
     return entry

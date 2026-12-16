@@ -32,6 +32,7 @@ ALLOW: dict[str, list[str]] = {
                  "improvement/feedback-acks/improver.json", "improvement/cycle/*",
                  "improvement/activity/*-improver.json", "improvement/notifications/improver.json",
                  "channels/*/changes.json",   # each channel's default changes, one at a time (multi-channel step 4)
+                 "channels/*/prompts/animation-calibration.json",   # owner's animation ratings vs the animator's (2026-12-16)
                  "improvement/study/built.json"],   # pieces it built for study rules (owner, 2026-12-04)
     "dashboard": ["apps/dashboard/src/*", "apps/dashboard/e2e/*", "apps/dashboard/package.json", "apps/dashboard/package-lock.json",
                   "apps/dashboard/playwright.config.ts", "improvement/dashboard/*", "improvement/activity/*-dashboard.json",
@@ -347,6 +348,34 @@ def changes_added(base: str, head: str, files: list[tuple[str, str]]) -> list[st
     return out
 
 
+def calibration_rewrites(base: str, head: str, files: list[tuple[str, str]]) -> list[str]:
+    """The owner's animation ratings are append-only (owner, 2026-12-16): an agent may add a row to a channel's
+    prompts/animation-calibration.json, each tied to an owner note in metrics/feedback.json, but never edit or drop a
+    row, which would shrink the animator's correction (generator/animation.py `offset`)."""
+    out = []
+    for status, path in files:
+        m = re.fullmatch(r"channels/([^/]+)/prompts/animation-calibration\.json", path)
+        if not m:
+            continue
+        def rows(rev: str) -> list:
+            try:
+                return json.loads(show(rev, path) or "{}").get("ratings", [])
+            except ValueError:
+                return []
+        old, new = rows(base), rows(head)
+        if status == "D" or new[:len(old)] != old:
+            out.append(f"{path}: the owner's ratings are append-only; an earlier row was changed or removed")
+            continue
+        try:
+            notes = {n.get("id") for n in json.loads(show(head, f"channels/{m.group(1)}/metrics/feedback.json") or "{}").get("notes", [])}
+        except ValueError:
+            notes = set()
+        for r in new[len(old):]:
+            if not isinstance(r, dict) or r.get("feedback") not in notes:
+                out.append(f"{path}: a new rating must name an owner note (feedback id) in metrics/feedback.json")
+    return out
+
+
 def check(agent: str, base: str, head: str, now: datetime | None = None, channel: str | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     reasons: list[str] = []
@@ -403,6 +432,7 @@ def check(agent: str, base: str, head: str, now: datetime | None = None, channel
                 reasons.append(f"{current}: the renderer may not use the network or download anything")
     reasons += invariants(head)
     reasons += changes_added(base, head, files)
+    reasons += calibration_rewrites(base, head, files)
     reasons += stop_rule_changes(base, head, files)
     if merges_today(agent, now, channel) >= MAX_MERGES_PER_DAY:
         where = f" for channels/{channel}/" if agent in PER_CHANNEL_AGENTS and channel else ""

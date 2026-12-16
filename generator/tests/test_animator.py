@@ -151,6 +151,53 @@ def test_top_gains_are_the_biggest_three(root: Path) -> None:
     assert [b["id"] for b in animation.gains({"beats": beats})] == ["b5", "b4", "b3"]
 
 
+# ---------------- the owner's calibration (2026-12-16) ----------------
+
+def calibrate(root: Path, *rows: tuple[float, float]) -> None:
+    f = animation.calibration_path(root)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"ratings": [{"video": f"v-{i}", "date": "2026-12-16", "owner": o, "animator": a,
+                                          "words": "very poor"} for i, (o, a) in enumerate(rows)]}))
+
+
+def test_no_calibration_changes_nothing(root: Path) -> None:
+    assert animation.offset(root) == 0.0 and animation.calibration_note(root) == ""
+    assert animation.calibrated(report(), root) == 6.5
+
+
+def test_the_owners_ratings_take_the_animators_over_scoring_off_its_mean(root: Path) -> None:
+    calibrate(root, (5, 7.3))
+    assert animation.offset(root) == 2.3
+    good = report(beats=[{"id": "hook", "score": 9, "problems": [], "changed": ""},
+                         {"id": "outro", "score": 9, "problems": [], "changed": ""}])
+    assert animation.calibrated(good, root) == 6.7
+    assert "less 2.3" in animation.short_of_target(good, root)          # a raw 9 is the owner's 6.7: keep going
+    assert animation.short_of_target(good | {"rounds": animation.MAX_ROUNDS}, root) == ""
+    assert animation.short_of_target(report(beats=[{**b, "score": 10} for b in good["beats"]]), root) == ""
+    entry = animation.manifest_entry(good, root=root)
+    assert (entry["score"], entry["raw"], entry["offset"], entry["min"]) == (6.7, 9.0, 2.3, 9)
+    note = animation.calibration_note(root)
+    assert "you said 7.3, the owner said 5" in note and "very poor" in note
+
+
+def test_the_offset_is_the_recent_mean_gap_and_never_negative(root: Path) -> None:
+    calibrate(root, (2, 9), *[(6, 7)] * animation.RECENT)    # the old 7-point gap has dropped out of the window
+    assert animation.offset(root) == 1.0
+    calibrate(root, (8, 6))                                  # the animator under-scored: no bonus
+    assert animation.offset(root) == 0.0
+
+
+def test_record_refuses_until_the_calibrated_mean_reaches_the_target(root: Path) -> None:
+    d = short(root, NEW)
+    with_strips(d)
+    calibrate(root, (5, 7.5))
+    nines = report(beats=[{"id": b, "score": 9, "problems": [], "changed": ""} for b in ("hook", "outro")])
+    (d / "animation.json").write_text(json.dumps(nines))
+    assert any("under 7.5" in p for p in run.animator_problems(NEW, root))
+    (d / "animation.json").write_text(json.dumps(report(beats=[{**b, "score": 10} for b in nines["beats"]])))
+    assert run.animator_problems(NEW, root) == []
+
+
 # ---------------- the measures ----------------
 
 def scene(seed: int = 1, h: int = 240, w: int = 135) -> np.ndarray:

@@ -19,6 +19,9 @@ channel's kit when a kit piece itself is what looks basic (`generator/prompts/ro
 - The owner's animation notes: in `channels/<channel>/metrics/feedback.json`, every note with `area: "animation"`
   or one that talks about animation, motion, camera or zoom. Every one of them is a way this channel's videos have
   already disappointed the owner. Never repeat one.
+- **The owner's calibration**: `channels/<channel>/prompts/animation-calibration.json` (`strips` prints it too):
+  the owner's ratings of past Shorts next to your mean for them, with what was wrong. Read it before you score
+  anything (see "Calibration" below).
 - The bar: the code of the channel's best Short (`generator/prompts/director.md`, "The bar", prints the ids).
 
 ## 1. See the motion
@@ -43,6 +46,30 @@ with the sound on: at each word, is that word on screen?
 | 7–8 | Good: it tells the line, moves well, maybe one plain moment. |
 | 5–6 | Basic: things pop in and sit, linear slides, a generic shape standing in for the real thing, the camera drifting for no reason. |
 | 1–4 | Broken: the picture doesn't show the line, motion that is wrong or impossible, a jumping camera, a crowded or unreadable frame, a frozen stretch. |
+
+### Calibration: score as the owner would (owner, 2026-12-16)
+
+The owner rated Kaise Chalta Hai's v-20261216-71 **5/10** ("Very poor animation") after the animator scored it
+**7.3**: "Make sure animators knows I rated it compared to his ratings so that it know how much to improve to
+actually call it more than 7." The owner's rating is the truth; your scores must mean what the owner's mean.
+What that video looked like, so you know a 5 when you see one:
+
+- **A 5** (what you called 7–8 there): the hero is a soft white figure on white snow with no face, stump hands and
+  no folds; heat is a pink tint over the suit and pastel dots, not a glow from inside; the explainer beats are an
+  abstract cut cylinder of rings and dots that never reads as a jacket on a soldier; the shell "closing" barely
+  shows; pale low-contrast colours; the small things that carry the idea (beads, dots, a board lighting up) are too
+  small on a phone. Nothing is broken, and that is all.
+- **A 7+**: the viewer can name every thing on screen at a glance (a soldier with a face and hands, a jacket that
+  is a jacket), the idea of the line is a big, high-contrast change you see with the sound off (cold creeping in,
+  heat held in), and the main thing is a crafted model with detail, not a primitive.
+- **Removing a fault is not a gain**: a camera that stopped jumping or a board no longer cut off takes a beat from
+  broken (1–4) to basic (5–6). Only a picture that now shows the line well, with real detail, earns 7.
+- When unsure between two scores, take the lower.
+
+`record` and the manifest take your recorded over-scoring off your mean (`generator/animation.py` `offset`: the
+mean gap of the owner's last 5 ratings on this channel; `strips` prints it). With a gap of 2.3, your raw mean must
+reach 9.8 for the 7.5 target. Don't subtract it yourself and don't inflate to beat it: score each beat as the
+owner would, by the anchors above; the gap shrinks as the owner's next ratings agree with yours.
 
 Judge each beat on all of these (each comes from an owner note or a studied video):
 
@@ -75,7 +102,7 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
 
 ## 3. Rework the weakest beats
 
-- **Keep going until the video's mean score is at least 7.5** (owner, 2026-12-12: "keep improving till the rating
+- **Keep going until the video's calibrated mean score is at least 7.5** (your mean less the calibration gap) (owner, 2026-12-12: "keep improving till the rating
   is at least 7.5"). Each round: every beat under 7 (then the lowest ones, once none is under 7), worst first, at
   most **4 beats a round**, at most **6 rounds**. Beats 1 and 2 first when either is under 8. `record` refuses a
   report whose mean is under 7.5 while rounds are left, so you can't stop early; don't inflate a score to stop
