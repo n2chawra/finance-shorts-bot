@@ -14,7 +14,7 @@
 import React, { useId } from "react";
 import { geoArea, geoBounds } from "d3-geo";
 
-import { INK, STROKE } from "./kit";
+import { INK, STROKE, Txt } from "./kit";
 import { MapCtx } from "./map";
 import { INDIA_STATES, indiaOutline, stateShape } from "./india";
 
@@ -56,7 +56,10 @@ export function indiaLevelY(proj: (p: [number, number]) => [number, number] | nu
   return proj([80, indiaLevelLat(frac)])?.[1] ?? 0;
 }
 
-export type FillBand = { to: number; fill: string; k?: number };
+/** `label` (optional, 2026-12-17): the band's name in Devanagari, worn as a tag across the band's middle once it has
+ * risen (fades in with `k`, hidden while the band is thinner than the tag); `splash` (optional, 0..1): droplets thrown
+ * up off the band's surface as a country pours in (a pulse the caller drives on its landing word). */
+export type FillBand = { to: number; fill: string; k?: number; label?: string; splash?: number };
 
 export const IndiaFill: React.FC<{ bands: FillBand[]; t: number; o?: number; wave?: number; line?: string }> = ({ bands, t, o = 1, wave = 10, line = "#ffffff" }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -70,7 +73,7 @@ export const IndiaFill: React.FC<{ bands: FillBand[]; t: number; o?: number; wav
   const shown = bands.map((b) => {
     const k = Math.max(0, Math.min(1, b.k ?? 1));
     const lvl = prev + (b.to - prev) * k;
-    const out = { from: prev, lvl, fill: b.fill, rising: k > 0 && k < 1, on: k > 0 };
+    const out = { from: prev, lvl, fill: b.fill, rising: k > 0 && k < 1, on: k > 0, k, label: b.label, splash: b.splash ?? 0 };
     prev = k > 0 ? lvl : prev;
     return out;
   }).filter((b) => b.on);
@@ -102,6 +105,41 @@ export const IndiaFill: React.FC<{ bands: FillBand[]; t: number; o?: number; wav
         })}
       </g>
       <path d={outline} fill="none" stroke={INK} strokeWidth={Math.max(3, STROKE * 0.75)} strokeLinejoin="round" />
+      {shown.map((b, i) => {
+        if (b.splash <= 0) return null;
+        const y = b.lvl >= 0.999 ? yTop : yOf(b.lvl);
+        const xm = proj([80, indiaLevelLat(b.lvl)])?.[0] ?? (x0 + x1) / 2;
+        const s = Math.min(1, b.splash);
+        return (
+          <g key={`s${i}`}>
+            {Array.from({ length: 9 }, (_, j) => {
+              const dx = (j - 4) * 34 + Math.sin(j * 2.3) * 12;
+              const hgt = (70 + ((j * 37) % 60)) * Math.sin(s * Math.PI);
+              const r = 9 + ((j * 5) % 7);
+              return <circle key={j} cx={xm + dx * (0.6 + s)} cy={y - hgt} r={r * (1 - 0.5 * s)} fill={b.fill} stroke={INK} strokeWidth={3} opacity={1 - s * 0.6} />;
+            })}
+          </g>
+        );
+      })}
+      {shown.map((b, i) => {
+        if (!b.label || b.k < 0.4) return null;
+        const yLo = i === 0 ? yBot : yOf(b.from), yHi = b.lvl >= 0.999 ? yTop : yOf(b.lvl);
+        const size = 44;
+        if (yLo - yHi < size * 1.3) return null;
+        const lat = indiaLevelLat((b.from + b.lvl) / 2);
+        // kept clear of the captions (y 1380+) and the top board: slid up inside its band, or hidden
+        const yMid = Math.min((yLo + yHi) / 2, yLo - size, 1340);
+        if (yMid < yHi + size * 0.8 || yMid < 440) return null;
+        const xm = proj([79, lat])?.[0] ?? (x0 + x1) / 2;
+        const w = b.label.length * size * 0.62 + 50;
+        const q = Math.min(1, (b.k - 0.4) / 0.4);
+        return (
+          <g key={`l${i}`} opacity={q} transform={`translate(${xm} ${yMid}) scale(${0.8 + 0.2 * q})`}>
+            <rect x={-w / 2} y={-size * 0.75} width={w} height={size * 1.5} rx={size * 0.75} fill={INK} opacity={0.55} />
+            <Txt x={0} y={3} size={size} fill="#ffffff" weight={800}>{b.label}</Txt>
+          </g>
+        );
+      })}
     </g>
   );
 };
