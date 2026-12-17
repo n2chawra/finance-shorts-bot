@@ -54,11 +54,11 @@ export const ToothGear: React.FC<Group & { r?: number; teeth?: number; angle?: n
 };
 
 /** `n` small gears side by side along x, facing +z (a conventional gearbox's ratios). */
-export const GearStack: React.FC<Group & { n?: number; angle?: number; lit?: number }> = ({ n = 8, angle = 0, lit = 0, ...g }) => (
+export const GearStack: React.FC<Group & { n?: number; angle?: number; lit?: number; tint?: string }> = ({ n = 8, angle = 0, lit = 0, tint, ...g }) => (
   <group {...g}>
     {Array.from({ length: n }, (_, i) => {
       const r = 0.12 + 0.025 * i;
-      return <ToothGear key={i} position={[i * 0.34 - ((n - 1) * 0.34) / 2, 0, 0]} r={Math.min(r, 0.16)} teeth={10 + i * 2} angle={angle * (1 + 0.2 * i)} lit={lit} color={TECH.cyan} width={0.06} />;
+      return <ToothGear key={i} position={[i * 0.34 - ((n - 1) * 0.34) / 2, 0, 0]} r={Math.min(r, 0.16)} teeth={10 + i * 2} angle={angle * (1 + 0.2 * i)} lit={lit} color={TECH.cyan} width={0.06} tint={tint} />;
     })}
   </group>
 );
@@ -333,7 +333,7 @@ export const HydraDrum: React.FC<Group & { inSpin?: number; outSpin?: number; oi
         const r = 0.55 + 0.27 * Math.sin(ph);
         const w = c01(0.5 + x / 0.4);
         const a = (sl / 10) * Math.PI * 2 + inSpin * (1 - w) + outSpin * w;
-        drops.push(<mesh key={`${sl}-${j}`} position={[x, Math.cos(a) * r, Math.sin(a) * r]} material={glow("#ffb648", 0.95)}><sphereGeometry args={[0.034, 8, 6]} /></mesh>);
+        drops.push(<mesh key={`${sl}-${j}`} position={[x, Math.cos(a) * r, Math.sin(a) * r]} material={glow("#ffb648", 0.95)}><sphereGeometry args={[0.042, 8, 6]} /></mesh>);
       }
     }
   }
@@ -348,7 +348,8 @@ export const HydraDrum: React.FC<Group & { inSpin?: number; outSpin?: number; oi
       {slip > 0.02 && <mesh rotation-y={Math.PI / 2} material={glow(TECH.amber, qz(slip))}><torusGeometry args={[0.9, 0.035, 8, 64]} /></mesh>}
       {lock > 0.02 && (
         <group position={[-0.5 * (1 - c01(lock)), 0, 0]}>
-          <mesh rotation-z={Math.PI / 2} material={glow("#7dffb0", Math.round(qz(lock) * 0.35 * 10) / 10)}><cylinderGeometry args={[0.99, 0.99, 0.75 * c01(lock) + 0.05, 48, 1, true]} /></mesh>
+          {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.3 * c01(lock), 0, 0]} rotation-y={Math.PI / 2} material={glow("#7dffb0", qz(lock))}><torusGeometry args={[0.97, 0.045, 10, 64]} /></mesh>)}
+          <mesh rotation-z={Math.PI / 2} material={glow("#7dffb0", Math.round(qz(lock) * 0.15 * 10) / 10)}><cylinderGeometry args={[0.98, 0.98, 0.6 * c01(lock) + 0.05, 48, 1, true]} /></mesh>
         </group>
       )}
     </group>
