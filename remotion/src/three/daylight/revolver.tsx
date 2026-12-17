@@ -77,7 +77,7 @@ export const kick = (f: number, hit: number | undefined, len = 16) => (hit === u
 /** proportions (units of 10 cm): the cylinder's axis sits below the barrel by the chamber circle's radius */
 export const REV = { axis: -0.145, chamberR: 0.145, cylR: 0.24, cylLen: 0.62, hole: 0.05, barrel: [0.36, 1.5] as [number, number] };
 
-const blued = () => rm("blued", "#2c3036", 0.3, 0.9);
+const blued = () => rm("blued", "#2b2d31", 0.32, 0.85);
 const bluedO = (o: number) => rm("bluedo", "#2c3036", 0.3, 0.9, o);
 const brass = () => rm("brass", "#c99a3e", 0.3, 0.95);
 const wood = () => rm("wood", "#6a3a1e", 0.55, 0.05);
@@ -154,60 +154,98 @@ export const Cylinder: React.FC<{ rot: number; loaded: boolean[]; glow?: (string
   );
 };
 
-/** the whole revolver (units of 10 cm, barrel along +x). `ghost` turns the side plate see-through over the lockwork */
+/** an extruded side profile (points in the xy plane, closed), `depth` along z centred on 0, optional holes */
+function profile(pts: [number, number][], depth: number, bevel = 0.015, holes: [number, number][][] = [], smooth = false): THREE.ExtrudeGeometry {
+  const s = new THREE.Shape();
+  if (smooth) { s.moveTo(pts[0]![0], pts[0]![1]); s.splineThru(pts.slice(1).concat([pts[0]!]).map(([x, y]) => new THREE.Vector2(x, y))); }
+  else { s.moveTo(pts[0]![0], pts[0]![1]); for (const [x, y] of pts.slice(1)) s.lineTo(x, y); s.closePath(); }
+  for (const h of holes) { const p = new THREE.Path(); p.moveTo(h[0]![0], h[0]![1]); for (const [x, y] of h.slice(1)) p.lineTo(x, y); p.closePath(); s.holes.push(p); }
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 24 });
+  g.translate(0, 0, -depth / 2);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** the whole revolver (units of 10 cm, barrel along +x): a one-piece frame cut from its side profile with the cylinder
+ * window, a round barrel with its top rib, ejector shroud and sights, a curved plough-handle wooden grip with a
+ * medallion and checkering, a spurred hammer on its pivot, a curved trigger in its guard; behind the side plate the
+ * hand (pawl), the cylinder stop and the mainspring. `ghost` turns the side plate see-through over the lockwork,
+ * `cylO` the cylinder (the rounds inside show) */
 export const Revolver: React.FC<{
   t: number; rot: number; loaded: boolean[]; glow?: (string | null)[]; glowK?: number; cock?: number; pull?: number; pawl?: number; lock?: number;
-  swing?: number; ghost?: number; blur?: number; hit?: number; star?: number; ring?: number;
-}> = ({ t, rot, loaded, glow, glowK, cock = 0, pull = 0, pawl = 0, lock = 1, swing = 0, ghost = 0, blur = 0, hit, star = 0, ring = 0 }) => {
+  swing?: number; ghost?: number; blur?: number; hit?: number; star?: number; ring?: number; cylO?: number; pawlGlow?: number; lockGlow?: number;
+}> = ({ t, rot, loaded, glow, glowK, cock = 0, pull = 0, pawl = 0, lock = 1, swing = 0, ghost = 0, blur = 0, hit, star = 0, ring = 0, cylO = 1, pawlGlow, lockGlow = 0 }) => {
   const g = clamp01(ghost);
-  const frameM = g > 0.01 ? bluedO(1 - 0.75 * g) : blued();
+  const frameM = g > 0.01 ? bluedO(1 - 0.78 * g) : blued();
   const bump = hit !== undefined ? kick(t, hit, 14) * 0.03 : 0;
-  const steel = rm("steel", "#aeb5bd", 0.25, 1);
-  const hot = rm("hotpawl", "#e8b04a", 0.3, 0.9, 1, "#ffb347", 0.6);
+  const steel = rm("steel", "#c3c9cf", 0.22, 1);
+  const pg = pawlGlow ?? (pawl > 0.05 ? 0.4 + 0.6 * clamp01(pawl) : 0);
+  const hot = rm("hotpawl", "#f0b050", 0.3, 0.8, 1, "#ff9a2a", pg);
+  const geo = useMemo(() => ({
+    frame: profile([[0.45, 0.13], [0.45, -0.3], [0.38, -0.44], [0.1, -0.47], [-0.36, -0.47], [-0.45, -0.42], [-0.52, -0.3], [-0.53, -0.05], [-0.47, 0.1], [-0.38, 0.19], [0.3, 0.2], [0.42, 0.18]], 0.17, 0.018,
+      [[[-0.335, 0.105], [-0.335, -0.4], [0.335, -0.4], [0.335, 0.105]]]),
+    grip: profile([[-0.36, -0.44], [-0.44, -0.66], [-0.55, -0.9], [-0.63, -1.06], [-0.74, -1.14], [-0.88, -1.12], [-0.93, -1.0], [-0.87, -0.78], [-0.76, -0.52], [-0.64, -0.3], [-0.5, -0.24]], 0.24, 0.035, [], true),
+    hammer: profile([[-0.04, -0.07], [0.05, -0.07], [0.06, 0.0], [0.1, 0.03], [0.08, 0.08], [0.03, 0.12], [-0.02, 0.2], [-0.12, 0.27], [-0.19, 0.26], [-0.11, 0.17], [-0.06, 0.07]], 0.075, 0.012),
+    trigger: profile([[-0.025, 0.02], [0.025, 0.02], [0.035, -0.07], [0.06, -0.13], [0.055, -0.155], [0.03, -0.14], [-0.005, -0.09]], 0.05, 0.01),
+    rib: profile([[0.42, 0.09], [1.48, 0.09], [1.48, 0.125], [0.42, 0.135]], 0.06, 0.008),
+  }), []);
+  const checker = rm("checker", "#3a1f10", 0.8, 0.02);
   return (
     <group scale={1 + bump}>
-      {/* barrel with its rib, ejector shroud and front sight */}
-      <mesh position={[(REV.barrel[0] + REV.barrel[1]) / 2, 0, 0]} rotation-z={Math.PI / 2} material={blued()} castShadow><cylinderGeometry args={[0.085, 0.09, REV.barrel[1] - REV.barrel[0], 24]} /></mesh>
-      <mesh position={[REV.barrel[1] - 0.01, 0, 0]} rotation-z={Math.PI / 2} material={basic("#050505")}><cylinderGeometry args={[0.035, 0.035, 0.03, 16]} /></mesh>
-      <mesh position={[0.85, -0.12, 0]} rotation-z={Math.PI / 2} material={blued()} castShadow><cylinderGeometry args={[0.035, 0.035, 0.95, 12]} /></mesh>
-      <mesh position={[REV.barrel[1] - 0.07, 0.11, 0]} material={blued()}><BevelGeometry args={[0.06, 0.06, 0.03]} /></mesh>
-      {/* frame: top strap, bottom, standing breech, front of the window */}
-      <mesh position={[0.02, 0.16, 0]} material={frameM} castShadow><BevelGeometry args={[0.78, 0.1, 0.16]} /></mesh>
-      <mesh position={[-0.02, -0.43, 0]} material={frameM} castShadow><BevelGeometry args={[0.86, 0.12, 0.16]} /></mesh>
-      <mesh position={[-0.42, -0.12, 0]} material={frameM} castShadow><BevelGeometry args={[0.16, 0.66, 0.16]} /></mesh>
-      <mesh position={[0.37, -0.2, 0]} material={frameM} castShadow><BevelGeometry args={[0.06, 0.38, 0.16]} /></mesh>
-      {/* the lockwork behind the see-through plate */}
-      <group position={[-0.42, -0.36, 0.02]}>
-        {/* the hand (pawl): rises from the trigger to the ratchet */}
-        <mesh position={[0.08, 0.1 + 0.1 * clamp01(pawl), 0.0]} material={pawl > 0.05 ? hot : steel}><BevelGeometry args={[0.04, 0.2, 0.03]} /></mesh>
-        {/* the cylinder stop: a small lever under the cylinder */}
-        <mesh position={[0.4, 0.12 + 0.03 * clamp01(lock), 0]} rotation-z={0.2} material={steel}><BevelGeometry args={[0.18, 0.03, 0.03]} /></mesh>
-        {/* mainspring */}
-        <Rod a={[-0.2, -0.05, 0]} b={[-0.3, -0.5, 0]} r={0.015} m={steel} />
+      {/* barrel with its top rib, ejector shroud, muzzle and front sight */}
+      <mesh position={[(REV.barrel[0] + REV.barrel[1]) / 2, 0, 0]} rotation-z={Math.PI / 2} material={blued()} castShadow><cylinderGeometry args={[0.08, 0.088, REV.barrel[1] - REV.barrel[0], 32]} /></mesh>
+      <mesh geometry={geo.rib} material={blued()} castShadow />
+      <mesh position={[REV.barrel[1] + 0.001, 0, 0]} rotation-z={Math.PI / 2} material={basic("#050505")}><cylinderGeometry args={[0.032, 0.032, 0.012, 16]} /></mesh>
+      <mesh position={[0.82, -0.118, 0]} rotation-z={Math.PI / 2} material={blued()} castShadow><cylinderGeometry args={[0.042, 0.042, 0.78, 16]} /></mesh>
+      <mesh position={[1.22, -0.118, 0]} material={steel}><sphereGeometry args={[0.044, 14, 10]} /></mesh>
+      <mesh position={[REV.barrel[1] - 0.06, 0.16, 0]} material={blued()}><BevelGeometry args={[0.07, 0.07, 0.025]} /></mesh>
+      {/* the one-piece frame with its cylinder window and rear sight groove */}
+      <mesh geometry={geo.frame} material={frameM} castShadow receiveShadow />
+      <mesh position={[0.0, 0.205, 0]} material={basic("#0c0d0f", 1 - 0.7 * g)}><boxGeometry args={[0.6, 0.012, 0.03]} /></mesh>
+      {/* frame screws */}
+      {[[-0.2, -0.3], [0.1, -0.43], [-0.45, -0.18]].map(([x, y], i) => <mesh key={`sc${i}`} position={[x!, y!, 0.088]} material={steel}><cylinderGeometry args={[0.018, 0.018, 0.01, 14]} /></mesh>)}
+      {/* the lockwork behind the see-through plate: the hand (pawl) rises from the trigger to the ratchet, the stop, the mainspring */}
+      <group position={[0, 0, 0.0]}>
+        <mesh position={[-0.34, -0.36 + 0.13 * clamp01(pawl), 0.0]} rotation-z={0.12} material={pg > 0.02 ? hot : steel}><BevelGeometry args={[0.05, 0.22, 0.04]} /></mesh>
+        {pg > 0.02 && <Glow at={[-0.35, -0.24 + 0.13 * clamp01(pawl), 0.09]} s={0.3 * pg} color="#ffae3a" o={0.85 * pg} />}
+        {/* the link from the trigger up to the hand */}
+        <Rod a={[-0.2, -0.45, 0]} b={[-0.33, -0.46 + 0.13 * clamp01(pawl), 0]} r={0.016} m={pg > 0.02 ? hot : steel} />
+        <mesh position={[0.0, -0.43 + 0.04 * clamp01(lock), 0]} rotation-z={0.15} material={lockGlow > 0.02 ? rm("hotstop", "#f0b050", 0.3, 0.8, 1, "#ff9a2a", lockGlow) : steel}><BevelGeometry args={[0.24, 0.035, 0.04]} /></mesh>
+        {lockGlow > 0.02 && <Glow at={[0.08, -0.39, 0.09]} s={0.25 * lockGlow} color="#ffae3a" o={0.8 * lockGlow} />}
+        <Rod a={[-0.5, -0.12, 0]} b={[-0.7, -0.95, 0]} r={0.018} m={steel} />
       </group>
-      {/* the hammer: pivots behind the breech, spur back */}
-      <group position={[-0.5, -0.02, 0]} rotation-z={0.9 * clamp01(cock)}>
-        <mesh position={[0.02, 0.12, 0]} material={blued()} castShadow><BevelGeometry args={[0.08, 0.24, 0.1]} /></mesh>
-        <mesh position={[-0.06, 0.24, 0]} rotation-z={0.7} material={blued()}><BevelGeometry args={[0.14, 0.05, 0.1]} /></mesh>
+      {/* the hammer on its pivot behind the breech, spur back; cocks back on `cock` */}
+      <group position={[-0.47, -0.03, 0]} rotation-z={0.75 * clamp01(cock)}>
+        <mesh geometry={geo.hammer} material={blued()} castShadow />
+        <mesh position={[0, 0, 0.045]} material={steel}><cylinderGeometry args={[0.022, 0.022, 0.012, 14]} /></mesh>
+        {/* serrations on the spur */}
+        {[0, 1, 2].map((i) => <mesh key={i} position={[-0.1 - i * 0.03, 0.245 + i * 0.006, 0]} rotation-z={0.55} material={basic("#0c0d0f")}><boxGeometry args={[0.006, 0.03, 0.08]} /></mesh>)}
       </group>
       {/* the trigger and its guard */}
-      <group position={[-0.24, -0.47, 0]} rotation-z={-0.45 * clamp01(pull)}>
-        <mesh position={[0.0, -0.1, 0]} rotation-z={-0.25} material={blued()}><BevelGeometry args={[0.05, 0.2, 0.05]} /></mesh>
+      <group position={[-0.2, -0.45, 0]} rotation-z={-0.4 * clamp01(pull)}>
+        <mesh geometry={geo.trigger} material={blued()} castShadow />
       </group>
-      <mesh position={[-0.2, -0.56, 0]} rotation-z={Math.PI} material={blued()}><torusGeometry args={[0.14, 0.022, 8, 24, Math.PI]} /></mesh>
-      {/* grip */}
-      <group position={[-0.56, -0.52, 0]} rotation-z={-0.32}>
-        <mesh position={[0, -0.26, 0]} material={wood()} castShadow><BevelGeometry args={[0.24, 0.62, 0.22]} /></mesh>
-        <mesh position={[0, -0.26, 0.112]} material={rm("medal", "#c9a24a", 0.3, 0.9)}><circleGeometry args={[0.03, 16]} /></mesh>
-      </group>
+      <mesh position={[-0.2, -0.47, 0]} rotation-z={Math.PI} material={blued()} castShadow><torusGeometry args={[0.18, 0.024, 10, 32, Math.PI]} /></mesh>
+      {/* the plough-handle grip: wood, a checkered panel and a brass medallion on each side */}
+      <mesh geometry={geo.grip} material={wood()} castShadow />
+      {[1, -1].map((sd) => (
+        <group key={sd}>
+          <mesh position={[-0.68, -0.74, sd * 0.158]} rotation-z={0.45} rotation-y={sd > 0 ? 0 : Math.PI} material={checker}><planeGeometry args={[0.16, 0.36]} /></mesh>
+          {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[-0.68 + (i - 3) * 0.02 * Math.cos(0.45), -0.74 + (i - 3) * 0.02 * Math.sin(0.45), sd * 0.16]} rotation-z={0.45} material={basic("#24140a")}><planeGeometry args={[0.004, 0.34]} /></mesh>)}
+          <mesh position={[-0.64, -0.5, sd * 0.162]} rotation-y={sd > 0 ? 0 : Math.PI} material={rm("medal", "#d6ad52", 0.3, 0.9)}><circleGeometry args={[0.032, 20]} /></mesh>
+        </group>
+      ))}
+      <mesh position={[-0.81, -1.12, 0]} rotation-x={Math.PI / 2} material={steel}><torusGeometry args={[0.03, 0.008, 8, 16]} /></mesh>
       {/* the cylinder in its window (swings out to +z about a crane axis below it) */}
       <group position={[0, REV.axis - 0.2, 0]} rotation-x={swing * 1.25}>
         <group position={[0, 0.2, 0]}>
-          <Cylinder rot={rot} loaded={loaded} glow={glow} glowK={glowK} blur={blur} star={star} />
+          <Cylinder rot={rot} loaded={loaded} glow={glow} glowK={glowK} blur={blur} star={star} o={cylO} />
         </group>
+        <mesh position={[0, 0.1, 0]} rotation-z={Math.PI / 2} material={blued()}><cylinderGeometry args={[0.03, 0.03, 0.66, 12]} /></mesh>
       </group>
       {/* a ring of light on the chamber in line with the barrel */}
       {ring > 0.02 && <mesh position={[-0.33, 0, 0]} rotation-y={Math.PI / 2} material={basic("#ffe07a", 0.85 * ring)}><ringGeometry args={[0.065, 0.09, 32]} /></mesh>}
+      {ring > 0.02 && <Glow at={[-0.36, 0, 0]} s={0.4 * ring} color="#ffd04a" o={0.7 * ring} />}
     </group>
   );
 };
@@ -231,6 +269,40 @@ const sandTex = (() => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(30, 30);
+    return tex;
+  };
+})();
+
+const durrieTex = (() => {
+  let tex: THREE.CanvasTexture | null = null;
+  return () => {
+    if (tex) return tex;
+    const c = document.createElement("canvas");
+    c.width = 768; c.height = 512;
+    const g = c.getContext("2d")!;
+    const cols = ["#8e2a22", "#1f1b18", "#c8a25a", "#8e2a22", "#e2d3b0", "#2e4a6a"];
+    for (let i = 0; i < 24; i++) { g.fillStyle = cols[i % cols.length]!; g.fillRect(i * 32, 0, 32, 512); }
+    for (let i = 0; i < 24; i++) for (let j = 0; j < 16; j++) { if ((i + j) % 3 === 0) { g.fillStyle = "rgba(240,220,170,0.35)"; g.beginPath(); g.moveTo(i * 32 + 16, j * 32 + 4); g.lineTo(i * 32 + 28, j * 32 + 16); g.lineTo(i * 32 + 16, j * 32 + 28); g.lineTo(i * 32 + 4, j * 32 + 16); g.fill(); } }
+    for (let k = 0; k < 3000; k++) { g.fillStyle = `rgba(0,0,0,${0.05 + random(`du${k}`) * 0.08})`; g.fillRect(random(`dx${k}`) * 768, random(`dy${k}`) * 512, 2, 2); }
+    tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+})();
+const matTex = (() => {
+  let tex: THREE.CanvasTexture | null = null;
+  return () => {
+    if (tex) return tex;
+    const c = document.createElement("canvas");
+    c.width = c.height = 512;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#2f4f3a"; g.fillRect(0, 0, 512, 512);
+    g.strokeStyle = "rgba(220,235,220,0.35)"; g.lineWidth = 1;
+    for (let i = 0; i <= 512; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke(); }
+    g.strokeStyle = "rgba(240,250,240,0.6)"; g.lineWidth = 2;
+    for (let i = 0; i <= 512; i += 80) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke(); }
+    tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
   };
 })();
@@ -263,6 +335,24 @@ export const Ravine: React.FC<{ t: number }> = ({ t }) => {
       {/* the flat rock table */}
       <mesh position={[0, 0.4, 0]} material={rm("tablerock", "#a9855b", 0.9, 0)} castShadow receiveShadow scale={[1.3, 0.42, 0.9]}><dodecahedronGeometry args={[1, 1]} /></mesh>
       <mesh position={[0, 0.8, 0]} material={rm("tabletop", "#b8936a", 0.95, 0)} receiveShadow><cylinderGeometry args={[1.05, 1.15, 0.06, 9]} /></mesh>
+      {/* a striped durrie spread on the rock */}
+      <mesh position={[0, 0.832, 0]} rotation-x={-Math.PI / 2} rotation-z={0.3} receiveShadow><planeGeometry args={[1.5, 1.1]} /><meshStandardMaterial map={durrieTex()} roughness={0.95} /></mesh>
+      {/* on the rock: a felt hat, a tin mug, a lantern, pebbles and loose rounds round the edge */}
+      <group position={[-0.42, 0.83, 0.35]} rotation-y={0.6}>
+        <mesh position={[0, 0.015, 0]} material={rm("hat", "#4a3726", 0.95, 0)} castShadow><cylinderGeometry args={[0.2, 0.2, 0.02, 28]} /></mesh>
+        <mesh position={[0, 0.07, 0]} material={rm("hat", "#4a3726", 0.95, 0)} castShadow><cylinderGeometry args={[0.1, 0.11, 0.1, 24]} /></mesh>
+      </group>
+      <mesh position={[0.45, 0.88, 0.38]} material={rm("mug", "#9aa0a4", 0.4, 0.8)} castShadow><cylinderGeometry args={[0.045, 0.04, 0.1, 20, 1, true]} /></mesh>
+      <group position={[-0.5, 0.83, -0.4]}>
+        <mesh position={[0, 0.12, 0]} material={rm("lantglass", "#f3e2b0", 0.2, 0, 0.6)}><cylinderGeometry args={[0.06, 0.06, 0.16, 16]} /></mesh>
+        <mesh position={[0, 0.22, 0]} material={rm("lanttop", "#2b2b2b", 0.5, 0.6)}><coneGeometry args={[0.08, 0.06, 16]} /></mesh>
+        <mesh position={[0, 0.02, 0]} material={rm("lanttop", "#2b2b2b", 0.5, 0.6)}><cylinderGeometry args={[0.08, 0.08, 0.04, 16]} /></mesh>
+      </group>
+      {Array.from({ length: 14 }, (_, i) => {
+        const a = random(`pb${i}`) * TAU, r = 0.55 + random(`pr${i}`) * 0.4;
+        return <mesh key={`pb${i}`} position={[Math.cos(a) * r, 0.84, Math.sin(a) * r * 0.75]} scale={0.02 + random(`ps${i}`) * 0.03} material={rm("pebble", "#8a6d4c", 0.95, 0)}><dodecahedronGeometry args={[1, 0]} /></mesh>;
+      })}
+      {Array.from({ length: 4 }, (_, i) => <mesh key={`lr${i}`} position={[0.3 + i * 0.05, 0.842, 0.32 - i * 0.03]} rotation={[Math.PI / 2, 0, 0.4 + i * 0.5]} material={rm("brass", "#c99a3e", 0.3, 0.95)}><cylinderGeometry args={[0.006, 0.006, 0.035, 10]} /></mesh>)}
       {/* ravine walls: rows of big boulders on both sides and behind */}
       {Array.from({ length: 16 }, (_, i) => <Boulder key={`b${i}`} at={[-14 + i * 1.9, 1.5 + random(`rb${i}`) * 2, -9 - random(`rz${i}`) * 4]} s={2.4 + random(`rs${i}`) * 2} seed={`rv${i}`} />)}
       {Array.from({ length: 8 }, (_, i) => <Boulder key={`c${i}`} at={[-12 + i * 3.2, 1 + random(`cb${i}`) * 1.5, 9 + random(`cz${i}`) * 3]} s={2 + random(`cs${i}`) * 1.6} seed={`rc${i}`} color="#a98257" />)}
@@ -288,7 +378,7 @@ export const Ravine: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** a cartridge belt lying on the rock: a leather band with brass loops */
-export const CartridgeBelt: React.FC<{ at: V3; yaw?: number; k?: number }> = ({ at, yaw = 0, k = 1 }) => (
+export const CartridgeBelt: React.FC<{ at: V3; yaw?: number; k?: number }> = ({ at, yaw = 0, k = 1 }) => k <= 0.02 ? null : (
   <group position={at} rotation-y={yaw} scale={[1, 1, clamp01(k)]}>
     <mesh rotation-x={-Math.PI / 2} material={rm("belt", "#5a3a22", 0.8, 0)} receiveShadow><planeGeometry args={[0.9, 0.08]} /></mesh>
     {Array.from({ length: 12 }, (_, i) => <mesh key={i} position={[-0.4 + i * 0.072, 0.014, 0]} rotation-x={Math.PI / 2} material={rm("brass", "#c99a3e", 0.3, 0.95)}><cylinderGeometry args={[0.012, 0.012, 0.06, 10]} /></mesh>)}
@@ -303,7 +393,8 @@ export const Workbench: React.FC = () => {
       <mesh rotation-x={-Math.PI / 2} material={rm("wfloor", "#57493c", 0.95, 0)} receiveShadow><planeGeometry args={[30, 30]} /></mesh>
       <mesh position={[0, 0.9, 0]} material={w} castShadow receiveShadow><BevelGeometry args={[2.4, 0.1, 1.1]} /></mesh>
       {[[-1.1, -0.45], [1.1, -0.45], [-1.1, 0.45], [1.1, 0.45]].map(([x, z], i) => <mesh key={i} position={[x!, 0.43, z!]} material={w}><BevelGeometry args={[0.08, 0.86, 0.08]} /></mesh>)}
-      <mesh position={[0, 0.952, 0.05]} rotation-x={-Math.PI / 2} material={rm("cloth", "#3f5a3a", 1, 0)} receiveShadow><planeGeometry args={[1.0, 0.6]} /></mesh>
+      <mesh position={[0, 0.952, 0.05]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[1.4, 0.9]} /><meshStandardMaterial map={matTex()} roughness={0.9} /></mesh>
+      {Array.from({ length: 6 }, (_, i) => <mesh key={`sc${i}`} position={[-0.5 + i * 0.09, 0.956, 0.36]} rotation={[-Math.PI / 2, 0, 0.2 * i]} material={rm("screw", "#b9bec4", 0.3, 1)}><cylinderGeometry args={[0.008, 0.008, 0.004, 10]} /></mesh>)}
       <mesh position={[0, 1.6, -0.62]} material={rm("peg", "#a88b62", 0.9, 0)} receiveShadow><boxGeometry args={[2.6, 1.3, 0.04]} /></mesh>
       {Array.from({ length: 5 }, (_, i) => <mesh key={i} position={[-0.9 + i * 0.45, 1.6, -0.58]} rotation-z={0.3 * (i % 2 ? 1 : -1)} material={rm("tool", "#5d646b", 0.4, 0.9)}><BevelGeometry args={[0.04, 0.4, 0.02]} /></mesh>)}
       <group position={[0.85, 0.95, -0.25]}>
@@ -363,6 +454,54 @@ export const GlovedHand: React.FC = () => {
   );
 };
 
+/** a gloved hand closed round the revolver's grip, in the revolver's own units (put it inside the revolver's group): the
+ * palm on the back strap, four fingers curled round the front strap below the trigger guard with their knuckles, the
+ * thumb along the near side up toward the hammer, the wrist, a cuff and a sleeved forearm with folds reaching to `arm`
+ * (revolver units); `squeeze` tightens the fingers */
+export const GripHand: React.FC<{ arm?: V3; squeeze?: number }> = ({ arm = [-3.2, -0.9, 0.2], squeeze = 0 }) => {
+  const glove = rm("glove2", "#4a2f1c", 0.75, 0.02), sleeve = rm("sleeve2", "#7a6a48", 0.95, 0);
+  const cuff = rm("cuff", "#3a2616", 0.8, 0), fold = rm("fold", "#5e4f33", 0.95, 0);
+  // the grip's axis from under the frame down to the butt; `th` turns a ring's own y onto it
+  const g0 = new THREE.Vector3(-0.46, -0.5, 0), g1 = new THREE.Vector3(-0.74, -1.04, 0);
+  const ax = g1.clone().sub(g0).normalize();
+  const th = Math.atan2(-ax.x, ax.y);
+  const back = new THREE.Vector3(Math.cos(th), Math.sin(th), 0); // the ring frame's +x: the back strap side
+  const sq = 1 - 0.05 * clamp01(squeeze);
+  const at = (u: number, b = 0, z = 0): V3 => { const c = g0.clone().add(ax.clone().multiplyScalar(u)).add(back.clone().multiplyScalar(b)); return [c.x, c.y, z]; };
+  const wrist = at(0.34, 0.3, 0);
+  const armDir = new THREE.Vector3(arm[0] - wrist[0], arm[1] - wrist[1], arm[2] - wrist[2]);
+  const pt = (u: number): V3 => [wrist[0] + armDir.x * u, wrist[1] + armDir.y * u, wrist[2] + armDir.z * u];
+  const foldQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), armDir.clone().normalize());
+  return (
+    <group>
+      {[0, 1, 2, 3].map((i) => {
+        const r = (0.17 - i * 0.008) * sq;
+        return (
+          <group key={i} position={at(0.08 + i * 0.125)} rotation-z={th}>
+            <group rotation-x={Math.PI / 2}>
+              <mesh rotation-z={Math.PI - 0.62 * Math.PI} material={glove} castShadow><torusGeometry args={[r, 0.064 - i * 0.004, 12, 28, Math.PI * 1.24]} /></mesh>
+            </group>
+            {/* the knuckles at the bend on the near side */}
+            <mesh position={[-r * 0.55, 0, r * 0.85]} material={glove}><sphereGeometry args={[0.062 - i * 0.004, 12, 10]} /></mesh>
+          </group>
+        );
+      })}
+      {/* the palm over the back strap */}
+      <group position={at(0.28, 0.12)} rotation-z={th}>
+        <mesh scale={[0.14, 0.32, 0.19]} material={glove} castShadow><sphereGeometry args={[1, 20, 14]} /></mesh>
+      </group>
+      {/* the thumb along the near side, up toward the hammer */}
+      <Rod a={at(0.18, 0.08, 0.17)} b={at(-0.08, -0.02, 0.16)} r={0.052} m={glove} />
+      <mesh position={at(-0.09, -0.03, 0.16)} material={glove}><sphereGeometry args={[0.054, 12, 10]} /></mesh>
+      {/* wrist, cuff, sleeve and its folds */}
+      <Rod a={at(0.3, 0.12)} b={pt(0.1)} r={0.14} m={glove} />
+      <Rod a={pt(0.08)} b={pt(0.2)} r={0.18} m={cuff} />
+      <Rod a={pt(0.18)} b={arm} r={0.23} m={sleeve} seg={18} />
+      {[0.36, 0.55, 0.74, 0.9].map((u, i) => <mesh key={i} position={pt(u)} quaternion={foldQ} material={fold}><torusGeometry args={[0.225, 0.028, 8, 22]} /></mesh>)}
+    </group>
+  );
+};
+
 /** a muzzle flash and a puff of smoke at a point, `k` frames since the shot, pointing along +x */
 export const MuzzleFlash: React.FC<{ at: V3; k: number; s?: number; dir?: V3 }> = ({ at, k, s = 1, dir = [1, 0, 0] }) => {
   if (k < 0 || k > 60) return null;
@@ -382,7 +521,7 @@ export const MuzzleFlash: React.FC<{ at: V3; k: number; s?: number; dir?: V3 }> 
 
 /** a coin standing on its edge that tips over from `fall` (frames since; -1 stands), or spins and settles on `spin`/`settle` */
 export const Coin: React.FC<{ at: V3; t: number; fall?: number; spin?: number; settle?: number; s?: number; yaw?: number }> = ({ at, t, fall = -1, spin = -1, settle = -1, s = 1, yaw = 0 }) => {
-  const m = rm("coin", "#d8b45a", 0.3, 0.95);
+  const m = rm("coin", "#e6bb52", 0.32, 0.65);
   let rx = 0, ry = yaw, y = 0.05 * s;
   if (fall >= 0) { const k = clamp01(fall / 14); rx = (Math.PI / 2) * k * k; y = 0.05 * s * Math.cos(rx) + 0.006 * s; }
   if (spin >= 0) {
