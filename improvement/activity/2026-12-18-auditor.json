@@ -1,0 +1,42 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-18",
+  "startedAt": "2026-12-17T15:32:42Z",
+  "finishedAt": "2026-12-17T15:37:44Z",
+  "summary": "All checks green and no data errors on any channel. Fixed one bug (a malformed animation calibration file would stop every Short of a channel) and wrote 10 new video analyses.",
+  "decision": "acted",
+  "why": "Data audit (17 Dec 08:41 UTC) had 0 errors and 0 warnings on six channels; main passes 1,008 Python tests, 314 worker tests, dashboard typecheck and lint. gen-015 was an open bug in the backlog.",
+  "findings": [
+    {
+      "title": "India Maps: Longwa Short has 2 views after 2 days",
+      "detail": "v-20261215-62: YouTube itself shows 2 views, so it is not a data bug; the same day's other Short reached 1,035."
+    },
+    {
+      "title": "How Tech Works still shows a stale 'main's tests fail' alert",
+      "detail": "Main is green; the alert is a database row only the owner can resolve (owner notification kept)."
+    },
+    {
+      "title": "Geography: Caspian Short lost 28 points at 5.4 s",
+      "detail": "v-20261214-11, on the list of shore countries; 438 views vs a 1,030 median."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Unreadable animation calibration counts as no ratings",
+      "detail": "generator/animation.py calibration() no longer raises on bad JSON; test added (gen-015).",
+      "branch": "agent/auditor/2026-12-18"
+    },
+    {
+      "title": "10 video analyses",
+      "detail": "Geography 3, How Tech 1, Disaster Desk 2, India Maps 2, Kaise Chalta Hai 2.",
+      "branch": "agent/auditor/2026-12-18"
+    }
+  ],
+  "nextCheck": "2026-12-19",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-18.md"
+    }
+  ]
+}

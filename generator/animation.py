@@ -20,6 +20,7 @@ owner's 7.5. `strips` prints the calibration so the animator sees it before it s
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 from .channels import cpath
@@ -105,7 +106,12 @@ def calibration(root: Path = ROOT) -> list[dict]:
     f = calibration_path(root)
     if not f.is_file():
         return []
-    data = json.loads(f.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        # one bad edit must not stop strips, the animator's record and ship for every Short of the channel
+        print(f"warning: {f.name} is unreadable ({e}); no owner ratings used", file=sys.stderr)
+        return []
     rows = data.get("ratings") if isinstance(data, dict) else None
     return [r for r in rows or [] if isinstance(r, dict) and _num(r.get("owner")) and _num(r.get("animator"))]
 

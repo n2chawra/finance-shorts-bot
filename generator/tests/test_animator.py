@@ -154,6 +154,17 @@ def test_no_calibration_changes_nothing(root: Path) -> None:
     assert animation.calibrated(report(), root) == 6.5
 
 
+def test_an_unreadable_calibration_counts_as_no_ratings(root: Path, capsys) -> None:
+    f = animation.calibration_path(root)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text('{"ratings": [{"owner": 5, "animator": 7.3}')    # cut off mid-edit
+    assert animation.calibration(root) == [] and animation.offset(root) == 0.0
+    assert animation.calibration_note(root) == ""
+    animation.short_of_target(report(), root)    # never raises
+    assert animation.manifest_entry(report(), root=root)["score"] == 6.5
+    assert "unreadable" in capsys.readouterr().err
+
+
 def test_the_owners_ratings_take_the_animators_over_scoring_off_its_mean(root: Path) -> None:
     calibrate(root, (5, 7.3))
     assert animation.offset(root) == 2.3
