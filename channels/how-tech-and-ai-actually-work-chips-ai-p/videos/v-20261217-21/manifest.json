@@ -1,0 +1,482 @@
+{
+  "id": "v-20261217-21",
+  "createdAt": "2026-12-17T23:28:52.191615+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How Boston Dynamics' electric Atlas turns around without moving its feet: joints that spin all the way round",
+    "category": "robots",
+    "reach": "global",
+    "feed_id": "2026-12-14-atlas-joints-spin-round",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "room",
+      "odd": true,
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "A humanoid whose upper body faces backwards while its feet point forwards."
+  },
+  "title": "How Can Atlas Twist Further Than Any Human?",
+  "description": "Most humanoid robots copy our joints. So how does Atlas turn its whole body backwards and leave its feet where they are?\nBoston Dynamics' electric Atlas in 3D: the joints with no end stop, the cameras that see all round, and the lift.\nSources: Boston Dynamics.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#BostonDynamics",
+    "#Atlas",
+    "#Robotics",
+    "#HumanoidRobot"
+  ],
+  "hookStyle": "question",
+  "cta": "Should a robot move like a human, or like this? Tell me below.",
+  "seed": 48172,
+  "style": {
+    "palette": "night",
+    "genre": "datahall",
+    "key": "F",
+    "bpm": 62,
+    "look": {
+      "stage": "office",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "draw"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Your waist stops here, but Atlas turns all the way round.",
+        "start": 0.4,
+        "seconds": 3.8,
+        "window": 4.37,
+        "fill": 0.87
+      },
+      {
+        "scene": "waist",
+        "text": "Its waist turns on an electric motor, and nothing inside it says stop. Its spec sheet says: continuous.",
+        "start": 4.67,
+        "seconds": 5.9,
+        "window": 6.43,
+        "fill": 0.918
+      },
+      {
+        "scene": "tendons",
+        "text": "Your spine twists against muscles that stretch and pull you back. Atlas has nothing to stretch, so the motor just keeps turning.",
+        "start": 11.1,
+        "seconds": 6.7,
+        "window": 7.17,
+        "fill": 0.934
+      },
+      {
+        "scene": "steps",
+        "text": "So why build a robot that way? On a warehouse floor, a person carrying a box turns round in steps, and every step is a chance to slip or drop it.",
+        "start": 18.27,
+        "seconds": 8.46,
+        "window": 8.9,
+        "fill": 0.951
+      },
+      {
+        "scene": "cameras",
+        "text": "Atlas skips the steps. So how does it see the box? Cameras around its head show it the shelf behind.",
+        "start": 27.17,
+        "seconds": 5.3,
+        "window": 5.73,
+        "fill": 0.925
+      },
+      {
+        "scene": "reach",
+        "text": "Its hips swing the body round, so its arms come round facing the box, reaching as far as 2.3 metres.",
+        "start": 32.9,
+        "seconds": 6.39,
+        "window": 6.77,
+        "fill": 0.944
+      },
+      {
+        "scene": "lift",
+        "text": "And the box can be heavy: it can grab 50 kilograms in one lift, and hold 30 kilograms steadily.",
+        "start": 39.67,
+        "seconds": 5.8,
+        "window": 6.27,
+        "fill": 0.925
+      },
+      {
+        "scene": "payoff",
+        "text": "That's 56 separate ways to bend and turn in one body, and none has a back: any way Atlas faces is its front. And its feet never moved.",
+        "start": 45.93,
+        "seconds": 8.01,
+        "window": 8.5,
+        "fill": 0.942
+      },
+      {
+        "scene": "loop",
+        "text": "Should a robot move like a human, or like this? Because your waist still stops about here.",
+        "start": 54.43,
+        "seconds": 4.68,
+        "window": 5.17,
+        "fill": 0.905
+      }
+    ]
+  },
+  "durationSec": 60,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.6,
+    "lufs": -14.8,
+    "music_under_voice_db": 25.9,
+    "sfx_under_voice_db": 18.7
+  },
+  "experiments": {
+    "tech-figure-close-first": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "All 7 facts (56 DoF, 50/30 kg instant/sustained, 2.3 m reach, 1.9 m, 90 kg, 4 h) confirmed verbatim on bostondynamics.com/products/atlas (Range of Motion: Continuous; 360° camera view); continuous hip/torso rotation confirmed by Futurism and TechRadar coverage; no AI-decision claims; disclaimer ends description. Note: the 'muscles pull you back' line simplifies human spinal rotation limits (facet joints, discs, ligaments also limit it)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Re-check after the reach beat gained the sourced-fact line: 'Data: Boston Dynamics · Dec 2026' sits directly under the ILLUSTRATION tag at 32.9-39.3 s, readable, overlapping neither the tag nor the reach figure (the figure tag lands below it at 38.6 s); month matches the facts' as_of 2026-12-14; rest of the stills unchanged from the earlier pass, layout_problems empty, 60.0 s, peak -1.0 dB mean -16.6 dB",
+        "[minor] reach 38.6 s: the source line and the reach figure's tag are only a few px apart under the ILLUSTRATION chip, so the top-left reads busy; a little more gap, or the figure tag lower on the ruler, would help",
+        "[minor] payoff 46.4-54.4 s (50.0 s still): the '56 ways to move' tag floats at head height and covers the right half of Atlas's head lens; params.place asked for it on the chest",
+        "[minor] steps 18.3-26.7 s (20.0 s still): top-down shot hides the box behind the person until about 25 s",
+        "[minor] code notes: tendons, steps and payoff each hold one shot size for 6.2-7.7 s (over 6 s)",
+        "[minor] 0.0 s and 55-59.9 s say '3D RECREATION', every other beat 'ILLUSTRATION'; use one wording",
+        "[minor] waist 5.0 s: the electric motor inside the see-through shell is small next to the cyan ring",
+        "fingerprint: 7621be4275fa9819.cc5beb931de76a50"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-17T16:17:40.880358+00:00",
+      "finishedAt": "2026-12-17T16:17:40.880358+00:00",
+      "notes": [
+        "style.bpm must be 60–66 for datahall",
+        "description opens with 'why would a', already used by v-20261207-21"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:17:44.315074+00:00",
+      "finishedAt": "2026-12-17T16:17:44.315074+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:18:34.934446+00:00",
+      "finishedAt": "2026-12-17T16:18:34.934446+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T16:20:26.551981+00:00",
+      "finishedAt": "2026-12-17T16:20:26.551981+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+        "the hook's first sentence names no famous person or company and no figure (got 'Your waist stops turning about here.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:20:33.532433+00:00",
+      "finishedAt": "2026-12-17T16:20:33.532433+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T16:21:48.469614+00:00",
+      "finishedAt": "2026-12-17T16:21:48.469614+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+        "warning: beat 'hook' runs 7.7 s with 3.8 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'waist' runs 6.6 s with 3.2 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "warning: beat 'payoff' runs 9.2 s with 4.9 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "the hook's first sentence names no famous person or company and no figure (got 'Your waist stops about here.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "note: 4 hedging words (can); at most 2: tell one concrete story with certainty (\"The dealer takes two thousand off.\", not \"some dealers can…\"); the disclaimer covers it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:22:05.947915+00:00",
+      "finishedAt": "2026-12-17T16:22:05.947915+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+        "warning: beat 'payoff' runs 8.1 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:22:11.810938+00:00",
+      "finishedAt": "2026-12-17T16:22:11.810938+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:22:25.043928+00:00",
+      "finishedAt": "2026-12-17T16:22:25.043928+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:22:40.585712+00:00",
+      "finishedAt": "2026-12-17T16:22:40.585712+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:22:54.380407+00:00",
+      "finishedAt": "2026-12-17T16:22:54.380407+00:00",
+      "notes": []
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:25:14.150556+00:00",
+      "finishedAt": "2026-12-17T16:25:14.150556+00:00",
+      "notes": [
+        "All 7 facts (56 DoF, 50/30 kg instant/sustained, 2.3 m reach, 1.9 m, 90 kg, 4 h) confirmed verbatim on bostondynamics.com/products/atlas (Range of Motion: Continuous; 360° camera view); continuous hip/torso rotation confirmed by Futurism and TechRadar coverage; no AI-decision claims; disclaimer ends description. Note: the 'muscles pull you back' line simplifies human spinal rotation limits (facet joints, discs, ligaments also limit it)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:28:29.758975+00:00",
+      "finishedAt": "2026-12-17T16:28:29.758975+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-17T16:40:28.660749+00:00",
+      "finishedAt": "2026-12-17T16:53:14.769285+00:00",
+      "notes": [
+        "fingerprint: 669dfc9c061dbd9a.2ba614af2cdc1b6a",
+        "text '3D RECREATION' at 3.1 s is 26 px, below the 44 px minimum",
+        "text 'ILLUSTRATION' at 24.5 s is 26 px, below the 44 px minimum",
+        "2.3 s with nothing new on screen in beat 'waist' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "length 61 s is outside 45–60 s: cut about 3 spoken words",
+        "the Short runs 61.0 s but its assigned length (arms.length) is 45-60 s: cut or add a beat",
+        "note: beat 'tendons' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'steps' holds one shot size for 7.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 7.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T16:55:12.742317+00:00",
+      "finishedAt": "2026-12-17T16:55:12.742317+00:00",
+      "notes": [
+        "7 figures computed from inputs; 7 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:01:08.428190+00:00",
+      "finishedAt": "2026-12-17T17:13:16.375926+00:00",
+      "notes": [
+        "fingerprint: 64b9ca27639816a2.1fdbf8f822a63f3b",
+        "2.2 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: beat 'tendons' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'steps' holds one shot size for 7.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 7.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:16:46.254694+00:00",
+      "finishedAt": "2026-12-17T17:28:57.761600+00:00",
+      "notes": [
+        "fingerprint: 7621be4275fa9819.df79003e75a870f7",
+        "60 s, night/datahall (preview only)",
+        "note: beat 'tendons' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'steps' holds one shot size for 7.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 7.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-17T19:13:23.897153+00:00",
+      "finishedAt": "2026-12-17T19:13:23.897153+00:00",
+      "notes": [
+        "Mean 4.1 -> 6.3 over 6 rounds; every beat now shows its line, nothing cropped; still basic models (AtlasBot/PersonRig primitives), a few glides flagged"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T19:15:29.333765+00:00",
+      "finishedAt": "2026-12-17T19:28:48.957798+00:00",
+      "notes": [
+        "fingerprint: 7621be4275fa9819.29beb8e4963287e2",
+        "60 s, night/datahall (preview only)",
+        "note: beat 'tendons' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'steps' holds one shot size for 7.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 7.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T19:31:24.274769+00:00",
+      "finishedAt": "2026-12-17T19:31:24.274769+00:00",
+      "notes": [
+        "Directed 3D warehouse Short on Atlas: 5+ places, every beat shows its line (waist ring spins past the human stop, muscle bands snap back, shuffle steps and dropped box, view cones, 2.3 m ruler, 50/30 kg crate on scale, 56 counter, planted-feet ring), first frame names Atlas beside a person, loop runs back into the hook, disclaimer in description, 60.0 s in 45-60, layout_problems empty, peak -1.0 dB mean -16.6 dB; as full as v-20261127-21",
+        "[minor] payoff 46.4-54.4 s (50.0 s still): the '56 ways to move' tag floats at head height and covers the right half of Atlas's head lens; params.place asked for it on the chest. Readable, but pin it to the chest plate below the head next time",
+        "[minor] steps 18.3-26.7 s (20.0 s still): top-down shot shows the person from behind with the box mostly hidden by their body; the box reads only from 25 s",
+        "[minor] code notes: tendons, steps and payoff each hold one shot size for 6.2-7.7 s (over 6 s); change size on a word inside them",
+        "[minor] 0.0 s and 55-59.9 s carry a '3D RECREATION' chip while every other beat says 'ILLUSTRATION'; use one wording",
+        "[minor] waist 5.0 s: the electric motor inside the see-through shell is small next to the cyan ring (animator noted it too); scores 6-7 match the stills",
+        "fingerprint: 7621be4275fa9819.29beb8e4963287e2"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T21:18:27.779248+00:00",
+      "finishedAt": "2026-12-17T21:31:20.360468+00:00",
+      "notes": [
+        "fingerprint: 7621be4275fa9819.cc5beb931de76a50",
+        "60 s, night/datahall (preview only)",
+        "note: beat 'tendons' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'steps' holds one shot size for 7.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 7.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T21:33:38.164328+00:00",
+      "finishedAt": "2026-12-17T21:33:38.164328+00:00",
+      "notes": [
+        "Re-check after the reach beat gained the sourced-fact line: 'Data: Boston Dynamics · Dec 2026' sits directly under the ILLUSTRATION tag at 32.9-39.3 s, readable, overlapping neither the tag nor the reach figure (the figure tag lands below it at 38.6 s); month matches the facts' as_of 2026-12-14; rest of the stills unchanged from the earlier pass, layout_problems empty, 60.0 s, peak -1.0 dB mean -16.6 dB",
+        "[minor] reach 38.6 s: the source line and the reach figure's tag are only a few px apart under the ILLUSTRATION chip, so the top-left reads busy; a little more gap, or the figure tag lower on the ruler, would help",
+        "[minor] payoff 46.4-54.4 s (50.0 s still): the '56 ways to move' tag floats at head height and covers the right half of Atlas's head lens; params.place asked for it on the chest",
+        "[minor] steps 18.3-26.7 s (20.0 s still): top-down shot hides the box behind the person until about 25 s",
+        "[minor] code notes: tendons, steps and payoff each hold one shot size for 6.2-7.7 s (over 6 s)",
+        "[minor] 0.0 s and 55-59.9 s say '3D RECREATION', every other beat 'ILLUSTRATION'; use one wording",
+        "[minor] waist 5.0 s: the electric motor inside the see-through shell is small next to the cyan ring",
+        "fingerprint: 7621be4275fa9819.cc5beb931de76a50"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T21:34:32.568372+00:00",
+      "finishedAt": "2026-12-17T23:24:07.881551+00:00",
+      "notes": [
+        "60 s, night/datahall, peak -1.0 dB, mean -16.6 dB",
+        "note: beat 'tendons' holds one shot size for 6.2 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'steps' holds one shot size for 7.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: beat 'payoff' holds one shot size for 7.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:28:52.192016+00:00",
+      "finishedAt": "2026-12-17T23:28:52.192016+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261217-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261217-21"
+  },
+  "animation": {
+    "score": 6.3,
+    "min": 6,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6
+  },
+  "story": {
+    "score": 7.9,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 7,
+      "surprise": 8,
+      "curiosity": 8,
+      "specific": 8
+    },
+    "rounds": 3,
+    "verdict": "ship",
+    "wow": "Atlas's joints have no end stop (Boston Dynamics lists its range of motion as 'continuous'), so it has no back: whichever way it faces is its front, and it turns to the box behind it without moving its feet.",
+    "angle": "Atlas isn't built to copy a human body: its waist, hips and head are electric joints with no end stop (Boston Dynamics lists its range of motion as 'continuous'), so instead of stepping round like we do, it just keeps turning the joint, its upper body facing backwards while its feet stay planted, then lifts a box from the shelf behind it."
+  }
+}

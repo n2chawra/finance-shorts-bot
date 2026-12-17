@@ -1,0 +1,929 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 48172,
+  "story": "ai_robots",
+  "shape": "parts-then-proof",
+  "currency": "USD",
+  "style": {
+    "palette": "night",
+    "genre": "datahall",
+    "key": "F",
+    "bpm": 62,
+    "look": {
+      "stage": "office",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Should a robot move like a human, or like this? Tell me below.",
+  "feed_id": "2026-12-14-atlas-joints-spin-round",
+  "facts": [
+    {
+      "label": "Degrees of freedom",
+      "value": 56,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    },
+    {
+      "label": "Weight it can lift briefly, kg",
+      "value": 50,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    },
+    {
+      "label": "Weight it can carry sustained, kg",
+      "value": 30,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    },
+    {
+      "label": "Reach, metres",
+      "value": 2.3,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    },
+    {
+      "label": "Height, metres",
+      "value": 1.9,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    },
+    {
+      "label": "Robot weight, kg",
+      "value": 90,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    },
+    {
+      "label": "Battery life, hours",
+      "value": 4,
+      "unit": "count",
+      "as_of": "2026-12-14",
+      "source": "Boston Dynamics",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 2.6,
+    "words": "Past *any human?*",
+    "tag": "Atlas",
+    "angle": "question",
+    "references": [
+      {
+        "id": "O4uE5Tn-M6k",
+        "views": 26000000,
+        "what": "the electric Atlas rising from the floor and turning its head round"
+      }
+    ],
+    "pattern": "the reference shows Atlas's own reveal; ours shows our 3D Atlas beside a person, its chest turned past where the person stops, and asks in three words"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Your waist stops here, but Atlas turns all the way round.",
+      "events": {
+        "waist": {
+          "word": "waist"
+        },
+        "stops": {
+          "word": "stops"
+        },
+        "here": {
+          "word": "here"
+        },
+        "atlas": {
+          "word": "Atlas"
+        },
+        "all": {
+          "word": "all"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a warehouse aisle at night, a person and Atlas side by side in front of a tall shelf"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pair"
+          },
+          {
+            "at": "atlas",
+            "size": "medium",
+            "on": "atlas"
+          }
+        ],
+        "moments": [
+          {
+            "at": "waist",
+            "what": "the person and Atlas both start twisting at the waist, feet planted"
+          },
+          {
+            "at": "stops",
+            "what": "the person's twist slows and an amber limit arc locks at their side"
+          },
+          {
+            "at": "here",
+            "what": "the person halts, an amber end mark stamps on the arc"
+          },
+          {
+            "at": "atlas",
+            "what": "ATLAS writes on beside the robot as its torso keeps turning past the mark"
+          },
+          {
+            "at": "all",
+            "what": "Atlas's chest swings round to face the shelf behind, feet still pointing forward"
+          }
+        ],
+        "things": [
+          "person",
+          "Atlas",
+          "twist arc",
+          "warehouse shelf"
+        ],
+        "fig": {},
+        "tag": "recreation",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration."
+      }
+    },
+    {
+      "id": "waist",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Its waist turns on an electric motor, and nothing inside it says stop. Its spec sheet says: continuous.",
+      "events": {
+        "its": {
+          "word": "Its"
+        },
+        "motor": {
+          "word": "motor"
+        },
+        "nothing": {
+          "word": "nothing"
+        },
+        "stop": {
+          "word": "stop"
+        },
+        "continuous": {
+          "word": "continuous"
+        },
+        "sheet": {
+          "word": "sheet"
+        }
+      },
+      "params": {
+        "component": "Waist",
+        "place": [
+          "close on Atlas's waist in the same aisle"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "atlas"
+          },
+          {
+            "at": "motor",
+            "size": "close",
+            "on": "waist"
+          }
+        ],
+        "moments": [
+          {
+            "at": "its",
+            "what": "the waist shell turns see-through, the joint ring inside lit"
+          },
+          {
+            "at": "motor",
+            "what": "the motor ring spins, turning the torso above it"
+          },
+          {
+            "at": "nothing",
+            "what": "a cyan ring arc draws all the way round the joint, with no end mark on it"
+          },
+          {
+            "at": "stop",
+            "what": "the torso passes the half-turn and keeps going"
+          },
+          {
+            "at": "sheet",
+            "what": "a RANGE OF MOTION spec card swings in beside the joint"
+          },
+          {
+            "at": "continuous",
+            "what": "CONTINUOUS writes on under the spec card's heading"
+          }
+        ],
+        "things": [
+          "Atlas waist joint",
+          "electric motor ring",
+          "full-circle arc"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration.",
+        "shows": "The waist shell turns see-through, the motor ring inside spins, and the torso above it turns past a half-turn while the legs stay still.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "tendons",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Your spine twists against muscles that stretch and pull you back. Atlas has nothing to stretch, so the motor just keeps turning.",
+      "events": {
+        "spine": {
+          "word": "spine"
+        },
+        "stretch": {
+          "word": "stretch"
+        },
+        "back": {
+          "word": "back"
+        },
+        "nothing": {
+          "word": "nothing"
+        },
+        "keeps": {
+          "word": "keeps"
+        },
+        "atlas": {
+          "word": "Atlas"
+        },
+        "motor": {
+          "word": "motor"
+        }
+      },
+      "params": {
+        "component": "Tendons",
+        "place": [
+          "a dark studio floor, the person and Atlas cut open side by side"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "person"
+          },
+          {
+            "at": "atlas",
+            "size": "medium",
+            "on": "atlas"
+          },
+          {
+            "at": "keeps",
+            "size": "close",
+            "on": "waist"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spine",
+            "what": "the person twists, amber bands from hip to ribs light up"
+          },
+          {
+            "at": "stretch",
+            "what": "the amber bands stretch tight and glow brighter"
+          },
+          {
+            "at": "back",
+            "what": "the bands pull the person's torso back to the front"
+          },
+          {
+            "at": "atlas",
+            "what": "the camera slides to Atlas beside the person"
+          },
+          {
+            "at": "nothing",
+            "what": "Atlas's waist shell turns see-through: a motor ring with no band on it"
+          },
+          {
+            "at": "motor",
+            "what": "the motor's rotor starts spinning inside the ring"
+          },
+          {
+            "at": "keeps",
+            "what": "the ring spins on and Atlas's torso turns a full circle"
+          }
+        ],
+        "things": [
+          "person",
+          "muscle bands",
+          "Atlas",
+          "motor ring"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration.",
+        "shows": "The person's torso twists, amber bands stretch and pull it back; beside them Atlas's motor ring spins the torso all the way round with nothing pulling back."
+      }
+    },
+    {
+      "id": "steps",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "So why build a robot that way? On a warehouse floor, a person carrying a box turns round in steps, and every step is a chance to slip or drop it.",
+      "events": {
+        "why": {
+          "word": "why"
+        },
+        "floor": {
+          "word": "floor"
+        },
+        "steps": {
+          "word": "steps"
+        },
+        "every": {
+          "word": "every"
+        },
+        "slip": {
+          "word": "slip"
+        },
+        "build": {
+          "word": "build"
+        },
+        "carrying": {
+          "word": "carrying"
+        },
+        "drop": {
+          "word": "drop"
+        },
+        "way": {
+          "word": "way"
+        }
+      },
+      "params": {
+        "component": "Steps",
+        "place": [
+          "the warehouse floor seen from above, a person carrying a box between two shelves"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "floor"
+          },
+          {
+            "at": "build",
+            "size": "wide",
+            "on": "person"
+          },
+          {
+            "at": "slip",
+            "size": "close",
+            "on": "foot"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "a person holding a box stands between two shelves"
+          },
+          {
+            "at": "build",
+            "what": "the person bends and picks the box up off the floor"
+          },
+          {
+            "at": "way",
+            "what": "the light bars over the aisle switch on one after another"
+          },
+          {
+            "at": "floor",
+            "what": "the floor's safety lines light along the aisle"
+          },
+          {
+            "at": "carrying",
+            "what": "the box lifts to chest height and its outline lights"
+          },
+          {
+            "at": "steps",
+            "what": "the person turns round in short steps, glowing footprints appearing under each"
+          },
+          {
+            "at": "every",
+            "what": "each footprint flashes amber as it lands"
+          },
+          {
+            "at": "slip",
+            "what": "the last foot skids, the box tips in the hands"
+          },
+          {
+            "at": "drop",
+            "what": "the box slides in the hands and tips toward the floor"
+          }
+        ],
+        "things": [
+          "person",
+          "cardboard box",
+          "shelves",
+          "footprints"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration."
+      }
+    },
+    {
+      "id": "cameras",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Atlas skips the steps. So how does it see the box? Cameras around its head show it the shelf behind.",
+      "events": {
+        "skips": {
+          "word": "skips"
+        },
+        "see": {
+          "word": "see"
+        },
+        "cameras": {
+          "word": "Cameras"
+        },
+        "head": {
+          "word": "head"
+        },
+        "behind": {
+          "word": "behind"
+        },
+        "steps": {
+          "word": "steps"
+        },
+        "show": {
+          "word": "show"
+        }
+      },
+      "params": {
+        "component": "Cameras",
+        "place": [
+          "behind Atlas's head in the aisle, the shelf behind it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "atlas"
+          },
+          {
+            "at": "head",
+            "size": "close",
+            "on": "head"
+          },
+          {
+            "at": "behind",
+            "size": "medium",
+            "on": "shelf"
+          }
+        ],
+        "moments": [
+          {
+            "at": "skips",
+            "what": "Atlas's planted feet light cyan on the floor"
+          },
+          {
+            "at": "steps",
+            "what": "the old footprints around it fade off the floor"
+          },
+          {
+            "at": "see",
+            "what": "the camera tilts up from the planted feet to the head"
+          },
+          {
+            "at": "cameras",
+            "what": "camera lenses round its head light one after another"
+          },
+          {
+            "at": "head",
+            "what": "view cones sweep out all the way round the head"
+          },
+          {
+            "at": "show",
+            "what": "the view cones stretch out longer toward the racks"
+          },
+          {
+            "at": "behind",
+            "what": "the cone behind it lands on the shelf, and the box there outlines in cyan"
+          }
+        ],
+        "things": [
+          "Atlas head",
+          "camera lenses",
+          "view cones",
+          "shelf",
+          "box"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration."
+      }
+    },
+    {
+      "id": "reach",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Its hips swing the body round, so its arms come round facing the box, reaching as far as {fact4} metres.",
+      "events": {
+        "hips": {
+          "word": "hips"
+        },
+        "round": {
+          "word": "round"
+        },
+        "arms": {
+          "word": "arms"
+        },
+        "box": {
+          "word": "box"
+        },
+        "facing": {
+          "word": "facing"
+        },
+        "reaching": {
+          "word": "reaching"
+        },
+        "swing": {
+          "word": "swing"
+        },
+        "metres": {
+          "word": "metres"
+        },
+        "come": {
+          "word": "come"
+        },
+        "far": {
+          "word": "far"
+        }
+      },
+      "params": {
+        "component": "Reach",
+        "place": [
+          "the shelf face, Atlas turned toward it, a height ruler on the upright"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "atlas"
+          },
+          {
+            "at": "arms",
+            "size": "medium",
+            "on": "shelf"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hips",
+            "what": "the hip ring lights and the upper body swings round over still feet"
+          },
+          {
+            "at": "swing",
+            "what": "the upper body starts turning over the still feet, the hip rings bright"
+          },
+          {
+            "at": "round",
+            "what": "the chest lands facing the shelf"
+          },
+          {
+            "at": "arms",
+            "what": "both arms rise toward the top shelf"
+          },
+          {
+            "at": "come",
+            "what": "both arms swing out from its sides as the chest comes round"
+          },
+          {
+            "at": "facing",
+            "what": "the box on the top level outlines in cyan as the chest comes round to it"
+          },
+          {
+            "at": "box",
+            "what": "the hands close on the box"
+          },
+          {
+            "at": "reaching",
+            "what": "the hands stretch up past the top beam toward the box"
+          },
+          {
+            "at": "far",
+            "what": "a cyan ruler climbs the rack's upright from the floor to the hands"
+          },
+          {
+            "at": "metres",
+            "what": "the ruler's tag lands at the hands with the reach figure"
+          }
+        ],
+        "things": [
+          "Atlas",
+          "hip joint",
+          "shelf upright ruler",
+          "box"
+        ],
+        "fig": {
+          "reach": "{fact4}"
+        },
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration."
+      }
+    },
+    {
+      "id": "lift",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "And the box can be heavy: it can grab {fact2} kilograms in one lift, and hold {fact3} kilograms steadily.",
+      "events": {
+        "grab": {
+          "word": "grab"
+        },
+        "lift": {
+          "word": "lift"
+        },
+        "hold": {
+          "word": "hold"
+        },
+        "steadily": {
+          "word": "steadily"
+        },
+        "box": {
+          "word": "box"
+        },
+        "heavy": {
+          "word": "heavy"
+        }
+      },
+      "params": {
+        "component": "Lift",
+        "place": [
+          "the shelf's lowest bay, a heavy crate on a floor scale"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "crate"
+          },
+          {
+            "at": "hold",
+            "size": "close",
+            "on": "tag"
+          }
+        ],
+        "moments": [
+          {
+            "at": "box",
+            "what": "Atlas bends its knees over the big crate on the scale"
+          },
+          {
+            "at": "heavy",
+            "what": "the scale plate sinks under the crate and the crate's edges light amber"
+          },
+          {
+            "at": "grab",
+            "what": "Atlas's hands close on a heavy crate, its tag showing the instant figure"
+          },
+          {
+            "at": "lift",
+            "what": "the crate comes up off the scale, the knees dipping under it"
+          },
+          {
+            "at": "hold",
+            "what": "a second, lighter crate swaps in, its tag showing the sustained figure"
+          },
+          {
+            "at": "steadily",
+            "what": "Atlas holds it level as a cyan bar fills beside it"
+          }
+        ],
+        "things": [
+          "Atlas",
+          "heavy crate",
+          "weight tag",
+          "floor scale"
+        ],
+        "fig": {
+          "instant": "{fact2}",
+          "sustained": "{fact3}"
+        },
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration.",
+        "shows": "Atlas's hands close on a big crate on the floor scale and lift it, the scale plate rising as the weight leaves it; then a smaller crate is held level while a cyan bar fills beside it."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "That's {fact1} separate ways to bend and turn in one body, and none has a back: any way Atlas faces is its front. And its feet never moved.",
+      "events": {
+        "separate": {
+          "word": "separate"
+        },
+        "bend": {
+          "word": "bend"
+        },
+        "body": {
+          "word": "body"
+        },
+        "back": {
+          "word": "back"
+        },
+        "front": {
+          "word": "front"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "never": {
+          "word": "never"
+        },
+        "faces": {
+          "word": "faces"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the aisle, wide, Atlas with the crate, a joint counter on its chest"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "atlas"
+          },
+          {
+            "at": "feet",
+            "size": "close",
+            "on": "feet"
+          },
+          {
+            "at": "never",
+            "size": "wide",
+            "on": "atlas"
+          }
+        ],
+        "moments": [
+          {
+            "at": "separate",
+            "what": "Atlas's joints light one after another from the ankles up"
+          },
+          {
+            "at": "bend",
+            "what": "the chest counter climbs to the degrees-of-freedom figure"
+          },
+          {
+            "at": "body",
+            "what": "the whole body lights as one"
+          },
+          {
+            "at": "back",
+            "what": "the torso starts turning on its hips, no seam or end mark anywhere on the ring"
+          },
+          {
+            "at": "faces",
+            "what": "halfway round, its face lamp flares as the head points the other way"
+          },
+          {
+            "at": "front",
+            "what": "the torso swings a full turn round on its hips and settles facing forward again"
+          },
+          {
+            "at": "feet",
+            "what": "its two footprints glow, untouched"
+          },
+          {
+            "at": "never",
+            "what": "the camera pulls back, the robot facing forward again on the same footprints"
+          }
+        ],
+        "things": [
+          "Atlas",
+          "joint lights",
+          "chest counter",
+          "footprints"
+        ],
+        "fig": {
+          "dof": "{fact1}"
+        },
+        "tag": "illustration",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration.",
+        "shows": "Atlas's joints light one by one from the ankles up while the counter on its chest climbs; then its torso turns a full circle on the waist ring and settles facing forward over the same two glowing footprints."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Should a robot move like a human, or like this? Because your waist still stops about here.",
+      "events": {
+        "robot": {
+          "word": "robot"
+        },
+        "human": {
+          "word": "human"
+        },
+        "this": {
+          "word": "this"
+        },
+        "waist": {
+          "word": "waist"
+        },
+        "here": {
+          "word": "here"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the warehouse aisle from the hook, the person and Atlas side by side"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "pair"
+          },
+          {
+            "at": "waist",
+            "size": "medium",
+            "on": "pair"
+          }
+        ],
+        "moments": [
+          {
+            "at": "robot",
+            "what": "Atlas turns its head toward the camera"
+          },
+          {
+            "at": "human",
+            "what": "the person steps in beside it and faces the camera"
+          },
+          {
+            "at": "this",
+            "what": "Atlas spins its torso a full turn on still feet"
+          },
+          {
+            "at": "waist",
+            "what": "the person starts to twist at the waist"
+          },
+          {
+            "at": "here",
+            "what": "the person's twist stops at the amber arc, the hook's frame"
+          }
+        ],
+        "things": [
+          "person",
+          "Atlas",
+          "twist arc",
+          "warehouse shelf"
+        ],
+        "fig": {},
+        "tag": "recreation",
+        "ref": "Boston Dynamics Atlas product page: electric humanoid, 1.9 m tall, 90 kg, 56 degrees of freedom, range of motion 'continuous', 360-degree camera view, reach 2.3 m, lifts 50 kg instant / 30 kg sustained, 4 h battery; Boston Dynamics' own Atlas videos show the torso and head turning round while the feet stay planted. Joint internals drawn generically (an electric actuator ring), an illustration."
+      }
+    }
+  ]
+}

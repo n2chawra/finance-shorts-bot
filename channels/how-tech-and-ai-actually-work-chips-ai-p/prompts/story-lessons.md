@@ -16,4 +16,9 @@ line 2 follows the moving step, the comb beat names the fold ("That's the fold y
 hidden mechanism (the returning steps balance the climbing ones).
 Think: what did the hook's picture promise the viewer would understand, and which line names it? Is the record or
 count in line 2 something the viewer feels, or could it live in the hook?
+Also seen in v-20261217-22 (Koenigsegg Regera, tech_icons, story editor 2026-12-17): the hook asked how a one-gear car
+pulls away, and line 2 read out the ratio ("That gear turns the engine {fact1} times for every turn of the wheels") while
+the answer (the electric motors) waited until 14 s. Rewritten: line 2 is the motors pushing off, and the ratio comes third,
+felt as "as tall as the Agera's top gear". Ask: does line 2 answer the hook, and is the figure felt through something the
+viewer already knows?
 

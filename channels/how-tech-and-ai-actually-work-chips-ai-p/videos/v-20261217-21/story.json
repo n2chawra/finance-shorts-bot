@@ -1,0 +1,122 @@
+{
+ "audience": "Curious English-speaking viewers (engineering and CS students, working engineers) who have seen Boston Dynamics' eerie Atlas clips and assume a humanoid moves like a person; they want the one mechanism that makes the impossible-looking twist possible, shown moving, and a reason anyone would build it that way.",
+ "wow": "Atlas's joints have no end stop (Boston Dynamics lists its range of motion as 'continuous'), so it has no back: whichever way it faces is its front, and it turns to the box behind it without moving its feet.",
+ "scores": {
+  "hook": 8,
+  "angle": 8,
+  "insight": 8,
+  "stakes": 7,
+  "surprise": 8,
+  "curiosity": 8,
+  "specific": 8
+ },
+ "overall": 7.86,
+ "beats": [
+  {
+   "beat": "hook",
+   "score": 8,
+   "why": "names Atlas first and promises the picture (all the way round, feet planted) over the person's waist hitting its limit",
+   "fix": ""
+  },
+  {
+   "beat": "waist",
+   "score": 8,
+   "why": "the mechanism in one line, with the real spec word 'continuous' on the joint",
+   "fix": ""
+  },
+  {
+   "beat": "tendons",
+   "score": 8,
+   "why": "the cause by contrast with the viewer's own body: muscles pull you back, the motor has nothing to stretch",
+   "fix": ""
+  },
+  {
+   "beat": "steps",
+   "score": 7,
+   "why": "answers 'why build it that way' with a felt cost (a slip, a dropped box)",
+   "fix": "a sourced line on where Atlas is meant to work would make the stakes named"
+  },
+  {
+   "beat": "cameras",
+   "score": 7,
+   "why": "second question earns the next piece: the 360-degree cameras already see behind",
+   "fix": ""
+  },
+  {
+   "beat": "reach",
+   "score": 7,
+   "why": "now causal: the hips bring the arms round to the box, reach as the figure on the shelf",
+   "fix": ""
+  },
+  {
+   "beat": "lift",
+   "score": 6,
+   "why": "still a spec-sheet line, tied to the story only by 'the box can be heavy'",
+   "fix": "tie the load to the turn only if a source shows it lifting while twisted"
+  },
+  {
+   "beat": "payoff",
+   "score": 8,
+   "why": "pays more than the hook: no back, any way it faces is its front, then the footprints callback",
+   "fix": ""
+  },
+  {
+   "beat": "loop",
+   "score": 7,
+   "why": "comment question plus the hook's limit mark, loops into frame 0",
+   "fix": ""
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "overall": 7.43,
+   "changed": [
+    "waist",
+    "steps",
+    "lift",
+    "payoff"
+   ]
+  },
+  {
+   "round": 2,
+   "overall": 7.71,
+   "changed": [
+    "tendons",
+    "reach"
+   ]
+  },
+  {
+   "round": 3,
+   "overall": 7.86,
+   "changed": [
+    "hook",
+    "steps"
+   ]
+  }
+ ],
+ "before": {
+  "scores": {
+   "hook": 7,
+   "angle": 7,
+   "insight": 6,
+   "stakes": 6,
+   "surprise": 6,
+   "curiosity": 6,
+   "specific": 6
+  },
+  "overall": 6.29
+ },
+ "first_lines": {
+  "waist": "Its waist turns on an electric motor, and nothing inside it says stop.",
+  "steps": "So why build a robot that way? On a warehouse floor, you turn round in steps, and every step is a chance to slip.",
+  "lift": "It can grab {fact2} kilograms in one lift, and hold {fact3} kilograms steadily.",
+  "payoff": "That's {fact1} separate ways to bend and turn in one body. And through all of it, its feet never moved.",
+  "tendons": "Your spine twists against muscles that stretch and pull you back. Atlas has nothing to wind up, so the motor just keeps turning.",
+  "reach": "Its hips swing the whole body round, and its arms reach as far as {fact4} metres to the box.",
+  "hook": "Your waist stops about here, but Boston Dynamics' Atlas doesn't stop at all."
+ },
+ "lessons": [
+  "ai_robots: a spec sheet read out (reach, lift, DoF) is the school report; each figure should answer the hook's question or be cut, and the payoff should say what the mechanism means (no back, any side is front), not count it"
+ ]
+}
