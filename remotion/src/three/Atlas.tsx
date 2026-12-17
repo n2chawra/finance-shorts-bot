@@ -265,7 +265,8 @@ export const PersonRig: React.FC<PersonRigProps> = ({ waist = 0, bands = 0, walk
             <mesh position={a.end} material={skin} castShadow><sphereGeometry args={[0.045, 14, 10]} /></mesh>
           </group>
         ))}
-        <Bust3D position={[0, 1.52, 0]} scale={0.62} turn={turn} shirt={shirt} body={false} blink="person-rig" />
+        <mesh position={[0, 1.5, 0]} material={skin} castShadow><cylinderGeometry args={[0.045, 0.05, 0.12, 14]} /></mesh>
+        <Bust3D position={[0, 1.64, 0.01]} scale={0.15} turn={turn} shirt={shirt} body={false} blink="person-rig" />
         {children}
       </group>
       {/* the muscle bands from the hip to the opposite ribs: they stretch and glow as the body twists */}
