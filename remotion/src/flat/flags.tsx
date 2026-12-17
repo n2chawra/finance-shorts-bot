@@ -301,6 +301,17 @@ const FLAGS: Record<string, Draw> = {
   Mauritius: h(["#ea2839", "#1a206d", "#ffd500", "#00a551"]),
   Indonesia: h(["#ce1126", W]),
   Monaco: h(["#ce1126", W]),
+  // Singapore (v-20261217-12): red over white, a white crescent and five white stars in the upper hoist
+  Singapore: both(h(["#ef3340", W]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.2, cy = y + hh * 0.25, r = hh * 0.17;
+    return (
+      <g>
+        <circle cx={cx} cy={cy} r={r} fill={W} />
+        <circle cx={cx + r * 0.35} cy={cy} r={r * 0.88} fill="#ef3340" />
+        {[0, 1, 2, 3, 4].map((i) => star(cx + r * 0.9 + Math.cos(-Math.PI / 2 + (i * 2 * Math.PI) / 5) * r * 0.55, cy + Math.sin(-Math.PI / 2 + (i * 2 * Math.PI) / 5) * r * 0.55, r * 0.2, W, i))}
+      </g>
+    );
+  }),
   Thailand: h(["#a51931", W, "#2d2a4a", W, "#a51931"], [1, 1, 2, 1, 1]),
   Colombia: h(["#fcd116", "#003893", "#ce1126"], [2, 1, 1]),
   Armenia: h(["#d90012", "#0033a0", "#f2a800"]),
