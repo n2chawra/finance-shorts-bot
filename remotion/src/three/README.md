@@ -333,6 +333,16 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    wall with a readout panel for a `FigLabel3D`) and `WindTunnel` (a test section: floor, wall, light strips, a honeycomb at the
    inlet, a speed dial at `TUNNEL_DIAL` whose needle sits at `speed`). From formula1.com's description of the FIA 2026 rules.
    Illustrations, not to scale.
+8v. **Atlas** — `Atlas.tsx` (2026-12-17, for v-20261217-21): `AtlasBot` (Boston Dynamics' electric Atlas, generic proportions,
+   about 1.9 tall facing +z: round head with a ring lamp and camera lenses round its rim; `waist` turns the upper body on the
+   waist while the feet stay put, `headYaw`, `hands` IK targets in the upper body's frame, `grip`, `crouch`, `xray` turns the
+   waist shell see-through over a motor ring with a rotor at `spin`, `ring`, `hips`, `lit` lights the joints from the ankles
+   up, `lenses`; children ride in the upper body's frame), `ATLAS` (heights), `PersonRig` (a person in a hi-vis vest on the same
+   rig with a `Bust3D` head: `waist`, `bands` amber muscle bands that stretch with the twist, `walk`, `slip`, `hands`),
+   `TwistArc` (a flat arc round a waist to `angle`, `stop` end mark, `full` open ring), `PalletRack` (blue uprights, orange
+   beams, boxes, `ruler` up the left upright to `rulerTop`, `hideBox`), `CardBox` (`outline`), `ViewCones` (camera cones
+   fanning round a head, `hit` one), `Footprints` (shoe prints landing on their frames, `fade`) and `FloorScale` (`press`,
+   `SCALE_READOUT`). Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
