@@ -1,0 +1,232 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:00:23.850312+00:00",
+    "finishedAt": "2026-12-17T22:00:23.850312+00:00",
+    "notes": [
+      "style.bpm must be 92–104 for monsoon",
+      "music genre 'monsoon' was used by the previous video",
+      "the description's first two lines must name the subject 'Lok Sabha seats' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:00:29.202436+00:00",
+    "finishedAt": "2026-12-17T22:00:29.202436+00:00",
+    "notes": [
+      "music genre 'monsoon' was used by the previous video"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:03:23.575864+00:00",
+    "finishedAt": "2026-12-17T22:03:23.575864+00:00",
+    "notes": [
+      "beat 'seats'.params.things[3] contains a typed number; use a placeholder: 'census register 1971'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:03:29.011793+00:00",
+    "finishedAt": "2026-12-17T22:03:29.011793+00:00",
+    "notes": [
+      "beat 'seats'.say contains a typed number; use a placeholder: 'यूपी की {fact1} सीटें, केरलम की {fact4}, बँटी हैं 1971 की जनगणना पर।'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:03:33.001187+00:00",
+    "finishedAt": "2026-12-17T22:03:33.001187+00:00",
+    "notes": [
+      "38 figures computed from inputs; 38 cross-checked against closed-form formulas.",
+      "warning: beat 'frozen' runs 5.8 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:05:29.859532+00:00",
+    "finishedAt": "2026-12-17T22:05:29.859532+00:00",
+    "notes": [
+      "38 figures computed from inputs; 38 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:05:48.042611+00:00",
+    "finishedAt": "2026-12-17T22:05:48.042611+00:00",
+    "notes": [
+      "38 figures computed from inputs; 38 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:06:09.979630+00:00",
+    "finishedAt": "2026-12-17T22:06:09.979630+00:00",
+    "notes": []
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:12:48.796838+00:00",
+    "finishedAt": "2026-12-17T22:12:48.796838+00:00",
+    "notes": [
+      "38 figures computed from inputs; 38 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:14:08.376646+00:00",
+    "finishedAt": "2026-12-17T22:14:08.376646+00:00",
+    "notes": [
+      "Beat newseats says 'यूपी अब 120, केरलम 30' ('now'): the Constitution (132nd Amendment) package passed Parliament (LS 1 Dec, RS 3 Dec 2026) but state ratification is still pending (Outlook India) and no Delimitation Commission has allocated seats, so UP is not at 120 now. The topic's verify list requires 'Parliament passed', not 'in force'. Fix: 'बिल के बाद यूपी 120, केरलम 30: ...' (and keep the frozen beat as what the bill provides, e.g. 'और बिल इसे 2051 तक जमा रखता है').",
+      "plan.json description: 'Naye kanoon ke baad kya badla?' calls a bill awaiting state ratification a law in force. Fix: e.g. 'Parliament ke paas kiye naye bill ke baad kya badlega?'. Same for the topic title's 'the 2026 law' if it surfaces anywhere viewer-facing.",
+      "Confirmed (no change needed): seats UP 80, Bihar 40, TN 39, Keralam 20 and UP 120 / Keralam 30 under the bill, +50% every state, Lok Sabha LS vote 1 Dec 2026, shares frozen till 2051 (Business Today page + Outlook India page, two independent outlets; PRS summary PDF reachable but does not state 50%/2051); Census 2011 UP 199,812,341, Bihar 104,099,452, TN 72,147,030, Kerala 33,406,061 (statistics.py.gov.in, a government statistics page, and Wikipedia's list); Keralam is the official name since 25 Aug 2026 (Onmanorama, The News Minute, Deccan Herald). Neutrality OK: rule (1971 count) before numbers, both views given equal time, ends on aapki raay, no party/leader, TN's new seat count not shown. Disclaimer ends the description. Note: facts[4-5] url www.wikipedia.org/wiki/India_states_ranked_by_population is a malformed link; point it at statistics.py.gov.in."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:14:53.233027+00:00",
+    "finishedAt": "2026-12-17T22:14:53.233027+00:00",
+    "notes": [
+      "38 figures computed from inputs; 38 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-17T22:15:03.667567+00:00",
+    "finishedAt": "2026-12-17T22:15:03.667567+00:00",
+    "notes": [
+      "Re-review: newseats now 'बिल के बाद' and frozen 'बिल इसे 2051 तक जमा रखता है' (bill passed Parliament, ratification pending, not stated as in force); description says 'naye bill ke baad kya badlega'; all facts confirmed earlier (Business Today + Outlook for seats/+50%/2051; statistics.py.gov.in for Census 2011; Keralam official since 25 Aug 2026); neutrality, both sides' numbers and disclaimer OK."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:31:08.017841+00:00",
+    "finishedAt": "2026-12-17T22:52:40.492136+00:00",
+    "notes": [
+      "fingerprint: f07e9461bc9f430c.0d6c8529a8ac22b8",
+      "2.0 s with nothing new on screen in beat 'law' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "2 of 11 stills are mostly empty background (at 0 s, 48 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'seats'): vary the shot size",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:55:06.274422+00:00",
+    "finishedAt": "2026-12-17T22:58:00.149244+00:00",
+    "notes": [
+      "fingerprint: 73e33a099fe4e482.71467ccfa95a228a",
+      "2.0 s with nothing new on screen in beat 'voice' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: four shots in a row open medium (from 'seats'): vary the shot size",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-17T22:59:49.538745+00:00",
+    "finishedAt": "2026-12-17T23:02:54.897711+00:00",
+    "notes": [
+      "fingerprint: 7371c64bce8b502a.f25103bd53bcefc5",
+      "2.0 s with nothing new on screen in beat 'seats' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: four shots in a row open medium (from 'seats'): vary the shot size",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:04:46.755389+00:00",
+    "finishedAt": "2026-12-17T23:07:18.708444+00:00",
+    "notes": [
+      "fingerprint: a3f587d021a71082.9775cd2cb5414484",
+      "48 s, ocean/monsoon (preview only)",
+      "note: four shots in a row open medium (from 'seats'): vary the shot size",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:40:03.291537+00:00",
+    "finishedAt": "2026-12-17T23:40:03.291537+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:47:38.033811+00:00",
+    "finishedAt": "2026-12-17T23:47:38.033811+00:00",
+    "notes": [
+      "Six rounds: hook and loop rebuilt on two equal UP/Keralam lenses; law no longer colours states teal/sand alternately (one neutral tone); camera jumps fixed in law and newseats; still basic: small chairs/dots at India scale, primitive hand and ice; kit lacks a crafted crowd/Lok Sabha piece and a real frost piece."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:49:23.912550+00:00",
+    "finishedAt": "2026-12-17T23:52:09.336216+00:00",
+    "notes": [
+      "fingerprint: a3f587d021a71082.cf238bf71af8a605",
+      "48 s, ocean/monsoon (preview only)",
+      "note: four shots in a row open medium (from 'seats'): vary the shot size",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:53:07.819368+00:00",
+    "finishedAt": "2026-12-17T23:53:07.819368+00:00",
+    "notes": [
+      "48 s Short, layout_problems empty, audio -1.0/-16.9 dB, disclaimer in description; UP and Keralam lit with chair lenses at frame 0, every beat on the map, the 80/20 and 120/30 boards and the 1.5x sign on things in the place, both views given neutrally, the loop returns to the hook's two lenses; as full as v-20261205-61",
+      "[minor] 15 s (voice): Keralam's lens sits over UP's map at the right edge, nearly touching the frame, and the two comparison bars under it carry no labels",
+      "[minor] title asks 'kitne log' but the video only gives the ratio (1.5x), never the people per MP; consider the code's per-MP figure on each label",
+      "[minor] 25 s (law): Parliament and the calendar are small in a mostly plain wide map at the beat's start; the lit states and +50% badge come later in the beat",
+      "[minor] 40-43 s (frozen): the ice is frost sprites on the sign and a pale block round 2051, not ice over the scene; the bill card overlaps the sign's corner at 40 s",
+      "[minor] animator scores (6-7) match the stills; craft note: four medium openings in a row from 'seats'",
+      "fingerprint: a3f587d021a71082.cf238bf71af8a605"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:53:20.815925+00:00",
+    "finishedAt": "2026-12-17T23:58:29.382527+00:00",
+    "notes": [
+      "48 s, ocean/monsoon, peak -1.0 dB, mean -16.9 dB",
+      "note: four shots in a row open medium (from 'seats'): vary the shot size",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-17T23:58:40.023918+00:00",
+    "finishedAt": "2026-12-17T23:58:40.023918+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
