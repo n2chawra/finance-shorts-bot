@@ -98,7 +98,7 @@ export type AtlasBotProps = Group & {
   ring?: number;
   /** 0..1 the joints light one after another from the ankles up */
   lit?: number;
-  /** 0..1 the head's camera lenses light */
+  /** 0..1 the head's camera lenses light, one after another round the rim */
   lenses?: number;
   /** 0..1 the hip rings glow */
   hips?: number;
@@ -179,7 +179,7 @@ export const AtlasBot: React.FC<AtlasBotProps> = ({ waist = 0, headYaw = 0, hand
               return (
                 <group key={i} position={[Math.sin(a) * 0.134, Math.cos(a) * 0.06, Math.cos(a) * 0.0 + (Math.abs(Math.cos(a)) > 0.5 ? 0 : 0)]} rotation-y={a}>
                   <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.0]} material={dark}><cylinderGeometry args={[0.018, 0.018, 0.012, 16]} /></mesh>
-                  {lenses > 0.02 && <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.007]} material={glow(TECH.cyan, qz(lenses))}><cylinderGeometry args={[0.009, 0.009, 0.004, 12]} /></mesh>}
+                  {c01(lenses * 6 - i) > 0.02 && <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.007]} material={glow(TECH.cyan, qz(c01(lenses * 6 - i)))}><cylinderGeometry args={[0.013, 0.013, 0.004, 12]} /></mesh>}
                 </group>
               );
             })}
@@ -300,6 +300,18 @@ export const TwistArc: React.FC<Group & { angle: number; r?: number; y?: number;
   );
 };
 
+/** The 12 edges of a box as thin bars: [centre, size]. */
+function boxEdges(size: V3, t = 0.014): [V3, V3][] {
+  const [w, h, d] = [size[0] / 2 + t / 2, size[1] / 2 + t / 2, size[2] / 2 + t / 2];
+  const out: [V3, V3][] = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) {
+    out.push([[0, a * h, b * d], [size[0] + 2 * t, t, t]]);
+    out.push([[a * w, 0, b * d], [t, size[1] + 2 * t, t]]);
+    out.push([[a * w, b * h, 0], [t, t, size[2] + 2 * t]]);
+  }
+  return out;
+}
+
 /** A taped cardboard box; `outline` 0..1 glows its edges (`color`). */
 export const CardBox: React.FC<Group & { size?: V3; outline?: number; color?: string }> = ({ size = [0.4, 0.3, 0.32], outline = 0, color = TECH.cyan, ...g }) => {
   const card = mat("clay", "#b88a55");
@@ -314,6 +326,10 @@ export const CardBox: React.FC<Group & { size?: V3; outline?: number; color?: st
           <lineBasicMaterial color={color} transparent opacity={c01(outline)} toneMapped={false} />
         </lineSegments>
       )}
+      {/* glowing edge bars, thick enough to read on a phone (a 1 px line vanishes at Shorts size) */}
+      {outline > 0.02 && boxEdges(size).map(([p, s], i) => (
+        <mesh key={i} position={p} material={glow(color, qz(outline))}><boxGeometry args={s} /></mesh>
+      ))}
     </group>
   );
 };
@@ -361,18 +377,19 @@ export const PalletRack: React.FC<Group & { bays?: number; bayW?: number; height
 };
 
 /** Camera view cones fanning round a point (a head), lying flat-ish: `n` cones, `k` 0..1 how far round they reach,
- * `hit` lights cone `hitIndex` brighter (the one that finds the box). */
-export const ViewCones: React.FC<Group & { n?: number; k?: number; reach?: number; hit?: number; hitIndex?: number }> = ({ n = 6, k = 1, reach = 1.6, hit = 0, hitIndex = 3, ...g }) => (
+ * `hit` lights cone `hitIndex` brighter (the one that finds the box); `alpha` scales the others' opacity, `spread` the
+ * cone's radius to length. */
+export const ViewCones: React.FC<Group & { n?: number; k?: number; reach?: number; hit?: number; hitIndex?: number; alpha?: number; spread?: number }> = ({ n = 6, k = 1, reach = 1.6, hit = 0, hitIndex = 3, alpha = 1, spread = 0.42, ...g }) => (
   <group {...g}>
     {Array.from({ length: n }, (_, i) => {
       const show = c01(k * n - i);
       if (show <= 0.02) return null;
       const a = (i / n) * Math.PI * 2;
-      const bright = i === hitIndex ? 0.25 + 0.5 * c01(hit) : 0.18;
+      const bright = (i === hitIndex ? 0.25 + 0.5 * c01(hit) : 0.18) * (i === hitIndex ? Math.max(alpha, c01(hit)) : alpha);
       return (
         <group key={i} rotation-y={a}>
           <mesh position={[0, 0, (reach * show) / 2]} rotation-x={-Math.PI / 2}>
-            <coneGeometry args={[reach * 0.42 * show, reach * show, 24, 1, true]} />
+            <coneGeometry args={[reach * spread * show, reach * show, 24, 1, true]} />
             <meshBasicMaterial color={i === hitIndex && hit > 0.1 ? "#7ff7ff" : TECH.cyan} transparent opacity={qz(bright * show, 20)} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} blending={THREE.AdditiveBlending} />
           </mesh>
         </group>

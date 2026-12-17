@@ -340,8 +340,8 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    up, `lenses`; children ride in the upper body's frame), `ATLAS` (heights), `PersonRig` (a person in a hi-vis vest on the same
    rig with a `Bust3D` head: `waist`, `bands` amber muscle bands that stretch with the twist, `walk`, `slip`, `hands`),
    `TwistArc` (a flat arc round a waist to `angle`, `stop` end mark, `full` open ring), `PalletRack` (blue uprights, orange
-   beams, boxes, `ruler` up the left upright to `rulerTop`, `hideBox`), `CardBox` (`outline`), `ViewCones` (camera cones
-   fanning round a head, `hit` one), `Footprints` (shoe prints landing on their frames, `fade`) and `FloorScale` (`press`,
+   beams, boxes, `ruler` up the left upright to `rulerTop`, `hideBox`), `CardBox` (`outline` glows its edges as bars that
+   read on a phone), `ViewCones` (camera cones fanning round a head, `hit` one, `alpha` dims the others, `spread`), `Footprints` (shoe prints landing on their frames, `fade`) and `FloorScale` (`press`,
    `SCALE_READOUT`). Illustrations, not to scale.
 8w. **Regera** — `Regera.tsx` (2026-12-17, for v-20261217-22): `RegeraCar` (a low mid-engine hypercar, nose toward +x, wheel
    bottoms at y = 0: a wedge body that turns to an x-ray shell on `see`, wheels on `wheel`, children in its frame), `RegeraPowertrain`
