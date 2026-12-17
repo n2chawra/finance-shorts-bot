@@ -132,6 +132,39 @@
       "found": "2026-12-14",
       "status": "done",
       "note": "improver 2026-12-14 (10e1009): lint and render fail a long video from 15 Dec with fewer than 3 beats naming params.chapter; director.md says to name each chapter on its first beat, and render.json chapters come from it; test added."
+    },
+    {
+      "id": "geo-long-evolution-title",
+      "kind": "craft",
+      "title": "Map-history titles in the searched 'Evolution of <Country>' form",
+      "detail": "Competitors (Map Empire, From Tribes to Today) title every map-history video 'Evolution of <Country> <start> - 10000 (Map Animation)': this week UK 38.4K, Azerbaijan 18.3K on 119 subs, Egypt 14.4K (market 2026-12-15). Our Mexico long ('How Mexico Got Its Borders (and Lost Half Its Map)') got 786 impressions and 1.9% click-through and was killed by the long stop rule. Test, on the next two map-history longs, a title that starts with the searched phrase and keeps our true range: 'Evolution of Saudi Arabia: 1902 to Today (Map Animation)' (never a future year). Studio picks the title; judge on 7-day impressions and click-through against the 1,000 / 3% floors and against Poland's question-style title.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "high",
+      "found": "2026-12-17",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-sized-by-phrase",
+      "kind": "craft",
+      "title": "World-rule titles use the exact phrase 'What If Every Country Was Sized By Its ___?'",
+      "detail": "All four sized-by hits in market 2026-12-15 use this phrase word for word (Zoom On World 293K, GeoJD 137K and 27.7K, Resized World 37K on 183 subs). Our airports long used 'Countries Sized by Their Airports: The World Map Redrawn'. Studio: keep the exact phrase at the start of every long_world_rule title (the coastline and highest-mountain topics already do). Worked if the next world-rule long passes 1,000 impressions and 3% click-through at 7 days.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "normal",
+      "found": "2026-12-17",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-series-cadence",
+      "kind": "idea",
+      "title": "Competitors run one frame as a fast series",
+      "detail": "Ground Truth posted three chance-device eliminations in 5 days (wheel 32K, wheel of destruction 8.6K, plinko 7.7K, 1.7K subs); GeoJD two sized-by videos on consecutive days (137K, 27.7K). Their second and third videos ride the first one's audience. Our rotation gives each format one long a week. Only the owner sets long-video cadence: if a world-rule long clears 2,000 views at 7 days, consider a second one in the same week instead of the rotation's next format.",
+      "where": "template",
+      "route": "owner",
+      "priority": "low",
+      "found": "2026-12-17",
+      "status": "open"
     }
   ]
 }
