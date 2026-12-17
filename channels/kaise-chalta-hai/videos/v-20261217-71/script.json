@@ -1,0 +1,883 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38215,
+ "story": "famous_inside",
+ "shape": "the-milk-run",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "receipt",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Aapke ghar kaunsa doodh aata hai? Comment karo",
+ "feed_id": "2026-12-09-amul-village-to-packet",
+ "facts": [
+  {
+   "label": "Milk producer members of Amul's federation, million",
+   "value": 3.64,
+   "unit": "count_million",
+   "as_of": "2026-12-09",
+   "source": "Amul",
+   "url": "https://amul.com/m/organisation",
+   "checked": "2026-12-09"
+  }
+ ],
+ "maths": [],
+ "hook_names": "अमूल",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "हर पैकेट *एक जैसा*?",
+  "tag": "अमूल",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "5tB9hebqpxo",
+    "views": 1869793,
+    "what": "how Amul milk is made in the factory"
+   }
+  ],
+  "pattern": "the reference films a factory tour; ours shows two identical pouches on a village counter with the herd behind"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "हज़ारों गाय-भैंस, पर अमूल का हर पैकेट एक जैसा कैसे?",
+   "events": {
+    "हज़ारों": {
+     "word": "हज़ारों"
+    },
+    "पर": {
+     "word": "पर"
+    },
+    "अमूल": {
+     "word": "अमूल"
+    },
+    "पैकेट": {
+     "word": "पैकेट"
+    },
+    "जैसा": {
+     "word": "जैसा"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a village milk society in Gujarat at dawn: a tin-roofed counter with a steel collection tank, farmers queueing with steel cans, buffaloes and cows tied under a neem tree, the society's name board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "हज़ारों",
+      "size": "wide"
+     },
+     {
+      "at": "पैकेट",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हज़ारों",
+      "what": "the camera pulls back off two sealed milk pouches on the counter to the queue of farmers and the herd of buffaloes and cows behind them"
+     },
+     {
+      "at": "पर",
+      "what": "a farmer tips his steel can and milk pours into the collection tank's grille"
+     },
+     {
+      "at": "अमूल",
+      "what": "the society board over the counter lights in the first sun"
+     },
+     {
+      "at": "पैकेट",
+      "what": "the camera pushes in on the two pouches standing side by side on the counter"
+     },
+     {
+      "at": "जैसा",
+      "what": "the two pouches tip toward each other and stand level, identical"
+     }
+    ],
+    "things": [
+     "two sealed milk pouches",
+     "steel collection tank",
+     "steel milk cans",
+     "farmers in a queue",
+     "buffaloes and cows",
+     "neem tree",
+     "society name board"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "cans",
+   "role": "promise",
+   "say": "भैंस के डिब्बे में मलाई ज़्यादा, गाय के में कम, हर डिब्बा अलग।",
+   "events": {
+    "भैंस": {
+     "word": "भैंस"
+    },
+    "मलाई": {
+     "word": "मलाई"
+    },
+    "गाय": {
+     "word": "गाय"
+    },
+    "कम": {
+     "word": "कम"
+    },
+    "डिब्बा": {
+     "word": "डिब्बा"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Cans",
+    "place": "the same counter, close on the cans: a buffalo's steel can and a cow's can turned to glass so the cream layer on top shows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मलाई",
+      "size": "close"
+     },
+     {
+      "at": "डिब्बा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भैंस",
+      "what": "the buffalo's can turns to glass: thick yellow cream floating on the milk"
+     },
+     {
+      "at": "मलाई",
+      "what": "the cream layer swells to a thick band at the top of the can"
+     },
+     {
+      "at": "गाय",
+      "what": "the cow's can beside it turns to glass"
+     },
+     {
+      "at": "कम",
+      "what": "its cream is only a thin line"
+     },
+     {
+      "at": "डिब्बा",
+      "what": "a row of cans along the counter turns to glass, each with a different cream band"
+     }
+    ],
+    "things": [
+     "buffalo's milk can",
+     "cow's milk can",
+     "cream layer",
+     "row of cans"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "two cans side by side turn see-through: the buffalo's has a thick cream band, the cow's a thin one, and the row behind them all differ"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "fat",
+   "role": "build",
+   "say": "काउंटर की मशीन हर डिब्बे की फ़ैट नापती है, जितनी फ़ैट, उतना पैसा।",
+   "events": {
+    "काउंटर": {
+     "word": "काउंटर"
+    },
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "फ़ैट": {
+     "word": "फ़ैट"
+    },
+    "जितनी": {
+     "word": "जितनी"
+    },
+    "उतना": {
+     "word": "उतना"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fat",
+    "place": "on the society counter: the milk-testing machine with its screen, a sample cup, the farmer's passbook and the cashier's tray",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ़ैट",
+      "size": "close"
+     },
+     {
+      "at": "उतना",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "काउंटर",
+      "what": "a ladle dips into the can and pours a sample into the cup"
+     },
+     {
+      "at": "मशीन",
+      "what": "the machine's nozzle sips the sample up"
+     },
+     {
+      "at": "फ़ैट",
+      "what": "the screen reads the fat and a pin with the word fat lands on it"
+     },
+     {
+      "at": "जितनी",
+      "what": "the buffalo farmer's thick-cream sample reads higher than the cow farmer's thin one, and his passbook line prints a bigger sum"
+     },
+     {
+      "at": "उतना",
+      "what": "rupee notes slide out of the cashier's tray toward the farmer's hand"
+     }
+    ],
+    "things": [
+     "milk-testing machine",
+     "sample cup",
+     "ladle",
+     "passbook",
+     "cashier tray",
+     "rupee notes"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "a sample from the can goes into the machine, its screen shows the fat, and the farmer's pay slides out from that reading",
+    "studied": "technical-term-pin"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "chill",
+   "role": "build",
+   "say": "पहले सारे डिब्बे एक ठंडे टैंक में मिलते हैं, फिर टैंकर से डेयरी।",
+   "events": {
+    "डिब्बे": {
+     "word": "डिब्बे"
+    },
+    "ठंडे": {
+     "word": "ठंडे"
+    },
+    "टैंक": {
+     "word": "टैंक"
+    },
+    "टैंकर": {
+     "word": "टैंकर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Chill",
+    "place": [
+     "the society's chilling room: a big steel bulk milk cooler cut open to show milk swirling round its cold jacket",
+     "a highway at sunrise past green fields: a white insulated milk tanker driving to the district dairy"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "टैंक",
+      "size": "close"
+     },
+     {
+      "at": "टैंकर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "डिब्बे",
+      "what": "one after another the farmers' cans, each with its own cream band, tip into the collection pipe"
+     },
+     {
+      "at": "ठंडे",
+      "what": "the bulk cooler's wall turns to glass and its jacket glows cold blue"
+     },
+     {
+      "at": "टैंक",
+      "what": "inside, the stirrer turns and the different milks swirl into one even white while the green germ dots slow and stop multiplying"
+     },
+     {
+      "at": "टैंकर",
+      "what": "cut to the highway: the insulated tanker rolls past the fields to the district dairy and its gate swings open"
+     }
+    ],
+    "things": [
+     "bulk milk cooler",
+     "stirrer paddle",
+     "cold jacket",
+     "germ dots",
+     "insulated milk tanker",
+     "highway and fields",
+     "dairy gate"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "every farmer's different can pours into one cold tank, the milks swirl into one, the germ dots stop, then the tanker carries it to the dairy"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "spin",
+   "role": "build",
+   "say": "यहाँ सेपरेटर मशीन सारा दूध लट्टू से भी तेज़ घुमाती है।",
+   "events": {
+    "यहाँ": {
+     "word": "यहाँ"
+    },
+    "सेपरेटर": {
+     "word": "सेपरेटर"
+    },
+    "लट्टू": {
+     "word": "लट्टू"
+    },
+    "घुमाती": {
+     "word": "घुमाती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Spin",
+    "place": "inside the district dairy's process hall: a steel cream separator on its base, pipes in and out, tiled floor and a worker in white",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सेपरेटर",
+      "size": "medium"
+     },
+     {
+      "at": "घुमाती",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यहाँ",
+      "what": "milk runs down the inlet pipe into the separator's top"
+     },
+     {
+      "at": "सेपरेटर",
+      "what": "the separator's steel bowl turns to glass and its stack of discs shows"
+     },
+     {
+      "at": "लट्टू",
+      "what": "a spinning top (lattu) whirls on the floor beside it, the same way"
+     },
+     {
+      "at": "घुमाती",
+      "what": "the bowl spins up fast, the discs blurring"
+     }
+    ],
+    "things": [
+     "cream separator",
+     "bowl and disc stack",
+     "inlet pipe",
+     "spinning lattu top",
+     "worker in white",
+     "process hall"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "milk flows into the separator and its see-through bowl spins up like a top"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "split",
+   "role": "build",
+   "say": "भारी दूध दीवार की ओर, हल्की मलाई बीच में, पूरी निकल आती है।",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "दीवार": {
+     "word": "दीवार"
+    },
+    "हल्की": {
+     "word": "हल्की"
+    },
+    "मलाई": {
+     "word": "मलाई"
+    },
+    "बीच": {
+     "word": "बीच"
+    },
+    "पूरी": {
+     "word": "पूरी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Split",
+    "place": "the separator's bowl cut open close: the disc stack, milk between the discs, two outlet pipes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "मलाई",
+      "size": "close"
+     },
+     {
+      "at": "बीच",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "bluish-white skim beads fly outward between the discs"
+     },
+     {
+      "at": "दीवार",
+      "what": "they pile against the bowl's wall and climb to the skim outlet"
+     },
+     {
+      "at": "हल्की",
+      "what": "yellow cream beads drift inward"
+     },
+     {
+      "at": "मलाई",
+      "what": "the cream gathers into a yellow column at the bowl's centre"
+     },
+     {
+      "at": "बीच",
+      "what": "the camera pulls back: two pipes leave, skim into one tank, cream into another"
+     },
+     {
+      "at": "पूरी",
+      "what": "the last yellow bead leaves by the cream pipe: the skim tank is bluish-white, every bit of cream gone"
+     }
+    ],
+    "things": [
+     "disc stack",
+     "skim milk beads",
+     "cream beads",
+     "bowl wall",
+     "skim outlet",
+     "cream outlet",
+     "two tanks"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "inside the spinning bowl the heavy skim beads fly to the wall and the light cream beads gather in the middle, then leave by two pipes into two tanks"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "back",
+   "role": "turn",
+   "say": "फिर नापकर उतनी ही मलाई वापस, जितनी पैकेट पर लिखी है।",
+   "events": {
+    "फिर": {
+     "word": "फिर"
+    },
+    "नापकर": {
+     "word": "नापकर"
+    },
+    "मलाई": {
+     "word": "मलाई"
+    },
+    "वापस": {
+     "word": "वापस"
+    },
+    "पैकेट": {
+     "word": "पैकेट"
+    },
+    "लिखी": {
+     "word": "लिखी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Back",
+    "place": "the standardising line in the dairy: the cream tank's pipe joins the skim line through a valve and a glass flow meter; a big printed pouch hangs on the wall above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "वापस",
+      "size": "close"
+     },
+     {
+      "at": "लिखी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फिर",
+      "what": "the cream valve's wheel turns open"
+     },
+     {
+      "at": "नापकर",
+      "what": "the glass flow meter's needle starts to climb"
+     },
+     {
+      "at": "मलाई",
+      "what": "yellow cream beads run down the cream pipe"
+     },
+     {
+      "at": "वापस",
+      "what": "through the glass joint the cream threads into the skim and the milk turns creamy white"
+     },
+     {
+      "at": "पैकेट",
+      "what": "the big pouch on the wall lights"
+     },
+     {
+      "at": "लिखी",
+      "what": "the meter's needle settles on the pouch's mark and the valve snaps shut"
+     }
+    ],
+    "things": [
+     "cream tank",
+     "cream valve",
+     "glass flow meter",
+     "skim line",
+     "printed pouch on the wall"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "the cream valve opens, cream runs into the skim through a glass joint until the meter's needle meets the mark printed on the pouch, then the valve shuts"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "extra",
+   "role": "turn",
+   "say": "बची मलाई? उसी से मक्खन और घी बनते हैं।",
+   "events": {
+    "बची": {
+     "word": "बची"
+    },
+    "मलाई": {
+     "word": "मलाई"
+    },
+    "उसी": {
+     "word": "उसी"
+    },
+    "मक्खन": {
+     "word": "मक्खन"
+    },
+    "घी": {
+     "word": "घी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Extra",
+    "place": "the same dairy hall: the cream tank's second pipe runs past the standardising valve to a steel butter churn and a ghee kettle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मक्खन",
+      "size": "close"
+     },
+     {
+      "at": "घी",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बची",
+      "what": "the cream tank still holds a deep yellow layer after the valve has shut"
+     },
+     {
+      "at": "मलाई",
+      "what": "the second valve opens and the leftover cream runs down the other pipe"
+     },
+     {
+      "at": "उसी",
+      "what": "the pipe pours it into the churn, which starts to turn"
+     },
+     {
+      "at": "मक्खन",
+      "what": "the churn turns to glass: cream clumps into yellow butter grains"
+     },
+     {
+      "at": "घी",
+      "what": "the camera pulls back: butter melts in the kettle and golden ghee runs off into a steel tin"
+     }
+    ],
+    "things": [
+     "cream tank",
+     "second cream pipe",
+     "butter churn",
+     "butter grains",
+     "ghee kettle",
+     "ghee tin"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims. Surplus cream/fat goes to butter and ghee (NDDB dairy processing SOP, dairyknowledge.in; NDDB annual report: surplus converted mainly to butter and SMP).",
+    "shows": "the cream left after standardising goes down a second pipe into a churn that makes butter, then a kettle that makes ghee"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "heat",
+   "role": "build",
+   "say": "उबालते नहीं, बस कुछ सेकंड गरम, फिर तुरंत ठंडा, नुकसानदेह कीटाणु खत्म।",
+   "events": {
+    "उबालते": {
+     "word": "उबालते"
+    },
+    "गरम": {
+     "word": "गरम"
+    },
+    "तुरंत": {
+     "word": "तुरंत"
+    },
+    "ठंडा": {
+     "word": "ठंडा"
+    },
+    "कीटाणु": {
+     "word": "कीटाणु"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Heat",
+    "place": "the plate pasteuriser in the dairy: a steel frame of thin plates, opened like a book to show the milk's path between hot-water and cold-water plates",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गरम",
+      "size": "close"
+     },
+     {
+      "at": "कीटाणु",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "उबालते",
+      "what": "a home pan of milk boiling over flashes up and is crossed out, then milk beads enter the pasteuriser's first plates"
+     },
+     {
+      "at": "गरम",
+      "what": "the hot-water plates glow red and the milk beads between them turn warm orange"
+     },
+     {
+      "at": "तुरंत",
+      "what": "the milk runs straight on into the next plates"
+     },
+     {
+      "at": "ठंडा",
+      "what": "the cold-water plates glow blue and the beads turn cool white"
+     },
+     {
+      "at": "कीटाणु",
+      "what": "most green germ dots pop and vanish in the hot section; the few left slow to a stop in the cold plates"
+     }
+    ],
+    "things": [
+     "plate pasteuriser",
+     "hot-water plates",
+     "cold-water plates",
+     "milk beads",
+     "germ dots"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "milk runs between plates: red plates heat it and most germ dots pop, blue plates cool it straight after and the few left stop moving"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "seal",
+   "role": "build",
+   "say": "पट्टी से पैकेट, फिर भराई और सील, सब मशीन में।",
+   "events": {
+    "पट्टी": {
+     "word": "पट्टी"
+    },
+    "पैकेट": {
+     "word": "पैकेट"
+    },
+    "भराई": {
+     "word": "भराई"
+    },
+    "सील": {
+     "word": "सील"
+    },
+    "मशीन": {
+     "word": "मशीन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Seal",
+    "place": "the pouch filling line: a roll of printed film feeding a vertical filling machine, sealing jaws, pouches dropping into a plastic crate on a conveyor",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "भराई",
+      "size": "close"
+     },
+     {
+      "at": "सील",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पट्टी",
+      "what": "a flat strip of printed film unrolls off its reel and folds round the filling tube"
+     },
+     {
+      "at": "पैकेट",
+      "what": "the film below the tube swells into a pouch"
+     },
+     {
+      "at": "भराई",
+      "what": "milk runs down the tube into the film"
+     },
+     {
+      "at": "सील",
+      "what": "the hot jaws clamp, sealing and cutting one pouch, which drops into the crate"
+     },
+     {
+      "at": "मशीन",
+      "what": "the camera eases back: the machine keeps dropping sealed pouches into the crate, no hand touching them"
+     }
+    ],
+    "things": [
+     "film roll",
+     "filling tube",
+     "sealing jaws",
+     "milk pouches",
+     "plastic crate",
+     "conveyor"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "shows": "film wraps the tube, milk fills it, the hot jaws clamp and a sealed pouch drops into the crate"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "रोज़ {fact1} किसानों का दूध, फिर भी हर पैकेट एक जैसा।",
+   "events": {
+    "रोज़": {
+     "word": "रोज़"
+    },
+    "किसानों": {
+     "word": "किसानों"
+    },
+    "दूध": {
+     "word": "दूध"
+    },
+    "पैकेट": {
+     "word": "पैकेट"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "back at the village society at the next dawn: the society board, the queue of farmers with their cans, the sealed pouches on the counter",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "किसानों",
+      "size": "medium"
+     },
+     {
+      "at": "पैकेट",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रोज़",
+      "what": "a line of milk tankers pulls out from the dairy gate at sunrise"
+     },
+     {
+      "at": "किसानों",
+      "what": "cut back to the village society: the farmers' figure paints onto the society board as the next morning's queue arrives"
+     },
+     {
+      "at": "दूध",
+      "what": "a farmer tips his can and milk pours into the collection tank's grille"
+     },
+     {
+      "at": "पैकेट",
+      "what": "the camera pushes in on the two pouches standing level on the counter, then swings out to the herd under the neem, the hook's first frame again"
+     }
+    ],
+    "things": [
+     "line of milk tankers",
+     "dairy gate",
+     "society board with farmers' figure",
+     "farmers queue",
+     "two pouches"
+    ],
+    "ref": "Amul (GCMMF) organisation page: three tiers (farmers pour milk at village dairy cooperative societies, district unions process and pack, GCMMF markets); societies test fat and pay by it; milk is chilled at once, carried in insulated tankers, separated into cream and skim by a centrifugal separator (light cream to the bowl's centre, skim to the wall), standardised to the pack's fat by adding back cream, pasteurised in a plate heat exchanger (heated briefly, held, cooled fast) and packed by form-fill-seal machines. Generic dairy process, no brand claims.",
+    "fig": {
+     "farmers": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
