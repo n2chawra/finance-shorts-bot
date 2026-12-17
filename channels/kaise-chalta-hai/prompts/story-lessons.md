@@ -7,4 +7,7 @@ format), "Seen in" with video ids, lines, scores, stayed to watch and the commen
 "Think" line saying what to ask next time. The planner's angles, the writer and the story editor read it before
 every Short. At most 15 lessons; merge rather than add.
 
-No lessons yet.
+## 1. A process told stage by stage is a school report until each stage answers the hook's one question and ends on the viewer's own machine
+Seen in: v-20261217-71 (famous_inside, Amul, story 7.57 → 8.0): the dairy's stops (chill, spin, split, heat, seal) read as a factory tour until each was tied to "why is every packet the same?".
+v-20261217-72 (how_it_works, Splendor four-stroke, story 6.43 → 8.0): suck, squeeze, bang, blow as the textbook list ("फिर वाल्व बंद, और पिस्टन ऊपर आकर उसे कसकर दबाता है।"); reworked so squeeze is "सबसे भारी काम", bang is "बस यही एक धक्का", and the payoff lands in the rider's leg ("किक भारी क्यों? आप यही फ्लाईव्हील घुमाते हो...").
+Think: before writing the stages, ask what job each stage does in the hook's question (which one pushes, which one costs, which one decides the answer), and what the viewer already feels on their own machine (a heavy kick, a packet in their kitchen) that the mechanism explains.
