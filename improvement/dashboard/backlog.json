@@ -1358,6 +1358,31 @@
       "found": "2026-12-16",
       "status": "open",
       "link": "https://www.ssw.com.au/rules/toast-notifications"
+    },
+    {
+      "id": "video-story-ship-wow",
+      "kind": "bug",
+      "title": "Video page: the story score hides the 'shipped under target' verdict and the most surprising fact, and no smoke test reached it",
+      "detail": "The story editor's score (added 16 Dec) parsed `verdict` and `wow` but never showed them, so a Short that shipped at the 7 floor after three rewrite rounds looked like any amber score; sample data had no story scores, so no smoke test rendered the Story badge or row. Now the row says 'Under target' and 'Most surprising: …', the badge's hover names the verdict, three sample Shorts carry scores and a smoke test checks queue and video page.",
+      "page": "video",
+      "found": "2026-12-17",
+      "status": "done",
+      "done": "2026-12-17",
+      "lastTouched": {
+        "apps/dashboard/src/app/videos/[id]/page.tsx": "2026-12-17",
+        "apps/dashboard/src/components/feedback.tsx": "2026-12-17",
+        "apps/dashboard/src/lib/store.sample.ts": "2026-12-17",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-17"
+      }
+    },
+    {
+      "id": "overview-story-average",
+      "kind": "idea",
+      "title": "Overview: the story editor's average next to the animation average",
+      "detail": "Overview shows the mean animation score of the last 14 Shorts; the story score (CLAUDE.md step 4b: 'the score goes on the dashboard') has no channel-level number. One tile line, same tones (red under 7, green from 8), would show whether the story editor is shipping more Shorts at the floor.",
+      "page": "overview",
+      "found": "2026-12-17",
+      "status": "open"
     }
   ]
 }

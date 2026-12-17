@@ -1234,3 +1234,19 @@ test("a paused channel sits in its own section on Channels, All channels and the
   expect(items.slice(label).some((t) => t.includes("Paused Sample")), "the paused channel under the Paused label").toBe(true);
   expect(items.slice(0, label).some((t) => t.includes("Paused Sample")), "the paused channel among the running ones").toBe(false);
 });
+
+test("the story editor's score shows on the queue and the video page, with a Short shipped under target marked", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/queue");
+  await expect(page.getByText(/^Story \d\.\d$/).first()).toBeVisible({ timeout: 30_000 });
+  // v031 passed cleanly; v033 shipped at the floor after its last rewrite round (sample data)
+  await page.goto("/videos/v031");
+  const row = page.locator("dt", { hasText: /^Story$/ }).locator("+ dd");
+  await expect(row).toContainText("8.1 / 10", { timeout: 30_000 });
+  await expect(row).toContainText("Most surprising:");
+  await expect(row).not.toContainText("Under target");
+  await page.goto("/videos/v033");
+  await expect(row).toContainText("7.3 / 10", { timeout: 30_000 });
+  await expect(row).toContainText("Under target");
+  await expect(row).toContainText("Angle:");
+});

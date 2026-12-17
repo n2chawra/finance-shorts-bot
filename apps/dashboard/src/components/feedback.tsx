@@ -44,7 +44,7 @@ export function StoryBadge({ v }: { v: Pick<Video, "style"> }) {
   if (!s) return null;
   const parts = Object.entries(s.scores).map(([k, n]) => `${k} ${n}`).join(", ");
   return (
-    <Tip label={`Story: ${fmtAnim(s.score)} (${parts}) after ${s.rounds} round${s.rounds === 1 ? "" : "s"}${s.angle ? `. Angle: ${s.angle}` : ""}`}>
+    <Tip label={`Story: ${fmtAnim(s.score)} (${parts}) after ${s.rounds} round${s.rounds === 1 ? "" : "s"}${s.verdict === "ship" ? ", shipped under the 8 target" : ""}${s.angle ? `. Angle: ${s.angle}` : ""}`}>
       <span className="inline-flex"><Badge tone={storyTone(s.score)}>Story {fmtAnim(s.score)}</Badge></span>
     </Tip>
   );
