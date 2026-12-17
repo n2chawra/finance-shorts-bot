@@ -36,39 +36,6 @@ function voiceLabel(voice: string): string {
   return parts.length ? `${titleCase(name)} (${parts.join(", ")})` : titleCase(name);
 }
 
-/** The animator's biggest improvements (up to 3, by gain): each beat's score before → after, what changed, and its
- * before and after strips (~4 fps frames side by side) when the manifest has them. Each strip scrolls sideways in its
- * own box, so the page never does. */
-function AnimatorTop({ top }: { top: NonNullable<NonNullable<VideoDetail["style"]["animation"]>["top"]> }) {
-  return (
-    <Card title="Animator: before → after" icon={Sparkles} accent="sky" description="The beats the animator improved most">
-      <ol className="flex flex-col gap-4">
-        {top.map((t) => (
-          <li key={t.id} className="min-w-0 border-t border-line pt-3 first:border-t-0 first:pt-0">
-            <div className="flex items-center justify-between gap-2 text-[13px]">
-              <span className="font-semibold">Beat {t.id}</span>
-              <span className="inline-flex items-center gap-1.5 tabular-nums">
-                <Badge tone={animTone(t.before)}>{t.before}</Badge><span aria-label="to" className="text-muted">→</span><Badge tone={animTone(t.after)}>{t.after}</Badge>
-              </span>
-            </div>
-            <p className="mt-1 text-[12.5px] leading-snug text-ink2">{t.changed}</p>
-            {([["Before", t.beforeImg], ["After", t.afterImg]] as const).map(([label, src]) => src && (
-              <figure key={label} className="mt-2 min-w-0">
-                <figcaption className="eyebrow mb-1">{label}</figcaption>
-                <div className="overflow-x-auto rounded-lg border border-ring bg-black">
-                  <a href={src} target="_blank" rel="noreferrer" className="block w-max min-w-full">
-                    <img src={src} alt={`Beat ${t.id}, ${label.toLowerCase()} the animator's rework`} loading="lazy" decoding="async" className="block h-28 w-auto max-w-none" />
-                  </a>
-                </div>
-              </figure>
-            ))}
-          </li>
-        ))}
-      </ol>
-    </Card>
-  );
-}
-
 const THUMB_KIND: Record<string, string> ={ "thumbnail.png": "thumbnail", "thumbnail-b.png": "thumbnail-b", "thumbnail-c.png": "thumbnail-c" };
 
 /** A long video's three thumbnails, each rated by Studio (owner, 2026-11-11): the owner picks the cover;
@@ -249,7 +216,6 @@ export default function VideoPage() {
               <Row k="Voiceover">{v.style.voice ? `On · ${voiceLabel(v.style.voice)}` : "None"}</Row>
             </dl>
           </Card>
-          {!!v.style.animation?.top?.length && <AnimatorTop top={v.style.animation.top} />}
           <OriginCard origin={v.origin} />
           {(v.style.thumbs?.length ?? 0) > 1 && <ThumbPick v={v} />}
         </div>

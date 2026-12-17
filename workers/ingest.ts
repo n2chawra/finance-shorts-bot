@@ -191,9 +191,7 @@ async function backfillSources(prisma: PrismaClient, feeds: Map<string, FeedTopi
     const src = style.source as { feedId?: string | null; topic?: unknown } | undefined;
     const snap = src?.feedId && !src.topic ? sourceWithTopic(m.data, feeds).topic ?? null : null;   // backfill the feed topic while it is still in the feed
     // the animator's grades reach a row ingested before ingest kept them (2026-12-11); written once, never cleared.
-    // A stored entry without `top` (before/after, 2026-12-12) is replaced once when the manifest has it.
-    const stored = style.animation as { top?: unknown[] } | undefined;
-    const anim = m.data.animation && (!stored || (!stored.top?.length && m.data.animation.top?.length)) ? { animation: m.data.animation } : {};
+    const anim = m.data.animation && !style.animation ? { animation: m.data.animation } : {};
     // the story editor's scores reach a row that lacks them (2026-12-16); written once, never cleared
     const storyScore = m.data.story && !style.story ? { story: m.data.story } : {};
     if (style.source && withThumbs === style && !snap && !anim.animation && !storyScore.story) continue;

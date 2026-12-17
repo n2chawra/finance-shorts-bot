@@ -226,11 +226,7 @@ function build(): Store {
           : queuePosition === 3 ? { feedId: "sample-cpi-sept", kind: "news", feedPriority: "high", urgent: null } : null,
         // the animator's grades (since 2026-12-11): the newer half of the samples have them, low, mid and high
         animation: queuePosition !== null && queuePosition % 2 === 1 && queuePosition !== 5 && queuePosition !== 9 ? { score: [5.4, 7.2, 8.6][queuePosition % 3]!, min: [3, 5, 7][queuePosition % 3]!, beats: 12, reworked: [6, 3, 1][queuePosition % 3]!,
-          // the first graded one shows the animator's before/after (strips stand in with the contact sheet; one has none)
-          ...(queuePosition === 1 ? { rounds: 2, top: [
-            { id: "b2", before: 4, after: 8, changed: "camera now lands on 'border' and holds; flag waves after the trace", beforeImg: `${art}/preview.png`, afterImg: `${art}/preview.png` },
-            { id: "b5", before: 5, after: 7, changed: "the counter ticks on 'every year' instead of popping in at the start of the line" },
-          ] } : {}) } : null },
+          ...(queuePosition === 1 ? { rounds: 2 } : {}) } : null },
       thumbnailUrl: `${art}/thumbnail.png`, previewUrl: `${art}/preview.png`, fileUrl: `${art}/video.mp4`,
       createdAt: createdAt.toISOString(), queuePosition, upload,
       // the editor ranks the queue (a sample: the third one is its pick)

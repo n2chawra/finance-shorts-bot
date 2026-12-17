@@ -130,25 +130,14 @@ def test_ship_records_the_animators_scores(root: Path) -> None:
     good["beats"][0] |= {"before": 8, "score": 9}
     (d / "animation.json").write_text(json.dumps(good))
     with_strips(d)
-    for sub in ("first", "rows"):
-        (d / "strips" / sub).mkdir()
-        (d / "strips" / sub / "outro.jpg").write_bytes(sub.encode())
     run.record(NEW, "animator", True, ["ok"], root)
-    assert (d / "animator" / "outro-before.jpg").read_bytes() == b"first"
-    assert (d / "animator" / "outro-after.jpg").read_bytes() == b"rows"
+    assert not (d / "animator").exists()
     run.record(NEW, "qa_review", True, ["ok"], root)
     (d / "video.mp4").write_bytes(b"x")
     entry = run.ship(NEW, root=root)["animation"]
     assert {k: entry[k] for k in ("score", "min", "beats", "reworked", "rounds")} == \
         {"score": 8.0, "min": 7, "beats": 2, "reworked": 1, "rounds": 1}
-    assert [(t["id"], t["before"], t["after"]) for t in entry["top"]] == [("outro", 4, 7)]
-    assert entry["top"][0]["beforeImg"].endswith("animator/outro-before.jpg")
-
-
-def test_top_gains_are_the_biggest_three(root: Path) -> None:
-    beats = [{"id": f"b{i}", "before": 3, "score": 3 + i, "problems": [], "changed": "x"} for i in range(1, 6)]
-    beats.append({"id": "b9", "before": 2, "score": 9, "problems": [], "changed": ""})   # unchanged: never listed
-    assert [b["id"] for b in animation.gains({"beats": beats})] == ["b5", "b4", "b3"]
+    assert "top" not in entry
 
 
 # ---------------- the owner's calibration (2026-12-16) ----------------

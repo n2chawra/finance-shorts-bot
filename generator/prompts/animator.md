@@ -107,7 +107,7 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
   is at least 7.5"). Each round: every beat under 7 (then the lowest ones, once none is under 7), worst first, at
   most **4 beats a round**, at most **6 rounds**. Beats 1 and 2 first when either is under 8. `record` refuses a
   report whose mean is under 7.5 while rounds are left, so you can't stop early; don't inflate a score to stop
-  either (the before/after pictures go on the owner's dashboard next to it).
+  either.
 - For each: say in one line what is wrong and what you will do, then rewrite its component. Prefer the kit's
   living pieces (`flat/life.tsx` `Alive`, `Stamp`, `Ring`, `FlowArrow`, `Sign`, `Ticker`; `moments.tsx`;
   `nature.tsx`; `water.tsx`; the 3D kit's director moves) over hand-made shapes, and give every one its `hit` and
@@ -145,9 +145,7 @@ Then:
 python -m generator.run record <id> animator --passed --note "<summary>" --channel <channel>
 ```
 
-`record` also copies the three biggest gains' before and after strips into `videos/<id>/animator/` (commit them
-with the video): the dashboard shows them under the video. Write `changed` as one plain line the owner can read
-next to the pictures.
+Write `changed` as one plain line.
 
 Animation alone never fails a video (never a gap): after six rounds still under 7.5, record what is still weak and let QA and the
 run go on. A kit piece the channel truly lacks goes into `summary` so the improver can build it.

@@ -568,8 +568,6 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
                          f"(angles.json, story.json, then `record {vid} story_editor --passed`)")
     if agent == "animator" and passed and (bad := animator_problems(vid, root)):
         raise ValueError(f"the animator can't pass {vid}: " + "; ".join(bad))
-    if agent == "animator" and passed:
-        animation.save_pictures(vid, root)   # the top gains' before/after rows, for the dashboard (2026-12-12)
     if agent == "qa_review" and passed and needs_animator(vid, root) and not any(
             s["agent"] == "animator" and s["status"] == "ok" for s in _steps(vid, root)):
         raise ValueError(f"the animator must pass before QA: see generator/prompts/animator.md "

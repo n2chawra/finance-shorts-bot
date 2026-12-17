@@ -11,12 +11,6 @@ export type VideoStatus = z.infer<typeof VideoStatusSchema>;
 export const AnimationSchema = z.object({
   score: z.number(), min: z.number(), beats: z.number().int(), reworked: z.number().int(),
   rounds: z.number().int().nullish().catch(null),
-  /** its biggest improvements by gain (up to 3). In the database beforeImg/afterImg are repo-relative paths; the
-   * store turns them into image URLs (lib/animation.ts `animImgUrl`). An image may be absent: then text only. */
-  top: z.array(z.object({
-    id: z.string(), before: z.number(), after: z.number(), changed: z.string(),
-    beforeImg: z.string().nullish(), afterImg: z.string().nullish(),
-  })).max(3).nullish().catch(null),
 });
 export type Animation = z.infer<typeof AnimationSchema>;
 
