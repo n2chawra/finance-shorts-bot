@@ -1,0 +1,508 @@
+{
+  "id": "v-20261217-22",
+  "createdAt": "2026-12-17T23:44:44.782739+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How Koenigsegg's Regera drives from standstill to top speed in one gear, with an oil-filled coupling instead of a gearbox",
+    "category": "cars",
+    "reach": "global",
+    "feed_id": "2026-12-17-koenigsegg-one-gear",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "now",
+      "anglo": false
+    },
+    "oddity": "A hypercar engine spinning hard while the wheels sit still, joined by a drum of swirling oil.",
+    "angle_vs_crowd": "This week's copies say 'Koenigsegg deleted the gearbox' and stop; ours shows the start an engine can't make on one tall gear, the three electric motors that make it, and the oil coupling slipping until it locks, with Koenigsegg's own numbers."
+  },
+  "title": "How Does Koenigsegg's Regera Drive With No Gearbox?",
+  "description": "A hypercar with one gear, from a standstill to top speed. How does it even pull away?\nKoenigsegg's Regera in 3D: the electric motors, the oil-filled coupling that slips then locks, and the single gear.\nSources: Koenigsegg.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#Koenigsegg",
+    "#Regera",
+    "#Hypercar",
+    "#HowItWorks"
+  ],
+  "hookStyle": "myth",
+  "cta": "One tall gear or eight quick ones: which would you rather drive?",
+  "seed": 61837,
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 70,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "stamp"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Koenigsegg's Regera has one gear. Why doesn't it stall?",
+        "start": 0.4,
+        "seconds": 3.79,
+        "window": 4.3,
+        "fill": 0.881
+      },
+      {
+        "scene": "motors",
+        "text": "Because the engine doesn't start it. Electric motors do: two on the back wheels push first and roll it off the line.",
+        "start": 4.6,
+        "seconds": 6.21,
+        "window": 6.63,
+        "fill": 0.937
+      },
+      {
+        "scene": "ratio",
+        "text": "The engine can't. Its one gear turns it just 2.73 times per wheel turn, as tall as the Agera's top gear.",
+        "start": 11.23,
+        "seconds": 6.95,
+        "window": 7.53,
+        "fill": 0.923
+      },
+      {
+        "scene": "stall",
+        "text": "With the wheels still, that gear would drag the engine to a stall. So the motors do the work of the lower gears.",
+        "start": 18.77,
+        "seconds": 5.56,
+        "window": 6.2,
+        "fill": 0.897
+      },
+      {
+        "scene": "coupling",
+        "text": "But how does the engine join in? Through the HydraCoup, a drum of oil like an automatic's torque converter. The engine spins one side, and the oil drags the other.",
+        "start": 24.97,
+        "seconds": 8.96,
+        "window": 9.57,
+        "fill": 0.936
+      },
+      {
+        "scene": "lock",
+        "text": "But if it gripped at once, the engine would stall anyway. At first it slips, letting the engine rev while the wheels barely turn. Then, as the speed builds, it locks solid.",
+        "start": 34.53,
+        "seconds": 9.21,
+        "window": 9.73,
+        "fill": 0.947
+      },
+      {
+        "scene": "payoff",
+        "text": "Locked, the engine's 1,100 horsepower goes through that one gear, the electric motors still pushing, all the way to top speed, without a single shift.",
+        "start": 44.27,
+        "seconds": 8.89,
+        "window": 9.4,
+        "fill": 0.946
+      },
+      {
+        "scene": "loop",
+        "text": "One tall gear or eight quick ones: which would you rather drive? The Regera only ever needs one.",
+        "start": 53.67,
+        "seconds": 5.4,
+        "window": 5.83,
+        "fill": 0.926
+      }
+    ]
+  },
+  "durationSec": 60,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.5,
+    "lufs": -14.8,
+    "music_under_voice_db": 26.2,
+    "sfx_under_voice_db": 18.9
+  },
+  "experiments": {
+    "tech-figure-close-first": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-checked trimmed hook ('has one gear': a single fixed 2.73:1 reduction, Koenigsegg/Wikipedia), motors (wheel-shaft motors mostly propel below 30 mph, Wikipedia; motors act like the lower gears, Koenigsegg) and lock (coupling slips below 30 mph then locks, Wikipedia; feeds ICE power gradually until lock-up, Koenigsegg): all accurate. Payoff unchanged and accurate; all five sourced facts confirmed earlier on koenigsegg.com/koenigsegg-direct-drive. Note: the hook moment at 'top' lost its word in the trim (director/lint)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: source line 'Data: Koenigsegg · Dec 2026' now reads clear above the captions on the ratio beat, the 2.73 plate and its caption are readable, and the motors beat pushes in on the spinning wheel motor; both earlier big problems fixed",
+        "[minor] ratio: the source line sits on its pill over the car's rear body, readable but crowding the axle",
+        "[minor] motors close-up (about 6-9 s): the motor is a white star on a grey tyre with no E-MOTOR tag in view; keep the tag in frame",
+        "[minor] thumbnail has a blurred half-written REGERA tag under 'HOW?'; pick a frame after it lands",
+        "[minor] 59.8 s loop end has road streaks the 0 s frame lacks; loop gears float as flat discs",
+        "[minor] 20 s upcoming caption words cross the red tail-light ring; ratio counter shows 2.72 mid-count",
+        "[minor] lock holds one shot size 8.9 s; payoff 1,100 is a corner chip, not on the engine; audio mean -16.5 dB vs about -18",
+        "fingerprint: fe94aaf46e9b410a.f25fa26d8cf3de3f"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:18:40.710182+00:00",
+      "finishedAt": "2026-12-17T17:18:40.710182+00:00",
+      "notes": [
+        "beat 'hook'.params.things[1] contains a typed number; use a placeholder: 'V8 engine'",
+        "the picture shows figures the voice never says (motors {fact4}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:18:48.759153+00:00",
+      "finishedAt": "2026-12-17T17:18:48.759153+00:00",
+      "notes": [
+        "beat 'stall'.params.things[1] contains a typed number; use a placeholder: 'V8 pistons'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:18:52.843656+00:00",
+      "finishedAt": "2026-12-17T17:18:52.843656+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:21:55.382701+00:00",
+      "finishedAt": "2026-12-17T17:21:55.382701+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:22:06.948700+00:00",
+      "finishedAt": "2026-12-17T17:22:06.948700+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "warning: beat 'lock' runs 9.2 s with 4.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:22:15.099459+00:00",
+      "finishedAt": "2026-12-17T17:22:15.099459+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:22:35.835196+00:00",
+      "finishedAt": "2026-12-17T17:22:35.835196+00:00",
+      "notes": []
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:24:16.253048+00:00",
+      "finishedAt": "2026-12-17T17:24:16.253048+00:00",
+      "notes": [
+        "payoff beat, say/spoken 'Locked, 1,100 horsepower of engine and 670 of electric go through that one gear': false. Two of the three electric motors are mounted on the rear wheel shafts and drive the wheels directly, bypassing the single 2.73:1 gear and the HydraCoup (Wikipedia Koenigsegg Regera; Koenigsegg Direct Drive page: electric torque 'direct to the rear wheels'). Only the engine and the crank motor go through the gear. The line also adds the two peaks as if 1,770 hp passes through, when Koenigsegg's own total is 1,500 hp (koenigsegg.com/model/regera; Wikipedia 1,119 kW). Fix: e.g. 'Locked, the engine's 1,100 horsepower goes through that one gear, with the motors adding electric push at the wheels, all the way to top speed, without a single shift.'",
+        "payoff beat picture (params.shows 'Power from the engine and the motors runs through the locked drum into the single gear'; moments 'electric' motor plate beside the engine plate feeding the gear): draws the same error. Show the wheel-shaft motors driving the rear wheels directly, and only the engine (plus crank motor) going through the drum and gear."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:25:07.143667+00:00",
+      "finishedAt": "2026-12-17T17:25:07.143667+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:25:29.090256+00:00",
+      "finishedAt": "2026-12-17T17:25:29.090256+00:00",
+      "notes": [
+        "payoff beat, say/spoken 'while 670 more of electric pushes at the wheels': 670 hp is the peak of all three electric motors together, the crankshaft motor included, and that one drives through the gear, not at the wheels (Wikipedia Koenigsegg Regera: one crank-mounted motor, two wheel-shaft motors). 'More' also stacks it on the engine's 1,100 as if 1,770 hp reaches the road, when Koenigsegg's own total is 1,500 hp (koenigsegg.com/model/regera; Wikipedia 1,119 kW combined). Fix: keep the engine half and drop 670 here, e.g. 'Locked, the engine's 1,100 horsepower goes through that one gear, the electric motors still pushing, all the way to top speed, without a single shift.' Or show the 1,500 hp combined total as a new sourced fact. If 670 is dropped, take fig.electric and the 'electric' motor-plate moment out of the payoff too. Motors beat and the rest of the payoff picture now pass."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:25:55.437998+00:00",
+      "finishedAt": "2026-12-17T17:25:55.437998+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:26:05.939863+00:00",
+      "finishedAt": "2026-12-17T17:26:05.939863+00:00",
+      "notes": [
+        "All sourced facts confirmed on koenigsegg.com/koenigsegg-direct-drive (2.73:1 = Agera 7th, ICE 1,100 hp, electric 670 hp, 3 axial flux motors, 64 kg 800V battery); 2.73:1 also on Wikipedia. Motor layout, low-speed start on the wheel motors and HydraCoup slip then lock-up checked against Koenigsegg and Wikipedia. Revised motors and payoff lines and pictures are accurate (only the engine through the gear; motors assist up to 8,000 crank rpm per Koenigsegg). Disclaimer present. Note: payoff things still lists 'motor plate' but no figure is shown; fact3 is now unused on screen."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:34:25.879276+00:00",
+      "finishedAt": "2026-12-17T17:47:27.264114+00:00",
+      "notes": [
+        "fingerprint: 309ec6adee70ebd9.90edde2777fd32b7",
+        "2.2 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "length 61 s is outside 45–60 s: cut about 3 spoken words",
+        "the Short runs 60.6 s but its assigned length (arms.length) is 45-60 s: cut or add a beat",
+        "the hook runs 4.8 s; keep it to 4 s or less",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 9.1 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:49:42.419654+00:00",
+      "finishedAt": "2026-12-17T17:49:42.419654+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T17:51:16.378374+00:00",
+      "finishedAt": "2026-12-17T17:51:16.378374+00:00",
+      "notes": [
+        "Re-checked trimmed hook ('has one gear': a single fixed 2.73:1 reduction, Koenigsegg/Wikipedia), motors (wheel-shaft motors mostly propel below 30 mph, Wikipedia; motors act like the lower gears, Koenigsegg) and lock (coupling slips below 30 mph then locks, Wikipedia; feeds ICE power gradually until lock-up, Koenigsegg): all accurate. Payoff unchanged and accurate; all five sourced facts confirmed earlier on koenigsegg.com/koenigsegg-direct-drive. Note: the hook moment at 'top' lost its word in the trim (director/lint)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-17T17:52:49.496277+00:00",
+      "finishedAt": "2026-12-17T18:04:35.869755+00:00",
+      "notes": [
+        "fingerprint: 800befccd12f5d77.41c85023ef751680",
+        "1.9 s with nothing new on screen in beat 'loop' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-17T18:09:15.985177+00:00",
+      "finishedAt": "2026-12-17T18:21:01.021119+00:00",
+      "notes": [
+        "fingerprint: 37fff03f9d59303f.41c85023ef751680",
+        "1.8 s with nothing new on screen in beat 'coupling' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T18:27:03.160322+00:00",
+      "finishedAt": "2026-12-17T18:39:52.544183+00:00",
+      "notes": [
+        "fingerprint: 2bdc8a0d2e37efde.d559eaa58ee8c230",
+        "60 s, ember/circuit (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-17T20:58:07.803399+00:00",
+      "finishedAt": "2026-12-17T20:58:07.803399+00:00",
+      "notes": [
+        "6 rounds; Regera body and HydraCoup rebuilt in the kit, all beats redirected; mean 5.9 (basic): see-through car and fan converter still simple, kit lacks a detailed hypercar and torus converter"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T20:59:56.218261+00:00",
+      "finishedAt": "2026-12-17T21:11:32.821698+00:00",
+      "notes": [
+        "fingerprint: 2bdc8a0d2e37efde.21565da0b8de311d",
+        "60 s, ember/circuit (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-17T21:14:44.946671+00:00",
+      "finishedAt": "2026-12-17T21:14:44.946671+00:00",
+      "notes": [
+        "[script] Sourced-fact rule broken: the beat code in remotion/src/videos/v-20261217-22/ never renders <SourceLine p={p} /> (kit flat/kit.tsx), so 2.73 (ratio, 15 s) and 1,100 hp (payoff, 45-50 s) appear with no 'Data: Koenigsegg · Dec 2026' line in any still; add it to the Ratio and Payoff overlays as v-20261208-21 does",
+        "[script] Lesson 1 repeated: line 2 (motors, 4.6-10.8 s, 'Electric motors do: two on the back wheels push first') shows the motors only as thin cyan bands at the wheels, a few percent of the frame, and the planned push to 'close on motor' at 'electric' does not happen (5 s and 10 s stills stay medium/wide on the whole car, the red engine the biggest thing); push in on one rear wheel motor so it fills at least a quarter of the frame and spins as it is named",
+        "[minor] thumbnail: a blurred, half-written REGERA tag sits under 'HOW?' (mid write-on); pick a frame after it lands or before it starts",
+        "[minor] 59.8 s: loop's last frame has road streaks the 0 s frame lacks, and the gears float as flat discs above the car; loop runs back but not seamlessly",
+        "[minor] 20 s: the not-yet-spoken caption words 'would drag' cross the red tail-light ring; readable",
+        "[minor] ratio 50%: counter reads 2.72 mid-count while the caption already shows 2.73; it lands correctly by 15 s",
+        "[minor] lock holds one shot size for 8.9 s (craft note); payoff's 1,100 sits as a corner chip rather than on the engine; audio mean -16.5 dB vs about -18"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T21:31:21.265168+00:00",
+      "finishedAt": "2026-12-17T21:43:54.456895+00:00",
+      "notes": [
+        "fingerprint: fe94aaf46e9b410a.bd5645e939b3d5e9",
+        "60 s, ember/circuit (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-17T21:44:47.629220+00:00",
+      "finishedAt": "2026-12-17T21:44:47.629220+00:00",
+      "notes": [
+        "[script] 15 s (ratio, motion row 50%): the new source line at y=290 lands on the 2.73 figure plate's caption, so 'engine turns per wheel turn' is covered and unreadable ('engin Data: Koenigsegg · Dec 2026'); move the line clear of the FigLabel3D plate (e.g. under it, or move the plate down) so both read",
+        "[minor] motors close-up (about 6-9 s): the motor fills the frame and spins, which fixes lesson 1, but at that size it is a white star on a grey tyre with no E-MOTOR tag in view; keep the tag in frame so it reads as the wheel motor",
+        "[minor] thumbnail still has the blurred half-written REGERA tag; loop end has road streaks the first frame lacks; lock holds one size 8.9 s; audio mean -16.5 dB"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T21:47:20.659893+00:00",
+      "finishedAt": "2026-12-17T22:01:38.023185+00:00",
+      "notes": [
+        "fingerprint: fe94aaf46e9b410a.f25fa26d8cf3de3f",
+        "60 s, ember/circuit (preview only)",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T22:02:30.534649+00:00",
+      "finishedAt": "2026-12-17T22:02:30.534649+00:00",
+      "notes": [
+        "Round 3: source line 'Data: Koenigsegg · Dec 2026' now reads clear above the captions on the ratio beat, the 2.73 plate and its caption are readable, and the motors beat pushes in on the spinning wheel motor; both earlier big problems fixed",
+        "[minor] ratio: the source line sits on its pill over the car's rear body, readable but crowding the axle",
+        "[minor] motors close-up (about 6-9 s): the motor is a white star on a grey tyre with no E-MOTOR tag in view; keep the tag in frame",
+        "[minor] thumbnail has a blurred half-written REGERA tag under 'HOW?'; pick a frame after it lands",
+        "[minor] 59.8 s loop end has road streaks the 0 s frame lacks; loop gears float as flat discs",
+        "[minor] 20 s upcoming caption words cross the red tail-light ring; ratio counter shows 2.72 mid-count",
+        "[minor] lock holds one shot size 8.9 s; payoff 1,100 is a corner chip, not on the engine; audio mean -16.5 dB vs about -18",
+        "fingerprint: fe94aaf46e9b410a.f25fa26d8cf3de3f"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:29:34.703066+00:00",
+      "finishedAt": "2026-12-17T23:29:34.703066+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T22:03:27.675784+00:00",
+      "finishedAt": "2026-12-17T23:40:16.733822+00:00",
+      "notes": [
+        "60 s, ember/circuit, peak -1.0 dB, mean -16.5 dB",
+        "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'lock' holds one shot size for 8.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:44:44.782973+00:00",
+      "finishedAt": "2026-12-17T23:44:44.782973+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261217-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261217-22"
+  },
+  "animation": {
+    "score": 5.9,
+    "min": 5,
+    "beats": 8,
+    "reworked": 8,
+    "rounds": 6
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 7,
+      "surprise": 8,
+      "curiosity": 8,
+      "specific": 9
+    },
+    "rounds": 1,
+    "verdict": "pass",
+    "wow": "The Regera pulls away in a gear as tall as the Agera's top gear: its electric motors do the work of the lower gears (Koenigsegg), and a torque-converter-like oil drum slips the engine in until it locks.",
+    "angle": "A petrol engine makes no push at all from a standstill, and the Regera's one gear is as tall as a normal car's seventh, so on its own it would stall; Koenigsegg solves the start with three electric motors that push it away, then an oil-filled coupling (the HydraCoup) slips the engine in gently and finally locks solid, so the same single gear drives the car from the first metre to top speed."
+  }
+}

@@ -1,0 +1,832 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 61837,
+  "story": "tech_icons",
+  "shape": "the-liftoff",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 70,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "myth",
+  "cta": "One tall gear or eight quick ones: which would you rather drive?",
+  "feed_id": "2026-12-17-koenigsegg-one-gear",
+  "facts": [
+    {
+      "label": "Final drive ratio, the one fixed gear (to one)",
+      "value": 2.73,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "Koenigsegg",
+      "url": "https://www.koenigsegg.com/koenigsegg-direct-drive",
+      "fixed": true
+    },
+    {
+      "label": "Combustion engine power, horsepower",
+      "value": 1100,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "Koenigsegg",
+      "url": "https://www.koenigsegg.com/koenigsegg-direct-drive",
+      "fixed": true
+    },
+    {
+      "label": "Electric drive power, horsepower",
+      "value": 670,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "Koenigsegg",
+      "url": "https://www.koenigsegg.com/koenigsegg-direct-drive",
+      "fixed": true
+    },
+    {
+      "label": "Axial flux electric motors",
+      "value": 3,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "Koenigsegg",
+      "url": "https://www.koenigsegg.com/koenigsegg-direct-drive",
+      "fixed": true
+    },
+    {
+      "label": "Battery weight, kilograms",
+      "value": 64,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "Koenigsegg",
+      "url": "https://www.koenigsegg.com/koenigsegg-direct-drive",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 2.0,
+    "words": "One gear. *How?*",
+    "tag": "Koenigsegg",
+    "angle": "question",
+    "references": [
+      {
+        "id": "IhDPUNz-sEU",
+        "views": 4100000,
+        "what": "a Koenigsegg with its gearbox crossed out"
+      }
+    ],
+    "pattern": "the reference crosses out a gearbox; ours shows our 3D Regera cut open with its one glowing gear and asks how"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Koenigsegg's Regera has one gear. Why doesn't it stall?",
+      "events": {
+        "regera": {
+          "word": "Regera"
+        },
+        "one": {
+          "word": "one"
+        },
+        "gear": {
+          "word": "gear"
+        },
+        "stall": {
+          "word": "stall"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a dark studio at night, the Regera cut open from above at a standstill"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "car"
+          },
+          {
+            "at": "gear",
+            "size": "close",
+            "on": "gear"
+          }
+        ],
+        "moments": [
+          {
+            "at": "regera",
+            "what": "REGERA writes on beside the cut-open car, its engine already revving, the rear wheels still"
+          },
+          {
+            "at": "one",
+            "what": "the single gear between the engine and the axle glows amber"
+          },
+          {
+            "at": "gear",
+            "what": "the camera pushes in on the gear, the engine's pistons pumping behind it"
+          },
+          {
+            "at": "stall",
+            "what": "the rear tyres stay dead still as the engine revs harder"
+          }
+        ],
+        "things": [
+          "Koenigsegg Regera",
+          "twin-turbo engine",
+          "single gear",
+          "rear wheels"
+        ],
+        "fig": {},
+        "tag": "recreation",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration."
+      }
+    },
+    {
+      "id": "motors",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Because the engine doesn't start it. Electric motors do: two on the back wheels push first and roll it off the line.",
+      "events": {
+        "because": {
+          "word": "Because"
+        },
+        "electric": {
+          "word": "Electric"
+        },
+        "motors": {
+          "word": "motors"
+        },
+        "two": {
+          "word": "two"
+        },
+        "wheels": {
+          "word": "wheels"
+        },
+        "push": {
+          "word": "push"
+        },
+        "roll": {
+          "word": "roll"
+        }
+      },
+      "params": {
+        "component": "Motors",
+        "place": [
+          "the same cut-open car from above as the hook, pushing in on the rear axle and its motors, a start line under the tyres"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "car"
+          },
+          {
+            "at": "motors",
+            "size": "close",
+            "on": "motor"
+          },
+          {
+            "at": "roll",
+            "size": "wide",
+            "on": "car"
+          }
+        ],
+        "moments": [
+          {
+            "at": "because",
+            "what": "the engine dims to an idle glow while the camera holds the hook's shot over the still rear axle"
+          },
+          {
+            "at": "electric",
+            "what": "the motor discs light cyan, one at each rear wheel and one on the engine"
+          },
+          {
+            "at": "motors",
+            "what": "a battery pack behind the seats glows and current runs to them"
+          },
+          {
+            "at": "two",
+            "what": "the two at the wheels flash brighter"
+          },
+          {
+            "at": "wheels",
+            "what": "the wheel motors spin up on the axle"
+          },
+          {
+            "at": "push",
+            "what": "the rear tyres start to turn"
+          },
+          {
+            "at": "roll",
+            "what": "the car rolls off the starting line on electricity, the engine still idling"
+          }
+        ],
+        "things": [
+          "three axial flux motors",
+          "battery",
+          "rear wheels",
+          "start line"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "Current runs from the battery into the two motors at the rear wheels, the motors spin, and the tyres roll the car off the line while the engine idles."
+      }
+    },
+    {
+      "id": "ratio",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The engine can't. Its one gear turns it just {fact1} times per wheel turn, as tall as the Agera's top gear.",
+      "events": {
+        "engine": {
+          "word": "engine"
+        },
+        "turns": {
+          "word": "turns"
+        },
+        "wheel": {
+          "word": "wheel"
+        },
+        "tall": {
+          "word": "tall"
+        },
+        "top": {
+          "word": "top"
+        },
+        "cant": {
+          "word": "can't"
+        },
+        "agera": {
+          "word": "Agera's"
+        },
+        "times": {
+          "word": "times"
+        },
+        "just": {
+          "word": "just"
+        }
+      },
+      "params": {
+        "component": "Ratio",
+        "place": [
+          "close on the gear pair in the same cut-away car"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "gear"
+          },
+          {
+            "at": "tall",
+            "size": "medium",
+            "on": "gear"
+          }
+        ],
+        "moments": [
+          {
+            "at": "engine",
+            "what": "the gear pair lights up, the small engine gear meshing with the big axle gear"
+          },
+          {
+            "at": "cant",
+            "what": "the engine flashes red, stuck behind the gear"
+          },
+          {
+            "at": "turns",
+            "what": "the engine gear spins round, a cyan tick on it, a counter on the housing counting its turns"
+          },
+          {
+            "at": "just",
+            "what": "the turn counter on the housing starts counting"
+          },
+          {
+            "at": "times",
+            "what": "the counter lands on the figure with a flash"
+          },
+          {
+            "at": "wheel",
+            "what": "the axle gear makes one slow turn as the counter lands on the figure stamped on it"
+          },
+          {
+            "at": "tall",
+            "what": "the camera pulls back as a ghosted gear tagged AGERA TOP GEAR slides in beside it"
+          },
+          {
+            "at": "agera",
+            "what": "the ghost gear's AGERA TOP GEAR tag writes on"
+          },
+          {
+            "at": "top",
+            "what": "the ghost gear settles over the real one, the same size, and both glow amber"
+          }
+        ],
+        "things": [
+          "gear pair",
+          "turn counter",
+          "rear axle",
+          "ghost Agera top gear"
+        ],
+        "fig": {
+          "ratio": "{fact1}"
+        },
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "The small engine gear turns a few times while the big axle gear makes one turn, a counter on the housing lands on the ratio, and a ghost of the Agera's top gear matches it."
+      }
+    },
+    {
+      "id": "stall",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "With the wheels still, that gear would drag the engine to a stall. So the motors do the work of the lower gears.",
+      "events": {
+        "wheels": {
+          "word": "wheels"
+        },
+        "engine": {
+          "word": "engine"
+        },
+        "stall": {
+          "word": "stall"
+        },
+        "motors": {
+          "word": "motors"
+        },
+        "lower": {
+          "word": "lower"
+        }
+      },
+      "params": {
+        "component": "Stall",
+        "place": [
+          "the cockpit side of the car, a rev counter on the dash with the engine behind it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "tacho"
+          },
+          {
+            "at": "engine",
+            "size": "close",
+            "on": "engine"
+          },
+          {
+            "at": "motors",
+            "size": "wide",
+            "on": "car"
+          }
+        ],
+        "moments": [
+          {
+            "at": "wheels",
+            "what": "the car sits still, the gear clamped to the axle with a red ring, the rev needle at idle"
+          },
+          {
+            "at": "engine",
+            "what": "the pistons slow, dragged down through the gear"
+          },
+          {
+            "at": "stall",
+            "what": "the needle drops to zero and the engine glow dies with a shudder"
+          },
+          {
+            "at": "motors",
+            "what": "the motor discs at the wheels and the crank light cyan, the engine glow returns"
+          },
+          {
+            "at": "lower",
+            "what": "a ghost stack of small low gears slides into the motor discs and fades into them"
+          }
+        ],
+        "things": [
+          "rev counter",
+          "engine pistons",
+          "locked gear",
+          "motor discs",
+          "ghost low gears"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "The gear is clamped to the still wheels, so the pistons slow and the rev needle falls to zero; then the motors light and a ghost stack of low gears folds into them."
+      }
+    },
+    {
+      "id": "coupling",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "But how does the engine join in? Through the HydraCoup, a drum of oil like an automatic's torque converter. The engine spins one side, and the oil drags the other.",
+      "events": {
+        "how": {
+          "word": "how"
+        },
+        "join": {
+          "word": "join"
+        },
+        "drum": {
+          "word": "drum"
+        },
+        "hydracoup": {
+          "word": "HydraCoup"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "oil": {
+          "word": "oil",
+          "nth": 2
+        },
+        "drags": {
+          "word": "drags"
+        },
+        "converter": {
+          "word": "converter"
+        },
+        "like": {
+          "word": "like"
+        }
+      },
+      "params": {
+        "component": "Coupling",
+        "place": [
+          "inside the HydraCoup drum between the engine and the gear, cut in half"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "drum"
+          },
+          {
+            "at": "hydracoup",
+            "size": "close",
+            "on": "drum"
+          },
+          {
+            "at": "like",
+            "size": "close",
+            "on": "drum",
+            "move": "orbit"
+          },
+          {
+            "at": "drags",
+            "size": "medium",
+            "on": "drum"
+          }
+        ],
+        "moments": [
+          {
+            "at": "how",
+            "what": "the camera finds a drum between the engine and the gear"
+          },
+          {
+            "at": "join",
+            "what": "the drum's casing turns see-through"
+          },
+          {
+            "at": "hydracoup",
+            "what": "HYDRACOUP writes on beside the drum"
+          },
+          {
+            "at": "drum",
+            "what": "amber oil fills the inside of the drum"
+          },
+          {
+            "at": "like",
+            "what": "the camera turns round the drum to look along the gap between the two vane sets"
+          },
+          {
+            "at": "converter",
+            "what": "the drum's two halves pull apart slightly so the gap between the vane sets shows, TORQUE CONVERTER writing on under the name"
+          },
+          {
+            "at": "spins",
+            "what": "the engine side's vanes spin fast, the oil swirling off them"
+          },
+          {
+            "at": "oil",
+            "what": "the swirl streams across the gap to the other side's vanes"
+          },
+          {
+            "at": "drags",
+            "what": "the gear side's vanes start turning, slower, dragged by the oil"
+          }
+        ],
+        "things": [
+          "HydraCoup drum",
+          "engine-side vanes",
+          "oil swirl",
+          "gear-side vanes"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "The engine-side vanes spin and fling oil across the drum into the gear-side vanes, which are dragged round more slowly.",
+        "studied": "internal-cutaway-animation"
+      }
+    },
+    {
+      "id": "lock",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "But if it gripped at once, the engine would stall anyway. At first it slips, letting the engine rev while the wheels barely turn. Then, as the speed builds, it locks solid.",
+      "events": {
+        "gripped": {
+          "word": "gripped"
+        },
+        "stall": {
+          "word": "stall"
+        },
+        "slips": {
+          "word": "slips"
+        },
+        "rev": {
+          "word": "rev"
+        },
+        "barely": {
+          "word": "barely"
+        },
+        "then": {
+          "word": "Then"
+        },
+        "builds": {
+          "word": "builds"
+        },
+        "locks": {
+          "word": "locks"
+        }
+      },
+      "params": {
+        "component": "Lock",
+        "place": [
+          "the drum close, with a rev counter and a speedometer side by side above it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "drum"
+          },
+          {
+            "at": "locks",
+            "size": "close",
+            "on": "drum"
+          }
+        ],
+        "moments": [
+          {
+            "at": "gripped",
+            "what": "a ghost of the two vane halves snaps together and the rev needle dives toward zero"
+          },
+          {
+            "at": "stall",
+            "what": "the ghost fades with a red flicker, the halves spring apart, the needle recovers"
+          },
+          {
+            "at": "slips",
+            "what": "the two vane sets spin at different speeds, a SLIP gap glowing amber between them"
+          },
+          {
+            "at": "rev",
+            "what": "the rev needle jumps up"
+          },
+          {
+            "at": "barely",
+            "what": "the speedometer needle only creeps"
+          },
+          {
+            "at": "then",
+            "what": "the speedometer needle climbs to catch up"
+          },
+          {
+            "at": "builds",
+            "what": "the two sides' speeds close together, the gap shrinking"
+          },
+          {
+            "at": "locks",
+            "what": "a clutch ring clamps the halves together with a flash, both spinning as one"
+          }
+        ],
+        "things": [
+          "HydraCoup",
+          "rev counter",
+          "speedometer",
+          "lock-up clutch"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "The two vane sets spin at different speeds with a glowing gap between them, the gap closes as speed builds, and a clutch ring clamps them into one."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "Locked, the engine's {fact2} horsepower goes through that one gear, the electric motors still pushing, all the way to top speed, without a single shift.",
+      "events": {
+        "locked": {
+          "word": "Locked"
+        },
+        "horsepower": {
+          "word": "horsepower"
+        },
+        "gear": {
+          "word": "gear"
+        },
+        "electric": {
+          "word": "electric"
+        },
+        "pushing": {
+          "word": "pushing"
+        },
+        "speed": {
+          "word": "speed"
+        },
+        "shift": {
+          "word": "shift"
+        },
+        "engines": {
+          "word": "engine's"
+        },
+        "way": {
+          "word": "way"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a night road, the Regera seen from the side at speed with its powertrain lit through the body"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "car"
+          },
+          {
+            "at": "gear",
+            "size": "close",
+            "on": "gear"
+          },
+          {
+            "at": "shift",
+            "size": "medium",
+            "on": "car"
+          }
+        ],
+        "moments": [
+          {
+            "at": "locked",
+            "what": "the car flies along the road, the locked drum glowing"
+          },
+          {
+            "at": "engines",
+            "what": "the engine flares bright amber inside the body"
+          },
+          {
+            "at": "horsepower",
+            "what": "the engine plate shows its power figure, a glow running from the engine through the drum"
+          },
+          {
+            "at": "gear",
+            "what": "the camera pushes in on the one gear as the engine's glow reaches it"
+          },
+          {
+            "at": "electric",
+            "what": "the three motor discs light cyan"
+          },
+          {
+            "at": "pushing",
+            "what": "the wheel motors flash and spin right at the rear wheels"
+          },
+          {
+            "at": "way",
+            "what": "the road lines stream faster under the car"
+          },
+          {
+            "at": "speed",
+            "what": "the rev needle and the speedometer needle climb together, in step"
+          },
+          {
+            "at": "shift",
+            "what": "the camera pulls out, the car streaking on with no shift"
+          }
+        ],
+        "things": [
+          "Regera at speed",
+          "engine plate",
+          "motor plate",
+          "rev and speed needles"
+        ],
+        "fig": {
+          "engine": "{fact2}"
+        },
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "The engine's power runs as a glow through the locked drum into the single gear, while the two wheel motors push the rear wheels directly, and the rev and speed needles rise together."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "One tall gear or eight quick ones: which would you rather drive? The Regera only ever needs one.",
+      "events": {
+        "tall": {
+          "word": "tall"
+        },
+        "eight": {
+          "word": "eight"
+        },
+        "drive": {
+          "word": "drive"
+        },
+        "regera": {
+          "word": "Regera"
+        },
+        "one": {
+          "word": "one",
+          "nth": 2
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the dark studio from the hook, the Regera braking back to a standstill"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "car"
+          },
+          {
+            "at": "regera",
+            "size": "medium",
+            "on": "car"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tall",
+            "what": "the single gear lights on the left of the frame"
+          },
+          {
+            "at": "eight",
+            "what": "a stack of eight small gears drops in beside it"
+          },
+          {
+            "at": "drive",
+            "what": "the stack of eight dims and slides away"
+          },
+          {
+            "at": "regera",
+            "what": "the car rolls to a stop, wheels still, the engine revving"
+          },
+          {
+            "at": "one",
+            "what": "the single gear glows amber, the hook's frame"
+          }
+        ],
+        "things": [
+          "single gear",
+          "eight-gear stack",
+          "Koenigsegg Regera"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Koenigsegg Direct Drive page: one fixed reduction of 2.73:1 (equal to 7th gear in the Agera) from the engine to the rear wheels; a 1,100 hp twin-turbo V8 driving through the HydraCoup, 'a very advanced torque converter with lock-up', to the single-gear final drive; three axial flux electric motors, one on each rear wheel and one on the crankshaft, 670 hp in all; an 800 V 64 kg battery. Layout drawn generically, an illustration.",
+        "shows": "A big single gear and a row of eight small gears sit side by side over the car; the eight slide away while the car coasts to a stop and its one gear glows."
+      }
+    }
+  ]
+}
