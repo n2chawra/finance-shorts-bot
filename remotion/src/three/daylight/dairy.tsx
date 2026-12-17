@@ -33,7 +33,7 @@ export const DAIRY_FOG_COLOR = "#ead9bd";
 /** the dairy's process hall: high light through the windows */
 export const HALL_SUN: V3 = [-10, 16, 8];
 export const HALL_FOG = { near: 25, far: 90 };
-export const HALL_FOG_COLOR = "#dfe4e6";
+export const HALL_FOG_COLOR = "#e0d6c4";
 
 const matCache = new Map<string, THREE.Material>();
 export function mat(key: string, color: string, rough = 0.6, metal = 0.05, opacity = 1, emissive?: string, ei = 0): THREE.Material {
@@ -118,31 +118,76 @@ export const SocietyBoard: React.FC<{ at: V3; label: string; text: string; k?: n
   );
 };
 
-/** a tied Indian buffalo (black, swept-back horns) or zebu cow (white with a hump); `t` frames breathe and nod */
+/** a tied Indian buffalo (black, swept-back curved horns) or a Gujarat cow (a red Gir or a grey-white Kankrej, with a
+ * hump, a dewlap, long ears and curved horns); muzzle, eyes, ears, udder, hooves and a swinging tail; `t` frames breathe,
+ * nod, flick the ears and swish the tail */
 export const Bovine: React.FC<{ at: V3; yaw?: number; kind: "buffalo" | "cow"; t: number; seed?: number }> = ({ at, yaw = 0, kind, t, seed = 0 }) => {
   const buf = kind === "buffalo";
-  const body = mat(`bov${kind}`, buf ? "#2a2624" : "#e9e2d4", 0.8);
-  const dark = mat("bovdark", buf ? "#171514" : "#3a332c", 0.7);
-  const horn = mat(`horn${kind}`, buf ? "#3b342e" : "#d8c9a8", 0.5);
-  const breath = 1 + 0.015 * Math.sin(t * 0.09 + seed);
+  const gir = !buf && seed % 2 === 1;
+  const coat = buf ? "#2a2624" : gir ? "#a4542c" : "#e4ded2";
+  const body = mat(`bov${kind}${gir ? "g" : ""}`, coat, buf ? 0.55 : 0.8);
+  const shade = mat(`bovsh${kind}${gir ? "g" : ""}`, buf ? "#1d1a19" : gir ? "#7c3a1c" : "#b9b1a4", 0.8);
+  const dark = mat("bovdark", "#141211", 0.6);
+  const muz = mat(`bovmuz${kind}`, buf ? "#3a3532" : "#d8a89a", 0.55);
+  const horn = mat(`horn${kind}`, buf ? "#3b342e" : "#d8c9a8", 0.45);
+  const udder = mat("bovudder", buf ? "#4a3e3a" : "#e2a99a", 0.6);
+  const eyeW = mat("boveye", "#f2efe6", 0.3);
+  const breath = 1 + 0.02 * Math.sin(t * 0.09 + seed);
   const nod = 0.12 * Math.sin(t * 0.05 + seed * 2) + 0.05;
+  const ear = 0.25 * Math.max(0, Math.sin(t * 0.13 + seed * 3)) ** 8;
+  const swish = 0.35 * Math.sin(t * 0.08 + seed);
   const L = buf ? 1.0 : 0.9;
+  const R = buf ? 0.4 : 0.34;
   return (
     <group position={at} rotation-y={yaw}>
-      <mesh position={[0, 1.05, 0]} rotation-z={Math.PI / 2} scale={[1, 1, breath]} castShadow material={body}><capsuleGeometry args={[buf ? 0.42 : 0.36, L, 8, 18]} /></mesh>
-      {!buf && <mesh position={[0.45, 1.5, 0]} scale={[0.28, 0.22, 0.22]} castShadow material={body}><sphereGeometry args={[1, 16, 12]} /></mesh>}
-      {[[0.55, 0.2], [0.55, -0.2], [-0.55, 0.2], [-0.55, -0.2]].map(([x, z], i) => <mesh key={i} position={[x!, 0.42, z!]} castShadow material={i % 2 ? body : dark}><cylinderGeometry args={[0.075, 0.06, 0.84, 10]} /></mesh>)}
-      <group position={[0.95, 1.2, 0]} rotation-z={-0.5 - nod}>
-        <mesh position={[0.22, 0, 0]} rotation-z={Math.PI / 2} castShadow material={body}><capsuleGeometry args={[0.16, 0.32, 6, 12]} /></mesh>
-        <mesh position={[0.46, -0.02, 0]} scale={[0.12, 0.11, 0.13]} material={dark}><sphereGeometry args={[1, 12, 10]} /></mesh>
-        {[-1, 1].map((s) => <mesh key={`e${s}`} position={[0.12, 0.06, s * 0.17]} rotation-x={s * 0.9} scale={[0.1, 0.04, 0.06]} material={body}><sphereGeometry args={[1, 10, 8]} /></mesh>)}
+      {/* barrel, shoulders and hips */}
+      <mesh position={[0, 1.05, 0]} rotation-z={Math.PI / 2} scale={[1, 1, 0.86 * breath]} castShadow material={body}><capsuleGeometry args={[R, L, 8, 18]} /></mesh>
+      <mesh position={[0.5, 1.1, 0]} scale={[0.38, buf ? 0.42 : 0.38, 0.33]} castShadow material={body}><sphereGeometry args={[1, 18, 14]} /></mesh>
+      <mesh position={[-0.55, 1.12, 0]} scale={[0.4, 0.4, 0.34]} castShadow material={body}><sphereGeometry args={[1, 18, 14]} /></mesh>
+      <mesh position={[0.05, 0.82, 0]} scale={[0.6, 0.2, 0.3]} material={shade}><sphereGeometry args={[1, 16, 10]} /></mesh>
+      {!buf && <mesh position={[0.52, 1.5, 0]} scale={[0.2, 0.2, 0.15]} castShadow material={gir ? shade : body}><sphereGeometry args={[1, 16, 12]} /></mesh>}
+      {!buf && <mesh position={[0.92, 0.88, 0]} scale={[0.2, 0.24, 0.05]} material={body}><sphereGeometry args={[1, 14, 10]} /></mesh>}
+      {/* the udder and teats */}
+      <mesh position={[-0.42, 0.7, 0]} scale={[0.17, 0.12, 0.15]} castShadow material={udder}><sphereGeometry args={[1, 14, 10]} /></mesh>
+      {[[-0.48, 0.06], [-0.48, -0.06], [-0.36, 0.06], [-0.36, -0.06]].map(([x, z], i) => <mesh key={`t${i}`} position={[x!, 0.58, z!]} material={udder}><cylinderGeometry args={[0.018, 0.014, 0.07, 8]} /></mesh>)}
+      {/* legs: thigh, shank and a dark hoof */}
+      {[[0.55, 0.18], [0.55, -0.18], [-0.58, 0.18], [-0.58, -0.18]].map(([x, z], i) => (
+        <group key={i} position={[x!, 0, z!]}>
+          <mesh position={[0, 0.74, 0]} castShadow material={body}><cylinderGeometry args={[0.11, 0.075, 0.42, 12]} /></mesh>
+          <mesh position={[0, 0.32, 0]} castShadow material={i < 2 ? body : shade}><cylinderGeometry args={[0.06, 0.05, 0.48, 10]} /></mesh>
+          <mesh position={[0.01, 0.04, 0]} castShadow material={dark}><cylinderGeometry args={[0.055, 0.065, 0.08, 10]} /></mesh>
+        </group>
+      ))}
+      {/* the neck into the head */}
+      <Rod a={[0.6, 1.2, 0]} b={[0.98, 1.16, 0]} r={buf ? 0.2 : 0.17} m={body} />
+      <group position={[1.0, 1.18, 0]} rotation-z={-0.55 - nod}>
+        <mesh position={[0.14, 0, 0]} scale={[0.22, 0.15, 0.14]} castShadow material={body}><sphereGeometry args={[1, 18, 14]} /></mesh>
+        <mesh position={[0.34, -0.03, 0]} scale={[0.12, 0.1, 0.11]} castShadow material={muz}><sphereGeometry args={[1, 16, 12]} /></mesh>
+        {[-1, 1].map((s) => <mesh key={`n${s}`} position={[0.44, -0.02, s * 0.045]} material={dark}><sphereGeometry args={[0.018, 8, 6]} /></mesh>)}
         {[-1, 1].map((s) => (
-          <group key={`h${s}`} position={[0.08, 0.12, s * 0.1]} rotation-x={s * (buf ? 1.3 : 0.5)} rotation-z={buf ? 1.4 : 0.3}>
-            <mesh position={[0, 0.12, 0]} material={horn}><coneGeometry args={[0.045, buf ? 0.34 : 0.22, 10]} /></mesh>
+          <group key={`e${s}`} position={[0.16, 0.06, s * 0.125]}>
+            <mesh scale={[0.03, 0.026, 0.02]} material={eyeW}><sphereGeometry args={[1, 10, 8]} /></mesh>
+            <mesh position={[0.012, 0, s * 0.012]} material={dark}><sphereGeometry args={[0.017, 10, 8]} /></mesh>
+          </group>
+        ))}
+        {[-1, 1].map((s) => (
+          <group key={`ear${s}`} position={[0.02, 0.04, s * 0.15]} rotation-x={s * (buf ? 1.2 : 1.45) + s * ear}>
+            <mesh position={[0, buf ? 0.08 : 0.11, 0]} scale={[0.07, buf ? 0.1 : 0.14, 0.025]} material={body}><sphereGeometry args={[1, 10, 8]} /></mesh>
+          </group>
+        ))}
+        {[-1, 1].map((s) => buf ? (
+          <group key={`h${s}`} position={[0.0, 0.1, s * 0.11]} rotation-x={s * 0.25} rotation-y={s * 1.3}>
+            <mesh position={[-0.18, 0, 0]} rotation-z={0.2} material={horn}><torusGeometry args={[0.18, 0.04, 8, 18, 2.6]} /></mesh>
+          </group>
+        ) : (
+          <group key={`h${s}`} position={[0.02, 0.13, s * 0.09]} rotation-x={s * 0.6} rotation-z={-0.2}>
+            <mesh position={[0, 0.08, 0]} material={horn}><coneGeometry args={[0.035, 0.18, 10]} /></mesh>
           </group>
         ))}
       </group>
-      <Rod a={[-1.05, 1.25, 0]} b={[-1.12 + 0.04 * Math.sin(t * 0.12 + seed), 0.45, 0.06 * Math.sin(t * 0.08)]} r={0.025} m={dark} />
+      {/* the tail, swishing, with a dark tuft */}
+      <Rod a={[-0.95, 1.28, 0]} b={[-1.06, 0.5, 0.22 * swish]} r={0.022} m={body} />
+      <mesh position={[-1.07, 0.44, 0.24 * swish]} scale={[0.05, 0.1, 0.05]} material={dark}><sphereGeometry args={[1, 10, 8]} /></mesh>
     </group>
   );
 };
@@ -165,7 +210,7 @@ export const MilkCan: React.FC<{ at: V3; s?: number; see?: number; milk?: number
       {see > 0.02 && (
         <group>
           <mesh position={[0, 0.02 + (H - C) / 2, 0]} material={mat("milkb", "#f7f6f0", 0.35, 0, 0.97)}><cylinderGeometry args={[0.158, 0.158, Math.max(0.001, H - C), 32]} /></mesh>
-          <mesh position={[0, 0.02 + H - C / 2, 0]} material={mat("creamb", "#f3d77a", 0.3, 0, 0.98, "#c9a03a", 0.25)}><cylinderGeometry args={[0.158, 0.158, Math.max(0.001, C), 32]} /></mesh>
+          <mesh position={[0, 0.02 + H - C / 2, 0]} material={mat("creamb", "#f6c63c", 0.3, 0, 0.98, "#e0a020", 0.45)}><cylinderGeometry args={[0.158, 0.158, Math.max(0.001, C), 32]} /></mesh>
         </group>
       )}
     </group>
@@ -176,7 +221,7 @@ export const MilkCan: React.FC<{ at: V3; s?: number; see?: number; milk?: number
  * grille at `SOC.grille`) and the testing machine stand on it; the shed's tin roof over it; a neem tree and the tied herd on
  * the left; the board's words are props */
 export const SOC = { counterY: 1.05, grille: [-1.3, 1.25, -0.1] as V3, tester: [0.9, 1.05, -0.15] as V3, pouches: [0.05, 1.05, 0.1] as V3, board: [0, 2.75, -0.62] as V3 };
-export const VillageSociety: React.FC<{ f: number; label: string; text: string; boardK?: number; boardHit?: number; herd?: boolean }> = ({ f, label, text, boardK = 1, boardHit = 0, herd = true }) => {
+export const VillageSociety: React.FC<{ f: number; label: string; text: string; boardK?: number; boardHit?: number; herd?: boolean; boardAt?: V3; boardW?: number }> = ({ f, label, text, boardK = 1, boardHit = 0, herd = true, boardAt = SOC.board, boardW = 3.2 }) => {
   const dirt = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtTex(), roughness: 1 }), []);
   const wall = mat("wall", "#e6dcc6", 0.95);
   const blueWall = mat("bwall", "#6c93b8", 0.9);
@@ -203,7 +248,7 @@ export const VillageSociety: React.FC<{ f: number; label: string; text: string; 
       <mesh position={[0, 3.35, 0.4]} rotation-x={0.12} castShadow receiveShadow material={tin}><boxGeometry args={[7.2, 0.04, 3.4]} /></mesh>
       {Array.from({ length: 14 }, (_, i) => <mesh key={i} position={[-3.5 + i * 0.54, 3.38, 0.4]} rotation-x={0.12} material={mat("rib", "#b8bec2", 0.4, 0.7)}><boxGeometry args={[0.05, 0.05, 3.4]} /></mesh>)}
       {[-3.3, 3.3].map((x) => <mesh key={x} position={[x, 1.55, 1.9]} castShadow material={mat("post", "#6a5440", 0.8)}><cylinderGeometry args={[0.06, 0.07, 3.1, 10]} /></mesh>)}
-      <SocietyBoard at={SOC.board} label={label} text={text} k={boardK} hit={boardHit} f={f} />
+      <SocietyBoard at={boardAt} label={label} text={text} k={boardK} hit={boardHit} f={f} w={boardW} />
       {/* the neem tree and the herd tied under it */}
       <group position={[-7.5, 0, 2.5]}>
         <mesh position={[0, 1.6, 0]} castShadow material={mat("bark", "#5a4a3a", 0.95)}><cylinderGeometry args={[0.22, 0.34, 3.2, 12]} /></mesh>
@@ -226,7 +271,7 @@ export const VillageSociety: React.FC<{ f: number; label: string; text: string; 
 
 /** the counter's milk testing machine: a grey box with a screen (words are props, `bar` 0..1 fills its reading bar), a
  * sample cup under a nozzle that sips on `sip` 0..1; the screen lights on `k` */
-export const MilkTester: React.FC<{ at: V3; title: string; word: string; k: number; bar: number; sip: number; hit?: number }> = ({ at, title, word, k, bar, sip, hit = 0 }) => {
+export const MilkTester: React.FC<{ at: V3; title: string; word: string; k: number; bar: number; sip: number; hit?: number; yaw?: number; barH?: number }> = ({ at, title, word, k, bar, sip, hit = 0, yaw = 0, barH = 0.018 }) => {
   const tex = canvasTex(`dy-scr-${title}-${word}`, 512, 300, (g) => {
     g.fillStyle = "#0e2a1e"; g.fillRect(0, 0, 512, 300);
     g.textAlign = "center"; g.textBaseline = "middle";
@@ -235,11 +280,11 @@ export const MilkTester: React.FC<{ at: V3; title: string; word: string; k: numb
   });
   const s = 1 + 0.06 * Math.sin(clamp01(hit) * Math.PI);
   return (
-    <group position={at} scale={s}>
+    <group position={at} scale={s} rotation-y={yaw}>
       <mesh position={[0, 0.2, 0]} castShadow material={mat("tester", "#d9dcdf", 0.45, 0.1)}><BevelGeometry args={[0.55, 0.4, 0.38]} /></mesh>
       <group position={[0, 0.27, 0.193]} rotation-x={-0.25}>
         <mesh><planeGeometry args={[0.42, 0.25]} /><meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color().setScalar(0.3 + 0.7 * clamp01(k))} /></mesh>
-        <mesh position={[-0.19 + 0.19 * clamp01(bar), -0.105, 0.002]} material={mat("bar", "#43d17a", 0.4, 0, 1, "#43d17a", 0.8)}><boxGeometry args={[0.38 * clamp01(bar) + 0.001, 0.018, 0.002]} /></mesh>
+        <mesh position={[-0.19 + 0.19 * clamp01(bar), -0.105 + (barH - 0.018) / 2 - (barH > 0.018 ? 0.01 : 0), 0.002]} material={mat("bar", bar > 0.6 ? "#ffcf3a" : "#43d17a", 0.4, 0, 1, bar > 0.6 ? "#ffcf3a" : "#43d17a", 0.8)}><boxGeometry args={[0.38 * clamp01(bar) + 0.001, barH, 0.002]} /></mesh>
       </group>
       {/* the nozzle and the cup */}
       <mesh position={[0.36, 0.32, 0]} material={mat("arm", "#8d9297", 0.4, 0.6)}><boxGeometry args={[0.2, 0.04, 0.05]} /></mesh>
@@ -325,8 +370,8 @@ export const BulkCooler: React.FC<{ f: number; cut: number; level: number; stir:
   const bump = kick(f, hit, 18);
   const front = 1 - 0.85 * clamp01(cut);
   const R = BMC.r, L = BMC.len;
-  const shell = useMemo(() => new THREE.CylinderGeometry(R, R, L, 48, 1, true, 0, Math.PI), [R, L]);
-  const shellF = useMemo(() => new THREE.CylinderGeometry(R, R, L, 48, 1, true, Math.PI, Math.PI), [R, L]);
+  const shell = useMemo(() => new THREE.CylinderGeometry(R, R, L, 48, 1, true, Math.PI / 2, Math.PI), [R, L]);
+  const shellF = useMemo(() => new THREE.CylinderGeometry(R, R, L, 48, 1, true, -Math.PI / 2, Math.PI), [R, L]);
   const lv = -R + 2 * R * clamp01(level) * 0.85;
   const milkW = 2 * Math.sqrt(Math.max(0, R * R - lv * lv)) * 0.96;
   const coldM = mat("jacket", "#7fc4ff", 0.3, 0.2, 0.9, "#4aa8ff", Math.min(1.4, 0.9 * clamp01(cold) + 0.8 * bump));
@@ -339,16 +384,16 @@ export const BulkCooler: React.FC<{ f: number; cut: number; level: number; stir:
       </group>)}
       <group position={[0, BMC.y, 0]} rotation-z={Math.PI / 2}>
         {/* the back half (always) and the front half that fades on `cut` */}
-        <mesh geometry={shell} castShadow receiveShadow material={steelM()} />
-        <mesh geometry={shellF} castShadow material={cut > 0.02 ? steelM(front) : steelM()} />
+        <mesh geometry={shell} castShadow receiveShadow material={mat("bmcshell", "#8f989f", 0.3, 0.85)} />
+        {cut < 0.6 && <mesh geometry={shellF} castShadow material={cut > 0.02 ? steelM(front) : steelM()} />}
         {/* the cold jacket: an inner skin that glows */}
-        <mesh material={coldM}><cylinderGeometry args={[R * 0.96, R * 0.96, L * 0.98, 48, 1, true, 0, Math.PI]} /></mesh>
+        <mesh material={coldM}><cylinderGeometry args={[R * 0.96, R * 0.96, L * 0.98, 48, 1, true, Math.PI / 2, Math.PI]} /></mesh>
         {[-1, 1].map((s) => <mesh key={s} position={[0, s * L / 2, 0]} rotation-x={s > 0 ? -Math.PI / 2 : Math.PI / 2} material={steelM()}><circleGeometry args={[R, 48]} /></mesh>)}
       </group>
       {/* the milk: a body up to the level with a swirling surface */}
       {cut > 0.02 && (
         <group>
-          <mesh position={[0, BMC.y + (lv - R * 0.9) / 2, -0.02]} material={mat("bmcmilk", "#f6f5ef", 0.3, 0, 0.95)}><boxGeometry args={[L * 0.96, Math.max(0.01, lv + R * 0.9), Math.max(0.01, milkW * 0.5)]} /></mesh>
+          <mesh position={[0, BMC.y + (lv - R * 0.9) / 2, -0.02]} material={mat("bmcmilk", "#f1e6c8", 0.3, 0, 0.95)}><boxGeometry args={[L * 0.96, Math.max(0.01, lv + R * 0.9), Math.max(0.01, milkW * 0.5)]} /></mesh>
           {Array.from({ length: 10 }, (_, i) => {
             const a = stir + i * 0.63;
             return <mesh key={i} position={[-L / 2 + 0.3 + (i / 9) * (L - 0.6), BMC.y + lv + 0.005, 0.25 * Math.sin(a)]} rotation-x={-Math.PI / 2} material={mat("swirl", "#ffffff", 0.2, 0, 0.6)}><ringGeometry args={[0.08, 0.1 + 0.02 * Math.sin(a), 20, 1, a, 4]} /></mesh>;
@@ -378,11 +423,11 @@ export const BulkCooler: React.FC<{ f: number; cut: number; level: number; stir:
 /** a chilling room round the cooler: tiled floor, white walls, a window of morning light */
 export const ChillRoom: React.FC = () => (
   <group>
-    <mesh rotation-x={-Math.PI / 2} receiveShadow material={mat("tile", "#cfd4d6", 0.5)}><planeGeometry args={[40, 40]} /></mesh>
-    <mesh position={[0, 2.5, -2.2]} receiveShadow material={mat("cwall", "#eef0ec", 0.9)}><boxGeometry args={[14, 5, 0.1]} /></mesh>
-    <mesh position={[0, 0.6, -2.14]} material={mat("cdado", "#8fb7c9", 0.8)}><boxGeometry args={[14, 1.2, 0.02]} /></mesh>
+    <mesh rotation-x={-Math.PI / 2} receiveShadow material={mat("tile", "#7f9599", 0.5)}><planeGeometry args={[40, 40]} /></mesh>
+    <mesh position={[0, 2.5, -2.2]} receiveShadow material={mat("cwall", "#b9cbd2", 0.9)}><boxGeometry args={[14, 5, 0.1]} /></mesh>
+    <mesh position={[0, 0.6, -2.14]} material={mat("cdado", "#2f5f7f", 0.8)}><boxGeometry args={[14, 1.2, 0.02]} /></mesh>
     <mesh position={[-3.5, 3.2, -2.13]} material={mat("cwin", "#fff3d6", 0.2, 0, 1, "#ffe3a8", 1.2)}><boxGeometry args={[1.6, 1.1, 0.02]} /></mesh>
-    <mesh position={[-7, 2.5, 0]} receiveShadow material={mat("cwall", "#eef0ec", 0.9)}><boxGeometry args={[0.1, 5, 14]} /></mesh>
+    <mesh position={[-7, 2.5, 0]} receiveShadow material={mat("cwall", "#b9cbd2", 0.9)}><boxGeometry args={[0.1, 5, 14]} /></mesh>
   </group>
 );
 
@@ -478,12 +523,12 @@ export const DairyGate: React.FC<{ at: V3; label: string; open: number; yaw?: nu
 /** the process hall: an epoxy floor, white walls with windows of daylight, pipes along the ceiling */
 export const ProcessHall: React.FC = () => (
   <group>
-    <mesh rotation-x={-Math.PI / 2} receiveShadow material={mat("epoxy", "#9fb2ae", 0.35, 0.05)}><planeGeometry args={[60, 60]} /></mesh>
-    <mesh position={[0, 4, -4]} receiveShadow material={mat("hwall", "#eef1ef", 0.9)}><boxGeometry args={[40, 8, 0.2]} /></mesh>
+    <mesh rotation-x={-Math.PI / 2} receiveShadow material={mat("epoxy", "#4f6f68", 0.35, 0.05)}><planeGeometry args={[60, 60]} /></mesh>
+    <mesh position={[0, 4, -4]} receiveShadow material={mat("hwall", "#e3d3b4", 0.9)}><boxGeometry args={[40, 8, 0.2]} /></mesh>
     {[-8, -3, 2, 7].map((x) => <mesh key={x} position={[x, 5, -3.88]} material={mat("hwin", "#fff6e2", 0.2, 0, 1, "#fff0cc", 1.1)}><boxGeometry args={[3, 1.6, 0.02]} /></mesh>)}
-    <mesh position={[0, 0.5, -3.88]} material={mat("hdado", "#9cc8d6", 0.8)}><boxGeometry args={[40, 1, 0.02]} /></mesh>
+    <mesh position={[0, 0.5, -3.88]} material={mat("hdado", "#245a72", 0.8)}><boxGeometry args={[40, 1.8, 0.02]} /></mesh>
     {[5.6, 6.0, 6.4].map((y, i) => <Rod key={y} a={[-20, y, -3.4 + i * 0.4]} b={[20, y, -3.4 + i * 0.4]} r={0.08} m={steelM()} />)}
-    <mesh position={[-14, 4, 4]} rotation-y={Math.PI / 2} receiveShadow material={mat("hwall", "#eef1ef", 0.9)}><boxGeometry args={[20, 8, 0.2]} /></mesh>
+    <mesh position={[-14, 4, 4]} rotation-y={Math.PI / 2} receiveShadow material={mat("hwall", "#e3d3b4", 0.9)}><boxGeometry args={[20, 8, 0.2]} /></mesh>
   </group>
 );
 
@@ -591,9 +636,11 @@ export const Lattu: React.FC<{ at: V3; spin: number; k: number; s?: number }> = 
 /** the standardising joint: the cream pipe comes down into the skim line through a glass tee; `open` 0..1 turns the
  * valve wheel and runs cream beads down and into the skim (`mix` 0..1 whitens the line after the tee), a round meter whose
  * needle swings to `needle` 0..1 and turns green at `mark`; `shut` snaps the valve closed */
-export const CreamDose: React.FC<{ f: number; open: number; mix: number; needle: number; mark: number; hit?: number }> = ({ f, open, mix, needle, mark, hit = 0 }) => {
-  const skimM = mat("skimline", "#dfe9f3", 0.3, 0, 0.95);
-  const milkM = mat("mixline", "#fbf6e6", 0.3, 0, 0.95);
+export const CreamDose: React.FC<{ f: number; open: number; mix: number; needle: number; mark: number; hit?: number; meterAt?: V3; flow?: boolean }> = ({ f, open, mix, needle, mark, hit = 0, meterAt = [3.4, 1.75, 0], flow = false }) => {
+  const skimM = mat("skimline", flow ? "#a9c6ea" : "#dfe9f3", 0.3, 0, 0.95, flow ? "#7fa8de" : undefined, flow ? 0.25 : 0);
+  const milkM = mat("mixline", flow ? "#fff1c4" : "#fbf6e6", 0.3, 0, 0.95, flow ? "#f0d27a" : undefined, flow ? 0.3 : 0);
+  // with `flow`: beads riding the skim line through the glass, bluish before the tee, cream-yellow mixed in after it
+  const flowPts = (n: number, a: number, b: number, off: number): V3[] => Array.from({ length: n }, (_, i) => [a + ((f * 0.025 + i / n + off) % 1) * (b - a), 1.15 + 0.035 * Math.sin(i * 2.1), 0.03 * Math.cos(i * 1.7)] as V3);
   const creamPts: V3[] = open > 0.02 ? Array.from({ length: 14 }, (_, i) => {
     const life = (f * 0.03 + i / 14) % 1;
     return life < 0.6 ? [0, 2.6 - life / 0.6 * 1.45, 0.0] as V3 : [(life - 0.6) / 0.4 * 2.2, 1.15, 0.02 * Math.sin(i)] as V3;
@@ -610,7 +657,9 @@ export const CreamDose: React.FC<{ f: number; open: number; mix: number; needle:
       {/* the cream line from the cream tank above, glass at its foot */}
       <Rod a={[0, 1.25, 0]} b={[0, 1.9, 0]} r={0.06} m={glassM(0.25)} />
       <Rod a={[0, 1.9, 0]} b={[0, 3.2, 0]} r={0.06} m={mat("cpipe", "#e8d8a8", 0.25, 0.7)} />
-      <Beads pts={creamPts} r={0.04} color="#f6c945" glow={0.7} />
+      <Beads pts={creamPts} r={flow ? 0.05 : 0.04} color="#f6c945" glow={0.7} />
+      {flow && <Beads pts={flowPts(6, -0.5, 0, 0)} r={0.03} color="#cfe0f6" glow={0.4} />}
+      {flow && <Beads pts={flowPts(14, 0, 2.5, 0.3).map((q, i) => (i % 2 && mix > 0.02 ? q : [q[0], q[1], q[2]]) as V3)} r={0.03} color={mix > 0.02 ? "#f6c945" : "#cfe0f6"} glow={0.5} />}
       {/* the valve and its wheel */}
       <group position={[0, 2.3, 0]}>
         <mesh castShadow material={steelM()}><BevelGeometry args={[0.24, 0.3, 0.24]} /></mesh>
@@ -621,8 +670,8 @@ export const CreamDose: React.FC<{ f: number; open: number; mix: number; needle:
         <Rod a={[0, 0, 0.1]} b={[0, 0, 0.3]} r={0.02} m={steelM()} />
       </group>
       {/* the meter on the skim line after the tee */}
-      <group position={[3.4, 1.75, 0]}>
-        <Rod a={[0, -0.6, 0]} b={[0, -0.2, 0]} r={0.04} m={steelM()} />
+      <group position={meterAt}>
+        <Rod a={[0, 1.15 - meterAt[1], 0]} b={[0, -0.2, 0]} r={0.04} m={steelM()} />
         <mesh rotation-x={Math.PI / 2} castShadow material={steelM()}><cylinderGeometry args={[0.32, 0.32, 0.12, 40]} /></mesh>
         <mesh position={[0, 0, 0.062]} material={mat("dial", "#f7f5ee", 0.6)}><circleGeometry args={[0.28, 40]} /></mesh>
         {/* the mark: a red band, then the target tick that turns green when the needle meets it */}
@@ -663,14 +712,14 @@ export const PlatePack: React.FC<{ f: number; open: number; hot: number; cold: n
     const isHot = i < half;
     const k = isHot ? clamp01(hot) : clamp01(cold);
     const c = isHot ? "#ff5a3c" : "#4aa8ff";
-    return <mesh key={i} position={[x0 + i * gap, 1.25, 0]} rotation-y={Math.PI / 2} castShadow material={mat(`plate${isHot ? "h" : "c"}${Math.round(k * 10)}`, isHot ? "#d8c9c4" : "#c4d2dc", 0.25, 0.85, 1, c, 0.9 * k)}><BevelGeometry args={[W, H, 0.02]} /></mesh>;
+    return <mesh key={i} position={[x0 + i * gap, 1.25, -W / 2]} rotation-y={Math.PI / 2} castShadow material={mat(`plate${isHot ? "h" : "c"}${Math.round(k * 10)}`, isHot ? "#d8c9c4" : "#c4d2dc", 0.25, 0.85, 1, c, 1.3 * k)}><BevelGeometry args={[W, H, 0.05]} /></mesh>;
   });
   // the milk's path: down between one pair, up the next, along all the gaps
   const path: V3[] = [];
   for (let i = 0; i < n - 1; i++) {
     const x = x0 + (i + 0.5) * gap;
     const down = i % 2 === 0;
-    for (let j = 0; j <= 6; j++) path.push([x, 1.25 + (down ? 1 : -1) * (H * 0.4) * (1 - (2 * j) / 6), 0]);
+    for (let j = 0; j <= 6; j++) path.push([x, 1.25 + (down ? 1 : -1) * (H * 0.4) * (1 - (2 * j) / 6), 0.04]);
   }
   const nRun = Math.floor(path.length * clamp01(run));
   const warm: V3[] = [], cool: V3[] = [];
@@ -680,7 +729,7 @@ export const PlatePack: React.FC<{ f: number; open: number; hot: number; cold: n
   }
   const germs: V3[] = kill < 0.98 ? Array.from({ length: 10 }, (_, i) => {
     const p = path[Math.floor((i / 10) * Math.min(path.length - 1, nRun * 0.5 + 1))] ?? path[0]!;
-    return [p[0], p[1] + 0.05, 0.08] as V3;
+    return [p[0], p[1] + 0.05, 0.12] as V3;
   }) : [];
   return (
     <group>
@@ -690,11 +739,11 @@ export const PlatePack: React.FC<{ f: number; open: number; hot: number; cold: n
       {[x0 - 0.45, -x0 + 0.45].map((x) => <mesh key={x} position={[x, 1.25, 0]} castShadow material={mat("endp", "#3a6aa0", 0.5, 0.3)}><BevelGeometry args={[0.12, 2.2, 1.1]} /></mesh>)}
       {[x0 - 0.45, -x0 + 0.45].map((x) => <mesh key={`l${x}`} position={[x, 0.1, 0]} material={steelM()}><boxGeometry args={[0.1, 0.2, 0.9]} /></mesh>)}
       {plates}
-      <Beads pts={warm} r={0.035} color="#ffae5a" glow={0.8} />
-      <Beads pts={cool} r={0.035} color="#f4fbff" glow={0.5} />
+      <Beads pts={warm} r={0.055} color="#ff9a3a" glow={1.1} />
+      <Beads pts={cool} r={0.055} color="#e9f6ff" glow={0.7} />
       {germs.map((p, i) => {
         const pop = sm((kill - i * 0.06) * 3);
-        return pop < 0.98 && <mesh key={i} position={p} scale={0.04 * (1 + 1.6 * pop)} geometry={DOT} material={mat(`germ${Math.round(pop * 5)}`, "#5fd35a", 0.3, 0, 1 - pop, "#5fd35a", 0.8)} />;
+        return pop < 0.98 && <mesh key={i} position={p} scale={0.075 * (1 + 1.6 * pop)} geometry={DOT} material={mat(`germ${Math.round(pop * 5)}`, "#5fd35a", 0.3, 0, 1 - pop, "#5fd35a", 0.8)} />;
       })}
       {/* the hot water and cold water ports */}
       <Rod a={[x0 - 0.5, 1.9, 0.3]} b={[x0 - 1.4, 1.9, 0.3]} r={0.06} m={mat("hotp", "#b8433a", 0.4, 0.5)} />
@@ -762,11 +811,11 @@ export const Churn: React.FC<{ at: V3; f: number; turn: number; see: number; fil
   }) : [];
   return (
     <group position={at}>
-      {[-1, 1].map((s) => <mesh key={s} position={[s * 1.0, 0.7, 0]} castShadow material={steelM()}><BevelGeometry args={[0.12, 1.4, 0.5]} /></mesh>)}
+      {[-1, 1].map((s) => <mesh key={s} position={[s * 1.0, 0.7, 0]} castShadow material={mat("churnleg", "#3a6aa0", 0.45, 0.3)}><BevelGeometry args={[0.12, 1.4, 0.5]} /></mesh>)}
       <group position={[0, 1.35, 0]} scale={1 + 0.05 * bump}>
         <group rotation-x={turn}>
           <mesh rotation-z={Math.PI / 2} castShadow material={see > 0.02 ? glassM(o * 0.8 + 0.1) : steelM()}><cylinderGeometry args={[0.7, 0.7, 1.6, 40, 1, see > 0.02]} /></mesh>
-          {[0, 1].map((i) => <mesh key={i} position={[0, 0, 0]} rotation-x={(i * Math.PI) / 2} material={mat("baffle", "#b9bfc5", 0.3, 0.8, see > 0.02 ? 0.5 : 1)}><boxGeometry args={[1.5, 1.36, 0.02]} /></mesh>)}
+          {see < 0.3 && [0, 1].map((i) => <mesh key={i} position={[0, 0, 0]} rotation-x={(i * Math.PI) / 2} material={mat("baffle", "#b9bfc5", 0.3, 0.8, see > 0.02 ? 0.5 : 1)}><boxGeometry args={[1.5, 1.36, 0.02]} /></mesh>)}
         </group>
         {see > 0.02 && <mesh position={[0, -0.7 + 0.7 * clamp01(fill) * 0.6, 0]} rotation-z={Math.PI / 2} material={mat("churncream", butter > 0.5 ? "#f3e7b8" : "#f6dc86", 0.35, 0, 0.75)}><cylinderGeometry args={[0.62 * Math.sqrt(clamp01(fill)), 0.62 * Math.sqrt(clamp01(fill)), 1.5, 30]} /></mesh>}
         <Beads pts={grains} r={0.06} color="#f2c430" glow={0.5} />
@@ -800,7 +849,7 @@ export const HomePan: React.FC<{ at: V3; f: number; boil: number; s?: number }> 
     <mesh position={[0, 0.05, 0]} castShadow material={mat("stove", "#2a2c2f", 0.5, 0.5)}><BevelGeometry args={[0.6, 0.1, 0.45]} /></mesh>
     <Glow at={[0, 0.14, 0]} s={0.35 + 0.04 * Math.sin(f * 0.7)} color="#4a8cff" o={0.9} />
     <mesh position={[0, 0.28, 0]} castShadow material={mat("pan", "#b8bcc0", 0.3, 0.9)}><cylinderGeometry args={[0.2, 0.17, 0.22, 32, 1, true]} /></mesh>
-    <mesh position={[0, 0.28 + 0.06 + 0.1 * sm(boil), 0]} scale={[1 + 0.15 * sm(boil), 0.4 + 1.2 * sm(boil), 1 + 0.15 * sm(boil)]} material={mat("foam", "#fbfaf4", 0.6)}><sphereGeometry args={[0.2, 24, 12, 0, TAU, 0, Math.PI / 2]} /></mesh>
+    <mesh position={[0, 0.28 + 0.06 + 0.1 * sm(boil), 0]} scale={[1 + 0.22 * sm(boil), 0.4 + 0.75 * sm(boil), 1 + 0.22 * sm(boil)]} material={mat("foam", "#fbfaf4", 0.6)}><sphereGeometry args={[0.2, 24, 12, 0, TAU, 0, Math.PI / 2]} /></mesh>
     <Rod a={[0.2, 0.32, 0]} b={[0.5, 0.36, 0]} r={0.015} m={mat("handle", "#2a2c2f", 0.5)} />
   </group>
 );

@@ -113,7 +113,8 @@ export const VillageRoad: React.FC<{ stallX?: number }> = ({ stallX = 14 }) => {
 };
 
 /** a milestone (white with a yellow cap) whose two lines are props */
-export const Milestone: React.FC<{ at: V3; top: string; text: string; yaw?: number; hit?: number }> = ({ at, top, text, yaw = 0, hit = 0 }) => {
+export const Milestone: React.FC<{ at: V3; top: string; text: string; yaw?: number; hit?: number; reveal?: number }> = ({ at, top, text, yaw = 0, hit = 0, reveal }) => {
+  // `reveal` 0..1 (optional): a blank plate over the figure slides down into the post, uncovering it
   const tex = canvasTex(`bk-ms-${top}-${text}`, 512, 600, (g) => {
     g.fillStyle = "#f4f1e8"; g.fillRect(0, 0, 512, 600);
     g.fillStyle = "#f0b400"; g.fillRect(0, 0, 512, 210);
@@ -127,6 +128,7 @@ export const Milestone: React.FC<{ at: V3; top: string; text: string; yaw?: numb
       <mesh position={[0, 0.5, 0]} castShadow material={mat("msbody", "#f4f1e8", 0.8)}><BevelGeometry args={[0.6, 1.0, 0.25]} /></mesh>
       <mesh position={[0, 1.0, 0]} rotation-z={Math.PI / 2} castShadow material={mat("mscap", "#f0b400", 0.7)}><cylinderGeometry args={[0.3, 0.3, 0.25, 24, 1, false, 0, Math.PI]} /></mesh>
       <mesh position={[0, 0.7, 0.128]}><planeGeometry args={[0.56, 0.66]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
+      {reveal !== undefined && reveal < 0.99 && <mesh position={[0, 0.37 + 0.18 * (1 - clamp01(reveal)), 0.131]} scale={[1, Math.max(0.001, 1 - clamp01(reveal)), 1]}><planeGeometry args={[0.56, 0.36]} /><meshBasicMaterial color="#f4f1e8" toneMapped={false} /></mesh>}
     </group>
   );
 };
@@ -146,14 +148,17 @@ const Wheel: React.FC<{ at: V3; roll: number }> = ({ at, roll }) => (
 
 /** the commuter motorcycle facing +x: wheels at x = ±0.64; `roll` turns the wheels; `ghost` 0..1 fades the bodywork to show
  * the engine; `glow` 0..1 lights the engine; `rider` seats a rider; `throttle` 0..1 shakes it a little and puffs the exhaust */
-export const Motorcycle: React.FC<{ at: V3; f: number; roll: number; ghost?: number; glow?: number; rider?: boolean; yaw?: number; throttle?: number; label?: string }> = ({ at, f, roll, ghost = 0, glow = 0, rider = true, yaw = 0, throttle = 0, label = "" }) => {
+export const Motorcycle: React.FC<{ at: V3; f: number; roll: number; ghost?: number; glow?: number; rider?: boolean; yaw?: number; throttle?: number; label?: string; engineGhost?: number; pitch?: number; kickK?: number }> = ({ at, f, roll, ghost = 0, glow = 0, rider = true, yaw = 0, throttle = 0, label = "", engineGhost = 0, pitch = 0, kickK }) => {
   const o = 1 - 0.8 * clamp01(ghost);
+  // `engineGhost` 0..1 fades the engine's own case and fins so an Engine4 placed inside shows through; `pitch` lifts the
+  // front (radians, about the rear axle) as the bike surges
+  const eo = 1 - 0.85 * clamp01(engineGhost);
   const body = mat("tank", "#1a1d24", 0.25, 0.5, o);
   const stripe = mat("stripe", "#c8312b", 0.35, 0.3, o);
   const shake = 0.004 * Math.sin(f * 2.3) * (0.4 + throttle);
   const tex = label ? canvasTex(`bk-tank-${label}`, 512, 128, (g) => { g.clearRect(0, 0, 512, 128); g.fillStyle = "#e9edf1"; g.textAlign = "center"; g.textBaseline = "middle"; fit(g, label, 480, 80); g.fillText(label, 256, 64); }) : null;
   return (
-    <group position={at} rotation-y={yaw}>
+    <group position={at} rotation-y={yaw}><group position={[-0.64, WHEEL_R, 0]} rotation-z={pitch}><group position={[0.64, -WHEEL_R, 0]}>
       <Wheel at={[0.64, WHEEL_R, 0]} roll={roll} />
       <Wheel at={[-0.64, WHEEL_R, 0]} roll={roll} />
       <group position={[0, shake, 0]}>
@@ -181,23 +186,41 @@ export const Motorcycle: React.FC<{ at: V3; f: number; roll: number; ghost?: num
         <mesh position={[-0.68, 0.78, 0]} material={mat("tail", "#c8312b", 0.3, 0, o, "#c8312b", 0.3)}><boxGeometry args={[0.06, 0.05, 0.1]} /></mesh>
         {/* the engine: crankcase and finned cylinder leaning forward */}
         <group position={[0.08, 0.44, 0]}>
-          <mesh castShadow material={alloyM()}><BevelGeometry args={[0.36, 0.24, 0.24]} /></mesh>
+          <mesh castShadow={eo > 0.9} material={alloyM(eo)}><BevelGeometry args={[0.36, 0.24, 0.24]} /></mesh>
           <group position={[0.1, 0.16, 0]} rotation-z={-1.2}>
-            {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[0, 0.02 + i * 0.03, 0]} castShadow material={mat("fin", "#a9adb2", 0.4, 0.8, 1, "#ff7a2a", 0.6 * clamp01(glow))}><BevelGeometry args={[0.2, 0.012, 0.2]} /></mesh>)}
+            {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[0, 0.02 + i * 0.03, 0]} castShadow={eo > 0.9} material={mat("fin", "#a9adb2", 0.4, 0.8, eo, "#ff7a2a", 0.6 * clamp01(glow))}><BevelGeometry args={[0.2, 0.012, 0.2]} /></mesh>)}
           </group>
-          <mesh position={[-0.02, -0.02, 0.13]} rotation-x={Math.PI / 2} material={alloyM()}><cylinderGeometry args={[0.1, 0.1, 0.03, 24]} /></mesh>
+          <mesh position={[-0.02, -0.02, 0.13]} rotation-x={Math.PI / 2} material={alloyM(eo)}><cylinderGeometry args={[0.1, 0.1, 0.03, 24]} /></mesh>
         </group>
         {/* the exhaust */}
-        <Rod a={[0.3, 0.5, 0.06]} b={[0.05, 0.25, 0.14]} r={0.025} m={chromeM()} />
-        <Rod a={[0.05, 0.25, 0.14]} b={[-0.75, 0.34, 0.16]} r={0.045} m={chromeM()} />
+        <Rod a={[0.3, 0.5, 0.06]} b={[0.05, 0.25, 0.14]} r={0.025} m={eo < 0.99 ? mat("chromeg", "#e3e7ea", 0.12, 1, 0.2 + 0.8 * eo) : chromeM()} />
+        <Rod a={[0.05, 0.25, 0.14]} b={[-0.75, 0.34, 0.16]} r={0.045} m={eo < 0.99 ? mat("chromeg", "#e3e7ea", 0.12, 1, 0.2 + 0.8 * eo) : chromeM()} />
       </group>
-      {rider && <Rider f={f} />}
-    </group>
+      {kickK !== undefined && <KickLever k={kickK} />}
+      {rider && <Rider f={f} kickK={kickK} />}
+    </group></group></group>
   );
 };
 
 /** a rider in a shirt and helmet, hands on the bar, feet on the pegs (bike coordinates) */
-const Rider: React.FC<{ f: number }> = ({ f }) => {
+/** the kick-start lever on the bike's right side (+z), bike coordinates: `k` 0 up at rest, 1 stamped to the bottom */
+const KICK_PIVOT: V3 = [-0.1, 0.36, 0.2];
+export const kickPedal = (k: number): V3 => {
+  const a = 0.62 - 1.35 * clamp01(k);
+  return [KICK_PIVOT[0] - 0.27 * Math.cos(a), KICK_PIVOT[1] + 0.27 * Math.sin(a), KICK_PIVOT[2] + 0.06];
+};
+const KickLever: React.FC<{ k: number }> = ({ k }) => {
+  const e = kickPedal(k);
+  return (
+    <group>
+      <mesh position={KICK_PIVOT} rotation-x={Math.PI / 2} material={chromeM()}><cylinderGeometry args={[0.03, 0.03, 0.05, 16]} /></mesh>
+      <Rod a={KICK_PIVOT} b={[e[0], e[1], KICK_PIVOT[2]]} r={0.016} m={mat("kicklever", "#2a2c30", 0.35, 0.8)} />
+      <mesh position={[e[0], e[1], e[2]]} rotation-x={Math.PI / 2} castShadow material={mat("kickpad", "#111214", 0.9)}><cylinderGeometry args={[0.025, 0.025, 0.12, 12]} /></mesh>
+    </group>
+  );
+};
+
+const Rider: React.FC<{ f: number; kickK?: number }> = ({ f, kickK }) => {
   const shirt = mat("rshirt", "#2f5f8f", 0.8);
   const pants = mat("rpants", "#3a3a40", 0.85);
   const skin = mat("rskin", "#b07a52", 0.7);
@@ -205,12 +228,18 @@ const Rider: React.FC<{ f: number }> = ({ f }) => {
   const bob = 0.006 * Math.sin(f * 0.4);
   return (
     <group position={[0, bob, 0]}>
-      {[-1, 1].map((s) => <group key={s}>
-        <Rod a={[-0.3, 0.92, s * 0.1]} b={[0.02, 0.86, s * 0.17]} r={0.055} m={pants} />
-        <Rod a={[0.02, 0.86, s * 0.17]} b={[-0.05, 0.42, s * 0.2]} r={0.048} m={pants} />
+      {[-1, 1].map((s) => {
+        // with a kick, the right (+z) foot rides the pedal: the knee above and ahead of it
+        const kf = s > 0 && kickK !== undefined ? kickPedal(kickK) : null;
+        const foot: V3 = kf ? [kf[0], kf[1] + 0.04, kf[2]] : [-0.05, 0.42, s * 0.2];
+        const knee: V3 = kf ? [kf[0] + 0.2, kf[1] + 0.42, 0.26] : [0.02, 0.86, s * 0.17];
+        return <group key={s}>
+        <Rod a={[-0.3, 0.92, s * 0.1]} b={knee} r={0.055} m={pants} />
+        <Rod a={knee} b={foot} r={0.048} m={pants} />
+        {kf && <mesh position={[foot[0] + 0.04, foot[1] + 0.02, foot[2]]} castShadow material={mat("rshoe", "#3b2a1e", 0.7)}><BevelGeometry args={[0.2, 0.07, 0.1]} /></mesh>}
         <Rod a={[-0.12, 1.36, s * 0.16]} b={[0.18, 1.18, s * 0.24]} r={0.04} m={shirt} />
         <Rod a={[0.18, 1.18, s * 0.24]} b={[0.43, 1.11, s * 0.3]} r={0.035} m={skin} />
-      </group>)}
+      </group>; })}
       <mesh position={[-0.18, 1.18, 0]} rotation-z={-0.25} castShadow material={shirt}><capsuleGeometry args={[0.16, 0.34, 6, 16]} /></mesh>
       <mesh position={[-0.08, 1.55, 0]} castShadow material={helmet}><sphereGeometry args={[0.14, 24, 16]} /></mesh>
       <mesh position={[0.03, 1.54, 0]} rotation-y={Math.PI / 2} material={mat("visor", "#1c2630", 0.1, 0.4)}><sphereGeometry args={[0.135, 16, 12, -0.9, 1.8, 0.9, 0.9]} /></mesh>
@@ -219,13 +248,13 @@ const Rider: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /** exhaust puffs behind a point, rising and fading; `on` 0..1 */
-export const Puffs: React.FC<{ at: V3; f: number; on: number; dir?: number }> = ({ at, f, on, dir = -1 }) => {
+export const Puffs: React.FC<{ at: V3; f: number; on: number; dir?: number; color?: string; size?: number; o?: number }> = ({ at, f, on, dir = -1, color = "#c9c7c2", size = 1, o: op = 0.45 }) => {
   if (on <= 0.01) return null;
   return (
     <group>
       {Array.from({ length: 8 }, (_, i) => {
         const l = (f * 0.05 + i / 8) % 1;
-        return <mesh key={i} position={[at[0] + dir * l * 1.2, at[1] + l * 0.35, at[2] + 0.1 * Math.sin(i)]} scale={0.05 + l * 0.18} geometry={DOT} material={mat(`puff${Math.round(l * 5)}`, "#c9c7c2", 1, 0, (1 - l) * 0.45 * clamp01(on))} />;
+        return <mesh key={i} position={[at[0] + dir * l * 1.2, at[1] + l * 0.35, at[2] + 0.1 * Math.sin(i)]} scale={(0.05 + l * 0.18) * size} geometry={DOT} material={mat(`puff${Math.round(l * 5)}`, color, 1, 0, (1 - l) * op * clamp01(on))} />;
       })}
     </group>
   );
@@ -245,7 +274,14 @@ export const strokeK = (th: number) => ((((th % Math.PI) + Math.PI) % Math.PI) /
 /** the engine cut open toward +z at crank angle `th`. `cut` 0..1 opens the cylinder wall; `spark` 0..1 fires the plug;
  * `show` picks which charge to draw (by default the stroke's); `flyK` 0..1 brings in the flywheel (on the crank, behind),
  * `flyGlow` lights its rim; `labels` none here (the beat's TermPin names parts) */
-export const Engine4: React.FC<{ f: number; th: number; cut?: number; spark?: number; flyK?: number; flyGlow?: number; heat?: number; injector?: number; hit?: number }> = ({ f, th, cut = 1, spark, flyK = 0, flyGlow = 0, heat = 0, injector, hit }) => {
+export const Engine4: React.FC<{ f: number; th: number; cut?: number; spark?: number; flyK?: number; flyGlow?: number; heat?: number; injector?: number; hit?: number; rich?: boolean; boom?: number; spin?: number; stopMark?: number; caseO?: number; dial?: number; dialDark?: number }> = ({ f, th, cut = 1, spark, flyK = 0, flyGlow = 0, heat = 0, injector, hit, rich = false, boom = 0, spin = 0, stopMark = 0, caseO, dial = 0, dialDark = 0 }) => {
+  // `rich` (added 2026-12-17, additive): saturated charge colours, a big spark and blast light, a real crank (two round
+  // webs with counterweights, the pin between them), a see-through crankcase shell, and a flywheel that slides onto the
+  // crank's end with a rim, spokes, a yellow timing mark and a blur trail (`spin` 0..1); `boom` 0..1 forces the blast
+  // light; `stopMark` 0..1 rings the crank red (it has stopped); `caseO` sets the crankcase's opacity; `dial` 0..1 puts the
+  // cycle dial round the crank (four quarter-segments, one per stroke: blue suck, pale squeeze, orange bang, grey blow;
+  // a white pointer turning once per two crank turns; the current stroke lit) and `dialDark` 0..1 dims every stroke but the bang
+  if (rich) return <Engine4Rich f={f} th={th} cut={cut} spark={spark} flyK={flyK} flyGlow={flyGlow} heat={heat} injector={injector} hit={hit} boom={boom} spin={spin} stopMark={stopMark} caseO={caseO} dial={dial} dialDark={dialDark} />;
   const bump = kick(f, hit, 16);
   const st = strokeOf(th), k = strokeK(th);
   const py = pistonY(th);
@@ -280,12 +316,15 @@ export const Engine4: React.FC<{ f: number; th: number; cut?: number; spark?: nu
       <mesh position={[0, -0.05, -0.1]} castShadow material={mat("case", "#9a9ea3", 0.45, 0.7, 0.35 + 0.65 * ow)}><BevelGeometry args={[0.95, 0.75, 0.5]} /></mesh>
       {/* the cylinder: back half always, front half fading; fins outside */}
       <group position={[0, (ENG.deck + 0.45) / 2 + 0.08, 0]}>
-        <mesh material={wallM}><cylinderGeometry args={[ENG.bore / 2 + 0.05, ENG.bore / 2 + 0.05, ENG.deck - 0.25, 40, 1, true, Math.PI / 2, Math.PI]} /></mesh>
-        <mesh material={mat("cylback", "#8f949a", 0.4, 0.8)}><cylinderGeometry args={[ENG.bore / 2 + 0.05, ENG.bore / 2 + 0.05, ENG.deck - 0.25, 40, 1, true, -Math.PI / 2, Math.PI]} /></mesh>
-        {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[0, -0.4 + i * 0.13, 0]} material={mat("finsk", "#b4b8bd", 0.4, 0.8, 1, "#ff7a2a", 0.6 * clamp01(heat))}><cylinderGeometry args={[ENG.bore / 2 + 0.2, ENG.bore / 2 + 0.2, 0.025, 40, 1, false, -Math.PI / 2, Math.PI]} /></mesh>)}
+        {/* three's cylinder puts theta 0 at +z: -π/2..π/2 is the front half (toward the viewer), π/2..3π/2 the back */}
+        {cut < 0.98 && <mesh material={wallM}><cylinderGeometry args={[ENG.bore / 2 + 0.05, ENG.bore / 2 + 0.05, ENG.deck - 0.25, 40, 1, true, -Math.PI / 2, Math.PI]} /></mesh>}
+        <mesh material={mat("cylback", "#8f949a", 0.4, 0.8)}><cylinderGeometry args={[ENG.bore / 2 + 0.05, ENG.bore / 2 + 0.05, ENG.deck - 0.25, 40, 1, true, Math.PI / 2, Math.PI]} /></mesh>
+        {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[0, -0.4 + i * 0.13, 0]} material={mat("finsk", "#b4b8bd", 0.4, 0.8, 1, "#ff7a2a", 0.6 * clamp01(heat))}><cylinderGeometry args={[ENG.bore / 2 + 0.2, ENG.bore / 2 + 0.2, 0.025, 40, 1, false, Math.PI / 2, Math.PI]} /></mesh>)}
+        {/* the cut edge: red faces where the wall is sliced */}
+        {[-1, 1].map((sd) => <mesh key={`cut${sd}`} position={[sd * (ENG.bore / 2 + 0.05), 0, 0]} material={mat("cutface", "#c94a32", 0.55, 0, clamp01(cut))}><boxGeometry args={[0.03, ENG.deck - 0.25, 0.01]} /></mesh>)}
       </group>
       {/* the head with its two ports, plug and injector */}
-      <mesh position={[0, ENG.head + 0.1, -0.08]} castShadow material={mat("head", "#a3a8ad", 0.4, 0.8, 0.5 + 0.5 * ow)}><BevelGeometry args={[0.75, 0.22, 0.45]} /></mesh>
+      <mesh position={[0, ENG.head + 0.1, -0.08 - 0.12 * clamp01(cut)]} castShadow material={mat("head", "#a3a8ad", 0.4, 0.8, 0.25 + 0.75 * ow)}><BevelGeometry args={[0.75, 0.22, 0.45 - 0.24 * clamp01(cut)]} /></mesh>
       <Rod a={[-0.16, ENG.head + 0.12, 0]} b={[-0.55, ENG.head + 0.35, 0]} r={0.06} m={mat("inport", "#5a86b8", 0.4, 0.5, 0.7)} />
       <Rod a={[0.16, ENG.head + 0.12, 0]} b={[0.6, ENG.head + 0.3, 0]} r={0.06} m={mat("export", "#8a5a44", 0.4, 0.5, 0.7)} />
       {/* valves: stems and heads */}
@@ -323,6 +362,139 @@ export const Engine4: React.FC<{ f: number; th: number; cut?: number; spark?: nu
           <mesh rotation-x={Math.PI / 2} castShadow material={mat("fly", "#5d6268", 0.35, 0.9, 1, "#ffb04a", 0.6 * clamp01(flyGlow))}><cylinderGeometry args={[0.62, 0.62, 0.12, 48]} /></mesh>
           <mesh position={[0, 0.5, 0.065]} material={mat("flymark", "#ffffff", 0.4)}><boxGeometry args={[0.06, 0.2, 0.005]} /></mesh>
           {[0, 1, 2, 3, 4, 5].map((i) => <mesh key={i} position={[Math.cos(i * TAU / 6) * 0.35, Math.sin(i * TAU / 6) * 0.35, 0.065]} material={mat("flyhole", "#2f3338", 0.5)}><circleGeometry args={[0.07, 16]} /></mesh>)}
+        </group>
+      )}
+    </group>
+  );
+};
+
+// mid-tone, saturated colours: the stage's AgX curve washes bright ones to cream
+const RICH_C = { suck: "#1a7fe0", squeeze: "#2f8fe8", packed: "#bfe3ff", hot: "#f0b020", burn: "#d8560a", ash: "#5a524a", smoke: "#3a3530" };
+/** the rich Engine4 (see `Engine4`'s `rich`) */
+const DIAL_C = ["#1a7fe0", "#5fb0f0", "#d8560a", "#6a635b"];
+const Engine4Rich: React.FC<{ f: number; th: number; cut: number; spark?: number; flyK: number; flyGlow: number; heat: number; injector?: number; hit?: number; boom: number; spin: number; stopMark: number; caseO?: number; dial?: number; dialDark?: number }> = ({ f, th, cut, spark, flyK, flyGlow, heat, injector, hit, boom, spin, stopMark, caseO, dial = 0, dialDark = 0 }) => {
+  const bump = kick(f, hit, 16);
+  const st = strokeOf(th), k = strokeK(th);
+  const py = pistonY(th);
+  const cx = ENG.r * Math.sin(th), cy = ENG.r * Math.cos(th);
+  const crownY = py + 0.06;
+  const h = Math.max(0.02, ENG.head - crownY);
+  const inOpen = st === 0 ? Math.sin(k * Math.PI) : 0;
+  const exOpen = st === 3 ? Math.sin(k * Math.PI) : 0;
+  const sparkK = spark ?? (st === 2 ? Math.max(0, 1 - k * 6) : 0);
+  const inj = injector ?? (st === 0 ? Math.sin(k * Math.PI) : 0);
+  const blast = Math.max(boom, st === 2 ? Math.max(0, 1 - k * 2.2) : 0);
+  const n = 40;
+  const beads: { p: V3; c: string; e: number }[] = [];
+  for (let i = 0; i < n; i++) {
+    const rx = random(`ch${i}`) * 2 - 1, ry = random(`cy${i}`), rz = random(`cz${i}`) * 2 - 1;
+    const jig = 0.015 * Math.sin(f * 0.5 + i);
+    let show = true, c = RICH_C.suck, e = 0.35;
+    if (st === 0) { show = i < n * (0.15 + 0.85 * k); }
+    if (st === 1) { c = k > 0.6 ? RICH_C.packed : RICH_C.squeeze; e = 0.35 + 0.8 * Math.max(0, k - 0.5); }
+    if (st === 2) { c = k < 0.3 ? RICH_C.hot : k < 0.75 ? RICH_C.burn : RICH_C.ash; e = k < 0.75 ? 0.25 : 0.05; }
+    if (st === 3) { show = i < n * (1 - k); c = RICH_C.smoke; e = 0; }
+    if (boom > 0.3 && st !== 2) { c = RICH_C.burn; e = 0.5; }
+    if (show) beads.push({ p: [rx * (ENG.bore / 2 - 0.05) + jig, crownY + 0.03 + ry * (h - 0.06), rz * 0.12], c, e });
+  }
+  const finM = mat("rfin", "#b4b8bd", 0.4, 0.8, 1, "#c8400a", 0.7 * clamp01(heat));
+  const cutM = mat("rcut", "#b8503a", 0.6, 0);
+  const steel = mat("rsteel", "#8c939a", 0.3, 0.9);
+  // the flywheel drops onto the shaft from above with weight: a slight overshoot below, then it settles
+  const fk = clamp01(flyK);
+  const back = 1 + 2.2 * Math.pow(fk - 1, 3) + 1.2 * Math.pow(fk - 1, 2);
+  const flyY = 1.8 * (1 - back);
+  const trail = clamp01(spin);
+  return (
+    <group scale={1 + 0.035 * bump}>
+      {/* the crankcase: a see-through shell, its back wall solid */}
+      <mesh position={[0, -0.05, -0.1]} material={mat("rcase", "#c9ced3", 0.3, 0.5, caseO ?? 0.18)}><BevelGeometry args={[0.95, 0.75, 0.5]} /></mesh>
+      {/* the cylinder: the back half (darker bore), fins on the back, red cut faces */}
+      <group position={[0, (ENG.deck + 0.45) / 2 + 0.08, 0]}>
+        {cut < 0.98 && <mesh material={mat("rcylf", "#aeb3b8", 0.4, 0.8, 1 - 0.8 * clamp01(cut))}><cylinderGeometry args={[ENG.bore / 2 + 0.05, ENG.bore / 2 + 0.05, ENG.deck - 0.25, 40, 1, true, -Math.PI / 2, Math.PI]} /></mesh>}
+        <mesh material={mat("rbore", "#5f666d", 0.35, 0.8)}><cylinderGeometry args={[ENG.bore / 2 + 0.05, ENG.bore / 2 + 0.05, ENG.deck - 0.25, 40, 1, true, Math.PI / 2, Math.PI]} /></mesh>
+        {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[0, -0.4 + i * 0.13, 0]} castShadow material={finM}><cylinderGeometry args={[ENG.bore / 2 + 0.2, ENG.bore / 2 + 0.2, 0.03, 40, 1, false, Math.PI / 2, Math.PI]} /></mesh>)}
+        {[-1, 1].map((sd) => <mesh key={sd} position={[sd * (ENG.bore / 2 + 0.06), 0, 0.005]} material={cutM}><boxGeometry args={[0.05, ENG.deck - 0.25, 0.012]} /></mesh>)}
+      </group>
+      {/* the head: cut too, the two ports (intake blue, exhaust rust), the plug and injector */}
+      <mesh position={[0, ENG.head + 0.1, -0.18]} castShadow material={mat("rhead", "#a3a8ad", 0.4, 0.8)}><BevelGeometry args={[0.8, 0.24, 0.22]} /></mesh>
+      <mesh position={[0, ENG.head + 0.1, -0.06]} material={cutM}><boxGeometry args={[0.8, 0.24, 0.01]} /></mesh>
+      <Rod a={[-0.16, ENG.head + 0.12, 0]} b={[-0.6, ENG.head + 0.38, 0]} r={0.065} m={mat("rinport", "#3f7fcf", 0.4, 0.4, 0.8)} />
+      <Rod a={[0.16, ENG.head + 0.12, 0]} b={[0.65, ENG.head + 0.34, 0]} r={0.065} m={mat("rexport", "#9a5a3c", 0.4, 0.4, 0.8)} />
+      {[{ x: -0.13, o: inOpen, c: "#3f9bff" }, { x: 0.13, o: exOpen, c: "#ff8a4a" }].map((v, i) => (
+        <group key={i} position={[v.x, ENG.head - 0.02 - 0.08 * v.o, 0.02]}>
+          <mesh material={mat(`rvh${i}`, "#d6dade", 0.3, 0.9, 1, v.c, 1.2 * v.o)}><cylinderGeometry args={[0.075, 0.05, 0.025, 24]} /></mesh>
+          <Rod a={[0, 0, 0]} b={[0, 0.3, 0]} r={0.014} m={chromeM()} />
+        </group>
+      ))}
+      <group position={[0, ENG.head + 0.04, 0.04]}>
+        <Rod a={[0, 0.06, 0]} b={[0, 0.4, 0]} r={0.03} m={mat("rplug", "#f4f2ec", 0.3)} />
+        <Rod a={[0, 0, 0]} b={[0, 0.07, 0]} r={0.018} m={chromeM()} />
+        {sparkK > 0.02 && <>
+          {[0, 1, 2].map((i) => <mesh key={i} position={[0.025 * (i - 1) + 0.01 * Math.sin(f * 3 + i), -0.03 - 0.035 * i, 0.08]} rotation-z={(i % 2 ? 0.7 : -0.7)}><boxGeometry args={[0.012, 0.05, 0.012]} /><meshBasicMaterial color="#e8f6ff" toneMapped={false} transparent opacity={sparkK} /></mesh>)}
+          <mesh position={[0, -0.06, 0.08]}><sphereGeometry args={[0.035 + 0.03 * sparkK, 16, 12]} /><meshBasicMaterial color="#4aa8ff" toneMapped={false} transparent opacity={0.9 * sparkK} depthWrite={false} /></mesh>
+
+        </>}
+      </group>
+      <group position={[-0.45, ENG.head + 0.32, 0.02]} rotation-z={0.5}>
+        <Rod a={[0, 0, 0]} b={[0, 0.22, 0]} r={0.03} m={blackM()} />
+        {inj > 0.05 && Array.from({ length: 10 }, (_, i) => { const l = ((f * 0.08 + i / 10) % 1); return <mesh key={i} position={[0.03 * Math.sin(i * 2.1) * l, -0.04 - 0.28 * l, 0]} scale={0.016} geometry={DOT} material={mat("rspray", "#ffd84a", 0.3, 0, inj, "#ffd84a", 0.9)} />; })}
+      </group>
+      {beads.map((b, i) => <mesh key={i} position={b.p} scale={st === 1 ? 0.026 - 0.006 * k : 0.028} geometry={DOT} material={mat(`rch${b.c}${b.e}`, b.c, 0.3, 0, 1, b.c, b.e)} />)}
+      {blast > 0.02 && <>
+        {/* the fireball itself: a hot core filling the chamber, an orange shell, and light thrown on the bore */}
+        <mesh position={[0, crownY + 0.06 + (h - 0.06) / 2, 0.02]} scale={[1, Math.max(0.05, h - 0.06), 1]}><cylinderGeometry args={[ENG.bore / 2 - 0.02, ENG.bore / 2 - 0.02, 1, 32]} /><meshBasicMaterial color="#c4440a" transparent opacity={0.85 * Math.min(1, blast * 1.3)} depthWrite={false} toneMapped={false} /></mesh>
+        <mesh position={[0, crownY + 0.06 + (h - 0.06) * 0.45, 0.1]} scale={[0.7 + 0.3 * blast, Math.max(0.05, (h - 0.06) * 0.7), 0.5]}><sphereGeometry args={[ENG.bore / 2 - 0.04, 24, 16]} /><meshBasicMaterial color="#eea21c" transparent opacity={0.9 * blast} depthWrite={false} toneMapped={false} /></mesh>
+        <pointLight position={[0, crownY + h * 0.5, 0.3]} color="#ff8a2a" intensity={2 * blast} distance={2.5} />
+        {Array.from({ length: 3 }, (_, i) => <mesh key={i} position={[(i - 1) * 0.14, crownY + 0.12, 0.13]} rotation-z={Math.PI} material={mat("rarrow", "#c8380a", 0.4, 0, blast, "#c8380a", 0.4)}><coneGeometry args={[0.05, 0.12, 12]} /></mesh>)}
+      </>}
+      {/* the piston (rings, crown), the gudgeon pin, the connecting rod */}
+      <group position={[0, py, 0]}>
+        <mesh castShadow material={mat("rpiston", "#d9dde1", 0.28, 0.85, 1, "#c04010", 0.35 * blast)}><cylinderGeometry args={[ENG.bore / 2 - 0.01, ENG.bore / 2 - 0.01, 0.22, 40]} /></mesh>
+        {[0.07, 0.04, 0.01].map((y) => <mesh key={y} position={[0, y, 0]} material={blackM()}><cylinderGeometry args={[ENG.bore / 2 - 0.004, ENG.bore / 2 - 0.004, 0.012, 40]} /></mesh>)}
+        <mesh position={[0, -0.04, 0.05]} rotation-x={Math.PI / 2} material={chromeM()}><cylinderGeometry args={[0.035, 0.035, 0.1, 16]} /></mesh>
+      </group>
+      <Rod a={[0, py - 0.04, 0.06]} b={[cx, cy, 0.06]} r={0.04} m={mat("rconrod", "#aab1b8", 0.25, 0.9)} />
+      <mesh position={[cx, cy, 0.06]} rotation-x={Math.PI / 2} material={steel}><cylinderGeometry args={[0.065, 0.065, 0.08, 20]} /></mesh>
+      {/* the crank: two round webs with heavy counterweights opposite the pin, the main shaft */}
+      <group rotation-z={-th}>
+        {[-0.02, 0.14].map((z) => <group key={z} position={[0, 0, z]}>
+          <mesh rotation-x={Math.PI / 2} castShadow material={mat("rweb", "#767d84", 0.35, 0.9)}><cylinderGeometry args={[0.3, 0.3, 0.05, 40, 1, false, Math.PI * 0.5, Math.PI]} /></mesh>
+          <mesh position={[0, 0.13, 0]} rotation-x={Math.PI / 2} castShadow material={mat("rweb", "#767d84", 0.35, 0.9)}><cylinderGeometry args={[0.11, 0.11, 0.05, 24]} /></mesh>
+        </group>)}
+        <mesh position={[0, ENG.r, 0.06]} rotation-x={Math.PI / 2} material={chromeM()}><cylinderGeometry args={[0.04, 0.04, 0.2, 16]} /></mesh>
+        <mesh position={[0, -0.2, 0.17]} material={mat("rcwmark", "#f2c230", 0.5, 0, 1, "#f2c230", 0.3)}><boxGeometry args={[0.12, 0.04, 0.005]} /></mesh>
+      </group>
+      <mesh position={[0, 0, -0.1]} rotation-x={Math.PI / 2} material={chromeM()}><cylinderGeometry args={[0.05, 0.05, 0.7, 16]} /></mesh>
+      {dial > 0.02 && (
+        <group position={[0, 0, 0.3]} scale={0.6 + 0.4 * sm(dial)}>
+          {DIAL_C.map((c, i) => {
+            const on = st === i;
+            const dim = i === 2 ? 0 : dialDark;
+            const e = (on ? 0.7 : 0.15) * (1 - 0.8 * dim);
+            return <mesh key={i} material={mat(`rdial${i}${on ? 1 : 0}${Math.round(dim * 10)}`, i === 2 || dim < 0.5 ? c : "#2a2d31", 0.5, 0, dial * (on ? 1 : 0.85), c, e)}>
+              <ringGeometry args={[0.5, on ? 0.66 : 0.6, 32, 1, Math.PI / 2 - (i + 1) * (Math.PI / 2) + 0.03, Math.PI / 2 - 0.06]} /></mesh>;
+          })}
+          <group rotation-z={-((th % (2 * TAU)) + 2 * TAU) % (2 * TAU) / 2}>
+            <mesh position={[0, 0.7, 0.01]} rotation-z={Math.PI} material={mat("rdialptr", "#ffffff", 0.4, 0, dial, "#ffffff", 0.6)}><coneGeometry args={[0.05, 0.12, 3]} /></mesh>
+          </group>
+        </group>
+      )}
+      {stopMark > 0.02 && <>
+        <mesh position={[0, 0, 0.2]} material={mat("rstop", "#b8160c", 0.4, 0, stopMark, "#b8160c", 0.5)}><torusGeometry args={[0.36, 0.022, 10, 48]} /></mesh>
+        <Glow at={[0, 0, 0.22]} s={0.9} color="#ff3b2e" o={0.5 * stopMark} />
+      </>}
+      {/* the flywheel: slides onto the crank's end behind, a heavy rim, spokes, a yellow mark and its blur trail */}
+      {flyK > 0.01 && (
+        <group position={[0, flyY, -0.42]}>
+          <group rotation-z={-th}>
+            <mesh castShadow material={mat("rflyrim", "#4c5157", 0.3, 0.95, 1, "#d0500a", 0.7 * clamp01(flyGlow))}><torusGeometry args={[0.6, 0.09, 16, 64]} /></mesh>
+            <mesh material={mat("rflydisc", "#6b7178", 0.35, 0.9)}><circleGeometry args={[0.55, 48]} /></mesh>
+            {Array.from({ length: 6 }, (_, i) => <mesh key={i} position={[Math.cos(i * TAU / 6) * 0.33, Math.sin(i * TAU / 6) * 0.33, 0.012]} material={mat("rflyhole", "#24282c", 0.6)}><circleGeometry args={[0.1, 20]} /></mesh>)}
+            <mesh position={[0, 0, 0.03]} rotation-x={Math.PI / 2} material={chromeM()}><cylinderGeometry args={[0.12, 0.12, 0.06, 24]} /></mesh>
+            <mesh position={[0, 0.6, 0.1]} material={mat("rflymark", "#e8b40a", 0.4, 0, 1, "#e8b40a", 0.3)}><boxGeometry args={[0.1, 0.24, 0.02]} /></mesh>
+            {trail > 0.02 && <mesh position={[0, 0, 0.1]} material={mat("rflytrail", "#ffd21a", 0.5, 0, 0.55 * trail, "#ffd21a", 0.6)}><ringGeometry args={[0.5, 0.7, 48, 1, Math.PI / 2, 2.4 * trail]} /></mesh>}
+          </group>
         </group>
       )}
     </group>
