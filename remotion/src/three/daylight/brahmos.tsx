@@ -449,17 +449,43 @@ const deckTex = () => canvasTex("bm-deck", 512, 512, (g) => {
   for (let y = 0; y < 512; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
 }, [6, 2]);
 
+/** grey warship paint with plate seams, weld lines and rust streaks */
+const hullTex = () => canvasTex("bm-hull", 512, 512, (g) => {
+  g.fillStyle = "#8b939a"; g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = "rgba(60,66,72,0.7)"; g.lineWidth = 2;
+  for (let x = 0; x < 512; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
+  for (let y = 0; y < 512; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  for (let i = 0; i < 70; i++) {
+    const x = random(`rs${i}`) * 512, y = random(`ry${i}`) * 512, l = 20 + random(`rl${i}`) * 90;
+    const grd = g.createLinearGradient(x, y, x, y + l);
+    grd.addColorStop(0, "rgba(120,80,50,0.45)"); grd.addColorStop(1, "rgba(120,80,50,0)");
+    g.fillStyle = grd; g.fillRect(x, y, 2 + random(`rw${i}`) * 3, l);
+  }
+  for (let i = 0; i < 600; i++) { g.globalAlpha = 0.08; g.fillStyle = random(`hc${i}`) > 0.5 ? "#5e666d" : "#b4bbc1"; g.fillRect(random(`hx${i}`) * 512, random(`hy${i}`) * 512, 10, 4); }
+}, [4, 2]);
+
 /** a sea surface that rolls: big plane with drifting swell stripes; `t` frames */
 export const OpenSea: React.FC<{ t: number; y?: number; size?: number; wake?: boolean }> = ({ t, y = 0, size = 1600, wake = false }) => {
   const m = useMemo(() => {
     const tex = canvasTex("bm-sea", 1024, 1024, (g) => {
       g.fillStyle = "#2c6a8a"; g.fillRect(0, 0, 1024, 1024);
-      for (let i = 0; i < 3200; i++) {
-        g.globalAlpha = 0.1 + random(`sw${i}`) * 0.22;
-        g.fillStyle = random(`sc${i}`) > 0.6 ? "#a7d6e4" : "#174d68";
-        g.fillRect(random(`sx${i}`) * 1024, random(`sy${i}`) * 1024, 8 + random(`sl${i}`) * 40, 2 + random(`sh${i}`) * 2);
+      // broad swells (dark and light bands) so the sea reads at a distance, then ripples and whitecaps
+      for (let i = 0; i < 90; i++) {
+        g.globalAlpha = 0.18 + random(`bw${i}`) * 0.2;
+        g.fillStyle = random(`bc${i}`) > 0.5 ? "#4f93b3" : "#0f3f58";
+        g.beginPath(); g.ellipse(random(`bx${i}`) * 1024, random(`by${i}`) * 1024, 60 + random(`bl${i}`) * 140, 10 + random(`bh${i}`) * 22, 0.1, 0, Math.PI * 2); g.fill();
       }
-    }, [40, 40]);
+      for (let i = 0; i < 3200; i++) {
+        g.globalAlpha = 0.15 + random(`sw${i}`) * 0.3;
+        g.fillStyle = random(`sc${i}`) > 0.6 ? "#b9e2ee" : "#123f58";
+        g.fillRect(random(`sx${i}`) * 1024, random(`sy${i}`) * 1024, 8 + random(`sl${i}`) * 40, 2 + random(`sh${i}`) * 3);
+      }
+      for (let i = 0; i < 260; i++) {
+        g.globalAlpha = 0.5 + random(`wc${i}`) * 0.4;
+        g.fillStyle = "#f4fbff";
+        g.fillRect(random(`wx${i}`) * 1024, random(`wy${i}`) * 1024, 6 + random(`wl${i}`) * 14, 2);
+      }
+    }, [14, 14]);
     return finish(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.22, metalness: 0.25, color: "#ffffff" }));
   }, []);
   (m as THREE.MeshStandardMaterial).map!.offset.set((t * 0.0006) % 1, (t * 0.0011) % 1);
@@ -492,7 +518,8 @@ export const Destroyer: React.FC<{ t: number; hatch?: number; children?: React.R
     return new THREE.ShapeGeometry(s);
   }, []);
   const deckM = useMemo(() => finish(new THREE.MeshStandardMaterial({ map: deckTex(), roughness: 0.75, metalness: 0.2 })), []);
-  const grey = bm("dhull", "#8b939a", 0.55, 0.35), grey2 = bm("dsup", "#9aa2a8", 0.5, 0.3), dark = bm("ddark", "#33393e", 0.5, 0.5), win = bm("dwin", "#1d2a33", 0.15, 0.6);
+  const hullM = useMemo(() => finish(new THREE.MeshStandardMaterial({ map: hullTex(), roughness: 0.6, metalness: 0.3 })), []);
+  const grey = hullM, grey2 = bm("dsup", "#9aa2a8", 0.5, 0.3), dark = bm("ddark", "#33393e", 0.5, 0.5), win = bm("dwin", "#1d2a33", 0.15, 0.6);
   const bob = Math.sin(t * 0.03) * 0.06, roll = Math.sin(t * 0.025) * 0.008;
   const [cx, , cz] = DESTROYER.cell;
   return (
