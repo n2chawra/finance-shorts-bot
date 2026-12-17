@@ -1,0 +1,722 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 51407,
+  "story": "name_mystery",
+  "shape": "name-trail",
+  "currency": "USD",
+  "style": {
+    "palette": "paper",
+    "genre": "explorer",
+    "key": "A",
+    "bpm": 76,
+    "look": {
+      "stage": "studio",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "25-40",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "question",
+  "cta": "Guinea or Papua New Guinea: which name surprised you more? Comment",
+  "feed_id": "2026-12-17-why-four-guineas",
+  "facts": [
+    {
+      "label": "Year Ortiz de Retes named the island New Guinea",
+      "value": 1545,
+      "unit": "year",
+      "as_of": "1545-06-20",
+      "source": "Britannica",
+      "url": "https://www.britannica.com/place/New-Guinea",
+      "fixed": true
+    },
+    {
+      "label": "Year Guinea became independent from France",
+      "value": 1958,
+      "unit": "year",
+      "as_of": "1958-10-02",
+      "source": "Britannica",
+      "url": "https://www.britannica.com/place/Guinea",
+      "fixed": true
+    },
+    {
+      "label": "Year Equatorial Guinea became independent from Spain",
+      "value": 1968,
+      "unit": "year",
+      "as_of": "1968-10-12",
+      "source": "Britannica",
+      "url": "https://www.britannica.com/place/Equatorial-Guinea",
+      "fixed": true
+    },
+    {
+      "label": "Year Portugal recognised Guinea-Bissau's independence",
+      "value": 1974,
+      "unit": "year",
+      "as_of": "1974-09-10",
+      "source": "Britannica",
+      "url": "https://www.britannica.com/place/Guinea-Bissau",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 3.0,
+    "words": "Why *four* Guineas?",
+    "figure": "{fact1}",
+    "tag": "Named in",
+    "angle": "claim",
+    "who": "narrator",
+    "unique": "no cover studied: the format's reference is the Red Sea name video (a sea on a map with its name and a question); ours shows the four Guinea signs on the map with the far one across the world"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Four countries on this map are called Guinea.",
+      "events": {
+        "four": {
+          "word": "Four"
+        },
+        "countries": {
+          "word": "countries"
+        },
+        "guinea": {
+          "word": "Guinea"
+        },
+        "called": {
+          "word": "called"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Hook",
+        "place": "on the map: West Africa's Atlantic coast with three countries lit in their flags under GUINEA signs",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "guinea",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "four",
+            "what": "Guinea's GUINEA sign punches and its border traces round in its flag"
+          },
+          {
+            "at": "countries",
+            "what": "Guinea-Bissau traces round in its flag and a GUINEA sign drops on it"
+          },
+          {
+            "at": "called",
+            "what": "Equatorial Guinea traces round in its flag and a third GUINEA sign drops on it"
+          },
+          {
+            "at": "guinea",
+            "what": "the three lift off the map and the signs punch together as the camera pushes in"
+          }
+        ],
+        "things": [
+          "three GUINEA signs on West Africa",
+          "Guinea, Guinea-Bissau and Equatorial Guinea in their flags"
+        ],
+        "moment": "none: the hook names the places; the land doesn't change",
+        "studied": "textured-country-fill"
+      }
+    },
+    {
+      "id": "other",
+      "role": "promise",
+      "say": "One is on the other side of the world.",
+      "events": {
+        "one": {
+          "word": "One"
+        },
+        "other": {
+          "word": "other"
+        },
+        "world": {
+          "word": "world"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Other",
+        "place": "the map pulls back over the world: a dotted line from Africa's Guinea Coast to New Guinea north of Australia",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "one",
+            "size": "wide"
+          },
+          {
+            "at": "world",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "one",
+            "what": "a dotted line shoots east out of Africa across the Indian Ocean as the camera pans after it"
+          },
+          {
+            "at": "other",
+            "what": "Papua New Guinea traces round in its flag at the far end"
+          },
+          {
+            "at": "world",
+            "what": "a fourth GUINEA sign slams down on it with a question mark"
+          }
+        ],
+        "things": [
+          "the three African Guineas in their flags",
+          "a dotted line across the Indian Ocean",
+          "Papua New Guinea in its flag",
+          "a fourth GUINEA sign with a question mark"
+        ],
+        "moment": "none: the hook names the places; the land doesn't change"
+      },
+      "transition": "match"
+    },
+    {
+      "id": "coast",
+      "role": "build",
+      "say": "Three sit on what Europeans called the Guinea Coast.",
+      "events": {
+        "three": {
+          "word": "Three"
+        },
+        "europeans": {
+          "word": "Europeans"
+        },
+        "coast": {
+          "word": "Coast"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Coast",
+        "place": "on the map, closer: the bend of West Africa's Atlantic coast from Guinea-Bissau down to the Gulf of Guinea",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "europeans",
+            "size": "medium"
+          },
+          {
+            "at": "coast",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "three",
+            "what": "the three Guineas lift off the map together in their flags as waves roll in along the Atlantic shore"
+          },
+          {
+            "at": "europeans",
+            "what": "an old sailing ship sails in from the north towards the coast"
+          },
+          {
+            "at": "coast",
+            "what": "a gold line runs down the shore from Guinea-Bissau to Equatorial Guinea and the label GUINEA COAST writes itself along it in old map lettering"
+          }
+        ],
+        "things": [
+          "the West African coast",
+          "three Guineas lifted in their flags",
+          "a gold coast line",
+          "an old sailing ship",
+          "GUINEA COAST lettering"
+        ],
+        "moment": "none: the coast is named; the land doesn't change"
+      },
+      "transition": "match"
+    },
+    {
+      "id": "empires",
+      "role": "build",
+      "say": "France, Portugal and Spain each grabbed a piece, and each piece kept the name.",
+      "events": {
+        "france": {
+          "word": "France"
+        },
+        "portugal": {
+          "word": "Portugal"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "piece": {
+          "word": "piece",
+          "nth": 2
+        },
+        "name": {
+          "word": "name"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Empires",
+        "place": "on the coast: three colonial flags planted on the three pieces of the shore",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "spain",
+            "size": "wide"
+          },
+          {
+            "at": "name",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "france",
+            "what": "a French flag is planted on Guinea and the land fills blue"
+          },
+          {
+            "at": "portugal",
+            "what": "a Portuguese flag is planted on Guinea-Bissau and the land fills green"
+          },
+          {
+            "at": "spain",
+            "what": "a Spanish flag is planted on Equatorial Guinea and the land fills red"
+          },
+          {
+            "at": "piece",
+            "what": "each piece cracks apart from the shared gold coast line"
+          },
+          {
+            "at": "name",
+            "what": "a GUINEA stamp slams onto each of the three pieces"
+          }
+        ],
+        "things": [
+          "French flag on Guinea",
+          "Portuguese flag on Guinea-Bissau",
+          "Spanish flag on Equatorial Guinea",
+          "three GUINEA stamps"
+        ],
+        "moment": "none: who held each piece; the land doesn't change",
+        "studied": "flag-map-fill"
+      },
+      "transition": "match"
+    },
+    {
+      "id": "free",
+      "role": "build",
+      "say": "How do you tell them apart? Guinea, the only colony to say no to France in {fact2}, kept the plain name.",
+      "events": {
+        "tell": {
+          "word": "tell"
+        },
+        "apart": {
+          "word": "apart"
+        },
+        "guinea": {
+          "word": "Guinea"
+        },
+        "no": {
+          "word": "no"
+        },
+        "france": {
+          "word": "France"
+        },
+        "plain": {
+          "word": "plain"
+        },
+        "kept": {
+          "word": "kept"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Free",
+        "place": "close on Guinea's coast at Conakry: a flagpole on the shore",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "guinea",
+            "size": "close"
+          },
+          {
+            "at": "plain",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tell",
+            "what": "the three GUINEA stamps wobble side by side, all the same"
+          },
+          {
+            "at": "apart",
+            "what": "a big question mark drops between them"
+          },
+          {
+            "at": "guinea",
+            "what": "the camera pushes in on Guinea with its French flag on the pole"
+          },
+          {
+            "at": "no",
+            "what": "a big NO stamp slams onto a ballot box by the pole"
+          },
+          {
+            "at": "france",
+            "what": "the French flag slides down the pole and a sign with the year drops beside it"
+          },
+          {
+            "at": "kept",
+            "what": "Guinea's own flag runs up the pole and the land fills with it"
+          },
+          {
+            "at": "plain",
+            "what": "Guinea's name label writes on, plain, with nothing added"
+          }
+        ],
+        "things": [
+          "three GUINEA stamps",
+          "a question mark",
+          "a ballot box with a NO stamp",
+          "Guinea's flagpole",
+          "French and Guinean flags",
+          "a year sign",
+          "GUINEA label"
+        ],
+        "fig": {
+          "year": "{fact2}"
+        },
+        "moment": "none: a flag changes; the land doesn't change"
+      },
+      "transition": "cut"
+    },
+    {
+      "id": "names",
+      "role": "build",
+      "say": "Portugal's added its capital, Bissau. Spain's, near the equator, became Equatorial Guinea.",
+      "events": {
+        "portuguese": {
+          "word": "Portugal's"
+        },
+        "capital": {
+          "word": "capital"
+        },
+        "bissau": {
+          "word": "Bissau"
+        },
+        "spanish": {
+          "word": "Spain's"
+        },
+        "equator": {
+          "word": "equator"
+        },
+        "equatorial": {
+          "word": "Equatorial"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Names",
+        "place": [
+          "on the map, close on Guinea-Bissau and its capital Bissau",
+          "down the coast, Equatorial Guinea on the equator line"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "spanish",
+            "size": "medium"
+          },
+          {
+            "at": "equatorial",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "portuguese",
+            "what": "Guinea-Bissau traces round in its flag"
+          },
+          {
+            "at": "capital",
+            "what": "a capital pin drops onto Bissau"
+          },
+          {
+            "at": "bissau",
+            "what": "the word BISSAU flies from the pin and bolts onto the GUINEA label"
+          },
+          {
+            "at": "spanish",
+            "what": "the camera pans south-east down the coast to Equatorial Guinea"
+          },
+          {
+            "at": "equator",
+            "what": "the equator line draws across the map just below it"
+          },
+          {
+            "at": "equatorial",
+            "what": "EQUATORIAL lifts off the equator line and stamps onto its GUINEA label"
+          }
+        ],
+        "things": [
+          "Guinea-Bissau in its flag",
+          "a capital pin on Bissau",
+          "GUINEA-BISSAU label",
+          "the equator line",
+          "Equatorial Guinea in its flag",
+          "EQUATORIAL GUINEA label"
+        ],
+        "moment": "none: names change; the land doesn't"
+      },
+      "transition": "cut"
+    },
+    {
+      "id": "far",
+      "role": "turn",
+      "say": "But the fourth sits north of Australia, half a world away. Why?",
+      "events": {
+        "fourth": {
+          "word": "fourth"
+        },
+        "australia": {
+          "word": "Australia"
+        },
+        "half": {
+          "word": "half"
+        },
+        "why": {
+          "word": "Why"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Far",
+        "place": "the far side of the world: New Guinea north of Australia, across the Indian Ocean",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "australia",
+            "size": "medium"
+          },
+          {
+            "at": "why",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fourth",
+            "what": "the map whips east across the Indian Ocean"
+          },
+          {
+            "at": "australia",
+            "what": "Australia appears below and Papua New Guinea traces round in its flag above it"
+          },
+          {
+            "at": "half",
+            "what": "a dotted line stretches back west to the African Guinea Coast"
+          },
+          {
+            "at": "why",
+            "what": "a big question mark drops on Papua New Guinea"
+          }
+        ],
+        "things": [
+          "Papua New Guinea in its flag",
+          "Australia",
+          "a long dotted line back to Africa",
+          "a question mark"
+        ],
+        "moment": "none: the turn names a place; the land doesn't change",
+        "studied": "map-whip-transition"
+      },
+      "transition": "whip"
+    },
+    {
+      "id": "sailor",
+      "role": "payoff",
+      "say": "In {fact1}, Spanish sailor Ortiz de Retes thought its people looked like those of Africa's Guinea Coast, and called it New Guinea.",
+      "events": {
+        "spanish": {
+          "word": "Spanish"
+        },
+        "sailor": {
+          "word": "sailor"
+        },
+        "people": {
+          "word": "people"
+        },
+        "africas": {
+          "word": "Africa's"
+        },
+        "called": {
+          "word": "called"
+        },
+        "new": {
+          "word": "New"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Sailor",
+        "place": "New Guinea's north coast in the age of sail: a Spanish ship anchored, a sailor on the beach",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "people",
+            "size": "close"
+          },
+          {
+            "at": "called",
+            "size": "medium"
+          },
+          {
+            "at": "new",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spanish",
+            "what": "a Spanish galleon sails along the north coast, a sign with the year on its stern"
+          },
+          {
+            "at": "sailor",
+            "what": "the sailor, Ortiz de Retes, steps onto the beach with a Spanish flag"
+          },
+          {
+            "at": "people",
+            "what": "he raises a spyglass and looks along the coast"
+          },
+          {
+            "at": "africas",
+            "what": "a thought bubble opens with Africa's Guinea Coast in it"
+          },
+          {
+            "at": "called",
+            "what": "he plants the flag and a NUEVA GUINEA banner unrolls"
+          },
+          {
+            "at": "new",
+            "what": "the camera pulls back as NEW GUINEA writes across the whole island"
+          }
+        ],
+        "things": [
+          "a Spanish galleon",
+          "a sailor with a spyglass",
+          "a thought bubble of Africa's coast",
+          "a Spanish flag",
+          "NUEVA GUINEA banner",
+          "the island of New Guinea"
+        ],
+        "fig": {
+          "year": "{fact1}"
+        },
+        "moment": "none: a name is given; the land doesn't change"
+      },
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "One coast and one sailor's guess are why four countries on this map are called Guinea.",
+      "events": {
+        "guess": {
+          "word": "guess"
+        },
+        "four": {
+          "word": "four"
+        },
+        "map": {
+          "word": "map"
+        },
+        "guinea": {
+          "word": "Guinea"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Loop",
+        "place": "on the map: the line from New Guinea back to West Africa, the four Guineas lit",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "four",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "guess",
+            "what": "a dotted line runs from New Guinea all the way back west to the Guinea Coast"
+          },
+          {
+            "at": "four",
+            "what": "the camera lands on West Africa as the four GUINEA signs pop back up one by one"
+          },
+          {
+            "at": "map",
+            "what": "Guinea, Guinea-Bissau and Equatorial Guinea trace round in their flags again"
+          },
+          {
+            "at": "guinea",
+            "what": "the signs punch together, as in the first frame"
+          }
+        ],
+        "things": [
+          "a dotted line across the world",
+          "four GUINEA signs",
+          "the three African Guineas in their flags"
+        ],
+        "moment": "none: the loop returns to the first map"
+      },
+      "transition": "match"
+    }
+  ],
+  "narrator": "bf_emma"
+}

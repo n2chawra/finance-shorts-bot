@@ -1,0 +1,157 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-16T23:22:17.687766+00:00",
+    "finishedAt": "2026-12-16T23:22:17.687766+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "style.bpm must be 72–80 for explorer",
+      "shape 'reveal' was used in the last 3 videos: pick another, or invent one the topic needs",
+      "the description's first two lines must name the subject 'Guinea' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+      "note: topic fit: facets.stakes 'names' is not one of world, powers, local"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-16T23:22:24.325102+00:00",
+    "finishedAt": "2026-12-16T23:22:24.325102+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-16T23:24:40.565227+00:00",
+    "finishedAt": "2026-12-16T23:24:40.565227+00:00",
+    "notes": [
+      "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-16T23:25:11.656265+00:00",
+    "finishedAt": "2026-12-16T23:25:11.656265+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-16T23:26:52.365641+00:00",
+    "finishedAt": "2026-12-16T23:26:52.365641+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-16T23:27:07.046994+00:00",
+    "finishedAt": "2026-12-16T23:27:07.046994+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-16T23:38:24.701502+00:00",
+    "finishedAt": "2026-12-16T23:38:24.701502+00:00",
+    "notes": [
+      "Britannica pages unreachable (WebFetch blocked), all 4 facts confirmed by search: 1545 Ortiz de Retes named New Guinea for resemblance to Guinea-coast people (US State Dept PNG background note + Wikipedia/WorldAtlas); Guinea only French territory to vote no, independent 2 Oct 1958 (Wikipedia 1958 referendum, EBSCO, globalsecurity); Equatorial Guinea (Spanish Guinea) independent 12 Oct 1968 (history.state.gov, SAHO); Portugal recognised Guinea-Bissau 10 Sep 1974 (Portuguese decree, bpb.de, history.state.gov); verify list met (Bissau added to tell it from Guinea; word origin not claimed); no conflict, advice or tone issues; description ends with disclaimer. Notes: 'grabbed' is colloquial but not loaded; 'one sailor's guess' fair shorthand for a fancied resemblance."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-16T23:37:29.791962+00:00",
+    "finishedAt": "2026-12-16T23:40:21.005481+00:00",
+    "notes": [
+      "fingerprint: 144f8385737e00c7.0577c5a5c7005c23",
+      "text '1545' at 32.3 s runs outside the frame",
+      "2 of 9 stills are mostly empty background (at 5 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 12.3 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-16T23:43:01.225125+00:00",
+    "finishedAt": "2026-12-16T23:45:06.629073+00:00",
+    "notes": [
+      "fingerprint: 144f8385737e00c7.cf56be2f8e1f0290",
+      "text 'AUSTRALIA' at 26.2 s runs outside the frame",
+      "2 of 9 stills are mostly empty background (at 5 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 12.3 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-16T23:47:24.162184+00:00",
+    "finishedAt": "2026-12-16T23:49:21.086636+00:00",
+    "notes": [
+      "fingerprint: 144f8385737e00c7.95ff460602530d65",
+      "39 s, paper/explorer (preview only)",
+      "note: the first figure appears at 12.3 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-17T00:37:57.788345+00:00",
+    "finishedAt": "2026-12-17T00:37:57.788345+00:00",
+    "notes": [
+      "Reworked all 9 beats (mean 4.6 -> 6.3): close flag-filled hook, eased single-flight camera moves instead of jumps, loop lands on the hook's first frame; Guinea-Bissau/Eq. Guinea still small, signs and sailor plain."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-17T00:38:18.641814+00:00",
+    "finishedAt": "2026-12-17T00:40:36.834225+00:00",
+    "notes": [
+      "fingerprint: 144f8385737e00c7.b9ad0aa95bedbf88",
+      "39 s, paper/explorer (preview only)",
+      "note: the first figure appears at 12.3 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-17T00:41:43.750487+00:00",
+    "finishedAt": "2026-12-17T00:41:43.750487+00:00",
+    "notes": [
+      "Directed on the map throughout: two flag-filled Guineas under GUINEA signs on frame 0, the hook's fourth sign flies to Papua New Guinea, French/Portuguese/Spanish flags fill each piece, Guinea's flag replaces France's with a 1958 sign, BISSAU and EQUATORIAL join their labels, the whip to Australia, the galleon and sailor with NUEVA GUINEA, and a loop back to the hook's frame; layout and craft problems empty, 39 s within the format's 25-40, disclaimer in the description, figures 1958/1545 on signs; as full and readable as v-20261210-11; animator scores (6-7) match the stills",
+      "[minor] 30-34 s (sailor): Ortiz de Retes is the generic modern cast figure (red shirt, jeans) for a 1545 Spanish sailor, and the Africa memory bubble is not visible in the 10/50/90% frames; the kit needs a period sailor figure",
+      "[minor] 25-27 s (far) ends on Papua New Guinea with a GUINEA sign and a dropped ? much like the end of 'other' at 5 s; a different framing or moment would keep it from reading as a repeat",
+      "[minor] 3-5 s (other): the second beat pulls out to a wide world map and the hook's Guineas shrink before Papua New Guinea lands (lesson 3); it carries the hook's own fourth sign so it holds, but stay close",
+      "[minor] 11 s (empires, 'the name'): the two GUINEA stamps, the Portuguese and French flags crowd Guinea-Bissau and Guinea, readable but tight; 17 s the 1958 sign's pole touches the GUINEA label",
+      "[minor] thumbnail: one GUINEA sign stands in the open Atlantic and a blurred sign sits top left (mid-move); words readable and on topic",
+      "fingerprint: 144f8385737e00c7.b9ad0aa95bedbf88"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-17T00:41:54.740746+00:00",
+    "finishedAt": "2026-12-17T00:51:01.863394+00:00",
+    "notes": [
+      "39 s, paper/explorer, peak -1.0 dB, mean -16.9 dB",
+      "note: the first figure appears at 12.3 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-17T00:51:25.155554+00:00",
+    "finishedAt": "2026-12-17T00:51:25.155554+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

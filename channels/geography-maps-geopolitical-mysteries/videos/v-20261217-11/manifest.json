@@ -1,0 +1,390 @@
+{
+  "id": "v-20261217-11",
+  "createdAt": "2026-12-17T00:51:25.155165+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Why are there four countries called Guinea?",
+    "category": "names",
+    "reach": "global",
+    "feed_id": "2026-12-17-why-four-guineas",
+    "map_answer": "three Guineas side by side on West Africa's coast, each coloured by the empire that held it, and Papua New Guinea on the far side of the world, a line drawn from it back to the African coast it was named after",
+    "facets": {
+      "places": [
+        "Guinea",
+        "Guinea-Bissau",
+        "Equatorial Guinea",
+        "Papua New Guinea"
+      ],
+      "region": "africa",
+      "scale": "world",
+      "fame": "known",
+      "change": "oddity",
+      "stakes": "world",
+      "era": "past",
+      "anglo": false
+    }
+  },
+  "title": "Why are there four countries called Guinea?",
+  "description": "Four countries are called Guinea, and one sits on the other side of the world. How?\nThree empires on one African coast, and a Spanish sailor who saw Africa in an island he had just reached.\nSources: Britannica.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Guinea",
+    "#PapuaNewGuinea",
+    "#Geography",
+    "#Maps"
+  ],
+  "hookStyle": "question",
+  "cta": "Guinea or Papua New Guinea: which name surprised you more? Comment",
+  "seed": 51407,
+  "style": {
+    "palette": "paper",
+    "genre": "explorer",
+    "key": "A",
+    "bpm": 76,
+    "look": {
+      "stage": "studio",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "stamp"
+    },
+    "voice": "bf_emma",
+    "arms": {
+      "length": "25-40",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_emma",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_emma",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Four countries on this map are called Guinea.",
+        "start": 0.4,
+        "seconds": 2.13,
+        "window": 2.9,
+        "fill": 0.734
+      },
+      {
+        "scene": "other",
+        "text": "One is on the other side of the world.",
+        "start": 3.2,
+        "seconds": 1.67,
+        "window": 2.33,
+        "fill": 0.717
+      },
+      {
+        "scene": "coast",
+        "text": "Three sit on what Europeans called the Guinea Coast.",
+        "start": 5.53,
+        "seconds": 2.17,
+        "window": 2.87,
+        "fill": 0.756
+      },
+      {
+        "scene": "empires",
+        "text": "France, Portugal and Spain each grabbed a piece, and each piece kept the name.",
+        "start": 8.4,
+        "seconds": 3.53,
+        "window": 4.2,
+        "fill": 0.84
+      },
+      {
+        "scene": "free",
+        "text": "How do you tell them apart? Guinea, the only colony to say no to France in 1958, kept the plain name.",
+        "start": 12.6,
+        "seconds": 5.32,
+        "window": 6.0,
+        "fill": 0.887
+      },
+      {
+        "scene": "names",
+        "text": "Portugal's added its capital, Bissau. Spain's, near the equator, became Equatorial Guinea.",
+        "start": 18.6,
+        "seconds": 4.55,
+        "window": 5.23,
+        "fill": 0.87
+      },
+      {
+        "scene": "far",
+        "text": "But the fourth sits north of Australia, half a world away. Why?",
+        "start": 23.83,
+        "seconds": 3.1,
+        "window": 3.77,
+        "fill": 0.822
+      },
+      {
+        "scene": "sailor",
+        "text": "In 1545, Spanish sailor Ortiz de Retes thought its people looked like those of Africa's Guinea Coast, and called it New Guinea.",
+        "start": 27.6,
+        "seconds": 6.42,
+        "window": 7.1,
+        "fill": 0.904
+      },
+      {
+        "scene": "loop",
+        "text": "One coast and one sailor's guess are why four countries on this map are called Guinea.",
+        "start": 34.7,
+        "seconds": 3.67,
+        "window": 4.33,
+        "fill": 0.848
+      }
+    ]
+  },
+  "durationSec": 39,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.9,
+    "lufs": -14.7,
+    "music_under_voice_db": 26.9,
+    "sfx_under_voice_db": 22.5
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "off"
+  },
+  "heard": {
+    "hookVoice": "bf_emma",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Britannica pages unreachable (WebFetch blocked), all 4 facts confirmed by search: 1545 Ortiz de Retes named New Guinea for resemblance to Guinea-coast people (US State Dept PNG background note + Wikipedia/WorldAtlas); Guinea only French territory to vote no, independent 2 Oct 1958 (Wikipedia 1958 referendum, EBSCO, globalsecurity); Equatorial Guinea (Spanish Guinea) independent 12 Oct 1968 (history.state.gov, SAHO); Portugal recognised Guinea-Bissau 10 Sep 1974 (Portuguese decree, bpb.de, history.state.gov); verify list met (Bissau added to tell it from Guinea; word origin not claimed); no conflict, advice or tone issues; description ends with disclaimer. Notes: 'grabbed' is colloquial but not loaded; 'one sailor's guess' fair shorthand for a fancied resemblance."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed on the map throughout: two flag-filled Guineas under GUINEA signs on frame 0, the hook's fourth sign flies to Papua New Guinea, French/Portuguese/Spanish flags fill each piece, Guinea's flag replaces France's with a 1958 sign, BISSAU and EQUATORIAL join their labels, the whip to Australia, the galleon and sailor with NUEVA GUINEA, and a loop back to the hook's frame; layout and craft problems empty, 39 s within the format's 25-40, disclaimer in the description, figures 1958/1545 on signs; as full and readable as v-20261210-11; animator scores (6-7) match the stills",
+        "[minor] 30-34 s (sailor): Ortiz de Retes is the generic modern cast figure (red shirt, jeans) for a 1545 Spanish sailor, and the Africa memory bubble is not visible in the 10/50/90% frames; the kit needs a period sailor figure",
+        "[minor] 25-27 s (far) ends on Papua New Guinea with a GUINEA sign and a dropped ? much like the end of 'other' at 5 s; a different framing or moment would keep it from reading as a repeat",
+        "[minor] 3-5 s (other): the second beat pulls out to a wide world map and the hook's Guineas shrink before Papua New Guinea lands (lesson 3); it carries the hook's own fourth sign so it holds, but stay close",
+        "[minor] 11 s (empires, 'the name'): the two GUINEA stamps, the Portuguese and French flags crowd Guinea-Bissau and Guinea, readable but tight; 17 s the 1958 sign's pole touches the GUINEA label",
+        "[minor] thumbnail: one GUINEA sign stands in the open Atlantic and a blurred sign sits top left (mid-move); words readable and on topic",
+        "fingerprint: 144f8385737e00c7.b9ad0aa95bedbf88"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-16T23:22:17.687766+00:00",
+      "finishedAt": "2026-12-16T23:22:17.687766+00:00",
+      "notes": [
+        "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+        "style.bpm must be 72–80 for explorer",
+        "shape 'reveal' was used in the last 3 videos: pick another, or invent one the topic needs",
+        "the description's first two lines must name the subject 'Guinea' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+        "note: topic fit: facets.stakes 'names' is not one of world, powers, local"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-16T23:22:24.325102+00:00",
+      "finishedAt": "2026-12-16T23:22:24.325102+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-16T23:24:40.565227+00:00",
+      "finishedAt": "2026-12-16T23:24:40.565227+00:00",
+      "notes": [
+        "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-16T23:25:11.656265+00:00",
+      "finishedAt": "2026-12-16T23:25:11.656265+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-16T23:26:52.365641+00:00",
+      "finishedAt": "2026-12-16T23:26:52.365641+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-16T23:27:07.046994+00:00",
+      "finishedAt": "2026-12-16T23:27:07.046994+00:00",
+      "notes": []
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-16T23:38:24.701502+00:00",
+      "finishedAt": "2026-12-16T23:38:24.701502+00:00",
+      "notes": [
+        "Britannica pages unreachable (WebFetch blocked), all 4 facts confirmed by search: 1545 Ortiz de Retes named New Guinea for resemblance to Guinea-coast people (US State Dept PNG background note + Wikipedia/WorldAtlas); Guinea only French territory to vote no, independent 2 Oct 1958 (Wikipedia 1958 referendum, EBSCO, globalsecurity); Equatorial Guinea (Spanish Guinea) independent 12 Oct 1968 (history.state.gov, SAHO); Portugal recognised Guinea-Bissau 10 Sep 1974 (Portuguese decree, bpb.de, history.state.gov); verify list met (Bissau added to tell it from Guinea; word origin not claimed); no conflict, advice or tone issues; description ends with disclaimer. Notes: 'grabbed' is colloquial but not loaded; 'one sailor's guess' fair shorthand for a fancied resemblance."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-16T23:37:29.791962+00:00",
+      "finishedAt": "2026-12-16T23:40:21.005481+00:00",
+      "notes": [
+        "fingerprint: 144f8385737e00c7.0577c5a5c7005c23",
+        "text '1545' at 32.3 s runs outside the frame",
+        "2 of 9 stills are mostly empty background (at 5 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 12.3 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-16T23:43:01.225125+00:00",
+      "finishedAt": "2026-12-16T23:45:06.629073+00:00",
+      "notes": [
+        "fingerprint: 144f8385737e00c7.cf56be2f8e1f0290",
+        "text 'AUSTRALIA' at 26.2 s runs outside the frame",
+        "2 of 9 stills are mostly empty background (at 5 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 12.3 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-16T23:47:24.162184+00:00",
+      "finishedAt": "2026-12-16T23:49:21.086636+00:00",
+      "notes": [
+        "fingerprint: 144f8385737e00c7.95ff460602530d65",
+        "39 s, paper/explorer (preview only)",
+        "note: the first figure appears at 12.3 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-17T00:37:57.788345+00:00",
+      "finishedAt": "2026-12-17T00:37:57.788345+00:00",
+      "notes": [
+        "Reworked all 9 beats (mean 4.6 -> 6.3): close flag-filled hook, eased single-flight camera moves instead of jumps, loop lands on the hook's first frame; Guinea-Bissau/Eq. Guinea still small, signs and sailor plain."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T00:38:18.641814+00:00",
+      "finishedAt": "2026-12-17T00:40:36.834225+00:00",
+      "notes": [
+        "fingerprint: 144f8385737e00c7.b9ad0aa95bedbf88",
+        "39 s, paper/explorer (preview only)",
+        "note: the first figure appears at 12.3 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T00:41:43.750487+00:00",
+      "finishedAt": "2026-12-17T00:41:43.750487+00:00",
+      "notes": [
+        "Directed on the map throughout: two flag-filled Guineas under GUINEA signs on frame 0, the hook's fourth sign flies to Papua New Guinea, French/Portuguese/Spanish flags fill each piece, Guinea's flag replaces France's with a 1958 sign, BISSAU and EQUATORIAL join their labels, the whip to Australia, the galleon and sailor with NUEVA GUINEA, and a loop back to the hook's frame; layout and craft problems empty, 39 s within the format's 25-40, disclaimer in the description, figures 1958/1545 on signs; as full and readable as v-20261210-11; animator scores (6-7) match the stills",
+        "[minor] 30-34 s (sailor): Ortiz de Retes is the generic modern cast figure (red shirt, jeans) for a 1545 Spanish sailor, and the Africa memory bubble is not visible in the 10/50/90% frames; the kit needs a period sailor figure",
+        "[minor] 25-27 s (far) ends on Papua New Guinea with a GUINEA sign and a dropped ? much like the end of 'other' at 5 s; a different framing or moment would keep it from reading as a repeat",
+        "[minor] 3-5 s (other): the second beat pulls out to a wide world map and the hook's Guineas shrink before Papua New Guinea lands (lesson 3); it carries the hook's own fourth sign so it holds, but stay close",
+        "[minor] 11 s (empires, 'the name'): the two GUINEA stamps, the Portuguese and French flags crowd Guinea-Bissau and Guinea, readable but tight; 17 s the 1958 sign's pole touches the GUINEA label",
+        "[minor] thumbnail: one GUINEA sign stands in the open Atlantic and a blurred sign sits top left (mid-move); words readable and on topic",
+        "fingerprint: 144f8385737e00c7.b9ad0aa95bedbf88"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T00:41:54.740746+00:00",
+      "finishedAt": "2026-12-17T00:51:01.863394+00:00",
+      "notes": [
+        "39 s, paper/explorer, peak -1.0 dB, mean -16.9 dB",
+        "note: the first figure appears at 12.3 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-17T00:51:25.155554+00:00",
+      "finishedAt": "2026-12-17T00:51:25.155554+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261217-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261217-11"
+  },
+  "animation": {
+    "score": 6.3,
+    "min": 6,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6,
+    "top": [
+      {
+        "id": "loop",
+        "before": 4,
+        "after": 7,
+        "changed": "no camera jumps: New Guinea's sign rides the line all the way back west in one eased flight, the three African signs drop back on 'four', and on 'Guinea' the camera pushes in to exactly the hook's first frame",
+        "beforeImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261217-11/animator/loop-before.jpg",
+        "afterImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261217-11/animator/loop-after.jpg"
+      },
+      {
+        "id": "hook",
+        "before": 5,
+        "after": 7,
+        "changed": "opens close on Guinea and Guinea-Bissau filled with their whole flags under two big GUINEA signs, then one eased rise down the coast to Equatorial Guinea; the fourth sign drops into the empty Atlantic with a ?",
+        "beforeImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261217-11/animator/hook-before.jpg",
+        "afterImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261217-11/animator/hook-after.jpg"
+      },
+      {
+        "id": "free",
+        "before": 5,
+        "after": 7,
+        "changed": "the three GUINEA stamps play a shell game on 'tell them apart'; Guinea keeps France's flag from the last beat until it says no, then Guinea's own flag fills it",
+        "beforeImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261217-11/animator/free-before.jpg",
+        "afterImg": "channels/geography-maps-geopolitical-mysteries/videos/v-20261217-11/animator/free-after.jpg"
+      }
+    ]
+  }
+}
