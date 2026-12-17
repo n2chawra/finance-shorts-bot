@@ -1,0 +1,20 @@
+{
+  "agent": "scout",
+  "day": "2026-12-17",
+  "startedAt": "2026-12-17T04:40:29Z",
+  "finishedAt": "2026-12-17T04:45:31Z",
+  "summary": "How Tech: added two long topics (GPS, touchscreen) with official sources, so Studio has 3 usable topics in 3 different categories this week. Studied script structure from our own drop points.",
+  "decision": "acted",
+  "why": "After the prune, only 1 usable long topic was left outside the blocked categories (ai, chips, machines), and W51 still needs 2 more longs. GPS (references at 1.19M, 1.01M) and touchscreen (4.07M) have proven demand and no strong copies this month.",
+  "findings": [
+    {"title": "Past 60 s, our long viewers leave on detour chapters", "detail": "Starship c1d (80 s, -7 points), NVIDIA p_q (140 s, -10) and sea cable k_pairs (370 s, -11) step off the object or repeat a figure. Small samples, so it is queued as an experiment.", "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/metrics/analytics.json"},
+    {"title": "GPS.gov restructured its URLs", "detail": "The facts now come from /space-segment and /gps-accuracy. The old /systems/gps/... pages return 404.", "link": "https://www.gps.gov/space-segment"}
+  ],
+  "changes": [
+    {"title": "Topic: How Does Your Phone Know Exactly Where You Are? (GPS)", "detail": "space, 8 GPS.gov facts, score 5.75", "branch": "agent/scout/2026-12-17/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Topic: What Happens Inside Your Screen When You Tap It?", "detail": "gadgets, 7 Apple facts, score 5.35", "branch": "agent/scout/2026-12-17/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog: tech-long-detour-chapter (experiment), tech-long-maths-light-time (template)", "detail": "Script structure finding and the maths the two topics need", "branch": "agent/scout/2026-12-17/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-21",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-17.md"}]
+}
