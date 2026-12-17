@@ -1,0 +1,63 @@
+{
+  "agent": "improver",
+  "day": "2026-12-17",
+  "startedAt": "2026-12-17T15:47:15Z",
+  "finishedAt": "2026-12-17T16:11:33Z",
+  "summary": "Disaster Desk's wide-shot test closed (abandoned, no difference); nothing new starts there while it is paused. Built the Geography study rule 'rapid-number-countup' as a flat-kit piece, CountUpBig. Topic state now flags Wikipedia-sourced topics as blocked before Studio or the planner picks them. Raised the one-time war ad-suitability check for Geography.",
+  "decision": "acted",
+  "why": "The evaluator said abandon for dd-wide-to-medium (stayed 51.2% vs 52.0%, -0.8 points, 8 vs 9 Shorts after the extension). One study rule in rules.json had kit.lack with no built entry (the improver builds every one, owner 2026-12-04). tech-long-state-hides-wikipedia was an open high-priority adopt item in my lane. Geography's first 3 war Shorts are now public, which triggers the war-ads-check. No owner notes were open on any channel. Every other Shorts test is still short of data.",
+  "findings": [
+    {
+      "title": "Disaster Desk: dd-wide-to-medium abandoned",
+      "detail": "Stayed to watch 51.2% on (8 Shorts) vs 52.0% off (9), -0.8 points, about 54% confidence, day 14 of 14. Held after the hook didn't decide it either (avg viewed 64.4% on vs 73.3% off). Channel stayed to watch is 50.7% over 14 days vs 53.3% before."
+    },
+    {
+      "title": "Geography: geo-figures-as-quantity-2 waits",
+      "detail": "4 of 8 Shorts a side have two days of data, day 8 of 14 (4 on, 6 off). Categories: all 14 formats pending (at most 2 of 4 Shorts at 3+ days)."
+    },
+    {
+      "title": "How Tech: tech-figure-close-first waits",
+      "detail": "0 of 8 a side with two days of data, day 4 of 7. machine_works was already retired on 15 Dec; other categories pending."
+    },
+    {
+      "title": "India Maps: im-claim-hook-2 waits",
+      "detail": "5 of 8 a side, day 8 of 14. im-parler-pace is ready as the next look cycle."
+    },
+    {
+      "title": "Kaise Chalta Hai and Craze & Crash",
+      "detail": "Kaise Chalta Hai is in a topic sweep until 27 Dec; Craze & Crash is paused. Neither starts a test."
+    },
+    {
+      "title": "Recurring failures",
+      "detail": "The top failures (camera variety, gaps with nothing new, empty frames, text under 44 px on India Maps) are already covered by checklist lines and caught by the gates before shipping; no new failure type tonight."
+    },
+    {
+      "title": "Impact (Geography, Shorts by week)",
+      "detail": "Week of 7 Dec: median 925 views at 48 h, 53.6% viewed, 0.539 stayed to watch (n=13), down from 1,051 / 61.5% / 0.556 the week before."
+    },
+    {
+      "title": "Geography long feed: 2 topics need re-sourcing",
+      "detail": "2026-12-17-saudi-arabia-map-built and 2026-12-14-siam-never-colonised-map carry Wikipedia facts, which check-plan refuses on this channel; state now shows them as blocked. Scout or research should re-source them."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Disaster Desk: dd-wide-to-medium abandoned",
+      "detail": "Status abandoned in experiments.json and experiment-log.json with the result; cycle 2 moved to history and stayedByCycle; running cleared. The test was prompt-only, so no code to remove. Cycle-2 digest in notifications.",
+      "branch": "agent/improver/2026-12-17",
+      "experiment": "dd-wide-to-medium"
+    },
+    {
+      "title": "Flat kit: CountUpBig (study rule rapid-number-countup, Geography)",
+      "detail": "remotion/src/flat/countup.tsx: a big figure from params.fig counts up fast from zero and lands on its spoken word with a punch and glow, the unit kept, fitted to 820 px. Pure helpers in countupGeo.ts with tests; checked in stills (StudyPiecesSheet7); README row; built.json records it.",
+      "branch": "agent/improver/2026-12-17"
+    },
+    {
+      "title": "State flags Wikipedia-sourced topics as blocked",
+      "detail": "generator/topics.py blocked_reason now includes wikipedia_problems, so Studio and the planner see the block before choosing (How Tech's tech-long-state-hides-wikipedia). Test added. No Shorts feed changed tonight.",
+      "branch": "agent/improver/2026-12-17"
+    }
+  ],
+  "nextCheck": "2026-12-19",
+  "links": []
+}

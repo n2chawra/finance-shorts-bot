@@ -535,7 +535,8 @@ def stale_facts(topic: dict, today: str) -> list[str]:
 
 
 def blocked_reason(topic: dict, today: str, fmt: str, root: Path = ROOT) -> str | None:
-    """Why an otherwise open topic can't be made now: stale facts. Nothing else.
+    """Why an otherwise open topic can't be made now: stale facts, a payoff too invisible for its format, missing
+    per-country tables, or a Wikipedia fact the channel's profile doesn't allow. Nothing else.
 
     A long topic never needs one of our Shorts (owner, 2026-11-22). The rule that a long video must expand
     a Short with 1,000+ (4 Nov), then 100+ (12 Nov) views blocked every long topic on the new channels,
@@ -548,6 +549,10 @@ def blocked_reason(topic: dict, today: str, fmt: str, root: Path = ROOT) -> str 
         return INVISIBLE
     if (need := missing_tables(topic, fmt, root)):
         return need
+    # check-plan refuses a Wikipedia fact where the profile doesn't allow it; say so here, before the topic is chosen
+    # (How Tech, 2026-12-14: Studio saw two long topics as usable and learned only at check-plan)
+    if (wiki := wikipedia_problems(topic, root)):
+        return wiki[0]
     # A crowded story is never blocked (owner, 2026-12-03, undoing the 28 Nov block): it ranks lower through the
     # score's `crowd` part when its copies do worse than our own videos, and a plan on it names its own angle.
     return None
