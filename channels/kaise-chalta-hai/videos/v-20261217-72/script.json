@@ -1,0 +1,780 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51873,
+ "story": "how_it_works",
+ "shape": "the-coasting-three",
+ "currency": "INR",
+ "style": {
+  "palette": "forest",
+  "genre": "acoustic",
+  "key": "E",
+  "bpm": 100,
+  "look": {
+   "stage": "street",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Splendor ya koi aur bike: aapke ghar kaunsi hai? Comment karo",
+ "feed_id": "2026-12-08-splendor-four-stroke",
+ "facts": [
+  {
+   "label": "Splendor Plus XTEC engine displacement, cc",
+   "value": 97.2,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "Hero MotoCorp",
+   "url": "https://www.heromotocorp.com/en-in/splendor-plus-xtec/",
+   "latest": true,
+   "checked": "2026-12-08"
+  },
+  {
+   "label": "Engine speed at maximum power, rpm",
+   "value": 8000,
+   "unit": "count",
+   "as_of": "2026-12-07",
+   "source": "Hero MotoCorp",
+   "url": "https://www.heromotocorp.com/en-in/splendor-plus-xtec/",
+   "latest": true,
+   "checked": "2026-12-08"
+  }
+ ],
+ "maths": [],
+ "hook_names": "स्प्लेंडर",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "*तीन* बार धक्का नहीं!",
+  "tag": "Splendor",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "wuPQnFJBRBU",
+    "views": 1416983,
+    "what": "how a 4-stroke bike engine works in 3D"
+   }
+  ],
+  "pattern": "the reference explains the four strokes; ours shows the Splendor on the road with three of four strokes dark"
+ },
+ "narrator": "parler:Rohit",
+ "studied_skip": "no study rule fits better than plain moments on words here",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "स्प्लेंडर चार में तीन बार बिना धक्के चलती कैसे?",
+   "events": {
+    "स्प्लेंडर": {
+     "word": "स्प्लेंडर"
+    },
+    "चार": {
+     "word": "चार"
+    },
+    "तीन": {
+     "word": "तीन"
+    },
+    "धक्के": {
+     "word": "धक्के"
+    },
+    "चलती": {
+     "word": "चलती"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "a village road at morning between mustard fields: a rider on a Splendor-type commuter bike at full throttle, a tea stall ahead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "चार",
+      "size": "close"
+     },
+     {
+      "at": "चलती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "स्प्लेंडर",
+      "what": "the rider twists the grip and the bike surges forward, exhaust puffing"
+     },
+     {
+      "at": "चार",
+      "what": "the camera slides down to the finned engine under the tank as it shakes"
+     },
+     {
+      "at": "तीन",
+      "what": "the engine's casing turns see-through: inside, the piston rises and falls"
+     },
+     {
+      "at": "धक्के",
+      "what": "a single orange flash in the cylinder, then three dark strokes"
+     },
+     {
+      "at": "चलती",
+      "what": "the camera pulls out wide: the bike keeps rolling smoothly down the road"
+     }
+    ],
+    "things": [
+     "commuter motorcycle",
+     "rider in a helmet",
+     "finned engine",
+     "see-through cylinder",
+     "village road",
+     "mustard fields"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "whatif",
+   "role": "promise",
+   "say": "पिस्टन को धमाका एक ही बार धकेलता है, फिर बाइक रुकनी चाहिए।",
+   "events": {
+    "पिस्टन": {
+     "word": "पिस्टन"
+    },
+    "धमाका": {
+     "word": "धमाका"
+    },
+    "धकेलता": {
+     "word": "धकेलता"
+    },
+    "रुकनी": {
+     "word": "रुकनी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "WhatIf",
+    "place": "a roadside two-wheeler garage: blue corrugated shutter, stacked tyres, the engine opened up on a red engine stand under a hanging lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "धमाका",
+      "size": "close"
+     },
+     {
+      "at": "रुकनी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पिस्टन",
+      "what": "the cut-open engine sits on the bench, piston at the top"
+     },
+     {
+      "at": "धमाका",
+      "what": "the spark fires and the blast glows above the piston"
+     },
+     {
+      "at": "धकेलता",
+      "what": "the piston is shoved down, the crank swings half a turn"
+     },
+     {
+      "at": "रुकनी",
+      "what": "with no flywheel the crank slows and stops at the bottom, a red mark on it"
+     }
+    ],
+    "things": [
+     "cut-open engine",
+     "piston",
+     "crank",
+     "spark plug",
+     "blast",
+     "workbench"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the blast pushes the piston down once and the crank swings half a turn, then slows and stops at the bottom"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "suck",
+   "role": "build",
+   "say": "{fact1} सीसी सिलेंडर में पिस्टन नीचे जाकर पेट्रोल-हवा खींचता है।",
+   "events": {
+    "सिलेंडर": {
+     "word": "सिलेंडर"
+    },
+    "पिस्टन": {
+     "word": "पिस्टन"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "खींचता": {
+     "word": "खींचता"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Suck",
+    "place": "a mechanic's workbench under a tube light: the same engine opened up, its cylinder cut away so the piston, valves, spark plug and crank show",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "नीचे",
+      "size": "close"
+     },
+     {
+      "at": "खींचता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सिलेंडर",
+      "what": "the cylinder's displacement paints onto a tag hung on the cylinder"
+     },
+     {
+      "at": "पिस्टन",
+      "what": "the intake valve on the left opens"
+     },
+     {
+      "at": "नीचे",
+      "what": "the piston slides down"
+     },
+     {
+      "at": "खींचता",
+      "what": "the injector sprays and pale blue fuel-air beads stream in through the valve and fill the cylinder"
+     }
+    ],
+    "things": [
+     "cylinder tag",
+     "intake valve",
+     "injector spray",
+     "piston",
+     "fuel-air beads"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the intake valve opens, the piston slides down and the injector's spray and air stream in as pale blue beads",
+    "fig": {
+     "cc": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "squeeze",
+   "role": "build",
+   "say": "वाल्व बंद, पिस्टन ऊपर आकर उसे कसकर दबाता है, सबसे भारी काम।",
+   "events": {
+    "वाल्व": {
+     "word": "वाल्व"
+    },
+    "पिस्टन": {
+     "word": "पिस्टन"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "कसकर": {
+     "word": "कसकर"
+    },
+    "सबसे": {
+     "word": "सबसे"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Squeeze",
+    "place": "a mechanic's workbench under a tube light: the same engine opened up, its cylinder cut away so the piston, valves, spark plug and crank show",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ऊपर",
+      "size": "close"
+     },
+     {
+      "at": "कसकर",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "वाल्व",
+      "what": "the intake valve snaps shut"
+     },
+     {
+      "at": "पिस्टन",
+      "what": "the piston starts up the cylinder"
+     },
+     {
+      "at": "ऊपर",
+      "what": "it rises and the beads crowd together above it"
+     },
+     {
+      "at": "कसकर",
+      "what": "the beads are packed into a thin bright layer under the spark plug"
+     },
+     {
+      "at": "सबसे",
+      "what": "the camera drops to the crank as it strains through the last of the squeeze, the conrod pushing the piston up the final bit"
+     }
+    ],
+    "things": [
+     "intake valve",
+     "piston",
+     "packed fuel-air beads",
+     "spark plug"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the valve shuts, the rising piston squeezes the blue beads into a thin bright layer under the plug"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bang",
+   "role": "build",
+   "say": "प्लग की चिंगारी, धमाका, पिस्टन ज़ोर से नीचे, बस यही एक धक्का।",
+   "events": {
+    "प्लग": {
+     "word": "प्लग"
+    },
+    "चिंगारी": {
+     "word": "चिंगारी"
+    },
+    "धमाका": {
+     "word": "धमाका"
+    },
+    "ज़ोर": {
+     "word": "ज़ोर"
+    },
+    "एक": {
+     "word": "एक"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Bang",
+    "place": "a mechanic's workbench under a tube light: the same engine opened up, its cylinder cut away so the piston, valves, spark plug and crank show",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "धमाका",
+      "size": "close"
+     },
+     {
+      "at": "ज़ोर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "प्लग",
+      "what": "close on the spark plug's tip"
+     },
+     {
+      "at": "चिंगारी",
+      "what": "a blue spark jumps across it"
+     },
+     {
+      "at": "धमाका",
+      "what": "the packed beads burst orange-white and the blast glows"
+     },
+     {
+      "at": "ज़ोर",
+      "what": "the piston is driven down hard and the crank whips round"
+     },
+     {
+      "at": "एक",
+      "what": "the piston reaches the bottom, the crank has made its push and the cylinder's fins glow hot from the one blast"
+     }
+    ],
+    "things": [
+     "spark plug",
+     "spark",
+     "blast",
+     "piston",
+     "crank"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the plug sparks, the packed charge bursts and drives the piston down, turning the crank"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "blow",
+   "role": "build",
+   "say": "फिर पिस्टन ऊपर, और जला धुआँ बाहर, दूसरे वाल्व से।",
+   "events": {
+    "पिस्टन": {
+     "word": "पिस्टन"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "धुआँ": {
+     "word": "धुआँ"
+    },
+    "बाहर": {
+     "word": "बाहर"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Blow",
+    "place": "a roadside two-wheeler garage: blue corrugated shutter, stacked tyres, the engine opened up on a red engine stand under a hanging lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "धुआँ",
+      "size": "close"
+     },
+     {
+      "at": "बाहर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पिस्टन",
+      "what": "the exhaust valve on the right opens"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the piston rises again"
+     },
+     {
+      "at": "धुआँ",
+      "what": "grey smoke beads are pushed up toward the open valve"
+     },
+     {
+      "at": "बाहर",
+      "what": "the smoke streams out of the exhaust port and the cylinder is empty"
+     }
+    ],
+    "things": [
+     "exhaust valve",
+     "piston",
+     "smoke beads",
+     "exhaust port"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the exhaust valve opens and the rising piston pushes the grey smoke out of the port"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "चार में धक्का सिर्फ़ एक, तो बाकी तीन में पिस्टन कौन चलाता है?",
+   "events": {
+    "चार": {
+     "word": "चार"
+    },
+    "धक्का": {
+     "word": "धक्का"
+    },
+    "बाकी": {
+     "word": "बाकी"
+    },
+    "कौन": {
+     "word": "कौन"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Turn",
+    "place": "a roadside two-wheeler garage: blue corrugated shutter, stacked tyres, the engine opened up on a red engine stand under a hanging lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बाकी",
+      "size": "close"
+     },
+     {
+      "at": "कौन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चार",
+      "what": "the engine cycles through all four strokes quickly"
+     },
+     {
+      "at": "धक्का",
+      "what": "only the power stroke glows orange"
+     },
+     {
+      "at": "बाकी",
+      "what": "the other three strokes darken, the piston still moving through them"
+     },
+     {
+      "at": "कौन",
+      "what": "the camera swings round behind the crank, where something big is hidden"
+     }
+    ],
+    "things": [
+     "cut-open engine",
+     "glowing power stroke",
+     "dark strokes",
+     "crank"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the engine runs through four strokes; only the bang glows, the other three move dark"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "fly",
+   "role": "build",
+   "say": "भारी फ्लाईव्हील धमाके का ज़ोर घूमकर जमा रखता है, बाकी तीन चालें उसी से।",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "फ्लाईव्हील": {
+     "word": "फ्लाईव्हील"
+    },
+    "घूमकर": {
+     "word": "घूमकर"
+    },
+    "बाकी": {
+     "word": "बाकी"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fly",
+    "place": "a mechanic's workbench under a tube light: the same engine opened up, its cylinder cut away so the piston, valves, spark plug and crank show",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ्लाईव्हील",
+      "size": "close"
+     },
+     {
+      "at": "बाकी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "a heavy steel flywheel slides onto the end of the crank"
+     },
+     {
+      "at": "फ्लाईव्हील",
+      "what": "it glows as the blast's push spins it up"
+     },
+     {
+      "at": "घूमकर",
+      "what": "its white mark whirls round"
+     },
+     {
+      "at": "बाकी",
+      "what": "through the three dark strokes it keeps turning and drags the piston up and down"
+     }
+    ],
+    "things": [
+     "flywheel",
+     "crank",
+     "piston",
+     "white mark"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "on the bang the flywheel spins up, then through the three dark strokes its turning drags the piston on"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "kick",
+   "role": "build",
+   "say": "किक भारी क्यों? आप यही फ्लाईव्हील घुमाते हो, दबाने वाली चाल अपने पैर से।",
+   "events": {
+    "किक": {
+     "word": "किक"
+    },
+    "यही": {
+     "word": "यही"
+    },
+    "फ्लाईव्हील": {
+     "word": "फ्लाईव्हील"
+    },
+    "घुमाते": {
+     "word": "घुमाते"
+    },
+    "पैर": {
+     "word": "पैर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Kick",
+    "place": "the tea stall beside the village road: the rider stands on the bike's kick lever, the engine shown see-through",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "यही",
+      "size": "close"
+     },
+     {
+      "at": "घुमाते",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "किक",
+      "what": "the rider stamps down on the kick lever"
+     },
+     {
+      "at": "यही",
+      "what": "the side of the engine turns see-through"
+     },
+     {
+      "at": "फ्लाईव्हील",
+      "what": "the flywheel inside spins with the kick"
+     },
+     {
+      "at": "घुमाते",
+      "what": "the engine catches and exhaust puffs out"
+     },
+     {
+      "at": "पैर",
+      "what": "the rider's foot drives the lever to the bottom and inside the piston climbs, squeezing the charge"
+     }
+    ],
+    "things": [
+     "rider",
+     "kick lever",
+     "see-through engine",
+     "flywheel",
+     "tea stall"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "shows": "the rider's kick spins the flywheel inside, which turns the crank until the engine fires"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "पूरी ताक़त पर मिनट में {fact2} चक्कर, धमाके सेकंड में दर्जनों।",
+   "events": {
+    "पूरी": {
+     "word": "पूरी"
+    },
+    "मिनट": {
+     "word": "मिनट"
+    },
+    "चक्कर": {
+     "word": "चक्कर"
+    },
+    "धमाके": {
+     "word": "धमाके"
+    },
+    "सेकंड": {
+     "word": "सेकंड"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "a village road at morning between mustard fields: a rider on a Splendor-type commuter bike at full throttle, a tea stall ahead",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "मिनट",
+      "size": "close"
+     },
+     {
+      "at": "धमाके",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पूरी",
+      "what": "the rider twists the grip and the bike speeds down the road"
+     },
+     {
+      "at": "मिनट",
+      "what": "the bike passes the board by the stall, its figure of the crank's turns a minute already up and bouncing as the word is said"
+     },
+     {
+      "at": "चक्कर",
+      "what": "the flywheel inside blurs"
+     },
+     {
+      "at": "धमाके",
+      "what": "flashes in the cylinder blink on every second turn as the camera settles close on the engine, the first frame again"
+     },
+     {
+      "at": "सेकंड",
+      "what": "the camera pushes in on the cylinder, its flashes now a fast flicker, the first frame's close view"
+     }
+    ],
+    "things": [
+     "commuter motorcycle",
+     "stall's tin board with the figure",
+     "see-through engine",
+     "flywheel blur"
+    ],
+    "ref": "Hero MotoCorp Splendor+ XTEC India page: 97.2 cc air-cooled single-cylinder four-stroke OHC engine with programmed fuel injection, 5.9 kW at 8000 rpm, bore x stroke 50.0 x 49.5 mm. A four-stroke engine fires once every two crank turns (intake, compression, power, exhaust); the flywheel's stored momentum carries the crank through the three non-power strokes; a kick starter turns the crank and flywheel by foot. Injector shown, no carburettor.",
+    "fig": {
+     "rpm": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
