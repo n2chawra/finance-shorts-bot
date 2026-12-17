@@ -97,6 +97,14 @@ export const Rod: React.FC<{ a: V3; b: V3; r: number; m: THREE.Material; seg?: n
   return <mesh position={mid} quaternion={qq} material={m} castShadow><cylinderGeometry args={[r, r, len, seg]} /></mesh>;
 };
 
+const frontCache = new WeakMap<THREE.Material, THREE.Material>();
+/** the skin as an opaque front-face material (for the cutaway, whose inside gets its own grey) */
+function skinFront(m: THREE.Material): THREE.Material {
+  let f = frontCache.get(m);
+  if (!f) { f = (m as THREE.MeshStandardMaterial).clone(); f.side = THREE.FrontSide; f.transparent = false; f.opacity = 1; f.depthWrite = true; frontCache.set(m, f); }
+  return f;
+}
+
 // ---- the missile ------------------------------------------------------------------------------------------
 
 /** proportions (simplified): body radius 0.34, body from x 0 (nozzle exit) to `nose`; booster from -2.1 to 0 */
@@ -190,9 +198,10 @@ function airX(u: number, pack: number): number {
 /** the air (and burning gas) flowing through the missile, in missile coordinates; `t` a frame clock, `air` the flow
  * rate, `pack` how much the beads bunch in the duct, `fire` turns beads past the fuel ring orange, `still` freezes
  * them at the mouth (a missile standing still: a few beads hang at the intake and don't go in) */
-export const AirBeads: React.FC<{ t: number; air: number; pack?: number; fire?: number; n?: number; still?: number; o?: number; size?: number }> = ({ t, air, pack = 0, fire = 0, n = 150, still = 0, o = 1, size = 1 }) => {
+export const AirBeads: React.FC<{ t: number; air: number; pack?: number; fire?: number; n?: number; still?: number; o?: number; size?: number; vivid?: boolean }> = ({ t, air, pack = 0, fire = 0, n = 150, still = 0, o = 1, size = 1, vivid = false }) => {
   if (o <= 0.02) return null;
-  const white = basic("#f4fbff", 0.95 * o), blue = basic("#bfe2ff", 0.9 * o), hot = basic("#ffb347", 0.95 * o), hotter = basic("#fff0b0", 0.95 * o);
+  // `vivid`: saturated air colours that read on a white body and a pale sky (cyan air, deep blue packed air, orange fire)
+  const white = basic(vivid ? "#2fb4ff" : "#f4fbff", 0.95 * o), blue = basic(vivid ? "#1546d8" : "#bfe2ff", 0.95 * o), hot = basic(vivid ? "#ff7a12" : "#ffb347", 0.95 * o), hotter = basic(vivid ? "#ffd23a" : "#fff0b0", 0.95 * o);
   return (
     <group userData={{ noClip: true }}>
       {Array.from({ length: n }, (_, i) => {
@@ -221,11 +230,27 @@ export const AirBeads: React.FC<{ t: number; air: number; pack?: number; fire?: 
 export const BrahMos: React.FC<{
   t: number; ghost?: number; booster?: boolean; sep?: number; boostFlame?: number; boostBurn?: number; ram?: number; fire?: number; fuel?: number;
   air?: number; pack?: number; fanGhost?: number; still?: number; beads?: number; hit?: number;
-}> = ({ t, ghost = 0, booster = true, sep = -1, boostFlame = 0, boostBurn = 0, ram = 0, fire = 0, fuel = 0, air = 0, pack = 0, fanGhost = 0, still = 0, beads, hit }) => {
+  /** 0..1: a cutaway: the near half (+z) of the skin peels away round the body, showing the inside against the far half */
+  open?: number; beadSize?: number; /** the booster's own cutaway (defaults to `open`) */ boostOpen?: number;
+}> = ({ t, ghost = 0, booster = true, sep = -1, boostFlame = 0, boostBurn = 0, ram = 0, fire = 0, fuel = 0, air = 0, pack = 0, fanGhost = 0, still = 0, beads, hit, open = 0, beadSize = 1, boostOpen }) => {
+  const op = q(open, 20);
+  // the kept arc of the skin, centred on the far side (phi = pi in the lathe frame faces -z)
+  const keep = TAU - Math.PI * op;
+  const cutGeo = useMemo(() => {
+    const pts = [new THREE.Vector2(0.3, 0), new THREE.Vector2(BM.r, 0.35), new THREE.Vector2(BM.r, BM.lip - 0.4), new THREE.Vector2(0.31, BM.lip)];
+    return new THREE.LatheGeometry(pts, 48, Math.PI - keep / 2, keep);
+  }, [keep]);
+  const cutDuct = useMemo(() => {
+    const pts: THREE.Vector2[] = [];
+    for (let i = 0; i <= 40; i++) { const x = (BM.lip * i) / 40; pts.push(new THREE.Vector2(ductR(x), x)); }
+    return new THREE.LatheGeometry(pts, 40, Math.PI - keep / 2, keep);
+  }, [keep]);
+  const innerM = bm("bminner", "#59626b", 0.55, 0.5);
+  const sectM = bm("bmsect", "#d8402c", 0.5, 0.2);
   const skin = useMemo(() => finish(new THREE.MeshStandardMaterial({ map: skinTex(), roughness: 0.45, metalness: 0.15, side: THREE.DoubleSide })), []);
   const g = clamp01(ghost);
   (skin as THREE.MeshStandardMaterial).transparent = g > 0.01;
-  (skin as THREE.MeshStandardMaterial).opacity = 1 - 0.85 * g;
+  (skin as THREE.MeshStandardMaterial).opacity = 1 - 0.9 * g;
   (skin as THREE.MeshStandardMaterial).depthWrite = g < 0.4;
   const showIn = g > 0.05;
   const bump = hit !== undefined && t >= hit && t < hit + 16 ? Math.sin(((t - hit) / 16) * Math.PI) * 0.06 : 0;
@@ -246,7 +271,7 @@ export const BrahMos: React.FC<{
   }, []);
   const dark = bm("bmdark", "#2b2e31", 0.5, 0.6);
   const steelM = bm("bmsteel", "#9aa0a6", 0.35, 0.9, showIn ? 0.95 : 1);
-  const ductM = bm("bmduct", "#b9c0c6", 0.4, 0.7, 0.32 + 0.3 * (1 - g));
+  const ductM = bm("bmduct", "#6f7a84", 0.4, 0.7, 0.5 + 0.3 * (1 - g));
   const chamberM = bm("bmch", "#8d6c55", 0.5, 0.6, 0.45, "#ff7a2a", fire * (0.6 + 0.2 * Math.sin(t * 0.9)));
   const sepK = sep < 0 ? 0 : sep;
   const bX = -sepK * sepK * 0.006 - sepK * 0.05, bY = -sepK * sepK * 0.004, bRot = sepK * 0.035;
@@ -254,38 +279,50 @@ export const BrahMos: React.FC<{
     <group scale={1 + bump}>
       {/* skin (rotated so the lathe's y runs along +x) */}
       <group rotation-z={-Math.PI / 2}>
-        <mesh geometry={bodyGeo} material={skin} castShadow={g < 0.5} />
+        {op > 0.01 ? (
+          <group>
+            <mesh geometry={cutGeo} material={skinFront(skin)} castShadow />
+            <mesh geometry={cutGeo} material={innerM} scale={0.985} />
+            {/* the cut edges, painted red like a technical section, top and bottom */}
+            {[Math.PI - keep / 2, Math.PI + keep / 2].map((ph) => (
+              <mesh key={ph} position={[Math.sin(ph) * (BM.r - 0.01), (BM.lip - 0.05) / 2, Math.cos(ph) * (BM.r - 0.01)]} rotation-y={ph} material={sectM}>
+                <boxGeometry args={[0.012, BM.lip - 0.5, 0.05]} />
+              </mesh>
+            ))}
+            <mesh geometry={cutDuct} material={bm("bmductc", "#3c444c", 0.45, 0.6)} />
+          </group>
+        ) : <mesh geometry={bodyGeo} material={skin} castShadow={g < 0.5} />}
         {/* intake lip, a dark ring */}
         <mesh position={[0, BM.lip, 0]} material={dark}><torusGeometry args={[0.3, 0.025, 10, 40]} /></mesh>
         {/* the central cone, always seen in the mouth */}
         <mesh geometry={coneGeo} material={steelM} />
-        {showIn && <mesh geometry={ductGeo} material={ductM} />}
-        {showIn && (
-          <mesh position={[0, (BM.chamber[0] + BM.chamber[1]) / 2, 0]} material={chamberM}>
-            <cylinderGeometry args={[0.285, 0.285, BM.chamber[1] - BM.chamber[0], 32, 1, true]} />
+        {showIn && op <= 0.01 && <mesh geometry={ductGeo} material={ductM} />}
+        {(showIn || op > 0.01) && (
+          <mesh position={[0, (BM.chamber[0] + BM.chamber[1]) / 2, 0]} material={op > 0.01 ? bm("bmchc", "#5a4232", 0.5, 0.6, 1, "#ff6a1a", fire * (0.8 + 0.2 * Math.sin(t * 0.9))) : chamberM}>
+            <cylinderGeometry args={[0.285, 0.285, BM.chamber[1] - BM.chamber[0], 32, 1, true, op > 0.01 ? Math.PI - keep / 2 : 0, op > 0.01 ? keep : TAU]} />
           </mesh>
         )}
         {/* the fuel ring and its injectors */}
-        {showIn && <mesh position={[0, BM.fuelX, 0]} rotation-x={Math.PI / 2} material={bm("bmfuel", "#c7a046", 0.35, 0.9)}><torusGeometry args={[0.2, 0.022, 10, 32]} /></mesh>}
+        {(showIn || op > 0.01) && <mesh position={[0, BM.fuelX, 0]} rotation-x={Math.PI / 2} material={bm("bmfuel", "#c7a046", 0.35, 0.9)}><torusGeometry args={[0.2, 0.022, 10, 32]} /></mesh>}
         {/* flame holders: three thin V-rings behind the fuel ring */}
-        {showIn && [3.75, 3.6].map((y) => <mesh key={y} position={[0, y, 0]} rotation-x={Math.PI / 2} material={dark}><torusGeometry args={[0.13, 0.012, 8, 28]} /></mesh>)}
+        {(showIn || op > 0.01) && [3.75, 3.6].map((y) => <mesh key={y} position={[0, y, 0]} rotation-x={Math.PI / 2} material={dark}><torusGeometry args={[0.13, 0.012, 8, 28]} /></mesh>)}
         {/* nozzle throat ring */}
         <mesh position={[0, 0.45, 0]} rotation-x={Math.PI / 2} material={dark}><torusGeometry args={[0.18, 0.03, 10, 32]} /></mesh>
         {/* four wings mid-body and four tail fins */}
         {[0, 1, 2, 3].map((i) => (
           <group key={i} rotation-y={(i * TAU) / 4 + TAU / 8}>
-            <mesh position={[0, 3.3, BM.r + 0.2]} material={bm("bmwing", "#e3e5e3", 0.5, 0.15, 1 - 0.7 * g)} castShadow={g < 0.5}><BevelGeometry args={[0.04, 0.9, 0.42]} /></mesh>
-            <mesh position={[0, 0.55, BM.r + 0.26]} material={bm("bmfin", "#d9dbd9", 0.5, 0.15, 1 - 0.7 * g)} castShadow={g < 0.5}><BevelGeometry args={[0.04, 0.7, 0.55]} /></mesh>
+            {!(op > 0.5 && (i === 0 || i === 3)) && <mesh position={[0, 3.3, BM.r + 0.2]} material={bm("bmwing", "#e3e5e3", 0.5, 0.15, 1 - 0.7 * g)} castShadow={g < 0.5}><BevelGeometry args={[0.04, 0.9, 0.42]} /></mesh>}
+            {!(op > 0.5 && (i === 0 || i === 3)) && <mesh position={[0, 0.55, BM.r + 0.26]} material={bm("bmfin", "#d9dbd9", 0.5, 0.15, 1 - 0.7 * g)} castShadow={g < 0.5}><BevelGeometry args={[0.04, 0.7, 0.55]} /></mesh>}
           </group>
         ))}
       </group>
       {/* the ramjet's fuel spray and chamber glow */}
-      {showIn && fuel > 0.02 && Array.from({ length: 36 }, (_, i) => {
+      {(showIn || op > 0.01) && fuel > 0.02 && Array.from({ length: 36 }, (_, i) => {
         const a = (i / 36) * TAU, d = ((t * 0.12 + random(`fs${i}`)) % 1) * 0.5 * fuel;
         return <mesh key={`f${i}`} position={[BM.fuelX - d, Math.cos(a) * (0.2 - d * 0.25), Math.sin(a) * (0.2 - d * 0.25)]} material={basic("#ffe07a", 0.9 * fuel)}><sphereGeometry args={[0.014, 6, 5]} /></mesh>;
       })}
-      {showIn && fire > 0.02 && <Glow at={[2.4, 0, 0]} s={1.6 * fire} color="#ff8a2a" o={0.75 * fire} />}
-      {showIn && fire > 0.02 && <Glow at={[3.3, 0, 0]} s={1.0 * fire} color="#ffd27a" o={0.6 * fire} />}
+      {(showIn || op > 0.01) && fire > 0.02 && <Glow at={[2.4, 0, 0]} s={1.6 * fire} color="#ff8a2a" o={0.75 * fire} />}
+      {(showIn || op > 0.01) && fire > 0.02 && <Glow at={[3.3, 0, 0]} s={1.0 * fire} color="#ffd27a" o={0.6 * fire} />}
       {/* the ghost fan, where a jet engine's fan would sit */}
       {fanGhost > 0.02 && (
         <mesh position={[5.3, 0, 0]} rotation-y={Math.PI / 2}>
@@ -294,13 +331,13 @@ export const BrahMos: React.FC<{
         </mesh>
       )}
       {/* the air */}
-      {(air > 0 || still > 0) && <AirBeads t={t} air={air} pack={pack} fire={fire} still={still} o={beads ?? (showIn ? 1 : 0.7)} />}
+      {(air > 0 || still > 0) && <AirBeads t={t} air={air} pack={pack} fire={fire} still={still} o={beads ?? (showIn || op > 0.01 ? 1 : 0.7)} size={beadSize} vivid={op > 0.01} />}
       {/* the ramjet's flame out of the nozzle */}
       <JetFlame f={t} k={ram} r={0.2} len={3.4} seed="ram" />
       {/* the booster */}
       {booster && (
         <group position={[bX, bY, 0]} rotation-z={bRot}>
-          <BoosterStage t={t} ghost={g} flame={sep < 0 ? boostFlame : Math.max(0, boostFlame * (1 - sepK / 8))} burn={boostBurn} />
+          <BoosterStage t={t} ghost={g} open={boostOpen ?? op} flame={sep < 0 ? boostFlame : Math.max(0, boostFlame * (1 - sepK / 8))} burn={boostBurn} />
           {sep >= 0 && sep < 12 && <Glow at={[0, 0, 0]} s={1.6 * (1 - sep / 12)} color="#fff2c0" o={1 - sep / 12} />}
         </group>
       )}
@@ -309,9 +346,26 @@ export const BrahMos: React.FC<{
 };
 
 /** the solid booster from x 0 back to BM.boost, its nozzle at the end; `burn` 0..1 how far the bore has eaten the grain */
-export const BoosterStage: React.FC<{ t: number; ghost: number; flame: number; burn: number }> = ({ t, ghost, flame, burn }) => {
+export const BoosterStage: React.FC<{ t: number; ghost: number; flame: number; burn: number; open?: number }> = ({ t, ghost, flame, burn, open = 0 }) => {
   const L = -BM.boost;
   const g = clamp01(ghost);
+  const op = q(open, 20);
+  if (op > 0.01) {
+    // the cutaway booster: far half of the case, the propellant's cut face, the bore burning from inside
+    const keep = TAU - Math.PI * op, th0 = Math.PI - keep / 2;
+    const grainR = 0.08 + 0.2 * clamp01(burn);
+    return (
+      <group>
+        <group rotation-z={Math.PI / 2} position={[-L / 2, 0, 0]}>
+          <mesh material={bm("bmbshell", "#e2e4e2", 0.5, 0.15)} castShadow><cylinderGeometry args={[BM.r, BM.r, L, 40, 1, true, th0, keep]} /></mesh>
+          <mesh material={bm("bmgrainc", "#8a6f52", 0.95, 0)}><cylinderGeometry args={[BM.r - 0.03, BM.r - 0.03, L - 0.2, 32, 1, true, th0, keep]} /></mesh>
+          <mesh material={bm("bmborec", "#ff7a2a", 0.6, 0, 1, "#ff5a10", 0.7 + 0.3 * flame + 0.1 * Math.sin(t * 1.3))}><cylinderGeometry args={[grainR, grainR, L - 0.25, 32, 1, true, th0, keep]} /></mesh>
+        </group>
+        <mesh position={[-L - 0.12, 0, 0]} rotation-z={-Math.PI / 2} material={bm("bmnoz", "#3a3d40", 0.45, 0.8)}><cylinderGeometry args={[0.16, 0.26, 0.26, 32, 1, true]} /></mesh>
+        <group position={[-L - 0.25, 0, 0]}><JetFlame f={t} k={flame} r={0.3} len={5.5} seed="bst" /></group>
+      </group>
+    );
+  }
   const shell = bm("bmbshell", "#e2e4e2", 0.5, 0.15, 1 - 0.8 * g);
   const grainR = 0.08 + 0.2 * clamp01(burn);
   return (
@@ -511,7 +565,7 @@ export const SpeedBoard: React.FC<{ at: V3; label: string; text: string; k: numb
     g.strokeStyle = "#f2c230"; g.lineWidth = 10; g.strokeRect(12, 12, 744, 360);
     g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
     fitFont(g, label, 680, 72, 30); g.fillText(label, 384, 92);
-    if (kk > 0) { g.globalAlpha = kk; g.fillStyle = "#f2c230"; fitFont(g, text, 680, 190, 60); g.fillText(text, 384, 250); }
+    if (kk > 0) { g.globalAlpha = kk; g.fillStyle = "#f2c230"; fitFont(g, text, 560, 160, 60); g.fillText(text, 384, 250); }
   });
   return (
     <group position={at} rotation-y={yaw} scale={s}>
@@ -523,10 +577,29 @@ export const SpeedBoard: React.FC<{ at: V3; label: string; text: string; k: numb
 
 // ---- the hangar and the jet engine ------------------------------------------------------------------------
 
+/** polished concrete: slab joints every 2 m, oil stains, tyre marks */
+const floorTex = () => canvasTex("bm-floor", 1024, 1024, (g) => {
+  g.fillStyle = "#a19e97"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 1400; i++) {
+    g.globalAlpha = 0.04 + random(`fl${i}`) * 0.06;
+    g.fillStyle = random(`flc${i}`) > 0.5 ? "#7f7c76" : "#bdbab3";
+    const r = 4 + random(`flr${i}`) * 26;
+    g.beginPath(); g.arc(random(`flx${i}`) * 1024, random(`fly${i}`) * 1024, r, 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 14; i++) {
+    g.globalAlpha = 0.18 + random(`fo${i}`) * 0.15; g.fillStyle = "#4a4742";
+    g.beginPath(); g.ellipse(random(`fox${i}`) * 1024, random(`foy${i}`) * 1024, 14 + random(`fow${i}`) * 50, 8 + random(`foh${i}`) * 30, random(`fot${i}`) * 3, 0, TAU); g.fill();
+  }
+  g.globalAlpha = 0.5; g.strokeStyle = "#6e6b65"; g.lineWidth = 3;
+  for (let x = 0; x <= 1024; x += 128) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); g.beginPath(); g.moveTo(0, x); g.lineTo(1024, x); g.stroke(); }
+  g.globalAlpha = 1;
+}, [8, 8]);
+
 /** an air-force engine hangar: concrete floor with yellow lines, corrugated walls, roof trusses with lamps, a big door
  * open onto a sunny runway behind the engine (toward -z), two tool trolleys */
 export const Hangar: React.FC = () => {
-  const floor = bm("hfloor", "#9c9a94", 0.8, 0.05), wall = bm("hwall", "#6f7a80", 0.6, 0.4), yellow = bm("hyel", "#e9b520", 0.6, 0.1), dark = bm("hdark", "#2e3236", 0.5, 0.5);
+  const floor = useMemo(() => finish(new THREE.MeshStandardMaterial({ map: floorTex(), roughness: 0.78, metalness: 0.05 })), []);
+  const wall = bm("hwall", "#6f7a80", 0.6, 0.4), yellow = bm("hyel", "#e9b520", 0.6, 0.1), dark = bm("hdark", "#2e3236", 0.5, 0.5);
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} material={floor} receiveShadow><planeGeometry args={[60, 60]} /></mesh>
@@ -627,6 +700,72 @@ export const Wisp: React.FC<{ at: V3; k: number; dir?: V3; color?: string; s?: n
         const d = k - i * 3;
         if (d < 0) return null;
         return <mesh key={i} position={[at[0] + dir[0] * d + (random(`w${i}`) - 0.5) * 0.2, at[1] + dir[1] * d, at[2] + dir[2] * d]} material={bm("wisp", color, 1, 0, 0.45 * (1 - u))}><sphereGeometry args={[0.12 * s * (1 + d / 20), 10, 8]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+/** a soft billow texture: a lumpy disc, lit from above, its edge fading */
+const puffTex = () => canvasTex("bm-puff", 256, 256, (g) => {
+  g.clearRect(0, 0, 256, 256);
+  for (let i = 0; i < 14; i++) {
+    const a = random(`pf${i}`) * TAU, d = 30 + random(`pfd${i}`) * 40, r = 40 + random(`pfr${i}`) * 34;
+    const x = 128 + Math.cos(a) * d * 0.8, y = 128 + Math.sin(a) * d * 0.8;
+    const gr = g.createRadialGradient(x, y - r * 0.3, 0, x, y, r);
+    gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.55, "rgba(236,236,234,0.75)"); gr.addColorStop(1, "rgba(190,192,196,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+});
+
+/** exhaust smoke: soft billows laid down along a moving source and left behind, swelling, drifting and thinning.
+ * `emit(frame)` is where the source was at that frame (null: not burning then); `k` 0..1 the whole plume's strength;
+ * `drift` metres a frame the billows move after they are laid down; puffs are born every `life / n` frames */
+export const Plume: React.FC<{ f: number; k: number; emit: (frame: number) => V3 | null; n?: number; life?: number; r0?: number; grow?: number; drift?: V3; color?: string; seed?: string; o?: number }> = ({ f, k, emit, n = 40, life = 80, r0 = 0.5, grow = 0.05, drift = [0, 0.01, 0], color = "#f3f1ec", seed = "pl", o = 0.85 }) => {
+  if (k <= 0.01) return null;
+  const tex = puffTex();
+  const step = life / n;
+  const base = Math.floor(f / step) * step;
+  return (
+    <group userData={{ noClip: true }}>
+      {Array.from({ length: n }, (_, i) => {
+        const born = base - i * step;
+        const age = f - born;
+        if (born < -life) return null;
+        const at = emit(born);
+        if (!at) return null;
+        const u = age / life;
+        const j = (c: string) => (random(`${seed}${c}${Math.round(born)}`) - 0.5);
+        const sz = r0 + grow * age * (0.8 + 0.4 * (j("s") + 0.5));
+        const pos: V3 = [at[0] + drift[0] * age + j("x") * sz * 0.6, at[1] + drift[1] * age + j("y") * sz * 0.4, at[2] + drift[2] * age + j("z") * sz * 0.6];
+        const op = o * k * Math.min(1, age / 3) * (1 - u) ** 1.4;
+        if (op < 0.02) return null;
+        return (
+          <sprite key={i} position={pos} scale={[sz * 2, sz * 2, 1]}>
+            <spriteMaterial map={tex} color={color} transparent opacity={op} depthWrite={false} rotation={j("r") * 6} />
+          </sprite>
+        );
+      })}
+    </group>
+  );
+};
+
+/** a deck of soft clouds far below (sprites of the billow texture, lit white on top, grey beneath), drifting by `shift`
+ * metres along -x; deterministic, wraps within `spread` */
+export const SoftClouds: React.FC<{ y: number; shift: number; n?: number; spread?: number; seed?: string }> = ({ y, shift, n = 90, spread = 220, seed = "sc" }) => {
+  const tex = puffTex();
+  return (
+    <group position={[0, y, 0]}>
+      {Array.from({ length: n }, (_, i) => {
+        const x0 = (random(`${seed}x${i}`) - 0.5) * spread * 2;
+        const x = ((((x0 - shift) % (spread * 2)) + spread * 3) % (spread * 2)) - spread;
+        const z = (random(`${seed}z${i}`) - 0.5) * spread * 2;
+        const s = 14 + random(`${seed}s${i}`) * 26;
+        return (
+          <group key={i} position={[x, (random(`${seed}y${i}`) - 0.5) * 5, z]}>
+            <sprite position={[0, -s * 0.06, 0]} scale={[s * 1.15, s * 0.7, 1]}><spriteMaterial map={tex} color="#b9c3cc" transparent opacity={0.7} depthWrite={false} /></sprite>
+            <sprite scale={[s, s * 0.62, 1]}><spriteMaterial map={tex} color="#ffffff" transparent opacity={0.9} depthWrite={false} rotation={random(`${seed}r${i}`) * 3} /></sprite>
+          </group>
+        );
       })}
     </group>
   );
