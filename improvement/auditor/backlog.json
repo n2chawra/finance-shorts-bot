@@ -1146,7 +1146,7 @@
       "id": "wrk-012",
       "kind": "data",
       "title": "A critical 'main's tests fail' notification stays open for How Tech Works",
-      "detail": "config/channels.json health for how-tech-and-ai-actually-work-chips-ai-p (16:20 UTC 29 Nov) lists the critical reason \"main's tests fail, so no agent branch can merge\", but main is green tonight (pytest 774, workers 244 + typecheck, dashboard tsc + lint) and no file in channels/*/notifications/ carries that title. It is an open Notification row in the database that no agent file resolves. Owner: resolve it on the dashboard. If it reopens, find its source (dedupeKey) in Supabase. Still open on 15 Dec: How Tech Works' health still names it although every check on main passes. Still open on 16 Dec (main green: Python 984, workers 312, dashboard tsc + lint).",
+      "detail": "config/channels.json health for how-tech-and-ai-actually-work-chips-ai-p (16:20 UTC 29 Nov) lists the critical reason \"main's tests fail, so no agent branch can merge\", but main is green tonight (pytest 774, workers 244 + typecheck, dashboard tsc + lint) and no file in channels/*/notifications/ carries that title. It is an open Notification row in the database that no agent file resolves. Owner: resolve it on the dashboard. If it reopens, find its source (dedupeKey) in Supabase. Still open on 15 Dec: How Tech Works' health still names it although every check on main passes. Still open on 16 Dec (main green: Python 984, workers 312, dashboard tsc + lint). Still open on 17 Dec (main green: Python 1,008, workers 314, dashboard tsc + lint).",
       "files": [
         "workers/lib/health-sync.ts"
       ],
@@ -1421,13 +1421,14 @@
       "id": "gen-015",
       "kind": "bug",
       "title": "A malformed animation-calibration.json stops strips, the animator's record and ship",
-      "detail": "generator/animation.py calibration() json.loads the channel's prompts/animation-calibration.json without a guard; offset() runs in short_of_target, calibration_note (strips) and manifest_entry (ship), so one bad edit to that file fails every Short of the channel at those steps. The improver appends to it (guard-checked) so a bad write is unlikely. Fix idea: treat unreadable JSON as no ratings and print a warning, with a test. Not fixed tonight: code from 16 Dec, low.",
+      "detail": "generator/animation.py calibration() json.loads the channel's prompts/animation-calibration.json without a guard; offset() runs in short_of_target, calibration_note (strips) and manifest_entry (ship), so one bad edit to that file fails every Short of the channel at those steps. The improver appends to it (guard-checked) so a bad write is unlikely. Fix idea: treat unreadable JSON as no ratings and print a warning, with a test. Not fixed tonight: code from 16 Dec, low. Fixed 2026-12-18: unreadable JSON now counts as no ratings with a warning on stderr (test: generator/tests/test_animator.py::test_an_unreadable_calibration_counts_as_no_ratings).",
       "files": [
         "generator/animation.py"
       ],
       "severity": "low",
       "found": "2026-12-17",
-      "status": "open"
+      "status": "fixed",
+      "fixed": "2026-12-18"
     },
     {
       "id": "gen-q02",
