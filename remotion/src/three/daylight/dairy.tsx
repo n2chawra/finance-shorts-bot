@@ -276,8 +276,10 @@ export const Pouch: React.FC<{ at: V3; word: string; s?: number; tilt?: number; 
     g.fillStyle = "#f7f8fa"; g.fillRect(0, 0, 256, 512);
     g.fillStyle = "#2a64b8"; g.fillRect(0, 120, 256, 230);
     g.fillStyle = "#e23b2e"; g.fillRect(0, 350, 256, 26);
-    g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; fit(g, word, 220, 110); g.fillText(word, 128, 235);
-    g.fillStyle = "#2a64b8"; for (let i = 0; i < 12; i++) g.fillRect(14 + i * 20, 430, 10, 40);
+  });
+  const label = canvasTex(`dy-pouchlabel-${word}`, 256, 200, (g) => {
+    g.clearRect(0, 0, 256, 200);
+    g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; fit(g, word, 220, 120); g.fillText(word, 128, 100);
   });
   const geo = useMemo(() => {
     const g = new THREE.SphereGeometry(1, 32, 24);
@@ -292,6 +294,7 @@ export const Pouch: React.FC<{ at: V3; word: string; s?: number; tilt?: number; 
   return (
     <group position={[at[0], at[1] + 0.13 * s + hop, at[2]]} rotation-y={yaw} rotation-z={tilt} scale={s}>
       <mesh geometry={geo} scale={[0.09, 0.13, 0.09]} castShadow material={m} />
+      <mesh position={[0, 0.0, 0.0385]}><planeGeometry args={[0.13, 0.1]} /><meshBasicMaterial map={label} transparent toneMapped={false} opacity={o} /></mesh>
       {[-1, 1].map((y) => <mesh key={y} position={[0, y * 0.128, 0]} material={mat("seal", "#e9ecef", 0.5)}><boxGeometry args={[0.1, 0.008, 0.012]} /></mesh>)}
     </group>
   );
