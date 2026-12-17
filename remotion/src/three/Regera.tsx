@@ -31,8 +31,8 @@ const BB: React.FC<{ args: V3; radius?: number; position?: V3; rotation?: V3; ma
 export const REGERA = { len: 4.6, wheelR: 0.36, frontX: 1.4, rearX: -1.35, trackZ: 0.86, engineX: -0.55, drumX: -1.0, gearX: -1.3, seatX: 0.35 };
 
 /** A toothed spur gear facing +z (axis along z): radius `r`, `teeth`, turned by `angle`; `lit` glows its rim. */
-export const ToothGear: React.FC<Group & { r?: number; teeth?: number; angle?: number; width?: number; lit?: number; color?: string }> = ({ r = 0.3, teeth = 18, angle = 0, width = 0.08, lit = 0, color = TECH.amber, ...g }) => {
-  const m = steel("#b9bec6");
+export const ToothGear: React.FC<Group & { r?: number; teeth?: number; angle?: number; width?: number; lit?: number; color?: string; tint?: string }> = ({ r = 0.3, teeth = 18, angle = 0, width = 0.08, lit = 0, color = TECH.amber, tint = "#b9bec6", ...g }) => {
+  const m = steel(tint);
   return (
     <group {...g}>
       <group rotation-z={angle}>
@@ -84,6 +84,7 @@ const MotorDisc: React.FC<Group & { r?: number; lit?: number; spin?: number; axi
   <group {...g} rotation={axis === "x" ? [0, Math.PI / 2, 0] : [0, 0, 0]}>
     <mesh rotation-x={Math.PI / 2} material={paintedMetal("#2d3138")} castShadow><cylinderGeometry args={[r, r, 0.08, 32]} /></mesh>
     {lit > 0.02 && <mesh position={[0, 0, 0.042]} material={glow(TECH.cyan, qz(lit))}><ringGeometry args={[r * 0.7, r * 0.95, 32]} /></mesh>}
+    {lit > 0.02 && <mesh rotation-x={Math.PI / 2} material={glow(TECH.cyan, Math.round(qz(lit) * 0.75 * 10) / 10)}><cylinderGeometry args={[r * 1.06, r * 1.06, 0.11, 32, 1, true]} /></mesh>}
     <group rotation-z={spin} position={[0, 0, 0.043]}>
       <mesh position={[r * 0.45, 0, 0]} material={glow("#ffffff", 0.8)}><boxGeometry args={[r * 0.4, 0.02, 0.004]} /></mesh>
     </group>
@@ -135,13 +136,13 @@ export const RegeraPowertrain: React.FC<RegeraPowertrainProps> = ({ crank = 0, w
       </group>
       {/* the single reduction: a small gear on the drum's output meshing a big one on the axle line */}
       <group position={[REGERA.gearX, y0 - 0.1, 0]} rotation-y={Math.PI / 2}>
-        <ToothGear position={[0, 0.18, 0.0]} r={0.09} teeth={11} angle={drumOut} lit={gearLit} width={0.07} />
-        <ToothGear position={[0, -0.03, 0.0]} r={0.15} teeth={30} angle={-wheel} lit={gearLit} width={0.07} />
-        {clamp > 0.02 && <mesh position={[0, -0.03, 0.05]} material={glow("#ff4040", qz(clamp))}><ringGeometry args={[0.17, 0.2, 36]} /></mesh>}
+        <ToothGear position={[0, 0.31, 0.0]} r={0.11} teeth={11} angle={drumOut} lit={gearLit} width={0.08} tint="#d8a35a" />
+        <ToothGear position={[0, -0.03, 0.0]} r={0.2} teeth={30} angle={-wheel} lit={gearLit} width={0.08} tint="#9fc0d6" />
+        {clamp > 0.02 && <mesh position={[0, -0.03, 0.05]} material={glow("#ff4040", qz(clamp))}><ringGeometry args={[0.22, 0.26, 36]} /></mesh>}
       </group>
       {/* the rear axle and the two wheel motors */}
       <mesh position={[REGERA.rearX, REGERA.wheelR, 0]} rotation-x={Math.PI / 2} material={steel("#9aa0a8")}><cylinderGeometry args={[0.035, 0.035, REGERA.trackZ * 2 - 0.2, 12]} /></mesh>
-      {[-1, 1].map((s) => <MotorDisc key={s} position={[REGERA.rearX, REGERA.wheelR, s * (REGERA.trackZ - 0.28)]} lit={motors} spin={motorSpin} r={0.15} />)}
+      {[-1, 1].map((s) => <MotorDisc key={s} position={[REGERA.rearX, REGERA.wheelR, s * (REGERA.trackZ - 0.28)]} lit={motors} spin={motorSpin} r={0.21} />)}
       {/* the battery behind the seats */}
       <group position={[REGERA.seatX - 0.45, 0.3, 0]}>
         <BB args={[0.22, 0.2, 0.8]} radius={0.03} material={paintedMetal("#1f3a5c")} />
@@ -151,19 +152,127 @@ export const RegeraPowertrain: React.FC<RegeraPowertrainProps> = ({ crank = 0, w
   );
 };
 
-/** A low mid-engine hypercar, nose +x, wheel bottoms at y = 0. `see` turns the body to an x-ray shell; `wheel` turns the
- * wheels; children (put a RegeraPowertrain) ride in its frame. */
-export const RegeraCar: React.FC<Group & { see?: number; wheel?: number; paint?: string }> = ({ see = 0, wheel = 0, paint = "#c9c3b6", children, ...g }) => {
-  const body = see > 0.5 ? xray(TECH.cyan, 0.6) : paintedMetal(paint);
-  const glass = mat("glossy", "#0a0c10");
+// ---- the body (2026-12-17, animator): a lofted hypercar shell instead of three boxes, so it reads as a car at a glance.
+type Prof = [number, number][];
+const lerpProf = (t: Prof, x: number) => {
+  if (x <= t[0]![0]) return t[0]![1];
+  for (let i = 1; i < t.length; i++) {
+    const [x1, v1] = t[i]!; const [x0, v0] = t[i - 1]!;
+    if (x <= x1) { const u = (x - x0) / (x1 - x0); const e = u * u * (3 - 2 * u); return v0 + (v1 - v0) * e; }
+  }
+  return t[t.length - 1]![1];
+};
+const sgnPow = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
+/** A closed loft along x: each section a rounded superellipse of half-width w(x) between yb(x) and yt(x), its top dipped
+ * by dip(x) at the centre (a hood between fenders) and drawn in by `tumble` (the glasshouse leaning in). */
+function loft(xs: number[], w: Prof, yb: Prof, yt: Prof, dip: Prof, tumble = 0.12, e = 0.42, M = 40): THREE.BufferGeometry {
+  const pos: number[] = []; const idx: number[] = [];
+  xs.forEach((x) => {
+    const W = lerpProf(w, x), B = lerpProf(yb, x), T = lerpProf(yt, x), D = lerpProf(dip, x);
+    const yc = (B + T) / 2, hh = (T - B) / 2;
+    for (let j = 0; j < M; j++) {
+      const th = (j / M) * Math.PI * 2;
+      const c = Math.cos(th), sn = Math.sin(th);
+      const up = Math.max(0, sn);
+      const z = W * sgnPow(c, e) * (1 - tumble * up);
+      const y = yc + hh * sgnPow(sn, e) - D * up * (1 - c * c);
+      pos.push(x, y, z);
+    }
+  });
+  const N = xs.length;
+  for (let i = 0; i < N - 1; i++) for (let j = 0; j < M; j++) {
+    const a = i * M + j, b = i * M + ((j + 1) % M), c2 = (i + 1) * M + j, d = (i + 1) * M + ((j + 1) % M);
+    idx.push(a, c2, b, b, c2, d);
+  }
+  // end caps: a fan round each end's centre
+  [0, N - 1].forEach((i, k) => {
+    const x = xs[i]!;
+    const cIdx = pos.length / 3;
+    pos.push(x, (lerpProf(yb, x) + lerpProf(yt, x)) / 2, 0);
+    for (let j = 0; j < M; j++) {
+      const a = i * M + j, b = i * M + ((j + 1) % M);
+      if (k === 0) idx.push(cIdx, b, a); else idx.push(cIdx, a, b);
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+const range = (a: number, b: number, n: number) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
+let BODY: { shell: THREE.BufferGeometry; canopy: THREE.BufferGeometry } | null = null;
+function regeraBody() {
+  if (BODY) return BODY;
+  // the main shell: a long low tub, narrow at the nose, pinched in at the wheels (the arches carry the width there)
+  const shell = loft(range(-2.3, 2.34, 64),
+    [[-2.3, 0.8], [-2.1, 0.86], [-1.8, 0.8], [-1.35, 0.66], [-0.9, 0.82], [-0.3, 0.86], [0.5, 0.86], [1.0, 0.78], [1.4, 0.62], [1.8, 0.66], [2.15, 0.58], [2.34, 0.4]],
+    [[-2.3, 0.24], [-2.0, 0.17], [0, 0.15], [2.0, 0.14], [2.34, 0.17]],
+    [[-2.3, 0.74], [-2.05, 0.82], [-1.5, 0.8], [-0.9, 0.78], [-0.3, 0.7], [0.6, 0.62], [1.4, 0.58], [1.9, 0.5], [2.2, 0.42], [2.34, 0.33]],
+    [[-2.3, 0], [-1.9, 0.05], [-1.2, 0.04], [-0.4, 0.02], [0.6, 0.02], [1.2, 0.08], [1.9, 0.06], [2.34, 0]]);
+  // the canopy: a teardrop cockpit running back into the engine cover
+  const canopy = loft(range(-1.85, 1.1, 40),
+    [[-1.85, 0.2], [-1.4, 0.38], [-0.8, 0.5], [-0.1, 0.58], [0.5, 0.56], [0.9, 0.46], [1.1, 0.3]],
+    [[-1.85, 0.55], [1.1, 0.5]],
+    [[-1.85, 0.84], [-1.3, 0.94], [-0.6, 1.06], [0.0, 1.12], [0.45, 1.06], [0.85, 0.86], [1.1, 0.66]],
+    [[-1.85, 0], [1.1, 0]], 0.22, 0.6, 32);
+  BODY = { shell, canopy };
+  return BODY;
+}
+let ARCH: THREE.BufferGeometry | null = null;
+const archGeo = () => (ARCH ??= new THREE.CylinderGeometry(0.47, 0.47, 0.36, 28, 1, true, Math.PI / 2, Math.PI));
+
+/** A low mid-engine hypercar, nose +x, wheel bottoms at y = 0. `see` turns the body to a ghost shell (its paint faint,
+ * its silhouette lit) so the powertrain shows while the tyres, lights, wing and carbon parts stay solid; `wheel` turns
+ * the wheels; `exhaust` 0..1 glows the tail pipe (the engine running); children (put a RegeraPowertrain) ride in its frame. */
+export const RegeraCar: React.FC<Group & { see?: number; wheel?: number; paint?: string; exhaust?: number }> = ({ see = 0, wheel = 0, paint = "#c9c3b6", exhaust = 0, children, ...g }) => {
+  const { shell, canopy } = regeraBody();
+  // `see` 0..1: the paint fades (to 16% at 1) and from 0.3 on the silhouette lights, so the car stays a car while see-through
+  const fade = qz(c01(see), 10);
+  const ghost = fade >= 0.3;
+  const paintM = fade < 0.05 ? paintedMetal(paint) : mat("glossy", paint, { transparent: true, opacity: Math.round((1 - 0.84 * fade) * 100) / 100, depthWrite: false, metalness: 0.35, roughness: 0.3 });
+  const carbon = fade >= 0.8 ? mat("glossy", "#16181d", { transparent: true, opacity: 0.3, depthWrite: false }) : mat("glossy", "#16181d");
+  const glass = ghost ? xray("#9fdcff", 0.45) : mat("glossy", "#0a0c10");
+  const arch = archGeo();
   return (
     <group {...g}>
-      {/* the body: a wedge of three bevelled blocks and a cabin bubble */}
-      <BB args={[REGERA.len, 0.34, 1.96]} radius={0.14} position={[0, 0.42, 0]} material={body} />
-      <BB args={[1.3, 0.18, 1.7]} radius={0.1} position={[1.6, 0.5, 0]} rotation={[0, 0, -0.12]} material={body} />
-      <BB args={[1.8, 0.22, 1.86]} radius={0.12} position={[-1.2, 0.64, 0]} material={body} />
-      <mesh position={[0.25, 0.72, 0]} scale={[1.25, 0.34, 0.62]} material={see > 0.5 ? xray(TECH.cyan, 0.4) : glass}><sphereGeometry args={[0.7, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
-      <BB args={[0.12, 0.08, 1.8]} radius={0.03} position={[-2.25, 0.9, 0]} material={see > 0.5 ? xray(TECH.cyan, 0.4) : paintedMetal("#1b1d22")} />
+      <mesh geometry={shell} material={paintM} castShadow={!ghost} receiveShadow />
+      {ghost && <mesh geometry={shell} material={xray(TECH.cyan, 0.35)} />}
+      <mesh geometry={canopy} material={glass} castShadow={!ghost} />
+      {/* wheel arches: half shells over each wheel, with a carbon lip */}
+      {[REGERA.frontX, REGERA.rearX].map((x) => [-1, 1].map((s) => (
+        <group key={`a${x}${s}`} position={[x, REGERA.wheelR + 0.02, s * (REGERA.trackZ + 0.02)]} rotation-x={Math.PI / 2}>
+          <mesh geometry={arch} material={paintM} castShadow={!ghost} />
+          {ghost && <mesh geometry={arch} material={xray(TECH.cyan, 0.35)} />}
+          <mesh position={[0, s * 0.18, 0]} rotation-x={-Math.PI / 2} material={carbon}><torusGeometry args={[0.47, 0.018, 6, 28, Math.PI]} /></mesh>
+        </group>
+      )))}
+      {/* front splitter, side skirts, rear diffuser in carbon */}
+      <BB args={[0.42, 0.03, 1.3]} radius={0.012} position={[2.2, 0.13, 0]} material={carbon} />
+      {[-1, 1].map((s) => <BB key={`k${s}`} args={[1.9, 0.07, 0.05]} radius={0.02} position={[0.02, 0.19, s * 0.86]} material={carbon} />)}
+      <BB args={[0.3, 0.06, 1.3]} radius={0.02} position={[-2.2, 0.2, 0]} material={carbon} />
+      {[-0.45, -0.15, 0.15, 0.45].map((z) => <BB key={`d${z}`} args={[0.3, 0.1, 0.02]} radius={0.006} position={[-2.2, 0.26, z]} material={carbon} />)}
+      {/* side air intakes behind the doors */}
+      {[-1, 1].map((s) => <BB key={`i${s}`} args={[0.5, 0.2, 0.06]} radius={0.04} position={[-0.75, 0.52, s * 0.84]} rotation={[0, s * 0.12, 0]} material={carbon} />)}
+      {/* mirrors */}
+      {[-1, 1].map((s) => <BB key={`m${s}`} args={[0.16, 0.08, 0.12]} radius={0.03} position={[0.72, 0.8, s * 0.74]} material={ghost ? carbon : paintedMetal(paint)} />)}
+      {/* headlights: LED strips sweeping round the nose */}
+      {[-1, 1].map((s) => (
+        <group key={`h${s}`} position={[1.98, 0.5, s * 0.5]} rotation={[0, s * 0.45, -0.25]}>
+          <BB args={[0.32, 0.06, 0.22]} radius={0.025} material={mat("glossy", "#0b0d12")} />
+          <mesh position={[0.02, 0.032, 0]} rotation-x={-Math.PI / 2} material={glow("#eaf6ff", 0.95)}><planeGeometry args={[0.26, 0.05]} /></mesh>
+        </group>
+      ))}
+      {/* tail: a red light ring each side and a glowing exhaust in the middle */}
+      {[-1, 1].map((s) => (
+        <mesh key={`t${s}`} position={[-2.31, 0.58, s * 0.55]} rotation-y={Math.PI / 2} material={glow("#ff2a2a", 0.95)}><torusGeometry args={[0.09, 0.02, 8, 28]} /></mesh>
+      ))}
+      <mesh position={[-2.31, 0.58, 0]} rotation-y={Math.PI / 2} material={glow("#ff2a2a", 0.8)}><planeGeometry args={[0.9, 0.025]} /></mesh>
+      <mesh position={[-2.3, 0.36, 0]} rotation-z={Math.PI / 2} material={steel("#b9bec6")}><cylinderGeometry args={[0.07, 0.07, 0.08, 20]} /></mesh>
+      {exhaust > 0.02 && <mesh position={[-2.345, 0.36, 0]} rotation-y={-Math.PI / 2} material={glow("#ff8a3d", qz(exhaust))}><circleGeometry args={[0.055, 20]} /></mesh>}
+      {/* the rear wing on two struts */}
+      {[-1, 1].map((s) => <BB key={`w${s}`} args={[0.06, 0.26, 0.03]} radius={0.01} position={[-2.02, 0.92, s * 0.42]} material={carbon} />)}
+      <BB args={[0.3, 0.035, 1.6]} radius={0.015} position={[-2.04, 1.06, 0]} rotation={[0, 0, 0.1]} material={carbon} />
       {/* wheels */}
       {[REGERA.frontX, REGERA.rearX].map((x) => [-1, 1].map((s) => (
         <Wheel key={`${x}${s}`} position={[x, REGERA.wheelR, s * REGERA.trackZ]} rotation-y={s > 0 ? 0 : Math.PI} angle={(s > 0 ? -1 : 1) * wheel} />
@@ -173,43 +282,75 @@ export const RegeraCar: React.FC<Group & { see?: number; wheel?: number; paint?:
   );
 };
 
-/** The HydraCoup drawn big, cut in half, axis along x: the engine-side impeller at -x, the gear-side turbine at +x.
- * `oil` 0..1 fills it; swirl particles stream across while `inSpin` and `outSpin` differ; `slip` lights the gap amber,
- * `lock` clamps a green clutch ring over both halves; `see` turns the casing to x-ray. */
+/** The HydraCoup drawn big (2026-12-17, animator rework: two fans in a see-through drum), axis along x: the
+ * engine-side impeller at -x (warm) and the gear-side turbine at +x (cool), each a ring of curved blades on a backplate
+ * facing the other across a gap. `see` 0..1 turns the closed steel drum to clear glass; `oil` 0..1 fills it with amber
+ * drops that leave the impeller's blade tips, cross into the turbine at the rim and come back through the middle,
+ * circulating as fast as the halves' speeds differ (no flow once locked); `inSpin` / `outSpin` turn the fans (a bright
+ * blade on each marks it); `slip` lights the gap amber, `lock` slides a green clutch band over both rims. */
+const dsCache = new Map<string, THREE.Material>();
+const twoSided = (color: string, metal = 0.6, rough = 0.35, opacity = 1) => {
+  const key = `${color}|${metal}|${rough}|${opacity}`;
+  let m = dsCache.get(key);
+  if (!m) {
+    m = new THREE.MeshPhysicalMaterial({ color, metalness: metal, roughness: rough, side: THREE.DoubleSide, clearcoat: 0.4, transparent: opacity < 1, opacity, depthWrite: opacity >= 1 });
+    dsCache.set(key, m);
+  }
+  return m;
+};
 export const HydraDrum: React.FC<Group & { inSpin?: number; outSpin?: number; oil?: number; slip?: number; lock?: number; see?: number; f?: number }> = ({ inSpin = 0, outSpin = 0, oil = 0, slip = 0, lock = 0, see = 1, f = 0, ...g }) => {
-  const vane = steel("#c4c9d0");
-  const R = 0.9;
-  const Vanes: React.FC<{ x: number; angle: number; tint: string }> = ({ x, angle, tint }) => (
-    <group position={[x, 0, 0]} rotation-x={angle}>
-      <mesh rotation-z={Math.PI / 2} material={paintedMetal(tint)} castShadow><cylinderGeometry args={[R * 0.92, R * 0.92, 0.06, 48]} /></mesh>
-      {Array.from({ length: 16 }, (_, i) => (
-        <mesh key={i} rotation-x={(i / 16) * Math.PI * 2} position={[x < 0 ? 0.14 : -0.14, 0, 0]} material={vane} castShadow>
-          <boxGeometry args={[0.24, 0.02, R * 1.4]} />
-        </mesh>
-      ))}
-      <mesh position={[x < 0 ? 0.3 : -0.3, 0, 0]} rotation-z={Math.PI / 2} material={steel("#9aa0a8")}><cylinderGeometry args={[0.12, 0.12, 0.12, 20]} /></mesh>
+  void f;
+  const fan = (side: -1 | 1, spin: number, tint: string, mark: string) => (
+    <group position={[side * 0.3, 0, 0]}>
+      <group rotation-x={spin}>
+        {/* backplate (a ring), hub */}
+        <mesh rotation-y={Math.PI / 2} position={[side * 0.02, 0, 0]} material={twoSided(tint, 0.6, 0.3, 0.35)}><ringGeometry args={[0.16, 0.86, 48]} /></mesh>
+        <mesh rotation-z={Math.PI / 2} material={steel("#aab0b8")}><cylinderGeometry args={[0.17, 0.17, 0.26, 24]} /></mesh>
+        {/* curved blades standing off the plate toward the gap */}
+        {Array.from({ length: 16 }, (_, i) => (
+          <group key={i} rotation-x={(i / 16) * Math.PI * 2}>
+            <mesh position={[-side * 0.12, 0.52, 0]} rotation-y={side * 0.5} material={i === 0 ? glow(mark, 0.95) : twoSided("#d3d7dd", 0.85, 0.25)} castShadow>
+              <boxGeometry args={[0.22, 0.66, 0.025]} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+      {/* the shaft out of the drum */}
+      <mesh position={[side * 0.55, 0, 0]} rotation-z={Math.PI / 2} material={steel("#b3b8bf")}><cylinderGeometry args={[0.07, 0.07, 0.7, 16]} /></mesh>
     </group>
   );
-  const n = 40;
+  const op = Math.round((1 - 0.88 * c01(see)) * 20) / 20;
+  const circ = 0.18 * (inSpin - outSpin);
+  const drops: React.ReactNode[] = [];
+  if (oil > 0.02) {
+    const per = 8;
+    for (let sl = 0; sl < 10; sl++) {
+      for (let j = 0; j < per; j++) {
+        if (j / per > oil + 0.001) continue;
+        const u = (((j / per) + circ + sl * 0.37) % 1 + 1) % 1;
+        const ph = u * Math.PI * 2;
+        const x = -0.26 * Math.cos(ph);
+        const r = 0.55 + 0.27 * Math.sin(ph);
+        const w = c01(0.5 + x / 0.4);
+        const a = (sl / 10) * Math.PI * 2 + inSpin * (1 - w) + outSpin * w;
+        drops.push(<mesh key={`${sl}-${j}`} position={[x, Math.cos(a) * r, Math.sin(a) * r]} material={glow("#ffb648", 0.95)}><sphereGeometry args={[0.034, 8, 6]} /></mesh>);
+      }
+    }
+  }
   return (
     <group {...g}>
-      <mesh rotation-z={Math.PI / 2} material={see > 0.02 ? xray(TECH.amber, 0.6) : paintedMetal("#3c4048")}><cylinderGeometry args={[R, R, 1.2, 48, 1, true]} /></mesh>
-      <Vanes x={-0.45} angle={inSpin} tint="#6c727c" />
-      <Vanes x={0.45} angle={outSpin} tint="#4a5160" />
-      {/* the oil: an amber fill and particles that leave the impeller and hit the turbine */}
-      {oil > 0.02 && <mesh rotation-z={Math.PI / 2} material={glow("#ff9d2e", qz(0.18 * oil, 20))}><cylinderGeometry args={[R * 0.9, R * 0.9, 1.0, 40]} /></mesh>}
-      {oil > 0.02 && Array.from({ length: n }, (_, i) => {
-        const u = (i / n + f * 0.012) % 1;
-        const a = (i * 2.399) + inSpin * (1 - u) + outSpin * u;
-        const rr = R * (0.45 + 0.35 * Math.sin(u * Math.PI));
-        return (
-          <mesh key={i} position={[-0.35 + 0.7 * u, Math.cos(a) * rr, Math.sin(a) * rr]} material={glow("#ffc25a", qz(oil * (0.5 + 0.5 * slip)))}>
-            <sphereGeometry args={[0.03, 8, 6]} />
-          </mesh>
-        );
-      })}
-      {slip > 0.02 && <mesh rotation-y={Math.PI / 2} material={glow(TECH.amber, qz(slip))}><ringGeometry args={[R * 0.5, R * 0.95, 48]} /></mesh>}
-      {lock > 0.02 && <mesh rotation-y={Math.PI / 2} scale={[0.3 + 0.7 * c01(lock), 0.3 + 0.7 * c01(lock), 1]} material={glow("#7dffb0", qz(lock))}><torusGeometry args={[R * 1.02, 0.05, 10, 48]} /></mesh>}
+      {fan(-1, inSpin, "#9a7a52", TECH.amber)}
+      {fan(1, outSpin, "#4f6a86", TECH.cyan)}
+      {drops}
+      {/* the drum: steel when closed, clear glass with lit rims when `see` */}
+      <mesh rotation-z={Math.PI / 2} material={op >= 1 ? twoSided("#4a4f58", 0.7, 0.35) : twoSided("#9fb4c8", 0.2, 0.1, op)}><cylinderGeometry args={[0.95, 0.95, 0.9, 48, 1, true]} /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.45, 0, 0]} rotation-y={Math.PI / 2} material={see > 0.3 ? glow("#9fdcff", 0.7) : steel("#5a6068")}><torusGeometry args={[0.95, 0.018, 6, 64]} /></mesh>)}
+      {slip > 0.02 && <mesh rotation-y={Math.PI / 2} material={glow(TECH.amber, qz(slip))}><torusGeometry args={[0.9, 0.035, 8, 64]} /></mesh>}
+      {lock > 0.02 && (
+        <group position={[-0.5 * (1 - c01(lock)), 0, 0]}>
+          <mesh rotation-z={Math.PI / 2} material={glow("#7dffb0", Math.round(qz(lock) * 0.35 * 10) / 10)}><cylinderGeometry args={[0.99, 0.99, 0.75 * c01(lock) + 0.05, 48, 1, true]} /></mesh>
+        </group>
+      )}
     </group>
   );
 };
