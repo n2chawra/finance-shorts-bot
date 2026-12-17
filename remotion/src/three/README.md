@@ -343,6 +343,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    beams, boxes, `ruler` up the left upright to `rulerTop`, `hideBox`), `CardBox` (`outline`), `ViewCones` (camera cones
    fanning round a head, `hit` one), `Footprints` (shoe prints landing on their frames, `fade`) and `FloorScale` (`press`,
    `SCALE_READOUT`). Illustrations, not to scale.
+8w. **Regera** — `Regera.tsx` (2026-12-17, for v-20261217-22): `RegeraCar` (a low mid-engine hypercar, nose toward +x, wheel
+   bottoms at y = 0: a wedge body that turns to an x-ray shell on `see`, wheels on `wheel`, children in its frame), `RegeraPowertrain`
+   (twin-bank engine with eight pistons on `crank`, a crank motor disc, the HydraCoup drum with `drumIn`/`drumOut`, `slip`, `locked`,
+   the one reduction gear pair at the rear axle `gearLit`, two wheel motors and a battery `motors`/`motorSpin`/`battery`, `clamp` a red
+   lock ring, `engineGlow`, `drumSee`), `HydraDrum` (the HydraCoup big and cut in half: impeller and turbine vanes at `inSpin`/`outSpin`,
+   `oil` fill with swirl particles crossing, `slip` gap glow, `lock` clutch ring), `ToothGear` (a toothed gear facing +z) and `GearStack`
+   (a row of small gears), `REGERA` (dimensions). From Koenigsegg's Direct Drive page. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
