@@ -16,3 +16,12 @@ Delhi's December day shrinks to Moscow's 7 hours, Kanyakumari ends above Leh, Sr
 top above Reykjavik, the Arctic Circle just over it. Same pattern as lessons.md 2 (beat 2 as a setup or a count).
 Think: in a swap, ask what each named place now lines up with and what changes for the people living there; the
 degrees are the code's inputs, not lines to speak.
+
+## 2. size_battle: settle the land contest, then turn it to what the land holds
+Seen in: v-20261218-61 (India vs eight Southeast Asian countries; story 6.14 → 8.14). The first draft was a plain
+fill-the-outline race that ended on "इन दोनों की ज़मीन, पूरे राजस्थान से 3.5× बड़ी!": a measurement with no one in it,
+the version every countryballs viewer has seen. The rewrite kept the race, then flipped it: "ज़मीन में ये आगे, पर
+लोग?" → "इतनी ज़मीन पर, लोग भारत के आधे भी नहीं, बस 48%!". Same turn as v-20261209-63 (Africa, people payoff, 52.1%
+stayed); against them v-20261210-62 (Mexico and Central America, a size race to the end, 36.4%, the month's lowest).
+Think: in a size contest, once the land answer is in, ask what that land means for people (how many live on it,
+India's own count) and land that as the payoff; the area is the setup, not the wow.
