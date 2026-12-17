@@ -1,8 +1,9 @@
 {
  "claudeCode": {
-  "latest": "2.1.350",
-  "checked": "2026-12-17",
+  "latest": "2.1.352",
+  "checked": "2026-12-18",
   "notes": [
+   "2.1.351-2.1.352 (new since 2.1.350, checked 2026-12-18): 2.1.352 adds /code-review --stack, parameter-level allow/deny rules for MCP tools and a pluginRedirects managed setting; 2.1.351 bug fixes. Nothing for the pipeline to change.",
    "2.1.348-2.1.350 (new since 2.1.347, checked 2026-12-17): 2.1.349 raises the default concurrent subagents from 20 to 64, adds a beta for MCP server event subscriptions, a Claude API docs search plugin and a setting for the web-search model; 2.1.348 hook attachments and a ~/.claude.json backup restore; 2.1.350 bug fixes. Nothing for the pipeline to change (our runs use a handful of subagents; Pro plan unchanged).",
    "No release since 2.1.347 (checked 2026-12-16). Nothing to change.",
    "2.1.347 (new, checked 2026-12-15): fixes cloud scheduled tasks shown completed when Claude ended on a question, subagent restarts after stop and .md writes, skills from MCP servers on Bedrock/Vertex/Foundry, $N placeholders one digit. Nothing for the pipeline to change.",
