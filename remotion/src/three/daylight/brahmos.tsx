@@ -535,7 +535,9 @@ export const Hangar: React.FC = () => {
       <mesh position={[-11, 5, -9]} material={wall} receiveShadow><boxGeometry args={[10, 10, 0.2]} /></mesh>
       <mesh position={[11, 5, -9]} material={wall} receiveShadow><boxGeometry args={[10, 10, 0.2]} /></mesh>
       <mesh position={[0, 8.6, -9]} material={wall}><boxGeometry args={[12, 2.8, 0.2]} /></mesh>
-      <mesh position={[0, 3.6, -30]} material={basic("#cfe2f2")}><planeGeometry args={[60, 30]} /></mesh>
+      <mesh position={[0, 3.6, -30]} material={basic("#8fb4d4")}><planeGeometry args={[60, 30]} /></mesh>
+      {Array.from({ length: 6 }, (_, i) => <mesh key={`hl${i}`} position={[-25 + i * 10, 0, -29]} scale={[7, 2.2 + random(`hl${i}`) * 2, 2]} material={bm("hill", "#7d8f6a", 1, 0)}><sphereGeometry args={[1, 16, 8, 0, TAU, 0, Math.PI / 2]} /></mesh>)}
+      <mesh position={[-12, 5, 1]} material={bm("hpanel", "#58636a", 0.6, 0.4)}><boxGeometry args={[0.1, 4, 6]} /></mesh>
       <mesh position={[0, 0.02, -20]} rotation-x={-Math.PI / 2} material={bm("hrun", "#5d5e5f", 0.85, 0.05)}><planeGeometry args={[60, 22]} /></mesh>
       {[-6, 0, 6].map((x) => <mesh key={x} position={[x, 0.03, -20]} rotation-x={-Math.PI / 2} material={basic("#f2f2ee")}><planeGeometry args={[3, 0.3]} /></mesh>)}
       {/* side walls and roof trusses with lamps */}
