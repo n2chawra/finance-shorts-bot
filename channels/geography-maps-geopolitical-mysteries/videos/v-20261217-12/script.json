@@ -1,0 +1,1125 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 72913,
+  "story": "your_country",
+  "shape": "find-yours",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "atlas",
+    "key": "E",
+    "bpm": 90,
+    "look": {
+      "stage": "night",
+      "header": "neon",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "30-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "challenge",
+  "cta": "Crowded or empty: which is your country? Comment",
+  "feed_id": "2026-12-15-find-yours-density",
+  "facts": [
+    {
+      "label": "Monaco's population density, people per sq. km of land area",
+      "value": 18536.9,
+      "unit": "count",
+      "as_of": "2024",
+      "source": "World Bank",
+      "url": "https://data.worldbank.org/indicator/EN.POP.DNST?locations=MC",
+      "latest": true,
+      "checked": "2026-12-15"
+    },
+    {
+      "label": "Bangladesh's population density, people per sq. km of land area",
+      "value": 1333.4,
+      "unit": "count",
+      "as_of": "2024",
+      "source": "World Bank",
+      "url": "https://data.worldbank.org/indicator/EN.POP.DNST?locations=BD",
+      "latest": true,
+      "checked": "2026-12-15"
+    },
+    {
+      "label": "Mongolia's population density, people per sq. km of land area",
+      "value": 2.3,
+      "unit": "count",
+      "as_of": "2024",
+      "source": "World Bank",
+      "url": "https://data.worldbank.org/indicator/EN.POP.DNST?locations=MN",
+      "latest": true,
+      "checked": "2026-12-15"
+    },
+    {
+      "label": "United States' population density, people per sq. km of land area",
+      "value": 37.2,
+      "unit": "count",
+      "as_of": "2024",
+      "source": "World Bank",
+      "url": "https://data.worldbank.org/indicator/EN.POP.DNST?locations=US",
+      "latest": true,
+      "checked": "2026-12-15"
+    },
+    {
+      "label": "World population, total",
+      "value": 8140897523,
+      "unit": "count",
+      "as_of": "2024",
+      "source": "World Bank",
+      "url": "https://fred.stlouisfed.org/data/SPPOPTOTLWLD",
+      "checked": "2026-12-17"
+    },
+    {
+      "label": "United States' land area in square kilometres",
+      "value": 9147420,
+      "unit": "count",
+      "as_of": "2023",
+      "source": "World Bank",
+      "url": "https://datahub.io/world-development-indicators/ag.lnd.totl.k2",
+      "checked": "2026-12-17"
+    }
+  ],
+  "maths": [
+    {
+      "name": "w",
+      "kind": "share",
+      "total": 8140897523,
+      "parts": 9147420,
+      "facts": {
+        "total": 5,
+        "parts": 6
+      }
+    },
+    {
+      "name": "bd",
+      "kind": "share",
+      "total": 1333.4,
+      "parts": 1,
+      "facts": {
+        "total": 2
+      }
+    },
+    {
+      "name": "x",
+      "kind": "compare",
+      "a": "bd.total",
+      "b": "w.per_part"
+    }
+  ],
+  "tables": [
+    {
+      "name": "dens",
+      "label": "People per square km of land",
+      "unit": "count",
+      "as_of": "2024",
+      "source": "World Bank",
+      "url": "https://data.worldbank.org/indicator/EN.POP.DNST",
+      "values": {
+        "Afghanistan": 65.4,
+        "Albania": 86.8,
+        "Algeria": 19.7,
+        "American Samoa": 235,
+        "Andorra": 175.1,
+        "Angola": 30.4,
+        "Antigua and Barb.": 213.0,
+        "Argentina": 16.7,
+        "Armenia": 107.6,
+        "Aruba": 600.0,
+        "Australia": 3.5,
+        "Austria": 111.2,
+        "Azerbaijan": 123.4,
+        "Bahamas": 40.1,
+        "Bahrain": 1985.8,
+        "Bangladesh": 1333.4,
+        "Barbados": 655.4,
+        "Belarus": 45.0,
+        "Belgium": 388.9,
+        "Belize": 18.3,
+        "Benin": 128.3,
+        "Bermuda": 1197.0,
+        "Bhutan": 20.8,
+        "Bolivia": 11.4,
+        "Bosnia and Herz.": 61.8,
+        "Botswana": 4.4,
+        "Brazil": 25.4,
+        "British Virgin Is.": 261.4,
+        "Brunei": 87.8,
+        "Bulgaria": 59.3,
+        "Burkina Faso": 86.1,
+        "Burundi": 547.0,
+        "Cabo Verde": 130.2,
+        "Cambodia": 99.9,
+        "Cameroon": 61.6,
+        "Canada": 4.7,
+        "Cayman Is.": 310.2,
+        "Central African Rep.": 8.6,
+        "Chad": 16.1,
+        "Chile": 26.6,
+        "China": 150.1,
+        "Colombia": 47.7,
+        "Comoros": 463.5,
+        "Dem. Rep. Congo": 48.2,
+        "Congo": 18.5,
+        "Costa Rica": 101.5,
+        "Côte d'Ivoire": 100.4,
+        "Croatia": 69.1,
+        "Cuba": 105.8,
+        "Curaçao": 351.3,
+        "Cyprus": 147.0,
+        "Czechia": 141.3,
+        "Denmark": 149.4,
+        "Djibouti": 50.4,
+        "Dominica": 88.2,
+        "Dominican Rep.": 237.1,
+        "Ecuador": 73.0,
+        "Egypt": 117.1,
+        "El Salvador": 305.9,
+        "Eq. Guinea": 67.5,
+        "Eritrea": 29.3,
+        "Estonia": 32.1,
+        "Ethiopia": 117.7,
+        "Faeroe Is.": 39.9,
+        "Fiji": 50.7,
+        "Finland": 18.5,
+        "France": 127.2,
+        "Fr. Polynesia": 80.0,
+        "Gabon": 9.9,
+        "Gambia": 272.7,
+        "Georgia": 66.7,
+        "Germany": 239.0,
+        "Ghana": 151.3,
+        "Greece": 80.7,
+        "Greenland": 0.1,
+        "Grenada": 340.7,
+        "Guam": 310.1,
+        "Guatemala": 171.8,
+        "Guinea": 60.0,
+        "Guinea-Bissau": 78.3,
+        "Guyana": 3.9,
+        "Haiti": 427.2,
+        "Honduras": 96.8,
+        "Hungary": 104.8,
+        "Iceland": 3.8,
+        "India": 488.0,
+        "Indonesia": 149.8,
+        "Iran": 56.4,
+        "Iraq": 106.1,
+        "Ireland": 78.3,
+        "Isle of Man": 147.0,
+        "Israel": 462.2,
+        "Italy": 199.4,
+        "Jamaica": 262.2,
+        "Japan": 340.1,
+        "Jordan": 130.1,
+        "Kazakhstan": 7.6,
+        "Kenya": 97.2,
+        "Kiribati": 165.9,
+        "North Korea": 220.1,
+        "South Korea": 530.2,
+        "Kuwait": 274.8,
+        "Kyrgyzstan": 37.7,
+        "Laos": 33.7,
+        "Latvia": 30.0,
+        "Lebanon": 567.5,
+        "Lesotho": 77.0,
+        "Liberia": 58.3,
+        "Libya": 4.2,
+        "Liechtenstein": 252.8,
+        "Lithuania": 46.1,
+        "Luxembourg": 263.0,
+        "Madagascar": 54.9,
+        "Malawi": 229.7,
+        "Malaysia": 108.2,
+        "Maldives": 1771.1,
+        "Mali": 20.1,
+        "Malta": 1805.0,
+        "Marshall Is.": 207.4,
+        "Mauritania": 5.0,
+        "Mauritius": 622.9,
+        "Mexico": 67.3,
+        "Micronesia": 161.4,
+        "Moldova": 83.5,
+        "Monaco": 18536.9,
+        "Mongolia": 2.3,
+        "Montenegro": 46.4,
+        "Morocco": 85.3,
+        "Mozambique": 44.0,
+        "Myanmar": 83.5,
+        "Namibia": 3.7,
+        "Nauru": 568.9,
+        "Nepal": 206.8,
+        "Netherlands": 534.4,
+        "New Caledonia": 15.8,
+        "New Zealand": 20.1,
+        "Niger": 21.3,
+        "Nigeria": 255.5,
+        "Macedonia": 72.3,
+        "N. Mariana Is.": 96.9,
+        "Norway": 15.3,
+        "Oman": 17.1,
+        "Pakistan": 326.0,
+        "Palau": 38.5,
+        "Panama": 60.9,
+        "Papua New Guinea": 23.4,
+        "Paraguay": 17.5,
+        "Peru": 26.7,
+        "Philippines": 388.5,
+        "Poland": 119.4,
+        "Portugal": 116.7,
+        "Puerto Rico": 361.1,
+        "Qatar": 248.7,
+        "Romania": 82.8,
+        "Russia": 8.8,
+        "Rwanda": 599.9,
+        "Samoa": 78.4,
+        "San Marino": 555.2,
+        "São Tomé and Principe": 245.3,
+        "Saudi Arabia": 16.4,
+        "Senegal": 96.1,
+        "Serbia": 75.2,
+        "Seychelles": 265.5,
+        "Sierra Leone": 119.7,
+        "Singapore": 8329.0,
+        "Sint Maarten": 1275,
+        "Slovakia": 112.8,
+        "Slovenia": 105.7,
+        "Solomon Is.": 29.3,
+        "Somalia": 30.3,
+        "South Africa": 52.8,
+        "S. Sudan": 18.9,
+        "Spain": 97.8,
+        "Sri Lanka": 354.3,
+        "St. Kitts and Nevis": 179.5,
+        "Saint Lucia": 294.7,
+        "St-Martin": 493,
+        "St. Vin. and Gren.": 258.7,
+        "Sudan": 27.0,
+        "Suriname": 4.0,
+        "Sweden": 26.0,
+        "Switzerland": 227.9,
+        "Syria": 134.4,
+        "Tajikistan": 76.3,
+        "Tanzania": 77.6,
+        "Thailand": 140.3,
+        "Timor-Leste": 94.2,
+        "Togo": 154.6,
+        "Tonga": 144.7,
+        "Trinidad and Tobago": 266.8,
+        "Tunisia": 79.0,
+        "Turkey": 111.1,
+        "Turkmenistan": 15.9,
+        "Turks and Caicos Is.": 49.1,
+        "Uganda": 249.4,
+        "Ukraine": 65.3,
+        "United Arab Emirates": 154.7,
+        "United Kingdom": 286.4,
+        "United States of America": 37.2,
+        "Uruguay": 19.4,
+        "Uzbekistan": 82.9,
+        "Vanuatu": 26.9,
+        "Venezuela": 32.2,
+        "Vietnam": 322.2,
+        "U.S. Virgin Is.": 299.9,
+        "Yemen": 76.9,
+        "Zambia": 28.7,
+        "Zimbabwe": 43.0
+      },
+      "bins": 5
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 3.0,
+    "words": "Not India. Not *China*.",
+    "figure": "{fact2}",
+    "tag": "People per km²",
+    "angle": "claim",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "eski_eO82xk",
+        "views": 519000,
+        "what": "the plan's demand video: a world map of countries coloured by population density"
+      }
+    ],
+    "pattern": "the coloured world map is the subject; ours is close on South Asia with the dark mystery country between India and China"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "One big country is packed tighter than almost anywhere on Earth.",
+      "events": {
+        "big": {
+          "word": "big"
+        },
+        "packed": {
+          "word": "packed"
+        },
+        "earth": {
+          "word": "Earth"
+        },
+        "tighter": {
+          "word": "tighter"
+        },
+        "anywhere": {
+          "word": "anywhere"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": "close on South Asia, every country already coloured by how crowded it is: India and China in red, one darker country between them under a question mark",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "anywhere",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "big",
+            "what": "a deep red country between India and China pulses under a big question mark"
+          },
+          {
+            "at": "packed",
+            "what": "a crowd of tiny people pours into it and fills it"
+          },
+          {
+            "at": "tighter",
+            "what": "a second wave of people squeezes in between the first"
+          },
+          {
+            "at": "anywhere",
+            "what": "the colours start sweeping out from the dark country across the neighbours"
+          },
+          {
+            "at": "earth",
+            "what": "the camera eases back as the colours finish sweeping across Asia"
+          }
+        ],
+        "things": [
+          "South Asia coloured by crowding",
+          "a question mark",
+          "tiny people pouring in"
+        ],
+        "data": "@table.dens",
+        "moment": "none: the hook names the places; the land doesn't change"
+      },
+      "scene": "directed",
+      "speaker": "narrator"
+    },
+    {
+      "id": "notthese",
+      "role": "promise",
+      "say": "And it isn't India or China.",
+      "events": {
+        "it": {
+          "word": "it"
+        },
+        "india": {
+          "word": "India"
+        },
+        "china": {
+          "word": "China"
+        }
+      },
+      "params": {
+        "component": "NotThese",
+        "place": "close on South Asia: India and China either side of the dark country, each crossed out",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "india",
+            "size": "medium"
+          },
+          {
+            "at": "china",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "it",
+            "what": "the dark country under the question mark pulses and its people jostle"
+          },
+          {
+            "at": "india",
+            "what": "India traces round in its flag and a NO cross stamps on it"
+          },
+          {
+            "at": "china",
+            "what": "China traces round in its flag and a NO cross stamps on it"
+          }
+        ],
+        "things": [
+          "India and China in their flags",
+          "two NO crosses",
+          "the dark country with its question mark"
+        ],
+        "data": "@table.dens",
+        "moment": "none: the hook names the places; the land doesn't change"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match"
+    },
+    {
+      "id": "legend",
+      "role": "build",
+      "say": "Darker means more people per square kilometre, and this one beats both. Find yours.",
+      "events": {
+        "darker": {
+          "word": "Darker"
+        },
+        "people": {
+          "word": "people"
+        },
+        "kilometre": {
+          "word": "kilometre"
+        },
+        "this": {
+          "word": "this"
+        },
+        "both": {
+          "word": "both"
+        },
+        "yours": {
+          "word": "yours"
+        }
+      },
+      "params": {
+        "component": "Legend",
+        "place": "the same South Asia map, the dark country under its question mark, then pulling out over the whole coloured world",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "yours",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "darker",
+            "what": "the legend card drops in at the top, pale to dark"
+          },
+          {
+            "at": "people",
+            "what": "the legend's rows drop in one by one as tiny people fill the darkest swatch"
+          },
+          {
+            "at": "kilometre",
+            "what": "a square-kilometre tile lights on the dark country under the question mark"
+          },
+          {
+            "at": "this",
+            "what": "the question mark punches over the dark country as its tile fills"
+          },
+          {
+            "at": "both",
+            "what": "the dark country deepens past India and China, both of which pale beside it"
+          },
+          {
+            "at": "yours",
+            "what": "the camera pulls out, the colours sweep across every continent and a FIND YOURS lens glides onto the map"
+          }
+        ],
+        "things": [
+          "the legend card",
+          "the whole world coloured",
+          "a FIND YOURS lens"
+        ],
+        "data": "@table.dens",
+        "moment": "none: a legend is read; the land doesn't change"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match"
+    },
+    {
+      "id": "usa",
+      "role": "build",
+      "say": "And America? Just {fact4} per square kilometre.",
+      "events": {
+        "america": {
+          "word": "America"
+        },
+        "just": {
+          "word": "Just"
+        },
+        "kilometre": {
+          "word": "kilometre"
+        }
+      },
+      "params": {
+        "component": "Usa",
+        "place": "close on North America, the US pale under a counter sign",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "just",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "america",
+            "what": "the camera whips to North America and the US traces round in its flag"
+          },
+          {
+            "at": "just",
+            "what": "a counter sign drops on the US and rolls up to the figure"
+          },
+          {
+            "at": "kilometre",
+            "what": "a handful of tiny people scatter far apart across the plains"
+          }
+        ],
+        "things": [
+          "North America coloured",
+          "the US in its flag",
+          "a counter sign",
+          "a few tiny people far apart"
+        ],
+        "fig": {
+          "us": "{fact4}"
+        },
+        "data": "@table.dens",
+        "moment": "none: a value is shown; the land doesn't change",
+        "studied": "map-whip-transition"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "whip"
+    },
+    {
+      "id": "empty",
+      "role": "build",
+      "say": "Canada and Australia are paler, and Mongolia, the emptiest nation, has just {fact3}.",
+      "events": {
+        "canada": {
+          "word": "Canada"
+        },
+        "australia": {
+          "word": "Australia"
+        },
+        "mongolia": {
+          "word": "Mongolia"
+        },
+        "emptiest": {
+          "word": "emptiest"
+        },
+        "paler": {
+          "word": "paler"
+        },
+        "nation": {
+          "word": "nation"
+        },
+        "just": {
+          "word": "just"
+        }
+      },
+      "params": {
+        "component": "Empty",
+        "place": [
+          "Canada and Australia called out on the pale map",
+          "close on Mongolia's empty steppe between Russia and China"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "australia",
+            "size": "medium"
+          },
+          {
+            "at": "mongolia",
+            "size": "medium"
+          },
+          {
+            "at": "nation",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "canada",
+            "what": "Canada traces round in its flag and its callout card pops up with its value"
+          },
+          {
+            "at": "australia",
+            "what": "Australia traces round in its flag and its callout card pops up with its value"
+          },
+          {
+            "at": "paler",
+            "what": "both flags fade back to their pale colours as the rest dims"
+          },
+          {
+            "at": "mongolia",
+            "what": "the camera flies to Mongolia, which traces round in its flag"
+          },
+          {
+            "at": "emptiest",
+            "what": "a lone herder rides out onto the empty steppe"
+          },
+          {
+            "at": "nation",
+            "what": "the steppe stretches out empty around him as the camera eases in"
+          },
+          {
+            "at": "just",
+            "what": "a sign drops over him and its figure rolls up"
+          }
+        ],
+        "things": [
+          "Canada and Australia callouts",
+          "Mongolia in its flag",
+          "a lone herder on a horse",
+          "a figure sign"
+        ],
+        "fig": {
+          "mn": "{fact3}"
+        },
+        "data": "@table.dens",
+        "moment": "none: values are shown; the land doesn't change"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match"
+    },
+    {
+      "id": "europe",
+      "role": "build",
+      "say": "Europe runs darker: Britain is more crowded than China.",
+      "events": {
+        "europe": {
+          "word": "Europe"
+        },
+        "darker": {
+          "word": "darker"
+        },
+        "britain": {
+          "word": "Britain"
+        },
+        "crowded": {
+          "word": "crowded"
+        },
+        "china": {
+          "word": "China"
+        }
+      },
+      "params": {
+        "component": "Europe",
+        "place": "close on western Europe, Britain in deep orange",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "britain",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "europe",
+            "what": "the camera glides to Europe"
+          },
+          {
+            "at": "darker",
+            "what": "Europe's colours deepen as the dim lifts"
+          },
+          {
+            "at": "britain",
+            "what": "Britain traces round in its flag and its callout pops up with its value"
+          },
+          {
+            "at": "crowded",
+            "what": "a crowd of tiny people packs onto Britain"
+          },
+          {
+            "at": "china",
+            "what": "a China callout swings in beside Britain's, paler, its value smaller than Britain's"
+          }
+        ],
+        "things": [
+          "western Europe coloured",
+          "Britain in its flag",
+          "a Britain callout",
+          "a packed crowd",
+          "a China callout"
+        ],
+        "data": "@table.dens",
+        "moment": "none: values are shown; the land doesn't change"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match"
+    },
+    {
+      "id": "tiny",
+      "role": "turn",
+      "say": "Darkest of all? Monaco and Singapore, whole countries that are one city.",
+      "events": {
+        "darkest": {
+          "word": "Darkest"
+        },
+        "monaco": {
+          "word": "Monaco"
+        },
+        "singapore": {
+          "word": "Singapore"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "city": {
+          "word": "city"
+        }
+      },
+      "params": {
+        "component": "Tiny",
+        "place": "magnifying lenses over the darkest specks: Monaco a dark dot on the French Riviera, then Singapore at the tip of Malaysia",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "monaco",
+            "size": "close"
+          },
+          {
+            "at": "singapore",
+            "size": "close"
+          },
+          {
+            "at": "city",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "darkest",
+            "what": "the darkest dots across the map flash"
+          },
+          {
+            "at": "monaco",
+            "what": "a magnifying glass opens over the Riviera: Monaco in its flag, people packed shoulder to shoulder inside"
+          },
+          {
+            "at": "singapore",
+            "what": "the camera flies to Singapore and the glass shows it in its flag, packed the same"
+          },
+          {
+            "at": "whole",
+            "what": "the people inside the glass jostle tighter"
+          },
+          {
+            "at": "city",
+            "what": "city towers rise to fill the glass edge to edge as the camera eases back"
+          }
+        ],
+        "things": [
+          "dark dots on the map",
+          "a magnifying lens",
+          "Monaco and Singapore in their flags",
+          "a packed crowd",
+          "city towers"
+        ],
+        "data": "@table.dens",
+        "moment": "none: a value is shown; the land doesn't change"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match"
+    },
+    {
+      "id": "bangladesh",
+      "role": "payoff",
+      "say": "Now the big one: Bangladesh, {fact2} people on each square kilometre, a whole country packed like a city.",
+      "events": {
+        "big": {
+          "word": "big"
+        },
+        "bangladesh": {
+          "word": "Bangladesh"
+        },
+        "people": {
+          "word": "people"
+        },
+        "square": {
+          "word": "square"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "city": {
+          "word": "city"
+        },
+        "one": {
+          "word": "one"
+        },
+        "kilometre": {
+          "word": "kilometre"
+        }
+      },
+      "params": {
+        "component": "Bangladesh",
+        "place": "back to South Asia: Bangladesh at the mouth of the Ganges, darker than India around it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "sec": 2.9,
+            "size": "close"
+          },
+          {
+            "at": "city",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "one",
+            "what": "the camera pushes in on the dark country as it pulses"
+          },
+          {
+            "at": "big",
+            "what": "the camera whips back to South Asia and the dark country under the question mark pulses"
+          },
+          {
+            "at": "bangladesh",
+            "what": "Bangladesh traces round in its flag and its counter sign rolls up to the figure"
+          },
+          {
+            "at": "people",
+            "what": "the question mark spins and falls away"
+          },
+          {
+            "at": "square",
+            "what": "a square-kilometre grid tile lights on Bangladesh, packed with tiny people"
+          },
+          {
+            "at": "kilometre",
+            "what": "the tile packs tighter, people squeezing in at its edges"
+          },
+          {
+            "at": "whole",
+            "what": "a crowd pours in until every corner of it is full"
+          },
+          {
+            "at": "city",
+            "what": "city towers rise across the whole country as the camera pulls back to show India around it"
+          }
+        ],
+        "things": [
+          "South Asia coloured",
+          "Bangladesh in its flag",
+          "a counter sign",
+          "a crowd filling the country",
+          "city towers"
+        ],
+        "fig": {
+          "bd": "{fact2}"
+        },
+        "data": "@table.dens",
+        "moment": "none: a value is shown; the land doesn't change",
+        "studied": "map-whip-transition"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "whip"
+    },
+    {
+      "id": "earth",
+      "role": "payoff",
+      "say": "Squeeze every person on Earth into America, and Bangladesh is still {x_ratio} as crowded.",
+      "events": {
+        "squeeze": {
+          "word": "Squeeze"
+        },
+        "earth": {
+          "word": "Earth"
+        },
+        "america": {
+          "word": "America"
+        },
+        "bangladesh": {
+          "word": "Bangladesh"
+        },
+        "still": {
+          "word": "still"
+        },
+        "crowded": {
+          "word": "crowded"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "whip",
+      "params": {
+        "component": "Earth",
+        "place": "the whole world with tiny people streaming from every continent into the United States, then Bangladesh and the packed US side by side",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "america",
+            "size": "medium"
+          },
+          {
+            "at": "bangladesh",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "squeeze",
+            "what": "streams of tiny people pour out of every continent toward North America"
+          },
+          {
+            "at": "earth",
+            "what": "the other continents fade pale and empty as the last people leave"
+          },
+          {
+            "at": "america",
+            "what": "the US fills edge to edge and darkens to deep red"
+          },
+          {
+            "at": "bangladesh",
+            "what": "Bangladesh slides in beside it in its flag, a shade darker still"
+          },
+          {
+            "at": "still",
+            "what": "a ratio sign drops between them"
+          },
+          {
+            "at": "crowded",
+            "what": "the ratio sign's figure punches as Bangladesh pulses"
+          }
+        ],
+        "things": [
+          "the whole world",
+          "streams of tiny people",
+          "the US packed full",
+          "Bangladesh in its flag",
+          "a ratio sign"
+        ],
+        "fig": {
+          "ratio": "{x_ratio}"
+        },
+        "data": "@table.dens",
+        "moment": "none: people move; the land doesn't change"
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Crowded or empty: which is yours? Now spot the big one darker than India or China.",
+      "events": {
+        "crowded": {
+          "word": "Crowded"
+        },
+        "empty": {
+          "word": "empty"
+        },
+        "yours": {
+          "word": "yours"
+        },
+        "again": {
+          "word": "spot"
+        },
+        "india": {
+          "word": "India"
+        },
+        "china": {
+          "word": "China"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": "the coloured world drifting back to South Asia, the question mark returning",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "again",
+            "size": "medium"
+          },
+          {
+            "at": "china",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "crowded",
+            "what": "the darkest countries flash"
+          },
+          {
+            "at": "empty",
+            "what": "the palest countries flash"
+          },
+          {
+            "at": "yours",
+            "what": "a FIND YOURS lens sweeps across the world"
+          },
+          {
+            "at": "again",
+            "what": "the camera flies back to South Asia"
+          },
+          {
+            "at": "india",
+            "what": "India's colour lights"
+          },
+          {
+            "at": "china",
+            "what": "China's colour lights and the question mark drops back between them, the first frame again"
+          }
+        ],
+        "things": [
+          "the coloured world",
+          "a FIND YOURS lens",
+          "South Asia",
+          "a question mark"
+        ],
+        "data": "@table.dens",
+        "moment": "none: the loop returns to the first map"
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match"
+    }
+  ],
+  "narrator": "bm_lewis"
+}
