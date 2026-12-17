@@ -4,13 +4,30 @@
  * Short's YouTube views (the live counter, else the Analytics days).
  */
 import { currentChannel } from "./channel-scope";
-import { buildFacebook, facebookWhere, type Facebook } from "./facebook";
-import { prisma } from "./prisma";
+import { buildFacebook, facebookWhere, type Facebook, type FacebookAll } from "./facebook";
+import { prismaAll as prisma } from "./prisma";
 
 const STATS_DAYS = 60;
 
 export async function getFacebook(): Promise<Facebook> {
-  const channel = await currentChannel();
+  return facebookOf(await currentChannel());
+}
+
+/** Every channel that has a Facebook Page (a Page reading or a posted Reel), each with its own tab's data. */
+export async function getFacebookAll(): Promise<FacebookAll> {
+  const [pageRows, reelRows] = await Promise.all([
+    prisma.facebookPageStat.findMany({ distinct: ["channelId"], select: { channelId: true } }),
+    prisma.$queryRaw<{ channelId: string }[]>`
+      SELECT DISTINCT "channelId" FROM "Video" WHERE "deletedAt" IS NULL AND style->'facebook'->>'postId' IS NOT NULL`,
+  ]);
+  const ids = [...new Set([...pageRows, ...reelRows].map((r) => r.channelId))];
+  const channels = await prisma.channel.findMany({ where: { id: { in: ids }, status: { not: "deleting" } }, select: { id: true, name: true } });
+  const pages = await Promise.all(channels.map(async (c) => ({ channel: c.id, channelName: c.name, ...(await facebookOf(c.id)) })));
+  return { pages: pages.sort((a, b) => (b.page?.followers ?? 0) - (a.page?.followers ?? 0) || (b.totals.plays ?? 0) - (a.totals.plays ?? 0)) };
+}
+
+/** One channel's Facebook tab: explicit channel filters on the unscoped client, so any channel can be read. */
+async function facebookOf(channel: string): Promise<Facebook> {
   const where = facebookWhere(channel, new Date(Date.now() - STATS_DAYS * 86_400_000));
   const [rows, pages, stats] = await Promise.all([
     prisma.$queryRaw<{ id: string; title: string; durationSec: number; reelId: string; postedAt: string | null; manual: boolean | null }[]>`

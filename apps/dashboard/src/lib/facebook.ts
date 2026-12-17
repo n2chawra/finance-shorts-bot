@@ -26,6 +26,13 @@ export const FacebookSchema = z.object({
 });
 export type Facebook = z.infer<typeof FacebookSchema>;
 
+/** Every channel's Facebook Page side by side (the All Facebook pages tab, owner 2026-12-17): each Page's own tab data. */
+export const FacebookAllSchema = z.object({
+  pages: z.array(FacebookSchema.extend({ channel: z.string(), channelName: z.string() })),
+});
+export type FacebookAll = z.infer<typeof FacebookAllSchema>;
+export type FacebookOfChannel = FacebookAll["pages"][number];
+
 export type FbVideoIn = { id: string; title: string; durationSec: number; reelId: string; postedAt: string | null; manual: boolean; ytViews: number | null };
 export type FbStatIn = { videoId: string; at: Date; plays: number | null; reach: number | null; avgWatchMs: number | null; likes: number | null; comments: number | null; shares: number | null; followers: number | null };
 export type FbPageIn = { name: string; link: string | null; times: string[]; at: Date; followers: number | null };

@@ -14,7 +14,7 @@ import { AgentsSchema, AnalyticsSchema, FeedbackSchema, NotificationsSchema, Ove
 import { HandUploadSchema } from "./hand-uploads";
 import { ImpactSchema } from "./impact";
 import { CategoriesSchema } from "./categories";
-import { FacebookSchema } from "./facebook";
+import { FacebookAllSchema, FacebookSchema } from "./facebook";
 import { StudioSchema, VideoStudioSchema, type Fmt, type Range } from "./studio-schema";
 import { LongSchema, type LongRange } from "./long-schema";
 import type { FeedbackCreate, ManualUpload, NotificationAction, Settings, VideoAction, VideoEdit } from "./schemas";
@@ -105,3 +105,5 @@ const FitSchema = z.object({ fits: z.boolean(), problems: z.array(z.string()), s
 export const useChannelFit = (id: string, enabled: boolean) => useQuery({ queryKey: ["channel-fit", id], queryFn: () => getJson(`/api/channels/${id}/launch`, FitSchema), enabled });
 /** Each Facebook Reel of the channel: plays, watch time, reactions, against YouTube (the Facebook page). */
 export const useFacebook = () => useQuery({ queryKey: ["facebook"], queryFn: () => getJson("/api/facebook", FacebookSchema) });
+/** Every channel's Facebook Page side by side (not scoped to the switcher). */
+export const useFacebookAll = () => useQuery({ queryKey: ["facebook-all"], queryFn: () => getJson("/api/facebook/all", FacebookAllSchema) });
