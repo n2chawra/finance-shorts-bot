@@ -1,0 +1,13 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-17",
+  "startedAt": "2026-12-17T16:31:39Z",
+  "finishedAt": "2026-12-17T16:58:55Z",
+  "summary": "Checked every page on all six live channels and found nothing broken. The video page now says when a Short's story shipped under the 8 target and shows its most surprising fact.",
+  "decision": "acted",
+  "why": "The story score added on 16 Dec dropped its verdict and its 'most surprising' line, and no smoke test reached it because sample data had no story scores.",
+  "findings": [{"title": "Story score hid 'shipped under target'", "detail": "A Short shipped at the 7 floor after 3 rewrite rounds looked like any amber score; the verdict and wow fact were parsed but never shown."}],
+  "changes": [{"title": "Story verdict and most surprising fact on the video page", "detail": "Under-target badge and line, wow line, verdict in the queue badge's hover; sample story scores and a smoke test.", "branch": "agent/dashboard/2026-12-17"}],
+  "nextCheck": "2026-12-18",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-17.md"}]
+}
