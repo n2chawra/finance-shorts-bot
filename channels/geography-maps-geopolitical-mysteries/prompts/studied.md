@@ -10,7 +10,7 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-rapid-number-countup** (figure, seen in 1 study): when When stating precise large quantities: Animate rapid counter overlay synced with voiceover resolution frame.. Build first: A figure piece in remotion/src/flat/ that does "Graphic Metric Count-Up": Animate rapid counter overlay synced with voiceover resolution frame.
+- **R-rapid-number-countup** (figure, seen in 1 study): when When stating precise large quantities: Animate rapid counter overlay synced with voiceover resolution frame.. Our kit: CountUpBig
 - **R-step-by-step-disproval** (hook, seen in 1 study): when When addressing a hypothetical grand question: Break complex goal into sequential logical hurdles (Reach ocean -> Cross ocean -> Supply army -> Conquer land).. Our kit: camera zoom punch, moments on a spoken word
 - **R-character-cage-drop** (character, seen in 1 study): when When describing political imprisonment or overthrow: Animate character asset into frame, then trigger target vector element to drop from top Y-axis with easing bounce at impact.. Our kit: CageDrop
 - **R-flag-map-fill** (map, seen in 1 study): when When naming a country or empire taking over territory: Mask country vector outline with high-res flag texture. Apply stroke draw-on over 0.2s then pop flag texture fill with subtle drop shadow.. Our kit: FlagFill
