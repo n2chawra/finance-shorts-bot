@@ -1,0 +1,898 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 47219,
+ "story": "every_state",
+ "shape": "versus",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "monsoon",
+  "key": "A",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "Aapke state se kitne jawan? Comment",
+ "feed_id": "2026-12-11-army-soldiers-every-state",
+ "hook_names": "हिमाचल",
+ "facts": [
+  {
+   "label": "Uttar Pradesh Army JCOs, held strength",
+   "value": 18407,
+   "unit": "count",
+   "as_of": "2021-12-31",
+   "source": "Ministry of Defence",
+   "url": "https://jjamwal.in/yayavar/wp-content/uploads/2025/05/Indian-armed-forces-statewise-figures-Loksabha-question-APril-2022.pdf",
+   "latest": true,
+   "checked": "2026-12-11"
+  },
+  {
+   "label": "Uttar Pradesh Army other ranks, held strength",
+   "value": 144317,
+   "unit": "count",
+   "as_of": "2021-12-31",
+   "source": "Ministry of Defence",
+   "url": "https://jjamwal.in/yayavar/wp-content/uploads/2025/05/Indian-armed-forces-statewise-figures-Loksabha-question-APril-2022.pdf",
+   "latest": true,
+   "checked": "2026-12-11"
+  },
+  {
+   "label": "Himachal Pradesh Army JCOs, held strength",
+   "value": 5498,
+   "unit": "count",
+   "as_of": "2021-12-31",
+   "source": "Ministry of Defence",
+   "url": "https://jjamwal.in/yayavar/wp-content/uploads/2025/05/Indian-armed-forces-statewise-figures-Loksabha-question-APril-2022.pdf",
+   "latest": true,
+   "checked": "2026-12-11"
+  },
+  {
+   "label": "Himachal Pradesh Army other ranks, held strength",
+   "value": 43342,
+   "unit": "count",
+   "as_of": "2021-12-31",
+   "source": "Ministry of Defence",
+   "url": "https://jjamwal.in/yayavar/wp-content/uploads/2025/05/Indian-armed-forces-statewise-figures-Loksabha-question-APril-2022.pdf",
+   "latest": true,
+   "checked": "2026-12-11"
+  },
+  {
+   "label": "Uttar Pradesh population, Census 2011",
+   "value": 199812341,
+   "unit": "count",
+   "as_of": "2011-03-01",
+   "source": "Census",
+   "url": "https://statistics.py.gov.in/state-wise-population",
+   "fixed": true
+  },
+  {
+   "label": "Himachal Pradesh population, Census 2011",
+   "value": 6864602,
+   "unit": "count",
+   "as_of": "2011-03-01",
+   "source": "Census",
+   "url": "https://statistics.py.gov.in/state-wise-population",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "up",
+   "kind": "share",
+   "total": 199812341,
+   "parts": 144317,
+   "facts": {
+    "total": 5,
+    "parts": 2,
+    "per_year": 2
+   },
+   "per_year": 144317
+  },
+  {
+   "name": "hp",
+   "kind": "share",
+   "total": 6864602,
+   "parts": 43342,
+   "facts": {
+    "total": 6,
+    "parts": 4,
+    "per_year": 4
+   },
+   "per_year": 43342
+  },
+  {
+   "name": "cr",
+   "kind": "rate",
+   "part": 43342,
+   "whole": 144317,
+   "facts": {
+    "part": 4,
+    "whole": 2
+   }
+  },
+  {
+   "name": "cnt",
+   "kind": "compare",
+   "a": "cr.whole",
+   "b": "cr.part"
+  },
+  {
+   "name": "pop",
+   "kind": "compare",
+   "a": "up.total",
+   "b": "hp.total"
+  },
+  {
+   "name": "per",
+   "kind": "compare",
+   "a": "up.per_part",
+   "b": "hp.per_part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "payoff",
+  "sec": 4.0,
+  "words": "Asli *jawan* state kaun?",
+  "figure": "",
+  "tag": "Himachal",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of a Himachal hill lane with a jawan's helmet at door after door beside a plains lane with one"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "हिमाचल या उत्तर प्रदेश: आर्मी का असली जवान स्टेट कौन?",
+   "events": {
+    "himachal": {
+     "word": "हिमाचल"
+    },
+    "up": {
+     "word": "उत्तर"
+    },
+    "army": {
+     "word": "आर्मी"
+    },
+    "asli": {
+     "word": "असली"
+    },
+    "jawan": {
+     "word": "जवान"
+    },
+    "kaun": {
+     "word": "कौन?"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "North India on India's official map: small Himachal Pradesh (green) beside the big Uttar Pradesh (saffron), both lit and tagged from the first frame, a bareheaded jawan standing on each, a medal swinging between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "army",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "himachal",
+      "what": "Himachal traces bright and lifts, its tag hops"
+     },
+     {
+      "at": "up",
+      "what": "Uttar Pradesh traces gold and lifts, its tag hops"
+     },
+     {
+      "at": "army",
+      "what": "each jawan's helmet drops onto his head with an impact ring"
+     },
+     {
+      "at": "asli",
+      "what": "a medal on a ribbon swings down between them"
+     },
+     {
+      "at": "jawan",
+      "what": "both helmets hop"
+     },
+     {
+      "at": "kaun",
+      "what": "a question badge pops on the medal"
+     }
+    ],
+    "things": [
+     "india official map",
+     "himachal pradesh",
+     "uttar pradesh",
+     "two helmets",
+     "medal",
+     "question badge"
+    ],
+    "fig": {},
+    "moment": "none: a figure shown on the map, no change of land or sea",
+    "studied": "country-fill-on-mention"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "pin",
+     "at": "himachal"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "role": "promise",
+   "transition": "cut",
+   "say": "उत्तर प्रदेश से आते हैं पूरे {fact2} जवान, सबसे ज़्यादा।",
+   "events": {
+    "up": {
+     "word": "उत्तर"
+    },
+    "aate": {
+     "word": "आते"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "jawan": {
+     "word": "जवान,"
+    },
+    "sabse": {
+     "word": "सबसे"
+    },
+    "mid": {
+     "sec": 3.2
+    },
+    "mid2": {
+     "sec": 4.5
+    }
+   },
+   "params": {
+    "component": "Count",
+    "place": "Uttar Pradesh close on the map: a column of helmets marching out of it under an Army board that counts up, a 'सबसे आगे' stamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "poore",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "up",
+      "what": "Uttar Pradesh lifts with its border tracing gold"
+     },
+     {
+      "at": "aate",
+      "what": "a column of helmets marches out of UP"
+     },
+     {
+      "at": "poore",
+      "what": "the board drops on its post and its counter rolls up"
+     },
+     {
+      "at": "mid",
+      "what": "a second column of helmets marches out of UP beside the first"
+     },
+     {
+      "at": "mid2",
+      "what": "UP's tag hops as the helmet columns reach the board"
+     },
+     {
+      "at": "jawan",
+      "what": "the counter lands on the figure"
+     },
+     {
+      "at": "sabse",
+      "what": "a 'सबसे आगे' stamp slams on UP"
+     }
+    ],
+    "things": [
+     "uttar pradesh",
+     "marching helmets",
+     "army board",
+     "counter",
+     "stamp"
+    ],
+    "fig": {
+     "up": "{fact2}"
+    },
+    "moment": "none: a figure shown on the map, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "jawan"
+    }
+   ]
+  },
+  {
+   "id": "himachal",
+   "role": "build",
+   "transition": "cut",
+   "say": "छोटे से हिमाचल से सिर्फ़ {fact4}। मुक़ाबला ख़त्म?",
+   "events": {
+    "himachal": {
+     "word": "हिमाचल"
+    },
+    "sirf": {
+     "word": "सिर्फ़"
+    },
+    "khatam": {
+     "word": "ख़त्म?"
+    },
+    "muqabla": {
+     "word": "मुक़ाबला"
+    },
+    "chhote": {
+     "word": "छोटे"
+    },
+    "mid": {
+     "sec": 2.2
+    },
+    "mid2": {
+     "sec": 3.3
+    }
+   },
+   "params": {
+    "component": "Small",
+    "place": "Himachal Pradesh's hills close on the official map with its short column of helmets and its board, then UP's long column beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "muqabla",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chhote",
+      "what": "the camera starts climbing from UP toward the hills"
+     },
+     {
+      "at": "himachal",
+      "what": "Himachal's border traces green and its tag pops"
+     },
+     {
+      "at": "sirf",
+      "what": "Himachal's short helmet column marches out and its board drops with the counter rolling"
+     },
+     {
+      "at": "mid",
+      "what": "two more helmets trickle out of the hills to end Himachal's short column"
+     },
+     {
+      "at": "mid2",
+      "what": "Himachal's board swings and its column halts at the hills' edge"
+     },
+     {
+      "at": "muqabla",
+      "what": "the camera pulls back and UP's long helmet column marches out beside it"
+     },
+     {
+      "at": "khatam",
+      "what": "a question badge pops over the two columns"
+     }
+    ],
+    "things": [
+     "himachal pradesh",
+     "short helmet column",
+     "himachal board",
+     "up helmet column",
+     "question badge"
+    ],
+    "fig": {
+     "hp": "{fact4}"
+    },
+    "moment": "none: a figure shown on the map, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "people",
+   "role": "build",
+   "transition": "cut",
+   "say": "रुकिए। यूपी में लोग भी हिमाचल से {pop_ratio} ज़्यादा हैं।",
+   "events": {
+    "rukiye": {
+     "word": "रुकिए।"
+    },
+    "yupi": {
+     "word": "यूपी"
+    },
+    "log": {
+     "word": "लोग"
+    },
+    "himachal": {
+     "word": "हिमाचल"
+    },
+    "zyada": {
+     "word": "ज़्यादा"
+    },
+    "se": {
+     "word": "से"
+    },
+    "mid": {
+     "sec": 3.6
+    }
+   },
+   "params": {
+    "component": "People",
+    "place": "the two states side by side on the map filling with people dots: UP packing with a huge crowd, Himachal a small one, a people board",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "zyada",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rukiye",
+      "what": "a 'रुकिए' stamp slams over the map"
+     },
+     {
+      "at": "yupi",
+      "what": "UP lifts and its crowd starts pouring in"
+     },
+     {
+      "at": "log",
+      "what": "UP's crowd floods the state"
+     },
+     {
+      "at": "himachal",
+      "what": "Himachal fills with its small crowd"
+     },
+     {
+      "at": "se",
+      "what": "a second wave of people floods UP, its crowd doubling"
+     },
+     {
+      "at": "mid",
+      "what": "a third wave of people spills out over UP's border"
+     },
+     {
+      "at": "zyada",
+      "what": "the people board drops with the ratio and UP's crowd jostles"
+     }
+    ],
+    "things": [
+     "uttar pradesh crowd",
+     "himachal crowd",
+     "stop stamp",
+     "people board"
+    ],
+    "fig": {
+     "ratio": "{pop_ratio}"
+    },
+    "moment": "none: a figure shown on the map, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "uprate",
+   "role": "build",
+   "transition": "cut",
+   "say": "तो गिनिए, कितने लोगों पर एक जवान? यूपी में, हर {up_years} पर एक।",
+   "events": {
+    "giniye": {
+     "word": "गिनिए,"
+    },
+    "kitne": {
+     "word": "कितने"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "yupi": {
+     "word": "यूपी"
+    },
+    "har": {
+     "word": "हर"
+    },
+    "ek2": {
+     "word": "एक।"
+    },
+    "logon": {
+     "word": "लोगों"
+    },
+    "jawan": {
+     "word": "जवान?"
+    },
+    "roll": {
+     "sec": 5.0
+    },
+    "roll2": {
+     "sec": 6.3
+    }
+   },
+   "params": {
+    "component": "UpRate",
+    "place": "a long road across UP's wheat plains: a queue of people stretching away, one at the far end in a helmet, a board on a post",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "kitne",
+      "size": "medium"
+     },
+     {
+      "at": "yupi",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "giniye",
+      "what": "a queue of people starts filling the road"
+     },
+     {
+      "at": "kitne",
+      "what": "a question badge pops over the fields"
+     },
+     {
+      "at": "logon",
+      "what": "a second row of people streams in along the road"
+     },
+     {
+      "at": "ek",
+      "what": "a gold ring loops round the person at the far end"
+     },
+     {
+      "at": "jawan",
+      "what": "that one person gets a helmet"
+     },
+     {
+      "at": "yupi",
+      "what": "the camera pans along the queue, UP's tag pops"
+     },
+     {
+      "at": "har",
+      "what": "the board drops with the figure"
+     },
+     {
+      "at": "roll",
+      "what": "a third row of people pours onto the road, the queue still growing"
+     },
+     {
+      "at": "ek2",
+      "what": "the lone helmet hops as the queue keeps streaming past"
+     },
+     {
+      "at": "roll2",
+      "what": "the board's figure punches as the last row reaches the frame edge"
+     }
+    ],
+    "things": [
+     "wheat plains",
+     "road",
+     "long queue of people",
+     "lone helmet",
+     "board"
+    ],
+    "fig": {
+     "up": "{up_years}"
+    },
+    "moment": "none: a figure shown on the map, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "cut",
+   "say": "और हिमाचल में? हर {hp_years} लोगों पर एक जवान!",
+   "events": {
+    "himachal": {
+     "word": "हिमाचल"
+    },
+    "har": {
+     "word": "हर"
+    },
+    "logon": {
+     "word": "लोगों"
+    },
+    "jawan": {
+     "word": "जवान!"
+    }
+   },
+   "params": {
+    "component": "HpRate",
+    "place": "a winding hill path under Himachal's snowy peaks: a short line of people walking up, one in a helmet, a board on a post",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "jawan",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "himachal",
+      "what": "the snowy hills fill the frame and Himachal's tag pops"
+     },
+     {
+      "at": "har",
+      "what": "a short line of people walks up the path"
+     },
+     {
+      "at": "logon",
+      "what": "the board drops with the figure"
+     },
+     {
+      "at": "jawan",
+      "what": "a helmet pops onto one of them as the camera pushes in"
+     }
+    ],
+    "things": [
+     "snowy peaks",
+     "terraced slopes",
+     "short line of people",
+     "helmet",
+     "board"
+    ],
+    "fig": {
+     "hp": "{hp_years}"
+    },
+    "moment": "none: a figure shown on the map, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "jawan"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "आबादी के हिसाब से हिमाचल, यूपी से {per_ratio} आगे। देश का पहला परमवीर चक्र भी, हिमाचल के मेजर सोमनाथ शर्मा का।",
+   "events": {
+    "abadi": {
+     "word": "आबादी"
+    },
+    "himachal": {
+     "word": "हिमाचल,"
+    },
+    "yupi": {
+     "word": "यूपी"
+    },
+    "aage": {
+     "word": "आगे।"
+    },
+    "pehla": {
+     "word": "पहला"
+    },
+    "somnath": {
+     "word": "सोमनाथ"
+    },
+    "chakra": {
+     "word": "चक्र"
+    },
+    "major": {
+     "word": "मेजर"
+    },
+    "se2": {
+     "word": "से",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Lane",
+    "place": "two village lanes, a hill lane above and a plains lane below, the same row of houses in each, helmets at the doors, a Param Vir Chakra medal and Major Somnath Sharma's statue over the hills",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "aage",
+      "size": "medium"
+     },
+     {
+      "at": "pehla",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "abadi",
+      "what": "the houses of both lanes pop up"
+     },
+     {
+      "at": "himachal",
+      "what": "helmets appear at door after door in the hill lane"
+     },
+     {
+      "at": "yupi",
+      "what": "a single helmet appears in the plains lane"
+     },
+     {
+      "at": "se2",
+      "what": "two more helmets pop at hill-lane doors"
+     },
+     {
+      "at": "aage",
+      "what": "the ratio board stamps between the lanes and the hill helmets hop"
+     },
+     {
+      "at": "pehla",
+      "what": "a Param Vir Chakra medal swings down over the hill lane as the camera pushes up"
+     },
+     {
+      "at": "chakra",
+      "what": "the medal's 'परमवीर चक्र' tag pops"
+     },
+     {
+      "at": "major",
+      "what": "Major Somnath Sharma's statue drops in beside the medal"
+     },
+     {
+      "at": "somnath",
+      "what": "his name tag stamps under the statue"
+     }
+    ],
+    "things": [
+     "hill lane",
+     "plains lane",
+     "houses",
+     "helmets at doors",
+     "ratio board",
+     "param vir chakra medal",
+     "somnath sharma statue"
+    ],
+    "fig": {
+     "ratio": "{per_ratio}"
+    },
+    "moment": "none: a figure shown on the map, no change of land or sea",
+    "photos": [
+     "somnath-statue"
+    ]
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "aage"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "cut",
+   "say": "आपके स्टेट में कितने लोगों पर एक जवान? कमेंट कीजिए। हिमाचल या…",
+   "events": {
+    "aapke": {
+     "word": "आपके"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "kitne": {
+     "word": "कितने"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "himachal": {
+     "word": "हिमाचल"
+    },
+    "ya": {
+     "word": "या…"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "back on India's official map: small helmets on states across India, a question badge and a comment bubble, then Himachal and UP lit as at the start",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "state",
+      "size": "wide"
+     },
+     {
+      "at": "himachal",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapke",
+      "what": "the camera pulls back to all of India"
+     },
+     {
+      "at": "state",
+      "what": "small helmets pop on states across the map"
+     },
+     {
+      "at": "kitne",
+      "what": "a question badge pops over the middle"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble drops in"
+     },
+     {
+      "at": "himachal",
+      "what": "the helmets clear and the camera moves in to Himachal and UP lit as in the first frame"
+     },
+     {
+      "at": "ya",
+      "what": "Uttar Pradesh's border traces gold beside Himachal, as in the first frame"
+     }
+    ],
+    "things": [
+     "india official map",
+     "small helmets",
+     "question badge",
+     "comment bubble"
+    ],
+    "fig": {},
+    "moment": "none: a figure shown on the map, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at": "himachal"
+    }
+   ]
+  }
+ ],
+ "series": {
+  "name": "Har State Ka",
+  "number": 3
+ }
+}
