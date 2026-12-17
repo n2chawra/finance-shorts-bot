@@ -226,7 +226,9 @@ function build(): Store {
           : queuePosition === 3 ? { feedId: "sample-cpi-sept", kind: "news", feedPriority: "high", urgent: null } : null,
         // the animator's grades (since 2026-12-11): the newer half of the samples have them, low, mid and high
         animation: queuePosition !== null && queuePosition % 2 === 1 && queuePosition !== 5 && queuePosition !== 9 ? { score: [5.4, 7.2, 8.6][queuePosition % 3]!, min: [3, 5, 7][queuePosition % 3]!, beats: 12, reworked: [6, 3, 1][queuePosition % 3]!,
-          ...(queuePosition === 1 ? { rounds: 2 } : {}) } : null },
+          ...(queuePosition === 1 ? { rounds: 2 } : {}) } : null,
+        // the story editor's scores (since 2026-12-16): a pass, a clean pass and one shipped at the floor after 3 rounds
+        story: queuePosition === 1 || queuePosition === 2 || queuePosition === 4 ? SAMPLE_STORY[queuePosition] : null },
       thumbnailUrl: `${art}/thumbnail.png`, previewUrl: `${art}/preview.png`, fileUrl: `${art}/video.mp4`,
       createdAt: createdAt.toISOString(), queuePosition, upload,
       // the editor ranks the queue (a sample: the third one is its pick)
@@ -294,6 +296,17 @@ const queue = (s: Store) => s.videos.filter((v) => v.status === "queued")
   .sort((a, b) => (a.pickedAt ? 0 : 1) - (b.pickedAt ? 0 : 1) || (a.queuePosition ?? 0) - (b.queuePosition ?? 0));
 
 // ---------------- queries ----------------
+
+
+/** Sample story-editor scores by queue position (manifest `story`, generator/story_review.py). */
+const SAMPLE_STORY: Record<number, NonNullable<Video["style"]["story"]>> = {
+  1: { score: 8.6, scores: { hook: 9, angle: 9, insight: 8, stakes: 8, surprise: 9, curiosity: 9, specific: 8 }, rounds: 2, verdict: "pass",
+    wow: "The fee was never charged to a single customer: banks paid it to each other.", angle: "Who really pays for a 'free' UPI payment" },
+  2: { score: 8.1, scores: { hook: 8, angle: 8, insight: 8, stakes: 8, surprise: 8, curiosity: 9, specific: 8 }, rounds: 1, verdict: "pass",
+    wow: "Prices rose fastest for the things people buy least often.", angle: null },
+  4: { score: 7.3, scores: { hook: 7, angle: 8, insight: 7, stakes: 7, surprise: 7, curiosity: 8, specific: 7 }, rounds: 3, verdict: "ship",
+    wow: null, angle: "Why the same tax slab costs two salaries different amounts" },
+};
 
 export function getSettings(): Settings {
   return db().settings;

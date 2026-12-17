@@ -198,9 +198,11 @@ export default function VideoPage() {
               {v.style.story && (
                 <Row k="Story">
                   <span className="block text-right leading-tight">
-                    <span className="inline-flex items-center gap-1.5"><Badge tone={storyTone(v.style.story.score)}>{fmtAnim(v.style.story.score)} / 10</Badge></span>
+                    <span className="inline-flex items-center gap-1.5"><Badge tone={storyTone(v.style.story.score)}>{fmtAnim(v.style.story.score)} / 10</Badge>{v.style.story.verdict === "ship" && <Badge tone="warning">Under target</Badge>}</span>
                     <span className="mt-0.5 block text-[11px] font-normal text-muted">{Object.entries(v.style.story.scores).map(([k, n]) => `${titleCase(k)} ${n}`).join(" · ")}{v.style.story.rounds ? ` · ${v.style.story.rounds} round${v.style.story.rounds === 1 ? "" : "s"}` : ""}</span>
+                    {v.style.story.verdict === "ship" && <span className="mt-0.5 block text-[11px] font-normal text-warning-text">Shipped under the 8 target after the last rewrite round</span>}
                     {v.style.story.angle && <span className="mt-0.5 block text-[11px] font-normal text-muted">Angle: {v.style.story.angle}</span>}
+                    {v.style.story.wow && <span className="mt-0.5 block text-[11px] font-normal text-muted">Most surprising: {v.style.story.wow}</span>}
                   </span>
                 </Row>
               )}
