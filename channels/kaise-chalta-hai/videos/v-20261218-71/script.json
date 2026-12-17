@@ -1,0 +1,770 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 58213,
+ "story": "defence_inside",
+ "shape": "the-speed-handover",
+ "currency": "INR",
+ "style": {
+  "palette": "ocean",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "sticky",
+   "holder": "box",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "BrahMos ke baad kaunsa hathiyar kholein? Comment karo",
+ "feed_id": "2026-12-09-brahmos-ramjet",
+ "facts": [
+  {
+   "label": "BrahMos cruise speed, Mach",
+   "value": 2.8,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "BrahMos Aerospace",
+   "url": "https://brahmos.com/page/brahmos-missile",
+   "fixed": true
+  },
+  {
+   "label": "Highest cruise altitude, km",
+   "value": 15,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "BrahMos Aerospace",
+   "url": "https://brahmos.com/page/brahmos-missile",
+   "fixed": true
+  },
+  {
+   "label": "Lowest terminal altitude, metres",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2026-12-09",
+   "source": "BrahMos Aerospace",
+   "url": "https://brahmos.com/page/brahmos-missile",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "ब्रह्मोस",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.2,
+  "words": "पंखा *कहाँ* है?",
+  "tag": "BrahMos",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "nrdtm-nPW8A",
+    "views": 36623542,
+    "what": "how BrahMos works, explained"
+   }
+  ],
+  "pattern": "the reference explains the missile; ours shows its open intake with no fan inside as it leaves a ship"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "ब्रह्मोस में पंखा ही नहीं, फिर हवा कैसे खींचता है?",
+   "events": {
+    "ब्रह्मोस": {
+     "word": "ब्रह्मोस"
+    },
+    "पंखा": {
+     "word": "पंखा"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "खींचता": {
+     "word": "खींचता"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "an Indian Navy destroyer's foredeck at sea at sunrise: grey deck, the open hatch of a vertical launch cell, the bridge and mast behind, a calm blue sea to the horizon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पंखा",
+      "size": "close"
+     },
+     {
+      "at": "खींचता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ब्रह्मोस",
+      "what": "the missile rises out of the launch cell on the booster's flame, smoke rolling over the deck, the camera riding up to its nose"
+     },
+     {
+      "at": "पंखा",
+      "what": "close on the intake: the skin turns see-through, the engine tube is hollow, no fan blade anywhere inside"
+     },
+     {
+      "at": "हवा",
+      "what": "white air streaks start pouring into the intake around the nose cone"
+     },
+     {
+      "at": "खींचता",
+      "what": "the camera eases back as air beads stream down the empty tube"
+     }
+    ],
+    "things": [
+     "grey destroyer deck",
+     "launch cell hatch",
+     "BrahMos missile",
+     "booster flame",
+     "nose cone",
+     "hollow engine tube",
+     "air streaks"
+    ],
+    "shows": "BrahMos lifts out of the ship's launch cell and its see-through nose shows an empty tube with air rushing in and no fan",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning.",
+    "studied": "internal-cutaway-reveal"
+   }
+  },
+  {
+   "id": "whatif",
+   "role": "promise",
+   "say": "आम जेट इंजन से पंखा निकालो, तो उसकी आग वहीं बुझ जाती है।",
+   "events": {
+    "जेट": {
+     "word": "जेट"
+    },
+    "पंखा": {
+     "word": "पंखा"
+    },
+    "निकालो": {
+     "word": "निकालो"
+    },
+    "बुझ": {
+     "word": "बुझ"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "WhatIf",
+    "place": "an air-force engine hangar in the afternoon: a jet engine on a yellow test stand with its front fan showing, tool trolleys, the big door open onto the runway",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पंखा",
+      "size": "close"
+     },
+     {
+      "at": "बुझ",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जेट",
+      "what": "the jet engine on the stand roars, its front fan spinning and a flame at the back"
+     },
+     {
+      "at": "पंखा",
+      "what": "the camera goes close on the fan's spinning blades"
+     },
+     {
+      "at": "निकालो",
+      "what": "the fan slides out of the engine's front on a crane hook"
+     },
+     {
+      "at": "बुझ",
+      "what": "the flame at the back shrinks and goes out, a puff of smoke"
+     }
+    ],
+    "things": [
+     "jet engine",
+     "front fan",
+     "yellow test stand",
+     "crane hook",
+     "exhaust flame",
+     "smoke puff"
+    ],
+    "shows": "the fan is pulled out of a running jet engine and the flame at its back dies",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "launch",
+   "role": "build",
+   "say": "नौसेना के जहाज़ से ब्रह्मोस उठता भी है, तो दूसरे रॉकेट के धक्के पर।",
+   "events": {
+    "जहाज़": {
+     "word": "जहाज़"
+    },
+    "उठता": {
+     "word": "उठता"
+    },
+    "रॉकेट": {
+     "word": "रॉकेट"
+    },
+    "धक्के": {
+     "word": "धक्के"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Launch",
+    "place": "an Indian Navy destroyer's foredeck at sea at sunrise: grey deck, the open hatch of a vertical launch cell, the bridge and mast behind, a calm blue sea to the horizon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "रॉकेट",
+      "size": "close"
+     },
+     {
+      "at": "धक्के",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जहाज़",
+      "what": "the destroyer's deck, the cell hatch open, the missile leaving it"
+     },
+     {
+      "at": "उठता",
+      "what": "the missile climbs, tilting over toward the sea"
+     },
+     {
+      "at": "रॉकेट",
+      "what": "the booster at its tail turns see-through: solid fuel burning from inside out"
+     },
+     {
+      "at": "धक्के",
+      "what": "a long flame and smoke trail push it away over the sea"
+     }
+    ],
+    "things": [
+     "destroyer",
+     "launch cell",
+     "BrahMos",
+     "solid booster",
+     "burning fuel grain",
+     "smoke trail"
+    ],
+    "shows": "the solid booster at the tail burns and its flame drives the missile up off the ship",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "drop",
+   "role": "build",
+   "say": "आवाज़ से तेज़ होते ही, वो खाली रॉकेट अलग होकर समुंदर में गिरता है।",
+   "events": {
+    "आवाज़": {
+     "word": "आवाज़"
+    },
+    "खाली": {
+     "word": "खाली"
+    },
+    "अलग": {
+     "word": "अलग"
+    },
+    "समुंदर": {
+     "word": "समुंदर"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Drop",
+    "place": "high over the Arabian Sea in clear daylight: the missile climbing away from the ship, the sea and the ship's wake far below, scattered clouds",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अलग",
+      "size": "close"
+     },
+     {
+      "at": "समुंदर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आवाज़",
+      "what": "a white cone of pressed air forms around the nose as it passes the speed of sound"
+     },
+     {
+      "at": "खाली",
+      "what": "the booster's flame sputters out"
+     },
+     {
+      "at": "अलग",
+      "what": "the booster splits off the tail with a flash and tumbles back"
+     },
+     {
+      "at": "समुंदर",
+      "what": "the empty booster falls away toward the sea far below"
+     }
+    ],
+    "things": [
+     "BrahMos in flight",
+     "shock cone of air",
+     "booster",
+     "separation flash",
+     "sea below",
+     "clouds"
+    ],
+    "shows": "the burnt-out booster breaks off the missile's tail and falls to the sea",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "who",
+   "role": "build",
+   "say": "अब असली इंजन की बारी, पर हवा को दबाएगा कौन?",
+   "events": {
+    "असली": {
+     "word": "असली"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "दबाएगा": {
+     "word": "दबाएगा"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Who",
+    "place": "high over the Arabian Sea in clear daylight: the missile climbing away from the ship, the sea and the ship's wake far below, scattered clouds",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "हवा",
+      "size": "close"
+     },
+     {
+      "at": "दबाएगा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "असली",
+      "what": "the ramjet's nozzle at the tail, now open, sits dark"
+     },
+     {
+      "at": "हवा",
+      "what": "air streaks race past the nose and into the intake"
+     },
+     {
+      "at": "दबाएगा",
+      "what": "the camera turns to the empty space inside where a fan would be, a dashed outline of a fan flickers and fades"
+     }
+    ],
+    "things": [
+     "BrahMos",
+     "ramjet nozzle",
+     "air streaks",
+     "intake",
+     "fan outline"
+    ],
+    "shows": "air pours into the intake of the boosterless missile while a ghost fan outline inside fades away",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "ram",
+   "role": "build",
+   "say": "जवाब है रफ़्तार: हवा इतनी तेज़ घुसती है कि खुद दब जाती है।",
+   "events": {
+    "रफ़्तार": {
+     "word": "रफ़्तार"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "घुसती": {
+     "word": "घुसती"
+    },
+    "दब": {
+     "word": "दब"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Ram",
+    "place": "inside BrahMos in flight over the sea: its skin turned see-through, the nose cone in the intake, the widening air duct, the fuel ring, the burning chamber and the nozzle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "हवा",
+      "size": "close"
+     },
+     {
+      "at": "दब",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रफ़्तार",
+      "what": "the skin turns see-through, air beads rushing in around the nose cone"
+     },
+     {
+      "at": "हवा",
+      "what": "close on the cone: the beads hit the cone's slope and bend inward"
+     },
+     {
+      "at": "घुसती",
+      "what": "beads stream down the widening duct"
+     },
+     {
+      "at": "दब",
+      "what": "the beads slow and pack tight together, the duct glowing warm where they bunch"
+     }
+    ],
+    "things": [
+     "see-through skin",
+     "nose cone",
+     "air beads",
+     "widening duct",
+     "packed air"
+    ],
+    "shows": "air beads hit the nose cone, slow down in the widening duct and pack tightly: squeezed with no fan",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "burn",
+   "role": "build",
+   "say": "उस दबी हवा में तरल ईंधन जलता है: जितनी तेज़ी, उतना धक्का ज़्यादा।",
+   "events": {
+    "तरल": {
+     "word": "तरल"
+    },
+    "जलता": {
+     "word": "जलता"
+    },
+    "तेज़ी": {
+     "word": "तेज़ी"
+    },
+    "धक्का": {
+     "word": "धक्का"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Burn",
+    "place": "inside BrahMos in flight over the sea: its skin turned see-through, the nose cone in the intake, the widening air duct, the fuel ring, the burning chamber and the nozzle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जलता",
+      "size": "close"
+     },
+     {
+      "at": "धक्का",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तरल",
+      "what": "the fuel ring sprays fine fuel droplets into the packed air"
+     },
+     {
+      "at": "जलता",
+      "what": "the mix lights: an orange flame fills the chamber"
+     },
+     {
+      "at": "तेज़ी",
+      "what": "glowing gas beads swell and race toward the nozzle"
+     },
+     {
+      "at": "धक्का",
+      "what": "a long flame shoots out of the nozzle and the missile surges forward"
+     }
+    ],
+    "things": [
+     "fuel ring",
+     "fuel spray",
+     "packed air",
+     "combustion chamber",
+     "flame",
+     "nozzle",
+     "exhaust"
+    ],
+    "shows": "fuel sprays into the squeezed air, burns, and the hot gas rushes out of the nozzle pushing the missile",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "पर इसी वजह से, ये इंजन खड़े-खड़े चालू ही नहीं होता।",
+   "events": {
+    "वजह": {
+     "word": "वजह"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "खड़े-खड़े": {
+     "word": "खड़े-खड़े"
+    },
+    "चालू": {
+     "word": "चालू"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Turn",
+    "place": "the hangar's test stand with the cut-open ramjet tube resting on it, still, its intake facing the open door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "इंजन",
+      "size": "medium"
+     },
+     {
+      "at": "चालू",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "वजह",
+      "what": "cut to the hangar: the ramjet tube rests on the test stand, the door bright behind"
+     },
+     {
+      "at": "इंजन",
+      "what": "the fuel ring sprays a puff into the still tube"
+     },
+     {
+      "at": "खड़े-खड़े",
+      "what": "a weak spark flickers in the chamber"
+     },
+     {
+      "at": "चालू",
+      "what": "the spark dies out, a wisp of smoke drifts out of the front: nothing starts"
+     }
+    ],
+    "things": [
+     "ramjet tube",
+     "test stand",
+     "fuel puff",
+     "weak spark",
+     "smoke wisp"
+    ],
+    "shows": "on the stand the ramjet gets fuel and a spark, but with no air coming in the spark dies and nothing starts",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "why",
+   "role": "build",
+   "say": "रुकी हवा टकराती ही नहीं, वो रॉकेट बस रफ़्तार देने आया था।",
+   "events": {
+    "रुकी": {
+     "word": "रुकी"
+    },
+    "टकराती": {
+     "word": "टकराती"
+    },
+    "रॉकेट": {
+     "word": "रॉकेट"
+    },
+    "रफ़्तार": {
+     "word": "रफ़्तार"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Why",
+    "place": [
+     "the hangar's test stand with the cut-open ramjet tube resting on it, still, its intake facing the open door",
+     "an Indian Navy destroyer's foredeck at sea at sunrise: grey deck, the open hatch of a vertical launch cell, the bridge and mast behind, a calm blue sea to the horizon"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "टकराती",
+      "size": "close"
+     },
+     {
+      "at": "रॉकेट",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रुकी",
+      "what": "the still tube on the stand: a few air beads hang at its mouth, not moving"
+     },
+     {
+      "at": "टकराती",
+      "what": "close on the nose cone: no bead touches it"
+     },
+     {
+      "at": "रॉकेट",
+      "what": "cut to the ship: the booster fires and the missile leaps from the cell"
+     },
+     {
+      "at": "रफ़्तार",
+      "what": "air beads start hammering into the intake as it speeds up"
+     }
+    ],
+    "things": [
+     "still ramjet",
+     "idle air beads",
+     "nose cone",
+     "booster flame",
+     "launch cell",
+     "air rushing in"
+    ],
+    "shows": "still air does nothing to the parked ramjet; the booster's push makes the air ram into the intake",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "इसका पंखा इसकी अपनी रफ़्तार है, आवाज़ से लगभग {fact1} गुना।",
+   "events": {
+    "पंखा": {
+     "word": "पंखा"
+    },
+    "रफ़्तार": {
+     "word": "रफ़्तार"
+    },
+    "आवाज़": {
+     "word": "आवाज़"
+    },
+    "लगभग": {
+     "word": "लगभग"
+    },
+    "last": {
+     "word": -1
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "inside BrahMos in flight over the sea: its skin turned see-through, the nose cone in the intake, the widening air duct, the fuel ring, the burning chamber and the nozzle",
+     "an Indian Navy destroyer's foredeck at sea at sunrise: grey deck, the open hatch of a vertical launch cell, the bridge and mast behind, a calm blue sea to the horizon"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "रफ़्तार",
+      "size": "medium"
+     },
+     {
+      "at": "लगभग",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पंखा",
+      "what": "close on the intake: air beads packing where a fan would be"
+     },
+     {
+      "at": "रफ़्तार",
+      "what": "the whole see-through missile streaks over the sea, flame long, air pouring in"
+     },
+     {
+      "at": "आवाज़",
+      "what": "a speed board on the ship's mast lights up with the figure"
+     },
+     {
+      "at": "लगभग",
+      "what": "the camera pulls back over the destroyer's deck to the open launch cell"
+     },
+     {
+      "at": "last",
+      "what": "a curl of launch smoke rises out of the open cell, back to the hook's first frame"
+     }
+    ],
+    "things": [
+     "intake",
+     "packed air",
+     "see-through missile",
+     "sea",
+     "speed board",
+     "destroyer deck",
+     "launch cell"
+    ],
+    "fig": {
+     "mach": "{fact1}"
+    },
+    "shows": "the missile's own speed packs the air in its intake, and a board on the ship shows its speed as times the speed of sound",
+    "ref": "BrahMos Aerospace (brahmos.com): two-stage missile, a solid-propellant booster first stage that brings it to supersonic speed and then separates, a liquid-fuel ramjet second stage that cruises close to Mach 2.8; nose air intake with a central cone (simplified). Ramjet: no compressor or turbine; the incoming air is slowed and compressed by the intake's shape at high speed, fuel burns in it and the hot gas leaves through the nozzle; it gives no thrust at standstill and needs a booster first (Britannica, ramjet). A turbojet needs its compressor (fan stages) to squeeze air before burning."
+   }
+  }
+ ]
+}
