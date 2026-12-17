@@ -401,3 +401,18 @@ def test_a_wikipedia_fact_is_refused_where_the_profile_does_not_allow_it(root: P
     profile.write_text("Wikipedia only with its cited source checked.", encoding="utf-8")
     plan["topic"]["feed_id"] = "wk"
     assert not any("Wikipedia" in p for p in topics.check_plan(plan, [], TODAY, [], TEMPLATES, root))
+
+
+def test_state_shows_a_wikipedia_topic_as_blocked(root: Path) -> None:
+    """tech-long-state-hides-wikipedia (2026-12-14): state showed Wikipedia-sourced topics as usable that check-plan
+    then refused; blocked_reason names the problem before the topic is chosen, Shorts and long alike."""
+    wiki = {**FACT, "source": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Starlink"}
+    profile = topics.cpath(root, "channel/profile.md")
+    profile.parent.mkdir(parents=True, exist_ok=True)
+    profile.write_text("**Where facts come from.** Official and reputable publishers.", encoding="utf-8")
+    for fmt in ("short", "long"):
+        why = topics.blocked_reason(topic("wk", facts=[wiki]), TODAY, fmt, root)
+        assert why and "come from Wikipedia" in why
+        assert topics.blocked_reason(topic("ok"), TODAY, fmt, root) is None
+    profile.write_text("Wikipedia only with its cited source checked.", encoding="utf-8")
+    assert topics.blocked_reason(topic("wk", facts=[wiki]), TODAY, "long", root) is None

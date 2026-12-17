@@ -65,7 +65,7 @@
       "id": "dd-wide-to-medium",
       "area": "camera",
       "format": "short",
-      "status": "running",
+      "status": "abandoned",
       "startedAt": "2026-12-03",
       "templates": [
         "short_story"
@@ -76,7 +76,18 @@
       "maxDays": 14,
       "proposal": "cycle/backlog.json dd-wide-to-medium",
       "hypothesis": "The auditor's 29 Nov picture tally: a wide shot with no figure lost 16.8 points a drop (3 drops in 3 Shorts), the only picture kind in 3+ Shorts. Handing wides over to a medium shot on the failing part within 1.5 s should hold more viewers after the hook.",
-      "extended": true
+      "extended": true,
+      "closedAt": "2026-12-17",
+      "result": {
+        "verdict": "abandon",
+        "value_on": 0.512,
+        "value_off": 0.52,
+        "points": -0.8,
+        "confidence": 0.539,
+        "n_on": 8,
+        "n_off": 9,
+        "why": "no clear difference in stayed to watch after the extension (evaluator, 17 Dec)"
+      }
     },
     {
       "id": "2026-12-03-long-narrator-rotation",

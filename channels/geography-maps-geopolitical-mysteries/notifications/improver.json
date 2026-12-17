@@ -1,6 +1,13 @@
 {
   "notifications": [
     {
+      "key": "war-ads-check",
+      "severity": "warning",
+      "title": "Check ad suitability on Geography's first 3 war Shorts",
+      "detail": "The first three war-group Shorts are public: v-20261215-11 'What if the Soviet Union had never broken up?' (war_alt_history), v-20261215-12 'The British Empire was ruled from this tiny island' (war_empires) and v-20261216-12 'Why Mexico can't drive to Brazil' (war_map_decides). If YouTube limited ads on a war format, the improver kills that format and moves its mix.",
+      "fix": "1. Open YouTube Studio > Content for the Geography channel. 2. Look at the monetization ($) icon on these three Shorts. 3. For any with a yellow (limited ads) icon, set \"adsLimited\": true on its format (war_alt_history, war_empires or war_map_decides) in channels/geography-maps-geopolitical-mysteries/research/formats.json, or tell the improver in a dashboard note. 4. All green: nothing to do."
+    },
+    {
       "key": "cycle-2",
       "severity": "info",
       "title": "Geography cycle 2 (claim-first hook) abandoned: no clear difference; cycle 3 tests figures drawn on the map",
