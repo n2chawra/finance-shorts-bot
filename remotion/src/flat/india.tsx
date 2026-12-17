@@ -23,7 +23,7 @@
  */
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
-import { geoAzimuthalEqualArea, geoCentroid, geoContains, geoEquirectangular, geoPath } from "d3-geo";
+import { geoAzimuthalEqualArea, geoCentroid, geoContains, geoEquirectangular, geoInterpolate, geoPath, geoRotation } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 
 import { INK, STROKE, shade } from "./kit";
@@ -656,6 +656,56 @@ export const StateTiles: React.FC<{ state: string; at: [number, number][]; k?: (
           </g>
         );
       })}
+    </g>
+  );
+};
+
+
+type LonLat = [number, number];
+const shiftGeom = (g: Geometry, f: (p: LonLat) => LonLat): Geometry => {
+  const ring = (r: number[][]) => r.map((q) => f([q[0]!, q[1]!]));
+  if (g.type === "Polygon") return { type: "Polygon", coordinates: g.coordinates.map(ring) };
+  if (g.type === "MultiPolygon") return { type: "MultiPolygon", coordinates: g.coordinates.map((poly) => poly.map(ring)) };
+  return g;
+};
+
+/** Where a point of India ends up when `IndiaShift` (same `from`, `to`, `k`) carries India: a pin or tag that rides
+ * with the moved outline (Kanyakumari, Srinagar, the northern tip). [lon, lat]. */
+export function indiaShiftPoint(p: LonLat, from: LonLat, to: LonLat, k = 1): LonLat {
+  const here = geoInterpolate(from, to)(clamp(k)) as LonLat;
+  return geoRotation([-here[0], -here[1]]).invert(geoRotation([-from[0], -from[1]])(p)) as LonLat;
+}
+
+/**
+ * India's official outline (with its state lines) carried over the globe by one rotation that takes the point `from`
+ * (e.g. Delhi) along the great circle to `to` as `k` goes 0 -> 1, and redrawn by the map's own projection, so every
+ * point of India keeps its true distance from `from` and lands on the latitude the move gives it (a what-if "slide
+ * India north until Delhi sits on Moscow's latitude": from and to on one meridian is a pure north-south slide).
+ * Unlike `IndiaLift` (a fixed picture at true scale), the shape follows the map's own latitude lines. `ghost` (0..1)
+ * leaves a dashed outline at home; `lift` raises it off the map with its shadow. (2026-12-17, v-20261217-61)
+ */
+export const IndiaShift: React.FC<{ from: LonLat; to: LonLat; k?: number; fill?: string; o?: number; lines?: boolean; ghost?: number; lift?: number; edge?: number; edgeColor?: string }> = ({
+  from, to, k = 1, fill = "#f08a3c", o = 1, lines = true, ghost = 0, lift = 0, edge = 0, edgeColor = "#ffd84a",
+}) => {
+  const ctx = React.useContext(MapCtx);
+  if (!ctx || o <= 0) return null;
+  const f = (p: LonLat) => indiaShiftPoint(p, from, to, k);
+  const moved = (s: Shape): Feature<Geometry> => ({ type: "Feature", properties: {}, geometry: shiftGeom(s.geometry, f) });
+  const d = ctx.path(moved(DATA.outline)) ?? undefined;
+  const home = ghost > 0 ? ctx.path(DATA.outline) ?? undefined : undefined;
+  const up = clamp(lift) * 22;
+  return (
+    <g>
+      {home ? <path data-probe="skip" d={home} fill="none" stroke="#ffffff" strokeWidth={STROKE * 1.1} strokeDasharray={`${STROKE * 3} ${STROKE * 2}`} opacity={clamp(ghost) * 0.9} /> : null}
+      <g opacity={clamp(o)}>
+        <path d={d} fill={INK} opacity={0.3 + 0.1 * clamp(lift)} transform={`translate(${7 + up * 0.4},${9 + up})`} />
+        <g transform={`translate(0,${-up})`}>
+          <path d={d} fill={fill} />
+          {lines ? DATA.states.map((s) => <path key={s.properties.name} d={ctx.path(moved(s)) ?? undefined} fill="none" stroke="#ffffff" strokeWidth={1.6} strokeLinejoin="round" opacity={0.75} />) : null}
+          <path d={d} fill="none" stroke={INK} strokeWidth={Math.max(2.5, STROKE * 0.6)} strokeLinejoin="round" />
+          {edge > 0 ? <path d={d} fill="none" stroke={edgeColor} strokeWidth={STROKE * 1.4} opacity={clamp(edge) * 0.85} strokeLinejoin="round" /> : null}
+        </g>
+      </g>
     </g>
   );
 };
