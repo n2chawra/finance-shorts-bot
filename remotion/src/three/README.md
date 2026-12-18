@@ -149,6 +149,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
 1. **The stage** — `<Stage3D backdrop="void" floor="reflect" bloom dof blur fog overlay>`:
    - `backdrop`: `void` (near-black navy, the research's base), `dark`, `light`, or a gradient.
    - `floor`: `true` (shadows only), `"reflect"` (dark glossy blurred mirror + faint grid), or an object.
+   - A place with parts below y = 0 (a lens focus, a detector, a sunken tank): the floor hides them, so
+     lower it with `floor={{ y: -2, reflect: true, grid: true }}` (floor, shadows, grid and mirror all move to `y`),
+     or `floor={false}` and the place's own floor plane (tech-long-3d-below-floor, L-20261201-21).
+   - A dark place (night sky, space, a bare hall) reads as an empty frame to the craft gate: add
+     `<Motes f={f} spec={{ c, r0, r1, size }}/>` (soft glowing specks round the place) and, for skies,
+     `<StarDome/>` (`Atmos.tsx`, lifted from L-20261123-21, which passed the gate once every place had them),
+     plus surface detail on walls and floors, and frame the camera on things, not sky.
    - the look pass (on by default): `bloom` (only parts brighter than white glow: emissive > ~1,
      `glow()` materials, LEDs, pulses), `dof` (bokeh size; put the focus with `<Focus at range/>` in
      the beat, no Focus = all sharp), `blur` (motion blur from the camera's own speed), `vignette`,
