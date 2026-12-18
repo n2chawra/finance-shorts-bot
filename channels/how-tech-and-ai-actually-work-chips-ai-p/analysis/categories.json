@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:52:49.434240+00:00",
+  "generatedAt": "2026-12-18T15:49:34.988451+00:00",
   "since": "2026-12-09",
   "minAgeDays": 3,
   "minN": 4,
@@ -12,29 +12,13 @@
   "baseline": {
     "n": 29,
     "medianViews": 1144.0,
-    "medianStayed": 0.573,
+    "medianStayed": 0.574,
     "medianVsSimilar": 0.575,
     "sharesPer1k": 0.53,
     "breakouts": 0,
-    "views": 26532.0
+    "views": 26580.0
   },
   "formats": {
-    "machine_works": {
-      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
-      "tier": "core",
-      "group": null,
-      "mix": 5,
-      "n": 4,
-      "medianViews": 456.5,
-      "medianStayed": 0.583,
-      "medianVsSimilar": 0.425,
-      "sharesPer1k": 0.0,
-      "breakouts": 0,
-      "views": 1758.0,
-      "breakoutIds": [],
-      "verdict": "kill",
-      "why": "no breakout, median views 456 <= baseline 1,144, vs similar length 0.42 <= 0.57"
-    },
     "gadget_inside": {
       "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
       "tier": "core",
@@ -42,8 +26,8 @@
       "mix": 3,
       "n": 2,
       "medianViews": 388.0,
-      "medianStayed": 0.382,
-      "medianVsSimilar": 0.405,
+      "medianStayed": 0.429,
+      "medianVsSimilar": 0.44,
       "sharesPer1k": 0.0,
       "breakouts": 0,
       "views": 776.0,
@@ -55,33 +39,33 @@
       "name": "How AI you can watch works: robots, self-driving cars, AI machines",
       "tier": "core",
       "group": null,
-      "mix": 3,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "mix": 4,
+      "n": 1,
+      "medianViews": 95.0,
+      "medianStayed": 0.289,
+      "medianVsSimilar": 0.64,
+      "sharesPer1k": 10.53,
       "breakouts": 0,
-      "views": 0,
+      "views": 95.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 4 Shorts at 3+ days"
+      "why": "1 of 4 Shorts at 3+ days"
     },
     "tech_icons": {
       "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
       "tier": "core",
       "group": null,
-      "mix": 3,
-      "n": 0,
-      "medianViews": null,
-      "medianStayed": null,
-      "medianVsSimilar": null,
-      "sharesPer1k": null,
+      "mix": 7,
+      "n": 2,
+      "medianViews": 891.0,
+      "medianStayed": 0.611,
+      "medianVsSimilar": 0.585,
+      "sharesPer1k": 0.0,
       "breakouts": 0,
-      "views": 0,
+      "views": 1782.0,
       "breakoutIds": [],
       "verdict": "pending",
-      "why": "0 of 4 Shorts at 3+ days"
+      "why": "2 of 4 Shorts at 3+ days"
     },
     "invention_story": {
       "name": "How a thing you use was invented",
@@ -130,6 +114,23 @@
       "breakoutIds": [],
       "verdict": "pending",
       "why": "0 of 4 Shorts at 3+ days"
+    },
+    "machine_works": {
+      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
+      "tier": "core",
+      "group": null,
+      "mix": 0,
+      "retired": true,
+      "n": 4,
+      "medianViews": 459.0,
+      "medianStayed": 0.585,
+      "medianVsSimilar": 0.385,
+      "sharesPer1k": 0.0,
+      "breakouts": 0,
+      "views": 1765.0,
+      "breakoutIds": [],
+      "verdict": "kill",
+      "why": "no breakout, median views 459 <= baseline 1,144, vs similar length 0.39 <= 0.57"
     }
   },
   "warAdsCheck": [],
@@ -138,11 +139,11 @@
     {
       "id": "machine_works",
       "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
-      "mix": 5,
+      "mix": 0,
       "group": null,
       "tier": "core",
-      "retired": false,
-      "retiredWhy": null,
+      "retired": true,
+      "retiredWhy": "category verdict kill (2026-12-15, improvement/categories.py): 4 Shorts since 2026-12-10, no breakout, median 48 h views 456 vs the channel baseline 1,144, vs similar length 0.42 vs 0.57. Its mix 5 moved: tech_icons +4 (best proof among live formats: our NVIDIA chip 1,502, brick phone 1,417, Tesla battery 1,250, Dyson 1,227 views), ai_robots +1; no format is a keeper yet",
       "adsLimited": false,
       "earlyStopOverride": false
     },
@@ -160,7 +161,7 @@
     {
       "id": "ai_robots",
       "name": "How AI you can watch works: robots, self-driving cars, AI machines",
-      "mix": 3,
+      "mix": 4,
       "group": null,
       "tier": "core",
       "retired": false,
@@ -171,7 +172,7 @@
     {
       "id": "tech_icons",
       "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
-      "mix": 3,
+      "mix": 7,
       "group": null,
       "tier": "core",
       "retired": false,
@@ -215,37 +216,28 @@
   ],
   "due": [
     {
+      "id": "tech_icons",
+      "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
+      "mix": 7,
+      "count": 5,
+      "deficit": 2.0,
+      "blocked": false,
+      "why": ""
+    },
+    {
       "id": "gadget_inside",
       "name": "How a gadget in your hand works (phones, consoles, earbuds, everyday objects) by the part that moves",
       "mix": 3,
-      "count": 1,
-      "deficit": 2.0,
+      "count": 2,
+      "deficit": 1.0,
       "blocked": false,
       "why": ""
     },
     {
       "id": "ai_robots",
       "name": "How AI you can watch works: robots, self-driving cars, AI machines",
-      "mix": 3,
-      "count": 1,
-      "deficit": 2.0,
-      "blocked": false,
-      "why": ""
-    },
-    {
-      "id": "machine_works",
-      "name": "How a famous machine works (named vehicles, engines, aircraft, trains, rockets, power)",
-      "mix": 5,
-      "count": 4,
-      "deficit": 1.0,
-      "blocked": false,
-      "why": ""
-    },
-    {
-      "id": "tech_icons",
-      "name": "Famous tech hardware: the chip, rocket or brand machine everyone has heard of",
-      "mix": 3,
-      "count": 2,
+      "mix": 4,
+      "count": 3,
       "deficit": 1.0,
       "blocked": false,
       "why": ""
@@ -278,5 +270,7 @@
       "why": "no mix share (mix 0)"
     }
   ],
-  "earlyStops": {}
+  "earlyStops": {
+    "machine_works": "early stop: its first 3 Shorts since 2026-12-10 all stayed under 700 views at 48 h (486, 335, 305); paused until the owner sets earlyStopOverride"
+  }
 }
