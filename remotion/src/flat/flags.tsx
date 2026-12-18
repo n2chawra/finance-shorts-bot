@@ -74,6 +74,24 @@ const star = (cx: number, cy: number, r: number, fill: string, key?: string | nu
 };
 const both = (...ds: Draw[]): Draw => (b) => ds.map((d, i) => <g key={i}>{d(b)}</g>);
 
+/** Malaysia's and Malaya's flag: `n` red and white stripes, a blue canton over the top `floor(n/2)+1` of them with a
+ * yellow crescent and an `n`-point star. */
+const jalur = (n: number): Draw => both(h(Array.from({ length: n }, (_, i) => (i % 2 ? W : "#cc0001"))), ({ x, y, w, h: hh }) => {
+  const cw = w * 0.5, ch = (hh * (Math.floor(n / 2) + 1)) / n, cx = x + cw * 0.38, cy = y + ch / 2, r = ch * 0.36;
+  const pts = Array.from({ length: n * 2 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / n, rr = i % 2 ? r * 0.42 : r * 0.82;
+    return `${(x + cw * 0.72 + Math.cos(a) * rr).toFixed(2)},${(cy + Math.sin(a) * rr).toFixed(2)}`;
+  }).join(" ");
+  return (
+    <g>
+      <rect x={x} y={y} width={cw} height={ch} fill="#010066" />
+      <circle cx={cx} cy={cy} r={r} fill="#ffcc00" />
+      <circle cx={cx + r * 0.28} cy={cy} r={r * 0.82} fill="#010066" />
+      <polygon points={pts} fill="#ffcc00" />
+    </g>
+  );
+});
+
 /** The Union Jack in a box (the UK, and Australia's canton). */
 const union: Draw = ({ x, y, w, h: hh }) => {
   const t = hh * 0.2, s = hh * 0.12, id = `u${Math.round(x)}${Math.round(y)}${Math.round(w)}`;
@@ -324,6 +342,10 @@ const FLAGS: Record<string, Draw> = {
       </g>
     );
   }),
+  // Malaysia (L-20261218-11): fourteen red and white stripes, a blue canton with a yellow crescent and a fourteen-point
+  // star; the Federation of Malaya's flag (1957-1963) is the same with eleven stripes and an eleven-point star
+  Malaysia: jalur(14),
+  "Federation of Malaya": jalur(11),
   Thailand: h(["#a51931", W, "#2d2a4a", W, "#a51931"], [1, 1, 2, 1, 1]),
   Colombia: h(["#fcd116", "#003893", "#ce1126"], [2, 1, 1]),
   Armenia: h(["#d90012", "#0033a0", "#f2a800"]),
