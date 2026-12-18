@@ -94,6 +94,11 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
    note the subscribers. **A breakout is re-sourced, never dropped** (owner, 2026-11-16: a 1.4M-view
    breakout sat in our own market feed but was set aside because its facts were stale): find today's figures for the same
    question from an official or reputable source and add it as a topic.
+**A strict channel** (owner, 2026-12-18; `strict` in its `research/formats.json`, Kaise Chalta Hai): no new
+formats, no challengers, no `experiment` or `template` findings for its Shorts. Your whole job there is the topic
+feed: keep at least 14 open topics for the formats with a `mix` above 0, each inside that format's `lanes` and
+`fame` (check-plan refuses any other), in its share of the mix (`how_it_works` 7 in 14 ...). Examples may still be added.
+
 2. **Update `channels/<channel>/research/formats.json`:** add a new example (title, views, url) to a format
    when you find a stronger one; add a new format when 2+ videos with 1M+ views share a shape we
    don't have (id, format, markets, name, emotion, hook, beats, titles, examples). Every format id

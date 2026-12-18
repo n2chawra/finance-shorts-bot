@@ -401,6 +401,38 @@ def notify_long_pause(stop: dict, root: Path = ROOT) -> bool:
 BUDGET_ARM = "budget"
 
 
+def lane_problems(plan: dict, root: Path = ROOT, fmt: str = "short") -> list[str]:
+    """A format's subject lock (owner, 2026-12-18, Kaise Chalta Hai: "push video that is working, I don't want to keep
+    experimenting"): a format with `lanes` (and optionally `fame`) in formats.json takes only feed topics whose
+    `facets.lane` (and `facets.fame`) is one of them, so a strict mix can't drift back to subjects that flopped."""
+    f = next((f for f in _all(root) if f.get("id") == plan.get("story") and f.get("format", "short") == fmt), None)
+    if not f:
+        return []
+    facets = (plan.get("topic") or {}).get("facets") or {}
+    out = []
+    for key, field in (("lane", "lanes"), ("fame", "fame")):
+        want = f.get(field)
+        if isinstance(want, list) and want:
+            have = str(facets.get(key) or "").strip().lower()
+            if have not in [str(w).lower() for w in want]:
+                out.append(f"story {f['id']!r} takes only topics with facets.{key} in {want} (it is {have or 'missing'!r}; "
+                           f"formats.json `{field}`): pick a feed topic in that lane")
+    return out
+
+
+def topic_open(topic: dict, root: Path = ROOT, fmt: str = "short") -> bool:
+    """Whether a feed topic has a story the plan could tell: on a mix channel a format with a share above 0, and inside
+    that format's `lanes`/`fame` (so the planner is never offered a topic check-plan refuses; owner, 2026-12-18)."""
+    stories = topic.get("stories") or []
+    if not stories:
+        return True
+    mixed = has_mix(root, fmt)
+    shares = {f["id"]: _mix(f) for f in load(root, fmt, plannable=False)}
+    return any((not mixed or shares.get(s, 0) > 0)
+               and not lane_problems({"story": s, "topic": {"facets": topic.get("facets") or {}}}, root, fmt)
+               for s in stories)
+
+
 def mix_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[str]:
     from improvement import arms as _arms
     from . import pack as _pack
@@ -499,7 +531,7 @@ def for_state(root: Path = ROOT, fmt: str = "short") -> list[dict]:
         best = max(f.get("examples") or [{}], key=lambda e: e.get("views", 0))
         out.append({k: f.get(k) for k in ("id", "name", "tier", "emotion", "hook", "beats", "titles", "markets")} | {"best_example": best}
                    # a format's own length, its share of the mix, its group and do/don't (shown only when set)
-                   | {k: f[k] for k in ("length", "mix", "group", "rules") if k in f})
+                   | {k: f[k] for k in ("length", "mix", "group", "rules", "lanes", "fame") if k in f})
     return out
 
 

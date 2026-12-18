@@ -196,6 +196,9 @@ experiment is waiting only for data (Studio paused, or long videos not public).
 ## 4. The weekly loop: start the next Shorts challenger (owner, 2026-11-12)
 Shorts get **one** running experiment, never more (`scripts/guard.py` blocks a second). When none is
 running (a verdict closed the last one in section 1, tonight or earlier), start the next one tonight:
+- **Never on a strict channel** (owner, 2026-12-18): when `channels/<channel>/research/formats.json` has `strict`,
+  the weekly loop is off there. Start nothing, keep `running` null, and don't touch any format's `mix`, `lanes`,
+  `fame` or `rules`, nor add or retire a format (`scripts/guard.py` refuses it); journal `wait` with "strict".
 - **Except during a topic sweep** (owner, 2026-12-09): while the channel's `channel.json` `topics.sweep.until` is
   today or later, start nothing (the sweep runs alone so its views read cleanly); journal `wait` with that date.
 - Read `channels/<channel>/cycle/backlog.json`. Cycles alternate by `kind`: after a `first-second`

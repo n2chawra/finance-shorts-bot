@@ -78,3 +78,28 @@ def test_a_short_names_its_subject_in_the_description_and_a_hashtag() -> None:
     assert any("plan needs `subject`" in p for p in formats.subject_problems(no_key))
     # a famous name in the description's second line counts too
     assert formats.subject_problems({**fixed, "description": "Was the pay deal cash?\nMusk's shares open on targets."}) == []
+
+
+def test_a_format_with_lanes_takes_only_topics_in_them(root: Path) -> None:
+    """Owner, 2026-12-18 (Kaise Chalta Hai): a format's `lanes` and `fame` lock its subjects."""
+    (root / formats.FILE).parent.mkdir(parents=True, exist_ok=True)
+    (root / formats.FILE).write_text(json.dumps({"formats": [
+        {"id": "how_it_works", "format": "short", "lanes": ["infra"], "fame": ["famous", "known"],
+         "examples": [{"title": "t", "views": 900000}]},
+        {"id": "film_vs_real", "format": "short", "examples": [{"title": "t", "views": 900000}]}]}), encoding="utf-8")
+    ok = {"story": "how_it_works", "topic": {"facets": {"lane": "infra", "fame": "famous"}}}
+    assert formats.lane_problems(ok, root) == []
+    assert any("facets.lane" in p for p in formats.lane_problems({**ok, "topic": {"facets": {"lane": "defence", "fame": "famous"}}}, root))
+    assert any("facets.fame" in p for p in formats.lane_problems({**ok, "topic": {"facets": {"lane": "infra", "fame": "obscure"}}}, root))
+    assert any("missing" in p for p in formats.lane_problems({**ok, "topic": {}}, root))
+    assert formats.lane_problems({"story": "film_vs_real", "topic": {}}, root) == []   # no lanes: no lock
+
+
+def test_the_feed_offers_only_topics_a_locked_format_can_tell(root: Path) -> None:
+    (root / formats.FILE).parent.mkdir(parents=True, exist_ok=True)
+    (root / formats.FILE).write_text(json.dumps({"formats": [
+        {"id": "how_it_works", "format": "short", "mix": 7, "lanes": ["infra"], "examples": [{"title": "t", "views": 900000}]},
+        {"id": "body_machine", "format": "short", "mix": 0, "examples": [{"title": "t", "views": 900000}]}]}), encoding="utf-8")
+    assert formats.topic_open({"stories": ["how_it_works"], "facets": {"lane": "infra"}}, root)
+    assert not formats.topic_open({"stories": ["how_it_works"], "facets": {"lane": "everyday"}}, root)
+    assert not formats.topic_open({"stories": ["body_machine", "how_it_works"], "facets": {"lane": "body"}}, root)

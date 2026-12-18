@@ -649,7 +649,9 @@ def for_state(entries: list[dict], today: str, blocked: list[str], allowed: list
     open_.sort(key=lambda t: score(t, today, ctx), reverse=True)
     # urgent ones still lead; then the owner's running order (2026-11-23: "start with a bang"): `pin` 1, 2, 3… lead, after urgent ones only
     open_.sort(key=lambda t: (0 if is_urgent(t, today) else 1, pin_of(t)))
-    usable = [t for t in open_ if t.get("category") not in blocked and fits(t, allowed) and blocked_reason(t, today, fmt, root) is None]
+    from . import formats as _formats
+    usable = [t for t in open_ if t.get("category") not in blocked and fits(t, allowed) and blocked_reason(t, today, fmt, root) is None
+              and _formats.topic_open(t, root, fmt)]
     # offered first, and it still earns one extra video that day, but no plan is forced to take it
     urgent = next((t["id"] for p in URGENT for t in usable if t.get("priority") == p and is_urgent(t, today)), None)
     # usable topics first, so blocked ones never push them past the SHOWN cut

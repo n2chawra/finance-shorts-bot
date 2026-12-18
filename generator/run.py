@@ -467,6 +467,7 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         problems += looks.palette_problems(plan.get("style"))
         problems += formats.check_plan(plan, root, fmt)
         problems += formats.mix_problems(plan, entries, root, fmt)
+        problems += formats.lane_problems(plan, root, fmt)
         if fmt == "short" and plan.get("template") == "short_story":
             problems += shapes.check_plan(plan, entries, root)
         problems += reach.check_plan(plan, entries, history.ist_day(history.now().isoformat()), fmt,

@@ -4,6 +4,8 @@
 them and what is at stake in them: the needle in their arm, the stove in a closed room, the phone the police
 trace, the rifle in a film scene. They are not engineers. They want to *see* the inside move, not hear a lecture.
 
+**Strict plan since 2026-12-18 (owner).** Big, named Indian infrastructure and landmarks first: 13 of every 14 Shorts are bridges, trains, tunnels, dams, ports, giant machines and famous structures, the subjects that won on Facebook (Narmada bridge 51K) and YouTube; film vs real 1 in 14. The danger lane only for public infrastructure; defence, body, systems, inventions, brands and everyday gadgets are off (`research/formats.json` `strict`). The lanes below stay as the vocabulary.
+
 **What it covers.** How the machines in a viewer's life work inside, told through what is at stake for them
 (owner, 2026-12-09: our first 11 Shorts, neutral infrastructure and objects, all stalled near 1K views while the
 niche's breakouts carry stakes). The lanes (`channel.json` `topics`, facet `lane`; topic fit learns which win):
@@ -14,7 +16,7 @@ niche's breakouts carry stakes). The lanes (`channel.json` `topics`, facet `lane
 - **film**: a famous film scene or viral belief tested against the real mechanism (Sholay's trigger).
 - **defence**: how a weapon or military machine works inside (INSAS, BrahMos, Tejas, ejection seat, Siachen gear).
 - **everyday**: an everyday object only with a stakes angle (why the pen cap has a hole).
-- **infra**: bridges, railways, dams, rockets, giant machines: at most 1 in 5 Shorts, famous places first.
+- **infra**: bridges, railways, dams, tunnels, ports, giant machines: the main lane since 2026-12-18, famous places first.
 One machine per Short, shown at its stakes moment, then opened up so the mechanism moves on screen while the voice
 names it.
 

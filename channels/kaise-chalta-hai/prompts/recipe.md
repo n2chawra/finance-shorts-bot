@@ -53,10 +53,17 @@ clearest way in; lift a small part onto a stand when it needs a close look.
   use it, then "(3D)": "बंद कमरे में अंगीठी: सोते-सोते परिवार क्यों नहीं उठता? (3D)", "Sholay mein 3 baar trigger
   daba, goli kyun nahi chali? (3D)". A feed topic's `title_hi` is the starting point. No clickbait beyond the truth.
 
-## Topic kinds (owner, 2026-12-09)
-- Lanes from the profile: danger, body, system, famous, film, defence, everyday (with stakes), infra (at most 1 in 5).
-  Until 2026-12-27 a topic sweep tries every lane twice (`channel.json` `topics.sweep`); after that topic fit ranks
-  lanes by our own views and likes, and research keeps about 1 in 5 topics on untried or losing lanes.
+## Topic kinds: strict infrastructure plan (owner, 2026-12-18)
+- On Facebook the Narmada bullet-train bridge Short ("the pillar sinks on purpose") got 51K views and 95 follows,
+  Vande Bharat in Kashmir snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named
+  Indian structures (Haji Ali 3.4K, oil pump, Narmada bridge, Vande Bharat snow, Howrah Bridge). So we push that,
+  with no experimenting: `research/formats.json` `strict`.
+- Every 14 Shorts: 7 how it works (infra lane: bridges, bullet train, Vande Bharat, metro, tunnels, dams, ports,
+  giant machines), 3 famous inside (famous Indian landmarks and structures), 2 why it is built like this (a famous
+  Indian structure or train), 1 danger (public infrastructure that keeps you safe), 1 film vs real. Defence, body,
+  India's systems, inventions, brands and everyday gadgets are off. check-plan enforces each format's `lanes` and `fame`.
+- The winning shape: a big, real, named Indian thing most viewers have heard of, and in frame 0 the one fact that
+  looks wrong ("this pillar sinks on purpose", "this train doesn't freeze at minus 20"); then the mechanism
+  moving, at the real place, at real scale. The bigger and more famous the thing, the better.
 - Every plan carries its topic's `facets` (lane, stakes, users, fame, odd, india; `generator/facets.py` "kch").
-- Story shapes inside a lane: how it works inside, why it is shaped like this, how it was invented, film vs real.
 - Never: magic tricks, how to make or use a weapon, gore, anything dangerous to copy.

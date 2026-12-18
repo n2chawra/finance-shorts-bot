@@ -208,6 +208,19 @@ def invariants(head: str) -> list[str]:
         if len(running) > 1:
             out.append(f"{exp_file} runs {len(running)} Shorts experiments ({', '.join(map(str, running))}); "
                        f"the weekly loop allows one challenger at a time")
+        strict = re.fullmatch(r"channels/([^/]+)/experiments\.json", exp_file)
+        if running and strict and _strict(head, strict.group(1)):
+            out.append(f"{exp_file} runs a Shorts experiment ({', '.join(map(str, running))}) on a strict channel: "
+                       f"experiments are off there (owner, 2026-12-18; research/formats.json `strict`)")
+    for slug in sorted({m.group(1) for f in listed if (m := re.fullmatch(r"channels/([^/]+)/cycle/backlog\.json", f))}):
+        if _strict(head, slug):
+            try:
+                running = json.loads(show(head, f"channels/{slug}/cycle/backlog.json") or "{}").get("running")
+            except ValueError:
+                running = None
+            if running:
+                out.append(f"channels/{slug}/cycle/backlog.json runs {running!r} on a strict channel: the weekly loop "
+                           f"is off there (owner, 2026-12-18)")
     out += war_cap_problems(head, listed)
     out += long_stop_code_problems(head)
     return out
@@ -216,6 +229,18 @@ def invariants(head: str) -> list[str]:
 # the long stop rule (owner, 2026-12-08): its floors in code never loosen (generator/formats.py LONG_STOP)
 LONG_STOP_FLOORS = {"minImpressions": (1000, "min"), "minCtr": (0.03, "min"), "minViews7d": (2000, "min"),
                     "days": (7, "max"), "first": (4, "max")}
+
+
+STRICT_KEYS = ("mix", "lanes", "fame", "rules", "retired")
+
+
+def _strict(head: str, slug: str) -> bool:
+    """Whether a channel's formats.json is strict (owner, 2026-12-18): experiments off, the mix locked."""
+    try:
+        data = json.loads(show(head, f"channels/{slug}/research/formats.json") or "{}")
+    except ValueError:
+        return False
+    return isinstance(data, dict) and bool(data.get("strict"))
 
 
 def long_stop_code_problems(head: str) -> list[str]:
@@ -234,8 +259,8 @@ def long_stop_code_problems(head: str) -> list[str]:
 
 
 # the owner's stop rules in a channel's formats file (owner, 2026-12-08): `earlyStop`, `longStop` and a format's
-# `earlyStopOverride` are his to set; an agent's branch may not change them (the improver may still edit the file)
-STOP_KEYS = ("earlyStop", "longStop")
+# `earlyStopOverride` (and since 2026-12-18 `mixSince` and `strict`) are his to set; an agent's branch may not change them (the improver may still edit the file)
+STOP_KEYS = ("earlyStop", "longStop", "mixSince", "strict")   # strict: owner, 2026-12-18
 
 
 def stop_rule_changes(base: str, head: str, files: list[tuple[str, str]]) -> list[str]:
@@ -254,6 +279,22 @@ def stop_rule_changes(base: str, head: str, files: list[tuple[str, str]]) -> lis
             return ({k: data.get(k) for k in STOP_KEYS},
                     {f.get("id"): f.get("earlyStopOverride") for f in data.get("formats", []) if isinstance(f, dict)})
         (top_b, ov_b), (top_h, ov_h) = rules(base), rules(head)
+        # a strict channel (owner, 2026-12-18, Kaise Chalta Hai: "push video that is working, I don't want to keep
+        # experimenting"): its formats' shares and subject locks are the owner's, and no format is added
+        if top_b.get("strict") or top_h.get("strict"):
+            def locks(rev: str) -> dict:
+                try:
+                    data = json.loads(show(rev, path) or "{}")
+                except ValueError:
+                    return {}
+                return {f.get("id"): {k: f.get(k) for k in STRICT_KEYS}
+                        for f in (data.get("formats", []) if isinstance(data, dict) else []) if isinstance(f, dict)}
+            lb, lh = locks(base), locks(head)
+            for fid in lh.keys() - lb.keys():
+                out.append(f"{path}: adds format {fid!r}; this channel is strict (owner, 2026-12-18), no new formats")
+            for fid, v in lh.items():
+                if fid in lb and v != lb[fid]:
+                    out.append(f"{path}: changes {fid!r}'s mix, lanes, fame or rules; this channel is strict (owner only)")
         for k in STOP_KEYS:
             if top_b.get(k) != top_h.get(k):
                 out.append(f"{path}: `{k}` is the owner's stop rule; an agent may not change it")

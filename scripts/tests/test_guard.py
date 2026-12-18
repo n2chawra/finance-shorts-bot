@@ -377,3 +377,25 @@ def test_owner_animation_ratings_are_append_only(repo: Path) -> None:
     assert any("append-only" in r for r in guard.check("improver", "main", "HEAD")["reasons"])
     change(repo, cal, json.dumps({"ratings": [row("v1", 5, "n1"), row("v3", 6, "made-up")]}))
     assert any("owner note" in r for r in guard.check("improver", "main", "HEAD")["reasons"])
+
+
+def test_a_strict_channel_has_no_experiments_and_a_locked_mix(repo: Path) -> None:
+    """Owner, 2026-12-18 (Kaise Chalta Hai): a formats file with `strict` locks its mix and turns the weekly loop off."""
+    slug = "geography-maps-geopolitical-mysteries"
+    f = f"channels/{slug}/research/formats.json"
+    base = {"strict": {"since": "2026-12-19"}, "formats": [{"id": "a", "mix": 7, "lanes": ["infra"]}, {"id": "b", "mix": 0}]}
+    sh(repo, "checkout", "-q", "main")
+    change(repo, f, json.dumps(base))
+    change(repo, f"channels/{slug}/cycle/backlog.json", json.dumps({"running": None}))
+    sh(repo, "checkout", "-q", "-B", "agent/improver/x")
+    change(repo, f, json.dumps({**base, "formats": [{"id": "a", "mix": 7, "lanes": ["infra"], "examples": [1]}, {"id": "b", "mix": 0}]}))
+    assert guard.check("improver", "main", "HEAD")["ok"]          # examples may still be added
+    change(repo, f, json.dumps({**base, "formats": [{"id": "a", "mix": 6, "lanes": ["infra"]}, {"id": "b", "mix": 1}]}))
+    assert any("strict" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+    change(repo, f, json.dumps({**base, "formats": [*base["formats"], {"id": "c", "mix": 0}]}))
+    assert any("no new formats" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+    change(repo, f, json.dumps({k: v for k, v in base.items() if k != "strict"}))
+    assert any("`strict` is the owner's" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+    change(repo, f, json.dumps(base))
+    change(repo, f"channels/{slug}/cycle/backlog.json", json.dumps({"running": "t1"}))
+    assert any("weekly loop is off" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
