@@ -271,6 +271,8 @@ export const OverviewSchema = z.object({
   recent: z.array(VideoSchema),
   /** the animator's mean score over the channel's last 14 graded Shorts (since 2026-12-11), null before any */
   animation: z.object({ score: z.number(), count: z.number().int() }).nullish(),
+  /** the story editor's mean score over the channel's last 14 scored Shorts (since 2026-12-16); `under`: shipped under the 8 target */
+  story: z.object({ score: z.number(), count: z.number().int(), under: z.number().int() }).nullish(),
 });
 export type Overview = z.infer<typeof OverviewSchema>;
 

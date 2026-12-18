@@ -1250,3 +1250,13 @@ test("the story editor's score shows on the queue and the video page, with a Sho
   await expect(row).toContainText("Under target");
   await expect(row).toContainText("Angle:");
 });
+
+test("Overview shows the story editor's average next to the animation average, with Shorts shipped under target counted", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/");
+  // sample data: three scored Shorts (8.1, 8.4 and 7.3, the last shipped under the 8 target)
+  const badge = page.getByTestId("story-avg");
+  await expect(badge).toBeVisible({ timeout: 30_000 });
+  await expect(badge).toHaveText(/^Story \d\.\d avg · 1 under$/);
+  await expect(badge).toHaveAttribute("title", /last 3 scored Shorts; 1 shipped under the 8 target/);
+});

@@ -412,7 +412,7 @@ export async function getOverview(): Promise<Overview> {
   const sinceDay = windowStart(today, 7); // 7 days, today included
   const since = new Date(`${sinceDay}T00:00:00Z`);
   const channelId = await currentChannel();
-  const [groups, next, failures, recent, stats, uploads7, templates, templateRunsToday, lastRun, anim] = await Promise.all([
+  const [groups, next, failures, recent, stats, uploads7, templates, templateRunsToday, lastRun, anim, story] = await Promise.all([
     prisma.video.groupBy({ by: ["status"], where: live, _count: true }),
     prisma.video.findFirst({ where: { ...live, status: "scheduled", upload: { isNot: null } }, include: withRelations, orderBy: { upload: { publishAt: "asc" } } }),
     prisma.video.findMany({ where: { ...live, status: "failed" }, orderBy: { createdAt: "desc" }, take: 5 }),
@@ -427,6 +427,12 @@ export async function getOverview(): Promise<Overview> {
       SELECT AVG(score)::float AS score, COUNT(*) AS n FROM (
         SELECT (style->'animation'->>'score')::float AS score FROM "Video"
         WHERE "channelId" = ${channelId} AND "deletedAt" IS NULL AND format = 'short' AND status <> 'failed' AND jsonb_typeof(style->'animation'->'score') = 'number'
+        ORDER BY "createdAt" DESC LIMIT 14) t`.catch(() => []),
+    // the story editor's mean score over the same window, and how many of those shipped under its target (verdict "ship")
+    prisma.$queryRaw<{ score: number | null; n: bigint; under: bigint }[]>`
+      SELECT AVG(score)::float AS score, COUNT(*) AS n, COUNT(*) FILTER (WHERE verdict = 'ship') AS under FROM (
+        SELECT (style->'story'->>'score')::float AS score, style->'story'->>'verdict' AS verdict FROM "Video"
+        WHERE "channelId" = ${channelId} AND "deletedAt" IS NULL AND format = 'short' AND status <> 'failed' AND jsonb_typeof(style->'story'->'score') = 'number'
         ORDER BY "createdAt" DESC LIMIT 14) t`.catch(() => []),
   ]);
   const settings = await settingsP;
@@ -462,6 +468,7 @@ export async function getOverview(): Promise<Overview> {
     },
     recent: recent.slice(0, 4).map((v) => toVideo(v)),
     animation: anim[0]?.score != null && Number(anim[0].n) > 0 ? { score: Math.round(anim[0].score * 10) / 10, count: Number(anim[0].n) } : null,
+    story: story[0]?.score != null && Number(story[0].n) > 0 ? { score: Math.round(story[0].score * 10) / 10, count: Number(story[0].n), under: Number(story[0].under) } : null,
   };
 }
 
