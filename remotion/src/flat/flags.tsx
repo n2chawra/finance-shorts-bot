@@ -301,6 +301,18 @@ const FLAGS: Record<string, Draw> = {
   Mauritius: h(["#ea2839", "#1a206d", "#ffd500", "#00a551"]),
   Indonesia: h(["#ce1126", W]),
   Monaco: h(["#ce1126", W]),
+  // Vatican (v-20261218-12): yellow at the hoist, white at the fly (a square flag drawn at 3:2), the crossed keys under the
+  // tiara in the white half, simplified to two keys and a tiara shape
+  Vatican: both(v(["#ffe000", W]), ({ x, y, w, h: hh }) => {
+    const cx = x + w * 0.75, cy = y + hh * 0.56, r = hh * 0.2;
+    return (
+      <g>
+        <line x1={cx - r} y1={cy + r} x2={cx + r} y2={cy - r * 0.6} stroke="#d4a017" strokeWidth={r * 0.22} strokeLinecap="round" />
+        <line x1={cx + r} y1={cy + r} x2={cx - r} y2={cy - r * 0.6} stroke="#9ea3a8" strokeWidth={r * 0.22} strokeLinecap="round" />
+        <path d={`M${cx - r * 0.45},${cy - r * 0.75} Q${cx},${cy - r * 2.2} ${cx + r * 0.45},${cy - r * 0.75} Z`} fill="#d4a017" stroke="#9a7410" strokeWidth={r * 0.06} />
+      </g>
+    );
+  }),
   // Singapore (v-20261217-12): red over white, a white crescent and five white stars in the upper hoist
   Singapore: both(h(["#ef3340", W]), ({ x, y, w, h: hh }) => {
     const cx = x + w * 0.2, cy = y + hh * 0.25, r = hh * 0.17;
