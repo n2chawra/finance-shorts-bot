@@ -21,3 +21,4 @@
 2026-12-15 waited: topic sweep until 2026-12-27, so no challenger starts; categories pending (at most 2 of 4 Shorts per format). Re-check 2026-12-27.
 2026-12-16 waited: topic sweep until 2026-12-27, so no challenger starts; categories pending. Re-check 2026-12-27.
 2026-12-17 waited: topic sweep until 2026-12-27, so no challenger starts; categories pending. Re-check 2026-12-27.
+2026-12-18 waited: strict from 2026-12-19 (owner) and the sweep ended today, so no challenger starts and no format's mix changes; categories pending. The recurring 'ending asks the viewer nothing' note (18 videos) is a note only, its fix would be a recipe change, so it stays. Re-check 2026-12-27.

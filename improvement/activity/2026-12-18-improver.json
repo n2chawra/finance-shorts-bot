@@ -1,0 +1,53 @@
+{
+  "agent": "improver",
+  "day": "2026-12-18",
+  "startedAt": "2026-12-18T15:47:46Z",
+  "finishedAt": "2026-12-18T15:59:24Z",
+  "summary": "Fixed main's one failing Remotion test (the new Federation of Malaya flag wasn't listed as historic), which was stopping every agent branch from merging. Added two 3D-kit pieces for How Tech's dark stages (Motes, StarDome) and closed two of its long-video adopt items. Every Shorts test is still short of data.",
+  "decision": "acted",
+  "why": "remotion/test/flags.test.ts failed on main since L-20261218-11 added a historic flag; How Tech's health named it. tech-long-3d-empty-frames and tech-long-3d-below-floor were open adopt items in my lane (scene). Evaluator: every running experiment waits; no category verdicts, no early stops, no owner notes, no unbuilt study rules.",
+  "findings": [
+    {
+      "title": "Geography: geo-figures-as-quantity-2 waits",
+      "detail": "5 of 8 Shorts a side with two days of data, day 9 of 14 (5 on, 7 off). Categories: all 14 formats pending. Impact, week of 14 Dec so far: median 686 views at 48 h, 63.6% viewed, 0.477 stayed to watch (n=2)."
+    },
+    {
+      "title": "How Tech: tech-figure-close-first waits",
+      "detail": "1 of 8 a side, day 5 of 7. machine_works already retired; other categories pending."
+    },
+    {
+      "title": "India Maps: im-claim-hook-2 waits",
+      "detail": "5 of 8 a side, day 9 of 14; im-parler-pace is next."
+    },
+    {
+      "title": "Kaise Chalta Hai is strict from 19 Dec",
+      "detail": "The owner's strict plan turns the weekly loop off there; nothing starts and no mix changes. Its top recurring note ('the ending asks the viewer nothing', 18 videos) is advice, not a failure, and changing it would be a recipe change."
+    },
+    {
+      "title": "Disaster Desk and Craze & Crash paused",
+      "detail": "dd-long-title-3d 1 of 4 long a side; nothing starts while paused."
+    },
+    {
+      "title": "Recurring failures",
+      "detail": "Same kinds as last night (camera variety, gaps, empty frames, edge cuts), all with checklist lines and caught by the gates."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Main's tests green again",
+      "detail": "remotion/src/flat/flags.tsx: HISTORIC_FLAGS lists the Federation of Malaya (1957-1963), so the flag test stops expecting it on today's map. Test-only list; no picture changes.",
+      "branch": "agent/improver/2026-12-18"
+    },
+    {
+      "title": "How Tech 3D kit: Motes and StarDome",
+      "detail": "remotion/src/three/Atmos.tsx, lifted from the Starlink long video's own kit (which passed the empty-frame gate with them): soft glowing specks round a place and a far star dome. Exported from three/index, README line, Atmos3DDemo still checked. Long item tech-long-3d-empty-frames done.",
+      "branch": "agent/improver/2026-12-18"
+    },
+    {
+      "title": "How Tech: lowering the 3D floor",
+      "detail": "Stage3D already takes floor={{ y }}; the README now tells the director to use it (or floor={false}) for parts below y = 0. Long item tech-long-3d-below-floor done.",
+      "branch": "agent/improver/2026-12-18"
+    }
+  ],
+  "nextCheck": "2026-12-20"
+}

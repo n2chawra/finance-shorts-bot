@@ -23,3 +23,4 @@
 2026-12-15 acted: im-parler-pace (research, high) code path ready behind its flag (renderer/timeline/build.py parler_pace, Parler at 1.25x on the on side); it starts as the next look cycle. waited: im-claim-hook-2 2 and 4 of 8 a side, day 6 of 7, so it extends. Re-check 2026-12-17.
 2026-12-16 acted: im-claim-hook-2 extended (3 on vs 6 off at day 7, no clear difference in stayed to watch; maxDays 14); im-parler-pace waits as the next look cycle; categories pending. Re-check 2026-12-18.
 2026-12-17 waited: im-claim-hook-2 5 of 8 a side, day 8 of 14; im-parler-pace waits as the next look cycle; categories pending. Re-check 2026-12-19.
+2026-12-18 waited: im-claim-hook-2 5 of 8 a side, day 9 of 14, because the data isn't in; im-parler-pace waits as the next look cycle; categories pending, no early stops. Re-check 2026-12-20.
