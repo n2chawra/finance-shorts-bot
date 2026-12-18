@@ -2,15 +2,34 @@
   "agent": "studio",
   "day": "2026-12-18",
   "startedAt": "2026-12-18T04:06:19Z",
-  "finishedAt": "2026-12-18T04:12:16Z",
-  "summary": "No long video today: state said make one (L-20261218-11, 2 of 3 for week 51), but every long format was blocked.",
-  "decision": "blocked",
-  "why": "long_map_history was due, but both its topics cite Wikipedia (not allowed by the profile). long_world_rule (highest-mountain topic) failed check-plan: told in the last video. long_elimination (elevation topic) can't compute its rounds: the 'elimination' maths kind is still only on the unmerged branch claude/factbook-tables-1797229635 (number-check fails even on L-20261214-11). Re-citing the Saudi facts wasn't possible: Britannica, Saudipedia, SPA and QDL are unreachable here, and auto mode stopped citing pages that weren't opened.",
+  "finishedAt": "2026-12-18T07:17:54Z",
+  "summary": "Shipped L-20261218-11 'How Malaysia Was Formed: The Map That Lost Singapore' (4:50, map history, 46 directed beats) on a new topic Studio researched itself from the CIA Factbook, after every feed topic was blocked.",
+  "decision": "acted",
+  "why": "state --format long said video (2 of 3 long videos for week 51). The first pass found every format blocked (world-rule ran last, elimination maths unmerged, both map-history topics cite Wikipedia); the owner then asked for new topics, so Studio added a Malaysia map-history topic sourced only from the Factbook's public-domain copy (Malaysia, Singapore and Brunei pages), which this session can read.",
   "findings": [
-    {"title": "Elimination maths missing on main", "detail": "renderer/models/maths.py has no 'elimination' kind; number-check on L-20261214-11 fails with it. Owner merge needed."},
-    {"title": "Map-history feed has no usable topic", "detail": "Saudi Arabia (high) and Siam are blocked for Wikipedia facts; queued for Scout to re-source (longform/backlog.json geo-long-resource-map-history)."}
+    {
+      "title": "New topic: Malaysia's map",
+      "detail": "Added 2026-12-18-malaysia-map-built to longform/topics.json with 20 Factbook facts (1819 Singapore founded to 1984 Brunei independent; areas, coastlines, Kinabalu, Brunei's border, populations, forest share). Computed: Singapore 0.2% of the land and 17% as many people; the peninsula 44% of the coastline."
+    },
+    {
+      "title": "Fact review failed once, then passed",
+      "detail": "Round 1: the promise asked 'why' Singapore left (the source gives no reason), 'a brand new flag' (it was the Malayan flag updated to 14 stripes) and a 1963 coastline share using today's figures. All fixed; passed on rounds 2 and 3."
+    },
+    {
+      "title": "QA failed twice, then passed",
+      "detail": "Round 1: the Borneo set repeated four times, the causeway five times, overlaps on Brunei, the Sabah claim and the 1963 table, Singapore's lift not visible, and the end card unreadable on the sky palette (fixed by switching to night). Round 2: the lift still didn't render (flag-filled realms skipped the lift in the video's own Map.tsx); fixed. Round 3 passed with minor notes."
+    },
+    {
+      "title": "Kit addition",
+      "detail": "remotion/src/flat/flags.tsx: Malaysia (14 stripes) and the Federation of Malaya (11 stripes), additive, committed to main."
+    }
   ],
   "changes": [],
   "nextCheck": "2026-12-19",
-  "links": [{"label": "Notifications", "url": "channels/geography-maps-geopolitical-mysteries/notifications/studio.json"}]
+  "links": [
+    {
+      "label": "Video",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261218-11/manifest.json"
+    }
+  ]
 }
