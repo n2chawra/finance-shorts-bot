@@ -1,0 +1,268 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-18T03:23:01.000955+00:00",
+    "finishedAt": "2026-12-18T03:23:01.000955+00:00",
+    "notes": [
+      "style.bpm must be 60–66 for datahall"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-18T03:23:04.799047+00:00",
+    "finishedAt": "2026-12-18T03:23:04.799047+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-18T03:28:21.249365+00:00",
+    "finishedAt": "2026-12-18T03:28:21.249365+00:00",
+    "notes": [
+      "beat 'hook2'.params.moments[6].do contains a typed number; use a placeholder: 'msg2'",
+      "note: 5 questions in about 382 s of speech; at least 12 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: beat 'route': a \"Here's the game\" / \"Let's…\" warm-up is a line the channel has used too often; say it a new way",
+      "note: beat 'tease1' opens like a line in one of the last scripts ('so what does'): new words",
+      "note: beat 'p_two' opens like a line in one of the last scripts ('one of them'): new words",
+      "note: beat 'e_air' opens like a line in one of the last scripts ('on the way'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-18T03:28:43.385919+00:00",
+    "finishedAt": "2026-12-18T03:28:43.385919+00:00",
+    "notes": [
+      "beat 'hook3'.params.moments[8].do contains a typed number; use a placeholder: 'line4'",
+      "note: beat 's_where' opens like a line in one of the last scripts ('and how does'): new words",
+      "note: beat 'k_light' opens like a line in one of the last scripts ('why does a'): new words",
+      "note: beat 'k_unknown' opens like a line in one of the last scripts ('so what does'): new words",
+      "note: beat 'e_air' opens like a line in one of the last scripts ('coming down the'): new words",
+      "note: beat 'e_canyon' opens like a line in one of the last scripts ('and in the'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-18T03:28:48.517545+00:00",
+    "finishedAt": "2026-12-18T03:28:48.517545+00:00",
+    "notes": [
+      "beat 'tease1'.params.moments[2].do contains a typed number; use a placeholder: 'pulse1'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-18T03:28:52.763676+00:00",
+    "finishedAt": "2026-12-18T03:28:52.763676+00:00",
+    "notes": [
+      "beat 'k_fourth'.params.moments[3].do contains a typed number; use a placeholder: 'sat4'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-18T03:28:55.691327+00:00",
+    "finishedAt": "2026-12-18T03:28:55.691327+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-18T03:30:51.323630+00:00",
+    "finishedAt": "2026-12-18T03:30:51.323630+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-18T03:57:31.001428+00:00",
+    "finishedAt": "2026-12-18T03:57:31.001428+00:00",
+    "notes": [
+      "o_planes: 'with the slots in each ring evenly spaced' is false, and the picture ('one ring's satellites show equal spacing') draws it. GPS.gov says the six PLANES are equally spaced; the slots within a plane are not: GPS SPS Performance Standard 2020 (gps.gov), Table 3.2-1, plane A arguments of latitude 13.22/133.20/239.54/343.09 deg = gaps of about 120, 106, 104 and 30 deg. Fix: 'six tilted rings, evenly spaced round the Earth, four main slots in each, placed so they never bunch up over one side', and show unequal in-ring spacing (or don't show spacing).",
+      "p_catch: 'those three bubbles almost never meet at one point. They miss each other, by a lot' (picture: a red triangle between their crossing points) is wrong in 3D. With a common clock error every distance is off by the same amount, and three spheres still cross at two points, one near the ground; the fix is simply in the wrong place. It is the FOURTH bubble that fails to pass through it, which is what k_snap correctly solves. The red triangle is the 2D-circles picture. Fix e.g.: 'Except it isn't. With your phone's clock off, all three distances are wrong by the same amount, so the bubbles meet at the wrong spot, maybe blocks away. And a fourth satellite's bubble would miss it.' Redraw p_catch as the point sitting off the true corner (and/or a fourth bubble missing it), not three bubbles failing to meet. tease3, k_unknown, k_fourth, k_snap can stay."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-18T03:59:26.981355+00:00",
+    "finishedAt": "2026-12-18T03:59:26.981355+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-18T04:06:39.945419+00:00",
+    "finishedAt": "2026-12-18T04:06:39.945419+00:00",
+    "notes": [
+      "Re-review after revision: all 8 GPS.gov facts confirmed on gps.gov/space-segment and gps.gov/gps-accuracy (24 sats 95%, 6 planes, ~20,200 km, 2 orbits/day, >=4 in view, 4.9 m phone, 2.0 m URE 95%); verify list met (receive-only: NAVCEN 1991 Navstar user overview + PSU GEOG 862; 4th satellite for clock: PSU GEOG 862; no current sat count, no Wikipedia); o_planes now true and drawn at SPS PS Table 3.2-1 slot angles; p_catch now correct 3D pseudorange picture; back/e_phone/e_sky/k_bonus wording fixed; disclaimer present."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-18T04:23:11.737568+00:00",
+    "finishedAt": "2026-12-18T04:23:11.737568+00:00",
+    "notes": [
+      "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-18T04:29:10.215163+00:00",
+    "finishedAt": "2026-12-18T04:29:10.215163+00:00",
+    "notes": [
+      "Re-review after 6 added beats: s_ground confirmed (master control at Schriever SFB, Colorado, run by US Space Force units; worldwide monitor sites; MCS estimates and uploads satellite clock corrections: gps.gov control segment, spaceforce.mil Schriever GPS fact sheet, PSU GEOG 862); r_rule, p_paper, k_many (receivers use all satellites in view), e_narrow (multipath, gps.gov: accuracy worsens near buildings), v_network (network RTK/CORS corrections) accurate; 8 GPS.gov facts, verify list and earlier fixes unchanged and confirmed; disclaimer present."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-18T04:28:38.595966+00:00",
+    "finishedAt": "2026-12-18T05:14:44.913886+00:00",
+    "notes": [
+      "fingerprint: 38549bf2bda1c459.39cdb4af0f3e8aec",
+      "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+      "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-18T05:22:49.505471+00:00",
+    "finishedAt": "2026-12-18T06:08:28.161795+00:00",
+    "notes": [
+      "fingerprint: c3bfa740af1484cc.3a21a8da8d969510",
+      "442 s, ocean/datahall (preview only)",
+      "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-18T06:11:29.810894+00:00",
+    "finishedAt": "2026-12-18T06:11:29.810894+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-18T06:12:25.200543+00:00",
+    "finishedAt": "2026-12-18T06:12:25.200543+00:00",
+    "notes": [
+      "[script] 1:35-1:51 s_where + s_ground (Sat): four sentences about control stations on the ground, a ground track, Space Force in Colorado, checking clocks play over a bare Earth curve and starfield with a speck of a satellite; no dish, no station, no uploaded orbit is visible in the stills (AI-slop rule S, picture doesn't tell the line). Show the ground dishes round the Earth, the Colorado centre and the pulse up to the satellite, framed big enough to read.",
+      "[script] 2:03-2:08 r_light and 5:08-5:18 e_air (Race): once the packet has passed, the frame is only white height ticks on purple/starfield; the satellite, the phone and the air layers are out of frame, so 'charged upper air and damp lower air both slow it' and 'long enough for a good clock to measure it' are told over a near-empty frame. Keep the packet, both air layers (labelled) and the ghost packet in shot for the whole beat.",
+      "[script] 4:23-4:32 k_einstein (Clocks): three blank pale disks on a board plus a clock edge; the ground clock and the raised satellite clock drifting apart (params.shows) never appear, and nothing on screen says 'different rate' on mute. Show the two clocks, one raised, their hands visibly drifting apart, with labels.",
+      "[scene] 2:45 p_open chapter tag 'THREE BUBBLES' is clipped by the left edge and crossed by bubble lines; 3:30 k_open chapter tag reads 'THE FOURT' (cut off behind the phone). Chapter tag must sit clear of edges and in front of the set.",
+      "[minor] k_unknown 3:57: the four slots are empty rings in the first frame and the question-mark clock token is never visible; then two frames of the phone map close-up.",
+      "[minor] Orbit set used in 8 beats and Street in 13; craft notes already flag 3 Street beats in a row (tease3 onward medium shots, 30 s without a close-up).",
+      "[minor] audio mean -16.2 dB (target about -18); peak -1.0 ok. Length 442 s within 420-480.",
+      "[minor] thumbnail A ('IT SENDS NOTHING', phone with satellites) reads at small size and matches the hook; B 'THE SECRET CLOCK' is the stronger click for this title; pick a is acceptable. Description has the disclaimer; chapters list only '0:00 Intro' - ship must fill all seven."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-18T06:35:15.172301+00:00",
+    "finishedAt": "2026-12-18T07:25:54.148572+00:00",
+    "notes": [
+      "fingerprint: f04f48c26fc67a6b.ad96a6e393f6eb18",
+      "442 s, ocean/datahall (preview only)",
+      "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-18T07:26:45.736219+00:00",
+    "finishedAt": "2026-12-18T07:26:45.736219+00:00",
+    "notes": [
+      "[script] round 2, still open: 1:35-1:51 s_where + s_ground (Sat): the re-rendered stills (preview 1:40, 1:45; motion rows at 10/50/90%) still show a bare Earth curve and starfield with a speck of a satellite at the top and one white dome half cut off by the bottom edge under the captions. No row of ground dishes around the Earth, no Colorado control centre, no pulse up to the satellite and no orbit upload is visible, so four sentences still play over a near-empty frame (rule S). Frame the dishes large in the middle of the shot with the uplink pulse reaching the satellite.",
+      "[scene] round 2, still open: 3:30 k_open chapter sign reads 'THE FOURTH CLOC': the sign runs off the right edge of the frame. Move it left or shrink it so the whole sign is inside the frame. (THREE BUBBLES at 2:45 is fixed.)",
+      "[minor] e_air 5:08-5:18: the layers are now drawn and labelled, but no packet is visible in the 50% and 90% motion frames; make sure one is always on screen.",
+      "[minor] k_einstein 4:23-4:32: the ON THE GROUND / IN ORBIT clocks only appear in the last third, and their labels are small; the first two-thirds are still three blank disks.",
+      "[minor] r_light 2:03-2:08: the middle of the beat is still ticks only; the cut to the phone on landing works.",
+      "[minor] the description now lists all seven chapters; the disclaimer is present; length 442 s; mean audio -16.2 dB."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-18T07:48:35.232073+00:00",
+    "finishedAt": "2026-12-18T08:42:25.267840+00:00",
+    "notes": [
+      "fingerprint: f04f48c26fc67a6b.7d73c1f13aa609e0",
+      "442 s, ocean/datahall (preview only)",
+      "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-18T08:42:57.260226+00:00",
+    "finishedAt": "2026-12-18T08:42:57.260226+00:00",
+    "notes": [
+      "Round 3: the big problems from rounds 1-2 are fixed. s_where/s_ground now show large ground dishes on the Earth's curve turning toward the satellite above them, with the tracking line between. The k_open sign 'THE FOURTH CLOCK' is fully in frame. The Race column, the e_air layers, k_einstein and THREE BUBBLES were fixed in round 2. The description has all seven chapters and the disclaimer; length 442 s; layout_problems is empty.",
+      "[minor] s_where/s_ground 1:35-1:51: the uplink line and pulse are faint and the captions sit over the dishes' base; only two dishes stand for stations 'spread around the world'.",
+      "[minor] e_air 5:08-5:18: no packet is visible in the 50% and 90% motion frames.",
+      "[minor] k_einstein 4:23-4:32: the ground and orbit clocks only arrive in the last third, with small labels.",
+      "[minor] r_light: the middle of the beat is still ticks only. The Orbit set appears in 8 beats and Street in 13 (craft notes). Mean audio is -16.2 dB (target about -18). Thumbnail A is readable small and matches the hook; B 'THE SECRET CLOCK' is the stronger click.",
+      "fingerprint: f04f48c26fc67a6b.7d73c1f13aa609e0"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-18T08:43:50.087642+00:00",
+    "finishedAt": "2026-12-18T14:36:08.482233+00:00",
+    "notes": [
+      "render.ts video failed:\nprogress 0.68\nprogress 0.70\nprogress 0.72\nprogress 0.74\nprogress 0.76\nprogress 0.78\nprogress 0.80\n[Tab 0, node_modules/its-fine/dist/index.js:64] TypeError: Cannot read properties of null (reading 'alpha')\n    at EffectComposer.addPass (http://localhost:3000/bundle.js:297009:63)\n    at http://localhost:3000/bundle.js:283535:50\n    at Gg (http://localhost:3000/bundle.js:280431:471)\n    at $g (http://localhost:3000/bundle.js:280449:148)\n    at Yg (http://localhost:3000/bundle.js:280448:450)\n    at Yg (http://localhost:3000/bundle.js:280448:346)\n    at Xg (http://localhost:3000/bundle.js:280447:456)\n    at Th (http://localhost:3000/bundle.js:280475:86)\n    at Nh (http://localhost:3000/bundle.js:280473:394)\n    at Eh (http://localhost:3000/bundle.js:280463:227)\n[Tab 0, node_modules/its-fine/dist/index.js:64] TypeError: Cannot read properties of null (reading 'alpha')\n    at EffectComposer.addPass (http://localhost:3000/bundle.js:297009:63)\n    at http://localhost:3000/bundle.js:283535:50\n    at Gg (http://localhost:3000/bundle.js:280431:471)\n    at $g (http://localhost:3000/bundle.js:280449:148)\n    at Yg (http://localhost:3000/bundle.js:280448:450)\n    at Yg (http://localhost:3000/bundle.js:280448:346)\n    at Xg (http://localhost:3000/bundle.js:280447:456)\n    at Th (http://localhost:3000/bundle.js:280475:86)\n    at Nh (http://localhost:3000/bundle.js:280473:394)\n    at Eh (http://localhost:3000/bundle.js:280463:227)\nTypeError: Cannot read properties of null (reading 'alpha')\n    at EffectComposer.addPass (http://localhost:3000/bundle.js:297009:63)\n    at http://localhost:3000/bundle.js:283535:50\n    at Gg (http://localhost:3000/bundle.js:280431:471)\n    at $g (http://localhost:3000/bundle.js:280449:148)\n    at Yg (http://localhost:3000/bundle.js:280448:450)\n    at Yg (http://localhost:3000/bundle.js:280448:346)\n    at Xg (http://localhost:3000/bundle.js:280447:456)\n    at Th (http://localhost:3000/bundle.js:280475:86)\n    at Nh (http://localhost:3000/bundle.js:280473:394)\n    at Eh (http://localhost:3000/bundle.js:280463:227)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-18T14:40:22.921346+00:00",
+    "finishedAt": "2026-12-18T16:40:05.095955+00:00",
+    "notes": [
+      "442 s, ocean/datahall, peak -1.0 dB, mean -16.2 dB",
+      "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-18T16:40:58.562178+00:00",
+    "finishedAt": "2026-12-18T16:40:58.562178+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

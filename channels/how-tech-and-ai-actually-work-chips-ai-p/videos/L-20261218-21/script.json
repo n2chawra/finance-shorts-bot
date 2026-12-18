@@ -1,0 +1,6837 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 121821,
+ "story": "inside_when_you",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "datahall",
+  "key": "E",
+  "bpm": 62
+ },
+ "hook_style": "myth",
+ "cta": "Which gadget in your pocket should we open up next? Tell us below.",
+ "feed_id": "2026-12-17-phone-finds-you-gps",
+ "title": "How Does GPS Work? Your Phone Only Listens to Clocks in Space",
+ "facts": [
+  {
+   "label": "Operational GPS satellites the US commits to keep available, at least",
+   "value": 24,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/space-segment",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Probability the US keeps at least 24 GPS satellites available, in percent",
+   "value": 95,
+   "unit": "percent",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/space-segment",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Altitude of GPS satellites, in kilometres, about",
+   "value": 20200,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/space-segment",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Times each GPS satellite circles the Earth per day",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/space-segment",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Orbital planes in the GPS constellation",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/space-segment",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Baseline satellites in view from virtually any point on Earth, at least",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/space-segment",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Typical GPS smartphone accuracy under open sky, in metres (radius)",
+   "value": 4.9,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/gps-accuracy",
+   "latest": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "label": "Committed signal-in-space user range error, in metres (95%, daily global average)",
+   "value": 2.0,
+   "unit": "count",
+   "as_of": "2026-12-17",
+   "source": "GPS.gov",
+   "url": "https://www.gps.gov/gps-accuracy",
+   "latest": true,
+   "checked": "2026-12-17"
+  }
+ ],
+ "maths": [],
+ "studied_skip": "no studied rule fits a GPS fix built from satellites, signal packets and distance bubbles on the 3D kit",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "You open a map, and a blue dot drops onto the exact corner you're standing on. Most people think your phone sends a signal up to a satellite to find you. It sends nothing at all.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "think": {
+     "word": "think"
+    },
+    "map": {
+     "word": "map"
+    },
+    "corner": {
+     "word": "corner"
+    },
+    "signal": {
+     "word": "signal"
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "find": {
+     "word": "find"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "all": {
+     "word": "all"
+    },
+    "exact": {
+     "word": "exact"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "drops",
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "think",
+      "size": "medium",
+      "on": "sky"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "open",
+      "what": "the map app opens on the phone propped on the café table"
+     },
+     {
+      "at": "map",
+      "do": "streets",
+      "what": "the street grid draws itself across the phone's screen"
+     },
+     {
+      "at": "drops",
+      "do": "drop",
+      "what": "the blue dot falls onto the map and lands on the corner with a ripple"
+     },
+     {
+      "at": "corner",
+      "do": "ring",
+      "what": "a soft accuracy circle opens round the dot on the corner"
+     },
+     {
+      "at": "think",
+      "do": "up",
+      "what": "a bright beam shoots up out of the phone toward the sky, the way people imagine it"
+     },
+     {
+      "at": "signal",
+      "do": "sats",
+      "what": "satellites appear high over the towers as moving points of light"
+     },
+     {
+      "at": "satellite",
+      "do": "hit",
+      "what": "the beam reaches one satellite, which lights up"
+     },
+     {
+      "at": "find",
+      "do": "back",
+      "what": "a line from that satellite reaches back down to the dot"
+     },
+     {
+      "at": "nothing",
+      "do": "cross",
+      "what": "the upward beam snaps off and a red cross stamps over where it left the phone"
+     },
+     {
+      "at": "all",
+      "do": "mute",
+      "what": "the phone's send icon on the screen goes dark"
+     },
+     {
+      "at": "exact",
+      "do": "names",
+      "what": "the corner's street names write onto the map beside the dot"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "map app with a blue dot",
+     "glass towers",
+     "satellites in the sky"
+    ],
+    "tag": "illustration",
+    "shows": "the map opens on a phone on a café table, the blue dot drops onto the corner, a beam rises from the phone to a satellite and is then struck out"
+   }
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "It only listens. Above you, clocks fly about {fact3} kilometres up, and every one of them keeps repeating the same short message, over and over.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "above": {
+     "word": "above"
+    },
+    "message": {
+     "word": "message"
+    },
+    "listens": {
+     "word": "listens"
+    },
+    "clocks": {
+     "word": "clocks"
+    },
+    "fly": {
+     "word": "fly"
+    },
+    "kilometres": {
+     "word": "kilometres"
+    },
+    "every": {
+     "word": "every"
+    },
+    "repeating": {
+     "word": "repeating"
+    },
+    "short": {
+     "word": "short"
+    },
+    "overn2": {
+     "word": "over",
+     "nth": 2
+    },
+    "same": {
+     "word": "same"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "above",
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "message",
+      "size": "medium",
+      "on": "table"
+     }
+    ],
+    "moments": [
+     {
+      "at": "listens",
+      "do": "rays",
+      "what": "thin lines of signal come down from the satellites onto the phone"
+     },
+     {
+      "at": "above",
+      "do": "sats",
+      "what": "the satellites shine brighter high over the street"
+     },
+     {
+      "at": "clocks",
+      "do": "clocks",
+      "what": "a small clock face lights beside each satellite"
+     },
+     {
+      "at": "fly",
+      "do": "drift",
+      "what": "the satellites glide across the sky above the towers"
+     },
+     {
+      "at": "kilometres",
+      "do": "height",
+      "what": "a tall height line runs from the street up to one satellite with the figure on it"
+     },
+     {
+      "at": "every",
+      "do": "msg",
+      "what": "a pulse of light slides down every signal line toward the phone"
+     },
+     {
+      "at": "repeating",
+      "do": "msgB",
+      "what": "another pulse follows down each line"
+     },
+     {
+      "at": "short",
+      "do": "listen",
+      "what": "the phone's signal bars fill as the pulses land"
+     },
+     {
+      "at": "overn2",
+      "do": "msgC",
+      "what": "pulses keep streaming down, one after another"
+     },
+     {
+      "at": "message",
+      "do": "packet",
+      "what": "one pulse opens into a small packet as it lands in the phone"
+     },
+     {
+      "at": "same",
+      "do": "raysB",
+      "what": "the signal lines brighten"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "satellites with clock faces",
+     "signal lines",
+     "height line"
+    ],
+    "tag": "illustration",
+    "shows": "signal lines come down from satellites onto the phone, each satellite shows a clock, and pulses stream down the lines over and over",
+    "labels": [
+     {
+      "at": "kilometres",
+      "text": "km up",
+      "on": "height",
+      "fig": "alt"
+     }
+    ],
+    "fig": {
+     "alt": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "hook3",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "From nothing but those messages, your phone works out where it is, usually to within a few steps. And the clever part is a trick that rescues the cheapest part inside your phone.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "steps": {
+     "word": "steps"
+    },
+    "trick": {
+     "word": "trick"
+    },
+    "messages": {
+     "word": "messages"
+    },
+    "works": {
+     "word": "works"
+    },
+    "where": {
+     "word": "where"
+    },
+    "clever": {
+     "word": "clever"
+    },
+    "rescues": {
+     "word": "rescues"
+    },
+    "cheapest": {
+     "word": "cheapest"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "nothing": {
+     "word": "nothing"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "steps",
+      "size": "extreme",
+      "on": "screen"
+     },
+     {
+      "at": "trick",
+      "size": "medium",
+      "on": "table"
+     }
+    ],
+    "moments": [
+     {
+      "at": "messages",
+      "do": "msg",
+      "what": "pulses arrive down the signal lines into the phone"
+     },
+     {
+      "at": "works",
+      "do": "solve",
+      "what": "the map on the screen sharpens around the dot"
+     },
+     {
+      "at": "where",
+      "do": "drop",
+      "what": "the blue dot lands again on the corner"
+     },
+     {
+      "at": "steps",
+      "do": "shrink",
+      "what": "the accuracy circle round the dot tightens to a few steps across"
+     },
+     {
+      "at": "clever",
+      "do": "glow",
+      "what": "the phone's case turns see-through and its insides glow"
+     },
+     {
+      "at": "trick",
+      "do": "fourth",
+      "what": "a fourth satellite lights up far off on the edge of the sky"
+     },
+     {
+      "at": "rescues",
+      "do": "cheap",
+      "what": "inside the phone a tiny clock crystal lights amber"
+     },
+     {
+      "at": "cheapest",
+      "do": "tickfast",
+      "what": "the tiny clock's hand jitters, ticking unevenly"
+     },
+     {
+      "at": "inside",
+      "do": "lineD",
+      "what": "a line from the fourth satellite reaches the little clock and steadies it"
+     },
+     {
+      "at": "nothing",
+      "do": "raysB",
+      "what": "the signal lines onto the phone brighten"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "blue dot with an accuracy circle",
+     "clock crystal inside the phone",
+     "fourth satellite"
+    ],
+    "tag": "illustration",
+    "shows": "pulses arrive into the phone, the blue dot lands and its circle tightens, then the phone turns see-through and a line from a fourth satellite steadies the tiny clock inside it"
+   }
+  },
+  {
+   "id": "route",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Watch that one blue dot get built from nothing, satellite by satellite, until we know why it sometimes lands across the road.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "road": {
+     "word": "road"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "satelliten2": {
+     "word": "satellite",
+     "nth": 2
+    },
+    "until": {
+     "word": "until"
+    },
+    "know": {
+     "word": "know"
+    },
+    "sometimes": {
+     "word": "sometimes"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "map"
+     },
+     {
+      "at": "satellite",
+      "size": "wide",
+      "on": "sats"
+     },
+     {
+      "at": "road",
+      "size": "close",
+      "on": "dot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "watch",
+      "do": "grid",
+      "what": "the city's street grid lights up block by block far below"
+     },
+     {
+      "at": "dot",
+      "do": "dot",
+      "what": "a blue dot blinks on at one corner of the grid"
+     },
+     {
+      "at": "nothing",
+      "do": "bubA",
+      "what": "the first satellite's bubble swells down from the sky"
+     },
+     {
+      "at": "satelliten2",
+      "do": "bubB",
+      "what": "a second satellite's bubble grows"
+     },
+     {
+      "at": "until",
+      "do": "bubC",
+      "what": "a third satellite's bubble grows"
+     },
+     {
+      "at": "know",
+      "do": "bubD",
+      "what": "a fourth satellite's bubble grows"
+     },
+     {
+      "at": "sometimes",
+      "do": "slide",
+      "what": "the blue dot slides off its corner"
+     },
+     {
+      "at": "road",
+      "do": "across",
+      "what": "it stops on the far side of the road, ringed in amber"
+     }
+    ],
+    "things": [
+     "city street grid",
+     "blue dot",
+     "four satellites",
+     "distance bubbles"
+    ],
+    "tag": "illustration",
+    "shows": "far above the city, four satellites' bubbles grow one by one over a blue dot, then the dot slides across the road",
+    "route": [
+     "THE SKY",
+     "THE MESSAGE",
+     "THREE BUBBLES",
+     "THE FOURTH CLOCK",
+     "THE DRIFT",
+     "CENTIMETRES"
+    ]
+   }
+  },
+  {
+   "id": "o_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So where are these clocks? Pull back from your street, past the clouds, and there they are.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "back": {
+     "word": "back"
+    },
+    "there": {
+     "word": "there"
+    },
+    "where": {
+     "word": "where"
+    },
+    "pull": {
+     "word": "pull"
+    },
+    "street": {
+     "word": "street"
+    },
+    "clouds": {
+     "word": "clouds"
+    },
+    "aren2": {
+     "word": "are",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pin"
+     },
+     {
+      "at": "back",
+      "size": "wide",
+      "on": "earth"
+     },
+     {
+      "at": "there",
+      "size": "wide",
+      "on": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "where",
+      "do": "pin",
+      "what": "a glowing pin marks your street on the night side of the Earth"
+     },
+     {
+      "at": "pull",
+      "do": "clouds",
+      "what": "clouds drift over the pin as the view lifts away"
+     },
+     {
+      "at": "street",
+      "do": "lights",
+      "what": "the city lights around the pin glow and shrink"
+     },
+     {
+      "at": "clouds",
+      "do": "earth",
+      "what": "the whole planet comes into view, turning"
+     },
+     {
+      "at": "there",
+      "do": "sats",
+      "what": "satellites pop into place all round the Earth, high above it"
+     },
+     {
+      "at": "aren2",
+      "do": "rings",
+      "what": "their orbits draw on as thin rings"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "a pin on your street",
+     "clouds",
+     "GPS satellites"
+    ],
+    "tag": "illustration",
+    "shows": "the view lifts from a pin on your street past the clouds until the Earth is small and satellites pop into place round it",
+    "chapter": "The sky above you",
+    "sign": {
+     "text": "THE SKY",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "o_slots",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The United States commits to keep at least {fact1} of them working, {fact2} of the time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "working": {
+     "word": "working"
+    },
+    "time": {
+     "word": "time"
+    },
+    "united": {
+     "word": "united"
+    },
+    "commits": {
+     "word": "commits"
+    },
+    "least": {
+     "word": "least"
+    },
+    "ofn2": {
+     "word": "of",
+     "nth": 2
+    },
+    "keep": {
+     "word": "keep"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "earth"
+     },
+     {
+      "at": "working",
+      "size": "close",
+      "on": "board"
+     },
+     {
+      "at": "time",
+      "size": "medium",
+      "on": "earth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "do": "flag",
+      "what": "a stars-and-stripes plate lights on the control board beside the Earth"
+     },
+     {
+      "at": "commits",
+      "do": "count",
+      "what": "the satellites light one after another as a counter on the board climbs"
+     },
+     {
+      "at": "least",
+      "do": "fill",
+      "what": "every slot in every ring holds a lit satellite"
+     },
+     {
+      "at": "working",
+      "do": "beat",
+      "what": "each satellite's light beats steadily"
+     },
+     {
+      "at": "ofn2",
+      "do": "clock",
+      "what": "a clock dial on the board sweeps almost all the way round"
+     },
+     {
+      "at": "time",
+      "do": "spin",
+      "what": "the whole constellation turns round the Earth"
+     },
+     {
+      "at": "keep",
+      "do": "slots",
+      "what": "empty slot markers light along each ring"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "GPS satellites",
+     "a control board with a counter",
+     "a clock dial"
+    ],
+    "tag": "illustration",
+    "shows": "the satellites light one by one while a counter on a board beside the Earth climbs, then a dial sweeps almost all the way round",
+    "labels": [
+     {
+      "at": "commits",
+      "text": "satellites kept",
+      "on": "board",
+      "fig": "n"
+     },
+     {
+      "at": "ofn2",
+      "text": "of the time",
+      "on": "dial",
+      "fig": "pct"
+     }
+    ],
+    "fig": {
+     "n": "{fact1}",
+     "pct": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "o_planes",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "They're spread across {fact5} tilted rings, evenly spaced around the Earth, with the slots in each ring placed so they never bunch up over one side.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slots": {
+     "word": "slots"
+    },
+    "side": {
+     "word": "side"
+    },
+    "spread": {
+     "word": "spread"
+    },
+    "tilted": {
+     "word": "tilted"
+    },
+    "around": {
+     "word": "around"
+    },
+    "evenly": {
+     "word": "evenly"
+    },
+    "never": {
+     "word": "never"
+    },
+    "bunch": {
+     "word": "bunch"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "wide"
+     },
+     {
+      "at": "slots",
+      "size": "close",
+      "on": "ring"
+     },
+     {
+      "at": "side",
+      "size": "wide",
+      "on": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spread",
+      "do": "unring",
+      "what": "the orbits fade until the satellites hang alone"
+     },
+     {
+      "at": "tilted",
+      "do": "rings",
+      "what": "the rings draw on again one at a time, each tilted"
+     },
+     {
+      "at": "around",
+      "do": "tilt",
+      "what": "the rings tip to their slant and turn to their places round the planet"
+     },
+     {
+      "at": "slots",
+      "do": "highlight",
+      "what": "one ring brightens and its satellites glow"
+     },
+     {
+      "at": "evenly",
+      "do": "nodes",
+      "what": "markers light where each ring crosses the equator, all the same distance apart"
+     },
+     {
+      "at": "never",
+      "do": "bunch",
+      "what": "a ghost cluster of satellites piles up over one side, flashing red"
+     },
+     {
+      "at": "bunch",
+      "do": "unbunch",
+      "what": "the red cluster breaks apart and slides back into the even slots"
+     },
+     {
+      "at": "side",
+      "do": "spin",
+      "what": "the whole constellation turns evenly round the Earth"
+     },
+     {
+      "at": "up",
+      "do": "pile",
+      "what": "more ghost satellites pile onto the red cluster"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "tilted orbit rings",
+     "GPS satellites",
+     "spacing arcs"
+    ],
+    "tag": "illustration",
+    "shows": "the orbit rings draw on one at a time and tilt into place, evenly spaced markers light where they cross the equator, and a red bunch over one side breaks apart",
+    "labels": [
+     {
+      "at": "tilted",
+      "text": "orbital planes",
+      "on": "ringlbl",
+      "fig": "planes"
+     }
+    ],
+    "fig": {
+     "planes": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "o_high",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How high? Each one flies about {fact3} kilometres up, far higher than the space station, and goes all the way round the planet {fact4} times a day.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "station": {
+     "word": "station"
+    },
+    "round": {
+     "word": "round"
+    },
+    "each": {
+     "word": "each"
+    },
+    "flies": {
+     "word": "flies"
+    },
+    "higher": {
+     "word": "higher"
+    },
+    "goes": {
+     "word": "goes"
+    },
+    "planet": {
+     "word": "planet"
+    },
+    "times": {
+     "word": "times"
+    },
+    "day": {
+     "word": "day"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "high"
+     },
+     {
+      "at": "station",
+      "size": "close",
+      "on": "low"
+     },
+     {
+      "at": "round",
+      "size": "medium",
+      "on": "earth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "do": "pick",
+      "what": "one satellite brightens on its ring"
+     },
+     {
+      "at": "flies",
+      "do": "bracket",
+      "what": "a height bar rises from the surface to that satellite"
+     },
+     {
+      "at": "higher",
+      "do": "iss",
+      "what": "a tiny space station circles just above the surface, far below the satellite"
+     },
+     {
+      "at": "station",
+      "do": "issbar",
+      "what": "a short height bar marks the space station's height beside the tall one"
+     },
+     {
+      "at": "goes",
+      "do": "lap",
+      "what": "the bright satellite races round its ring, leaving a trail"
+     },
+     {
+      "at": "planet",
+      "do": "lapcount",
+      "what": "a lap counter beside the ring ticks over"
+     },
+     {
+      "at": "times",
+      "do": "lapB",
+      "what": "the satellite completes another lap"
+     },
+     {
+      "at": "day",
+      "do": "sun",
+      "what": "sunlight sweeps across the globe as the day passes"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "one GPS satellite",
+     "the space station",
+     "height bars",
+     "lap counter"
+    ],
+    "tag": "illustration",
+    "shows": "a height bar rises from the surface to one satellite, a tiny space station circles far below it, then the satellite races round its ring while a counter ticks",
+    "labels": [
+     {
+      "at": "flies",
+      "text": "km up",
+      "on": "high",
+      "fig": "alt"
+     },
+     {
+      "at": "planet",
+      "text": "laps a day",
+      "on": "lapc",
+      "fig": "laps"
+     }
+    ],
+    "fig": {
+     "alt": "{fact3}",
+     "laps": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "o_view",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why that high? From up there, at least {fact6} are above your horizon from virtually anywhere on Earth, day and night.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "horizon": {
+     "word": "horizon"
+    },
+    "night": {
+     "word": "night"
+    },
+    "why": {
+     "word": "why"
+    },
+    "there": {
+     "word": "there"
+    },
+    "least": {
+     "word": "least"
+    },
+    "virtually": {
+     "word": "virtually"
+    },
+    "anywhere": {
+     "word": "anywhere"
+    },
+    "day": {
+     "word": "day"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "earth"
+     },
+     {
+      "at": "horizon",
+      "size": "close",
+      "on": "pin"
+     },
+     {
+      "at": "night",
+      "size": "medium",
+      "on": "earth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "do": "raise",
+      "what": "the rings glow, high above the surface"
+     },
+     {
+      "at": "there",
+      "do": "spin",
+      "what": "the constellation turns round the planet"
+     },
+     {
+      "at": "least",
+      "do": "pin",
+      "what": "the pin on your street glows on the globe"
+     },
+     {
+      "at": "horizon",
+      "do": "horizon",
+      "what": "a flat disc of sky opens over the pin, a dome of the sky you can see"
+     },
+     {
+      "at": "virtually",
+      "do": "inview",
+      "what": "the satellites above the dome light up one by one, the rest stay dim"
+     },
+     {
+      "at": "anywhere",
+      "do": "move",
+      "what": "the pin slides to another continent and the dome follows it, still catching satellites"
+     },
+     {
+      "at": "day",
+      "do": "sun",
+      "what": "sunlight sweeps across the globe"
+     },
+     {
+      "at": "night",
+      "do": "dark",
+      "what": "the pin's side turns to night and the satellites above it stay lit"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "a pin on your street",
+     "a dome of visible sky",
+     "GPS satellites"
+    ],
+    "tag": "illustration",
+    "shows": "a dome of sky opens over the pin and the satellites above it light up, then the pin moves to another continent and the dome still catches satellites",
+    "labels": [
+     {
+      "at": "virtually",
+      "text": "always in view",
+      "on": "pin",
+      "fig": "inview"
+     }
+    ],
+    "fig": {
+     "inview": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "o_pin",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Right now, over your street, several of them are in your sky. You can't see them. But your phone can hear them.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "see": {
+     "word": "see"
+    },
+    "hear": {
+     "word": "hear"
+    },
+    "right": {
+     "word": "right"
+    },
+    "street": {
+     "word": "street"
+    },
+    "several": {
+     "word": "several"
+    },
+    "sky": {
+     "word": "sky"
+    },
+    "themn3": {
+     "word": "them",
+     "nth": 3
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pin"
+     },
+     {
+      "at": "see",
+      "size": "medium",
+      "on": "pinwide"
+     },
+     {
+      "at": "hear",
+      "size": "close",
+      "on": "pin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "right",
+      "do": "pin",
+      "what": "the pin on your street pulses"
+     },
+     {
+      "at": "street",
+      "do": "dome",
+      "what": "the dome of sky over the pin glows"
+     },
+     {
+      "at": "several",
+      "do": "inview",
+      "what": "the satellites over the dome light"
+     },
+     {
+      "at": "sky",
+      "do": "lines",
+      "what": "faint lines link each lit satellite to the pin"
+     },
+     {
+      "at": "see",
+      "do": "dim",
+      "what": "the satellites fade almost to nothing against the stars"
+     },
+     {
+      "at": "hear",
+      "do": "listen",
+      "what": "the lines to the pin brighten and pulses run down them into the pin"
+     },
+     {
+      "at": "themn3",
+      "do": "ringsB",
+      "what": "rings ripple out from the pin as each pulse arrives"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "a pin on your street",
+     "GPS satellites",
+     "signal lines"
+    ],
+    "tag": "illustration",
+    "shows": "satellites over the pin fade almost to nothing, yet the lines from them to the pin brighten and pulses run down into it"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "What does a satellite actually say, then? It's not a picture, and it isn't your position.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "position": {
+     "word": "position"
+    },
+    "what": {
+     "word": "what"
+    },
+    "say": {
+     "word": "say"
+    },
+    "picture": {
+     "word": "picture"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pinwide"
+     },
+     {
+      "at": "satellite",
+      "size": "close",
+      "on": "sat"
+     },
+     {
+      "at": "position",
+      "size": "close",
+      "on": "sat"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "do": "pick",
+      "what": "one satellite over the pin brightens"
+     },
+     {
+      "at": "satellite",
+      "do": "flysat",
+      "what": "the camera's satellite turns its antenna to face the Earth"
+     },
+     {
+      "at": "say",
+      "do": "pulseOne",
+      "what": "a pulse leaves the satellite's antenna"
+     },
+     {
+      "at": "picture",
+      "do": "nopic",
+      "what": "a ghost photo frame flickers by the pulse and is crossed out"
+     },
+     {
+      "at": "position",
+      "do": "nopin",
+      "what": "a ghost map pin by the pulse is crossed out too"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "a signal pulse",
+     "a crossed-out photo frame",
+     "a crossed-out map pin"
+    ],
+    "tag": "illustration",
+    "shows": "one satellite sends a pulse, and beside it a ghost photo and a ghost map pin flicker up and are crossed out"
+   }
+  },
+  {
+   "id": "s_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Get close to one. Behind its solar wings sits a cabinet of atomic clocks, the heart of the whole system.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cabinet": {
+     "word": "cabinet"
+    },
+    "system": {
+     "word": "system"
+    },
+    "close": {
+     "word": "close"
+    },
+    "solar": {
+     "word": "solar"
+    },
+    "wings": {
+     "word": "wings"
+    },
+    "atomic": {
+     "word": "atomic"
+    },
+    "clocks": {
+     "word": "clocks"
+    },
+    "heart": {
+     "word": "heart"
+    }
+   },
+   "params": {
+    "component": "Sat",
+    "place": "one GPS satellite high above the Earth: its body, two solar wings, the antenna panel facing down, the clock cabinet inside, a ground station far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sat"
+     },
+     {
+      "at": "cabinet",
+      "size": "close",
+      "on": "clock"
+     },
+     {
+      "at": "system",
+      "size": "medium",
+      "on": "sat"
+     }
+    ],
+    "moments": [
+     {
+      "at": "close",
+      "do": "arrive",
+      "what": "the satellite glides in, the Earth curving below"
+     },
+     {
+      "at": "solar",
+      "do": "wings",
+      "what": "its solar wings swing round to face the Sun and glint"
+     },
+     {
+      "at": "wings",
+      "do": "sun",
+      "what": "sunlight runs along the wing panels"
+     },
+     {
+      "at": "cabinet",
+      "do": "cut",
+      "what": "a side panel slides open, showing the clock cabinet inside"
+     },
+     {
+      "at": "atomic",
+      "do": "clock",
+      "what": "the atomic clocks inside glow blue"
+     },
+     {
+      "at": "clocks",
+      "do": "tick",
+      "what": "a steady beat of light runs out from the clocks"
+     },
+     {
+      "at": "heart",
+      "do": "heart",
+      "what": "the beat spreads through the satellite's body"
+     },
+     {
+      "at": "system",
+      "do": "ground",
+      "what": "far below, ground stations on the Earth light up"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "solar wings",
+     "atomic clock cabinet",
+     "ground stations"
+    ],
+    "tag": "illustration",
+    "shows": "the satellite glides in, its wings turn to the Sun, a side panel opens on the clock cabinet and a steady beat of light runs from the clocks",
+    "chapter": "What a satellite says",
+    "sign": {
+     "text": "THE MESSAGE",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "s_msg",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its antennas point at the Earth and send two things, again and again: the exact time by its clock, and exactly where it is.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "time": {
+     "word": "time"
+    },
+    "where": {
+     "word": "where"
+    },
+    "antennas": {
+     "word": "antennas"
+    },
+    "point": {
+     "word": "point"
+    },
+    "send": {
+     "word": "send"
+    },
+    "againn2": {
+     "word": "again",
+     "nth": 2
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "is": {
+     "word": "is"
+    },
+    "earth": {
+     "word": "earth"
+    }
+   },
+   "params": {
+    "component": "Sat",
+    "place": "one GPS satellite high above the Earth: its body, two solar wings, the antenna panel facing down, the clock cabinet inside, a ground station far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "antenna"
+     },
+     {
+      "at": "time",
+      "size": "close",
+      "on": "packet"
+     },
+     {
+      "at": "where",
+      "size": "close",
+      "on": "packet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "antennas",
+      "do": "antenna",
+      "what": "the antenna panel under the satellite lights up"
+     },
+     {
+      "at": "point",
+      "do": "aim",
+      "what": "the panel turns square to the Earth"
+     },
+     {
+      "at": "send",
+      "do": "send",
+      "what": "rings of signal pour down from the antennas"
+     },
+     {
+      "at": "againn2",
+      "do": "again",
+      "what": "a train of message packets streams down"
+     },
+     {
+      "at": "time",
+      "do": "time",
+      "what": "on the nearest packet a clock strip writes on"
+     },
+     {
+      "at": "clock",
+      "do": "tick",
+      "what": "the clock strip's digits beat with the satellite's clock"
+     },
+     {
+      "at": "exactly",
+      "do": "where",
+      "what": "a second strip with the satellite's orbit icon writes on"
+     },
+     {
+      "at": "is",
+      "do": "seal",
+      "what": "the two strips lock together into one packet and it drops away"
+     },
+     {
+      "at": "earth",
+      "do": "reach",
+      "what": "the signal rings reach the Earth's surface far below"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "antenna panel",
+     "message packets",
+     "time strip",
+     "position strip"
+    ],
+    "tag": "illustration",
+    "shows": "rings pour from the antenna panel and a packet streams down; a clock strip and an orbit strip write onto it and lock together",
+    "labels": [
+     {
+      "at": "time",
+      "text": "TIME",
+      "on": "packet"
+     },
+     {
+      "at": "exactly",
+      "text": "WHERE I AM",
+      "on": "packet2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_where",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where does that position come from? Control stations on the ground track every satellite and upload its orbit, so it can describe its own path.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "upload": {
+     "word": "upload"
+    },
+    "path": {
+     "word": "path"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "control": {
+     "word": "control"
+    },
+    "track": {
+     "word": "track"
+    },
+    "orbit": {
+     "word": "orbit"
+    },
+    "describe": {
+     "word": "describe"
+    },
+    "come": {
+     "word": "come"
+    }
+   },
+   "params": {
+    "component": "Sat",
+    "place": "one GPS satellite high above the Earth: its body, two solar wings, the antenna panel facing down, the clock cabinet inside, a ground station far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "below"
+     },
+     {
+      "at": "upload",
+      "size": "medium",
+      "on": "sat"
+     },
+     {
+      "at": "path",
+      "size": "medium",
+      "on": "path"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ground",
+      "do": "ground",
+      "what": "a ground station's dish lights up on the Earth below"
+     },
+     {
+      "at": "control",
+      "do": "dish",
+      "what": "the dish turns toward the satellite"
+     },
+     {
+      "at": "track",
+      "do": "track",
+      "what": "a thin tracking line follows the satellite across the sky"
+     },
+     {
+      "at": "upload",
+      "do": "upload",
+      "what": "a pulse runs up from the dish into the satellite"
+     },
+     {
+      "at": "orbit",
+      "do": "orbitpath",
+      "what": "the satellite's orbit draws ahead of it as a glowing arc"
+     },
+     {
+      "at": "describe",
+      "do": "packet",
+      "what": "the orbit arc folds into the position strip on a packet"
+     },
+     {
+      "at": "path",
+      "do": "follow",
+      "what": "the satellite glides along its arc"
+     },
+     {
+      "at": "come",
+      "do": "blank",
+      "what": "a packet at the satellite shows an empty position strip"
+     }
+    ],
+    "things": [
+     "ground control station",
+     "one GPS satellite",
+     "its orbit arc",
+     "uplink pulse"
+    ],
+    "tag": "illustration",
+    "shows": "a ground dish turns to the satellite and sends a pulse up, the satellite's orbit draws ahead of it and folds into its message"
+   }
+  },
+  {
+   "id": "s_ground",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Those stations are spread around the world, run from a US Space Force control centre in Colorado, and they check every clock too.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "force": {
+     "word": "force"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "stations": {
+     "word": "stations"
+    },
+    "spread": {
+     "word": "spread"
+    },
+    "world": {
+     "word": "world"
+    },
+    "colorado": {
+     "word": "colorado"
+    },
+    "check": {
+     "word": "check"
+    },
+    "every": {
+     "word": "every"
+    }
+   },
+   "params": {
+    "component": "Sat",
+    "place": "one GPS satellite high above the Earth: its body, two solar wings, the antenna panel facing down, the clock cabinet inside, a ground station far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "below"
+     },
+     {
+      "at": "force",
+      "size": "close",
+      "on": "clock"
+     },
+     {
+      "at": "clock",
+      "size": "medium",
+      "on": "sat"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stations",
+      "do": "ground",
+      "what": "ground stations light up around the Earth below"
+     },
+     {
+      "at": "spread",
+      "do": "dish",
+      "what": "the nearest station's dish turns to the satellite"
+     },
+     {
+      "at": "world",
+      "do": "track",
+      "what": "a tracking line follows the satellite from the dish"
+     },
+     {
+      "at": "force",
+      "do": "cut",
+      "what": "the satellite's side panel slides open on its clock cabinet"
+     },
+     {
+      "at": "colorado",
+      "do": "upload",
+      "what": "a pulse runs up from the dish into the satellite"
+     },
+     {
+      "at": "check",
+      "do": "clock",
+      "what": "the atomic clocks inside glow blue"
+     },
+     {
+      "at": "every",
+      "do": "heart",
+      "what": "a beat of light spreads through the satellite"
+     },
+     {
+      "at": "clock",
+      "do": "tick",
+      "what": "the clocks' steady beat rings out"
+     }
+    ],
+    "things": [
+     "ground control stations",
+     "one GPS satellite",
+     "its clock cabinet",
+     "an uplink pulse"
+    ],
+    "tag": "illustration",
+    "shows": "ground stations light round the Earth, a dish tracks the satellite and sends a pulse up while its clock cabinet opens and beats steadily"
+   }
+  },
+  {
+   "id": "r_fall",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Now that message falls toward you at the speed of light, through the whole height of that orbit, and reaches your phone a tiny fraction of a second later.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "light": {
+     "word": "light"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "message": {
+     "word": "message"
+    },
+    "falls": {
+     "word": "falls"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "height": {
+     "word": "height"
+    },
+    "reaches": {
+     "word": "reaches"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "later": {
+     "word": "later"
+    },
+    "toward": {
+     "word": "toward"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "top"
+     },
+     {
+      "at": "light",
+      "size": "wide",
+      "on": "whole"
+     },
+     {
+      "at": "phone",
+      "size": "close",
+      "on": "bottom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "message",
+      "do": "launch",
+      "what": "a bright packet leaves the satellite's antenna"
+     },
+     {
+      "at": "falls",
+      "do": "fall",
+      "what": "it streaks down the column of sky"
+     },
+     {
+      "at": "light",
+      "do": "trail",
+      "what": "a long trail of light stretches behind it"
+     },
+     {
+      "at": "whole",
+      "do": "scale",
+      "what": "height ticks light along the column as the packet passes them"
+     },
+     {
+      "at": "height",
+      "do": "air",
+      "what": "the packet passes through the glowing layers of air"
+     },
+     {
+      "at": "reaches",
+      "do": "arrive",
+      "what": "it hits the phone on the café table in a flash"
+     },
+     {
+      "at": "tiny",
+      "do": "phoneclock",
+      "what": "the phone's clock readout ticks forward"
+     },
+     {
+      "at": "later",
+      "do": "stamp",
+      "what": "an arrival tag pins onto the phone"
+     },
+     {
+      "at": "toward",
+      "do": "phonewait",
+      "what": "far below, the phone on the café table lights up, waiting"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "a message packet",
+     "layers of air",
+     "phone on a café table"
+    ],
+    "tag": "illustration",
+    "shows": "a packet leaves the satellite and streaks down the whole column of sky, through the layers of air, into the phone, which stamps its arrival"
+   }
+  },
+  {
+   "id": "r_light",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Light is fast, but not instant. Across that height, the trip takes just long enough for a good clock to measure it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "instant": {
+     "word": "instant"
+    },
+    "trip": {
+     "word": "trip"
+    },
+    "light": {
+     "word": "light"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "height": {
+     "word": "height"
+    },
+    "long": {
+     "word": "long"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "measure": {
+     "word": "measure"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "whole"
+     },
+     {
+      "at": "instant",
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "trip",
+      "size": "close",
+      "on": "bottom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "light",
+      "do": "launch",
+      "what": "another packet leaves the satellite"
+     },
+     {
+      "at": "fast",
+      "do": "fall",
+      "what": "it races down the column"
+     },
+     {
+      "at": "instant",
+      "do": "slowmo",
+      "what": "the packet slows to a crawl halfway down so we can follow it"
+     },
+     {
+      "at": "height",
+      "do": "scale",
+      "what": "height ticks light one by one beside it"
+     },
+     {
+      "at": "trip",
+      "do": "arrive",
+      "what": "it lands in the phone"
+     },
+     {
+      "at": "long",
+      "do": "phoneclock",
+      "what": "the phone's clock readout ticks forward as it lands"
+     },
+     {
+      "at": "clock",
+      "do": "stamp",
+      "what": "an arrival tag pins onto the phone"
+     },
+     {
+      "at": "measure",
+      "do": "gap",
+      "what": "a bracket opens between the sent time and the arrival"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "a message packet",
+     "height ticks",
+     "phone on a café table",
+     "the phone's clock readout"
+    ],
+    "tag": "illustration",
+    "shows": "a packet races down the column, slows so we can follow it past the height ticks, lands in the phone and a bracket opens between its sent and arrival times"
+   }
+  },
+  {
+   "id": "r_delay",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How long did that trip take? Your phone notes when it arrived, compares it with the time stamped inside, and gets the delay.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "compares": {
+     "word": "compares"
+    },
+    "delay": {
+     "word": "delay"
+    },
+    "notes": {
+     "word": "notes"
+    },
+    "arrived": {
+     "word": "arrived"
+    },
+    "stamped": {
+     "word": "stamped"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "trip": {
+     "word": "trip"
+    },
+    "gets": {
+     "word": "gets"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "bottom"
+     },
+     {
+      "at": "compares",
+      "size": "medium",
+      "on": "tags"
+     },
+     {
+      "at": "delay",
+      "size": "extreme",
+      "on": "tags"
+     }
+    ],
+    "moments": [
+     {
+      "at": "notes",
+      "do": "phoneclock",
+      "what": "the phone's clock readout lights at the moment of arrival"
+     },
+     {
+      "at": "arrived",
+      "do": "stamp",
+      "what": "an arrival tag pins onto the phone"
+     },
+     {
+      "at": "compares",
+      "do": "open",
+      "what": "the packet opens and its time strip slides out"
+     },
+     {
+      "at": "stamped",
+      "do": "tags",
+      "what": "the sent time and the arrival time slide side by side"
+     },
+     {
+      "at": "inside",
+      "do": "align",
+      "what": "the two tags line up, one a little ahead of the other"
+     },
+     {
+      "at": "delay",
+      "do": "gap",
+      "what": "a bright bracket spans the gap between the two times"
+     },
+     {
+      "at": "trip",
+      "do": "trail",
+      "what": "the packet's trail lights the whole column once more"
+     },
+     {
+      "at": "gets",
+      "do": "measure",
+      "what": "tick marks count along the bracket"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "message packet",
+     "sent-time tag",
+     "arrival tag",
+     "delay bracket"
+    ],
+    "tag": "illustration",
+    "shows": "the packet opens and its sent time slides beside the phone's arrival time, and a bright bracket spans the gap between them"
+   }
+  },
+  {
+   "id": "r_dist",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Delay times the speed of light is distance. So now your phone knows one thing: exactly how far away that satellite is.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "distance": {
+     "word": "distance"
+    },
+    "far": {
+     "word": "far"
+    },
+    "delay": {
+     "word": "delay"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "knows": {
+     "word": "knows"
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "exactly": {
+     "word": "exactly"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "tags"
+     },
+     {
+      "at": "distance",
+      "size": "wide",
+      "on": "whole"
+     },
+     {
+      "at": "far",
+      "size": "medium",
+      "on": "mid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "delay",
+      "do": "gap",
+      "what": "the delay bracket glows"
+     },
+     {
+      "at": "speed",
+      "do": "multiply",
+      "what": "a beam of light runs along the bracket and stretches it upward"
+     },
+     {
+      "at": "distance",
+      "do": "ruler",
+      "what": "the bracket unrolls into a ruler from the phone all the way up to the satellite"
+     },
+     {
+      "at": "knows",
+      "do": "lock",
+      "what": "the ruler locks at both ends"
+     },
+     {
+      "at": "far",
+      "do": "measure",
+      "what": "marks run up the ruler and its far end flashes at the satellite"
+     },
+     {
+      "at": "satellite",
+      "do": "pick",
+      "what": "the satellite glows at the top of the ruler"
+     },
+     {
+      "at": "exactly",
+      "do": "ticks",
+      "what": "tick marks run up the ruler"
+     }
+    ],
+    "things": [
+     "delay bracket",
+     "a ruler of light",
+     "one GPS satellite",
+     "phone on a café table"
+    ],
+    "tag": "illustration",
+    "shows": "the delay bracket is stretched by a beam of light into a ruler that unrolls from the phone up to the satellite and locks at both ends"
+   }
+  },
+  {
+   "id": "r_rule",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's the whole trick in one rule: a time difference, multiplied by the speed of light, becomes a distance.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "multiplied": {
+     "word": "multiplied"
+    },
+    "distance": {
+     "word": "distance"
+    },
+    "trick": {
+     "word": "trick"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "time": {
+     "word": "time"
+    },
+    "difference": {
+     "word": "difference"
+    },
+    "light": {
+     "word": "light"
+    },
+    "becomes": {
+     "word": "becomes"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "tags"
+     },
+     {
+      "at": "multiplied",
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "distance",
+      "size": "wide",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trick",
+      "do": "tags",
+      "what": "the dial comparing sent and arrival times lights over the table"
+     },
+     {
+      "at": "rule",
+      "do": "align",
+      "what": "its two hands settle, one a little ahead of the other"
+     },
+     {
+      "at": "time",
+      "do": "gap",
+      "what": "a wedge lights between the two hands"
+     },
+     {
+      "at": "difference",
+      "do": "measure",
+      "what": "tick marks count round the wedge"
+     },
+     {
+      "at": "multiplied",
+      "do": "multiply",
+      "what": "a bead of light leaves the dial and runs up toward the satellite"
+     },
+     {
+      "at": "light",
+      "do": "trail",
+      "what": "a trail of light flashes up the whole column"
+     },
+     {
+      "at": "becomes",
+      "do": "ruler",
+      "what": "a ruler unrolls from the phone up to the satellite"
+     },
+     {
+      "at": "distance",
+      "do": "lock",
+      "what": "the ruler locks at both ends"
+     }
+    ],
+    "things": [
+     "the time dial",
+     "a wedge between two hands",
+     "a ruler of light",
+     "one GPS satellite"
+    ],
+    "tag": "illustration",
+    "shows": "the dial's wedge between sent and arrival times runs up the column as a bead of light and unrolls into a ruler that locks between phone and satellite"
+   }
+  },
+  {
+   "id": "r_ring",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But not which direction. Every point at that distance is possible, a giant bubble around the satellite, and you're somewhere on its skin.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bubble": {
+     "word": "bubble"
+    },
+    "skin": {
+     "word": "skin"
+    },
+    "direction": {
+     "word": "direction"
+    },
+    "every": {
+     "word": "every"
+    },
+    "possible": {
+     "word": "possible"
+    },
+    "around": {
+     "word": "around"
+    },
+    "somewhere": {
+     "word": "somewhere"
+    },
+    "giant": {
+     "word": "giant"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "bubble",
+      "size": "wide",
+      "on": "sphere"
+     },
+     {
+      "at": "skin",
+      "size": "medium",
+      "on": "skinpt"
+     }
+    ],
+    "moments": [
+     {
+      "at": "direction",
+      "do": "swing",
+      "what": "the ruler swings away from the phone like a compass arm"
+     },
+     {
+      "at": "every",
+      "do": "arc",
+      "what": "its tip traces an arc across the sky"
+     },
+     {
+      "at": "possible",
+      "do": "ring",
+      "what": "the arc closes into a full circle round the satellite"
+     },
+     {
+      "at": "bubble",
+      "do": "bubble",
+      "what": "the circle swells into a see-through bubble around the satellite"
+     },
+     {
+      "at": "around",
+      "do": "turn",
+      "what": "the bubble turns, its surface shimmering"
+     },
+     {
+      "at": "somewhere",
+      "do": "ghosts",
+      "what": "ghost phones light up at many places across the bubble's skin"
+     },
+     {
+      "at": "skin",
+      "do": "skin",
+      "what": "the bubble's skin glows where it brushes the ground"
+     },
+     {
+      "at": "giant",
+      "do": "grow",
+      "what": "the bubble swells far bigger than the column"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "the distance ruler",
+     "a see-through bubble",
+     "ghost phones on its skin"
+    ],
+    "tag": "illustration",
+    "shows": "the ruler swings round the satellite like a compass arm, its tip traces a circle that swells into a bubble, and ghost phones light up all over its skin"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "One satellite leaves you anywhere on a bubble bigger than the Earth. So how do the others shrink it down to one dot?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "earth": {
+     "word": "earth"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "others": {
+     "word": "others"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "satellite": {
+     "word": "satellite"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "sphere"
+     },
+     {
+      "at": "earth",
+      "size": "wide",
+      "on": "earthcmp"
+     },
+     {
+      "at": "dot",
+      "size": "close",
+      "on": "bottom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "leaves",
+      "do": "ghosts",
+      "what": "ghost phones glow across the bubble"
+     },
+     {
+      "at": "bigger",
+      "do": "earth",
+      "what": "a small Earth slides in beside the bubble for size"
+     },
+     {
+      "at": "earth",
+      "do": "earthcmp",
+      "what": "the bubble dwarfs the little Earth"
+     },
+     {
+      "at": "others",
+      "do": "others",
+      "what": "more satellites appear across the sky"
+     },
+     {
+      "at": "shrink",
+      "do": "shrink",
+      "what": "the ghost phones wink out one after another"
+     },
+     {
+      "at": "dot",
+      "do": "dotphone",
+      "what": "a single blue dot lights on the phone's map"
+     },
+     {
+      "at": "satellite",
+      "do": "pick",
+      "what": "the lone satellite glows at the bubble's centre"
+     }
+    ],
+    "things": [
+     "a giant bubble",
+     "a small Earth for scale",
+     "ghost phones",
+     "the phone's blue dot"
+    ],
+    "tag": "illustration",
+    "shows": "a small Earth slides in beside the bubble and is dwarfed, more satellites appear, and the ghost phones wink out down to one blue dot"
+   }
+  },
+  {
+   "id": "p_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Add a second satellite. Its bubble cuts through the first, and where two bubbles meet, they make a circle.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "circle": {
+     "word": "circle"
+    },
+    "add": {
+     "word": "add"
+    },
+    "second": {
+     "word": "second"
+    },
+    "first": {
+     "word": "first"
+    },
+    "meet": {
+     "word": "meet"
+    },
+    "two": {
+     "word": "two"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sats"
+     },
+     {
+      "at": "cuts",
+      "size": "medium",
+      "on": "cross"
+     },
+     {
+      "at": "circle",
+      "size": "close",
+      "on": "cross"
+     }
+    ],
+    "moments": [
+     {
+      "at": "add",
+      "do": "bubA",
+      "what": "the first satellite's bubble hangs over the city"
+     },
+     {
+      "at": "second",
+      "do": "bubB",
+      "what": "a second satellite lights and its bubble swells"
+     },
+     {
+      "at": "cuts",
+      "do": "overlap",
+      "what": "the two bubbles push through each other"
+     },
+     {
+      "at": "first",
+      "do": "glowA",
+      "what": "the first bubble's surface glows where the other pushes in"
+     },
+     {
+      "at": "meet",
+      "do": "seam",
+      "what": "a bright seam runs round where the two surfaces cross"
+     },
+     {
+      "at": "circle",
+      "do": "circle",
+      "what": "the seam closes into a glowing circle"
+     },
+     {
+      "at": "two",
+      "do": "twoglow",
+      "what": "both bubbles brighten where they overlap"
+     }
+    ],
+    "things": [
+     "two GPS satellites",
+     "two distance bubbles",
+     "the circle where they meet",
+     "the city grid"
+    ],
+    "tag": "illustration",
+    "shows": "a second satellite's bubble swells into the first, and where their surfaces cross a bright seam runs round and closes into a circle",
+    "chapter": "Three bubbles",
+    "sign": {
+     "text": "THREE BUBBLES",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "p_circle",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "You are somewhere on that circle, a huge ring that loops high through the sky and comes down right across your street.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "loops": {
+     "word": "loops"
+    },
+    "street": {
+     "word": "street"
+    },
+    "somewhere": {
+     "word": "somewhere"
+    },
+    "circle": {
+     "word": "circle"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "sky": {
+     "word": "sky"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cross"
+     },
+     {
+      "at": "loops",
+      "size": "medium",
+      "on": "map"
+     },
+     {
+      "at": "street",
+      "size": "medium",
+      "on": "dot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "somewhere",
+      "do": "runner",
+      "what": "a light runs round the circle"
+     },
+     {
+      "at": "circle",
+      "do": "circle",
+      "what": "the circle glows brighter"
+     },
+     {
+      "at": "huge",
+      "do": "thick",
+      "what": "the circle thickens into a broad glowing ring"
+     },
+     {
+      "at": "loops",
+      "do": "sweep",
+      "what": "a bright bead races up and over the top of the ring, high above the city"
+     },
+     {
+      "at": "sky",
+      "do": "ghosts",
+      "what": "ghost dots blink on all along the ring in the sky"
+     },
+     {
+      "at": "down",
+      "do": "land",
+      "what": "the lowest part of the ring glows where it meets the city"
+     },
+     {
+      "at": "street",
+      "do": "street",
+      "what": "the street under the ring lights up"
+     }
+    ],
+    "things": [
+     "the circle of possible places",
+     "the city grid",
+     "ghost dots",
+     "your street"
+    ],
+    "tag": "illustration",
+    "shows": "the circle thickens, a bead races over its top high above the city, ghost dots blink along it, and its lowest part lights up across your street"
+   }
+  },
+  {
+   "id": "p_third",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Can a third satellite help? Its bubble cuts that circle in just two points.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bubble": {
+     "word": "bubble"
+    },
+    "points": {
+     "word": "points"
+    },
+    "third": {
+     "word": "third"
+    },
+    "help": {
+     "word": "help"
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "two": {
+     "word": "two"
+    },
+    "just": {
+     "word": "just"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "sats"
+     },
+     {
+      "at": "bubble",
+      "size": "close",
+      "on": "cross"
+     },
+     {
+      "at": "points",
+      "size": "close",
+      "on": "points"
+     }
+    ],
+    "moments": [
+     {
+      "at": "third",
+      "do": "bubC",
+      "what": "a third satellite lights and its bubble swells"
+     },
+     {
+      "at": "help",
+      "do": "push",
+      "what": "the third bubble pushes into the circle"
+     },
+     {
+      "at": "cuts",
+      "do": "cut",
+      "what": "the circle goes dark except where the bubble crosses it"
+     },
+     {
+      "at": "two",
+      "do": "points",
+      "what": "two bright points flash where it crosses"
+     },
+     {
+      "at": "points",
+      "do": "pointsring",
+      "what": "rings open round each of the two points"
+     },
+     {
+      "at": "just",
+      "do": "dimcircle",
+      "what": "the rest of the circle fades away"
+     }
+    ],
+    "things": [
+     "three GPS satellites",
+     "three distance bubbles",
+     "two points"
+    ],
+    "tag": "illustration",
+    "shows": "a third bubble pushes into the circle, the circle goes dark, and two bright points flash where it crosses"
+   }
+  },
+  {
+   "id": "p_two",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One point sits near the ground. The other is far out in space, or moving impossibly fast, so your phone throws it away.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "space": {
+     "word": "space"
+    },
+    "away": {
+     "word": "away"
+    },
+    "one": {
+     "word": "one"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "other": {
+     "word": "other"
+    },
+    "moving": {
+     "word": "moving"
+    },
+    "throws": {
+     "word": "throws"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "points"
+     },
+     {
+      "at": "space",
+      "size": "wide",
+      "on": "far"
+     },
+     {
+      "at": "away",
+      "size": "medium",
+      "on": "points"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "do": "near",
+      "what": "one point drops onto the city grid"
+     },
+     {
+      "at": "ground",
+      "do": "nearring",
+      "what": "it glows blue on a street corner"
+     },
+     {
+      "at": "other",
+      "do": "far",
+      "what": "the other point lifts away high above the Earth"
+     },
+     {
+      "at": "space",
+      "do": "farflag",
+      "what": "it hangs out in space, glowing red"
+     },
+     {
+      "at": "moving",
+      "do": "streak",
+      "what": "it streaks sideways, far too fast"
+     },
+     {
+      "at": "throws",
+      "do": "reject",
+      "what": "the red point is crossed out"
+     },
+     {
+      "at": "away",
+      "do": "flick",
+      "what": "it shrinks and flicks off into the dark"
+     }
+    ],
+    "things": [
+     "two points",
+     "the city grid",
+     "a point out in space",
+     "a cross mark"
+    ],
+    "tag": "illustration",
+    "shows": "one point lands on a street corner while the other hangs out in space, streaks too fast, is crossed out and flicked away"
+   }
+  },
+  {
+   "id": "p_dot",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Three distances, one point. That should be the blue dot.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "point": {
+     "word": "point"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "three": {
+     "word": "three"
+    },
+    "distances": {
+     "word": "distances"
+    },
+    "one": {
+     "word": "one"
+    },
+    "should": {
+     "word": "should"
+    },
+    "blue": {
+     "word": "blue"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "map"
+     },
+     {
+      "at": "point",
+      "size": "close",
+      "on": "dot"
+     },
+     {
+      "at": "dot",
+      "size": "close",
+      "on": "dot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "three",
+      "do": "three",
+      "what": "three distance rulers light from three satellites down to the point"
+     },
+     {
+      "at": "distances",
+      "do": "rulers",
+      "what": "the rulers lock at the point"
+     },
+     {
+      "at": "one",
+      "do": "dot",
+      "what": "the point becomes a blue dot on the corner"
+     },
+     {
+      "at": "should",
+      "do": "ring",
+      "what": "an accuracy circle opens round it"
+     },
+     {
+      "at": "point",
+      "do": "lock",
+      "what": "the three rulers lock on the point"
+     },
+     {
+      "at": "blue",
+      "do": "glow",
+      "what": "the point turns blue"
+     }
+    ],
+    "things": [
+     "three distance rulers",
+     "three GPS satellites",
+     "the blue dot"
+    ],
+    "tag": "illustration",
+    "shows": "three rulers of light from three satellites lock onto one point, which becomes the blue dot"
+   }
+  },
+  {
+   "id": "p_paper",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On paper, three satellites would be enough, and plenty of explanations of GPS stop right here.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "enough": {
+     "word": "enough"
+    },
+    "here": {
+     "word": "here"
+    },
+    "paper": {
+     "word": "paper"
+    },
+    "satellites": {
+     "word": "satellites"
+    },
+    "plenty": {
+     "word": "plenty"
+    },
+    "stop": {
+     "word": "stop"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "map"
+     },
+     {
+      "at": "enough",
+      "size": "close",
+      "on": "dot"
+     },
+     {
+      "at": "here",
+      "size": "medium",
+      "on": "map"
+     }
+    ],
+    "moments": [
+     {
+      "at": "paper",
+      "do": "three",
+      "what": "three rulers of light come down onto the corner"
+     },
+     {
+      "at": "satellites",
+      "do": "bubABC",
+      "what": "the three bubbles glow over the city"
+     },
+     {
+      "at": "enough",
+      "do": "dot",
+      "what": "the point becomes a blue dot"
+     },
+     {
+      "at": "plenty",
+      "do": "ring",
+      "what": "an accuracy ring opens round it"
+     },
+     {
+      "at": "stop",
+      "do": "lock",
+      "what": "the rulers lock with a ring of light"
+     },
+     {
+      "at": "here",
+      "do": "flash",
+      "what": "a ring of light bursts out from the dot"
+     }
+    ],
+    "things": [
+     "three distance rulers",
+     "three distance bubbles",
+     "the blue dot"
+    ],
+    "tag": "illustration",
+    "shows": "three rulers come down onto the corner under three bubbles, the point becomes the blue dot and the rulers lock with a ring of light"
+   }
+  },
+  {
+   "id": "p_catch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Except it isn't. With your phone's clock off, all three distances are wrong by the same amount, so the bubbles meet at the wrong spot, maybe blocks away.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "distances": {
+     "word": "distances"
+    },
+    "blocks": {
+     "word": "blocks"
+    },
+    "isnt": {
+     "word": "isn't"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "three": {
+     "word": "three"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "amount": {
+     "word": "amount"
+    },
+    "meet": {
+     "word": "meet"
+    },
+    "spot": {
+     "word": "spot"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "dot"
+     },
+     {
+      "at": "distances",
+      "size": "medium",
+      "on": "cross"
+     },
+     {
+      "at": "blocks",
+      "size": "medium",
+      "on": "map"
+     }
+    ],
+    "moments": [
+     {
+      "at": "isnt",
+      "do": "wobble",
+      "what": "the blue dot wobbles on its corner"
+     },
+     {
+      "at": "clock",
+      "do": "dial",
+      "what": "a clock dial beside the map shows the phone's clock running off"
+     },
+     {
+      "at": "three",
+      "do": "bubABC",
+      "what": "the three bubbles glow over the city"
+     },
+     {
+      "at": "wrong",
+      "do": "misalign",
+      "what": "all three bubbles swell by the same amount"
+     },
+     {
+      "at": "amount",
+      "do": "spread",
+      "what": "they swell a little more, together"
+     },
+     {
+      "at": "meet",
+      "do": "wrongspot",
+      "what": "their crossing point slides away from the corner"
+     },
+     {
+      "at": "spot",
+      "do": "redring",
+      "what": "a red ring marks where it lands, on the wrong block"
+     },
+     {
+      "at": "blocks",
+      "do": "blocks",
+      "what": "a red line stretches from the true corner to the wrong spot, across the blocks"
+     }
+    ],
+    "things": [
+     "three distance bubbles",
+     "a clock dial",
+     "the city grid",
+     "a wrong spot ringed in red"
+    ],
+    "tag": "illustration",
+    "shows": "the phone's clock dial runs off, all three bubbles swell by the same amount and their crossing slides off the corner to a wrong block, ringed in red"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Not because the satellites are wrong. Because the clock that is wrong is the one in your hand.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "hand": {
+     "word": "hand"
+    },
+    "satellites": {
+     "word": "satellites"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "becausen2": {
+     "word": "because",
+     "nth": 2
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: a phone beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bench"
+     },
+     {
+      "at": "clock",
+      "size": "close",
+      "on": "phone"
+     },
+     {
+      "at": "hand",
+      "size": "close",
+      "on": "crystal"
+     }
+    ],
+    "moments": [
+     {
+      "at": "satellites",
+      "do": "atomic",
+      "what": "the satellite's clock cabinet on the bench glows steady blue"
+     },
+     {
+      "at": "wrong",
+      "do": "ok",
+      "what": "a green tick lights on the cabinet"
+     },
+     {
+      "at": "becausen2",
+      "do": "phone",
+      "what": "the phone on the bench lights up"
+     },
+     {
+      "at": "clock",
+      "do": "phoneclock",
+      "what": "the phone's clock readout appears over it"
+     },
+     {
+      "at": "one",
+      "do": "drift",
+      "what": "the phone's clock hand runs ahead, too fast"
+     },
+     {
+      "at": "hand",
+      "do": "redclock",
+      "what": "the phone's clock flashes red"
+     }
+    ],
+    "things": [
+     "satellite clock cabinet",
+     "a phone",
+     "the phone's clock readout",
+     "a green tick"
+    ],
+    "tag": "illustration",
+    "shows": "the satellite's clock cabinet glows steady with a green tick, while the phone's clock beside it runs ahead and flashes red"
+   }
+  },
+  {
+   "id": "k_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Open up your phone. Its clock runs on a cheap quartz crystal, good for telling the time, hopeless for this.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "quartz": {
+     "word": "quartz"
+    },
+    "hopeless": {
+     "word": "hopeless"
+    },
+    "open": {
+     "word": "open"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "crystal": {
+     "word": "crystal"
+    },
+    "telling": {
+     "word": "telling"
+    },
+    "good": {
+     "word": "good"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: the phone opened up beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "quartz",
+      "size": "extreme",
+      "on": "crystal"
+     },
+     {
+      "at": "hopeless",
+      "size": "medium",
+      "on": "bench"
+     }
+    ],
+    "moments": [
+     {
+      "at": "open",
+      "do": "open",
+      "what": "the phone's back lifts off and slides aside"
+     },
+     {
+      "at": "phone",
+      "do": "board",
+      "what": "the circuit board inside lights up"
+     },
+     {
+      "at": "clock",
+      "do": "crystal",
+      "what": "a tiny metal can on the board glows: the clock crystal"
+     },
+     {
+      "at": "quartz",
+      "do": "xray",
+      "what": "the can turns see-through, showing the quartz sliver inside"
+     },
+     {
+      "at": "crystal",
+      "do": "vibrate",
+      "what": "the quartz sliver shivers back and forth"
+     },
+     {
+      "at": "telling",
+      "do": "phoneclock",
+      "what": "the clock readout above the phone ticks the seconds"
+     },
+     {
+      "at": "hopeless",
+      "do": "drift",
+      "what": "its hand drifts ahead of the satellite clock's hand beside it"
+     },
+     {
+      "at": "good",
+      "do": "tick",
+      "what": "the clock readout ticks a second"
+     }
+    ],
+    "things": [
+     "a phone with its back off",
+     "the quartz clock crystal",
+     "clock readouts",
+     "satellite clock cabinet"
+    ],
+    "tag": "illustration",
+    "shows": "the phone's back lifts off, the tiny clock crystal glows and shivers, and its clock's hand drifts ahead of the satellite clock beside it",
+    "chapter": "The fourth clock",
+    "sign": {
+     "text": "THE FOURTH CLOCK",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "k_light",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Does a cheap clock really matter that much? Light moves so fast that if your phone's clock slips by even a sliver of a second, every distance it works out is off by whole streets, or whole towns.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slips": {
+     "word": "slips"
+    },
+    "towns": {
+     "word": "towns"
+    },
+    "light": {
+     "word": "light"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "sliver": {
+     "word": "sliver"
+    },
+    "distance": {
+     "word": "distance"
+    },
+    "streets": {
+     "word": "streets"
+    },
+    "works": {
+     "word": "works"
+    },
+    "cheap": {
+     "word": "cheap"
+    },
+    "matter": {
+     "word": "matter"
+    },
+    "every": {
+     "word": "every"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: the phone opened up beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bench"
+     },
+     {
+      "at": "slips",
+      "size": "close",
+      "on": "phone"
+     },
+     {
+      "at": "towns",
+      "size": "wide",
+      "on": "road"
+     }
+    ],
+    "moments": [
+     {
+      "at": "light",
+      "do": "beam",
+      "what": "a beam of light races along the street map on the bench"
+     },
+     {
+      "at": "fast",
+      "do": "beamB",
+      "what": "it crosses the whole strip in a blink"
+     },
+     {
+      "at": "slips",
+      "do": "drift",
+      "what": "the phone's clock hand slips ahead"
+     },
+     {
+      "at": "sliver",
+      "do": "sliver",
+      "what": "a thin red wedge opens on the clock face between the two hands"
+     },
+     {
+      "at": "distance",
+      "do": "ruler",
+      "what": "a ruler on the map starts to stretch"
+     },
+     {
+      "at": "streets",
+      "do": "streets",
+      "what": "the ruler overshoots by several streets, which flash red"
+     },
+     {
+      "at": "towns",
+      "do": "towns",
+      "what": "it overshoots on past whole towns, which flash red too"
+     },
+     {
+      "at": "works",
+      "do": "stretch",
+      "what": "the ruler starts to stretch along the map"
+     },
+     {
+      "at": "cheap",
+      "do": "phone",
+      "what": "the opened phone lights on the bench"
+     },
+     {
+      "at": "matter",
+      "do": "crystal",
+      "what": "its clock crystal glows"
+     },
+     {
+      "at": "every",
+      "do": "rulers",
+      "what": "rulers fan out from the phone across the street map"
+     }
+    ],
+    "things": [
+     "a beam of light",
+     "the phone's clock",
+     "a red wedge of error",
+     "a strip of street map",
+     "a stretching ruler"
+    ],
+    "tag": "illustration",
+    "shows": "a tiny red wedge opens on the phone's clock, and a ruler on the map overshoots past whole streets and then whole towns"
+   }
+  },
+  {
+   "id": "k_atomic",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The satellites carry atomic clocks, kept in step by the ground. Your phone can't carry one. So it doesn't even try.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "try": {
+     "word": "try"
+    },
+    "satellites": {
+     "word": "satellites"
+    },
+    "atomic": {
+     "word": "atomic"
+    },
+    "step": {
+     "word": "step"
+    },
+    "carryn2": {
+     "word": "carry",
+     "nth": 2
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "doesnt": {
+     "word": "doesn't"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: the phone opened up beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "atomic"
+     },
+     {
+      "at": "phone",
+      "size": "medium",
+      "on": "phone"
+     },
+     {
+      "at": "try",
+      "size": "close",
+      "on": "phone"
+     }
+    ],
+    "moments": [
+     {
+      "at": "satellites",
+      "do": "atomic",
+      "what": "the satellite's clock cabinet on the bench glows"
+     },
+     {
+      "at": "atomic",
+      "do": "coreglow",
+      "what": "inside it the atomic clock's core pulses blue"
+     },
+     {
+      "at": "step",
+      "do": "sync",
+      "what": "a beam from a little ground dish keeps its hand exactly on the mark"
+     },
+     {
+      "at": "phone",
+      "do": "phone",
+      "what": "the opened phone lights beside it"
+     },
+     {
+      "at": "carryn2",
+      "do": "nocab",
+      "what": "a ghost clock cabinet tries to squeeze into the phone and is far too big"
+     },
+     {
+      "at": "try",
+      "do": "shrug",
+      "what": "the ghost cabinet fades away"
+     },
+     {
+      "at": "ground",
+      "do": "dish",
+      "what": "a little ground dish on the bench turns to the cabinet"
+     },
+     {
+      "at": "doesnt",
+      "do": "phoneclock",
+      "what": "the phone's own clock readout lights over it"
+     }
+    ],
+    "things": [
+     "satellite clock cabinet",
+     "atomic clock core",
+     "a ground dish",
+     "the opened phone"
+    ],
+    "tag": "illustration",
+    "shows": "the atomic clock's core pulses while a ground dish keeps it on the mark, and a ghost cabinet far too big for the phone slides toward it, will not fit and fades away"
+   }
+  },
+  {
+   "id": "k_unknown",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its way out? It treats its own clock error as one more unknown, alongside the three that place you on the map.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "error": {
+     "word": "error"
+    },
+    "map": {
+     "word": "map"
+    },
+    "way": {
+     "word": "way"
+    },
+    "treats": {
+     "word": "treats"
+    },
+    "unknown": {
+     "word": "unknown"
+    },
+    "three": {
+     "word": "three"
+    },
+    "place": {
+     "word": "place"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: the phone opened up beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tokens"
+     },
+     {
+      "at": "error",
+      "size": "close",
+      "on": "phone"
+     },
+     {
+      "at": "map",
+      "size": "medium",
+      "on": "tokens"
+     }
+    ],
+    "moments": [
+     {
+      "at": "way",
+      "do": "tokens",
+      "what": "a row of empty slots lights over the bench"
+     },
+     {
+      "at": "treats",
+      "do": "drift",
+      "what": "the phone's clock hand wavers"
+     },
+     {
+      "at": "error",
+      "do": "qclock",
+      "what": "a clock token with a question mark drops into the first slot"
+     },
+     {
+      "at": "unknown",
+      "do": "glowq",
+      "what": "the clock token glows amber"
+     },
+     {
+      "at": "three",
+      "do": "qxyz",
+      "what": "three more tokens drop in: east-west, north-south and height arrows"
+     },
+     {
+      "at": "place",
+      "do": "pin",
+      "what": "a pin on the street map lights under the three arrows"
+     },
+     {
+      "at": "map",
+      "do": "xyz",
+      "what": "the three arrows spread out over the pin"
+     }
+    ],
+    "things": [
+     "a row of slots",
+     "a clock token",
+     "three direction tokens",
+     "a pin on the street map"
+    ],
+    "tag": "illustration",
+    "shows": "a clock token with a question mark drops into a slot beside three tokens for east-west, north-south and height above a pin on the map",
+    "labels": [
+     {
+      "at": "error",
+      "text": "CLOCK ERROR?",
+      "on": "tok0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "k_fourth",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Four unknowns need four measurements. That's the job of a fourth satellite.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "job": {
+     "word": "job"
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "unknowns": {
+     "word": "unknowns"
+    },
+    "need": {
+     "word": "need"
+    },
+    "measurements": {
+     "word": "measurements"
+    },
+    "fourth": {
+     "word": "fourth"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: the phone opened up beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tokens"
+     },
+     {
+      "at": "job",
+      "size": "medium",
+      "on": "satD"
+     },
+     {
+      "at": "satellite",
+      "size": "close",
+      "on": "satD"
+     }
+    ],
+    "moments": [
+     {
+      "at": "unknowns",
+      "do": "tokensAll",
+      "what": "the four tokens glow in their slots"
+     },
+     {
+      "at": "need",
+      "do": "rulers",
+      "what": "a ruler of light drops onto each token one by one"
+     },
+     {
+      "at": "measurements",
+      "do": "three",
+      "what": "three rulers lock, the fourth slot stays empty"
+     },
+     {
+      "at": "job",
+      "do": "satD",
+      "what": "a model of a fourth satellite slides in over the bench"
+     },
+     {
+      "at": "satellite",
+      "do": "rulerD",
+      "what": "its ruler drops onto the clock token and locks"
+     },
+     {
+      "at": "fourth",
+      "do": "satglow",
+      "what": "the model satellite's panels light"
+     }
+    ],
+    "things": [
+     "four tokens",
+     "rulers of light",
+     "a fourth satellite model"
+    ],
+    "tag": "illustration",
+    "shows": "three rulers lock onto three tokens and a fourth satellite slides in to drop the last ruler onto the clock token"
+   }
+  },
+  {
+   "id": "k_snap",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Your phone nudges its clock until all four bubbles meet at the same point. The moment they do, it knows where you are.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bubbles": {
+     "word": "bubbles"
+    },
+    "knows": {
+     "word": "knows"
+    },
+    "nudges": {
+     "word": "nudges"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "until": {
+     "word": "until"
+    },
+    "meet": {
+     "word": "meet"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "are": {
+     "word": "are"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cross"
+     },
+     {
+      "at": "bubbles",
+      "size": "medium",
+      "on": "sats"
+     },
+     {
+      "at": "knows",
+      "size": "close",
+      "on": "dot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nudges",
+      "do": "bubAll",
+      "what": "four bubbles hang over the city, missing each other"
+     },
+     {
+      "at": "clock",
+      "do": "dial",
+      "what": "a clock dial beside the map turns a notch"
+     },
+     {
+      "at": "until",
+      "do": "nudge",
+      "what": "all four bubbles shrink together"
+     },
+     {
+      "at": "bubbles",
+      "do": "nudgeB",
+      "what": "they shrink a little more, their crossings drawing in"
+     },
+     {
+      "at": "meet",
+      "do": "snap",
+      "what": "all four surfaces snap through one point in a flash"
+     },
+     {
+      "at": "moment",
+      "do": "flash",
+      "what": "a ring of light bursts from that point"
+     },
+     {
+      "at": "knows",
+      "do": "dot",
+      "what": "the point becomes the blue dot on the corner"
+     },
+     {
+      "at": "are",
+      "do": "ring",
+      "what": "a tight accuracy circle opens round it"
+     }
+    ],
+    "things": [
+     "four distance bubbles",
+     "a clock dial",
+     "the blue dot",
+     "the city grid"
+    ],
+    "tag": "illustration",
+    "shows": "the dial turns and all four bubbles shrink together until their surfaces snap through one point, which becomes the blue dot"
+   }
+  },
+  {
+   "id": "k_bonus",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And it now knows the time too, kept far better than its own crystal could, by the atomic clocks in orbit. Your cheap phone just borrowed a clock in space.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "atomic": {
+     "word": "atomic"
+    },
+    "space": {
+     "word": "space"
+    },
+    "time": {
+     "word": "time"
+    },
+    "better": {
+     "word": "better"
+    },
+    "orbit": {
+     "word": "orbit"
+    },
+    "borrowed": {
+     "word": "borrowed"
+    },
+    "knows": {
+     "word": "knows"
+    },
+    "phone": {
+     "word": "phone"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "dot"
+     },
+     {
+      "at": "atomic",
+      "size": "medium",
+      "on": "sats"
+     },
+     {
+      "at": "space",
+      "size": "medium",
+      "on": "sats"
+     }
+    ],
+    "moments": [
+     {
+      "at": "time",
+      "do": "dial",
+      "what": "the clock dial beside the map settles"
+     },
+     {
+      "at": "better",
+      "do": "green",
+      "what": "the dial turns green"
+     },
+     {
+      "at": "atomic",
+      "do": "satclocks",
+      "what": "clock faces light on all four satellites"
+     },
+     {
+      "at": "orbit",
+      "do": "match",
+      "what": "their hands and the dial's hand line up"
+     },
+     {
+      "at": "borrowed",
+      "do": "borrow",
+      "what": "a thread of light runs from a satellite's clock down to the dot"
+     },
+     {
+      "at": "space",
+      "do": "sync",
+      "what": "the dot and the satellites pulse together"
+     },
+     {
+      "at": "knows",
+      "do": "dotglow",
+      "what": "the blue dot glows on its corner"
+     },
+     {
+      "at": "phone",
+      "do": "dotclock",
+      "what": "a small clock face lights next to the dot"
+     }
+    ],
+    "things": [
+     "four GPS satellites with clocks",
+     "a clock dial",
+     "the blue dot",
+     "a thread of light"
+    ],
+    "tag": "illustration",
+    "shows": "the dial turns green, clock faces on the four satellites line up with it, and a thread of light runs from a satellite's clock down to the dot"
+   }
+  },
+  {
+   "id": "k_einstein",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Those satellite clocks even have to be set to tick at a slightly different rate, because time itself runs differently up there, just as Einstein said.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rate": {
+     "word": "rate"
+    },
+    "time": {
+     "word": "time"
+    },
+    "clocks": {
+     "word": "clocks"
+    },
+    "set": {
+     "word": "set"
+    },
+    "tick": {
+     "word": "tick"
+    },
+    "differently": {
+     "word": "differently"
+    },
+    "up": {
+     "word": "up"
+    },
+    "einstein": {
+     "word": "einstein"
+    }
+   },
+   "params": {
+    "component": "Clocks",
+    "place": "a workbench under a lamp: the phone opened up beside a satellite's clock cabinet, a strip of street map on the bench between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "atomic"
+     },
+     {
+      "at": "rate",
+      "size": "close",
+      "on": "dial"
+     },
+     {
+      "at": "time",
+      "size": "medium",
+      "on": "einstein"
+     }
+    ],
+    "moments": [
+     {
+      "at": "clocks",
+      "do": "atomic",
+      "what": "the satellite's clock cabinet glows on the bench"
+     },
+     {
+      "at": "set",
+      "do": "dialon",
+      "what": "a small rate dial lights on the cabinet's front"
+     },
+     {
+      "at": "tick",
+      "do": "tickfast",
+      "what": "the cabinet's clock hand ticks"
+     },
+     {
+      "at": "rate",
+      "do": "turnrate",
+      "what": "the rate dial turns a hair's width"
+     },
+     {
+      "at": "time",
+      "do": "twoclocks",
+      "what": "a ground clock and a satellite clock appear side by side over the bench"
+     },
+     {
+      "at": "differently",
+      "do": "diverge",
+      "what": "their hands slowly drift apart"
+     },
+     {
+      "at": "up",
+      "do": "lift",
+      "what": "the satellite clock floats higher above the bench"
+     },
+     {
+      "at": "einstein",
+      "do": "relgrid",
+      "what": "a curved grid of space bends under the floating clock"
+     }
+    ],
+    "things": [
+     "satellite clock cabinet",
+     "a rate dial",
+     "a ground clock",
+     "a satellite clock",
+     "a curved grid of space"
+    ],
+    "tag": "illustration",
+    "shows": "a rate dial on the clock cabinet turns a hair, then a ground clock and a raised satellite clock drift apart over a curved grid of space"
+   }
+  },
+  {
+   "id": "k_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why at least {fact6} satellites are always kept above you. Three to find you, and one more to fix your clock.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "three": {
+     "word": "three"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "why": {
+     "word": "why"
+    },
+    "satellites": {
+     "word": "satellites"
+    },
+    "kept": {
+     "word": "kept"
+    },
+    "find": {
+     "word": "find"
+    },
+    "one": {
+     "word": "one"
+    },
+    "fix": {
+     "word": "fix"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pinwide"
+     },
+     {
+      "at": "three",
+      "size": "close",
+      "on": "pin"
+     },
+     {
+      "at": "clock",
+      "size": "close",
+      "on": "pin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "do": "dome",
+      "what": "the dome of sky over your street glows"
+     },
+     {
+      "at": "satellites",
+      "do": "inview",
+      "what": "the satellites above the dome light"
+     },
+     {
+      "at": "kept",
+      "do": "spin",
+      "what": "the constellation turns and new satellites slide over the dome as others set"
+     },
+     {
+      "at": "three",
+      "do": "three",
+      "what": "three of them send rulers down to the pin"
+     },
+     {
+      "at": "find",
+      "do": "pin",
+      "what": "the pin glows blue"
+     },
+     {
+      "at": "one",
+      "do": "fourth",
+      "what": "a fourth satellite lights amber"
+     },
+     {
+      "at": "fix",
+      "do": "rulerD",
+      "what": "its ruler drops onto the pin"
+     },
+     {
+      "at": "clock",
+      "do": "lock",
+      "what": "the pin flashes as all four lock"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "a dome of visible sky",
+     "GPS satellites",
+     "rulers of light",
+     "a pin on your street"
+    ],
+    "tag": "illustration",
+    "shows": "satellites slide over the dome above your street; three send rulers to the pin, then a fourth, and the pin flashes as all four lock",
+    "labels": [
+     {
+      "at": "satellites",
+      "text": "in view, at least",
+      "on": "pin",
+      "fig": "inview"
+     }
+    ],
+    "fig": {
+     "inview": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "k_many",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So a fix is really four satellites agreeing on one moment and one point. Your phone usually hears many more, and uses them all to tighten the dot.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "hears": {
+     "word": "hears"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "fix": {
+     "word": "fix"
+    },
+    "four": {
+     "word": "four"
+    },
+    "agreeing": {
+     "word": "agreeing"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "point": {
+     "word": "point"
+    },
+    "usually": {
+     "word": "usually"
+    },
+    "many": {
+     "word": "many"
+    },
+    "uses": {
+     "word": "uses"
+    },
+    "tighten": {
+     "word": "tighten"
+    }
+   },
+   "params": {
+    "component": "Orbit",
+    "place": "the Earth in space, its night side lit by cities, the GPS orbits drawn round it as six tilted rings",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pin"
+     },
+     {
+      "at": "hears",
+      "size": "medium",
+      "on": "pinwide"
+     },
+     {
+      "at": "dot",
+      "size": "close",
+      "on": "pin"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fix",
+      "do": "pin",
+      "what": "the pin on your street glows"
+     },
+     {
+      "at": "four",
+      "do": "three",
+      "what": "three satellites drop rulers onto the pin"
+     },
+     {
+      "at": "agreeing",
+      "do": "fourth",
+      "what": "a fourth satellite lights amber"
+     },
+     {
+      "at": "moment",
+      "do": "rulerD",
+      "what": "its ruler drops onto the pin"
+     },
+     {
+      "at": "point",
+      "do": "lock",
+      "what": "the pin flashes as all four lock"
+     },
+     {
+      "at": "usually",
+      "do": "dome",
+      "what": "the dome of sky over the pin glows"
+     },
+     {
+      "at": "hears",
+      "do": "inview",
+      "what": "every satellite above the dome lights"
+     },
+     {
+      "at": "many",
+      "do": "lines",
+      "what": "lines run from all of them to the pin"
+     },
+     {
+      "at": "uses",
+      "do": "listen",
+      "what": "pulses stream down all the lines into the pin"
+     },
+     {
+      "at": "tighten",
+      "do": "ringsB",
+      "what": "rings tighten round the pin as they arrive"
+     }
+    ],
+    "things": [
+     "the Earth",
+     "a pin on your street",
+     "four rulers",
+     "every satellite in view"
+    ],
+    "tag": "illustration",
+    "shows": "four rulers lock on the pin, then every satellite above its dome lights and streams pulses down to it as rings tighten round it"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Four satellites, one dot. So why does the dot sometimes sit across the road, or inside a building?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "road": {
+     "word": "road"
+    },
+    "building": {
+     "word": "building"
+    },
+    "four": {
+     "word": "four"
+    },
+    "dotn2": {
+     "word": "dot",
+     "nth": 2
+    },
+    "why": {
+     "word": "why"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "sometimes": {
+     "word": "sometimes"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "road",
+      "size": "medium",
+      "on": "road"
+     },
+     {
+      "at": "building",
+      "size": "medium",
+      "on": "opp"
+     }
+    ],
+    "moments": [
+     {
+      "at": "four",
+      "do": "rays",
+      "what": "four signal lines come down onto the phone on the café table"
+     },
+     {
+      "at": "dotn2",
+      "do": "drop",
+      "what": "the blue dot sits on the corner on the phone's map"
+     },
+     {
+      "at": "why",
+      "do": "wobble",
+      "what": "the dot shivers"
+     },
+     {
+      "at": "road",
+      "do": "slide",
+      "what": "the dot slides across the road on the map"
+     },
+     {
+      "at": "inside",
+      "do": "jump",
+      "what": "it jumps into the building opposite"
+     },
+     {
+      "at": "building",
+      "do": "lit",
+      "what": "the building opposite lights its windows"
+     },
+     {
+      "at": "sometimes",
+      "do": "names",
+      "what": "the corner's street names write onto the map"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "signal lines",
+     "the blue dot",
+     "the building opposite"
+    ],
+    "tag": "illustration",
+    "shows": "four signal lines reach the phone, then its blue dot slides across the road and jumps into the building opposite"
+   }
+  },
+  {
+   "id": "e_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Start with the signal itself. The satellites' own share of the error is small: the system commits to keep it within {fact8} metres.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "error": {
+     "word": "error"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "signal": {
+     "word": "signal"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "share": {
+     "word": "share"
+    },
+    "small": {
+     "word": "small"
+    },
+    "commits": {
+     "word": "commits"
+    },
+    "within": {
+     "word": "within"
+    },
+    "satellites": {
+     "word": "satellites"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "top"
+     },
+     {
+      "at": "error",
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "metres",
+      "size": "close",
+      "on": "errbar"
+     }
+    ],
+    "moments": [
+     {
+      "at": "signal",
+      "do": "launch",
+      "what": "a packet leaves the satellite"
+     },
+     {
+      "at": "itself",
+      "do": "fall",
+      "what": "it falls down the column of sky"
+     },
+     {
+      "at": "share",
+      "do": "errbar",
+      "what": "a short error bar lights at the satellite's end of the ruler"
+     },
+     {
+      "at": "small",
+      "do": "small",
+      "what": "the bar stays small next to the long ruler"
+     },
+     {
+      "at": "commits",
+      "do": "lockbar",
+      "what": "the bar's ends lock in place"
+     },
+     {
+      "at": "within",
+      "do": "pulsebar",
+      "what": "the bar flashes once, steady"
+     },
+     {
+      "at": "satellites",
+      "do": "pick",
+      "what": "the satellite at the top glows"
+     }
+    ],
+    "things": [
+     "one GPS satellite",
+     "a message packet",
+     "a short error bar",
+     "the long distance ruler"
+    ],
+    "tag": "illustration",
+    "shows": "a packet falls from the satellite while a short error bar lights at the satellite's end of the long ruler and locks",
+    "labels": [
+     {
+      "at": "within",
+      "text": "metres, from space",
+      "on": "errbar",
+      "fig": "sis"
+     }
+    ],
+    "fig": {
+     "sis": "{fact8}"
+    },
+    "chapter": "Why the dot drifts",
+    "sign": {
+     "text": "THE DRIFT",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "e_phone",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Yet a phone under open sky typically lands within about {fact7} metres. The rest is added on the way down and around your phone.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "around": {
+     "word": "around"
+    },
+    "yet": {
+     "word": "yet"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "added": {
+     "word": "added"
+    },
+    "sky": {
+     "word": "sky"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "bottom"
+     },
+     {
+      "at": "rest",
+      "size": "medium",
+      "on": "air"
+     },
+     {
+      "at": "around",
+      "size": "close",
+      "on": "bottom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yet",
+      "do": "arrive",
+      "what": "the packet lands in the phone"
+     },
+     {
+      "at": "phone",
+      "do": "errphone",
+      "what": "a wider error circle opens round the phone on the table"
+     },
+     {
+      "at": "lands",
+      "do": "compare",
+      "what": "the phone's error circle sits beside the satellite's small bar, much bigger"
+     },
+     {
+      "at": "rest",
+      "do": "air",
+      "what": "the layers of air in the column glow"
+     },
+     {
+      "at": "added",
+      "do": "extra",
+      "what": "an extra red segment grows on the ruler near the ground"
+     },
+     {
+      "at": "around",
+      "do": "low",
+      "what": "the red segment glows at the bottom, just above the street"
+     },
+     {
+      "at": "sky",
+      "do": "skyopen",
+      "what": "the sky over the column clears"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "an error circle",
+     "layers of air",
+     "a red error segment"
+    ],
+    "tag": "illustration",
+    "shows": "a wide error circle opens round the phone, much bigger than the satellite's small bar, and an extra red segment grows on the ruler near the ground",
+    "labels": [
+     {
+      "at": "lands",
+      "text": "metres, phone",
+      "on": "errphone",
+      "fig": "phone"
+     }
+    ],
+    "fig": {
+     "phone": "{fact7}"
+    }
+   }
+  },
+  {
+   "id": "e_air",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Falling toward you, the signal crosses the charged upper air and the damp lower air, and both slow it a little, so each delay reads long.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "charged": {
+     "word": "charged"
+    },
+    "long": {
+     "word": "long"
+    },
+    "falling": {
+     "word": "falling"
+    },
+    "crosses": {
+     "word": "crosses"
+    },
+    "damp": {
+     "word": "damp"
+    },
+    "both": {
+     "word": "both"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "delay": {
+     "word": "delay"
+    }
+   },
+   "params": {
+    "component": "Race",
+    "place": "the column of sky between one satellite and the street: the satellite at the top, the layers of air in the middle, the café table and the phone at the bottom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mid"
+     },
+     {
+      "at": "charged",
+      "size": "medium",
+      "on": "iono"
+     },
+     {
+      "at": "long",
+      "size": "medium",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "falling",
+      "do": "fall",
+      "what": "a packet falls down the column"
+     },
+     {
+      "at": "crosses",
+      "do": "slowpass",
+      "what": "it enters the upper layer and slows"
+     },
+     {
+      "at": "charged",
+      "do": "iono",
+      "what": "the upper layer crackles with charge"
+     },
+     {
+      "at": "damp",
+      "do": "tropo",
+      "what": "the lower layer fills with mist"
+     },
+     {
+      "at": "both",
+      "do": "slowB",
+      "what": "the packet drags through the mist"
+     },
+     {
+      "at": "slow",
+      "do": "lag",
+      "what": "a ghost packet that never slowed reaches the phone first"
+     },
+     {
+      "at": "delay",
+      "do": "gap",
+      "what": "the delay bracket at the phone stretches"
+     },
+     {
+      "at": "long",
+      "do": "longruler",
+      "what": "the ruler overshoots the phone"
+     }
+    ],
+    "things": [
+     "one message packet",
+     "the charged upper air",
+     "the damp lower air",
+     "a ghost packet",
+     "the delay bracket"
+    ],
+    "tag": "illustration",
+    "shows": "a packet drags through a crackling upper layer and a misty lower layer while a ghost packet that never slowed beats it to the phone, and the delay bracket stretches"
+   }
+  },
+  {
+   "id": "e_canyon",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Now add a city. Between tall glass towers, a satellite's direct signal can be blocked, and its echo off a building arrives instead.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "blocked": {
+     "word": "blocked"
+    },
+    "echo": {
+     "word": "echo"
+    },
+    "city": {
+     "word": "city"
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "direct": {
+     "word": "direct"
+    },
+    "building": {
+     "word": "building"
+    },
+    "arrives": {
+     "word": "arrives"
+    },
+    "tall": {
+     "word": "tall"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "towers"
+     },
+     {
+      "at": "blocked",
+      "size": "medium",
+      "on": "towers"
+     },
+     {
+      "at": "echo",
+      "size": "medium",
+      "on": "glass"
+     }
+    ],
+    "moments": [
+     {
+      "at": "city",
+      "do": "towers",
+      "what": "the glass towers round the corner light up floor by floor"
+     },
+     {
+      "at": "glass",
+      "do": "slice",
+      "what": "the patch of sky between them narrows to a slice"
+     },
+     {
+      "at": "direct",
+      "do": "direct",
+      "what": "a straight signal line comes down toward the phone"
+     },
+     {
+      "at": "blocked",
+      "do": "block",
+      "what": "it hits the side of a tower and stops in a red flash"
+     },
+     {
+      "at": "echo",
+      "do": "echo",
+      "what": "a second line bounces off another tower's glass"
+     },
+     {
+      "at": "building",
+      "do": "glint",
+      "what": "the glass flashes where the signal bounces"
+     },
+     {
+      "at": "arrives",
+      "do": "arrive",
+      "what": "the bounced line reaches the phone"
+     },
+     {
+      "at": "tall",
+      "do": "taller",
+      "what": "the towers grow taller, closing in"
+     }
+    ],
+    "things": [
+     "glass towers",
+     "phone on a café table",
+     "a blocked signal line",
+     "a bounced signal line"
+    ],
+    "tag": "illustration",
+    "shows": "between glass towers a straight signal is stopped by one tower while another bounces off a tower's glass and reaches the phone"
+   }
+  },
+  {
+   "id": "e_echo",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "An echo travels a longer path, so it looks like a longer distance. The bubble grows too big.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "distance": {
+     "word": "distance"
+    },
+    "big": {
+     "word": "big"
+    },
+    "travels": {
+     "word": "travels"
+    },
+    "longer": {
+     "word": "longer"
+    },
+    "looks": {
+     "word": "looks"
+    },
+    "bubble": {
+     "word": "bubble"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "glass"
+     },
+     {
+      "at": "distance",
+      "size": "medium",
+      "on": "street"
+     },
+     {
+      "at": "big",
+      "size": "medium",
+      "on": "street"
+     }
+    ],
+    "moments": [
+     {
+      "at": "travels",
+      "do": "echo",
+      "what": "the bounced signal line glows amber"
+     },
+     {
+      "at": "longer",
+      "do": "pathlen",
+      "what": "the two legs of the bounce stretch out beside the short straight line"
+     },
+     {
+      "at": "looks",
+      "do": "ruler",
+      "what": "the bounced path unfolds into one long ruler"
+     },
+     {
+      "at": "distance",
+      "do": "over",
+      "what": "the long ruler overshoots the corner"
+     },
+     {
+      "at": "bubble",
+      "do": "bubble",
+      "what": "a bubble edge sweeps over the street from the satellite"
+     },
+     {
+      "at": "big",
+      "do": "toobig",
+      "what": "the bubble edge swells past the café, too big"
+     }
+    ],
+    "things": [
+     "a bounced signal line",
+     "a long ruler",
+     "a bubble edge",
+     "the street"
+    ],
+    "tag": "illustration",
+    "shows": "the bounced path unfolds into one long ruler that overshoots the corner, and the satellite's bubble edge swells past the café, too big"
+   }
+  },
+  {
+   "id": "e_drift",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your phone solves with that wrong bubble, and the dot slides across the road, or jumps into the building opposite.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "road": {
+     "word": "road"
+    },
+    "opposite": {
+     "word": "opposite"
+    },
+    "solves": {
+     "word": "solves"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "jumps": {
+     "word": "jumps"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "road",
+      "size": "medium",
+      "on": "road"
+     },
+     {
+      "at": "opposite",
+      "size": "medium",
+      "on": "opp"
+     }
+    ],
+    "moments": [
+     {
+      "at": "solves",
+      "do": "solve",
+      "what": "the phone's map sharpens"
+     },
+     {
+      "at": "wrong",
+      "do": "redbub",
+      "what": "one of the bubbles over the map glows red"
+     },
+     {
+      "at": "dot",
+      "do": "drop",
+      "what": "the blue dot appears on the corner"
+     },
+     {
+      "at": "slides",
+      "do": "slide",
+      "what": "it slides across the road"
+     },
+     {
+      "at": "jumps",
+      "do": "jump",
+      "what": "it jumps into the building opposite"
+     },
+     {
+      "at": "opposite",
+      "do": "lit",
+      "what": "the building opposite lights its windows"
+     },
+     {
+      "at": "road",
+      "do": "lanes",
+      "what": "the road's lane markings flash under the dot as it crosses"
+     }
+    ],
+    "things": [
+     "the phone's map",
+     "a red bubble",
+     "the blue dot",
+     "the building opposite"
+    ],
+    "tag": "illustration",
+    "shows": "one bubble over the phone's map glows red and the blue dot slides across the road, then jumps into the building opposite"
+   }
+  },
+  {
+   "id": "e_narrow",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It's worst in narrow streets between tall glass, where signals bounce back and forth before they reach you.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "glass": {
+     "word": "glass"
+    },
+    "reach": {
+     "word": "reach"
+    },
+    "worst": {
+     "word": "worst"
+    },
+    "narrow": {
+     "word": "narrow"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "signals": {
+     "word": "signals"
+    },
+    "bounce": {
+     "word": "bounce"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "towers"
+     },
+     {
+      "at": "glass",
+      "size": "medium",
+      "on": "glass"
+     },
+     {
+      "at": "reach",
+      "size": "medium",
+      "on": "table"
+     }
+    ],
+    "moments": [
+     {
+      "at": "worst",
+      "do": "towers",
+      "what": "the glass towers light up floor by floor"
+     },
+     {
+      "at": "narrow",
+      "do": "slice",
+      "what": "the patch of sky between them narrows to a slice"
+     },
+     {
+      "at": "tall",
+      "do": "taller",
+      "what": "the towers grow taller, closing in"
+     },
+     {
+      "at": "glass",
+      "do": "glint",
+      "what": "a tower's glass flashes"
+     },
+     {
+      "at": "signals",
+      "do": "echo",
+      "what": "a signal line bounces off the glass toward the phone"
+     },
+     {
+      "at": "bounce",
+      "do": "pathlen",
+      "what": "the two legs of the bounce glow beside the straight line"
+     },
+     {
+      "at": "reach",
+      "do": "arrive",
+      "what": "the bounced signal reaches the phone"
+     }
+    ],
+    "things": [
+     "glass towers",
+     "a slice of sky",
+     "a bounced signal line",
+     "phone on a café table"
+    ],
+    "tag": "illustration",
+    "shows": "glass towers grow taller round a slice of sky and a signal bounces off their glass before it reaches the phone"
+   }
+  },
+  {
+   "id": "e_sky",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Under open sky, with satellites spread all over it, the wide spread keeps the errors small. In a street canyon, only a slice of sky is left.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "small": {
+     "word": "small"
+    },
+    "slice": {
+     "word": "slice"
+    },
+    "open": {
+     "word": "open"
+    },
+    "spread": {
+     "word": "spread"
+    },
+    "errors": {
+     "word": "errors"
+    },
+    "canyon": {
+     "word": "canyon"
+    },
+    "left": {
+     "word": "left"
+    },
+    "under": {
+     "word": "under"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "map"
+     },
+     {
+      "at": "small",
+      "size": "medium",
+      "on": "dot"
+     },
+     {
+      "at": "slice",
+      "size": "medium",
+      "on": "slice"
+     }
+    ],
+    "moments": [
+     {
+      "at": "open",
+      "do": "spreadall",
+      "what": "satellites light all across the sky over the city"
+     },
+     {
+      "at": "spread",
+      "do": "rulersall",
+      "what": "rulers come down from all sides onto the blue dot"
+     },
+     {
+      "at": "errors",
+      "do": "smear",
+      "what": "each ruler wobbles a little"
+     },
+     {
+      "at": "small",
+      "do": "cancel",
+      "what": "the wobbles stay small and the dot settles"
+     },
+     {
+      "at": "canyon",
+      "do": "canyon",
+      "what": "two walls of towers rise on either side of the dot"
+     },
+     {
+      "at": "slice",
+      "do": "slice",
+      "what": "all but a thin slice of the satellites go dark"
+     },
+     {
+      "at": "left",
+      "do": "skew",
+      "what": "the rulers from that slice lean one way and the dot is pulled aside"
+     },
+     {
+      "at": "under",
+      "do": "bigsky",
+      "what": "the whole dome of sky over the city glows"
+     }
+    ],
+    "things": [
+     "satellites all across the sky",
+     "rulers of light",
+     "the blue dot",
+     "walls of towers"
+    ],
+    "tag": "illustration",
+    "shows": "rulers from all over the sky wobble and cancel so the dot settles, then towers rise, only a slice of satellites is left and the dot is pulled aside"
+   }
+  },
+  {
+   "id": "e_help",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why your phone also leans on wifi and mobile towers nearby when the sky is hidden.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "wifi": {
+     "word": "wifi"
+    },
+    "hidden": {
+     "word": "hidden"
+    },
+    "phone": {
+     "word": "phone"
+    },
+    "leans": {
+     "word": "leans"
+    },
+    "mobile": {
+     "word": "mobile"
+    },
+    "nearby": {
+     "word": "nearby"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cafe"
+     },
+     {
+      "at": "wifi",
+      "size": "close",
+      "on": "router"
+     },
+     {
+      "at": "hidden",
+      "size": "medium",
+      "on": "table"
+     }
+    ],
+    "moments": [
+     {
+      "at": "phone",
+      "do": "phonepulse",
+      "what": "the phone on the café table lights"
+     },
+     {
+      "at": "leans",
+      "do": "listen",
+      "what": "its signal bars flicker"
+     },
+     {
+      "at": "wifi",
+      "do": "wifi",
+      "what": "the café's wifi box rings with signal"
+     },
+     {
+      "at": "mobile",
+      "do": "mast",
+      "what": "a mobile mast on a rooftop lights and sends rings"
+     },
+     {
+      "at": "nearby",
+      "do": "pull",
+      "what": "the dot slides back onto the corner"
+     },
+     {
+      "at": "hidden",
+      "do": "hide",
+      "what": "clouds roll over the slice of sky"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "café wifi box",
+     "mobile mast",
+     "clouds"
+    ],
+    "tag": "illustration",
+    "shows": "the café's wifi box and a rooftop mobile mast send rings to the phone and the dot slides back onto the corner as clouds hide the sky"
+   }
+  },
+  {
+   "id": "tease5",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So if the signal from space is good to a couple of metres, how do some receivers get down to centimetres?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "receivers": {
+     "word": "receivers"
+    },
+    "centimetres": {
+     "word": "centimetres"
+    },
+    "signal": {
+     "word": "signal"
+    },
+    "space": {
+     "word": "space"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "couple": {
+     "word": "couple"
+    },
+    "good": {
+     "word": "good"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "receivers",
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "centimetres",
+      "size": "close",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "signal",
+      "do": "rays",
+      "what": "signal lines come down from the satellites"
+     },
+     {
+      "at": "space",
+      "do": "sats",
+      "what": "the satellites glow high above the towers"
+     },
+     {
+      "at": "metres",
+      "do": "ring",
+      "what": "a circle a couple of strides wide sits round the dot"
+     },
+     {
+      "at": "receivers",
+      "do": "zoomdot",
+      "what": "the map zooms in on the dot"
+     },
+     {
+      "at": "centimetres",
+      "do": "shrink",
+      "what": "the circle squeezes down to a pinpoint"
+     },
+     {
+      "at": "couple",
+      "do": "stride",
+      "what": "two footprints appear inside the circle"
+     },
+     {
+      "at": "good",
+      "do": "raysB",
+      "what": "the signal lines brighten"
+     }
+    ],
+    "things": [
+     "satellites",
+     "signal lines",
+     "the blue dot",
+     "an accuracy circle"
+    ],
+    "tag": "illustration",
+    "shows": "signal lines come down from the satellites, the map zooms in on the dot, and its accuracy circle squeezes down to a pinpoint"
+   }
+  },
+  {
+   "id": "v_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Go out to a field where a surveyor is marking a boundary. Their receiver hears two signals from each satellite, on two different frequencies.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "receiver": {
+     "word": "receiver"
+    },
+    "frequencies": {
+     "word": "frequencies"
+    },
+    "field": {
+     "word": "field"
+    },
+    "surveyor": {
+     "word": "surveyor"
+    },
+    "boundary": {
+     "word": "boundary"
+    },
+    "hears": {
+     "word": "hears"
+    },
+    "two": {
+     "word": "two"
+    },
+    "each": {
+     "word": "each"
+    },
+    "marking": {
+     "word": "marking"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a farm field at dawn: a surveyor's receiver on a pole in the field, a base station on a tripod by a shed, a tractor at the end of a row, a glowing layer of upper air in the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "field"
+     },
+     {
+      "at": "receiver",
+      "size": "medium",
+      "on": "pole"
+     },
+     {
+      "at": "frequencies",
+      "size": "close",
+      "on": "pole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "field",
+      "do": "dawn",
+      "what": "dawn light spreads over the field"
+     },
+     {
+      "at": "surveyor",
+      "do": "pole",
+      "what": "a surveyor's pole receiver plants itself in the soil"
+     },
+     {
+      "at": "boundary",
+      "do": "stakes",
+      "what": "a line of boundary stakes pops up across the field"
+     },
+     {
+      "at": "hears",
+      "do": "listen",
+      "what": "the receiver's disc lights up"
+     },
+     {
+      "at": "two",
+      "do": "twin",
+      "what": "two signal waves come down from a satellite, one blue and one amber"
+     },
+     {
+      "at": "each",
+      "do": "more",
+      "what": "more satellites send their own pairs"
+     },
+     {
+      "at": "frequencies",
+      "do": "waves",
+      "what": "the two waves ripple at different rhythms"
+     },
+     {
+      "at": "marking",
+      "do": "string",
+      "what": "a string line stretches between the stakes"
+     }
+    ],
+    "things": [
+     "a surveyor's pole receiver",
+     "boundary stakes",
+     "a satellite",
+     "two signal waves"
+    ],
+    "tag": "illustration",
+    "shows": "on a field at dawn a surveyor's pole plants in the soil and two waves of different rhythm come down to it from each satellite",
+    "chapter": "Down to centimetres",
+    "sign": {
+     "text": "CENTIMETRES",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "v_iono",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The charged air slows the two by different amounts, so comparing them reveals the delay, and the receiver takes it out.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "comparing": {
+     "word": "comparing"
+    },
+    "out": {
+     "word": "out"
+    },
+    "charged": {
+     "word": "charged"
+    },
+    "slows": {
+     "word": "slows"
+    },
+    "different": {
+     "word": "different"
+    },
+    "reveals": {
+     "word": "reveals"
+    },
+    "receiver": {
+     "word": "receiver"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a farm field at dawn: a surveyor's receiver on a pole in the field, a base station on a tripod by a shed, a tractor at the end of a row, a glowing layer of upper air in the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "comparing",
+      "size": "medium",
+      "on": "gap"
+     },
+     {
+      "at": "out",
+      "size": "close",
+      "on": "pole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "charged",
+      "do": "iono",
+      "what": "the glowing layer of upper air crackles"
+     },
+     {
+      "at": "slows",
+      "do": "slow",
+      "what": "both waves slow as they cross it"
+     },
+     {
+      "at": "different",
+      "do": "lagb",
+      "what": "the blue wave falls behind the amber one"
+     },
+     {
+      "at": "comparing",
+      "do": "gap",
+      "what": "a bracket spans the gap between the two wave fronts"
+     },
+     {
+      "at": "reveals",
+      "do": "delay",
+      "what": "the bracket glows: that gap gives away the delay"
+     },
+     {
+      "at": "receiver",
+      "do": "remove",
+      "what": "the bracket is pulled out of the line"
+     },
+     {
+      "at": "out",
+      "do": "clean",
+      "what": "a clean straight line runs from the satellite to the pole"
+     }
+    ],
+    "things": [
+     "two signal waves",
+     "the charged upper air",
+     "a gap bracket",
+     "the pole receiver"
+    ],
+    "tag": "illustration",
+    "shows": "two waves slow by different amounts in the glowing layer, a bracket measures the gap between them and is pulled out, leaving a clean line to the pole"
+   }
+  },
+  {
+   "id": "v_base",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But what about the rest of the error? Nearby, a base station sits on a spot whose position is already known exactly.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "spot": {
+     "word": "spot"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "base": {
+     "word": "base"
+    },
+    "position": {
+     "word": "position"
+    },
+    "known": {
+     "word": "known"
+    },
+    "nearby": {
+     "word": "nearby"
+    },
+    "error": {
+     "word": "error"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a farm field at dawn: a surveyor's receiver on a pole in the field, a base station on a tripod by a shed, a tractor at the end of a row, a glowing layer of upper air in the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "spot",
+      "size": "close",
+      "on": "mark"
+     },
+     {
+      "at": "exactly",
+      "size": "medium",
+      "on": "base"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rest",
+      "do": "base",
+      "what": "a base station on a tripod by the shed lights up"
+     },
+     {
+      "at": "base",
+      "do": "antenna",
+      "what": "its antenna disc glows"
+     },
+     {
+      "at": "spot",
+      "do": "mark",
+      "what": "a survey marker in the ground under the tripod shines"
+     },
+     {
+      "at": "position",
+      "do": "pin",
+      "what": "a pin drops onto the marker"
+     },
+     {
+      "at": "known",
+      "do": "lockpin",
+      "what": "the pin locks with a ring"
+     },
+     {
+      "at": "nearby",
+      "do": "shed",
+      "what": "the shed's light comes on beside the tripod"
+     },
+     {
+      "at": "error",
+      "do": "wobble",
+      "what": "the lines to the pole wobble"
+     }
+    ],
+    "things": [
+     "a base station on a tripod",
+     "a survey marker",
+     "a pin",
+     "the shed"
+    ],
+    "tag": "illustration",
+    "shows": "a base station on a tripod lights up over a survey marker in the ground, and a pin drops onto the marker and locks"
+   }
+  },
+  {
+   "id": "v_corr",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It sees the same errors at the same moment, works out how wrong each satellite looks from here, and broadcasts the corrections.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "corrections": {
+     "word": "corrections"
+    },
+    "sees": {
+     "word": "sees"
+    },
+    "errors": {
+     "word": "errors"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "works": {
+     "word": "works"
+    },
+    "broadcasts": {
+     "word": "broadcasts"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a farm field at dawn: a surveyor's receiver on a pole in the field, a base station on a tripod by a shed, a tractor at the end of a row, a glowing layer of upper air in the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "wrong",
+      "size": "medium",
+      "on": "field"
+     },
+     {
+      "at": "corrections",
+      "size": "medium",
+      "on": "field"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sees",
+      "do": "linesBoth",
+      "what": "signal lines come down to both the base and the pole"
+     },
+     {
+      "at": "errors",
+      "do": "wobbleBoth",
+      "what": "the lines to both wobble the same way"
+     },
+     {
+      "at": "moment",
+      "do": "sync",
+      "what": "the wobbles flash together on both"
+     },
+     {
+      "at": "works",
+      "do": "work",
+      "what": "small arrows appear on each satellite's line at the base"
+     },
+     {
+      "at": "wrong",
+      "do": "arrows",
+      "what": "each arrow points how far that line is off"
+     },
+     {
+      "at": "broadcasts",
+      "do": "broadcast",
+      "what": "radio rings spread from the base station's mast across the field"
+     },
+     {
+      "at": "corrections",
+      "do": "receive",
+      "what": "the rings reach the pole and it lights green"
+     }
+    ],
+    "things": [
+     "base station",
+     "pole receiver",
+     "signal lines",
+     "correction arrows",
+     "radio rings"
+    ],
+    "tag": "illustration",
+    "shows": "the lines to the base and the pole wobble together, the base marks each line's error with an arrow and broadcasts rings that reach the pole, which lights green"
+   }
+  },
+  {
+   "id": "v_cm",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "With those, the surveyor's receiver can pin its spot to within centimetres, close enough to steer a tractor straight down a row of crops.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tractor": {
+     "word": "tractor"
+    },
+    "crops": {
+     "word": "crops"
+    },
+    "those": {
+     "word": "those"
+    },
+    "pin": {
+     "word": "pin"
+    },
+    "centimetres": {
+     "word": "centimetres"
+    },
+    "steer": {
+     "word": "steer"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "row": {
+     "word": "row"
+    },
+    "receiver": {
+     "word": "receiver"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a farm field at dawn: a surveyor's receiver on a pole in the field, a base station on a tripod by a shed, a tractor at the end of a row, a glowing layer of upper air in the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pole"
+     },
+     {
+      "at": "tractor",
+      "size": "medium",
+      "on": "tractor"
+     },
+     {
+      "at": "crops",
+      "size": "wide",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "those",
+      "do": "clean",
+      "what": "the pole's lines straighten"
+     },
+     {
+      "at": "pin",
+      "do": "pin",
+      "what": "a pin drops onto the pole's tip in the soil"
+     },
+     {
+      "at": "centimetres",
+      "do": "shrink",
+      "what": "the circle round the pin squeezes down to a dot"
+     },
+     {
+      "at": "steer",
+      "do": "tractor",
+      "what": "the tractor at the end of the row starts rolling"
+     },
+     {
+      "at": "straight",
+      "do": "drive",
+      "what": "it drives dead straight along the row"
+     },
+     {
+      "at": "row",
+      "do": "furrow",
+      "what": "a straight furrow draws behind it"
+     },
+     {
+      "at": "crops",
+      "do": "crops",
+      "what": "young crops sprout along the furrow"
+     },
+     {
+      "at": "receiver",
+      "do": "listen",
+      "what": "the pole's receiver disc lights"
+     }
+    ],
+    "things": [
+     "pole receiver",
+     "a pin and a shrinking circle",
+     "a tractor",
+     "a row of crops"
+    ],
+    "tag": "illustration",
+    "shows": "the circle round the pole's pin squeezes to a dot, then a tractor drives dead straight down a row while a furrow draws and crops sprout behind it"
+   }
+  },
+  {
+   "id": "v_network",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Farmers, builders and mapmakers use this every day, with networks of base stations sharing corrections across whole regions.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "networks": {
+     "word": "networks"
+    },
+    "regions": {
+     "word": "regions"
+    },
+    "farmers": {
+     "word": "farmers"
+    },
+    "builders": {
+     "word": "builders"
+    },
+    "mapmakers": {
+     "word": "mapmakers"
+    },
+    "stations": {
+     "word": "stations"
+    },
+    "sharing": {
+     "word": "sharing"
+    },
+    "corrections": {
+     "word": "corrections"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a farm field at dawn: a surveyor's receiver on a pole in the field, a base station on a tripod by a shed, a tractor at the end of a row, a glowing layer of upper air in the sky",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "networks",
+      "size": "medium",
+      "on": "base"
+     },
+     {
+      "at": "regions",
+      "size": "wide",
+      "on": "field"
+     }
+    ],
+    "moments": [
+     {
+      "at": "farmers",
+      "do": "tractor",
+      "what": "the tractor rolls down its row"
+     },
+     {
+      "at": "builders",
+      "do": "stakes",
+      "what": "boundary stakes pop up across the field"
+     },
+     {
+      "at": "mapmakers",
+      "do": "string",
+      "what": "a string line stretches between the stakes"
+     },
+     {
+      "at": "networks",
+      "do": "base",
+      "what": "the base station on its tripod lights"
+     },
+     {
+      "at": "stations",
+      "do": "antenna",
+      "what": "its antenna disc glows"
+     },
+     {
+      "at": "sharing",
+      "do": "broadcast",
+      "what": "radio rings spread from its mast across the field"
+     },
+     {
+      "at": "corrections",
+      "do": "receive",
+      "what": "the rings reach the pole and it lights green"
+     },
+     {
+      "at": "regions",
+      "do": "drive",
+      "what": "the tractor drives on, dead straight"
+     }
+    ],
+    "things": [
+     "a tractor",
+     "boundary stakes",
+     "a base station",
+     "radio rings",
+     "the pole receiver"
+    ],
+    "tag": "illustration",
+    "shows": "the tractor rolls, stakes and a string line go up, and the base station's radio rings spread across the field to the pole, which lights green"
+   }
+  },
+  {
+   "id": "v_phone",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Newer phones listen on two frequencies too, which is part of why the dot has got steadier.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "two": {
+     "word": "two"
+    },
+    "steadier": {
+     "word": "steadier"
+    },
+    "newer": {
+     "word": "newer"
+    },
+    "listen": {
+     "word": "listen"
+    },
+    "frequencies": {
+     "word": "frequencies"
+    },
+    "part": {
+     "word": "part"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "two",
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "steadier",
+      "size": "close",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "newer",
+      "do": "open",
+      "what": "the phone on the café table lights"
+     },
+     {
+      "at": "listen",
+      "do": "rays",
+      "what": "signal lines come down onto it"
+     },
+     {
+      "at": "two",
+      "do": "twin",
+      "what": "each line splits into a blue and an amber wave"
+     },
+     {
+      "at": "frequencies",
+      "do": "waves",
+      "what": "the two waves ripple at different rhythms"
+     },
+     {
+      "at": "part",
+      "do": "solve",
+      "what": "the map on the screen sharpens"
+     },
+     {
+      "at": "steadier",
+      "do": "shrink",
+      "what": "the circle round the dot tightens and holds still"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "two signal waves",
+     "the blue dot",
+     "an accuracy circle"
+    ],
+    "tag": "illustration",
+    "shows": "each signal line to the phone splits into a blue and an amber wave, and the circle round the dot on its map tightens and holds still"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So that's one blue dot: clocks in space, delays turned into distances, bubbles that meet, and one extra satellite to fix your phone's clock.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bubbles": {
+     "word": "bubbles"
+    },
+    "clock": {
+     "word": "clock"
+    },
+    "dot": {
+     "word": "dot"
+    },
+    "clocks": {
+     "word": "clocks"
+    },
+    "delays": {
+     "word": "delays"
+    },
+    "distances": {
+     "word": "distances"
+    },
+    "meet": {
+     "word": "meet"
+    },
+    "extra": {
+     "word": "extra"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "params": {
+    "component": "Spheres",
+    "place": "the city seen from far above at night, its street grid glowing, satellites spread across the sky over it, their distance bubbles reaching down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "map"
+     },
+     {
+      "at": "bubbles",
+      "size": "medium",
+      "on": "cross"
+     },
+     {
+      "at": "clock",
+      "size": "close",
+      "on": "dot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "dot",
+      "do": "dot",
+      "what": "the blue dot glows on its corner far below"
+     },
+     {
+      "at": "clocks",
+      "do": "satclocks",
+      "what": "clock faces light on the satellites"
+     },
+     {
+      "at": "delays",
+      "do": "rulersall",
+      "what": "rulers of light come down onto the dot"
+     },
+     {
+      "at": "distances",
+      "do": "lock",
+      "what": "the rulers lock"
+     },
+     {
+      "at": "bubbles",
+      "do": "bubABC",
+      "what": "three bubbles swell from the satellites"
+     },
+     {
+      "at": "meet",
+      "do": "snap",
+      "what": "they snap through the dot in a flash"
+     },
+     {
+      "at": "extra",
+      "do": "bubD",
+      "what": "a fourth bubble joins them"
+     },
+     {
+      "at": "clock",
+      "do": "dial",
+      "what": "the clock dial beside the map turns green"
+     },
+     {
+      "at": "one",
+      "do": "ring",
+      "what": "an accuracy ring opens round the dot"
+     }
+    ],
+    "things": [
+     "GPS satellites with clocks",
+     "rulers of light",
+     "distance bubbles",
+     "the blue dot",
+     "a clock dial"
+    ],
+    "tag": "illustration",
+    "shows": "clocks light on the satellites, rulers come down onto the dot, three bubbles snap through it and a fourth joins as the clock dial turns green"
+   }
+  },
+  {
+   "id": "back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Next time the dot lands on your corner, remember: your phone didn't ask a satellite where you are. It listened to {fact6} clocks or more, and did the maths. Would you have guessed it never says a word?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ask": {
+     "word": "ask"
+    },
+    "maths": {
+     "word": "maths"
+    },
+    "next": {
+     "word": "next"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "remember": {
+     "word": "remember"
+    },
+    "satellite": {
+     "word": "satellite"
+    },
+    "listened": {
+     "word": "listened"
+    },
+    "clocks": {
+     "word": "clocks"
+    },
+    "did": {
+     "word": "did"
+    },
+    "guessed": {
+     "word": "guessed"
+    },
+    "phone": {
+     "word": "phone"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "ask",
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "maths",
+      "size": "close",
+      "on": "screen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "do": "open",
+      "what": "the map opens again on the phone on the café table"
+     },
+     {
+      "at": "lands",
+      "do": "drop",
+      "what": "the blue dot lands on the corner"
+     },
+     {
+      "at": "remember",
+      "do": "sats",
+      "what": "the satellites glow high over the towers"
+     },
+     {
+      "at": "ask",
+      "do": "up",
+      "what": "a ghost beam starts up from the phone"
+     },
+     {
+      "at": "satellite",
+      "do": "cross",
+      "what": "the ghost beam is crossed out"
+     },
+     {
+      "at": "listened",
+      "do": "rays",
+      "what": "signal lines come down from the satellites"
+     },
+     {
+      "at": "clocks",
+      "do": "clocks",
+      "what": "a clock face lights beside each satellite"
+     },
+     {
+      "at": "did",
+      "do": "solve",
+      "what": "bubbles flicker over the map and close on the dot"
+     },
+     {
+      "at": "guessed",
+      "do": "mute",
+      "what": "the phone's send icon stays dark while the lines keep arriving"
+     },
+     {
+      "at": "phone",
+      "do": "phonepulse",
+      "what": "the phone on the table lights up"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "the blue dot",
+     "satellites with clock faces",
+     "signal lines"
+    ],
+    "tag": "illustration",
+    "shows": "the blue dot lands on the corner, a ghost beam up from the phone is crossed out, and signal lines from satellites with clock faces come down to it",
+    "labels": [
+     {
+      "at": "clocks",
+      "text": "clocks heard",
+      "on": "sky",
+      "fig": "inview"
+     }
+    ],
+    "fig": {
+     "inview": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "And the moment you open the map again, it starts listening all over, and the blue dot drops back onto your street.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "listening": {
+     "word": "listening"
+    },
+    "street": {
+     "word": "street"
+    },
+    "moment": {
+     "word": "moment"
+    },
+    "open": {
+     "word": "open"
+    },
+    "map": {
+     "word": "map"
+    },
+    "over": {
+     "word": "over"
+    },
+    "blue": {
+     "word": "blue"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "starts": {
+     "word": "starts"
+    }
+   },
+   "params": {
+    "component": "Street",
+    "place": "a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "screen"
+     },
+     {
+      "at": "listening",
+      "size": "medium",
+      "on": "table"
+     },
+     {
+      "at": "street",
+      "size": "medium",
+      "on": "table"
+     }
+    ],
+    "moments": [
+     {
+      "at": "moment",
+      "do": "close",
+      "what": "the map app closes on the phone"
+     },
+     {
+      "at": "open",
+      "do": "open",
+      "what": "the map app opens again"
+     },
+     {
+      "at": "map",
+      "do": "streets",
+      "what": "the street grid draws itself across the screen"
+     },
+     {
+      "at": "listening",
+      "do": "rays",
+      "what": "signal lines come down from the satellites onto the phone"
+     },
+     {
+      "at": "over",
+      "do": "msg",
+      "what": "pulses slide down the lines"
+     },
+     {
+      "at": "blue",
+      "do": "listen",
+      "what": "the phone's signal bars fill"
+     },
+     {
+      "at": "drops",
+      "do": "drop",
+      "what": "the blue dot falls onto the corner with a ripple"
+     },
+     {
+      "at": "street",
+      "do": "ring",
+      "what": "an accuracy circle opens round it"
+     },
+     {
+      "at": "starts",
+      "do": "raysB",
+      "what": "the signal lines brighten"
+     }
+    ],
+    "things": [
+     "phone on a café table",
+     "map app",
+     "signal lines",
+     "the blue dot"
+    ],
+    "tag": "illustration",
+    "shows": "the map opens again, signal lines bring pulses down to the phone, and the blue dot drops back onto the corner"
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which gadget should we open up next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: satellites, orbits, bubbles and buildings are drawn far from scale. Satellite figures and accuracy are from GPS.gov; a real receiver solves its fix with more satellites and more corrections than drawn here."
+   }
+  }
+ ],
+ "narrator": "af_heart",
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbListen",
+  "pattern_id": "P1",
+  "words": "IT SENDS *NOTHING*",
+  "things": [
+   "a phone cut open, its map and blue dot lit",
+   "three GPS satellites"
+  ],
+  "pattern": "INSIDE: the familiar phone opened up, its map and blue dot lit and its little clock crystal glowing, with signal lines from three satellites converging on it",
+  "mark": "a phone with a see-through back over its circuit board, the amber clock crystal glowing, a map with a blue dot on its screen",
+  "references": [
+   {
+    "id": "8j8YRYgT0Kc",
+    "views": 1429300,
+    "what": "a phone with a map and a red pin beside a satellite, a short question in huge letters"
+   },
+   {
+    "id": "FU_pY2sTwTA",
+    "views": 1194929,
+    "what": "satellites with long solar wings round a glowing Earth on dark blue, no words"
+   },
+   {
+    "id": "p2BxAu6WZI8",
+    "views": 1354841,
+    "what": "an atomic clock's glowing part on black, the presenter pointing at it"
+   }
+  ],
+  "score": 8,
+  "why": "1,2,3,4,5,6,8,10 = 8; missed 7 (the three satellites at the top go soft in the depth of field and read as glows) and 9 (a satellite glow sits near the top edge). In the feed it is the only phone shown opened with its map lit, and IT SENDS NOTHING states the myth the hook busts without giving the answer"
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbClock",
+   "pattern_id": "P6",
+   "words": "THE SECRET *CLOCK*",
+   "ring": {
+    "at": [
+     0.62,
+     0.47
+    ],
+    "r": 0.11
+   },
+   "things": [
+    "one GPS satellite with its clock cabinet open",
+    "the Earth's curve"
+   ],
+   "pattern": "one labelled secret: one GPS satellite drawn huge over the Earth's curve, its side panel open on the glowing clock cabinet, a ring round the clocks",
+   "mark": "a gold-foil GPS satellite with two long blue solar wings and an antenna panel facing the Earth, its clock cabinet glowing blue",
+   "references": [
+    {
+     "id": "ozAPGnr-934",
+     "views": 4692832,
+     "what": "one GPS satellite drawn huge across the frame, a line of words above and below"
+    },
+    {
+     "id": "p2BxAu6WZI8",
+     "views": 1354841,
+     "what": "an atomic clock's glowing part on black, the presenter pointing at it"
+    },
+    {
+     "id": "FU_pY2sTwTA",
+     "views": 1194929,
+     "what": "satellites with long solar wings round a glowing Earth on dark blue, no words"
+    }
+   ],
+   "score": 7,
+   "why": "1,4,5,6,7,8,9,10 = 8 minus the focal point: missed 2 (the body fills about a third, the wings run off the frame edge-on) and 3 (at phone size the ring's clock lights are a thin line). THE SECRET CLOCK pairs well with the title, but the subject is weaker than A's phone"
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbBubbles",
+   "pattern_id": "P3",
+   "words": "FOUR *BUBBLES*",
+   "things": [
+    "four huge distance bubbles",
+    "a tiny blue dot on a city grid"
+   ],
+   "pattern": "scale shock: a tiny blue dot on a night city grid under the huge see-through bubbles of four satellites that all cross at it",
+   "mark": "four see-through bubbles with glowing rings, centred on four GPS satellites, meeting at a blue dot on a city street grid",
+   "references": [
+    {
+     "id": "wCcARVbL_Dk",
+     "views": 1014434,
+     "what": "satellites over the land with coloured signal lines to the ground, three words on top"
+    },
+    {
+     "id": "FU_pY2sTwTA",
+     "views": 1194929,
+     "what": "satellites with long solar wings round a glowing Earth on dark blue, no words"
+    },
+    {
+     "id": "8j8YRYgT0Kc",
+     "views": 1429300,
+     "what": "a phone with a map and a red pin beside a satellite, a short question in huge letters"
+    }
+   ],
+   "score": 7,
+   "why": "1,2,4,5,6,8,9,10 = 8 minus one: missed 3 (at 168 px the rings tangle and the blue dot is small) and 7 (a ring tangle reads like the busy AI explainers beside it). True to the video's centre picture, four bubbles meeting at one dot"
+  }
+ ],
+ "thumbnail_pick": "a"
+}
