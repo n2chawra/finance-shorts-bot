@@ -1,0 +1,771 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38214,
+ "story": "what_if_world",
+ "shape": "what-if",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "explorer",
+  "key": "D",
+  "bpm": 78,
+  "look": {
+   "stage": "field",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Which wall would cut through your country? Comment",
+ "feed_id": "2026-12-18-old-walls-become-borders",
+ "facts": [
+  {
+   "label": "World rare earth mine production 2025 (estimated), tonnes of rare-earth-oxide equivalent",
+   "value": 390000,
+   "unit": "tonnes",
+   "as_of": "2025",
+   "source": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+   "fixed": true
+  },
+  {
+   "label": "China rare earth mine production 2025 (estimated), tonnes of rare-earth-oxide equivalent",
+   "value": 270000,
+   "unit": "tonnes",
+   "as_of": "2025",
+   "source": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "china",
+   "kind": "rate",
+   "part": 270000,
+   "whole": 390000,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.4,
+  "words": "Where would it *run*?",
+  "tag": "Great Wall",
+  "angle": "question",
+  "who": "narrator"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Make the Great Wall a border. What's on the far side?",
+   "events": {
+    "make": {
+     "word": "Make"
+    },
+    "great": {
+     "word": "Great"
+    },
+    "wall": {
+     "word": "Wall"
+    },
+    "border": {
+     "word": "border"
+    },
+    "what's": {
+     "word": "What's"
+    },
+    "far": {
+     "word": "far"
+    },
+    "side": {
+     "word": "side"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: northern China close, the Great Wall's battlements on the hills north of Beijing turning into a glowing red border",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "what's",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "make",
+      "what": "the wall's towers snap up along the ridge"
+     },
+     {
+      "at": "great",
+      "what": "a GREAT WALL label writes on and China traces round in its flag"
+     },
+     {
+      "at": "wall",
+      "what": "the towers light up one after another"
+     },
+     {
+      "at": "border",
+      "what": "the wall becomes a glowing red border line racing west"
+     },
+     {
+      "at": "what's",
+      "what": "the camera pulls back across northern China"
+     },
+     {
+      "at": "far",
+      "what": "the land north of the line hatches amber"
+     },
+     {
+      "at": "side",
+      "what": "a question mark drops onto the far side"
+     }
+    ],
+    "things": [
+     "the Great Wall's battlements",
+     "glowing red border line",
+     "China in its flag",
+     "Beijing star",
+     "amber far side",
+     "question mark"
+    ],
+    "studied": "textured-country-fill"
+   }
+  },
+  {
+   "id": "beijing",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "The wall climbs Beijing's own northern hills, so China's capital becomes a border city.",
+   "events": {
+    "wall": {
+     "word": "wall"
+    },
+    "climbs": {
+     "word": "climbs"
+    },
+    "beijing's": {
+     "word": "Beijing's"
+    },
+    "hills": {
+     "word": "hills"
+    },
+    "capital": {
+     "word": "capital"
+    },
+    "border": {
+     "word": "border"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Beijing",
+    "place": "on the map: close on Beijing, the red border curling over the hills just north of the city",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "capital",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wall",
+      "what": "the red wall line flashes, its towers standing on it"
+     },
+     {
+      "at": "climbs",
+      "what": "a red line climbs ridge by ridge over the hills north of the city"
+     },
+     {
+      "at": "beijing's",
+      "what": "the BEIJING star punches and its label writes on"
+     },
+     {
+      "at": "hills",
+      "what": "the hills rise along the line"
+     },
+     {
+      "at": "capital",
+      "what": "the camera pushes in on the city"
+     },
+     {
+      "at": "border",
+      "what": "a BORDER CITY sign drops beside the star and swings"
+     }
+    ],
+    "things": [
+     "red border line",
+     "battlements",
+     "hills",
+     "Beijing star",
+     "border city sign"
+    ]
+   }
+  },
+  {
+   "id": "badaling",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Badaling, the stretch most tourists climb, becomes its border post.",
+   "events": {
+    "badaling": {
+     "word": "Badaling"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "tourists": {
+     "word": "tourists"
+    },
+    "climb": {
+     "word": "climb"
+    },
+    "post": {
+     "word": "post"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Badaling",
+    "place": "on the map: the Badaling stretch north-west of Beijing, close, small tourists walking up the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "post",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "badaling",
+      "what": "a pin bounces onto the wall and BADALING writes on"
+     },
+     {
+      "at": "stretch",
+      "what": "the stretch of wall lights up along the ridge"
+     },
+     {
+      "at": "tourists",
+      "what": "small tourists walk on along the wall"
+     },
+     {
+      "at": "climb",
+      "what": "they climb the steps up toward a tower"
+     },
+     {
+      "at": "post",
+      "what": "a striped barrier swings down across the wall and a border hut pops up beside it"
+     }
+    ],
+    "things": [
+     "the wall at Badaling",
+     "tourists",
+     "striped barrier",
+     "border hut"
+    ]
+   }
+  },
+  {
+   "id": "farside",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So what's across it? Hohhot, the capital of Inner Mongolia, a city a Mongol khan built outside the wall.",
+   "events": {
+    "across": {
+     "word": "across"
+    },
+    "hohhot": {
+     "word": "Hohhot"
+    },
+    "capital": {
+     "word": "capital"
+    },
+    "inner": {
+     "word": "Inner"
+    },
+    "mongol": {
+     "word": "Mongol"
+    },
+    "khan": {
+     "word": "khan"
+    },
+    "outside": {
+     "word": "outside"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Farside",
+    "place": "on the map: north over the wall to Hohhot, Inner Mongolia's capital, on the amber far side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "hohhot",
+      "size": "close"
+     },
+     {
+      "at": "outside",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "across",
+      "what": "the camera glides north over the red line"
+     },
+     {
+      "at": "hohhot",
+      "what": "a pin drops on Hohhot and its name writes on"
+     },
+     {
+      "at": "capital",
+      "what": "a capital star pops on the pin"
+     },
+     {
+      "at": "inner",
+      "what": "Inner Mongolia's land north of the wall glows amber"
+     },
+     {
+      "at": "mongol",
+      "what": "a Mongol horseman rides in beside the city"
+     },
+     {
+      "at": "khan",
+      "what": "a khan's tent pops up where the city stands"
+     },
+     {
+      "at": "outside",
+      "what": "an arrow points from the city back across the wall to China"
+     }
+    ],
+    "things": [
+     "red border line",
+     "Hohhot pin",
+     "capital star",
+     "Mongol horseman",
+     "khan's tent",
+     "amber far side"
+    ]
+   }
+  },
+  {
+   "id": "hadrian",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Every other old wall comes back too, Hadrian's across England, Berlin's round West Berlin, but none cuts as deep as this one.",
+   "events": {
+    "every": {
+     "word": "Every"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "hadrian's": {
+     "word": "Hadrian's"
+    },
+    "england": {
+     "word": "England"
+    },
+    "berlin's": {
+     "word": "Berlin's"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "west": {
+     "word": "West"
+    },
+    "cuts": {
+     "word": "cuts"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Hadrian",
+    "place": "on the map: northern England with Hadrian's Wall drawing coast to coast, then Berlin with its ring, then back to China",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "berlin's",
+      "size": "close"
+     },
+     {
+      "at": "deep",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "the camera whips to Britain"
+     },
+     {
+      "at": "wall",
+      "what": "the United Kingdom traces in its flag"
+     },
+     {
+      "at": "hadrian's",
+      "what": "Hadrian's Wall draws across northern England from coast to coast"
+     },
+     {
+      "at": "england",
+      "what": "the land north of it lifts off a little"
+     },
+     {
+      "at": "berlin's",
+      "what": "a whip to Germany: a red ring closes round West Berlin"
+     },
+     {
+      "at": "west",
+      "what": "the WEST BERLIN label writes on inside the ring"
+     },
+     {
+      "at": "cuts",
+      "what": "the closed ring glows and its wall blocks stand up"
+     },
+     {
+      "at": "deep",
+      "what": "a whip back to China, the Great Wall's red line glowing far longer"
+     }
+    ],
+    "things": [
+     "the United Kingdom in its flag",
+     "Hadrian's Wall line",
+     "Germany in its flag",
+     "West Berlin ring",
+     "the Great Wall's red line"
+    ]
+   }
+  },
+  {
+   "id": "twist",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But the Great Wall has failed as a border before: a Ming general opened its gate at Shanhaiguan, and the Manchus from beyond it ruled China until its last emperor.",
+   "events": {
+    "failed": {
+     "word": "failed"
+    },
+    "ming": {
+     "word": "Ming"
+    },
+    "gate": {
+     "word": "gate"
+    },
+    "shanhaiguan": {
+     "word": "Shanhaiguan"
+    },
+    "manchus": {
+     "word": "Manchus"
+    },
+    "beyond": {
+     "word": "beyond"
+    },
+    "ruled": {
+     "word": "ruled"
+    },
+    "emperor": {
+     "word": "emperor"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Twist",
+    "place": "on the map: the coast at Shanhaiguan where the wall meets the sea, a fortified gate on the line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "gate",
+      "size": "close"
+     },
+     {
+      "at": "ruled",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "failed",
+      "what": "the red line flickers and a crack runs through it"
+     },
+     {
+      "at": "ming",
+      "what": "a Ming general in red armour stands at the gate"
+     },
+     {
+      "at": "gate",
+      "what": "the gate's doors swing open"
+     },
+     {
+      "at": "shanhaiguan",
+      "what": "SHANHAIGUAN writes on by the gate"
+     },
+     {
+      "at": "manchus",
+      "what": "a column of Manchu banners rides in from the north-east"
+     },
+     {
+      "at": "beyond",
+      "what": "they pass through the open gate"
+     },
+     {
+      "at": "ruled",
+      "what": "the camera pulls back as all of China fills gold under the banners"
+     },
+     {
+      "at": "emperor",
+      "what": "a crown drops onto Beijing"
+     }
+    ],
+    "things": [
+     "the gate at Shanhaiguan",
+     "Ming general",
+     "Manchu banners",
+     "gold China",
+     "crown"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And this time? The far side gets Bayan Obo, the biggest rare earth deposit on Earth, in the country that mines {china_pct} of the world's rare earths, the metals inside every smartphone.",
+   "events": {
+    "time": {
+     "word": "time"
+    },
+    "far": {
+     "word": "far"
+    },
+    "bayan": {
+     "word": "Bayan"
+    },
+    "obo": {
+     "word": "Obo"
+    },
+    "deposit": {
+     "word": "deposit"
+    },
+    "mines": {
+     "word": "mines"
+    },
+    "world's": {
+     "word": "world's"
+    },
+    "metals": {
+     "word": "metals"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "country": {
+     "word": "country"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "smartphone": {
+     "word": "smartphone"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: the far side north of Baotou, close on the Bayan Obo mine, then China wide with the share on a sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bayan",
+      "size": "close"
+     },
+     {
+      "at": "mines",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "time",
+      "what": "the red border glows again across northern China"
+     },
+     {
+      "at": "far",
+      "what": "the amber far side lights up"
+     },
+     {
+      "at": "bayan",
+      "what": "an open-pit mine opens in the ground north of Baotou"
+     },
+     {
+      "at": "obo",
+      "what": "a BAYAN OBO pin drops on it"
+     },
+     {
+      "at": "biggest",
+      "what": "the pit widens, its terraces sinking deeper"
+     },
+     {
+      "at": "deposit",
+      "what": "glittering ore piles up out of the pit"
+     },
+     {
+      "at": "country",
+      "what": "China traces round in its flag as the camera pulls back"
+     },
+     {
+      "at": "mines",
+      "what": "a sign drops over China with the share and punches"
+     },
+     {
+      "at": "world's",
+      "what": "a globe badge pops beside the sign"
+     },
+     {
+      "at": "metals",
+      "what": "ore chunks fly up out of the pit"
+     },
+     {
+      "at": "inside",
+      "what": "the ore chunks drop into the phone's back"
+     },
+     {
+      "at": "smartphone",
+      "what": "they land in a phone that pops up and lights"
+     }
+    ],
+    "things": [
+     "red border line",
+     "Bayan Obo open pit",
+     "ore",
+     "share sign",
+     "phone"
+    ],
+    "fig": {
+     "china": "{china_pct}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Which old wall would cut through your country? Comment, then make the Great Wall a border.",
+   "events": {
+    "wall": {
+     "word": "wall"
+    },
+    "country": {
+     "word": "country"
+    },
+    "comment": {
+     "word": "Comment"
+    },
+    "great": {
+     "word": "Great"
+    },
+    "border": {
+     "word": "border"
+    },
+    "make": {
+     "word": "make"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: the world with the old walls glowing as red lines, diving back to the Great Wall north of Beijing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "great",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wall",
+      "what": "Hadrian's Wall, Berlin's ring and the Great Wall glow on the world map"
+     },
+     {
+      "at": "country",
+      "what": "a question mark drops over the map"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "make",
+      "what": "the camera dives to northern China"
+     },
+     {
+      "at": "great",
+      "what": "the Great Wall's towers snap up on the ridge, back to the first frame"
+     },
+     {
+      "at": "border",
+      "what": "the wall glows red"
+     }
+    ],
+    "things": [
+     "world map",
+     "red wall lines",
+     "question mark",
+     "comment bubble",
+     "the Great Wall's battlements"
+    ]
+   }
+  }
+ ],
+ "narrator": "bf_isabella"
+}

@@ -32,6 +32,11 @@ bad ... don't like the way you explain the topic"). Three things in how it expla
   with "{kaz_ratio} the size of Kazakhstan", then "Would you rather rule France or Kiribati?", a question the video
   never set up. What makes the zone matter (whose fish, whose seabed, what it earns or what threatens it) never
   comes up, the same mistake as lesson 1.
+Seen again in v-20261218-11 (17 Dec, story editor, 5.0 before): "Turn the Great Wall back into a border" spent its
+middle on a tour of the wall's ends ("it dives into the sea at Shanhaiguan", "stops at the fort of Jiayuguan"), hopped
+to Hadrian's Wall and Berlin, and paid off on a length ("Lay it on the Great Wall's border, and it covers just {walls_pct}",
+the US-Canada border against a sum of every section ever built). Rewritten around what lands on the far side: Hohhot,
+the Shanhaiguan gate opened to the Manchus, and Bayan Obo's rare earths.
 Think: in the first two lines, say the one rule the video runs on in plain words (each coast owns the sea out to a
 set distance, so one island owns a huge circle) so every later line builds on it. Keep the camera on the topic's
 own place, and bring in another country only if it makes that place's story sharper. Before the payoff, ask what the

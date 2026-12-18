@@ -1,0 +1,529 @@
+{
+  "id": "v-20261218-11",
+  "createdAt": "2026-12-18T00:58:16.786034+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "What if every old wall became a border again?",
+    "category": "borders",
+    "reach": "global",
+    "feed_id": "2026-12-18-old-walls-become-borders",
+    "map_answer": "the Great Wall's line drawn across northern China as a border: Beijing right at its edge, and Hohhot and the Bayan Obo deposit on the far side of it",
+    "facets": {
+      "places": [
+        "Great Wall of China",
+        "United Kingdom",
+        "Berlin"
+      ],
+      "region": "world",
+      "scale": "world",
+      "fame": "famous",
+      "change": "rule",
+      "stakes": "world",
+      "era": "past",
+      "anglo": true
+    },
+    "conflict": true
+  },
+  "title": "Great Wall of China as a border: where would it run?",
+  "description": "Turn the Great Wall of China back into a border: what lands on the far side?\nA thought experiment on today's map: every old wall becomes a border again, and the Great Wall cuts across northern China.\nSources: U.S. Geological Survey.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Geography",
+    "#Maps",
+    "#GreatWall",
+    "#WhatIf"
+  ],
+  "hookStyle": "question",
+  "cta": "Which wall would cut through your country? Comment",
+  "seed": 38214,
+  "style": {
+    "palette": "forest",
+    "genre": "explorer",
+    "key": "D",
+    "bpm": 78,
+    "look": {
+      "stage": "field",
+      "header": "chalk",
+      "holder": "sign",
+      "entrance": "stamp"
+    },
+    "voice": "bf_isabella",
+    "arms": {
+      "length": "45-65",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_isabella",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_isabella",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Make the Great Wall a border. What's on the far side?",
+        "start": 0.4,
+        "seconds": 3.1,
+        "window": 3.8,
+        "fill": 0.816
+      },
+      {
+        "scene": "beijing",
+        "text": "The wall climbs Beijing's own northern hills, so China's capital becomes a border city.",
+        "start": 4.1,
+        "seconds": 4.26,
+        "window": 4.93,
+        "fill": 0.864
+      },
+      {
+        "scene": "badaling",
+        "text": "Badaling, the stretch most tourists climb, becomes its border post.",
+        "start": 9.03,
+        "seconds": 3.22,
+        "window": 3.9,
+        "fill": 0.826
+      },
+      {
+        "scene": "farside",
+        "text": "So what's across it? Hohhot, the capital of Inner Mongolia, a city a Mongol khan built outside the wall.",
+        "start": 12.93,
+        "seconds": 4.95,
+        "window": 5.63,
+        "fill": 0.879
+      },
+      {
+        "scene": "hadrian",
+        "text": "Every other old wall comes back too, Hadrian's across England, Berlin's round West Berlin, but none cuts as deep as this one.",
+        "start": 18.57,
+        "seconds": 6.17,
+        "window": 6.87,
+        "fill": 0.898
+      },
+      {
+        "scene": "twist",
+        "text": "But the Great Wall has failed as a border before: a Ming general opened its gate at Shanhaiguan, and the Manchus from beyond it ruled China until its last emperor.",
+        "start": 25.43,
+        "seconds": 7.5,
+        "window": 8.2,
+        "fill": 0.915
+      },
+      {
+        "scene": "payoff",
+        "text": "And this time? The far side gets Bayan Obo, the biggest rare earth deposit on Earth, in the country that mines 69% of the world's rare earths, the metals inside every smartphone.",
+        "start": 33.63,
+        "seconds": 9.21,
+        "window": 9.9,
+        "fill": 0.93
+      },
+      {
+        "scene": "loop",
+        "text": "Which old wall would cut through your country? Comment, then make the Great Wall a border.",
+        "start": 43.53,
+        "seconds": 3.68,
+        "window": 4.37,
+        "fill": 0.842
+      }
+    ]
+  },
+  "durationSec": 48,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.5,
+    "lufs": -14.3,
+    "music_under_voice_db": 30.0,
+    "sfx_under_voice_db": 22.6
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "off"
+  },
+  "heard": {
+    "hookVoice": "bf_isabella",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: rare-earth facts now USGS MCS 2026 2025e (China 270,000 t, world 390,000 t = 69%), confirmed in the downloaded PDF's world mine production table; script, feed topic and description (Jan 2026) agree; Hook shows 'MING WALL LINE, SIMPLIFIED' (verify item met); Bayan Obo largest deposit (USGS), Hohhot/Altan Khan, Shanhaiguan 1644 and Qing to 1912 confirmed; neutral, no disputed area; disclaimer ends the description. Note: drop the leftover 'The characters are not advisers.' line."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: both big problems fixed. Berlin now opens on Germany in its flag with Poland and pushes in to the ring; the 69% sign stands inside China with a CHINA'S SHARE OF WORLD RARE EARTHS card. Hook, loop, twist and payoff read on mute.",
+        "[minor] hadrian 22.1-23.9 s: close on Berlin the ring is small (about a tenth of the frame) on plain red Germany, and the EAST BERLIN label is half hidden by the ring ('ST BERLIN').",
+        "[minor] hadrian 19.0-21.8 s: the UK is plain navy, not in its flag; Hadrian's Wall is a thin strip; camera jumps flagged at 2.37 and 5.63 s into the beat.",
+        "[minor] payoff 42-43.5 s: the ore chunks flying into the phone don't read; the phone pops in small on the right.",
+        "[minor] loop 44.8-46.0 s: the GREAT WALL label is cut at the right edge ('GREAT WAL'); the Hadrian and Berlin lines are tiny on the world map.",
+        "[minor] beijing 5.0 s: the BEIJING label is mid write-on ('BEIJIN') over the gate tower.",
+        "fingerprint: d371feb18b7ed18b.45bf6d93b4de89f5"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:20:45.170521+00:00",
+      "finishedAt": "2026-12-17T23:20:45.170521+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:22:10.677775+00:00",
+      "finishedAt": "2026-12-17T23:22:10.677775+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T23:24:02.797171+00:00",
+      "finishedAt": "2026-12-17T23:24:02.797171+00:00",
+      "notes": [
+        "unknown fact unit 'miles'; use one of year, rupees, rupees_lakh, rupees_crore, percent, count, count_lakh, count_crore, money, money_thousand, money_million, money_billion, money_trillion, count_thousand, count_million, count_billion, km, km2, m, ft, s, min, tonnes, tonnes_per_s, tonnes per second, m3_per_s",
+        "the picture shows figures the voice never says (payoff {walls_pct}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "note: 6 whip or zoom-through transitions (sea, desert, hadrian, berlin, compare, payoff); at most 4: cut or match between beats, so the picture doesn't zig-zag",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T23:24:12.771368+00:00",
+      "finishedAt": "2026-12-17T23:24:12.771368+00:00",
+      "notes": [
+        "the source line 'Data: State Administration of Cultural Heritage, via Global Times · International Boundary Commission · Jan 2025' is too wide for the frame (2746 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'State Administration of Cultural Heritage'), one name per publisher"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:24:22.080221+00:00",
+      "finishedAt": "2026-12-17T23:24:22.080221+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "warning: beat 'length' runs 6.6 s with 4.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T23:26:22.715717+00:00",
+      "finishedAt": "2026-12-17T23:26:22.715717+00:00",
+      "notes": [
+        "beat 'hook': params.camera key at 'line' is not one of this beat's events",
+        "no sourced `facts`: every Short tells something true about a real, named person or business, with its figures from the topic feed (owner, 2026-11-12); a made-up example is not a story anyone shares",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T23:26:47.463370+00:00",
+      "finishedAt": "2026-12-17T23:26:47.463370+00:00",
+      "notes": [
+        "the source line 'Data: U.S. Geological Survey, Mineral Commodity Summaries 2025 (rare earths) · May 2024' is too wide for the frame (2204 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'U.S. Geological Survey'), one name per publisher"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:26:56.322371+00:00",
+      "finishedAt": "2026-12-17T23:26:56.322371+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "warning: beat 'payoff' runs 9.4 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:27:02.140230+00:00",
+      "finishedAt": "2026-12-17T23:27:02.140230+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:27:14.414018+00:00",
+      "finishedAt": "2026-12-17T23:27:14.414018+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:27:37.801548+00:00",
+      "finishedAt": "2026-12-17T23:27:37.801548+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:27:38.591109+00:00",
+      "finishedAt": "2026-12-17T23:27:38.591109+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:28:04.565828+00:00",
+      "finishedAt": "2026-12-17T23:28:04.565828+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:28:41.014579+00:00",
+      "finishedAt": "2026-12-17T23:28:41.014579+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:31:36.774917+00:00",
+      "finishedAt": "2026-12-17T23:31:36.774917+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:31:56.206010+00:00",
+      "finishedAt": "2026-12-17T23:31:56.206010+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:33:22.203466+00:00",
+      "finishedAt": "2026-12-17T23:33:22.203466+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-17T23:36:17.015308+00:00",
+      "finishedAt": "2026-12-17T23:36:17.015308+00:00",
+      "notes": [
+        "facts (both USGS rare-earth facts) + payoff line + description: out of date. MCS 2025 confirms China 270,000 / world 390,000 t for 2024 (69%), but USGS MCS 2026 (pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf) revises 2024 world production to 380,000 t (China 270,000 = 71%) and gives 2025e China 270,000 / world 390,000. Fix: cite MCS 2026 with as_of 2025 (values 270000 and 390000, url mcs2026), so the spoken 69% stays and is current; update the description to 'U.S. Geological Survey (Jan 2026)' and the topic feed's facts.",
+        "topic verify item 'Wall lines are approximations drawn in code and said so on screen' is not met: no beat shows that the drawn line is the Ming wall, simplified. Add a small on-screen label (e.g. 'Ming wall line, simplified' in the hook or farside beat) since Hohhot and Bayan Obo landing 'on the far side' depends on using the Ming line (earlier Qin/Han walls run further north)."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-17T23:36:39.810822+00:00",
+      "finishedAt": "2026-12-17T23:36:39.810822+00:00",
+      "notes": [
+        "beat 'payoff'.events.phone: no word 'phone' in this beat's spoken line"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:36:43.846099+00:00",
+      "finishedAt": "2026-12-17T23:36:43.846099+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:34:43.674474+00:00",
+      "finishedAt": "2026-12-17T23:38:18.303083+00:00",
+      "notes": [
+        "fingerprint: d371feb18b7ed18b.379d5f1942b50c1a",
+        "48 s, forest/explorer (preview only)",
+        "note: four shots in a row open medium (from 'farside'): vary the shot size",
+        "note: the first figure appears at 33.3 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vp6wU8J8lwo is one: {\"id\": \"vp6wU8J8lwo\", \"views\": 1099931, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:38:18.653065+00:00",
+      "finishedAt": "2026-12-17T23:38:18.653065+00:00",
+      "notes": [
+        "Re-review: rare-earth facts now USGS MCS 2026 2025e (China 270,000 t, world 390,000 t = 69%), confirmed in the downloaded PDF's world mine production table; script, feed topic and description (Jan 2026) agree; Hook shows 'MING WALL LINE, SIMPLIFIED' (verify item met); Bayan Obo largest deposit (USGS), Hohhot/Altan Khan, Shanhaiguan 1644 and Qing to 1912 confirmed; neutral, no disputed area; disclaimer ends the description. Note: drop the leftover 'The characters are not advisers.' line."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-17T23:38:21.097016+00:00",
+      "finishedAt": "2026-12-17T23:41:23.735125+00:00",
+      "notes": [
+        "fingerprint: d371feb18b7ed18b.379d5f1942b50c1a",
+        "48 s, forest/explorer (preview only)",
+        "note: four shots in a row open medium (from 'farside'): vary the shot size",
+        "note: the first figure appears at 33.3 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vp6wU8J8lwo is one: {\"id\": \"vp6wU8J8lwo\", \"views\": 1099931, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-18T00:30:06.192214+00:00",
+      "finishedAt": "2026-12-18T00:30:06.192214+00:00",
+      "notes": [
+        "Six rounds: built Great Wall on crests with a red-walkway border across all China beats; hook, beijing, badaling 7, the rest 6 (Berlin and world shots sparse; kit lacks a cast walk cycle and a crafted mine piece). Mean 6.4."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T00:31:20.658787+00:00",
+      "finishedAt": "2026-12-18T00:33:51.300360+00:00",
+      "notes": [
+        "fingerprint: d371feb18b7ed18b.30bc6e152e4323c4",
+        "48 s, forest/explorer (preview only)",
+        "note: four shots in a row open medium (from 'farside'): vary the shot size",
+        "note: the first figure appears at 33.3 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vp6wU8J8lwo is one: {\"id\": \"vp6wU8J8lwo\", \"views\": 1099931, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-18T00:35:08.314068+00:00",
+      "finishedAt": "2026-12-18T00:35:08.314068+00:00",
+      "notes": [
+        "[script] hadrian beat, 21.8-23.9 s (beat 3.3-5.3 s, 'Berlin's round West Berlin'): the West Berlin ring floats on a plain red field, no Germany, no city, no map; a place-less still (rule D) after a hard whip from England. Put the ring on Germany/Berlin on the map (Germany in its flag, East Berlin around it).",
+        "[script] payoff beat, 39.6-43.5 s (from 'mines'): the payoff figure is a bare '69%' sign with no words, and its post stands on the tan land north of China's border, so on mute it reads as the far side's or Mongolia's 69%, not China's share of world rare-earth mining. Label it (e.g. CHINA / WORLD RARE EARTHS) and stand the sign inside China, as the reference v-20261128-12 labels its LAND 3.9x SPAIN sign.",
+        "[minor] hadrian 19.0-21.8 s: the UK is plain navy, not in its flag, and Hadrian's Wall is a thin strip; three camera jumps flagged at 2.37, 3.27, 5.63 s.",
+        "[minor] payoff 42-43.5 s: the ore chunks flying into the phone don't read; the phone pops in small at the right side.",
+        "[minor] loop 44.8-46.0 s: the GREAT WALL label is cut at the right edge ('GREAT WAL') and the Hadrian/Berlin lines are tiny on the world map.",
+        "[minor] beijing 5.0 s: the BEIJING label is mid write-on ('BEIJIN') when the city rises; the label briefly sits over the gate tower."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T00:36:59.400778+00:00",
+      "finishedAt": "2026-12-18T00:39:51.334326+00:00",
+      "notes": [
+        "fingerprint: d371feb18b7ed18b.45bf6d93b4de89f5",
+        "48 s, forest/explorer (preview only)",
+        "note: four shots in a row open medium (from 'farside'): vary the shot size",
+        "note: the first figure appears at 33.3 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vp6wU8J8lwo is one: {\"id\": \"vp6wU8J8lwo\", \"views\": 1099931, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-18T00:41:22.401068+00:00",
+      "finishedAt": "2026-12-18T00:41:22.401068+00:00",
+      "notes": [
+        "Round 2: both big problems fixed. Berlin now opens on Germany in its flag with Poland and pushes in to the ring; the 69% sign stands inside China with a CHINA'S SHARE OF WORLD RARE EARTHS card. Hook, loop, twist and payoff read on mute.",
+        "[minor] hadrian 22.1-23.9 s: close on Berlin the ring is small (about a tenth of the frame) on plain red Germany, and the EAST BERLIN label is half hidden by the ring ('ST BERLIN').",
+        "[minor] hadrian 19.0-21.8 s: the UK is plain navy, not in its flag; Hadrian's Wall is a thin strip; camera jumps flagged at 2.37 and 5.63 s into the beat.",
+        "[minor] payoff 42-43.5 s: the ore chunks flying into the phone don't read; the phone pops in small on the right.",
+        "[minor] loop 44.8-46.0 s: the GREAT WALL label is cut at the right edge ('GREAT WAL'); the Hadrian and Berlin lines are tiny on the world map.",
+        "[minor] beijing 5.0 s: the BEIJING label is mid write-on ('BEIJIN') over the gate tower.",
+        "fingerprint: d371feb18b7ed18b.45bf6d93b4de89f5"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T00:41:31.357162+00:00",
+      "finishedAt": "2026-12-18T00:58:09.020651+00:00",
+      "notes": [
+        "48 s, forest/explorer, peak -1.0 dB, mean -16.5 dB",
+        "note: four shots in a row open medium (from 'farside'): vary the shot size",
+        "note: the first figure appears at 33.3 s; one by 9 s",
+        "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video vp6wU8J8lwo is one: {\"id\": \"vp6wU8J8lwo\", \"views\": 1099931, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+        "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-18T00:58:16.786286+00:00",
+      "finishedAt": "2026-12-18T00:58:16.786286+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261218-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261218-11"
+  },
+  "animation": {
+    "score": 6.4,
+    "min": 6,
+    "beats": 8,
+    "reworked": 8,
+    "rounds": 6
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 7,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 8,
+      "surprise": 8,
+      "curiosity": 8,
+      "specific": 9
+    },
+    "rounds": 2,
+    "verdict": "pass",
+    "wow": "Redrawn as a border, the Great Wall puts Bayan Obo, the world's biggest rare earth deposit, outside China, the country that mines 69% of the world's rare earths; and the last time the wall was a border, a Ming general opened its gate and the people beyond it ruled China until its last emperor.",
+    "angle": "Turn every section of the Great Wall back into a border and China gets a border running through its own north, longer than any border on Earth today, with Beijing sitting right on the frontier."
+  }
+}
