@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { recentAnimation } from "./animation";
+import { recentAnimation, recentStory } from "./animation";
 import { istDay } from "./format";
 import { missReason, type HandUpload } from "./hand-uploads";
 import type { Analytics, Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
@@ -377,6 +377,7 @@ export function getOverview(): Overview {
     },
     recent: s.videos.filter((v) => v.status === "published").sort((a, b) => b.upload!.publishAt.localeCompare(a.upload!.publishAt)).slice(0, 4).map(summary),
     animation: recentAnimation(s.videos),
+    story: recentStory(s.videos),
   };
 }
 

@@ -1250,3 +1250,37 @@ test("the story editor's score shows on the queue and the video page, with a Sho
   await expect(row).toContainText("Under target");
   await expect(row).toContainText("Angle:");
 });
+
+test("Overview shows the story editor's average next to the animation average, with Shorts shipped under target counted", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/");
+  // sample data: three scored Shorts (8.1, 8.4 and 7.3, the last shipped under the 8 target)
+  const badge = page.getByTestId("story-avg");
+  await expect(badge).toBeVisible({ timeout: 30_000 });
+  await expect(badge).toHaveText(/^Story \d\.\d avg · 1 under$/);
+  await expect(badge).toHaveAttribute("title", /last 3 scored Shorts; 1 shipped under the 8 target/);
+});
+
+test("Facebook shows image posts and Stories with their slots, a failed post's error, and the Stories switch", async ({ page }, testInfo) => {
+  await signIn(page);
+  // sample Reels have no thumbnail files, so only page errors count here (not the thumbnails' 404s)
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/facebook");
+  await expect(page.getByText("Image posts and Stories", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("09:00 IST").first()).toBeVisible();
+  await expect(page.getByText(/Invalid parameter \(code 100\)/).first()).toBeVisible();
+  await expect(page.getByText("3 tries").first()).toBeVisible();
+  // the switch changes the shared sample channel: flip it in one project only, so the other never sees it off
+  if (testInfo.project.name === "desktop-light") {
+    const stories = page.getByRole("switch", { name: "Stories" });
+    await expect(stories).toBeChecked();
+    await stories.click();
+    await expect(stories).not.toBeChecked({ timeout: 15_000 });
+    await expect(page.getByText("Off: nothing goes out")).toBeVisible();
+    await stories.click();
+    await expect(stories).toBeChecked({ timeout: 15_000 });
+    await expect(page.getByText("Off: nothing goes out")).toHaveCount(0);
+  }
+  expect(errors, errors.join("\n")).toEqual([]);
+});

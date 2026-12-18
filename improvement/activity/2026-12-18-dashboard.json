@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-18",
+  "startedAt": "2026-12-18T16:32:05Z",
+  "finishedAt": "2026-12-18T17:02:57Z",
+  "summary": "Checked every page on all six live channels and found nothing broken. Overview now shows the story editor's average score next to the animation average, and the new Facebook image posts and Stories card has a smoke test.",
+  "decision": "acted",
+  "why": "The story score was on each video but had no channel-level number (CLAUDE.md step 4b), and today's Facebook posts card landed without any test.",
+  "findings": [
+    {"title": "Facebook pages missing from the every-page test", "detail": "Sample Reels have no thumbnail files, so /facebook and /all-facebook log 404s and can't join the sweep until sample thumbnails exist. Offline only."}
+  ],
+  "changes": [
+    {"title": "Story average on Overview", "detail": "Daily output card: 'Story 8.0 avg · 1 under' over the last 14 scored Shorts.", "branch": "agent/dashboard/2026-12-18"},
+    {"title": "Smoke test for Facebook image posts and Stories", "detail": "Slots, a failed post's error and tries, and the Stories switch off and on.", "branch": "agent/dashboard/2026-12-18"}
+  ],
+  "nextCheck": "2026-12-19",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-18.md"}]
+}
