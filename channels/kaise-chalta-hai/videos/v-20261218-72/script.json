@@ -1,0 +1,700 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30917,
+ "story": "film_vs_real",
+ "shape": "the-turning-drum",
+ "currency": "INR",
+ "style": {
+  "palette": "paper",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 104,
+  "look": {
+   "stage": "desert",
+   "header": "strip",
+   "holder": "blackboard",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Sholay ka kaunsa scene agla kholein? Comment karo",
+ "feed_id": "2026-12-10-sholay-revolver-clicks",
+ "facts": [
+  {
+   "label": "Sholay theatrical release year",
+   "value": 1975,
+   "unit": "count",
+   "as_of": "1975-08-15",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sholay",
+   "fixed": true
+  },
+  {
+   "label": "Years Sholay ran continuously at Bombay's Minerva theatre (over)",
+   "value": 5,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sholay",
+   "fixed": true
+  },
+  {
+   "label": "Chambers in the cylinder of Gabbar's Smith & Wesson Military & Police revolver",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2026-12-10",
+   "source": "IMFDB",
+   "url": "https://en.wikipedia.org/wiki/Smith_%26_Wesson_Model_10",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "शोले",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.0,
+  "words": "तीन *क्लिक*!",
+  "tag": "Sholay",
+  "angle": "myth",
+  "who": "none",
+  "references": [
+   {
+    "id": "lxgxvFgoZAo",
+    "views": 4000000,
+    "what": "the Sholay revolver scene explained in 3D"
+   }
+  ],
+  "pattern": "the reference retells the scene; ours shows the revolver alone on a ravine rock, half its holes empty"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "शोले के तीन क्लिक, गब्बर की किस्मत या ड्रम की चाल?",
+   "events": {
+    "शोले": {
+     "word": "शोले"
+    },
+    "क्लिक": {
+     "word": "क्लिक"
+    },
+    "गब्बर": {
+     "word": "गब्बर"
+    },
+    "ड्रम": {
+     "word": "ड्रम"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "our own rebuild of a rocky ravine hideout at noon: tan boulders, dry scrub, a flat rock used as a table with a revolver lying on it, a cloth tent and a dead tree behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "क्लिक",
+      "size": "close"
+     },
+     {
+      "at": "ड्रम",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "शोले",
+      "what": "the camera glides over the boulders to the revolver on the flat rock, its cylinder showing three brass rounds and three empty holes"
+     },
+     {
+      "at": "क्लिक",
+      "what": "the hammer snaps down on an empty hole with a puff of dust from the rock, three times in a row"
+     },
+     {
+      "at": "गब्बर",
+      "what": "a dusty brown cloth with a cartridge belt slides into view beside the revolver"
+     },
+     {
+      "at": "ड्रम",
+      "what": "the camera eases back as the hammer rises and the drum turns one hole, three brass rounds and three empty holes in view"
+     }
+    ],
+    "things": [
+     "ravine boulders",
+     "flat rock",
+     "revolver",
+     "cylinder with three rounds",
+     "cartridge belt",
+     "hammer",
+     "dust puff"
+    ],
+    "shows": "the revolver on the ravine rock: its hammer falls three times, each time on an empty hole",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "odds",
+   "role": "promise",
+   "say": "तीन भरे, तीन खाली, तो हर क्लिक पर आधी बाज़ी थी।",
+   "events": {
+    "भरे": {
+     "word": "भरे"
+    },
+    "खाली": {
+     "word": "खाली"
+    },
+    "हर": {
+     "word": "हर"
+    },
+    "बाज़ी": {
+     "word": "बाज़ी"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Odds",
+    "place": "our own rebuild of a rocky ravine hideout at noon: tan boulders, dry scrub, a flat rock used as a table with a revolver lying on it, a cloth tent and a dead tree behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "खाली",
+      "size": "close"
+     },
+     {
+      "at": "बाज़ी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भरे",
+      "what": "the cylinder swings out of the frame, three brass rounds glinting in three holes"
+     },
+     {
+      "at": "खाली",
+      "what": "the three empty holes light up dark red"
+     },
+     {
+      "at": "हर",
+      "what": "the cylinder spins fast"
+     },
+     {
+      "at": "बाज़ी",
+      "what": "it slows to a stop, the hole at the top half in light, half in shadow"
+     }
+    ],
+    "things": [
+     "swung-out cylinder",
+     "six holes",
+     "brass rounds",
+     "chalk mark",
+     "spinning cylinder"
+    ],
+    "shows": "the swung-out cylinder spins and stops, three holes full and three empty, each pull looking like a coin toss",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "pawl",
+   "role": "build",
+   "say": "पर ट्रिगर दबते ही, अंदर का छोटा दाँत ड्रम को घुमाता है।",
+   "events": {
+    "ट्रिगर": {
+     "word": "ट्रिगर"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "दाँत": {
+     "word": "दाँत"
+    },
+    "घुमाता": {
+     "word": "घुमाता"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Pawl",
+    "place": "a gunsmith's wooden workbench under a hanging lamp: the revolver cut open on a cloth, its cylinder, the pawl, the ratchet star and the hammer showing, tools and an oil can beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दाँत",
+      "size": "close"
+     },
+     {
+      "at": "घुमाता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ट्रिगर",
+      "what": "the trigger is pressed back by a brass rod"
+     },
+     {
+      "at": "अंदर",
+      "what": "the frame's side plate turns see-through"
+     },
+     {
+      "at": "दाँत",
+      "what": "close: a small steel pawl rises from the trigger and lights up"
+     },
+     {
+      "at": "घुमाता",
+      "what": "the pawl pushes a tooth of the ratchet star and the cylinder turns"
+     }
+    ],
+    "things": [
+     "workbench",
+     "cut-open revolver",
+     "trigger",
+     "pawl",
+     "ratchet star",
+     "cylinder",
+     "lamp"
+    ],
+    "shows": "pressing the trigger lifts the pawl, which pushes the ratchet star on the cylinder's back and turns it",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person.",
+    "studied": "internal-cutaway-reveal"
+   }
+  },
+  {
+   "id": "hammer",
+   "role": "build",
+   "say": "ठीक एक खाना आगे, और उसी पल हथौड़ा गिरता है।",
+   "events": {
+    "ठीक": {
+     "word": "ठीक"
+    },
+    "खाना": {
+     "word": "खाना"
+    },
+    "हथौड़ा": {
+     "word": "हथौड़ा"
+    },
+    "गिरता": {
+     "word": "गिरता"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hammer",
+    "place": "a gunsmith's wooden workbench under a hanging lamp: the revolver cut open on a cloth, its cylinder, the pawl, the ratchet star and the hammer showing, tools and an oil can beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "खाना",
+      "size": "close"
+     },
+     {
+      "at": "गिरता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ठीक",
+      "what": "the cylinder stop clicks into the next notch, the drum locked"
+     },
+     {
+      "at": "खाना",
+      "what": "the next hole lines up with the barrel, a ring lighting round it"
+     },
+     {
+      "at": "हथौड़ा",
+      "what": "the hammer at the back rises to full cock"
+     },
+     {
+      "at": "गिरता",
+      "what": "the hammer snaps forward on the lined-up hole"
+     }
+    ],
+    "things": [
+     "cylinder stop",
+     "notch",
+     "barrel",
+     "lined-up hole",
+     "hammer"
+    ],
+    "shows": "the cylinder locks one hole on, lined up with the barrel, and the hammer falls on that hole",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "air",
+   "role": "build",
+   "say": "पर गब्बर ने पहले ही, तीन गोलियाँ लगातार हवा में चलाई थीं।",
+   "events": {
+    "गब्बर": {
+     "word": "गब्बर"
+    },
+    "तीन": {
+     "word": "तीन"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "चलाई": {
+     "word": "चलाई"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Air",
+    "place": "the ravine's rim against a hard blue sky at noon: a gloved hand holding the revolver straight up at the sky, rocks and a vulture circling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "तीन",
+      "size": "medium"
+     },
+     {
+      "at": "चलाई",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गब्बर",
+      "what": "a gloved hand raises the revolver straight up at the sky on the ravine's rim"
+     },
+     {
+      "at": "तीन",
+      "what": "the cylinder in close: three rounds lined up next to each other"
+     },
+     {
+      "at": "हवा",
+      "what": "the first shot flashes at the sky and a vulture veers off"
+     },
+     {
+      "at": "चलाई",
+      "what": "two more flashes, one after the other, three puffs of smoke drifting up"
+     }
+    ],
+    "things": [
+     "ravine rim",
+     "gloved hand",
+     "revolver pointed at sky",
+     "muzzle flashes",
+     "smoke puffs",
+     "vulture"
+    ],
+    "shows": "the revolver is fired three times straight at the sky, the drum turning one hole each shot",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "row",
+   "role": "build",
+   "say": "इसलिए ड्रम में तीनों खाली खाने भी, बिल्कुल बगल में सटे हैं।",
+   "events": {
+    "ड्रम": {
+     "word": "ड्रम"
+    },
+    "तीनों": {
+     "word": "तीनों"
+    },
+    "खाली": {
+     "word": "खाली"
+    },
+    "बगल": {
+     "word": "बगल"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Row",
+    "place": "the ravine floor at noon with the revolver's cylinder drawn giant, the size of a cart wheel, lying on the sand so the camera can circle it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "खाली",
+      "size": "medium"
+     },
+     {
+      "at": "बगल",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ड्रम",
+      "what": "the camera circles the drum"
+     },
+     {
+      "at": "तीनों",
+      "what": "the giant cylinder lies on the ravine sand, three spent shells sliding out of three neighbouring holes"
+     },
+     {
+      "at": "खाली",
+      "what": "the three empty holes darken one after another"
+     },
+     {
+      "at": "बगल",
+      "what": "a red arc paints over the three neighbouring empty holes, a green one over the three full ones"
+     }
+    ],
+    "things": [
+     "giant cylinder",
+     "ravine sand",
+     "spent shells",
+     "empty holes",
+     "full holes",
+     "red arc",
+     "green arc"
+    ],
+    "shows": "three neighbouring holes empty out together, leaving the drum half full, half empty side by side",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "say": "तो घुमाने के बाद ड्रम ऐसे रुका, कि अगले तीनों खाने खाली थे।",
+   "events": {
+    "घुमाने": {
+     "word": "घुमाने"
+    },
+    "ड्रम": {
+     "word": "ड्रम"
+    },
+    "रुका": {
+     "word": "रुका"
+    },
+    "अगले": {
+     "word": "अगले"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Turn",
+    "place": "the ravine floor at noon with the revolver's cylinder drawn giant, the size of a cart wheel, lying on the sand so the camera can circle it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "रुका",
+      "size": "close"
+     },
+     {
+      "at": "अगले",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "घुमाने",
+      "what": "the giant drum spins on the sand"
+     },
+     {
+      "at": "ड्रम",
+      "what": "it slows, the full hole just before the red arc coming round"
+     },
+     {
+      "at": "रुका",
+      "what": "it stops with the last full hole under the hammer's mark, the red arc of three empty holes right after it"
+     },
+     {
+      "at": "अगले",
+      "what": "an arrow ticks ahead three holes: each next pull turns the drum onto the next empty hole"
+     }
+    ],
+    "things": [
+     "giant drum",
+     "hammer mark",
+     "first empty hole",
+     "red arc",
+     "ticks"
+    ],
+    "shows": "the drum stops on the first empty hole and then ticks twice, landing on the next two empty holes",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "reveal",
+   "role": "build",
+   "say": "तीन क्लिक, तीन किस्मत नहीं थे, किस्मत बस एक थी, ड्रम कहाँ रुका।",
+   "events": {
+    "क्लिक": {
+     "word": "क्लिक"
+    },
+    "किस्मत": {
+     "word": "किस्मत"
+    },
+    "नहीं": {
+     "word": "नहीं"
+    },
+    "कहाँ": {
+     "word": "कहाँ"
+    },
+    "बस": {
+     "word": "बस"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Reveal",
+    "place": "our own rebuild of a rocky ravine hideout at noon: tan boulders, dry scrub, a flat rock used as a table with a revolver lying on it, a cloth tent and a dead tree behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "किस्मत",
+      "size": "close"
+     },
+     {
+      "at": "कहाँ",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "क्लिक",
+      "what": "back on the rock, the revolver's hammer clicks on an empty hole"
+     },
+     {
+      "at": "किस्मत",
+      "what": "three coins standing on the rock beside it tip over"
+     },
+     {
+      "at": "नहीं",
+      "what": "one coin is left, spinning on its edge"
+     },
+     {
+      "at": "बस",
+      "what": "the camera slides along the rock to the one coin still spinning"
+     },
+     {
+      "at": "कहाँ",
+      "what": "it settles flat in the sunlight"
+     }
+    ],
+    "things": [
+     "flat rock",
+     "revolver",
+     "three coins",
+     "spinning coin"
+    ],
+    "shows": "three coins standing for three lucky escapes fall, and one spinning coin settles: one stop decided it",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "{fact3} में से एक ही ठहराव तीनों को बचाता, ये मौत का खेल है।",
+   "events": {
+    "ठहराव": {
+     "word": "ठहराव"
+    },
+    "बचाता": {
+     "word": "बचाता"
+    },
+    "मौत": {
+     "word": "मौत"
+    },
+    "खेल": {
+     "word": "खेल"
+    }
+   },
+   "transition": "match",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": "our own rebuild of a rocky ravine hideout at noon: tan boulders, dry scrub, a flat rock used as a table with a revolver lying on it, a cloth tent and a dead tree behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बचाता",
+      "size": "medium"
+     },
+     {
+      "at": "मौत",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ठहराव",
+      "what": "the cylinder's six holes light round the rock, one turns green"
+     },
+     {
+      "at": "बचाता",
+      "what": "the other five turn red one after the other"
+     },
+     {
+      "at": "मौत",
+      "what": "the revolver lies on the rock as at the start, a shadow passing over it"
+     },
+     {
+      "at": "खेल",
+      "what": "the camera pulls back over the hideout"
+     }
+    ],
+    "things": [
+     "cylinder",
+     "green hole",
+     "red holes",
+     "flat rock",
+     "ravine hideout"
+    ],
+    "fig": {
+     "chambers": "{fact3}"
+    },
+    "shows": "of the cylinder's holes, only one stop spares all three: it lights green while the rest light red",
+    "ref": "Smith & Wesson Military & Police (Model 10) double-action revolver, six-chamber cylinder swinging out to the left, rotating counter-clockwise seen from behind: pulling the trigger lifts the hand (pawl), which pushes a tooth of the ratchet on the cylinder's rear and turns the cylinder one chamber while the cylinder stop drops into the next notch to lock it in line with the barrel; the same pull cocks the hammer and lets it fall on the chamber now in line (Wikipedia, Revolver; Double-action). Our own rebuild of the scene, no film footage or likeness; nobody aims at a person."
+   }
+  }
+ ]
+}
