@@ -1382,6 +1382,46 @@
       "detail": "Overview shows the mean animation score of the last 14 Shorts; the story score (CLAUDE.md step 4b: 'the score goes on the dashboard') has no channel-level number. One tile line, same tones (red under 7, green from 8), would show whether the story editor is shipping more Shorts at the floor.",
       "page": "overview",
       "found": "2026-12-17",
+      "status": "done",
+      "done": "2026-12-18",
+      "lastTouched": {
+        "apps/dashboard/src/app/page.tsx": "2026-12-18",
+        "apps/dashboard/src/lib/animation.ts": "2026-12-18",
+        "apps/dashboard/src/lib/store.db.ts": "2026-12-18",
+        "apps/dashboard/src/lib/store.sample.ts": "2026-12-18",
+        "apps/dashboard/src/lib/schemas.ts": "2026-12-18",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-18"
+      }
+    },
+    {
+      "id": "facebook-social-smoke-missing",
+      "kind": "bug",
+      "title": "Facebook: the new Image posts and Stories card had no smoke test",
+      "detail": "Landed 18 Dec (owner) with no test: nothing checked the slots, a failed post's error or the on/off switches. A smoke test now covers them (the switch is flipped in desktop-light only, since sample data is shared between the two projects).",
+      "page": "facebook",
+      "found": "2026-12-18",
+      "status": "done",
+      "done": "2026-12-18",
+      "lastTouched": {
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-18"
+      }
+    },
+    {
+      "id": "facebook-pages-not-in-smoke-sweep",
+      "kind": "bug",
+      "title": "/facebook and /all-facebook are not in the smoke test's every-page sweep",
+      "detail": "PAGES in e2e/smoke.spec.ts skips both Facebook pages. They can't be added as is: sample Reels use ids like v-sample-1 that have no thumbnail file, so every thumbnail logs a 404 console error (8 on /facebook, 4 on /all-facebook). Fix: give sample Reels a thumbnailUrl (sample art, as store.sample.ts does) or have the page use the video's thumbnailUrl, then add both pages to PAGES.",
+      "page": "facebook",
+      "found": "2026-12-18",
+      "status": "open"
+    },
+    {
+      "id": "social-calendar-on-calendar",
+      "kind": "idea",
+      "title": "Calendar: show the day's image posts and Stories next to the Shorts",
+      "detail": "The owner now has 2 image posts and 3 Stories a day per Page besides Shorts and Reels. Social-media calendars (Sprout, Later, Buffer) put every post type on one calendar with a type chip, so a gap (a slot left empty for want of a strong idea) is visible at a glance. A small 'FB' row per day on Calendar, from the same social data, would show that without opening the Facebook page.",
+      "page": "calendar",
+      "found": "2026-12-18",
       "status": "open"
     }
   ]
