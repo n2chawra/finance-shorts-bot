@@ -162,7 +162,6 @@ function profile(pts: [number, number][], depth: number, bevel = 0.015, holes: [
   for (const h of holes) { const p = new THREE.Path(); p.moveTo(h[0]![0], h[0]![1]); for (const [x, y] of h.slice(1)) p.lineTo(x, y); p.closePath(); s.holes.push(p); }
   const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 24 });
   g.translate(0, 0, -depth / 2);
-  g.computeVertexNormals();
   return g;
 }
 
@@ -184,7 +183,7 @@ export const Revolver: React.FC<{
   const geo = useMemo(() => ({
     frame: profile([[0.45, 0.13], [0.45, -0.3], [0.38, -0.44], [0.1, -0.47], [-0.36, -0.47], [-0.45, -0.42], [-0.52, -0.3], [-0.53, -0.05], [-0.47, 0.1], [-0.38, 0.19], [0.3, 0.2], [0.42, 0.18]], 0.17, 0.018,
       [[[-0.335, 0.105], [-0.335, -0.4], [0.335, -0.4], [0.335, 0.105]]]),
-    grip: profile([[-0.36, -0.44], [-0.44, -0.66], [-0.55, -0.9], [-0.63, -1.06], [-0.74, -1.14], [-0.88, -1.12], [-0.93, -1.0], [-0.87, -0.78], [-0.76, -0.52], [-0.64, -0.3], [-0.5, -0.24]], 0.24, 0.035, [], true),
+    grip: profile([[-0.36, -0.42], [-0.42, -0.62], [-0.5, -0.86], [-0.56, -1.04], [-0.66, -1.12], [-0.78, -1.1], [-0.8, -0.98], [-0.74, -0.76], [-0.66, -0.52], [-0.58, -0.32], [-0.5, -0.24]], 0.15, 0.025, [], true),
     hammer: profile([[-0.04, -0.07], [0.05, -0.07], [0.06, 0.0], [0.1, 0.03], [0.08, 0.08], [0.03, 0.12], [-0.02, 0.2], [-0.12, 0.27], [-0.19, 0.26], [-0.11, 0.17], [-0.06, 0.07]], 0.075, 0.012),
     trigger: profile([[-0.025, 0.02], [0.025, 0.02], [0.035, -0.07], [0.06, -0.13], [0.055, -0.155], [0.03, -0.14], [-0.005, -0.09]], 0.05, 0.01),
     rib: profile([[0.42, 0.09], [1.48, 0.09], [1.48, 0.125], [0.42, 0.135]], 0.06, 0.008),
@@ -214,16 +213,37 @@ export const Revolver: React.FC<{
         {lockGlow > 0.02 && <Glow at={[0.08, -0.39, 0.09]} s={0.25 * lockGlow} color="#ffae3a" o={0.8 * lockGlow} />}
         <Rod a={[-0.5, -0.12, 0]} b={[-0.7, -0.95, 0]} r={0.018} m={steel} />
       </group>
-      {/* the hammer on its pivot behind the breech, spur back; cocks back on `cock` */}
-      <group position={[-0.47, -0.03, 0]} rotation-z={0.75 * clamp01(cock)}>
-        <mesh geometry={geo.hammer} material={blued()} castShadow />
+      {/* in the cutaway (ghost), the lockwork drawn big on the near side: a ratchet star the hand pushes round */}
+      {g > 0.5 && (
+        <group position={[-0.36, REV.axis, 0.11]}>
+          <group rotation-z={(rot * TAU) / 6}>
+            <mesh material={rm("bigstar", "#d9dee3", 0.2, 1, 1, "#ffd27a", star)}><cylinderGeometry args={[0.07, 0.07, 0.02, 6]} /></mesh>
+            {Array.from({ length: 6 }, (_, i) => {
+              const a = (i * TAU) / 6;
+              return <mesh key={i} position={[Math.cos(a) * 0.095, Math.sin(a) * 0.095, 0]} rotation-z={a} material={rm("bigstar", "#d9dee3", 0.2, 1, 1, "#ffd27a", star)}><BevelGeometry args={[0.06, 0.035, 0.02]} /></mesh>;
+            })}
+          </group>
+          {/* the hand (pawl), rising from below into a tooth */}
+          <mesh position={[-0.02, -0.24 + 0.12 * clamp01(pawl), 0.01]} rotation-z={0.15} material={pg > 0.02 ? hot : steel}><BevelGeometry args={[0.04, 0.2, 0.02]} /></mesh>
+        </group>
+      )}
+      {/* the hammer on its pivot behind the breech, spur back; cocks back on `cock`; in the cutaway it sits on the near
+          side, drawn larger, so its swing reads */}
+      <group position={[-0.47, -0.03, g > 0.5 ? 0.12 : 0]} rotation-z={0.95 * clamp01(cock)} scale={g > 0.5 ? 1.15 : 1}>
+        {g > 0.5 ? (
+          <group>
+            <mesh position={[0, 0.1, 0]} material={rm("hammerlit", "#c9d0d6", 0.2, 1, 1, "#ffd27a", 0.2)} castShadow><BevelGeometry args={[0.07, 0.26, 0.05]} /></mesh>
+            <mesh position={[-0.08, 0.23, 0]} rotation-z={0.6} material={rm("hammerlit", "#c9d0d6", 0.2, 1, 1, "#ffd27a", 0.2)}><BevelGeometry args={[0.15, 0.05, 0.05]} /></mesh>
+            <mesh position={[0.05, 0.2, 0]} material={rm("firepin", "#e8b04a", 0.3, 0.9)}><BevelGeometry args={[0.05, 0.03, 0.03]} /></mesh>
+          </group>
+        ) : <mesh geometry={geo.hammer} material={rm("hammersteel", "#7d8792", 0.25, 1)} castShadow />}
         <mesh position={[0, 0, 0.045]} material={steel}><cylinderGeometry args={[0.022, 0.022, 0.012, 14]} /></mesh>
         {/* serrations on the spur */}
         {[0, 1, 2].map((i) => <mesh key={i} position={[-0.1 - i * 0.03, 0.245 + i * 0.006, 0]} rotation-z={0.55} material={basic("#0c0d0f")}><boxGeometry args={[0.006, 0.03, 0.08]} /></mesh>)}
       </group>
       {/* the trigger and its guard */}
       <group position={[-0.2, -0.45, 0]} rotation-z={-0.4 * clamp01(pull)}>
-        <mesh geometry={geo.trigger} material={blued()} castShadow />
+        <mesh geometry={geo.trigger} material={rm("hammersteel", "#7d8792", 0.25, 1)} castShadow />
       </group>
       <mesh position={[-0.2, -0.47, 0]} rotation-z={Math.PI} material={blued()} castShadow><torusGeometry args={[0.18, 0.024, 10, 32, Math.PI]} /></mesh>
       {/* the plough-handle grip: wood, a checkered panel and a brass medallion on each side */}
@@ -336,9 +356,9 @@ export const Ravine: React.FC<{ t: number }> = ({ t }) => {
       <mesh position={[0, 0.4, 0]} material={rm("tablerock", "#a9855b", 0.9, 0)} castShadow receiveShadow scale={[1.3, 0.42, 0.9]}><dodecahedronGeometry args={[1, 1]} /></mesh>
       <mesh position={[0, 0.8, 0]} material={rm("tabletop", "#b8936a", 0.95, 0)} receiveShadow><cylinderGeometry args={[1.05, 1.15, 0.06, 9]} /></mesh>
       {/* a striped durrie spread on the rock */}
-      <mesh position={[0, 0.832, 0]} rotation-x={-Math.PI / 2} rotation-z={0.3} receiveShadow><planeGeometry args={[1.5, 1.1]} /><meshStandardMaterial map={durrieTex()} roughness={0.95} /></mesh>
+      <mesh position={[0, 0.832, 0]} rotation-x={-Math.PI / 2} rotation-z={0.3} receiveShadow><planeGeometry args={[1.05, 0.75]} /><meshStandardMaterial map={durrieTex()} roughness={0.95} /></mesh>
       {/* on the rock: a felt hat, a tin mug, a lantern, pebbles and loose rounds round the edge */}
-      <group position={[-0.42, 0.83, 0.35]} rotation-y={0.6}>
+      <group position={[0.55, 0.83, -0.5]} rotation-y={0.6}>
         <mesh position={[0, 0.015, 0]} material={rm("hat", "#4a3726", 0.95, 0)} castShadow><cylinderGeometry args={[0.2, 0.2, 0.02, 28]} /></mesh>
         <mesh position={[0, 0.07, 0]} material={rm("hat", "#4a3726", 0.95, 0)} castShadow><cylinderGeometry args={[0.1, 0.11, 0.1, 24]} /></mesh>
       </group>
