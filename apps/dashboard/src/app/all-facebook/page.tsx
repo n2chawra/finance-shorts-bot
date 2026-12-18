@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { MultiLineChart, Sparkline } from "@/components/charts";
 import { Badge, Card, Empty, ErrorNote, Loading, PageHeader, Stagger, Stat, Thumb, VideoLink } from "@/components/ui";
 import { channelBrand, channelColors } from "@/lib/channel-brand";
-import { type FacebookOfChannel, nextSlot } from "@/lib/facebook";
+import { type FacebookOfChannel, nextSlot, socialTimes, socialTotals } from "@/lib/facebook";
 import { fmtCompact, fmtDayKey, fmtNum, fmtRelative } from "@/lib/format";
 import { useFacebookAll, useSwitchChannel } from "@/lib/queries";
 
@@ -44,6 +44,8 @@ function PageCard({ p }: { p: FacebookOfChannel }) {
   const open = () => { switchTo(p.channel); router.push("/facebook"); };
   const best = [...p.reels].sort((a, b) => (b.plays ?? 0) - (a.plays ?? 0))[0];
   const next = p.page ? nextSlot(p.page.times) : null;
+  const images = socialTotals(p.social.items), failed = p.social.items.filter((x) => x.state === "failed").length;
+  const nextImage = nextSlot([...socialTimes(p.social, "post"), ...socialTimes(p.social, "story")]);
   return (
     <Card>
       <div data-testid={`fb-page-${p.channel}`} className="flex items-start gap-3">
@@ -76,6 +78,14 @@ function PageCard({ p }: { p: FacebookOfChannel }) {
         <div className="flex items-baseline justify-between gap-3">
           <dt className="shrink-0 text-muted">Next Reel</dt>
           <dd className="text-right">{next ?? <span className="text-muted">—</span>}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="shrink-0 text-muted">Image posts and Stories</dt>
+          <dd className="text-right">{images.count ? `${images.count} · ${num(images.reach)} reached · ${num(images.shares)} shares` : <span className="text-muted">none yet</span>}{failed > 0 && <span className="text-critical-text"> · {failed} failed</span>}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="shrink-0 text-muted">Next image post or Story</dt>
+          <dd className="text-right">{nextImage ?? <span className="text-muted">—</span>}</dd>
         </div>
         <div className="flex items-baseline justify-between gap-3">
           <dt className="shrink-0 text-muted">Read</dt>

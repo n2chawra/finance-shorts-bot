@@ -227,6 +227,16 @@ evaluator's rules to let an agent change through.
 `facts` told as news); `adopt` → the improver applies it; `experiment` → the weekly loop; `template` → a
 new format; `owner` → notifications.
 
+## Facebook posts and Stories
+
+(Owner, 2026-12-18; contract in `docs/plans/facebook-posts.md`.) Each Page in `config/facebook.json` gets 2 image posts and 3
+image Stories a day next to its Reels, **images only**. One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
+next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer (`social_reviewer.md`: facts opened, score at least 8) → art in
+`remotion/src/social/items/` → the reviewer on the finished pictures → `python -m generator.social
+<state|check|publish|weights|prune>`. A slot without a strong idea stays empty. `publish` puts the images on Release `social-<day>`
+(from a cloud session through a `social/<day>/…` branch and `release-social.yml`) and commits `channels/<slug>/social/<day>.json`; `workers/social.ts` posts what is
+`passed`. Agents never edit these files (`scripts/guard.py`).
+
 ## Two formats
 
 Every video has a `format`. The frame and its layout rules come from a `Frame`

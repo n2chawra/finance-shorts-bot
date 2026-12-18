@@ -55,6 +55,10 @@ async function main(): Promise<void> {
       const keep = new Set(mode === "leftovers"
         ? (await prisma.$queryRaw<{ id: string }[]>`SELECT style->'facebook'->>'postId' AS id FROM "Video" WHERE "channelId" = ${slug} AND style->'facebook'->>'postId' IS NOT NULL`).map((r) => r.id)
         : []);
+      // and so do the image posts and Stories we posted (SocialPost.fbId is the post's own id)
+      const ours = new Set(mode === "leftovers"
+        ? (await prisma.socialPost.findMany({ where: { channelId: slug, fbId: { not: null } }, select: { fbId: true } })).map((r) => r.fbId!)
+        : []);
       const videos = new Map<string, Item>();
       for (const v of await listAll(cfg, `${page.pageId}/videos`, "id,title,created_time", token)) videos.set(v.id, v);
       for (const v of await listAll(cfg, `${page.pageId}/video_reels`, "id,created_time", token).catch(() => [])) videos.set(v.id, v);
@@ -72,7 +76,7 @@ async function main(): Promise<void> {
       const kept = posts.filter(keepPost);
       console.log(`${posts.length} posts left; keeping ${kept.length} profile picture/cover photo post(s)`);
       for (const p of posts) {
-        if (mode === "dry" || keepPost(p)) continue;
+        if (mode === "dry" || keepPost(p) || ours.has(p.id)) continue;
         // a kept Reel's own post stays with it. Its post id is not `<page>_<video>`, so on 16 Dec this step deleted
         // A Billion Switches' 3 kept Reels through their posts: leftovers never deletes a video post (a leftover
         // video went with its own DELETE above).

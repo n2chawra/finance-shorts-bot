@@ -399,3 +399,13 @@ def test_a_strict_channel_has_no_experiments_and_a_locked_mix(repo: Path) -> Non
     change(repo, f, json.dumps(base))
     change(repo, f"channels/{slug}/cycle/backlog.json", json.dumps({"running": "t1"}))
     assert any("weekly loop is off" in x for x in guard.check("improver", "main", "HEAD")["reasons"])
+
+
+def test_no_agent_touches_the_facebook_posts(repo: Path) -> None:
+    """Owner, 2026-12-18: the day files are what goes out; only the daily run writes them, straight on main."""
+    paths = ["channels/geography-maps-geopolitical-mysteries/social/2026-12-19.json", "generator/social.py", "remotion/src/social/kit.tsx"]
+    for p in paths:
+        change(repo, p, "{}\n")
+    for agent in ("improver", "auditor"):
+        reasons = guard.check(agent, "main", "HEAD")["reasons"]
+        assert all(any(x.startswith(f"{p}: protected") for x in reasons) for p in paths), reasons

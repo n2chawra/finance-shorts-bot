@@ -24,7 +24,7 @@ import { type FeedTopic, loadFeeds, sourceWithTopic } from "./lib/origin.ts";
 import { loadSettings, seedSettings } from "./lib/settings.ts";
 import { syncThumbs } from "./lib/cover.ts";
 import { allChannels, channelFolders, cpath, crel, inRepo, layout, markDeleting } from "./lib/channels.ts";
-import { CHANNEL_KEYS } from "./lib/channel-auth.ts";
+import { CHANNEL_KEYS, SOCIAL_KEYS } from "./lib/channel-auth.ts";
 import { syncSetups } from "./lib/setup-sync.ts";
 import { scopedPrisma } from "./lib/scoped.ts";
 import { syncHealth } from "./lib/health-sync.ts";
@@ -300,7 +300,7 @@ export async function buildChannelsFile(prisma: PrismaClient, root = ROOT): Prom
   const out: Record<string, unknown> = {};
   for (const ch of all.filter((c) => c.status === "deleting")) out[ch.id] = { name: ch.name, status: "deleting" };
   for (const ch of rows) {
-    const own = Object.fromEntries(Object.entries((ch.settings ?? {}) as Record<string, unknown>).filter(([k]) => (CHANNEL_KEYS as readonly string[]).includes(k)));
+    const own = Object.fromEntries(Object.entries((ch.settings ?? {}) as Record<string, unknown>).filter(([k]) => ([...CHANNEL_KEYS, ...SOCIAL_KEYS] as readonly string[]).includes(k)));
     const queued = (format?: string) => prisma.video.count({ where: { channelId: ch.id, status: "queued", deletedAt: null, ...(format ? { format } : {}) } });
     const setup = ((ch.settings ?? {}) as { setup?: { stage?: string; decision?: unknown } }).setup;
     const health = ((ch.settings ?? {}) as { health?: unknown }).health;

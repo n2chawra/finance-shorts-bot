@@ -27,6 +27,9 @@ export const ChannelSettingsSchema = z.object({
   longUploadDays: z.array(z.number().int().min(0).max(6)).min(1).max(7),   // 0 = Sunday
   uploadsPaused: z.boolean(),
   generationPaused: z.boolean(),
+  /** the Facebook Page's image posts and Stories (workers/social.ts); unset = on */
+  socialPosts: z.boolean(),
+  socialStories: z.boolean(),
 }).partial();
 export type ChannelSettings = z.infer<typeof ChannelSettingsSchema>;
 

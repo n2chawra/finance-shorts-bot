@@ -71,6 +71,9 @@ export const CHANNEL_KEYS = [
   "longPerWeek", "longBacklogCap", "backlogCap", "lengthMinSec", "lengthMaxSec", "longLengthMinSec", "longLengthMaxSec", "disclaimer", "uploadsPaused", "generationPaused",
 ] as const satisfies readonly (keyof Settings)[];
 
+/** A channel's own switches with no platform default: its Facebook image posts and Stories (workers/social.ts; unset = on). */
+export const SOCIAL_KEYS = ["socialPosts", "socialStories"] as const;
+
 /** The platform settings with the channel's own values over them. Invalid channel values are ignored. */
 export function channelSettings(base: Settings, own: unknown): Settings {
   const parsed = z.record(z.string(), z.unknown()).safeParse(own);

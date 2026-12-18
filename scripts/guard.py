@@ -73,6 +73,10 @@ FORBID = [
     "apps/dashboard/prisma/*", "apps/dashboard/src/lib/auth.ts", "apps/dashboard/src/middleware.ts",
     "apps/dashboard/src/app/api/login/*", "apps/dashboard/src/lib/prisma.ts", "apps/dashboard/src/lib/live-stats.ts",
     "assets/*", "reference/*",
+    # Facebook posts (owner, 2026-12-18): the day files are what goes out, and these are their only review. Made by the
+    # daily run straight on main (like the video runs), never by an agent branch
+    "channels/*/social/*", "generator/social.py", "generator/tests/test_social.py", "generator/prompts/social_run.md",
+    "generator/prompts/social_reviewer.md", "remotion/src/social/*", "remotion/scripts/social.ts",
 ]
 # owner-only even where UNLOCK opens a folder: uploads, YouTube sign-in, settings defaults, and the
 # data audit with its tests (the measuring stick never changes with the code it measures)

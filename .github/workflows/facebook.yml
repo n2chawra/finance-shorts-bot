@@ -39,6 +39,17 @@ on:
         required: false
         default: ""
 
+      social_dry:
+        description: "Image posts and Stories: only log what would go out (posts no Reels either)"
+        type: boolean
+        required: false
+        default: false
+      social_check:
+        description: "Image posts and Stories: only check each Page token's permissions (posts nothing)"
+        type: boolean
+        required: false
+        default: false
+
 permissions:
   contents: read
 
@@ -73,16 +84,30 @@ jobs:
       - run: npm ci
       - run: npm run generate
       # the Facebook stats tables (apps/dashboard/prisma/migrations); a no-op once applied
-      - run: npm run migrate
+      - id: ready
+        run: npm run migrate
       - name: Reset pages
-        if: inputs.reset == 'dry' || inputs.reset == 'yes' || inputs.reset == 'leftovers'
+        if: (inputs.reset == 'dry' || inputs.reset == 'yes' || inputs.reset == 'leftovers') && !inputs.social_dry && !inputs.social_check
         shell: bash
         run: npm run facebook-reset | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Post Reels
-        if: inputs.reset != 'dry'
+        if: inputs.reset != 'dry' && !inputs.social_dry && !inputs.social_check
         shell: bash
         run: npm run facebook | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Read stats
-        if: always()
+        if: always() && !inputs.social_dry && !inputs.social_check
         shell: bash
         run: npm run facebook-stats | tee -a "$GITHUB_STEP_SUMMARY"
+      # image posts and Stories (docs/plans/facebook-posts.md): run whether or not the Reels steps passed, and after
+      # them, so neither blocks the other
+      - name: Post images and Stories
+        if: "!cancelled() && steps.ready.outcome == 'success' && (inputs.reset || 'no') == 'no'"
+        shell: bash
+        env:
+          SOCIAL_DRY: ${{ inputs.social_dry && '1' || '0' }}
+          SOCIAL_CHECK: ${{ inputs.social_check && '1' || '0' }}
+        run: npm run social | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Read image post and Story stats
+        if: "!cancelled() && steps.ready.outcome == 'success' && !inputs.social_dry && !inputs.social_check"
+        shell: bash
+        run: npm run social-stats | tee -a "$GITHUB_STEP_SUMMARY"

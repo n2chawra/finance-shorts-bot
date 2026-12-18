@@ -32,7 +32,7 @@ async function main(): Promise<void> {
       if (force || !last || now - last.at.getTime() >= PAGE_EVERY_MS) {
         try {
           const p = await pageInfo(cfg, page, token);
-          await prisma.facebookPageStat.create({ data: { channelId: slug, pageId: page.pageId, name: p.name, link: p.link, times: page.times, followers: p.followers, fans: p.fans } });
+          await prisma.facebookPageStat.create({ data: { channelId: slug, pageId: page.pageId, name: p.name, link: p.link, times: page.times, ...(page.social ? { social: page.social } : {}), followers: p.followers, fans: p.fans } });
           console.log(`page: ${p.followers ?? "?"} followers`);
         } catch (e) { console.log(`::warning::${slug}: page info: ${e instanceof Error ? e.message : e}`); }
       }

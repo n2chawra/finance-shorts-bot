@@ -14,6 +14,46 @@ export const FbReelSchema = z.object({
 });
 export type FbReel = z.infer<typeof FbReelSchema>;
 
+const SlotTime = z.string();
+/** A Page's image post and Story slots (config/facebook.json `social`, stored with each Page reading). */
+export const SocialSlotsSchema = z.object({
+  posts: z.object({ enabled: z.boolean(), times: z.array(SlotTime) }),
+  stories: z.object({ enabled: z.boolean(), quiz: SlotTime, fact: SlotTime, answer: SlotTime }),
+});
+export type SocialSlots = z.infer<typeof SocialSlotsSchema>;
+
+/** One image post or Story (SocialPost with its newest SocialStat). */
+export const SocialItemSchema = z.object({
+  id: z.string(), kind: z.enum(["post", "story"]), format: z.string(), title: z.string(), slot: z.string(), state: z.string(), tries: z.number(),
+  error: z.string().nullable(), url: z.string().nullable(), postedAt: z.string().nullable(),
+  reach: n, views: n, reactions: n, comments: n, shares: n, clicks: n,
+});
+export type SocialItem = z.infer<typeof SocialItemSchema>;
+
+/** The Page's image posts and Stories (workers/social.ts, owner 2026-12-18) and their two switches. */
+export const SocialSchema = z.object({
+  channel: z.string(),
+  slots: SocialSlotsSchema.nullable(),
+  on: z.object({ posts: z.boolean(), stories: z.boolean() }),
+  items: z.array(SocialItemSchema),
+});
+export type Social = z.infer<typeof SocialSchema>;
+export const NO_SOCIAL: Social = { channel: "", slots: null, on: { posts: true, stories: true }, items: [] };
+
+/** The numbers of the posted items of one kind, added up; null where Facebook gave none. */
+export function socialTotals(items: SocialItem[], kind?: "post" | "story") {
+  const mine = items.filter((x) => x.state === "posted" && (!kind || x.kind === kind));
+  const add = (k: "reach" | "shares" | "comments" | "reactions") => (mine.some((x) => x[k] !== null) ? sum(mine.map((x) => x[k])) : null);
+  return { count: mine.length, reach: add("reach"), shares: add("shares"), comments: add("comments"), reactions: add("reactions") };
+}
+
+/** The slot times of one kind that will go out; empty while it is switched off. */
+export function socialTimes(s: Social, kind: "post" | "story"): string[] {
+  if (!s.slots) return [];
+  return kind === "post" ? (s.slots.posts.enabled && s.on.posts ? s.slots.posts.times : [])
+    : s.slots.stories.enabled && s.on.stories ? [s.slots.stories.quiz, s.slots.stories.fact, s.slots.stories.answer] : [];
+}
+
 export const FacebookSchema = z.object({
   hasPage: z.boolean(),
   page: z.object({ name: z.string(), link: z.string().nullable(), times: z.array(z.string()), followers: n, followerSeries: z.array(z.number()) }).nullable(),
@@ -23,6 +63,7 @@ export const FacebookSchema = z.object({
   /** total plays of every Reel at the end of each IST day */
   daily: z.array(z.object({ day: z.string(), plays: z.number() })),
   reels: z.array(FbReelSchema),
+  social: SocialSchema,
 });
 export type Facebook = z.infer<typeof FacebookSchema>;
 
@@ -49,7 +90,7 @@ export function facebookWhere(channel: string, since: Date) {
   return { pages: { channelId: channel, at: { gte: since } }, stats: { channelId: channel, at: { gte: since } } };
 }
 
-export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVideoIn[], allStats: FbStatIn[], now = Date.now()): Facebook {
+export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVideoIn[], allStats: FbStatIn[], now = Date.now(), social: Social = NO_SOCIAL): Facebook {
   // only the listed Reels' readings count, so "read at" and the daily chart never move on another channel's Reel
   const listed = new Set(videos.map((v) => v.id));
   const stats = allStats.filter((s) => listed.has(s.videoId));
@@ -109,7 +150,7 @@ export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVid
       watchShare: watched.length ? sum(watched.map((r) => r.watchShare)) / watched.length : null,
       engagement: plays ? reactions / plays : null,
     },
-    daily, reels,
+    daily, reels, social,
   };
 }
 

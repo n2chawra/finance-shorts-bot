@@ -10,7 +10,14 @@ import { z } from "zod";
 
 import { istDay, istSlot } from "./publishing.ts";
 
-const Page = z.object({ pageId: z.string(), name: z.string(), times: z.array(z.string().regex(/^\d\d:\d\d$/)) });
+const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+/** The Page's image posts and Stories (workers/social.ts; docs/plans/facebook-posts.md). */
+const Social = z.object({
+  posts: z.object({ enabled: z.boolean(), times: z.array(Time) }),
+  stories: z.object({ enabled: z.boolean(), quiz: Time, fact: Time, answer: Time }),
+});
+const Page = z.object({ pageId: z.string(), name: z.string(), times: z.array(Time), social: Social.optional() });
+export type FbSocial = z.infer<typeof Social>;
 const Config = z.object({ graphVersion: z.string(), appId: z.string(), pages: z.record(z.string(), Page) });
 export type FbConfig = z.infer<typeof Config>;
 export type FbPage = z.infer<typeof Page>;

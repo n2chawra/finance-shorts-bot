@@ -14,7 +14,7 @@
  *
  * The ids are the channel's videos in the database plus its folder's history and videos/, minus any id another
  * channel's folder records. The purge, in one transaction: the rows that name the channel (feedback, studies, agent
- * activity, notifications, breakdowns, channel days), its videos (their QA checks, uploads with their stats,
+ * activity, notifications, breakdowns, channel days, Facebook Page readings, image posts and Stories), its videos (their QA checks, uploads with their stats,
  * snapshots and comments, and agent runs go with them by ON DELETE CASCADE; another channel's feedback or study that
  * pointed at one keeps its row with the video unset), its topics, its own RepoDoc and Setting keys, and last the
  * Channel row. Platform-wide rows (channelId null) stay; channel #1's shared-agent activity and platform
@@ -81,6 +81,8 @@ async function purge(prisma: PrismaClient, slug: string): Promise<void> {
     n.notification = (await tx.notification.deleteMany({ where })).count;
     n.breakdown = (await tx.breakdown.deleteMany({ where })).count;
     n.channelDay = (await tx.channelDay.deleteMany({ where })).count;
+    n.facebookPageStat = (await tx.facebookPageStat.deleteMany({ where })).count;
+    n.socialPost = (await tx.socialPost.deleteMany({ where })).count;   // SocialStat cascades
     n.uploads = await tx.upload.count({ where: { video: where } });
     n.video = (await tx.video.deleteMany({ where })).count;   // QaCheck, Upload (VideoStat, LiveSnapshot, Comment), AgentRun cascade
     // a topic another channel's video still uses moves to that channel instead of breaking its video

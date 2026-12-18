@@ -1,5 +1,5 @@
 {
-  "_comment": "Facebook Pages that get each channel's Shorts as Reels (workers/facebook.ts, .github/workflows/facebook.yml). Times are IST. Page tokens live in the FB_PAGE_TOKENS secret (npm run fb-token).",
+  "_comment": "Facebook Pages that get each channel's Shorts as Reels (workers/facebook.ts, .github/workflows/facebook.yml). Times are IST. Page tokens live in the FB_PAGE_TOKENS secret (npm run fb-token). `social`: image posts and Stories (workers/social.ts, docs/plans/facebook-posts.md); a time before 09:00 belongs to the next calendar date.",
   "graphVersion": "v27.0",
   "appId": "1122134430829012",
   "pages": {
@@ -9,7 +9,22 @@
       "times": [
         "13:00",
         "19:00"
-      ]
+      ],
+      "social": {
+        "posts": {
+          "enabled": true,
+          "times": [
+            "09:00",
+            "16:00"
+          ]
+        },
+        "stories": {
+          "enabled": true,
+          "quiz": "10:00",
+          "fact": "14:00",
+          "answer": "21:00"
+        }
+      }
     },
     "india-maps": {
       "pageId": "1515121898347069",
@@ -17,7 +32,22 @@
       "times": [
         "13:00",
         "20:30"
-      ]
+      ],
+      "social": {
+        "posts": {
+          "enabled": true,
+          "times": [
+            "09:30",
+            "17:00"
+          ]
+        },
+        "stories": {
+          "enabled": true,
+          "quiz": "10:30",
+          "fact": "14:00",
+          "answer": "21:30"
+        }
+      }
     },
     "how-tech-and-ai-actually-work-chips-ai-p": {
       "pageId": "1523510227512255",
@@ -25,7 +55,22 @@
       "times": [
         "05:30",
         "07:30"
-      ]
+      ],
+      "social": {
+        "posts": {
+          "enabled": true,
+          "times": [
+            "18:30",
+            "22:30"
+          ]
+        },
+        "stories": {
+          "enabled": true,
+          "quiz": "19:30",
+          "fact": "08:30",
+          "answer": "04:30"
+        }
+      }
     },
     "geography-maps-geopolitical-mysteries": {
       "pageId": "1515653761630160",
@@ -33,7 +78,22 @@
       "times": [
         "23:00",
         "06:30"
-      ]
+      ],
+      "social": {
+        "posts": {
+          "enabled": true,
+          "times": [
+            "18:30",
+            "03:30"
+          ]
+        },
+        "stories": {
+          "enabled": true,
+          "quiz": "19:30",
+          "fact": "00:00",
+          "answer": "07:30"
+        }
+      }
     }
   }
 }

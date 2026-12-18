@@ -1,0 +1,45 @@
+# The daily Facebook run (generator/prompts/social_run.md) works in a cloud session that may push branches but may not
+# create GitHub Releases. It pushes social/<YYYY-MM-DD>/<time> (main plus social-images/*.jpg); this workflow puts the
+# images on Release social-<YYYY-MM-DD> and then deletes the branch. The run waits for the branch to go away as the
+# proof (generator/social.py _branch_upload), so it must only go once every image is there.
+name: Release social images
+
+on:
+  push:
+    branches: ["social/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-social
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: social-images
+      - name: Put the images on the day's release and remove the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$BRANCH" =~ ^social/([0-9]{4}-[0-9]{2}-[0-9]{2})/[0-9]+$ ]] || { echo "::error::$BRANCH is not social/<day>/<time>"; exit 1; }
+          tag="social-${BASH_REMATCH[1]}"
+          shopt -s nullglob
+          files=(social-images/S-*.jpg)
+          [ ${#files[@]} -gt 0 ] || { echo "::error::no images on $BRANCH"; exit 1; }
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target main --latest=false \
+            --title "Facebook images ${BASH_REMATCH[1]}" --notes "Images of that day's Facebook posts and Stories"
+          gh release upload "$tag" "${files[@]}" --clobber
+          names="$(gh release view "$tag" --json assets --jq '.assets[].name')"
+          for f in "${files[@]}"; do
+            grep -qxF "$(basename "$f")" <<< "$names" || { echo "::error::$f is not on $tag"; exit 1; }
+          done
+          git push origin --delete "$BRANCH"
+          echo "Put ${#files[@]} images on $tag" >> "$GITHUB_STEP_SUMMARY"

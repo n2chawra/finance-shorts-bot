@@ -18,7 +18,8 @@ import { z } from "zod";
 import { analyticsStartDay } from "./analytics.ts";
 import { notify, resolveOthers } from "./notify.ts";
 import { istDay, isUrgent } from "./publishing.ts";
-import { CHANNEL_ONE, allChannels, cpath } from "./channels.ts";
+import { CHANNEL_ONE, allChannels, cpath, currentChannel } from "./channels.ts";
+import { socialExport } from "./social-export.ts";
 
 const DAY_MS = 86_400_000;
 const AGENTS = ["research", "improver", "dashboard", "auditor", "scout", "studio", "monthly", "reviewer"] as const;
@@ -375,6 +376,9 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
   write("feedback.json", await feedbackExport(prisma, now, root));
   // Studio-grade numbers for the auditor's AI analysis (2026-11-03)
   if (full && analytics) write("analytics.json", await analyticsExport(prisma, now));
+  // the Page's image posts and Stories (generator/social.py weighs the formats by it)
+  const social = full ? await socialExport(prisma, root, currentChannel(root), now) : null;
+  if (social) write("social.json", social);
   return changed;
 }
 

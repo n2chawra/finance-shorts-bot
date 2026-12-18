@@ -443,9 +443,49 @@ model FacebookPageStat {
   name      String
   link      String?
   times     String[]
+  social    Json? // the Page's image post and Story slots (config/facebook.json `social`)
   at        DateTime @default(now())
   followers Int?
   fans      Int?
 
   @@index([channelId, at])
+}
+
+/// One Facebook image post or photo Story (workers/social.ts; docs/plans/facebook-posts.md). The row is written
+/// (state "posting") before Facebook is called and the fbId right after, so a run never posts an item twice.
+model SocialPost {
+  id        String       @id // the day file's item id, S-YYYYMMDD-<page>-<n>
+  channelId String
+  kind      String // post | story
+  format    String
+  title     String
+  caption   String       @default("")
+  slot      String // "YYYY-MM-DD HH:MM" IST
+  state     String       @default("posting") // posting | posted | failed | unsure (Facebook may have it: looked up before any retry)
+  claimedAt DateTime     @default(now())
+  photoIds  String[]     @default([])
+  fbId      String?
+  permalink String?
+  postedAt  DateTime?
+  tries     Int          @default(0)
+  error     String?
+  stats     SocialStat[]
+
+  @@index([channelId, slot])
+}
+
+/// An image post's or Story's numbers at one moment (workers/social-stats.ts). Null: Facebook didn't give it.
+model SocialStat {
+  id        String     @id @default(cuid())
+  postId    String
+  post      SocialPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  at        DateTime   @default(now())
+  reach     Int?
+  views     Int?
+  reactions Int?
+  comments  Int?
+  shares    Int?
+  clicks    Int?
+
+  @@index([postId, at])
 }
