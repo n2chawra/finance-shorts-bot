@@ -1,0 +1,837 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52731,
+ "story": "why_shaped",
+ "shape": "before-after",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "atlas",
+  "key": "A",
+  "bpm": 88,
+  "look": {
+   "stage": "city",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Rome or a country of his own: which would you have taken? Comment",
+ "feed_id": "2026-12-15-why-vatican-a-country",
+ "facts": [
+  {
+   "label": "Vatican City State's area, square km",
+   "value": 0.44,
+   "unit": "km2",
+   "as_of": "1929-02-11",
+   "source": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/smallest-country",
+   "fixed": true
+  },
+  {
+   "label": "Year the Lateran Treaty created Vatican City State",
+   "value": 1929,
+   "unit": "year",
+   "as_of": "1929-02-11",
+   "source": "Vatican News",
+   "url": "https://www.vaticannews.va/en/vatican-city/news/2020-02/vatican-city-lateran-treaty-holy-see-pope.print.html",
+   "fixed": true
+  },
+  {
+   "label": "Year Italian troops broke through Porta Pia into Rome, ending the Papal States",
+   "value": 1870,
+   "unit": "year",
+   "as_of": "1870-09-20",
+   "source": "Vatican News",
+   "url": "https://www.vaticannews.va/en/vatican-city/news/2020-10/cardinal-parolin-the-breach-of-porta-pia-is-a-providential.print.html",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.6,
+  "words": "What *shrank* it?",
+  "tag": "Vatican City",
+  "angle": "question",
+  "who": "narrator"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "The Pope's country cut Italy in two. What shrank it?",
+   "events": {
+    "pope's": {
+     "word": "Pope's"
+    },
+    "country": {
+     "word": "country"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "shrank": {
+     "word": "shrank"
+    },
+    "two": {
+     "word": "two"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "on the map: central Italy, a band of the Pope's yellow and white from sea to sea, draining toward Rome",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shrank",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pope's",
+      "what": "the Pope's flag plants in the middle of the band"
+     },
+     {
+      "at": "country",
+      "what": "the band glows yellow and white"
+     },
+     {
+      "at": "cut",
+      "what": "the band slices across Italy"
+     },
+     {
+      "at": "italy",
+      "what": "Italy traces round in its flag"
+     },
+     {
+      "at": "shrank",
+      "what": "the band pulls in a little toward a glowing Rome and a question mark drops over it"
+     }
+    ],
+    "things": [
+     "Italy in its flag",
+     "the Papal band",
+     "Pope's flag",
+     "Rome dot",
+     "question mark"
+    ]
+   }
+  },
+  {
+   "id": "band",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "The Papal States ran from Rome up to Bologna, splitting Italy's north from its south.",
+   "events": {
+    "papal": {
+     "word": "Papal"
+    },
+    "ran": {
+     "word": "ran"
+    },
+    "rome": {
+     "word": "Rome"
+    },
+    "bologna": {
+     "word": "Bologna"
+    },
+    "splitting": {
+     "word": "splitting"
+    },
+    "north": {
+     "word": "north"
+    },
+    "south": {
+     "word": "south"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Band",
+    "place": "on the map: the Papal States across central Italy, close on the band",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bologna",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "papal",
+      "what": "the band repaints in yellow and white"
+     },
+     {
+      "at": "ran",
+      "what": "the band spreads up the map from Rome"
+     },
+     {
+      "at": "rome",
+      "what": "a ROME pin drops"
+     },
+     {
+      "at": "bologna",
+      "what": "a BOLOGNA pin drops at the band's top"
+     },
+     {
+      "at": "splitting",
+      "what": "a crack line runs across Italy along the band"
+     },
+     {
+      "at": "north",
+      "what": "the north tints apart"
+     },
+     {
+      "at": "south",
+      "what": "the south tints apart"
+     }
+    ],
+    "things": [
+     "Papal States band",
+     "Rome pin",
+     "Bologna pin",
+     "crack line"
+    ],
+    "moment": "none: 'splitting' is the band lying between north and south, not land cracking apart"
+   }
+  },
+  {
+   "id": "north",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "So when a new kingdom of Italy rose in the north, the Pope's land was in its way. It took all but Rome.",
+   "events": {
+    "kingdom": {
+     "word": "kingdom"
+    },
+    "rose": {
+     "word": "rose"
+    },
+    "north": {
+     "word": "north"
+    },
+    "way": {
+     "word": "way"
+    },
+    "took": {
+     "word": "took"
+    },
+    "rome": {
+     "word": "Rome"
+    },
+    "land": {
+     "word": "land"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "North",
+    "place": "on the map: the north of Italy filling in green, white and red, the band's northern half cracking off",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "took",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kingdom",
+      "what": "the new kingdom's colours spread down from the north"
+     },
+     {
+      "at": "rose",
+      "what": "its flag rises in Turin"
+     },
+     {
+      "at": "north",
+      "what": "the north fills in green, white and red"
+     },
+     {
+      "at": "land",
+      "what": "the Pope's band lights up gold across the kingdom's path"
+     },
+     {
+      "at": "way",
+      "what": "the band blocks the colours like a wall"
+     },
+     {
+      "at": "took",
+      "what": "the band cracks and fills in the kingdom's colours"
+     },
+     {
+      "at": "rome",
+      "what": "only the patch round Rome stays yellow"
+     }
+    ],
+    "things": [
+     "kingdom of Italy colours",
+     "Turin flag",
+     "cracking band"
+    ]
+   }
+  },
+  {
+   "id": "rome",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Why not Rome? French soldiers stood guard round the Pope.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "rome": {
+     "word": "Rome"
+    },
+    "french": {
+     "word": "French"
+    },
+    "soldiers": {
+     "word": "soldiers"
+    },
+    "guard": {
+     "word": "guard"
+    },
+    "pope": {
+     "word": "Pope"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Rome",
+    "place": "on the map: close on the shrunken patch round Rome, French soldiers at its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "french",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "a question mark drops on the patch round Rome"
+     },
+     {
+      "at": "rome",
+      "what": "Rome's pin pulses"
+     },
+     {
+      "at": "french",
+      "what": "a French flag plants at the patch's edge"
+     },
+     {
+      "at": "soldiers",
+      "what": "small soldiers march to its edge"
+     },
+     {
+      "at": "guard",
+      "what": "they stand guard in a ring"
+     },
+     {
+      "at": "pope",
+      "what": "the Pope figure steps in behind them"
+     }
+    ],
+    "things": [
+     "the patch round Rome",
+     "Pope figure",
+     "small soldiers",
+     "French flag",
+     "sign"
+    ]
+   }
+  },
+  {
+   "id": "fall",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "In {fact3}, France went to war with Prussia and called them home. Weeks later, Italy's troops broke through at Porta Pia.",
+   "events": {
+    "france": {
+     "word": "France"
+    },
+    "prussia": {
+     "word": "Prussia"
+    },
+    "home": {
+     "word": "home"
+    },
+    "weeks": {
+     "word": "Weeks"
+    },
+    "troops": {
+     "word": "troops"
+    },
+    "broke": {
+     "word": "broke"
+    },
+    "porta": {
+     "word": "Porta"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Fall",
+    "place": "on the map: the patch round Rome as the soldiers leave and Italy's colours sweep in",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "porta",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "france",
+      "what": "France lights up to the north-west"
+     },
+     {
+      "at": "prussia",
+      "what": "Prussia lights up beside it and two flags face off"
+     },
+     {
+      "at": "home",
+      "what": "the French soldiers march off the map"
+     },
+     {
+      "at": "weeks",
+      "what": "a whip from Europe to Rome, close on the city wall"
+     },
+     {
+      "at": "troops",
+      "what": "Italy's soldiers line up at Rome's edge"
+     },
+     {
+      "at": "broke",
+      "what": "Rome's wall cracks open"
+     },
+     {
+      "at": "porta",
+      "what": "a gap opens in the wall at the Porta Pia gate and Italy's colours sweep over Rome"
+     }
+    ],
+    "things": [
+     "France and Prussia",
+     "French soldiers",
+     "calendar sign",
+     "Rome's walls",
+     "Porta Pia gate",
+     "Italy's colours over Rome"
+    ],
+    "fig": {
+     "year": "{fact3}"
+    },
+    "studied": "map-whip-transition"
+   }
+  },
+  {
+   "id": "walls",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "The Pope called himself a prisoner and never left the Vatican. Nor did the next Popes. So how did a prisoner get a country?",
+   "events": {
+    "prisoner": {
+     "word": "prisoner"
+    },
+    "left": {
+     "word": "left"
+    },
+    "vatican": {
+     "word": "Vatican"
+    },
+    "popes": {
+     "word": "Popes"
+    },
+    "how": {
+     "word": "how"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Walls",
+    "place": "on the map: inside Rome, close on the Vatican's walls, the Pope behind its gate",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "popes",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "prisoner",
+      "what": "the Vatican's gate swings shut"
+     },
+     {
+      "at": "left",
+      "what": "the Pope turns away from the gate"
+     },
+     {
+      "at": "vatican",
+      "what": "the walls trace round in gold and rise"
+     },
+     {
+      "at": "popes",
+      "what": "Pope figures appear one after another behind the gate as leaves fall"
+     },
+     {
+      "at": "how",
+      "what": "a question mark drops over the walls"
+     },
+     {
+      "at": "country",
+      "what": "a flag outline flickers over the Vatican"
+     }
+    ],
+    "things": [
+     "Vatican walls",
+     "gate",
+     "Pope figures",
+     "falling leaves"
+    ]
+   }
+  },
+  {
+   "id": "treaty",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then in {fact2}, Mussolini and the Pope's cardinal signed a deal: Italy keeps Rome, and the Pope gets a country of his own.",
+   "events": {
+    "mussolini": {
+     "word": "Mussolini"
+    },
+    "cardinal": {
+     "word": "cardinal"
+    },
+    "signed": {
+     "word": "signed"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "rome": {
+     "word": "Rome"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Treaty",
+    "place": "on the map: over Rome, a treaty paper on the map and a pen drawing the Vatican's border round St Peter's",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "signed",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mussolini",
+      "what": "Italy's flag pops at one side of a treaty paper"
+     },
+     {
+      "at": "cardinal",
+      "what": "the Pope's flag pops at the other"
+     },
+     {
+      "at": "signed",
+      "what": "a signature scrawls on the paper with the year on it"
+     },
+     {
+      "at": "italy",
+      "what": "Italy's colours glow"
+     },
+     {
+      "at": "rome",
+      "what": "Rome's pin settles into Italy's colours"
+     },
+     {
+      "at": "country",
+      "what": "a pen draws a border round St Peter's and the dome rises"
+     }
+    ],
+    "things": [
+     "Italy's flag",
+     "Pope's flag",
+     "treaty paper",
+     "pen",
+     "St Peter's dome"
+    ],
+    "fig": {
+     "year": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "That's Vatican City: just {fact1}, smaller than a city park, the last scrap of a land that cut Italy in two.",
+   "events": {
+    "vatican": {
+     "word": "Vatican"
+    },
+    "city": {
+     "word": "City"
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "park": {
+     "word": "park"
+    },
+    "last": {
+     "word": "last"
+    },
+    "scrap": {
+     "word": "scrap"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "land": {
+     "word": "land"
+    },
+    "two": {
+     "word": "two"
+    },
+    "just": {
+     "word": "just"
+    },
+    "that's": {
+     "word": "That's"
+    },
+    "than": {
+     "word": "than"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "on the map: Vatican City inside Rome close, then Italy wide with the old band ghosted",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "sec": 2.1,
+      "size": "close"
+     },
+     {
+      "at": "cut",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "that's",
+      "what": "the camera settles over Rome's rooftops, the Vatican's outline glowing"
+     },
+     {
+      "at": "vatican",
+      "what": "Vatican City paints in from St Peter's as the area sign rolls up from zero with it"
+     },
+     {
+      "at": "city",
+      "what": "the area sign lands on its figure and punches"
+     },
+     {
+      "at": "just",
+      "what": "the camera pushes in on the rolling sign"
+     },
+     {
+      "at": "smaller",
+      "what": "the real park next door, Villa Pamphili, fills green and is plainly bigger"
+     },
+     {
+      "at": "than",
+      "what": "the park's edge traces round in green"
+     },
+     {
+      "at": "park",
+      "what": "trees pop inside the park outline"
+     },
+     {
+      "at": "last",
+      "what": "the camera pulls back over Rome"
+     },
+     {
+      "at": "scrap",
+      "what": "the tiny Vatican glows as a dot"
+     },
+     {
+      "at": "cut",
+      "what": "the old band ghosts back across Italy"
+     },
+     {
+      "at": "italy",
+      "what": "Italy traces in its flag"
+     },
+     {
+      "at": "land",
+      "what": "the ghosted band brightens"
+     },
+     {
+      "at": "two",
+      "what": "a white line splits Italy along the band"
+     }
+    ],
+    "things": [
+     "Vatican City in its flag",
+     "area sign",
+     "park outline",
+     "ghosted Papal band",
+     "Italy in its flag"
+    ],
+    "fig": {
+     "area": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Rome or a country of his own: which would you have taken? Comment, and watch the Pope's country cut Italy again.",
+   "events": {
+    "comment": {
+     "word": "Comment"
+    },
+    "pope's": {
+     "word": "Pope's"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "taken": {
+     "word": "taken"
+    },
+    "rome": {
+     "word": "Rome"
+    },
+    "country": {
+     "word": "country"
+    },
+    "which": {
+     "word": "which"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "on the map: Rome and the Vatican side by side, then Italy with the Papal band stretching out again",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "cut",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rome",
+      "what": "Rome's pin bounces beside the tiny glowing Vatican"
+     },
+     {
+      "at": "country",
+      "what": "the tiny Vatican flares in its yellow and white"
+     },
+     {
+      "at": "which",
+      "what": "a question mark drops between Rome and the Vatican"
+     },
+     {
+      "at": "taken",
+      "what": "the treaty paper pops by Rome"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops"
+     },
+     {
+      "at": "pope's",
+      "what": "the Pope's flag plants"
+     },
+     {
+      "at": "cut",
+      "what": "the band stretches across Italy"
+     },
+     {
+      "at": "italy",
+      "what": "back to the first frame"
+     }
+    ],
+    "things": [
+     "treaty paper",
+     "Vatican City",
+     "comment bubble",
+     "Papal band"
+    ]
+   }
+  }
+ ],
+ "narrator": "bm_fable"
+}

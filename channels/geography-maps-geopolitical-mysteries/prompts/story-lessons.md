@@ -43,3 +43,13 @@ own place, and bring in another country only if it makes that place's story shar
 viewer would find surprising about this zone besides its size (what it pays for, who wants it, what happens if the
 islands go under), find a sourced fact for it, and end on that. Make the closing question come out of what the
 video just showed.
+
+## 3. History told as "what happened" instead of "how and why" (18 Dec 2026)
+Seen in: the British Empire Short (owner, 15 Dec: "everyone knows it rules these countries but telling how it did it
+is the engaging part ... right now script is very basic like a school presentation") and v-20261218-12 (story editor,
+5.9 before), "The Pope's country once crossed Italy": "Then a new kingdom of Italy rose around it and took the Pope's
+lands" · "But when the French left, Italy's army marched into Rome". Each line said what happened and skipped why:
+why the French were there and why they left (France went to war with Prussia and called them home), why the Popes
+stayed inside (they called themselves prisoners), what the 1929 deal traded (Italy keeps Rome, the Pope gets a country).
+Think: for every step a map changes, ask what caused it, the named war, deal, person or place, and say that; the
+cause the viewer didn't expect (a war somewhere else) is usually the best line in the video.
