@@ -1,0 +1,40 @@
+{
+  "agent": "studio",
+  "day": "2026-12-18",
+  "startedAt": "2026-12-18T03:20:53Z",
+  "finishedAt": "2026-12-18T16:46:33Z",
+  "summary": "Made and shipped the How Tech Works long video L-20261218-21, 'How Does GPS Work? Your Phone Only Listens to Clocks in Space' (7:22, 62 beats on seven new 3D places), from Scout's GPS topic.",
+  "decision": "acted",
+  "why": "state --format long said video: 1 of 3 long videos made for upload week 2026-W51, backlog 0. The top usable feed topic was 2026-12-17-phone-finds-you-gps (priority high, outside this week's blocked ai, chips and machines categories).",
+  "findings": [
+    {
+      "title": "Fact review: failed once, then passed",
+      "detail": "Round 1 failed two claims. 'Slots in each ring evenly spaced' was wrong: the 2020 SPS Performance Standard puts them at unequal angles, and only the planes are evenly spaced. 'Three bubbles miss each other' was the flat 2D picture: with a clock error all three distances are off by the same amount, so the spheres still meet, just at the wrong spot. Both were rewritten and redrawn. Six beats were added later for length; they passed on re-review."
+    },
+    {
+      "title": "QA: failed twice, passed on round 3",
+      "detail": "Fixed: near-empty frames under the ground-station lines (now big dishes framed from the side), a near-empty signal column (now framed whole, packets keep falling, the air layers are labelled), Einstein clocks missing (now both clocks, labelled), and two chapter signs cut off. Minor notes left: the uplink line is faint, the e_air packet is small at the 50% and 90% frames, and mean audio is -16.2 dB."
+    },
+    {
+      "title": "Estimated voice ran long, not short",
+      "detail": "The first stills came out at 394 s for 1,234 words. That is about 3.1 words a second at tempo 1.25, the opposite of backlog item tech-long-estimate-short. 1,373 words reached 442 s."
+    },
+    {
+      "title": "Full render hit the memory limit",
+      "detail": "Three render tabs on 3D scenes with many moving tori (the constellation and the bubbles) passed 7 GB each. Chunks 0, 3, 5, 7 and 8 were OOM-killed and redone in pieces, and one piece lost its WebGL context and needed a second run. The render took about 8 hours. Future 3D longs should use fewer animated torus geometries (fixed radius, scaled) or fewer tabs."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Long video L-20261218-21 shipped",
+      "detail": "Manifest and code on main (feeeae4); mp4 on media/L-20261218-21 for the release workflow. Thumbnail A (IT SENDS NOTHING, 8/10) picked; B 7 and C 7 are in the folder."
+    }
+  ],
+  "nextCheck": "2026-12-20",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261218-21/"
+    }
+  ]
+}

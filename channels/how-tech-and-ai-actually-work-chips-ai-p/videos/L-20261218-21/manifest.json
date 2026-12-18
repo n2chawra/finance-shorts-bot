@@ -1,0 +1,890 @@
+{
+  "id": "L-20261218-21",
+  "createdAt": "2026-12-18T16:40:58.561891+00:00",
+  "status": "qa_passed",
+  "format": "long",
+  "template": "long_story",
+  "topic": {
+    "title": "How GPS Finds Your Phone Using Only Clocks in Space",
+    "category": "space",
+    "feed_id": "2026-12-17-phone-finds-you-gps",
+    "reach": "global"
+  },
+  "title": "How Does GPS Work? Your Phone Only Listens to Clocks in Space",
+  "description": "Your phone finds you without sending anything to space. It only listens to clocks.\nWe build one GPS fix in 3D, one satellite at a time: the constellation above you, the time each satellite broadcasts, how a delay becomes a distance, how three distances cross, why a fourth satellite has to fix your phone's cheap clock, why the dot jumps across the road between tall buildings, and how surveyors get to centimetres.\n\nChapters:\n0:00 Intro\n0:37 The sky above you\n1:22 What a satellite says\n2:41 Three bubbles\n3:30 The fourth clock\n4:52 Why the dot drifts\n6:03 Down to centimetres\n\nSources: GPS.gov (Dec 2026).\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#GPS",
+    "#HowItWorks",
+    "#Satellites",
+    "#Smartphone",
+    "#Space"
+  ],
+  "hookStyle": "myth",
+  "cta": "Which gadget in your pocket should we open up next? Tell us below.",
+  "seed": 121821,
+  "style": {
+    "palette": "ocean",
+    "genre": "datahall",
+    "key": "E",
+    "bpm": 62,
+    "voice": "af_heart"
+  },
+  "voice": {
+    "name": "af_heart",
+    "base_speed": 1.15,
+    "cast": {
+      "narrator": "af_heart",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "You open a map, and a blue dot drops onto the exact corner you're standing on. Most people think your phone sends a signal up to a satellite to find you. It sends nothing at all.",
+        "start": 0.27,
+        "seconds": 9.57,
+        "window": 10.2,
+        "fill": 0.938
+      },
+      {
+        "scene": "hook2",
+        "text": "It only listens. Above you, clocks fly about 20,200 kilometres up, and every one of them keeps repeating the same short message, over and over.",
+        "start": 10.47,
+        "seconds": 8.83,
+        "window": 9.47,
+        "fill": 0.932
+      },
+      {
+        "scene": "hook3",
+        "text": "From nothing but those messages, your phone works out where it is, usually to within a few steps. And the clever part is a trick that rescues the cheapest part inside your phone.",
+        "start": 19.93,
+        "seconds": 9.52,
+        "window": 10.13,
+        "fill": 0.94
+      },
+      {
+        "scene": "route",
+        "text": "Watch that one blue dot get built from nothing, satellite by satellite, until we know why it sometimes lands across the road.",
+        "start": 30.07,
+        "seconds": 6.75,
+        "window": 7.37,
+        "fill": 0.916
+      },
+      {
+        "scene": "o_open",
+        "text": "So where are these clocks? Pull back from your street, past the clouds, and there they are.",
+        "start": 37.43,
+        "seconds": 4.26,
+        "window": 4.87,
+        "fill": 0.875
+      },
+      {
+        "scene": "o_slots",
+        "text": "The United States commits to keep at least 24 of them working, 95% of the time.",
+        "start": 42.3,
+        "seconds": 4.94,
+        "window": 5.57,
+        "fill": 0.887
+      },
+      {
+        "scene": "o_planes",
+        "text": "They're spread across 6 tilted rings, evenly spaced around the Earth, with the slots in each ring placed so they never bunch up over one side.",
+        "start": 47.87,
+        "seconds": 7.54,
+        "window": 8.17,
+        "fill": 0.923
+      },
+      {
+        "scene": "o_high",
+        "text": "How high? Each one flies about 20,200 kilometres up, far higher than the space station, and goes all the way round the planet 2 times a day.",
+        "start": 56.03,
+        "seconds": 8.4,
+        "window": 9.0,
+        "fill": 0.933
+      },
+      {
+        "scene": "o_view",
+        "text": "Why that high? From up there, at least 4 are above your horizon from virtually anywhere on Earth, day and night.",
+        "start": 65.03,
+        "seconds": 5.8,
+        "window": 6.43,
+        "fill": 0.902
+      },
+      {
+        "scene": "o_pin",
+        "text": "Right now, over your street, several of them are in your sky. You can't see them. But your phone can hear them.",
+        "start": 71.47,
+        "seconds": 5.26,
+        "window": 5.9,
+        "fill": 0.892
+      },
+      {
+        "scene": "tease1",
+        "text": "What does a satellite actually say, then? It's not a picture, and it isn't your position.",
+        "start": 77.37,
+        "seconds": 4.49,
+        "window": 5.13,
+        "fill": 0.875
+      },
+      {
+        "scene": "s_open",
+        "text": "Get close to one. Behind its solar wings sits a cabinet of atomic clocks, the heart of the whole system.",
+        "start": 82.5,
+        "seconds": 5.65,
+        "window": 6.3,
+        "fill": 0.897
+      },
+      {
+        "scene": "s_msg",
+        "text": "Its antennas point at the Earth and send two things, again and again: the exact time by its clock, and exactly where it is.",
+        "start": 88.8,
+        "seconds": 6.72,
+        "window": 7.37,
+        "fill": 0.912
+      },
+      {
+        "scene": "s_where",
+        "text": "Where does that position come from? Control stations on the ground track every satellite and upload its orbit, so it can describe its own path.",
+        "start": 96.17,
+        "seconds": 7.59,
+        "window": 8.13,
+        "fill": 0.934
+      },
+      {
+        "scene": "s_ground",
+        "text": "Those stations are spread around the world, run from a US Space Force control centre in Colorado, and they check every clock too.",
+        "start": 104.3,
+        "seconds": 7.18,
+        "window": 7.8,
+        "fill": 0.921
+      },
+      {
+        "scene": "r_fall",
+        "text": "Now that message falls toward you at the speed of light, through the whole height of that orbit, and reaches your phone a tiny fraction of a second later.",
+        "start": 112.1,
+        "seconds": 7.51,
+        "window": 8.17,
+        "fill": 0.919
+      },
+      {
+        "scene": "r_light",
+        "text": "Light is fast, but not instant. Across that height, the trip takes just long enough for a good clock to measure it.",
+        "start": 120.27,
+        "seconds": 6.17,
+        "window": 6.77,
+        "fill": 0.911
+      },
+      {
+        "scene": "r_delay",
+        "text": "How long did that trip take? Your phone notes when it arrived, compares it with the time stamped inside, and gets the delay.",
+        "start": 127.03,
+        "seconds": 6.52,
+        "window": 7.17,
+        "fill": 0.909
+      },
+      {
+        "scene": "r_dist",
+        "text": "Delay times the speed of light is distance. So now your phone knows one thing: exactly how far away that satellite is.",
+        "start": 134.2,
+        "seconds": 6.71,
+        "window": 7.37,
+        "fill": 0.91
+      },
+      {
+        "scene": "r_rule",
+        "text": "That's the whole trick in one rule: a time difference, multiplied by the speed of light, becomes a distance.",
+        "start": 141.57,
+        "seconds": 5.43,
+        "window": 6.1,
+        "fill": 0.89
+      },
+      {
+        "scene": "r_ring",
+        "text": "But not which direction. Every point at that distance is possible, a giant bubble around the satellite, and you're somewhere on its skin.",
+        "start": 147.67,
+        "seconds": 7.26,
+        "window": 7.9,
+        "fill": 0.919
+      },
+      {
+        "scene": "tease2",
+        "text": "One satellite leaves you anywhere on a bubble bigger than the Earth. So how do the others shrink it down to one dot?",
+        "start": 155.57,
+        "seconds": 5.81,
+        "window": 6.43,
+        "fill": 0.904
+      },
+      {
+        "scene": "p_open",
+        "text": "Add a second satellite. Its bubble cuts through the first, and where two bubbles meet, they make a circle.",
+        "start": 162.0,
+        "seconds": 5.3,
+        "window": 5.93,
+        "fill": 0.894
+      },
+      {
+        "scene": "p_circle",
+        "text": "You are somewhere on that circle, a huge ring that loops high through the sky and comes down right across your street.",
+        "start": 167.93,
+        "seconds": 5.81,
+        "window": 6.43,
+        "fill": 0.904
+      },
+      {
+        "scene": "p_third",
+        "text": "Can a third satellite help? Its bubble cuts that circle in just two points.",
+        "start": 174.37,
+        "seconds": 3.97,
+        "window": 4.63,
+        "fill": 0.857
+      },
+      {
+        "scene": "p_two",
+        "text": "One point sits near the ground. The other is far out in space, or moving impossibly fast, so your phone throws it away.",
+        "start": 179.0,
+        "seconds": 6.91,
+        "window": 7.53,
+        "fill": 0.918
+      },
+      {
+        "scene": "p_dot",
+        "text": "Three distances, one point. That should be the blue dot.",
+        "start": 186.53,
+        "seconds": 2.9,
+        "window": 3.53,
+        "fill": 0.822
+      },
+      {
+        "scene": "p_paper",
+        "text": "On paper, three satellites would be enough, and plenty of explanations of GPS stop right here.",
+        "start": 190.07,
+        "seconds": 5.46,
+        "window": 6.1,
+        "fill": 0.895
+      },
+      {
+        "scene": "p_catch",
+        "text": "Except it isn't. With your phone's clock off, all three distances are wrong by the same amount, so the bubbles meet at the wrong spot, maybe blocks away.",
+        "start": 196.17,
+        "seconds": 8.31,
+        "window": 8.93,
+        "fill": 0.931
+      },
+      {
+        "scene": "tease3",
+        "text": "Not because the satellites are wrong. Because the clock that is wrong is the one in your hand.",
+        "start": 205.1,
+        "seconds": 4.53,
+        "window": 5.13,
+        "fill": 0.883
+      },
+      {
+        "scene": "k_open",
+        "text": "Open up your phone. Its clock runs on a cheap quartz crystal, good for telling the time, hopeless for this.",
+        "start": 210.23,
+        "seconds": 5.88,
+        "window": 6.53,
+        "fill": 0.9
+      },
+      {
+        "scene": "k_light",
+        "text": "Does a cheap clock really matter that much? Light moves so fast that if your phone's clock slips by even a sliver of a second, every distance it works out is off by whole streets, or whole towns.",
+        "start": 216.77,
+        "seconds": 10.62,
+        "window": 11.27,
+        "fill": 0.942
+      },
+      {
+        "scene": "k_atomic",
+        "text": "The satellites carry atomic clocks, kept in step by the ground. Your phone can't carry one. So it doesn't even try.",
+        "start": 228.03,
+        "seconds": 6.56,
+        "window": 7.2,
+        "fill": 0.911
+      },
+      {
+        "scene": "k_unknown",
+        "text": "Its way out? It treats its own clock error as one more unknown, alongside the three that place you on the map.",
+        "start": 235.23,
+        "seconds": 5.78,
+        "window": 6.4,
+        "fill": 0.903
+      },
+      {
+        "scene": "k_fourth",
+        "text": "Four unknowns need four measurements. That's the job of a fourth satellite.",
+        "start": 241.63,
+        "seconds": 3.95,
+        "window": 4.53,
+        "fill": 0.872
+      },
+      {
+        "scene": "k_snap",
+        "text": "Your phone nudges its clock until all four bubbles meet at the same point. The moment they do, it knows where you are.",
+        "start": 246.17,
+        "seconds": 6.32,
+        "window": 6.93,
+        "fill": 0.912
+      },
+      {
+        "scene": "k_bonus",
+        "text": "And it now knows the time too, kept far better than its own crystal could, by the atomic clocks in orbit. Your cheap phone just borrowed a clock in space.",
+        "start": 253.1,
+        "seconds": 8.69,
+        "window": 9.33,
+        "fill": 0.931
+      },
+      {
+        "scene": "k_einstein",
+        "text": "Those satellite clocks even have to be set to tick at a slightly different rate, because time itself runs differently up there, just as Einstein said.",
+        "start": 262.43,
+        "seconds": 8.07,
+        "window": 8.7,
+        "fill": 0.928
+      },
+      {
+        "scene": "k_why",
+        "text": "That's why at least 4 satellites are always kept above you. Three to find you, and one more to fix your clock.",
+        "start": 271.13,
+        "seconds": 5.96,
+        "window": 6.6,
+        "fill": 0.903
+      },
+      {
+        "scene": "k_many",
+        "text": "So a fix is really four satellites agreeing on one moment and one point. Your phone usually hears many more, and uses them all to tighten the dot.",
+        "start": 277.73,
+        "seconds": 8.09,
+        "window": 8.73,
+        "fill": 0.927
+      },
+      {
+        "scene": "tease4",
+        "text": "Four satellites, one dot. So why does the dot sometimes sit across the road, or inside a building?",
+        "start": 286.47,
+        "seconds": 5.58,
+        "window": 6.2,
+        "fill": 0.9
+      },
+      {
+        "scene": "e_open",
+        "text": "Start with the signal itself. The satellites' own share of the error is small: the system commits to keep it within 2 metres.",
+        "start": 292.67,
+        "seconds": 6.88,
+        "window": 7.53,
+        "fill": 0.914
+      },
+      {
+        "scene": "e_phone",
+        "text": "Yet a phone under open sky typically lands within about 4.9 metres. The rest is added on the way down and around your phone.",
+        "start": 300.2,
+        "seconds": 7.74,
+        "window": 8.37,
+        "fill": 0.925
+      },
+      {
+        "scene": "e_air",
+        "text": "Falling toward you, the signal crosses the charged upper air and the damp lower air, and both slow it a little, so each delay reads long.",
+        "start": 308.57,
+        "seconds": 7.37,
+        "window": 8.0,
+        "fill": 0.921
+      },
+      {
+        "scene": "e_canyon",
+        "text": "Now add a city. Between tall glass towers, a satellite's direct signal can be blocked, and its echo off a building arrives instead.",
+        "start": 316.57,
+        "seconds": 7.49,
+        "window": 8.13,
+        "fill": 0.921
+      },
+      {
+        "scene": "e_echo",
+        "text": "An echo travels a longer path, so it looks like a longer distance. The bubble grows too big.",
+        "start": 324.7,
+        "seconds": 5.22,
+        "window": 5.83,
+        "fill": 0.895
+      },
+      {
+        "scene": "e_drift",
+        "text": "Your phone solves with that wrong bubble, and the dot slides across the road, or jumps into the building opposite.",
+        "start": 330.53,
+        "seconds": 5.99,
+        "window": 6.57,
+        "fill": 0.912
+      },
+      {
+        "scene": "e_narrow",
+        "text": "It's worst in narrow streets between tall glass, where signals bounce back and forth before they reach you.",
+        "start": 337.1,
+        "seconds": 5.46,
+        "window": 6.1,
+        "fill": 0.895
+      },
+      {
+        "scene": "e_sky",
+        "text": "Under open sky, with satellites spread all over it, the wide spread keeps the errors small. In a street canyon, only a slice of sky is left.",
+        "start": 343.2,
+        "seconds": 8.34,
+        "window": 8.97,
+        "fill": 0.93
+      },
+      {
+        "scene": "e_help",
+        "text": "That's why your phone also leans on wifi and mobile towers nearby when the sky is hidden.",
+        "start": 352.17,
+        "seconds": 4.95,
+        "window": 5.57,
+        "fill": 0.889
+      },
+      {
+        "scene": "tease5",
+        "text": "So if the signal from space is good to a couple of metres, how do some receivers get down to centimetres?",
+        "start": 357.73,
+        "seconds": 5.35,
+        "window": 6.0,
+        "fill": 0.892
+      },
+      {
+        "scene": "v_open",
+        "text": "Go out to a field where a surveyor is marking a boundary. Their receiver hears two signals from each satellite, on two different frequencies.",
+        "start": 363.73,
+        "seconds": 7.46,
+        "window": 8.1,
+        "fill": 0.921
+      },
+      {
+        "scene": "v_iono",
+        "text": "The charged air slows the two by different amounts, so comparing them reveals the delay, and the receiver takes it out.",
+        "start": 371.83,
+        "seconds": 6.51,
+        "window": 7.07,
+        "fill": 0.921
+      },
+      {
+        "scene": "v_base",
+        "text": "But what about the rest of the error? Nearby, a base station sits on a spot whose position is already known exactly.",
+        "start": 378.9,
+        "seconds": 6.33,
+        "window": 6.97,
+        "fill": 0.908
+      },
+      {
+        "scene": "v_corr",
+        "text": "It sees the same errors at the same moment, works out how wrong each satellite looks from here, and broadcasts the corrections.",
+        "start": 385.87,
+        "seconds": 6.63,
+        "window": 7.27,
+        "fill": 0.912
+      },
+      {
+        "scene": "v_cm",
+        "text": "With those, the surveyor's receiver can pin its spot to within centimetres, close enough to steer a tractor straight down a row of crops.",
+        "start": 393.13,
+        "seconds": 7.02,
+        "window": 7.67,
+        "fill": 0.915
+      },
+      {
+        "scene": "v_network",
+        "text": "Farmers, builders and mapmakers use this every day, with networks of base stations sharing corrections across whole regions.",
+        "start": 400.8,
+        "seconds": 7.07,
+        "window": 7.73,
+        "fill": 0.915
+      },
+      {
+        "scene": "v_phone",
+        "text": "Newer phones listen on two frequencies too, which is part of why the dot has got steadier.",
+        "start": 408.53,
+        "seconds": 4.79,
+        "window": 5.43,
+        "fill": 0.882
+      },
+      {
+        "scene": "recap",
+        "text": "So that's one blue dot: clocks in space, delays turned into distances, bubbles that meet, and one extra satellite to fix your phone's clock.",
+        "start": 413.97,
+        "seconds": 8.27,
+        "window": 8.9,
+        "fill": 0.929
+      },
+      {
+        "scene": "back",
+        "text": "Next time the dot lands on your corner, remember: your phone didn't ask a satellite where you are. It listened to 4 clocks or more, and did the maths. Would you have guessed it never says a word?",
+        "start": 422.87,
+        "seconds": 9.82,
+        "window": 10.43,
+        "fill": 0.942
+      },
+      {
+        "scene": "loop",
+        "text": "And the moment you open the map again, it starts listening all over, and the blue dot drops back onto your street.",
+        "start": 433.3,
+        "seconds": 5.71,
+        "window": 6.37,
+        "fill": 0.896
+      }
+    ]
+  },
+  "durationSec": 442,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.2,
+    "lufs": -14.0,
+    "music_under_voice_db": 26.6,
+    "sfx_under_voice_db": 18.0
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "af_heart",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after 6 added beats: s_ground confirmed (master control at Schriever SFB, Colorado, run by US Space Force units; worldwide monitor sites; MCS estimates and uploads satellite clock corrections: gps.gov control segment, spaceforce.mil Schriever GPS fact sheet, PSU GEOG 862); r_rule, p_paper, k_many (receivers use all satellites in view), e_narrow (multipath, gps.gov: accuracy worsens near buildings), v_network (network RTK/CORS corrections) accurate; 8 GPS.gov facts, verify list and earlier fixes unchanged and confirmed; disclaimer present."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: the big problems from rounds 1-2 are fixed. s_where/s_ground now show large ground dishes on the Earth's curve turning toward the satellite above them, with the tracking line between. The k_open sign 'THE FOURTH CLOCK' is fully in frame. The Race column, the e_air layers, k_einstein and THREE BUBBLES were fixed in round 2. The description has all seven chapters and the disclaimer; length 442 s; layout_problems is empty.",
+        "[minor] s_where/s_ground 1:35-1:51: the uplink line and pulse are faint and the captions sit over the dishes' base; only two dishes stand for stations 'spread around the world'.",
+        "[minor] e_air 5:08-5:18: no packet is visible in the 50% and 90% motion frames.",
+        "[minor] k_einstein 4:23-4:32: the ground and orbit clocks only arrive in the last third, with small labels.",
+        "[minor] r_light: the middle of the beat is still ticks only. The Orbit set appears in 8 beats and Street in 13 (craft notes). Mean audio is -16.2 dB (target about -18). Thumbnail A is readable small and matches the hook; B 'THE SECRET CLOCK' is the stronger click.",
+        "fingerprint: f04f48c26fc67a6b.7d73c1f13aa609e0"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-18T03:23:01.000955+00:00",
+      "finishedAt": "2026-12-18T03:23:01.000955+00:00",
+      "notes": [
+        "style.bpm must be 60–66 for datahall"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-18T03:23:04.799047+00:00",
+      "finishedAt": "2026-12-18T03:23:04.799047+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-18T03:28:21.249365+00:00",
+      "finishedAt": "2026-12-18T03:28:21.249365+00:00",
+      "notes": [
+        "beat 'hook2'.params.moments[6].do contains a typed number; use a placeholder: 'msg2'",
+        "note: 5 questions in about 382 s of speech; at least 12 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+        "note: beat 'route': a \"Here's the game\" / \"Let's…\" warm-up is a line the channel has used too often; say it a new way",
+        "note: beat 'tease1' opens like a line in one of the last scripts ('so what does'): new words",
+        "note: beat 'p_two' opens like a line in one of the last scripts ('one of them'): new words",
+        "note: beat 'e_air' opens like a line in one of the last scripts ('on the way'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-18T03:28:43.385919+00:00",
+      "finishedAt": "2026-12-18T03:28:43.385919+00:00",
+      "notes": [
+        "beat 'hook3'.params.moments[8].do contains a typed number; use a placeholder: 'line4'",
+        "note: beat 's_where' opens like a line in one of the last scripts ('and how does'): new words",
+        "note: beat 'k_light' opens like a line in one of the last scripts ('why does a'): new words",
+        "note: beat 'k_unknown' opens like a line in one of the last scripts ('so what does'): new words",
+        "note: beat 'e_air' opens like a line in one of the last scripts ('coming down the'): new words",
+        "note: beat 'e_canyon' opens like a line in one of the last scripts ('and in the'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-18T03:28:48.517545+00:00",
+      "finishedAt": "2026-12-18T03:28:48.517545+00:00",
+      "notes": [
+        "beat 'tease1'.params.moments[2].do contains a typed number; use a placeholder: 'pulse1'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-18T03:28:52.763676+00:00",
+      "finishedAt": "2026-12-18T03:28:52.763676+00:00",
+      "notes": [
+        "beat 'k_fourth'.params.moments[3].do contains a typed number; use a placeholder: 'sat4'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-18T03:28:55.691327+00:00",
+      "finishedAt": "2026-12-18T03:28:55.691327+00:00",
+      "notes": [
+        "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-18T03:30:51.323630+00:00",
+      "finishedAt": "2026-12-18T03:30:51.323630+00:00",
+      "notes": [
+        "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-18T03:57:31.001428+00:00",
+      "finishedAt": "2026-12-18T03:57:31.001428+00:00",
+      "notes": [
+        "o_planes: 'with the slots in each ring evenly spaced' is false, and the picture ('one ring's satellites show equal spacing') draws it. GPS.gov says the six PLANES are equally spaced; the slots within a plane are not: GPS SPS Performance Standard 2020 (gps.gov), Table 3.2-1, plane A arguments of latitude 13.22/133.20/239.54/343.09 deg = gaps of about 120, 106, 104 and 30 deg. Fix: 'six tilted rings, evenly spaced round the Earth, four main slots in each, placed so they never bunch up over one side', and show unequal in-ring spacing (or don't show spacing).",
+        "p_catch: 'those three bubbles almost never meet at one point. They miss each other, by a lot' (picture: a red triangle between their crossing points) is wrong in 3D. With a common clock error every distance is off by the same amount, and three spheres still cross at two points, one near the ground; the fix is simply in the wrong place. It is the FOURTH bubble that fails to pass through it, which is what k_snap correctly solves. The red triangle is the 2D-circles picture. Fix e.g.: 'Except it isn't. With your phone's clock off, all three distances are wrong by the same amount, so the bubbles meet at the wrong spot, maybe blocks away. And a fourth satellite's bubble would miss it.' Redraw p_catch as the point sitting off the true corner (and/or a fourth bubble missing it), not three bubbles failing to meet. tease3, k_unknown, k_fourth, k_snap can stay."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-18T03:59:26.981355+00:00",
+      "finishedAt": "2026-12-18T03:59:26.981355+00:00",
+      "notes": [
+        "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-18T04:06:39.945419+00:00",
+      "finishedAt": "2026-12-18T04:06:39.945419+00:00",
+      "notes": [
+        "Re-review after revision: all 8 GPS.gov facts confirmed on gps.gov/space-segment and gps.gov/gps-accuracy (24 sats 95%, 6 planes, ~20,200 km, 2 orbits/day, >=4 in view, 4.9 m phone, 2.0 m URE 95%); verify list met (receive-only: NAVCEN 1991 Navstar user overview + PSU GEOG 862; 4th satellite for clock: PSU GEOG 862; no current sat count, no Wikipedia); o_planes now true and drawn at SPS PS Table 3.2-1 slot angles; p_catch now correct 3D pseudorange picture; back/e_phone/e_sky/k_bonus wording fixed; disclaimer present."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-18T04:23:11.737568+00:00",
+      "finishedAt": "2026-12-18T04:23:11.737568+00:00",
+      "notes": [
+        "8 figures computed from inputs; 8 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-18T04:29:10.215163+00:00",
+      "finishedAt": "2026-12-18T04:29:10.215163+00:00",
+      "notes": [
+        "Re-review after 6 added beats: s_ground confirmed (master control at Schriever SFB, Colorado, run by US Space Force units; worldwide monitor sites; MCS estimates and uploads satellite clock corrections: gps.gov control segment, spaceforce.mil Schriever GPS fact sheet, PSU GEOG 862); r_rule, p_paper, k_many (receivers use all satellites in view), e_narrow (multipath, gps.gov: accuracy worsens near buildings), v_network (network RTK/CORS corrections) accurate; 8 GPS.gov facts, verify list and earlier fixes unchanged and confirmed; disclaimer present."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-18T04:28:38.595966+00:00",
+      "finishedAt": "2026-12-18T05:14:44.913886+00:00",
+      "notes": [
+        "fingerprint: 38549bf2bda1c459.39cdb4af0f3e8aec",
+        "thumbnails: thumbnail A: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail B: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "thumbnails: thumbnail C: rate it, `score` 1-10 and `why` (would a viewer pick it over the hits next to it in python -m renderer.thumbs feed?)",
+        "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T05:22:49.505471+00:00",
+      "finishedAt": "2026-12-18T06:08:28.161795+00:00",
+      "notes": [
+        "fingerprint: c3bfa740af1484cc.3a21a8da8d969510",
+        "442 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-18T06:11:29.810894+00:00",
+      "finishedAt": "2026-12-18T06:11:29.810894+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-18T06:12:25.200543+00:00",
+      "finishedAt": "2026-12-18T06:12:25.200543+00:00",
+      "notes": [
+        "[script] 1:35-1:51 s_where + s_ground (Sat): four sentences about control stations on the ground, a ground track, Space Force in Colorado, checking clocks play over a bare Earth curve and starfield with a speck of a satellite; no dish, no station, no uploaded orbit is visible in the stills (AI-slop rule S, picture doesn't tell the line). Show the ground dishes round the Earth, the Colorado centre and the pulse up to the satellite, framed big enough to read.",
+        "[script] 2:03-2:08 r_light and 5:08-5:18 e_air (Race): once the packet has passed, the frame is only white height ticks on purple/starfield; the satellite, the phone and the air layers are out of frame, so 'charged upper air and damp lower air both slow it' and 'long enough for a good clock to measure it' are told over a near-empty frame. Keep the packet, both air layers (labelled) and the ghost packet in shot for the whole beat.",
+        "[script] 4:23-4:32 k_einstein (Clocks): three blank pale disks on a board plus a clock edge; the ground clock and the raised satellite clock drifting apart (params.shows) never appear, and nothing on screen says 'different rate' on mute. Show the two clocks, one raised, their hands visibly drifting apart, with labels.",
+        "[scene] 2:45 p_open chapter tag 'THREE BUBBLES' is clipped by the left edge and crossed by bubble lines; 3:30 k_open chapter tag reads 'THE FOURT' (cut off behind the phone). Chapter tag must sit clear of edges and in front of the set.",
+        "[minor] k_unknown 3:57: the four slots are empty rings in the first frame and the question-mark clock token is never visible; then two frames of the phone map close-up.",
+        "[minor] Orbit set used in 8 beats and Street in 13; craft notes already flag 3 Street beats in a row (tease3 onward medium shots, 30 s without a close-up).",
+        "[minor] audio mean -16.2 dB (target about -18); peak -1.0 ok. Length 442 s within 420-480.",
+        "[minor] thumbnail A ('IT SENDS NOTHING', phone with satellites) reads at small size and matches the hook; B 'THE SECRET CLOCK' is the stronger click for this title; pick a is acceptable. Description has the disclaimer; chapters list only '0:00 Intro' - ship must fill all seven."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T06:35:15.172301+00:00",
+      "finishedAt": "2026-12-18T07:25:54.148572+00:00",
+      "notes": [
+        "fingerprint: f04f48c26fc67a6b.ad96a6e393f6eb18",
+        "442 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-18T07:26:45.736219+00:00",
+      "finishedAt": "2026-12-18T07:26:45.736219+00:00",
+      "notes": [
+        "[script] round 2, still open: 1:35-1:51 s_where + s_ground (Sat): the re-rendered stills (preview 1:40, 1:45; motion rows at 10/50/90%) still show a bare Earth curve and starfield with a speck of a satellite at the top and one white dome half cut off by the bottom edge under the captions. No row of ground dishes around the Earth, no Colorado control centre, no pulse up to the satellite and no orbit upload is visible, so four sentences still play over a near-empty frame (rule S). Frame the dishes large in the middle of the shot with the uplink pulse reaching the satellite.",
+        "[scene] round 2, still open: 3:30 k_open chapter sign reads 'THE FOURTH CLOC': the sign runs off the right edge of the frame. Move it left or shrink it so the whole sign is inside the frame. (THREE BUBBLES at 2:45 is fixed.)",
+        "[minor] e_air 5:08-5:18: the layers are now drawn and labelled, but no packet is visible in the 50% and 90% motion frames; make sure one is always on screen.",
+        "[minor] k_einstein 4:23-4:32: the ON THE GROUND / IN ORBIT clocks only appear in the last third, and their labels are small; the first two-thirds are still three blank disks.",
+        "[minor] r_light 2:03-2:08: the middle of the beat is still ticks only; the cut to the phone on landing works.",
+        "[minor] the description now lists all seven chapters; the disclaimer is present; length 442 s; mean audio -16.2 dB."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T07:48:35.232073+00:00",
+      "finishedAt": "2026-12-18T08:42:25.267840+00:00",
+      "notes": [
+        "fingerprint: f04f48c26fc67a6b.7d73c1f13aa609e0",
+        "442 s, ocean/datahall (preview only)",
+        "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-18T08:42:57.260226+00:00",
+      "finishedAt": "2026-12-18T08:42:57.260226+00:00",
+      "notes": [
+        "Round 3: the big problems from rounds 1-2 are fixed. s_where/s_ground now show large ground dishes on the Earth's curve turning toward the satellite above them, with the tracking line between. The k_open sign 'THE FOURTH CLOCK' is fully in frame. The Race column, the e_air layers, k_einstein and THREE BUBBLES were fixed in round 2. The description has all seven chapters and the disclaimer; length 442 s; layout_problems is empty.",
+        "[minor] s_where/s_ground 1:35-1:51: the uplink line and pulse are faint and the captions sit over the dishes' base; only two dishes stand for stations 'spread around the world'.",
+        "[minor] e_air 5:08-5:18: no packet is visible in the 50% and 90% motion frames.",
+        "[minor] k_einstein 4:23-4:32: the ground and orbit clocks only arrive in the last third, with small labels.",
+        "[minor] r_light: the middle of the beat is still ticks only. The Orbit set appears in 8 beats and Street in 13 (craft notes). Mean audio is -16.2 dB (target about -18). Thumbnail A is readable small and matches the hook; B 'THE SECRET CLOCK' is the stronger click.",
+        "fingerprint: f04f48c26fc67a6b.7d73c1f13aa609e0"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-18T08:43:50.087642+00:00",
+      "finishedAt": "2026-12-18T14:36:08.482233+00:00",
+      "notes": [
+        "render.ts video failed:\nprogress 0.68\nprogress 0.70\nprogress 0.72\nprogress 0.74\nprogress 0.76\nprogress 0.78\nprogress 0.80\n[Tab 0, node_modules/its-fine/dist/index.js:64] TypeError: Cannot read properties of null (reading 'alpha')\n    at EffectComposer.addPass (http://localhost:3000/bundle.js:297009:63)\n    at http://localhost:3000/bundle.js:283535:50\n    at Gg (http://localhost:3000/bundle.js:280431:471)\n    at $g (http://localhost:3000/bundle.js:280449:148)\n    at Yg (http://localhost:3000/bundle.js:280448:450)\n    at Yg (http://localhost:3000/bundle.js:280448:346)\n    at Xg (http://localhost:3000/bundle.js:280447:456)\n    at Th (http://localhost:3000/bundle.js:280475:86)\n    at Nh (http://localhost:3000/bundle.js:280473:394)\n    at Eh (http://localhost:3000/bundle.js:280463:227)\n[Tab 0, node_modules/its-fine/dist/index.js:64] TypeError: Cannot read properties of null (reading 'alpha')\n    at EffectComposer.addPass (http://localhost:3000/bundle.js:297009:63)\n    at http://localhost:3000/bundle.js:283535:50\n    at Gg (http://localhost:3000/bundle.js:280431:471)\n    at $g (http://localhost:3000/bundle.js:280449:148)\n    at Yg (http://localhost:3000/bundle.js:280448:450)\n    at Yg (http://localhost:3000/bundle.js:280448:346)\n    at Xg (http://localhost:3000/bundle.js:280447:456)\n    at Th (http://localhost:3000/bundle.js:280475:86)\n    at Nh (http://localhost:3000/bundle.js:280473:394)\n    at Eh (http://localhost:3000/bundle.js:280463:227)\nTypeError: Cannot read properties of null (reading 'alpha')\n    at EffectComposer.addPass (http://localhost:3000/bundle.js:297009:63)\n    at http://localhost:3000/bundle.js:283535:50\n    at Gg (http://localhost:3000/bundle.js:280431:471)\n    at $g (http://localhost:3000/bundle.js:280449:148)\n    at Yg (http://localhost:3000/bundle.js:280448:450)\n    at Yg (http://localhost:3000/bundle.js:280448:346)\n    at Xg (http://localhost:3000/bundle.js:280447:456)\n    at Th (http://localhost:3000/bundle.js:280475:86)\n    at Nh (http://localhost:3000/bundle.js:280473:394)\n    at Eh (http://localhost:3000/bundle.js:280463:227)"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-18T14:40:22.921346+00:00",
+      "finishedAt": "2026-12-18T16:40:05.095955+00:00",
+      "notes": [
+        "442 s, ocean/datahall, peak -1.0 dB, mean -16.2 dB",
+        "note: four shots in a row open medium (from 'tease3'): vary the shot size",
+        "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: set 'a city street corner at night: a café table on the pavement with a phone propped on it, a map open on its screen, glass towers on both sides, a clear sky above' in 3 shots in a row: move the story somewhere else"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-18T16:40:58.562178+00:00",
+      "finishedAt": "2026-12-18T16:40:58.562178+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-L-20261218-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/L-20261218-21"
+  },
+  "thumbnails": [
+    {
+      "file": "thumbnail.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "INSIDE: the familiar phone opened up, its map and blue dot lit and its little clock crystal glowing, with signal lines from three satellites converging on it",
+      "score": 8,
+      "why": "1,2,3,4,5,6,8,10 = 8; missed 7 (the three satellites at the top go soft in the depth of field and read as glows) and 9 (a satellite glow sits near the top edge). In the feed it is the only phone shown opened with its map lit, and IT SENDS NOTHING states the myth the hook busts without giving the answer",
+      "picked": true
+    },
+    {
+      "file": "thumbnail-b.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "one labelled secret: one GPS satellite drawn huge over the Earth's curve, its side panel open on the glowing clock cabinet, a ring round the clocks",
+      "score": 7,
+      "why": "1,4,5,6,7,8,9,10 = 8 minus the focal point: missed 2 (the body fills about a third, the wings run off the frame edge-on) and 3 (at phone size the ring's clock lights are a thin line). THE SECRET CLOCK pairs well with the title, but the subject is weaker than A's phone",
+      "picked": false
+    },
+    {
+      "file": "thumbnail-c.png",
+      "angle": null,
+      "layout": "custom",
+      "pattern": "scale shock: a tiny blue dot on a night city grid under the huge see-through bubbles of four satellites that all cross at it",
+      "score": 7,
+      "why": "1,2,4,5,6,8,9,10 = 8 minus one: missed 3 (at 168 px the rings tangle and the blue dot is small) and 7 (a ring tangle reads like the busy AI explainers beside it). True to the video's centre picture, four bubbles meeting at one dot",
+      "picked": false
+    }
+  ],
+  "thumbnailModel": {
+    "pattern": "INSIDE: the familiar phone opened up, its map and blue dot lit and its little clock crystal glowing, with signal lines from three satellites converging on it",
+    "references": [
+      "8j8YRYgT0Kc",
+      "FU_pY2sTwTA",
+      "p2BxAu6WZI8"
+    ]
+  }
+}
