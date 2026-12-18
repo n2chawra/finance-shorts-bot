@@ -202,6 +202,26 @@
       "status": "new",
       "route": "experiment",
       "priority": "normal"
+    },
+    {
+      "id": "fact-review-factbook-archives-gone",
+      "date": "2026-12-19",
+      "area": "pipeline",
+      "title": "Fact reviewer: the Factbook's cia.gov archived editions now redirect too",
+      "change": "In generator/prompts/fact_reviewer.md 'Retired sources', replace the rule that a Factbook fact is confirmed on cia.gov/the-world-factbook/about/archives/<year>/...: those pages now 302 to a farewell story (checked 2026-12-19 for 2024 and 2025). Confirm a Factbook fact on a web.archive.org snapshot of the Factbook dated before 4 Feb 2026, or on github.com/factbook/factbook.json, or by web search (two reputable outlets) as for any unreachable page; and stop failing a facts[].url that is a pre-sunset web.archive.org snapshot.",
+      "evidence": [
+        "https://www.cia.gov/the-world-factbook/about/archives/2025/field/coastline/",
+        "https://www.cia.gov/stories/story/spotlighting-the-world-factbook-as-we-bid-a-fond-farewell/",
+        "http://web.archive.org/web/20260117065203/https://www.cia.gov/the-world-factbook/field/coastline/"
+      ],
+      "expectedEffect": "Factbook-only datasets (coastline, land borders) stop failing fact review on a dead link; the 2026-12-19 coastline topic can pass.",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "None: the values are the Factbook's own final edition.",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal"
     }
   ]
 }
