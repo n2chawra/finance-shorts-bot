@@ -1,0 +1,16 @@
+{
+  "agent": "studio",
+  "day": "2026-12-18",
+  "startedAt": "2026-12-18T04:06:19Z",
+  "finishedAt": "2026-12-18T04:12:16Z",
+  "summary": "No long video today: state said make one (L-20261218-11, 2 of 3 for week 51), but every long format was blocked.",
+  "decision": "blocked",
+  "why": "long_map_history was due, but both its topics cite Wikipedia (not allowed by the profile). long_world_rule (highest-mountain topic) failed check-plan: told in the last video. long_elimination (elevation topic) can't compute its rounds: the 'elimination' maths kind is still only on the unmerged branch claude/factbook-tables-1797229635 (number-check fails even on L-20261214-11). Re-citing the Saudi facts wasn't possible: Britannica, Saudipedia, SPA and QDL are unreachable here, and auto mode stopped citing pages that weren't opened.",
+  "findings": [
+    {"title": "Elimination maths missing on main", "detail": "renderer/models/maths.py has no 'elimination' kind; number-check on L-20261214-11 fails with it. Owner merge needed."},
+    {"title": "Map-history feed has no usable topic", "detail": "Saudi Arabia (high) and Siam are blocked for Wikipedia facts; queued for Scout to re-source (longform/backlog.json geo-long-resource-map-history)."}
+  ],
+  "changes": [],
+  "nextCheck": "2026-12-19",
+  "links": [{"label": "Notifications", "url": "channels/geography-maps-geopolitical-mysteries/notifications/studio.json"}]
+}

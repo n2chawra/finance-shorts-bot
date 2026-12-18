@@ -1,10 +1,17 @@
 {
   "notifications": [
     {
-      "key": "merge-factbook-fix",
+      "key": "long-gap-2026-12-18",
       "severity": "warning",
+      "title": "No long video for Saturday 19 Dec: every long format was blocked",
+      "detail": "Week 51 has 2 of 3 long videos. long_map_history was due but its only topics (Saudi Arabia, Siam) cite Wikipedia, which this channel's profile doesn't allow; long_world_rule was told last and can't run twice in a row; long_elimination needs the unmerged elimination maths. Studio tried to re-cite the Saudi facts, but this session can't open Britannica, Saudipedia, the SPA or the Qatar Digital Library, and auto mode (rightly) stopped citing pages that weren't read.",
+      "fix": "1. Merge branch claude/factbook-tables-1797229635 (see merge-factbook-fix): the next Studio run can then make the elevation elimination video. 2. Optional: in claude.ai/code, allow www.britannica.com, saudipedia.com and www.spa.gov.sa in the geography routines' environment so map-history facts can be re-sourced. 3. Optional: run Studio again by hand today after step 1 to fill Saturday's slot."
+    },
+    {
+      "key": "merge-factbook-fix",
+      "severity": "critical",
       "title": "Merge the Factbook-tables fix by hand (Studio may not push generator code)",
-      "detail": "Branch claude/factbook-tables-1797229635 adds generator/factbook.py (per-country tables from the Factbook's public-domain GitHub copy, which the routines can reach while cia.gov is blocked) and the `elimination` maths kind that today's long video L-20261214-11 uses for every round count. Until it is merged, re-rendering that video on main fails (publishing doesn't need a re-render), and future elimination videos can't compute their rounds.",
+      "detail": "Branch claude/factbook-tables-1797229635 adds generator/factbook.py and the `elimination` maths kind. It is still not on main, so elimination long videos can't compute their rounds: on 2026-12-18 it cost a long video (Saturday 19 Dec's slot), because the other two long formats were blocked too (world-rule ran last; both map-history topics cite Wikipedia). A ready elimination topic is waiting: 'If Your Country Is Too Low, It's Deleted' (mean elevation, Factbook table attached).",
       "fix": "1. Review and merge branch claude/factbook-tables-1797229635 into main (2 commits, tests pass: 482). 2. Ignore the older claude/factbook-tables-1797221917 (same work before a rebase). 3. Optional: delete the backup branch claude/studio-L-20261214-11-wip-1797223646."
     },
     {
@@ -13,13 +20,6 @@
       "title": "Allow www.cia.gov and YouTube's image host for fuller checks",
       "detail": "The fact reviewer confirmed the Factbook values by search because www.cia.gov is blocked, and the thumbnail reference sheet couldn't run because www.youtube.com and i.ytimg.com are blocked. Nothing is stopped by this now.",
       "fix": "1. In claude.ai/code, open the environment used by the geography routines -> Network access. 2. Allow www.cia.gov, www.youtube.com and i.ytimg.com (or full access)."
-    },
-    {
-      "key": "thumbs-l-20261216-11",
-      "severity": "info",
-      "title": "Check the thumbnail of L-20261216-11",
-      "detail": "Studio picked A ('Russia shrank': Russia shrunk and crying inside its huge dashed outline, 8/10); QA would click A too. B ('Bigger than China') is weak: Papua New Guinea reads small. C ('Airport giant') is a shocked face beside the swollen US (7/10). The reference sheet couldn't run (YouTube is blocked here), so they were designed from the channel's own long thumbnails.",
-      "fix": "1. On the dashboard open L-20261216-11 and use 'Pick the thumbnail' if you prefer C. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
     }
   ]
 }
