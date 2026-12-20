@@ -8,6 +8,7 @@ const PAGES: [string, RegExp][] = [
   ["/analytics", /Analytics/], ["/study", /Study/], ["/growth", /Growth loop/], ["/agents", /Agents/], ["/notifications", /Notifications/],
   ["/feedback", /Feedback/], ["/settings", /Settings/], ["/channels", /Channels/], ["/scorecard", /Scorecard/],
   ["/portfolio", /All channels/], ["/long", /Long videos/], ["/categories", /Categories/],
+  ["/facebook", /Facebook/], ["/all-facebook", /All Facebook pages/],
 ];
 
 const IGNORED = [/Download the React DevTools/, /ToggleGroup is changing from uncontrolled/];
@@ -238,6 +239,17 @@ test("calendar plans long videos on their own days and time", async ({ page }) =
     text += (await cells.allTextContents()).join(" ");
   }
   expect(text).toContain("20:07");
+});
+
+test("calendar puts 'Next up' above the month on a phone, beside it on a desktop", async ({ page, isMobile }) => {
+  await signIn(page);
+  await page.goto("/calendar");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Calendar/, { timeout: 30_000 });
+  const next = await page.getByRole("heading", { name: "Next up" }).boundingBox();
+  const month = await page.getByText("Week", { exact: true }).boundingBox();
+  expect(next && month).toBeTruthy();
+  if (isMobile) expect(next!.y).toBeLessThan(month!.y);   // a phone's grid shows only dots: the list answers "what goes out next" first
+  else expect(next!.x).toBeGreaterThan(month!.x + month!.width);  // desktop keeps the side column, right of the grid's Week column
 });
 
 test("video page calls a due slot due, not minutes ago", async ({ page }) => {

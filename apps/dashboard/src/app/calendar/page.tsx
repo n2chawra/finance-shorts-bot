@@ -209,7 +209,8 @@ export default function CalendarPage() {
           </div>
         </Card>
 
-        <div className="flex flex-col gap-5">
+        {/* phones: the side column dissolves into the page grid so "Next up" sits above the month (the grid shows only dots there) */}
+        <div className="contents lg:flex lg:flex-col lg:gap-5">
           <Card title={new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${selected}T00:00:00Z`))}>
             {pickedGaps.map((g) => (
               <p key={`gap-${g.format}`} className="mb-4 rounded-lg border border-dashed border-warning/60 bg-warning-soft px-3 py-2.5 text-[13px] text-warning-text">
@@ -235,7 +236,7 @@ export default function CalendarPage() {
               </ul>
             ) : !pickedGaps.length && <Empty icon={CalendarDays}>No upload on this day.</Empty>}
           </Card>
-          <Card title="Next up" description="The next uploads and open slots, whatever the month">
+          <Card title="Next up" description="The next uploads and open slots, whatever the month" className="max-lg:order-first">
             {nextUp.length ? (
               <ol data-testid="next-up" className="flex flex-col gap-1">
                 {nextUp.map((n) => (
