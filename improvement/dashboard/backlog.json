@@ -1278,7 +1278,12 @@
       "detail": "On a phone the grid shows only dots and the Next up list sits two screens down. Social calendars (Mintlify's, Sked's rebuilt calendar) fall back to a list on mobile. Ordering the card first at phone width answers 'what goes out next' without scrolling; desktop unchanged.",
       "page": "calendar",
       "found": "2026-12-11",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-20",
+      "lastTouched": {
+        "apps/dashboard/src/app/calendar/page.tsx": "2026-12-20",
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-20"
+      }
     },
     {
       "id": "overview-anim-trend-bands",
@@ -1410,10 +1415,14 @@
       "id": "facebook-pages-not-in-smoke-sweep",
       "kind": "bug",
       "title": "/facebook and /all-facebook are not in the smoke test's every-page sweep",
-      "detail": "PAGES in e2e/smoke.spec.ts skips both Facebook pages. They can't be added as is: sample Reels use ids like v-sample-1 that have no thumbnail file, so every thumbnail logs a 404 console error (8 on /facebook, 4 on /all-facebook). Fix: give sample Reels a thumbnailUrl (sample art, as store.sample.ts does) or have the page use the video's thumbnailUrl, then add both pages to PAGES.",
+      "detail": "PAGES in e2e/smoke.spec.ts skips both Facebook pages. They can't be added as is: sample Reels use ids like v-sample-1 that have no thumbnail file, so every thumbnail logs a 404 console error (8 on /facebook, 4 on /all-facebook). Fix: give sample Reels a thumbnailUrl (sample art, as store.sample.ts does) or have the page use the video's thumbnailUrl, then add both pages to PAGES. 2026-12-20: the every-page test already serves a sample picture for every /api/media request, so both pages pass as they are; added to PAGES.",
       "page": "facebook",
       "found": "2026-12-18",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-20",
+      "lastTouched": {
+        "apps/dashboard/e2e/smoke.spec.ts": "2026-12-20"
+      }
     },
     {
       "id": "social-calendar-on-calendar",
