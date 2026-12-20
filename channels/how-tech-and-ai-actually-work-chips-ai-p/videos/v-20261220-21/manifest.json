@@ -1,0 +1,506 @@
+{
+  "id": "v-20261220-21",
+  "createdAt": "2026-12-20T22:25:56.140312+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How an iPhone keeps a photo still by sliding its camera sensor against your shaking hand",
+    "category": "phones",
+    "reach": "global",
+    "feed_id": "2026-12-09-iphone-sensor-shift",
+    "facets": {
+      "visible": "motion",
+      "users": "everyone",
+      "scale": "handheld",
+      "odd": true,
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "A camera sensor that dances against your shaking hand"
+  },
+  "title": "What Moves Inside an iPhone's Camera When You Shake?",
+  "description": "Your hand shakes, the photo doesn't. What is moving inside the camera?\nThe iPhone's sensor-shift stabilisation in 3D: the sensor slides against every wobble of your hand instead of the lens.\nSources: Apple.\nAnimations are simplified illustrations, not exact to scale.\n\nLogo: Original: Rob Janoff, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Apple_logo_grey.svg)",
+  "hashtags": [
+    "#Shorts",
+    "#iPhone",
+    "#Camera",
+    "#HowItWorks",
+    "#Tech"
+  ],
+  "hookStyle": "question",
+  "cta": "Lens or sensor: which would you rather move?",
+  "seed": 38417,
+  "style": {
+    "palette": "sky",
+    "genre": "datahall",
+    "key": "B",
+    "bpm": 66,
+    "look": {
+      "stage": "studio",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Apple's iPhone stays sharp in shaky hands. How?",
+        "start": 0.4,
+        "seconds": 3.6,
+        "window": 4.1,
+        "fill": 0.878
+      },
+      {
+        "scene": "sensor",
+        "text": "The sensor itself. The chip that catches the light slides the other way, against every wobble of your hand.",
+        "start": 4.4,
+        "seconds": 5.69,
+        "window": 6.13,
+        "fill": 0.928
+      },
+      {
+        "scene": "smear",
+        "text": "At night, the camera collects light for longer. Any shake drags that light across the chip, and the photo smears.",
+        "start": 10.53,
+        "seconds": 5.84,
+        "window": 6.47,
+        "fill": 0.903
+      },
+      {
+        "scene": "gyro",
+        "text": "Which way should it slide? A gyroscope feels your hand tip, and tiny magnet motors push the sensor back, as far as the picture would drift.",
+        "start": 17.0,
+        "seconds": 7.57,
+        "window": 8.03,
+        "fill": 0.943
+      },
+      {
+        "scene": "versus",
+        "text": "Most other phones swing the lens. In 2020, Apple started moving the sensor instead, and a year on said no other smartphone had it.",
+        "start": 25.03,
+        "seconds": 7.76,
+        "window": 8.2,
+        "fill": 0.946
+      },
+      {
+        "scene": "bigger",
+        "text": "That same moving chip was 47% larger than before, for what Apple calls an 87% improvement in low light.",
+        "start": 33.23,
+        "seconds": 6.93,
+        "window": 7.5,
+        "fill": 0.924
+      },
+      {
+        "scene": "payoff",
+        "text": "Its pixels are just 1.7 micrometres wide, far thinner than a hair, so a tremor you can't feel smears across them. The sensor slides to catch every one, and your photo stays sharp.",
+        "start": 40.73,
+        "seconds": 10.48,
+        "window": 10.97,
+        "fill": 0.955
+      },
+      {
+        "scene": "loop",
+        "text": "Lens or sensor: which would you rather move? In sensor-shift iPhones, it's the sensor, every time you shake.",
+        "start": 51.7,
+        "seconds": 5.99,
+        "window": 6.4,
+        "fill": 0.936
+      }
+    ]
+  },
+  "durationSec": 58,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.5,
+    "lufs": -15.9,
+    "music_under_voice_db": 25.2,
+    "sfx_under_voice_db": 18.6
+  },
+  "experiments": {
+    "tech-figure-close-first": "off"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after length cuts: facts unchanged (47%, 1.7um, 87% on Apple Newsroom 13 Oct 2020; sensor-shift introduced in 12 Pro Max / no other smartphone on Apple Newsroom Sep 2021); loop still limited to sensor-shift iPhones, bigger still 'that same chip', versus hedged 'Most other phones'; no new claims. Style note: payoff 'a tremor you can't feel smears across them' lost its object (light)."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: both big problems fixed. versus shows the lens barrel swinging over a still sensor against the sensor sliding under a still lens; bigger grows the chip past its pink ghost on 'larger', and the 47% and 87% tags are readable, clear of captions, tags and photons.",
+        "[minor] 36.2-40.7 s bigger: the ILLUSTRATION tag leaves for the last ~4.5 s of the beat; keep the disclosure tag on screen and place figure tags beside it instead.",
+        "[minor] 28.6-30 s versus: the white outline round the barrel is still very bright for its first second before it dims; at 32.7 s the Data tag covers the end of the SENSOR label.",
+        "[minor] earlier minors stand: line-2 sensor chip on the small side, payoff hair reads as a copper coil, loop labels half hidden, phone back changes colour.",
+        "fingerprint: e631f36d80cc850b.d1635aa0a7048551"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-20T17:18:15.540672+00:00",
+      "finishedAt": "2026-12-20T17:18:15.540672+00:00",
+      "notes": [
+        "title opens with 'why doesn t', already used by v-20261215-21",
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"28\"} (from `improvement.arms assign --video <id> --story gadget_inside`)",
+        "note: topic fit: users=everyone keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:18:20.888414+00:00",
+      "finishedAt": "2026-12-20T17:18:20.888414+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: users=everyone keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-20T17:21:40.145800+00:00",
+      "finishedAt": "2026-12-20T17:21:40.145800+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "the hook's first sentence names no famous person or company and no figure (got \"Your hand shakes, but your iPhone's night photo comes out sharp.\"): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\""
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:21:53.467858+00:00",
+      "finishedAt": "2026-12-20T17:21:53.467858+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-20T17:24:21.255330+00:00",
+      "finishedAt": "2026-12-20T17:24:21.255330+00:00",
+      "notes": [
+        "beat 'payoff'.events.smears: no word 'smears' in this beat's spoken line",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:24:34.154421+00:00",
+      "finishedAt": "2026-12-20T17:24:34.154421+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'gyro' opens like a line in one of the last scripts ('but how does'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:24:40.736597+00:00",
+      "finishedAt": "2026-12-20T17:24:40.736597+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: beat 'gyro' opens like a line in one of the last scripts ('but how does'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:24:50.831936+00:00",
+      "finishedAt": "2026-12-20T17:24:50.831936+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:25:13.619960+00:00",
+      "finishedAt": "2026-12-20T17:25:13.619960+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:25:38.458348+00:00",
+      "finishedAt": "2026-12-20T17:25:38.458348+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:30:57.542565+00:00",
+      "finishedAt": "2026-12-20T17:30:57.542565+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:32:56.314288+00:00",
+      "finishedAt": "2026-12-20T17:32:56.314288+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T17:41:29.666222+00:00",
+      "finishedAt": "2026-12-20T17:41:29.666222+00:00",
+      "notes": [
+        "loop beat: 'In your iPhone, it's the sensor, every time your hand shakes.' is false for many iPhones viewers hold. Sensor-shift OIS came only on the iPhone 12 Pro Max in 2020 (iPhone 12, 12 mini, 12 Pro and older models move the lens), and Apple's own iPhone 16e spec sheet lists plain optical image stabilization, not sensor-shift (MacRumors and GSMArena agree). Limit it to the models that have it, e.g. 'In iPhones with sensor-shift, it's the sensor...'. The title 'What Moves Inside Your iPhone...' and the topic's why_now line ('every iPhone since the 12 Pro Max') make the same overclaim.",
+        "bigger beat: 'Then Apple made that moving chip 47% larger than before' gets the order wrong. The 47% larger sensor with 1.7um pixels and the 87% low-light figure arrived in the same phone and the same launch as sensor-shift (iPhone 12 Pro Max, Apple Newsroom 13 Oct 2020). Coming after 'a year on, Apple said...', 'Then' tells viewers it was a later upgrade. Say it came with it, e.g. 'That same moving chip was 47% larger than the one before...'."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:42:05.191886+00:00",
+      "finishedAt": "2026-12-20T17:42:05.191886+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: users=everyone keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:42:06.318331+00:00",
+      "finishedAt": "2026-12-20T17:42:06.318331+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:44:22.368936+00:00",
+      "finishedAt": "2026-12-20T17:44:22.368936+00:00",
+      "notes": [
+        "Re-review after fixes: 47%, 1.7um, 87% confirmed on Apple Newsroom 13 Oct 2020; sensor-shift introduced in iPhone 12 Pro Max / no other smartphone confirmed on Apple Newsroom Sep 2021 (iphone-13-and-iphone-13-mini page), 2020 = 12 Pro Max launch; loop now limited to sensor-shift iPhones, bigger beat no longer implies a later upgrade, 'Most other phones' hedged, title no longer universal; disclaimer ends description."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:56:01.894918+00:00",
+      "finishedAt": "2026-12-20T17:56:01.894918+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:57:53.138276+00:00",
+      "finishedAt": "2026-12-20T17:57:53.138276+00:00",
+      "notes": [
+        "Re-review after length cuts: facts unchanged (47%, 1.7um, 87% on Apple Newsroom 13 Oct 2020; sensor-shift introduced in 12 Pro Max / no other smartphone on Apple Newsroom Sep 2021); loop still limited to sensor-shift iPhones, bigger still 'that same chip', versus hedged 'Most other phones'; no new claims. Style note: payoff 'a tremor you can't feel smears across them' lost its object (light)."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:57:38.699813+00:00",
+      "finishedAt": "2026-12-20T18:10:06.994805+00:00",
+      "notes": [
+        "fingerprint: e631f36d80cc850b.07745d97c87b1e11",
+        "58 s, sky/datahall (preview only)",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'versus' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-20T19:45:59.018189+00:00",
+      "finishedAt": "2026-12-20T19:45:59.018189+00:00",
+      "notes": [
+        "Six rounds, mean 4.0 to 5.75: gyro rebuilt on a full logic board (no empty board), continuous hook-to-sensor camera, jointed hand, Bayer sensors, hair with cuticle, stacked versus modules; still weak: clay hand, plain camera module, abstract gyroscope."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T19:46:26.049984+00:00",
+      "finishedAt": "2026-12-20T19:58:09.723582+00:00",
+      "notes": [
+        "fingerprint: e631f36d80cc850b.c2029ee971a4b509",
+        "58 s, sky/datahall (preview only)",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'versus' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T20:03:00.753974+00:00",
+      "finishedAt": "2026-12-20T20:03:00.753974+00:00",
+      "notes": [
+        "[script] 25-33 s versus beat: 'Most other phones swing the lens ... Apple started moving the sensor instead' is only stood in for by glowing arrows; across the strip the top lens barrel never swings and the bottom sensor barely moves, and the two stacked modules look the same, so with captions covered the core lens-vs-sensor difference is not shown. Make the left/top barrel visibly tilt with the wobble while its sensor stays, and the other module's thin sensor visibly slide under a still lens (params.shows). Also the LENS label sits on the ILLUSTRATION tag from 28.6 s.",
+        "[script] 33-40 s bigger beat: '47% larger than before' is stood in for by a glowing outline labelled BEFORE that sits at (or outside) the chip's own edge; the chip never grows, so the picture reads as 'before was the same size or bigger'. Show the old, smaller chip outline inside and the new chip growing past it on 'larger'. From 38.2 s the caption 'an 87% improvement' covers the '47% larger' tag's word 'larger'; move the figure tags up off the caption band.",
+        "[minor] 4.4-10.5 s sensor beat (line 2): the sensor chip is the brightest moving thing on the hook's push-in, but only about a quarter of the frame's width and small after the pull-back on 'wobble'; lesson 1 wants it bigger.",
+        "[minor] 44-51 s payoff: the hair reads as a ribbed copper pipe or coil (right after the gyro beat's magnet coils); a 'HAIR' tag or a strand look would read on mute. The 1.7 micrometres tag sits just above the caption at 46-47 s.",
+        "[minor] 55 s loop: the LENS and SENSOR labels by the floating parts are half hidden behind the phone and the caption.",
+        "[minor] the phone's back turns from blue to brushed silver between the hook and the sensor beat and back again at the loop; reads as a different phone."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:05:37.739311+00:00",
+      "finishedAt": "2026-12-20T20:18:14.264062+00:00",
+      "notes": [
+        "fingerprint: e631f36d80cc850b.e6752f111cc4c9b1",
+        "58 s, sky/datahall (preview only)",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'versus' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T20:24:20.345645+00:00",
+      "finishedAt": "2026-12-20T20:24:20.345645+00:00",
+      "notes": [
+        "[script] 38.2-40.7 s bigger beat (round 2): the moved 87% tag now sits under the ILLUSTRATION tag at the top centre: the '87%' digits are hidden behind the tag and 'low light, Apple says' is crossed by falling photons, so the sourced figure can't be read (40 s still, strip 6.47-7.47 s). Move the 87% tag clear of the ILLUSTRATION tag (e.g. top right, or beside the 47% tag below it) and keep photons off it. The growth fix itself works: the chip grows out past the pink ghost on 'larger', and 47% is clear of the captions.",
+        "[minor] 25-33 s versus (round 2, fixed): the lens unit now swings and the sensor slides visibly. The white outline round the top barrel blooms so bright that the barrel inside reads as a glowing white bracket; tone the glow down so the barrel shows through. The Apple logo sits on the LENS label's 'moves' from 29 s.",
+        "[minor] earlier minors stand: line-2 sensor chip on the small side, payoff hair reads as a copper coil, loop labels half hidden, phone back changes colour."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:26:27.007840+00:00",
+      "finishedAt": "2026-12-20T20:38:43.969333+00:00",
+      "notes": [
+        "fingerprint: e631f36d80cc850b.d1635aa0a7048551",
+        "58 s, sky/datahall (preview only)",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'versus' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:47:03.553938+00:00",
+      "finishedAt": "2026-12-20T20:47:03.553938+00:00",
+      "notes": [
+        "Round 3: both big problems fixed. versus shows the lens barrel swinging over a still sensor against the sensor sliding under a still lens; bigger grows the chip past its pink ghost on 'larger', and the 47% and 87% tags are readable, clear of captions, tags and photons.",
+        "[minor] 36.2-40.7 s bigger: the ILLUSTRATION tag leaves for the last ~4.5 s of the beat; keep the disclosure tag on screen and place figure tags beside it instead.",
+        "[minor] 28.6-30 s versus: the white outline round the barrel is still very bright for its first second before it dims; at 32.7 s the Data tag covers the end of the SENSOR label.",
+        "[minor] earlier minors stand: line-2 sensor chip on the small side, payoff hair reads as a copper coil, loop labels half hidden, phone back changes colour.",
+        "fingerprint: e631f36d80cc850b.d1635aa0a7048551"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:47:14.354249+00:00",
+      "finishedAt": "2026-12-20T22:23:17.941267+00:00",
+      "notes": [
+        "58 s, sky/datahall, peak -1.0 dB, mean -17.5 dB",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: beat 'versus' holds one shot size for 6.3 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-20T22:25:56.140720+00:00",
+      "finishedAt": "2026-12-20T22:25:56.140720+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261220-21",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261220-21"
+  },
+  "animation": {
+    "score": 5.8,
+    "min": 5,
+    "beats": 8,
+    "reworked": 8,
+    "rounds": 6
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 8,
+      "surprise": 8,
+      "curiosity": 8,
+      "specific": 8
+    },
+    "rounds": 2,
+    "verdict": "pass",
+    "wow": "The light-catching chip itself floats and slides against your hand, a tremor you can't even feel is bigger than its 1.7 µm pixels, and when Apple started it in 2020 no other smartphone had it (Apple, Sep 2021).",
+    "angle": "Your hand never holds still, so every phone camera has to cancel the shake; older phones did it by swinging the lens, but from the iPhone 12 Pro Max Apple moves the sensor itself, the chip that catches the light, sliding it the opposite way to every wobble so the picture lands in the same place, which is why a night shot that needs the shutter open longest stays sharp."
+  }
+}

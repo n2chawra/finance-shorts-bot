@@ -1,0 +1,908 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38417,
+  "story": "gadget_inside",
+  "shape": "versus",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "datahall",
+    "key": "B",
+    "bpm": 66,
+    "look": {
+      "stage": "studio",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Lens or sensor: which would you rather move?",
+  "feed_id": "2026-12-09-iphone-sensor-shift",
+  "facts": [
+    {
+      "label": "How much larger the iPhone 12 Pro Max's Wide sensor was, in percent",
+      "value": 47,
+      "unit": "percent",
+      "as_of": "2020-10-13",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/",
+      "fixed": true
+    },
+    {
+      "label": "Pixel size of that sensor, in micrometres",
+      "value": 1.7,
+      "unit": "count",
+      "as_of": "2020-10-13",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/",
+      "fixed": true
+    },
+    {
+      "label": "Year Apple introduced sensor-shift stabilization on the iPhone 12 Pro Max",
+      "value": 2020,
+      "unit": "year",
+      "as_of": "2020-10-13",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
+      "fixed": true
+    },
+    {
+      "label": "Improvement in low-light conditions Apple gives for the iPhone 12 Pro Max's larger Wide sensor, in percent",
+      "value": 87,
+      "unit": "percent",
+      "as_of": "2020-10-13",
+      "source": "Apple",
+      "url": "https://www.apple.com/newsroom/2020/10/apple-introduces-iphone-12-pro-and-iphone-12-pro-max-with-5g/",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "sensor",
+    "sec": 2.0,
+    "words": "Your hand *shakes*",
+    "tag": "iPhone",
+    "angle": "question",
+    "references": [
+      {
+        "id": "5DmLxVhCYBI",
+        "views": 269823,
+        "what": "phone camera modules lit up on a dark stage"
+      }
+    ],
+    "pattern": "the reference shows camera hardware; ours shows the iPhone's see-through bump with its sensor sliding against the hand"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Apple's iPhone stays sharp in shaky hands. How?",
+      "events": {
+        "apples": {
+          "word": "Apple's"
+        },
+        "sharp": {
+          "word": "sharp"
+        },
+        "shakes": {
+          "word": "shaky"
+        },
+        "hand": {
+          "word": "hands"
+        },
+        "moving": {
+          "word": "How"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a night street, a hand holding an iPhone up to take a photo, the camera bump toward us"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "phone"
+          },
+          {
+            "at": "moving",
+            "size": "close",
+            "on": "bump"
+          }
+        ],
+        "moments": [
+          {
+            "at": "apples",
+            "what": "the Apple logo writes on above the iPhone, held up in a trembling hand"
+          },
+          {
+            "at": "sharp",
+            "what": "a sharp night photo card of street lights pops out beside the phone"
+          },
+          {
+            "at": "shakes",
+            "what": "red wobble arrows flick out at the phone's sides as it shakes"
+          },
+          {
+            "at": "hand",
+            "what": "the hand holding the phone trembles harder"
+          },
+          {
+            "at": "moving",
+            "what": "the camera pushes in on the bump as it turns see-through and the sensor inside glows cyan, sliding against the shake"
+          }
+        ],
+        "things": [
+          "iPhone",
+          "hand",
+          "camera bump",
+          "night photo",
+          "street lights"
+        ],
+        "fig": {},
+        "tag": "recreation",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "sensor",
+      "role": "promise",
+      "say": "The sensor itself. The chip that catches the light slides the other way, against every wobble of your hand.",
+      "events": {
+        "sensor": {
+          "word": "sensor"
+        },
+        "chip": {
+          "word": "chip"
+        },
+        "light": {
+          "word": "light"
+        },
+        "slides": {
+          "word": "slides"
+        },
+        "other": {
+          "word": "other"
+        },
+        "wobble": {
+          "word": "wobble"
+        },
+        "hand": {
+          "word": "hand"
+        }
+      },
+      "params": {
+        "component": "Sensor",
+        "place": [
+          "the same iPhone close, its camera bump see-through, the sensor chip big inside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "bump"
+          },
+          {
+            "at": "wobble",
+            "size": "medium",
+            "on": "phone"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sensor",
+            "what": "the sensor chip under the main lens lights up big and SENSOR writes on beside it"
+          },
+          {
+            "at": "chip",
+            "what": "the chip's pixel surface shimmers as the light lands on it"
+          },
+          {
+            "at": "light",
+            "what": "a beam of street light runs in through the lens onto the chip"
+          },
+          {
+            "at": "slides",
+            "what": "the phone tips right and the sensor slides left inside the bump"
+          },
+          {
+            "at": "other",
+            "what": "a cyan arrow on the sensor points the opposite way to a red arrow on the phone"
+          },
+          {
+            "at": "wobble",
+            "what": "the camera pulls back as the phone wobbles again and the sensor counters each one"
+          },
+          {
+            "at": "hand",
+            "what": "the hand under the phone shakes and the light spot on the chip stays put"
+          }
+        ],
+        "things": [
+          "camera bump",
+          "sensor chip",
+          "main lens",
+          "light beam",
+          "wobble arrows"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration.",
+        "shows": "The phone tips one way in the hand and the sensor chip inside the see-through bump slides the other way, so the beam of light stays on the same spot.",
+        "studied": "x-ray-opacity-reveal"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "smear",
+      "role": "build",
+      "say": "At night, the camera collects light for longer. Any shake drags that light across the chip, and the photo smears.",
+      "events": {
+        "night": {
+          "word": "night"
+        },
+        "collect": {
+          "word": "collects"
+        },
+        "longer": {
+          "word": "longer"
+        },
+        "shake": {
+          "word": "shake"
+        },
+        "drags": {
+          "word": "drags"
+        },
+        "chip": {
+          "word": "chip"
+        },
+        "smears": {
+          "word": "smears"
+        }
+      },
+      "params": {
+        "component": "Smear",
+        "place": [
+          "inside the camera module cut open from the side, a street lamp's light falling through the lens onto the sensor"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "module"
+          },
+          {
+            "at": "drags",
+            "size": "close",
+            "on": "sensor"
+          },
+          {
+            "at": "smears",
+            "size": "medium",
+            "on": "module"
+          }
+        ],
+        "moments": [
+          {
+            "at": "night",
+            "what": "the module dims to night blue, one street lamp glowing above the lens"
+          },
+          {
+            "at": "collect",
+            "what": "the lamp's light pours down through the lens stack in a cone"
+          },
+          {
+            "at": "longer",
+            "what": "a ring timer round the lens fills slowly as the light keeps landing"
+          },
+          {
+            "at": "shake",
+            "what": "the whole module jolts sideways"
+          },
+          {
+            "at": "drags",
+            "what": "the bright spot on the sensor stretches into a streak across the pixels"
+          },
+          {
+            "at": "chip",
+            "what": "the streak glows along the chip"
+          },
+          {
+            "at": "smears",
+            "what": "a photo card beside it fills in blurred, the lamp a smeared line"
+          }
+        ],
+        "things": [
+          "camera module",
+          "lens stack",
+          "street lamp",
+          "sensor",
+          "exposure ring",
+          "blurred photo"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration.",
+        "shows": "Light from a lamp falls through the lens onto one spot of the sensor; the module jolts and the spot drags into a streak, and the photo beside it comes out smeared.",
+        "studied": "internal-cutaway-animation"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "gyro",
+      "role": "build",
+      "say": "Which way should it slide? A gyroscope feels your hand tip, and tiny magnet motors push the sensor back, as far as the picture would drift.",
+      "events": {
+        "way": {
+          "word": "way"
+        },
+        "gyroscope": {
+          "word": "gyroscope"
+        },
+        "feels": {
+          "word": "feels"
+        },
+        "tip": {
+          "word": "tip"
+        },
+        "motors": {
+          "word": "motors"
+        },
+        "push": {
+          "word": "push"
+        },
+        "back": {
+          "word": "back"
+        },
+        "far": {
+          "word": "far"
+        },
+        "picture": {
+          "word": "picture"
+        },
+        "know": {
+          "word": "Which"
+        }
+      },
+      "params": {
+        "component": "Gyro",
+        "place": [
+          "inside the iPhone, the gyroscope chip on the logic board beside the sensor stage and its four motors"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "board"
+          },
+          {
+            "at": "gyroscope",
+            "size": "close",
+            "on": "gyro"
+          },
+          {
+            "at": "motors",
+            "size": "medium",
+            "on": "stage"
+          }
+        ],
+        "moments": [
+          {
+            "at": "know",
+            "what": "the sensor stage sits on the board, a question ring pulsing round it"
+          },
+          {
+            "at": "way",
+            "what": "the ring's arrows swing left and right"
+          },
+          {
+            "at": "gyroscope",
+            "what": "the camera pushes in on the gyroscope chip as its lid turns see-through, GYROSCOPE writing on"
+          },
+          {
+            "at": "feels",
+            "what": "the gyroscope's tiny mass inside rocks as the board tips"
+          },
+          {
+            "at": "tip",
+            "what": "the whole board tilts, a red arrow showing the tip"
+          },
+          {
+            "at": "motors",
+            "what": "a pulse runs along a trace from the gyroscope to the stage and its four coil motors glow"
+          },
+          {
+            "at": "push",
+            "what": "the coils push the sensor plate along its springs"
+          },
+          {
+            "at": "back",
+            "what": "the sensor slides back the opposite way, a cyan arrow on it"
+          },
+          {
+            "at": "far",
+            "what": "a bracket shows the cyan arrow on the sensor the same length as the slide of the light spot"
+          },
+          {
+            "at": "picture",
+            "what": "the light spot on the sensor holds still on its pixel while the board keeps tipping"
+          }
+        ],
+        "things": [
+          "gyroscope chip",
+          "logic board",
+          "sensor stage",
+          "coil motors",
+          "springs"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration.",
+        "shows": "The board tips, the gyroscope's mass rocks, a pulse runs to the stage and its magnet coils push the sensor plate back the other way by as much as the image would have slid, so the light spot stays on its pixel."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "versus",
+      "role": "build",
+      "say": "Most other phones swing the lens. In {fact3}, Apple started moving the sensor instead, and a year on said no other smartphone had it.",
+      "events": {
+        "phones": {
+          "word": "phones"
+        },
+        "swinging": {
+          "word": "swing"
+        },
+        "lens": {
+          "word": "lens"
+        },
+        "apple": {
+          "word": "Apple"
+        },
+        "moving": {
+          "word": "moving"
+        },
+        "sensor": {
+          "word": "sensor"
+        },
+        "instead": {
+          "word": "instead"
+        },
+        "smartphone": {
+          "word": "smartphone"
+        },
+        "said": {
+          "word": "said"
+        }
+      },
+      "params": {
+        "component": "Versus",
+        "place": [
+          "two camera modules side by side on a lit bench, one moving its lens, one moving its sensor"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "bench"
+          },
+          {
+            "at": "lens",
+            "size": "medium",
+            "on": "left"
+          },
+          {
+            "at": "apple",
+            "size": "medium",
+            "on": "right"
+          }
+        ],
+        "moments": [
+          {
+            "at": "phones",
+            "what": "two cut-open camera modules rise onto the bench side by side"
+          },
+          {
+            "at": "swinging",
+            "what": "the left module's lens barrel swings side to side on its springs"
+          },
+          {
+            "at": "lens",
+            "what": "LENS writes on under the left module"
+          },
+          {
+            "at": "apple",
+            "what": "the camera slides to the right module, the Apple logo landing on its plate with the year"
+          },
+          {
+            "at": "moving",
+            "what": "the right module's lens stays still while its sensor slides under it"
+          },
+          {
+            "at": "sensor",
+            "what": "SENSOR writes on under the right module"
+          },
+          {
+            "at": "instead",
+            "what": "the left module dims and the right one lights cyan"
+          },
+          {
+            "at": "smartphone",
+            "what": "a row of other phones' lens modules lines up behind the left one, all swinging their lenses, while the right module alone slides its sensor"
+          },
+          {
+            "at": "said",
+            "what": "the right module lifts up off the bench into a spotlight, on its own"
+          }
+        ],
+        "things": [
+          "lens-shift module",
+          "sensor-shift module",
+          "lens barrel",
+          "sensor",
+          "year plate"
+        ],
+        "fig": {
+          "year": "{fact3}"
+        },
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration.",
+        "shows": "On the left the whole lens barrel swings while its sensor stays put; on the right the lens stays put and only the thin sensor slides under it."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "bigger",
+      "role": "turn",
+      "say": "That same moving chip was {fact1} larger than before, for what Apple calls an {fact4} improvement in low light.",
+      "events": {
+        "apple": {
+          "word": "Apple"
+        },
+        "moving": {
+          "word": "moving"
+        },
+        "sensor": {
+          "word": "chip"
+        },
+        "larger": {
+          "word": "larger"
+        },
+        "before": {
+          "word": "before"
+        },
+        "drink": {
+          "word": "improvement"
+        },
+        "light": {
+          "word": "light"
+        },
+        "calls": {
+          "word": "calls"
+        }
+      },
+      "params": {
+        "component": "Bigger",
+        "place": [
+          "the sensor lifted out on a dark plinth, the smaller sensor it replaced ghosted on top of it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "sensor"
+          },
+          {
+            "at": "larger",
+            "size": "medium",
+            "on": "sensor"
+          }
+        ],
+        "moments": [
+          {
+            "at": "apple",
+            "what": "the sensor lifts out of the stage onto a plinth"
+          },
+          {
+            "at": "moving",
+            "what": "the sensor on the plinth slides once side to side on its stage"
+          },
+          {
+            "at": "sensor",
+            "what": "its pixel surface glows"
+          },
+          {
+            "at": "larger",
+            "what": "it grows out from the ghost of the old one, the percent figure counting up on its edge plate"
+          },
+          {
+            "at": "before",
+            "what": "the ghost outline is tagged BEFORE"
+          },
+          {
+            "at": "drink",
+            "what": "the low-light figure writes on its edge plate as the rain of light thickens"
+          },
+          {
+            "at": "light",
+            "what": "its pixels fill brighter than the ghost's"
+          },
+          {
+            "at": "calls",
+            "what": "night light starts to rain down from above onto the big sensor"
+          }
+        ],
+        "things": [
+          "new sensor",
+          "old sensor ghost",
+          "edge plate",
+          "night light"
+        ],
+        "fig": {
+          "bigger": "{fact1}",
+          "lowlight": "{fact4}"
+        },
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "Its pixels are just {fact2} micrometres wide, far thinner than a hair, so a tremor you can't feel smears across them. The sensor slides to catch every one, and your photo stays sharp.",
+      "events": {
+        "pixels": {
+          "word": "pixels"
+        },
+        "wide": {
+          "word": "wide"
+        },
+        "hair": {
+          "word": "hair"
+        },
+        "tremor": {
+          "word": "tremor"
+        },
+        "feel": {
+          "word": "feel"
+        },
+        "smears": {
+          "word": "smears"
+        },
+        "sensor": {
+          "word": "sensor"
+        },
+        "slides": {
+          "word": "slides"
+        },
+        "catch": {
+          "word": "catch"
+        },
+        "photo": {
+          "word": "photo"
+        },
+        "thinner": {
+          "word": "thinner"
+        },
+        "stays": {
+          "word": "stays"
+        },
+        "just": {
+          "word": "just"
+        },
+        "sharp": {
+          "word": "sharp"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "close on the sensor's surface, a grid of pixels with a hair laid across them, a light spot on one pixel"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "pixels"
+          },
+          {
+            "at": "hair",
+            "size": "medium",
+            "on": "pixels"
+          },
+          {
+            "at": "sensor",
+            "size": "wide",
+            "on": "stage"
+          },
+          {
+            "at": "sharp",
+            "size": "wide",
+            "on": "stage"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pixels",
+            "what": "the pixel grid lights red, green and blue"
+          },
+          {
+            "at": "wide",
+            "what": "a bracket on one pixel shows its width"
+          },
+          {
+            "at": "hair",
+            "what": "a hair rolls in across the grid, far wider than the pixels"
+          },
+          {
+            "at": "tremor",
+            "what": "the grid trembles slightly"
+          },
+          {
+            "at": "feel",
+            "what": "the light spot wanders off its pixel"
+          },
+          {
+            "at": "smears",
+            "what": "it leaves a smeared trail across several pixels"
+          },
+          {
+            "at": "sensor",
+            "what": "the camera pulls back to the whole sensor on its stage"
+          },
+          {
+            "at": "slides",
+            "what": "the stage's coils glow and the sensor slides under the spot"
+          },
+          {
+            "at": "catch",
+            "what": "the spot lands back on its one pixel and the trail fades"
+          },
+          {
+            "at": "photo",
+            "what": "a sharp night photo card of street lights slides in beside the sensor"
+          },
+          {
+            "at": "thinner",
+            "what": "the hair settles across the grid, covering several pixels at once"
+          },
+          {
+            "at": "stays",
+            "what": "the photo card's street lights snap crisp and the sensor's coils settle"
+          },
+          {
+            "at": "just",
+            "what": "one pixel lifts slightly out of the grid, singled out"
+          },
+          {
+            "at": "sharp",
+            "what": "the camera settles on the sensor with the light spot locked on its pixel beside the sharp photo"
+          }
+        ],
+        "things": [
+          "pixel grid",
+          "hair",
+          "light spot",
+          "width bracket",
+          "sensor stage"
+        ],
+        "fig": {
+          "pixel": "{fact2}"
+        },
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration.",
+        "shows": "A light spot wanders across the tiny pixels and smears; the sensor slides under it until the spot sits on one pixel again and the trail is gone."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Lens or sensor: which would you rather move? In sensor-shift iPhones, it's the sensor, every time you shake.",
+      "events": {
+        "lens": {
+          "word": "Lens"
+        },
+        "sensor": {
+          "word": "sensor"
+        },
+        "move": {
+          "word": "move"
+        },
+        "iphone": {
+          "word": "iPhones"
+        },
+        "every": {
+          "word": "every"
+        },
+        "hand": {
+          "word": "you",
+          "nth": 2
+        },
+        "shakes": {
+          "word": "shake"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the night street from the hook, the hand holding the iPhone up again"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "phone"
+          },
+          {
+            "at": "iphone",
+            "size": "medium",
+            "on": "phone"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lens",
+            "what": "a small lens barrel floats up at the left of the phone"
+          },
+          {
+            "at": "sensor",
+            "what": "a small sensor chip floats up at the right"
+          },
+          {
+            "at": "move",
+            "what": "both rock side to side, the lens dimming"
+          },
+          {
+            "at": "iphone",
+            "what": "the camera glides in to the phone in the hand, the two chips folding into the bump"
+          },
+          {
+            "at": "every",
+            "what": "the sensor glows inside the see-through bump"
+          },
+          {
+            "at": "hand",
+            "what": "the hand starts to tremble"
+          },
+          {
+            "at": "shakes",
+            "what": "the bump turns solid again, the hook's frame"
+          }
+        ],
+        "things": [
+          "lens barrel",
+          "sensor chip",
+          "iPhone",
+          "hand",
+          "night street"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "Apple Newsroom (13 Oct 2020): the iPhone 12 Pro Max Wide camera has a 47 percent larger sensor with 1.7 micrometre pixels and sensor-shift optical image stabilisation; Apple (Sep 2021): sensor-shift OIS stabilises the sensor instead of the lens. Sensor-shift modules float the image sensor on a stage moved by small voice-coil (magnet and coil) motors from gyroscope data. Layout drawn generically, an illustration."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

@@ -21,4 +21,8 @@ pulls away, and line 2 read out the ratio ("That gear turns the engine {fact1} t
 the answer (the electric motors) waited until 14 s. Rewritten: line 2 is the motors pushing off, and the ratio comes third,
 felt as "as tall as the Agera's top gear". Ask: does line 2 answer the hook, and is the figure felt through something the
 viewer already knows?
-
+Also seen in v-20261220-22 (ASML High NA stages, tech_icons, story editor 2026-12-20): the hook asked why the mask slams
+at {fact1} times gravity, and the payoff only restated the rhythm ("keeps that rhythm ... never once falling out of step"),
+with the 32g never felt. Rewritten: the payoff gives the design reason (High NA's half-size fields mean twice the
+turnarounds; only the faster stages keep it above {fact4} wafers an hour, ASML's own page), and the 32g is felt as ASML's
+race car (0 to {fact5} km/h in {fact6} s). Ask: what forced the engineers to this figure, and does the payoff say it?
