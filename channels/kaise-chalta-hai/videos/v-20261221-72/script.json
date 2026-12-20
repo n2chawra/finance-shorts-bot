@@ -1,0 +1,743 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 72519,
+ "story": "famous_inside",
+ "shape": "the-rust-shield",
+ "currency": "INR",
+ "style": {
+  "palette": "mint",
+  "genre": "acoustic",
+  "key": "E",
+  "bpm": 100,
+  "look": {
+   "stage": "street",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Iron Pillar dekha hai kabhi? Comment karo",
+ "feed_id": "2026-12-18-iron-pillar-70",
+ "facts": [
+  {
+   "label": "Average phosphorus in ancient Indian iron, percent",
+   "value": 0.25,
+   "unit": "count",
+   "as_of": "2026-12-18",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+   "fixed": true
+  },
+  {
+   "label": "Growth of the pillar's protective film in about 1,600 years, millimetres",
+   "value": 0.05,
+   "unit": "count",
+   "as_of": "2026-12-18",
+   "source": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/environment/iron-mask-15049",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "आयरन पिलर",
+ "narrator": "parler:Rohit",
+ "studied_skip": "no study rule fits better than plain moments on words here",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "गेट *गला*, पिलर नहीं?",
+  "tag": "Iron Pillar",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "A4mbZvMjXuw",
+    "views": 244230,
+    "what": "why the Iron Pillar doesn't rust"
+   }
+  ],
+  "pattern": "the reference talks over the pillar; ours shows the pillar and a rusting gate side by side in the same rain"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "एक ही बारिश, गेट गल गया, आयरन पिलर क्यों नहीं?",
+   "events": {
+    "बारिश": {
+     "word": "बारिश"
+    },
+    "गेट": {
+     "word": "गेट"
+    },
+    "आयरन": {
+     "word": "आयरन"
+    },
+    "क्यों": {
+     "word": "क्यों"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the Qutub complex courtyard in monsoon rain: the dark Iron Pillar inside its railing, a new iron gate beside it, Qutub Minar behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गेट",
+      "size": "close"
+     },
+     {
+      "at": "आयरन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बारिश",
+      "what": "heavy rain sheets across the courtyard, water streaming down the pillar"
+     },
+     {
+      "at": "गेट",
+      "what": "close on the new gate: orange rust spreads over its bars and flakes drop off"
+     },
+     {
+      "at": "आयरन",
+      "what": "the camera swings to the pillar, rain running off its smooth dark iron"
+     },
+     {
+      "at": "क्यों",
+      "what": "lightning-bright rain glints on the whole pillar from foot to bell capital, not a spot of orange"
+     }
+    ],
+    "things": [
+     "Iron Pillar with bell capital",
+     "new iron gate rusting",
+     "Qutub Minar",
+     "monsoon rain",
+     "stone courtyard"
+    ],
+    "shows": "in the same rain the new gate turns orange and flakes while the pillar stays dark and whole",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "flake",
+   "role": "promise",
+   "say": "गेट की ज़ंग फूलकर झड़ती है, और पानी नई परत खा जाता है।",
+   "events": {
+    "गेट": {
+     "word": "गेट"
+    },
+    "ज़ंग": {
+     "word": "ज़ंग"
+    },
+    "झड़ती": {
+     "word": "झड़ती"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "नई": {
+     "word": "नई"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Flake",
+    "place": "a cut slice of the new gate's bar floating beside the gate in the rainy courtyard, magnified",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "झड़ती",
+      "size": "medium"
+     },
+     {
+      "at": "पानी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गेट",
+      "what": "the gate bar is sliced open, its grey iron inside"
+     },
+     {
+      "at": "ज़ंग",
+      "what": "the orange rust crust puffs up, full of cracks and holes"
+     },
+     {
+      "at": "झड़ती",
+      "what": "a slab of crust breaks off and falls away"
+     },
+     {
+      "at": "पानी",
+      "what": "rain drops soak through to the bare iron and its surface eats back"
+     },
+     {
+      "at": "नई",
+      "what": "a fresh orange crust starts growing on the new bare iron"
+     }
+    ],
+    "things": [
+     "gate bar section",
+     "porous orange rust",
+     "falling flakes",
+     "rain drops"
+    ],
+    "shows": "porous rust cracks and falls off, water reaches the bare iron and eats the next layer",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "phos",
+   "role": "build",
+   "say": "पुराने भारतीय लोहे में औसतन {fact1} प्रतिशत फ़ॉस्फ़ोरस है।",
+   "events": {
+    "पुराने": {
+     "word": "पुराने"
+    },
+    "लोहे": {
+     "word": "लोहे"
+    },
+    "औसतन": {
+     "word": "औसतन"
+    },
+    "प्रतिशत": {
+     "word": "प्रतिशत"
+    },
+    "फ़ॉस्फ़ोरस": {
+     "word": "फ़ॉस्फ़ोरस"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Phos",
+    "place": "the lab bench: a slice of the pillar's old Indian iron, cut open",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ़ॉस्फ़ोरस",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पुराने",
+      "what": "a slice lifts out of the pillar's skin and turns to face us"
+     },
+     {
+      "at": "लोहे",
+      "what": "the grey iron grains and dark slag streaks show on its cut face"
+     },
+     {
+      "at": "औसतन",
+      "what": "the sample's tag starts dropping in beside it"
+     },
+     {
+      "at": "प्रतिशत",
+      "what": "the tag lands showing the share of phosphorus"
+     },
+     {
+      "at": "फ़ॉस्फ़ोरस",
+      "what": "green phosphorus specks light up all through the iron"
+     }
+    ],
+    "things": [
+     "pillar iron slice",
+     "phosphorus specks",
+     "slag streaks",
+     "sample tag",
+     "modern iron slice"
+    ],
+    "fig": {
+     "p": "{fact1}"
+    },
+    "shows": "the pillar's iron has far more phosphorus specks than a modern slice",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "modern",
+   "role": "build",
+   "say": "आज का स्टील बनाते वक़्त ये फ़ॉस्फ़ोरस निकाल फेंका जाता है।",
+   "events": {
+    "आज": {
+     "word": "आज"
+    },
+    "स्टील": {
+     "word": "स्टील"
+    },
+    "फ़ॉस्फ़ोरस": {
+     "word": "फ़ॉस्फ़ोरस"
+    },
+    "निकाल": {
+     "word": "निकाल"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Modern",
+    "place": "the same bench: a modern steel slice beside the pillar's",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "निकाल",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आज",
+      "what": "a modern steel slice slides in beside the pillar's"
+     },
+     {
+      "at": "स्टील",
+      "what": "its specks light, only a few"
+     },
+     {
+      "at": "फ़ॉस्फ़ोरस",
+      "what": "the specks it still has start to shake"
+     },
+     {
+      "at": "निकाल",
+      "what": "they are flung out and fly away, leaving it clean"
+     }
+    ],
+    "things": [
+     "pillar iron slice",
+     "phosphorus specks",
+     "slag streaks",
+     "sample tag",
+     "modern iron slice"
+    ],
+    "shows": "steelmaking throws the phosphorus out of modern steel; the pillar's slice keeps all its specks",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "wetdry",
+   "role": "turn",
+   "say": "राज़ है दिल्ली का मौसम: बारिश भिगोती है, धूप सुखा देती है।",
+   "events": {
+    "बारिश": {
+     "word": "बारिश"
+    },
+    "भिगोती": {
+     "word": "भिगोती"
+    },
+    "धूप": {
+     "word": "धूप"
+    },
+    "सुखा": {
+     "word": "सुखा"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "WetDry",
+    "place": "a slice of the pillar's skin magnified beside its bell capital, the sky over the courtyard turning from rain to sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "धूप",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बारिश",
+      "what": "a rain cloud sweeps over and a water film runs down the iron"
+     },
+     {
+      "at": "भिगोती",
+      "what": "the surface is soaked, drops beading"
+     },
+     {
+      "at": "धूप",
+      "what": "the sun breaks out, the water steams off and the iron dries"
+     },
+     {
+      "at": "सुखा",
+      "what": "rain and sun flick past again and again, the light switching"
+     }
+    ],
+    "things": [
+     "pillar surface",
+     "water film",
+     "sun",
+     "rain cloud"
+    ],
+    "shows": "the iron is soaked by rain and dried by sun over and over",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "rise",
+   "role": "build",
+   "say": "हर बार, फ़ॉस्फ़ोरस ऊपर आकर ढीली ज़ंग को कसकर जोड़ देता है।",
+   "events": {
+    "हर": {
+     "word": "हर"
+    },
+    "फ़ॉस्फ़ोरस": {
+     "word": "फ़ॉस्फ़ोरस"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "कसकर": {
+     "word": "कसकर"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Rise",
+    "place": "a wedge cut out of the pillar's middle, magnified and floating beside it in the rain",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "कसकर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हर",
+      "what": "a wet-dry flash passes over the slice's top"
+     },
+     {
+      "at": "फ़ॉस्फ़ोरस",
+      "what": "the green specks start drifting up toward the surface"
+     },
+     {
+      "at": "ऊपर",
+      "what": "they gather at the top under the rust"
+     },
+     {
+      "at": "कसकर",
+      "what": "the loose rust grains pack together into a thin dark layer"
+     }
+    ],
+    "things": [
+     "iron slice",
+     "phosphorus specks rising",
+     "packed dark layer"
+    ],
+    "shows": "with each wet-dry turn phosphorus moves up and packs the rust into a dense layer",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "seal",
+   "role": "build",
+   "say": "ये परत झड़ती नहीं, चिपककर लोहे को पानी से बंद कर देती है।",
+   "events": {
+    "परत": {
+     "word": "परत"
+    },
+    "चिपककर": {
+     "word": "चिपककर"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "बंद": {
+     "word": "बंद"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Seal",
+    "place": "a slice from the pillar's foot magnified beside the railing, rain falling on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पानी",
+      "size": "close"
+     },
+     {
+      "at": "बंद",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "परत",
+      "what": "the dark layer stays whole as the slice is shaken"
+     },
+     {
+      "at": "चिपककर",
+      "what": "the layer locks onto the iron with no gap"
+     },
+     {
+      "at": "पानी",
+      "what": "rain drops hit it and roll off"
+     },
+     {
+      "at": "बंद",
+      "what": "the iron under it stays bright grey, untouched"
+     }
+    ],
+    "things": [
+     "dense dark layer",
+     "bright iron below",
+     "rain drops rolling off"
+    ],
+    "shows": "water hits the dense layer and runs off; the iron under it stays untouched",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "shield",
+   "role": "turn",
+   "say": "यानी ज़ंग ही इसकी ढाल है, पर कितनी मोटी?",
+   "events": {
+    "यानी": {
+     "word": "यानी"
+    },
+    "ज़ंग": {
+     "word": "ज़ंग"
+    },
+    "ढाल": {
+     "word": "ढाल"
+    },
+    "मोटी": {
+     "word": "मोटी"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Shield",
+    "place": "the full pillar in the rain, its dark skin catching the light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ढाल",
+      "size": "medium"
+     },
+     {
+      "at": "मोटी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यानी",
+      "what": "the camera rises along the pillar in the rain"
+     },
+     {
+      "at": "ज़ंग",
+      "what": "its dark skin glows faintly over the whole pillar"
+     },
+     {
+      "at": "ढाल",
+      "what": "rain splashes off the skin like off a shield"
+     },
+     {
+      "at": "मोटी",
+      "what": "the camera pushes to the pillar's edge where the skin's thickness will show"
+     }
+    ],
+    "things": [
+     "Iron Pillar",
+     "glowing skin",
+     "rain splashes"
+    ],
+    "shows": "the rust skin covers the whole pillar and turns the rain away",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "सदियों में ये परत बस {fact2} मिलीमीटर बढ़ी है।",
+   "events": {
+    "सदियों": {
+     "word": "सदियों"
+    },
+    "परत": {
+     "word": "परत"
+    },
+    "बस": {
+     "word": "बस"
+    },
+    "बढ़ी": {
+     "word": "बढ़ी"
+    },
+    "मिलीमीटर": {
+     "word": "मिलीमीटर"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "the lab bench: the pillar's skin cut open at its edge with a sheet of paper laid on it for scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बस",
+      "size": "extreme"
+     },
+     {
+      "at": "बढ़ी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सदियों",
+      "what": "seasons flicker past over the pillar's edge"
+     },
+     {
+      "at": "परत",
+      "what": "the dark layer on the edge lights"
+     },
+     {
+      "at": "बस",
+      "what": "a sheet of paper slides in and lies on the layer, twice as thick as it"
+     },
+     {
+      "at": "मिलीमीटर",
+      "what": "the tag drops in with the layer's thickness"
+     },
+     {
+      "at": "बढ़ी",
+      "what": "the layer grows by a sliver and stops"
+     }
+    ],
+    "things": [
+     "pillar edge section",
+     "dark layer",
+     "a sheet of paper for scale",
+     "thickness tag"
+    ],
+    "fig": {
+     "film": "{fact2}"
+    },
+    "shows": "the whole protective layer is half as thick as a sheet of paper",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "say": "वही बारिश आज भी दोनों पर बरसती है, आपकी ग्रिल किसके जैसी है?",
+   "events": {
+    "बारिश": {
+     "word": "बारिश"
+    },
+    "दोनों": {
+     "word": "दोनों"
+    },
+    "बरसती": {
+     "word": "बरसती"
+    },
+    "ग्रिल": {
+     "word": "ग्रिल"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back in the rainy Qutub courtyard: the pillar and the gate",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "दोनों",
+      "size": "medium"
+     },
+     {
+      "at": "ग्रिल",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बारिश",
+      "what": "rain sheets across the courtyard again"
+     },
+     {
+      "at": "दोनों",
+      "what": "the camera settles between the rusting gate and the dark pillar, the first frame"
+     },
+     {
+      "at": "बरसती",
+      "what": "a fresh flake drops off the gate while the pillar shines"
+     },
+     {
+      "at": "ग्रिल",
+      "what": "the camera lands on the first frame as the gate's grille shudders and drops another flake"
+     }
+    ],
+    "things": [
+     "Iron Pillar",
+     "rusting gate",
+     "Qutub Minar",
+     "rain"
+    ],
+    "shows": "the same rain falls on both, one rots and one doesn't",
+    "ref": "Iron Pillar of Delhi (Qutub complex, Mehrauli): wrought iron about 7.2 m tall incl. 1.12 m below ground, about 41 cm across at the base, a bell capital on top, fenced since 1997. Balasubramaniam (IIT Kanpur, Current Science 2000-2002): high phosphorus (about 0.25%) and slag in forge-welded iron; alternate wetting and drying makes phosphorus catalyse a thin, adherent, amorphous delta-FeOOH (misawite) layer and later crystalline iron hydrogen phosphate, which seals the metal; ordinary rust is porous and flakes. Film about 0.05 mm in about 1,600 years."
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ]
+}
