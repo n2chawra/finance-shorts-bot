@@ -23,7 +23,7 @@
  */
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
-import { geoAzimuthalEqualArea, geoCentroid, geoContains, geoEquirectangular, geoInterpolate, geoPath, geoRotation } from "d3-geo";
+import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoContains, geoEquirectangular, geoInterpolate, geoPath, geoRotation } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 
 import { INK, STROKE, shade } from "./kit";
@@ -612,6 +612,27 @@ export function tilesIn(name: string, cell: [number, number], lon: [number, numb
     }
   }
   out.sort((a, b) => a[0] - b[0]);
+  tileCache.set(key, out);
+  return out;
+}
+
+/** Points [lon, lat] inside one state of India's official map (`state`, e.g. "Rajasthan"; "India" for the whole
+ * outline) on a staggered grid of `cell` = [east-west km, north-south km]: where many small things stand on a state
+ * (crowns on the princely states, v-20261221-62). The count of points pictures "many", never a figure. */
+export function statePoints(state: string, cell: [number, number]): [number, number][] {
+  const s = state.toLowerCase() === "india" ? DATA.outline : byName(state);
+  if (!s) return [];
+  const [[lon0, lat0], [lon1, lat1]] = geoBounds(s);
+  const key = `state|${state}|${cell.join(",")}`;
+  const hit = tileCache.get(key);
+  if (hit) return hit;
+  const out: [number, number][] = [];
+  const dLat = cell[1] / 111.2;
+  let row = 0;
+  for (let y = lat0 + dLat / 2; y < lat1; y += dLat, row++) {
+    const dLon = cell[0] / (111.2 * Math.cos((y * Math.PI) / 180));
+    for (let x = lon0 + (row % 2) * dLon * 0.5; x < lon1; x += dLon) if (geoContains(s, [x, y])) out.push([x, y]);
+  }
   tileCache.set(key, out);
   return out;
 }
