@@ -84,6 +84,24 @@
       "route": "adopt",
       "priority": "normal",
       "reason": "prompts/recipe.md and channel.json are outside the improver's lane in scripts/guard.py; raised to the owner as an info notification with the two text edits (improver, 8 Dec). The renderer already speaks at 1.44x (generator/pack.py OWNER_PACE)."
+    },
+    {
+      "id": "kch-prune-count-usable",
+      "date": "2026-12-21",
+      "area": "pipeline",
+      "title": "Prune-feed counts topics no plan can use toward the 30-topic cap, pushing out usable ones",
+      "change": "In generator/topics.py prune(): before the MAX_OPEN cut, drop (or move to research/parked-topics.json) every unused topic for which generator.formats.topic_open(t) is False (all its stories have mix 0 or its facets.lane/fame fall outside the format's lanes/fame), and apply the MAX_OPEN cap only to the topics topic_open accepts. Add a test: with a strict formats.json, an off-lane topic with a higher score must not push a usable one past the cap.",
+      "evidence": [
+        "2026-12-21 prune on kaise-chalta-hai dropped usable 2026-12-18-taj-minarets-75, -alang-beaching-76, -dragline-walk-77, 2026-12-09-janjira-hidden-gate and 2026-12-18-sea-bridge-68 while keeping 13 unusable topics (body_machine x3, defence_inside x3, invention_story x4, the impact wrench, the lintel, gobar gas)"
+      ],
+      "expectedEffect": "The strict channel keeps every usable topic research sources; fewer nights spent re-adding pruned ones.",
+      "confidence": "high",
+      "effort": "S",
+      "risk": "A topic parked when its format is closed must come back if the owner reopens the format (parked-topics.json keeps it).",
+      "metric": "qa_failures",
+      "status": "new",
+      "route": "adopt",
+      "priority": "normal"
     }
   ]
 }
