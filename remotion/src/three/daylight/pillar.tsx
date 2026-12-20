@@ -539,4 +539,20 @@ export function benchTex(key: "top" | "wall") {
   }, [6, 6]);
 }
 
+/** a glowing ring at the point a slice was cut from and a thin line from it to the slice (`to`) */
+export const CutMark: React.FC<{ from: V3; to: V3; t: number }> = ({ from, to, t }) => {
+  const dx = from[0] - to[0], dy = from[1] - to[1], dz = from[2] - to[2];
+  const len = Math.max(0.001, Math.hypot(dx, dy, dz));
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / len, dy / len, dz / len));
+  const ring = 0.6 + 0.4 * Math.sin(t * 0.15);
+  return (
+    <group>
+      <mesh position={from} material={glow("#ffd25a", 0.85)} scale={0.9 + 0.2 * ring}><torusGeometry args={[0.09, 0.012, 8, 32]} /></mesh>
+      <mesh position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2]} quaternion={q} material={glow("#ffd25a", 0.7)}>
+        <cylinderGeometry args={[0.004, 0.004, len, 6]} />
+      </mesh>
+    </group>
+  );
+};
+
 export default {};
