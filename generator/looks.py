@@ -33,13 +33,32 @@ RETIRED_PALETTES = {
     "plum": "auditor tally 2026-11-15: 16.4% held after the hook (7 Shorts) against 26.6% for the other palettes (19)",
 }
 
+# A look part out of one channel's rotation (same rule, read from that channel's tally): channel -> part -> value.
+RETIRED_LOOKS = {
+    "india-maps": {
+        "stage": {"desert": "auditor tally 2026-12-13: 7.4% held after the hook (4 Shorts) against 17.6% for the other 22"},
+    },
+}
+
+
+def _retired_looks() -> dict:
+    from generator import channels
+    return RETIRED_LOOKS.get(channels.current(), {})
+
 
 def palette_problems(style: object) -> list[str]:
-    """A new plan never takes a retired palette."""
-    pal = (style or {}).get("palette") if isinstance(style, dict) else None
+    """A new plan never takes a retired palette, nor a look part retired on its channel."""
+    if not isinstance(style, dict):
+        return []
+    out = []
+    pal = style.get("palette")
     if pal in RETIRED_PALETTES:
-        return [f"style.palette {pal!r} is retired ({RETIRED_PALETTES[pal]}): pick another"]
-    return []
+        out.append(f"style.palette {pal!r} is retired ({RETIRED_PALETTES[pal]}): pick another")
+    look = style.get("look") if isinstance(style.get("look"), dict) else {}
+    for part, gone in _retired_looks().items():
+        if look.get(part) in gone:
+            out.append(f"style.look.{part} {look[part]!r} is retired on this channel ({gone[look[part]]}): pick another")
+    return out
 
 
 def look_of(entry: dict) -> dict | None:
@@ -75,6 +94,7 @@ def for_state(history: list[dict]) -> dict:
     """What the planner needs: the options and the looks of the last videos."""
     return {"options": {k: list(v) for k, v in LOOKS.items()},
             "retired_palettes": dict(RETIRED_PALETTES),
+            "retired_looks": {k: dict(v) for k, v in _retired_looks().items()},
             "recent": [lk for e in history[-LOOK_WINDOW:] if (lk := look_of(e))],
             **_recipe_state(history)}
 

@@ -1,6 +1,13 @@
 {
   "notifications": [
     {
+      "key": "usage-limit-routines",
+      "severity": "critical",
+      "title": "Every video run failed for 2 days: the Pro plan's usage limit was reached",
+      "detail": "Since 19 Dec 16:16 UTC each scheduled run (Tech, Geography, India Maps and Kaise Chalta Hai video runs, research, Studio) ended about 10 seconds after starting with 'usage limit reached'. The auditor's runs of 19 and 20 Dec also produced nothing. The upload queues are now empty and slots are being missed. Usage was available again at 17:04 UTC on 20 Dec (the Facebook run finished normally).",
+      "fix": "1. Check your usage on claude.ai (Settings, Usage) and whether the weekly limit is the one you hit. 2. If it is, cut the daily load until the queues refill: pause the Facebook run, Scout and Studio in the scheduled tasks, or lower Shorts a day on the Channels page. 3. Do not enable paid usage credits (CLAUDE.md)."
+    },
+    {
       "key": "agent-merge-cancelled",
       "severity": "warning",
       "title": "Agent branches are being silently dropped by the merge queue",
@@ -32,7 +39,7 @@
       "key": "data-audit-late",
       "severity": "info",
       "title": "The auditor runs before the day's data audit and analytics export, so it reads day-old numbers",
-      "detail": "The Auditor routine fires at 21:02 IST (15:32 UTC), though workers/lib/schedule.ts and CLAUDE.md say 23:00 IST. data-audit.yml (set for 07:53 IST) starts 6-11 h late: 12 Dec 17:03, 13 Dec 16:16, 14 Dec 17:44 UTC, 15 Dec after 15:40 UTC. On 16 Dec it landed at 13:40 UTC, two hours before the auditor, so tonight's dashboard-vs-YouTube check ran (no errors or warnings on any channel). On 17 Dec it landed at 08:41 UTC, about 7 h before the auditor: from the same day, so it was used (no errors or warnings on any channel). On 18 Dec it landed at 08:35 UTC, again about 7 h early, and was used (one warning: Kaise Chalta Hai v-20261217-71, YouTube removed 30 views). Any day it lands after 15:32 UTC the auditor reads day-old numbers again.",
+      "detail": "The Auditor routine fires at 21:02 IST (15:32 UTC), though workers/lib/schedule.ts and CLAUDE.md say 23:00 IST. data-audit.yml (set for 07:53 IST) starts 6-11 h late: 12 Dec 17:03, 13 Dec 16:16, 14 Dec 17:44 UTC, 15 Dec after 15:40 UTC. On 16 Dec it landed at 13:40 UTC, two hours before the auditor, so tonight's dashboard-vs-YouTube check ran (no errors or warnings on any channel). On 17 Dec it landed at 08:41 UTC, about 7 h before the auditor: from the same day, so it was used (no errors or warnings on any channel). On 18 Dec it landed at 08:35 UTC, again about 7 h early, and was used (one warning: Kaise Chalta Hai v-20261217-71, YouTube removed 30 views). Any day it lands after 15:32 UTC the auditor reads day-old numbers again. On 20 Dec it landed at 08:31 UTC and the auditor ran at 17:05 UTC (by hand, after the usage limit cleared), about 9 h later; it was still the same day's audit, so it was used (one warning: How Tech v-20261217-21, YouTube removed 10 views).",
       "fix": "1. Move the 'Agent · Auditor' scheduled task to 23:00 IST (cron `CRON_TZ=Asia/Kolkata 0 23 * * *`), matching workers/lib/schedule.ts. 2. Optionally, in .github/workflows/data-audit.yml add a second schedule line such as `- cron: \"47 8 * * *\"` so one run lands before the auditor even when GitHub is late."
     }
   ]

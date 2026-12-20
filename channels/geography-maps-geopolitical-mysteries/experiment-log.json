@@ -149,6 +149,16 @@
    "description": "prune-feed keeps each live mixed format's best 3 open topics (trial formats 1) past the 30-topic cap; only the rest compete for the remaining places (generator/topics.py protected_formats).",
    "evidence": "On 2026-12-11 prune-feed cut all three open war_contested topics (Hans Island, Gibraltar, South China Sea) while formats_due still asked for the format; 11 live formats x 3 = 33 topics, over the cap.",
    "guard": "qa_failures"
+  },
+  {
+   "id": "fact-review-factbook-archives-gone",
+   "area": "pipeline",
+   "format": "short",
+   "status": "adopted",
+   "startedAt": "2026-12-20",
+   "proposal": "research/proposals.json fact-review-factbook-archives-gone",
+   "evidence": "cia.gov Factbook archive pages for 2024 and 2025 302 to the farewell story (research 2026-12-19); web.archive.org pre-sunset snapshots still serve the final edition",
+   "change": "fact reviewer confirms Factbook facts on pre-4-Feb-2026 web.archive.org snapshots, factbook.json on GitHub, a statistics office, Britannica or search; no longer on cia.gov archives"
   }
  ]
 }

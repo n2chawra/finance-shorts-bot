@@ -1,0 +1,38 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-21",
+  "startedAt": "2026-12-20T17:05:00Z",
+  "finishedAt": "2026-12-20T17:11:36Z",
+  "summary": "Found why no videos were made for two days: every scheduled run since 19 Dec hit the Pro plan's usage limit. Main is green, the data audit has one harmless YouTube correction, and 18 missed video analyses are written.",
+  "decision": "acted",
+  "why": "All video, research and Studio runs since 19 Dec 16:16 UTC failed with USAGE_LIMIT_REACHED, emptying every active channel's queue; only the owner can manage usage, so they were notified. The run was kept short so the next video runs have usage.",
+  "findings": [
+    {
+      "title": "Usage limit stopped every routine for 2 days",
+      "detail": "Video runs on Tech, Geography, India Maps and Kaise Chalta Hai, research on all four and Tech Studio failed about 10 s after starting from 19 Dec 16:16 UTC; usage was back by 20 Dec 17:04 UTC."
+    },
+    {
+      "title": "How Tech v-20261217-21: dashboard 199 views vs YouTube 189",
+      "detail": "YouTube removed 10 invalid views after the dashboard's live read at 07:24 UTC; not a code bug."
+    }
+  ],
+  "changes": [
+    {
+      "title": "18 video analyses",
+      "detail": "Geography 5, How Tech 4, India Maps 4, Kaise Chalta Hai 5, for Shorts and one long video published 16-18 Dec.",
+      "branch": "agent/auditor/2026-12-21"
+    },
+    {
+      "title": "Owner notification: usage-limit-routines",
+      "detail": "On each active channel, with steps to check usage and lighten the daily load.",
+      "branch": "agent/auditor/2026-12-21"
+    }
+  ],
+  "nextCheck": "2026-12-22",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-21.md"
+    }
+  ]
+}

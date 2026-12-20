@@ -1,6 +1,13 @@
 {
   "notifications": [
     {
+      "key": "usage-limit-routines",
+      "severity": "critical",
+      "title": "Every video run failed for 2 days: the Pro plan's usage limit was reached",
+      "detail": "Since 19 Dec 16:16 UTC each scheduled run (Tech, Geography, India Maps and Kaise Chalta Hai video runs, research, Studio) ended about 10 seconds after starting with 'usage limit reached'. The auditor's runs of 19 and 20 Dec also produced nothing. The upload queues are now empty and slots are being missed. Usage was available again at 17:04 UTC on 20 Dec (the Facebook run finished normally).",
+      "fix": "1. Check your usage on claude.ai (Settings, Usage) and whether the weekly limit is the one you hit. 2. If it is, cut the daily load until the queues refill: pause the Facebook run, Scout and Studio in the scheduled tasks, or lower Shorts a day on the Channels page. 3. Do not enable paid usage credits (CLAUDE.md)."
+    },
+    {
       "key": "stale-tests-fail-critical",
       "severity": "info",
       "title": "A stale 'main's tests fail' alert keeps How Tech Works red",
