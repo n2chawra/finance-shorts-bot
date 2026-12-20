@@ -242,12 +242,12 @@ function grainTex(key: string, base: string, slag: number) {
     // grains: polygons in two greys
     for (let i = 0; i < 160; i++) {
       const cx = random(`${key}gx${i}`) * 512, cy = random(`${key}gy${i}`) * 512, r = 18 + random(`${key}gr${i}`) * 26;
-      g.fillStyle = random(`${key}gc${i}`) > 0.5 ? "#8c9096" : "#a3a7ac";
-      g.globalAlpha = 0.55;
+      g.fillStyle = random(`${key}gc${i}`) > 0.66 ? "#6c7177" : random(`${key}gd${i}`) > 0.5 ? "#bcc0c5" : "#8f9399";
+      g.globalAlpha = 0.95;
       g.beginPath();
       for (let j = 0; j < 6; j++) { const a = (j / 6) * Math.PI * 2 + random(`${key}ga${i}`); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.8); }
       g.fill();
-      g.globalAlpha = 0.35; g.strokeStyle = "#5d6066"; g.lineWidth = 1.5; g.stroke();
+      g.globalAlpha = 0.8; g.strokeStyle = "#45484d"; g.lineWidth = 3; g.stroke();
     }
     g.globalAlpha = 0.85; g.fillStyle = "#2b2622";
     for (let i = 0; i < slag; i++) {
