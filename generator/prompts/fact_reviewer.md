@@ -43,10 +43,14 @@ and bottom of its ranking. One wrong value fails it.
 3. Otherwise — the sources disagree, or nothing reliable shows it — the fact is not confirmed.
 
 **Retired sources** (research factbook-retired, 2026-11-19): the CIA World Factbook's live country pages
-(`cia.gov/the-world-factbook/countries/...`) now show only a retirement notice. A fact cited there is confirmed
-on its archived edition (`cia.gov/the-world-factbook/about/archives/<year>/countries/...`, 2022-2025, named with
-the year: "CIA World Factbook (2022)"), the country's national statistics office or Britannica; never call a live
-Factbook page unreachable-so-search, and fail a `facts[].url` on the live pages with "cite the archived edition".
+(`cia.gov/the-world-factbook/countries/...`) now show only a retirement notice, and since 2026-12-19 its archived
+editions on cia.gov (`cia.gov/the-world-factbook/about/archives/<year>/...`) redirect to a farewell story too
+(research fact-review-factbook-archives-gone). A Factbook fact is confirmed on a `web.archive.org` snapshot of the
+Factbook page dated before 4 Feb 2026 (named with its year: "CIA World Factbook (2025)"), on
+`github.com/factbook/factbook.json`, on the country's national statistics office or Britannica, or by web search as
+for any unreachable page (two reputable outlets agreeing on value, unit and date). A `facts[].url` that is such a
+pre-sunset `web.archive.org` snapshot is a valid source; fail one on the live or cia.gov archive pages with "cite a
+web.archive.org snapshot of the Factbook from before 4 Feb 2026".
 
 Write down how each fact was confirmed (the page, or which search results). An unreachable
 website is never a reason to stop: it is a fact you confirm by search, or a failed video.
