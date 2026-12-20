@@ -1,0 +1,742 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38417,
+ "story": "how_it_works",
+ "shape": "the-dry-ring",
+ "currency": "INR",
+ "style": {
+  "palette": "forest",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 96,
+  "look": {
+   "stage": "city",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Kya aap is metro mein baithe ho? Comment karo",
+ "feed_id": "2026-12-18-metro-underwater-63",
+ "facts": [
+  {
+   "label": "Length of the tunnel section under the river, metres",
+   "value": 520,
+   "unit": "count",
+   "as_of": "2021-05-04",
+   "source": "Railway Technology",
+   "url": "https://www.railway-technology.com/projects/east-west-metro-underground-twin-tunnels-kolkata/",
+   "checked": "2026-12-18",
+   "fixed": true
+  },
+  {
+   "label": "Depth of the tunnel below the riverbed, metres",
+   "value": 13,
+   "unit": "count",
+   "as_of": "2021-05-04",
+   "source": "Railway Technology",
+   "url": "https://www.railway-technology.com/projects/east-west-metro-underground-twin-tunnels-kolkata/",
+   "checked": "2026-12-18",
+   "fixed": true
+  },
+  {
+   "label": "Number of concrete segments in each tunnel ring",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2021-05-04",
+   "source": "Railway Technology",
+   "url": "https://www.railway-technology.com/projects/east-west-metro-underground-twin-tunnels-kolkata/",
+   "checked": "2026-12-18",
+   "fixed": true
+  },
+  {
+   "label": "Time to cross under the river, seconds",
+   "value": 45,
+   "unit": "count",
+   "as_of": "2022-12-30",
+   "source": "PTI via Outlook",
+   "url": "https://www.outlookindia.com/national/east-west-metro-corridor-india-s-first-underwater-tunnel-in-west-bengal-will-be-a-45-sec-ride-news-249396",
+   "checked": "2026-12-18",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "कोलकाता मेट्रो",
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "हुगली के नीचे कोलकाता मेट्रो, फिर भी सुरंग सूखी?",
+   "events": {
+    "हुगली": {
+     "word": "हुगली"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "मेट्रो": {
+     "word": "मेट्रो"
+    },
+    "सूखी": {
+     "word": "सूखी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "the Hooghly cut open like a diorama at dawn: a ferry on the brown water, the riverbed and clay layers below, the metro tunnel cut in half deep under the bed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "मेट्रो",
+      "size": "close"
+     },
+     {
+      "at": "सूखी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हुगली",
+      "what": "the ferry rocks across the brown river at the top of the cut as the camera tilts up to it"
+     },
+     {
+      "at": "नीचे",
+      "what": "columns of brown weight beads start sinking from the river down through the clay onto the tunnel's roof"
+     },
+     {
+      "at": "मेट्रो",
+      "what": "a lit metro train bursts into the half-cut tunnel and races along it"
+     },
+     {
+      "at": "सूखी",
+      "what": "the camera settles beside the dry tunnel wall as the last coach flashes past, the floor dry"
+     }
+    ],
+    "things": [
+     "brown Hooghly with a ferry",
+     "riverbed and clay layers",
+     "half-cut tunnel of concrete rings",
+     "lit metro train",
+     "weight beads"
+    ],
+    "shows": "the river's weight presses down on the thin tunnel ring while a train races through it dry",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "crack",
+   "role": "promise",
+   "say": "सुरंग में एक छोटा-सा छेद, और नदी यात्रियों पर भर आए।",
+   "events": {
+    "सुरंग": {
+     "word": "सुरंग"
+    },
+    "छेद": {
+     "word": "छेद"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "भर": {
+     "word": "भर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Crack",
+    "place": "the same cut tunnel under the river, close on one ring",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छेद",
+      "size": "close"
+     },
+     {
+      "at": "भर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सुरंग",
+      "what": "the camera glides along the empty tunnel to one ring"
+     },
+     {
+      "at": "छेद",
+      "what": "a crack splits open in the ring's roof, glowing red"
+     },
+     {
+      "at": "नदी",
+      "what": "brown river water jets in through the crack"
+     },
+     {
+      "at": "भर",
+      "what": "the water level rises inside the tunnel and floods along it"
+     }
+    ],
+    "things": [
+     "tunnel ring",
+     "red crack",
+     "water jet",
+     "rising water inside"
+    ],
+    "shows": "a crack opens in the ring, river water jets in and the tunnel fills (the what-if)",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "match"
+  },
+  {
+   "id": "dig",
+   "role": "build",
+   "say": "तल से {fact2} मीटर नीचे, मशीन नदी जितना ज़ोर लगाकर मिट्टी काटती थी।",
+   "events": {
+    "तल": {
+     "word": "तल"
+    },
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "मिट्टी": {
+     "word": "मिट्टी"
+    },
+    "काटती": {
+     "word": "काटती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Dig",
+    "place": "deep in the clay under the riverbed: the boring machine's steel shield cut open, its cutting wheel against the soil",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "मशीन",
+      "size": "medium"
+     },
+     {
+      "at": "मिट्टी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तल",
+      "what": "a yellow depth staff draws down from the riverbed to the machine and its board shows the depth"
+     },
+     {
+      "at": "मशीन",
+      "what": "the cutting wheel spins up and the shield pushes forward"
+     },
+     {
+      "at": "मिट्टी",
+      "what": "the chamber behind the wheel packs with mud that presses back on the soil face, arrows pushing outward"
+     },
+     {
+      "at": "काटती",
+      "what": "clods fall from the face into the chamber and a screw carries them back"
+     }
+    ],
+    "things": [
+     "boring machine shield",
+     "spinning cutting wheel",
+     "mud chamber",
+     "depth staff with a board",
+     "screw conveyor"
+    ],
+    "shows": "the cutting wheel turns, the packed mud in its chamber pushes back on the wet soil so it can't cave in, and the cut soil is screwed away",
+    "fig": {
+     "depth": "{fact2}"
+    },
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "ring",
+   "role": "build",
+   "say": "पीछे-पीछे, कंक्रीट के {fact3} टुकड़े जुड़कर एक रिंग बनते।",
+   "events": {
+    "पीछे-पीछे": {
+     "word": "पीछे-पीछे"
+    },
+    "कंक्रीट": {
+     "word": "कंक्रीट"
+    },
+    "टुकड़े": {
+     "word": "टुकड़े"
+    },
+    "रिंग": {
+     "word": "रिंग"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Ring",
+    "place": "inside the machine's tail: the segment erector arm and the half-built concrete ring",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "टुकड़े",
+      "size": "medium"
+     },
+     {
+      "at": "रिंग",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पीछे-पीछे",
+      "what": "the camera slides back from the cutting wheel to the tail of the machine"
+     },
+     {
+      "at": "कंक्रीट",
+      "what": "the erector arm lifts a curved concrete segment off the floor"
+     },
+     {
+      "at": "टुकड़े",
+      "what": "segment after segment swings into place round the circle, the count board ticking on"
+     },
+     {
+      "at": "रिंग",
+      "what": "the last small key segment pushes in and the ring closes with a jolt"
+     }
+    ],
+    "things": [
+     "erector arm",
+     "curved concrete segments",
+     "closing ring",
+     "count board"
+    ],
+    "shows": "the arm lifts each curved segment and places it round the circle until the key piece closes the ring",
+    "fig": {
+     "n": "{fact3}"
+    },
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "match"
+  },
+  {
+   "id": "joint",
+   "role": "turn",
+   "say": "पर हर रिंग में जोड़ हैं, तो पानी वहाँ से क्यों नहीं आता?",
+   "events": {
+    "जोड़": {
+     "word": "जोड़"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "क्यों": {
+     "word": "क्यों"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Joint",
+    "place": "close on the finished tunnel wall where two rings meet, the clay pressing behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जोड़",
+      "size": "close"
+     },
+     {
+      "at": "पानी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जोड़",
+      "what": "two segments slide a little apart so the joint between them shows as a thin gap"
+     },
+     {
+      "at": "पानी",
+      "what": "water beads from the wet clay creep toward the gap"
+     },
+     {
+      "at": "क्यों",
+      "what": "the beads crowd at the mouth of the gap, pressing in"
+     }
+    ],
+    "things": [
+     "two concrete segments",
+     "joint gap",
+     "water beads from the clay"
+    ],
+    "shows": "water from the wet clay creeps toward the gap between two segments",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "gasket",
+   "role": "build",
+   "say": "इसलिए हर जोड़ में रबर की पट्टी, कसकर दबी हुई।",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "रबर": {
+     "word": "रबर"
+    },
+    "पट्टी": {
+     "word": "पट्टी"
+    },
+    "कसकर": {
+     "word": "कसकर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Gasket",
+    "place": "the joint opened like an exploded drawing: two segment edges facing each other",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पट्टी",
+      "size": "medium"
+     },
+     {
+      "at": "कसकर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रबर",
+      "what": "a black rubber strip runs round the segment's edge in its groove"
+     },
+     {
+      "at": "पट्टी",
+      "what": "the camera turns to show the strip's ribbed shape"
+     },
+     {
+      "at": "कसकर",
+      "what": "the two segments clamp together, bolts drive in, and the black strip squashes flat"
+     }
+    ],
+    "things": [
+     "segment edges",
+     "black rubber gasket",
+     "bolts"
+    ],
+    "shows": "the two segments press together and the rubber strip between them squashes flat, closing the gap",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "match"
+  },
+  {
+   "id": "swell",
+   "role": "turn",
+   "say": "और एक दूसरी पट्टी, जो पानी छूते ही फूल जाती है।",
+   "events": {
+    "दूसरी": {
+     "word": "दूसरी"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "फूल": {
+     "word": "फूल"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Swell",
+    "place": "the same joint, cut through: the squashed black strip and a pale second strip beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "फूल",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दूसरी",
+      "what": "a pale second strip lights up in its groove beside the black one"
+     },
+     {
+      "at": "पानी",
+      "what": "water beads trickle past the black strip and touch the pale one"
+     },
+     {
+      "at": "फूल",
+      "what": "the pale strip swells up and fills the gap"
+     }
+    ],
+    "things": [
+     "squashed black gasket",
+     "pale swelling strip",
+     "water beads"
+    ],
+    "shows": "water that gets past the first strip touches the second, and the second strip swells and fills the gap",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "match"
+  },
+  {
+   "id": "selfseal",
+   "role": "build",
+   "say": "यानी पानी जहाँ घुसे, वहीं अपना रास्ता बंद कर देता है।",
+   "events": {
+    "यानी": {
+     "word": "यानी"
+    },
+    "घुसे": {
+     "word": "घुसे"
+    },
+    "रास्ता": {
+     "word": "रास्ता"
+    },
+    "बंद": {
+     "word": "बंद"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "SelfSeal",
+    "place": "the joint, then the whole ring seen from inside the tunnel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "रास्ता",
+      "size": "medium"
+     },
+     {
+      "at": "बंद",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "यानी",
+      "what": "more water pushes into the gap"
+     },
+     {
+      "at": "घुसे",
+      "what": "the strip swells harder where the water came in"
+     },
+     {
+      "at": "रास्ता",
+      "what": "the camera pulls back along the joint, every bit of strip swollen"
+     },
+     {
+      "at": "बंद",
+      "what": "the beads bounce back out into the clay and the whole ring stands dry"
+     }
+    ],
+    "things": [
+     "swollen strip",
+     "water beads pushed back",
+     "full ring"
+    ],
+    "shows": "where the water pushes in, the strip swells more and the water is pushed back",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "match"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "नदी के नीचे के {fact1} मीटर, ट्रेन {fact4} सेकंड में सूखी पार करती है।",
+   "events": {
+    "नदी": {
+     "word": "नदी"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "ट्रेन": {
+     "word": "ट्रेन"
+    },
+    "सेकंड": {
+     "word": "सेकंड"
+    },
+    "सूखी": {
+     "word": "सूखी"
+    },
+    "पार": {
+     "word": "पार"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": "back in the river diorama: the tunnel under the Hooghly, a board on the tunnel wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ट्रेन",
+      "size": "medium"
+     },
+     {
+      "at": "सेकंड",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नदी",
+      "what": "a board on the tunnel wall lights up with the length under the river"
+     },
+     {
+      "at": "नीचे",
+      "what": "an orange line runs along the tunnel's crown from one bank to the other, marking the stretch under the river"
+     },
+     {
+      "at": "ट्रेन",
+      "what": "the metro train enters and races along the tunnel"
+     },
+     {
+      "at": "सेकंड",
+      "what": "the train's front display shows the crossing time as it passes"
+     },
+     {
+      "at": "सूखी",
+      "what": "the train leaves the far end, the tunnel behind it dry"
+     },
+     {
+      "at": "पार",
+      "what": "the last coach clears the board and the train runs out of the far end of the river section"
+     }
+    ],
+    "things": [
+     "tunnel wall board",
+     "metro train",
+     "front display",
+     "river above"
+    ],
+    "shows": "the train crosses the length of tunnel under the river",
+    "fig": {
+     "len": "{fact1}",
+     "sec": "{fact4}"
+    },
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "say": "और ऊपर, पूरी हुगली बहती रहती है।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "हुगली": {
+     "word": "हुगली"
+    },
+    "बहती": {
+     "word": "बहती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Loop",
+    "place": "rising from the tunnel through the clay to the Hooghly's surface",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "हुगली",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "the camera rises up through the clay and the water"
+     },
+     {
+      "at": "हुगली",
+      "what": "the ferry crosses on the surface, the first frame again"
+     },
+     {
+      "at": "बहती",
+      "what": "the water streams on over the tunnel"
+     }
+    ],
+    "things": [
+     "clay layers",
+     "brown river",
+     "ferry"
+    ],
+    "shows": "the river keeps flowing over the dry tunnel",
+    "ref": "Railway Technology, East-West Metro twin tunnels: two earth pressure balance TBMs (Prerna, Rachna) bored twin tunnels about 13 m below the Hooghly's bed, 520 m under the river; each ring is six precast concrete segments; segment joints carry a neoprene compression gasket and a hydrophilic strip that swells in water. PTI: about 45 s to cross under the river."
+   },
+   "transition": "match"
+  }
+ ],
+ "studied_skip": "no study rule fits better than plain moments on words here",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "नदी ऊपर, सुरंग *सूखी*?",
+  "tag": "Kolkata Metro",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "aKcxGLEYyaI",
+    "views": 23200000,
+    "what": "the Kolkata underwater metro tunnel in 3D"
+   }
+  ],
+  "pattern": "the reference shows the tunnel under the river; ours shows the river cut open with its weight pressing on a thin ring while a lit train races through it dry"
+ }
+}

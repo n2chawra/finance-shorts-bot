@@ -1,0 +1,208 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-20T18:40:39.699901+00:00",
+    "finishedAt": "2026-12-20T18:40:39.699901+00:00",
+    "notes": [
+      "title opens with '3d', already used by v-20261211-71",
+      "the description's first two lines must name the subject 'Kolkata Metro' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-20T18:40:47.614256+00:00",
+    "finishedAt": "2026-12-20T18:40:47.614256+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-20T18:42:39.785599+00:00",
+    "finishedAt": "2026-12-20T18:42:39.785599+00:00",
+    "notes": [
+      "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+      "`hook_names` ('हुगली कोलकाता मेट्रो') is not spoken in the hook ('पूरी हुगली ऊपर दबी है, फिर कोलकाता मेट्रो की सुरंग सूखी कैसे?'): name the subject in the hook itself, as in \"डायलिसिस मशीन में खून बाहर जाता है, फिर साफ़ होकर कैसे लौटता है?\"; the title alone doesn't tell a viewer listening to the first second (owner, 2026-12-10)",
+      "no `promise` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-20T18:44:12.819342+00:00",
+    "finishedAt": "2026-12-20T18:44:12.819342+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-20T18:45:11.255465+00:00",
+    "finishedAt": "2026-12-20T18:45:11.255465+00:00",
+    "notes": [
+      "beat 'dig'.events.काटती: the word 'काटती' is said 0 time(s) in this beat's line, not 1",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-20T18:45:16.973783+00:00",
+    "finishedAt": "2026-12-20T18:45:16.973783+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-20T18:45:31.226952+00:00",
+    "finishedAt": "2026-12-20T18:45:31.226952+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-20T18:46:35.580816+00:00",
+    "finishedAt": "2026-12-20T18:46:35.580816+00:00",
+    "notes": [
+      "Opened Railway Technology page: 520 m underwater section, crown 13 m below riverbed, six precast segments per ring, EPB TBMs, neoprene + hydrophilic auxiliary gaskets that swell on water contact - all confirmed; opened PTI/Outlook page: 'trains will cross the 520-metre stretch in just 45 seconds' confirmed. Verify list: only 13 m below riverbed used, no 'first underwater' claim, 45 s on source page. Mechanism shown matches sources; crack beat is a clearly hypothetical what-if; no advice, no numbers beyond sourced facts; description names sources and ends with the channel disclaimer; story.json present (8.0). Notes: hook 'हुगली दबी है' reads a little oddly; some outlets give 46 s, source says 45."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-20T19:01:30.497826+00:00",
+    "finishedAt": "2026-12-20T19:14:58.664988+00:00",
+    "notes": [
+      "fingerprint: 0d5b5f0167cf791b.fa9524ecdddb8e77",
+      "6 of 9 stills are mostly empty background (at 0 s, 5 s, 20 s, 25 s, 30 s, 39 s): fill the frame (a set, the cast big, money as a thing)",
+      "the hook runs 5.1 s; keep it to 4 s or less",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the turn starts at 43% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-20T19:17:26.705587+00:00",
+    "finishedAt": "2026-12-20T19:17:26.705587+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-20T19:19:17.168675+00:00",
+    "finishedAt": "2026-12-20T19:32:05.821326+00:00",
+    "notes": [
+      "fingerprint: f965927f46386ffe.768dc58eb5644304",
+      "39 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the turn starts at 41% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-20T20:28:10.541159+00:00",
+    "finishedAt": "2026-12-20T20:28:10.541159+00:00",
+    "notes": [
+      "Mean 4.4 -> 5.9 after 6 rounds; all beats reworked except payoff (minor). Still basic: box-primitive train, ferry, machine; pale river cut. Kit: RingsInside, JointBlocks/TunnelHalf/MetroTrain/SegmentRing props (additive)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-20T20:30:14.175557+00:00",
+    "finishedAt": "2026-12-20T20:37:47.625081+00:00",
+    "notes": [
+      "fingerprint: f965927f46386ffe.416c0c8f92873f43",
+      "39 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the turn starts at 41% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-20T20:39:56.642263+00:00",
+    "finishedAt": "2026-12-20T20:39:56.642263+00:00",
+    "notes": [
+      "[script] Sourced facts shown without their source: 13 m (dig, 8-12 s), 6/6 (ring, 12-16 s), 520 m and 45 s (payoff, 31-35 s) are on screen, but no beat draws timeline.sources ('Data: Railway Technology · PTI via Outlook · Dec 2022'). The hard rule needs the 'Data: <source> · <month>' line: add the SourcePill (as v-20261203-24 Payoff.tsx) to Payoff.tsx, where the figures land, or to Dig.tsx at its first figure",
+      "[script] 0.0 s first frame / hook (0-2.5 s): the Hooghly doesn't read as a river. The top band is a pale grey-beige slab, no water colour or surface, so a stranger with the sound off can't see the tunnel is under a river. The 'ferry' is a canopy with people on a flat deck and reads as a station platform. The premise of the hook (river above, tunnel dry) isn't in the picture. Make the water clearly water (brown-blue, moving surface, banks) and the ferry a boat with a hull on it (director.md rule 14)",
+      "[scene] 6b weaker than our best (v-20261205-71 harvester, v-20261214-72 ejection seat): the stills are beige on beige (0, 5, 10, 35, 38.6 s: soil texture fills 60-80% of the frame) and the train, ferry, cutter wheel and segments are box primitives. The best Shorts have saturated colour, lit depth and detailed models. The animator's summary says the same ('still basic, not good', mean 5.9). The three/daylight metro kit needs a real metro rake, an EPB cutterhead and a richer river/soil cut",
+      "[script] ring 14.9-16.2 s: the count board's first digit is hidden behind the erector arm's hub, so '6/6' reads as a broken 'δ/6' (also '4/6' at 14.8 s). Move the board clear of the hub or put the count on the segment itself",
+      "[minor] payoff 30.8-34 s: the first ~2.6 s are an empty tunnel with the 520 m board and an orange line, and the train only arrives at 'में' (34.2 s)",
+      "[minor] crack 6-7 s: the water jet is a translucent cone, not a gush, though the flood round the train lands",
+      "[minor] joint/gasket/swell 16-26 s: from above the concrete blocks don't show what they belong to. A quick ring-in-tunnel reminder would help. The ring's six segments are never seen whole as a closed circle",
+      "[minor] audio mean -16.4 dB, about 1.6 dB over the -18 target"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-20T20:42:46.270316+00:00",
+    "finishedAt": "2026-12-20T20:50:58.005545+00:00",
+    "notes": [
+      "fingerprint: f965927f46386ffe.3782a2a0e954fccf",
+      "39 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the turn starts at 41% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-20T20:59:30.139158+00:00",
+    "finishedAt": "2026-12-20T20:59:30.139158+00:00",
+    "notes": [
+      "Round 2: the Data line is now on the dig beat (8-12 s, clear of the 13 m board); the river reads as green-brown water with a surface and the ferry has a hull; the clay and silt layers are recoloured and the train has roof units and gangways; the ring board no longer collides with the hub. Hook, what-if line 2, payoff boards (520 m, 45 s on the train front) and the loop into frame 0 all read",
+      "[minor] ring 12.4-16.3 s: the count board moved out of every frame (10/50/90% and the dense strip), so the 6 is only spoken. Next time put the count on the segments or a board in view",
+      "[minor] 15-26 s (ring, joint, gasket, swell) still look plainer than v-20261205-71 and v-20261214-72: a pale tunnel bore and beige concrete blocks on a blurred brown. Kit gap: a detailed metro rake, an EPB cutterhead and segment models (three/daylight/metro.tsx)",
+      "[minor] payoff 30.8-34 s: an empty tunnel with the board for ~2.6 s before the train arrives at 34.2 s",
+      "[minor] crack 6-7 s: the water jet is a translucent cone, not a gush",
+      "[minor] audio mean -16.4 dB, about 1.6 dB over the -18 target",
+      "fingerprint: f965927f46386ffe.3782a2a0e954fccf"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-20T20:59:43.320857+00:00",
+    "finishedAt": "2026-12-20T21:56:00.309185+00:00",
+    "notes": [
+      "39 s, forest/acoustic, peak -1.0 dB, mean -16.4 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the ending asks the viewer nothing: close on the lesson and a question to them (\"Which one are you?\")",
+      "note: the turn starts at 41% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-20T21:57:08.158876+00:00",
+    "finishedAt": "2026-12-20T21:57:08.158876+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
