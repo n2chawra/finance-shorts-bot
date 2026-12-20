@@ -4,7 +4,7 @@
 // between fields): `ReticleStage` (rails along x, a carriage with the mask; its pattern glows, a slit of violet light
 // across it), `MirrorColumn` (curved mirrors zig-zagging down, a beam bouncing between them), `WaferStage` (a granite
 // base, a table carrying a wafer whose chips print stripe by stripe), `ScannerHousing` (white panels round the cut),
-// `ChipGrid` (a wafer seen from above as a grid of chips, each printed by a 0..1 share and lit), and `GDial` (a dial
+// `ChipGrid` (a wafer seen from above as a grid of chips, each printed by a 0..1 share and lit, `glowK` how bright), and `GDial` (a dial
 // gauge whose needle swings up on `k`). Illustrations, not to scale. No figures drawn here.
 import React from "react";
 import { TECH, type V3 } from "./core";
@@ -18,6 +18,9 @@ const q = (x: number, n = 10) => Math.round(c01(x) * n) / n;
 
 /** EUV light's colour on screen (EUV is invisible; drawn violet), and the scanner's layout heights. */
 export const LITHO = { euv: "#b48cff", maskY: 4.2, waferY: 0.75, track: 2.6, maskW: 1.3, maskD: 1.0 } as const;
+/** Where the mask track's end stops sit (x = ±): just past the carriage's edge at full travel, so it stops dead
+ * against them without passing through. */
+export const LITHO_STOP = LITHO.track + (LITHO.maskW + 0.5) / 2 + 0.1;
 
 /** A strip of chip pattern (cyan lines) on a dark plate, w × d, lying in x-z facing -y (the mask's underside) or +y. */
 const Pattern: React.FC<Group & { w: number; d: number; lit?: number; only?: [number, number]; faceUp?: boolean }> = ({ w, d, lit = 0.6, only, faceUp = false, ...g }) => {
@@ -49,9 +52,9 @@ export const ReticleStage: React.FC<Group & { x?: number; lit?: number; slit?: n
     <group {...g}>
       <group position={[0, maskY + shake, 0]}>
         {[-0.7, 0.7].map((z) => (
-          <mesh key={z} position={[0, 0.22, z]} material={mat("brushed", "#aeb4bf")}><BevelGeometry args={[track * 2 + 1.2, 0.12, 0.16]} radius={0.03} /></mesh>
+          <mesh key={z} position={[0, 0.22, z]} material={mat("brushed", "#80868f")}><BevelGeometry args={[track * 2 + 2.2, 0.12, 0.16]} radius={0.03} /></mesh>
         ))}
-        {[-1, 1].map((sd) => <mesh key={sd} position={[sd * (track + 0.65), 0.22, 0]} material={mat("blackPlastic", "#2a2e38")}><BevelGeometry args={[0.18, 0.34, 1.7]} radius={0.03} /></mesh>)}
+        {[-1, 1].map((sd) => <mesh key={sd} position={[sd * LITHO_STOP, 0.22, 0]} material={mat("blackPlastic", "#2a2e38")}><BevelGeometry args={[0.18, 0.34, 1.7]} radius={0.03} /></mesh>)}
         <group position={[x, 0, 0]} scale={[s, s, s]}>
           {/* the carriage: an open frame (so the mask shows from above), brushed with an amber edge */}
           {([[0, (maskD + 0.5) / 2 - 0.12, maskW + 0.5, 0.24], [0, -(maskD + 0.5) / 2 + 0.12, maskW + 0.5, 0.24], [(maskW + 0.5) / 2 - 0.12, 0, 0.24, maskD + 0.5], [-(maskW + 0.5) / 2 + 0.12, 0, 0.24, maskD + 0.5]] as [number, number, number, number][]).map(([cx, cz, w, d], i) => (
@@ -128,7 +131,7 @@ export const WaferStage: React.FC<Group & { x?: number; printed?: number; chips?
 
 /** A wafer's chips seen from above (lying on y = 0): a square grid inside radius `r`, `chips` 0..1 of them printed
  * (lit cyan, in a back-and-forth order), and the next one printing by `printed` 0..1 as a growing stripe. */
-export const ChipGrid: React.FC<Group & { r?: number; n?: number; chips?: number; printed?: number; at?: number }> = ({ r = 0.82, n = 6, chips = 0, printed = 0, at, ...g }) => {
+export const ChipGrid: React.FC<Group & { r?: number; n?: number; chips?: number; printed?: number; at?: number; glowK?: number }> = ({ r = 0.82, n = 6, chips = 0, printed = 0, at, glowK = 0.55, ...g }) => {
   const cell = (r * 2) / n;
   const list: [number, number][] = [];
   for (let j = 0; j < n; j++) {
@@ -144,7 +147,7 @@ export const ChipGrid: React.FC<Group & { r?: number; n?: number; chips?: number
   return (
     <group {...g}>
       {list.map(([x, z], i) => (
-        <mesh key={i} position={[x, 0.005, z]} material={i < done ? glow(TECH.cyan, 0.55) : mat("silicon", "#30365e")}>
+        <mesh key={i} position={[x, 0.005, z]} material={i < done ? glow(TECH.cyan, glowK) : mat("silicon", "#30365e")}>
           <boxGeometry args={[cell * 0.88, 0.01, cell * 0.88]} />
         </mesh>
       ))}
@@ -157,16 +160,17 @@ export const ChipGrid: React.FC<Group & { r?: number; n?: number; chips?: number
   );
 };
 
-/** Dark grey housing panels round a cut-open scanner (back wall and a frame), `see` 0..1 thins them. */
-export const ScannerHousing: React.FC<Group & { see?: number }> = ({ see = 0, ...g }) => {
+/** Dark grey housing panels round a cut-open scanner (back wall and a frame), `see` 0..1 thins them; `open` leaves
+ * out the +x side wall and the roof bar (for a camera looking down the stages' track from that end, above). */
+export const ScannerHousing: React.FC<Group & { see?: number; open?: boolean }> = ({ see = 0, open = false, ...g }) => {
   const m = mat("ceramic", "#262b36");
   const sv = q(see, 10);
   return (
     <group {...g}>
-      <mesh position={[0, 2.6, -1.4]} material={m}><BevelGeometry args={[7.2, 5.6, 0.2]} radius={0.06} /></mesh>
-      {[-3.5, 3.5].map((x) => <mesh key={x} position={[x, 2.6, -0.4]} material={m}><BevelGeometry args={[0.3, 5.6, 2.1]} radius={0.06} /></mesh>)}
-      <mesh position={[0, 5.5, -0.4]} material={m}><BevelGeometry args={[7.2, 0.3, 2.1]} radius={0.06} /></mesh>
-      {sv < 0.9 && [0.9, 2.2, 3.5].map((y) => <mesh key={y} position={[0, y, -1.28]} material={glow("#9fb8ff", q(0.12 * (1 - sv), 20))}><boxGeometry args={[6.6, 0.03, 0.02]} /></mesh>)}
+      <mesh position={[0, 2.6, -1.4]} material={m}><BevelGeometry args={[8.2, 5.6, 0.2]} radius={0.06} /></mesh>
+      {(open ? [-4.0] : [-4.0, 4.0]).map((x) => <mesh key={x} position={[x, 2.6, -0.4]} material={m}><BevelGeometry args={[0.3, 5.6, 2.1]} radius={0.06} /></mesh>)}
+      {!open && <mesh position={[0, 5.5, -0.4]} material={m}><BevelGeometry args={[8.2, 0.3, 2.1]} radius={0.06} /></mesh>}
+      {sv < 0.9 && [0.9, 2.2, 3.5].map((y) => <mesh key={y} position={[0, y, -1.28]} material={glow("#9fb8ff", q(0.12 * (1 - sv), 20))}><boxGeometry args={[7.6, 0.03, 0.02]} /></mesh>)}
     </group>
   );
 };
