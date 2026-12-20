@@ -259,8 +259,8 @@ function liningTex() {
 
 /** the tunnel cut in half (z <= 0) from x = from to x = to: the lining, the cut faces, the track bed, rails, lights;
  * `crackX`/`crack` opens a red crack in the crown; `flood` fills it with water from the crack outward */
-export const TunnelHalf: React.FC<{ from?: number; to?: number; crackX?: number; crack?: number; flood?: number; spread?: number; lights?: number }> = ({
-  from = -MT.span, to = MT.span, crackX = 0, crack = 0, flood = 0, spread = 40, lights = 1,
+export const TunnelHalf: React.FC<{ from?: number; to?: number; crackX?: number; crack?: number; flood?: number; spread?: number; lights?: number; crackScale?: number; f?: number; floodFront?: number }> = ({
+  from = -MT.span, to = MT.span, crackX = 0, crack = 0, flood = 0, spread = 40, lights = 1, crackScale = 1, f, floodFront = 0,
 }) => {
   const len = to - from;
   const cx = (from + to) / 2;
@@ -298,7 +298,8 @@ export const TunnelHalf: React.FC<{ from?: number; to?: number; crackX?: number;
         <mesh key={x} position={[x, MT.axis + Math.sin(la) * (MT.Ri - 0.06), Math.cos(la) * (MT.Ri - 0.06)]} material={glow("#fff1cf")}><BevelGeometry args={[1.2, 0.12, 0.12]} /></mesh>
       ))}
       {crack > 0.01 && (
-        <group position={[crackX, MT.axis + MT.Ri - 0.04, -0.6]}>
+        <group position={[crackX, MT.axis + MT.Ri - 0.04, -0.6]} scale={crackScale}>
+          {crackScale > 1 && <mesh position={[0, -0.02, 0]} rotation-x={Math.PI / 2} material={glow("#7a1408")} scale={[1.3 * crack, 0.45, 1]}><circleGeometry args={[1, 20]} /></mesh>}
           {Array.from({ length: 7 }, (_, i) => {
             const u = i / 6;
             if (u > crack) return null;
@@ -316,6 +317,23 @@ export const TunnelHalf: React.FC<{ from?: number; to?: number; crackX?: number;
           const ym = (y0 + y1) / 2 - MT.axis;
           const hw = Math.sqrt(Math.max(0.1, MT.Ri * MT.Ri - ym * ym)) - 0.05;
           return <mesh key={i} position={[crackX, (y0 + y1) / 2, -hw / 2]} material={waterIn}><boxGeometry args={[sx * 2, y1 - y0, hw]} /></mesh>;
+        });
+      })()}
+      {/* floodFront: the water also stands in front of the cut (z 0..floodFront) so it reads round a train */}
+      {flood > 0.005 && floodFront > 0 && (() => {
+        const sx = spread * (0.25 + 0.75 * sm(flood));
+        return <mesh position={[crackX, (fy + lvl) / 2, floodFront / 2]} material={waterIn}><boxGeometry args={[sx * 2, lvl - fy, floodFront]} /></mesh>;
+      })()}
+      {/* with f: the flood's top churns, foam rings riding it */}
+      {flood > 0.005 && f !== undefined && (() => {
+        const ym = lvl - MT.axis;
+        const hw = Math.sqrt(Math.max(0.1, MT.Ri * MT.Ri - ym * ym)) - 0.05;
+        const sx = spread * (0.25 + 0.75 * sm(flood));
+        return Array.from({ length: 18 }, (_, i) => {
+          const u = (i + 0.5) / 18;
+          const x = crackX + (u - 0.5) * 2 * sx * 0.95;
+          const bob = Math.sin(f * 0.22 + i * 1.9) * 0.08;
+          return <mesh key={`r${i}`} position={[x, lvl + 0.02 + bob, -hw * (0.25 + 0.5 * random(`fr${i}`))]} rotation-x={-Math.PI / 2} scale={[0.8 + 0.6 * random(`fs${i}`), 0.35, 1]} material={glow("#cdbf92")}><ringGeometry args={[0.5, 0.75, 16]} /></mesh>;
         });
       })()}
     </group>
@@ -364,7 +382,7 @@ function boardTex(label: string, text: string, dark: boolean) {
 export const COACH = { len: 20, w: 2.8, h: 3.3, gap: 0.6 };
 /** a metro train whose nose is at x (running toward +x when dir 1): stainless coaches with a blue band, lit windows
  * and doors, a rounded cab with headlights; `display` puts a label and figure on the cab's front screen */
-export const MetroTrain: React.FC<{ x: number; dir?: number; cars?: number; display?: { label: string; text: string; k: number } }> = ({ x, dir = 1, cars = 4, display }) => {
+export const MetroTrain: React.FC<{ x: number; dir?: number; cars?: number; display?: { label: string; text: string; k: number }; people?: boolean }> = ({ x, dir = 1, cars = 4, display, people = false }) => {
   const steel = useMemo(() => new THREE.MeshStandardMaterial({ map: paintedIron("#c9ced3", "mt-steel"), roughness: 0.35, metalness: 0.55 }), []);
   const band = flat("#1f5fae", 0.5);
   const pink = flat("#d94c7a", 0.5);
@@ -385,6 +403,12 @@ export const MetroTrain: React.FC<{ x: number; dir?: number; cars?: number; disp
             {[-1, 1].map((s) => Array.from({ length: 6 }, (_, j) => (
               <group key={`${s}${j}`}>
                 <mesh position={[-8 + j * 3.2, 2.45, s * (COACH.w / 2 + 0.01)]} material={win}><planeGeometry args={[1.9, 0.9]} /></mesh>
+                {people && s === 1 && [-0.5, 0.45].map((px, q) => random(`pp${i}${j}${q}`) > 0.25 && (
+                  <group key={q} position={[-8 + j * 3.2 + px, 2.2, COACH.w / 2 + 0.015]}>
+                    <mesh position={[0, 0.42, 0]} material={flat("#3a2a22", 0.8)}><circleGeometry args={[0.15, 14]} /></mesh>
+                    <mesh position={[0, 0.08, 0]} material={flat(["#8a3b2e", "#2f4f7a", "#5c6b3a", "#7a5a8a"][(i + j + q) % 4]!, 0.8)}><planeGeometry args={[0.46, 0.42]} /></mesh>
+                  </group>
+                ))}
                 {j % 2 === 0 && <mesh position={[-6.4 + j * 3.2, 1.9, s * (COACH.w / 2 + 0.012)]} material={dark}><planeGeometry args={[1.3, 2.6]} /></mesh>}
               </group>
             )))}
@@ -533,8 +557,12 @@ function segGeom(a0: number, da: number): THREE.ExtrudeGeometry {
 
 /** a ring of six segments at x (its near face), `n` of them placed (0..6, fractional moves the next one in from
  * the erector's grip), `hi` lights the newest; `rot` turns the whole ring's pattern (stagger) */
-export const SegmentRing: React.FC<{ x: number; n?: number; hi?: number; rot?: number }> = ({ x, n = 6, hi = 0, rot = 0 }) => {
-  const conc = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteClose(), roughness: 0.85, side: THREE.DoubleSide }), []);
+export const SegmentRing: React.FC<{ x: number; n?: number; hi?: number; rot?: number; fresh?: number }> = ({ x, n = 6, hi = 0, rot = 0, fresh = 0 }) => {
+  const conc0 = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteClose(), roughness: 0.85, side: THREE.DoubleSide }), []);
+  // fresh (0..1): this ring's segments are new, warm in the erector's work light, so they read against the old rings
+  const freshM = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteClose(), color: "#fff1dc", roughness: 0.8, emissive: "#ff9a3c", emissiveIntensity: 0, side: THREE.DoubleSide }), []);
+  freshM.emissiveIntensity = 0.6 * clamp01(fresh);
+  const conc = fresh > 0.01 ? freshM : conc0;
   const lit = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([1, 1], "#e2dccf"), roughness: 0.8, emissive: "#ffb35c", emissiveIntensity: 0.25, side: THREE.DoubleSide }), []);
   const full = Math.floor(n);
   const part = n - full;
@@ -622,23 +650,27 @@ function concreteClose() {
  * `bolt`; `cut` slices the top so the joint's section shows; water beads come in from the clay on `wet` and stop at
  * whatever is closed; `beadsBack` pushes them back out */
 export const JOINT = { T: 0.3, H: 2.2, W: 1.6 };
-export const JointBlocks: React.FC<{ f: number; gap: number; swell: number; bolt: number; wet: number; through?: number; beadsBack?: number; litGasket?: number; litStrip?: number }> = ({
-  f, gap, swell, bolt, wet, through = 0, beadsBack = 0, litGasket = 0, litStrip = 0,
+export const JointBlocks: React.FC<{ f: number; gap: number; swell: number; bolt: number; wet: number; through?: number; beadsBack?: number; litGasket?: number; litStrip?: number;
+  /** bead size multiplier, colour, the clay's opacity (under 1 shows the water creeping through it), the strip's
+   * colour, and how far the strip swells (default: to the gap's middle; 1 fills the gap) */
+  beadScale?: number; beadColor?: string; clayAlpha?: number; stripColor?: string; swellFill?: number; beadsTop?: boolean }> = ({
+  f, gap, swell, bolt, wet, through = 0, beadsBack = 0, litGasket = 0, litStrip = 0, beadScale = 1, beadColor = "#7fd0ff", clayAlpha = 1, stripColor = "#d9cf9a", swellFill = 0.5, beadsTop = false,
 }) => {
   const { T, H, W } = JOINT;
   const conc = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteClose(), roughness: 0.85 }), []);
   const rubber = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1b1b1d", roughness: 0.55, emissive: "#ff7a2a", emissiveIntensity: 0 }), []);
-  const strip = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d9cf9a", roughness: 0.7, emissive: "#ffe27a", emissiveIntensity: 0 }), []);
+  const strip = useMemo(() => new THREE.MeshStandardMaterial({ color: stripColor, roughness: 0.7, emissive: stripColor === "#d9cf9a" ? "#ffe27a" : stripColor, emissiveIntensity: 0 }), [stripColor]);
   rubber.emissiveIntensity = 0.5 * clamp01(litGasket);
   strip.emissiveIntensity = 0.45 * clamp01(litStrip) + 0.2 * clamp01(swell);
-  const clayM = useMemo(() => { const t = soilTex("mt-clay-close", "#7d6b58", ["#4e4034", "#a08c7a", "#6b5a49", "#3d3229"], "#3d3229", [1, 1]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const clayM = useMemo(() => { const t = soilTex("mt-clay-close", "#7d6b58", ["#4e4034", "#a08c7a", "#6b5a49", "#3d3229"], "#3d3229", [1, 1]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1, transparent: clayAlpha < 1, opacity: clayAlpha, depthWrite: clayAlpha >= 1 }); }, [clayAlpha]);
+  const beadM = useMemo(() => new THREE.MeshBasicMaterial({ color: beadColor, toneMapped: false, depthTest: !beadsTop }), [beadColor, beadsTop]);
   const g = Math.max(0.02, gap);
   const gz = -T * 0.72; // the gasket's groove (outboard)
   const sz = -T * 0.3; // the strip's groove (inboard)
   // each side's gasket sticks out of its edge by up to 0.06 m; when the gap is under 0.12 m they squash together
   const gw = Math.min(0.06, g / 2);
   const squash = clamp01((0.12 - g) / 0.1);
-  const sw = 0.02 + (g / 2 - 0.02) * sm(swell);
+  const sw = 0.02 + (g * swellFill - (swellFill >= 1 ? 0.004 : 0) - 0.02) * sm(swell);
   const bolts = [-0.6, 0.6];
   // water beads: from the clay toward the gap, then into it as far as `through` allows
   const beads = Array.from({ length: 26 }, (_, i) => {
@@ -678,7 +710,7 @@ export const JointBlocks: React.FC<{ f: number; gap: number; swell: number; bolt
       {/* the wet clay behind */}
       <mesh position={[0, 0, -T - 0.65]} material={clayM}><BevelGeometry args={[2 * W + 1, H + 0.6, 1.3]} /></mesh>
       {beads.map((b, i) => b.a > 0.02 ? (
-        <mesh key={i} position={[b.x, b.y, b.z]} scale={0.035 * b.a + 0.005} material={glow("#7fd0ff")}><sphereGeometry args={[1, 10, 8]} /></mesh>
+        <mesh key={i} position={[b.x, b.y, b.z]} scale={(0.035 * b.a + 0.005) * beadScale} material={beadM} renderOrder={beadsTop ? 20 : 0}><sphereGeometry args={[1, 10, 8]} /></mesh>
       ) : null)}
     </group>
   );
@@ -694,6 +726,42 @@ export const RiverSpan: React.FC<{ k: number; y?: number }> = ({ k, y = MT.axis 
       <mesh position={[x0 + len / 2, y, 0.5]} material={glow("#ff8a1f")}><BevelGeometry args={[len, 0.35, 0.1]} /></mesh>
       <mesh position={[x0 + len, y, 0.55]} material={glow("#ffd27a")}><sphereGeometry args={[0.55, 14, 10]} /></mesh>
       {[x0, x0 + 2 * MT.bank].map((x, i) => (i === 0 || k > 0.98) && <mesh key={x} position={[x, y, 0.5]} material={glow("#ff8a1f")}><BevelGeometry args={[0.35, 2.2, 0.1]} /></mesh>)}
+    </group>
+  );
+};
+
+/** the finished tunnel from inside: full rings from x0 to x1 (staggered), the track, lamps; `seams` (0..1) lights
+ * every joint in `seamColor` (the ring joints round the circle and the segment joints along each ring) with a glow
+ * that runs along the tunnel, so "every ring has joints" reads at a glance; `wet` darkens a patch round each seam */
+export const RingsInside: React.FC<{ x0: number; x1: number; f: number; seams?: number; seamColor?: string; lamps?: boolean }> = ({ x0, x1, f, seams = 0, seamColor = "#ff9a2e", lamps = true }) => {
+  const xs: number[] = [];
+  for (let x = x0; x < x1; x += MT.ringW) xs.push(x);
+  const seamM = useMemo(() => new THREE.MeshBasicMaterial({ color: seamColor, toneMapped: false }), [seamColor]);
+  const r = MT.Ri - 0.012;
+  const k = sm(seams);
+  return (
+    <group>
+      {xs.map((x, i) => <SegmentRing key={x} x={x} rot={(i % 2) * 0.3} />)}
+      <mesh position={[(x0 + x1) / 2, MT.floor - 0.1, 0]} material={flat("#77736a", 1)} receiveShadow><BevelGeometry args={[x1 - x0, 0.25, 3.6]} /></mesh>
+      {[-0.75, 0.75].map((z) => <mesh key={z} position={[(x0 + x1) / 2, MT.floor + 0.1, z]} material={flat("#8d9196", 0.35, 0.7)}><BevelGeometry args={[x1 - x0, 0.14, 0.08]} /></mesh>)}
+      {lamps && xs.filter((_, i) => i % 4 === 0).map((x) => <mesh key={`l${x}`} position={[x + 0.75, MT.axis + 2.0, -1.85]} material={glow("#fff1cf")}><BevelGeometry args={[1.1, 0.1, 0.1]} /></mesh>)}
+      {k > 0.01 && xs.map((x, i) => {
+        // the light reaches each ring in turn from x0, then breathes
+        const reach = clamp01(k * 1.6 - (i / Math.max(1, xs.length)) * 0.6);
+        if (reach <= 0.01) return null;
+        const w = 0.03 * reach * (0.85 + 0.25 * Math.sin(f * 0.2 - i * 0.7));
+        const rot = (i % 2) * 0.3;
+        return (
+          <group key={`s${x}`}>
+            <mesh position={[x, MT.axis, 0]} rotation-y={Math.PI / 2} material={seamM}><torusGeometry args={[r, w, 6, 64]} /></mesh>
+            {SEGMENTS.map(([a0], j) => {
+              const a = a0 - rot;
+              return <mesh key={j} position={[x + MT.ringW / 2, MT.axis + Math.sin(a) * r, Math.cos(a) * r]} rotation-x={-a} material={seamM}><boxGeometry args={[MT.ringW, w * 2, w * 2]} /></mesh>;
+            })}
+          </group>
+        );
+      })}
+      <pointLight position={[(x0 + x1) / 2, MT.axis + 1.5, 0]} intensity={30} distance={40} color="#fff3d6" />
     </group>
   );
 };
