@@ -4,7 +4,7 @@
    "key": "im-market-region-us",
    "severity": "warning",
    "title": "Naksha Bharat's market scan searches YouTube as the US, not India",
-   "detail": "channels/india-maps/market.json names only its queries, so workers/lib/market.ts uses its default regionCode 'US' (the 15 Dec scan says regions: ['US']). Hindi results still come through because the language is Hindi, but the 'fastest-growing in our niche' list that research and the topic feed start from is what US viewers are served, not Indian viewers. The file is yours (the guard forbids agents from it). kaise-chalta-hai's market.json has the same gap.",
+   "detail": "channels/india-maps/market.json names only its queries, so workers/lib/market.ts uses its default regionCode 'US' (the 15 and 17 Dec scans say regions: ['US']). Hindi results still come through because the language is Hindi, but the 'fastest-growing in our niche' list that research and the topic feed start from is what US viewers are served, not Indian viewers. The file is yours (the guard forbids agents from it). kaise-chalta-hai's market.json has the same gap.",
    "fix": "1. Open channels/india-maps/market.json. 2. Add the line \"regionCode\": \"IN\", next to \"queries\" (optionally \"regions\": [\"US\"] to keep the US results too; each extra region doubles the 8 searches from the 100-a-day search bucket). 3. Commit to main; the next market.yml run (twice a week) searches India. 4. Do the same for channels/kaise-chalta-hai/market.json if you want."
   },
   {
