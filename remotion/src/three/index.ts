@@ -67,3 +67,4 @@ export * from "./Concorde";
 export * from "./Atlas";
 export * from "./Regera";
 export * from "./Atmos";
+export * from "./SensorShift";
