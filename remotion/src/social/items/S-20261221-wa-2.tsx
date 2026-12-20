@@ -97,9 +97,10 @@ const Dots: React.FC = () => {
  * (Kosovo's status is disputed), the same way everywhere. */
 const TOPO = world50 as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
 const LOCKED = new Set(LANDLOCKED);
+const nm = (g: unknown): string => (g as { properties: { name: string } }).properties.name;
 const isKS = (a: string, b: string) => (a === "Kosovo" && b === "Serbia") || (a === "Serbia" && b === "Kosovo");
-const INNER = mesh(TOPO, TOPO.objects.countries, (a, b) => a !== b && LOCKED.has(a.properties.name) && LOCKED.has(b.properties.name) && !isKS(a.properties.name, b.properties.name));
-const KOSOVO = mesh(TOPO, TOPO.objects.countries, (a, b) => isKS(a.properties.name, b.properties.name));
+const INNER = mesh(TOPO, TOPO.objects.countries, (a, b) => a !== b && LOCKED.has(nm(a)) && LOCKED.has(nm(b)) && !isKS(nm(a), nm(b)));
+const KOSOVO = mesh(TOPO, TOPO.objects.countries, (a, b) => isKS(nm(a), nm(b)));
 const Borders: React.FC<{ core?: number }> = ({ core = 1.6 }) => {
   const { path } = useMap();
   return (
