@@ -74,8 +74,8 @@ function ironSkin() {
 /** the Iron Pillar standing at the origin: a tapering shaft, the bell capital (rings, an inverted lotus bell, a
  * box and the top block); `sheen` adds a wet gloss, `skin` makes the protective skin glow faintly */
 export const IronPillar: React.FC<{ sheen?: number; skin?: number }> = ({ sheen = 0, skin = 0 }) => {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: ironSkin(), color: "#ffffff", roughness: 0.55, metalness: 0.55, emissive: "#c2602a", emissiveIntensity: 0 }), []);
-  mat.roughness = 0.55 - 0.35 * clamp01(sheen);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: ironSkin(), color: "#8a7c70", roughness: 0.6, metalness: 0.25, emissive: "#c2602a", emissiveIntensity: 0 }), []);
+  mat.roughness = 0.6 - 0.3 * clamp01(sheen);
   mat.emissiveIntensity = 0.35 * clamp01(skin);
   const bell = useMemo(() => {
     // a lathe profile for the capital from the shaft's top up
@@ -269,15 +269,16 @@ export const IronSlice: React.FC<{ at?: V3; w?: number; h?: number; d?: number; 
   const hh = h - eaten;
   return (
     <group position={at}>
-      <mesh position={[0, hh / 2, 0]} castShadow receiveShadow>
+      <mesh position={[0, hh / 2, 0]} castShadow receiveShadow material={[top, top, top, top, mat, mat]}>
         <boxGeometry args={[w, hh, d]} />
-        {[top, top, top, top, mat, mat].map((m, i) => <primitive key={i} object={m} attach={`material-${i}`} />)}
       </mesh>
+      {/* red section edges where it was cut */}
+      <mesh position={[0, hh - 0.01, d / 2 + 0.004]}><planeGeometry args={[w, 0.02]} /><meshBasicMaterial color="#b8402c" /></mesh>
       {Array.from({ length: specks }, (_, i) => {
         const x = (random(`${seed}px${i}`) - 0.5) * (w - 0.15);
         const y0 = 0.08 + random(`${seed}py${i}`) * (hh - 0.2);
         const y = y0 + (hh - 0.04 - y0) * sm(rise * (0.7 + 0.5 * random(`${seed}pr${i}`)));
-        const s = 0.028 + 0.012 * Math.sin(t * 0.2 + i) * clamp01(lit);
+        const s = 0.018 + 0.006 * Math.sin(t * 0.2 + i) * clamp01(lit);
         return <mesh key={i} position={[x, y, d / 2 + 0.01]} scale={s * (1 + 0.6 * clamp01(lit))} material={glow(lit > 0.3 ? "#6dff7a" : "#5fbf62")}><sphereGeometry args={[1, 10, 8]} /></mesh>;
       })}
     </group>
@@ -387,5 +388,22 @@ export const Steam: React.FC<{ at: V3; w: number; t: number; k: number }> = ({ a
     </group>
   );
 };
+
+/** a worn dark workbench top and a wall of tiles behind it, textured so the frame never reads empty */
+export function benchTex(key: "top" | "wall") {
+  return canvasTex(`pl-bench-${key}`, 512, 512, (g) => {
+    g.fillStyle = key === "top" ? "#4a4038" : "#3a3f45"; g.fillRect(0, 0, 512, 512);
+    if (key === "top") {
+      for (let i = 0; i < 60; i++) { g.globalAlpha = 0.35; g.strokeStyle = random(`bt${i}`) > 0.5 ? "#2e2721" : "#6a5c4f"; g.lineWidth = 2 + random(`bw${i}`) * 4; g.beginPath(); const y = random(`by${i}`) * 512; g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 8); g.stroke(); }
+      for (let i = 0; i < 200; i++) { g.globalAlpha = 0.5; g.fillStyle = random(`bc${i}`) > 0.5 ? "#2b241f" : "#76685a"; g.beginPath(); g.arc(random(`bx${i}`) * 512, random(`bz${i}`) * 512, 2 + random(`br${i}`) * 6, 0, Math.PI * 2); g.fill(); }
+    } else {
+      g.globalAlpha = 1;
+      for (let y = 0; y < 512; y += 64) for (let x = 0; x < 512; x += 64) { g.fillStyle = random(`wt${x}${y}`) > 0.5 ? "#454b52" : "#3b4046"; g.fillRect(x + 3, y + 3, 58, 58); }
+      g.globalAlpha = 0.4; g.fillStyle = "#23272b";
+      for (let i = 0; i < 300; i++) g.fillRect(random(`wx${i}`) * 512, random(`wy${i}`) * 512, 3, 3);
+    }
+    g.globalAlpha = 1;
+  }, [6, 6]);
+}
 
 export default {};
