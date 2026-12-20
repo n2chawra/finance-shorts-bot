@@ -73,10 +73,12 @@ function ironSkin() {
 
 /** the Iron Pillar standing at the origin: a tapering shaft, the bell capital (rings, an inverted lotus bell, a
  * box and the top block); `sheen` adds a wet gloss, `skin` makes the protective skin glow faintly */
-export const IronPillar: React.FC<{ sheen?: number; skin?: number }> = ({ sheen = 0, skin = 0 }) => {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: ironSkin(), color: "#8a7c70", roughness: 0.6, metalness: 0.25, emissive: "#c2602a", emissiveIntensity: 0 }), []);
-  mat.roughness = 0.6 - 0.3 * clamp01(sheen);
-  mat.emissiveIntensity = 0.35 * clamp01(skin);
+export const IronPillar: React.FC<{ sheen?: number; skin?: number; skinPulse?: number }> = ({ sheen = 0, skin = 0, skinPulse = 0 }) => {
+  // dark brown-black wrought iron (the real pillar reads near-black against pale stone); a low env so the sky never
+  // turns it grey-blue; when wet a tighter gloss
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: ironSkin(), color: "#a08e7e", roughness: 0.55, metalness: 0.12, envMapIntensity: 0.35, emissive: "#8a3a12", emissiveIntensity: 0 }), []);
+  mat.roughness = 0.55 - 0.22 * clamp01(sheen);
+  mat.emissiveIntensity = 0.06 * clamp01(skin);
   const bell = useMemo(() => {
     // a lathe profile for the capital from the shaft's top up
     const pts: [number, number][] = [
@@ -93,6 +95,7 @@ export const IronPillar: React.FC<{ sheen?: number; skin?: number }> = ({ sheen 
       <mesh position={[0, PL.h - PL.cap + 0.98, 0]} castShadow material={mat}><cylinderGeometry args={[0.07, 0.12, 0.12, 16]} /></mesh>
       {/* a band of old inscription marks low on the shaft */}
       <mesh position={[0, 1.95, 0]}><cylinderGeometry args={[PL.r0 - 0.012, PL.r0 - 0.012, 0.32, 40, 1, true]} /><meshStandardMaterial color="#2a2622" roughness={0.9} transparent opacity={0.5} /></mesh>
+      {skin > 0.01 && <SkinRim k={skin} pulse={skinPulse} />}
     </group>
   );
 };
@@ -175,7 +178,7 @@ export const RustGate: React.FC<{ x?: number; z?: number; yaw?: number; rust: nu
 };
 
 /** monsoon rain: instanced streaks falling in a box around c, `k` how hard (0 dry) */
-export const Rain: React.FC<{ c: V3; t: number; k: number; box?: V3; n?: number }> = ({ c, t, k, box = [24, 16, 24], n = 1400 }) => {
+export const Rain: React.FC<{ c: V3; t: number; k: number; box?: V3; n?: number; thick?: number }> = ({ c, t, k, box = [24, 16, 24], n = 1400, thick = 1 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const base = useMemo(() => Array.from({ length: n }, (_, i) => [random(`rx${i}`), random(`ry${i}`), random(`rz${i}`), random(`rs${i}`)] as const), [n]);
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#d9e3ea", transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false }), []);
@@ -197,7 +200,7 @@ export const Rain: React.FC<{ c: V3; t: number; k: number; box?: V3; n?: number 
   });
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, n]} material={mat} frustumCulled={false}>
-      <boxGeometry args={[0.012, 0.42, 0.012]} />
+      <boxGeometry args={[0.012 * thick, 0.42, 0.012 * thick]} />
     </instancedMesh>
   );
 };
@@ -221,13 +224,94 @@ export const PillarStream: React.FC<{ t: number; k: number }> = ({ t, k }) => {
   if (k < 0.02) return null;
   return (
     <group>
-      <mesh position={[0, PL.h / 2 - 0.4, 0]}><cylinderGeometry args={[PL.r1 + 0.006, PL.r0 + 0.006, PL.h - PL.cap - 0.2, 40, 1, true]} /><meshStandardMaterial color="#cfe0ea" transparent opacity={0.22 * k} roughness={0.05} metalness={0.2} depthWrite={false} /></mesh>
+      {/* a faint wet film (kept thin so the iron stays dark) and rivulets running down the side facing the camera */}
+      <mesh position={[0, PL.h / 2 - 0.4, 0]}><cylinderGeometry args={[PL.r1 + 0.006, PL.r0 + 0.006, PL.h - PL.cap - 0.2, 40, 1, true]} /><meshStandardMaterial color="#8aa2b2" transparent opacity={0.06 * k} roughness={0.05} metalness={0.2} depthWrite={false} /></mesh>
+      {Array.from({ length: 10 }, (_, i) => {
+        const a = -0.9 + (i / 9) * 1.8 + (random(`rv${i}`) - 0.5) * 0.2;
+        const u = ((t * 0.03 + random(`ru${i}`)) % 1);
+        const len = 0.5 + random(`rl${i}`) * 0.6;
+        const y = PL.h - PL.cap - 0.2 - u * (PL.h - PL.cap - 0.4);
+        const r = PL.r1 + (PL.r0 - PL.r1) * (1 - y / PL.h) + 0.008;
+        return <mesh key={`rv${i}`} position={[Math.sin(a) * r, y, Math.cos(a) * r]} rotation-y={a} material={glow("#dbe9f2", 0.4 * k)}><planeGeometry args={[0.008, len]} /></mesh>;
+      })}
       {Array.from({ length: 24 }, (_, i) => {
         const a = random(`pb${i}`) * Math.PI * 2;
         const u = ((t * 0.02 + random(`pu${i}`)) % 1);
         const y = PL.h - PL.cap - u * (PL.h - PL.cap);
         const r = PL.r1 + (PL.r0 - PL.r1) * (1 - y / PL.h) + 0.01;
         return <mesh key={i} position={[Math.cos(a) * r, y, Math.sin(a) * r]} scale={0.018 * k} material={glow("#eef6fb")}><sphereGeometry args={[1, 8, 6]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+
+/** a glowing amber rim round the pillar's shaft, brightest at its silhouette (a fresnel sleeve): the protective skin
+ * made visible over the whole length without tinting the iron; `k` 0..1, `pulse` a travelling shimmer phase */
+export const SkinRim: React.FC<{ k: number; pulse?: number; color?: string }> = ({ k, pulse = 0, color = "#ffae4a" }) => {
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending,
+    uniforms: { k: { value: 0 }, pulse: { value: 0 }, col: { value: new THREE.Color(color) } },
+    vertexShader: "varying vec3 vN; varying vec3 vV; varying float vY; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y; gl_Position = projectionMatrix * mv; }",
+    fragmentShader: "uniform float k; uniform float pulse; uniform vec3 col; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float r = pow(1.0 - abs(dot(vN, vV)), 3.0); float band = 0.6 + 0.4 * sin(vY * 3.0 - pulse); gl_FragColor = vec4(col * (r * 3.2 + 0.05) * band, (r + 0.04) * k); }",
+  }), [color]);
+  mat.uniforms.k!.value = clamp01(k);
+  mat.uniforms.pulse!.value = pulse;
+  return <mesh position={[0, PL.h / 2 - 0.4, 0]} material={mat}><cylinderGeometry args={[PL.r1 + 0.012, PL.r0 + 0.012, PL.h - PL.cap - 0.2, 48, 1, true]} /></mesh>;
+};
+
+/** rain drops striking the pillar and bouncing off it (`k`): short arcs flung out from the shaft's surface */
+export const PillarBounce: React.FC<{ t: number; k: number; y0?: number; y1?: number }> = ({ t, k, y0 = 0.8, y1 = 4.6 }) => {
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {Array.from({ length: 36 }, (_, i) => {
+        const u = ((t * 0.06 + random(`bb${i}`)) % 1);
+        const a = -0.4 + random(`ba${i}`) * 2.2; // the side facing the camera (+z) and +x
+        const y = y0 + random(`by${i}`) * (y1 - y0);
+        const r = PL.r1 + (PL.r0 - PL.r1) * (1 - y / PL.h) + 0.01;
+        const out = u * 0.35;
+        const yy = y + u * 0.12 - u * u * 0.5;
+        return <mesh key={i} position={[Math.sin(a) * (r + out), yy, Math.cos(a) * (r + out)]} scale={0.014 * (1 - u * 0.5) * clamp01(k)} material={glow("#f3f8fb", 0.85)}><sphereGeometry args={[1, 8, 6]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+/** a thin bar between two points (a callout line) */
+function barBetween(a: V3, b: V3): { pos: V3; quat: THREE.Quaternion; len: number } {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const d = vb.clone().sub(va);
+  const len = d.length();
+  const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  const m = va.add(vb).multiplyScalar(0.5);
+  return { pos: [m.x, m.y, m.z], quat, len };
+}
+
+/** where a magnified slice comes from: a small model of the pillar (or the new gate) standing behind the bench on a
+ * plinth, a glowing ring at the spot on its skin that was cut, and two callout lines from the ring to the slice's top
+ * corners, so the viewer knows at a glance what the block on the bench is. `k` draws it in (ring, then lines). */
+export const CutFrom: React.FC<{ kind: "pillar" | "gate"; at: V3; s?: number; to: [V3, V3]; k: number; t?: number }> = ({ kind, at, s = 0.3, to, k, t = 0 }) => {
+  if (k < 0.01) return null;
+  const stone = flat("#bfae92", 0.95);
+  const ringY = kind === "pillar" ? 2.3 : 1.25; // in model units
+  const ringX = kind === "pillar" ? 0 : -0.3;
+  const ringZ = kind === "pillar" ? PL.r0 : 0.05;
+  const ring: V3 = [at[0] + ringX * s, at[1] + ringY * s, at[2] + ringZ * s + 0.02];
+  const lineK = clamp01((k - 0.35) / 0.65);
+  const pulse = 1 + 0.12 * Math.sin(t * 0.25);
+  const ringMat = glow("#ffd25a");
+  return (
+    <group>
+      <mesh position={[at[0], at[1] / 2, at[2]]} material={stone} castShadow receiveShadow><BevelGeometry args={[kind === "pillar" ? 0.45 : 1.0, at[1], 0.45]} /></mesh>
+      <group position={at} scale={s * (0.85 + 0.15 * sm(k))}>
+        {kind === "pillar" ? <IronPillar /> : <RustGate x={0} z={0} yaw={0} rust={1} f={t} />}
+      </group>
+      <mesh position={ring} scale={0.07 * pulse * sm(clamp01(k / 0.35))} material={ringMat}><ringGeometry args={[0.75, 1, 32]} /></mesh>
+      {lineK > 0 && to.map((c, i) => {
+        const end: V3 = [ring[0] + (c[0] - ring[0]) * lineK, ring[1] + (c[1] - ring[1]) * lineK, ring[2] + (c[2] - ring[2]) * lineK];
+        const b = barBetween(ring, end);
+        return <mesh key={i} position={b.pos} quaternion={b.quat} material={glow("#ffd25a", 0.8)}><cylinderGeometry args={[0.008, 0.008, b.len, 6]} /></mesh>;
       })}
     </group>
   );
@@ -261,8 +345,8 @@ function grainTex(key: string, base: string, slag: number) {
 /** a slice of iron cut out of a surface, its skin on top (+y) facing up and its section facing the camera (+z):
  * `w` × `h` × `d`, `specks` phosphorus specks (green) drifting up to the skin on `rise`, `lit` lights them;
  * `slag` dark streaks; `eaten` lowers the metal's top (water eating it) */
-export const IronSlice: React.FC<{ at?: V3; w?: number; h?: number; d?: number; specks?: number; rise?: number; lit?: number; slag?: number; eaten?: number; t?: number; seed?: string }> = ({
-  at = [0, 0, 0], w = 3, h = 1.6, d = 1.2, specks = 0, rise = 0, lit = 0, slag = 18, eaten = 0, t = 0, seed = "a",
+export const IronSlice: React.FC<{ at?: V3; w?: number; h?: number; d?: number; specks?: number; rise?: number; lit?: number; slag?: number; eaten?: number; t?: number; seed?: string; speck?: number; skinTop?: number }> = ({
+  at = [0, 0, 0], w = 3, h = 1.6, d = 1.2, specks = 0, rise = 0, lit = 0, slag = 18, eaten = 0, t = 0, seed = "a", speck = 1, skinTop = 0,
 }) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: grainTex(`pl-grain-${seed}-${slag}`, "#9a9ea3", slag), roughness: 0.45, metalness: 0.5 }), [seed, slag]);
   const top = flat("#7e8288", 0.4, 0.6);
@@ -279,8 +363,16 @@ export const IronSlice: React.FC<{ at?: V3; w?: number; h?: number; d?: number; 
         const y0 = 0.08 + random(`${seed}py${i}`) * (hh - 0.2);
         const y = y0 + (hh - 0.04 - y0) * sm(rise * (0.7 + 0.5 * random(`${seed}pr${i}`)));
         const s = 0.018 + 0.006 * Math.sin(t * 0.2 + i) * clamp01(lit);
-        return <mesh key={i} position={[x, y, d / 2 + 0.01]} scale={s * (1 + 0.6 * clamp01(lit))} material={glow(lit > 0.3 ? "#6dff7a" : "#5fbf62")}><sphereGeometry args={[1, 10, 8]} /></mesh>;
+        const sc = s * speck * (1 + 0.6 * clamp01(lit));
+        return (
+          <group key={i} position={[x, y, d / 2 + 0.01]}>
+            <mesh scale={sc} material={glow(lit > 0.3 ? "#6dff7a" : "#5fbf62")}><sphereGeometry args={[1, 10, 8]} /></mesh>
+            {speck > 1 && lit > 0.3 && <mesh scale={sc * 2.2} material={glow("#7dff8a", 0.22)}><sphereGeometry args={[1, 10, 8]} /></mesh>}
+          </group>
+        );
       })}
+      {/* the original dark skin of the object the slice was cut from, a band along its top (skinTop its thickness) */}
+      {skinTop > 0.001 && <mesh position={[0, hh + skinTop / 2, 0]} castShadow material={flat("#3a2f28", 0.5, 0.2)}><BevelGeometry args={[w, skinTop, d]} /></mesh>}
     </group>
   );
 };
@@ -331,27 +423,35 @@ export const DenseLayer: React.FC<{ at: V3; w: number; d: number; k: number; thi
   );
 };
 
+let _water: THREE.MeshPhysicalMaterial | null = null;
+/** clear water: a glassy blue-white drop that catches the key light */
+function waterMat() {
+  if (!_water) _water = new THREE.MeshPhysicalMaterial({ color: "#bfe3f5", roughness: 0.04, metalness: 0, transmission: 0.6, thickness: 0.05, ior: 1.33, clearcoat: 1, emissive: "#5d93b3", emissiveIntensity: 0.35, transparent: true, opacity: 0.9 });
+  return _water;
+}
+
 /** a thin water film on a slice's top (`k`), and drops falling on it from above that either soak in (`soak` true)
  * or bead and roll off the sides */
-export const WaterOnTop: React.FC<{ at: V3; w: number; d: number; t: number; k: number; drops?: number; soak?: boolean }> = ({ at, w, d, t, k, drops = 0, soak = false }) => (
+export const WaterOnTop: React.FC<{ at: V3; w: number; d: number; t: number; k: number; drops?: number; soak?: boolean; n?: number; size?: number }> = ({ at, w, d, t, k, drops = 0, soak = false, n = 12, size = 1 }) => (
   <group position={at}>
     {k > 0.02 && <mesh position={[0, 0.02, 0]}><boxGeometry args={[w, 0.04 * k, d]} /><meshStandardMaterial color="#9fc6dc" transparent opacity={0.45 * k} roughness={0.05} depthWrite={false} /></mesh>}
-    {drops > 0.02 && Array.from({ length: 12 }, (_, i) => {
+    {drops > 0.02 && Array.from({ length: n }, (_, i) => {
       const u = ((t * 0.035 + random(`wd${i}`)) % 1);
       const x0 = (random(`wx${i}`) - 0.5) * w * 0.9;
       // fall onto the top (u < 0.5), then soak in or roll to the edge
       const y = u < 0.5 ? 1.6 * (1 - u * 2) : soak ? -0.1 * (u - 0.5) * 2 : 0.05;
       const x = u < 0.5 || soak ? x0 : x0 + Math.sign(x0 || 1) * (u - 0.5) * 2 * (w / 2 - Math.abs(x0) + 0.3);
       const yy = !soak && u > 0.5 && Math.abs(x) > w / 2 ? 0.05 - (Math.abs(x) - w / 2) * 3 : y;
-      return <mesh key={i} position={[x, yy, (random(`wz${i}`) - 0.5) * d * 0.6]} scale={[0.05, u < 0.5 ? 0.09 : 0.04, 0.05].map((v) => v * clamp01(drops)) as unknown as V3} material={glow("#dff1fb")}><sphereGeometry args={[1, 10, 8]} /></mesh>;
+      return <mesh key={i} position={[x, yy, (random(`wz${i}`) - 0.5) * d * 0.6]} scale={[0.036, u < 0.5 ? 0.07 : 0.026, 0.036].map((v) => v * size * clamp01(drops)) as unknown as V3} material={waterMat()}><sphereGeometry args={[1, 14, 10]} /></mesh>;
     })}
   </group>
 );
 
 /** a hair lying across for scale (about 0.07 mm drawn at the slices' magnification `mag` units per mm) */
-export const Hair: React.FC<{ at: V3; len?: number; mag: number; k: number }> = ({ at, len = 2.4, mag, k }) => {
+export const Hair: React.FC<{ at: V3; len?: number; mag: number; k: number; curl?: number }> = ({ at, len = 2.4, mag, k, curl = 0 }) => {
   if (k < 0.01) return null;
   const r = (0.07 * mag) / 2;
+  if (curl > 0) return <CurlyHair at={at} len={len} r={r} k={k} curl={curl} />;
   return (
     <mesh position={at} rotation-z={Math.PI / 2} scale={[1, sm(k), 1]} material={flat("#1a1412", 0.5)} castShadow>
       <cylinderGeometry args={[r, r, len, 16]} />
@@ -359,16 +459,49 @@ export const Hair: React.FC<{ at: V3; len?: number; mag: number; k: number }> = 
   );
 };
 
+/** a hair as a real strand: straight across (its first `len`), then curling up and away past the right end and
+ * tapering to a tip, with a glossy highlight, so it reads as a hair and not a bar */
+const CurlyHair: React.FC<{ at: V3; len: number; r: number; k: number; curl: number }> = ({ at, len, r, k, curl }) => {
+  const geo = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 12; i++) pts.push(new THREE.Vector3(-len / 2 + (i / 12) * len, 0, 0));
+    for (let i = 1; i <= 16; i++) {
+      const a = (i / 16) * Math.PI * 1.3 * curl;
+      pts.push(new THREE.Vector3(len / 2 + Math.sin(a) * 0.35, (1 - Math.cos(a)) * 0.35 + i * 0.012, -i * 0.01));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const g = new THREE.TubeGeometry(curve, 120, r, 12, false);
+    // taper the tip: scale the ring radius down over the last third
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    const segs = 120, rad = 12;
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const tap = u < 0.66 ? 1 : 1 - 0.85 * ((u - 0.66) / 0.34);
+      const c = curve.getPointAt(u);
+      for (let j = 0; j <= rad; j++) {
+        const idx = i * (rad + 1) + j;
+        const v = new THREE.Vector3().fromBufferAttribute(pos, idx).sub(c).multiplyScalar(tap).add(c);
+        pos.setXYZ(idx, v.x, v.y, v.z);
+      }
+    }
+    pos.needsUpdate = true;
+    g.computeVertexNormals();
+    return g;
+  }, [len, r, curl]);
+  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#2a1a12", roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2, sheen: 1, sheenColor: new THREE.Color("#8a5a3a") }), []);
+  return <mesh position={at} scale={[1, 0.3 + 0.7 * sm(k), 1]} geometry={geo} material={mat} castShadow />;
+};
+
 /** a cloud over the slice set that brings rain, then moves off to let the sun through (`x` its position) */
-export const SunCloud: React.FC<{ x: number; y?: number; sun: number }> = ({ x, y = 3.6, sun }) => (
+export const SunCloud: React.FC<{ x: number; y?: number; sun: number; sunAt?: V3; color?: string }> = ({ x, y = 3.6, sun, sunAt = [2.2, 3.4, -0.6], color = "#7d858c" }) => (
   <group>
     <group position={[x, y, -0.4]}>
       {[[-0.6, 0, 0.5], [0, 0.2, 0.65], [0.6, 0, 0.5], [0.2, -0.15, 0.45]].map(([dx, dy, r], i) => (
-        <mesh key={i} position={[dx!, dy!, 0]} material={flat("#7d858c", 1)}><sphereGeometry args={[r!, 18, 12]} /></mesh>
+        <mesh key={i} position={[dx!, dy!, 0]} material={flat(color, 1)}><sphereGeometry args={[r!, 18, 12]} /></mesh>
       ))}
     </group>
     {sun > 0.02 && (
-      <group position={[2.2, 3.4, -0.6]} scale={0.4 + 0.6 * sm(sun)}>
+      <group position={sunAt} scale={0.4 + 0.6 * sm(sun)}>
         <mesh material={glow("#ffd36b")}><sphereGeometry args={[0.45, 20, 14]} /></mesh>
         {Array.from({ length: 10 }, (_, i) => <mesh key={i} rotation-z={(i / 10) * Math.PI * 2} position={[0, 0, 0]} material={glow("#ffe9a8")}><boxGeometry args={[1.6, 0.05, 0.02]} /></mesh>)}
       </group>
