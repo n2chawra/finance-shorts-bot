@@ -101,3 +101,14 @@ def test_a_retired_palette_fails_a_new_plan_but_stays_drawable():
     assert looks.palette_problems({"palette": "plum"}) and "retired" in looks.palette_problems({"palette": "plum"})[0]
     assert looks.palette_problems({"palette": "mint"}) == [] and looks.palette_problems(None) == []
     assert "plum" in PALETTES and "plum" in looks.for_state([])["retired_palettes"]
+
+
+def test_a_look_part_retired_on_one_channel_fails_only_there(monkeypatch):
+    """Improver 2026-12-20: India Maps' tally named the desert stage worst (7.4% held after the hook vs 17.6%)."""
+    plan = {"palette": "mint", "look": {"stage": "desert", "header": "chalk", "holder": "box", "entrance": "pop"}}
+    monkeypatch.setenv("CHANNEL", "india-maps")
+    assert any("desert" in p and "retired" in p for p in looks.palette_problems(plan))
+    assert "desert" in looks.for_state([])["retired_looks"]["stage"]
+    assert "desert" in looks.LOOKS["stage"]  # old videos still draw
+    monkeypatch.setenv("CHANNEL", "geography-maps-geopolitical-mysteries")
+    assert looks.palette_problems(plan) == []

@@ -1,0 +1,53 @@
+{
+  "agent": "improver",
+  "day": "2026-12-20",
+  "startedAt": "2026-12-20T17:05:05Z",
+  "finishedAt": "2026-12-20T17:13:39Z",
+  "summary": "Applied one verdict (How Tech's camera test extended a week), adopted research's Factbook fix in the fact reviewer, and took India Maps' worst set (desert) out of its rotation. The other tests wait for data; Sunday weekly summaries written for all six channels.",
+  "decision": "acted",
+  "why": "Evaluator: tech-figure-close-first EXTEND at day 7; geo-figures-as-quantity-2 and im-claim-hook-2 wait (7 of 8 a side, day 11 of 14). fact-review-factbook-archives-gone was the only new adopt item (cia.gov archives now 302). India's pictures.json names desert 10.2 points under the rest, which needs no test. No owner notes, no unbuilt study rules, no new category verdicts to apply, no early stops.",
+  "findings": [
+    {
+      "title": "Geography: geo-figures-as-quantity-2 waits",
+      "detail": "7 of 8 Shorts a side with data, day 11 of 14 (7 on, 9 off). Categories all pending. Impact, week of 14 Dec so far: 6 Shorts, median 1,039 views at 48 h, 59.3% viewed, 0.520 stayed (0.538 the week before)."
+    },
+    {
+      "title": "How Tech: tech-figure-close-first extended",
+      "detail": "3 on vs 4 off with data at day 7, no clear difference in held after the hook. Impact week of 14 Dec: 6 Shorts, median 604 views, 0.579 stayed (0.534 before)."
+    },
+    {
+      "title": "India Maps: im-claim-hook-2 waits",
+      "detail": "7 of 8 a side, day 11 of 14; im-parler-pace is next. Week of 14 Dec: 7 Shorts, median 1,104 views, 0.646 stayed (0.523 before)."
+    },
+    {
+      "title": "Kaise Chalta Hai strict",
+      "detail": "No challenger, no mix changes. how_it_works category reads extend (4 Shorts, median 1,440 views)."
+    },
+    {
+      "title": "Disaster Desk and Craze & Crash paused",
+      "detail": "dd-long-title-3d 2 of 4 long a side. Category tool reads kill on two Disaster promo formats, but the channel has no mix."
+    },
+    {
+      "title": "Health: stale 'main's tests fail' on How Tech",
+      "detail": "Python 1,071 tests pass on main tonight; the auditor already raised the stale alert to the owner (stale-tests-fail-critical)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Fact reviewer: Factbook archives redirect (geography)",
+      "detail": "generator/prompts/fact_reviewer.md Retired sources: confirm Factbook facts on pre-4-Feb-2026 web.archive.org snapshots, github.com/factbook/factbook.json, a statistics office, Britannica or search; such a snapshot is a valid facts[].url. Proposal fact-review-factbook-archives-gone adopted.",
+      "branch": "agent/improver/2026-12-20"
+    },
+    {
+      "title": "India Maps: desert set retired from the rotation",
+      "detail": "generator/looks.py RETIRED_LOOKS (per channel), check-plan refuses style.look.stage desert on India Maps, state lists it; old videos still draw. Test in generator/tests/test_board_rules.py.",
+      "branch": "agent/improver/2026-12-20"
+    },
+    {
+      "title": "How Tech: tech-figure-close-first extended",
+      "detail": "experiments.json and experiment-log.json: extended true, maxDays 14.",
+      "branch": "agent/improver/2026-12-20"
+    }
+  ],
+  "nextCheck": "2026-12-22"
+}
