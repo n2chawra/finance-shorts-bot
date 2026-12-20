@@ -66,21 +66,26 @@ function glow(col: string): THREE.MeshBasicMaterial {
   return m;
 }
 
-/** a soil texture: base colour with speckles and faint bedding lines */
+/** a soil texture: base colour with pebbles, darker lenses and bedding lines (one tile is about 4 m) */
 function soilTex(key: string, base: string, dots: string[], lines: string, rep: [number, number]) {
   return canvasTex(key, 512, 512, (g) => {
     g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 2600; i++) {
-      g.globalAlpha = 0.15 + random(`${key}a${i}`) * 0.35;
-      g.fillStyle = dots[Math.floor(random(`${key}c${i}`) * dots.length)]!;
-      const s = 1 + random(`${key}s${i}`) * 4;
-      g.fillRect(random(`${key}x${i}`) * 512, random(`${key}y${i}`) * 512, s, s * 0.7);
+    for (let i = 0; i < 40; i++) {
+      g.globalAlpha = 0.18 + random(`${key}e${i}`) * 0.2;
+      g.fillStyle = dots[i % dots.length]!;
+      g.beginPath(); g.ellipse(random(`${key}ex${i}`) * 512, random(`${key}ey${i}`) * 512, 30 + random(`${key}ew${i}`) * 70, 8 + random(`${key}eh${i}`) * 16, 0, 0, Math.PI * 2); g.fill();
     }
-    g.globalAlpha = 0.25; g.strokeStyle = lines; g.lineWidth = 2;
-    for (let j = 0; j < 9; j++) {
+    for (let i = 0; i < 520; i++) {
+      g.globalAlpha = 0.5 + random(`${key}a${i}`) * 0.45;
+      g.fillStyle = dots[Math.floor(random(`${key}c${i}`) * dots.length)]!;
+      const s = 4 + random(`${key}s${i}`) * 18;
+      g.beginPath(); g.ellipse(random(`${key}x${i}`) * 512, random(`${key}y${i}`) * 512, s, s * 0.65, random(`${key}r${i}`) * 3, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 0.45; g.strokeStyle = lines; g.lineWidth = 4;
+    for (let j = 0; j < 7; j++) {
       g.beginPath();
-      const y0 = j * 57 + random(`${key}l${j}`) * 20;
-      for (let x = 0; x <= 512; x += 16) g.lineTo(x, y0 + Math.sin(x * 0.02 + j) * 4);
+      const y0 = j * 73 + random(`${key}l${j}`) * 20;
+      for (let x = 0; x <= 512; x += 16) g.lineTo(x, y0 + Math.sin(x * 0.02 + j) * 6);
       g.stroke();
     }
     g.globalAlpha = 1;
@@ -105,11 +110,23 @@ function bandFace(y0: number, y1: number, W: number, hole: { y0: number; y1: num
  * and the city; `flow` moves the water, `dark` darkens the water (weight), `cityOn` draws the far banks */
 export const RiverCut: React.FC<{ f: number; tunnelTo?: number; flow?: number; dark?: number; cityOn?: boolean }> = ({ f, tunnelTo = MT.span, flow = 0.05, dark = 0, cityOn = true }) => {
   const W = 900;
-  const siltM = useMemo(() => { const t = soilTex("mt-silt", "#8f7a58", ["#6d5b3f", "#b39c74", "#7c6a4c"], "#5a4a33", [1 / 14, 1 / 14]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
-  const clayM = useMemo(() => { const t = soilTex("mt-clay", "#7d6b58", ["#5e4f40", "#958271", "#6b5a49"], "#4b3e31", [1 / 16, 1 / 16]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
-  const sandM = useMemo(() => { const t = soilTex("mt-sand", "#b49a6c", ["#8d7650", "#cdb68a", "#a38b5f"], "#7a6544", [1 / 14, 1 / 14]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const siltM = useMemo(() => { const t = soilTex("mt-silt", "#8f7a58", ["#5e4d33", "#c2ab80", "#7c6a4c", "#4a3b27"], "#4a3b27", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const clayM = useMemo(() => { const t = soilTex("mt-clay", "#7d6b58", ["#4e4034", "#a08c7a", "#6b5a49", "#3d3229"], "#3d3229", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const sandM = useMemo(() => { const t = soilTex("mt-sand", "#b49a6c", ["#7d6644", "#dcc69a", "#a38b5f", "#5f4c33"], "#5f4c33", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
   const bedTop = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtMap([80, 30]), color: "#9c8a66", roughness: 1 }), []);
-  const waterFront = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6e6648", roughness: 0.3, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide }), []);
+  const waterFront = useMemo(() => {
+    const t = canvasTex("mt-murk", 512, 512, (g) => {
+      g.fillStyle = "#6a6448"; g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 260; i++) {
+        g.globalAlpha = 0.25 + random(`wm${i}`) * 0.35;
+        g.fillStyle = random(`wc${i}`) > 0.5 ? "#8f8763" : "#4f4a34";
+        g.fillRect(random(`wx${i}`) * 512, random(`wy${i}`) * 512, 30 + random(`wl${i}`) * 90, 3 + random(`wh${i}`) * 5);
+      }
+      for (let i = 0; i < 90; i++) { g.globalAlpha = 0.7; g.fillStyle = "#b9ae84"; g.beginPath(); g.arc(random(`wp${i}`) * 512, random(`wq${i}`) * 512, 2 + random(`wr${i}`) * 4, 0, Math.PI * 2); g.fill(); }
+      g.globalAlpha = 1;
+    }, [1 / 6, 1 / 6]);
+    return new THREE.MeshStandardMaterial({ map: t, color: "#ffffff", roughness: 0.3, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+  }, []);
   const surf = useMemo(() => {
     const t = canvasTex("mt-surf", 1024, 1024, (g) => {
       g.fillStyle = "#857b5a"; g.fillRect(0, 0, 1024, 1024);
@@ -124,7 +141,8 @@ export const RiverCut: React.FC<{ f: number; tunnelTo?: number; flow?: number; d
   }, []);
   const land = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtMap([20, 20]), color: "#9a9070", roughness: 1 }), []);
   const bank = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([10, 1], "#9b927d"), roughness: 1 }), []);
-  waterFront.color.set(new THREE.Color("#6e6648").lerp(new THREE.Color("#3f3826"), clamp01(dark)));
+  waterFront.color.set(new THREE.Color("#ffffff").lerp(new THREE.Color("#8a7a62"), clamp01(dark)));
+  waterFront.map!.offset.set((f * flow) / 60, 0);
   surf.map!.offset.set((f * flow) / 140, Math.sin(f * 0.01) * 0.004);
   const hole = { y0: MT.axis - MT.Ro, y1: MT.axis + MT.Ro, to: tunnelTo };
   const silt = useMemo(() => bandFace(MT.silt, MT.bed, W, null), []);
@@ -215,8 +233,6 @@ export const WeightBeads: React.FC<{ f: number; k: number; xs?: number[] }> = ({
         const s = 0.45 + 0.35 * u;
         return a > 0.02 ? <mesh key={`${j}-${i}`} position={[x, y, 0.5]} scale={s * a} material={glow(u > 0.6 ? "#8c3b22" : "#5b4528")}><sphereGeometry args={[1, 14, 10]} /></mesh> : null;
       }))}
-      {/* where they land, the crown glows warm under the weight */}
-      {xs.map((x) => <mesh key={`p${x}`} position={[x, bot - 0.2, 0.45]} rotation-x={-Math.PI / 2} material={glow("#d9542b")} scale={0.6 + 0.3 * sm(k) + 0.15 * Math.sin(f * 0.2 + x)}><circleGeometry args={[1.2, 18]} /></mesh>)}
     </group>
   );
 };
@@ -228,7 +244,7 @@ function liningTex() {
   return canvasTex("mt-lining", 512, 512, (g) => {
     g.fillStyle = "#c4c0b6"; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 1800; i++) {
-      g.globalAlpha = 0.08 + random(`li${i}`) * 0.15;
+      g.globalAlpha = 0.25 + random(`li${i}`) * 0.35;
       g.fillStyle = random(`lc${i}`) > 0.5 ? "#a39e93" : "#dad6cc";
       g.fillRect(random(`lx${i}`) * 512, random(`ly${i}`) * 512, 3, 3);
     }
@@ -518,7 +534,7 @@ function segGeom(a0: number, da: number): THREE.ExtrudeGeometry {
 /** a ring of six segments at x (its near face), `n` of them placed (0..6, fractional moves the next one in from
  * the erector's grip), `hi` lights the newest; `rot` turns the whole ring's pattern (stagger) */
 export const SegmentRing: React.FC<{ x: number; n?: number; hi?: number; rot?: number }> = ({ x, n = 6, hi = 0, rot = 0 }) => {
-  const conc = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([1, 1], "#c8c3b8"), roughness: 0.85, side: THREE.DoubleSide }), []);
+  const conc = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteClose(), roughness: 0.85, side: THREE.DoubleSide }), []);
   const lit = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([1, 1], "#e2dccf"), roughness: 0.8, emissive: "#ffb35c", emissiveIntensity: 0.25, side: THREE.DoubleSide }), []);
   const full = Math.floor(n);
   const part = n - full;
@@ -588,6 +604,16 @@ export const TailInside: React.FC<{ builtTo: number; f: number }> = ({ builtTo, 
   );
 };
 
+/** precast concrete close up: aggregate specks, pores and soft stains */
+function concreteClose() {
+  return canvasTex("mt-conc-close", 512, 512, (g) => {
+    g.fillStyle = "#c9c4b9"; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 30; i++) { g.globalAlpha = 0.12 + random(`cs${i}`) * 0.12; g.fillStyle = random(`ct${i}`) > 0.5 ? "#9e988b" : "#e3ded3"; g.beginPath(); g.ellipse(random(`cx${i}`) * 512, random(`cy${i}`) * 512, 40 + random(`cw${i}`) * 90, 30 + random(`ch${i}`) * 60, 0, 0, Math.PI * 2); g.fill(); }
+    for (let i = 0; i < 1400; i++) { g.globalAlpha = 0.45 + random(`ca${i}`) * 0.5; g.fillStyle = random(`cc${i}`) > 0.6 ? "#7f796e" : random(`cd${i}`) > 0.5 ? "#f2eee6" : "#a7a196"; const r = 1.5 + random(`cr${i}`) * 5; g.beginPath(); g.arc(random(`ce${i}`) * 512, random(`cf${i}`) * 512, r, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = 1;
+  }, [1, 1]);
+}
+
 // ---- the joint, close up --------------------------------------------------------------------------------------------
 
 /** two segment edges facing each other across a joint along y (the edges at x = ±gap/2), the lining's thickness
@@ -600,12 +626,12 @@ export const JointBlocks: React.FC<{ f: number; gap: number; swell: number; bolt
   f, gap, swell, bolt, wet, through = 0, beadsBack = 0, litGasket = 0, litStrip = 0,
 }) => {
   const { T, H, W } = JOINT;
-  const conc = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([1, 1], "#c8c3b8"), roughness: 0.85 }), []);
+  const conc = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteClose(), roughness: 0.85 }), []);
   const rubber = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1b1b1d", roughness: 0.55, emissive: "#ff7a2a", emissiveIntensity: 0 }), []);
   const strip = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d9cf9a", roughness: 0.7, emissive: "#ffe27a", emissiveIntensity: 0 }), []);
   rubber.emissiveIntensity = 0.5 * clamp01(litGasket);
   strip.emissiveIntensity = 0.45 * clamp01(litStrip) + 0.2 * clamp01(swell);
-  const clayM = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtMap([2, 2]), color: "#7d6b58", roughness: 1 }), []);
+  const clayM = useMemo(() => { const t = soilTex("mt-clay-close", "#7d6b58", ["#4e4034", "#a08c7a", "#6b5a49", "#3d3229"], "#3d3229", [1, 1]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
   const g = Math.max(0.02, gap);
   const gz = -T * 0.72; // the gasket's groove (outboard)
   const sz = -T * 0.3; // the strip's groove (inboard)
