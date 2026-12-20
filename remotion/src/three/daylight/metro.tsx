@@ -110,19 +110,19 @@ function bandFace(y0: number, y1: number, W: number, hole: { y0: number; y1: num
  * and the city; `flow` moves the water, `dark` darkens the water (weight), `cityOn` draws the far banks */
 export const RiverCut: React.FC<{ f: number; tunnelTo?: number; flow?: number; dark?: number; cityOn?: boolean }> = ({ f, tunnelTo = MT.span, flow = 0.05, dark = 0, cityOn = true }) => {
   const W = 900;
-  const siltM = useMemo(() => { const t = soilTex("mt-silt", "#8f7a58", ["#5e4d33", "#c2ab80", "#7c6a4c", "#4a3b27"], "#4a3b27", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
-  const clayM = useMemo(() => { const t = soilTex("mt-clay", "#7d6b58", ["#4e4034", "#a08c7a", "#6b5a49", "#3d3229"], "#3d3229", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const siltM = useMemo(() => { const t = soilTex("mt-silt", "#6f6452", ["#5e4d33", "#c2ab80", "#7c6a4c", "#4a3b27"], "#4a3b27", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
+  const clayM = useMemo(() => { const t = soilTex("mt-clay", "#8a5a3f", ["#4e4034", "#a08c7a", "#6b5a49", "#3d3229"], "#3d3229", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
   const sandM = useMemo(() => { const t = soilTex("mt-sand", "#b49a6c", ["#7d6644", "#dcc69a", "#a38b5f", "#5f4c33"], "#5f4c33", [1 / 4, 1 / 4]); return new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }, []);
   const bedTop = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtMap([80, 30]), color: "#9c8a66", roughness: 1 }), []);
   const waterFront = useMemo(() => {
     const t = canvasTex("mt-murk", 512, 512, (g) => {
-      g.fillStyle = "#6a6448"; g.fillRect(0, 0, 512, 512);
+      g.fillStyle = "#566b60"; g.fillRect(0, 0, 512, 512);
       for (let i = 0; i < 260; i++) {
         g.globalAlpha = 0.25 + random(`wm${i}`) * 0.35;
-        g.fillStyle = random(`wc${i}`) > 0.5 ? "#8f8763" : "#4f4a34";
+        g.fillStyle = random(`wc${i}`) > 0.5 ? "#7f9483" : "#3c4c44";
         g.fillRect(random(`wx${i}`) * 512, random(`wy${i}`) * 512, 30 + random(`wl${i}`) * 90, 3 + random(`wh${i}`) * 5);
       }
-      for (let i = 0; i < 90; i++) { g.globalAlpha = 0.7; g.fillStyle = "#b9ae84"; g.beginPath(); g.arc(random(`wp${i}`) * 512, random(`wq${i}`) * 512, 2 + random(`wr${i}`) * 4, 0, Math.PI * 2); g.fill(); }
+      for (let i = 0; i < 90; i++) { g.globalAlpha = 0.7; g.fillStyle = "#b8c2a6"; g.beginPath(); g.arc(random(`wp${i}`) * 512, random(`wq${i}`) * 512, 2 + random(`wr${i}`) * 4, 0, Math.PI * 2); g.fill(); }
       g.globalAlpha = 1;
     }, [1 / 6, 1 / 6]);
     return new THREE.MeshStandardMaterial({ map: t, color: "#ffffff", roughness: 0.3, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
@@ -137,7 +137,7 @@ export const RiverCut: React.FC<{ f: number; tunnelTo?: number; flow?: number; d
       }
       g.globalAlpha = 1;
     }, [12, 12]);
-    return new THREE.MeshStandardMaterial({ map: t, color: "#d9c9a0", roughness: 0.3, metalness: 0.1 });
+    return new THREE.MeshStandardMaterial({ map: t, color: "#a9bba6", roughness: 0.18, metalness: 0.25 });
   }, []);
   const land = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtMap([20, 20]), color: "#9a9070", roughness: 1 }), []);
   const bank = useMemo(() => new THREE.MeshStandardMaterial({ map: concreteMap([10, 1], "#9b927d"), roughness: 1 }), []);
@@ -160,6 +160,9 @@ export const RiverCut: React.FC<{ f: number; tunnelTo?: number; flow?: number; d
       <mesh rotation-x={-Math.PI / 2} position={[0, MT.bed, -300]} material={bedTop} receiveShadow><planeGeometry args={[2 * MT.bank, 600]} /></mesh>
       <mesh position={[0, (MT.bed + MT.low) / 2, -600]} material={clayM}><planeGeometry args={[2 * W, MT.bed - MT.low]} /></mesh>
       <mesh geometry={water} position={[0, 0, 0.02]} material={waterFront} />
+      {/* the surface seen edge-on at the cut: a bright rippling line with foam, so it reads as water */}
+      <mesh position={[0, -0.25, 0.03]}><planeGeometry args={[2 * MT.bank, 0.5]} /><meshBasicMaterial color="#cfe0e4" transparent opacity={0.8} toneMapped={false} /></mesh>
+      {Array.from({ length: 60 }, (_, i) => <mesh key={`fm${i}`} position={[-MT.bank + (i + 0.5) * (2 * MT.bank / 60) + Math.sin(f * 0.05 + i) * 0.8, -0.15 + 0.12 * Math.sin(f * 0.12 + i * 1.7), 0.05]} material={glow("#f4f8f6")}><circleGeometry args={[0.35 + 0.2 * Math.abs(Math.sin(i * 2.3)), 10]} /></mesh>)}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, -300]} material={surf} receiveShadow><planeGeometry args={[2 * MT.bank, 600]} /></mesh>
       {/* the banks: land, a stepped embankment, the land's own cut face */}
       {[-1, 1].map((s) => (
@@ -200,8 +203,10 @@ export const RiverBoat: React.FC<{ x: number; z: number; f: number; dir?: number
   const ppl = ["#d94f3b", "#e8c43a", "#3a6fb0", "#f2f2ee", "#6aa84f"];
   return (
     <group position={[x, 0.15 + Math.sin(f * 0.12) * 0.12, z]} rotation={[Math.sin(f * 0.09) * 0.02, dir > 0 ? 0 : Math.PI, Math.sin(f * 0.11) * 0.025]}>
-      <mesh position={[0, 0.5, 0]} castShadow material={flat("#2e5d73", 0.7)}><BevelGeometry args={[16, 1.3, 5]} /></mesh>
-      <mesh position={[8.3, 0.5, 0]} rotation-y={Math.PI / 4} castShadow material={flat("#2e5d73", 0.7)}><BevelGeometry args={[3.4, 1.3, 3.4]} /></mesh>
+      <mesh position={[0, 0.2, 0]} castShadow material={flat("#2e5d73", 0.7)}><BevelGeometry args={[16, 2.2, 5]} /></mesh>
+      <mesh position={[0, -0.75, 0]} material={flat("#7a2a20", 0.8)}><BevelGeometry args={[16.05, 0.35, 5.05]} /></mesh>
+      <mesh position={[0, 1.0, 0]} material={flat("#f2efe4", 0.6)}><BevelGeometry args={[16.05, 0.18, 5.05]} /></mesh>
+      <mesh position={[8.3, 0.2, 0]} rotation-y={Math.PI / 4} castShadow material={flat("#2e5d73", 0.7)}><BevelGeometry args={[3.4, 2.2, 3.4]} /></mesh>
       <mesh position={[0, 1.2, 0]} material={flat("#e9e2cf")}><BevelGeometry args={[15.6, 0.12, 4.8]} /></mesh>
       <mesh position={[-1, 3.3, 0]} castShadow material={flat("#c7432f")}><BevelGeometry args={[11, 0.25, 5.2]} /></mesh>
       {[-5.5, -1, 3.5].map((px) => [-2.1, 2.1].map((pz) => <mesh key={`${px}${pz}`} position={[px, 2.25, pz]} material={flat("#e9e2cf")}><BevelGeometry args={[0.15, 2, 0.15]} /></mesh>))}
@@ -413,6 +418,10 @@ export const MetroTrain: React.FC<{ x: number; dir?: number; cars?: number; disp
               </group>
             )))}
             {[-6, 6].map((bx) => <mesh key={bx} position={[bx, 0.2, 0]} material={dark}><BevelGeometry args={[2.6, 0.5, 2.2]} /></mesh>)}
+            {/* roof air-conditioning units, a gangway to the next coach, window frames */}
+            {[-5, 5].map((rx) => <mesh key={`ac${rx}`} position={[rx, COACH.h + 0.55, 0]} castShadow material={flat("#9aa1a8", 0.5, 0.4)}><BevelGeometry args={[3.2, 0.4, 1.8]} /></mesh>)}
+            <mesh position={[-COACH.len / 2 - COACH.gap / 2, COACH.h / 2 + 0.35, 0]} material={flat("#2a2d31", 0.9)}><BevelGeometry args={[COACH.gap + 0.1, COACH.h - 0.6, COACH.w - 0.5]} /></mesh>
+            {[-1, 1].map((s2) => <mesh key={`wf${s2}`} position={[0, 2.92, s2 * (COACH.w / 2 + 0.015)]} material={flat("#3c4249", 0.4, 0.5)}><planeGeometry args={[COACH.len - 1, 0.06]} /></mesh>)}
           </group>
         );
       })}
