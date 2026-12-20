@@ -25,3 +25,12 @@ the version every countryballs viewer has seen. The rewrite kept the race, then 
 stayed); against them v-20261210-62 (Mexico and Central America, a size race to the end, 36.4%, the month's lowest).
 Think: in a size contest, once the land answer is in, ask what that land means for people (how many live on it,
 India's own count) and land that as the payoff; the area is the setup, not the wow.
+
+## 3. india_through_time: answer the title's question, with its sourced number, in the payoff
+Seen in: v-20261221-62 ("Rajasthan kitni riyasaton se bana?"; story 5.0 → 8.0). The first draft's turn asked the
+title's question ("तो आखिर, आज का राजस्थान कितनी रियासतों को मिलाकर बना?") and the payoff answered a different one
+(all of India's 565 into 28 states and 8 UTs); the middle only said the merging happened "कई किस्तों में". The rewrite
+sourced the count (19, Government of Rajasthan), named who joined first and that the biggest kingdoms joined last, in
+1949, on the day now kept as Rajasthan Day, and landed 19 before melting the whole map.
+Think: when the title asks "how many", ask whether the feed carries that number before writing; if not, source it
+(story_editor may add facts) and spend the middle on the order and the surprise in how it got there.

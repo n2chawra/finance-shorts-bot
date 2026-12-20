@@ -1,0 +1,726 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52817,
+ "story": "borders_strategy",
+ "shape": "reveal",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "forest",
+  "genre": "tanpura",
+  "key": "E",
+  "bpm": 100,
+  "look": {
+   "stage": "flat",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Aapke state ka border kitna lamba? Comment karo",
+ "feed_id": "2026-12-16-tripura-three-sides-bangladesh",
+ "facts": [
+  {
+   "label": "Tripura's international border with Bangladesh, km",
+   "value": 856,
+   "unit": "km",
+   "as_of": "2025-01-01",
+   "source": "Government of Tripura",
+   "url": "https://tripura.gov.in/node/6",
+   "fixed": true
+  },
+  {
+   "label": "International border as a share of Tripura's total boundary",
+   "value": 84,
+   "unit": "percent",
+   "as_of": "2025-01-01",
+   "source": "Government of Tripura",
+   "url": "https://tripura.gov.in/node/6",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "त्रिपुरा",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Teen taraf *Bangladesh*",
+  "figure": "",
+  "tag": "Tripura",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Tripura lifted off India's official map with Bangladesh round it on three sides under its flag"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "त्रिपुरा, भारत का लगभग एक टापू है।",
+   "events": {
+    "tripura": {
+     "word": "त्रिपुरा"
+    },
+    "lagbhag": {
+     "word": "लगभग"
+    },
+    "tapu": {
+     "word": "टापू"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "India's official map close on the north-east: Tripura lifted off the paper sheet with its shadow, Bangladesh round it on three sides shaded like water under its flag",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tapu",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tripura",
+      "what": "Tripura's outline traces bright and the state lifts off the sheet"
+     },
+     {
+      "at": "lagbhag",
+      "what": "water rings start rolling out from Tripura's edges"
+     },
+     {
+      "at": "tapu",
+      "what": "the camera pushes in and the rings ripple out round Tripura like water round an island"
+     }
+    ],
+    "things": [
+     "india official map",
+     "tripura",
+     "bangladesh with its flag",
+     "water rings",
+     "state name tag"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  },
+  {
+   "id": "sides",
+   "role": "build",
+   "transition": "match",
+   "say": "पर पानी नहीं, बांग्लादेश: उत्तर, पश्चिम, दक्षिण, तीनों तरफ़, और राजधानी अगरतला ठीक बॉर्डर पर।",
+   "events": {
+    "pani": {
+     "word": "पानी"
+    },
+    "bangladesh": {
+     "word": "बांग्लादेश"
+    },
+    "uttar": {
+     "word": "उत्तर"
+    },
+    "paschim": {
+     "word": "पश्चिम"
+    },
+    "dakshin": {
+     "word": "दक्षिण"
+    },
+    "agartala": {
+     "word": "अगरतला"
+    },
+    "teeno": {
+     "word": "तीनों"
+    },
+    "rajdhani": {
+     "word": "राजधानी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Sides",
+    "place": "Tripura close: its border with Bangladesh lights up one side at a time, a compass arrow sign on each side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "uttar",
+      "size": "close"
+     },
+     {
+      "at": "paschim",
+      "size": "close"
+     },
+     {
+      "at": "dakshin",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pani",
+      "what": "the water rings dry up into land"
+     },
+     {
+      "at": "bangladesh",
+      "what": "Bangladesh's flag waves up round Tripura and its name tag pops"
+     },
+     {
+      "at": "uttar",
+      "what": "the northern stretch of the Bangladesh border lights bright and an arrow sign 'उत्तर' drops on it"
+     },
+     {
+      "at": "paschim",
+      "what": "the western stretch lights and its arrow sign 'पश्चिम' drops"
+     },
+     {
+      "at": "dakshin",
+      "what": "the southern stretch lights and its arrow sign 'दक्षिण' drops"
+     },
+     {
+      "at": "teeno",
+      "what": "the three lit stretches join into one glowing line round Tripura's three sides"
+     },
+     {
+      "at": "rajdhani",
+      "what": "the arrow signs lift away and the camera slides to the western edge"
+     },
+     {
+      "at": "agartala",
+      "what": "Agartala's pin drops right beside the glowing western line, a city name sign on it"
+     }
+    ],
+    "things": [
+     "tripura",
+     "north border stretch",
+     "west border stretch",
+     "south border stretch",
+     "compass arrow signs",
+     "agartala pin with city sign"
+    ],
+    "fig": {},
+    "labels": {},
+    "studied": "glowing-border-draw"
+   }
+  },
+  {
+   "id": "length",
+   "role": "promise",
+   "transition": "match",
+   "say": "ये बॉर्डर पूरे {fact1} लंबा है। तो बाकी भारत का रास्ता कहाँ?",
+   "events": {
+    "border": {
+     "word": "बॉर्डर"
+    },
+    "lamba": {
+     "word": "लंबा"
+    },
+    "bharat": {
+     "word": "भारत"
+    },
+    "rasta": {
+     "word": "रास्ता"
+    },
+    "kahan": {
+     "word": "कहाँ"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "baaki": {
+     "word": "बाकी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Length",
+    "place": "Tripura's western border with a border post sign on the line carrying its length; a small truck in Agartala tries the road west and stops at the line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "rasta",
+      "size": "close"
+     },
+     {
+      "at": "kahan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "border",
+      "what": "the glowing line runs once round all three sides"
+     },
+     {
+      "at": "poore",
+      "what": "a striped border post rises on the western line, its board carrying the length"
+     },
+     {
+      "at": "lamba",
+      "what": "the length on the border post punches as the figure lands"
+     },
+     {
+      "at": "baaki",
+      "what": "the camera starts back towards Agartala's pin"
+     },
+     {
+      "at": "bharat",
+      "what": "a small truck appears at Agartala's pin"
+     },
+     {
+      "at": "rasta",
+      "what": "the truck drives west and stops at the glowing line"
+     },
+     {
+      "at": "kahan",
+      "what": "a question mark pops over the truck and it turns round"
+     }
+    ],
+    "things": [
+     "tripura",
+     "border post sign",
+     "agartala pin",
+     "truck",
+     "question mark"
+    ],
+    "fig": {
+     "len": "{fact1}"
+    },
+    "labels": {}
+   }
+  },
+  {
+   "id": "east",
+   "role": "build",
+   "transition": "match",
+   "say": "बस पूरब का एक पतला किनारा, असम और मिज़ोरम की तरफ़।",
+   "events": {
+    "purab": {
+     "word": "पूरब"
+    },
+    "assam": {
+     "word": "असम"
+    },
+    "mizoram": {
+     "word": "मिज़ोरम"
+    },
+    "kinara": {
+     "word": "किनारा"
+    },
+    "patla": {
+     "word": "पतला"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "East",
+    "place": "Tripura's short eastern edge: Assam paints in to the north-east and Mizoram to the east, a gate opens in the edge and the truck drives through",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kinara",
+      "size": "close"
+     },
+     {
+      "at": "assam",
+      "size": "medium"
+     },
+     {
+      "sec": 3.4,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "purab",
+      "what": "the camera pans east and Tripura's eastern edge glows green"
+     },
+     {
+      "at": "patla",
+      "what": "the camera pushes in along the thin green edge as it narrows to a sharp line"
+     },
+     {
+      "at": "kinara",
+      "what": "a gate swings open on the eastern edge and the truck drives through it"
+     },
+     {
+      "at": "assam",
+      "what": "Assam paints in with its name tag"
+     },
+     {
+      "at": "mizoram",
+      "what": "Mizoram paints in with its name tag"
+     },
+     {
+      "at": "mizoram",
+      "what": "after Mizoram lands the camera pans south along Mizoram's side of Tripura's edge"
+     }
+    ],
+    "things": [
+     "tripura",
+     "assam",
+     "mizoram",
+     "eastern edge",
+     "gate",
+     "truck"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "पर भारत की तरफ़ वाला ये दरवाज़ा, कितना चौड़ा है?",
+   "events": {
+    "par": {
+     "word": "पर"
+    },
+    "darwaza": {
+     "word": "दरवाज़ा"
+    },
+    "chauda": {
+     "word": "चौड़ा"
+    },
+    "bharat_t": {
+     "word": "भारत"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Turn",
+    "place": "back close on Tripura's eastern edge: a wooden door frame stands in the gap towards Assam and Mizoram, a measuring tape starts across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bharat_t",
+      "size": "close"
+     },
+     {
+      "at": "chauda",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "par",
+      "what": "the camera pushes in on Tripura's eastern edge"
+     },
+     {
+      "at": "bharat_t",
+      "what": "a big question mark drops beside Tripura's eastern edge"
+     },
+     {
+      "at": "darwaza",
+      "what": "a door frame rises in the eastern edge and its door swings"
+     },
+     {
+      "at": "chauda",
+      "what": "a measuring tape pulls out across the door"
+     }
+    ],
+    "things": [
+     "tripura",
+     "eastern edge",
+     "door frame",
+     "measuring tape",
+     "question mark"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "त्रिपुरा की सीमा का {fact2}, बांग्लादेश से लगता है। और भारत से, बस ये छोटा सा टुकड़ा!",
+   "events": {
+    "seema2": {
+     "word": "सीमा"
+    },
+    "bangladesh2": {
+     "word": "बांग्लादेश"
+    },
+    "bharat2": {
+     "word": "भारत"
+    },
+    "chhota": {
+     "word": "छोटा"
+    },
+    "tukda": {
+     "word": "टुकड़ा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": "Tripura's whole boundary as a ring of a hundred dashes: most fill Bangladesh's colour, the few on the eastern edge glow green",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bharat2",
+      "size": "medium"
+     },
+     {
+      "at": "tukda",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "seema2",
+      "what": "a ring of a hundred dashes draws round Tripura's whole boundary"
+     },
+     {
+      "at": "bangladesh2",
+      "what": "the dashes on the north, west and south fill Bangladesh's colour one after another, the share on a sign"
+     },
+     {
+      "at": "bharat2",
+      "what": "the camera swings to the eastern edge where the few dashes left glow green"
+     },
+     {
+      "at": "chhota",
+      "what": "the green stretch lifts off the ring and pulses"
+     },
+     {
+      "at": "tukda",
+      "what": "a tag drops on the green stretch reading 'भारत'"
+     }
+    ],
+    "things": [
+     "tripura",
+     "boundary dash ring",
+     "share sign",
+     "green stretch",
+     "india tag"
+    ],
+    "fig": {
+     "bd": "{fact2}"
+    },
+    "labels": {},
+    "studied": "percentage-stat-badge"
+   }
+  },
+  {
+   "id": "neck",
+   "role": "build",
+   "transition": "match",
+   "say": "और अगरतला से कोलकाता, भारत के रास्ते? असम घूमकर, चिकन नेक से होकर, जबकि सीधा कोलकाता, बस बांग्लादेश के उस पार!",
+   "events": {
+    "kolkata": {
+     "word": "कोलकाता"
+    },
+    "assam2": {
+     "word": "असम"
+    },
+    "neck": {
+     "word": "नेक"
+    },
+    "paar": {
+     "word": "पार"
+    },
+    "ghoom": {
+     "word": "घूमकर"
+    },
+    "seedha": {
+     "word": "सीधा"
+    },
+    "raste": {
+     "word": "रास्ते"
+    },
+    "hokar": {
+     "word": "होकर"
+    },
+    "jabki": {
+     "word": "जबकि"
+    },
+    "bd_n": {
+     "word": "बांग्लादेश"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Neck",
+    "place": "the camera pulls back from Tripura to the whole north-east and West Bengal on India's official map: the truck's road out of the eastern door bends north through Assam, west through the narrow Siliguri Corridor and south to Kolkata, Bangladesh lying between",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "assam2",
+      "size": "wide"
+     },
+     {
+      "at": "neck",
+      "size": "medium"
+     },
+     {
+      "at": "paar",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kolkata",
+      "what": "Kolkata's pin lights far to the west, a city sign on it"
+     },
+     {
+      "at": "raste",
+      "what": "the truck rolls out of Tripura's green door, heading north"
+     },
+     {
+      "at": "assam2",
+      "what": "the truck leaves the eastern door and its road line draws north up through Assam"
+     },
+     {
+      "at": "ghoom",
+      "what": "the road bends west at Guwahati, the truck turning with it along the top of Bangladesh"
+     },
+     {
+      "at": "neck",
+      "what": "the road squeezes west through the thin Siliguri Corridor, a 'चिकन नेक' sign on the narrow strip"
+     },
+     {
+      "at": "hokar",
+      "what": "the road squeezes through the corridor and turns south into West Bengal"
+     },
+     {
+      "at": "jabki",
+      "what": "West Bengal and Kolkata's pin come into the middle of the frame as the road heads down"
+     },
+     {
+      "at": "seedha",
+      "what": "Kolkata's pin bounces and the camera starts back out over Bangladesh"
+     },
+     {
+      "at": "bd_n",
+      "what": "Bangladesh's flag brightens and the straight line's start dot appears at Agartala, aimed across it"
+     },
+     {
+      "at": "paar",
+      "what": "a short dashed straight line flashes from Agartala to Kolkata across Bangladesh, tiny beside the long road round"
+     }
+    ],
+    "things": [
+     "india official map",
+     "tripura",
+     "assam",
+     "siliguri corridor",
+     "west bengal",
+     "kolkata pin",
+     "agartala pin",
+     "truck",
+     "road line",
+     "dashed straight line",
+     "bangladesh"
+    ],
+    "fig": {},
+    "labels": {},
+    "studied": "route-path-animation"
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आप इसे क्या कहेंगे, टापू या दरवाज़ा? क्योंकि नक्शे पर,",
+   "events": {
+    "aap": {
+     "word": "आप"
+    },
+    "tapu2": {
+     "word": "टापू"
+    },
+    "darwaza2": {
+     "word": "दरवाज़ा"
+    },
+    "nakshe": {
+     "word": "नक्शे"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Loop",
+    "place": "Tripura at the hook's framing: water rings round it once more, the eastern door glows, then the camera settles where the video began",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "tapu2",
+      "size": "medium"
+     },
+     {
+      "at": "nakshe",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aap",
+      "what": "the road line fades and the camera pulls in to Tripura and Bangladesh"
+     },
+     {
+      "at": "tapu2",
+      "what": "water rings ripple across Bangladesh round Tripura"
+     },
+     {
+      "at": "darwaza2",
+      "what": "the green door on the eastern edge swings once"
+     },
+     {
+      "at": "nakshe",
+      "what": "the camera settles on the hook's framing and Tripura lifts as at the start"
+     }
+    ],
+    "things": [
+     "tripura",
+     "bangladesh with its flag",
+     "water rings",
+     "eastern door"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  }
+ ]
+}
