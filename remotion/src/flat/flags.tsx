@@ -657,6 +657,68 @@ const FLAGS: Record<string, Draw> = {
       {star(x + w / 6, y + hh / 4, hh * 0.13, W)}
     </g>
   ),
+  // Seychelles, Maldives, Nauru, St. Kitts and Nevis, Suriname (v-20261221-11): simplified, emblems left out
+  // Seychelles: five bands fanning out from the lower hoist (blue, yellow, red, white, green)
+  Seychelles: ({ x, y, w, h: hh }) => {
+    const ox = x, oy = y + hh;
+    return (
+      <g>
+        <rect x={x} y={y} width={w} height={hh} fill="#007a3d" />
+        <polygon points={`${ox},${oy} ${x},${y} ${x + w / 3},${y}`} fill="#003f87" />
+        <polygon points={`${ox},${oy} ${x + w / 3},${y} ${x + (2 * w) / 3},${y}`} fill="#fcd856" />
+        <polygon points={`${ox},${oy} ${x + (2 * w) / 3},${y} ${x + w},${y} ${x + w},${y + hh / 3}`} fill="#d62828" />
+        <polygon points={`${ox},${oy} ${x + w},${y + hh / 3} ${x + w},${y + (2 * hh) / 3}`} fill={W} />
+      </g>
+    );
+  },
+  // Maldives: red field, a green panel with a white crescent
+  Maldives: ({ x, y, w, h: hh }) => {
+    const cx = x + w / 2, cy = y + hh / 2, r = hh * 0.22;
+    return (
+      <g>
+        <rect x={x} y={y} width={w} height={hh} fill="#d21034" />
+        <rect x={x + w / 4} y={y + hh / 4} width={w / 2} height={hh / 2} fill="#007e3a" />
+        <circle cx={cx + r * 0.1} cy={cy} r={r} fill={W} />
+        <circle cx={cx + r * 0.45} cy={cy} r={r * 0.85} fill="#007e3a" />
+      </g>
+    );
+  },
+  // Nauru: blue field, a thin yellow line across the middle (the Equator), a white star below it at the hoist
+  Nauru: ({ x, y, w, h: hh }) => {
+    const sx = x + w * 0.22, sy = y + hh * 0.72, r = hh * 0.13;
+    const pts = Array.from({ length: 24 }, (_, i) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / 12;
+      const rr = i % 2 ? r * 0.5 : r;
+      return `${(sx + rr * Math.cos(a)).toFixed(1)},${(sy + rr * Math.sin(a)).toFixed(1)}`;
+    }).join(" ");
+    return (
+      <g>
+        <rect x={x} y={y} width={w} height={hh} fill="#002b7f" />
+        <rect x={x} y={y + hh * 0.46} width={w} height={hh * 0.08} fill="#ffc61e" />
+        <polygon points={pts} fill={W} />
+      </g>
+    );
+  },
+  // St. Kitts and Nevis: green and red triangles split by a yellow-edged black diagonal band with two white stars
+  "St. Kitts and Nevis": ({ x, y, w, h: hh }) => {
+    const id = `kn${Math.round(x)}${Math.round(y)}${Math.round(w)}`;
+    const t = hh * 0.36;
+    return (
+      <g>
+        <defs><clipPath id={id}><rect x={x} y={y} width={w} height={hh} /></clipPath></defs>
+        <g clipPath={`url(#${id})`}>
+          <polygon points={`${x},${y} ${x + w},${y} ${x},${y + hh}`} fill="#009e49" />
+          <polygon points={`${x + w},${y} ${x + w},${y + hh} ${x},${y + hh}`} fill="#ce1126" />
+          <line x1={x - w * 0.05} y1={y + hh * 1.05} x2={x + w * 1.05} y2={y - hh * 0.05} stroke="#fcd116" strokeWidth={t * 1.45} />
+          <line x1={x - w * 0.05} y1={y + hh * 1.05} x2={x + w * 1.05} y2={y - hh * 0.05} stroke={K} strokeWidth={t} />
+          {star(x + w * 0.36, y + hh * 0.6, hh * 0.1, W)}
+          {star(x + w * 0.64, y + hh * 0.4, hh * 0.1, W)}
+        </g>
+      </g>
+    );
+  },
+  // Suriname: green, white, red (wide), white, green stripes, a yellow star in the red
+  Suriname: both(h(["#377e3f", W, "#b40a2d", W, "#377e3f"], [2, 1, 4, 1, 2]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.17, "#ecc81d")),
 };
 
 /** Whether the table can draw this country's flag. */
