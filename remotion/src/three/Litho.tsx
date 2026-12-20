@@ -20,7 +20,7 @@ const q = (x: number, n = 10) => Math.round(c01(x) * n) / n;
 export const LITHO = { euv: "#b48cff", maskY: 4.2, waferY: 0.75, track: 2.6, maskW: 1.3, maskD: 1.0 } as const;
 
 /** A strip of chip pattern (cyan lines) on a dark plate, w × d, lying in x-z facing -y (the mask's underside) or +y. */
-const Pattern: React.FC<Group & { w: number; d: number; lit?: number; only?: [number, number]; up?: boolean }> = ({ w, d, lit = 0.6, only, up = false, ...g }) => {
+const Pattern: React.FC<Group & { w: number; d: number; lit?: number; only?: [number, number]; faceUp?: boolean }> = ({ w, d, lit = 0.6, only, faceUp = false, ...g }) => {
   const rows = 9, cols = 7;
   const bars: React.ReactNode[] = [];
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
@@ -33,7 +33,7 @@ const Pattern: React.FC<Group & { w: number; d: number; lit?: number; only?: [nu
       </mesh>,
     );
   }
-  return <group {...g} scale={[1, up ? 1 : -1, 1]}>{bars}</group>;
+  return <group {...g} scale={[1, faceUp ? 1 : -1, 1]}>{bars}</group>;
 };
 
 /** The mask (reticle) stage at `LITHO.maskY`: two rails along x (±`LITHO.track`), a carriage at `x` holding the mask;
@@ -53,16 +53,21 @@ export const ReticleStage: React.FC<Group & { x?: number; lit?: number; slit?: n
         ))}
         {[-1, 1].map((sd) => <mesh key={sd} position={[sd * (track + 0.65), 0.22, 0]} material={mat("blackPlastic", "#2a2e38")}><BevelGeometry args={[0.18, 0.34, 1.7]} radius={0.03} /></mesh>)}
         <group position={[x, 0, 0]} scale={[s, s, s]}>
-          <mesh position={[0, 0.3, 0]} material={mat("white")}><BevelGeometry args={[maskW + 0.5, 0.22, maskD + 0.5]} radius={0.04} /></mesh>
-          <mesh position={[0, 0.16, 0]} material={mat("glass", "#cfe6ff")}><BevelGeometry args={[maskW, 0.06, maskD]} radius={0.01} /></mesh>
-          <Pattern position={[0, 0.125, 0]} w={maskW * 0.92} d={maskD * 0.9} lit={lit * (sl > 0.5 ? 0.35 : 1)} />
-          {sl > 0.5 && <Pattern position={[0, 0.12, 0]} w={maskW * 0.92} d={maskD * 0.9} lit={1} only={[-x - 0.1, -x + 0.1]} />}
+          {/* the carriage: an open frame (so the mask shows from above), brushed with an amber edge */}
+          {([[0, (maskD + 0.5) / 2 - 0.12, maskW + 0.5, 0.24], [0, -(maskD + 0.5) / 2 + 0.12, maskW + 0.5, 0.24], [(maskW + 0.5) / 2 - 0.12, 0, 0.24, maskD + 0.5], [-(maskW + 0.5) / 2 + 0.12, 0, 0.24, maskD + 0.5]] as [number, number, number, number][]).map(([cx, cz, w, d], i) => (
+            <mesh key={i} position={[cx, 0.3, cz]} material={mat("brushed", "#c9ced8")}><BevelGeometry args={[w, 0.22, d]} radius={0.03} /></mesh>
+          ))}
+          <mesh position={[0, 0.42, (maskD + 0.5) / 2 - 0.02]} material={glow(TECH.amber, 0.7)}><boxGeometry args={[maskW + 0.5, 0.03, 0.03]} /></mesh>
+          <mesh position={[0, 0.25, 0]} material={mat("glass", "#cfe6ff")}><BevelGeometry args={[maskW, 0.06, maskD]} radius={0.01} /></mesh>
+          <mesh position={[0, 0.215, 0]} material={mat("glossy", "#0a0e1a")}><boxGeometry args={[maskW * 0.96, 0.01, maskD * 0.94]} /></mesh>
+          <Pattern position={[0, 0.285, 0]} w={maskW * 0.92} d={maskD * 0.9} lit={lit * (sl > 0.5 ? 0.35 : 1)} faceUp />
+          {sl > 0.5 && <Pattern position={[0, 0.29, 0]} w={maskW * 0.92} d={maskD * 0.9} lit={1} only={[-x - 0.1, -x + 0.1]} faceUp />}
         </group>
         {blur > 0.05 && (
           <mesh position={[x - Math.sign(blur) * 0.6, 0.3, 0]} material={glow("#dfe6f5", q(0.25 * Math.abs(blur)))}><boxGeometry args={[1.2 * Math.abs(blur), 0.2, maskD + 0.4]} /></mesh>
         )}
         {sl > 0.02 && (
-          <mesh position={[0, 0.1, 0]} rotation-x={Math.PI / 2} material={glow(LITHO.euv, q(0.9 * sl))}><planeGeometry args={[0.14 + 1.4 * (1 - sl), maskD + 0.3]} /></mesh>
+          <mesh position={[0, 0.3, 0]} rotation-x={Math.PI / 2} material={glow(LITHO.euv, q(0.6 * sl))}><planeGeometry args={[0.14 + 1.4 * (1 - sl), maskD + 0.3]} /></mesh>
         )}
       </group>
     </group>
@@ -152,9 +157,9 @@ export const ChipGrid: React.FC<Group & { r?: number; n?: number; chips?: number
   );
 };
 
-/** White housing panels round a cut-open scanner (back wall and a frame), `see` 0..1 thins them. */
+/** Dark grey housing panels round a cut-open scanner (back wall and a frame), `see` 0..1 thins them. */
 export const ScannerHousing: React.FC<Group & { see?: number }> = ({ see = 0, ...g }) => {
-  const m = mat("white", "#e9ecf2");
+  const m = mat("ceramic", "#262b36");
   const sv = q(see, 10);
   return (
     <group {...g}>
