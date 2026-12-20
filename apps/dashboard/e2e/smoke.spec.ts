@@ -8,6 +8,7 @@ const PAGES: [string, RegExp][] = [
   ["/analytics", /Analytics/], ["/study", /Study/], ["/growth", /Growth loop/], ["/agents", /Agents/], ["/notifications", /Notifications/],
   ["/feedback", /Feedback/], ["/settings", /Settings/], ["/channels", /Channels/], ["/scorecard", /Scorecard/],
   ["/portfolio", /All channels/], ["/long", /Long videos/], ["/categories", /Categories/],
+  ["/facebook", /Facebook/], ["/all-facebook", /All Facebook pages/],
 ];
 
 const IGNORED = [/Download the React DevTools/, /ToggleGroup is changing from uncontrolled/];
