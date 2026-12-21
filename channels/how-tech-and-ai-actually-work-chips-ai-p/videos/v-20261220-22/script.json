@@ -1,0 +1,910 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 72519,
+  "story": "tech_icons",
+  "shape": "fix-by-fix",
+  "currency": "USD",
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "E",
+    "bpm": 72,
+    "look": {
+      "stage": "flat",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Mask or wafer: which would you trust to stop on a nanometre?",
+  "feed_id": "2026-12-16-asml-stage-32g",
+  "facts": [
+    {
+      "label": "High NA EXE reticle stage acceleration, g",
+      "value": 32,
+      "unit": "count",
+      "as_of": "2024-01-25",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+      "latest": true,
+      "checked": "2026-12-16"
+    },
+    {
+      "label": "High NA EXE wafer stage acceleration, g",
+      "value": 8,
+      "unit": "count",
+      "as_of": "2024-01-25",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+      "latest": true,
+      "checked": "2026-12-16"
+    },
+    {
+      "label": "High NA EXE numerical aperture",
+      "value": 0.55,
+      "unit": "count",
+      "as_of": "2024-01-25",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+      "latest": true,
+      "checked": "2026-12-16"
+    },
+    {
+      "label": "EXE:5000 wafers printed per hour (more than)",
+      "value": 185,
+      "unit": "count",
+      "as_of": "2024-01-25",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+      "latest": true,
+      "checked": "2026-12-16"
+    },
+    {
+      "label": "Race car speed in ASML's comparison for 32g (0 to this, km/h)",
+      "value": 100,
+      "unit": "count",
+      "as_of": "2024-01-25",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+      "latest": true,
+      "checked": "2026-12-20",
+      "added_by": "story_editor v-20261220-22"
+    },
+    {
+      "label": "Seconds the race car takes to reach that speed in ASML's comparison for 32g",
+      "value": 0.09,
+      "unit": "count",
+      "as_of": "2024-01-25",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+      "latest": true,
+      "checked": "2026-12-20",
+      "added_by": "story_editor v-20261220-22"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 2.6,
+    "words": "Why *slam* it?",
+    "tag": "ASML",
+    "angle": "question",
+    "references": [
+      {
+        "id": "MiUHjLxm3V0",
+        "views": 72359588,
+        "what": "an EUV machine's glowing inside"
+      }
+    ],
+    "pattern": "the reference shows the machine's glow; ours shows the mask holder blurring along its track inside the cut-open scanner"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "A-S-M-L's mask pulls {fact1} g. Why?",
+      "events": {
+        "asmls": {
+          "word": "A-S-M-L's"
+        },
+        "mask": {
+          "word": "mask"
+        },
+        "slams": {
+          "word": "pulls"
+        },
+        "gravity": {
+          "word": "g"
+        },
+        "why": {
+          "word": "Why"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "inside a cleanroom, an ASML EUV scanner cut open, its mask holder racing along a track on top"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "scanner"
+          },
+          {
+            "at": "mask",
+            "size": "close",
+            "on": "mask"
+          },
+          {
+            "at": "why",
+            "size": "medium",
+            "on": "scanner"
+          }
+        ],
+        "moments": [
+          {
+            "at": "asmls",
+            "what": "ASML writes on along the cut-open scanner's side"
+          },
+          {
+            "at": "slams",
+            "what": "the mask holder on top slams from one end of its track to the other in a blur, stops dead and the track shudders"
+          },
+          {
+            "at": "mask",
+            "what": "the camera pushes in on the mask, its glowing pattern streaking"
+          },
+          {
+            "at": "gravity",
+            "what": "the g figure lands on a gauge on the mask holder"
+          },
+          {
+            "at": "why",
+            "what": "it slams back the other way as the camera pulls out"
+          }
+        ],
+        "things": [
+          "ASML EUV scanner",
+          "mask holder",
+          "track",
+          "g gauge",
+          "violet light"
+        ],
+        "fig": {
+          "g": "{fact1}"
+        },
+        "tag": "recreation",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration.",
+        "shows": "The mask holder on top of the cut-open scanner slams from one end of its track to the other and stops dead, while a dial on it swings up to the g figure."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "slit",
+      "role": "promise",
+      "say": "The mask holds the chip's pattern, but the light can only print one thin slit of it at a time.",
+      "events": {
+        "mask": {
+          "word": "mask"
+        },
+        "pattern": {
+          "word": "pattern"
+        },
+        "light": {
+          "word": "light"
+        },
+        "print": {
+          "word": "print"
+        },
+        "slit": {
+          "word": "slit"
+        },
+        "time": {
+          "word": "time"
+        }
+      },
+      "params": {
+        "component": "Slit",
+        "place": [
+          "close on the mask on its holder, a thin slit of violet light falling on it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "mask"
+          },
+          {
+            "at": "slit",
+            "size": "medium",
+            "on": "mask"
+          }
+        ],
+        "moments": [
+          {
+            "at": "mask",
+            "what": "the mask holder glides into frame, the mask facing us"
+          },
+          {
+            "at": "pattern",
+            "what": "the chip pattern on the mask lights up in cyan lines"
+          },
+          {
+            "at": "light",
+            "what": "violet light falls on it from above"
+          },
+          {
+            "at": "print",
+            "what": "the light narrows"
+          },
+          {
+            "at": "slit",
+            "what": "it closes down to one thin slit across the mask, only that strip of pattern glowing"
+          },
+          {
+            "at": "time",
+            "what": "the rest of the pattern dims, waiting"
+          }
+        ],
+        "things": [
+          "mask",
+          "chip pattern",
+          "slit of light",
+          "mask holder"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "sweep",
+      "role": "build",
+      "say": "So the mask sweeps through the slit, and the wafer below sweeps the opposite way, printing the pattern stripe by stripe.",
+      "events": {
+        "sweeps": {
+          "word": "sweeps"
+        },
+        "slit": {
+          "word": "slit"
+        },
+        "wafer": {
+          "word": "wafer"
+        },
+        "opposite": {
+          "word": "opposite"
+        },
+        "printing": {
+          "word": "printing"
+        },
+        "stripe": {
+          "word": "stripe"
+        }
+      },
+      "params": {
+        "component": "Sweep",
+        "place": [
+          "the scanner cut open side-on, the mask on top, the mirror column, the wafer table at the bottom"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "column"
+          },
+          {
+            "at": "wafer",
+            "size": "medium",
+            "on": "wafer"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sweeps",
+            "what": "the mask slides left through the slit of light"
+          },
+          {
+            "at": "slit",
+            "what": "the light bounces down the column of mirrors"
+          },
+          {
+            "at": "wafer",
+            "what": "the camera drops to the wafer table at the bottom"
+          },
+          {
+            "at": "opposite",
+            "what": "the wafer slides right, an arrow on each stage pointing opposite ways"
+          },
+          {
+            "at": "printing",
+            "what": "a strip of the chip pattern prints onto the wafer where the light lands"
+          },
+          {
+            "at": "stripe",
+            "what": "the printed stripe grows across one chip as both keep sweeping"
+          }
+        ],
+        "things": [
+          "mask stage",
+          "mirror column",
+          "wafer table",
+          "printed stripe",
+          "arrows"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration.",
+        "shows": "The mask slides one way through the slit while the wafer slides the other way under the mirrors, and the chip pattern prints onto the wafer stripe by stripe.",
+        "studied": "internal-cutaway-animation"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "shrink",
+      "role": "build",
+      "say": "The mirrors shrink that pattern down onto the wafer, so the mask has to cover far more ground in the same moment.",
+      "events": {
+        "mirrors": {
+          "word": "mirrors"
+        },
+        "shrink": {
+          "word": "shrink"
+        },
+        "wafer": {
+          "word": "wafer"
+        },
+        "mask": {
+          "word": "mask"
+        },
+        "ground": {
+          "word": "ground"
+        },
+        "moment": {
+          "word": "moment"
+        }
+      },
+      "params": {
+        "component": "Shrink",
+        "place": [
+          "inside the mirror column seen from its far side, the housing gone: the mask's big pattern above, its small copy on the wafer below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "column"
+          },
+          {
+            "at": "shrink",
+            "size": "close",
+            "on": "mirrors"
+          },
+          {
+            "at": "ground",
+            "size": "medium",
+            "on": "column"
+          }
+        ],
+        "moments": [
+          {
+            "at": "mirrors",
+            "what": "the curved mirrors in the column light up one by one"
+          },
+          {
+            "at": "shrink",
+            "what": "the pattern's beam narrows from mirror to mirror"
+          },
+          {
+            "at": "wafer",
+            "what": "a small copy of the pattern lands on the wafer"
+          },
+          {
+            "at": "mask",
+            "what": "a long bracket draws along the mask's path"
+          },
+          {
+            "at": "ground",
+            "what": "a short bracket draws along the wafer's path beside it"
+          },
+          {
+            "at": "moment",
+            "what": "both stages sweep at once, the mask's long run against the wafer's short one"
+          }
+        ],
+        "things": [
+          "mirror column",
+          "big pattern",
+          "small copy",
+          "long bracket",
+          "short bracket"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration.",
+        "shows": "Light from the big pattern on the mask bounces down the mirrors and lands as a small copy on the wafer, so the mask's sweep is drawn much longer than the wafer's."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "reverse",
+      "role": "build",
+      "say": "And at the end of every chip, both slam to a stop, then race back for the next one. How hard?",
+      "events": {
+        "end": {
+          "word": "end"
+        },
+        "chip": {
+          "word": "chip"
+        },
+        "stop": {
+          "word": "stop"
+        },
+        "race": {
+          "word": "race"
+        },
+        "back": {
+          "word": "back"
+        },
+        "next": {
+          "word": "next"
+        },
+        "hard": {
+          "word": "hard"
+        },
+        "slam": {
+          "word": "slam"
+        }
+      },
+      "params": {
+        "component": "Reverse",
+        "place": [
+          "above the wafer, a grid of chips, the light slit sweeping one chip then the next"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "wafer"
+          },
+          {
+            "at": "next",
+            "size": "close",
+            "on": "chip"
+          }
+        ],
+        "moments": [
+          {
+            "at": "end",
+            "what": "the slit reaches the edge of a chip"
+          },
+          {
+            "at": "chip",
+            "what": "the chip fills with its printed pattern"
+          },
+          {
+            "at": "stop",
+            "what": "the wafer table stops with a jolt"
+          },
+          {
+            "at": "slam",
+            "what": "a red flash rings the stage"
+          },
+          {
+            "at": "race",
+            "what": "it shoots back the other way"
+          },
+          {
+            "at": "back",
+            "what": "the slit sweeps the neighbouring chip in the opposite direction"
+          },
+          {
+            "at": "next",
+            "what": "the camera pushes in as the next chip starts printing"
+          },
+          {
+            "at": "hard",
+            "what": "a blank g gauge flicks on beside the stage, its needle trembling"
+          }
+        ],
+        "things": [
+          "wafer",
+          "chip grid",
+          "light slit",
+          "wafer table",
+          "red stop flash"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration.",
+        "shows": "The slit sweeps one chip, the table stops dead and reverses, and the slit sweeps the next chip the other way, a back-and-forth path across the wafer."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "gauges",
+      "role": "turn",
+      "say": "That turnaround is the violent part. The wafer's table takes {fact2} times gravity, and the mask's holder {fact1}, like a race car hitting {fact5} kilometres an hour in {fact6} seconds.",
+      "events": {
+        "turnaround": {
+          "word": "turnaround"
+        },
+        "violent": {
+          "word": "violent"
+        },
+        "wafers": {
+          "word": "wafer's"
+        },
+        "table": {
+          "word": "table"
+        },
+        "gravity": {
+          "word": "gravity"
+        },
+        "holder": {
+          "word": "holder"
+        },
+        "car": {
+          "word": "car"
+        },
+        "kilometres": {
+          "word": "kilometres"
+        },
+        "seconds": {
+          "word": "seconds"
+        },
+        "part": {
+          "word": "part"
+        },
+        "like": {
+          "word": "like"
+        },
+        "takes": {
+          "word": "takes"
+        },
+        "hour": {
+          "word": "hour"
+        },
+        "hitting": {
+          "word": "hitting"
+        },
+        "point": {
+          "word": "point"
+        }
+      },
+      "params": {
+        "component": "Gauges",
+        "place": [
+          "the two stages pulled out of the machine onto a dark test bench, a g dial on each, a race lane in front"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "stages"
+          },
+          {
+            "at": "table",
+            "size": "close",
+            "on": "wafer"
+          },
+          {
+            "at": "holder",
+            "size": "close",
+            "on": "mask"
+          },
+          {
+            "at": "car",
+            "size": "wide",
+            "on": "stages"
+          }
+        ],
+        "moments": [
+          {
+            "at": "turnaround",
+            "what": "both stages slam to a stop and reverse at once"
+          },
+          {
+            "at": "violent",
+            "what": "the mask holder's track shudders"
+          },
+          {
+            "at": "wafers",
+            "what": "the wafer table's gauge needle starts to swing"
+          },
+          {
+            "at": "table",
+            "what": "the camera drops to the wafer table, its needle climbing"
+          },
+          {
+            "at": "gravity",
+            "what": "the wafer gauge lands on the wafer's g figure"
+          },
+          {
+            "at": "holder",
+            "what": "the camera jumps up to the mask holder, its needle whipping round to the mask's g figure"
+          },
+          {
+            "at": "car",
+            "what": "a race car's outline streaks along the mask's track beside the holder, its speed figure on its side"
+          },
+          {
+            "at": "kilometres",
+            "what": "a speedometer on the car's side spins up to its speed figure"
+          },
+          {
+            "at": "seconds",
+            "what": "a stopwatch on the track's end stop clicks to the car's time as both race the same distance"
+          },
+          {
+            "at": "part",
+            "what": "red flashes ring both stages' end stops as they turn"
+          },
+          {
+            "at": "takes",
+            "what": "the wafer table's dial needle jumps"
+          },
+          {
+            "at": "like",
+            "what": "a race track's lane line draws on beside the mask's track"
+          },
+          {
+            "at": "hitting",
+            "what": "the race car launches from the start of the lane"
+          },
+          {
+            "at": "hour",
+            "what": "a stopwatch appears at the far end of the track, its hand starting to sweep"
+          },
+          {
+            "at": "point",
+            "what": "the stopwatch's hand snaps past its first tick as the car nears the end"
+          }
+        ],
+        "things": [
+          "mask holder",
+          "wafer table",
+          "two g gauges",
+          "race car outline",
+          "stopwatch"
+        ],
+        "fig": {
+          "mask": "{fact1}",
+          "wafer": "{fact2}",
+          "car_speed": "{fact5}",
+          "car_time": "{fact6}"
+        },
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration. ASML on the same page: 32g is 'the equivalent of a race car going from 0 to 100 km/h in 0.09 seconds'."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "Here's why: High NA prints in half-size patches, so it turns around twice as often, and that violence is how it stays above {fact4} wafers an hour, enough for chipmakers to afford it.",
+      "events": {
+        "why": {
+          "word": "why"
+        },
+        "patches": {
+          "word": "patches"
+        },
+        "twice": {
+          "word": "twice"
+        },
+        "violence": {
+          "word": "violence"
+        },
+        "wafers": {
+          "word": "wafers"
+        },
+        "hour": {
+          "word": "hour"
+        },
+        "chipmakers": {
+          "word": "chipmakers"
+        },
+        "often": {
+          "word": "often"
+        },
+        "afford": {
+          "word": "afford"
+        },
+        "prints": {
+          "word": "prints"
+        },
+        "keeps": {
+          "word": "stays"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "above the wafer, its chips split into half-size patches; then looking down on the mask stage's track; then the wafer handler and a fab's row of scanners"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "wafer"
+          },
+          {
+            "at": "twice",
+            "size": "close",
+            "on": "stages"
+          },
+          {
+            "at": "wafers",
+            "size": "wide",
+            "on": "handler"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the slit pauses over one chip on the wafer"
+          },
+          {
+            "at": "patches",
+            "what": "the chip splits into two half-size patches, the slit printing only one"
+          },
+          {
+            "at": "twice",
+            "what": "the stages flip direction twice as fast, a metronome doubling its beat"
+          },
+          {
+            "at": "violence",
+            "what": "the mask holder slams at the end of its track and the track shudders"
+          },
+          {
+            "at": "wafers",
+            "what": "the finished wafer slides out and a fresh one slides in, then another"
+          },
+          {
+            "at": "hour",
+            "what": "a counter on the handler counts up to the wafers-an-hour figure"
+          },
+          {
+            "at": "chipmakers",
+            "what": "the hour counter lands and a fab's row of scanners lights up behind the handler"
+          },
+          {
+            "at": "prints",
+            "what": "the slit starts printing the first half-size patch"
+          },
+          {
+            "at": "often",
+            "what": "the mask stage's turnarounds flash at each end of its track, twice as many"
+          },
+          {
+            "at": "afford",
+            "what": "the scanners in the fab row start printing, their violet windows pulsing"
+          },
+          {
+            "at": "keeps",
+            "what": "the camera starts pulling back from the slamming mask stage toward the wafer handler"
+          }
+        ],
+        "things": [
+          "wafer",
+          "half-size patches",
+          "stages",
+          "wafer handler",
+          "hour counter"
+        ],
+        "fig": {
+          "wafers": "{fact4}"
+        },
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration. ASML on the same page: 'EXE systems have exposure fields half the size of their NXE predecessors. It therefore takes twice as many exposures to pattern a single wafer'; the faster stages answer it, and that productivity 'was key to making sure the integration of High NA into chip fabs was economically viable'."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Mask or wafer: which would you trust to stop on a nanometre? In A-S-M-L's machine, the mask slams back again.",
+      "events": {
+        "mask": {
+          "word": "Mask"
+        },
+        "wafer": {
+          "word": "wafer"
+        },
+        "trust": {
+          "word": "trust"
+        },
+        "nanometre": {
+          "word": "nanometre"
+        },
+        "asmls": {
+          "word": "A-S-M-L's"
+        },
+        "slams": {
+          "word": "slams"
+        },
+        "again": {
+          "word": "again"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "the cleanroom from the hook, the scanner cut open, the mask holder at the end of its track"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "scanner"
+          },
+          {
+            "at": "asmls",
+            "size": "medium",
+            "on": "scanner"
+          }
+        ],
+        "moments": [
+          {
+            "at": "mask",
+            "what": "the mask holder lights on top"
+          },
+          {
+            "at": "wafer",
+            "what": "the wafer table lights below"
+          },
+          {
+            "at": "trust",
+            "what": "both hold still for a beat, trembling"
+          },
+          {
+            "at": "nanometre",
+            "what": "a tiny gap between the mask and its end stop glows"
+          },
+          {
+            "at": "asmls",
+            "what": "the camera glides back to the hook's view of the scanner"
+          },
+          {
+            "at": "slams",
+            "what": "the mask holder slams back along its track"
+          },
+          {
+            "at": "again",
+            "what": "it races toward the far end, the hook's frame"
+          }
+        ],
+        "things": [
+          "ASML scanner",
+          "mask holder",
+          "wafer table",
+          "end stop"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "ref": "ASML, '5 things you should know about High NA EUV lithography' (25 Jan 2024): EXE reticle stage accelerates at 32g, wafer stage at 8g, NA 0.55, more than 185 wafers per hour. In a scanner the light illuminates a slit of the reticle; reticle and wafer stages scan in opposite directions in sync while the projection optics (mirrors for EUV) shrink the pattern onto the wafer; between fields the stages reverse. Layout drawn generically, an illustration."
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

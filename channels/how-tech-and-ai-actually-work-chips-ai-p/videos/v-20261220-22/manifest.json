@@ -1,0 +1,532 @@
+{
+  "id": "v-20261220-22",
+  "createdAt": "2026-12-21T00:32:34.108885+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How ASML's High NA EUV machine throws its mask holder from end to end at 32g while the wafer under the lens runs the other way, so a chip pattern prints one slit at a time",
+    "category": "chips",
+    "reach": "global",
+    "feed_id": "2026-12-16-asml-stage-32g",
+    "facets": {
+      "visible": "motion",
+      "users": "few",
+      "scale": "vehicle",
+      "odd": true,
+      "era": "now",
+      "anglo": false
+    },
+    "oddity": "A machine part throwing itself from end to end at 32 times gravity, while the wafer under it runs the other way."
+  },
+  "title": "Why Does ASML's Mask Holder Slam Back and Forth?",
+  "description": "A part inside ASML's newest chip machine slams from end to end at 32 times gravity. Why would a printer need that?\nASML's High NA EUV scanner in 3D: the mask and the wafer racing past one slit of light in opposite directions.\nSources: ASML (Jan 2024).\nAnimations are simplified illustrations, not exact to scale.\n\nLogo: ASML Holding, Public domain, via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:ASML_Holding_N.V._logo.svg)",
+  "hashtags": [
+    "#Shorts",
+    "#ASML",
+    "#Semiconductors",
+    "#Chips",
+    "#HowItWorks"
+  ],
+  "hookStyle": "shock_number",
+  "cta": "Mask or wafer: which would you trust to stop on a nanometre?",
+  "seed": 72519,
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "E",
+    "bpm": 72,
+    "look": {
+      "stage": "flat",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "draw"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "A-S-M-L's mask pulls 32 g. Why?",
+        "start": 0.4,
+        "seconds": 3.1,
+        "window": 3.63,
+        "fill": 0.854
+      },
+      {
+        "scene": "slit",
+        "text": "The mask holds the chip's pattern, but the light can only print one thin slit of it at a time.",
+        "start": 3.93,
+        "seconds": 4.83,
+        "window": 5.37,
+        "fill": 0.899
+      },
+      {
+        "scene": "sweep",
+        "text": "So the mask sweeps through the slit, and the wafer below sweeps the opposite way, printing the pattern stripe by stripe.",
+        "start": 9.3,
+        "seconds": 6.11,
+        "window": 6.57,
+        "fill": 0.93
+      },
+      {
+        "scene": "shrink",
+        "text": "The mirrors shrink that pattern down onto the wafer, so the mask has to cover far more ground in the same moment.",
+        "start": 15.87,
+        "seconds": 5.71,
+        "window": 6.1,
+        "fill": 0.936
+      },
+      {
+        "scene": "reverse",
+        "text": "And at the end of every chip, both slam to a stop, then race back for the next one. How hard?",
+        "start": 21.97,
+        "seconds": 5.2,
+        "window": 5.67,
+        "fill": 0.917
+      },
+      {
+        "scene": "gauges",
+        "text": "That turnaround is the violent part. The wafer's table takes 8 times gravity, and the mask's holder 32, like a race car hitting 100 kilometres an hour in 0.09 seconds.",
+        "start": 27.63,
+        "seconds": 11.44,
+        "window": 12.1,
+        "fill": 0.945
+      },
+      {
+        "scene": "payoff",
+        "text": "Here's why: High NA prints in half-size patches, so it turns around twice as often, and that violence is how it stays above 185 wafers an hour, enough for chipmakers to afford it.",
+        "start": 39.73,
+        "seconds": 11.3,
+        "window": 11.77,
+        "fill": 0.96
+      },
+      {
+        "scene": "loop",
+        "text": "Mask or wafer: which would you trust to stop on a nanometre? In A-S-M-L's machine, the mask slams back again.",
+        "start": 51.5,
+        "seconds": 6.3,
+        "window": 6.87,
+        "fill": 0.917
+      }
+    ]
+  },
+  "durationSec": 59,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.7,
+    "lufs": -14.9,
+    "music_under_voice_db": 26.0,
+    "sfx_under_voice_db": 18.6
+  },
+  "experiments": {
+    "tech-figure-close-first": "on"
+  },
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: hook 'A-S-M-L's mask pulls 32 g. Why?' and loop 'In A-S-M-L's machine...' keep the same sourced fact (EXE reticle stage 32g, ASML 5-things page, 25 Jan 2024); the mask rides the stage so it takes 32g. All facts, verify items and disclaimer unchanged and confirmed. Note: hook moments still key on 'slams' and 'gravity', words no longer spoken."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: frames 1146-1165 and the gauges strip are clean (no black frame, no blinking post) and 0.09 lands whole. The source line, the distinct places and the thumbnail from rounds 1-2 stay fixed.",
+        "[minor] The thumbnail carries the 'Data: ASML · Jan 2024' chip across the middle of the picture.",
+        "[minor] Camera jumps flagged by the strips: shrink at 1.53 and 5.07 s, gauges at 3.67, 6.3 and 7.87 s (and 3 zooms in one beat), payoff at 1.03, 4.6 and 9.17 s.",
+        "[minor] gauges 4.2-6.3 s: mirror discs cross in front of the wafer and mask dials, and the '32,' caption sits on a mirror. The plain floor leaves the bottom fifth of the beat dark.",
+        "[minor] The hook's '32 times gravity' is a floating tag, not on a gauge; reverse shows only the wafer for 'both slam'; the mirror column is crude; '185' sits on a floating chip.",
+        "fingerprint: 9a14005c6da94994.0ef3442914aed5e7"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-20T17:45:21.479256+00:00",
+      "finishedAt": "2026-12-20T17:45:21.479256+00:00",
+      "notes": [
+        "story 'tech_icons' was told in the last 1 videos",
+        "music genre 'circuit' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-20T17:49:19.833984+00:00",
+      "finishedAt": "2026-12-20T17:49:19.833984+00:00",
+      "notes": [
+        "thumbnail.words: four words at most, it is read at a glance",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:49:24.568839+00:00",
+      "finishedAt": "2026-12-20T17:49:24.568839+00:00",
+      "notes": [
+        "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:52:10.002696+00:00",
+      "finishedAt": "2026-12-20T17:52:10.002696+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "warning: beat 'gauges' runs 9.7 s with 3.1 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:52:24.094540+00:00",
+      "finishedAt": "2026-12-20T17:52:24.094540+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:52:31.329439+00:00",
+      "finishedAt": "2026-12-20T17:52:31.329439+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:52:45.138835+00:00",
+      "finishedAt": "2026-12-20T17:52:45.138835+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-20T17:53:09.039411+00:00",
+      "finishedAt": "2026-12-20T17:53:09.039411+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T18:02:00.144727+00:00",
+      "finishedAt": "2026-12-20T18:02:00.144727+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T18:10:27.758563+00:00",
+      "finishedAt": "2026-12-20T18:10:27.758563+00:00",
+      "notes": [
+        "plan.json description, first line: 'A part inside ASML's newest chip machine slams from end to end harder than a crash.' is unsourced and false. ASML's own comparison for 32g is a race car going 0-100 km/h in 0.09 s, not a crash; NHTSA 35 mph frontal barrier tests record about 37-42 g on the front dummies' chests (e.g. 2005 Corolla 38/42 g, 2005 Mustang 37/40 g), more than the reticle stage's 32g. Replace with ASML's race-car comparison or 'at 32 times gravity'."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-20T18:10:53.920432+00:00",
+      "finishedAt": "2026-12-20T18:10:53.920432+00:00",
+      "notes": [
+        "story 'tech_icons' was told in the last 1 videos",
+        "music genre 'circuit' was used by the previous video"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T18:10:54.968492+00:00",
+      "finishedAt": "2026-12-20T18:10:54.968492+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T18:11:09.378046+00:00",
+      "finishedAt": "2026-12-20T18:11:09.378046+00:00",
+      "notes": [
+        "Re-review after fix: description now '32 times gravity' (sourced fact, ASML 5-things page) instead of the false crash comparison; payoff line matches ASML ('with its new stages... more than 185 wafers per hour', half-size fields, twice as many exposures, economically viable). All 6 facts confirmed on asml.com 5-things-high-na-euv (25 Jan 2024); opposite-direction scan confirmed on ASML mechanics-and-mechatronics page; disclaimer ends description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-20T18:11:11.842969+00:00",
+      "finishedAt": "2026-12-20T18:24:08.543683+00:00",
+      "notes": [
+        "fingerprint: d5c0c00a5f39cfc4.7584336828da09b5",
+        "1.9 s with nothing new on screen in beat 'gauges' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 5.0 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 48% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-20T18:26:44.133658+00:00",
+      "finishedAt": "2026-12-20T18:40:19.841239+00:00",
+      "notes": [
+        "fingerprint: d5c0c00a5f39cfc4.4dab1038b9040110",
+        "1.9 s with nothing new on screen in beat 'gauges' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 5.0 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 48% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:34:10.934593+00:00",
+      "finishedAt": "2026-12-20T20:34:10.934593+00:00",
+      "notes": [
+        "Re-angled every shot down the stage track so the mask is in frame; fixed carriage through end stops (Litho kit); reverse now fixed slit, moving wafer. Still basic: glare, mirror column, plain handler."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-20T20:34:38.463818+00:00",
+      "finishedAt": "2026-12-20T20:46:45.087012+00:00",
+      "notes": [
+        "fingerprint: d5c0c00a5f39cfc4.83c73b42350f3716",
+        "1.9 s with nothing new on screen in beat 'gauges' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 5.0 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 48% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:49:24.316218+00:00",
+      "finishedAt": "2026-12-20T20:49:24.316218+00:00",
+      "notes": [
+        "6 figures computed from inputs; 6 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:53:27.394057+00:00",
+      "finishedAt": "2026-12-20T20:53:27.394057+00:00",
+      "notes": [
+        "Re-review: hook 'A-S-M-L's mask pulls 32 g. Why?' and loop 'In A-S-M-L's machine...' keep the same sourced fact (EXE reticle stage 32g, ASML 5-things page, 25 Jan 2024); the mask rides the stage so it takes 32g. All facts, verify items and disclaimer unchanged and confirmed. Note: hook moments still key on 'slams' and 'gravity', words no longer spoken."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T20:53:17.035914+00:00",
+      "finishedAt": "2026-12-20T21:06:15.699685+00:00",
+      "notes": [
+        "fingerprint: 360ff67c4301aa32.1a5590665f9b8e5d",
+        "59 s, night/circuit (preview only)",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T21:13:04.637799+00:00",
+      "finishedAt": "2026-12-20T21:13:04.637799+00:00",
+      "notes": [
+        "[script] Sourced figures shown without their source: no still or strip shows the 'Data: ASML · Jan 2024' line (tl.sources is in timeline.json) and no beat file in remotion/src/videos/v-20261220-22/ prints it. Hook.tsx says {fact1} first, so it must print the whole tl.sources line when showsSource(p) (studio/source.ts).",
+        "[script] One picture for most of the video (rules S, D, 6b): the same cut-away scanner view (rails on top, lavender mirror column, wafer table at the bottom, same angle) fills the stills at 0, 10, 15, 20, 30, 35, 45, 50, 55 and 58.6 s across hook, sweep, shrink, gauges, payoff and loop. sweep and shrink in a row look alike (15 s vs 20 s, only brackets added), and payoff at 0:45 brings back the hook's shot for a different line. That leaves about 3 places (scanner cut-away, mask close, wafer top-down), where v-20261127-21 has 6. Give shrink (mirrors close, the pattern shrinking), gauges (the two stages close with their dials, the race car on its own track) and payoff (the half-size patches, wafers streaming out) their own places and framings.",
+        "[script] Thumbnail (thumbnail.sec 2.0) catches the frame mid-slam: the mask holder is a blurred ghost at the top-left and the frame is mostly an empty rail and mirror discs, so 'Why slam it?' shows nothing slamming. Pick a hook frame where the holder is big and sharp at its end stop (around 2.07-3.1 s).",
+        "[minor] gauges: camera jumps at 3.67, 6.3 and 7.87 s into the beat (strip flags). Ease them or put them on a word.",
+        "[minor] gauges 6.3 s: mirror discs cross in front of the mask's dial, and the '32,' caption sits on the mirrors.",
+        "[minor] hook 2.5 s: '32 times gravity' floats as a tag in the air, not on a gauge on the mask holder as params.moments says.",
+        "[minor] slit: line 2 names the pattern and the slit (lesson 1, one part name per line). It's borderline because the pattern is big and lit on the mask.",
+        "[minor] reverse: the line says 'both slam to a stop' but only the wafer table is shown.",
+        "[minor] The mirror column reads as loose lavender rods and discs, and the light runs down from the mask as if the mask were see-through (an EUV mask reflects, lit from below at an angle). It's tagged as an illustration but crude.",
+        "[minor] payoff 50 s: '185' sits on a floating dark chip beside a plain box handler. Mean audio is -16.7 dB, a little hot against -18 dB."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-20T21:16:05.864149+00:00",
+      "finishedAt": "2026-12-20T21:28:12.674685+00:00",
+      "notes": [
+        "fingerprint: 9a14005c6da94994.28e9f00799170c2c",
+        "2 of 13 stills are mostly empty background (at 30 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-20T21:32:10.356275+00:00",
+      "finishedAt": "2026-12-20T21:43:52.748297+00:00",
+      "notes": [
+        "fingerprint: 9a14005c6da94994.c88b3d24bb224760",
+        "2 of 13 stills are mostly empty background (at 30 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T21:54:08.417559+00:00",
+      "finishedAt": "2026-12-20T22:06:44.112947+00:00",
+      "notes": [
+        "fingerprint: 9a14005c6da94994.e5ac3d0370103898",
+        "59 s, night/circuit (preview only)",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T22:24:49.548774+00:00",
+      "finishedAt": "2026-12-20T22:24:49.548774+00:00",
+      "notes": [
+        "[scene] gauges, Gauges.tsx: video frame 1151 (38.37 s, 11.03 s into the beat, on 'nine') draws black over the lower ~80% of the picture, with only the top strip and the caption left. It happens on two separate renders and is a full-frame flicker on a phone. The frames on either side (1150, 1152) are fine, and the strip flags a camera jump at the same moment. Something passes the camera's near plane or the camera key jumps for one frame. Also a small black post blinks in at the bottom edge on frames 1148 and 1163.",
+        "[minor] Round-1 problems fixed: the 'Data: ASML · Jan 2024' line is on the hook; shrink (mirror column in a void), gauges (test bench, a dial on each stage, race lane) and payoff (top-down mask track, then the handler) are now their own places; the thumbnail at 2.6 s shows the mask holder big and sharp.",
+        "[minor] The thumbnail also carries the 'Data: ASML · Jan 2024' chip across the middle of the picture. It would read cleaner without it.",
+        "[minor] Camera jumps flagged by the strips: shrink at 1.53 and 5.07 s, gauges at 3.67, 6.3 and 7.87 s, payoff at 1.03, 4.6 and 9.17 s. Ease them or put them on a word.",
+        "[minor] gauges 4.2-6.3 s: mirror discs cross in front of the wafer dial and the mask dial, and the '32,' caption sits on a mirror.",
+        "[minor] Carried from round 1: the hook's '32 times gravity' is a floating tag, not on a gauge; reverse shows only the wafer for 'both slam'; the mirror column is crude; '185' sits on a floating chip."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T22:33:30.280760+00:00",
+      "finishedAt": "2026-12-20T22:44:47.613317+00:00",
+      "notes": [
+        "fingerprint: 9a14005c6da94994.0ef3442914aed5e7",
+        "59 s, night/circuit (preview only)",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T22:52:38.339955+00:00",
+      "finishedAt": "2026-12-20T22:52:38.339955+00:00",
+      "notes": [
+        "Round 3: frames 1146-1165 and the gauges strip are clean (no black frame, no blinking post) and 0.09 lands whole. The source line, the distinct places and the thumbnail from rounds 1-2 stay fixed.",
+        "[minor] The thumbnail carries the 'Data: ASML · Jan 2024' chip across the middle of the picture.",
+        "[minor] Camera jumps flagged by the strips: shrink at 1.53 and 5.07 s, gauges at 3.67, 6.3 and 7.87 s (and 3 zooms in one beat), payoff at 1.03, 4.6 and 9.17 s.",
+        "[minor] gauges 4.2-6.3 s: mirror discs cross in front of the wafer and mask dials, and the '32,' caption sits on a mirror. The plain floor leaves the bottom fifth of the beat dark.",
+        "[minor] The hook's '32 times gravity' is a floating tag, not on a gauge; reverse shows only the wafer for 'both slam'; the mirror column is crude; '185' sits on a floating chip.",
+        "fingerprint: 9a14005c6da94994.0ef3442914aed5e7"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-20T22:52:50.576765+00:00",
+      "finishedAt": "2026-12-21T00:22:44.536205+00:00",
+      "notes": [
+        "59 s, night/circuit, peak -1.0 dB, mean -16.7 dB",
+        "note: four shots in a row open medium (from 'shrink'): vary the shot size",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-21T00:32:34.109145+00:00",
+      "finishedAt": "2026-12-21T00:32:34.109145+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261220-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261220-22"
+  },
+  "animation": {
+    "score": 5.8,
+    "min": 5,
+    "beats": 8,
+    "reworked": 8,
+    "rounds": 6
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 8,
+      "surprise": 8,
+      "curiosity": 8,
+      "specific": 8
+    },
+    "rounds": 2,
+    "verdict": "pass",
+    "wow": "High NA prints in half-size patches, so its stages must turn around twice as often; only accelerating the mask at 32g (a race car hitting 100 km/h in 0.09 s) keeps it above 185 wafers an hour and worth buying.",
+    "angle": "Why would a printer need 32g? ASML's EUV light can only print one thin slit of the chip pattern at a time, so the mask holder and the wafer sweep past that slit together, in opposite directions and in step, then both stop dead and reverse for the next chip, over and over; the mask stage takes 32g to do it, four times the wafer's 8g."
+  }
+}

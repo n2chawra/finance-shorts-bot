@@ -1,0 +1,29 @@
+{
+  "audience": "Curious engineers, CS/EE students and retired computing people who have heard ASML makes the world's most important machine (Veritasium's 72M-view film) but have only seen the tin-droplet laser retold; they want the moving part and the real reason it has to move that hard.",
+  "wow": "High NA prints in half-size patches, so its stages must turn around twice as often; only accelerating the mask at 32g (a race car hitting 100 km/h in 0.09 s) keeps it above 185 wafers an hour and worth buying.",
+  "scores": {"hook": 8, "angle": 8, "insight": 8, "stakes": 8, "surprise": 8, "curiosity": 8, "specific": 8},
+  "overall": 8.0,
+  "beats": [
+    {"beat": "hook", "score": 8, "why": "brand, product and a part slamming at a shock figure with a question, 12 spoken words, on the moving picture", "fix": ""},
+    {"beat": "slit", "score": 8, "why": "answers the hook's picture (the mask) with the first causal step, and 'but' opens the loop", "fix": ""},
+    {"beat": "sweep", "score": 7, "why": "the counter-sweep is the moving part nobody else shows; a line of pure mechanism", "fix": ""},
+    {"beat": "shrink", "score": 7, "why": "the mirrors' shrink explains why the mask races harder than the wafer, without re-asking", "fix": ""},
+    {"beat": "reverse", "score": 8, "why": "stop-dead-and-reverse, then 'How hard?' hands the viewer to the figures", "fix": ""},
+    {"beat": "gauges", "score": 8, "why": "both g figures on their stages, the mask's felt as ASML's own race-car comparison", "fix": ""},
+    {"beat": "payoff", "score": 9, "why": "the real answer to 'Why?': half-size patches mean twice the turnarounds, and the violence is what keeps the machine productive enough to buy", "fix": ""},
+    {"beat": "loop", "score": 7, "why": "the plan's CTA, then back to the hook's slam", "fix": ""}
+  ],
+  "rounds": [
+    {"round": 1, "overall": 7.86, "changed": ["hook", "slit", "shrink", "reverse", "gauges", "payoff"]},
+    {"round": 2, "overall": 8.0, "changed": ["payoff"]}
+  ],
+  "first_lines": {
+    "hook": "ASML's chip machine slams its mask end to end at {fact1} times gravity. Why?",
+    "slit": "The mask holds the chip's pattern, and the light can only print one thin slit of it at a time.",
+    "shrink": "Why so violent? The mirrors shrink the pattern onto the wafer, so the mask has to cover far more ground in the same moment.",
+    "reverse": "And at the end of every chip, both stop dead, then race back the other way for the next one.",
+    "gauges": "That turnaround is the violent part. The mask's holder takes {fact1} times gravity, and the wafer's table {fact2}.",
+    "payoff": "And it keeps that rhythm for every chip, on more than {fact4} wafers an hour, never once falling out of step."
+  },
+  "lessons": ["tech_icons: a spec-sheet figure (32g) is the hook, not the answer; the payoff is the design reason it had to be that high (half-size fields, twice the turnarounds, throughput), and the figure is felt through the maker's own comparison"]
+}
