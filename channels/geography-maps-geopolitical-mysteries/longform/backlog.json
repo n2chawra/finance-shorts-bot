@@ -209,6 +209,15 @@
       "priority": "normal",
       "found": "2026-12-21",
       "status": "open"
+    },
+    {
+      "id": "geo-long-elimination-waiting",
+      "kind": "idea",
+      "route": "owner",
+      "title": "Two elimination topics set to 'waiting' until the elimination maths is on main",
+      "detail": "Studio 2026-12-21: long_elimination was due, but its topics (2026-12-17-too-low-deleted, 2026-12-08-most-neighbours-deleted) can't be computed on main: the `elimination` maths kind is still only on branch claude/factbook-tables-1797229635. Studio set both topics' status to 'waiting' (field waiting_for) so the rotation could step aside, and made the world-rule highest-mountain video instead. Scout: once the branch is merged, set both back to status 'new'; the mean-elevation topic then leads the rotation.",
+      "found": "2026-12-21",
+      "status": "open"
     }
   ]
 }

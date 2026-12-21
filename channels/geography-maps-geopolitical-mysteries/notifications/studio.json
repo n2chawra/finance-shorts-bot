@@ -4,8 +4,8 @@
       "key": "merge-factbook-fix",
       "severity": "warning",
       "title": "Merge the Factbook-tables fix by hand (Studio may not push generator code)",
-      "detail": "Branch claude/factbook-tables-1797229635 adds generator/factbook.py and the `elimination` maths kind. It is still not on main, so elimination long videos can't compute their rounds (L-20261214-11 doesn't re-render on main either). On 2026-12-18 it nearly cost Saturday's long video: Studio had to research a new map-history topic (Malaysia) instead. A ready elimination topic is waiting: 'If Your Country Is Too Low, It's Deleted'.",
-      "fix": "1. Review and merge branch claude/factbook-tables-1797229635 into main (2 commits, tests pass: 482). 2. Ignore the older claude/factbook-tables-1797221917 (same work before a rebase). 3. Optional: delete the backup branch claude/studio-L-20261214-11-wip-1797223646."
+      "detail": "Branch claude/factbook-tables-1797229635 adds generator/factbook.py and the `elimination` maths kind. It is still not on main, so elimination long videos can't compute their rounds. On 2026-12-21 the elimination format was due again: Studio set both elimination topics to 'waiting' and made a world-rule video instead, so the rotation is skipping elimination until this is merged.",
+      "fix": "1. Review and merge branch claude/factbook-tables-1797229635 into main. 2. Then set status back to 'new' on topics 2026-12-17-too-low-deleted and 2026-12-08-most-neighbours-deleted in channels/geography-maps-geopolitical-mysteries/longform/topics.json (or let Scout do it; it's in the long backlog). 3. Ignore the older claude/factbook-tables-1797221917."
     },
     {
       "key": "allow-cia-youtube",
@@ -15,11 +15,11 @@
       "fix": "1. In claude.ai/code, open the environment used by the geography routines -> Network access. 2. Allow www.cia.gov, www.youtube.com and i.ytimg.com (or full access)."
     },
     {
-      "key": "thumbs-l-20261218-11",
+      "key": "thumbs-l-20261221-11",
       "severity": "info",
-      "title": "Check the thumbnail of L-20261218-11 (Malaysia)",
-      "detail": "Studio picked A ('Kicked out': Singapore's flag glowing at the tip of a red Malaysia, 8/10); QA agreed. B ('One piece left', a shocked face) is weak because Singapore is too small to see; C ('Built from pieces') hides the peninsula under its words. No reference sheet could run (YouTube is blocked here).",
-      "fix": "1. On the dashboard open L-20261218-11 and use 'Pick the thumbnail' if you prefer another. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+      "title": "Check the thumbnail of L-20261221-11 (highest mountain)",
+      "detail": "Studio picked A ('As big as China': Nepal swollen red, ringed, next to shrunk China, 8/10); QA agreed. B 'Russia collapses' (7), C 'Bigger than America' with a shocked face (6). No reference sheet could run (YouTube is blocked here).",
+      "fix": "1. On the dashboard open L-20261221-11 and use 'Pick the thumbnail' if you prefer another. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
     }
   ]
 }
