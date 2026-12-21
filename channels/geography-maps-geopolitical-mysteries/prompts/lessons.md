@@ -3,6 +3,9 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
+Lessons 1-3 (the hook, frame 0, beat 2) are gates since 21 Dec 2026 (owner): the story editor's `first_ten`
+(`generator/story_review.py`), this channel's `prompts/director.md` and QA check 6c. Lessons alone kept repeating.
+
 ## 1. The hook leaves one thing open; it never shows and says the whole idea at once (15 Dec 2026)
 Seen in: the channel's two lowest stayed-to-watch Shorts ever, both made after lessons 2-4, in two formats:
 - v-20261208-11 (why_shaped, Chile sideways on the US, stayed **35.1%**, 23.2 points under the 58.3% median; hook

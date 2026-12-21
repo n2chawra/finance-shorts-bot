@@ -53,6 +53,12 @@ TOLERANCE = 0.05
 FIRST_TEN_MOVES = ("act", "bigger", "sharpen")
 BEAT2_TARGET = 8
 EARLIEST_ANSWER = 3   # 0-based beat index: the hook's question is never answered in beats 1-3 (about the first 12 s)
+# The first second (the same day): 45% of the people the feed showed our Shorts to swiped away at once (stayed 55%).
+# The two worst (35%) showed the answer on frame 0 (AMERICA already spelled, Chile already lying across the US); the
+# next showed the odd thing late or small (the Great Wall's "?" at 3.3 s, Iceland's island a blot). `first_ten.frame0`
+# says what frame 0 shows and `first_ten.oddity` the hook's words that name the odd thing, which start within its
+# first ODDITY_BY words (lesson 2: no aside before the oddity).
+ODDITY_BY = 5
 
 
 def path(vid: str, root: Path = ROOT) -> Path:
@@ -80,6 +86,13 @@ def _script_beats(vid: str, root: Path) -> list[str]:
     f = cpath(root, "videos") / vid / "script.json"
     script = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
     return [str(b.get("id") or f"b{i + 1}") for i, b in enumerate(script.get("beats") or [])]
+
+
+def _hook_line(vid: str, root: Path) -> str:
+    f = cpath(root, "videos") / vid / "script.json"
+    script = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    beats = script.get("beats") or []
+    return str((beats[0] if beats and isinstance(beats[0], dict) else {}).get("say") or "")
 
 
 def _score(v: object) -> bool:
@@ -246,10 +259,24 @@ def earliest_answer(beats: list[str]) -> int:
     return max(EARLIEST_ANSWER, len(beats) // 2)
 
 
-def validate_first_ten(data: dict, beats: list[str]) -> list[str]:
+def _words(text: str) -> list[str]:
+    return re.findall(r"[\w{}'’-]+", text.lower())
+
+
+def oddity_at(hook_line: str, oddity: str) -> int | None:
+    """The 0-based word where `oddity`'s words start in the hook line (None when they are not in it)."""
+    line, odd = _words(hook_line), _words(oddity)
+    if not odd:
+        return None
+    return next((i for i in range(len(line) - len(odd) + 1) if line[i:i + len(odd)] == odd), None)
+
+
+def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = None) -> list[str]:
     """What is wrong with story.json's `first_ten` for a script with these beat ids (empty: valid).
 
-        "first_ten": {"question": "the one question the hook leaves open, as the viewer would ask it",
+        "first_ten": {"frame0": "what frame 0 shows: the odd thing, biggest on screen, its answer not shown",
+                      "oddity": "the hook's own words that name the odd thing",
+                      "question": "the one question the hook leaves open, as the viewer would ask it",
                       "answered_at": "<beat id where it is answered>",
                       "beat2": {"beat": "<beat 2's id>", "move": "act|bigger|sharpen", "why": "..."},
                       "at_6s": "what a stranger is waiting for six seconds in"}
@@ -259,6 +286,19 @@ def validate_first_ten(data: dict, beats: list[str]) -> list[str]:
     if not isinstance(ft, dict):
         return [f"`first_ten` is missing: this channel's Shorts need the first-ten-seconds test ({where})"]
     out = []
+    if not _text(ft.get("frame0")):
+        out.append("first_ten.frame0 must say what frame 0 shows: the odd thing, the biggest thing on screen, its answer "
+                   f"not yet shown ({where})")
+    odd = ft.get("oddity")
+    if not _text(odd):
+        out.append("first_ten.oddity must quote the hook's words that name the odd thing")
+    elif hook_line is not None:
+        at = oddity_at(hook_line, odd)
+        if at is None:
+            out.append(f"first_ten.oddity {odd!r} is not in the hook's line {hook_line!r}: quote its own words")
+        elif at >= ODDITY_BY:
+            out.append(f"the hook names its odd thing ({odd!r}) at word {at + 1}: say it within the first {ODDITY_BY} "
+                       f"words, with no aside before it ({where})")
     if not _text(ft.get("question")):
         out.append("first_ten.question must say the one question the hook leaves open")
     if not _text(ft.get("at_6s")):
@@ -335,7 +375,7 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
             beats = _script_beats(vid, root)
             out += validate(data, beats)
             if first_ten_on(vid, root):
-                out += validate_first_ten(data, beats)
+                out += validate_first_ten(data, beats, _hook_line(vid, root))
     try:
         ang = load_angles(vid, root)
     except (OSError, ValueError) as e:

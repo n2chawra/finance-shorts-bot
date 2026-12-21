@@ -35,8 +35,14 @@ sourced `facts` entry; one narrator; captions of every word.
 
 ## The first ten seconds (owner, 2026-12-21)
 
-The hook wins the swipe; **beat 2 loses a third of the viewers who stayed** (on 59 Shorts, 4 s → 10 s, every
-format). The story editor tests it on every Short (`generator/prompts/story_editor.md` "The first ten seconds"):
+**45% swipe away in the first second, and beat 2 loses a third of the viewers who stayed** (on 59 Shorts, 4 s →
+10 s, every format). The story editor tests both on every Short (`generator/prompts/story_editor.md` "The first ten
+seconds"), the director builds them (`prompts/director.md`) and QA checks the frames (check 6c):
+- **Frame 0 shows the odd thing already happening, the biggest thing on screen, its answer not shown yet**: never
+  the finished result (AMERICA already spelled, Chile already across the US: 35% stayed, our worst), never the odd
+  thing late or small (the Great Wall's "?" at 3.3 s: 45%).
+- **The first five words name the odd thing**, about a place the viewer knows ("This piece of Russia…", "Russia has
+  11 time zones…": 62-63%). A remote place or a legal question gets a known anchor first.
 - **The hook leaves one question open** (a why, a which, a what-happens), and it stays open until the second half.
 - **Beat 2 moves that question, on the hook's own picture**, in one of three ways: **act** (the experiment starts:
   the first border is erased, the first tanker turns), **bigger** (the hook's thing gets bigger or stranger: "and

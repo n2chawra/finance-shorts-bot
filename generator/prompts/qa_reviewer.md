@@ -102,6 +102,18 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
    between two concrete choices, and a finance word a stranger wouldn't use ("revenue", "Treasury",
    "net worth", "margin") anywhere in the first 10 s.
    Check every item in `channels/<channel>/prompts/lessons.md` too: a video that repeats a lesson is a reject.
+6c. **The first ten seconds** (Shorts of a channel whose `channel.json` sets `firstTenSince`, from that day; owner,
+   2026-12-21). Open `channels/<channel>/videos/<id>/story.json` → `first_ten` and the strips of beats 1 and 2
+   (`channels/<channel>/videos/<id>/strips/<beat>.png`, about 4 frames a second; run `python -m generator.run strips
+   <id> --channel <channel>` if they are missing or older than the beat code). Reject `[scene]`, naming the frame:
+   - frame 0 (the first frame of the hook's strip) doesn't show `first_ten.frame0`, or the odd thing isn't the
+     biggest thing on screen (under about a third of the frame's height, behind a flag or a sky, lost on a
+     whole-world map), or it already shows the answer to `first_ten.question`;
+   - nothing changes on the words of `first_ten.oddity`;
+   - beat 2 cuts away from the hook's picture (a plain map, a new place, the hook's opening framing again), the
+     hook's "?" or open thing leaves the screen before beat 3, or `first_ten.beat2.move` (act, bigger, sharpen)
+     can't be seen in its strip.
+   Reject `[script]` when a line in beats 1-3 answers `first_ten.question`.
 6b. **Weaker than our best** (Shorts; the weekly loop): open the contact sheets (`channels/<channel>/videos/<id>/preview.png`)
    of the channel's 3 best published Shorts by `stayed` in `channels/<channel>/metrics/videos.json` (our own
    Shorts that held viewers best; `generator/prompts/director.md`, "The bar", prints their ids). Reject

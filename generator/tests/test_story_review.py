@@ -198,7 +198,8 @@ BEATS = ["hook", "b2", "b3", "b4", "b5", "b6", "b7", "payoff"]
 
 
 def first_ten(**over) -> dict:
-    return {"question": "what's on the far side?", "answered_at": "payoff", "at_6s": "who is across the wall",
+    return {"frame0": "the wall already a red border line, the far side dark with a big ?", "oddity": "the Great Wall a border",
+            "question": "what's on the far side?", "answered_at": "payoff", "at_6s": "who is across the wall",
             "beat2": {"beat": "b2", "move": "act", "why": "the border draws itself along the wall"}, **over}
 
 
@@ -247,3 +248,14 @@ def test_record_names_beat_2_when_it_holds_the_report(monkeypatch: pytest.Monkey
     monkeypatch.setattr(sr, "problems", lambda vid, root=root: [])
     out = run.story_problems(NEW, root)
     assert len(out) == 1 and "beat 2 scores 6, under 8" in out[0]
+
+
+def test_the_hook_names_its_odd_thing_first_and_frame_0_is_described() -> None:
+    hook = "Make the Great Wall a border. What's on the far side?"
+    assert sr.validate_first_ten(ten_report(), BEATS, hook) == []
+    late = "Why is the east side of so many old English cities the poorer side?"
+    assert any("at word 12" in p for p in sr.validate_first_ten(ten_report(oddity="the poorer side"), BEATS, late))
+    assert any("is not in the hook's line" in p for p in sr.validate_first_ten(ten_report(oddity="the moon"), BEATS, hook))
+    assert sr.oddity_at("Sideways, Chile nearly spans the United States.", "chile nearly spans") == 1
+    out = " | ".join(sr.validate_first_ten(ten_report(frame0="", oddity=" "), BEATS, hook))
+    assert "first_ten.frame0" in out and "first_ten.oddity must quote" in out

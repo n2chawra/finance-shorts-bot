@@ -130,6 +130,26 @@ audience at 10 s. Beat 2s that didn't kept 68%: that was 35 of the 59, including
 of 8 didn't catch it. So before the seven dimensions, run this test on beats 1–3, as a stranger who has just
 stopped scrolling:
 
+0. **The first second.** Before any of this, 45% of the people the feed showed our Shorts to swiped away at once
+   (stayed 55%). Picture frame 0 with the sound off, then hear the first five words:
+   - **Frame 0 shows the odd thing, as the biggest thing on screen, with its answer not yet shown.** The two worst
+     (35% stayed) showed the answer: "AMERICA" already spelled by all seven cut-outs, Chile already lying across
+     the US. Next worst, the odd thing came late or small: the Great Wall's "?" over the far side only at 3.3 s
+     (45%), Iceland's new island a small blot under a flag filling the screen (47%), Russia a thin plate in empty
+     sky (lesson 2). Write `first_ten.frame0` as the frame the director must build: the odd thing already
+     happening (the border already red along the wall, the far side dark under a big "?"), filling the middle of
+     the frame.
+   - **The first five words name the odd thing**, on a place the viewer already knows. Famous places in the first
+     five words stayed 57% vs 54%. Our best hooks put one surprising claim about a famous place first and leave
+     the rest open: "This piece of Russia, on the Baltic, doesn't touch Russia at all." (62%), "Russia has 11 time
+     zones, and one country has even more." (63%). A remote or legal-abstract opener needs a known anchor: the
+     Caspian's "sea, or lake?" (46%), Tristan da Cunha (48%). Quote the hook's own words that name the odd thing
+     in `first_ten.oddity`; code refuses it when they start after word 5 ("Why is the east side of so many old
+     English cities the poorer side?" names it at word 12).
+   - **The hook is never a finished fact.** "Sideways, Chile nearly spans the United States." tells and shows the
+     whole idea at once (lesson 1): add the open part ("…so what squeezed it this thin?").
+   When the hook fails this, rewrite the hook line first (keep the picked opening's subject) and score the hook
+   again.
 1. **Name the question.** In the viewer's words, what does the hook make you want to know? One question. If you
    can't say it, the hook is the problem: fix it first.
 2. **Six seconds in, are you still waiting for it?** Read beat 2 and ask what it did to that question. It loses
@@ -164,12 +184,14 @@ stopped scrolling:
 4. **The answer waits.** The question is answered no earlier than beat 4 and not before the script's second half
    (`first_ten.answered_at`; code refuses an earlier one). Beat 3 adds the next piece toward it, never the answer.
 
-Beat 2's score in `beats` must be **at least 8** before the report passes (code holds the report at "continue"
+The hook's score (`scores.hook` and its beat) reflects step 0. Beat 2's score in `beats` must be **at least 8** before the report passes (code holds the report at "continue"
 until it is, while rounds are left). When beat 2 fails the test, rewrite it first, before any other beat, keeping
 the hook's place and picture on screen (the director builds beat 2 on the hook's picture). Write in story.json:
 
 ```json
-"first_ten": {"question": "what's on the far side of the wall?",
+"first_ten": {"frame0": "the Great Wall already a red border line across the frame, the far side dark under a big ?",
+              "oddity": "the Great Wall a border",
+              "question": "what's on the far side of the wall?",
               "answered_at": "payoff",
               "beat2": {"beat": "beijing", "move": "act", "why": "the border draws itself along the wall and the far side goes dark: who's there?"},
               "at_6s": "who ends up on the other side"}
