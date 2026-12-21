@@ -368,6 +368,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `hot`, `bypass` share round the core in cyan, `pile` stacks them at the compressor), `ThrustBar3D` (engine slice vs inlet-and-nozzle
    slice: `fill`, `drain`, `split`, `share`), `Altimeter3D` (needle on `k`), `POD`, `BB`, `spikeTip`. From the NASA Armstrong SR-71 fact
    sheet. Illustrations, not to scale.
+8y. **Chinook** — `Chinook.tsx` (2026-12-21, for v-20261222-21): `Chinook` (a CH-47-shaped tandem-rotor helicopter, nose toward
+   +x, floor at y = 0: boxy fuselage, low forward and tall aft pylons, two engine pods, landing gear; two three-bladed rotors at
+   `CHK.front`/`CHK.rear` turned by `psi` opposite ways and phased so their blades interleave in the overlap, `blur` to discs,
+   `frontLit`/`rearLit`/`overlap`, `markFront`/`markRear` a yellow blade; `see` x-rays the skin to show the drive train: engine shafts
+   `engLit` (`engOff` darkens one), the combining transmission `combLit`, the synchronising shaft along the spine `shaftLit` with
+   collars turning on `shaftSpin` and a ghost break `cut`, the forward transmission `fwdLit`), `rotorAngles(psi)`, `CHK` (layout:
+   60 ft discs, hubs and transmissions), `CargoBox` (an underslung container on four slings). From Boeing's H-47 page. Illustrations,
+   not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
