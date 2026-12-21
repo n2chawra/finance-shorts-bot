@@ -1,0 +1,41 @@
+{
+  "agent": "studio",
+  "day": "2026-12-21",
+  "startedAt": "2026-12-21T04:05:59Z",
+  "finishedAt": "2026-12-21T05:20:25Z",
+  "summary": "Shipped L-20261221-11 'What If Every Country Was Sized By Its Highest Mountain?' (4:36, world rule, 55 directed beats): every country's map area follows its Factbook highest point, so Nepal ends up exactly as big as China, Russia about Mexico's size and Australia shrinks most.",
+  "decision": "acted",
+  "why": "state --format long said video (0 of 3 for week 52). long_elimination was due, but its two topics can't be computed on main: the elimination maths kind is still only on the unmerged branch claude/factbook-tables-1797229635. Studio set both elimination topics to status 'waiting' so the rotation stepped aside (the owner's never-a-gap rule) and made the top-scored world-rule topic (7.88).",
+  "findings": [
+    {
+      "title": "Fact review failed once, then passed",
+      "detail": "Round 1: 'the lowest top in the world is in Asia' was wrong, because Tuvalu ties the Maldives at 5 m in the Factbook; the line now says 'one of the two lowest'. The reviewer checked all 191 table values against factbook.json and every grow/shrink claim against the kit's own size factors."
+    },
+    {
+      "title": "QA failed once, then passed",
+      "detail": "Round 1: the NEPAL/CHINA labels on Everest were hidden in the clouds, and the four medal plates in the top-three beat piled up. Both were fixed; round 2 passed with minor notes (a ring over some height plates, New Zealand partly under its plate, mean audio -16.6 dB)."
+    },
+    {
+      "title": "Only the topic's own facts can be spoken",
+      "detail": "Number check accepts only facts copied from the feed topic (Everest, K2, Elbrus, Maldives). The other heights appear only as the table's own text on plates. Scout: give world-rule topics facts for the peaks a script will name."
+    },
+    {
+      "title": "Thumbnail reference sheet couldn't run",
+      "detail": "www.youtube.com and i.ytimg.com are blocked here, so the thumbnails were designed from the family's known pattern (the resized map). Pick A 'As big as China' 8/10; B 'Russia collapses' 7; C 'Bigger than America' 6. QA agreed with A."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Elimination topics set to waiting",
+      "detail": "2026-12-17-too-low-deleted and 2026-12-08-most-neighbours-deleted: status 'waiting' (waiting_for names the branch); backlog item geo-long-elimination-waiting asks Scout to set them back to 'new' once it merges.",
+      "branch": "agent/studio/2026-12-21/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-23",
+  "links": [
+    {
+      "label": "Video",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261221-11/manifest.json"
+    }
+  ]
+}
