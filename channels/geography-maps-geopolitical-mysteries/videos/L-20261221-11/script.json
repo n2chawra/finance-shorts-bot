@@ -1,0 +1,7363 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261221-11",
+ "seed": 221111,
+ "title": "What If Every Country Was Sized By Its Highest Mountain?",
+ "story": "long_world_rule",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "atlas",
+  "key": "C",
+  "bpm": 88
+ },
+ "feed_id": "2026-12-17-sized-by-highest-peak",
+ "hook_style": "shock_number",
+ "cta": "Did your country grow or shrink? Say it below",
+ "shape": "continent-tour",
+ "structure": {
+  "progress": {
+   "kind": "steps",
+   "steps": [
+    "The rule",
+    "Asia",
+    "Europe",
+    "Africa",
+    "The Americas",
+    "Oceania"
+   ]
+  }
+ },
+ "facts": [
+  {
+   "label": "Everest, highest point of Nepal and China, m",
+   "value": 8849,
+   "unit": "m",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  },
+  {
+   "label": "Russia's highest point (Gora El'brus), m",
+   "value": 5642,
+   "unit": "m",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  },
+  {
+   "label": "The Maldives' highest point, m",
+   "value": 5,
+   "unit": "m",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "r",
+   "kind": "rate",
+   "part": 5642,
+   "whole": 8849,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  }
+ ],
+ "tables": [
+  {
+   "name": "peak",
+   "label": "Highest point, m",
+   "unit": "m",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "values": {
+    "Afghanistan": 7492,
+    "Albania": 2764,
+    "Algeria": 2908,
+    "Andorra": 2946,
+    "Angola": 2620,
+    "Antigua and Barb.": 402,
+    "Argentina": 6962,
+    "Armenia": 4090,
+    "Australia": 2228,
+    "Austria": 3798,
+    "Azerbaijan": 4466,
+    "Bahamas": 64,
+    "Bahrain": 135,
+    "Bangladesh": 1060,
+    "Barbados": 336,
+    "Belarus": 346,
+    "Belgium": 694,
+    "Belize": 1124,
+    "Benin": 675,
+    "Bhutan": 7570,
+    "Bolivia": 6542,
+    "Bosnia and Herz.": 2386,
+    "Botswana": 1495,
+    "Brazil": 2994,
+    "Brunei": 1850,
+    "Bulgaria": 2925,
+    "Burkina Faso": 749,
+    "Burundi": 2685,
+    "Cabo Verde": 2829,
+    "Cambodia": 1810,
+    "Cameroon": 4045,
+    "Canada": 5959,
+    "Central African Rep.": 1410,
+    "Chad": 3445,
+    "Chile": 6893,
+    "China": 8849,
+    "Colombia": 5730,
+    "Comoros": 2360,
+    "Congo": 1020,
+    "Costa Rica": 3819,
+    "Croatia": 1831,
+    "Cuba": 1974,
+    "Cyprus": 1951,
+    "Czechia": 1602,
+    "Dem. Rep. Congo": 5110,
+    "Denmark": 171,
+    "Djibouti": 2021,
+    "Dominica": 1447,
+    "Dominican Rep.": 3098,
+    "Egypt": 2629,
+    "El Salvador": 2730,
+    "Eq. Guinea": 3008,
+    "Eritrea": 3018,
+    "Estonia": 318,
+    "Ethiopia": 4550,
+    "Fiji": 1324,
+    "Finland": 1328,
+    "Gabon": 1050,
+    "Gambia": 63,
+    "Georgia": 5193,
+    "Germany": 2963,
+    "Ghana": 885,
+    "Grenada": 840,
+    "Guatemala": 4220,
+    "Guinea": 1752,
+    "Guinea-Bissau": 277,
+    "Guyana": 2775,
+    "Haiti": 2674,
+    "Honduras": 2870,
+    "Hungary": 1014,
+    "Iceland": 2110,
+    "India": 8586,
+    "Indonesia": 4884,
+    "Iran": 5625,
+    "Iraq": 3611,
+    "Ireland": 1041,
+    "Italy": 4748,
+    "Jamaica": 2256,
+    "Japan": 3776,
+    "Jordan": 1854,
+    "Kazakhstan": 7010,
+    "Kenya": 5199,
+    "Kiribati": 81,
+    "Kuwait": 300,
+    "Kyrgyzstan": 7439,
+    "Laos": 2817,
+    "Latvia": 312,
+    "Lebanon": 3088,
+    "Lesotho": 3482,
+    "Liberia": 1447,
+    "Libya": 2267,
+    "Liechtenstein": 2599,
+    "Lithuania": 294,
+    "Luxembourg": 559,
+    "Macedonia": 2764,
+    "Madagascar": 2876,
+    "Malawi": 3002,
+    "Malaysia": 4095,
+    "Maldives": 5,
+    "Mali": 1155,
+    "Malta": 253,
+    "Marshall Is.": 14,
+    "Mauritania": 915,
+    "Mauritius": 828,
+    "Mexico": 5636,
+    "Micronesia": 782,
+    "Moldova": 430,
+    "Monaco": 162,
+    "Mongolia": 4374,
+    "Montenegro": 2534,
+    "Morocco": 4165,
+    "Mozambique": 2436,
+    "Myanmar": 5870,
+    "Namibia": 2573,
+    "Nauru": 70,
+    "Nepal": 8849,
+    "Netherlands": 862,
+    "New Zealand": 3724,
+    "Nicaragua": 2085,
+    "Niger": 2022,
+    "Nigeria": 2419,
+    "North Korea": 2744,
+    "Norway": 2469,
+    "Oman": 3004,
+    "Pakistan": 8611,
+    "Palau": 242,
+    "Panama": 3475,
+    "Papua New Guinea": 4509,
+    "Paraguay": 842,
+    "Peru": 6746,
+    "Philippines": 2954,
+    "Poland": 2499,
+    "Portugal": 2351,
+    "Qatar": 103,
+    "Romania": 2544,
+    "Russia": 5642,
+    "Rwanda": 4519,
+    "S. Sudan": 3187,
+    "Saint Lucia": 948,
+    "Samoa": 1857,
+    "San Marino": 739,
+    "Saudi Arabia": 3000,
+    "Senegal": 648,
+    "Serbia": 2169,
+    "Seychelles": 905,
+    "Sierra Leone": 1948,
+    "Singapore": 166,
+    "Slovakia": 2655,
+    "Slovenia": 2864,
+    "Solomon Is.": 2335,
+    "Somalia": 2460,
+    "South Africa": 3450,
+    "South Korea": 1950,
+    "Spain": 3718,
+    "Sri Lanka": 2524,
+    "St. Kitts and Nevis": 1156,
+    "St. Vin. and Gren.": 1234,
+    "Sudan": 3042,
+    "Suriname": 1230,
+    "Sweden": 2100,
+    "Switzerland": 4634,
+    "Syria": 2814,
+    "São Tomé and Principe": 2024,
+    "Tajikistan": 7495,
+    "Tanzania": 5895,
+    "Thailand": 2565,
+    "Timor-Leste": 2963,
+    "Togo": 986,
+    "Tonga": 1046,
+    "Trinidad and Tobago": 940,
+    "Tunisia": 1544,
+    "Turkey": 5137,
+    "Turkmenistan": 3139,
+    "Uganda": 5110,
+    "Ukraine": 2061,
+    "United Arab Emirates": 1905,
+    "United Kingdom": 1345,
+    "United States of America": 6190,
+    "Uruguay": 514,
+    "Uzbekistan": 4643,
+    "Vanuatu": 1877,
+    "Venezuela": 4978,
+    "Vietnam": 3144,
+    "Yemen": 3666,
+    "Zambia": 2330,
+    "Zimbabwe": 2592,
+    "eSwatini": 1862,
+    "Côte d'Ivoire": 1752,
+    "Ecuador": 6267,
+    "France": 4810,
+    "Greece": 2917
+   }
+  }
+ ],
+ "studied_skip": "a world-rule cartogram: the study rules for this format (the HUD, faces on the resized countries, insets) are built into the sized-by kit",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "This is the world if every country were only as big as its highest mountain. Look at Nepal.",
+   "events": {
+    "world": {
+     "word": "world"
+    },
+    "country": {
+     "word": "country"
+    },
+    "mountain": {
+     "word": "mountain"
+    },
+    "look": {
+     "word": "Look"
+    },
+    "nepal": {
+     "word": "Nepal"
+    },
+    "only": {
+     "word": "only"
+    },
+    "big": {
+     "word": "big"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole world map already resized by height, the true outlines dashed underneath, the camera sinking onto the Himalaya",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "look",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "the resized world fills the frame: small mountain countries swollen, Russia and Australia shrunk inside their dashed true outlines"
+     },
+     {
+      "at": "country",
+      "what": "the faces on the resized countries blink and look round at their new sizes"
+     },
+     {
+      "at": "mountain",
+      "what": "small mountains push up through the Himalaya, the Andes and the Alps"
+     },
+     {
+      "at": "look",
+      "what": "the camera dives onto South Asia"
+     },
+     {
+      "at": "nepal",
+      "what": "Nepal glows, a ring round it, its plate dropping in"
+     },
+     {
+      "at": "only",
+      "what": "the dashed outline of Russia flashes, far bigger than the shape inside it"
+     },
+     {
+      "at": "big",
+      "what": "Australia frowns, small inside its outline"
+     }
+    ],
+    "things": [
+     "resized world map",
+     "dashed true outlines",
+     "small mountains",
+     "nepal"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       60,
+       25
+      ],
+      "s": 300
+     },
+     {
+      "at": "look",
+      "c": [
+       86,
+       29
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Nepal"
+      ],
+      "at": "world",
+      "from": 0.4,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "mountain",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "name": "Nepal"
+     },
+     {
+      "do": "peak",
+      "at": "mountain",
+      "ll": [
+       -70,
+       -32
+      ],
+      "name": "Argentina",
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "mountain",
+      "ll": [
+       8,
+       46
+      ],
+      "name": "Switzerland",
+      "small": true
+     },
+     {
+      "do": "glow",
+      "at": "nepal",
+      "name": "Nepal"
+     },
+     {
+      "do": "label",
+      "at": "nepal",
+      "name": "Nepal"
+     },
+     {
+      "do": "ghostflash",
+      "name": "Russia",
+      "at": "only"
+     },
+     {
+      "do": "ghostflash",
+      "name": "Australia",
+      "at": "big"
+     }
+    ],
+    "hud": {
+     "step": 1,
+     "card": false
+    },
+    "chapter": "Intro"
+   }
+  },
+  {
+   "id": "open-nepal",
+   "scene": "directed",
+   "role": "level",
+   "say": "Tiny Nepal has swollen to exactly the size of China.",
+   "events": {
+    "tiny": {
+     "word": "Tiny"
+    },
+    "swollen": {
+     "word": "swollen"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Himalaya close, Nepal swollen to China's size, China shrunk inside its dashed outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tiny",
+      "what": "Nepal swells further, grinning"
+     },
+     {
+      "at": "swollen",
+      "what": "Nepal's outline bulges past the Ganges plain"
+     },
+     {
+      "at": "exactly",
+      "what": "a ring flashes round Nepal"
+     },
+     {
+      "at": "china",
+      "what": "the camera pulls back to show China shrunk to the very same size, a ring round it too"
+     }
+    ],
+    "things": [
+     "nepal",
+     "china",
+     "dashed outlines",
+     "rings"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       86,
+       29
+      ],
+      "s": 1000
+     },
+     {
+      "at": "china",
+      "c": [
+       92,
+       32
+      ],
+      "s": 560
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Nepal"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "China"
+      ],
+      "at": "china",
+      "from": 0.5,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "ring",
+      "at": "exactly",
+      "ll": [
+       84,
+       28
+      ]
+     },
+     {
+      "do": "glow",
+      "at": "china",
+      "name": "China"
+     },
+     {
+      "do": "label",
+      "at": "china",
+      "name": "China"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Nepal",
+      "title": "NEPAL"
+     }
+    }
+   }
+  },
+  {
+   "id": "open-russia",
+   "scene": "directed",
+   "role": "level",
+   "say": "The biggest country on Earth, Russia, shrinks to about the size of Mexico.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "earth": {
+     "word": "Earth"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "mexico": {
+     "word": "Mexico"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "northern Asia, Russia shrinking inside its huge dashed outline, then across the Pacific to Mexico",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shrinks",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "the camera sweeps north over Russia at its true size"
+     },
+     {
+      "at": "biggest",
+      "what": "Russia's dashed outline flashes across eleven time zones of land"
+     },
+     {
+      "at": "earth",
+      "what": "Russia's face looks worried"
+     },
+     {
+      "at": "shrinks",
+      "what": "Russia shrinks to a small frowning shape inside its old outline"
+     },
+     {
+      "at": "mexico",
+      "what": "the camera swings across the Pacific to Mexico, the same size, a plate on each"
+     }
+    ],
+    "things": [
+     "russia",
+     "dashed outline",
+     "mexico",
+     "plates"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       90,
+       60
+      ],
+      "s": 420
+     },
+     {
+      "at": "shrinks",
+      "c": [
+       80,
+       58
+      ],
+      "s": 520
+     },
+     {
+      "at": "mexico",
+      "c": [
+       -100,
+       25
+      ],
+      "s": 560
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": "shrinks",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "ghostflash",
+      "at": "biggest",
+      "name": "Russia"
+     },
+     {
+      "do": "label",
+      "at": "shrinks",
+      "name": "Russia"
+     },
+     {
+      "do": "label",
+      "at": "mexico",
+      "name": "Mexico"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Russia",
+      "title": "RUSSIA"
+     }
+    }
+   }
+  },
+  {
+   "id": "open-aus",
+   "scene": "directed",
+   "role": "level",
+   "say": "And Australia shrinks more than any other country on the planet.",
+   "events": {
+    "australia": {
+     "word": "Australia"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "other": {
+     "word": "other"
+    },
+    "planet": {
+     "word": "planet"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Oceania, Australia shrinking to a scrap inside its dashed outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "planet",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "australia",
+      "what": "the camera drops south onto Australia at its true size"
+     },
+     {
+      "at": "shrinks",
+      "what": "Australia shrinks hard, frowning"
+     },
+     {
+      "at": "other",
+      "what": "its dashed outline flashes, far bigger than the shape left"
+     },
+     {
+      "at": "planet",
+      "what": "the camera pushes in on the small shape, a ring round it"
+     }
+    ],
+    "things": [
+     "australia",
+     "dashed outline",
+     "ring"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       134,
+       -26
+      ],
+      "s": 600
+     },
+     {
+      "at": "planet",
+      "c": [
+       134,
+       -26
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     },
+     {
+      "names": [
+       "Australia"
+      ],
+      "at": "shrinks",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "ghostflash",
+      "at": "other",
+      "name": "Australia"
+     },
+     {
+      "do": "ring",
+      "at": "planet",
+      "ll": [
+       134,
+       -26
+      ]
+     },
+     {
+      "do": "label",
+      "at": "shrinks",
+      "name": "Australia"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Australia",
+      "title": "AUSTRALIA"
+     }
+    }
+   }
+  },
+  {
+   "id": "question",
+   "scene": "directed",
+   "role": "promise",
+   "say": "What does the map look like when height is the only thing that counts?",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "height": {
+     "word": "height"
+    },
+    "only": {
+     "word": "only"
+    },
+    "counts": {
+     "word": "counts"
+    },
+    "what": {
+     "word": "What"
+    },
+    "thing": {
+     "word": "thing"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole resized world, a question mark over the ocean",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "counts",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "the camera pulls out to the whole resized world"
+     },
+     {
+      "at": "height",
+      "what": "small mountains push up across every continent"
+     },
+     {
+      "at": "only",
+      "what": "the dashed true outlines flash all at once"
+     },
+     {
+      "at": "counts",
+      "what": "a big question mark pops up over the Atlantic"
+     },
+     {
+      "at": "what",
+      "what": "every country's face looks up at once"
+     },
+     {
+      "at": "thing",
+      "what": "the dashed outlines fade back"
+     }
+    ],
+    "things": [
+     "resized world",
+     "small mountains",
+     "question mark"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       20
+      ],
+      "s": 300
+     },
+     {
+      "at": "counts",
+      "c": [
+       -20,
+       25
+      ],
+      "s": 380
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "height",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "name": "Nepal",
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "height",
+      "ll": [
+       37.4,
+       -3.1
+      ],
+      "name": "Tanzania",
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "height",
+      "ll": [
+       -78.8,
+       -1.5
+      ],
+      "name": "Ecuador",
+      "small": true
+     },
+     {
+      "do": "question",
+      "at": "counts",
+      "ll": [
+       -35,
+       30
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "level",
+   "say": "Five continents, one rule, and code resizes every country by it. It's a thought experiment, built on real numbers.",
+   "events": {
+    "continents": {
+     "word": "continents"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "code": {
+     "word": "code"
+    },
+    "resizes": {
+     "word": "resizes"
+    },
+    "thought": {
+     "word": "thought"
+    },
+    "real": {
+     "word": "real"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the resized world, region tags popping onto each continent, a stamp across the middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "thought",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "continents",
+      "what": "region tags pop onto the continents one after another"
+     },
+     {
+      "at": "rule",
+      "what": "the dashed outlines flash"
+     },
+     {
+      "at": "code",
+      "what": "every country snaps back to its true size for a moment"
+     },
+     {
+      "at": "resizes",
+      "what": "and swells or shrinks again on the word"
+     },
+     {
+      "at": "thought",
+      "what": "a stamp lands across the middle: THOUGHT EXPERIMENT"
+     },
+     {
+      "at": "real",
+      "what": "the camera pushes in toward Asia"
+     },
+     {
+      "at": "country",
+      "what": "every country pulses"
+     }
+    ],
+    "things": [
+     "region tags",
+     "resized countries",
+     "thought experiment stamp"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       15
+      ],
+      "s": 300
+     },
+     {
+      "at": "thought",
+      "c": [
+       40,
+       20
+      ],
+      "s": 380
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": "code",
+      "from": 1,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "regions",
+      "at": "continents"
+     },
+     {
+      "do": "stamp",
+      "at": "thought",
+      "text": "THOUGHT EXPERIMENT",
+      "xy": [
+       960,
+       520
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "rule-what",
+   "scene": "directed",
+   "role": "level",
+   "say": "Here's the rule. The CIA World Factbook lists the highest point of every country, measured in metres above the sea.",
+   "events": {
+    "factbook": {
+     "word": "Factbook"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "every": {
+     "word": "every"
+    },
+    "metres": {
+     "word": "metres"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "world": {
+     "word": "World"
+    },
+    "measured": {
+     "word": "measured"
+    }
+   },
+   "params": {
+    "component": "Survey",
+    "place": "a mountain at the edge of the sea, a surveyor on its summit, the Factbook's ledger",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "metres",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "factbook",
+      "what": "the Factbook's ledger drops in and its pages flip, a flag on every row"
+     },
+     {
+      "at": "highest",
+      "what": "the surveyor on the summit sights through his tripod, a light blinking"
+     },
+     {
+      "at": "every",
+      "what": "the ledger's pages flip on"
+     },
+     {
+      "at": "metres",
+      "what": "a measuring tape runs up from the waterline to the summit and the camera pushes in on its top"
+     },
+     {
+      "at": "sea",
+      "what": "the sea-level line draws along the water"
+     },
+     {
+      "at": "rule",
+      "what": "the camera settles on the mountain by the sea"
+     },
+     {
+      "at": "world",
+      "what": "the ledger lands with a thump"
+     },
+     {
+      "at": "measured",
+      "what": "the surveyor's light blinks on the summit"
+     }
+    ],
+    "things": [
+     "factbook ledger",
+     "mountain",
+     "surveyor",
+     "measuring tape",
+     "sea level line"
+    ],
+    "acts": [
+     {
+      "do": "book",
+      "at": "factbook"
+     },
+     {
+      "do": "survey",
+      "at": "highest"
+     },
+     {
+      "do": "tape",
+      "at": "metres"
+     },
+     {
+      "do": "close",
+      "at": "metres"
+     },
+     {
+      "do": "sea",
+      "at": "sea"
+     }
+    ],
+    "hud": {
+     "step": 1,
+     "card": false
+    },
+    "chapter": "The rule"
+   }
+  },
+  {
+   "id": "rule-size",
+   "scene": "directed",
+   "role": "level",
+   "say": "On our map, each country's area follows that height. Twice as high, twice as big, however much land it really has.",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "area": {
+     "word": "area"
+    },
+    "height": {
+     "word": "height"
+    },
+    "twice": {
+     "word": "Twice"
+    },
+    "big": {
+     "word": "big"
+    },
+    "land": {
+     "word": "land"
+    },
+    "follows": {
+     "word": "follows"
+    },
+    "really": {
+     "word": "really"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Europe and Africa side by side, a tall country and a flat one resizing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "big",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "the camera settles on Europe and the Caucasus at their true sizes"
+     },
+     {
+      "at": "area",
+      "what": "Switzerland swells on the word"
+     },
+     {
+      "at": "height",
+      "what": "a small mountain pushes up through Switzerland"
+     },
+     {
+      "at": "twice",
+      "what": "Georgia swells on the far side of the Black Sea"
+     },
+     {
+      "at": "big",
+      "what": "the camera pushes in on Georgia"
+     },
+     {
+      "at": "land",
+      "what": "the camera pulls back as Russia's huge land shrinks beside it"
+     },
+     {
+      "at": "follows",
+      "what": "Switzerland's plate drops in"
+     },
+     {
+      "at": "really",
+      "what": "Russia's dashed outline flashes"
+     }
+    ],
+    "things": [
+     "switzerland",
+     "georgia",
+     "russia",
+     "small mountain"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       25,
+       48
+      ],
+      "s": 700
+     },
+     {
+      "at": "big",
+      "c": [
+       43,
+       42
+      ],
+      "s": 1000
+     },
+     {
+      "at": "land",
+      "c": [
+       45,
+       52
+      ],
+      "s": 500
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Switzerland"
+      ],
+      "at": "area",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Georgia"
+      ],
+      "at": "twice",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": "land",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "height",
+      "ll": [
+       7.9,
+       45.9
+      ],
+      "name": "Switzerland",
+      "small": true
+     },
+     {
+      "do": "label",
+      "at": "twice",
+      "name": "Georgia"
+     },
+     {
+      "do": "label",
+      "name": "Switzerland",
+      "at": "follows"
+     },
+     {
+      "do": "ghostflash",
+      "name": "Russia",
+      "at": "really"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "rule-shared",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the very top of the world, Everest, sits right on the border between Nepal and China.",
+   "events": {
+    "top": {
+     "word": "top"
+    },
+    "everest": {
+     "word": "Everest"
+    },
+    "border": {
+     "word": "border"
+    },
+    "nepal": {
+     "word": "Nepal"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "params": {
+    "component": "Summit",
+    "place": "the summit ridge of Everest above a sea of cloud, the border running down it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "border",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "top",
+      "what": "the camera rises out of the cloud to the summit of Everest, snow blowing off the top"
+     },
+     {
+      "at": "everest",
+      "what": "prayer flags flutter on the ridge"
+     },
+     {
+      "at": "border",
+      "what": "a red border line draws itself down the middle of the peak"
+     },
+     {
+      "at": "nepal",
+      "what": "a climber in red reaches the top from the Nepal side"
+     },
+     {
+      "at": "china",
+      "what": "a climber in blue reaches it from the China side"
+     }
+    ],
+    "things": [
+     "everest summit",
+     "border line",
+     "two climbers",
+     "prayer flags",
+     "clouds"
+    ],
+    "acts": [
+     {
+      "do": "rise",
+      "at": "top"
+     },
+     {
+      "do": "border",
+      "at": "border"
+     },
+     {
+      "do": "nepal",
+      "at": "nepal"
+     },
+     {
+      "do": "china",
+      "at": "china"
+     }
+    ],
+    "hud": {
+     "card": false
+    },
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "rule-both",
+   "scene": "directed",
+   "role": "level",
+   "say": "Both countries count it as their highest point, at {fact1}. Keep that in mind.",
+   "events": {
+    "both": {
+     "word": "Both"
+    },
+    "count": {
+     "word": "count"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "keep": {
+     "word": "Keep"
+    },
+    "mind": {
+     "word": "mind"
+    }
+   },
+   "params": {
+    "component": "Summit",
+    "place": "the summit of Everest, both flags planted at the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "keep",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "both",
+      "what": "both climbers stand on the summit, waving"
+     },
+     {
+      "at": "count",
+      "what": "the flags of Nepal and China go up side by side"
+     },
+     {
+      "at": "highest",
+      "what": "a sign with Everest's height swings in beside the summit"
+     },
+     {
+      "at": "keep",
+      "what": "the camera eases back"
+     },
+     {
+      "at": "mind",
+      "what": "the sign jolts"
+     }
+    ],
+    "things": [
+     "everest summit",
+     "nepal flag",
+     "china flag",
+     "height sign",
+     "climbers"
+    ],
+    "acts": [
+     {
+      "do": "rise",
+      "at": null
+     },
+     {
+      "do": "border",
+      "at": null
+     },
+     {
+      "do": "nepal",
+      "at": null
+     },
+     {
+      "do": "china",
+      "at": null
+     },
+     {
+      "do": "flags",
+      "at": "count"
+     },
+     {
+      "do": "sign",
+      "at": "highest"
+     }
+    ],
+    "fig": {
+     "h": "{fact1}"
+    },
+    "hud": {
+     "card": false
+    },
+    "zoom": 1.1
+   }
+  },
+  {
+   "id": "as-guess",
+   "scene": "directed",
+   "role": "level",
+   "say": "Start in Asia. Which countries do you think grow the most here?",
+   "events": {
+    "asia": {
+     "word": "Asia"
+    },
+    "which": {
+     "word": "Which"
+    },
+    "think": {
+     "word": "think"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "most": {
+     "word": "most"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Asia at its true sizes, a question mark over the Himalaya",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "grow",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "asia",
+      "what": "the camera glides over Asia, every country at its true size"
+     },
+     {
+      "at": "which",
+      "what": "faces look round"
+     },
+     {
+      "at": "think",
+      "what": "a question mark pops up over the Tibetan plateau"
+     },
+     {
+      "at": "grow",
+      "what": "the camera pushes toward the Himalaya"
+     },
+     {
+      "at": "most",
+      "what": "small mountains start to push up along the range"
+     }
+    ],
+    "things": [
+     "asia",
+     "question mark",
+     "small mountains"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       90,
+       35
+      ],
+      "s": 420
+     },
+     {
+      "at": "grow",
+      "c": [
+       85,
+       32
+      ],
+      "s": 640
+     }
+    ],
+    "groups": [],
+    "acts": [
+     {
+      "do": "question",
+      "at": "think",
+      "ll": [
+       88,
+       36
+      ]
+     },
+     {
+      "do": "peak",
+      "at": "most",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "most",
+      "ll": [
+       71,
+       39
+      ],
+      "small": true
+     }
+    ],
+    "hud": {
+     "step": 2,
+     "card": false
+    },
+    "chapter": "Asia"
+   }
+  },
+  {
+   "id": "as-giants",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Himalaya and the ranges around it make Nepal, Bhutan and Tajikistan swell over their neighbours.",
+   "events": {
+    "himalaya": {
+     "word": "Himalaya"
+    },
+    "ranges": {
+     "word": "ranges"
+    },
+    "nepal": {
+     "word": "Nepal"
+    },
+    "bhutan": {
+     "word": "Bhutan"
+    },
+    "tajikistan": {
+     "word": "Tajikistan"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Himalaya close, the mountain states swelling one after another",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "tajikistan",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "himalaya",
+      "what": "a small mountain pushes up through Nepal"
+     },
+     {
+      "at": "ranges",
+      "what": "more mountains rise along the Pamirs and the Tian Shan"
+     },
+     {
+      "at": "nepal",
+      "what": "Nepal swells, grinning"
+     },
+     {
+      "at": "bhutan",
+      "what": "Bhutan swells beside it"
+     },
+     {
+      "at": "tajikistan",
+      "what": "the camera swings west and Tajikistan swells"
+     },
+     {
+      "at": "neighbours",
+      "what": "Kyrgyzstan swells too, their plates popping in"
+     }
+    ],
+    "things": [
+     "nepal",
+     "bhutan",
+     "tajikistan",
+     "kyrgyzstan",
+     "small mountains"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       87,
+       28
+      ],
+      "s": 1100
+     },
+     {
+      "at": "tajikistan",
+      "c": [
+       72,
+       39
+      ],
+      "s": 1000
+     },
+     {
+      "at": "neighbours",
+      "c": [
+       76,
+       38
+      ],
+      "s": 800
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Nepal"
+      ],
+      "at": "nepal",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Bhutan"
+      ],
+      "at": "bhutan",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Tajikistan"
+      ],
+      "at": "tajikistan",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Kyrgyzstan"
+      ],
+      "at": "neighbours",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "himalaya",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "name": "Nepal",
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "ranges",
+      "ll": [
+       72,
+       38.9
+      ],
+      "small": true
+     },
+     {
+      "do": "label",
+      "at": "nepal",
+      "name": "Nepal"
+     },
+     {
+      "do": "label",
+      "at": "bhutan",
+      "name": "Bhutan"
+     },
+     {
+      "do": "label",
+      "at": "tajikistan",
+      "name": "Tajikistan"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Bhutan",
+      "title": "BHUTAN"
+     }
+    }
+   }
+  },
+  {
+   "id": "as-china",
+   "scene": "directed",
+   "role": "level",
+   "say": "China has the same mountain as Nepal, so it ends up the very same size. But for China, that means shrinking.",
+   "events": {
+    "same": {
+     "word": "same"
+    },
+    "mountain": {
+     "word": "mountain"
+    },
+    "size": {
+     "word": "size"
+    },
+    "china": {
+     "word": "China"
+    },
+    "shrinking": {
+     "word": "shrinking"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "means": {
+     "word": "means"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Nepal and China side by side at the same size",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "china",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "same",
+      "what": "Nepal and China both glow"
+     },
+     {
+      "at": "mountain",
+      "what": "a small mountain pushes up on their border"
+     },
+     {
+      "at": "size",
+      "what": "rings pop round both, the same size"
+     },
+     {
+      "at": "china",
+      "what": "the camera pulls back over China's huge dashed outline"
+     },
+     {
+      "at": "shrinking",
+      "what": "China shrinks down inside it, frowning"
+     },
+     {
+      "at": "ends",
+      "what": "China starts to shrink"
+     },
+     {
+      "at": "means",
+      "what": "China's plate drops in beside Nepal's"
+     }
+    ],
+    "things": [
+     "nepal",
+     "china",
+     "small mountain",
+     "rings",
+     "dashed outline"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       88,
+       30
+      ],
+      "s": 760
+     },
+     {
+      "at": "china",
+      "c": [
+       100,
+       33
+      ],
+      "s": 460
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Nepal"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "China"
+      ],
+      "at": "shrinking",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "same",
+      "name": "Nepal"
+     },
+     {
+      "do": "peak",
+      "at": "mountain",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "small": true
+     },
+     {
+      "do": "ring",
+      "at": "size",
+      "ll": [
+       84,
+       28
+      ]
+     },
+     {
+      "do": "ghostflash",
+      "at": "china",
+      "name": "China"
+     },
+     {
+      "do": "label",
+      "at": "shrinking",
+      "name": "China"
+     },
+     {
+      "do": "label",
+      "name": "Nepal",
+      "at": "means"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "China",
+      "title": "CHINA"
+     }
+    }
+   }
+  },
+  {
+   "id": "as-india",
+   "scene": "directed",
+   "role": "level",
+   "say": "India shrinks a little too. Its peak is huge, but so is all the land it has to cover.",
+   "events": {
+    "india": {
+     "word": "India"
+    },
+    "little": {
+     "word": "little"
+    },
+    "peak": {
+     "word": "peak"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "land": {
+     "word": "land"
+    },
+    "cover": {
+     "word": "cover"
+    },
+    "too": {
+     "word": "too"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "South Asia, India shrinking a little inside its outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "land",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "india",
+      "what": "the camera drops south onto India"
+     },
+     {
+      "at": "little",
+      "what": "India shrinks a little"
+     },
+     {
+      "at": "peak",
+      "what": "a small mountain pushes up in the northeast"
+     },
+     {
+      "at": "huge",
+      "what": "India's dashed true outline flashes"
+     },
+     {
+      "at": "land",
+      "what": "the camera pushes in on the gap between the outline and the shape"
+     },
+     {
+      "at": "cover",
+      "what": "India's face shrugs"
+     },
+     {
+      "at": "too",
+      "what": "India's face looks down"
+     }
+    ],
+    "things": [
+     "india",
+     "small mountain",
+     "dashed outline"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       80,
+       23
+      ],
+      "s": 760
+     },
+     {
+      "at": "land",
+      "c": [
+       78,
+       20
+      ],
+      "s": 1000
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "India"
+      ],
+      "at": "little",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "peak",
+      "ll": [
+       88.1,
+       27.7
+      ],
+      "small": true
+     },
+     {
+      "do": "ghostflash",
+      "at": "huge",
+      "name": "India"
+     },
+     {
+      "do": "label",
+      "at": "india",
+      "name": "India"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "India",
+      "title": "INDIA"
+     }
+    }
+   }
+  },
+  {
+   "id": "as-north",
+   "scene": "directed",
+   "role": "level",
+   "say": "Kazakhstan, Mongolia and Indonesia shrink as well, while Afghanistan and Kyrgyzstan grow.",
+   "events": {
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "afghanistan": {
+     "word": "Afghanistan"
+    },
+    "grow": {
+     "word": "grow"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Central Asia, then across to Indonesia, the big flat countries shrinking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "indonesia",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kazakhstan",
+      "what": "Kazakhstan shrinks, frowning"
+     },
+     {
+      "at": "mongolia",
+      "what": "Mongolia shrinks beside it"
+     },
+     {
+      "at": "indonesia",
+      "what": "the camera swings south and Indonesia's islands shrink"
+     },
+     {
+      "at": "afghanistan",
+      "what": "the camera swings back west and Afghanistan swells"
+     },
+     {
+      "at": "grow",
+      "what": "Kyrgyzstan swells next to it, grinning"
+     }
+    ],
+    "things": [
+     "kazakhstan",
+     "mongolia",
+     "indonesia",
+     "afghanistan",
+     "kyrgyzstan"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       80,
+       45
+      ],
+      "s": 620
+     },
+     {
+      "at": "indonesia",
+      "c": [
+       110,
+       10
+      ],
+      "s": 420
+     },
+     {
+      "at": "afghanistan",
+      "c": [
+       68,
+       37
+      ],
+      "s": 760
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Kazakhstan"
+      ],
+      "at": "kazakhstan",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Mongolia"
+      ],
+      "at": "mongolia",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Indonesia"
+      ],
+      "at": "indonesia",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Afghanistan"
+      ],
+      "at": "afghanistan",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Kyrgyzstan"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "label",
+      "at": "kazakhstan",
+      "name": "Kazakhstan"
+     },
+     {
+      "do": "label",
+      "at": "indonesia",
+      "name": "Indonesia"
+     },
+     {
+      "do": "label",
+      "at": "afghanistan",
+      "name": "Afghanistan"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "as-japan",
+   "scene": "directed",
+   "role": "level",
+   "say": "Japan grows too, thanks to one famous volcano, Mount Fuji.",
+   "events": {
+    "japan": {
+     "word": "Japan"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "famous": {
+     "word": "famous"
+    },
+    "volcano": {
+     "word": "volcano"
+    },
+    "fuji": {
+     "word": "Fuji"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Japan close, swelling, a small mountain rising on Honshu",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "japan",
+      "what": "the camera sweeps east to Japan"
+     },
+     {
+      "at": "grows",
+      "what": "Japan swells, grinning"
+     },
+     {
+      "at": "famous",
+      "what": "a small mountain pushes up through Honshu"
+     },
+     {
+      "at": "volcano",
+      "what": "the camera pushes in on it"
+     },
+     {
+      "at": "fuji",
+      "what": "Japan's plate drops in"
+     }
+    ],
+    "things": [
+     "japan",
+     "small mountain",
+     "plate"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       138,
+       37
+      ],
+      "s": 760
+     },
+     {
+      "at": "volcano",
+      "c": [
+       138.7,
+       35.4
+      ],
+      "s": 1300
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Japan"
+      ],
+      "at": "grows",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "famous",
+      "ll": [
+       138.7,
+       35.4
+      ],
+      "name": "Japan",
+      "small": true
+     },
+     {
+      "do": "label",
+      "at": "fuji",
+      "name": "Japan"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Japan",
+      "title": "JAPAN"
+     }
+    }
+   }
+  },
+  {
+   "id": "as-maldives",
+   "scene": "directed",
+   "role": "level",
+   "say": "And one of the two lowest tops of any country on Earth is in Asia too. Can you guess it?",
+   "events": {
+    "lowest": {
+     "word": "lowest"
+    },
+    "earth": {
+     "word": "Earth"
+    },
+    "asia": {
+     "word": "Asia"
+    },
+    "guess": {
+     "word": "guess"
+    },
+    "country": {
+     "word": "country"
+    },
+    "tops": {
+     "word": "tops"
+    },
+    "too": {
+     "word": "too"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Indian Ocean south of India, a question mark over the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "guess",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lowest",
+      "what": "the camera slides south off India over the Indian Ocean"
+     },
+     {
+      "at": "earth",
+      "what": "swells roll across the open sea"
+     },
+     {
+      "at": "asia",
+      "what": "India's plate glows at the top of the frame"
+     },
+     {
+      "at": "guess",
+      "what": "a question mark pops up over a scatter of tiny islands"
+     },
+     {
+      "at": "country",
+      "what": "faces round the Indian Ocean look out to sea"
+     },
+     {
+      "at": "tops",
+      "what": "tiny islands blink in the sea"
+     },
+     {
+      "at": "too",
+      "what": "the swells roll on"
+     }
+    ],
+    "things": [
+     "indian ocean",
+     "question mark",
+     "tiny islands"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       78,
+       10
+      ],
+      "s": 700
+     },
+     {
+      "at": "guess",
+      "c": [
+       73.5,
+       3.5
+      ],
+      "s": 1300
+     }
+    ],
+    "groups": [],
+    "acts": [
+     {
+      "do": "question",
+      "at": "guess",
+      "ll": [
+       73.5,
+       4
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "mv-golf",
+   "scene": "directed",
+   "role": "level",
+   "say": "It's the Maldives. Its highest point is a tee on a golf course, just {fact3} above the sea.",
+   "events": {
+    "maldives": {
+     "word": "Maldives"
+    },
+    "tee": {
+     "word": "tee"
+    },
+    "golf": {
+     "word": "golf"
+    },
+    "above": {
+     "word": "above"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "course": {
+     "word": "course"
+    }
+   },
+   "params": {
+    "component": "Golf",
+    "place": "a low coral island in a turquoise lagoon, a golf tee on its highest ground",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "sea",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "maldives",
+      "what": "the camera drops out of the sky onto a low island in the lagoon"
+     },
+     {
+      "at": "tee",
+      "what": "a golfer steps up onto the tee"
+     },
+     {
+      "at": "golf",
+      "what": "he swings and the ball flies off over the sea"
+     },
+     {
+      "at": "above",
+      "what": "a sign with the height pops up by the tee"
+     },
+     {
+      "at": "sea",
+      "what": "the tide laps in close to the tee"
+     },
+     {
+      "at": "highest",
+      "what": "the golfer sets the ball on the tee"
+     },
+     {
+      "at": "course",
+      "what": "the marker flag flutters"
+     }
+    ],
+    "things": [
+     "coral island",
+     "golf tee",
+     "golfer",
+     "height sign",
+     "lagoon"
+    ],
+    "acts": [
+     {
+      "do": "drop",
+      "at": "maldives"
+     },
+     {
+      "do": "swing",
+      "at": "golf"
+     },
+     {
+      "do": "sign",
+      "at": "above"
+     },
+     {
+      "do": "waves",
+      "at": "sea"
+     }
+    ],
+    "fig": {
+     "h": "{fact3}"
+    },
+    "hud": {
+     "card": {
+      "name": "Maldives",
+      "title": "MALDIVES"
+     }
+    }
+   }
+  },
+  {
+   "id": "as-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Asia's giants stay giant. But in Europe, the biggest country of all is about to lose almost everything.",
+   "events": {
+    "giants": {
+     "word": "giants"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "lose": {
+     "word": "lose"
+    },
+    "everything": {
+     "word": "everything"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Asia resized, then the camera swings west to Russia standing at its true size",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "europe",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "giants",
+      "what": "Nepal and China glow side by side"
+     },
+     {
+      "at": "giant",
+      "what": "Pakistan and India grin"
+     },
+     {
+      "at": "europe",
+      "what": "the camera swings west and north"
+     },
+     {
+      "at": "biggest",
+      "what": "Russia stands at its true size, worried, sweating"
+     },
+     {
+      "at": "lose",
+      "what": "a crack of red runs round its edge"
+     },
+     {
+      "at": "everything",
+      "what": "Russia trembles"
+     }
+    ],
+    "things": [
+     "nepal",
+     "china",
+     "russia",
+     "worried face"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       85,
+       30
+      ],
+      "s": 500
+     },
+     {
+      "at": "europe",
+      "c": [
+       60,
+       55
+      ],
+      "s": 400
+     },
+     {
+      "at": "everything",
+      "c": [
+       70,
+       58
+      ],
+      "s": 460
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Nepal",
+       "China",
+       "Pakistan",
+       "India"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": null,
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "giants",
+      "name": "Nepal"
+     },
+     {
+      "do": "glow",
+      "at": "giants",
+      "name": "China"
+     },
+     {
+      "do": "ghostflash",
+      "at": "lose",
+      "name": "Russia"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "eu-elbrus",
+   "scene": "directed",
+   "role": "level",
+   "say": "Europe's highest mountain is Elbrus, in Russia's Caucasus, at {fact2}.",
+   "events": {
+    "highest": {
+     "word": "highest"
+    },
+    "elbrus": {
+     "word": "Elbrus"
+    },
+    "caucasus": {
+     "word": "Caucasus"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Caucasus close, a mountain pushing up through southern Russia, a sign beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "highest",
+      "what": "the camera glides down onto the Caucasus between the Black Sea and the Caspian"
+     },
+     {
+      "at": "elbrus",
+      "what": "a mountain pushes up through Russia with its flag on top"
+     },
+     {
+      "at": "caucasus",
+      "what": "the camera pushes in and a sign with its height swings in"
+     }
+    ],
+    "things": [
+     "caucasus",
+     "elbrus",
+     "russian flag",
+     "height sign"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       44,
+       46
+      ],
+      "s": 900
+     },
+     {
+      "at": "caucasus",
+      "c": [
+       42.4,
+       43.4
+      ],
+      "s": 1400
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": null,
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "elbrus",
+      "ll": [
+       42.44,
+       43.35
+      ],
+      "name": "Russia"
+     },
+     {
+      "do": "sign",
+      "at": "caucasus",
+      "ll": [
+       45,
+       44.5
+      ],
+      "fig": "h"
+     }
+    ],
+    "hud": {
+     "step": 3,
+     "card": {
+      "name": "Russia",
+      "title": "RUSSIA"
+     }
+    },
+    "fig": {
+     "h": "{fact2}"
+    },
+    "chapter": "Europe"
+   }
+  },
+  {
+   "id": "eu-pct",
+   "scene": "directed",
+   "role": "level",
+   "say": "That's only {r_pct} of Everest's height. And Russia has an enormous amount of land to share it with.",
+   "events": {
+    "only": {
+     "word": "only"
+    },
+    "everests": {
+     "word": "Everest's"
+    },
+    "height": {
+     "word": "height"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "enormous": {
+     "word": "enormous"
+    },
+    "share": {
+     "word": "share"
+    }
+   },
+   "params": {
+    "component": "Lineup",
+    "place": "Elbrus side on next to the ghost of Everest, a red line across Everest's summit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "everests",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "only",
+      "what": "Elbrus pushes up out of the ground, snow on its top"
+     },
+     {
+      "at": "everests",
+      "what": "the camera pulls back to the ghost of Everest towering beside it"
+     },
+     {
+      "at": "height",
+      "what": "a dashed red line runs across from Elbrus's summit to Everest's slope"
+     },
+     {
+      "at": "russia",
+      "what": "a climber walks up Elbrus and plants Russia's flag"
+     },
+     {
+      "at": "enormous",
+      "what": "a ring marks Elbrus, small next to Everest"
+     },
+     {
+      "at": "share",
+      "what": "the camera eases back over the land"
+     }
+    ],
+    "things": [
+     "elbrus",
+     "everest ghost",
+     "red line",
+     "climber",
+     "flags"
+    ],
+    "data": "@table.peak",
+    "names": [
+     "Russia"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "x": 1200,
+      "y": 620,
+      "z": 1.15
+     },
+     {
+      "at": "everests",
+      "x": 960,
+      "y": 580,
+      "z": 0.95
+     },
+     {
+      "at": "enormous",
+      "x": 1100,
+      "y": 600,
+      "z": 1.0
+     }
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "only",
+      "name": "Russia"
+     },
+     {
+      "do": "line",
+      "at": "height",
+      "name": "Russia"
+     },
+     {
+      "do": "climb",
+      "at": "russia",
+      "name": "Russia"
+     },
+     {
+      "do": "ring",
+      "at": "enormous",
+      "name": "Russia"
+     }
+    ],
+    "hud": {
+     "card": false
+    },
+    "ref": "China",
+    "rock": {
+     "Russia": "grey"
+    },
+    "blizzard": true
+   }
+  },
+  {
+   "id": "eu-russia",
+   "scene": "directed",
+   "role": "level",
+   "say": "So Russia collapses, to a small fraction of its real size, deep inside its old outline.",
+   "events": {
+    "collapses": {
+     "word": "collapses"
+    },
+    "fraction": {
+     "word": "fraction"
+    },
+    "real": {
+     "word": "real"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "outline": {
+     "word": "outline"
+    },
+    "small": {
+     "word": "small"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Russia shrinking inside its huge dashed outline across northern Eurasia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "deep",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "collapses",
+      "what": "Russia collapses, shrinking fast, its face crying"
+     },
+     {
+      "at": "fraction",
+      "what": "the shape left is a small island in its own outline"
+     },
+     {
+      "at": "real",
+      "what": "the dashed true outline flashes"
+     },
+     {
+      "at": "deep",
+      "what": "the camera pushes in on the small shape"
+     },
+     {
+      "at": "outline",
+      "what": "Russia's plate drops in"
+     },
+     {
+      "at": "small",
+      "what": "Russia's face cries"
+     }
+    ],
+    "things": [
+     "russia",
+     "dashed outline",
+     "plate"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       90,
+       60
+      ],
+      "s": 360
+     },
+     {
+      "at": "deep",
+      "c": [
+       80,
+       58
+      ],
+      "s": 560
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": "collapses",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "ghostflash",
+      "at": "real",
+      "name": "Russia"
+     },
+     {
+      "do": "label",
+      "at": "outline",
+      "name": "Russia"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "eu-georgia",
+   "scene": "directed",
+   "role": "level",
+   "say": "Meanwhile Georgia, just over the mountains, swells until it's nearly as big as Russia.",
+   "events": {
+    "georgia": {
+     "word": "Georgia"
+    },
+    "mountains": {
+     "word": "mountains"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "nearly": {
+     "word": "nearly"
+    },
+    "russia": {
+     "word": "Russia"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Caucasus close, Georgia swelling beside shrunken Russia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "russia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "georgia",
+      "what": "the camera drops onto Georgia on the far side of the Caucasus"
+     },
+     {
+      "at": "mountains",
+      "what": "a small mountain pushes up in Georgia"
+     },
+     {
+      "at": "swells",
+      "what": "Georgia swells and swells, grinning"
+     },
+     {
+      "at": "nearly",
+      "what": "rings pop round Georgia"
+     },
+     {
+      "at": "russia",
+      "what": "the camera pulls back: Georgia next to shrunken Russia, nearly as big"
+     }
+    ],
+    "things": [
+     "georgia",
+     "russia",
+     "small mountain",
+     "rings"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       43.5,
+       42
+      ],
+      "s": 1400
+     },
+     {
+      "at": "russia",
+      "c": [
+       50,
+       50
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Russia"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "Georgia"
+      ],
+      "at": "swells",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "mountains",
+      "ll": [
+       43,
+       42.9
+      ],
+      "name": "Georgia",
+      "small": true
+     },
+     {
+      "do": "ring",
+      "at": "nearly",
+      "ll": [
+       43.5,
+       42
+      ]
+     },
+     {
+      "do": "label",
+      "at": "russia",
+      "name": "Georgia"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Georgia",
+      "title": "GEORGIA"
+     }
+    }
+   }
+  },
+  {
+   "id": "eu-alps",
+   "scene": "directed",
+   "role": "level",
+   "say": "In the Alps, Switzerland and Austria puff up, and France and Italy grow around Mont Blanc.",
+   "events": {
+    "alps": {
+     "word": "Alps"
+    },
+    "switzerland": {
+     "word": "Switzerland"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "france": {
+     "word": "France"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "blanc": {
+     "word": "Blanc"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Alps close, the Alpine countries swelling one by one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "france",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "alps",
+      "what": "small mountains push up along the arc of the Alps"
+     },
+     {
+      "at": "switzerland",
+      "what": "Switzerland swells, grinning"
+     },
+     {
+      "at": "austria",
+      "what": "Austria swells beside it"
+     },
+     {
+      "at": "france",
+      "what": "the camera eases back and France grows"
+     },
+     {
+      "at": "italy",
+      "what": "Italy grows"
+     },
+     {
+      "at": "blanc",
+      "what": "a mountain rises on the French and Italian border, both plates popping in"
+     }
+    ],
+    "things": [
+     "alps",
+     "switzerland",
+     "austria",
+     "france",
+     "italy",
+     "small mountains"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       10,
+       46.5
+      ],
+      "s": 1500
+     },
+     {
+      "at": "france",
+      "c": [
+       8,
+       45
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Switzerland"
+      ],
+      "at": "switzerland",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Austria"
+      ],
+      "at": "austria",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "France"
+      ],
+      "at": "france",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Italy"
+      ],
+      "at": "italy",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "alps",
+      "ll": [
+       7.9,
+       45.9
+      ],
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "alps",
+      "ll": [
+       12.7,
+       47.1
+      ],
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "blanc",
+      "ll": [
+       6.86,
+       45.83
+      ],
+      "name": "France",
+      "small": true
+     },
+     {
+      "do": "label",
+      "at": "switzerland",
+      "name": "Switzerland"
+     },
+     {
+      "do": "label",
+      "at": "austria",
+      "name": "Austria"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "eu-flat",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now the flat north. Denmark's highest point is a low hill, and Denmark ends up almost exactly its real size.",
+   "events": {
+    "flat": {
+     "word": "flat"
+    },
+    "denmarks": {
+     "word": "Denmark's"
+    },
+    "hill": {
+     "word": "hill"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "real": {
+     "word": "real"
+    },
+    "north": {
+     "word": "north"
+    },
+    "almost": {
+     "word": "almost"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Denmark close between the North Sea and the Baltic, hardly changing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "exactly",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flat",
+      "what": "the camera glides north over the flat plains of northern Europe"
+     },
+     {
+      "at": "denmarks",
+      "what": "Denmark glows"
+     },
+     {
+      "at": "hill",
+      "what": "a tiny bump of a hill rises in Jutland"
+     },
+     {
+      "at": "exactly",
+      "what": "Denmark wobbles, grows a hair and settles back"
+     },
+     {
+      "at": "real",
+      "what": "its dashed true outline flashes right on top of it"
+     },
+     {
+      "at": "north",
+      "what": "Norway and Sweden grow a little"
+     },
+     {
+      "at": "almost",
+      "what": "Denmark wobbles"
+     }
+    ],
+    "things": [
+     "denmark",
+     "tiny hill",
+     "dashed outline"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       12,
+       55
+      ],
+      "s": 900
+     },
+     {
+      "at": "exactly",
+      "c": [
+       10,
+       56
+      ],
+      "s": 1500
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Denmark"
+      ],
+      "at": "exactly",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "denmarks",
+      "name": "Denmark"
+     },
+     {
+      "do": "peak",
+      "at": "hill",
+      "ll": [
+       9.8,
+       56.0
+      ],
+      "small": true
+     },
+     {
+      "do": "ghostflash",
+      "at": "real",
+      "name": "Denmark"
+     },
+     {
+      "do": "label",
+      "at": "exactly",
+      "name": "Denmark"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Denmark",
+      "title": "DENMARK"
+     }
+    }
+   }
+  },
+  {
+   "id": "eu-dutch",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the Netherlands? Its highest point isn't in Europe at all. It's a volcano on Saba, in the Caribbean.",
+   "events": {
+    "netherlands": {
+     "word": "Netherlands"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "volcano": {
+     "word": "volcano"
+    },
+    "saba": {
+     "word": "Saba"
+    },
+    "caribbean": {
+     "word": "Caribbean"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "isnt": {
+     "word": "isn't"
+    }
+   },
+   "params": {
+    "component": "Saba",
+    "place": "the flat Dutch polder with windmills, then out over the sea to a steep volcano island in the Caribbean",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "volcano",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "netherlands",
+      "what": "windmills turn over the flat Dutch polder"
+     },
+     {
+      "at": "europe",
+      "what": "the polder slides away as the camera heads out to sea"
+     },
+     {
+      "at": "volcano",
+      "what": "a steep green volcano pushes up out of the Caribbean"
+     },
+     {
+      "at": "saba",
+      "what": "cloud wraps the top of the island"
+     },
+     {
+      "at": "caribbean",
+      "what": "a sailing boat crosses in front of it"
+     },
+     {
+      "at": "highest",
+      "what": "the windmills spin faster"
+     },
+     {
+      "at": "isnt",
+      "what": "a question mark of cloud forms over the sea"
+     }
+    ],
+    "things": [
+     "dutch polder",
+     "windmills",
+     "saba volcano",
+     "sailing boat",
+     "white houses"
+    ],
+    "acts": [
+     {
+      "do": "away",
+      "at": "europe"
+     },
+     {
+      "do": "rise",
+      "at": "volcano"
+     },
+     {
+      "do": "cloud",
+      "at": "saba"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Netherlands",
+      "title": "NETHERLANDS"
+     }
+    }
+   }
+  },
+  {
+   "id": "eu-saba",
+   "scene": "directed",
+   "role": "level",
+   "say": "Mount Scenery rises straight out of the sea, so on our map, the Netherlands grows.",
+   "events": {
+    "scenery": {
+     "word": "Scenery"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "sea": {
+     "word": "sea"
+    },
+    "map": {
+     "word": "map"
+    },
+    "grows": {
+     "word": "grows"
+    }
+   },
+   "params": {
+    "component": "Saba",
+    "place": "Saba's volcano close, the Dutch flag on its summit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "map",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "scenery",
+      "what": "the camera rises up the green slopes of Saba"
+     },
+     {
+      "at": "rises",
+      "what": "the Dutch flag goes up on the summit"
+     },
+     {
+      "at": "sea",
+      "what": "the plate with its height swings in beside it"
+     },
+     {
+      "at": "map",
+      "what": "the camera eases back"
+     },
+     {
+      "at": "grows",
+      "what": "the boat sails on"
+     }
+    ],
+    "things": [
+     "saba volcano",
+     "dutch flag",
+     "height sign",
+     "white houses"
+    ],
+    "acts": [
+     {
+      "do": "rise",
+      "at": null
+     },
+     {
+      "do": "flag",
+      "at": "rises"
+     },
+     {
+      "do": "plate",
+      "at": "sea"
+     }
+    ],
+    "polder": false,
+    "data": "@table.peak",
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "eu-map",
+   "scene": "directed",
+   "role": "level",
+   "say": "Back on the map, the Netherlands swells and spills over its borders, while the United Kingdom only grows a little.",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "netherlands": {
+     "word": "Netherlands"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "kingdom": {
+     "word": "Kingdom"
+    },
+    "little": {
+     "word": "little"
+    },
+    "borders": {
+     "word": "borders"
+    },
+    "back": {
+     "word": "Back"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the North Sea close, the Netherlands swelling, Britain growing slightly",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "kingdom",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "the camera drops back onto the North Sea"
+     },
+     {
+      "at": "netherlands",
+      "what": "the Netherlands glows"
+     },
+     {
+      "at": "swells",
+      "what": "it swells, grinning"
+     },
+     {
+      "at": "borders",
+      "what": "its edge spills over the dashed borders round it"
+     },
+     {
+      "at": "kingdom",
+      "what": "the camera swings west and Britain grows a little"
+     },
+     {
+      "at": "little",
+      "what": "Britain's plate drops in"
+     },
+     {
+      "at": "back",
+      "what": "the camera drops back onto the North Sea"
+     }
+    ],
+    "things": [
+     "netherlands",
+     "united kingdom",
+     "plates"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       5,
+       52
+      ],
+      "s": 1500
+     },
+     {
+      "at": "kingdom",
+      "c": [
+       -1,
+       53
+      ],
+      "s": 1000
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Netherlands"
+      ],
+      "at": "swells",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "United Kingdom"
+      ],
+      "at": "kingdom",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "netherlands",
+      "name": "Netherlands"
+     },
+     {
+      "do": "label",
+      "at": "swells",
+      "name": "Netherlands"
+     },
+     {
+      "do": "label",
+      "at": "little",
+      "name": "United Kingdom"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So far, the mountain states swell, while China and Russia shrink. But in Africa, the biggest country is about to be outgrown by one of the smallest.",
+   "events": {
+    "far": {
+     "word": "far"
+    },
+    "swell": {
+     "word": "swell"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "smallest": {
+     "word": "smallest"
+    },
+    "mountain": {
+     "word": "mountain"
+    },
+    "china": {
+     "word": "China"
+    },
+    "outgrown": {
+     "word": "outgrown"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole resized world, then the camera sinking onto Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "africa",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "what": "the camera pulls out over the resized world"
+     },
+     {
+      "at": "swell",
+      "what": "Nepal, Georgia and Switzerland glow"
+     },
+     {
+      "at": "russia",
+      "what": "China and Russia's dashed outlines flash"
+     },
+     {
+      "at": "africa",
+      "what": "the camera sinks south onto Africa at its true size"
+     },
+     {
+      "at": "biggest",
+      "what": "Algeria glows, the biggest country on the continent"
+     },
+     {
+      "at": "smallest",
+      "what": "a question mark pops up over the middle of Africa"
+     },
+     {
+      "at": "mountain",
+      "what": "small mountains pop up across Asia and Europe"
+     },
+     {
+      "at": "china",
+      "what": "China frowns inside its outline"
+     },
+     {
+      "at": "outgrown",
+      "what": "the camera pushes toward the middle of Africa"
+     }
+    ],
+    "things": [
+     "resized world",
+     "africa",
+     "algeria",
+     "question mark"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       40,
+       30
+      ],
+      "s": 300
+     },
+     {
+      "at": "africa",
+      "c": [
+       18,
+       8
+      ],
+      "s": 460
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Nepal",
+       "China",
+       "Russia",
+       "Switzerland",
+       "Georgia",
+       "Austria",
+       "Bhutan",
+       "Tajikistan",
+       "Netherlands",
+       "Denmark",
+       "Japan",
+       "India",
+       "Kazakhstan",
+       "Mongolia",
+       "Indonesia",
+       "Kyrgyzstan",
+       "Afghanistan",
+       "France",
+       "Italy",
+       "United Kingdom"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "glow",
+      "at": "swell",
+      "name": "Georgia"
+     },
+     {
+      "do": "ghostflash",
+      "at": "russia",
+      "name": "Russia"
+     },
+     {
+      "do": "ghostflash",
+      "at": "russia",
+      "name": "China"
+     },
+     {
+      "do": "glow",
+      "at": "biggest",
+      "name": "Algeria"
+     },
+     {
+      "do": "question",
+      "at": "smallest",
+      "ll": [
+       28,
+       -2
+      ]
+     },
+     {
+      "do": "peak",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "small": true,
+      "at": "mountain"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "af-kili",
+   "scene": "directed",
+   "role": "level",
+   "say": "Africa's highest mountain is Kilimanjaro, in Tanzania, rising alone above the plains.",
+   "events": {
+    "highest": {
+     "word": "highest"
+    },
+    "kilimanjaro": {
+     "word": "Kilimanjaro"
+    },
+    "tanzania": {
+     "word": "Tanzania"
+    },
+    "plains": {
+     "word": "plains"
+    }
+   },
+   "params": {
+    "component": "Lineup",
+    "place": "Kilimanjaro side on over the dry savanna, its snow cap above the clouds",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "tanzania",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "highest",
+      "what": "Kilimanjaro pushes up out of the savanna"
+     },
+     {
+      "at": "kilimanjaro",
+      "what": "its snow cap breaks through the cloud"
+     },
+     {
+      "at": "tanzania",
+      "what": "a climber reaches the top and plants Tanzania's flag, the camera pushing in"
+     },
+     {
+      "at": "plains",
+      "what": "a ring marks the summit over the dry plains"
+     }
+    ],
+    "things": [
+     "kilimanjaro",
+     "savanna",
+     "climber",
+     "tanzania flag",
+     "plate"
+    ],
+    "data": "@table.peak",
+    "names": [
+     "Tanzania"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "x": 960,
+      "y": 600,
+      "z": 1.0
+     },
+     {
+      "at": "tanzania",
+      "x": 1000,
+      "y": 420,
+      "z": 1.3
+     }
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "highest",
+      "name": "Tanzania"
+     },
+     {
+      "do": "climb",
+      "at": "kilimanjaro",
+      "name": "Tanzania",
+      "dur": 40
+     },
+     {
+      "do": "ring",
+      "at": "plains",
+      "name": "Tanzania"
+     }
+    ],
+    "hud": {
+     "step": 4,
+     "card": {
+      "name": "Tanzania",
+      "title": "TANZANIA"
+     }
+    },
+    "ground": "savanna",
+    "sky": "dusk",
+    "rock": {
+     "Tanzania": "brown"
+    },
+    "chapter": "Africa"
+   }
+  },
+  {
+   "id": "af-tanzania",
+   "scene": "directed",
+   "role": "level",
+   "say": "That makes Tanzania the biggest country in Africa on our map, with Kenya close behind.",
+   "events": {
+    "tanzania": {
+     "word": "Tanzania"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "kenya": {
+     "word": "Kenya"
+    },
+    "behind": {
+     "word": "behind"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "East Africa close, Tanzania and Kenya swelling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "africa",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tanzania",
+      "what": "Tanzania swells, grinning, a mountain pushing up in the north"
+     },
+     {
+      "at": "biggest",
+      "what": "a gold medal drops onto Tanzania"
+     },
+     {
+      "at": "africa",
+      "what": "the camera eases back over East Africa"
+     },
+     {
+      "at": "kenya",
+      "what": "Kenya swells right above it"
+     },
+     {
+      "at": "behind",
+      "what": "Kenya's plate drops in"
+     }
+    ],
+    "things": [
+     "tanzania",
+     "kenya",
+     "gold medal",
+     "small mountain"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       36,
+       -5
+      ],
+      "s": 1300
+     },
+     {
+      "at": "africa",
+      "c": [
+       34,
+       -2
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Tanzania"
+      ],
+      "at": "tanzania",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Kenya"
+      ],
+      "at": "kenya",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "tanzania",
+      "ll": [
+       37.35,
+       -3.07
+      ],
+      "name": "Tanzania",
+      "small": true
+     },
+     {
+      "do": "medal",
+      "at": "biggest",
+      "name": "Tanzania",
+      "rank": "gold"
+     },
+     {
+      "do": "label",
+      "at": "behind",
+      "name": "Kenya"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "af-sahara",
+   "scene": "directed",
+   "role": "level",
+   "say": "And the Sahara? Algeria, Libya and Sudan, some of Africa's biggest countries, shrink hard.",
+   "events": {
+    "sahara": {
+     "word": "Sahara"
+    },
+    "algeria": {
+     "word": "Algeria"
+    },
+    "libya": {
+     "word": "Libya"
+    },
+    "sudan": {
+     "word": "Sudan"
+    },
+    "shrink": {
+     "word": "shrink"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Sahara, sand blowing, the desert giants shrinking",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "algeria",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sahara",
+      "what": "sand blows across the Sahara"
+     },
+     {
+      "at": "algeria",
+      "what": "Algeria shrinks, frowning"
+     },
+     {
+      "at": "libya",
+      "what": "Libya shrinks next to it"
+     },
+     {
+      "at": "sudan",
+      "what": "the camera swings east and Sudan shrinks"
+     },
+     {
+      "at": "shrink",
+      "what": "their dashed outlines flash"
+     }
+    ],
+    "things": [
+     "sahara",
+     "algeria",
+     "libya",
+     "sudan",
+     "sand"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       15,
+       22
+      ],
+      "s": 520
+     },
+     {
+      "at": "algeria",
+      "c": [
+       3,
+       28
+      ],
+      "s": 760
+     },
+     {
+      "at": "sudan",
+      "c": [
+       28,
+       18
+      ],
+      "s": 720
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Algeria"
+      ],
+      "at": "algeria",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Libya"
+      ],
+      "at": "libya",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Sudan"
+      ],
+      "at": "sudan",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "sand",
+      "at": "sahara"
+     },
+     {
+      "do": "ghostflash",
+      "at": "shrink",
+      "name": "Libya"
+     },
+     {
+      "do": "label",
+      "at": "algeria",
+      "name": "Algeria"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "af-rwanda",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now find Rwanda, one of the smallest countries in Africa. A volcano lifts it until it's bigger than Algeria.",
+   "events": {
+    "rwanda": {
+     "word": "Rwanda"
+    },
+    "smallest": {
+     "word": "smallest"
+    },
+    "volcano": {
+     "word": "volcano"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "algeria": {
+     "word": "Algeria"
+    },
+    "find": {
+     "word": "find"
+    },
+    "lifts": {
+     "word": "lifts"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Central Africa close on tiny Rwanda, then out to compare it with Algeria",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme"
+     },
+     {
+      "at": "algeria",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rwanda",
+      "what": "a magnifier ring finds tiny Rwanda between the great lakes"
+     },
+     {
+      "at": "smallest",
+      "what": "Rwanda's face blinks up"
+     },
+     {
+      "at": "volcano",
+      "what": "a small volcano pushes up in its north and Rwanda swells"
+     },
+     {
+      "at": "bigger",
+      "what": "Rwanda keeps swelling, grinning"
+     },
+     {
+      "at": "algeria",
+      "what": "the camera pulls back: Rwanda next to shrunken Algeria, bigger"
+     },
+     {
+      "at": "find",
+      "what": "the magnifier slides over the great lakes"
+     },
+     {
+      "at": "lifts",
+      "what": "Rwanda lifts off the map"
+     }
+    ],
+    "things": [
+     "rwanda",
+     "magnifier",
+     "small volcano",
+     "algeria"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       30,
+       -2
+      ],
+      "s": 1700
+     },
+     {
+      "at": "bigger",
+      "c": [
+       28,
+       0
+      ],
+      "s": 1000
+     },
+     {
+      "at": "algeria",
+      "c": [
+       18,
+       14
+      ],
+      "s": 520
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Algeria"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "Rwanda"
+      ],
+      "at": "volcano",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "mag",
+      "at": "rwanda",
+      "ll": [
+       29.9,
+       -2
+      ]
+     },
+     {
+      "do": "peak",
+      "at": "volcano",
+      "ll": [
+       29.45,
+       -1.5
+      ],
+      "name": "Rwanda",
+      "small": true
+     },
+     {
+      "do": "label",
+      "at": "bigger",
+      "name": "Rwanda"
+     },
+     {
+      "do": "label",
+      "at": "algeria",
+      "name": "Algeria"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Rwanda",
+      "title": "RWANDA"
+     }
+    }
+   }
+  },
+  {
+   "id": "af-lesotho",
+   "scene": "directed",
+   "role": "level",
+   "say": "Further south, Lesotho, a kingdom of mountains, swells over the country that surrounds it.",
+   "events": {
+    "south": {
+     "word": "south"
+    },
+    "lesotho": {
+     "word": "Lesotho"
+    },
+    "kingdom": {
+     "word": "kingdom"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "surrounds": {
+     "word": "surrounds"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "southern Africa close, Lesotho swelling inside South Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kingdom",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "the camera glides south over southern Africa"
+     },
+     {
+      "at": "lesotho",
+      "what": "Lesotho glows, a ring round it"
+     },
+     {
+      "at": "kingdom",
+      "what": "the camera pushes in"
+     },
+     {
+      "at": "swells",
+      "what": "Lesotho swells, grinning, over the land round it"
+     },
+     {
+      "at": "surrounds",
+      "what": "South Africa shrinks a little around it"
+     }
+    ],
+    "things": [
+     "lesotho",
+     "south africa",
+     "ring"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       25,
+       -28
+      ],
+      "s": 900
+     },
+     {
+      "at": "kingdom",
+      "c": [
+       28.2,
+       -29.5
+      ],
+      "s": 1600
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Lesotho"
+      ],
+      "at": "swells",
+      "from": 0,
+      "dur": 40
+     },
+     {
+      "names": [
+       "South Africa"
+      ],
+      "at": "surrounds",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "ring",
+      "at": "lesotho",
+      "ll": [
+       28.2,
+       -29.6
+      ]
+     },
+     {
+      "do": "label",
+      "at": "swells",
+      "name": "Lesotho"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Lesotho",
+      "title": "LESOTHO"
+     }
+    }
+   }
+  },
+  {
+   "id": "af-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Africa's map is turned upside down. Next, the Americas, where a small country is about to beat the United States.",
+   "events": {
+    "upside": {
+     "word": "upside"
+    },
+    "americas": {
+     "word": "Americas"
+    },
+    "small": {
+     "word": "small"
+    },
+    "beat": {
+     "word": "beat"
+    },
+    "states": {
+     "word": "States"
+    },
+    "turned": {
+     "word": "turned"
+    },
+    "next": {
+     "word": "Next"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Africa resized, then the camera swinging west across the Atlantic",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "americas",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "upside",
+      "what": "every African country snaps to its new size"
+     },
+     {
+      "at": "americas",
+      "what": "the camera swings west across the Atlantic"
+     },
+     {
+      "at": "small",
+      "what": "a question mark pops up over the Andes"
+     },
+     {
+      "at": "beat",
+      "what": "the United States glows"
+     },
+     {
+      "at": "states",
+      "what": "its face looks worried"
+     },
+     {
+      "at": "turned",
+      "what": "the desert giants frown"
+     },
+     {
+      "at": "next",
+      "what": "the camera turns west"
+     }
+    ],
+    "things": [
+     "resized africa",
+     "question mark",
+     "united states"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       18,
+       5
+      ],
+      "s": 420
+     },
+     {
+      "at": "americas",
+      "c": [
+       -80,
+       15
+      ],
+      "s": 400
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": "upside",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "question",
+      "at": "small",
+      "ll": [
+       -78,
+       -4
+      ]
+     },
+     {
+      "do": "glow",
+      "at": "beat",
+      "name": "United States of America"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "am-guess",
+   "scene": "directed",
+   "role": "level",
+   "say": "So who is the giant of the Americas? Think of the Andes.",
+   "events": {
+    "giant": {
+     "word": "giant"
+    },
+    "americas": {
+     "word": "Americas"
+    },
+    "think": {
+     "word": "Think"
+    },
+    "andes": {
+     "word": "Andes"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "South America at true size, small mountains rising down the Andes",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "andes",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "giant",
+      "what": "the camera glides over the Americas at their true sizes"
+     },
+     {
+      "at": "americas",
+      "what": "faces look round"
+     },
+     {
+      "at": "think",
+      "what": "small mountains begin to push up down the west coast"
+     },
+     {
+      "at": "andes",
+      "what": "the camera pushes in on the Andes"
+     }
+    ],
+    "things": [
+     "south america",
+     "small mountains",
+     "andes"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -75,
+       5
+      ],
+      "s": 380
+     },
+     {
+      "at": "andes",
+      "c": [
+       -70,
+       -20
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "think",
+      "ll": [
+       -78.8,
+       -1.5
+      ],
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "think",
+      "ll": [
+       -70,
+       -32.6
+      ],
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "andes",
+      "ll": [
+       -75,
+       -12
+      ],
+      "small": true
+     }
+    ],
+    "hud": {
+     "step": 5,
+     "card": false
+    },
+    "chapter": "The Americas"
+   }
+  },
+  {
+   "id": "am-aconcagua",
+   "scene": "directed",
+   "role": "level",
+   "say": "Aconcagua, in Argentina, rises higher than any other point in South America.",
+   "events": {
+    "aconcagua": {
+     "word": "Aconcagua"
+    },
+    "argentina": {
+     "word": "Argentina"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "south": {
+     "word": "South"
+    }
+   },
+   "params": {
+    "component": "Lineup",
+    "place": "Aconcagua side on above the dry Andes, a climber on its ridge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rises",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aconcagua",
+      "what": "Aconcagua pushes up out of the dry ground"
+     },
+     {
+      "at": "argentina",
+      "what": "a climber starts up its slope"
+     },
+     {
+      "at": "rises",
+      "what": "the camera rises with it"
+     },
+     {
+      "at": "south",
+      "what": "the climber plants Argentina's flag on top, a ring round the summit"
+     }
+    ],
+    "things": [
+     "aconcagua",
+     "climber",
+     "argentina flag",
+     "plate"
+    ],
+    "data": "@table.peak",
+    "names": [
+     "Argentina"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "x": 960,
+      "y": 640,
+      "z": 0.95
+     },
+     {
+      "at": "rises",
+      "x": 960,
+      "y": 520,
+      "z": 1.1
+     },
+     {
+      "at": "south",
+      "x": 1000,
+      "y": 420,
+      "z": 1.3
+     }
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "aconcagua",
+      "name": "Argentina"
+     },
+     {
+      "do": "climb",
+      "at": "argentina",
+      "name": "Argentina",
+      "dur": 50
+     },
+     {
+      "do": "ring",
+      "at": "south",
+      "name": "Argentina"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Argentina",
+      "title": "ARGENTINA"
+     }
+    },
+    "ground": "desert",
+    "rock": {
+     "Argentina": "red"
+    }
+   }
+  },
+  {
+   "id": "am-andes",
+   "scene": "directed",
+   "role": "level",
+   "say": "So Argentina ends up the biggest country in the Americas, and Chile, Peru and Bolivia swell all along the Andes.",
+   "events": {
+    "argentina": {
+     "word": "Argentina"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "peru": {
+     "word": "Peru"
+    },
+    "bolivia": {
+     "word": "Bolivia"
+    },
+    "andes": {
+     "word": "Andes"
+    },
+    "ends": {
+     "word": "ends"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Andes close, the mountain countries swelling down the coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "peru",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "argentina",
+      "what": "Argentina settles to its new size"
+     },
+     {
+      "at": "biggest",
+      "what": "a gold medal drops onto Argentina"
+     },
+     {
+      "at": "chile",
+      "what": "Chile swells along the coast"
+     },
+     {
+      "at": "peru",
+      "what": "the camera pushes north and Peru swells"
+     },
+     {
+      "at": "bolivia",
+      "what": "Bolivia swells beside it"
+     },
+     {
+      "at": "andes",
+      "what": "the camera pulls back down the whole range"
+     },
+     {
+      "at": "ends",
+      "what": "Argentina settles, grinning"
+     }
+    ],
+    "things": [
+     "argentina",
+     "chile",
+     "peru",
+     "bolivia",
+     "gold medal"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -66,
+       -30
+      ],
+      "s": 700
+     },
+     {
+      "at": "peru",
+      "c": [
+       -73,
+       -12
+      ],
+      "s": 1000
+     },
+     {
+      "at": "andes",
+      "c": [
+       -68,
+       -22
+      ],
+      "s": 600
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Argentina"
+      ],
+      "at": "argentina",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Chile"
+      ],
+      "at": "chile",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Peru"
+      ],
+      "at": "peru",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Bolivia"
+      ],
+      "at": "bolivia",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "medal",
+      "at": "biggest",
+      "name": "Argentina",
+      "rank": "gold"
+     },
+     {
+      "do": "label",
+      "at": "chile",
+      "name": "Chile"
+     },
+     {
+      "do": "label",
+      "at": "bolivia",
+      "name": "Bolivia"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "am-brazil",
+   "scene": "directed",
+   "role": "level",
+   "say": "Brazil, the giant of South America, has only modest mountains for so much land, and it shrinks hard.",
+   "events": {
+    "brazil": {
+     "word": "Brazil"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "modest": {
+     "word": "modest"
+    },
+    "land": {
+     "word": "land"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "south": {
+     "word": "South"
+    },
+    "mountains": {
+     "word": "mountains"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Brazil at true size, then shrinking inside its huge outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shrinks",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brazil",
+      "what": "the camera swings east over Brazil at its true size"
+     },
+     {
+      "at": "giant",
+      "what": "Brazil's face looks proud"
+     },
+     {
+      "at": "modest",
+      "what": "a tiny mountain pokes up in the far north"
+     },
+     {
+      "at": "land",
+      "what": "the dashed outline flashes round the whole Amazon"
+     },
+     {
+      "at": "shrinks",
+      "what": "Brazil shrinks hard, frowning"
+     },
+     {
+      "at": "south",
+      "what": "South America's other countries glow"
+     },
+     {
+      "at": "mountains",
+      "what": "the tiny mountain sways"
+     }
+    ],
+    "things": [
+     "brazil",
+     "tiny mountain",
+     "dashed outline"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -55,
+       -10
+      ],
+      "s": 560
+     },
+     {
+      "at": "shrinks",
+      "c": [
+       -52,
+       -12
+      ],
+      "s": 700
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Brazil"
+      ],
+      "at": "shrinks",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "modest",
+      "ll": [
+       -66,
+       0.8
+      ],
+      "small": true
+     },
+     {
+      "do": "ghostflash",
+      "at": "land",
+      "name": "Brazil"
+     },
+     {
+      "do": "label",
+      "at": "shrinks",
+      "name": "Brazil"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Brazil",
+      "title": "BRAZIL"
+     }
+    }
+   }
+  },
+  {
+   "id": "am-us",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now the United States. Its highest peak stands far up in Alaska.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "peak": {
+     "word": "peak"
+    },
+    "alaska": {
+     "word": "Alaska"
+    },
+    "now": {
+     "word": "Now"
+    },
+    "stands": {
+     "word": "stands"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "North America, then up to Alaska, a mountain pushing up with a sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "alaska",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the camera swings north over the United States at its true size"
+     },
+     {
+      "at": "peak",
+      "what": "the camera heads northwest"
+     },
+     {
+      "at": "alaska",
+      "what": "a mountain pushes up in Alaska with the American flag, the plate with its height dropping in"
+     },
+     {
+      "at": "now",
+      "what": "the United States' face looks round"
+     },
+     {
+      "at": "stands",
+      "what": "the flag goes up on the mountain"
+     }
+    ],
+    "things": [
+     "united states",
+     "alaska",
+     "mountain",
+     "plate"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -100,
+       42
+      ],
+      "s": 520
+     },
+     {
+      "at": "alaska",
+      "c": [
+       -151,
+       63
+      ],
+      "s": 1100
+     }
+    ],
+    "groups": [],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "alaska",
+      "ll": [
+       -151,
+       63.07
+      ],
+      "name": "United States of America"
+     },
+     {
+      "do": "label",
+      "at": "alaska",
+      "name": "United States of America"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "United States of America",
+      "title": "UNITED STATES"
+     }
+    }
+   }
+  },
+  {
+   "id": "am-ecuador",
+   "scene": "directed",
+   "role": "level",
+   "say": "But Ecuador's volcano, Chimborazo, stands higher still.",
+   "events": {
+    "ecuadors": {
+     "word": "Ecuador's"
+    },
+    "volcano": {
+     "word": "volcano"
+    },
+    "higher": {
+     "word": "higher"
+    }
+   },
+   "params": {
+    "component": "Lineup",
+    "place": "Chimborazo side on beside Alaska's peak, a red line across the lower summit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ecuadors",
+      "what": "Alaska's peak stands with the American flag, Chimborazo pushing up beside it"
+     },
+     {
+      "at": "volcano",
+      "what": "Chimborazo rises past it"
+     },
+     {
+      "at": "higher",
+      "what": "a dashed red line runs across from the lower summit and a ring marks Chimborazo"
+     }
+    ],
+    "things": [
+     "chimborazo",
+     "alaska peak",
+     "red line",
+     "flags",
+     "plates"
+    ],
+    "data": "@table.peak",
+    "names": [
+     "United States of America",
+     "Ecuador"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "x": 960,
+      "y": 620,
+      "z": 0.95
+     },
+     {
+      "at": "higher",
+      "x": 1100,
+      "y": 520,
+      "z": 1.08
+     }
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "ecuadors",
+      "name": "Ecuador",
+      "dur": 40
+     },
+     {
+      "do": "line",
+      "at": "higher",
+      "name": "United States of America"
+     },
+     {
+      "do": "ring",
+      "at": "higher",
+      "name": "Ecuador"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Ecuador",
+      "title": "ECUADOR"
+     }
+    },
+    "rock": {
+     "Ecuador": "brown",
+     "United States of America": "grey"
+    }
+   }
+  },
+  {
+   "id": "am-beat",
+   "scene": "directed",
+   "role": "turn",
+   "say": "So on this map, little Ecuador is bigger than the whole United States.",
+   "events": {
+    "map": {
+     "word": "map"
+    },
+    "little": {
+     "word": "little"
+    },
+    "ecuador": {
+     "word": "Ecuador"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "states": {
+     "word": "States"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Americas wide, Ecuador swollen, the United States shrunk inside its outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bigger",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "map",
+      "what": "the camera drops onto the Andes"
+     },
+     {
+      "at": "little",
+      "what": "Ecuador swells, grinning"
+     },
+     {
+      "at": "ecuador",
+      "what": "Ecuador's plate drops in"
+     },
+     {
+      "at": "bigger",
+      "what": "the camera pulls back to the whole Americas"
+     },
+     {
+      "at": "states",
+      "what": "the United States shrinks, frowning, smaller than Ecuador"
+     }
+    ],
+    "things": [
+     "ecuador",
+     "united states",
+     "dashed outlines",
+     "plates"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -78,
+       -1
+      ],
+      "s": 1100
+     },
+     {
+      "at": "bigger",
+      "c": [
+       -90,
+       20
+      ],
+      "s": 380
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Ecuador"
+      ],
+      "at": "little",
+      "from": 0,
+      "dur": 40
+     },
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": "states",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "label",
+      "at": "ecuador",
+      "name": "Ecuador"
+     },
+     {
+      "do": "label",
+      "at": "states",
+      "name": "United States of America"
+     },
+     {
+      "do": "ring",
+      "at": "little",
+      "ll": [
+       -78.5,
+       -1.5
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "am-mexico",
+   "scene": "directed",
+   "role": "level",
+   "say": "Mexico ends up almost exactly as big as Russia, and Canada shrinks to about the size of the United States.",
+   "events": {
+    "mexico": {
+     "word": "Mexico"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "states": {
+     "word": "States"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "size": {
+     "word": "size"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "North America close, Mexico and Canada resizing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "canada",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mexico",
+      "what": "Mexico shrinks a little, a mountain pushing up near its middle"
+     },
+     {
+      "at": "exactly",
+      "what": "a ring pops round Mexico"
+     },
+     {
+      "at": "russia",
+      "what": "a small ghost of shrunken Russia flies in beside it, the same size"
+     },
+     {
+      "at": "canada",
+      "what": "the camera pulls north and Canada shrinks hard inside its outline"
+     },
+     {
+      "at": "states",
+      "what": "Canada and the United States end up side by side, about the same"
+     },
+     {
+      "at": "almost",
+      "what": "the camera pushes in on Mexico's ring"
+     },
+     {
+      "at": "size",
+      "what": "the plates of Canada and the US line up"
+     }
+    ],
+    "things": [
+     "mexico",
+     "canada",
+     "united states",
+     "small mountain",
+     "ring"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -100,
+       22
+      ],
+      "s": 800
+     },
+     {
+      "at": "canada",
+      "c": [
+       -100,
+       50
+      ],
+      "s": 360
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "United States of America"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "Mexico"
+      ],
+      "at": "mexico",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Canada"
+      ],
+      "at": "canada",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "mexico",
+      "ll": [
+       -97.27,
+       19.03
+      ],
+      "name": "Mexico",
+      "small": true
+     },
+     {
+      "do": "ring",
+      "at": "exactly",
+      "ll": [
+       -102,
+       23
+      ]
+     },
+     {
+      "do": "label",
+      "at": "russia",
+      "name": "Mexico"
+     },
+     {
+      "do": "label",
+      "at": "states",
+      "name": "Canada"
+     },
+     {
+      "do": "label",
+      "name": "United States of America",
+      "at": "size"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "am-carib",
+   "scene": "directed",
+   "role": "level",
+   "say": "Across the Caribbean, Cuba, Jamaica and Haiti all swell out of the sea.",
+   "events": {
+    "caribbean": {
+     "word": "Caribbean"
+    },
+    "cuba": {
+     "word": "Cuba"
+    },
+    "jamaica": {
+     "word": "Jamaica"
+    },
+    "haiti": {
+     "word": "Haiti"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Caribbean close, the islands swelling one by one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caribbean",
+      "what": "the camera glides over the Caribbean Sea"
+     },
+     {
+      "at": "cuba",
+      "what": "Cuba swells, grinning"
+     },
+     {
+      "at": "jamaica",
+      "what": "the camera pushes in and Jamaica swells"
+     },
+     {
+      "at": "haiti",
+      "what": "Haiti swells on Hispaniola"
+     },
+     {
+      "at": "sea",
+      "what": "their plates pop up over the water"
+     }
+    ],
+    "things": [
+     "cuba",
+     "jamaica",
+     "haiti",
+     "caribbean sea"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -76,
+       20
+      ],
+      "s": 1100
+     },
+     {
+      "at": "jamaica",
+      "c": [
+       -75,
+       19
+      ],
+      "s": 1500
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Cuba"
+      ],
+      "at": "cuba",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Jamaica"
+      ],
+      "at": "jamaica",
+      "from": 0,
+      "dur": 30
+     },
+     {
+      "names": [
+       "Haiti"
+      ],
+      "at": "haiti",
+      "from": 0,
+      "dur": 30
+     }
+    ],
+    "acts": [
+     {
+      "do": "label",
+      "at": "jamaica",
+      "name": "Jamaica"
+     },
+     {
+      "do": "label",
+      "at": "sea",
+      "name": "Cuba"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "am-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "Now for the final continent. It holds the country that shrinks the most on Earth.",
+   "events": {
+    "final": {
+     "word": "final"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "earth": {
+     "word": "Earth"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "most": {
+     "word": "most"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Pacific, the camera flying southwest to Oceania",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "shrinks",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "final",
+      "what": "the camera flies southwest across the Pacific"
+     },
+     {
+      "at": "continent",
+      "what": "Oceania comes into view at its true size"
+     },
+     {
+      "at": "shrinks",
+      "what": "Australia's face looks worried, sweating"
+     },
+     {
+      "at": "earth",
+      "what": "a question mark pops up over the Coral Sea"
+     },
+     {
+      "at": "holds",
+      "what": "Oceania's islands come into view"
+     },
+     {
+      "at": "most",
+      "what": "Australia sweats"
+     }
+    ],
+    "things": [
+     "pacific",
+     "oceania",
+     "australia",
+     "question mark"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -150,
+       0
+      ],
+      "s": 330
+     },
+     {
+      "at": "shrinks",
+      "c": [
+       140,
+       -20
+      ],
+      "s": 520
+     }
+    ],
+    "groups": [],
+    "acts": [
+     {
+      "do": "question",
+      "at": "earth",
+      "ll": [
+       155,
+       -15
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "oc-kosciuszko",
+   "scene": "directed",
+   "role": "level",
+   "say": "Australia's highest point is Mount Kosciuszko, a modest peak for a whole continent of land.",
+   "events": {
+    "kosciuszko": {
+     "word": "Kosciuszko"
+    },
+    "modest": {
+     "word": "modest"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "land": {
+     "word": "land"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "peak": {
+     "word": "peak"
+    }
+   },
+   "params": {
+    "component": "Lineup",
+    "place": "Mount Kosciuszko side on, a low rounded mountain in the gum trees, Everest's ghost beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "modest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kosciuszko",
+      "what": "Kosciuszko rises, low and rounded"
+     },
+     {
+      "at": "modest",
+      "what": "a climber walks to the top in a few steps and plants Australia's flag, the camera pushing in"
+     },
+     {
+      "at": "continent",
+      "what": "a ring marks it, tiny next to Everest's ghost"
+     },
+     {
+      "at": "land",
+      "what": "the camera pulls back to the towering ghost"
+     },
+     {
+      "at": "highest",
+      "what": "the ghost of Everest stands beside it"
+     },
+     {
+      "at": "peak",
+      "what": "the climber starts up"
+     }
+    ],
+    "things": [
+     "kosciuszko",
+     "everest ghost",
+     "climber",
+     "australia flag",
+     "ring"
+    ],
+    "data": "@table.peak",
+    "names": [
+     "Australia"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "x": 1250,
+      "y": 700,
+      "z": 1.15
+     },
+     {
+      "at": "modest",
+      "x": 1280,
+      "y": 780,
+      "z": 1.4
+     },
+     {
+      "at": "land",
+      "x": 960,
+      "y": 560,
+      "z": 1.0
+     }
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "kosciuszko",
+      "name": "Australia"
+     },
+     {
+      "do": "climb",
+      "at": "modest",
+      "name": "Australia",
+      "dur": 30
+     },
+     {
+      "do": "ring",
+      "at": "continent",
+      "name": "Australia"
+     }
+    ],
+    "hud": {
+     "step": 6,
+     "card": {
+      "name": "Australia",
+      "title": "AUSTRALIA"
+     }
+    },
+    "ref": "China",
+    "ground": "scrub",
+    "rock": {
+     "Australia": "green"
+    },
+    "chapter": "Oceania"
+   }
+  },
+  {
+   "id": "oc-shrink",
+   "scene": "directed",
+   "role": "level",
+   "say": "So Australia shrinks more than any other country, to about a quarter of its width.",
+   "events": {
+    "australia": {
+     "word": "Australia"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    },
+    "other": {
+     "word": "other"
+    },
+    "quarter": {
+     "word": "quarter"
+    },
+    "width": {
+     "word": "width"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "Australia close, shrinking hard inside its huge dashed outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "quarter",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "australia",
+      "what": "Australia stands at its true size"
+     },
+     {
+      "at": "shrinks",
+      "what": "it shrinks hard, crying"
+     },
+     {
+      "at": "other",
+      "what": "the dashed true outline flashes round it"
+     },
+     {
+      "at": "quarter",
+      "what": "the camera pushes in on the small shape left"
+     },
+     {
+      "at": "width",
+      "what": "a tape runs across the old outline from coast to coast"
+     }
+    ],
+    "things": [
+     "australia",
+     "dashed outline",
+     "tape"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       134,
+       -26
+      ],
+      "s": 560
+     },
+     {
+      "at": "quarter",
+      "c": [
+       134,
+       -26
+      ],
+      "s": 900
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Australia"
+      ],
+      "at": "shrinks",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "ghostflash",
+      "at": "other",
+      "name": "Australia"
+     },
+     {
+      "do": "ruler",
+      "at": "width",
+      "via": [
+       [
+        114,
+        -25
+       ],
+       [
+        153,
+        -25
+       ]
+      ],
+      "dur": 30
+     },
+     {
+      "do": "label",
+      "at": "quarter",
+      "name": "Australia"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "oc-png",
+   "scene": "directed",
+   "role": "level",
+   "say": "Just to the north, Papua New Guinea ends up twice as big as Australia.",
+   "events": {
+    "north": {
+     "word": "north"
+    },
+    "papua": {
+     "word": "Papua"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "just": {
+     "word": "Just"
+    },
+    "ends": {
+     "word": "ends"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Coral Sea, Papua New Guinea swelling above shrunken Australia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "twice",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "the camera glides north across the Coral Sea"
+     },
+     {
+      "at": "papua",
+      "what": "Papua New Guinea swells, grinning, a mountain pushing up"
+     },
+     {
+      "at": "twice",
+      "what": "it keeps swelling, a ring round it"
+     },
+     {
+      "at": "australia",
+      "what": "the camera eases back: the swollen island over shrunken Australia"
+     },
+     {
+      "at": "just",
+      "what": "the camera glides north"
+     },
+     {
+      "at": "ends",
+      "what": "Papua New Guinea's plate drops in"
+     }
+    ],
+    "things": [
+     "papua new guinea",
+     "australia",
+     "small mountain",
+     "ring"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       140,
+       -15
+      ],
+      "s": 700
+     },
+     {
+      "at": "twice",
+      "c": [
+       142,
+       -14
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Australia"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "Papua New Guinea"
+      ],
+      "at": "papua",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "papua",
+      "ll": [
+       137.2,
+       -4.1
+      ],
+      "small": true
+     },
+     {
+      "do": "ring",
+      "at": "twice",
+      "ll": [
+       145,
+       -6
+      ]
+     },
+     {
+      "do": "label",
+      "at": "twice",
+      "name": "Papua New Guinea"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Papua New Guinea",
+      "title": "PAPUA NEW GUINEA"
+     }
+    }
+   }
+  },
+  {
+   "id": "oc-nz",
+   "scene": "directed",
+   "role": "level",
+   "say": "And New Zealand, with Aoraki, Mount Cook, grows until it's bigger than Australia too.",
+   "events": {
+    "zealand": {
+     "word": "Zealand"
+    },
+    "aoraki": {
+     "word": "Aoraki"
+    },
+    "cook": {
+     "word": "Cook"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "too": {
+     "word": "too"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the Tasman Sea, New Zealand swelling beside shrunken Australia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bigger",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zealand",
+      "what": "the camera swings southeast to New Zealand"
+     },
+     {
+      "at": "aoraki",
+      "what": "a mountain pushes up through the South Island with its flag"
+     },
+     {
+      "at": "cook",
+      "what": "the camera eases back"
+     },
+     {
+      "at": "grows",
+      "what": "New Zealand swells, grinning"
+     },
+     {
+      "at": "bigger",
+      "what": "the camera pulls back over the Tasman Sea"
+     },
+     {
+      "at": "too",
+      "what": "New Zealand's plate drops in beside shrunken Australia"
+     }
+    ],
+    "things": [
+     "new zealand",
+     "small mountain",
+     "australia",
+     "plate"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       172,
+       -42
+      ],
+      "s": 1100
+     },
+     {
+      "at": "bigger",
+      "c": [
+       158,
+       -35
+      ],
+      "s": 560
+     }
+    ],
+    "groups": [
+     {
+      "names": [
+       "Australia"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 40
+     },
+     {
+      "names": [
+       "New Zealand"
+      ],
+      "at": "grows",
+      "from": 0,
+      "dur": 40
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "aoraki",
+      "ll": [
+       170.14,
+       -43.6
+      ],
+      "name": "New Zealand",
+      "small": true
+     },
+     {
+      "do": "label",
+      "at": "too",
+      "name": "New Zealand"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "New Zealand",
+      "title": "NEW ZEALAND"
+     }
+    }
+   }
+  },
+  {
+   "id": "yours",
+   "scene": "directed",
+   "role": "level",
+   "say": "What about your country? On this map, small mountain countries swell, and big flat ones shrink. Find yours and check.",
+   "events": {
+    "your": {
+     "word": "your"
+    },
+    "small": {
+     "word": "small"
+    },
+    "swell": {
+     "word": "swell"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "find": {
+     "word": "Find"
+    },
+    "countries": {
+     "word": "countries"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole resized world, regions tagged, a magnifier gliding over it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "find",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "your",
+      "what": "the camera pulls out to the whole resized world"
+     },
+     {
+      "at": "small",
+      "what": "region tags pop onto each continent"
+     },
+     {
+      "at": "swell",
+      "what": "the mountain states glow"
+     },
+     {
+      "at": "flat",
+      "what": "Brazil's and Australia's dashed outlines flash"
+     },
+     {
+      "at": "shrink",
+      "what": "Russia frowns inside its outline"
+     },
+     {
+      "at": "find",
+      "what": "a big question mark pops up over the Atlantic as the camera eases in"
+     },
+     {
+      "at": "countries",
+      "what": "the mountain states pulse"
+     }
+    ],
+    "things": [
+     "resized world",
+     "region tags",
+     "question mark"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       15
+      ],
+      "s": 300
+     },
+     {
+      "at": "find",
+      "c": [
+       0,
+       30
+      ],
+      "s": 400
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "regions",
+      "at": "small"
+     },
+     {
+      "do": "glow",
+      "at": "swell",
+      "name": "Switzerland"
+     },
+     {
+      "do": "ghostflash",
+      "at": "flat",
+      "name": "Brazil"
+     },
+     {
+      "do": "ghostflash",
+      "at": "flat",
+      "name": "Australia"
+     },
+     {
+      "do": "question",
+      "at": "find",
+      "ll": [
+       -35,
+       30
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    },
+    "chapter": "The top three"
+   }
+  },
+  {
+   "id": "top-q",
+   "scene": "directed",
+   "role": "level",
+   "say": "Once the whole world is resized, which country ends up the biggest?",
+   "events": {
+    "whole": {
+     "word": "whole"
+    },
+    "resized": {
+     "word": "resized"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "world": {
+     "word": "world"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the resized world, the camera drifting toward Asia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "biggest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "whole",
+      "what": "every country pulses at its new size"
+     },
+     {
+      "at": "resized",
+      "what": "the camera drifts east"
+     },
+     {
+      "at": "biggest",
+      "what": "a question mark pops up over the Himalaya"
+     },
+     {
+      "at": "world",
+      "what": "every country pulses at its new size"
+     },
+     {
+      "at": "country",
+      "what": "faces look round"
+     }
+    ],
+    "things": [
+     "resized world",
+     "question mark"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       30,
+       20
+      ],
+      "s": 300
+     },
+     {
+      "at": "biggest",
+      "c": [
+       80,
+       30
+      ],
+      "s": 460
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "question",
+      "at": "biggest",
+      "ll": [
+       85,
+       38
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "top-three",
+   "scene": "directed",
+   "role": "level",
+   "say": "Pakistan and India come close. But the top spot is shared, by Nepal and China.",
+   "events": {
+    "pakistan": {
+     "word": "Pakistan"
+    },
+    "india": {
+     "word": "India"
+    },
+    "close": {
+     "word": "close"
+    },
+    "shared": {
+     "word": "shared"
+    },
+    "nepal": {
+     "word": "Nepal"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "South Asia close, medals dropping onto the four biggest",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shared",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pakistan",
+      "what": "a bronze medal drops onto Pakistan"
+     },
+     {
+      "at": "india",
+      "what": "a bronze medal drops onto India beside it"
+     },
+     {
+      "at": "close",
+      "what": "the camera pushes toward the Himalaya"
+     },
+     {
+      "at": "shared",
+      "what": "a gold medal drops onto Nepal"
+     },
+     {
+      "at": "nepal",
+      "what": "Nepal grins"
+     },
+     {
+      "at": "china",
+      "what": "a gold medal drops onto China too"
+     }
+    ],
+    "things": [
+     "pakistan",
+     "india",
+     "nepal",
+     "china",
+     "medals"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       75,
+       30
+      ],
+      "s": 700
+     },
+     {
+      "at": "shared",
+      "c": [
+       85,
+       29
+      ],
+      "s": 1000
+     },
+     {
+      "at": "china",
+      "c": [
+       92,
+       32
+      ],
+      "s": 620
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1
+     }
+    ],
+    "acts": [
+     {
+      "do": "medal",
+      "at": "pakistan",
+      "name": "Pakistan",
+      "rank": "silver",
+      "dx": -420,
+      "dy": -140
+     },
+     {
+      "do": "medal",
+      "at": "india",
+      "name": "India",
+      "rank": "bronze",
+      "dx": -260,
+      "dy": 170
+     },
+     {
+      "do": "medal",
+      "at": "shared",
+      "name": "Nepal",
+      "rank": "gold",
+      "dx": 60,
+      "dy": -300
+     },
+     {
+      "do": "medal",
+      "at": "china",
+      "name": "China",
+      "rank": "gold",
+      "dx": 380,
+      "dy": -150
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "One mountain on their shared border makes tiny Nepal exactly as big as China.",
+   "events": {
+    "mountain": {
+     "word": "mountain"
+    },
+    "border": {
+     "word": "border"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "params": {
+    "component": "Summit",
+    "place": "the summit of Everest again, both flags flying, then the camera lifting away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "tiny",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mountain",
+      "what": "the camera rises to the summit of Everest, both flags flying"
+     },
+     {
+      "at": "border",
+      "what": "the red border line draws down the ridge"
+     },
+     {
+      "at": "tiny",
+      "what": "the climber on the Nepal side jumps and waves"
+     },
+     {
+      "at": "exactly",
+      "what": "both flags snap in the wind"
+     },
+     {
+      "at": "china",
+      "what": "the climber on the China side waves back as the camera lifts away"
+     }
+    ],
+    "things": [
+     "everest summit",
+     "border line",
+     "nepal flag",
+     "china flag",
+     "climbers"
+    ],
+    "acts": [
+     {
+      "do": "rise",
+      "at": "mountain"
+     },
+     {
+      "do": "border",
+      "at": "border"
+     },
+     {
+      "do": "nepal",
+      "at": null
+     },
+     {
+      "do": "china",
+      "at": null
+     },
+     {
+      "do": "flags",
+      "at": null
+     }
+    ],
+    "hud": {
+     "card": false
+    },
+    "zoom": 1.35
+   },
+   "transition": "match"
+  },
+  {
+   "id": "top-back",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now watch every country settle back to the size it really is.",
+   "events": {
+    "watch": {
+     "word": "watch"
+    },
+    "country": {
+     "word": "country"
+    },
+    "settle": {
+     "word": "settle"
+    },
+    "really": {
+     "word": "really"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the whole world, every country shrinking or growing back to its true outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "really",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "watch",
+      "what": "the camera pulls out over the resized world"
+     },
+     {
+      "at": "country",
+      "what": "the faces look round"
+     },
+     {
+      "at": "settle",
+      "what": "every country eases back to its true size, west to east"
+     },
+     {
+      "at": "really",
+      "what": "the familiar map is home, the camera easing in"
+     }
+    ],
+    "things": [
+     "resized world",
+     "true outlines"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       15
+      ],
+      "s": 300
+     },
+     {
+      "at": "really",
+      "c": [
+       20,
+       25
+      ],
+      "s": 360
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": null,
+      "from": 1,
+      "dur": 45,
+      "back": "settle"
+     },
+     {
+      "names": [
+       "Nepal",
+       "China"
+      ],
+      "at": null,
+      "from": 1,
+      "dur": 45,
+      "back": "settle"
+     }
+    ],
+    "acts": [],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "level",
+   "say": "Height hides a different world inside the one you know. So, did your country grow or shrink? Tell us below.",
+   "events": {
+    "height": {
+     "word": "Height"
+    },
+    "different": {
+     "word": "different"
+    },
+    "know": {
+     "word": "know"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "below": {
+     "word": "below"
+    },
+    "hides": {
+     "word": "hides"
+    }
+   },
+   "params": {
+    "component": "Sized",
+    "place": "the true world map, then it swells back into the mountain world",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "grow",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "height",
+      "what": "small mountains push up across the continents"
+     },
+     {
+      "at": "different",
+      "what": "the countries swell back into the mountain world"
+     },
+     {
+      "at": "know",
+      "what": "the dashed true outlines flash"
+     },
+     {
+      "at": "grow",
+      "what": "Nepal glows"
+     },
+     {
+      "at": "shrink",
+      "what": "Russia frowns"
+     },
+     {
+      "at": "below",
+      "what": "a question mark pops up over the ocean"
+     },
+     {
+      "at": "hides",
+      "what": "the true map ghosts under the mountain world"
+     }
+    ],
+    "things": [
+     "true world",
+     "small mountains",
+     "resized world",
+     "question mark"
+    ],
+    "data": "@table.peak",
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20,
+       15
+      ],
+      "s": 300
+     },
+     {
+      "at": "grow",
+      "c": [
+       60,
+       25
+      ],
+      "s": 380
+     }
+    ],
+    "groups": [
+     {
+      "names": "rest",
+      "at": "different",
+      "from": 0,
+      "dur": 45
+     }
+    ],
+    "acts": [
+     {
+      "do": "peak",
+      "at": "height",
+      "ll": [
+       86.9,
+       28.0
+      ],
+      "small": true
+     },
+     {
+      "do": "peak",
+      "at": "height",
+      "ll": [
+       -70,
+       -32.6
+      ],
+      "small": true
+     },
+     {
+      "do": "glow",
+      "at": "grow",
+      "name": "Nepal"
+     },
+     {
+      "do": "question",
+      "at": "below",
+      "ll": [
+       -35,
+       30
+      ]
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "end",
+   "scene": "end",
+   "role": "end",
+   "params": {
+    "cta": "Did your country grow or shrink? Say it below",
+    "follow": "Follow for more maps",
+    "assumption": "Each country's area follows its highest point (CIA World Factbook, final edition); tiny island states capped",
+    "backdrop": "last"
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "component": "Thumb",
+  "words": "As big as *China*",
+  "things": [
+   "Nepal swollen red and grinning on the resized map of Asia",
+   "China shrunk inside its dashed outline"
+  ],
+  "pattern": "the changed world map fills the frame, one country swollen in a strong colour, huge stacked words",
+  "unique": "The reference sheet could not run here: this cloud session's network refuses www.youtube.com and i.ytimg.com. The demand video (a 'sized by McDonald's' world map) and the family's hits in last week's market data (Zoom On World, GeoJD, Resized World: 'What If Every Country Was Sized By Its ___?') share one pattern, the resized world map filling the frame; designed from it and the channel's own long thumbnails.",
+  "score": 8,
+  "why": "Reads at phone size: Nepal swollen red and grinning as big as China, ringed in yellow, with four huge words that add the surprise to the title without repeating it; it promises the video's payoff."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "component": "ThumbB",
+   "words": "Russia *collapses*",
+   "things": [
+    "Russia shrunk blue deep inside its huge dashed outline",
+    "Georgia and the Alps swollen red"
+   ],
+   "pattern": "one giant shrunk inside its own outline, two huge words",
+   "unique": "The reference sheet could not run here: this cloud session's network refuses www.youtube.com and i.ytimg.com. The demand video (a 'sized by McDonald's' world map) and the family's hits in last week's market data (Zoom On World, GeoJD, Resized World: 'What If Every Country Was Sized By Its ___?') share one pattern, the resized world map filling the frame; designed from it and the channel's own long thumbnails.",
+   "score": 7,
+   "why": "Russia shrunk inside its own huge outline is a strong shock and fills the frame with Europe, but it says less about the rule than A"
+  },
+  {
+   "layout": "custom",
+   "component": "ThumbC",
+   "who": "rohan",
+   "pose": "stand",
+   "expression": "shock",
+   "words": "Bigger than *America*",
+   "things": [
+    "Ecuador swollen red over the Andes, the United States shrunk"
+   ],
+   "pattern": "a reacting face beside the changed map, words across the top",
+   "unique": "The reference sheet could not run here: this cloud session's network refuses www.youtube.com and i.ytimg.com. The demand video (a 'sized by McDonald's' world map) and the family's hits in last week's market data (Zoom On World, GeoJD, Resized World: 'What If Every Country Was Sized By Its ___?') share one pattern, the resized world map filling the frame; designed from it and the channel's own long thumbnails.",
+   "score": 6,
+   "why": "The shocked face and the words read instantly, but Ecuador is a small red shape at phone size, so the picture doesn't prove the words."
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "bf_emma"
+}
