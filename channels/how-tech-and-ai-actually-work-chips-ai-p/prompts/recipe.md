@@ -13,18 +13,21 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
 - **Topic kinds (Shorts)** (owner, 2026-12-09; replaces the 2026-12-05 "machines 3 in 5" mix). The mix is
   set per 14 Shorts by each format's `mix` in `research/formats.json` (counted from 2026-12-10, `mixSince`)
   and enforced through `state.formats_due`: the planner takes the most-behind format. Within a format the
-  topic score (`state`'s `topic_feed.topic_fit`) still picks the topic. **Final since 2026-12-21** (owner: testing
-  and judging are over; `research/formats.json` `strict`, only the owner changes the mix): `machine_works` 8 and
-  `tech_icons` 6; every other format is mix 0.
+  topic score (`state`'s `topic_feed.topic_fit`) still picks the topic. **Strict since 2026-12-21** (owner: only
+  the owner changes the mix; `research/formats.json` `strict`); mix of 2026-12-21 evening, after a live YouTube
+  demand check: `machine_works` 8, `tech_icons` 4, `gadget_inside` 2; every other format is mix 0.
   - **8 in 14: `machine_works`**, famous named machines and vehicles first (Paris Metro on rubber tyres,
-    maglev, container ship stacks, a tunnel boring machine, a starter motor).
-  - **0 in 14: `gadget_inside`** (off since 2026-12-21), phones, gadgets and consoles with a part that visibly moves (a camera
+    maglev, container ship stacks, a tunnel boring machine, a starter motor). Hottest live subjects (2026-12-21): car
+    drivetrains in a named car (clutch, gearbox, differential, power steering), named aircraft with an odd engine
+    (SR-71, a Chinook transmission), huge machines; never a generic "how an engine works".
+  - **2 in 14: `gadget_inside`** (back 2026-12-21 evening, mechanical parts only: lock pins, a trigger, a Taptic
+    motor, a hinge, elevator brakes; never a software feature), phones, gadgets and consoles with a part that visibly moves (a camera
     stabiliser, a haptic motor, a fan) and everyday objects nearly everyone has used (elevator, car key,
     toilet flush, zipper, lock).
   - **0 in 14: `ai_robots`** (off since 2026-12-21: 3 of 3 under 200 views), AI you can watch move: humanoid robot hands, Waymo's lidar, a robot vacuum
     mapping a room, warehouse robots, data-centre robot arms.
-  - **6 in 14: `tech_icons`**, famous tech hardware, a brand plus a moving part: NVIDIA, SpaceX's booster
-    catch and Starship, ASML, Apple, Tesla, Sony.
+  - **4 in 14: `tech_icons`**, famous tech hardware, a brand plus a moving part; chips first (NVIDIA, ASML's
+    EUV, TSMC, Apple silicon); SpaceX, Tesla and Sony only when that week's news carries them.
   - `invention_story`, `zoom_inside` and `ai_skit` get no Shorts (mix 0). No Shorts cut from the week's long
     video.
   - `earlyStop`: a format whose first 3 Shorts since 2026-12-10 all stay under 700 views at 48 h pauses; off for

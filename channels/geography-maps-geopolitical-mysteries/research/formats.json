@@ -6,7 +6,7 @@
     "minViews48h": 700,
     "note": "owner 2026-12-08: a format whose first 3 Shorts since mixSince all stay under 700 views at 48 h pauses (generator/formats.py early_stops); the owner resumes it with earlyStopOverride: true on the format"
   },
-  "mixNote": "owner 2026-12-21: final formats, per 14 Shorts: what_if_world 6, map_experiment 4, maps_through_time 4. what_if_world: our most reliable (25 Shorts, median 1,079 views, 58% stayed); map_experiment: our best new Short (1,526) and the niche's strongest family (median 293K, 80% hits, uncrowded); maps_through_time: 'countries that doubled in size' is the niche's biggest live shape (7.5M, 5.9M, 4.4M) and our US-growth Short held best (72.5% viewed). Dropped why_shaped (6 of 22 never pushed, niche flooded), war, continent, shape, find-yours and the trials.",
+  "mixNote": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: maps_through_time 5, what_if_world 4 ('every country' only), map_experiment 3, every_continent 1, flag_lookalikes 1 (the trial slot); every other format 0, the war group off. Replaces the morning's final mix.",
   "seen": [],
   "formats": [
     {
@@ -17,7 +17,7 @@
       ],
       "name": "Map experiments: can countries ___? (a physical rule applied to every country, simulated in code)",
       "tier": "core",
-      "mix": 4,
+      "mix": 3,
       "length": [
         30,
         45
@@ -48,7 +48,8 @@
           "url": "https://youtube.com/shorts/M0ag03Q0yC8"
         }
       ],
-      "earlyStopOverride": true
+      "earlyStopOverride": true,
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 3 in 14 (-1): demand is real but one originator takes most of it (3.8M) and copies get 1-6K; use rules the originator hasn't done."
     },
     {
       "id": "your_country",
@@ -193,7 +194,7 @@
       ],
       "name": "What if: a world that changed (one rule changes the whole world)",
       "tier": "core",
-      "mix": 6,
+      "mix": 4,
       "length": [
         45,
         65
@@ -201,7 +202,7 @@
       "emotion": "wonder and play: imagine it with me",
       "hook": "The world-scale what-if is the first line, over the whole map it changes: 'What if the entire world became one country?'",
       "beats": "the question -> the whole world map changes at once -> what changes first (a figure the viewer knows) -> a race of consequences, one place each, the US among them -> the twist nobody expects -> the payoff that answers the title -> a last line that loops to the first frame",
-      "rules": "World-scale rules only: one rule changes every country at once (one country for all, borders by language, every country the same population, sea level, Pangea). Never one strait, canal or chokepoint closing, never one country's policy, never a war.",
+      "rules": "One rule applied to every country at once, the 'what if every country ___' whole map (every country shrank, kept only its islands, was as big as its population, split along its biggest division). Never 'the world becomes one country' or an Earth-physics premise (no oceans, the spin stops, sea level, Pangea): those stall at 1-2K (owner, 2026-12-21). Never one strait, canal or chokepoint closing, never one country's policy, never a war.",
       "examples": [
         {
           "title": "What If Pangea Came Back? 🌍",
@@ -239,7 +240,8 @@
           "url": "https://youtube.com/shorts/56NEMo32Lc4"
         }
       ],
-      "earlyStopOverride": true
+      "earlyStopOverride": true,
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 4 in 14 (-2), 'what if every country ___' only (1M in 2 days, 128K, 123K); the classic 'world becomes one country' sits at 1-4K across ~12 fresh copies."
     },
     {
       "id": "every_continent",
@@ -249,7 +251,7 @@
       ],
       "name": "The biggest/most ___ of every continent (superlatives on a map)",
       "tier": "test",
-      "mix": 0,
+      "mix": 1,
       "length": [
         25,
         40
@@ -257,7 +259,7 @@
       "emotion": "guess before the reveal, seven times",
       "hook": "The measure and the first answer at once: 'The largest country on every continent. Asia's is obvious. Europe's isn't.'",
       "beats": "the measure -> continent by continent, a beat to guess before each reveal -> the one continent with a surprise winner -> all seven winners on the world map together -> loop",
-      "rules": "Each winner from a sourced list (the topic's facts) or computed from Natural Earth (area, length, coastline); continents in a stated order, Antarctica only when it has an answer; say what counts when a country spans two continents (Russia, Turkey, Egypt). Replaces ranking_map.",
+      "rules": "Each winner from a sourced list (the topic's facts) or computed from Natural Earth (area, length, coastline); continents in a stated order, Antarctica only when it has an answer; say what counts when a country spans two continents (Russia, Turkey, Egypt). Replaces ranking_map. True-size comparisons belong here too (how many countries fit on a continent or a moon, at true scale, area computed from Natural Earth).",
       "examples": [
         {
           "title": "Largest Country in Every Continent 🌍🤯",
@@ -279,7 +281,9 @@
           "views": 311973,
           "url": "https://youtube.com/shorts/4G724uC_XQM"
         }
-      ]
+      ],
+      "earlyStopOverride": true,
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 1 in 14 (+1): continent superlatives (1.2M in 2 weeks) and true-size fits (355K in 1 day) are live."
     },
     {
       "id": "maps_through_time",
@@ -289,7 +293,7 @@
       ],
       "name": "How a map changed over time (year slider)",
       "tier": "test",
-      "mix": 4,
+      "mix": 5,
       "length": [
         30,
         50
@@ -320,7 +324,8 @@
           "url": "https://youtube.com/shorts/Q0Y5tHQgil0"
         }
       ],
-      "earlyStopOverride": true
+      "earlyStopOverride": true,
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 5 in 14 (+1): the most fresh 100K+ uploads of any format (India's 1947 map 416K in 11 h, countries that expanded 458K, how Russia got so big 502K); empire-growth topics go here, not in a war slot."
     },
     {
       "id": "war_alt_history",
@@ -569,7 +574,7 @@
       ],
       "name": "Flags: lookalikes, hidden meanings, flags that changed",
       "tier": "trial",
-      "mix": 0,
+      "mix": 1,
       "length": [
         20,
         30
@@ -594,7 +599,9 @@
           "views": 127211,
           "url": "https://youtube.com/shorts/xeZpyaBkVO0"
         }
-      ]
+      ],
+      "earlyStopOverride": true,
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 1 in 14 (+1, the trial slot): similar flags 416K and 394K in 2-3 days; our one got 1.37K but 1.5 likes per 1K, so the packaging needs work."
     },
     {
       "id": "ranking_map",
@@ -882,8 +889,8 @@
   "strict": {
     "since": "2026-12-21",
     "final": "2026-12-21",
-    "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix.",
-    "picks": "what_if_world: our most reliable (25 Shorts, median 1,079 views, 58% stayed); map_experiment: our best new Short (1,526) and the niche's strongest family (median 293K, 80% hits, uncrowded); maps_through_time: 'countries that doubled in size' is the niche's biggest live shape (7.5M, 5.9M, 4.4M) and our US-growth Short held best (72.5% viewed). Dropped why_shaped (6 of 22 never pushed, niche flooded), war, continent, shape, find-yours and the trials.",
+    "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix. Mix changed by the owner the same evening (mixNote).",
+    "picks": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: maps_through_time 5, what_if_world 4 ('every country' only), map_experiment 3, every_continent 1, flag_lookalikes 1 (the trial slot); every other format 0, the war group off. Replaces the morning's final mix.",
     "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
   }
 }

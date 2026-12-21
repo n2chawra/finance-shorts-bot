@@ -94,11 +94,13 @@ answered_at, beat2, at_6s, flash_from, promise, on_screen); code and QA hold the
   Vande Bharat in Kashmir snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named
   Indian structures (Haji Ali 3.4K, oil pump, Narmada bridge, Vande Bharat snow, Howrah Bridge). So we push that,
   with no experimenting: `research/formats.json` `strict`.
-- Every 14 Shorts (final since 2026-12-21, owner: testing and judging are over; only the owner changes it): 7 how it
-  works (infra lane: bridges, bullet train, Vande Bharat, metro, tunnels, dams, ports, giant machines), 5 famous
-  inside (famous Indian landmarks and structures), 2 film vs real. Why it is built like this and danger are off
-  (mix 0). Defence, body,
-  India's systems, inventions, brands and everyday gadgets are off. check-plan enforces each format's `lanes` and `fame`.
+- Every 14 Shorts (strict since 2026-12-21, only the owner changes it; mix of that evening, after a live YouTube
+  demand check): 6 how it works (infra lane: bridges, bullet train, Vande Bharat, metro, tunnels, dams, ports, giant
+  machines; the impossible-looking moment first, railway "kyun" questions allowed as titles), 5 famous inside
+  (famous Indian landmarks and structures, and famous Indian brand factories such as Parle-G and Amul, lane
+  `factory`; skip Chenab unless the angle is new), 2 defence inside (inside view only: BrahMos, the Tejas ejection
+  seat; never combat or glorification), 1 film vs real. Why it is built like this and danger are off (mix 0). Body,
+  India's systems, inventions and everyday gadgets are off. check-plan enforces each format's `lanes` and `fame`.
 - The winning shape: a big, real, named Indian thing most viewers have heard of, and in frame 0 the one fact that
   looks wrong ("this pillar sinks on purpose", "this train doesn't freeze at minus 20"); then the mechanism
   moving, at the real place, at real scale. The bigger and more famous the thing, the better.

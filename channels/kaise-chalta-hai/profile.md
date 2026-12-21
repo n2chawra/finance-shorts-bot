@@ -4,7 +4,7 @@
 them and what is at stake in them: the needle in their arm, the stove in a closed room, the phone the police
 trace, the rifle in a film scene. They are not engineers. They want to *see* the inside move, not hear a lecture.
 
-**Strict plan since 2026-12-18 (owner; final mix 2026-12-21).** Big, named Indian infrastructure and landmarks first: 12 of every 14 Shorts are bridges, trains, tunnels, dams, ports, giant machines and famous structures (how it works 7, famous inside 5), the subjects that won on Facebook (Narmada bridge 51K) and YouTube; film vs real 2 in 14. Why it is built like this and danger are off; defence, body, systems, inventions, brands and everyday gadgets are off (`research/formats.json` `strict`). The lanes below stay as the vocabulary.
+**Strict plan since 2026-12-18 (owner; final mix 2026-12-21).** Big, named Indian infrastructure and landmarks first: 11 of every 14 Shorts are bridges, trains, tunnels, dams, ports, giant machines, famous structures and famous Indian brand factories (how it works 6, famous inside 5), the subjects that won on Facebook (Narmada bridge 51K) and YouTube; defence inside 2 (inside view only, owner 2026-12-21 evening after a live YouTube demand check) and film vs real 1 in 14. Why it is built like this and danger are off; body, systems, inventions and everyday gadgets are off (`research/formats.json` `strict`). The lanes below stay as the vocabulary.
 
 **What it covers.** How the machines in a viewer's life work inside, told through what is at stake for them
 (owner, 2026-12-09: our first 11 Shorts, neutral infrastructure and objects, all stalled near 1K views while the

@@ -6,7 +6,7 @@
   "minViews48h": 700,
   "note": "owner 2026-12-09 (as geography 2026-12-08): a format whose first 3 Shorts since mixSince all stay under 700 views at 48 h pauses (generator/formats.py early_stops); the owner resumes it with earlyStopOverride: true on the format"
  },
- "mixNote": "owner 2026-12-21: final formats, per 14 Shorts: machine_works 8, tech_icons 6. machine_works: famous named machines (Paris Metro 1,790, Maglev 1,460, Crossrail 1,450; the market's breakouts are machines cut open); tech_icons: famous brand hardware (Koenigsegg 2,245, IBM hard drive 1,533 and the best Facebook Reel). Dropped ai_robots (3 of 3 under 200 views), gadget_inside, invention_story, zoom_inside.",
+ "mixNote": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: machine_works 8, tech_icons 4 (chips first), gadget_inside 2 (mechanical parts only); every other format 0. Replaces the morning's final mix.",
  "seen": [],
  "formats": [
   {
@@ -52,9 +52,10 @@
    ],
    "_why": "machines-vehicles Shorts: 630 videos, 21% hits, but crowded (24 channels in 30 days); kept to tech machines",
    "mix": 8,
-   "rules": "A famous, named machine or vehicle first: a brand or model people know (Ducati's Desmo, Mazda's rotary, Boeing's 737 MAX, the Paris Metro did best for us); a generic or obscure machine (a canal lock, a truck gearbox) comes last. Name the machine in the first line and keep its moving part on screen; one mechanism per Short.",
+   "rules": "A famous, named machine or vehicle first: a brand or model people know (Ducati's Desmo, Mazda's rotary, Boeing's 737 MAX, the Paris Metro did best for us); a generic or obscure machine (a canal lock, a truck gearbox) comes last. Name the machine in the first line and keep its moving part on screen; one mechanism per Short. Favour car drivetrains and controls in a named car (clutch, gearbox, differential, power steering, a Porsche PDK, Koenigsegg's Light Speed Transmission), named aircraft with an odd engine (SR-71, a Chinook transmission) and huge machines (tunnel borers, maglev, rocket engines); never a generic 'how an engine works' (owner, 2026-12-21).",
    "earlyStopOverride": true,
-   "revived": "owner 2026-12-21: back as a final format (famous named machines were the channel's steadiest Shorts)"
+   "revived": "owner 2026-12-21: back as a final format (famous named machines were the channel's steadiest Shorts)",
+   "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 8 in 14 (kept): highest live demand and our best median (1,154); car drivetrains are hottest (clutch 3.6M, gearbox 5.3M, differential 892K, power steering 714K), the SR-71 engine 668K in 9 days; generic IC-engine Shorts are flooded."
   },
   {
    "id": "gadget_inside",
@@ -80,8 +81,10 @@
     }
    ],
    "_why": "owner, 2026-12-05: core for everyday objects (elevator, car key, toilet flush, outlet, zipper, lock, fridge), the mass-reach bet: the niche's biggest Shorts are outlets 77M and starter motors 280M. Was low (gadget-inside Shorts 0.72x, median 1.7K in the 18 Nov scan). Refocused 2026-12-09 (owner): phones, gadgets and consoles with a part that moves first, everyday objects second, so the channel's phone promise is kept.",
-   "mix": 0,
-   "rules": "Phones, gadgets and consoles with a part that visibly moves: camera OIS, the haptic motor, a foldable's hinge, AirPods, controller triggers, PS5 cooling, Joy-Con rails; or an everyday object nearly everyone has used (elevator, car key, zipper, lock, outlet). The moving part is the picture and the payoff; never a software-only or invisible-signal story."
+   "mix": 2,
+   "rules": "Phones, gadgets and consoles with a part that visibly moves: camera OIS, the haptic motor, a foldable's hinge, AirPods, controller triggers, PS5 cooling, Joy-Con rails; or an everyday object nearly everyone has used (elevator, car key, zipper, lock, outlet). The moving part is the picture and the payoff; never a software-only or invisible-signal story. Mechanical parts only (lock pins, a trigger, a Taptic motor, a hinge, elevator brakes); never a software feature.",
+   "earlyStopOverride": true,
+   "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 2 in 14 (+2), mechanical parts only: lock pins 950K in 8 days, elevator brakes 4M, iPhone hinge 201K; check after ~4 Shorts (our likes per 1K here are the weakest)."
   },
   {
    "id": "ai_robots",
@@ -170,9 +173,10 @@
     }
    ],
    "_why": "owner 2026-12-09: the brand names did best of our non-machine Shorts (NVIDIA's first chip 1,502 views, brick phone 1,417, Tesla battery can 1,250, Dyson 1,227, DLSS 1,021) and keep the chips/AI/phones promise; brand-hardware Shorts break out in the niche scans (Tesla Roadster 13.5M, the bent iPhone 11.8M, NVIDIA's first chip 1.78M on 29.8K subscribers).",
-   "mix": 6,
-   "rules": "A brand everyone has heard of (NVIDIA, SpaceX's booster catch or Starship, ASML, Apple, Tesla, Sony) and a part of its hardware that moves on screen: the brand + the moving part, never a pure-signal or business-only story (no stock price, no lawsuit). Name the brand and the product in the first line.",
-   "earlyStopOverride": true
+   "mix": 4,
+   "rules": "A brand everyone has heard of (NVIDIA, SpaceX's booster catch or Starship, ASML, Apple, Tesla, Sony) and a part of its hardware that moves on screen: the brand + the moving part, never a pure-signal or business-only story (no stock price, no lawsuit). Name the brand and the product in the first line. Since 2026-12-21 (owner): chips first (NVIDIA, ASML's EUV, TSMC, Apple silicon, 'chips printed with light'); SpaceX, Tesla and other brands only when that week's news carries them.",
+   "earlyStopOverride": true,
+   "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 4 in 14 (-2): live demand only for chips and ASML (7.9M, 2M, NVIDIA 119K); SpaceX and Tesla explainers stall at 1-17K."
   },
   {
    "id": "invention_story",
@@ -387,8 +391,8 @@
  "strict": {
   "since": "2026-12-21",
   "final": "2026-12-21",
-  "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix.",
-  "picks": "machine_works: famous named machines (Paris Metro 1,790, Maglev 1,460, Crossrail 1,450; the market's breakouts are machines cut open); tech_icons: famous brand hardware (Koenigsegg 2,245, IBM hard drive 1,533 and the best Facebook Reel). Dropped ai_robots (3 of 3 under 200 views), gadget_inside, invention_story, zoom_inside.",
+  "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix. Mix changed by the owner the same evening (mixNote).",
+  "picks": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: machine_works 8, tech_icons 4 (chips first), gadget_inside 2 (mechanical parts only); every other format 0. Replaces the morning's final mix.",
   "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
  },
  "longRotation": {

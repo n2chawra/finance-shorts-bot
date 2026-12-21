@@ -129,7 +129,9 @@ after the owner approves samples; Shorts keep shipping on Pillow until then.
 ## M11 — Geography categories (owner, 2026-12-08)
 40 Shorts of one kind ("one place, one question", 60-80 s) all stopped at about 1,000-1,400 views. The channel
 now tells 14 formats on a mix, each with its own length, judged per category by the weekly loop. Since 2026-12-21
-(owner: testing is over) it is strict with 3 final formats: `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4.
+(owner: testing is over) it is strict with 3 final formats: `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4 (reset the same
+evening after a live YouTube demand check: `maps_through_time` 5, `what_if_world` 4, `map_experiment` 3,
+`every_continent` 1, `flag_lookalikes` 1).
 - [x] Formats and families relabelled: 14 format ids in `research/formats.json` with `mix`, `length`, `group`,
       `rules`; `ranking_map` and `place_resources` retired; the stories known to `generator/variety.py`
 - [x] Mix rule and per-format length in code (`generator/formats.py`: `formats_due`, group caps war ≤ 3 and
@@ -536,7 +538,10 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   `machine_works` 8 (revived), `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4
   (changed by the owner the same evening to `every_state` 4 pop-only, `what_if_swap` 3, `india_and_world` 3,
   `borders_strategy` 2, `size_battle` 2, after a live YouTube demand check and the first Instagram day);
-  Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2; every other format 0. Paused channels and
+  Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2; every other format 0. The same evening (owner,
+  live YouTube demand check) geography went to `maps_through_time` 5, `what_if_world` 4, `map_experiment` 3,
+  `every_continent` 1, `flag_lookalikes` 1; How Tech to `machine_works` 8, `tech_icons` 4, `gadget_inside` 2; Kaise
+  Chalta Hai to `how_it_works` 6, `famous_inside` 5, `defence_inside` 2, `film_vs_real` 1. Paused channels and
   long videos unchanged.
 - 2026-12-21: **Long videos reset** (owner; How Tech longs 0.7–1.6% click-through, geography 2.2–4.0% and 26–45% left at
   30 s, views only from related videos and subscribers). Geography and How Tech make 2 a week (Tue/Sat, Wed/Sat; was 3).

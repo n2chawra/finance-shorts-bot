@@ -7,24 +7,24 @@ English, global. Most of them are not students; they watch for the "huh, I never
 **What it covers.** Why countries, borders, resources and the world economy work the way they do,
 told through places and drawn on the map. Since 2026-12-08 (owner; 40 Shorts of one kind, "one place, one
 question", all stopped at about 1,000-1,400 views) the channel tells several kinds, each a format in
-`research/formats.json` with its own share of every 14 Shorts and its own length. **Final since 2026-12-21**
-(owner: testing and judging are over; strict, only the owner changes the mix): what if world 6, map experiments 4,
-maps through time 4 in every 14. Every other kind below is mix 0 and stays only as reference.
+`research/formats.json` with its own share of every 14 Shorts and its own length. **Strict since 2026-12-21**
+(owner: only the owner changes the mix; mix of that evening, after a live YouTube demand check): maps through time 5,
+what if world 4 ("what if every country ___" only), map experiments 3, every continent 1, flag lookalikes 1 in every 14. Every other kind below is mix 0 and stays only as reference.
 
-- **Map experiments** (4 in 14; our best new Short and the niche's strongest family): "Can countries ___?", one physical rule applied to every country (roll down a
+- **Map experiments** (3 in 14; our best new Short and the niche's strongest family): "Can countries ___?", one physical rule applied to every country (roll down a
   hill, float, balance on a pin, survive an earthquake), simulated in code, a winner at the end.
 - **Every country on one map: find yours** (0): each country coloured by one sourced value, the viewer
   finds their own.
 - **Shape play** (0): what a country's outline looks like or does (a chicken made of countries, the most
   perfect circle; our own devices, never another channel's "every part of this ___" series).
-- **Why a place is shaped or placed like that** (0) and **what if one rule changed the whole world** (6):
+- **Why a place is shaped or placed like that** (0) and **what if one rule changed the whole world** (4, "what if every country ___" only):
   the old two, now only famous, odd places and whole-world rules, at 45-65 s (14 channels have a 100K+ Short in why-shaped;
   ours stalled on length and the explainer style, not the topic). They are the channel's floor (~1,100 views).
-- **The biggest or most ___ of every continent** (0), **how a map changed over time** (4), and
+- **The biggest or most ___ of every continent** (1, true-size comparisons too), **how a map changed over time** (5), and
   **wars and empires told through the map** (0; were 3 in 14 at most, all four kinds together): alternate history,
   why a place is fought over, the map decides (two powers that never fought), empires and conquest.
   Military geography (bases, chokepoints, no-fly zones, routes) from public, sourced facts.
-- Trials (0): why a place is called that, a journey at true scale, flags.
+- Trials (1 in 14, flags only): why a place is called that and a journey at true scale are 0; flag lookalikes 1.
 
 The mix counts only Shorts made from 9 Dec 2026 (`mixSince`), so the proven formats run from day one; a format
 whose first 3 Shorts all stay under 700 views at 48 h pauses at once (`earlyStop`, owner 2026-12-08: "I don't

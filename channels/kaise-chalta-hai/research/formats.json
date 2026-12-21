@@ -9,8 +9,8 @@
   "strict": {
     "since": "2026-12-19",
     "final": "2026-12-21",
-    "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix.",
-    "picks": "how_it_works: Narmada (51K on Facebook), oil pump 2,245, Vande Bharat snow 1,704; famous_inside: Haji Ali 3,514 (our best Short anywhere), Amul 1,442; film_vs_real: 3 of 3 at 1,226-1,265 and the best Facebook Reel (559). Dropped why_shaped (3 of 4 under 450) and danger_mechanism.",
+    "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix. Mix changed by the owner the same evening (mixNote).",
+    "picks": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: how_it_works 6, famous_inside 5 (landmarks and famous Indian brand factories), defence_inside 2 (inside view only), film_vs_real 1; every other format 0. Replaces the morning's final mix.",
     "earlier": "owner 2026-12-18: Facebook momentum. The Narmada bridge Reel got 51K views (95 follows) and Vande Bharat in snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named Indian structures (Haji Ali, oil pump, Narmada, Vande Bharat snow, Howrah). Strict mix, no experimenting: push what works.",
     "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
   },
@@ -122,8 +122,8 @@
         }
       ],
       "_why": "how-it-works-everyday: n=32 on 5 channels, median ~39K, 6% over 1M; works when the thing has stakes or a famous name (airplane fly 3.7M), not for a neutral object (pen, lock, toaster ~1K). Kept core for machines with stakes; plain everyday objects are test (families.json, 2026-12-09)",
-      "mix": 7,
-      "rules": "Only big, named Indian infrastructure and giant machines (bridges, bullet train, Vande Bharat, metro, tunnels, dams, ports, oil, mines, steel). Frame 0 shows the one fact that looks wrong (the pillar that sinks on purpose). Never an everyday gadget, a brand, a body machine or defence.",
+      "mix": 6,
+      "rules": "Only big, named Indian infrastructure and giant machines (bridges, bullet train, Vande Bharat, metro, tunnels, dams, ports, oil, mines, steel). Frame 0 shows the one fact that looks wrong (the pillar that sinks on purpose). Never an everyday gadget, a brand, a body machine or defence. The impossible-looking moment first (a pillar poured in a flowing river, a dam built in a river, water kept out of a tunnel under the sea, Vande Bharat in a flood); railway 'kyun' questions (the plate between the rails, pointed ballast) may be the title (owner, 2026-12-21).",
       "lanes": [
         "infra"
       ],
@@ -132,7 +132,7 @@
         "known"
       ],
       "earlyStopOverride": true,
-      "_mixWhy": "owner 2026-12-18: Facebook momentum. The Narmada bridge Reel got 51K views (95 follows) and Vande Bharat in snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named Indian structures (Haji Ali, oil pump, Narmada, Vande Bharat snow, Howrah). Strict mix, no experimenting: push what works."
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 6 in 14 (-1): the highest demand and the most crowded; only the impossible-looking moment breaks out (a pillar poured in a flowing river 331-516K, a dam built in a river 214K in 1 day, a tunnel under the sea 108K)."
     },
     {
       "id": "invention_story",
@@ -369,16 +369,17 @@
       ],
       "_why": "famous-names-factories: n=34 on 3 channels, median ~20K pooled, 9% over 1M; the hits are all famous Indian names (Howrah 3.2M, Haji Ali 1.2M, Kosi 811K, Parle-G 640K, Janjira 383K) while anonymous factories and foreign bridges sit at 3-50K (families.json, 2026-12-09). A factory story explains the process, never advertises the brand",
       "mix": 5,
-      "rules": "Only famous Indian landmarks and structures with an engineering secret (Haji Ali, Howrah, Chenab, Statue of Unity, a sea fort, a stepwell). Never a brand or a company's product (Amul, Parle-G).",
+      "rules": "Famous Indian landmarks and structures with an engineering secret (Haji Ali, Howrah, Statue of Unity, a sea fort, a stepwell), and since 2026-12-21 (owner) a famous Indian brand's factory and how it makes it at scale (Parle-G, Amul), lane 'factory'. Skip Chenab unless the angle is new. Never an ad, a price or a business story.",
       "lanes": [
         "famous",
-        "infra"
+        "infra",
+        "factory"
       ],
       "fame": [
         "famous"
       ],
       "earlyStopOverride": true,
-      "_mixWhy": "owner 2026-12-18: Facebook momentum. The Narmada bridge Reel got 51K views (95 follows) and Vande Bharat in snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named Indian structures (Haji Ali, oil pump, Narmada, Vande Bharat snow, Howrah). Strict mix, no experimenting: push what works."
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 5 in 14 (kept): our best (median 2,478, 18 likes per 1K); Statue of Unity 1M, Howrah 726K, the Parle-G factory 762K; Chenab is saturated."
     },
     {
       "id": "film_vs_real",
@@ -418,9 +419,9 @@
         }
       ],
       "_why": "film-myth: n=6 on 2 channels, median ~900K, 50% over 1M (families.json, 2026-12-09). Never uses film footage or stills; we rebuild the moment ourselves",
-      "mix": 2,
+      "mix": 1,
       "rules": "One a week: a famous Hindi film scene tested against the real mechanism.",
-      "_mixWhy": "owner 2026-12-18: Facebook momentum. The Narmada bridge Reel got 51K views (95 follows) and Vande Bharat in snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named Indian structures (Haji Ali, oil pump, Narmada, Vande Bharat snow, Howrah). Strict mix, no experimenting: push what works.",
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 1 in 14 (-1): our own are steady (~1.25K, 3 subs) but almost nobody searches it in Hindi.",
       "earlyStopOverride": true
     },
     {
@@ -461,9 +462,11 @@
         }
       ],
       "_why": "defence-inside: n=49 on 6 channels, median ~30K pooled, 12% over 1M (Alloy3D 1.2-1.6M on 6.8K subscribers; 3D Eye 1.4-4.1M) (families.json, 2026-12-09). Owner approved 2026-12-09: how it works inside only, never making, modifying or using a weapon, never gore",
-      "mix": 0,
-      "_mixWhy": "owner 2026-12-18: Facebook momentum. The Narmada bridge Reel got 51K views (95 follows) and Vande Bharat in snow 2.7K, every other Reel a few hundred; on YouTube too the top five are big named Indian structures (Haji Ali, oil pump, Narmada, Vande Bharat snow, Howrah). Strict mix, no experimenting: push what works."
+      "mix": 2,
+      "_mixWhy": "owner 2026-12-21 evening, after a live YouTube demand check: 2 in 14 (+2), inside view only: BrahMos 141K, an ejection seat 56K in 5 days; ours had the best stayed (59%). Reverses the 2026-12-19 infra-only plan by the owner's choice.",
+      "earlyStopOverride": true,
+      "rules": "Inside view only (profile.md): how a named Indian defence machine works (BrahMos, the Tejas ejection seat, INS Vikrant's arresting wire), from public, sourced facts. Never combat, a target, an enemy, a strike, a threat or glorification."
     }
   ],
-  "mixNote": "owner 2026-12-21: final formats, per 14 Shorts: how_it_works 7, famous_inside 5, film_vs_real 2. how_it_works: Narmada (51K on Facebook), oil pump 2,245, Vande Bharat snow 1,704; famous_inside: Haji Ali 3,514 (our best Short anywhere), Amul 1,442; film_vs_real: 3 of 3 at 1,226-1,265 and the best Facebook Reel (559). Dropped why_shaped (3 of 4 under 450) and danger_mechanism."
+  "mixNote": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: how_it_works 6, famous_inside 5 (landmarks and famous Indian brand factories), defence_inside 2 (inside view only), film_vs_real 1; every other format 0. Replaces the morning's final mix."
 }

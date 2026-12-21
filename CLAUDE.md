@@ -137,11 +137,12 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   per 14), a `length` ([min, max] s, over the channel's length setting), a `group` and `rules`; the planner
   takes the most-behind format from `state.formats_due` (`generator/formats.py`), with group caps over the last
   14 Shorts: war at most 3, trial at most 1. **Final mixes** (owner, 2026-12-21; every active channel strict, only
-  the owner changes them; every other format `mix` 0): geography `what_if_world` 6, `map_experiment` 4,
-  `maps_through_time` 4 (its war and trial formats off); How Tech `machine_works` 8, `tech_icons` 6; Naksha Bharat
-  (owner, 2026-12-21 evening, after a live demand check) `every_state` 4 (pop subjects only, `fame: ["famous"]`),
-  `what_if_swap` 3, `india_and_world` 3, `borders_strategy` 2, `size_battle` 2; Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5,
-  `film_vs_real` 2. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
+  the owner changes them; every other format `mix` 0): (all four reset the same evening after a live YouTube demand check)
+  geography `maps_through_time` 5, `what_if_world` 4 ("every country" only), `map_experiment` 3, `every_continent` 1,
+  `flag_lookalikes` 1 (the trial slot; war formats off); How Tech `machine_works` 8, `tech_icons` 4 (chips first),
+  `gadget_inside` 2 (mechanical parts only); Naksha Bharat `every_state` 4 (pop subjects only, `fame: ["famous"]`),
+  `what_if_swap` 3, `india_and_world` 3, `borders_strategy` 2, `size_battle` 2; Kaise Chalta Hai `how_it_works` 6,
+  `famous_inside` 5 (landmarks and famous Indian brand factories), `defence_inside` 2 (inside view only), `film_vs_real` 1. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
   checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
   `mixSince` counts only Shorts from a date; `earlyStop` pauses a format whose first 3 Shorts since then all
   stay under 700 views at 48 h (owner: "I don't want my views to go down"); `earlyStopOverride` on a format resumes it

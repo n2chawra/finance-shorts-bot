@@ -10,9 +10,11 @@ sourced `facts` entry; one narrator; captions of every word.
   60-80 s, and every one stopped at the first test batch (about 1,000-1,400 views). Each Short is now one
   format from `research/formats.json`, picked by the planner from `state.formats_due` (the most-behind one
   first). Its share of every 14 Shorts (`mix`), its length (`length`) and its `rules` come from that file.
-- **Topic kinds (the final mix per 14 Shorts, owner, 2026-12-21):** what if world 6, map experiment 4, maps
-  through time 4. Every other format (your country, shape play, why shaped, every continent, the war formats,
-  the trials) is mix 0 and gets no Shorts. The channel is strict (`research/formats.json` `strict`): no category
+- **Topic kinds (mix per 14 Shorts, owner, 2026-12-21 evening, after a live YouTube demand check):** maps through
+  time 5, what if world 4 (only "what if every country ___"; never "the world becomes one country" or Earth physics),
+  map experiment 3 (rules the niche's originator hasn't done), every continent 1 (true-size comparisons too), flag
+  lookalikes 1 (the trial slot). Every other format (your country, shape play, why shaped, the war formats, the other
+  trials) is mix 0 and gets no Shorts. The channel is strict (`research/formats.json` `strict`): no category
   verdict, early stop or weekly test changes these numbers; only the owner does. The other formats' sections below
   stay as reference.
 - **True:** every figure and claim is a sourced fact (area, distance, population, date, count) or computed
