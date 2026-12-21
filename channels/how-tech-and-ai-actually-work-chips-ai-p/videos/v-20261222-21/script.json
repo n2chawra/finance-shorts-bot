@@ -1,0 +1,888 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 51873,
+  "story": "machine_works",
+  "shape": "reveal",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 70,
+    "look": {
+      "stage": "field",
+      "header": "neon",
+      "holder": "box",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "One shaft or two computers: which would you trust to keep the blades apart?",
+  "feed_id": "2026-12-21-chinook-rotors-mesh",
+  "facts": [
+    {
+      "label": "Rotor diameter, feet",
+      "value": 60,
+      "unit": "count",
+      "source": "Boeing",
+      "url": "https://www.boeing.com/defense/military-rotorcraft/h-47-chinook",
+      "as_of": "2026-12-21",
+      "latest": true,
+      "checked": "2026-12-21"
+    },
+    {
+      "label": "Power of each Honeywell T55 engine, shaft horsepower",
+      "value": 4777,
+      "unit": "count",
+      "source": "Boeing",
+      "url": "https://www.boeing.com/defense/military-rotorcraft/h-47-chinook",
+      "as_of": "2026-12-21",
+      "latest": true,
+      "checked": "2026-12-21"
+    },
+    {
+      "label": "Useful load, pounds",
+      "value": 27700,
+      "unit": "count",
+      "source": "Boeing",
+      "url": "https://www.boeing.com/defense/military-rotorcraft/h-47-chinook",
+      "as_of": "2026-12-21",
+      "latest": true,
+      "checked": "2026-12-21"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 2.0,
+    "words": "Why no *crash?*",
+    "tag": "Chinook",
+    "angle": "question",
+    "references": [
+      {
+        "id": "XgyhUZ2wYGg",
+        "views": 25677,
+        "what": "why a Chinook's blades don't collide"
+      }
+    ],
+    "pattern": "the reference explains the blade timing; ours looks down on our 3D Chinook with the overlap lit and two blades crossing"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "The Chinook's two rotors overlap, and the blades never touch.",
+      "events": {
+        "chinooks": {
+          "word": "Chinook's"
+        },
+        "rotors": {
+          "word": "rotors"
+        },
+        "overlap": {
+          "word": "overlap"
+        },
+        "blades": {
+          "word": "blades"
+        },
+        "never": {
+          "word": "never"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "above a hovering Chinook over a green valley, looking down on its two overlapping rotor discs"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "top"
+          },
+          {
+            "at": "overlap",
+            "size": "close",
+            "on": "overlap"
+          },
+          {
+            "at": "never",
+            "size": "medium",
+            "on": "top"
+          }
+        ],
+        "moments": [
+          {
+            "at": "chinooks",
+            "what": "the Chinook hovers, both rotors turning, its name writing on"
+          },
+          {
+            "at": "rotors",
+            "what": "the front disc glows cyan and the rear disc red"
+          },
+          {
+            "at": "overlap",
+            "what": "the shared patch over the middle of the body lights yellow as the camera drops toward it"
+          },
+          {
+            "at": "blades",
+            "what": "a yellow front blade sweeps into the overlap just as a red rear blade leaves it"
+          },
+          {
+            "at": "never",
+            "what": "the camera eases back, the blades still crossing in turn"
+          }
+        ],
+        "things": [
+          "Chinook",
+          "front rotor",
+          "rear rotor",
+          "overlap patch",
+          "green valley"
+        ],
+        "fig": {},
+        "shows": "The Chinook's two rotor discs overlap over its body, and a front blade sweeps into the shared patch just as a rear blade leaves it."
+      }
+    },
+    {
+      "id": "promise",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Blades from both rotors take turns through the same patch of sky, each slipping in just as the other's slips out.",
+      "events": {
+        "blades": {
+          "word": "Blades"
+        },
+        "turns": {
+          "word": "turns"
+        },
+        "patch": {
+          "word": "patch"
+        },
+        "slipping": {
+          "word": "slipping"
+        },
+        "out": {
+          "word": "out"
+        },
+        "sky": {
+          "word": "sky"
+        },
+        "others": {
+          "word": "other's"
+        }
+      },
+      "params": {
+        "component": "Weave",
+        "place": [
+          "close over the Chinook's spine, the overlap seen from just above the blades"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "overlap"
+          },
+          {
+            "at": "patch",
+            "size": "close",
+            "on": "overlap"
+          },
+          {
+            "at": "out",
+            "size": "medium",
+            "on": "overlap"
+          }
+        ],
+        "moments": [
+          {
+            "at": "blades",
+            "what": "one front blade is painted yellow, one rear blade red"
+          },
+          {
+            "at": "turns",
+            "what": "the rotors slow so the weave reads"
+          },
+          {
+            "at": "patch",
+            "what": "the shared patch lights under them"
+          },
+          {
+            "at": "sky",
+            "what": "the camera tilts so the valley shows far below the patch"
+          },
+          {
+            "at": "slipping",
+            "what": "the yellow front blade swings into the patch"
+          },
+          {
+            "at": "others",
+            "what": "the red rear blade lights brighter as it nears the patch's edge"
+          },
+          {
+            "at": "out",
+            "what": "the red rear blade swings out of it, a gap always between them"
+          }
+        ],
+        "things": [
+          "front blade",
+          "rear blade",
+          "overlap patch",
+          "rotor hubs"
+        ],
+        "fig": {},
+        "shows": "Slowed down, a yellow front blade swings into the overlap patch while a red rear blade swings out of it, a gap always between them."
+      }
+    },
+    {
+      "id": "discs",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Each disc is {fact1} feet across, spinning opposite ways, and the strangest part is what keeps them in time.",
+      "events": {
+        "disc": {
+          "word": "disc"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "opposite": {
+          "word": "opposite"
+        },
+        "strangest": {
+          "word": "strangest"
+        },
+        "time": {
+          "word": "time"
+        },
+        "spinning": {
+          "word": "spinning"
+        },
+        "keeps": {
+          "word": "keeps"
+        }
+      },
+      "params": {
+        "component": "Discs",
+        "place": [
+          "beside the hovering Chinook, a measuring tape stretched across its front disc"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "whole"
+          },
+          {
+            "at": "strangest",
+            "size": "medium",
+            "on": "near"
+          }
+        ],
+        "moments": [
+          {
+            "at": "disc",
+            "what": "a tape unrolls across the front disc from tip to tip"
+          },
+          {
+            "at": "feet",
+            "what": "the diameter lands on the tape"
+          },
+          {
+            "at": "spinning",
+            "what": "both discs spin up, their blades blurring"
+          },
+          {
+            "at": "opposite",
+            "what": "curved arrows draw on above both hubs, the front cyan one way, the rear red the other"
+          },
+          {
+            "at": "strangest",
+            "what": "a big ? lights over the spine between the hubs as the camera pushes in, the drive hidden under the skin"
+          },
+          {
+            "at": "keeps",
+            "what": "the ? pulses and a faint line runs between the two hubs"
+          },
+          {
+            "at": "time",
+            "what": "the camera has pushed in over the spine, the blades still crossing in turn"
+          }
+        ],
+        "things": [
+          "Chinook",
+          "front rotor",
+          "measuring tape",
+          "turn arrows",
+          "rear rotor"
+        ],
+        "fig": {
+          "dia": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "question",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Get one blade there a moment early and they'd hit. So what keeps time, with no computer watching?",
+      "events": {
+        "early": {
+          "word": "early"
+        },
+        "hit": {
+          "word": "hit"
+        },
+        "time": {
+          "word": "time"
+        },
+        "computer": {
+          "word": "computer"
+        },
+        "watching": {
+          "word": "watching"
+        },
+        "blade": {
+          "word": "blade"
+        }
+      },
+      "params": {
+        "component": "Timing",
+        "place": [
+          "the overlap again, now with a ghost of what happens if a blade comes early"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "overlap"
+          },
+          {
+            "at": "hit",
+            "size": "close",
+            "on": "overlap"
+          },
+          {
+            "at": "watching",
+            "size": "medium",
+            "on": "overlap"
+          }
+        ],
+        "moments": [
+          {
+            "at": "blade",
+            "what": "one front blade lights yellow as it nears the overlap"
+          },
+          {
+            "at": "early",
+            "what": "a ghost front blade swings in early, toward the rear blade"
+          },
+          {
+            "at": "hit",
+            "what": "a red flash where the ghost would hit, then it fades"
+          },
+          {
+            "at": "time",
+            "what": "the ? over the spine pulses"
+          },
+          {
+            "at": "computer",
+            "what": "a ghost chip appears over the hub, crossed out, and fades"
+          },
+          {
+            "at": "watching",
+            "what": "the real blades keep crossing cleanly, the ? still over the spine"
+          }
+        ],
+        "things": [
+          "ghost blade",
+          "rear blade",
+          "overlap patch"
+        ],
+        "fig": {}
+      }
+    },
+    {
+      "id": "engines",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "Instead, both engines, {fact2} horsepower each, feed one combining gearbox at the back.",
+      "events": {
+        "instead": {
+          "word": "Instead"
+        },
+        "engines": {
+          "word": "engines"
+        },
+        "feed": {
+          "word": "feed"
+        },
+        "gearbox": {
+          "word": "gearbox"
+        },
+        "back": {
+          "word": "back"
+        },
+        "horsepower": {
+          "word": "horsepower"
+        },
+        "power": {
+          "word": 5
+        }
+      },
+      "params": {
+        "component": "Engines",
+        "place": [
+          "the Chinook's tail end in x-ray: two engines on the aft pylon and the combining gearbox between them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "aft"
+          },
+          {
+            "at": "feed",
+            "size": "close",
+            "on": "aft"
+          }
+        ],
+        "moments": [
+          {
+            "at": "instead",
+            "what": "the ? drops and the skin turns to x-ray"
+          },
+          {
+            "at": "engines",
+            "what": "both engine pods glow amber"
+          },
+          {
+            "at": "power",
+            "what": "the power figure starts counting up beside the engines"
+          },
+          {
+            "at": "horsepower",
+            "what": "the power figure stamps onto each engine's data plate"
+          },
+          {
+            "at": "feed",
+            "what": "their shafts light, turning into the middle"
+          },
+          {
+            "at": "gearbox",
+            "what": "the combining gearbox between them lights amber"
+          },
+          {
+            "at": "back",
+            "what": "the aft rotor's shaft lights above it, the rear rotor turning"
+          }
+        ],
+        "things": [
+          "engine pods",
+          "engine shafts",
+          "combining gearbox",
+          "aft rotor shaft"
+        ],
+        "fig": {
+          "hp": "{fact2}"
+        },
+        "shows": "In x-ray, both engines glow and their shafts turn into one combining gearbox between them, which turns the rear rotor above it.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "shaft",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Out of it, one long shaft runs along the Chinook's spine to the front rotor.",
+      "events": {
+        "long": {
+          "word": "long"
+        },
+        "shaft": {
+          "word": "shaft"
+        },
+        "spine": {
+          "word": "spine"
+        },
+        "front": {
+          "word": "front"
+        }
+      },
+      "params": {
+        "component": "Shaft",
+        "place": [
+          "along the top of the Chinook in x-ray, the synchronising shaft from the rear gearbox to the front"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "aft"
+          },
+          {
+            "at": "shaft",
+            "size": "medium",
+            "on": "spineF"
+          }
+        ],
+        "moments": [
+          {
+            "at": "long",
+            "what": "the shaft lights cyan out of the gearbox"
+          },
+          {
+            "at": "shaft",
+            "what": "its collars turn, a glow running forward along it"
+          },
+          {
+            "at": "spine",
+            "what": "the camera follows the glow forward along the spine"
+          },
+          {
+            "at": "front",
+            "what": "the glow reaches the front gearbox, which lights, and the front rotor turns lit"
+          }
+        ],
+        "things": [
+          "synchronising shaft",
+          "shaft collars",
+          "front gearbox",
+          "front rotor"
+        ],
+        "fig": {},
+        "shows": "A glow runs out of the rear gearbox along the turning shaft on the Chinook's spine and into the front gearbox, which turns the front rotor."
+      }
+    },
+    {
+      "id": "locked",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Both rotors hang off that one shaft, so neither can speed up or slow down alone, even lifting up to {fact3} pounds of fuel, crew and cargo.",
+      "events": {
+        "both": {
+          "word": "Both"
+        },
+        "shaft": {
+          "word": "shaft"
+        },
+        "neither": {
+          "word": "neither"
+        },
+        "speed": {
+          "word": "speed"
+        },
+        "slow": {
+          "word": "slow"
+        },
+        "alone": {
+          "word": "alone"
+        },
+        "pounds": {
+          "word": "pounds"
+        },
+        "lifting": {
+          "word": "lifting"
+        },
+        "crew": {
+          "word": "crew"
+        },
+        "cargo": {
+          "word": "cargo"
+        },
+        "up": {
+          "word": "up",
+          "nth": 2
+        },
+        "load": {
+          "word": 22
+        }
+      },
+      "params": {
+        "component": "Locked",
+        "place": [
+          "the whole Chinook in x-ray from above and to the side, both rotors and the shaft between them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "wholeLow"
+          },
+          {
+            "at": "lifting",
+            "size": "medium",
+            "on": "plate"
+          }
+        ],
+        "moments": [
+          {
+            "at": "both",
+            "what": "both rotors and the shaft light together"
+          },
+          {
+            "at": "shaft",
+            "what": "the shaft flashes white"
+          },
+          {
+            "at": "neither",
+            "what": "the rotors spin up together"
+          },
+          {
+            "at": "speed",
+            "what": "both speed up in step, the blades still crossing cleanly"
+          },
+          {
+            "at": "slow",
+            "what": "both slow down in step"
+          },
+          {
+            "at": "alone",
+            "what": "a ghost rear rotor tries to spin faster on its own and snaps back into step"
+          },
+          {
+            "at": "lifting",
+            "what": "the whole helicopter rises a little as the camera glides down level with the cabin side"
+          },
+          {
+            "at": "up",
+            "what": "the useful-load plate on the fuselage side lights amber"
+          },
+          {
+            "at": "load",
+            "what": "the load figure starts counting up on the useful-load plate"
+          },
+          {
+            "at": "pounds",
+            "what": "the figure lands on the useful-load plate"
+          },
+          {
+            "at": "crew",
+            "what": "crew seats light inside the x-ray cabin"
+          },
+          {
+            "at": "cargo",
+            "what": "cargo pallets light on the cabin floor beside fuel cells under it"
+          },
+          {
+            "at": "fuel",
+            "what": "the side sponsons, its fuel tanks, light amber"
+          }
+        ],
+        "things": [
+          "front rotor",
+          "rear rotor",
+          "synchronising shaft",
+          "useful-load plate",
+          "cabin seats",
+          "cargo pallets"
+        ],
+        "fig": {
+          "load": "{fact3}"
+        },
+        "shows": "When the shaft speeds up or slows down, both rotors change speed together and the blades keep the same gap; a useful-load plate on the fuselage lights with the figure as the crew seats, cargo pallets and fuel cells light inside."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "If one engine quits, the other still turns both rotors through that shaft, in step. And the few times the shaft itself has failed on a Chinook, it was a disaster.",
+      "events": {
+        "engine": {
+          "word": "engine"
+        },
+        "quits": {
+          "word": "quits"
+        },
+        "both": {
+          "word": "both"
+        },
+        "step": {
+          "word": "step"
+        },
+        "failed": {
+          "word": "failed"
+        },
+        "disaster": {
+          "word": "disaster"
+        },
+        "chinook": {
+          "word": "Chinook"
+        },
+        "few": {
+          "word": "few"
+        },
+        "shaft": {
+          "word": "shaft"
+        },
+        "itself": {
+          "word": "itself"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the Chinook flying over the valley with an orange container slung under it, the drive train in x-ray"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "whole"
+          },
+          {
+            "at": "failed",
+            "size": "close",
+            "on": "whole"
+          }
+        ],
+        "moments": [
+          {
+            "at": "engine",
+            "what": "one engine glows"
+          },
+          {
+            "at": "quits",
+            "what": "the port engine goes dark, a red tag flashing on it"
+          },
+          {
+            "at": "both",
+            "what": "the other engine glows brighter, its power running through the gearbox and along the shaft to both rotors"
+          },
+          {
+            "at": "shaft",
+            "what": "the power glows along the shaft to the front rotor"
+          },
+          {
+            "at": "step",
+            "what": "the blades keep weaving in the overlap"
+          },
+          {
+            "at": "itself",
+            "what": "the shaft alone stays lit as the rest of the drive train dims"
+          },
+          {
+            "at": "failed",
+            "what": "a red crack lights across the shaft on the spine and its glow stops"
+          },
+          {
+            "at": "few",
+            "what": "the drive train dims toward the shaft on the spine, still glowing"
+          },
+          {
+            "at": "chinook",
+            "what": "the whole drive train dims except the cracked shaft, flashing red"
+          },
+          {
+            "at": "disaster",
+            "what": "above the crack, the two blades drift toward each other in the overlap, freezing a hair apart under a red flash"
+          }
+        ],
+        "things": [
+          "Chinook",
+          "dark engine",
+          "lit engine",
+          "synchronising shaft",
+          "overlap patch"
+        ],
+        "fig": {},
+        "shows": "One engine goes dark and the other's power still runs through the gearbox and shaft to both rotors, which keep weaving; then a red crack lights on the shaft and the blades drift toward each other in the overlap."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "One shaft or two computers: which would you trust? On the Chinook, the blades cross again.",
+      "events": {
+        "shaft": {
+          "word": "shaft"
+        },
+        "computers": {
+          "word": "computers"
+        },
+        "trust": {
+          "word": "trust"
+        },
+        "blades": {
+          "word": "blades"
+        },
+        "cross": {
+          "word": "cross"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "above the hovering Chinook over the green valley again"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "top"
+          },
+          {
+            "at": "trust",
+            "size": "wide",
+            "on": "top"
+          },
+          {
+            "at": "cross",
+            "size": "medium",
+            "on": "top"
+          }
+        ],
+        "moments": [
+          {
+            "at": "shaft",
+            "what": "the shaft glows along the spine"
+          },
+          {
+            "at": "computers",
+            "what": "two ghost chips appear over the hubs and fade"
+          },
+          {
+            "at": "trust",
+            "what": "the camera rises above the rotors"
+          },
+          {
+            "at": "blades",
+            "what": "the front and rear discs light"
+          },
+          {
+            "at": "cross",
+            "what": "the camera settles back to the hook's view from above as a blade sweeps into the overlap, the hook's first frame"
+          }
+        ],
+        "things": [
+          "Chinook",
+          "synchronising shaft",
+          "ghost chips",
+          "overlap patch"
+        ],
+        "fig": {}
+      }
+    }
+  ]
+}
