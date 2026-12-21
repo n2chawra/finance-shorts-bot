@@ -6,7 +6,7 @@
   "minViews48h": 700,
   "note": "owner 2026-12-09 (as geography 2026-12-08): a format whose first 3 Shorts since mixSince all stay under 700 views at 48 h pauses (generator/formats.py early_stops); the owner resumes it with earlyStopOverride: true on the format"
  },
- "mixNote": "owner 2026-12-09: since 5 Dec every How Tech Short was a machine or vehicle. Machines get a reliable ~1.2K views but cap at ~1.7K (Paris Metro 1,743), the channel promises chips, AI and phones, and the long videos on chips and AI find no viewers, so the Shorts get fixed quotas per 14: machine_works 5 (famous named machines first: Ducati, Mazda, Boeing did best), gadget_inside 3 (phones, gadgets, consoles with a part that moves; everyday objects), ai_robots 3 (AI you can watch move: robots, self-driving cars), tech_icons 3 (famous brand hardware; our own: NVIDIA's first chip 1,502 views, brick phone 1,417, Tesla battery can 1,250, Dyson 1,227, DLSS 1,021). invention_story, zoom_inside and ai_skit go to 0 (zoom_inside 0.15x and invention_story 0.20x of the channel's median); they stay for long-video cuts and later tests.",
+ "mixNote": "owner 2026-12-21: final formats, per 14 Shorts: machine_works 8, tech_icons 6. machine_works: famous named machines (Paris Metro 1,790, Maglev 1,460, Crossrail 1,450; the market's breakouts are machines cut open); tech_icons: famous brand hardware (Koenigsegg 2,245, IBM hard drive 1,533 and the best Facebook Reel). Dropped ai_robots (3 of 3 under 200 views), gadget_inside, invention_story, zoom_inside.",
  "seen": [],
  "formats": [
   {
@@ -51,10 +51,10 @@
     }
    ],
    "_why": "machines-vehicles Shorts: 630 videos, 21% hits, but crowded (24 channels in 30 days); kept to tech machines",
-   "mix": 0,
+   "mix": 8,
    "rules": "A famous, named machine or vehicle first: a brand or model people know (Ducati's Desmo, Mazda's rotary, Boeing's 737 MAX, the Paris Metro did best for us); a generic or obscure machine (a canal lock, a truck gearbox) comes last. Name the machine in the first line and keep its moving part on screen; one mechanism per Short.",
-   "retired": true,
-   "retiredWhy": "category verdict kill (2026-12-15, improvement/categories.py): 4 Shorts since 2026-12-10, no breakout, median 48 h views 456 vs the channel baseline 1,144, vs similar length 0.42 vs 0.57. Its mix 5 moved: tech_icons +4 (best proof among live formats: our NVIDIA chip 1,502, brick phone 1,417, Tesla battery 1,250, Dyson 1,227 views), ai_robots +1; no format is a keeper yet"
+   "earlyStopOverride": true,
+   "revived": "owner 2026-12-21: back as a final format (famous named machines were the channel's steadiest Shorts)"
   },
   {
    "id": "gadget_inside",
@@ -80,7 +80,7 @@
     }
    ],
    "_why": "owner, 2026-12-05: core for everyday objects (elevator, car key, toilet flush, outlet, zipper, lock, fridge), the mass-reach bet: the niche's biggest Shorts are outlets 77M and starter motors 280M. Was low (gadget-inside Shorts 0.72x, median 1.7K in the 18 Nov scan). Refocused 2026-12-09 (owner): phones, gadgets and consoles with a part that moves first, everyday objects second, so the channel's phone promise is kept.",
-   "mix": 3,
+   "mix": 0,
    "rules": "Phones, gadgets and consoles with a part that visibly moves: camera OIS, the haptic motor, a foldable's hinge, AirPods, controller triggers, PS5 cooling, Joy-Con rails; or an everyday object nearly everyone has used (elevator, car key, zipper, lock, outlet). The moving part is the picture and the payoff; never a software-only or invisible-signal story."
   },
   {
@@ -121,7 +121,7 @@
     }
    ],
    "_why": "owner 2026-12-09: the channel promises AI, but AI told as signals (DLSS, Face ID dots) found no viewers; AI shown through a machine that moves is the bridge from our machine audience. Robot and self-driving Shorts reach millions in the niche scans (the self-driving skit 8.4M, BMW's robots 7.5M).",
-   "mix": 4,
+   "mix": 0,
    "rules": "The AI is shown through something physically moving: humanoid robot hands (Optimus, Atlas), Waymo's spinning lidar, a robot vacuum mapping a room, warehouse robots, data-centre robot arms. Name the real machine and its maker. Never an invisible-signal-only payoff: the machine moves on screen in the payoff beat. No speculation about AI taking over; what it does, sourced."
   },
   {
@@ -170,8 +170,9 @@
     }
    ],
    "_why": "owner 2026-12-09: the brand names did best of our non-machine Shorts (NVIDIA's first chip 1,502 views, brick phone 1,417, Tesla battery can 1,250, Dyson 1,227, DLSS 1,021) and keep the chips/AI/phones promise; brand-hardware Shorts break out in the niche scans (Tesla Roadster 13.5M, the bent iPhone 11.8M, NVIDIA's first chip 1.78M on 29.8K subscribers).",
-   "mix": 7,
-   "rules": "A brand everyone has heard of (NVIDIA, SpaceX's booster catch or Starship, ASML, Apple, Tesla, Sony) and a part of its hardware that moves on screen: the brand + the moving part, never a pure-signal or business-only story (no stock price, no lawsuit). Name the brand and the product in the first line."
+   "mix": 6,
+   "rules": "A brand everyone has heard of (NVIDIA, SpaceX's booster catch or Starship, ASML, Apple, Tesla, Sony) and a part of its hardware that moves on screen: the brand + the moving part, never a pure-signal or business-only story (no stock price, no lawsuit). Name the brand and the product in the first line.",
+   "earlyStopOverride": true
   },
   {
    "id": "invention_story",
@@ -346,5 +347,12 @@
    ],
    "_why": "internet-and-networks long: 32% hits, 1 channel in 30 days (a gap); thin data (15 videos)"
   }
- ]
+ ],
+ "strict": {
+  "since": "2026-12-21",
+  "final": "2026-12-21",
+  "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix.",
+  "picks": "machine_works: famous named machines (Paris Metro 1,790, Maglev 1,460, Crossrail 1,450; the market's breakouts are machines cut open); tech_icons: famous brand hardware (Koenigsegg 2,245, IBM hard drive 1,533 and the best Facebook Reel). Dropped ai_robots (3 of 3 under 200 views), gadget_inside, invention_story, zoom_inside.",
+  "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
+ }
 }

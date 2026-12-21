@@ -25,6 +25,10 @@ profile describes the channel, and where they differ about the channel, the prof
 
 ## The weekly loop (owner, 2026-11-12)
 The Shorts improve themselves one tested change at a time, with no owner review in between.
+- **Off on every active channel since 2026-12-21** (owner: testing and judging are over). Each one's
+  `research/formats.json` is `strict` (Kaise Chalta Hai since 2026-12-18; `scripts/guard.py` enforces it): no
+  challenger, no category verdict, no early stop, no new format, and only the owner changes the mix. Lessons, fixes
+  and the topic feed go on as always. The rest of this section stays for a channel that isn't strict.
 - **One champion, one challenger.** The champion is the channel's current recipe
   (`channels/<channel>/prompts/recipe.md`, its pack and the writer's contract). At most one Shorts experiment runs (`scripts/guard.py`
   blocks a second): half the Shorts get the challenger. Long videos have their own, separate test.
@@ -51,7 +55,8 @@ The Shorts improve themselves one tested change at a time, with no owner review 
   the baseline's median views, +0.10 vs similar length, or 1.7 shares per 1,000 views), `kill` (no breakout,
   views and vs similar at or under the baseline) or `extend` (4 more, judged again at 8). The improver applies verdicts to
   `formats.json` (agents/improver.md 4b); a format the owner marks `adsLimited` is killed. This runs beside
-  the one Shorts challenger, not instead of it, and only the improver changes `mix`, `retired` or `length`.
+  the one Shorts challenger, not instead of it, and only the improver changes `mix`, `retired` or `length`
+  (never on a strict channel: there only the owner does).
 - **Escalation.** Three cycles in a row under 45% stayed to watch: the next challenger is a `format`
   one. Six: the improver raises one owner notification (change niche or stop) and keeps testing.
 - **Lessons from our own videos** (owner, 2026-11-12): the reviewer agent (`agents/reviewer.md`) watches

@@ -75,7 +75,9 @@ avoid in the next script. For each:
 - At most 20 lessons: drop the oldest that no video in the last 3 weeks repeated.
 - Something you think *might* help but no number shows yet (a style idea, a length, a pace) is not a
   lesson: add it to `channels/<channel>/cycle/backlog.json` as a challenger (`"from": "reviewer <DAY>"`,
-  `"kind"`, `"area"`, `"metric"`, `"test"`, `"why"`), where the weekly loop tests it.
+  `"kind"`, `"area"`, `"metric"`, `"test"`, `"why"`), where the weekly loop tests it. On a strict channel
+  (`strict` in its `research/formats.json`; every active channel since 2026-12-21) nothing is tested: put the idea
+  in your report instead of the backlog.
 - Never a lesson that contradicts the hard rules or the champion recipe; never a lesson from one
   video's taste without a number.
 

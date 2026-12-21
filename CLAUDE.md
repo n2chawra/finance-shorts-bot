@@ -17,7 +17,7 @@ from the `Channel` table; `status` setup, review, active, paused or deleting). C
 
 | Slug | Channel | Look (`channel.json` → `look`) |
 |---|---|---|
-| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); 14 formats on a mix, map experiments simulated in code |
+| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); 3 final formats (what-if worlds, map experiments simulated in code, maps through time) |
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
 | `business-documentaries-rise-and-fall-of` | Craze & Crash | hybrid documentary (`look.engine: doc`, `remotion/src/doc/`) |
 | `disasters-and-engineering-failures-expla` | Disaster Desk | investigative reconstruction (`look.kits`: three, flat, doc; `remotion/src/disaster/`) |
@@ -52,6 +52,10 @@ next run. Two earlier channels were removed this way on 2026-11-23.
 
 - **The weekly loop** (owner, 2026-11-12). Each channel's Shorts improve themselves one tested change
   a week, with no owner review (`agents/policy.md` "The weekly loop", `agents/improver.md`):
+  - **Off on every active channel since 2026-12-21** (owner: testing and judging are over). Each one's
+    `research/formats.json` is `strict` (`scripts/guard.py` `_strict`; Kaise Chalta Hai since 2026-12-18): no
+    challenger runs, no category verdict moves the mix, no early stop (`earlyStopOverride` on every kept format),
+    no new format; only the owner changes the mix. The machinery below stays for a future restart.
   - One champion recipe (`prompts/recipe.md`), at most one Shorts challenger per channel
     (`scripts/guard.py`); half the Shorts get it. Challengers come from `channels/<slug>/cycle/backlog.json`
     (research, the auditor, studies and the owner's notes feed it); cycles alternate a first-second
@@ -72,7 +76,7 @@ next run. Two earlier channels were removed this way on 2026-11-23.
     difference as a challenger. Technique only: never their words, characters or art.
   - **Categories** (owner, 2026-12-08): on a channel whose formats carry `mix`, each format is judged too
     (`improvement/categories.py` → `analysis/categories.json`): keep, kill or extend after 4 Shorts at least 3 days old (owner, 2026-12-14); the
-    improver retires killed formats and moves their mix.
+    improver retires killed formats and moves their mix. Off since 2026-12-21 (strict channels).
   - **Escalation**: three cycles under 45% stayed to watch, the next test is a format change; six, one
     owner notification (change niche or stop).
 - **True stories** (owner, 2026-11-12). A channel whose `stories` is `true` tells sourced facts about
@@ -132,12 +136,15 @@ next run. Two earlier channels were removed this way on 2026-11-23.
 - **Categories** (owner, 2026-12-08). A channel's `research/formats.json` may give each format a `mix` (Shorts
   per 14), a `length` ([min, max] s, over the channel's length setting), a `group` and `rules`; the planner
   takes the most-behind format from `state.formats_due` (`generator/formats.py`), with group caps over the last
-  14 Shorts: war at most 3, trial at most 1. The geography channel runs 14 formats this way (map experiments,
-  find-your-country, shape play, the old two, continents, maps through time, four war formats, three trials). A
-  plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
+  14 Shorts: war at most 3, trial at most 1. **Final mixes** (owner, 2026-12-21; every active channel strict, only
+  the owner changes them; every other format `mix` 0): geography `what_if_world` 6, `map_experiment` 4,
+  `maps_through_time` 4 (its war and trial formats off); How Tech `machine_works` 8, `tech_icons` 6; Naksha Bharat
+  `size_battle` 5, `india_and_world` 5, `what_if_swap` 4; Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5,
+  `film_vs_real` 2. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
   checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
   `mixSince` counts only Shorts from a date; `earlyStop` pauses a format whose first 3 Shorts since then all
-  stay under 700 views at 48 h (owner: "I don't want my views to go down"); `earlyStopOverride` on a format resumes it.
+  stay under 700 views at 48 h (owner: "I don't want my views to go down"); `earlyStopOverride` on a format resumes it
+  (set on every kept format since 2026-12-21).
 - **Never a gap.** Each channel makes its `dailyVideoTarget` Shorts a day and every ready one goes out
   in its upload slots; one long video per slot on its long days. Each format fills from its own queue,
   so a missing long video never costs a Short its slot. A long topic never needs one of our Shorts

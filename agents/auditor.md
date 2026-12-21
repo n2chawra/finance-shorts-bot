@@ -140,7 +140,9 @@ and `channelDays`) and `channels/<channel>/metrics/videos.json` (48 h views, % v
     writer and the QA reviewer use their contact sheets as the bar.
   Then add one `look` challenger to `channels/<channel>/cycle/backlog.json` for the kind of picture that
   loses the most viewers (`{"id", "kind": "look", "area", "metric": "heldAfterHook", "from": "auditor
-  <date>", "test", "why"}` with the numbers in `why`), unless one for it is already listed.
+  <date>", "test", "why"}` with the numbers in `why`), unless one for it is already listed. Skip the challenger
+  on a strict channel (`strict` in its `research/formats.json`; every active channel since 2026-12-21): nothing is
+  tested there, so the tally and `worst` are the output.
 Rules: never invent a number or a quote; say "too few videos" rather than guess; plain words, no jargon.
 The improver and planner read these files too, so a recommendation must be something a video can do.
 

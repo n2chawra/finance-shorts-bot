@@ -10,10 +10,11 @@ sourced `facts` entry; one narrator; captions of every word.
   60-80 s, and every one stopped at the first test batch (about 1,000-1,400 views). Each Short is now one
   format from `research/formats.json`, picked by the planner from `state.formats_due` (the most-behind one
   first). Its share of every 14 Shorts (`mix`), its length (`length`) and its `rules` come from that file.
-- **Topic kinds (the mix per 14 Shorts):** map experiment 1, your country 2, shape play 2, why shaped 2,
-  what if world 2, every continent 1, maps through time 1, war formats 3 at most together (alternate
-  history 1, contested 1, the map decides and empires half each), trials 1 at most (name mystery, scale
-  journey, flag lookalikes). The weekly loop's category verdicts move these numbers (`analysis/categories.json`).
+- **Topic kinds (the final mix per 14 Shorts, owner, 2026-12-21):** what if world 6, map experiment 4, maps
+  through time 4. Every other format (your country, shape play, why shaped, every continent, the war formats,
+  the trials) is mix 0 and gets no Shorts. The channel is strict (`research/formats.json` `strict`): no category
+  verdict, early stop or weekly test changes these numbers; only the owner does. The other formats' sections below
+  stay as reference.
 - **True:** every figure and claim is a sourced fact (area, distance, population, date, count) or computed
   by code (a simulation's result, a ranking, a sum). A "what if", an alternate history and "the map decides"
   are said to be thought experiments, built from real figures.
@@ -24,7 +25,7 @@ sourced `facts` entry; one narrator; captions of every word.
 ## The first second (every format)
 
 - The title's promise is the first spoken line, over the map it's about, the place or the rule named in it
-  (the running weekly test, geo-claim-hook, decides whether it is a question or a claim; follow your side).
+  (no weekly test runs since 2026-12-21: a question or a claim, whichever the title is).
 - Frame 0 already shows the odd thing, big (lessons 1 and 3); the second line gives a thing you can see,
   not a setup (lesson 2).
 - No figure in the first 3 seconds; the first figure arrives by about 10 s (by 6 s in a Short under 30 s),

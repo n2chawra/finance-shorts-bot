@@ -137,6 +137,23 @@ def test_the_mix_never_deadlocks(root: Path) -> None:
     assert formats.mix_problems(make_plan(story="a"), told("a", "b"), root) == []
 
 
+def test_a_due_format_with_no_topic_never_leaves_a_gap(root: Path) -> None:
+    """2026-12-21 (How Tech): machine_works was the only format under quota and its feed was empty, so check-plan
+    refused tech_icons and the run would have made nothing. Mix-0 formats stay refused."""
+    put(root, [fmt("machine_works", 8), fmt("tech_icons", 6), fmt("ai_robots", 0)])
+    history = told(*["tech_icons"] * 6)
+    rows = {r["id"]: r for r in formats.due(history, root, open_stories={"tech_icons", "ai_robots"})}
+    assert rows["machine_works"]["no_topic"] and not rows["machine_works"]["blocked"]
+    plan = make_plan(story="tech_icons")
+    # without the feed the old rule holds; with it, tech_icons may fill the slot
+    assert formats.mix_problems(plan, history, root)
+    assert formats.mix_problems(plan, history, root, open_stories={"tech_icons", "ai_robots"}) == []
+    assert formats.mix_problems(make_plan(story="ai_robots"), history, root, open_stories={"tech_icons", "ai_robots"})
+    # once machine_works has a topic, it is due again
+    assert formats.mix_problems(plan, history, root, open_stories={"tech_icons", "machine_works"})
+    assert formats.due(history, root, open_stories={"machine_works"})[0]["id"] == "machine_works"
+
+
 def test_state_lists_formats_due_only_for_a_mixed_channel(root: Path) -> None:
     assert "formats_due" not in run.state(root)
     put(root, MIXED)

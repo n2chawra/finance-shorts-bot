@@ -175,9 +175,12 @@ def early_stops(entries: list[dict], root: Path = ROOT) -> dict[str, str]:
     return out
 
 
-def due(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict]:
+def due(entries: list[dict], root: Path = ROOT, fmt: str = "short",
+        open_stories: set[str] | None = None) -> list[dict]:
     """Each plannable format with its share of the last MIX_WINDOW Shorts, most behind first, blocked ones last:
-    [{id, name, mix, count, deficit, blocked, why}]. Empty for a channel without `mix`."""
+    [{id, name, mix, count, deficit, blocked, why}]. Empty for a channel without `mix`. With `open_stories` (the
+    stories of the feed's usable topics), an unblocked format with none is marked `no_topic` and sorted after the
+    unblocked ones that have a topic (2026-12-21: How Tech's machine_works came back with an empty feed)."""
     if not has_mix(root, fmt):
         return []
     from .variety import story_of
@@ -201,19 +204,36 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict
             why.append("no mix share (mix 0)")
         if group in GROUP_CAPS and in_group.get(group, 0) >= GROUP_CAPS[group]:
             why.append(f"the {group} group already has {in_group[group]} of the last {MIX_WINDOW} (cap {GROUP_CAPS[group]})")
-        out.append({"id": f["id"], "name": f.get("name"), "mix": f.get("mix", 0), "count": count,
-                    "deficit": round(mix - count, 2), "blocked": bool(why), "why": "; ".join(why)})
-    return sorted(out, key=lambda r: (r["blocked"], -r["deficit"]))
+        row = {"id": f["id"], "name": f.get("name"), "mix": f.get("mix", 0), "count": count,
+               "deficit": round(mix - count, 2), "blocked": bool(why), "why": "; ".join(why)}
+        if open_stories is not None and not why and f["id"] not in open_stories:
+            row["no_topic"] = True
+            row["why"] = "no usable topic in the feed yet (research fills it); tell the next due format meanwhile"
+        row["_quota_only"] = mix > 0 and len(why) == 1 and why[0].startswith("told ")
+        out.append(row)
+    # never a gap (2026-12-21): when no unblocked format has a usable topic, a format with a mix share that is only
+    # over its quota (not mix 0, early stop or a group cap) and has a topic may fill the slot
+    if open_stories is not None and not any(not r["blocked"] and not r.get("no_topic") for r in out):
+        for r in out:
+            if r["_quota_only"] and r["id"] in open_stories:
+                r["blocked"] = False
+                r["why"] += "; over quota, but the formats due have no usable topic, so it may fill the slot"
+    for r in out:
+        r.pop("_quota_only")
+    return sorted(out, key=lambda r: (r["blocked"], bool(r.get("no_topic")), -r["deficit"]))
 
 
-def mix_due_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[str]:
+def mix_due_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short",
+                     open_stories: set[str] | None = None) -> list[str]:
     """The mix rule on a plan: its format is under quota and its group under its cap. Never deadlocks: when every
-    format is blocked (a file mid-edit, odd shares) the rule steps aside."""
-    rows = due(entries, root, fmt)
+    format is blocked (a file mid-edit, odd shares) the rule steps aside. Never a gap (2026-12-21, `open_stories`):
+    see due(); a mix-0 format stays refused."""
+    rows = due(entries, root, fmt, open_stories)
     row = next((r for r in rows if r["id"] == plan.get("story")), None)
     if row is None or not row["blocked"] or all(r["blocked"] for r in rows):
         return []
-    most = [r["id"] for r in rows if not r["blocked"]][:3]
+    free = [r for r in rows if not r["blocked"]]
+    most = [r["id"] for r in free if not r.get("no_topic")][:3] or [r["id"] for r in free][:3]
     return [f"story {row['id']!r} is over its share of the mix: {row['why']}. Tell the most-due format instead "
             f"({', '.join(most)}; state.formats_due)"]
 
@@ -433,11 +453,12 @@ def topic_open(topic: dict, root: Path = ROOT, fmt: str = "short") -> bool:
                for s in stories)
 
 
-def mix_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[str]:
+def mix_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short",
+                 open_stories: set[str] | None = None) -> list[str]:
     from improvement import arms as _arms
     from . import pack as _pack
     if fmt == "short" and has_mix(root, fmt):
-        return mix_due_problems(plan, entries, root, fmt)
+        return mix_due_problems(plan, entries, root, fmt, open_stories)
     if _pack.path(root=root).is_file():
         # the fixed run, the "personal budget" tiers and the variant system were channel #1's (2026-11-11);
         # another channel's low-tier formats are just less proven, not personal budget. Keep only the

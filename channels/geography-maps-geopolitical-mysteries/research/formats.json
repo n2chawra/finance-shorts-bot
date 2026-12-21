@@ -6,7 +6,7 @@
     "minViews48h": 700,
     "note": "owner 2026-12-08: a format whose first 3 Shorts since mixSince all stay under 700 views at 48 h pauses (generator/formats.py early_stops); the owner resumes it with earlyStopOverride: true on the format"
   },
-  "mixNote": "owner 2026-12-08 rebalance by breadth of proof (channels with a 100K+ Short in the scan): why_shaped 14, war_contested 9, your_country 8, shape_play 6, maps_through_time 6, war_alt_history 4, what_if_world 3, every_continent 2, map_experiment 1. why_shaped and what_if_world stay at 2 each as the proven floor (~1,100 views on this channel).",
+  "mixNote": "owner 2026-12-21: final formats, per 14 Shorts: what_if_world 6, map_experiment 4, maps_through_time 4. what_if_world: our most reliable (25 Shorts, median 1,079 views, 58% stayed); map_experiment: our best new Short (1,526) and the niche's strongest family (median 293K, 80% hits, uncrowded); maps_through_time: 'countries that doubled in size' is the niche's biggest live shape (7.5M, 5.9M, 4.4M) and our US-growth Short held best (72.5% viewed). Dropped why_shaped (6 of 22 never pushed, niche flooded), war, continent, shape, find-yours and the trials.",
   "seen": [],
   "formats": [
     {
@@ -17,7 +17,7 @@
       ],
       "name": "Map experiments: can countries ___? (a physical rule applied to every country, simulated in code)",
       "tier": "core",
-      "mix": 1,
+      "mix": 4,
       "length": [
         30,
         45
@@ -47,7 +47,8 @@
           "views": 96726,
           "url": "https://youtube.com/shorts/M0ag03Q0yC8"
         }
-      ]
+      ],
+      "earlyStopOverride": true
     },
     {
       "id": "your_country",
@@ -57,7 +58,7 @@
       ],
       "name": "Every country on one map: find yours",
       "tier": "core",
-      "mix": 2,
+      "mix": 0,
       "length": [
         30,
         50
@@ -97,7 +98,7 @@
       ],
       "name": "Shape play: what a country's outline looks like or does",
       "tier": "core",
-      "mix": 2,
+      "mix": 0,
       "length": [
         15,
         30
@@ -137,7 +138,7 @@
       ],
       "name": "Why a place is shaped or placed like that (famous, odd places only)",
       "tier": "core",
-      "mix": 2,
+      "mix": 0,
       "length": [
         45,
         65
@@ -192,7 +193,7 @@
       ],
       "name": "What if: a world that changed (one rule changes the whole world)",
       "tier": "core",
-      "mix": 2,
+      "mix": 6,
       "length": [
         45,
         65
@@ -237,7 +238,8 @@
           "views": 160024,
           "url": "https://youtube.com/shorts/56NEMo32Lc4"
         }
-      ]
+      ],
+      "earlyStopOverride": true
     },
     {
       "id": "every_continent",
@@ -247,7 +249,7 @@
       ],
       "name": "The biggest/most ___ of every continent (superlatives on a map)",
       "tier": "test",
-      "mix": 1,
+      "mix": 0,
       "length": [
         25,
         40
@@ -287,7 +289,7 @@
       ],
       "name": "How a map changed over time (year slider)",
       "tier": "test",
-      "mix": 1,
+      "mix": 4,
       "length": [
         30,
         50
@@ -317,7 +319,8 @@
           "views": 65109,
           "url": "https://youtube.com/shorts/Q0Y5tHQgil0"
         }
-      ]
+      ],
+      "earlyStopOverride": true
     },
     {
       "id": "war_alt_history",
@@ -327,7 +330,7 @@
       ],
       "name": "Alternate history: if a war or empire had gone the other way (thought experiment)",
       "tier": "test",
-      "mix": 1,
+      "mix": 0,
       "group": "war",
       "length": [
         40,
@@ -368,7 +371,7 @@
       ],
       "name": "Why this place is fought over (each side's claim drawn and labelled as a claim)",
       "tier": "test",
-      "mix": 1,
+      "mix": 0,
       "group": "war",
       "length": [
         40,
@@ -409,7 +412,7 @@
       ],
       "name": "If two powers that never fought did: the map decides (terrain, seas, distance; never who wins)",
       "tier": "test",
-      "mix": 0.5,
+      "mix": 0,
       "group": "war",
       "length": [
         40,
@@ -450,7 +453,7 @@
       ],
       "name": "Empires and conquest on a map (how one grew, why nobody took all of Europe)",
       "tier": "test",
-      "mix": 0.5,
+      "mix": 0,
       "group": "war",
       "length": [
         40,
@@ -487,7 +490,6 @@
       "name": "Why is it called that? (Red Sea, Greenland vs Iceland, same-name countries)",
       "tier": "trial",
       "mix": 0,
-      "group": "trial",
       "length": [
         25,
         40
@@ -528,7 +530,6 @@
       "name": "Can you walk/drive/sail from A to B? (a journey at true scale)",
       "tier": "trial",
       "mix": 0,
-      "group": "trial",
       "length": [
         40,
         60
@@ -569,7 +570,6 @@
       "name": "Flags: lookalikes, hidden meanings, flags that changed",
       "tier": "trial",
       "mix": 0,
-      "group": "trial",
       "length": [
         20,
         30
@@ -876,5 +876,12 @@
     "override": false,
     "since": "2026-12-08",
     "note": "owner 2026-12-08 (research/long-2026-12-08.md): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic (scout never proposes that format's same angle again); if none of the channel's first 4 long videos passes 2,000 views at 7 days, long videos pause and the owner gets one notification (generator/formats.py long_stop). The owner resumes with override: true."
+  },
+  "strict": {
+    "since": "2026-12-21",
+    "final": "2026-12-21",
+    "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix.",
+    "picks": "what_if_world: our most reliable (25 Shorts, median 1,079 views, 58% stayed); map_experiment: our best new Short (1,526) and the niche's strongest family (median 293K, 80% hits, uncrowded); maps_through_time: 'countries that doubled in size' is the niche's biggest live shape (7.5M, 5.9M, 4.4M) and our US-growth Short held best (72.5% viewed). Dropped why_shaped (6 of 22 never pushed, niche flooded), war, continent, shape, find-yours and the trials.",
+    "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
   }
 }

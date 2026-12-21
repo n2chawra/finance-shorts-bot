@@ -128,7 +128,8 @@ after the owner approves samples; Shorts keep shipping on Pillow until then.
 
 ## M11 — Geography categories (owner, 2026-12-08)
 40 Shorts of one kind ("one place, one question", 60-80 s) all stopped at about 1,000-1,400 views. The channel
-now tells 14 formats on a mix, each with its own length, judged per category by the weekly loop.
+now tells 14 formats on a mix, each with its own length, judged per category by the weekly loop. Since 2026-12-21
+(owner: testing is over) it is strict with 3 final formats: `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4.
 - [x] Formats and families relabelled: 14 format ids in `research/formats.json` with `mix`, `length`, `group`,
       `rules`; `ranking_map` and `place_resources` retired; the stories known to `generator/variety.py`
 - [x] Mix rule and per-format length in code (`generator/formats.py`: `formats_due`, group caps war ≤ 3 and
@@ -527,3 +528,11 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   (`remotion/src/three/grade.ts`), lens fringe and seeded grain, depth of field on by default, surface wear on
   every kit material (`materials.ts`) and bevelled boxes (`Bevel.tsx`). Stills render about 2.5-3x slower on
   software WebGL; watch the first cloud runs' render times (How Tech Works, Disaster Desk, Kaise Chalta Hai).
+- 2026-12-21: **Testing and judging of Shorts formats is over** (owner: make only what viewers already prefer). Every
+  active channel's `research/formats.json` is now `strict` (as Kaise Chalta Hai since 2026-12-18): no weekly-loop
+  challenger (geo-figures-as-quantity-2, tech-figure-close-first and im-claim-hook-2 stopped without a verdict), no
+  category verdicts, no early stop (`earlyStopOverride` on each kept format), no new formats; only the owner changes
+  the mix. Final Shorts per 14: geography `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4; How Tech
+  `machine_works` 8 (revived), `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4;
+  Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2; every other format 0. Paused channels and
+  long videos unchanged.

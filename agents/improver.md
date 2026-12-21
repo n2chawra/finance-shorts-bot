@@ -33,7 +33,8 @@ Do the **per-channel** parts once per channel, one at a time, with `export CHANN
 reading and writing that channel's `channels/<slug>/…` wherever this page says `channels/<channel>/`:
 the reads below and `CHANNEL=<slug> python -m improvement.evaluate`, feedback acks (0b), closing its
 experiments (1), its recurring failures (2), the weekly loop (4: at most one Shorts challenger **per
-channel**, its own `cycle/`, `experiments.json`, `changes.json`), its journal, weekly summary,
+channel**, its own `cycle/`, `experiments.json`, `changes.json`; none on a strict channel, which every active
+channel is since 2026-12-21), its journal, weekly summary,
 `generator.impact` and notifications. **Shared, done once:** code, template and prompt changes in
 `generator/`, `renderer/`, `remotion/src` and the activity file (name the channel of each finding and
 change). A shared change must keep every channel's look: the flat kit
@@ -196,9 +197,10 @@ experiment is waiting only for data (Studio paused, or long videos not public).
 ## 4. The weekly loop: start the next Shorts challenger (owner, 2026-11-12)
 Shorts get **one** running experiment, never more (`scripts/guard.py` blocks a second). When none is
 running (a verdict closed the last one in section 1, tonight or earlier), start the next one tonight:
-- **Never on a strict channel** (owner, 2026-12-18): when `channels/<channel>/research/formats.json` has `strict`,
-  the weekly loop is off there. Start nothing, keep `running` null, and don't touch any format's `mix`, `lanes`,
-  `fame` or `rules`, nor add or retire a format (`scripts/guard.py` refuses it); journal `wait` with "strict".
+- **Never on a strict channel** (owner, 2026-12-18; every active channel since 2026-12-21, when the owner ended
+  testing and judging): when `channels/<channel>/research/formats.json` has `strict`, the weekly loop is off there. Start
+  nothing, keep `running` null, and don't touch any format's `mix`, `lanes`, `fame` or `rules`, nor add or
+  retire a format (`scripts/guard.py` refuses it); journal `wait` with "strict".
 - **Except during a topic sweep** (owner, 2026-12-09): while the channel's `channel.json` `topics.sweep.until` is
   today or later, start nothing (the sweep runs alone so its views read cleanly); journal `wait` with that date.
 - Read `channels/<channel>/cycle/backlog.json`. Cycles alternate by `kind`: after a `first-second`
@@ -258,6 +260,10 @@ challenger list instead of being applied.
 4. Proposal status → `testing`.
 
 ## 4b. Categories: keep, kill or extend each format (owner, 2026-12-08)
+
+**Not on a strict channel** (every active channel since 2026-12-21): apply no category verdict and no early stop
+(every kept format carries `earlyStopOverride`), retire nothing and move no `mix`; the owner set the final mix. What
+follows is for a channel that isn't strict.
 
 **Early stop** (owner, 2026-12-08): `state.formats_due` blocks a format whose first 3 Shorts since `mixSince` all
 stayed under 700 views at 48 h (`generator/formats.py` `early_stops`). Don't wait for its verdict: set it `retired`

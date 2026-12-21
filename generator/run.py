@@ -320,7 +320,8 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         # big money first (owner, 2026-10-30): core formats fill at least 2 of every 3 Shorts
         "core_formats": formats.core_ids(root, fmt), "core_needed": formats.core_needed(entries, root, fmt),
         # the mix (owner, 2026-12-08): a channel whose formats carry `mix` fills the most-behind format first
-        **({"formats_due": formats.due(entries, root, fmt)} if formats.has_mix(root, fmt) else {}),
+        **({"formats_due": formats.due(entries, root, fmt, open_short_stories(entries, root, fmt))}
+           if formats.has_mix(root, fmt) else {}),
         # long formats in turn (formats.json `longRotation`): the first `due` row is the next long video's format
         **({"long_formats_due": long_due} if long_due else {}),
         **({"long_stop": long_stop} if long_stop else {}),
@@ -454,6 +455,17 @@ def long_plan_problems(plan: dict, entries: list[dict], root: Path = ROOT) -> li
     return out
 
 
+def open_short_stories(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> set[str]:
+    """The formats the Shorts feed has a usable topic for (open, not too close to an earlier video, not blocked, inside a
+    mix format's lanes), so the mix rule never waits on a format whose feed is empty (2026-12-21, never a gap)."""
+    today = history.ist_day(history.now().isoformat())
+    everything = topics._all_entries(root)
+    return {s for t in topics.of_format(topics.load(root, fmt), fmt)
+            if topics.why_unavailable(t, entries, today) is None and topics.too_close(t, everything, today) is None
+            and topics.blocked_reason(t, today, fmt, root) is None and formats.topic_open(t, root, fmt)
+            for s in t.get("stories") or []}
+
+
 def check_plan(vid: str, root: Path = ROOT) -> list[str]:
     plan = _read(_dir(vid, root) / "plan.json")
     missing = [k for k in PLAN_KEYS if k not in plan]
@@ -466,7 +478,8 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         problems = variety.check_plan(plan, entries, enabled)
         problems += looks.palette_problems(plan.get("style"))
         problems += formats.check_plan(plan, root, fmt)
-        problems += formats.mix_problems(plan, entries, root, fmt)
+        problems += formats.mix_problems(plan, entries, root, fmt,
+                                         open_short_stories(entries, root, fmt) if fmt == "short" else None)
         problems += formats.lane_problems(plan, root, fmt)
         if fmt == "short" and plan.get("template") == "short_story":
             problems += shapes.check_plan(plan, entries, root)

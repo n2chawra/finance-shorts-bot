@@ -13,19 +13,22 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
 - **Topic kinds (Shorts)** (owner, 2026-12-09; replaces the 2026-12-05 "machines 3 in 5" mix). The mix is
   set per 14 Shorts by each format's `mix` in `research/formats.json` (counted from 2026-12-10, `mixSince`)
   and enforced through `state.formats_due`: the planner takes the most-behind format. Within a format the
-  topic score (`state`'s `topic_feed.topic_fit`) still picks the topic.
-  - **5 in 14: `machine_works`**, famous named machines and vehicles first (Paris Metro on rubber tyres,
+  topic score (`state`'s `topic_feed.topic_fit`) still picks the topic. **Final since 2026-12-21** (owner: testing
+  and judging are over; `research/formats.json` `strict`, only the owner changes the mix): `machine_works` 8 and
+  `tech_icons` 6; every other format is mix 0.
+  - **8 in 14: `machine_works`**, famous named machines and vehicles first (Paris Metro on rubber tyres,
     maglev, container ship stacks, a tunnel boring machine, a starter motor).
-  - **3 in 14: `gadget_inside`**, phones, gadgets and consoles with a part that visibly moves (a camera
+  - **0 in 14: `gadget_inside`** (off since 2026-12-21), phones, gadgets and consoles with a part that visibly moves (a camera
     stabiliser, a haptic motor, a fan) and everyday objects nearly everyone has used (elevator, car key,
     toilet flush, zipper, lock).
-  - **3 in 14: `ai_robots`**, AI you can watch move: humanoid robot hands, Waymo's lidar, a robot vacuum
+  - **0 in 14: `ai_robots`** (off since 2026-12-21: 3 of 3 under 200 views), AI you can watch move: humanoid robot hands, Waymo's lidar, a robot vacuum
     mapping a room, warehouse robots, data-centre robot arms.
-  - **3 in 14: `tech_icons`**, famous tech hardware, a brand plus a moving part: NVIDIA, SpaceX's booster
+  - **6 in 14: `tech_icons`**, famous tech hardware, a brand plus a moving part: NVIDIA, SpaceX's booster
     catch and Starship, ASML, Apple, Tesla, Sony.
   - `invention_story`, `zoom_inside` and `ai_skit` get no Shorts (mix 0). No Shorts cut from the week's long
     video.
-  - `earlyStop`: a format whose first 3 Shorts since 2026-12-10 all stay under 700 views at 48 h pauses.
+  - `earlyStop`: a format whose first 3 Shorts since 2026-12-10 all stay under 700 views at 48 h pauses; off for
+    `machine_works` and `tech_icons` since 2026-12-21 (`earlyStopOverride`).
   - **Why** (our Shorts, 22 Nov–7 Dec): machines median 1,208 views (13 of 15 over 1K), everything else
     median 220 (4 of 9 over 1K), but the non-machine Shorts with a brand and a physical part did as well
     (NVIDIA's first chip 1,502, the brick phone 1,417, Tesla's battery can 1,250, Dyson 1,227, DLSS 1,021);

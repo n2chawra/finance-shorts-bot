@@ -19,7 +19,8 @@ self-driving car's lidar, a robot vacuum mapping a room, warehouse robots, data-
 phones, gadgets and consoles work inside, and the everyday things nearly everyone has used (an elevator, a
 car key, a zipper, a lock); and famous tech hardware, a brand with a moving part (NVIDIA, SpaceX's booster
 catch and Starship, ASML, Apple, Tesla, Sony). The thing explained moves on screen, never a pure invisible
-signal.
+signal. **Final since 2026-12-21** (owner; strict): only famous machines (8 in 14) and famous tech hardware (6 in
+14) get Shorts; AI and robots and gadgets inside are off.
 Long videos: how chips and computers work and how they are made; how AI models turn a question into an
 answer, on real hardware, and what that costs; how the internet's physical machinery works (cables,
 satellites, wifi, data centres); how big machines (power plants, EVs, rockets) work. Within each Shorts format

@@ -10,18 +10,20 @@ pillars, no school or GK lists. The weekly loop still changes this recipe one te
 ## The story
 
 - **One map, one question.** Every Short asks one question an adult would argue about and answers it on the map.
-- **Topic kinds** (`research/formats.json` ids; 14 Shorts a week, so per 14):
-  - **Pop "every state" maps, a numbered series** (`every_state`, 3 in 14): famous food and sweets, the richest
+- **Topic kinds** (`research/formats.json` ids; 14 Shorts a week, so per 14). **Final since 2026-12-21** (owner:
+  testing and judging are over; `research/formats.json` `strict`, only the owner changes the mix): `size_battle` 5,
+  `india_and_world` 5, `what_if_swap` 4; every other kind below is mix 0 and stays only as reference.
+  - **Pop "every state" maps, a numbered series** (`every_state`, 0 in 14): famous food and sweets, the richest
     person, brands born there, freedom fighters, petrol or beer prices, dry states, what each town is famous for.
-  - **What-if and scale** (3 in 14, at least one of each): `what_if_swap` (India swaps places with Chile, the USA,
-    Japan) and `size_battle` (how many Indias fit in Russia, India against whole continents).
-  - **Borders and strategy** (`borders_strategy`, 2 in 14): Chicken's Neck, Kachchatheevu, Longwa, the 2015 enclave
+  - **What-if and scale** (9 in 14): `what_if_swap` 4 (India swaps places with Chile, the USA, Japan) and
+    `size_battle` 5 (how many Indias fit in Russia, India against whole continents).
+  - **Borders and strategy** (`borders_strategy`, 0 in 14): Chicken's Neck, Kachchatheevu, Longwa, the 2015 enclave
     swap, the Andamans and Malacca, the Brahmaputra dam.
-  - **India against the world** (2 in 14): `india_and_world` (what ₹500 buys in five countries, where brands come
-    from) or `state_vs_country` (a state against a country by people, GDP or debt).
-  - **India through time** (`india_through_time`, 2 in 14): empires then and now over today's map, 1947's 565
-    princely states against today. `state_formation` only when the why is surprising, at most 1 in 14.
-  - **Debates told safely** (`sensitive_debate`, 2 in 14): delimitation seats, tax given and got back, richest and
+  - **India against the world** (5 in 14): `india_and_world` 5 (what ₹500 buys in five countries, where brands come
+    from); `state_vs_country` (a state against a country by people, GDP or debt) 0.
+  - **India through time** (`india_through_time`, 0 in 14): empires then and now over today's map, 1947's 565
+    princely states against today. `state_formation` 0.
+  - **Debates told safely** (`sensitive_debate`, 0 in 14): delimitation seats, tax given and got back, richest and
     poorest per person, state debt, inter-state disputes, neighbour disputes with India's official position,
     Hindi and non-Hindi states, the fertility gap, renamed cities. Told by profile.md "Sensitive topics".
 - **Stopped** (profile.md): official symbols, legislatures and courts, latitude lines, culture-syllabus lists, rail
