@@ -118,7 +118,10 @@ export const Container: React.FC<{ at: V3; paint: string; seed: string; ghost?: 
       <mesh position={[0, h - 0.06, 0]} material={frame}><BevelGeometry args={[len + 0.02, 0.12, w + 0.02]} /></mesh>
       <mesh position={[0, 0.07, 0]} material={frame}><BevelGeometry args={[len + 0.02, 0.14, w + 0.02]} /></mesh>
       {edge > 0.03 && (
-        <mesh position={[0, h + 0.03, 0]} material={basic("#ffd54a", Math.min(1, edge) * 0.9)}><boxGeometry args={[len + 0.06, 0.06, w + 0.06]} /></mesh>
+        <group>
+          {[-1, 1].map((s) => <mesh key={`l${s}`} position={[0, h + 0.03, s * (w / 2)]} material={basic("#ffd54a", Math.min(1, edge) * 0.95)}><boxGeometry args={[len + 0.06, 0.07, 0.07]} /></mesh>)}
+          {[-1, 1].map((s) => <mesh key={`e${s}`} position={[s * (len / 2), h + 0.03, 0]} material={basic("#ffd54a", Math.min(1, edge) * 0.95)}><boxGeometry args={[0.07, 0.07, w + 0.06]} /></mesh>)}
+        </group>
       )}
     </group>
   );
@@ -298,8 +301,8 @@ export const ContainerTrain: React.FC<{
  * for `mastH`), cantilevers, a messenger wire and the contact wire at height `wire` over z; `glint` runs a blue
  * highlight along the contact wire around `glintX`.
  */
-export const LineCatenary: React.FC<{ x0?: number; x1?: number; every?: number; z?: number; wire: number; mastH?: number; glint?: number; glintX?: number; bow?: { x: number; k: number } }> = ({
-  x0 = -300, x1 = 600, every = 50, z = 0, wire, mastH = 9.5, glint = 0, glintX = 0, bow,
+export const LineCatenary: React.FC<{ x0?: number; x1?: number; every?: number; z?: number; wire: number; mastH?: number; glint?: number; glintX?: number; bow?: { x: number; k: number }; thick?: number; noWire?: boolean }> = ({
+  x0 = -300, x1 = 600, every = 50, z = 0, wire, mastH = 9.5, glint = 0, glintX = 0, bow, thick = 0.03, noWire = false,
 }) => {
   const masts = Math.floor((x1 - x0) / every) + 1;
   const pole = mat("lmast", std("#7f8489", 0.6, 0.7));
@@ -319,34 +322,34 @@ export const LineCatenary: React.FC<{ x0?: number; x1?: number; every?: number; 
           </group>
         );
       })}
-      {bow && bow.k > 0.01 ? (
+      {noWire ? null : bow && bow.k > 0.01 ? (
         <>
-          <mesh position={[(x0 + bow.x - 3) / 2, wire, z]} material={wmat}><BevelGeometry args={[bow.x - 3 - x0, 0.03, 0.03]} /></mesh>
-          <mesh position={[(bow.x + 3 + x1) / 2, wire, z]} material={wmat}><BevelGeometry args={[x1 - bow.x - 3, 0.03, 0.03]} /></mesh>
+          <mesh position={[(x0 + bow.x - 3) / 2, wire, z]} material={wmat}><BevelGeometry args={[bow.x - 3 - x0, thick, thick]} /></mesh>
+          <mesh position={[(bow.x + 3 + x1) / 2, wire, z]} material={wmat}><BevelGeometry args={[x1 - bow.x - 3, thick, thick]} /></mesh>
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[bow.x + s * 1.5, wire + bow.k * 0.25, z]} rotation-z={-s * Math.atan2(bow.k * 0.5, 3)} material={wmat}><BevelGeometry args={[3.05, 0.03, 0.03]} /></mesh>
+            <mesh key={s} position={[bow.x + s * 1.5, wire + bow.k * 0.25, z]} rotation-z={-s * Math.atan2(bow.k * 0.5, 3)} material={wmat}><BevelGeometry args={[3.05, thick, thick]} /></mesh>
           ))}
         </>
       ) : (
-        <mesh position={[mid, wire, z]} material={wmat}><BevelGeometry args={[len, 0.03, 0.03]} /></mesh>
+        <mesh position={[mid, wire, z]} material={wmat}><BevelGeometry args={[len, thick, thick]} /></mesh>
       )}
       <mesh position={[mid, mastH - 0.55, z]} material={wmat}><BevelGeometry args={[len, 0.025, 0.025]} /></mesh>
-      {glint > 0.03 && (
-        <mesh position={[glintX, wire, z]} material={basic("#9fd4ff", Math.min(1, glint) * 0.9)}><boxGeometry args={[6, 0.07, 0.07]} /></mesh>
+      {glint > 0.03 && !noWire && (
+        <mesh position={[glintX, wire, z]} material={basic("#9fd4ff", Math.min(1, glint) * 0.9)}><boxGeometry args={[6, Math.max(0.07, thick * 2.2), Math.max(0.07, thick * 2.2)]} /></mesh>
       )}
     </group>
   );
 };
 
 /** sparks bursting from `at`: `age` frames since they started, `k` 0..1 how strong */
-export const ArcSparks: React.FC<{ at: V3; age: number; k?: number; n?: number }> = ({ at, age, k = 1, n = 18 }) => {
+export const ArcSparks: React.FC<{ at: V3; age: number; k?: number; n?: number; scale?: number }> = ({ at, age, k = 1, n = 18, scale = 1 }) => {
   const dots = useMemo(() => Array.from({ length: n }, (_, i) => ({
     vx: (random(`as${i}x`) - 0.5) * 0.22, vy: 0.04 + random(`as${i}y`) * 0.16, vz: (random(`as${i}z`) - 0.5) * 0.22, s: 0.04 + random(`as${i}s`) * 0.05,
   })), [n]);
   if (age < 0 || age > 40 || k < 0.02) return null;
   const fade = clamp01(1 - age / 40) * k;
   return (
-    <group position={at}>
+    <group position={at} scale={scale}>
       <mesh scale={0.15 + 0.5 * fade} material={basic("#e8f4ff", fade)}><sphereGeometry args={[1, 14, 10]} /></mesh>
       {dots.map((d, i) => (
         <mesh key={i} position={[d.vx * age, d.vy * age - 0.004 * age * age, d.vz * age]} material={basic(i % 3 ? "#bfe3ff" : "#ffe7a0", fade)}>
@@ -425,6 +428,35 @@ export const QuestionMark: React.FC<{ at: V3; k: number; s?: number; t?: number 
       <planeGeometry args={[1, 1]} />
       <meshBasicMaterial map={tex} transparent opacity={clamp01(k)} toneMapped={false} depthWrite={false} />
     </mesh>
+  );
+};
+
+/**
+ * A contact wire through `pts` (x, y pairs along the track at z): for a wire that ramps, kinks or is pushed. `hot`
+ * 0..1 glows the run within `hotR` metres of `hotX` orange (a wire being dragged or arcing); `thick` its gauge.
+ */
+export const WirePath: React.FC<{ pts: [number, number][]; z?: number; thick?: number; hot?: number; hotX?: number; hotR?: number }> = ({
+  pts, z = 0, thick = 0.05, hot = 0, hotX = 0, hotR = 3,
+}) => {
+  const wmat = mat("lwire", std("#4a3b2a", 0.45, 0.8));
+  return (
+    <group>
+      {pts.slice(1).map((q, i) => {
+        const p = pts[i]!;
+        const dx = q[0] - p[0], dy = q[1] - p[1];
+        const L = Math.hypot(dx, dy);
+        if (L < 0.01) return null;
+        const mid = (p[0] + q[0]) / 2;
+        const d = (p[0] - hotX) * (q[0] - hotX) <= 0 ? 0 : Math.min(Math.abs(p[0] - hotX), Math.abs(q[0] - hotX));
+        const near = hot > 0.03 ? clamp01(1 - d / Math.max(0.1, hotR)) : 0;
+        const m = near > 0.05 ? glowMat("#4a3b2a", "#ff7a1a", hot * near) : wmat;
+        return (
+          <mesh key={i} position={[mid, (p[1] + q[1]) / 2, z]} rotation-z={Math.atan2(dy, dx)} material={m}>
+            <boxGeometry args={[L + thick * 0.5, thick, thick]} />
+          </mesh>
+        );
+      })}
+    </group>
   );
 };
 
