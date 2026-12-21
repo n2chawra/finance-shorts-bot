@@ -370,9 +370,43 @@ def physics(m: dict, fm: Money = Money()) -> Result:
     return run(m)
 
 
+def roundness(m: dict, fm: Money = Money()) -> Result:
+    """How close each country's outline is to a circle (shape_play, 2026-12-21): the Polsby-Popper score
+    4πA / P² of its mainland (its biggest polygon) from Natural Earth's 1:50m outlines (renderer/physics/
+    countries.json, the same shapes the flat kit draws), projected equal-area on itself. 1 is a perfect circle;
+    a long or ragged outline scores low. The border length depends on the map's detail, so a video says the map
+    is simplified. `countries` is "all" (every country in the file) or a list of names. Figures: `pct_<slug>`,
+    `place_<slug>` (1st = the least round), `rank_<n>` (the n-th least round's name), `rank_<n>_pct`, `count`."""
+    import math
+    from renderer.physics import shapes as S
+    names = S.names() if m["countries"] == "all" else [S.natural_earth_name(n) for n in m["countries"]]
+    if not names:
+        raise ValueError(f"maths {m['name']!r}: roundness needs at least one country")
+    rows = []
+    for n in names:
+        ring = S.outline(n).rings[0]
+        per = sum(math.dist(a, b) for a, b in zip(ring, ring[1:] + ring[:1]))
+        area = abs(sum(a[0]*b[1] - b[0]*a[1] for a, b in zip(ring, ring[1:] + ring[:1])))/2
+        rows.append((4*math.pi*area/per**2, n))
+    rows.sort()
+    pct = lambda v: f"{v*100:.1f}%" if v < 0.1 else f"{v*100:.0f}%"
+    ordinal = lambda k: f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+    values: dict[str, float] = {"count": float(len(rows))}
+    figures: dict[str, str] = {"count": count(len(rows), fm.indian)}
+    for i, (v, n) in enumerate(rows, 1):
+        k = S.slug(n)
+        values[f"score_{k}"] = v
+        figures[f"pct_{k}"] = pct(v)
+        figures[f"place_{k}"] = ordinal(i)
+        if i <= 10:
+            figures[f"rank_{i}"] = n
+            figures[f"rank_{i}_pct"] = pct(v)
+    return {"values": values, "figures": figures, "series": {}}
+
+
 KINDS = {"sip": sip, "lumpsum": lumpsum, "emi": emi, "card_min_due": card_min_due, "sip_stepup": sip_stepup,
          "loan_prepay": loan_prepay, "real_return": real_return, "price_rise": price_rise, "income_tax_bands": income_tax_bands, "fee_take": fee_take,
-         "share": share, "compare": compare, "rate": rate, "physics": physics}
+         "share": share, "compare": compare, "rate": rate, "physics": physics, "roundness": roundness}
 
 # the inputs each kind needs, for messages a writer can act on
 INPUTS = {
@@ -390,6 +424,7 @@ INPUTS = {
     "compare": ("a", "b"),
     "rate": ("part", "whole"),
     "physics": ("experiment", "countries"),
+    "roundness": ("countries",),
 }
 
 # money inputs that must be above zero wherever a kind takes them

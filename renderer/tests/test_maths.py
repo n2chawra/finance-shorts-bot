@@ -167,3 +167,13 @@ def test_bad_years_or_rates_get_a_message_a_writer_can_act_on(m: dict, match: st
 def test_an_emi_may_still_end_mid_year() -> None:
     r = maths.compute([{"name": "e", "kind": "emi", "amount": 100000, "rate_pct": 9, "years": 2.5}])["e"]
     assert r["values"]["months"] == 30
+
+
+def test_roundness_ranks_outlines_by_polsby_popper():
+    from renderer.models.maths import compute, placeholders
+    r = compute([{"name": "shape", "kind": "roundness", "countries": ["Chile", "Lesotho", "Norway"]}])
+    ph = placeholders(r)
+    assert ph["shape_rank_1"] == "Chile" and ph["shape_place_lesotho"] == "3rd"
+    v = r["shape"]["values"]
+    assert 0 < v["score_chile"] < v["score_norway"] < v["score_lesotho"] <= 1
+    assert ph["shape_count"] == "3"
