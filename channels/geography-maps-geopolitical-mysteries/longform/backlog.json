@@ -170,11 +170,44 @@
       "id": "geo-long-resource-map-history",
       "kind": "idea",
       "title": "Re-source the two map-history topics so the due format has a usable topic",
-      "detail": "Studio 2026-12-18 made no long video: long_map_history was due but both its topics (Saudi Arabia 2026-12-17, Siam 2026-12-14) are blocked for Wikipedia facts; long_world_rule was told last (check-plan refuses it twice in a row); long_elimination can't compute its rounds until the elimination maths kind (branch claude/factbook-tables-1797229635) is merged. Scout: re-cite each Wikipedia fact to a source you actually opened (a government page, Britannica, a treaty text, a university press) and add one more map-history topic. Search results only gave partial confirmations (Saudipedia gives Ha'il as 1921 in one article and 1922 in its timeline). Update 2026-12-18 (owner asked for new topics): Studio added and used a Malaysia topic sourced only from the Factbook (L-20261218-11); Saudi Arabia and Siam still need re-sourcing.",
+      "detail": "Studio 2026-12-18 made no long video: long_map_history was due but both its topics (Saudi Arabia 2026-12-17, Siam 2026-12-14) are blocked for Wikipedia facts; long_world_rule was told last (check-plan refuses it twice in a row); long_elimination can't compute its rounds until the elimination maths kind (branch claude/factbook-tables-1797229635) is merged. Scout: re-cite each Wikipedia fact to a source you actually opened (a government page, Britannica, a treaty text, a university press) and add one more map-history topic. Search results only gave partial confirmations (Saudipedia gives Ha'il as 1921 in one article and 1922 in its timeline). Update 2026-12-18 (owner asked for new topics): Studio added and used a Malaysia topic sourced only from the Factbook (L-20261218-11); Saudi Arabia and Siam still need re-sourcing. Done 2026-12-21 (scout): Saudi Arabia re-sourced to Saudi Gazette, The National and Arab News (the 1921 Ha'il year dropped: no allowed source gave it) and is usable now; Siam re-sourced to the Library of Congress Laos country study, the US State Dept's FRUS (1907, 1909, 1941), Thailand's foreign ministry and the ICJ record of the 1946 settlement, and waits only on the category rule (Malaysia was borders_asia).",
       "where": "topics",
       "route": "video",
       "priority": "high",
       "found": "2026-12-18",
+      "status": "done"
+    },
+    {
+      "id": "geo-long-no-roadmap-before-30s",
+      "kind": "craft",
+      "title": "Long videos: no roadmap or method line in the first 30 s; spend that time on a stake",
+      "detail": "Every long so far loses half its viewers by 0:30 (hook hold 0.26-0.45), and the steepest drops after the cold open sit on lines that list what is coming or explain the method: Poland 'Step by step, we'll see the first Poland, a union, three partitions...' at 15.6 s took retention from 0.79 to 0.53, the worst single drop of any long; the elimination long's 'People, coastline, land, neighbours, and the highest point. Five real numbers, measured by the CIA World Factbook' at 22.8 s cost 5.5 points; airports' 'This thought experiment runs on real numbers...' at 13.7 s cost 15 points. Rule for Studio's scripts (long_story, every long format): in the first 30 s no spoken list of chapters, rounds or rules and no sentence about the data source; the source goes on a sign in the shot ('Data: CIA World Factbook'), the rules are shown as each round starts. Instead the 2nd-4th beats raise the stakes on a change in the picture: the viewer's own country in danger, the most surprising result teased without its answer ('one country survives all five, and it isn't the biggest'). How we know: the next three longs' retention at 0:30 (analytics drops, hookHold) beats the mean of these five (0.39) once each has 48 h.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-21",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-second-line-payoff-tease",
+      "kind": "craft",
+      "title": "The 4-8 s drop: make the second line a tease of the payoff, not context",
+      "detail": "All five longs lose 11-25% between 4 and 8 s, on the line after the cold-open picture: Mexico 'In 1821, Mexico's map ran all the way north...' (1.0 -> 0.79), Malaysia 'In 1963, Singapore joined...' (1.0 -> 0.75), elimination 'One round deletes 100 countries at once...' (0.93 -> 0.80). Lines that set the scene in the past lose the most; the elimination line, which teased a near miss, lost the least. Test: on half the longs (the long-video test, separate from the Shorts challenger), beat 2 states the video's single most surprising outcome as an open question on a picture change ('By 2000, this one town ruled 2 million km2. The last line was drawn 98 years later.'), the history starts at beat 3. Judge on retention at 0:10 and 0:30 per side over 4 longs a side.",
+      "where": "script",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-21",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-elimination-gets-browse",
+      "kind": "idea",
+      "title": "Elimination is the only long format the suggested feed picks up",
+      "detail": "L-20261214-11 (elimination) got 5,320 impressions, 3.35% click-through and 97.5% of its views from related videos; the four others got 401-811 impressions. One video is not proof, but if L-20261214-11 clears the stop rule at 7 days (tonight, 23:07 UTC), research and the improver should weigh more elimination longs in the long rotation. Only the improver changes the rotation; this is evidence for it, not a change.",
+      "where": "topics",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-21",
       "status": "open"
     }
   ]
