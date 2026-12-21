@@ -88,11 +88,14 @@ export type J58PodProps = {
   pile?: number;
   /** skin colour (default the Blackbird's black) */
   skin?: string;
+  /** (added 2026-12-21) light the tubes and the flame below the bloom threshold, so they stay cyan and orange with
+   * a hot core instead of blowing out to white slabs on a close shot */
+  soft?: boolean;
 };
 
 /** The J58 pod, cut open. Inlet lip at x = 0, flow toward +x, radius 1. */
 export const J58Pod: React.FC<J58PodProps> = ({
-  f = 0, hit, spike = 0, spikeLit = 0, shock = 0, open = 1, spin = 0, compLit = 0, doors = 0, doorLit = 0, tubes = 0, dim = 0, coreLit = 0, burn = 0.4, fuel = 0, pile = 0, skin = "#1b1d23",
+  f = 0, hit, spike = 0, spikeLit = 0, shock = 0, open = 1, spin = 0, compLit = 0, doors = 0, doorLit = 0, tubes = 0, dim = 0, coreLit = 0, burn = 0.4, fuel = 0, pile = 0, skin = "#1b1d23", soft = false,
 }) => {
   const k = 1 + 0.03 * punch(f, hit);
   const tip = spikeTip(spike);
@@ -101,7 +104,7 @@ export const J58Pod: React.FC<J58PodProps> = ({
   const spikeM = spikeLit > 0.04 ? mat("brushed", "#a9c6d8", { emissive: POD.colors.spike, emissiveIntensity: q(spikeLit * 0.8) }) : mat("brushed", "#3a3f48", { roughness: 0.35 });
   const compM = compLit > 0.04 ? mat("brushed", "#b8c2cf", { emissive: "#38e1ff", emissiveIntensity: q(compLit * 0.5) }) : dim > 0.5 ? mat("brushed", "#555a62") : mat("brushed", "#a3acb9");
   const coreM = coreLit > 0.04 ? mat("brushed", "#8a7a66", { emissive: POD.colors.hot, emissiveIntensity: q(coreLit * 0.6) }) : dim > 0.04 ? mat("brushed", "#3b3f46", { roughness: 0.6 }) : mat("brushed", "#7d8592", DS);
-  const tubeM = tubes > 0.04 ? glow(POD.colors.bypass, 0.35 + 0.55 * q(tubes)) : steel("#8b929c");
+  const tubeM = tubes > 0.04 ? (soft ? mat("white", "#1fb8e6", { emissive: "#0fa6d8", emissiveIntensity: 0.25 + 0.5 * q(tubes), roughness: 0.5 }) : glow(POD.colors.bypass, 0.35 + 0.55 * q(tubes))) : steel("#8b929c");
   const doorM = doorLit > 0.04 ? mat("brushed", "#7d8592", { emissive: POD.colors.bypass, emissiveIntensity: q(doorLit * 0.7) }) : mat("brushed", "#6c7480");
   const flameL = 0.4 + 2.4 * q(burn, 20);
   const cut = open > 0.5;
@@ -170,10 +173,10 @@ export const J58Pod: React.FC<J58PodProps> = ({
       ))}
       {burn > 0.03 && (
         <group>
-          <mesh position={[POD.abX[0] + 0.6 + flameL / 2, 0, 0]} rotation-z={Math.PI / 2} material={glow(POD.colors.flame, 0.45 + 0.45 * q(burn))}>
+          <mesh position={[POD.abX[0] + 0.6 + flameL / 2, 0, 0]} rotation-z={Math.PI / 2} material={soft ? xray(POD.colors.flame, 0.5 + 0.5 * q(burn)) : glow(POD.colors.flame, 0.45 + 0.45 * q(burn))}>
             <coneGeometry args={[0.5, flameL, 32, 1, true]} />
           </mesh>
-          <mesh position={[POD.abX[0] + 0.6 + flameL * 0.4, 0, 0]} rotation-z={Math.PI / 2} material={glow("#ffd27a", 0.5 + 0.4 * q(burn))}>
+          <mesh position={[POD.abX[0] + 0.6 + flameL * 0.4, 0, 0]} rotation-z={Math.PI / 2} material={soft ? mat("white", "#ffb35a", { emissive: "#ff8a2a", emissiveIntensity: 0.5 + 0.4 * q(burn), transparent: true, opacity: 0.85 }) : glow("#ffd27a", 0.5 + 0.4 * q(burn))}>
             <coneGeometry args={[0.28, flameL * 0.8, 24, 1, true]} />
           </mesh>
           {/* the exhaust out of the nozzle, with shock diamonds */}
@@ -349,7 +352,8 @@ export const Blackbird: React.FC<BlackbirdProps> = ({ f = 0, hit, spike = 0, bur
 /** A thrust bar on a dark plate, facing +z, width 3: the engine's slice (amber, `share` 0..1 of the bar) and the
  * inlet-and-nozzle slice (cyan), split apart on `split` 0..1; `fill` 0..1 draws the whole bar (the hook drains it with
  * `drain`, leaving only the engine's slice lit). */
-export const ThrustBar3D: React.FC<{ fill?: number; split?: number; share?: number; drain?: number; lit?: number; f?: number }> = ({ fill = 1, split = 0, share = 0.2, drain = 0, lit = 0, f = 0 }) => {
+export const ThrustBar3D: React.FC<{ fill?: number; split?: number; share?: number; drain?: number; lit?: number; f?: number; soft?: boolean }> = ({ fill = 1, split = 0, share = 0.2, drain = 0, lit = 0, f = 0, soft = false }) => {
+  if (soft) return <ThrustBarSoft fill={fill} split={split} share={share} drain={drain} lit={lit} f={f} />;
   const W = 3, H = 0.34;
   const eng = W * share * q(fill, 20), rest = W * (1 - share) * q(fill, 20) * (1 - q(drain, 20));
   const gap = 0.18 * q(split, 20);
@@ -361,6 +365,30 @@ export const ThrustBar3D: React.FC<{ fill?: number; split?: number; share?: numb
       {rest > 0.005 && <mesh position={[x0 + eng + gap + rest / 2, 0, 0]} material={glow("#38e1ff", 0.8)}><boxGeometry args={[rest, H, 0.05]} /></mesh>}
       {/* the empty track where the bar drained, so the loss reads */}
       {drain > 0.02 && <mesh position={[x0 + eng + gap + (W * (1 - share) - rest) / 2 + rest, 0, -0.01]} material={paintedMetal("#2a2f3a")}><boxGeometry args={[Math.max(0.01, W * (1 - share) - rest), H * 0.8, 0.03]} /></mesh>}
+    </group>
+  );
+};
+
+/** `ThrustBar3D soft` (added 2026-12-21): the same gauge lit below the bloom threshold so its colours stay amber and cyan
+ * instead of blowing out white, an outlined empty track so the whole bar reads before it fills, the engine's slice
+ * rising a little off the plate when it splits off and pulsing on `lit`. */
+const ThrustBarSoft: React.FC<{ fill: number; split: number; share: number; drain: number; lit: number; f: number }> = ({ fill, split, share, drain, lit, f }) => {
+  const W = 3, H = 0.34;
+  const eng = W * share * q(fill, 20), rest = W * (1 - share) * q(fill, 20) * (1 - q(drain, 20));
+  const gap = 0.22 * q(split, 20);
+  const x0 = -W / 2;
+  const lift = 0.12 * q(split, 20);
+  const pulseK = 0.35 + 0.25 * lit * Math.abs(Math.sin(f / 5));
+  const amber = mat("white", "#ffb340", { emissive: "#ff9a1a", emissiveIntensity: q(pulseK, 20), roughness: 0.6 });
+  const cyan = mat("white", "#0f9ccc", { emissive: "#0a86b8", emissiveIntensity: 0.3, roughness: 0.6 });
+  return (
+    <group>
+      <mesh position={[0, 0, -0.06]} material={mat("white", "#0b0e15", { roughness: 1, metalness: 0 })}><BevelGeometry args={[W + 0.4, H + 0.36, 0.08]} radius={0.03} /></mesh>
+      {/* the empty track, outlined */}
+      <mesh position={[0, 0, -0.012]} material={mat("white", "#344056", { roughness: 0.9 })}><boxGeometry args={[W, H, 0.02]} /></mesh>
+      {[1, -1].map((s) => <mesh key={s} position={[0, s * (H / 2 + 0.025), 0]} material={mat("white", "#8a98b0", { emissive: "#8a98b0", emissiveIntensity: 0.2, roughness: 0.9 })}><boxGeometry args={[W + 0.05, 0.035, 0.03]} /></mesh>)}
+      {eng > 0.005 && <mesh position={[x0 + eng / 2, lift, 0.02 + lift * 0.5]} material={amber}><boxGeometry args={[eng, H, 0.06]} /></mesh>}
+      {rest > 0.005 && <mesh position={[x0 + eng + gap + rest / 2, 0, 0.01]} material={cyan}><boxGeometry args={[rest, H, 0.05]} /></mesh>}
     </group>
   );
 };
@@ -380,3 +408,33 @@ export const Altimeter3D: React.FC<{ k?: number; lit?: number }> = ({ k = 0, lit
     <mesh position={[0, 0, 0.1]} rotation-x={Math.PI / 2} material={steel("#9aa2ac")}><cylinderGeometry args={[0.06, 0.06, 0.03, 16]} /></mesh>
   </group>
 );
+
+/** A cloud deck of puffy clusters (added 2026-12-21, after the single flat ellipsoids of `SkyDeck` read as pink discs
+ * in v-20261221-21): each cloud is 4-6 overlapping puffs on a flat, shadowed base, streaming toward -x with `speed`.
+ * Same props as `SkyDeck`; deterministic (positions from the index, no clock). */
+export const PuffDeck: React.FC<{ f: number; y?: number; speed?: number; n?: number; tint?: string; shade?: string; z0?: number; zSpan?: number; span?: number; size?: number; opacity?: number; stretch?: number }> = ({
+  f, y = -22, speed = 0.4, n = 40, tint = "#f3dccb", shade, z0 = -70, zSpan = 50, span = 140, size = 1, opacity = 0.85, stretch = 1,
+}) => {
+  const top = useMemo(() => new THREE.MeshStandardMaterial({ color: tint, roughness: 1, transparent: opacity < 1, opacity }), [tint, opacity]);
+  const base = useMemo(() => new THREE.MeshStandardMaterial({ color: shade ?? new THREE.Color(tint).multiplyScalar(0.62).getStyle(), roughness: 1, transparent: opacity < 1, opacity }), [tint, shade, opacity]);
+  return (
+    <group>
+      {Array.from({ length: n }, (_, i) => {
+        const fx = rnd("puff-x", i), fz = rnd("puff-z", i);
+        const x = ((((fx * span - f * speed) % span) + span) % span) - span / 2;
+        const s = (2.4 + 3.6 * rnd("puff-s", i)) * size;
+        const k = 4 + Math.floor(rnd("puff-k", i) * 3);
+        return (
+          <group key={i} position={[x, y + fz * 2, z0 + fz * zSpan]} scale={[stretch, 1, 1]}>
+            <mesh position={[0, -0.05 * s, 0]} scale={[s * 1.9, s * 0.28, s * 1.1]} material={base}><sphereGeometry args={[1, 16, 10]} /></mesh>
+            {Array.from({ length: k }, (_, j) => {
+              const a = rnd("puff-a", i * 7 + j) * Math.PI * 2, r = 0.45 + 0.6 * rnd("puff-r", i * 7 + j);
+              const ps = s * (0.45 + 0.35 * rnd("puff-p", i * 7 + j));
+              return <mesh key={j} position={[Math.cos(a) * r * s, ps * 0.35, Math.sin(a) * r * s * 0.6]} scale={[ps * 1.15, ps * 0.75, ps]} material={top}><sphereGeometry args={[1, 18, 12]} /></mesh>;
+            })}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
