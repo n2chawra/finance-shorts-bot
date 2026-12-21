@@ -454,6 +454,28 @@
       "priority": "normal",
       "found": "2026-12-17",
       "status": "open"
+    },
+    {
+      "id": "tech-long-night-sky-share",
+      "kind": "craft",
+      "title": "Cap the dark night-sky backdrop at a third of a long video",
+      "detail": "In the GPS long (L-20261218-21) 36 of the contact sheet's 88 frames (41%) have a mean brightness under 70 of 255, nearly all the same navy starfield or night street; from 120-145 s, 180-190 s, 305-315 s and at 345 s and 415 s the frame is a dark grid with one small object, which reads as empty on a phone. Test on the long_story template: no more than a third of a long's frames on a night/space backdrop, and each chapter changes the light (day street, lit interior, the part close up on a bright bench). Measure: mean contact-sheet brightness and the share of frames under 70 per side; judged by hold at chapter starts and endHold, at least 3 longs a side.",
+      "where": "scene",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-21",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-hero-object-fills",
+      "kind": "craft",
+      "title": "The object in the title fills the first frame and the last",
+      "detail": "The GPS long's first frame (0 s) and its loop frame (435 s) show the phone small and dim on a pedestal, and the blue dot the title promises is a few pixels; the thumbnail-strength picture only appears at 25 s. Studio and the director: the hook beat's first frame shows the titled object (the phone with the blue dot, the reactor's glowing core, the tower's wedges) filling at least 40% of the frame, lit brighter than the backdrop, and the end loop returns to that framing. Done when the next two longs' first contact-sheet frame shows the titled object large.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-21",
+      "status": "open"
     }
   ]
 }

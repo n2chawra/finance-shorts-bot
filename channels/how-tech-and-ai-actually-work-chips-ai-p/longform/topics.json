@@ -1656,6 +1656,258 @@
       "found": "2026-12-17",
       "expires": "2027-12-17",
       "status": "new"
+    },
+    {
+      "id": "2026-12-21-inside-a-nuclear-reactor",
+      "format": "long",
+      "title": "What Actually Happens Inside a Nuclear Reactor?",
+      "stories": [
+        "inside_when_you"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How do nuclear power plants work? - M. V. Ramana and Sajan Saini",
+        "views": 3339601,
+        "url": "https://www.youtube.com/watch?v=R7WPEYGr1Vs",
+        "channel": "TED-Ed"
+      },
+      "category": "power",
+      "kind": "evergreen",
+      "priority": "high",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "nuclear reactor",
+        "nuclear power plant"
+      ],
+      "search": "how does a nuclear reactor work",
+      "hook": "Inside this building, nothing burns. There's no flame, no smoke, just water and some ceramic pellets the size of a fingertip. And it lights about half a million homes. So where does the heat come from?",
+      "angle": "Follow one uranium atom's energy from the pellet to a light switch, inside one named reactor: Vogtle Unit 4 in Georgia, the newest in the US. The pellet in a rod, the rods in an assembly, a neutron splitting an atom, the water that carries the heat away under pressure so it can't boil, the steam generator, the turbine, the control rods that slow it all down. The one picture: a cutaway of the reactor vessel that keeps zooming between one atom and the whole building. Calm and factual: no accident retelling, no for-or-against nuclear argument.",
+      "angle_vs_crowd": "This month's search shows six new reactor explainers, most from tiny channels under 300 views (one at 6.9K); the hits are years old (Kurzgesagt 8.25M, TED-Ed 3.34M, Learn from the base 2.91M, Thomas Schwenke 2.66M) and Animagraffs' 6-month-old 876K one is still pulling. Ours names one real reactor, Vogtle 4, and stays on one atom's heat all the way to the plug instead of a general tour.",
+      "why_now": "Evergreen question with four explainers over 2.5M views and a fresh one at 876K. The profile lists power plants as a long lane, and the feed has no power topic: it gives Studio a long outside this week's blocked ai, machines and space categories.",
+      "outline": [
+        "hook (show first: the cooling tower and a closed concrete dome, then straight through the wall to water glowing blue around the fuel): nothing burns in here",
+        "ch1 the plant: Vogtle in Georgia, four reactors, the largest US nuclear plant at nearly 5 GW, ahead of Palo Verde's 4,210 MW; Unit 4, 1,114 MW, the newest, running since 2024",
+        "ch2 the fuel: a ceramic uranium pellet, stacked into a rod, more than 200 rods bundled into one assembly, a couple hundred assemblies in the core",
+        "recap and tease: a core of still metal rods; what turns them hot?",
+        "ch3 the split: one neutron hits one uranium atom, it splits, throws off heat and two or three new neutrons, and each can split another (the chain drawn atom by atom)",
+        "ch4 the brakes: control rods slide between the fuel and soak up neutrons; water also slows them down; pull the rods out a little and the reactor runs hotter",
+        "recap and tease: heat made and held steady; now get it out of the building",
+        "ch5 the water: in a pressurised water reactor (more than 65% of US reactors) water runs through the core under so much pressure it can't boil; it heats a second loop in the steam generator, and that one boils",
+        "ch6 the turbine: steam spins the turbine and the generator, then the cooling tower turns it back into water; the US fleet ran 92% of the hours in 2024, about 19% of US electricity",
+        "ch7 strongest last: after about five years the fuel comes out, and more than 90% of its energy is still inside it",
+        "loop: back to the blue glow around the rods"
+      ],
+      "maths": "compare: Vogtle's nearly 5 GW against Palo Verde's 4,210 MW, and Unit 4's 1,114 MW as a share of the plant. Shares: 19% of US electricity, 92% capacity factor. No new calculation needed.",
+      "verify": [
+        "Vogtle Unit 4: 1,114 MW, commercial operation April 2024; Unit 3 July 2023; Vogtle the largest US nuclear plant at nearly 5 GW, ahead of Palo Verde's 4,210 MW (EIA Today in Energy, 1 May 2024)",
+        "US nuclear: 19% of US electricity in 2024 and a 92% capacity factor (EIA Today in Energy, 11 Aug 2025); check for a 2025 figure first",
+        "fuel assembly of more than 200 rods; more than 65% of US reactors are PWRs, roughly a third BWRs (DOE Office of Nuclear Energy, Nuclear 101)",
+        "more than 90% of the fuel's potential energy remains after five years in a reactor (DOE, 5 Fast Facts about Spent Nuclear Fuel)",
+        "Georgia Power's '500,000 homes and businesses' for Unit 4 is a company estimate: say it as Georgia Power's estimate or leave it out",
+        "the chain reaction, control rods and moderation: confirm on DOE or NRC pages before telling; no accident retelling, no safety claims beyond sourced facts",
+        "no Wikipedia fact"
+      ],
+      "facts": [
+        {
+          "label": "Plant Vogtle Unit 4 capacity, in megawatts",
+          "value": 1114,
+          "unit": "count",
+          "as_of": "2024-05-01",
+          "source": "EIA",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+          "fixed": true
+        },
+        {
+          "label": "Year Vogtle Unit 4 entered commercial operation",
+          "value": 2024,
+          "unit": "year",
+          "as_of": "2024-05-01",
+          "source": "EIA",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+          "fixed": true
+        },
+        {
+          "label": "Palo Verde nuclear plant capacity, in megawatts (the largest before Vogtle's new units)",
+          "value": 4210,
+          "unit": "count",
+          "as_of": "2024-05-01",
+          "source": "EIA",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+          "fixed": true
+        },
+        {
+          "label": "Nuclear share of US electricity generation, 2024",
+          "value": 19,
+          "unit": "percent",
+          "as_of": "2025-08-11",
+          "source": "EIA",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=65904",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "US nuclear fleet capacity factor, 2024",
+          "value": 92,
+          "unit": "percent",
+          "as_of": "2025-08-11",
+          "source": "EIA",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=65904",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "Fuel rods bundled into one fuel assembly, more than",
+          "value": 200,
+          "unit": "count",
+          "as_of": "2026-12-21",
+          "source": "US Department of Energy",
+          "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "Share of US commercial reactors that are pressurized water reactors, more than",
+          "value": 65,
+          "unit": "percent",
+          "as_of": "2026-12-21",
+          "source": "US Department of Energy",
+          "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "Share of the fuel's potential energy still left after five years in a reactor, more than",
+          "value": 90,
+          "unit": "percent",
+          "as_of": "2026-12-21",
+          "source": "US Department of Energy",
+          "url": "https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel",
+          "latest": true,
+          "checked": "2026-12-21"
+        }
+      ],
+      "sources": [
+        "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+        "https://www.eia.gov/todayinenergy/detail.php?id=65904",
+        "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+        "https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel"
+      ],
+      "found": "2026-12-21",
+      "expires": "2027-12-21",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-21-phone-signal-to-tower",
+      "format": "long",
+      "title": "How Does Your Phone Actually Talk to a Cell Tower?",
+      "stories": [
+        "how_network_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How Cell Service Actually Works",
+        "views": 3555539,
+        "url": "https://www.youtube.com/watch?v=0faCad2kKeg",
+        "channel": "Wendover Productions"
+      },
+      "category": "phones",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "cell tower",
+        "phone signal"
+      ],
+      "search": "how do cell towers work",
+      "hook": "You walk down the street on a call and your voice jumps from one tower to the next, maybe three times, and you never hear the join. Your phone did that on its own. Here's how.",
+      "angle": "Follow one sentence of a phone call from your mouth to the other person's ear: the phone turns it into radio, the nearest tower's panel antennas catch it in one slice of the sky, a box at the tower's foot sends it down a fibre, and when you walk out of that slice the call hands over to the next tower without a gap. The one picture: a street seen from above with each tower's coverage drawn as a coloured wedge, and the call's dot crossing from wedge to wedge. Small cells on lamp posts explain why the city needs so many. No carrier comparison, no 5G health claims, no buying advice.",
+      "angle_vs_crowd": "Exploded Works' 'How Phone Signal Actually Works (3D Animation)' got 256K views in 12 days, and at least two smaller channels have since posted the same title with almost no views. The older hits still hold (Wendover 3.56M, Sabin 7.41M on the phone side). Viewers clearly want it; ours stays on one call crossing towers on one street (the handover) instead of a tour of network generations, and never reuses that title.",
+      "why_now": "A topic with a fresh hit and two old multi-million explainers: the demand is live right now. The profile lists the internet's physical machinery as a long lane, and it gives Studio a second network topic in a category (phones) apart from wifi's internet.",
+      "outline": [
+        "hook (show first: a walking caller's dot crossing three coloured coverage wedges on a street map, the voice never breaking)",
+        "ch1 the phone: your voice becomes numbers, the numbers ride a radio wave from the phone's antenna; it is the same kind of light as a lamp's, just far too long-waved to see",
+        "ch2 the tower: three panel antennas, each covering one slice of the sky; the call lands in one slice",
+        "recap and tease: the tower has heard you; but it can't keep you forever",
+        "ch3 the foot of the tower: the radio box turns the wave back into numbers and sends them down a fibre into the network",
+        "ch4 the handover: as you walk, your phone keeps reporting how loud the next tower sounds; when it wins, the network moves the call over between two words",
+        "recap and tease: one call, one street; now multiply it by a city",
+        "ch5 crowds: more than 600 million US wireless connections; one tower slice can only hear so many at once, so cities add small cells on lamp posts, about 40% of all US cell sites now, up nearly 120% since 2018",
+        "ch6 strongest last: all of it adds up to 159.3 trillion megabytes Americans moved by wireless in 2025, and every one of those passed through a slice like yours",
+        "loop: the caller's dot enters the first wedge again"
+      ],
+      "maths": "compare: the small-cell share (about 40%) against the rest of the sites; 159.3 trillion MB spread over 600 million connections needs a division template (backlog tech-long-maths-light-time asks for one); until then, say the two sides, not the per-connection figure.",
+      "verify": [
+        "CTIA 2026 Annual Survey (2025 data): 159.3 trillion MB of US wireless data in 2025, more than 600 million wireless connections, small cells about 40% of cell sites and up nearly 120% since 2018. Source here is the IEEE ComSoc report of it: confirm each figure on CTIA's own survey highlights (ctia.org) before telling, and prefer CTIA as the shown source",
+        "a total US cell-site count is left out: CTIA's 2025 survey said nearly 450,000 for 2024; use a 2025 count only if CTIA's 2026 highlights state it",
+        "how sectors, handover and backhaul work: confirm on a carrier, FCC or university page before telling",
+        "no claim about 5G and health, no carrier ranking",
+        "no Wikipedia fact"
+      ],
+      "facts": [
+        {
+          "label": "US wireless data used in 2025, in trillion megabytes",
+          "value": 159.3,
+          "unit": "count",
+          "as_of": "2026-09-10",
+          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
+          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "US wireless connections in 2025, more than",
+          "value": 600,
+          "unit": "count_million",
+          "as_of": "2026-09-10",
+          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
+          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "Small cells' share of all US cell sites, about",
+          "value": 40,
+          "unit": "percent",
+          "as_of": "2026-09-10",
+          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
+          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "Growth in US small-cell deployments since 2018, nearly",
+          "value": 120,
+          "unit": "percent",
+          "as_of": "2026-09-10",
+          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
+          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "latest": true,
+          "checked": "2026-12-21"
+        },
+        {
+          "label": "Year from which small-cell growth is counted",
+          "value": 2018,
+          "unit": "year",
+          "as_of": "2026-09-10",
+          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
+          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "latest": true,
+          "checked": "2026-12-21"
+        }
+      ],
+      "sources": [
+        "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+        "https://www.youtube.com/watch?v=tt9U3MjpTm0"
+      ],
+      "found": "2026-12-21",
+      "expires": "2027-12-21",
+      "status": "new"
     }
   ]
 }

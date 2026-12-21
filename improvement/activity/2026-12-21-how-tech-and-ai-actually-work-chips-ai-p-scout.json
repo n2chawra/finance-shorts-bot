@@ -1,0 +1,20 @@
+{
+  "agent": "scout",
+  "day": "2026-12-21",
+  "startedAt": "2026-12-21T04:38:04Z",
+  "finishedAt": "2026-12-21T04:42:55Z",
+  "summary": "How Tech: added two long topics (inside a nuclear reactor, phone to cell tower) with EIA, DOE and CTIA facts, so Studio has 7 usable topics in 5 categories for W52. Reviewed the GPS long's contact sheet: too much dark navy, and the titled object is small in the first frame.",
+  "decision": "acted",
+  "why": "W52 needs 3 longs with a backlog of 0, and the feed had only chips, wifi and touchscreen outside the blocked ai, machines and space categories. Both new topics have multi-million references (TED-Ed 3.34M, Wendover 3.56M) and weak copies this month, except one live 256K phone-signal hit, which shows the demand is current.",
+  "findings": [
+    {"title": "41% of the GPS long's frames are dark navy", "detail": "36 of 88 contact frames have a mean brightness under 70/255, and five stretches are a dark grid with one small object. Queued as a long-video experiment.", "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261218-21/preview.png"},
+    {"title": "The titled object is small in the first and last frame", "detail": "The phone and its blue dot are dim and tiny at 0 s and 435 s, and the strong picture first shows at 25 s. Routed as adopt for Studio and the director.", "link": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261218-21/preview.png"}
+  ],
+  "changes": [
+    {"title": "Topic: What Actually Happens Inside a Nuclear Reactor?", "detail": "power, Vogtle Unit 4, 8 EIA/DOE facts, score 5.75", "branch": "agent/scout/2026-12-21/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Topic: How Does Your Phone Actually Talk to a Cell Tower?", "detail": "phones, 5 CTIA facts, score 5.6", "branch": "agent/scout/2026-12-21/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "Backlog: tech-long-hero-object-fills (adopt), tech-long-night-sky-share (experiment)", "detail": "From the review of our own GPS long", "branch": "agent/scout/2026-12-21/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-24",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-21.md"}]
+}
