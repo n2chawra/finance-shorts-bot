@@ -34,3 +34,14 @@ sourced the count (19, Government of Rajasthan), named who joined first and that
 1949, on the day now kept as Rajasthan Day, and landed 19 before melting the whole map.
 Think: when the title asks "how many", ask whether the feed carries that number before writing; if not, source it
 (story_editor may add facts) and spend the middle on the order and the surprise in how it got there.
+
+## 4. every_state countdown: give each stop its origin, and pin down the name the hook races against
+Seen in: v-20261222-61 (oldest household brand, Tata vs Parle-G; story 6.43 → 8.0). The first draft was a row of
+founding years ("मुंबई का पारले, 1929। बेंगलुरु में एमटीआर, 1924, और मैसूर सैंडल सोप, 1916।", three spoken years in
+one line), the same year-by-year list as v-20261211-62's GI tags; and its hook raced "टाटा" when the Tata group
+(1868) is older than the payoff's Dabur (1884): only Tata Steel (1907) is beaten. The rewrite kept the countdown but
+gave each stop a one-line origin (Anand's farmers, a Bikaner bhujia shop, sandalwood stranded by the First World War
+becoming Mysore Sandal Soap, a Madurai bus service, the village Sakchi becoming Jamshedpur), asked the viewer's guess
+back at Tata ("तो टाटा सबसे पुराना?"), and ended on Dabur's name, Daktar Burman.
+Think: in a countdown, ask what the one-line story of each stop is, so the year sits on its board and the voice
+tells why it is surprising; and before racing a famous name, check which of its dates the claim really beats.
