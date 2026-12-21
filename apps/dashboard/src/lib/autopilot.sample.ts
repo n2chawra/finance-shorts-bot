@@ -186,6 +186,7 @@ export function getGrowth(): Growth {
   const running = sides(0, 12);
   return {
     source: "sample",
+    paused: null,
     running: "real-subject-first-frame",
     cycle: 4,
     status: {

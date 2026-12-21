@@ -35,6 +35,8 @@ const verdictOf = (v: string | null | undefined) => {
 const isFinished = (v: string | null | undefined) => !!v && v !== "wait" && v !== "extend";
 /** An ended cycle whose change joined the recipe: kept by the numbers, or adopted by the owner. */
 const isKept = (v: string | null | undefined) => v === "keep" || !!v?.toLowerCase().startsWith("adopt");
+/** The owner's reason for turning testing off, as plain text (the improver writes file names in backticks). */
+const plainWhy = (why: string | undefined) => why?.replace(/`/g, "").trim() || null;
 
 /** What the scoreboard means right now, in one line. */
 function reading(e: NonNullable<NonNullable<Growth["status"]>["experiment"]>, keep: number, conf: number): { text: string; tone: Tone } {
@@ -164,12 +166,16 @@ export default function GrowthPage() {
   const r = e ? reading(e, t.keepPoints, t.confidence) : null;
   const finished = data.history.filter((h) => isFinished(h.verdict));
   const kept = finished.filter((h) => isKept(h.verdict)).length;
+  // testing turned off by the owner (cycle/backlog.json `paused`): no next test, no "Next" challenger
+  const off = data.paused;
+  const offSince = off?.since ? fmtDayKey(off.since) : null;
 
   return (
     <Stagger>
       <PageHeader title="Growth loop" sub="The Shorts get better one tested change a week: half of them try a challenger, code compares stayed to watch, the winner joins the recipe. Here is this week's test, how it's going and what the system has learned.">
         <Badge tone="brand">Cycle {data.cycle || "—"}</Badge>
         <Badge tone={kept ? "good" : "neutral"} dot>{kept} of {finished.length} tests kept</Badge>
+        {off && <Badge tone="warning" icon={CircleSlash}>Testing off{offSince ? ` since ${offSince}` : ""}</Badge>}
       </PageHeader>
 
       {/* this week's test, and the escalation rule */}
@@ -198,6 +204,10 @@ export default function GrowthPage() {
                 <div className="mt-2"><Meter value={Math.max(0, e.days ?? 0)} max={e.maxDays} label="Days into the test" /></div>
               </div>
             </>
+          ) : off ? (
+            <Empty icon={CircleSlash} title="Testing is off">
+              {`${offSince ? `Since ${offSince}` : "For now"}${off.by === "owner" ? ", by your choice" : ""}: no challenger starts and every Short follows the champion recipe. ${plainWhy(off.why) ?? ""}`.trim()}
+            </Empty>
           ) : <Empty icon={FlaskConical} title="No test running">The improver starts the next challenger the night a verdict lands.</Empty>}
         </Card>
 
@@ -213,7 +223,7 @@ export default function GrowthPage() {
             ))}
           </div>
           <div className="mt-4 rounded-xl border border-line bg-surface-2 p-3 text-[13px]">
-            <span className="text-muted">Next cycle: </span><span className="font-semibold">{KIND_LABEL[upcoming]}</span>
+            <span className="text-muted">Next cycle: </span><span className="font-semibold">{off ? "none while testing is off" : KIND_LABEL[upcoming]}</span>
             {s?.channelStayed14d != null && <div className="mt-1 text-[12.5px] text-muted">Channel stayed to watch, last 14 days: <span className="font-medium text-ink">{pct(s.channelStayed14d, 1)}</span></div>}
           </div>
           <Why className="mt-3" label="What happens next?">
@@ -283,13 +293,13 @@ export default function GrowthPage() {
           ) : <Empty icon={Medal} title="No recipe file yet">The improver writes it the next time a test is kept.</Empty>}
         </Card>
 
-        <Card title="Up next" icon={ListOrdered} accent="grape" description={`Waiting challengers, in order. The next cycle is a ${KIND_LABEL[upcoming].toLowerCase()}, so the first of that kind goes next.`}>
+        <Card title="Up next" icon={ListOrdered} accent="grape" description={off ? "Waiting challengers, in order. Testing is off, so none of them starts until you turn it back on." : `Waiting challengers, in order. The next cycle is a ${KIND_LABEL[upcoming].toLowerCase()}, so the first of that kind goes next.`}>
           {data.challengers.length ? (
             <ol className="flex flex-col gap-2">
               {data.challengers.map((c, i) => (
-                <li key={c.id} className={`rounded-xl border px-3.5 py-3 ${i === nextUp ? "border-brand/30 bg-brand-soft" : "border-line bg-surface-2"}`}>
+                <li key={c.id} className={`rounded-xl border px-3.5 py-3 ${i === nextUp && !off ? "border-brand/30 bg-brand-soft" : "border-line bg-surface-2"}`}>
                   <div className="flex flex-wrap items-center gap-2">
-                    {i === nextUp && <Badge tone="brand" icon={ArrowRight}>Next</Badge>}
+                    {i === nextUp && !off && <Badge tone="brand" icon={ArrowRight}>Next</Badge>}
                     <Badge tone={c.kind === "look" ? "violet" : c.kind === "format" ? "warning" : "info"}>{KIND_LABEL[c.kind ?? ""] ?? c.kind ?? "Test"}</Badge>
                     {c.from && <span className="text-[11.5px] text-muted">from {c.from}</span>}
                   </div>
