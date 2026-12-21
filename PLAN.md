@@ -533,7 +533,9 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   challenger (geo-figures-as-quantity-2, tech-figure-close-first and im-claim-hook-2 stopped without a verdict), no
   category verdicts, no early stop (`earlyStopOverride` on each kept format), no new formats; only the owner changes
   the mix. Final Shorts per 14: geography `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4; How Tech
-  `machine_works` 8 (revived), `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4;
+  `machine_works` 8 (revived), `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4
+  (changed by the owner the same evening to `every_state` 4 pop-only, `what_if_swap` 3, `india_and_world` 3,
+  `borders_strategy` 2, `size_battle` 2, after a live YouTube demand check and the first Instagram day);
   Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2; every other format 0. Paused channels and
   long videos unchanged.
 - 2026-12-21: **Long videos reset** (owner; How Tech longs 0.7–1.6% click-through, geography 2.2–4.0% and 26–45% left at

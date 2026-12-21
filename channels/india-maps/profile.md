@@ -11,8 +11,9 @@ talkable thing on India's map: money, food, brands, people, size, borders, histo
 told with the real numbers.
 
 **What it covers.** Animated maps on India's official map telling one true thing at a time, in six pillars
-(14 Shorts a week; the mix is in `prompts/recipe.md`; since 2026-12-21 final and strict, owner: only size battles,
-India against the world and what-if swaps get Shorts, the other pillars are off):
+(14 Shorts a week; the mix is in `prompts/recipe.md`; strict since 2026-12-21, owner, mix of that evening: pop
+every-state maps 4, what-if swaps 3, India against the world 3, strange borders 2, size battles 2; through time and
+debates are off):
 1. **Pop "every state" maps, a numbered series** ("Har State Ka ___ #3"): famous food and sweets, the richest
    person, brands born there, freedom fighters, petrol or beer prices, dry states, what each town is famous for.
 2. **What-if and scale**: India swaps places with Chile, the USA or Japan (a clearly labelled hypothetical built on

@@ -10,17 +10,20 @@ pillars, no school or GK lists. The weekly loop still changes this recipe one te
 ## The story
 
 - **One map, one question.** Every Short asks one question an adult would argue about and answers it on the map.
-- **Topic kinds** (`research/formats.json` ids; 14 Shorts a week, so per 14). **Final since 2026-12-21** (owner:
-  testing and judging are over; `research/formats.json` `strict`, only the owner changes the mix): `size_battle` 5,
-  `india_and_world` 5, `what_if_swap` 4; every other kind below is mix 0 and stays only as reference.
-  - **Pop "every state" maps, a numbered series** (`every_state`, 0 in 14): famous food and sweets, the richest
-    person, brands born there, freedom fighters, petrol or beer prices, dry states, what each town is famous for.
-  - **What-if and scale** (9 in 14): `what_if_swap` 4 (India swaps places with Chile, the USA, Japan) and
-    `size_battle` 5 (how many Indias fit in Russia, India against whole continents).
-  - **Borders and strategy** (`borders_strategy`, 0 in 14): Chicken's Neck, Kachchatheevu, Longwa, the 2015 enclave
-    swap, the Andamans and Malacca, the Brahmaputra dam.
-  - **India against the world** (5 in 14): `india_and_world` 5 (what ₹500 buys in five countries, where brands come
-    from); `state_vs_country` (a state against a country by people, GDP or debt) 0.
+- **Topic kinds** (`research/formats.json` ids; 14 Shorts a week, so per 14). **Strict since 2026-12-21**, only the
+  owner changes the mix; **mix of 2026-12-21 evening** (owner, after a live YouTube demand check and the first
+  Instagram day; `formats.json` `mixNote`): `every_state` 4, `what_if_swap` 3, `india_and_world` 3,
+  `borders_strategy` 2, `size_battle` 2; every other kind below is mix 0 and stays only as reference.
+  - **Pop "every state" maps, a numbered series** (`every_state`, 4 in 14): **pop subjects only** (`formats.json`
+    `fame: ["famous"]`, enforced by check-plan): famous food and sweets, famous people (the richest, singers, actors,
+    freedom fighters, as Commons photo stickers), brands born there, money and prices, dry states, what each state
+    gave India. Never an official symbol, legislature, court, capital, code or GK list: those flopped (median 483).
+  - **What-if and scale** (5 in 14): `what_if_swap` 3 (India swaps places with Chile, the USA, Japan) and
+    `size_battle` 2 (how many Indias fit in Russia, India against whole continents).
+  - **Borders and strategy** (`borders_strategy`, 2 in 14): strange or vital places: Chicken's Neck, Kachchatheevu,
+    Longwa, the 2015 enclave swap, Tripura's three Bangladesh sides, the Andamans and Malacca, the Brahmaputra dam.
+  - **India against the world** (3 in 14): `india_and_world` 3 (what ₹500 buys in five countries, a state as big as
+    a whole country, where brands come from); `state_vs_country` 0.
   - **India through time** (`india_through_time`, 0 in 14): empires then and now over today's map, 1947's 565
     princely states against today. `state_formation` 0.
   - **Debates told safely** (`sensitive_debate`, 0 in 14): delimitation seats, tax given and got back, richest and
