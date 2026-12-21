@@ -1,0 +1,536 @@
+{
+  "id": "v-20261221-11",
+  "createdAt": "2026-12-21T01:14:05.203820+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Which tiny nation is the smallest on each continent?",
+    "category": "continents",
+    "reach": "global",
+    "feed_id": "2026-12-10-smallest-every-continent",
+    "map_answer": "each continent's smallest country found and lifted off its spot on the map, continent by continent, laid at true scale next to the others; South America's smallest, Suriname, dwarfs all the rest put together",
+    "facets": {
+      "places": [
+        "Vatican City",
+        "Suriname",
+        "Seychelles",
+        "Maldives",
+        "Nauru"
+      ],
+      "region": "world",
+      "scale": "world",
+      "fame": "famous",
+      "change": "overlay",
+      "stakes": "world",
+      "era": "now",
+      "anglo": false
+    }
+  },
+  "title": "One continent has no tiny country. Which one?",
+  "description": "Six continents, six tiny winners, and one of them is not tiny at all.\nThe smallest nation of each continent, from Vatican City to Suriname, found on the map and laid side by side.\nSources: UN Statistics Division, CIA World Factbook.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Geography",
+    "#Maps",
+    "#Countries",
+    "#Vatican"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Guess which continent's smallest surprised you most? Comment",
+  "seed": 51873,
+  "style": {
+    "palette": "ocean",
+    "genre": "explorer",
+    "key": "D",
+    "bpm": 78,
+    "look": {
+      "stage": "flat",
+      "header": "ribbon",
+      "holder": "phone",
+      "entrance": "pop"
+    },
+    "voice": "bf_alice",
+    "arms": {
+      "length": "25-40",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_alice",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_alice",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Every continent's smallest is Vatican-tiny. Except one.",
+        "start": 0.4,
+        "seconds": 3.74,
+        "window": 4.43,
+        "fill": 0.844
+      },
+      {
+        "scene": "vatican",
+        "text": "Its walls sit inside Rome: 0.44 km².",
+        "start": 4.73,
+        "seconds": 3.72,
+        "window": 4.37,
+        "fill": 0.851
+      },
+      {
+        "scene": "nauru",
+        "text": "Oceania's: Nauru, 21 km².",
+        "start": 9.1,
+        "seconds": 2.69,
+        "window": 3.27,
+        "fill": 0.823
+      },
+      {
+        "scene": "kitts",
+        "text": "North America's: Saint Kitts and Nevis, 261 km².",
+        "start": 12.37,
+        "seconds": 3.99,
+        "window": 4.63,
+        "fill": 0.862
+      },
+      {
+        "scene": "maldives",
+        "text": "Asia's: the Maldives, 300 km².",
+        "start": 17.0,
+        "seconds": 2.94,
+        "window": 3.53,
+        "fill": 0.833
+      },
+      {
+        "scene": "seychelles",
+        "text": "Africa's: the Seychelles, 457 km². Antarctica has none.",
+        "start": 20.53,
+        "seconds": 4.68,
+        "window": 5.33,
+        "fill": 0.878
+      },
+      {
+        "scene": "suriname",
+        "text": "South America's smallest? Suriname: 163,820 km² of jungle.",
+        "start": 25.87,
+        "seconds": 5.3,
+        "window": 5.93,
+        "fill": 0.894
+      },
+      {
+        "scene": "giant",
+        "text": "No islands here: the Seychelles fits inside it 358.5×.",
+        "start": 31.8,
+        "seconds": 4.56,
+        "window": 5.2,
+        "fill": 0.877
+      },
+      {
+        "scene": "loop",
+        "text": "Four islands, one city, one giant.",
+        "start": 37.0,
+        "seconds": 2.1,
+        "window": 2.7,
+        "fill": 0.778
+      }
+    ]
+  },
+  "durationSec": 40,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.5,
+    "lufs": -15.8,
+    "music_under_voice_db": 26.6,
+    "sfx_under_voice_db": 22.2
+  },
+  "experiments": {
+    "geo-figures-as-quantity-2": "on"
+  },
+  "heard": {
+    "hookVoice": "bf_alice",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: all 6 facts confirmed on source. Vatican 0.44 km2 on UN DYB 2025 table 3 footnote 147; Seychelles 457, Maldives 300, Saint Kitts and Nevis 261, Suriname 163,820 km2 on the same table; Nauru 21 sq km on github factbook.json nr.json (Geography.Area.total). Smallest-per-continent claims, Antarctica no country, verify items, disclaimer ok. Notes: spoken 'about one hundred sixty thousand' for 163,820 is loose; drop 'The characters are not advisers.' from the description"
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: every area sign now lands on its full sourced value before or on its spoken figure (Seychelles 457 km² from 1.8 s, well before the Antarctica whip; Kitts 261, Maldives 300, Suriname 163,820, ratio 358.5x); thumbnail now 'Smallest, yet huge', which matches the Suriname payoff",
+        "[minor] 0:00 hook 'Every continent's smallest is Vatican-tiny. Except one.' stretches it: the Seychelles is ~1,000x the Vatican, and Antarctica is a second exception",
+        "[minor] description keeps a leftover 'The characters are not advisers.' (no characters); the channel disclaimer is present",
+        "[minor] 0:05 vatican beat opens on a generic tan block grid with no name for ~1 s, 0:09 nauru opens on near-empty sea with one dot; the ring cuts through the VATICAN CITY label late in the vatican beat",
+        "[minor] 0:20 maldives frame busy (ring, lens, sign, label, plane) but readable",
+        "fingerprint: 126e513336c32901.7b18a01521a9d20c"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-20T23:21:35.471660+00:00",
+      "finishedAt": "2026-12-20T23:21:35.471660+00:00",
+      "notes": [
+        "style.bpm must be 72–80 for explorer",
+        "description opens with 'which continent s', already used by v-20261210-12",
+        "the description's first two lines must name the subject 'Vatican City' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:21:40.015872+00:00",
+      "finishedAt": "2026-12-20T23:21:40.015872+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:22:42.089269+00:00",
+      "finishedAt": "2026-12-20T23:22:42.089269+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-20T23:24:16.944247+00:00",
+      "finishedAt": "2026-12-20T23:24:16.944247+00:00",
+      "notes": [
+        "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+        "the hook's first sentence names no famous person or company and no figure (got 'Every continent has a tiny country, except one.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:31:18.115425+00:00",
+      "finishedAt": "2026-12-20T23:31:18.115425+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-20T23:44:27.817071+00:00",
+      "finishedAt": "2026-12-20T23:44:27.817071+00:00",
+      "notes": [
+        "share: each part gets less than one unit of money; use fewer parts or a bigger total"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:44:37.773235+00:00",
+      "finishedAt": "2026-12-20T23:44:37.773235+00:00",
+      "notes": [
+        "27 figures computed from inputs; 27 cross-checked against closed-form formulas.",
+        "warning: beat 'giant' runs 8.4 s with 3.7 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:45:00.734474+00:00",
+      "finishedAt": "2026-12-20T23:45:00.734474+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:45:17.164870+00:00",
+      "finishedAt": "2026-12-20T23:45:17.164870+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:45:29.189350+00:00",
+      "finishedAt": "2026-12-20T23:45:29.189350+00:00",
+      "notes": []
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-20T23:52:53.339652+00:00",
+      "finishedAt": "2026-12-20T23:52:53.339652+00:00",
+      "notes": [
+        "facts[0] Vatican 0.44 km2 (beat vatican): url is a cia.gov Factbook archive page (archives/2023/...holy-see-vatican-city), which now shows only the sunset farewell notice; cite a web.archive.org snapshot of the Factbook from before 4 Feb 2026. The value itself is confirmed by UN DYB 2025 table 3 footnote 147 ('Surface area is 0.44 km2'), so re-cite that PDF instead",
+        "facts[1] Nauru 21 km2 (beat nauru): url is a cia.gov Factbook archive page (archives/2023/countries/nauru), now a farewell notice; cite a web.archive.org snapshot of the Factbook from before 4 Feb 2026 (or github.com/factbook/factbook.json, or Britannica). The value 21 km2 is confirmed by search (Factbook results, Australian Army CoVE and PALM scheme fact sheets)"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:53:19.344759+00:00",
+      "finishedAt": "2026-12-20T23:53:19.344759+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:53:33.069956+00:00",
+      "finishedAt": "2026-12-20T23:53:33.069956+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:53:33.816848+00:00",
+      "finishedAt": "2026-12-20T23:53:33.816848+00:00",
+      "notes": [
+        "Re-review: all 6 facts confirmed on source. Vatican 0.44 km2 on UN DYB 2025 table 3 footnote 147; Seychelles 457, Maldives 300, Saint Kitts and Nevis 261, Suriname 163,820 km2 on the same table; Nauru 21 sq km on github factbook.json nr.json (Geography.Area.total). Smallest-per-continent claims, Antarctica no country, verify items, disclaimer ok. Notes: spoken 'about one hundred sixty thousand' for 163,820 is loose; drop 'The characters are not advisers.' from the description"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-20T23:54:35.054379+00:00",
+      "finishedAt": "2026-12-20T23:57:44.205102+00:00",
+      "notes": [
+        "fingerprint: cff6a79bc6c20606.4048fd4861f23ac5",
+        "2.9 s with nothing new on screen in beat 'seychelles' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "6 of 11 stills are mostly empty background (at 0 s, 5 s, 15 s, 20 s, 30 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+        "length 50 s is outside 25–40 s: cut about 29 spoken words",
+        "the Short runs 49.7 s but its assigned length (arms.length) is 25-40 s: cut or add a beat",
+        "the hook runs 5.6 s; keep it to 4 s or less"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-20T23:58:20.772981+00:00",
+      "finishedAt": "2026-12-20T23:58:20.772981+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-21T00:01:34.049560+00:00",
+      "finishedAt": "2026-12-21T00:04:14.614669+00:00",
+      "notes": [
+        "fingerprint: ac01ed2567b210c8.53a2c4b3715092fa",
+        "2.4 s with nothing new on screen in beat 'suriname' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "length 42 s is outside 25–40 s: cut about 6 spoken words",
+        "the Short runs 42.3 s but its assigned length (arms.length) is 25-40 s: cut or add a beat",
+        "the hook runs 5.1 s; keep it to 4 s or less"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-21T00:04:36.529873+00:00",
+      "finishedAt": "2026-12-21T00:04:36.529873+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-21T00:04:37.235112+00:00",
+      "finishedAt": "2026-12-21T00:07:10.091942+00:00",
+      "notes": [
+        "fingerprint: be6588719d094c85.656e062e48229c94",
+        "2.1 s with nothing new on screen in beat 'kitts' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "length 42 s is outside 25–40 s: cut about 6 spoken words",
+        "the Short runs 41.5 s but its assigned length (arms.length) is 25-40 s: cut or add a beat",
+        "the hook runs 4.5 s; keep it to 4 s or less"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-21T00:07:38.715971+00:00",
+      "finishedAt": "2026-12-21T00:07:38.715971+00:00",
+      "notes": [
+        "19 figures computed from inputs; 19 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-21T00:10:16.964135+00:00",
+      "finishedAt": "2026-12-21T00:12:45.958449+00:00",
+      "notes": [
+        "fingerprint: b0d60d055eb5cd31.2b2447f00399a5f6",
+        "2.2 s with nothing new on screen in beat 'seychelles' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the cover looks like v-20261218-11's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-21T00:14:13.172502+00:00",
+      "finishedAt": "2026-12-21T00:16:44.018288+00:00",
+      "notes": [
+        "fingerprint: 692eba99a666ded8.59ac38dd4291b9ba",
+        "1.9 s with nothing new on screen in beat 'vatican' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-21T00:18:09.249038+00:00",
+      "finishedAt": "2026-12-21T00:20:34.533196+00:00",
+      "notes": [
+        "fingerprint: f7a4bb37dd06ecb3.cd867d17e6b25666",
+        "40 s, ocean/explorer (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-21T00:53:51.083412+00:00",
+      "finishedAt": "2026-12-21T00:53:51.083412+00:00",
+      "notes": [
+        "Mean 4.7 -> 6.9 over 6 rounds: lenses make the hook's oddity big in frame 0, Vatican re-centred inside a drawn Rome, dive camera path fixed (targets no longer leave frame), atolls/reef/peaks/polar Antarctica drawn, chips fill Suriname's real outline. Still weak: Suriname's middle, generic city blocks."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-21T00:55:22.094723+00:00",
+      "finishedAt": "2026-12-21T00:57:18.036801+00:00",
+      "notes": [
+        "fingerprint: f7a4bb37dd06ecb3.3c94fcf726e6105f",
+        "40 s, ocean/explorer (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-21T00:58:46.247248+00:00",
+      "finishedAt": "2026-12-21T00:58:46.247248+00:00",
+      "notes": [
+        "[script] 0:22-0:24 seychelles beat: the area sign counts 3, 18 ... 389, 413 km² and the whip to Antarctica (events.antarctica, ~3.8 s into the beat) cuts it off before it lands, so the sourced 457 km² is never shown on the map; the last figure on screen is a wrong 413. Same family as lesson 4 (director: a figure shows its full value on its word): kitts sign reads 116 km² and maldives 157 km² while the caption already says 261/300, suriname 4,042-151,303 km² through 'one hundred sixty-three thousand'. Make each count finish by the end of its spoken figure (Seychelles before the Antarctica whip).",
+        "[minor] 0:00 hook 'Every continent's smallest is Vatican-tiny. Except one.' stretches it: the Seychelles is ~1,000x the Vatican, and Antarctica is a second exception",
+        "[minor] thumbnail 'ONE HAS NONE' sits over Suriname filled with Seychelles chips; the words describe Antarctica, the picture the Suriname payoff, so the promise is muddled",
+        "[minor] description keeps a leftover 'The characters are not advisers.' (no characters, not finance); the channel disclaimer is present",
+        "[minor] 0:05 vatican beat opens on a generic tan block grid with no name for ~1 s, 0:09 nauru opens on near-empty sea with one dot; the ring cuts through the VATICAN CITY label at the end of the vatican beat",
+        "[minor] 0:20 maldives frame busy (ring, lens, sign, label, plane) but readable; animator scores otherwise match the stills"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-21T01:01:31.577773+00:00",
+      "finishedAt": "2026-12-21T01:03:48.359919+00:00",
+      "notes": [
+        "fingerprint: 126e513336c32901.7b18a01521a9d20c",
+        "40 s, ocean/explorer (preview only)",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-21T01:04:52.192503+00:00",
+      "finishedAt": "2026-12-21T01:04:52.192503+00:00",
+      "notes": [
+        "Round 2: every area sign now lands on its full sourced value before or on its spoken figure (Seychelles 457 km² from 1.8 s, well before the Antarctica whip; Kitts 261, Maldives 300, Suriname 163,820, ratio 358.5x); thumbnail now 'Smallest, yet huge', which matches the Suriname payoff",
+        "[minor] 0:00 hook 'Every continent's smallest is Vatican-tiny. Except one.' stretches it: the Seychelles is ~1,000x the Vatican, and Antarctica is a second exception",
+        "[minor] description keeps a leftover 'The characters are not advisers.' (no characters); the channel disclaimer is present",
+        "[minor] 0:05 vatican beat opens on a generic tan block grid with no name for ~1 s, 0:09 nauru opens on near-empty sea with one dot; the ring cuts through the VATICAN CITY label late in the vatican beat",
+        "[minor] 0:20 maldives frame busy (ring, lens, sign, label, plane) but readable",
+        "fingerprint: 126e513336c32901.7b18a01521a9d20c"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-21T01:05:06.904959+00:00",
+      "finishedAt": "2026-12-21T01:12:50.920723+00:00",
+      "notes": [
+        "40 s, ocean/explorer, peak -1.0 dB, mean -17.5 dB",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-21T01:14:05.204074+00:00",
+      "finishedAt": "2026-12-21T01:14:05.204074+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261221-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261221-11"
+  },
+  "animation": {
+    "score": 6.9,
+    "min": 6,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 7,
+      "surprise": 8,
+      "curiosity": 8,
+      "specific": 9
+    },
+    "rounds": 2,
+    "verdict": "pass",
+    "wow": "Every other continent's smallest country is an island or a city, but South America has neither, so its smallest, Suriname, could hold the Seychelles about 358 times.",
+    "angle": "A guess-then-reveal tour from the tiniest up: each continent's smallest country lifted off the map and stacked beside the last, Vatican, Nauru, Saint Kitts and Nevis, Maldives, Seychelles, until South America's smallest, Suriname, lands and is bigger than all the others put together, thousands of times over."
+  }
+}

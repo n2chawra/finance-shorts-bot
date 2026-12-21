@@ -1,0 +1,837 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 51873,
+ "story": "every_continent",
+ "shape": "continent-tour",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "explorer",
+  "key": "D",
+  "bpm": 78,
+  "look": {
+   "stage": "flat",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "25-40",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Guess which continent's smallest surprised you most? Comment",
+ "feed_id": "2026-12-10-smallest-every-continent",
+ "facts": [
+  {
+   "label": "Holy See (Vatican City)'s surface area, square km",
+   "value": 0.44,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Nauru's total area, square km",
+   "value": 21,
+   "unit": "km2",
+   "as_of": "2026-01",
+   "source": "CIA World Factbook",
+   "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/australia-oceania/nr.json",
+   "fixed": true
+  },
+  {
+   "label": "Saint Kitts and Nevis's surface area, square km",
+   "value": 261,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Maldives's surface area, square km",
+   "value": 300,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Seychelles's surface area, square km",
+   "value": 457,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Suriname's surface area, square km",
+   "value": 163820,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "sur",
+   "kind": "share",
+   "total": 163820,
+   "parts": 1,
+   "facts": {
+    "total": 6
+   }
+  },
+  {
+   "name": "sey",
+   "kind": "share",
+   "total": 457,
+   "parts": 1,
+   "facts": {
+    "total": 5
+   }
+  },
+  {
+   "name": "area",
+   "kind": "compare",
+   "a": "sur.total",
+   "b": "sey.total"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Every continent's smallest is Vatican-tiny. Except one.",
+   "events": {
+    "every": {
+     "word": "Every"
+    },
+    "continent": {
+     "word": "continent's"
+    },
+    "tiny": {
+     "word": "smallest"
+    },
+    "vatican": {
+     "word": "Vatican-tiny"
+    },
+    "except": {
+     "word": "Except"
+    },
+    "one": {
+     "word": "one"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the whole world on a vintage map, five tiny specks lit on their real spots, a big question-mark sign standing on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "vatican",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "the continents tint one after another"
+     },
+     {
+      "at": "tiny",
+      "what": "four more specks light up as rippling beacons on their spots"
+     },
+     {
+      "at": "vatican",
+      "what": "the camera starts pushing toward Rome as the VATICAN CITY label pops"
+     },
+     {
+      "at": "except",
+      "what": "a big ? sign drops onto the map and swings"
+     },
+     {
+      "at": "one",
+      "what": "the ? sign punches"
+     }
+    ],
+    "things": [
+     "world map",
+     "five speck beacons",
+     "VATICAN CITY label",
+     "? sign"
+    ],
+    "fig": {},
+    "moment": "none: the land doesn't change, places are found"
+   }
+  },
+  {
+   "id": "vatican",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Its walls sit inside Rome: {fact1}.",
+   "events": {
+    "walls": {
+     "word": "walls"
+    },
+    "sit": {
+     "word": "sit"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "rome": {
+     "word": "Rome"
+    },
+    "chip": {
+     "sec": 3.0
+    },
+    "ring": {
+     "sec": 4.1
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Vatican",
+    "place": "close on Rome: the Vatican's walled patch inside the city by the river",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "walls",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "walls",
+      "what": "the Vatican's wall traces round in a bright line and the camera dives in"
+     },
+     {
+      "at": "sit",
+      "what": "Italy tints around it"
+     },
+     {
+      "at": "inside",
+      "what": "a EUROPE stamp slams in"
+     },
+     {
+      "at": "rome",
+      "what": "a ROME label pops beside it as the Vatican paints in its flag and its area counts up on a sign"
+     },
+     {
+      "at": "chip",
+      "what": "its flag chip flies up onto the shelf of winners"
+     },
+     {
+      "at": "ring",
+      "what": "a white ring draws round the walled city"
+     }
+    ],
+    "things": [
+     "Vatican outline",
+     "Vatican flag fill",
+     "ROME label",
+     "EUROPE stamp",
+     "area sign",
+     "pin"
+    ],
+    "fig": {
+     "area": "{fact1}"
+    },
+    "moment": "none: a country is found where it stands"
+   }
+  },
+  {
+   "id": "nauru",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Oceania's: Nauru, {fact2}.",
+   "events": {
+    "oceania": {
+     "word": "Oceania's"
+    },
+    "nauru": {
+     "word": "Nauru"
+    },
+    "island": {
+     "sec": 1.7
+    },
+    "chip": {
+     "sec": 2.6
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Nauru",
+    "place": "the Pacific north-east of Australia, diving onto one round coral island",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nauru",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "oceania",
+      "what": "Australia and its neighbours tint after a whip across the map"
+     },
+     {
+      "at": "nauru",
+      "what": "the camera dives onto Nauru, which traces round and paints in its flag"
+     },
+     {
+      "at": "island",
+      "what": "a white ring draws round the one island as the area counts up on a sign"
+     },
+     {
+      "at": "chip",
+      "what": "its flag chip flies up onto the shelf of winners"
+     }
+    ],
+    "things": [
+     "Pacific map",
+     "Nauru outline",
+     "Nauru flag",
+     "area sign",
+     "shelf of chips",
+     "ring"
+    ],
+    "fig": {
+     "area": "{fact2}"
+    },
+    "moment": "none: a country is found where it stands",
+    "studied": "map-whip-transition"
+   }
+  },
+  {
+   "id": "kitts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "North America's: Saint Kitts and Nevis, {fact3}.",
+   "events": {
+    "north": {
+     "word": "North"
+    },
+    "kitts": {
+     "word": "Kitts"
+    },
+    "nevis": {
+     "word": "Nevis"
+    },
+    "ring": {
+     "sec": 2.6
+    },
+    "ferry2": {
+     "sec": 3.7
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Kitts",
+    "place": "the Caribbean, diving onto two small islands with a strait between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kitts",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "north",
+      "what": "the United States, Canada and Mexico tint"
+     },
+     {
+      "at": "kitts",
+      "what": "the camera dives onto Saint Kitts, which traces round and paints in its flag"
+     },
+     {
+      "at": "nevis",
+      "what": "a NEVIS label pops and a ferry crosses the strait as the area counts up"
+     },
+     {
+      "at": "ring",
+      "what": "a white ring draws round both islands together"
+     },
+     {
+      "at": "ferry2",
+      "what": "a second ferry sails back across the strait from Nevis"
+     }
+    ],
+    "things": [
+     "Caribbean map",
+     "Saint Kitts and Nevis flag",
+     "ferry",
+     "NEVIS label",
+     "area sign",
+     "shelf of chips"
+    ],
+    "fig": {
+     "area": "{fact3}"
+    },
+    "moment": "none: a country is found where it stands"
+   }
+  },
+  {
+   "id": "maldives",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Asia's: the Maldives, {fact4}.",
+   "events": {
+    "asia": {
+     "word": "Asia's"
+    },
+    "maldives": {
+     "word": "Maldives"
+    },
+    "coral": {
+     "sec": 1.4
+    },
+    "specks": {
+     "sec": 2.1
+    },
+    "chip": {
+     "sec": 2.8
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Maldives",
+    "place": "the Indian Ocean below India, a long chain of coral atolls",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "maldives",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "asia",
+      "what": "India and its neighbours tint"
+     },
+     {
+      "at": "maldives",
+      "what": "the camera dives onto the Maldives, which trace round and paint in their flag"
+     },
+     {
+      "at": "coral",
+      "what": "the atolls light up one after another down the chain"
+     },
+     {
+      "at": "specks",
+      "what": "each atoll beacon pulses as the area counts up on a sign"
+     },
+     {
+      "at": "chip",
+      "what": "its flag chip flies up onto the shelf of winners"
+     }
+    ],
+    "things": [
+     "Indian Ocean map",
+     "atoll beacons",
+     "Maldives flag",
+     "area sign",
+     "shelf of chips"
+    ],
+    "fig": {
+     "area": "{fact4}"
+    },
+    "moment": "none: a country is found where it stands"
+   }
+  },
+  {
+   "id": "seychelles",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Africa's: the Seychelles, {fact5}. Antarctica has none.",
+   "events": {
+    "africa": {
+     "word": "Africa's"
+    },
+    "seychelles": {
+     "word": "Seychelles"
+    },
+    "again": {
+     "sec": 2.0
+    },
+    "antarctica": {
+     "word": "Antarctica"
+    },
+    "no": {
+     "word": "none"
+    },
+    "left": {
+     "sec": 5.0
+    },
+    "chip": {
+     "sec": 3.2
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Seychelles",
+    "place": [
+     "the western Indian Ocean off East Africa, the Seychelles islands",
+     "Antarctica, white and empty"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "seychelles",
+      "size": "close"
+     },
+     {
+      "at": "antarctica",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "Kenya, Tanzania and their neighbours tint"
+     },
+     {
+      "at": "seychelles",
+      "what": "the camera dives onto the Seychelles, which trace round and paint in their flag as the area counts up"
+     },
+     {
+      "at": "again",
+      "what": "a white ring draws round the scattered islands"
+     },
+     {
+      "at": "chip",
+      "what": "the Seychelles flag chip flies up onto the shelf of winners"
+     },
+     {
+      "at": "antarctica",
+      "what": "a whip down to Antarctica, its coast tracing round in blue"
+     },
+     {
+      "at": "no",
+      "what": "a NO COUNTRY stamp slams onto the ice"
+     },
+     {
+      "at": "left",
+      "what": "the ? sign drops and the Seychelles chip joins the shelf"
+     }
+    ],
+    "things": [
+     "Seychelles flag",
+     "area sign",
+     "Antarctica",
+     "NO COUNTRY stamp",
+     "? sign",
+     "shelf of chips"
+    ],
+    "fig": {
+     "area": "{fact5}"
+    },
+    "moment": "none: a country is found where it stands"
+   }
+  },
+  {
+   "id": "suriname",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "South America's smallest? Suriname: {fact6} of jungle.",
+   "events": {
+    "south": {
+     "word": "South"
+    },
+    "smallest": {
+     "word": "smallest"
+    },
+    "suriname": {
+     "word": "Suriname"
+    },
+    "across": {
+     "sec": 3.0
+    },
+    "of": {
+     "word": "of"
+    },
+    "jungle": {
+     "word": "jungle"
+    },
+    "its": {
+     "word": "smallest"
+    },
+    "down": {
+     "sec": 4.2
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Suriname",
+    "place": "South America from above, pushing in on its north coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "smallest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "South America's countries tint"
+     },
+     {
+      "at": "its",
+      "what": "a ? tag pops over the continent's north coast"
+     },
+     {
+      "at": "smallest",
+      "what": "the camera pushes in on the north coast"
+     },
+     {
+      "at": "across",
+      "what": "a dashed measuring line draws across Suriname from west to east"
+     },
+     {
+      "at": "down",
+      "what": "a second dashed line draws down Suriname from north to south"
+     },
+     {
+      "at": "of",
+      "what": "a white ring draws round the whole of Suriname"
+     },
+     {
+      "at": "suriname",
+      "what": "Suriname traces round and paints in its flag as its area rolls up on a sign"
+     },
+     {
+      "at": "jungle",
+      "what": "jungle trees spring up across it"
+     }
+    ],
+    "things": [
+     "South America map",
+     "Suriname flag",
+     "jungle trees",
+     "area sign",
+     "shelf of five chips"
+    ],
+    "fig": {
+     "area": "{fact6}"
+    },
+    "moment": "none: a country is found where it stands"
+   }
+  },
+  {
+   "id": "giant",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "No islands here: the Seychelles fits inside it {area_ratio}.",
+   "events": {
+    "nations": {
+     "word": "No"
+    },
+    "island": {
+     "word": "islands"
+    },
+    "citystates": {
+     "word": "here"
+    },
+    "seychelles": {
+     "word": "Seychelles"
+    },
+    "fits": {
+     "word": "fits"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "half": {
+     "sec": 4.2
+    },
+    "times": {
+     "sec": 5.0
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Giant",
+    "place": "close on Suriname in its flag, the shelf of the other winners above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "seychelles",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "island",
+      "what": "the island chips on the shelf are struck through one by one"
+     },
+     {
+      "at": "nations",
+      "what": "a MAINLAND stamp slams onto Suriname's coast"
+     },
+     {
+      "at": "citystates",
+      "what": "the Vatican chip is struck through"
+     },
+     {
+      "at": "seychelles",
+      "what": "one Seychelles chip drops onto Suriname at true scale as the camera pushes in"
+     },
+     {
+      "at": "fits",
+      "what": "Seychelles chips spill out row by row across Suriname as the count rolls up on a sign"
+     },
+     {
+      "at": "half",
+      "what": "a yellow ring circles the first Seychelles chip, one among hundreds"
+     },
+     {
+      "at": "inside",
+      "what": "the sign punches as the grid covers the country"
+     },
+     {
+      "at": "times",
+      "what": "the last chips land and the camera eases back to show the whole grid"
+     }
+    ],
+    "things": [
+     "Suriname flag",
+     "Seychelles chips grid",
+     "count sign",
+     "struck-through shelf"
+    ],
+    "fig": {
+     "ratio": "{area_ratio}"
+    },
+    "moment": "none: one country laid over another to scale",
+    "studied": "multi-icon-fill"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Four islands, one city, one giant.",
+   "events": {
+    "five": {
+     "word": "Four"
+    },
+    "specks": {
+     "word": "city"
+    },
+    "giant": {
+     "word": "giant"
+    },
+    "surprised": {
+     "sec": 2.3
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "the whole world again, as the hook framed it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "specks",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "five",
+      "what": "the five specks light up as beacons"
+     },
+     {
+      "at": "specks",
+      "what": "the camera pulls back to the whole world"
+     },
+     {
+      "at": "giant",
+      "what": "Suriname lifts and swells in its flag with a green beacon"
+     },
+     {
+      "at": "surprised",
+      "what": "the ? sign drops where the hook's stands"
+     }
+    ],
+    "things": [
+     "world map",
+     "five beacons",
+     "Suriname lifted",
+     "? sign"
+    ],
+    "fig": {},
+    "moment": "none: places are found, the land doesn't change"
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "giant",
+  "sec": 4.6,
+  "words": "Smallest, yet *huge*",
+  "tag": "Vatican",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "HJ2G9kud1VE",
+    "views": 980000,
+    "what": "the plan's demand Short: the smallest country of each continent, one after another"
+   }
+  ],
+  "pattern": "theirs shows each smallest country in turn; ours puts five glowing specks on one world map with a question mark over the continent that has none"
+ },
+ "narrator": "bf_alice"
+}
