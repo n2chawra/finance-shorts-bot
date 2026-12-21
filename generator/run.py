@@ -641,7 +641,11 @@ def story_problems(vid: str, root: Path = ROOT) -> list[str]:
         return out
     data = story_review.load(vid, root) or {}
     v, o = story_review.verdict(data), story_review.overall(data)
-    if v == "continue":
+    if v == "continue" and o >= story_review.TARGET:
+        out.append(f"beat 2 scores {story_review.beat2_score(data)}, under {story_review.BEAT2_TARGET}: rewrite it first "
+                   f"(round {story_review.rounds_done(data) + 1} of at most {story_review.MAX_ROUNDS}; "
+                   f"generator/prompts/story_editor.md \"The first ten seconds\")")
+    elif v == "continue":
         out.append(f"the overall score is {o:.1f}, under {story_review.TARGET}: rewrite the weakest beats again "
                    f"(round {story_review.rounds_done(data) + 1} of at most {story_review.MAX_ROUNDS}, "
                    f"generator/prompts/story_editor.md)")

@@ -190,3 +190,60 @@ def test_ship_records_the_story_scores(root: Path) -> None:
     (d / "video.mp4").write_bytes(b"x")
     entry = run.ship(vid, root=root)["story"]
     assert entry["score"] == 9.0 and entry["verdict"] == "pass" and entry["rounds"] == 1 and entry["angle"] == "angle B"
+
+
+# ---------------- the first ten seconds (owner, 2026-12-21) ----------------
+
+BEATS = ["hook", "b2", "b3", "b4", "b5", "b6", "b7", "payoff"]
+
+
+def first_ten(**over) -> dict:
+    return {"question": "what's on the far side?", "answered_at": "payoff", "at_6s": "who is across the wall",
+            "beat2": {"beat": "b2", "move": "act", "why": "the border draws itself along the wall"}, **over}
+
+
+def ten_report(b2_score: int = 8, rounds: int = 1, **ft) -> dict:
+    r = report(rounds=rounds)
+    r["beats"] = [{"beat": b, "score": b2_score if b == "b2" else 8, "why": "x", "fix": ""} for b in BEATS]
+    r["rounds"] = [{"round": i + 1, "overall": 8.0, "changed": ["b2"]} for i in range(rounds)]
+    r["first_ten"] = first_ten(**ft)
+    return r
+
+
+def test_first_ten_is_on_only_where_the_pack_sets_it(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    from generator import pack
+    assert not sr.first_ten_on("v-20261222-11", root)                     # no firstTenSince: off
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenSince": "20261222"})
+    assert sr.first_ten_on("v-20261222-11", root)
+    assert not sr.first_ten_on("v-20261221-11", root)                     # made before the day
+    assert not sr.first_ten_on("L-20261222-11", root)                     # long videos exempt
+
+
+def test_first_ten_needs_an_open_question_and_a_move() -> None:
+    assert sr.validate_first_ten(ten_report(), BEATS) == []
+    assert "`first_ten` is missing" in sr.validate_first_ten(report(), BEATS)[0]
+    early = " | ".join(sr.validate_first_ten(ten_report(answered_at="b2"), BEATS))
+    assert "answered at beat 2" in early and "beat 5 or later" in early
+    assert any("answered at beat 4" in p for p in sr.validate_first_ten(ten_report(answered_at="b4"), BEATS))
+    assert sr.validate_first_ten(ten_report(answered_at="b5"), BEATS) == []
+    assert any("answered_at must be the id" in p for p in sr.validate_first_ten(ten_report(answered_at="zz"), BEATS))
+    bad = ten_report(question=" ", at_6s="", beat2={"beat": "b3", "move": "measure", "why": ""})
+    out = " | ".join(sr.validate_first_ten(bad, BEATS))
+    for want in ("first_ten.question", "first_ten.at_6s", "second beat, 'b2'", "act, bigger, sharpen", "beat2.why"):
+        assert want in out, want
+
+
+def test_a_weak_beat_2_holds_the_report_but_never_fails_the_video() -> None:
+    assert sr.verdict(ten_report(8)) == "pass" and not sr.must_continue(ten_report(8))
+    weak = ten_report(7, rounds=1)
+    assert sr.beat2_weak(weak) and sr.must_continue(weak) and sr.verdict(weak) == "continue"
+    assert sr.verdict(ten_report(6, rounds=3)) == "ship"                 # after 3 rounds it ships on overall
+    assert not sr.beat2_weak(report()) and sr.beat2_score(report()) is None   # channels without first_ten: unchanged
+
+
+def test_record_names_beat_2_when_it_holds_the_report(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    d = short(root, NEW)
+    with_reports(d, ten_report(6))
+    monkeypatch.setattr(sr, "problems", lambda vid, root=root: [])
+    out = run.story_problems(NEW, root)
+    assert len(out) == 1 and "beat 2 scores 6, under 8" in out[0]

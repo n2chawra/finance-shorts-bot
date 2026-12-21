@@ -120,6 +120,61 @@ failed for being that format.
 `overall` is the mean of the seven. Also score every beat 1–10 on the same scale: does this line earn its seconds,
 and what would a top creator say here instead (`why`, `fix`)?
 
+### The first ten seconds (channels whose `channel.json` sets `firstTenSince`)
+
+(Owner, 2026-12-21: "after 10 seconds of every video we have a steady retention, so something is wrong with the
+hook.") On The Why Atlas's 59 measured Shorts, viewers who didn't swipe held flat to 4 s, then **about a third of
+them left between 4 and 10 s**, on beat 2, then the curve went flat. Hook length, beat length and motion didn't
+explain it. What beat 2 did with the hook's question did. Beat 2s that moved the question kept 75% of the 4 s
+audience at 10 s. Beat 2s that didn't kept 68%: that was 35 of the 59, including all 9 of the worst. Our own scores
+of 8 didn't catch it. So before the seven dimensions, run this test on beats 1–3, as a stranger who has just
+stopped scrolling:
+
+1. **Name the question.** In the viewer's words, what does the hook make you want to know? One question. If you
+   can't say it, the hook is the problem: fix it first.
+2. **Six seconds in, are you still waiting for it?** Read beat 2 and ask what it did to that question. It loses
+   viewers when it:
+   - **answers it**: "The US and Canada's border runs straight as a ruler. Why?" → "No river, no mountain: it's one
+     line of latitude, the forty-ninth parallel." (the whole point at 5 s; 0.62 kept)
+   - **measures the picture already on screen**: "Sideways, Chile nearly spans the United States." → "Tip to tip,
+     that ribbon of Chile is 4,270 kilometres long." (0.45, our worst); Russia on a pin → "Russia's balance point
+     sits 3,162 km from Moscow." (0.58); the British Empire → "Its red covered about 34,000,000 km²" (0.62)
+   - **steps sideways to background**: "Make the Great Wall a border. What's on the far side?" → "The wall climbs
+     Beijing's own northern hills…" (the far side waits until beat 4; 0.57); Iceland's new island → "In 1963, a
+     fishing crew saw black smoke…" (0.66)
+   - **switches the question**: "Mexico's road to Brazil ends in a jungle." → "…if Mexico and Brazil ever fought,
+     the map decides." (0.62)
+   - **starts a list with item one**: "Cuba is a crocodile. Which country is a chicken?" → "Its snout points at
+     Haiti, and Haiti is a crab" (0.55); AMERICA in shapes → "Cameroon is the A." (0.68). The viewer sees "a list"
+     and leaves. A list format still needs a question that beat 2 sharpens ("and the chicken is bigger than all of
+     them") before item one.
+   - **shrinks the stakes**: "What if Africa split in two?" → "It already is: … 8 to 9 millimetres a year." (0.68)
+3. **It holds when beat 2 makes one of three moves** (record which in `first_ten.beat2.move`):
+   - **act**: the promised experiment starts on screen, on the hook's own picture. "Erase two borders here: would
+     Russia lose its crown?" → "First goes the longest border on Earth, the line between Canada and the USA…"
+     (0.82); "What if one passport worked everywhere?" → "Overnight, all 193 members of the United Nations become
+     one…" (0.75)
+   - **bigger**: the hook's own thing gets bigger or stranger, so the question matters more. Greenland → "And it's
+     no small corner: Greenland is the biggest island on Earth." (0.77); Malacca → "look how thin this lane is…
+     just 2.8 km wide" (0.82). A figure may do this if it raises the stakes of the question. A figure that only
+     re-measures the picture doesn't.
+   - **sharpen**: a new piece that makes the question harder to leave. "Your map draws Greenland as big as Africa.
+     It's a trick." → "Greenland is one icy island, and Africa is a whole continent, so why do they look the
+     same?" (0.80); "One big country is packed tighter than almost anywhere." → "And it isn't India or China." (0.70)
+4. **The answer waits.** The question is answered no earlier than beat 4 and not before the script's second half
+   (`first_ten.answered_at`; code refuses an earlier one). Beat 3 adds the next piece toward it, never the answer.
+
+Beat 2's score in `beats` must be **at least 8** before the report passes (code holds the report at "continue"
+until it is, while rounds are left). When beat 2 fails the test, rewrite it first, before any other beat, keeping
+the hook's place and picture on screen (the director builds beat 2 on the hook's picture). Write in story.json:
+
+```json
+"first_ten": {"question": "what's on the far side of the wall?",
+              "answered_at": "payoff",
+              "beat2": {"beat": "beijing", "move": "act", "why": "the border draws itself along the wall and the far side goes dark: who's there?"},
+              "at_6s": "who ends up on the other side"}
+```
+
 ### Rework until it is at least 8
 
 - **Each round**: the beats under 7, worst first, beats 1 and 2 first when either is under 8 (that is where viewers
@@ -163,7 +218,8 @@ Write `channels/<channel>/videos/<id>/story.json`:
 
 `scores` are integers 1–10 after your last round; `overall` is their mean; `beats` has every beat of the final
 script once (its final score; `fix` empty when nothing is left to fix); `rounds` one entry per round with the
-overall after it. Then:
+overall after it. On a channel with `firstTenSince`, add `first_ten` ("The first ten seconds"); a report passes only
+with beat 2 at least 8, and after 3 rounds it ships on `overall` as below. Then:
 
 - **overall at least 8**, or **at least 7 after 3 rounds**: `python -m generator.run record <id> story_editor
   --passed --channel <channel>`. The run goes on to the fact review with your script.

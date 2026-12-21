@@ -24,6 +24,7 @@ are exempt for now.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from .channels import cpath
@@ -38,6 +39,20 @@ STORY_SINCE = "20261217"   # Shorts planned from this IST day on need the story 
 SCORES = ("hook", "angle", "insight", "stakes", "surprise", "curiosity", "specific")   # hook added after calibration
 KEYS = ("A", "B", "C")
 TOLERANCE = 0.05
+
+# ---- the first ten seconds (owner, 2026-12-21: "after 10 seconds of every video we have a steady retention, so
+# something is wrong with the hook"). On The Why Atlas's 59 measured Shorts the viewers who didn't swipe stayed flat
+# to 4 s, then about a third of them left between 4 and 10 s, at the second beat, whatever its length or the hook's
+# (not replay loops: the fall doesn't track them). It split on what beat 2 did with the hook's question: beat 2s
+# that started the promised action, made the hook's own thing bigger or sharpened the question kept 75% of the
+# 4 s audience at 10 s; beat 2s that answered it, measured the picture, stepped to background, switched questions or
+# began a list kept 68%, and were 35 of the 59 and all 9 of the worst. The story editor ran on the newest ones and
+# still scored them 8. A channel turns this on with `firstTenSince` (a YYYYMMDD day) in its channel.json: its
+# Shorts dated from then need `first_ten` in story.json, the question left open until a late beat, and beat 2
+# scored at least BEAT2_TARGET before the report passes (generator/prompts/story_editor.md "The first ten seconds").
+FIRST_TEN_MOVES = ("act", "bigger", "sharpen")
+BEAT2_TARGET = 8
+EARLIEST_ANSWER = 3   # 0-based beat index: the hook's question is never answered in beats 1-3 (about the first 12 s)
 
 
 def path(vid: str, root: Path = ROOT) -> Path:
@@ -216,21 +231,90 @@ def validate(data: object, beats: list[str]) -> list[str]:
     return out
 
 
+def first_ten_on(vid: str, root: Path = ROOT) -> bool:
+    """Whether this Short needs the first-ten-seconds test: its channel's pack sets `firstTenSince` and the id's day
+    (v-YYYYMMDD-NN) is on or after it. Long videos and undated ids are exempt."""
+    from . import pack
+    since = str(pack.load(root=root).get("firstTenSince") or "")
+    m = re.match(r"v-(\d{8})-", vid)
+    return bool(since) and bool(m) and m.group(1) >= since
+
+
+def earliest_answer(beats: list[str]) -> int:
+    """The first beat index (0-based) where the hook's question may be answered: not in the first EARLIEST_ANSWER
+    beats, and not before the script's second half."""
+    return max(EARLIEST_ANSWER, len(beats) // 2)
+
+
+def validate_first_ten(data: dict, beats: list[str]) -> list[str]:
+    """What is wrong with story.json's `first_ten` for a script with these beat ids (empty: valid).
+
+        "first_ten": {"question": "the one question the hook leaves open, as the viewer would ask it",
+                      "answered_at": "<beat id where it is answered>",
+                      "beat2": {"beat": "<beat 2's id>", "move": "act|bigger|sharpen", "why": "..."},
+                      "at_6s": "what a stranger is waiting for six seconds in"}
+    """
+    ft = data.get("first_ten")
+    where = "generator/prompts/story_editor.md \"The first ten seconds\""
+    if not isinstance(ft, dict):
+        return [f"`first_ten` is missing: this channel's Shorts need the first-ten-seconds test ({where})"]
+    out = []
+    if not _text(ft.get("question")):
+        out.append("first_ten.question must say the one question the hook leaves open")
+    if not _text(ft.get("at_6s")):
+        out.append("first_ten.at_6s must say what a stranger is still waiting for six seconds in")
+    ans = ft.get("answered_at")
+    if not isinstance(ans, str) or ans not in beats:
+        out.append(f"first_ten.answered_at must be the id of the beat that answers the hook's question ({', '.join(beats)})")
+    elif (i := beats.index(ans)) < (lo := earliest_answer(beats)):
+        out.append(f"first_ten.answered_at: the hook's question is answered at beat {i + 1} ({ans}); keep it open until "
+                   f"beat {lo + 1} or later: a question answered in the first seconds lets the viewer swipe ({where})")
+    b2 = ft.get("beat2")
+    if not isinstance(b2, dict):
+        out.append("first_ten.beat2 must be an object {beat, move, why}")
+    else:
+        if len(beats) > 1 and b2.get("beat") != beats[1]:
+            out.append(f"first_ten.beat2.beat must be the script's second beat, {beats[1]!r}")
+        if b2.get("move") not in FIRST_TEN_MOVES:
+            out.append(f"first_ten.beat2.move must be one of {', '.join(FIRST_TEN_MOVES)}: what beat 2 does with the "
+                       f"hook's question; if it does none of them, rewrite beat 2 ({where})")
+        if not _text(b2.get("why")):
+            out.append("first_ten.beat2.why must say how beat 2 moves the hook's question")
+    return out
+
+
+def beat2_score(data: dict) -> int | None:
+    """Beat 2's score in a report with `first_ten` (None without one)."""
+    ft = data.get("first_ten")
+    bid = ft.get("beat2", {}).get("beat") if isinstance(ft, dict) and isinstance(ft.get("beat2"), dict) else None
+    if not bid:
+        return None
+    row = next((b for b in data.get("beats") or [] if isinstance(b, dict) and b.get("beat") == bid), None)
+    return row.get("score") if row and _score(row.get("score")) else 0
+
+
+def beat2_weak(data: dict) -> bool:
+    """A report with `first_ten` whose beat 2 scores under BEAT2_TARGET."""
+    s = beat2_score(data)
+    return s is not None and s < BEAT2_TARGET
+
+
 def rounds_done(data: dict) -> int:
     r = data.get("rounds")
     return len(r) if isinstance(r, list) else 0
 
 
 def must_continue(data: dict) -> bool:
-    """Under TARGET with rounds left: the story editor rewrites again."""
-    return overall(data) < TARGET and rounds_done(data) < MAX_ROUNDS
+    """Under TARGET (or, with `first_ten`, beat 2 under BEAT2_TARGET) with rounds left: the story editor rewrites again."""
+    return (overall(data) < TARGET or beat2_weak(data)) and rounds_done(data) < MAX_ROUNDS
 
 
 def verdict(data: dict) -> str:
-    """"pass" (at least TARGET), "continue" (under it with rounds left), "ship" (at least FLOOR after MAX_ROUNDS)
-    or "fail" (under FLOOR after MAX_ROUNDS: the video fails and its topic goes back to the feed)."""
+    """"pass" (at least TARGET, and with `first_ten` beat 2 at least BEAT2_TARGET), "continue" (short of that with
+    rounds left), "ship" (at least FLOOR after MAX_ROUNDS) or "fail" (under FLOOR after MAX_ROUNDS: the video fails
+    and its topic goes back to the feed). A weak beat 2 alone never fails a video."""
     o = overall(data)
-    if o >= TARGET:
+    if o >= TARGET and not beat2_weak(data):
         return "pass"
     if rounds_done(data) < MAX_ROUNDS:
         return "continue"
@@ -248,7 +332,10 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
         if data is None:
             out.append(f"no story.json for {vid}: the story editor writes it (generator/prompts/story_editor.md)")
         else:
-            out += validate(data, _script_beats(vid, root))
+            beats = _script_beats(vid, root)
+            out += validate(data, beats)
+            if first_ten_on(vid, root):
+                out += validate_first_ten(data, beats)
     try:
         ang = load_angles(vid, root)
     except (OSError, ValueError) as e:

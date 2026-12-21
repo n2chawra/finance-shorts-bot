@@ -28,9 +28,28 @@ sourced `facts` entry; one narrator; captions of every word.
   (no weekly test runs since 2026-12-21: a question or a claim, whichever the title is).
 - Frame 0 already shows the odd thing, big (lessons 1 and 3); the second line gives a thing you can see,
   not a setup (lesson 2).
-- No figure in the first 3 seconds; the first figure arrives by about 10 s (by 6 s in a Short under 30 s),
-  as a comparison the viewer can feel ("you could fit Belgium in it 40 times").
+- No figure in the first 3 seconds. A figure in beat 2 only when it makes the hook's question bigger ("just 2.8 km
+  wide", "the biggest island on Earth"), never one that re-measures the picture or answers the question; otherwise
+  the first figure waits for beat 3, as a comparison the viewer can feel ("you could fit Belgium in it 40 times").
 - Talk to the viewer once ("your country is in there somewhere").
+
+## The first ten seconds (owner, 2026-12-21)
+
+The hook wins the swipe; **beat 2 loses a third of the viewers who stayed** (on 59 Shorts, 4 s → 10 s, every
+format). The story editor tests it on every Short (`generator/prompts/story_editor.md` "The first ten seconds"):
+- **The hook leaves one question open** (a why, a which, a what-happens), and it stays open until the second half.
+- **Beat 2 moves that question, on the hook's own picture**, in one of three ways: **act** (the experiment starts:
+  the first border is erased, the first tanker turns), **bigger** (the hook's thing gets bigger or stranger: "and
+  it's no small corner"), **sharpen** (a new piece that makes it harder to leave: "so why do they look the same?",
+  "and it isn't India or China").
+- **Beat 2 never** answers the question, measures the picture already on screen, steps to background (a date, who
+  ruled, how it formed), switches to a new question, starts a list with item one, or shrinks the stakes ("it
+  already is, 8 mm a year").
+- **Beat 3** adds the next piece toward the answer, never the answer.
+- Write it for each format: a **what if world** starts the change in beat 2 ("Overnight, all 193 members become
+  one"); a **map experiment** starts the run in beat 2, the first mover already going; a **maps through time** opens
+  on today's map with the question and starts the counter running back in beat 2 with the first surprise, not a
+  date and a ruler's name.
 
 ## Length and pace
 
