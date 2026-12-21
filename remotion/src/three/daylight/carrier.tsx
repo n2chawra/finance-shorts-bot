@@ -85,6 +85,25 @@ function deckTex(): THREE.CanvasTexture {
       g.fillStyle = `rgba(${random(`dk${i}`) > 0.5 ? "255,255,255" : "0,0,0"},${0.03 + random(`da${i}`) * 0.05})`;
       g.fillRect(random(`dx${i}`) * W, random(`dy${i}`) * H, 2 + random(`dw${i}`) * 8, 1 + random(`dh${i}`) * 3);
     }
+    // fine non-skid grit and scuffs, strong enough to read at any distance
+    for (let i = 0; i < 26000; i++) {
+      const v = random(`gr${i}`);
+      g.fillStyle = v > 0.5 ? `rgba(200,204,208,${0.18 + random(`ga${i}`) * 0.2})` : `rgba(18,20,24,${0.2 + random(`gb${i}`) * 0.25})`;
+      g.fillRect(random(`gx${i}`) * W, random(`gy${i}`) * H, 1 + random(`gw${i}`) * 4, 1 + random(`gh${i}`) * 3);
+    }
+    for (let i = 0; i < 400; i++) {
+      g.strokeStyle = `rgba(25,25,28,${0.25 + random(`sk${i}`) * 0.3})`; g.lineWidth = 1 + random(`sl${i}`) * 2;
+      const x = random(`sx${i}`) * W, y = random(`sy${i}`) * H;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 10 + random(`sd${i}`) * 40, y + (random(`se${i}`) - 0.5) * 6); g.stroke();
+    }
+    // deck plate seams and darker patches
+    g.strokeStyle = "rgba(30,32,35,0.35)"; g.lineWidth = 2;
+    for (let i = 0; i < 64; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, H); g.stroke(); }
+    for (let j = 0; j < 16; j++) { g.beginPath(); g.moveTo(0, j * 32); g.lineTo(W, j * 32); g.stroke(); }
+    for (let i = 0; i < 90; i++) {
+      g.fillStyle = `rgba(${random(`pk${i}`) > 0.5 ? "40,42,46" : "120,124,128"},${0.12 + random(`pa${i}`) * 0.12})`;
+      g.fillRect(random(`px${i}`) * W, random(`py${i}`) * H, 30 + random(`pw${i}`) * 90, 20 + random(`ph${i}`) * 50);
+    }
     const X = (x: number) => ((x - CV.stern) / (CV.bow - CV.stern)) * W;
     const Z = (z: number) => H / 2 - (z / (CV.half * 2)) * H;
     // tyre marks in the touchdown zone
@@ -175,6 +194,7 @@ export const Carrier: React.FC<{ see?: number; boardLabel?: string; boardText?: 
     return g;
   }, []);
   const hull = mat("cvhull", std("#7a8188", 0.6, 0.3));
+  const hullSee = mat("cvhull", std("#7a8188", 0.6, 0.3), see * 0.8);
   const red = mat("cvred", std("#7a2a22", 0.7, 0.1));
   const deck = mat("cvdeck", () => new THREE.MeshStandardMaterial({ map: deckTex(), roughness: 0.85, metalness: 0.1 }), see);
   const { x0, x1, z, h } = CV.island;
@@ -191,7 +211,7 @@ export const Carrier: React.FC<{ see?: number; boardLabel?: string; boardText?: 
   }), [boardLabel, boardText]);
   return (
     <group>
-      <mesh geometry={hullGeo} material={hull} castShadow receiveShadow />
+      <mesh geometry={hullGeo} material={hullSee} castShadow={see < 0.5} receiveShadow />
       {/* the boot-topping red at the waterline */}
       <mesh position={[0, 1.2, 0]} material={red}><BevelGeometry args={[CV.bow - CV.stern - 30, 2.4, CV.half * 1.55]} /></mesh>
       <mesh geometry={deckGeo} position={[0, CV.deck + 0.02, 0]} material={deck} receiveShadow />
@@ -240,7 +260,7 @@ export const Rod: React.FC<{ a: V3; b: V3; r: number; m: THREE.Material }> = ({ 
 export const ArrestWire: React.FC<{ x: number; lift?: number; caught?: V3 | null; hot?: number }> = ({ x, lift = 1, caught = null, hot = 0 }) => {
   const zA = CV.laneZ - CV.laneHalf, zB = CV.laneZ + CV.laneHalf;
   const y = CV.deck + 0.05 + 0.13 * clamp01(lift);
-  const steel = hot > 0.05 ? glow("#8d9298", "#ffcf3a", hot) : mat("cvwire", std("#8d9298", 0.35, 0.9));
+  const steel = hot > 0.05 ? glow("#b9bec4", "#ffcf3a", hot) : mat("cvwire", std("#c3c8cd", 0.3, 0.9));
   const spring = mat("cvspring", std("#c9a227", 0.5, 0.3));
   const a: V3 = [x, CV.deck + 0.1, zA], b: V3 = [x, CV.deck + 0.1, zB];
   return (
@@ -249,12 +269,12 @@ export const ArrestWire: React.FC<{ x: number; lift?: number; caught?: V3 | null
       {[a, b].map((p, i) => <mesh key={i} position={p} material={mat("cvsheave", std("#3a3d41", 0.5, 0.7))}><cylinderGeometry args={[0.45, 0.45, 0.3, 18]} /></mesh>)}
       {caught ? (
         <>
-          <Rod a={a} b={caught} r={0.035} m={steel} />
-          <Rod a={b} b={caught} r={0.035} m={steel} />
+          <Rod a={a} b={caught} r={0.08} m={steel} />
+          <Rod a={b} b={caught} r={0.08} m={steel} />
         </>
       ) : (
         <>
-          <Rod a={[x, y, zA]} b={[x, y, zB]} r={0.035} m={steel} />
+          <Rod a={[x, y, zA]} b={[x, y, zB]} r={0.08} m={steel} />
           {[-0.6, -0.2, 0.2, 0.6].map((u) => (
             <mesh key={u} position={[x, CV.deck + 0.06 * clamp01(lift) + 0.02, CV.laneZ + u * CV.laneHalf * 1.6]} rotation-x={Math.PI / 2} material={spring}><torusGeometry args={[0.09 + 0.06 * clamp01(lift), 0.025, 6, 12, Math.PI]} /></mesh>
           ))}
@@ -305,7 +325,7 @@ export const ArrestEngine: React.FC<{ x0: number; x1: number; z: number; ram: nu
     <group>
       {/* the machine room floor and back wall */}
       <mesh position={[(x0 + x1) / 2, y - 1.6, z]} material={mat("cvroom", std("#45494e", 0.8, 0.3))} receiveShadow><BevelGeometry args={[len + 14, 0.3, 10]} /></mesh>
-      <mesh position={[(x0 + x1) / 2, y + 1.5, z - 4.5]} material={mat("cvwall", std("#5a5f64", 0.8, 0.3))} receiveShadow><BevelGeometry args={[len + 14, 6.5, 0.3]} /></mesh>
+      <mesh position={[(x0 + x1) / 2, y + 1.5, z + 4.5]} material={mat("cvwall", std("#5a5f64", 0.8, 0.3))} receiveShadow><BevelGeometry args={[len + 14, 6.5, 0.3]} /></mesh>
       {/* the cylinder shell, cut open on the near side when `see` */}
       <mesh position={[(x0 + x1) / 2, y, z]} rotation-z={Math.PI / 2} material={shell} castShadow>
         <cylinderGeometry args={[r, r, len, 32, 1, true]} />
@@ -391,6 +411,39 @@ export const Splash: React.FC<{ at: V3; age: number }> = ({ at, age }) => {
       {Array.from({ length: 16 }, (_, i) => {
         const a = (i / 16) * Math.PI * 2;
         return <mesh key={i} position={[Math.cos(a) * 3 * k, 6 * k * (1 - k * 0.6) * (0.6 + random(`sp${i}`) * 0.6), Math.sin(a) * 3 * k]} material={basic("#eef6f8", 0.85 * fade)}><sphereGeometry args={[0.7 + random(`sr${i}`) * 0.6, 10, 8]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+function cloudTex(): THREE.CanvasTexture {
+  return canvasTex("cv-cloud", 512, 256, (g) => {
+    g.clearRect(0, 0, 512, 256);
+    for (let i = 0; i < 70; i++) {
+      const x = 60 + random(`cl${i}`) * 390, y = 90 + random(`cm${i}`) * 110 - (Math.abs(x - 256) < 120 ? 40 : 0), r = 26 + random(`cn${i}`) * 50;
+      const gr = g.createRadialGradient(x, y - r * 0.3, r * 0.1, x, y, r);
+      gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.6, "rgba(236,241,246,0.7)"); gr.addColorStop(1, "rgba(200,212,224,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
+  });
+}
+
+/** fair-weather clouds round the ship: soft painted banks on a ring, each turned toward the middle */
+export const Clouds: React.FC<{ t?: number; n?: number; r?: number }> = ({ t = 0, n = 30, r = 230 }) => {
+  const tex = cloudTex();
+  return (
+    <group>
+      {Array.from({ length: n }, (_, i) => {
+        const a = (i / n) * Math.PI * 2 + random(`ca${i}`) * 0.2 + t * 0.00005;
+        const rr = r * (0.85 + random(`cr${i}`) * 0.4);
+        const y = 25 + random(`cy${i}`) * 80;
+        const s = 70 + random(`cs${i}`) * 80;
+        return (
+          <mesh key={i} position={[Math.cos(a) * rr, y, Math.sin(a) * rr]} rotation-y={-a - Math.PI / 2} scale={[s, s * 0.5, 1]}>
+            <planeGeometry args={[1, 1]} />
+            <meshBasicMaterial map={tex} transparent depthWrite={false} fog={false} toneMapped={false} side={THREE.DoubleSide} />
+          </mesh>
+        );
       })}
     </group>
   );
