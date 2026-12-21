@@ -1,7 +1,7 @@
 /** Notifications and the self-improving agents' activity, from Postgres. */
 import { agentTimes } from "./agent-times";
 import { currentChannel } from "./channel-scope";
-import { ChallengerSchema, CycleRowSchema, type Growth, GrowthSchema, LessonSchema, LoopStatusSchema, PicturesSchema, RecipeSchema, StayedRowSchema, nextReviewerRun } from "./growth";
+import { ChallengerSchema, CycleRowSchema, type Growth, GrowthSchema, LessonSchema, LoopPausedSchema, LoopStatusSchema, PicturesSchema, RecipeSchema, StayedRowSchema, nextReviewerRun } from "./growth";
 import { runningId } from "./portfolio";
 import { RECENT_DAYS } from "./recent";
 import type { Notification as Row } from "@prisma/client";
@@ -143,6 +143,7 @@ export async function getGrowth(): Promise<Growth> {
   const recipe = RecipeSchema.safeParse(doc.cycleRecipe);
   return GrowthSchema.parse({
     source: "database",
+    paused: backlog.paused && typeof backlog.paused === "object" ? LoopPausedSchema.safeParse(backlog.paused).data ?? null : null,
     status: status.success ? status.data : null,
     running: runningId(backlog.running),
     cycle: typeof backlog.cycle === "number" ? backlog.cycle : 0,

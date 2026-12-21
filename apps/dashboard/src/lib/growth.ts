@@ -56,8 +56,13 @@ export const PicturesSchema = z.looseObject({
   reference: z.array(z.string()).default([]),
 });
 
+/** The owner turned testing off (cycle/backlog.json `paused`, kept while research/formats.json is `strict`):
+ * no challenger starts, so the page must not promise a next test (owner, 2026-12-21). */
+export const LoopPausedSchema = z.looseObject({ since: z.string().optional(), by: z.string().optional(), why: z.string().optional() });
+
 export const GrowthSchema = z.object({
   source: z.enum(["sample", "database"]),
+  paused: LoopPausedSchema.nullable().default(null),
   status: LoopStatusSchema.nullable(),
   running: z.string().nullable(),
   cycle: z.number(),

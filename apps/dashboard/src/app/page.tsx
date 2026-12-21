@@ -94,7 +94,8 @@ const More = ({ href, children }: { href: string; children: React.ReactNode }) =
 function ThisWeeksTest() {
   const { data } = useGrowth();
   const e = data?.status?.experiment;
-  if (!data) return null;
+  // testing turned off by the owner (cycle/backlog.json `paused`): no test to show, so no empty card every day
+  if (!data || (data.paused && !e)) return null;
   const pct = (x: number | null | undefined) => (x == null ? "—" : `${(x * 100).toFixed(1)}%`);
   const kind = e?.kind ?? "first-second";
   const conf = e ? shownConfidence(e) : null;

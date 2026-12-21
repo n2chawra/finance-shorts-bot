@@ -1296,3 +1296,30 @@ test("Facebook shows image posts and Stories with their slots, a failed post's e
   }
   expect(errors, errors.join("\n")).toEqual([]);
 });
+
+test("growth loop says testing is off when the owner paused it, and promises no next test", async ({ page }) => {
+  // every live channel's cycle/backlog.json carries `paused` since 2026-12-21 (formats.json strict); the page
+  // used to say "Next cycle: First-second test" and mark a challenger "Next" anyway
+  const errors = watchConsole(page);
+  await signIn(page);
+  await page.route("**/api/growth", async (route) => {
+    const body = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...body, status: body.status ? { ...body.status, running: null, experiment: null } : null, running: null,
+      paused: { since: "2026-12-21", by: "owner", why: "Testing is over: final formats only. No challenger starts while research/formats.json has `strict`." } } });
+  });
+  await page.goto("/growth");
+  await expect(page.getByText("Testing is off", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Testing off since 21 Dec/)).toBeVisible();
+  await expect(page.getByText("none while testing is off")).toBeVisible();
+  await expect(page.getByText("Next", { exact: true })).toHaveCount(0);
+  await expect(page.getByText(/`strict`/)).toHaveCount(0);
+  // and the Overview drops its empty "This week's test" card instead of saying "Between tests" every day
+  const growth = page.waitForResponse("**/api/growth");
+  await page.goto("/");
+  await growth;
+  await expect(page.getByText("Daily output", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByText("This week's test", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Between tests")).toHaveCount(0);
+  expect(errors, errors.join("\n")).toEqual([]);
+});
