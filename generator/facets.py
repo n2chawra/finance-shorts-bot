@@ -70,7 +70,8 @@ KCH: dict[str, tuple[str, ...]] = {
              "film",       # a famous film scene or viral belief tested against the real mechanism
              "defence",    # how a weapon or military machine works inside (never making, modifying or using one)
              "everyday",   # an everyday object, with a stakes angle
-             "infra"),     # bridges, railways, dams, rockets, giant machines
+             "infra",      # bridges, railways, dams, rockets, giant machines
+             "factory"),   # how a famous Indian brand is made at scale (Parle-G, Maruti; owner, 2026-12-21)
     # what the viewer has at stake
     "stakes": ("life", "money", "power", "none"),
     "users": ("everyone", "many", "few"),
