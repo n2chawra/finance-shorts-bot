@@ -185,6 +185,10 @@ words, at most two names, no spoken year or long figure in beat 2):
      same?" (0.80); "One big country is packed tighter than almost anywhere." → "And it isn't India or China." (0.70)
 4. **The answer waits.** The question is answered no earlier than beat 4 and not before the script's second half
    (`first_ten.answered_at`; code refuses an earlier one). Beat 3 adds the next piece toward it, never the answer.
+   A channel whose payoff is a mechanism sets `firstTenAnswerFrom` (How Tech Works: 1, beat 2 may show the surprising
+   part): there the question beat 2 opens ("how do legs grow?") stays open instead. A channel with
+   `firstTenNoQuestion` refuses a hook that opens on Why, How, What, Where, Which, Who or When: state the impossible
+   fact.
 
 The hook's score (`scores.hook` and its beat) reflects step 0. Beat 2's score in `beats` must be **at least 8** before the report passes (code holds the report at "continue"
 until it is, while rounds are left). When beat 2 fails the test, rewrite it first, before any other beat, keeping

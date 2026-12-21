@@ -255,10 +255,29 @@ def first_ten_on(vid: str, root: Path = ROOT) -> bool:
     return bool(since) and bool(m) and m.group(1) >= since
 
 
-def earliest_answer(beats: list[str]) -> int:
+def earliest_answer(beats: list[str], lo: int | None = None) -> int:
     """The first beat index (0-based) where the hook's question may be answered: not in the first EARLIEST_ANSWER
-    beats, and not before the script's second half."""
-    return max(EARLIEST_ANSWER, len(beats) // 2)
+    beats, and not before the script's second half; a channel's `firstTenAnswerFrom` (see first_ten_opts) instead."""
+    return lo if lo is not None else max(EARLIEST_ANSWER, len(beats) // 2)
+
+
+# A hook that opens on a question word (How Tech Works, owner 2026-12-21: "Why/How does X…?" hooks kept 64% of viewers
+# from 4 to 10 s against 75% for an impossible-fact statement, and drew about 60% of the views). A channel turns the
+# check on with channel.json `firstTenNoQuestion`.
+QUESTION_OPENERS = ("why", "how", "what", "where", "which", "who", "when")
+
+
+def first_ten_opts(root: Path = ROOT) -> dict:
+    """The channel's own first-ten-seconds settings (channel.json):
+    `firstTenOddityBy` (int 1-ODDITY_BY: the odd thing starts before this word), `firstTenAnswerFrom` (int >= 1: the
+    0-based beat that may first answer the hook, where the mechanism is the payoff; How Tech 1, beat 2) and
+    `firstTenNoQuestion` (true: the hook may not open on a question word)."""
+    from . import pack
+    p = pack.load(root=root)
+    a = p.get("firstTenAnswerFrom")
+    return {"by": oddity_by(root),
+            "answer_from": a if isinstance(a, int) and not isinstance(a, bool) and a >= 1 else None,
+            "no_question": p.get("firstTenNoQuestion") is True}
 
 
 _PUNCT = ".,!?;:\"'“”‘’()[]—–-…।॥"
@@ -285,7 +304,8 @@ def oddity_by(root: Path = ROOT) -> int:
     return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= ODDITY_BY else ODDITY_BY
 
 
-def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = None, by: int = ODDITY_BY) -> list[str]:
+def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = None, by: int = ODDITY_BY,
+                       answer_from: int | None = None, no_question: bool = False) -> list[str]:
     """What is wrong with story.json's `first_ten` for a script with these beat ids (empty: valid).
 
         "first_ten": {"frame0": "what frame 0 shows: the odd thing, biggest on screen, its answer not shown",
@@ -300,6 +320,10 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
     if not isinstance(ft, dict):
         return [f"`first_ten` is missing: this channel's Shorts need the first-ten-seconds test ({where})"]
     out = []
+    if no_question and hook_line and (w := _words(hook_line)) and w[0] in QUESTION_OPENERS:
+        out.append(f"the hook opens on {w[0]!r}, a question: on this channel a question hook promises a lecture and loses "
+                   f"viewers at 5 s; state the impossible fact instead (\"This Ducati engine has no valve springs.\"; "
+                   f"recipe \"The first ten seconds\")")
     if not _text(ft.get("frame0")):
         out.append("first_ten.frame0 must say what frame 0 shows: the odd thing, the biggest thing on screen, its answer "
                    f"not yet shown ({where})")
@@ -320,7 +344,7 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
     ans = ft.get("answered_at")
     if not isinstance(ans, str) or ans not in beats:
         out.append(f"first_ten.answered_at must be the id of the beat that answers the hook's question ({', '.join(beats)})")
-    elif (i := beats.index(ans)) < (lo := earliest_answer(beats)):
+    elif (i := beats.index(ans)) < (lo := earliest_answer(beats, answer_from)):
         out.append(f"first_ten.answered_at: the hook's question is answered at beat {i + 1} ({ans}); keep it open until "
                    f"beat {lo + 1} or later: a question answered in the first seconds lets the viewer swipe ({where})")
     b2 = ft.get("beat2")
@@ -389,7 +413,8 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
             beats = _script_beats(vid, root)
             out += validate(data, beats)
             if first_ten_on(vid, root):
-                out += validate_first_ten(data, beats, _hook_line(vid, root), oddity_by(root))
+                o = first_ten_opts(root)
+                out += validate_first_ten(data, beats, _hook_line(vid, root), o["by"], o["answer_from"], o["no_question"])
     try:
         ang = load_angles(vid, root)
     except (OSError, ValueError) as e:

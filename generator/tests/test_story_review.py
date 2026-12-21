@@ -272,3 +272,20 @@ def test_a_channel_can_ask_for_the_odd_thing_sooner(monkeypatch: pytest.MonkeyPa
     assert sr.oddity_by(root) == 4
     monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenOddityBy": 9})
     assert sr.oddity_by(root) == sr.ODDITY_BY                              # never looser than the default
+
+
+def test_a_mechanism_channel_answers_at_beat_2_and_refuses_question_hooks(monkeypatch: pytest.MonkeyPatch,
+                                                                          root: Path) -> None:
+    from generator import pack
+    rep = ten_report(answered_at="b2", oddity="has no valve springs")
+    stated, asked = "This Ducati engine has no valve springs.", "How does this Ducati engine have no valve springs?"
+    assert any("answered at beat 2" in p for p in sr.validate_first_ten(rep, BEATS, stated))
+    assert sr.validate_first_ten(rep, BEATS, stated, answer_from=1, no_question=True) == []
+    out = sr.validate_first_ten(rep, BEATS, asked, answer_from=1, no_question=True)
+    assert any("opens on 'how', a question" in p for p in out)
+    assert not any("opens on" in p for p in sr.validate_first_ten(rep, BEATS, asked, answer_from=1))   # off by default
+    assert sr.first_ten_opts(root) == {"by": sr.ODDITY_BY, "answer_from": None, "no_question": False}
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenAnswerFrom": 1, "firstTenNoQuestion": True})
+    assert sr.first_ten_opts(root) == {"by": sr.ODDITY_BY, "answer_from": 1, "no_question": True}
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenAnswerFrom": 0, "firstTenNoQuestion": "yes"})
+    assert sr.first_ten_opts(root) == {"by": sr.ODDITY_BY, "answer_from": None, "no_question": False}

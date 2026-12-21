@@ -3,6 +3,9 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
+The hook, frame 0 and beat 2 lessons are gates since 21 Dec 2026 (owner): the story editor's `first_ten`
+(`generator/story_review.py`), this channel's `prompts/director.md` and QA check 6c. Lessons alone kept repeating.
+
 ## 1. Line 2 shows the part it names as the largest moving thing in frame, on the hook's shot; one part name per line (How Tech Works)
 Seen in: starter motor v-20261128-21 (made after lesson #2 below, and it kept it: no question, date or count), 5.1 s,
 "Turn the key, and the solenoid, an electromagnet, snaps its plunger in.", −18.5 points, and another −9.9 at 8.7 s on

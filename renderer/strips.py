@@ -61,6 +61,10 @@ CROWD_MAX = 0.16         # edge share above this reads as crowded
 DEAD_BURST = 2           # steps an appearance may take
 DEAD_HOLD_SEC = 1.0      # then unchanged for at least this long, to the end of the beat
 DEAD_MAX = 0.12          # share of the frame that popped in and sat still
+# The opening (owner, 2026-12-21): a Short's first word is spoken about 0.45 s in, so for that first moment the picture
+# is all the viewer has. `open` is the change from frame 0 to the first frame at least OPEN_SEC in; a hook under
+# STILL_DIFF there is flagged (generator.run strips, the first beat of a Short; the animator and QA check 6c read it).
+OPEN_SEC = 0.25
 
 
 # ---------------- which frames ----------------
@@ -294,6 +298,7 @@ def measure(frames: list[np.ndarray], times: list[float]) -> dict:
     scales = [1.0 if times[i + 1] - times[0] <= JERK_SKIP_SEC else x for i, x in enumerate(scales)]   # the transition in
     moved = [s != 1.0 or abs(dx) + abs(dy) >= 1.0 for s, dx, dy in cams]
     settled = frames[min(len(frames) - 1, round((len(frames) - 1) * SETTLED_AT))]
+    later = next((i for i, t in enumerate(times) if t - times[0] >= OPEN_SEC), None) if times else None
     return {
         "frames": len(frames), "step_sec": round(dt, 3),
         "change": round(float(np.median(diffs)), 2) if diffs else 0.0,
@@ -303,7 +308,17 @@ def measure(frames: list[np.ndarray], times: list[float]) -> dict:
         "still": longest_still(diffs, dt),
         "crowd": crowd(settled),
         "dead": dead(frames, dt, moved),
+        "open": round(float(np.abs(frames[later] - frames[0]).mean()), 2) if later is not None else None,
     }
+
+
+def opening_flag(beat: str, m: dict) -> str | None:
+    """A Short's hook whose picture hasn't moved by OPEN_SEC: the first word is still 0.45 s away."""
+    o = m.get("open")
+    if o is None or o >= STILL_DIFF:
+        return None
+    return (f"{beat}: nothing moves in the first {OPEN_SEC:g} s (change {o:g}): frame 0 must already be happening, the "
+            f"first word only comes about 0.45 s in (start the hook's action at frame 0)")
 
 
 def flags(beat: str, m: dict) -> list[str]:

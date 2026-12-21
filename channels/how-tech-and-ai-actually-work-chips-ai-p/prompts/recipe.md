@@ -61,10 +61,52 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
   a phone splitting into its layers, a chip seen as a city at night, the machine running in cutaway.
 - **At most 2–3 words on screen** in the first second. Never a calm object resting on a plain backdrop
   (the weakest reference, 48K).
-- The first spoken line names the thing and asks the question or states the surprising fact ("Inside this
-  chip are 92 billion switches. Here's how one of them flips.").
+- The first spoken line names the machine and states an impossible-sounding fact about it ("This Ducati engine
+  has no valve springs."), never a Why/How/What question (see "The first ten seconds").
 - **No figure in the first 3 s unless it is the picture** (11% of the references); the first figure lands
   by about 10 s in a Short and 16 s in a long video, felt at body or city scale.
+
+## The first ten seconds (owner, 2026-12-21)
+
+On 44 Shorts 56% stayed to watch, then **29% of those who stayed left between 4 and 10 s**, steepest at 5-6 s. The
+hook decided it: Shorts opening on Why/How/What kept **64%** of the 4 s audience at 10 s, statements **73%**, and
+impossible-fact statements ("has no", "with no", "doesn't") **75%**, with 1,142 views on average against 694. The
+story editor tests the first ten seconds (`generator/prompts/story_editor.md` "The first ten seconds"), the director
+builds them (`prompts/director.md`) and QA checks the frames (check 6c).
+
+**The hook line**
+- **An impossible fact about a famous, named machine**: "X has no Y", "X does Z without W", "X doesn't…". Our best:
+  "This Ducati engine has no valve springs." (80%), "Koenigsegg's Regera has one gear. Why doesn't it stall?" (80%),
+  "Boeing's MAX Ten could scrape its tail." (84%), "The Panama Canal lifts ships uphill with no pumps." (84%),
+  "SpaceX's biggest booster doesn't land on legs." (75%).
+- **The machine named in the first 5 words.**
+- **Never open on Why, How, What or Where** (code refuses it): a question promises a lecture and beat 2 then gives
+  one. "How did melted chocolate give Raytheon the microwave?" (48%, our worst), "Why does this wing lift Airbus's
+  superjumbo?" (58%), "Why does Tesla use thousands of small cans?" (61%), "What holds Hovertravel's hovercraft up
+  above the sea?" (62%). A question may follow the fact ("…has one gear. Why doesn't it stall?").
+- **No history opener** ("first", "invented", "began"): those hooks stayed 52% against 57%.
+
+**Frame 0**: the oddity big and already moving, close on the machine (the MAX Ten's tail inches above the runway).
+Never a generic object in an empty dark scene: "That smooth game?" opened on a plain monitor, and at 5 s the subject
+was a tiny frame in a starfield (55%).
+
+**Beat 2 (about 4-9 s)**: on this channel beat 2 may reveal the mechanism, because the mechanism is the payoff, but
+it must be **the surprising one, shown close up on the machine itself and moving on its first words**: "So as the
+nose lifts, its main landing legs grow taller." (84%), "the lake's own water just falls through tunnels under the
+floor" (84%), "A second cam, right beside the first." (80%). Beat 2 never:
+- opens on a date or history: "In 1945, radar engineer Percy Spencer felt the chocolate in his pocket go soft." (48%);
+- lectures a school myth: the A380's 11-second "It isn't the reason you learned… At school we learn…" (58%);
+- shows an unsurprising part: the F1 front flap (56%), the starter's solenoid (62%), the DualSense arm (62%). When the
+  mechanism is ordinary, beat 2 sharpens first with the part that seems impossible, and the plain part comes later.
+
+**Through 5-6 s something stays open on screen**: the part still hidden in the housing, a "?" on the casing, a
+counter or gauge still running, until beat 3.
+
+Per format:
+- **machine_works**: frame 0 the named machine running in cutaway with its oddity; beat 2 pushes into the one part
+  that makes the impossible fact true, moving.
+- **tech_icons**: frame 0 the famous name's hardware mid-action (the booster falling toward the tower); beat 2 the
+  surprising part doing it (the tower's two arms closing), never the company's history.
 
 ## Length and pace
 

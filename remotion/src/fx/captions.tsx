@@ -68,6 +68,16 @@ export const SHORT_UI_BOTTOM = 340;
 export const captionBand = (w: number, h: number, scene?: string): number => (h > w ? (scene === "board" ? 225 : 175) : 84);
 void HIGH;
 
+/** The hook's first caption group at full strength from frame 0 (owner, 2026-12-21): the first word is spoken about
+ * 0.45 s in, on purpose, and until then a viewer with the sound off saw the hook as words at 40% opacity. In a Short
+ * made from this day the first group shows every word lit before it is spoken; the karaoke highlight starts with the
+ * next group. Older videos re-render as they were. */
+export const HOOK_LIT_SINCE = 20261222;
+export const hookLit = (id: string): boolean => {
+  const m = /^[A-Za-z]+-(\d{8})-/.exec(id);
+  return !m || Number(m[1]) >= HOOK_LIT_SINCE;
+};
+
 // doc-scene Shorts re-chunk the same tokens into 1-3 words (fx/chunkCaptions.tsx), once per video
 const docChunks = new WeakMap<Token[][], ChunkToken[][]>();
 
@@ -104,6 +114,7 @@ export const Captions: React.FC<{ tl: Timeline; frame: number; groups: Token[][]
     // directed shots (owner, 2026-11-13, the Netflix remake): big white words with an ink edge, no box,
     // figures in yellow, the words still to come dimmed; the picture behind stays visible around them
     const big = v ? 76 : 52;
+    const lit = v && i === 0 && hookLit(tl.id);
     return (
       <div style={{ position: "absolute", left, ...(v ? { bottom: SHORT_UI_BOTTOM } : { top }), width, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: big, lineHeight: 1.15, textAlign: "center", maxWidth: width, letterSpacing: -0.5,
@@ -113,7 +124,7 @@ export const Captions: React.FC<{ tl: Timeline; frame: number; groups: Token[][]
           ...(scene === "doc" ? { background: "rgba(10,10,12,0.72)", padding: "4px 22px 8px", borderRadius: 12 } : {}) }}>
           {g.map((w, j) => {
             const fig = figures.has(w.t.replace(/[.,!?;:]+$/, ""));
-            const said = t >= w.s - 0.05;
+            const said = lit || t >= w.s - 0.05;
             return <span key={j} style={{ color: fig ? "#ffd23f" : "#ffffff", opacity: said || fig ? 1 : 0.4 }}>{w.t}{j < g.length - 1 ? " " : ""}</span>;
           })}
         </div>

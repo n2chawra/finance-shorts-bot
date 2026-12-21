@@ -736,6 +736,8 @@ def strips(vid: str, beats: list[str] | None = None, fps: float | None = None, r
             shutil.copyfile(rows / f"{bid}.jpg", first / f"{bid}.jpg")
         m = st.measure(greys, times)
         m["flags"] = st.flags(bid, m)
+        if tl.get("format", "short") == "short" and ids and bid == ids[0] and (o := st.opening_flag(bid, m)):
+            m["flags"].append(o)
         result[bid] = m
         lines += [st.summary(bid, m), *[f"  FLAG {x}" for x in m["flags"]]]
     order = {b: i for i, b in enumerate(ids)}

@@ -53,6 +53,16 @@ SFX_UNDER_VOICE = 0.6
 VOICE_RMS = 0.2                   # every line levelled to the same loudness, peaks kept under 0.95
 OWN_MOTIF_SINCE = 20261122          # each Short's own tune (channel #1) from the videos of this day
 MOTIF_LEVEL = 0.8                  # the tune in a pause, against the bed's level
+# The opening (owner, 2026-12-21): a Short's first word starts about 0.45 s in, on purpose (LEAD and FIRST_LINE_LEAD: a
+# voice started at once rushes its first word), so that half-second, half the time a viewer takes to decide whether to
+# swipe, was the quiet bed alone (~20 dB under the voice). From this day a Short opens on a sound: one hit from the
+# channel's own effects at frame 0 (unless the script already has one in the first OPEN_HIT_WINDOW s) and the bed
+# OPEN_BED_LIFT times louder until the first word, back to its level as the voice starts. The voice is unchanged.
+OPEN_HIT_SINCE = 20261222
+OPEN_HIT_WINDOW = 0.3
+OPEN_HIT_GAIN = 0.6
+OPEN_HIT_KINDS = ("whoosh", "paper", "swell", "rush", "thud", "pin", "pop")
+OPEN_BED_LIFT = 2.0
 QUIET_BED, QUIET_LEVEL, QUIET_DUCK = "quiet-bed", 0.32, 0.92   # the experiment's bed level and duck
 DISCLAIMER = "Illustrative only. Not financial advice."
 TYPED_NUMBER = re.compile(r"[0-9₹$£€]")   # a digit or any currency sign
@@ -1108,6 +1118,12 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
                     automatic.add(id(sp))
         if drop_shape and ("reveal" in events or b.role in DROP_ROLES[fmt]):
             drops.append(cursor + events.get("reveal", events["speech"])/FPS)
+        if fmt == "short" and len(timeline_beats) == 1 and made_since(out, OPEN_HIT_SINCE) \
+                and not any(x < OPEN_HIT_WINDOW for x, _ in b_sfx):
+            allowed = own_sound.get("sfx") if own_sound else None
+            kind = next((k for k in OPEN_HIT_KINDS if k in SFX and (allowed is None or k in allowed)), None)
+            if kind:
+                b_sfx.append((0.0, {"kind": kind, "at": "start", "gain": OPEN_HIT_GAIN}))
         timeline_beats[-1]["_sfx"] = b_sfx
         cursor += dur
 
@@ -1128,7 +1144,8 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     if own_sound:   # the channel's own mix, measured on its references (channel.json sound)
         level, duck_by = own_level(own_sound, "bedLevel", fmt, level), own_level(own_sound, "duck", fmt, duck_by)
     drop_env = _drop_envelope(mixer.n, drops, *(drop_shape or ()))
-    mixer.add_bed(bed, gain_curve(length, level)*(1 - duck_by*duck)*drop_env)
+    opening = [(0.0, lines[0][0], level*OPEN_BED_LIFT)] if fmt == "short" and lines and made_since(out, OPEN_HIT_SINCE) else []
+    mixer.add_bed(bed, gain_curve(length, level, opening)*(1 - duck_by*duck)*drop_env)
     motif = None
     if fmt == "short" and not own_sound and made_since(out, OWN_MOTIF_SINCE):
         # each Short's own tune, heard only in the pauses between lines (owner note cmwk4neu, 2026-11-17: the

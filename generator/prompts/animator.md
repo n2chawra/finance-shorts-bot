@@ -35,7 +35,9 @@ The first time a beat's strip is drawn, its one-row strip is kept as the "before
 <beat>.png`, each frame labelled with its time and the word being spoken, and prints the code's motion flags
 (`strips/metrics.json`): **jerk** (the whole frame jumps: an abrupt camera move), **zooms** (more than 2 size
 changes in a beat), **still** (the longest stretch where nothing moves), **crowd** (a busy, hard-to-read frame)
-and **dead** (things that popped in and never moved again). Open every strip. Read it left to right as a viewer
+and **dead** (things that popped in and never moved again); on a Short's first beat, **open** (nothing moves in
+the first 0.25 s: the first word comes about 0.45 s in, so frame 0 must already be happening; owner, 2026-12-21).
+Open every strip. Read it left to right as a viewer
 with the sound on: at each word, is that word on screen?
 
 ## 2. Score every beat, 1 to 10
