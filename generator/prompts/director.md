@@ -325,6 +325,22 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    - **Cold open**: the writer's first beats preview the 2-3 most extreme payoffs; direct them like a trailer, each on
      its own place with its figure from `params.fig`, then the question, then the promise.
 
+## The first ten seconds (channels whose channel.json sets firstTenSince)
+
+Open `story.json` → `first_ten` before the shot list (owner, 2026-12-21; the channel's own `prompts/director.md`
+adds its examples):
+- **Frame 0 is a flash-forward**: for about a second (to the first word's end at most) it shows the moment of beat
+  `first_ten.flash_from`, as `first_ten.frame0` describes it: close, already moving, the odd thing the biggest thing
+  on screen, never the answer. Then the hook's own shot starts. Build it in the hook beat's code (the same place,
+  props at their later state), not as a cut to another beat's component, and keep the loop: the last frame still
+  leads into the hook's shot.
+- **The first change lands on the `first_ten.oddity` words**; something moves within the first 0.25 s (the strips
+  flag a still opening).
+- **Beat 2's move** (`first_ten.beat2.move`) is visible on the hook's picture; no cut to a wide empty place or a
+  figure board.
+- **`first_ten.on_screen` stays visibly unfinished through 6 s** (the gauge still filling, the "?" still on the
+  hidden part) and resolves no earlier than beat 3.
+
 ## Studied rules
 
 Read `channels/<channel>/study/rules.json` (techniques the Study page took from studied videos) and

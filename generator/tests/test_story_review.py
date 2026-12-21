@@ -200,7 +200,9 @@ BEATS = ["hook", "b2", "b3", "b4", "b5", "b6", "b7", "payoff"]
 def first_ten(**over) -> dict:
     return {"frame0": "the wall already a red border line, the far side dark with a big ?", "oddity": "the Great Wall a border",
             "question": "what's on the far side?", "answered_at": "payoff", "at_6s": "who is across the wall",
-            "beat2": {"beat": "b2", "move": "act", "why": "the border draws itself along the wall"}, **over}
+            "beat2": {"beat": "b2", "move": "act", "why": "the border draws itself along the wall"},
+            "flash_from": "b6", "promise": {"beat": "b3", "words": "the strangest part is the last"},
+            "on_screen": "the far side stays dark under a big ? until b4", **over}
 
 
 def ten_report(b2_score: int = 8, rounds: int = 1, **ft) -> dict:
@@ -284,8 +286,40 @@ def test_a_mechanism_channel_answers_at_beat_2_and_refuses_question_hooks(monkey
     out = sr.validate_first_ten(rep, BEATS, asked, answer_from=1, no_question=True)
     assert any("opens on 'how', a question" in p for p in out)
     assert not any("opens on" in p for p in sr.validate_first_ten(rep, BEATS, asked, answer_from=1))   # off by default
-    assert sr.first_ten_opts(root) == {"by": sr.ODDITY_BY, "answer_from": None, "no_question": False}
+    base = {"by": sr.ODDITY_BY, "answer_from": None, "no_question": False, "hook_not": ()}
+    assert sr.first_ten_opts(root) == base
     monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenAnswerFrom": 1, "firstTenNoQuestion": True})
-    assert sr.first_ten_opts(root) == {"by": sr.ODDITY_BY, "answer_from": 1, "no_question": True}
+    assert sr.first_ten_opts(root) == base | {"answer_from": 1, "no_question": True}
     monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenAnswerFrom": 0, "firstTenNoQuestion": "yes"})
-    assert sr.first_ten_opts(root) == {"by": sr.ODDITY_BY, "answer_from": None, "no_question": False}
+    assert sr.first_ten_opts(root) == base
+
+
+def test_flash_forward_promise_and_the_unfinished_thing() -> None:
+    lines = {b: "x" for b in BEATS} | {"b3": "And the strangest part is the last one."}
+    assert sr.validate_first_ten(ten_report(), BEATS, lines=lines) == []
+    out = " | ".join(sr.validate_first_ten(ten_report(flash_from="b2", on_screen=""), BEATS, lines=lines))
+    assert "flash forward to beat 3 or later" in out and "first_ten.on_screen" in out
+    assert any("flash_from must be the id" in p for p in sr.validate_first_ten(ten_report(flash_from="zz"), BEATS))
+    far = ten_report(promise={"beat": "b5", "words": "the strangest part is the last"})
+    assert any("beat 2 or 3" in p for p in sr.validate_first_ten(far, BEATS))
+    unsaid = ten_report(promise={"beat": "b3", "words": "wait for the end"})
+    assert any("is not in beat 'b3'" in p for p in sr.validate_first_ten(unsaid, BEATS, lines=lines))
+    again = sr.validate_first_ten(ten_report(), BEATS, lines=lines, recent=["The strangest part is the last!"])
+    assert any("repeats a recent Short's promise" in p for p in again)
+
+
+def test_recent_promises_are_read_from_the_channel_s_other_shorts(root: Path) -> None:
+    for i, words in ((1, "wait for the end"), (2, "the last part is the oddest"), (3, "mine")):
+        put(root, f"v-2026122{i}-71", "story.json", {"first_ten": {"promise": {"beat": "b2", "words": words}}})
+    assert sr.recent_promises("v-20261223-71", root) == ["the last part is the oddest", "wait for the end"]
+    assert sr.recent_promises("v-20261223-71", root, n=1) == ["the last part is the oddest"]
+
+
+def test_a_channel_can_ban_hook_words(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    from generator import pack
+    hook = "ज़मीन पर खड़े तेजस से पायलट कैसे बचता है?"
+    rep = ten_report(oddity="ज़मीन पर खड़े तेजस")
+    assert not any("the hook uses" in p for p in sr.validate_first_ten(rep, BEATS, hook))
+    assert any("the hook uses 'कैसे'" in p for p in sr.validate_first_ten(rep, BEATS, hook, hook_not=("कैसे",)))
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenHookNot": ["कैसे", 3]})
+    assert sr.first_ten_opts(root)["hook_not"] == ("कैसे",)

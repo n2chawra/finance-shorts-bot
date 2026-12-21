@@ -3,6 +3,9 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
+Since 21 Dec 2026 the hook, frame 0 and beat 2 lessons (1-3 below) are gates, not only lessons: the story editor's
+`first_ten` (`generator/prompts/story_editor.md`), `prompts/director.md` and QA check 6c.
+
 ## 1. Line 2 never gives the answer away or recites a school fact: it makes the hook harder on the machine (Kaise Chalta Hai)
 Seen in (the 4–8 s drop on 10 Shorts of 6–12 Dec; the code rule on beat 2's first change was met by the newer ones and they still lost a quarter):
 v-20261211-72 (body_machine, cannula, 418 views, stayed 46.7%, the channel's worst): the hook asks what stays in the hand, line 2 answers it at once, "नली नरम प्लास्टिक की है, जो सुई के ऊपर चढ़ी थी।" (3.4–7.3 s), the tube lying on the tray (5 s still); 32.3% left at 5.54 s (1.05 → 0.73), the channel's biggest drop.

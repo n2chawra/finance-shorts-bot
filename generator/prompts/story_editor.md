@@ -188,7 +188,20 @@ words, at most two names, no spoken year or long figure in beat 2):
    A channel whose payoff is a mechanism sets `firstTenAnswerFrom` (How Tech Works: 1, beat 2 may show the surprising
    part): there the question beat 2 opens ("how do legs grow?") stays open instead. A channel with
    `firstTenNoQuestion` refuses a hook that opens on Why, How, What, Where, Which, Who or When: state the impossible
-   fact.
+   fact. A channel's `firstTenHookNot` lists words the hook may not use at all (Kaise Chalta Hai: 'कैसे').
+5. **Flash forward on frame 0** (owner, 2026-12-21). Pick the Short's strangest picture from beat 3 or later
+   (`first_ten.flash_from`): the director shows it on frame 0 for about a second, then the story starts. It must
+   never give the answer away: the rocket's two halves already falling away in mid-air, not why it drops them. The
+   worst first seconds showed nothing odd (ISRO: a whole rocket rising calmly, 38% stayed); the best were already
+   mid-action (the sugarcane machine mid-cut, stalks flying, 68%). `frame0` describes that picture.
+6. **A promise at the 5-6 s cliff.** Beat 2 or beat 3 carries one short, true line that the best part is still to
+   come ("and the strangest part is the last one", "पर असली चाल आख़िर में है"), quoted in `first_ten.promise`
+   {beat, words}. It must be true: the payoff has to be the surprise it promises. Word it fresh: code refuses a
+   promise one of the channel's last 20 Shorts already used (a repeated phrase reads as mass-produced). Fold it
+   into the line; never a line of its own that only promises.
+7. **Something visibly unfinished through 6 s** (`first_ten.on_screen`): many viewers watch muted, so the open
+   question has to be on screen: a gauge filling, a gap not yet closed, a part hidden under a "?", a counter still
+   running. Name it so the director can build it and QA can find it in the strips.
 
 The hook's score (`scores.hook` and its beat) reflects step 0. Beat 2's score in `beats` must be **at least 8** before the report passes (code holds the report at "continue"
 until it is, while rounds are left). When beat 2 fails the test, rewrite it first, before any other beat, keeping
@@ -200,7 +213,10 @@ the hook's place and picture on screen (the director builds beat 2 on the hook's
               "question": "what's on the far side of the wall?",
               "answered_at": "payoff",
               "beat2": {"beat": "beijing", "move": "act", "why": "the border draws itself along the wall and the far side goes dark: who's there?"},
-              "at_6s": "who ends up on the other side"}
+              "at_6s": "who ends up on the other side",
+              "flash_from": "farside",
+              "promise": {"beat": "steppe", "words": "and what's out there is the strangest part"},
+              "on_screen": "the far side of the wall stays dark under a big ? until beat 4"}
 ```
 
 ### Rework until it is at least 8

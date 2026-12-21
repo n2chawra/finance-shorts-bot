@@ -14,8 +14,12 @@ grammar, `CutTube`, `Person`, the flow simulator. Never re-dress the hand pump o
 ## The story (30–45 s, 7–10 short lines)
 1. **The stakes at frame 0** (owner, 2026-12-09): the moment that matters to the viewer, in its real place: the
    family asleep by the angithi, the needle at the skin, the trigger clicking in the film scene, the stolen phone
-   in a thief's hand. The first line asks the stakes question in plain Hindi; the machine comes in the next beat.
-2. **The old way or the wrong shape**, 4–6 s, so the answer has a reason.
+   in a thief's hand. The first line is a 'क्यों' paradox ("बिजली के तार हमेशा ढीले क्यों लटकते हैं?") or a plain
+   statement of the thing that looks impossible, with the question in beat 2 ("हावड़ा ब्रिज का बीच वाला हिस्सा, हवा
+   में लटका है।"); never 'कैसे … ?' (code refuses it, owner 2026-12-21).
+2. **The wrong shape, on the same machine**, 4–8 s: a what-if done on it, the moment it should fail, or the paradox
+   growing ("तार सीधा खींच दें, तो गर्मी की दोपहर में सब ठीक दिखता है।"). The old way, history, a measured figure or
+   background comes in beat 3 or later, and the answer waits for the second half ("The first ten seconds").
 3. **Inside, moving**: the mechanism runs at real speed while it is explained; each part the line names
    moves on its word. Never explain over a still machine.
 4. **Cause and effect in one frame** (the hand and the part it moves).
@@ -24,6 +28,38 @@ grammar, `CutTube`, `Person`, the flow simulator. Never re-dress the hand pump o
 Learned from the niche's hits (2026-11-29), used where they fit the story, never copied as a template:
 show a failure before its fix when the story has one; build a machine up part by part when that is the
 clearest way in; lift a small part onto a stand when it needs a close look.
+
+## The first ten seconds (owner, 2026-12-21)
+On 25 Shorts 46% swiped away in the first second, and 38% of the rest left between 4 and 10 s, steepest at 5-6 s,
+the worst of our channels. The story editor writes `first_ten` in `story.json` (frame0, oddity, question,
+answered_at, beat2, at_6s, flash_from, promise, on_screen); code and QA hold the Short to it.
+
+- **The hook**: the odd thing in the first five words, as a 'क्यों' paradox or a statement, never 'कैसे' and never
+  the answer. 'कैसे' hooks kept 57% from 4 to 10 s; 'क्यों' paradox hooks 66% (and the most views, 1,687 on
+  average), statements with the question in beat 2 66% ("मेट्रो की एस्केलेटर में, फ़र्श से सीढ़ियाँ निकल आती
+  हैं।"). "ज़मीन पर खड़े तेजस से पायलट कैसे बचता है?" kept 49%.
+- **Frame 0 is a flash-forward** (`first_ten.flash_from`): about a second of the story's strangest moment, the
+  machine close and already happening, never the answer; then the story starts in the hook's place. The sugarcane
+  harvester close, mid-cut, stalks flying, kept 68% in the first second; the ISRO Short said the rocket drops both
+  halves mid-air but opened on the whole rocket rising calmly (38%, our worst), and the cannula Short on a small
+  hand on a big bed (45%). Never an intact, calm machine or a small object in a big room.
+- **Beat 2 acts, makes it bigger or sharpens it, on the same machine** (69% kept to 10 s): "तार सीधा खींच दें…"
+  (84%), the wedding bullet climbing and slowing every moment (85%), "फ़िल्मों में उल्टा होता है…" (70%), every Amul
+  can different (74%). Never (53%): the old way ("फ़ाउंटेन पेन से धब्बे पड़ते थे…", the one engine pulling the
+  other trains, 50% each), a measured figure (Ooty's 8.33%, 40 gates on the expressway, 970 tonnes, the Sholay odds:
+  52-59%), background (the kidney filtering blood, 54%) or the answer at once (the yellow handle 49%, IMEI 54%, the
+  soft plastic tube 58%).
+- **One promise in beat 2 or 3** (`first_ten.promise`): a short, true line that the best part is still to come
+  ("पर असली चाल आख़िर में है", "सबसे अजीब हिस्सा अभी बाकी है"), worded fresh for each Short and never repeated
+  from recent ones. The payoff must keep it.
+- **Something unfinished on screen through 6 s** (`first_ten.on_screen`): a gauge filling, a gap that has not
+  closed, a part still hidden under a "?".
+- **how_it_works**: frame 0 the machine's strangest moment at full scale (the pillar going under the Narmada); beat
+  2 the what-if or the part that should fail, on that machine.
+- **famous_inside**: frame 0 the famous place looking impossible (the Haji Ali path under the sea); beat 2 makes it
+  bigger there, never its history.
+- **film_vs_real**: frame 0 the scene's moment rebuilt; beat 2 the film against the real thing ("फ़िल्मों में उल्टा
+  होता है…"), never the odds.
 
 ## Pace of the story (owner, 2026-11-29: the 52 s bicycle Short "felt stretched, the video goes very slow")
 - **30–45 s.** Every line is short: one idea, about 8–12 Hindi words, **at most 4.5 s spoken**. Two ideas are

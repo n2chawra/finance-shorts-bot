@@ -114,7 +114,10 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
    - beat 2 cuts away from the hook's picture (a plain map, a new place, the hook's opening framing again), the
      hook's "?" or open thing leaves the screen before beat 3, or `first_ten.beat2.move` (act, bigger, sharpen)
      can't be seen in its strip.
-   Reject `[script]` when a line in beats 1-3 answers `first_ten.question`.
+   - frame 0 isn't the flash-forward of beat `first_ten.flash_from` (or it gives the answer away), or
+     `first_ten.on_screen` isn't visible and still unfinished in the strips up to 6 s.
+   Reject `[script]` when a line in beats 1-3 answers `first_ten.question`, or the payoff doesn't deliver what
+   `first_ten.promise` promised (a promise the video doesn't keep costs more than it wins).
 6b. **Weaker than our best** (Shorts; the weekly loop): open the contact sheets (`channels/<channel>/videos/<id>/preview.png`)
    of the channel's 3 best published Shorts by `stayed` in `channels/<channel>/metrics/videos.json` (our own
    Shorts that held viewers best; `generator/prompts/director.md`, "The bar", prints their ids). Reject

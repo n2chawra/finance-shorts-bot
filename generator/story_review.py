@@ -90,11 +90,38 @@ def _script_beats(vid: str, root: Path) -> list[str]:
     return [str(b.get("id") or f"b{i + 1}") for i, b in enumerate(script.get("beats") or [])]
 
 
-def _hook_line(vid: str, root: Path) -> str:
+def _script_lines(vid: str, root: Path) -> dict[str, str]:
+    """Each beat's spoken line by beat id."""
     f = cpath(root, "videos") / vid / "script.json"
     script = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
-    beats = script.get("beats") or []
-    return str((beats[0] if beats and isinstance(beats[0], dict) else {}).get("say") or "")
+    return {str(b.get("id") or f"b{i + 1}"): str(b.get("say") or "")
+            for i, b in enumerate(script.get("beats") or []) if isinstance(b, dict)}
+
+
+def _hook_line(vid: str, root: Path) -> str:
+    lines = _script_lines(vid, root)
+    return next(iter(lines.values()), "")
+
+
+RECENT_PROMISES = 20   # a promise line may not repeat one of the channel's last this many Shorts (YouTube: repetitive)
+
+
+def recent_promises(vid: str, root: Path = ROOT, n: int = RECENT_PROMISES) -> list[str]:
+    """The `first_ten.promise.words` of the channel's latest `n` other Shorts (by id)."""
+    d = cpath(root, "videos")
+    out = []
+    for f in sorted(d.glob("v-*/story.json"), reverse=True):
+        if f.parent.name == vid:
+            continue
+        try:
+            pr = ((json.loads(f.read_text(encoding="utf-8")).get("first_ten") or {}).get("promise") or {})
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(pr, dict) and _text(pr.get("words")):
+            out.append(pr["words"])
+        if len(out) >= n:
+            break
+    return out
 
 
 def _score(v: object) -> bool:
@@ -271,13 +298,16 @@ def first_ten_opts(root: Path = ROOT) -> dict:
     """The channel's own first-ten-seconds settings (channel.json):
     `firstTenOddityBy` (int 1-ODDITY_BY: the odd thing starts before this word), `firstTenAnswerFrom` (int >= 1: the
     0-based beat that may first answer the hook, where the mechanism is the payoff; How Tech 1, beat 2) and
-    `firstTenNoQuestion` (true: the hook may not open on a question word)."""
+    `firstTenNoQuestion` (true: the hook may not open on a question word) and `firstTenHookNot` (words the hook may not
+    use at all: Kaise Chalta Hai ["कैसे"], whose 'कैसे करता है?' hooks kept 57% from 4 to 10 s against 66%)."""
     from . import pack
     p = pack.load(root=root)
     a = p.get("firstTenAnswerFrom")
+    banned = p.get("firstTenHookNot")
     return {"by": oddity_by(root),
             "answer_from": a if isinstance(a, int) and not isinstance(a, bool) and a >= 1 else None,
-            "no_question": p.get("firstTenNoQuestion") is True}
+            "no_question": p.get("firstTenNoQuestion") is True,
+            "hook_not": tuple(w.lower() for w in banned if isinstance(w, str) and w.strip()) if isinstance(banned, list) else ()}
 
 
 _PUNCT = ".,!?;:\"'“”‘’()[]—–-…।॥"
@@ -304,8 +334,12 @@ def oddity_by(root: Path = ROOT) -> int:
     return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= ODDITY_BY else ODDITY_BY
 
 
+FLASH_FROM = 2       # 0-based: frame 0's flash-forward comes from beat 3 or later
+
+
 def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = None, by: int = ODDITY_BY,
-                       answer_from: int | None = None, no_question: bool = False) -> list[str]:
+                       answer_from: int | None = None, no_question: bool = False, hook_not: tuple = (),
+                       lines: dict[str, str] | None = None, recent: list[str] | None = None) -> list[str]:
     """What is wrong with story.json's `first_ten` for a script with these beat ids (empty: valid).
 
         "first_ten": {"frame0": "what frame 0 shows: the odd thing, biggest on screen, its answer not shown",
@@ -313,7 +347,13 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
                       "question": "the one question the hook leaves open, as the viewer would ask it",
                       "answered_at": "<beat id where it is answered>",
                       "beat2": {"beat": "<beat 2's id>", "move": "act|bigger|sharpen", "why": "..."},
-                      "at_6s": "what a stranger is waiting for six seconds in"}
+                      "at_6s": "what a stranger is waiting for six seconds in",
+                      "flash_from": "<beat id (3rd or later) whose strangest picture frame 0 shows, never the answer>",
+                      "promise": {"beat": "<beat 2's or 3's id>", "words": "its own words promising the best part"},
+                      "on_screen": "what stays visibly unfinished on screen through 6 s"}
+
+    The last three since 2026-12-21 (owner): a flash-forward on frame 0, a promise at the 5-6 s cliff (true, worded
+    fresh: never one of `recent`), and a visible unfinished thing for viewers watching muted.
     """
     ft = data.get("first_ten")
     where = "generator/prompts/story_editor.md \"The first ten seconds\""
@@ -324,6 +364,9 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
         out.append(f"the hook opens on {w[0]!r}, a question: on this channel a question hook promises a lecture and loses "
                    f"viewers at 5 s; state the impossible fact instead (\"This Ducati engine has no valve springs.\"; "
                    f"recipe \"The first ten seconds\")")
+    if hook_line and hook_not and (bad := [w for w in _words(hook_line) if w in hook_not]):
+        out.append(f"the hook uses {bad[0]!r}: on this channel those hooks lose viewers at 5 s; open on a paradox or "
+                   f"state the impossible-looking thing (recipe \"The first ten seconds\")")
     if not _text(ft.get("frame0")):
         out.append("first_ten.frame0 must say what frame 0 shows: the odd thing, the biggest thing on screen, its answer "
                    f"not yet shown ({where})")
@@ -358,6 +401,28 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
                        f"hook's question; if it does none of them, rewrite beat 2 ({where})")
         if not _text(b2.get("why")):
             out.append("first_ten.beat2.why must say how beat 2 moves the hook's question")
+    fl = ft.get("flash_from")
+    if not isinstance(fl, str) or fl not in beats:
+        out.append(f"first_ten.flash_from must be the id of the later beat whose strangest picture frame 0 shows for "
+                   f"about a second, a flash-forward that never gives the answer away ({where})")
+    elif beats.index(fl) < FLASH_FROM:
+        out.append(f"first_ten.flash_from {fl!r} is beat {beats.index(fl) + 1}: flash forward to beat {FLASH_FROM + 1} "
+                   f"or later, the story's strangest moment")
+    pr = ft.get("promise")
+    near = beats[1:3]
+    if not isinstance(pr, dict) or pr.get("beat") not in near or not _text(pr.get("words")):
+        out.append(f"first_ten.promise must be {{beat, words}}: a short true line in beat 2 or 3 ({', '.join(near)}) "
+                   f"that the best part is still to come, quoted ({where})")
+    else:
+        said = lines.get(pr["beat"]) if lines is not None else None
+        w = _words(pr["words"])
+        if said is not None and not any(_words(said)[i:i + len(w)] == w for i in range(len(_words(said)) - len(w) + 1)):
+            out.append(f"first_ten.promise {pr['words']!r} is not in beat {pr['beat']!r}'s line {said!r}: quote its words")
+        if recent and any(_words(x) == w for x in recent):
+            out.append(f"first_ten.promise {pr['words']!r} repeats a recent Short's promise: word it fresh")
+    if not _text(ft.get("on_screen")):
+        out.append("first_ten.on_screen must say what stays visibly unfinished on screen through 6 s (a gauge filling, "
+                   "a gap not closed, a part hidden under a '?')")
     return out
 
 
@@ -414,7 +479,8 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
             out += validate(data, beats)
             if first_ten_on(vid, root):
                 o = first_ten_opts(root)
-                out += validate_first_ten(data, beats, _hook_line(vid, root), o["by"], o["answer_from"], o["no_question"])
+                out += validate_first_ten(data, beats, _hook_line(vid, root), o["by"], o["answer_from"], o["no_question"],
+                                          o["hook_not"], _script_lines(vid, root), recent_promises(vid, root))
     try:
         ang = load_angles(vid, root)
     except (OSError, ValueError) as e:
