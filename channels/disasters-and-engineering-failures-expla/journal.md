@@ -29,3 +29,4 @@
 2026-12-17 acted: dd-wide-to-medium abandoned (stayed 51.2% on, 8 Shorts, vs 52.0% off, 9; -0.8 points after the extension); prompt-only, nothing to remove; held wides stay champion. No cycle 3 while the channel is paused (next first-second: dd-title-contradiction). dd-long-title-3d 0 of 4 long a side (long videos paused to 31 Dec). Re-check when resumed.
 2026-12-18 waited: paused, no Shorts challenger runs; dd-long-title-3d 1 of 4 long a side (long videos paused to 31 Dec). Re-check when resumed.
 2026-12-20 waited: paused, no Shorts challenger runs; dd-long-title-3d 2 of 4 long a side (long videos paused to 31 Dec); category kills on promo formats don't apply (no mix). Re-check when resumed.
+2026-12-21 waited: paused; dd-long-title-3d still 2 of 4 long a side (long videos paused to 31 Dec). Re-check when resumed.

@@ -416,3 +416,30 @@ def test_state_shows_a_wikipedia_topic_as_blocked(root: Path) -> None:
         assert topics.blocked_reason(topic("ok"), TODAY, fmt, root) is None
     profile.write_text("Wikipedia only with its cited source checked.", encoding="utf-8")
     assert topics.blocked_reason(topic("wk", facts=[wiki]), TODAY, "long", root) is None
+
+
+def test_prune_file_parks_topics_no_live_format_can_tell(tmp_path):
+    # research kch-prune-count-usable (2026-12-21): on a strict channel the cap counted topics whose format had mix 0
+    # and cut usable ones; now the unusable ones are parked (not counted), and come back when their format reopens
+    from generator import topics as tp
+    research = tmp_path / "improvement" / "research"
+    research.mkdir(parents=True)
+    fmts = {"strict": {"since": "2026-12-21"}, "formats": [
+        {"id": "live", "name": "Live", "format": "short", "tier": "core", "mix": 14, "demand": {"views": 1_000_000}},
+        {"id": "off", "name": "Off", "format": "short", "tier": "core", "mix": 0, "demand": {"views": 1_000_000}}]}
+    (research / "formats.json").write_text(json.dumps(fmts), encoding="utf-8")
+    good = [{**_t(f"g{i}", "2026-12-20", 100_000 * (i + 1)), "stories": ["live"]} for i in range(tp.MAX_OPEN)]
+    off = [{**_t(f"o{i}", "2026-12-20", 50_000_000), "stories": ["off"]} for i in range(5)]
+    (research / "topics.json").write_text(json.dumps({"topics": good + off}), encoding="utf-8")
+    gone = tp.prune_file([], "2026-12-21", tmp_path)
+    feed = {t["id"] for t in json.loads((research / "topics.json").read_text())["topics"]}
+    assert feed == {t["id"] for t in good}                      # every usable topic stays, the higher-scored off ones don't push them out
+    parked = {t["id"] for t in json.loads((research / "off-mix-topics.json").read_text())["topics"]}
+    assert parked == {t["id"] for t in off} and len(gone) == 5
+    fmts["formats"][1]["mix"] = 2                                # the owner reopens the format
+    (research / "formats.json").write_text(json.dumps(fmts), encoding="utf-8")
+    tp.prune_file([], "2026-12-21", tmp_path)
+    feed = {t["id"] for t in json.loads((research / "topics.json").read_text())["topics"]}
+    assert {t["id"] for t in off} <= feed and len(feed) == tp.MAX_OPEN
+    assert json.loads((research / "off-mix-topics.json").read_text())["topics"] == []
+    assert not (research / "parked-topics.json").exists()          # research's own hold list is never written
