@@ -1,0 +1,614 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38215,
+ "story": "shape_play",
+ "shape": "reveal",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "atlas",
+  "key": "F",
+  "bpm": 86,
+  "look": {
+   "stage": "studio",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "15-30",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Chile or Norway: which outline would you draw from memory? Comment",
+ "feed_id": "2026-12-17-weirdest-country-shape",
+ "facts": [
+  {
+   "label": "Chile's surface area, square km",
+   "value": 756102,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "shape",
+   "kind": "roundness",
+   "countries": "all"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Norway's fjords fail the circle test. Who's worse?",
+   "events": {
+    "norway": {
+     "word": "Norway's"
+    },
+    "fjords": {
+     "word": "fjords"
+    },
+    "fails": {
+     "word": "fail"
+    },
+    "circle": {
+     "word": "circle"
+    },
+    "one": {
+     "word": "Who's"
+    },
+    "worse": {
+     "word": "worse"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "Norway's outline lifted off the vintage map of Scandinavia as a big paper cut-out, its equal-area circle round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fjords",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fails",
+      "what": "a FAIL stamp slams beside the cut-out"
+     },
+     {
+      "at": "circle",
+      "what": "the dashed circle closes round Norway"
+     },
+     {
+      "at": "fjords",
+      "what": "the fjord-cut land outside the circle pulses as the cut-out punches"
+     },
+     {
+      "at": "one",
+      "what": "a ? sign drops beside it"
+     },
+     {
+      "at": "worse",
+      "what": "the ? sign punches"
+     }
+    ],
+    "things": [
+     "Norway cut-out in its flag",
+     "equal-area circle",
+     "FAIL stamp",
+     "? sign",
+     "map of Scandinavia"
+    ],
+    "fig": {},
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "norway",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Fjords stretch its border, so it scores {shape_pct_norway}.",
+   "events": {
+    "fjords": {
+     "word": "Fjords"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "border": {
+     "word": "border"
+    },
+    "long": {
+     "word": "so"
+    },
+    "scores": {
+     "word": "scores"
+    },
+    "tag": {
+     "sec": 3.6
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Norway",
+    "place": "close on Norway's west coast and its fjords",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fjords",
+      "size": "close"
+     },
+     {
+      "at": "scores",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fjords",
+      "what": "the camera dives onto the west coast and a SOGNEFJORD label pops"
+     },
+     {
+      "at": "stretch",
+      "what": "a FJORDS label pops over the inlets"
+     },
+     {
+      "at": "border",
+      "what": "a bright line starts racing round Norway's ragged coast"
+     },
+     {
+      "at": "long",
+      "what": "the line keeps running, the FJORDS label punches"
+     },
+     {
+      "at": "scores",
+      "what": "the cut-out lifts back over the dimmed map with its circle and the score stamps on"
+     },
+     {
+      "at": "tag",
+      "what": "a red FJORDS COST tag drops on the cut-out's ragged west coast"
+     }
+    ],
+    "things": [
+     "Norway's fjords",
+     "tracing line",
+     "SOGNEFJORD label",
+     "Norway cut-out",
+     "score tag"
+    ],
+    "fig": {
+     "score": "{shape_pct_norway}"
+    },
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "lesotho",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Lesotho, nearly round: {shape_pct_lesotho}.",
+   "events": {
+    "lesotho": {
+     "word": "Lesotho"
+    },
+    "nearly": {
+     "word": "nearly"
+    },
+    "round": {
+     "word": "round"
+    },
+    "scores": {
+     "word": "round"
+    },
+    "match": {
+     "sec": 2.6
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Lesotho",
+    "place": "southern Africa, Lesotho inside South Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nearly",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lesotho",
+      "what": "Lesotho traces round in its flag as the camera dives in"
+     },
+     {
+      "at": "nearly",
+      "what": "its cut-out lifts off over the dimmed map"
+     },
+     {
+      "at": "round",
+      "what": "its circle draws round it and almost matches"
+     },
+     {
+      "at": "scores",
+      "what": "the score stamps on"
+     },
+     {
+      "at": "match",
+      "what": "a green NEARLY A CIRCLE stamp lands on the circle"
+     }
+    ],
+    "things": [
+     "Lesotho in its flag",
+     "South Africa",
+     "Lesotho cut-out",
+     "circle",
+     "score tag"
+    ],
+    "fig": {
+     "score": "{shape_pct_lesotho}"
+    },
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "coasts",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Ragged coasts sink Canada to {shape_pct_canada}, chunky Russia to {shape_pct_russia}, worse than thin Gambia.",
+   "events": {
+    "ragged": {
+     "word": "Ragged"
+    },
+    "coasts": {
+     "word": "coasts"
+    },
+    "sink": {
+     "word": "sink"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "gambia": {
+     "word": "Gambia"
+    },
+    "chunky": {
+     "word": "chunky"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "worse": {
+     "word": "worse"
+    },
+    "ice": {
+     "sec": 4.1
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Coasts",
+    "place": "the top of the world: Canada's Arctic islands and Russia's Arctic coast either side of the pole, with Gambia lifted in beside them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "canada",
+      "size": "medium"
+     },
+     {
+      "at": "russia",
+      "size": "medium"
+     },
+     {
+      "at": "gambia",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ragged",
+      "what": "Canada's Arctic coast traces round in a bright line"
+     },
+     {
+      "at": "coasts",
+      "what": "Russia's Arctic coast traces round, the line getting longer and longer"
+     },
+     {
+      "at": "sink",
+      "what": "a big red arrow pushes down over the dimmed map"
+     },
+     {
+      "at": "canada",
+      "what": "Canada's cut-out lifts with its circle and score"
+     },
+     {
+      "at": "chunky",
+      "what": "Russia's bulky Arctic coast punches out in a bright line"
+     },
+     {
+      "at": "ice",
+      "what": "Russia's cut-out punches as its ragged Arctic edge glows outside the circle"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's cut-out lifts with its circle and score beside it"
+     },
+     {
+      "at": "worse",
+      "what": "both score tags shake and slide down"
+     },
+     {
+      "at": "thin",
+      "what": "a thin river line draws in across the top of the frame"
+     },
+     {
+      "at": "gambia",
+      "what": "Gambia's thin river strip drops in above both with a ROUNDER stamp"
+     }
+    ],
+    "things": [
+     "Canada in its flag",
+     "Russia in its flag",
+     "Gambia in its flag",
+     "down arrow",
+     "three cut-outs",
+     "score tags"
+    ],
+    "fig": {
+     "ca": "{shape_pct_canada}",
+     "ru": "{shape_pct_russia}"
+    },
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "So who's worse? Not ragged. Long.",
+   "events": {
+    "who": {
+     "word": "who's"
+    },
+    "worse": {
+     "word": "worse"
+    },
+    "ragged": {
+     "word": "ragged"
+    },
+    "long": {
+     "word": "Long"
+    }
+   },
+   "transition": "whip",
+   "params": {
+    "component": "Turn",
+    "place": "South America's west coast",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "long",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "who",
+      "what": "a ? sign drops over the map"
+     },
+     {
+      "at": "worse",
+      "what": "the camera whips to South America"
+     },
+     {
+      "at": "ragged",
+      "what": "a small Norway cut-out slides in and is struck through"
+     },
+     {
+      "at": "long",
+      "what": "Chile traces down the whole coast in its flag as a measuring line runs its length"
+     }
+    ],
+    "things": [
+     "? sign",
+     "Norway cut-out struck through",
+     "Chile in its flag",
+     "measuring line"
+    ],
+    "fig": {},
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "chile",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "Chile, a ribbon down South America: {shape_rank_1_pct}, last.",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    },
+    "south": {
+     "word": "South"
+    },
+    "scores": {
+     "word": "America"
+    },
+    "last": {
+     "word": "last"
+    },
+    "gap": {
+     "sec": 2.7
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Chile",
+    "place": "Chile's cut-out lifted off the west coast of South America",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "scores",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "Chile's cut-out lifts off the coast in its flag"
+     },
+     {
+      "at": "ribbon",
+      "what": "it stands tall in the middle of the dimmed frame"
+     },
+     {
+      "at": "south",
+      "what": "its equal-area circle draws round it, most of it empty"
+     },
+     {
+      "at": "scores",
+      "what": "the lowest score stamps on and a LAST stamp lands"
+     },
+     {
+      "at": "gap",
+      "what": "the circle pulses and the empty part of it shades over, almost all of it"
+     },
+     {
+      "at": "last",
+      "what": "the LAST stamp punches while a column of the other outlines' tags dims behind it"
+     }
+    ],
+    "things": [
+     "Chile cut-out",
+     "circle",
+     "score tag",
+     "LAST stamp"
+    ],
+    "fig": {
+     "score": "{shape_rank_1_pct}"
+    },
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "Simplified map. Draw every fjord, and Norway fails harder.",
+   "events": {
+    "simplified": {
+     "word": "Simplified"
+    },
+    "map": {
+     "word": "map"
+    },
+    "norway": {
+     "word": "Norway"
+    },
+    "comes": {
+     "word": "fails"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "the map of Scandinavia again, as the hook framed it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "norway",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "simplified",
+      "what": "a SIMPLIFIED MAP stamp lands"
+     },
+     {
+      "at": "map",
+      "what": "the stamp punches"
+     },
+     {
+      "at": "norway",
+      "what": "Norway's cut-out flies back to the hook's spot, its circle drawing"
+     },
+     {
+      "at": "comes",
+      "what": "Norway's circle snaps tight round it again on 'fails', the hook's frame"
+     }
+    ],
+    "things": [
+     "map of Scandinavia",
+     "SIMPLIFIED MAP stamp",
+     "Norway cut-out"
+    ],
+    "fig": {},
+    "moment": "none: an outline is scored where it stands; the land doesn't change"
+   }
+  }
+ ],
+ "studied_skip": "no studied rule fits better than the format's own cut-out device: the comparison is one shape against its own circle, not a count or an overlay",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "coasts",
+  "sec": 5.8,
+  "words": "Rounder than *Russia*?",
+  "tag": "Chile",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "TOeuA_cKifs",
+    "views": 1600000,
+    "what": "the plan's demand Short: the weirdest-shaped countries one after another"
+   }
+  ],
+  "pattern": "theirs lists odd outlines by opinion; ours shows one cut-out inside its own circle with a computed score"
+ },
+ "narrator": "bm_george"
+}
