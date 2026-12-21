@@ -5717,7 +5717,8 @@
      "unit": "count",
      "source": "NASA Armstrong (Dryden) SR-71 fact sheet",
      "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
-     "fixed": true
+     "fixed": true,
+     "as_of": "2026-12-21"
     },
     {
      "label": "Top speed, Mach",
@@ -5725,7 +5726,8 @@
      "unit": "count",
      "source": "NASA Armstrong (Dryden) SR-71 fact sheet",
      "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
-     "fixed": true
+     "fixed": true,
+     "as_of": "2026-12-21"
     },
     {
      "label": "Highest cruising altitude, feet",
@@ -5733,7 +5735,8 @@
      "unit": "count",
      "source": "NASA Armstrong (Dryden) SR-71 fact sheet",
      "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
-     "fixed": true
+     "fixed": true,
+     "as_of": "2026-12-21"
     },
     {
      "label": "Share of the thrust at Mach 3 the engine itself made, at most",
@@ -5741,12 +5744,14 @@
      "unit": "percent",
      "source": "NASA Armstrong (Dryden) SR-71 fact sheet",
      "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
-     "fixed": true
+     "fixed": true,
+     "as_of": "2026-12-21"
     }
    ],
    "verify": [
     "NASA fact sheet FS-2008-6-030-DFRC, read 2026-12-21: 'Two Pratt and Whitney J58 axial-flow turbojets with afterburners, each producing 32,500 pounds of thrust'; 'Less than 20 percent of the total thrust used to fly at Mach 3 was produced by the engine itself'; balance from 'the unique design of the engine inlet and a moveable conical spike'; air 'bypassed the engines, going directly to the afterburners and ejector nozzles, thus acting as ramjets'; 'Mach 3.2'; 'altitudes up to 85,000 feet'.",
-    "Say 'less than 20 percent', never the 17% of the reference video (a secondary source). Spike travel distance (often quoted as 26 inches) is not on the NASA sheet: leave it out unless a primary source is found."
+    "Say 'less than 20 percent', never the 17% of the reference video (a secondary source). Spike travel distance (often quoted as 26 inches) is not on the NASA sheet: leave it out unless a primary source is found.",
+    "Inlet unstart (no figure, story_editor v-20261221-21): when the shock is expelled from the inlet the engine loses airflow, drag jumps and the jet yaws hard (Smithsonian Air & Space, 'How Things Work: Supersonic Inlets', https://www.smithsonianmag.com/air-space-magazine/how-things-work-supersonic-inlets-35428453/)."
    ],
    "sources": [
     "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
@@ -5831,11 +5836,19 @@
    "verify": [
     "boeing.com H-47 Chinook page, read 2026-12-21: rotor diameter '60 feet (18.3 meters)'; 'Two Honeywell T55-GA-714A engines; 4,777 shaft horsepower (3,562 kilowatts) each'; useful load '27,700 pounds (12,565 kilograms)'; 'Tandem rotor design'.",
     "The page does not describe the synchronising drive shaft or the combining transmission: confirm the mechanism (engines into a combiner gearbox, shaft to forward and aft transmissions, rotors counter-rotating and phased) on a Boeing, US Army or other reputable page before scripting.",
-    "No national markings: a generic Chinook."
+    "No national markings: a generic Chinook.",
+    "story_editor v-20261222-21, read 2026-12-21: https://en.wikipedia.org/wiki/Boeing_CH-47_Chinook says the engines are 'connected to three-blade rotors by drive shafts', 'The counter-rotating rotors eliminate the need for an antitorque vertical rotor' and 'If one engine fails, the other can drive both rotors.' (payoff: 'If one engine quits, the other still turns both rotors through that shaft').",
+    "story_editor v-20261222-21, read 2026-12-21: https://en.wikipedia.org/wiki/Tandem-rotor_aircraft says 'The two rotors are linked by a transmission that ensures the rotors are synchronized and do not hit each other, even during an engine failure' and that tandem helicopters 'use counter-rotating rotors, with each cancelling out the other's torque' (beats locked, payoff: the shaft keeps the rotors in step; neither speeds up or slows alone).",
+    "story_editor v-20261222-21, read 2026-12-21: https://www.aopa.org/news-and-media/all-news/2021/may/flight-training-magazine/how-it-works-frankencopter (AOPA Flight Training) says of the sync shaft that keeps two rotors' blades from colliding: 'If that fails, as it has a few times on the similar configuration of the heavy-lift Chinook helicopters', the result is 'more or less a disaster' (payoff: 'the few times the shaft itself has failed on a Chinook, it was a disaster').",
+    "story_editor v-20261222-21: 'combining gearbox' (beat engines): the combining transmission taking both engines' input and sending power through synchronising shafts to the forward and aft transmissions is described in NASA NTRS report 19840022225 (https://ntrs.nasa.gov/citations/19840022225), seen only in a search summary, the PDF too large to read here: confirm it there or on another reputable page."
    ],
    "sources": [
     "https://www.boeing.com/defense/military-rotorcraft/h-47-chinook",
-    "https://www.youtube.com/watch?v=XgyhUZ2wYGg"
+    "https://www.youtube.com/watch?v=XgyhUZ2wYGg",
+    "https://en.wikipedia.org/wiki/Boeing_CH-47_Chinook",
+    "https://en.wikipedia.org/wiki/Tandem-rotor_aircraft",
+    "https://www.aopa.org/news-and-media/all-news/2021/may/flight-training-magazine/how-it-works-frankencopter",
+    "https://ntrs.nasa.gov/citations/19840022225"
    ],
    "facets": {
     "visible": "motion",

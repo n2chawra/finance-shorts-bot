@@ -1,0 +1,904 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38417,
+ "story": "machine_works",
+ "shape": "follow-the-flow",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "datahall",
+  "key": "C",
+  "bpm": 64,
+  "look": {
+   "stage": "space",
+   "header": "chalk",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Spike or engine: which part would you call the real motor?",
+ "feed_id": "2026-12-21-sr71-j58-spike",
+ "facts": [
+  {
+   "label": "Thrust of each J58 engine with afterburner, pounds",
+   "value": 32500,
+   "unit": "count",
+   "source": "NASA Armstrong",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true,
+   "as_of": "2026-12-21"
+  },
+  {
+   "label": "Top speed, Mach",
+   "value": 3.2,
+   "unit": "count",
+   "source": "NASA Armstrong",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true,
+   "as_of": "2026-12-21"
+  },
+  {
+   "label": "Highest cruising altitude, feet",
+   "value": 85000,
+   "unit": "count",
+   "source": "NASA Armstrong",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true,
+   "as_of": "2026-12-21"
+  },
+  {
+   "label": "Share of the thrust at Mach 3 the engine itself made, at most",
+   "value": 20,
+   "unit": "percent",
+   "source": "NASA Armstrong",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true,
+   "as_of": "2026-12-21"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.4,
+  "words": "Who's *pushing?*",
+  "tag": "Blackbird",
+  "angle": "question",
+  "references": [
+   {
+    "id": "S2_l_3mNKRQ",
+    "views": 668776,
+    "what": "the SR-71's engine and inlet explained"
+   }
+  ],
+  "pattern": "the reference explains the inlet; ours shows our 3D Blackbird with its engine pod cut open and the cone sliding back"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "The Blackbird's engine barely pushes. So what does?",
+   "events": {
+    "blackbirds": {
+     "word": "Blackbird's"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "barely": {
+     "word": "barely"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "what": {
+     "word": "what"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "high above the clouds at dusk, an SR-71 Blackbird racing level, its left engine pod cut open along its length"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "engine",
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "what",
+      "size": "close",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "blackbirds",
+      "what": "the cone in the open engine's mouth is already sliding backward, the air streaming in around it"
+     },
+     {
+      "at": "engine",
+      "what": "the camera pulls back so the whole black jet and its cut-open pod read, its name writing on by the nose"
+     },
+     {
+      "at": "barely",
+      "what": "a thrust bar on the pod's side drains from full toward a sliver, a big '?' over the rest of the bar"
+     },
+     {
+      "at": "pushes",
+      "what": "the air streams into the open pod and the afterburner flame flickers low"
+     },
+     {
+      "at": "what",
+      "what": "the camera pushes back in on the sliding cone as glowing air streams split around the engine's dark core and the afterburner flares"
+     }
+    ],
+    "things": [
+     "Blackbird jet",
+     "cut-open engine pod",
+     "sliding inlet cone",
+     "thrust bar",
+     "air streams",
+     "cloud deck"
+    ],
+    "fig": {},
+    "tag": "illustration",
+    "shows": "Air streams into the Blackbird's cut-open engine pod past the sliding cone, the thrust bar over the pod drains to a small slice, and most of the air splits round the dark engine core."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "spike",
+   "role": "promise",
+   "say": "Its nose cone slides backward as the jet speeds up, and that's only the first trick.",
+   "events": {
+    "nose": {
+     "word": "nose"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "backward": {
+     "word": "backward"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "trick": {
+     "word": "trick"
+    },
+    "jet": {
+     "word": "jet"
+    },
+    "only": {
+     "word": "only"
+    }
+   },
+   "params": {
+    "component": "Spike",
+    "place": [
+     "the same cut-open engine pod, seen side-on and close, the cone at its mouth"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mouth"
+     },
+     {
+      "at": "cone",
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "speeds",
+      "size": "medium",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nose",
+      "what": "the cone at the pod's mouth lights cyan"
+     },
+     {
+      "at": "cone",
+      "what": "the camera pushes in on the cone and its sliding rail"
+     },
+     {
+      "at": "slides",
+      "what": "the cone slides backward into the pod along its rail"
+     },
+     {
+      "at": "backward",
+      "what": "a travel bracket stretches behind it as it goes"
+     },
+     {
+      "at": "jet",
+      "what": "the jet surges forward and its afterburner flame lengthens"
+     },
+     {
+      "at": "speeds",
+      "what": "the camera eases out, the cloud deck streaming faster below"
+     },
+     {
+      "at": "only",
+      "what": "the closed bypass doors behind the cone flash cyan"
+     },
+     {
+      "at": "trick",
+      "what": "the pod's closed side doors and the dark core behind the cone glint, still shut under the '?'"
+     }
+    ],
+    "things": [
+     "inlet cone",
+     "cone rail",
+     "engine pod",
+     "travel bracket",
+     "cloud deck"
+    ],
+    "fig": {},
+    "shows": "The cone at the engine pod's mouth slides backward along its rail as the jet speeds up, the gap at the inlet lip closing."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "shock",
+   "role": "build",
+   "say": "At Mach {fact2}, it holds the shock wave right on the inlet's lip, so the air brakes and squeezes before the blades. But if that shock slips out, the whole jet lurches sideways.",
+   "events": {
+    "holds": {
+     "word": "holds"
+    },
+    "shock": {
+     "word": "shock"
+    },
+    "lip": {
+     "word": "lip"
+    },
+    "brakes": {
+     "word": "brakes"
+    },
+    "squeezes": {
+     "word": "squeezes"
+    },
+    "blades": {
+     "word": "blades"
+    },
+    "slips": {
+     "word": "slips"
+    },
+    "lurches": {
+     "word": "lurches"
+    },
+    "mach": {
+     "word": "Mach"
+    }
+   },
+   "params": {
+    "component": "Shock",
+    "place": [
+     "inside the inlet, the cone and the pod's lip in cross-section, a white shock wave standing between them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mouth"
+     },
+     {
+      "at": "lip",
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "blades",
+      "size": "medium",
+      "on": "face"
+     },
+     {
+      "at": "lurches",
+      "size": "wide",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mach",
+      "what": "the Mach figure lands on a plate beside the inlet as air dots rush at the cone"
+     },
+     {
+      "at": "holds",
+      "what": "the cone stops, and a bright shock cone snaps into place off its tip"
+     },
+     {
+      "at": "shock",
+      "what": "the shock wave's edge glows white"
+     },
+     {
+      "at": "lip",
+      "what": "the camera pushes to where the shock touches the inlet lip"
+     },
+     {
+      "at": "brakes",
+      "what": "the air dots crowd together and slow past the shock"
+     },
+     {
+      "at": "squeezes",
+      "what": "the dots pack tight and turn amber with heat"
+     },
+     {
+      "at": "blades",
+      "what": "the squeezed air reaches the compressor's first blades, which spin"
+     },
+     {
+      "at": "slips",
+      "what": "a ghost of the shock wave flickers forward out of the inlet, flashing red"
+     },
+     {
+      "at": "lurches",
+      "what": "the camera pulls out: a ghost jet yaws hard sideways, then the real one holds straight as the shock snaps back to the lip"
+     }
+    ],
+    "things": [
+     "inlet cone",
+     "shock wave",
+     "inlet lip",
+     "air dots",
+     "compressor blades",
+     "Mach gauge",
+     "ghost jet"
+    ],
+    "fig": {
+     "mach": "{fact2}"
+    },
+    "shows": "Fast air dots hit the cone's shock wave at the inlet lip, bunch up and slow, and arrive packed and glowing at the compressor blades.",
+    "studied": "directional-particle-flow"
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "doors",
+   "role": "build",
+   "say": "Even squeezed, it's more air than the engine can swallow. So where does the rest go?",
+   "events": {
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "air": {
+     "word": "air"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "swallow": {
+     "word": "swallow"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "params": {
+    "component": "Doors",
+    "place": [
+     "the compressor face inside the pod, seen from just ahead of it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "face"
+     },
+     {
+      "at": "swallow",
+      "size": "close",
+      "on": "face"
+     },
+     {
+      "at": "rest",
+      "size": "medium",
+      "on": "face"
+     }
+    ],
+    "moments": [
+     {
+      "at": "squeezed",
+      "what": "packed amber air dots stream up to the compressor face"
+     },
+     {
+      "at": "engine",
+      "what": "the compressor face lights, its blades spinning"
+     },
+     {
+      "at": "swallow",
+      "what": "air dots pile up at the blades, a red back-pressure band growing ahead of them"
+     },
+     {
+      "at": "air",
+      "what": "the band bulges toward the inlet"
+     },
+     {
+      "at": "rest",
+      "what": "a '?' lights on the pod's closed side doors"
+     },
+     {
+      "at": "go",
+      "what": "the doors' seams glow, about to open"
+     }
+    ],
+    "things": [
+     "compressor face",
+     "air dots",
+     "back-pressure band",
+     "side doors",
+     "question mark"
+    ],
+    "fig": {}
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "bypass",
+   "role": "turn",
+   "say": "Doors open, and tubes along the engine carry it around the core, straight into the afterburner and the nozzle.",
+   "events": {
+    "doors": {
+     "word": "Doors"
+    },
+    "open": {
+     "word": "open"
+    },
+    "tubes": {
+     "word": "tubes"
+    },
+    "around": {
+     "word": "around"
+    },
+    "core": {
+     "word": "core"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "nozzle": {
+     "word": "nozzle"
+    }
+   },
+   "params": {
+    "component": "Bypass",
+    "place": [
+     "the whole J58 pod cut open side-on, from inlet to nozzle"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tubes"
+     },
+     {
+      "at": "tubes",
+      "size": "close",
+      "on": "tubes"
+     },
+     {
+      "at": "nozzle",
+      "size": "wide",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "doors",
+      "what": "the bypass doors in the pod's wall swing open"
+     },
+     {
+      "at": "open",
+      "what": "air dots leave the inlet through the doors' gap"
+     },
+     {
+      "at": "tubes",
+      "what": "the bypass tubes along the engine light cyan"
+     },
+     {
+      "at": "around",
+      "what": "a stream of cyan dots runs through the tubes around the engine"
+     },
+     {
+      "at": "core",
+      "what": "the dark engine core dims, only a thin stream going through it"
+     },
+     {
+      "at": "afterburner",
+      "what": "both streams pour into the afterburner, which roars bright"
+     },
+     {
+      "at": "nozzle",
+      "what": "the flow bursts out through the flared nozzle at the back"
+     }
+    ],
+    "things": [
+     "bypass doors",
+     "bypass tubes",
+     "engine core",
+     "afterburner",
+     "air dots"
+    ],
+    "fig": {},
+    "shows": "Air leaves the inlet through side doors and bypass tubes, flows around the dim engine core and pours into the afterburner, which flares.",
+    "studied": "internal-cutaway-animation"
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "ramjet",
+   "role": "build",
+   "say": "There, fuel burns in squeezed air that skipped the engine's core. A ramjet, with no spinning parts, wrapped around a jet engine.",
+   "events": {
+    "fuel": {
+     "word": "fuel"
+    },
+    "burns": {
+     "word": "burns"
+    },
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "skipped": {
+     "word": "skipped"
+    },
+    "ramjet": {
+     "word": "ramjet"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "wrapped": {
+     "word": "wrapped"
+    },
+    "core": {
+     "word": "core"
+    }
+   },
+   "params": {
+    "component": "Ramjet",
+    "place": [
+     "inside the afterburner section, fuel rings spraying into the bypass air"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ab"
+     },
+     {
+      "at": "skipped",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "wrapped",
+      "size": "wide",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fuel",
+      "what": "the fuel spray rings in the afterburner pipe spray mist"
+     },
+     {
+      "at": "burns",
+      "what": "the mist catches and a long flame fills the pipe"
+     },
+     {
+      "at": "squeezed",
+      "what": "the bypass air dots stream into the flame from the tubes"
+     },
+     {
+      "at": "skipped",
+      "what": "the engine's blades behind are greyed out, the bypass stream outlined"
+     },
+     {
+      "at": "core",
+      "what": "the engine core goes dark and its label writes on beside it, the cyan stream rushing past it"
+     },
+     {
+      "at": "ramjet",
+      "what": "RAMJET writes on around the outer stream and afterburner"
+     },
+     {
+      "at": "spinning",
+      "what": "the outer path glows with no blades in it, the core's blades the only thing turning"
+     },
+     {
+      "at": "wrapped",
+      "what": "the camera pulls out: the cyan ramjet path wraps the small dark engine"
+     }
+    ],
+    "things": [
+     "afterburner fuel rings",
+     "flame",
+     "bypass air",
+     "engine core",
+     "ramjet label"
+    ],
+    "fig": {},
+    "shows": "Fuel sprays into the bypass air in the afterburner, catches into a long flame, and the cyan outer path wraps the small dark engine like a sleeve."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "Each engine makes {fact1} pounds of thrust. And up here? At {fact3} feet, less than {fact4} of the push comes from the engine itself. The rest comes from the cone and inlet, squeezing the air.",
+   "events": {
+    "pounds": {
+     "word": "pounds"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "push": {
+     "word": "push"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "squeezing": {
+     "word": "squeezing"
+    },
+    "less": {
+     "word": "less"
+    },
+    "thrust": {
+     "word": "thrust"
+    },
+    "makes": {
+     "word": "makes"
+    },
+    "up": {
+     "word": "up"
+    },
+    "here": {
+     "word": "here"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the SR-71 at the edge of space, both pods glowing, a thrust gauge on the pod and an altimeter in the cockpit"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "feet",
+      "size": "close",
+      "on": "nose"
+     },
+     {
+      "at": "itself",
+      "size": "close",
+      "on": "bar"
+     },
+     {
+      "at": "squeezing",
+      "size": "medium",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "makes",
+      "what": "the engine's data plate on the pod lights and its thrust figure stamps on"
+     },
+     {
+      "at": "pounds",
+      "what": "both afterburners flare and the jet surges"
+     },
+     {
+      "at": "thrust",
+      "what": "the exhaust's shock diamonds stretch out behind both pods"
+     },
+     {
+      "at": "up",
+      "what": "the jet climbs toward the dark sky"
+     },
+     {
+      "at": "here",
+      "what": "the curved blue horizon of the Earth rises into view below the jet"
+     },
+     {
+      "at": "feet",
+      "what": "the cockpit altimeter rolls up to the altitude"
+     },
+     {
+      "at": "less",
+      "what": "the thrust bar over the near pod fills, one long cyan-and-amber bar"
+     },
+     {
+      "at": "push",
+      "what": "the thrust bar splits: a small dark engine slice and a big cyan inlet-and-nozzle slice"
+     },
+     {
+      "at": "itself",
+      "what": "the camera pushes to the small slice as its figure lands"
+     },
+     {
+      "at": "cone",
+      "what": "the big cyan slice of the bar flows back onto the cone and the inlet, which glow; the '?' from the hook is gone"
+     },
+     {
+      "at": "squeezing",
+      "what": "the camera pulls back as packed air dots pour in around the glowing cone"
+     }
+    ],
+    "things": [
+     "Blackbird jet",
+     "engine data plate",
+     "cockpit altimeter",
+     "thrust bar",
+     "afterburner flames",
+     "curved horizon"
+    ],
+    "fig": {
+     "thrust": "{fact1}",
+     "alt": "{fact3}",
+     "share": "{fact4}"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "So which is the real motor, the spike or the engine? Climb back to Mach {fact2}, and the cone slides back once more.",
+   "events": {
+    "spike": {
+     "word": "Spike"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "motor": {
+     "word": "motor"
+    },
+    "climb": {
+     "word": "Climb"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "once": {
+     "word": "once"
+    },
+    "real": {
+     "word": "real"
+    },
+    "back": {
+     "word": "back"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "mach": {
+     "word": "Mach"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the SR-71 high above the clouds at dusk, the cut-open pod again"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "motor",
+      "size": "medium",
+      "on": "plane",
+      "move": "orbit"
+     },
+     {
+      "at": "cone",
+      "size": "close",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "real",
+      "what": "the camera starts to turn round the pod as the jet rocks its wings"
+     },
+     {
+      "at": "spike",
+      "what": "the cone lights cyan"
+     },
+     {
+      "at": "engine",
+      "what": "the engine core lights amber beside it"
+     },
+     {
+      "at": "motor",
+      "what": "the camera orbits to the pod's side"
+     },
+     {
+      "at": "climb",
+      "what": "the jet noses up and the cloud deck drops away"
+     },
+     {
+      "at": "back",
+      "what": "the Mach figure lands on a plate beside the pod"
+     },
+     {
+      "at": "mach",
+      "what": "the jet streaks faster, the cloud deck rushing past below"
+     },
+     {
+      "at": "cone",
+      "what": "the camera pushes in to the cone as it begins sliding backward, the hook's first frame"
+     },
+     {
+      "at": "slides",
+      "what": "the cone slides backward along its rail, the afterburner lengthening"
+     },
+     {
+      "at": "once",
+      "what": "the air streams split around the core again"
+     }
+    ],
+    "things": [
+     "Blackbird jet",
+     "inlet cone",
+     "engine core",
+     "cloud deck"
+    ],
+    "fig": {
+     "mach": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "transition": "cut"
+  }
+ ]
+}

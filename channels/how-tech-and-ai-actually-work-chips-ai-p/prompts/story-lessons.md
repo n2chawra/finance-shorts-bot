@@ -26,3 +26,12 @@ at {fact1} times gravity, and the payoff only restated the rhythm ("keeps that r
 with the 32g never felt. Rewritten: the payoff gives the design reason (High NA's half-size fields mean twice the
 turnarounds; only the faster stages keep it above {fact4} wafers an hour, ASML's own page), and the 32g is felt as ASML's
 race car (0 to {fact5} km/h in {fact6} s). Ask: what forced the engineers to this figure, and does the payoff say it?
+
+## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
+Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
+less than a fifth of its push at top speed." and the payoff only repeated it ("less than {fact4} percent of the push
+comes from the engine itself"), so the last line paid less than the first promised (scored 6.4). Rewritten: the hook
+is "The Blackbird's engine barely pushes it at top speed. So what does?", the figure lands at the payoff, and the
+payoff adds who does the rest (the cone and the inlet squeezing the air).
+Think: is the hook's fact the same as the payoff's? If so, keep the oddity in the hook and save the measured figure,
+plus the answer it implies, for the payoff.
