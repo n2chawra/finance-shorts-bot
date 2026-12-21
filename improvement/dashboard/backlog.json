@@ -1432,6 +1432,30 @@
       "page": "calendar",
       "found": "2026-12-18",
       "status": "open"
+    },
+    {
+      "id": "growth-loop-ignores-paused",
+      "kind": "bug",
+      "title": "Growth loop and Overview still promise a next test after the owner turned testing off",
+      "detail": "Every live channel's cycle/backlog.json has `paused` (Kaise Chalta Hai since 18 Dec, the other three since 21 Dec, formats.json strict), but the Growth loop page said 'Next cycle: Format change' / 'First-second test', marked a challenger 'Next', and the Overview showed an empty 'Between tests' card. Now the header says 'Testing off since <day>', the test card says why, no next cycle or Next badge, and the Overview hides the card.",
+      "page": "growth",
+      "found": "2026-12-21",
+      "status": "done",
+      "done": "2026-12-21",
+      "lastTouched": {
+        "growth/page.tsx": "2026-12-21",
+        "page.tsx ThisWeeksTest": "2026-12-21",
+        "lib/growth.ts": "2026-12-21"
+      }
+    },
+    {
+      "id": "categories-strict-verdicts",
+      "kind": "bug",
+      "title": "Categories: on a strict channel the page reads as if category verdicts still move the mix",
+      "detail": "Since 21 Dec every live channel's research/formats.json is `strict`: no keep/kill/extend verdict changes the mix, only the owner does. The Categories page doesn't know (RepoDoc carries only longRules from formats.json, workers/lib/agents-sync.ts longRulesOf strips `strict`), so verdict wording can mislead. Needs the auditor to pass `strict` (since, why) into a RepoDoc first; then the page can say 'Final mix, set by you on <day>' and show verdicts as information only.",
+      "page": "categories",
+      "found": "2026-12-21",
+      "status": "open"
     }
   ]
 }

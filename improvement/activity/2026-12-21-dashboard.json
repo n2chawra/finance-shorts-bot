@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-21",
+  "startedAt": "2026-12-21T16:31:48Z",
+  "finishedAt": "2026-12-21T16:50:35Z",
+  "summary": "Bug hunt on all six live channels (all checks green). Fixed Growth loop and Overview, which still promised a next test after testing was turned off.",
+  "decision": "acted",
+  "why": "Every live channel's cycle backlog has paused since today (Kaise Chalta Hai since 18 Dec), but the Growth loop page still named the next cycle and marked a challenger Next. A wrong system status is the costliest kind of empty state.",
+  "findings": [
+    {"title": "Growth loop ignored the paused backlog", "detail": "It said 'Next cycle: Format change' and marked a challenger 'Next' while no challenger can start. Fixed tonight."},
+    {"title": "Categories can't see strict", "detail": "research/formats.json strict never reaches RepoDoc, so the page can't say the mix is final. Logged; the auditor has to pass it through first.", "link": "https://www.nngroup.com/articles/empty-state-interface-design/"}
+  ],
+  "changes": [
+    {"title": "Growth loop and Overview say testing is off", "detail": "Header badge 'Testing off since <day>', test card with your reason, no next cycle or Next badge, and the Overview test card hidden while paused. Smoke test added.", "branch": "agent/dashboard/2026-12-21"}
+  ],
+  "nextCheck": "2026-12-22",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-21.md"}]
+}
