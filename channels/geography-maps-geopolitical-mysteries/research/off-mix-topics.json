@@ -1,0 +1,1792 @@
+{
+  "note": "Topics whose every format has mix 0 or sits outside its lanes/fame (generator/topics.py prune_file); each comes back to the feed when the owner reopens its format.",
+  "topics": [
+    {
+      "id": "2026-12-08-find-yours-forest",
+      "format": "short",
+      "title": "Find your country: how much of it is forest?",
+      "category": "every country",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "your_country"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "The World at Night Tells the Truth 🌍 What Night Lights Reveal About Countries. #map",
+        "views": 1234958,
+        "url": "https://youtube.com/shorts/c8xJS1xuu9U",
+        "channel": "KG Explains",
+        "channelSubs": 28400,
+        "outlier": 43.5
+      },
+      "hook": "Find your country. One country is almost entirely forest.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Every country coloured by forest as a share of its land, from one dataset (World Bank AG.LND.FRST.ZS, FAO-based), source and year on screen. Suriname tops it; the US sits near a third; desert countries are almost empty.",
+      "why_now": "Category plan 2026-12-08: your_country is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "the whole world map shaded green by each country's forest share of land area; Suriname darkest, the US about a third, the Sahara countries pale",
+      "facts": [
+        {
+          "label": "Suriname's forest area, % of land area",
+          "value": 91.5,
+          "unit": "%",
+          "as_of": "2024",
+          "source": "World Bank, Forest area (% of land area), AG.LND.FRST.ZS",
+          "url": "https://api.worldbank.org/v2/country/SUR/indicator/AG.LND.FRST.ZS?format=json&mrv=1",
+          "latest": true,
+          "checked": "2026-12-17"
+        },
+        {
+          "label": "United States' forest area, % of land area",
+          "value": 33.8,
+          "unit": "%",
+          "as_of": "2024",
+          "source": "World Bank, Forest area (% of land area), AG.LND.FRST.ZS",
+          "url": "https://api.worldbank.org/v2/country/USA/indicator/AG.LND.FRST.ZS?format=json&mrv=1",
+          "latest": true,
+          "checked": "2026-12-17"
+        }
+      ],
+      "verify": [
+        "Both values were found through secondary sites citing the World Bank; copy the exact values from data.worldbank.org (latest year) before scripting",
+        "Mark `latest: true` with `checked` once confirmed (facts over a year old need it)",
+        "Forest shares updated to the World Bank's 2024 release (17 Dec 2026): Suriname 91.5 (was 94.5 for 2022 in the older release), US 33.8; any table must use the same 2024 release"
+      ],
+      "sources": [
+        "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
+        "https://youtube.com/shorts/c8xJS1xuu9U"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Suriname",
+          "United States",
+          "Egypt"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "known",
+        "change": "rule",
+        "stakes": "world",
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-12-08-find-yours-highest-point",
+      "format": "short",
+      "title": "Find your country: how high is its highest point?",
+      "category": "every country",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "your_country"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "What Year Was Your Country the Strongest? 💪#europe #geographythroughmaps #map #pakistanmap #mapping",
+        "views": 224126,
+        "url": "https://youtube.com/shorts/QYOvl3gOlzA",
+        "channel": "Tomu🗺️",
+        "channelSubs": 2110,
+        "outlier": 106.2
+      },
+      "hook": "Find your country. Nepal's top is 8,849 m up. The Maldives' is a few steps.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Every country coloured by the height of its highest point (CIA World Factbook, elevation extremes), from Nepal and China at Everest down to the flattest islands; the US's top is Denali.",
+      "why_now": "Category plan 2026-12-08: your_country is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "the whole world map coloured by each country's highest elevation, Everest on the Nepal-China border darkest, Denali in Alaska for the US, the Maldives and other low islands palest",
+      "facts": [
+        {
+          "label": "Mount Everest's height, metres",
+          "value": 8848.86,
+          "unit": "m",
+          "as_of": "2020-12-08",
+          "source": "Encyclopaedia Britannica, Mount Everest (2020 China-Nepal survey)",
+          "url": "https://www.britannica.com/place/Mount-Everest",
+          "fixed": true
+        },
+        {
+          "label": "Denali's height, feet",
+          "value": 20310,
+          "unit": "ft",
+          "as_of": "2015-09-02",
+          "source": "US Geological Survey, Denali survey",
+          "url": "https://www.usgs.gov/news/national-news-release/usgs-confirms-denali-height",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "The other countries' highest points come from the Factbook's 'Elevation' field; add the ones named on screen to facts"
+      ],
+      "sources": [
+        "https://www.britannica.com/place/Mount-Everest",
+        "https://www.usgs.gov/news/national-news-release/usgs-confirms-denali-height",
+        "https://youtube.com/shorts/QYOvl3gOlzA"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Nepal",
+          "China",
+          "United States",
+          "Maldives"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "famous",
+        "change": "rule",
+        "stakes": "world",
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-12-08-most-perfect-square-state",
+      "format": "short",
+      "title": "Which US state is the most perfect square?",
+      "category": "shape play",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "shape_play"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "Which Country Is Almost a PERFECT Circle? 🔵",
+        "views": 396415,
+        "url": "https://youtube.com/shorts/Ab5CgfvwTmM",
+        "channel": "WhyInMotion",
+        "channelSubs": 3200,
+        "outlier": 123.9
+      },
+      "hook": "Colorado looks like a perfect rectangle. It isn't even the squarest state.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Every state's outline scored for squareness in code (area against its tightest bounding square from the Natural Earth outline). Colorado and Wyoming lead on straight lines but lose on ratio; the score reveals the winner.",
+      "why_now": "Category plan 2026-12-08: shape_play is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "every US state's outline laid over a perfect square of its own size; the share each fills is the score, the winner's outline snapping into the square",
+      "facts": [
+        {
+          "label": "Colorado's borders: latitude 37°N to 41°N",
+          "value": 4,
+          "unit": "degrees",
+          "as_of": "1861-02-28",
+          "source": "Colorado Encyclopedia, Colorado's boundaries",
+          "url": "https://coloradoencyclopedia.org/article/colorado-boundaries",
+          "fixed": true
+        },
+        {
+          "label": "Colorado's total area, square miles",
+          "value": 104094,
+          "unit": "sq mi",
+          "as_of": "2010-01-01",
+          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
+          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
+          "fixed": true
+        },
+        {
+          "label": "Wyoming's total area, square miles",
+          "value": 97813,
+          "unit": "sq mi",
+          "as_of": "2010-01-01",
+          "source": "US Census Bureau, State Area Measurements and Internal Point Coordinates (2010)",
+          "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Squareness score computed; Colorado's borders are slightly crooked from 1800s survey errors: true and fun, verify on the source"
+      ],
+      "sources": [
+        "https://coloradoencyclopedia.org/article/colorado-boundaries",
+        "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
+        "https://youtube.com/shorts/Ab5CgfvwTmM"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Colorado",
+          "Wyoming",
+          "Utah",
+          "United States"
+        ],
+        "region": "americas",
+        "scale": "country",
+        "fame": "famous",
+        "change": "oddity",
+        "stakes": "local",
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-12-08-most-perfect-triangle",
+      "format": "short",
+      "title": "Which country is the most perfect triangle?",
+      "category": "shape play",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "shape_play"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "This Country Is a 93.4% Perfect Circle 🤯 #shorts #geogrphy #map #facts",
+        "views": 139565,
+        "url": "https://youtube.com/shorts/RcWXcvZ_xyY",
+        "channel": "Geo on the go",
+        "channelSubs": 3480,
+        "outlier": 40.1
+      },
+      "hook": "Bosnia and Herzegovina looks like a triangle. Is any country a perfect one?",
+      "templates": [
+        "any"
+      ],
+      "angle": "Every country scored for how closely its Natural Earth outline matches its best-fitting triangle (area overlap, computed). Bosnia and Herzegovina, Eritrea and Brazil's arms are the candidates; the score names the winner.",
+      "why_now": "Category plan 2026-12-08: shape_play is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "every country's outline overlaid with its best-fitting triangle; the share that matches is the score, the winner's outline lighting up inside its triangle",
+      "facts": [
+        {
+          "label": "Bosnia and Herzegovina's surface area, square km",
+          "value": 51209,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Scores computed, never typed",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
+      ],
+      "sources": [
+        "https://youtube.com/shorts/RcWXcvZ_xyY",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Bosnia and Herzegovina",
+          "Eritrea",
+          "Brazil"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "known",
+        "change": "oddity",
+        "stakes": "world",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-12-08-india-indonesia-ocean-decides",
+      "format": "short",
+      "title": "If India and Indonesia ever fought, the ocean decides",
+      "category": "the map decides",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "war_map_decides"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "What If North Korea Went to War With the United States?",
+        "views": 619622,
+        "url": "https://youtube.com/shorts/QFN0hxZPL9s",
+        "channel": "WorldShift",
+        "channelSubs": 3470,
+        "outlier": 178.6
+      },
+      "hook": "A thought experiment: India's southernmost island is closer to Indonesia than to India's mainland.",
+      "templates": [
+        "any"
+      ],
+      "angle": "A thought experiment about two countries that have never fought: the map decides. The Andaman and Nicobar Islands reach almost to Sumatra; the Strait of Malacca between them carries much of Asia's shipping; thousands of islands, monsoon seas. Distances computed from the map; ends on what the sea favours, never a winner.",
+      "why_now": "Category plan 2026-12-08: war_map_decides is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "the Andaman and Nicobar Islands reaching south to Sumatra, the gap between them measured, the Strait of Malacca's shipping lane running past both",
+      "facts": [
+        {
+          "label": "India's surface area, square km",
+          "value": 3287263,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Indonesia's surface area, square km",
+          "value": 1892410,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Distances computed from Natural Earth; the hook's claim (closer to Indonesia than to the mainland) must hold in the computed numbers, else change the hook",
+        "Not the Malacca closure topic (v-20261123-12 told 'What if the Strait of Malacca closed?'): Malacca is one beat",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values"
+      ],
+      "sources": [
+        "https://youtube.com/shorts/QFN0hxZPL9s",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "India",
+          "Indonesia",
+          "Andaman and Nicobar Islands",
+          "Strait of Malacca"
+        ],
+        "region": "south_asia",
+        "scale": "region",
+        "fame": "known",
+        "change": "route",
+        "stakes": "powers",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-12-08-why-nobody-conquered-europe",
+      "format": "short",
+      "title": "Why has nobody ever ruled all of Europe?",
+      "category": "empires",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "war_empires"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "Why Has Nobody Ever Conquered All of Europe",
+        "views": 566875,
+        "url": "https://youtube.com/shorts/zm5F0TACqIU",
+        "channel": "WorldShift",
+        "channelSubs": 3470,
+        "outlier": 163.4
+      },
+      "hook": "Rome, Napoleon, Hitler. None of them ever held all of Europe. The map shows why.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Europe's map as the answer: peninsulas and seas cut it into pieces, the Alps and Pyrenees wall off Italy and Spain, the English Channel stopped every army since 1066, and Russia's size and winter swallowed invaders (1812). Each empire's peak drawn and the gap it never closed. Map-only, no battles.",
+      "why_now": "Category plan 2026-12-08: war_empires is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "the map of Europe with its mountain walls (Alps, Pyrenees, Carpathians), the English Channel and the Russian plain; each empire's peak shaded and the part it never reached left blank",
+      "facts": [
+        {
+          "label": "Strait of Dover's width at its narrowest, km",
+          "value": 34,
+          "unit": "km",
+          "as_of": "2024-01-01",
+          "source": "Encyclopaedia Britannica, Strait of Dover",
+          "url": "https://www.britannica.com/place/Strait-of-Dover",
+          "fixed": true
+        },
+        {
+          "label": "Year Napoleon invaded Russia",
+          "value": 1812,
+          "unit": "year",
+          "as_of": "1812-06-24",
+          "source": "Encyclopaedia Britannica, French invasion of Russia",
+          "url": "https://www.britannica.com/event/French-invasion-of-Russia",
+          "fixed": true
+        },
+        {
+          "label": "Year of the Norman Conquest",
+          "value": 1066,
+          "unit": "year",
+          "as_of": "1066-10-14",
+          "source": "Encyclopaedia Britannica, Norman Conquest",
+          "url": "https://www.britannica.com/event/Norman-Conquest",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Britannica gives the Strait of Dover as about 21 miles (34 km): check the exact figure",
+        "No Holocaust or WWII scenes: Hitler named only as an empire's extent on the map"
+      ],
+      "sources": [
+        "https://www.britannica.com/event/French-invasion-of-Russia",
+        "https://www.britannica.com/event/Norman-Conquest",
+        "https://www.britannica.com/place/Strait-of-Dover",
+        "https://youtube.com/shorts/zm5F0TACqIU"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Europe",
+          "Alps",
+          "English Channel",
+          "Russia"
+        ],
+        "region": "europe",
+        "scale": "continent",
+        "fame": "famous",
+        "change": "growth",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-napoleon-crosses-channel",
+      "title": "What if Napoleon's army had crossed the Channel in 1805?",
+      "category": "alternate history",
+      "stories": [
+        "war_alt_history"
+      ],
+      "subject": [
+        "Napoleon",
+        "Channel"
+      ],
+      "demand": {
+        "title": "What If Napoleon Came Back to Beat Britain?",
+        "views": 2068175,
+        "url": "https://youtube.com/shorts/y2SJXEBVBBo",
+        "channel": "Iffy Atlas",
+        "channelSubs": 7730,
+        "outlier": 267.6
+      },
+      "hook": "A thought experiment: in 1805 Napoleon's army waited at Boulogne, a short sail from England. What if it had crossed?",
+      "angle": "A thought experiment on the map: the real camp at Boulogne and the narrowest crossing of the Channel (distance computed from Natural Earth), why the army needed the fleet first, the real fork (the army marched east in August 1805; Trafalgar in October), then the one change: it crosses. The map of 1805 Europe redrawn, ending on the real map. Not Waterloo (a burst of copies this week); this is the less-told turn of the same story the 2M breakout tells.",
+      "why_now": "Iffy Atlas's 'What If Napoleon Came Back to Beat Britain?' is the channel niche's second-biggest breakout this week (2.07M on 7.7K subs, 1 Dec). Waterloo itself has 7+ copies in the last week; the 1805 invasion has one (192 views).",
+      "map_answer": "Boulogne and the Strait of Dover with the crossing measured, the French army's camps along the coast, then the army turning east to the Danube instead of west to England",
+      "facts": [
+        {
+          "label": "Year of the Battle of Trafalgar",
+          "value": 1805,
+          "unit": "year",
+          "as_of": "1805-10-21",
+          "source": "Napoleon & Empire, Battle of Trafalgar",
+          "url": "https://www.napoleon-empire.org/en/battles/trafalgar.php",
+          "fixed": true
+        },
+        {
+          "label": "Year of the medal commemorating the camp at Boulogne and the planned invasion of England",
+          "value": 1804,
+          "unit": "year",
+          "as_of": "1804-01-01",
+          "source": "Royal Museums Greenwich, collections",
+          "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-38270",
+          "fixed": true
+        },
+        {
+          "label": "United Kingdom's surface area, square km",
+          "value": 244378,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "France's surface area, square km",
+          "value": 551500,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Say 'a thought experiment' in the first line and on screen",
+        "Troop numbers at Boulogne vary by source (60,000 to 200,000): give none",
+        "The Channel crossing distance is computed from Natural Earth, never typed",
+        "No battle scenes, no winner: the ending says what the sea favoured"
+      ],
+      "sources": [
+        "https://www.napoleon-empire.org/en/battles/trafalgar.php",
+        "https://www.rmg.co.uk/collections/objects/rmgc-object-38270",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/shorts/y2SJXEBVBBo"
+      ],
+      "facets": {
+        "places": [
+          "English Channel",
+          "France",
+          "United Kingdom"
+        ],
+        "region": "europe",
+        "scale": "region",
+        "fame": "famous",
+        "change": "route",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-brazil-nigeria-atlantic-decides",
+      "title": "If Brazil and Nigeria ever fought, the Atlantic decides",
+      "category": "the map decides",
+      "stories": [
+        "war_map_decides"
+      ],
+      "subject": [
+        "Brazil",
+        "Nigeria"
+      ],
+      "demand": {
+        "title": "E se o BRASIL invadisse a ÁFRICA ?",
+        "views": 327951,
+        "url": "https://youtube.com/watch?v=mmz-ovBUnkY",
+        "channel": "História Ltda",
+        "channelSubs": 6440,
+        "outlier": 50.9
+      },
+      "hook": "A thought experiment: Brazil and Nigeria have never fought. If they did, an ocean would decide first.",
+      "angle": "Two powers that have never fought, on one map: the Atlantic between them at its narrowest (Natal to the West African bulge) and from Brazil's coast to Lagos, both computed from Natural Earth; Brazil's size beside Nigeria's (computed ratio). Ends on what the ocean favours (whoever has to cross it loses), never a winner.",
+      "why_now": "Brazil-vs-Africa map Shorts are hot this week (32K in 5 days, 17K in 1 day, 11K in 9 hours); the 'invade' framing is all of them, the map-decides framing none.",
+      "map_answer": "the South Atlantic with the narrowest crossing measured from Brazil's eastern tip to West Africa, then the longer line to Lagos",
+      "facts": [
+        {
+          "label": "Brazil's surface area, square km",
+          "value": 8510417,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Nigeria's surface area, square km",
+          "value": 923768,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "verify": [
+        "Say 'a thought experiment' in the first line and on screen",
+        "Both distances computed from Natural Earth; no military figures unless from SIPRI or the IISS",
+        "No winner: the ending names what the ocean favours"
+      ],
+      "sources": [
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/watch?v=mmz-ovBUnkY"
+      ],
+      "facets": {
+        "places": [
+          "Brazil",
+          "Nigeria",
+          "Atlantic Ocean"
+        ],
+        "region": "oceans",
+        "scale": "continent",
+        "fame": "famous",
+        "fame_views": 287738,
+        "change": "route",
+        "stakes": "powers",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "id": "2026-12-09-california-not-falling",
+      "title": "Will California fall into the ocean?",
+      "category": "tectonics",
+      "stories": [
+        "why_shaped"
+      ],
+      "subject": [
+        "California",
+        "San Andreas"
+      ],
+      "demand": {
+        "title": "Will California Fall Into the Ocean? 🌊",
+        "views": 602000,
+        "url": "https://youtube.com/shorts/QtJ66ixpjck",
+        "channel": "One Line Maps",
+        "channelSubs": 449,
+        "outlier": 1340.8
+      },
+      "hook": "California will never fall into the ocean. It's sliding north instead.",
+      "angle": "The myth answered on the map: the San Andreas Fault drawn from the Salton Sea to Cape Mendocino, the Pacific side sliding northwest at the USGS rate; Los Angeles moves toward San Francisco, and the years until they sit side by side are computed from the distance and the rate. Payoff: LA and SF become neighbours.",
+      "why_now": "One Line Maps' Short is at 602K on 449 subscribers in 6 days (the market scan's biggest outlier). Copies this week: 5.3K, 2K, 1K, 542, 211, 174, near our own views, so demand not a dead pile.",
+      "map_answer": "California with the San Andreas Fault drawn, the strip west of it sliding north, Los Angeles moving up the coast until it sits beside San Francisco",
+      "facts": [
+        {
+          "label": "Speed the Pacific Plate moves northwest past the North American Plate, millimetres a year",
+          "value": 46,
+          "unit": "mm_per_year",
+          "as_of": "2024-01-01",
+          "source": "U.S. Geological Survey, FAQ: Will California eventually fall into the ocean?",
+          "url": "https://www.usgs.gov/faqs/will-california-eventually-fall-ocean",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "USGS says 'approximately 46 millimeters per year': say about",
+        "The years until LA meets SF are computed from the Natural Earth distance and the rate, never typed; USGS gives no year count"
+      ],
+      "sources": [
+        "https://www.usgs.gov/faqs/will-california-eventually-fall-ocean",
+        "https://youtube.com/shorts/QtJ66ixpjck"
+      ],
+      "facets": {
+        "places": [
+          "California",
+          "Los Angeles",
+          "San Francisco"
+        ],
+        "region": "americas",
+        "scale": "country",
+        "fame": "famous",
+        "change": "transform",
+        "stakes": "local",
+        "era": "future",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-12-08-south-china-sea-claims",
+      "format": "short",
+      "title": "Why do six governments claim the South China Sea?",
+      "category": "contested places",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "war_contested"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "Why Is the South China Sea So Controversial?🤯",
+        "views": 289989,
+        "url": "https://youtube.com/shorts/a3hmwozMyog",
+        "channel": "Nikhil Panwar",
+        "channelSubs": 14200,
+        "outlier": 20.4
+      },
+      "hook": "Six governments claim parts of this one sea. Here are all six lines.",
+      "templates": [
+        "any"
+      ],
+      "angle": "The South China Sea on a map the viewer knows; why it matters (one of the world's busiest shipping routes, fishing, the Spratly and Paracel islands); each claim drawn separately and labelled 'claimed by X'; the 2016 arbitration ruling stated as what it said and that China rejects it. Neutral: no side called right, no prediction.",
+      "why_now": "Category plan 2026-12-08: war_contested is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "the South China Sea with each government's claim line drawn and labelled one after another (China, Taiwan, Vietnam, the Philippines, Malaysia, Brunei), overlapping over the Spratly Islands",
+      "facts": [
+        {
+          "label": "South China Sea's area, square km",
+          "value": 3685000,
+          "unit": "km2",
+          "as_of": "2024-01-01",
+          "source": "Encyclopaedia Britannica, South China Sea",
+          "url": "https://www.britannica.com/place/South-China-Sea",
+          "fixed": true
+        },
+        {
+          "label": "Year of the South China Sea arbitration award",
+          "value": 2016,
+          "unit": "year",
+          "as_of": "2016-07-12",
+          "source": "Permanent Court of Arbitration, The South China Sea Arbitration",
+          "url": "https://pca-cpa.org/en/cases/7/",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "claims": [
+        {
+          "party": "China",
+          "claim": "most of the sea inside its 'nine-dash line', including the Paracel and Spratly Islands",
+          "source": "https://www.britannica.com/place/South-China-Sea"
+        },
+        {
+          "party": "Philippines",
+          "claim": "part of the Spratly Islands and its 200-nautical-mile zone, backed by the 2016 arbitration award",
+          "source": "https://pca-cpa.org/en/cases/7/"
+        },
+        {
+          "party": "Vietnam",
+          "claim": "the Paracel and Spratly Islands",
+          "source": "https://www.britannica.com/place/South-China-Sea"
+        },
+        {
+          "party": "Malaysia",
+          "claim": "part of the southern Spratly Islands",
+          "source": "https://www.britannica.com/place/Spratly-Islands"
+        },
+        {
+          "party": "Brunei",
+          "claim": "a zone reaching into the southern Spratly area",
+          "source": "https://www.britannica.com/place/Spratly-Islands"
+        },
+        {
+          "party": "Taiwan",
+          "claim": "the same area as China's line",
+          "source": "https://www.britannica.com/place/South-China-Sea"
+        }
+      ],
+      "verify": [
+        "Each claim's extent from each party's own statement or a neutral reference; no 'illegal', 'occupied', 'aggression'",
+        "No current incidents or ship clashes",
+        "Restored 2026-12-11 after prune-feed's 30-topic cap left war_contested with no open topic (research 2d keeps 3 a format)"
+      ],
+      "sources": [
+        "https://pca-cpa.org/en/cases/7/",
+        "https://www.britannica.com/place/South-China-Sea",
+        "https://www.britannica.com/place/Spratly-Islands",
+        "https://youtube.com/shorts/a3hmwozMyog"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "South China Sea",
+          "China",
+          "Philippines",
+          "Vietnam",
+          "Malaysia",
+          "Brunei",
+          "Taiwan"
+        ],
+        "region": "southeast_asia",
+        "scale": "region",
+        "fame": "famous",
+        "change": "claim",
+        "stakes": "powers",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-12-08-gibraltar-claims",
+      "format": "short",
+      "title": "Why is a rock in Spain British?",
+      "category": "contested places",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "war_contested"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "Why Is Gibraltar British 🇬🇧🇪🇸 The Rock Spain Wants Back 🤯",
+        "views": 6697245,
+        "url": "https://youtube.com/shorts/oGrW_SVy-UI",
+        "channel": "GeoGlobeTales",
+        "channelSubs": 2090000,
+        "outlier": 3.2
+      },
+      "hook": "A British territory sits on the tip of Spain. Spain says it should be Spanish.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Gibraltar at the mouth of the Mediterranean; why it matters (the strait between Europe and Africa); the 1713 Treaty of Utrecht; the UK's position and Spain's, each drawn as a claim; the 2002 referendum where residents voted to stay British. Neutral, map-first.",
+      "why_now": "Category plan 2026-12-08: war_contested is a new format with proven demand in the re-labelled scan (research/categories-2026-12-08.md); this is one of its first topics.",
+      "map_answer": "the Strait of Gibraltar with the Rock at the southern tip of Spain, the territory outlined and labelled 'British Overseas Territory' and 'claimed by Spain', ships passing between Europe and Africa",
+      "facts": [
+        {
+          "label": "Year of the Treaty of Utrecht",
+          "value": 1713,
+          "unit": "year",
+          "as_of": "1713-07-13",
+          "source": "Encyclopaedia Britannica, Gibraltar",
+          "url": "https://www.britannica.com/place/Gibraltar",
+          "fixed": true
+        },
+        {
+          "label": "Gibraltar's surface area, square km",
+          "value": 6,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Year of Gibraltar's shared-sovereignty referendum",
+          "value": 2002,
+          "unit": "year",
+          "as_of": "2002-11-07",
+          "source": "Encyclopaedia Britannica, Gibraltar",
+          "url": "https://www.britannica.com/place/Gibraltar",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "claims": [
+        {
+          "party": "United Kingdom",
+          "claim": "sovereignty over Gibraltar under the 1713 Treaty of Utrecht",
+          "source": "https://www.britannica.com/place/Gibraltar"
+        },
+        {
+          "party": "Spain",
+          "claim": "Gibraltar should return to Spanish sovereignty",
+          "source": "https://www.exteriores.gob.es/en/PoliticaExterior/Paginas/Gibraltar.aspx"
+        }
+      ],
+      "verify": [
+        "Spain's position from its foreign ministry page, the UK's from gov.uk or Britannica",
+        "Not the Gibraltar strait-width topic: this one is about the territory",
+        "Areas re-sourced 2026-12-09 to UN Demographic Yearbook 2025 table 3 (the CIA World Factbook was retired in Feb 2026); hooks and comparisons are computed from these values",
+        "Restored 2026-12-11 after prune-feed's 30-topic cap left war_contested with no open topic (research 2d keeps 3 a format)"
+      ],
+      "sources": [
+        "https://www.britannica.com/place/Gibraltar",
+        "https://www.cia.gov/the-world-factbook/countries/gibraltar/",
+        "https://www.exteriores.gob.es/en/PoliticaExterior/Paginas/Gibraltar.aspx",
+        "https://youtube.com/shorts/oGrW_SVy-UI",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      ],
+      "found": "2026-12-08",
+      "expires": "2027-03-08",
+      "status": "new",
+      "facets": {
+        "places": [
+          "Gibraltar",
+          "Spain",
+          "United Kingdom",
+          "Strait of Gibraltar"
+        ],
+        "region": "europe",
+        "scale": "local",
+        "fame": "famous",
+        "change": "claim",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-11",
+      "expires": "2027-03-11",
+      "status": "new",
+      "priority": "normal",
+      "id": "2026-12-11-napoleon-keeps-louisiana",
+      "title": "What if Napoleon had never sold Louisiana?",
+      "category": "alternate history",
+      "stories": [
+        "war_alt_history"
+      ],
+      "subject": [
+        "Louisiana",
+        "Napoleon"
+      ],
+      "demand": {
+        "title": "What If Napoleon Never Sold Louisiana? ☠️",
+        "views": 292000,
+        "url": "https://youtube.com/shorts/sP8n4G9l80g",
+        "channel": "Timeless Tales",
+        "channelSubs": 51000,
+        "outlier": 5.7
+      },
+      "hook": "This is a thought experiment. In 1803 France sold this much of North America. What if it hadn't?",
+      "angle": "Say first, in words and on screen, that it is a thought experiment. The real 1803 map: the United States ends at the Mississippi, French Louisiana fills the middle of the continent (828,000 sq mi, all or part of fifteen modern states). Then the other path told only through the map: the US boxed between the Appalachians and the Mississippi, the river's mouth at New Orleans in French hands, the Rockies out of reach. Share of today's US area computed in code. No battles, no winner.",
+      "angle_vs_crowd": "This week's 4 copies (12-778 views) all imagine a war; ours stays on the map: what the US would have been without the middle of the continent, at true scale.",
+      "why_now": "war_alt_history is down to 2 open topics; Timeless Tales' Short 292K (5.7x subs); the long version (General Knowledge) 328K.",
+      "map_answer": "North America in 1803: the US east of the Mississippi, French Louisiana in blue across the middle; then the same map with the US frozen at the river and its share of today's area on a sign",
+      "facts": [
+        {
+          "label": "Louisiana Purchase area, square miles",
+          "value": 828000,
+          "unit": "sq mi",
+          "as_of": "1803-04-30",
+          "source": "Office of the Historian, US Department of State, Louisiana Purchase",
+          "url": "https://history.state.gov/milestones/1801-1829/louisiana-purchase",
+          "fixed": true
+        },
+        {
+          "label": "Louisiana Purchase price, US dollars",
+          "value": 15000000,
+          "unit": "USD",
+          "as_of": "1803-04-30",
+          "source": "Office of the Historian, US Department of State, Louisiana Purchase",
+          "url": "https://history.state.gov/milestones/1801-1829/louisiana-purchase",
+          "fixed": true
+        },
+        {
+          "label": "Modern US states made all or partly from the Purchase",
+          "value": 15,
+          "unit": "count",
+          "as_of": "1803-04-30",
+          "source": "Office of the Historian, US Department of State, Louisiana Purchase",
+          "url": "https://history.state.gov/milestones/1801-1829/louisiana-purchase",
+          "fixed": true
+        },
+        {
+          "label": "United States surface area, square km",
+          "value": 9833517,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Thought experiment: the first spoken line and an on-screen label say so (profile war rules)",
+        "828,000 sq mi, $15 million and 'all or part of fifteen modern U.S. states' all appear on the State Department page (checked 2026-12-11)",
+        "The share of today's US area is computed (828,000 sq mi converted to km2 by code, over the DYB area), never typed",
+        "Keep apart from 2026-12-08-how-the-usa-grew: if that one shipped in the last 60 days, the purchase gets one beat there and this topic leads with the 'what if' map"
+      ],
+      "sources": [
+        "https://history.state.gov/milestones/1801-1829/louisiana-purchase",
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/shorts/sP8n4G9l80g"
+      ],
+      "facets": {
+        "places": [
+          "Louisiana",
+          "United States",
+          "France"
+        ],
+        "region": "americas",
+        "scale": "continent",
+        "fame": "famous",
+        "change": "growth",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-14",
+      "expires": "2027-03-14",
+      "status": "new",
+      "id": "2026-12-14-hans-island-whisky",
+      "title": "Why did Canada and Denmark fight over a rock for 49 years?",
+      "category": "contested places",
+      "stories": [
+        "war_contested"
+      ],
+      "subject": [
+        "Hans Island",
+        "Whisky War"
+      ],
+      "demand": {
+        "title": "Whisky War 🥃 War between Canada and Denmark 🇨🇦🇩🇰",
+        "views": 4500000,
+        "url": "https://youtube.com/shorts/6ZLx4y6wYEQ",
+        "channel": "GeoGlobeTales",
+        "channelSubs": 2110000,
+        "outlier": 2.1
+      },
+      "hook": "Canada and Denmark both claimed one tiny rock. For decades, they fought over it with bottles.",
+      "angle": "Through the map only: the Nares Strait between Ellesmere Island and Greenland, the 1973 treaty that drew the sea border and left Hans Island out, each side's claim labelled, the flag-and-bottle visits from 1984, and the 2022 deal that split the island along a ridge, giving Canada and Denmark (Greenland) a land border. Payoff: a dispute ended by drawing a line through the rock.",
+      "why_now": "GeoGlobeTales' Short has 4.5M on 2.11M subs (beats the audience); copies this week 1-2K, at or above our ~1K median. A resolved, friendly dispute: neutral by construction, no war, no toll.",
+      "map_answer": "the Nares Strait with Hans Island in the middle, labelled 'claimed by Canada' and 'claimed by Denmark' until the 2022 line splits it, the larger part to Denmark",
+      "facts": [
+        {
+          "label": "Year of the treaty that left Hans Island's border undefined",
+          "value": 1973,
+          "unit": "year",
+          "as_of": "1973-12-17",
+          "source": "Library of Congress, In Custodia Legis: The Hans Island Peace Agreement",
+          "url": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+          "fixed": true
+        },
+        {
+          "label": "Year Denmark's Greenland minister first left a bottle on the island",
+          "value": 1984,
+          "unit": "year",
+          "as_of": "1984-01-01",
+          "source": "Library of Congress, In Custodia Legis: The Hans Island Peace Agreement",
+          "url": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+          "fixed": true
+        },
+        {
+          "label": "Year Canada and Denmark with Greenland agreed to split the island",
+          "value": 2022,
+          "unit": "year",
+          "as_of": "2022-06-14",
+          "source": "Global Affairs Canada",
+          "url": "https://www.canada.ca/en/global-affairs/news/2022/06/canada-and-the-kingdom-of-denmark-together-with-greenland-reach-historic-agreement-on-long-standing-boundary-disputes.html",
+          "fixed": true
+        },
+        {
+          "label": "Hans Island's area, square km (quoted by the Library of Congress from Senate testimony)",
+          "value": 1.3,
+          "unit": "km2",
+          "as_of": "2022-06-14",
+          "source": "Library of Congress, In Custodia Legis: The Hans Island Peace Agreement",
+          "url": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+          "fixed": true
+        },
+        {
+          "label": "Share of the island allocated to Denmark, about, percent",
+          "value": 60,
+          "unit": "percent",
+          "as_of": "2022-06-14",
+          "source": "Library of Congress, In Custodia Legis: The Hans Island Peace Agreement",
+          "url": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+          "fixed": true
+        }
+      ],
+      "conflict": true,
+      "claims": [
+        {
+          "party": "Canada",
+          "claim": "sovereignty over Hans Island (Tartupaluk) until the 2022 agreement",
+          "source": "https://www.canada.ca/en/global-affairs/news/2022/06/canada-and-the-kingdom-of-denmark-together-with-greenland-reach-historic-agreement-on-long-standing-boundary-disputes.html"
+        },
+        {
+          "party": "Denmark (Greenland)",
+          "claim": "sovereignty over Hans Island (Tartupaluk) until the 2022 agreement",
+          "source": "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/"
+        }
+      ],
+      "verify": [
+        "The '60%' is 'roughly' in the source: say about",
+        "The 1.3 km² is a quote of testimony in the LoC post; attribute it or compute the area from Natural Earth",
+        "Years of dispute computed from 1973 and 2022, never typed",
+        "Call it the 'Whisky War' only as the nickname the press used; the island is Hans Island / Tartupaluk (both names)",
+        "Canada.ca release could not be opened tonight; confirm the 14 June 2022 date there"
+      ],
+      "sources": [
+        "https://blogs.loc.gov/law/2022/06/the-hans-island-peace-agreement-between-canada-denmark-and-greenland/",
+        "https://www.canada.ca/en/global-affairs/news/2022/06/canada-and-the-kingdom-of-denmark-together-with-greenland-reach-historic-agreement-on-long-standing-boundary-disputes.html",
+        "https://www.cbc.ca/news/politics/canada-denmark-reach-hans-island-deal-after-50-year-dispute-1.6487325",
+        "https://youtube.com/shorts/6ZLx4y6wYEQ"
+      ],
+      "facets": {
+        "places": [
+          "Hans Island",
+          "Greenland",
+          "Canada",
+          "Nares Strait"
+        ],
+        "region": "polar",
+        "scale": "local",
+        "fame": "known",
+        "change": "claim",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-15",
+      "expires": "2027-03-15",
+      "status": "new",
+      "id": "2026-12-15-why-mongolia-so-empty",
+      "title": "Why is Mongolia the emptiest country on Earth?",
+      "category": "population",
+      "stories": [
+        "why_shaped"
+      ],
+      "subject": [
+        "Mongolia",
+        "empty"
+      ],
+      "demand": {
+        "title": "Why 99% Of Mongolia Is Empty? 🤔",
+        "views": 2000000,
+        "url": "https://youtube.com/shorts/6Npxoj0bGmk",
+        "channel": "Geo All Day",
+        "channelSubs": 392000,
+        "outlier": 5.1
+      },
+      "hook": "This country is bigger than France, Germany and Spain together. It has about two people per square kilometre.",
+      "angle": "Why the map is empty: high, dry steppe and the Gobi, a short growing season, herding that needs space, and no sea. Then where the people are: most live in towns, about half in one city, Ulaanbaatar. Overlay Mongolia at true scale on Western Europe to make the emptiness a big-map picture.",
+      "why_now": "Geo All Day 2M on 392K subs (5.1x); RealLifeLore's long 8.8M. Copies this week 1.1K-6.1K, above our ~1K median: demand. russia_central_asia is one of our better regions so far (stayed +2.4 pts, n=2).",
+      "map_answer": "Mongolia laid over Western Europe at true scale; dots for people thinning to nothing; then most dots pulled into Ulaanbaatar",
+      "facts": [
+        {
+          "label": "Mongolia's population density, people per sq. km of land area",
+          "value": 2.3,
+          "unit": "count",
+          "as_of": "2024",
+          "source": "World Bank",
+          "url": "https://data.worldbank.org/indicator/EN.POP.DNST?locations=MN",
+          "latest": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "label": "Mongolia's land area, sq. km",
+          "value": 1558501,
+          "unit": "km2",
+          "as_of": "2024",
+          "source": "World Bank",
+          "url": "https://data.worldbank.org/indicator/AG.LND.TOTL.K2?locations=MN",
+          "latest": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "label": "Mongolia's urban population, % of total population",
+          "value": 71.1,
+          "unit": "percent",
+          "as_of": "2025",
+          "source": "World Bank",
+          "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=MN",
+          "latest": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "label": "Mongolia's population",
+          "value": 3568978,
+          "unit": "count",
+          "as_of": "2025",
+          "source": "World Bank",
+          "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=MN",
+          "latest": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "verify": [
+        "Values from the World Bank API (mrnev=1) on 15 Dec 2026, rounded to one decimal where shown",
+        "Ulaanbaatar's share is NOT sourced yet (secondary sites give 47-50%); say 'about half' only if the fact reviewer confirms it on Mongolia's NSO (1213.mn) or the ADB fact sheet",
+        "Comparison areas (France, Germany, Spain) computed from Natural Earth, never typed"
+      ],
+      "sources": [
+        "https://data.worldbank.org/indicator/EN.POP.DNST?locations=MN",
+        "https://www.adb.org/publications/mongolia-urban-sector-fact-sheet",
+        "https://youtube.com/shorts/6Npxoj0bGmk"
+      ],
+      "facets": {
+        "places": [
+          "Mongolia",
+          "Ulaanbaatar",
+          "Gobi Desert"
+        ],
+        "region": "russia_central_asia",
+        "scale": "country",
+        "fame": "famous",
+        "fame_views": 137108,
+        "change": "overlay",
+        "stakes": "local",
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-17",
+      "expires": "2027-03-17",
+      "status": "new",
+      "id": "2026-12-17-ottoman-1683-todays-countries",
+      "title": "How many of today's countries lay inside the Ottoman Empire of 1683?",
+      "category": "empires",
+      "stories": [
+        "war_empires"
+      ],
+      "subject": [
+        "Ottoman Empire"
+      ],
+      "conflict": true,
+      "demand": {
+        "title": "The Ottoman Empire #history #edit #ottomanempire #turkey #shorts",
+        "views": 3600000,
+        "url": "https://youtube.com/shorts/ohMsbCgABuk",
+        "channel": "Mapfusion",
+        "channelSubs": 146000,
+        "outlier": 24.7
+      },
+      "hook": "In 1683 one empire ruled land that is now split between dozens of countries. Count them.",
+      "angle": "Not the 'how big at its peak' told by our British Empire Short (v-20261215-12): today's borders drawn first, then the 1683 extent laid over them; each country whose land lay inside lights up one by one and a counter computed by code from the drawn extent climbs (from Hungary and the Balkans through Iraq and Egypt to Algeria and the Arabian coast). Then today's Türkiye alone, beside the outline at true scale, the ratio computed from the two areas. Map-only, neutral words (ruled, held), vassal lands drawn lighter, no battles, no tolls.",
+      "angle_vs_crowd": "Copies this week: 21K (greatest extent, 2 days), 3.1K ('How 1 Empire Became 17 Countries', 1 day), 2.9K, 2.4K, 2.1K, 1.5K; all at or above our ~1K median, so demand. Ours counts today's countries from the drawn extent instead of a timelapse.",
+      "why_now": "war_empires has 2 open topics (non-trial formats keep 3); the Ottoman peak is one of the niche's biggest empire maps (3.6M on 146K; 276K on 109K; 136K on 1.9K).",
+      "map_answer": "today's political map, the 1683 extent laid over it, and each modern country inside lighting up as a counter on a sign climbs; then Türkiye lifted out beside the outline at true scale",
+      "facts": [
+        {
+          "label": "Ottoman Empire's area at its greatest extent, square km",
+          "value": 5200000,
+          "unit": "km2",
+          "as_of": "1683",
+          "source": "WorldAtlas, How Big Was the Ottoman Empire at Its Peak? (10 Aug 2026)",
+          "url": "https://www.worldatlas.com/ancient-world/how-big-was-the-ottoman-empire-at-its-peak.html",
+          "fixed": true
+        },
+        {
+          "label": "Türkiye's surface area, square km",
+          "value": 785350,
+          "unit": "km2",
+          "as_of": "2024",
+          "source": "World Bank, Surface area (AG.SRF.TOTL.K2)",
+          "url": "https://api.worldbank.org/v2/country/TUR/indicator/AG.SRF.TOTL.K2?format=json&mrv=1",
+          "latest": true,
+          "checked": "2026-12-17"
+        }
+      ],
+      "verify": [
+        "5.2 million square km in 1683 is an estimate (Taagepera 1997 gives the same); say 'about' and that borders then were loose",
+        "The ratio is computed from the two facts, never typed",
+        "Neutral words only (ruled, held); 'Türkiye' as the UN name; no religious framing, no battles, no tolls",
+        "Vassal and tributary lands drawn lighter, labelled as such",
+        "The count of today's countries is computed from the drawn 1683 extent (any part inside counts, said on screen), never typed; the 3.1K copy says 17 for the Middle East alone"
+      ],
+      "sources": [
+        "https://www.worldatlas.com/ancient-world/how-big-was-the-ottoman-empire-at-its-peak.html",
+        "https://youtube.com/shorts/ohMsbCgABuk",
+        "https://youtube.com/shorts/Vy1CAuOUzZQ",
+        "https://youtube.com/shorts/HzOFtmgtGbI"
+      ],
+      "facets": {
+        "places": [
+          "Ottoman Empire",
+          "Türkiye",
+          "Vienna"
+        ],
+        "region": "middle_east",
+        "scale": "continent",
+        "fame": "famous",
+        "change": "overlay",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-17",
+      "expires": "2027-03-17",
+      "status": "new",
+      "id": "2026-12-17-spanish-armada-lands",
+      "title": "What if the Spanish Armada had landed in England in 1588?",
+      "category": "alternate history",
+      "stories": [
+        "war_alt_history"
+      ],
+      "subject": [
+        "Spanish Armada"
+      ],
+      "conflict": true,
+      "demand": {
+        "title": "What if the Spanish Armada Succeeded? #history #hoi4 #whatif #spain",
+        "views": 201000,
+        "url": "https://youtube.com/shorts/znUjKBWgKUc",
+        "channel": "Rewriting History",
+        "channelSubs": 575,
+        "outlier": 349.6
+      },
+      "hook": "A thought experiment: in 1588 the Armada only had to reach an army waiting across the Channel. What if it had?",
+      "angle": "A thought experiment told on the map: the real plan (the fleet sails up the Channel to meet Parma's army in Flanders, then crosses), the real fork (driven off at Gravelines, the fleet could not turn back down the Channel and went home the long way, north around Scotland and down Ireland's Atlantic coast, where about 19 ships were wrecked), the long way home measured by code against the short crossing it never made. Then the one change: it crosses. Ends on the real map. Ships, not people: no tolls.",
+      "angle_vs_crowd": "Copies this month: 2.5K, 1.6K, 1.3K (1 day), at or above our ~1K median; few copies, so the story is open. The route home around Britain is the less-told turn.",
+      "why_now": "war_alt_history has 2 open topics (non-trial formats keep 3); the reference is a breakout at 350x its channel.",
+      "map_answer": "the Armada's crescent sailing up the Channel to Gravelines, the short crossing to Kent drawn dashed, then the real route north around Scotland and Ireland traced and measured on a ship's log",
+      "facts": [
+        {
+          "label": "Year the Spanish Armada sailed against England",
+          "value": 1588,
+          "unit": "year",
+          "as_of": "1588",
+          "source": "Royal Museums Greenwich, Research guide: charts of the Spanish Armada",
+          "url": "https://www.rmg.co.uk/collections/research-guides/research-guide-p3-charts-spanish-armada-robert-adams-museum",
+          "fixed": true
+        },
+        {
+          "label": "Armada ships wrecked on and around the coasts of Scotland and Ireland",
+          "value": 19,
+          "unit": "count",
+          "as_of": "1588",
+          "source": "Royal Museums Greenwich, Research guide: charts of the Spanish Armada",
+          "url": "https://www.rmg.co.uk/collections/research-guides/research-guide-p3-charts-spanish-armada-robert-adams-museum",
+          "fixed": true
+        },
+        {
+          "label": "United Kingdom's surface area, square km",
+          "value": 244378,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Thought experiment said in the first line and on screen",
+        "The wreck count (about 19) as RMG gives it; other sources differ, so 'about'",
+        "Route length computed from the drawn route, never typed",
+        "No deaths or tolls; neutral words; no winner of the imagined invasion, only what the map changes"
+      ],
+      "sources": [
+        "https://www.rmg.co.uk/collections/research-guides/research-guide-p3-charts-spanish-armada-robert-adams-museum",
+        "https://youtube.com/shorts/znUjKBWgKUc",
+        "https://youtube.com/shorts/OZYpqIZF5o8"
+      ],
+      "facets": {
+        "places": [
+          "England",
+          "Spain",
+          "Scotland",
+          "Ireland"
+        ],
+        "region": "europe",
+        "scale": "region",
+        "fame": "famous",
+        "change": "route",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-18",
+      "expires": "2027-03-18",
+      "status": "new",
+      "id": "2026-12-18-canada-mexico-usa-in-way",
+      "title": "If Canada and Mexico ever fought, the United States is in the way",
+      "category": "the map decides",
+      "stories": [
+        "war_map_decides"
+      ],
+      "subject": [
+        "Canada",
+        "Mexico"
+      ],
+      "conflict": true,
+      "demand": {
+        "title": "What If USA And Canada Mexico Went To War?!",
+        "views": 314000,
+        "url": "https://youtube.com/shorts/k2rnVNUNgqc",
+        "channel": "NOOB MAPPING",
+        "channelSubs": 3170,
+        "outlier": 99.1
+      },
+      "hook": "A thought experiment: Canada and Mexico have never fought. If they did, the first problem is the country in between.",
+      "angle": "Two neighbours of the US that have never fought each other, on one map: the shortest gap between Canada and Mexico across the US, and the sea routes around it (Pacific via the Gulf of California to British Columbia; Atlantic via the Florida Strait to Nova Scotia), all computed from Natural Earth; Canada's area beside Mexico's (computed ratio). Ends on what the map favours: neither can reach the other without crossing the US or sailing around it. Never a winner.",
+      "why_now": "The USA-vs-Canada-and-Mexico Short is 314K on 3.17K subscribers (99x); this week's Canada-Mexico Shorts are swaps (1.3K-1.6K in a day), none on what lies between them.",
+      "map_answer": "North America with Canada and Mexico lit and the US between them greyed; the shortest line across the US measured, then the two sea routes drawn and measured",
+      "facts": [
+        {
+          "label": "Canada's surface area, square km",
+          "value": 9984670,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Mexico's surface area, square km",
+          "value": 1964375,
+          "unit": "km2",
+          "as_of": "2025-07-01",
+          "source": "UN Statistics Division, Demographic Yearbook 2025, table 3",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Say 'a thought experiment' in the first line and on screen",
+        "Canada 9,984,670 and Mexico 1,964,375 km² read from DYB 2025 table 3 (18 Dec 2026)",
+        "Every distance computed from Natural Earth; no military figures unless from SIPRI or the IISS",
+        "No winner: the ending names what the map favours"
+      ],
+      "sources": [
+        "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+        "https://youtube.com/shorts/k2rnVNUNgqc"
+      ],
+      "facets": {
+        "places": [
+          "Canada",
+          "Mexico",
+          "United States"
+        ],
+        "region": "americas",
+        "scale": "continent",
+        "fame": "famous",
+        "change": "route",
+        "stakes": "powers",
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-18",
+      "expires": "2027-03-18",
+      "status": "new",
+      "id": "2026-12-18-alexander-how-far-east",
+      "title": "How far east did Alexander the Great get, and how far was the edge he was looking for?",
+      "category": "empires",
+      "stories": [
+        "war_empires"
+      ],
+      "subject": [
+        "Alexander"
+      ],
+      "conflict": true,
+      "demand": {
+        "title": "How far east did Alexander The Great plan to go?",
+        "views": 2900000,
+        "url": "https://youtube.com/shorts/cyuqQu_EzOg",
+        "channel": "Battlelines",
+        "channelSubs": 26100,
+        "outlier": 111.1
+      },
+      "hook": "Alexander the Great marched from Greece to India, and he thought the end of the world was just ahead.",
+      "angle": "An empire that ended long ago, told on today's map: the march from Macedonia to the Hyphasis (Beas) river, where his army refused to go on in 326 BC, measured by code along the route and counted in today's countries crossed. Then the edge he expected: the eastern Ocean, and how far the real Pacific was from the Beas (computed). Map only: no battles, no tolls.",
+      "why_now": "Battlelines' Short is 2.9M on 26.1K subscribers (111x). Copies this month get 1.2K-3.9K (one 18 hours old at 3.9K): at or above our ~1K median, so demand; our turn is the distance to the edge he believed in.",
+      "map_answer": "today's map from Greece to Pakistan and India with the march drawn as one line, a counter of km and countries crossed, then the line continuing east to the Pacific in dashes",
+      "facts": [
+        {
+          "label": "Year (BC) Alexander's army refused to march beyond the Hyphasis river",
+          "value": 326,
+          "unit": "year",
+          "as_of": "2025",
+          "source": "World History Encyclopedia, The Hyphasis Mutiny",
+          "url": "https://www.worldhistory.org/article/1630/the-hyphasis-mutiny/"
+        }
+      ],
+      "verify": [
+        "326 BC and the Hyphasis = today's Beas on World History Encyclopedia",
+        "The route is approximate, drawn from the standard campaign map, and said so on screen; distances and countries crossed computed",
+        "No battles shown, no tolls, no side; Alexander's belief in a near Ocean as historians describe it"
+      ],
+      "sources": [
+        "https://www.worldhistory.org/article/1630/the-hyphasis-mutiny/",
+        "https://youtube.com/shorts/cyuqQu_EzOg"
+      ],
+      "facets": {
+        "places": [
+          "Alexander the Great",
+          "Greece",
+          "India"
+        ],
+        "region": "middle_east",
+        "scale": "continent",
+        "fame": "famous",
+        "fame_views": 277841,
+        "change": "growth",
+        "stakes": "powers",
+        "era": "past",
+        "anglo": false
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-19",
+      "expires": "2027-03-19",
+      "status": "new",
+      "id": "2026-12-19-find-yours-coastline",
+      "title": "Find your country: how long is its coastline?",
+      "category": "every country",
+      "stories": [
+        "your_country"
+      ],
+      "subject": [
+        "coastline"
+      ],
+      "demand": {
+        "title": "How long is the total coastline of your country?🏝️",
+        "views": 1100000,
+        "url": "https://youtube.com/shorts/BZ1KD0hhWyM",
+        "channel": "Jupiterian Guy",
+        "channelSubs": 84100,
+        "outlier": 13.1
+      },
+      "hook": "Find your country. One of them has more coastline than the next six put together.",
+      "angle": "Every country shaded by coastline length from one dataset (CIA World Factbook, final edition), source on screen; landlocked countries grey at zero. Canada's 202,080 km dwarfs everyone, Indonesia second, Monaco has about 4 km. The viewer finds their own on the scale. The 'next six together' claim is computed by code from the table before it is spoken.",
+      "why_now": "Jupiterian Guy 1.1M on 84.1K (13x); a fresh breakout on the same question, Ballpark Guess 388K in a day on 1.45K subscribers (268x); 'sized by coastline' copies this week at 1.2K-43K. Our your_country Shorts kept 61% (n=2), above the channel median.",
+      "map_answer": "the world map shaded by coastline length on a log scale; Canada dark, Indonesia, Norway, Russia, Philippines next; landlocked grey; the viewer's country found on the scale",
+      "facts": [
+        {
+          "label": "Canada's coastline, km",
+          "value": 202080,
+          "unit": "count",
+          "as_of": "2026",
+          "source": "CIA World Factbook (final edition, archived Jan 2026)",
+          "url": "https://web.archive.org/web/20260117065203/https://www.cia.gov/the-world-factbook/field/coastline/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "Indonesia's coastline, km",
+          "value": 54716,
+          "unit": "count",
+          "as_of": "2026",
+          "source": "CIA World Factbook (final edition, archived Jan 2026)",
+          "url": "https://web.archive.org/web/20260117065203/https://www.cia.gov/the-world-factbook/field/coastline/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "United States' coastline, km",
+          "value": 19924,
+          "unit": "count",
+          "as_of": "2026",
+          "source": "CIA World Factbook (final edition, archived Jan 2026)",
+          "url": "https://web.archive.org/web/20260117065203/https://www.cia.gov/the-world-factbook/field/coastline/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "Monaco's coastline, km",
+          "value": 4.1,
+          "unit": "count",
+          "as_of": "2026",
+          "source": "CIA World Factbook (final edition, archived Jan 2026)",
+          "url": "https://web.archive.org/web/20260117065203/https://www.cia.gov/the-world-factbook/field/coastline/",
+          "fixed": true,
+          "latest": true,
+          "checked": "2026-12-19"
+        }
+      ],
+      "verify": [
+        "The CIA ended the World Factbook on 4 Feb 2026, and since then its archived editions on cia.gov (about/archives/<year>) redirect to a farewell page too (checked 2026-12-19). The url is a web.archive.org snapshot of the coastline field taken 17 Jan 2026, before the sunset; the same values are in github.com/factbook/factbook.json (Geography -> Coastline)",
+        "If the archive can't be reached, confirm Canada 202,080 km and Indonesia 54,716 km by web search (two reputable outlets)",
+        "Build the per-country table from that one field; coastline length depends on the measuring scale, say 'by the Factbook's measure'",
+        "'More than the next six together' only if the table's sums say so (computed)"
+      ],
+      "sources": [
+        "https://web.archive.org/web/20260117065203/https://www.cia.gov/the-world-factbook/field/coastline/",
+        "https://github.com/factbook/factbook.json",
+        "https://youtube.com/shorts/BZ1KD0hhWyM",
+        "https://youtube.com/shorts/-9kmTCKmLGA"
+      ],
+      "facets": {
+        "places": [
+          "Canada",
+          "Indonesia",
+          "Monaco"
+        ],
+        "region": "world",
+        "scale": "world",
+        "fame": "famous",
+        "change": "rule",
+        "stakes": "world",
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "priority": "normal",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-19",
+      "expires": "2027-03-19",
+      "status": "new",
+      "id": "2026-12-19-uk-not-just-england",
+      "title": "Why is the UK four countries on one map, and why does England hold almost everyone?",
+      "category": "borders",
+      "stories": [
+        "why_shaped"
+      ],
+      "subject": [
+        "England",
+        "United Kingdom"
+      ],
+      "demand": {
+        "title": "Różnica Między Wielką Brytanią, Anglią a UK 🤔🇬🇧 Wreszcie Prosto",
+        "views": 413760,
+        "url": "https://youtube.com/shorts/wUtxnf5ta-M",
+        "channel": "NaukoSfera",
+        "channelSubs": 1820,
+        "outlier": 227.3
+      },
+      "hook": "England, Britain and the UK are three different maps. And one of them holds almost everyone.",
+      "angle": "Draw the three maps one after another: the island of Great Britain, the country of England, and the United Kingdom that also reaches across the sea into Ireland. Then the less-told turn the copies skip: of 69.5 million people, England holds about 85% (computed from ONS mid-2025), so a country that is four nations on the map is mostly one in people. Payoff: Northern Ireland's share of the land vs its share of the people (computed from the map and ONS). Our angle vs the crowd: the people count, not just the names.",
+      "why_now": "NaukoSfera 414K on 1.82K (227x) and MapsChronicles 151K on 540 subscribers (279x), both 11 Dec. Crowd this week: about 10 copies at 1K-7.6K (24K in 9 days): at or above our ~1K median, so demand; our angle is the population split, which none of the copies' titles carry.",
+      "map_answer": "the British Isles: Great Britain outlined, then England filled, then the UK with Northern Ireland; then each nation's land and people as computed bars on signs; England's share filling up",
+      "facts": [
+        {
+          "label": "United Kingdom population estimate, mid-2025",
+          "value": 69483900,
+          "unit": "count",
+          "as_of": "2025-06-30",
+          "source": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "England population estimate, mid-2025",
+          "value": 58834800,
+          "unit": "count",
+          "as_of": "2025-06-30",
+          "source": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "Scotland population estimate, mid-2025",
+          "value": 5545500,
+          "unit": "count",
+          "as_of": "2025-06-30",
+          "source": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "Wales population estimate, mid-2025",
+          "value": 3175200,
+          "unit": "count",
+          "as_of": "2025-06-30",
+          "source": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+          "latest": true,
+          "checked": "2026-12-19"
+        },
+        {
+          "label": "Northern Ireland population estimate, mid-2025",
+          "value": 1928400,
+          "unit": "count",
+          "as_of": "2025-06-30",
+          "source": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+          "latest": true,
+          "checked": "2026-12-19"
+        }
+      ],
+      "verify": [
+        "Mid-2025 figures from ONS Table 1, released 1 Oct 2026 (UK figures may not equal the sum because of rounding)",
+        "Land shares computed from the map shapes, said so on screen",
+        "Northern Ireland told as geography only: no Troubles, no side on Irish unity"
+      ],
+      "sources": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest",
+        "https://youtube.com/shorts/wUtxnf5ta-M",
+        "https://youtube.com/shorts/XRPzkjtOu10"
+      ],
+      "facets": {
+        "places": [
+          "England",
+          "Northern Ireland",
+          "Scotland"
+        ],
+        "region": "europe",
+        "scale": "region",
+        "fame": "famous",
+        "fame_views": 239568,
+        "change": "ownership",
+        "stakes": "local",
+        "era": "now",
+        "anglo": true
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "claudeCode": {
     "latest": "2.1.353",
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "notes": [
       "2.1.325: scheduled tasks ask before running a skill that declares allowed-tools or hooks unless Skill(name) is in permissions.allow",
       "2.1.328: auto mode on more cloud platforms; mcp_tool hooks can block on a failed call. Nothing for the pipeline.",
@@ -30,7 +30,8 @@
       "2.1.348-2.1.349: MCP event subscriptions (beta), CLAUDE_CODE_WEB_SEARCH_MODEL, fixes (unicode escapes in files, subagents mixing up pages fetched at once). Nothing for the pipeline on the Pro plan.",
       "2.1.350-2.1.352: /code-review --stack, per-parameter MCP deny rules, fix for cloud sessions losing earlier conversation on resume, workflow agents resume after a usage limit. Nothing for the pipeline, nothing for the owner.",
       "2026-12-19: 2.1.352 still the newest. Nothing to change in the pipeline.",
-      "2.1.353: skills from MCP servers now generally available; claude -p returns earlier turns' answers and no longer comes back empty when a reply switches to a fallback model mid-way; Opus 4.1 retirement warnings; fixes otherwise. Nothing to change in the pipeline (routines don't use claude -p or MCP skills)."
+      "2.1.353: skills from MCP servers now generally available; claude -p returns earlier turns' answers and no longer comes back empty when a reply switches to a fallback model mid-way; Opus 4.1 retirement warnings; fixes otherwise. Nothing to change in the pipeline (routines don't use claude -p or MCP skills).",
+      "2026-12-22: 2.1.353 still the newest. Nothing to change."
     ]
   },
   "sources": {
@@ -137,7 +138,13 @@
     "https://youtube.com/shorts/vp6wU8J8lwo",
     "https://youtube.com/shorts/k2rnVNUNgqc",
     "https://youtube.com/shorts/cyuqQu_EzOg",
-    "https://youtube.com/shorts/hi-BqIJ-gKk"
+    "https://youtube.com/shorts/hi-BqIJ-gKk",
+    "https://youtube.com/shorts/tRe4YoMUV6w",
+    "https://youtube.com/shorts/B8-yzTWoSNQ",
+    "https://youtube.com/shorts/Heye8Nn5pjo",
+    "https://youtube.com/shorts/t-8-hS1dHGs",
+    "https://youtube.com/shorts/ZDikuKaEPs8",
+    "https://youtube.com/shorts/yryJINZ8QIY"
   ],
   "teardowns": {
     "2026-11-22": [
@@ -155,6 +162,7 @@
   },
   "youtube": {
     "2026-12-12": "No confirmed Shorts policy or algorithm change in Nov-Dec 2026. July 2026 rewording of 'inauthentic content' to 'Generic or Repetitive Content' (template-based near-identical videos lose YPP) still the live rule. 1 Feb 2027 YPP bar already in notifications.",
-    "2026-12-19": "No Shorts policy or algorithm change found since the July 2026 inauthentic-content clarification (TechCrunch 20 Jul 2026). Nothing new for the owner."
+    "2026-12-19": "No Shorts policy or algorithm change found since the July 2026 inauthentic-content clarification (TechCrunch 20 Jul 2026). Nothing new for the owner.",
+    "2026-12-22": "9 Shorts searches: what if every country (name rules 2.5-3.4M this week), countries that grew over time (587K in 19 h), EU expansion (976K evergreen); Brazil, Netherlands, Singapore, Alaska, German reunification single-country stories are dead piles (1-5K copies)"
   }
 }
