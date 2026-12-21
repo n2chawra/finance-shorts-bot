@@ -194,11 +194,14 @@ export const OutlineTrace: React.FC<{
  * shape's middle, drawn round as a dashed pen line as `k` goes 0 → 1 (the parts of the country outside it glowing,
  * the bays inside it shaded), and the roundness `text` (a figure from params, e.g. "{round_pct}") stamped on a tag
  * under it at `textK`. `fill`, `flag` as `Cutout`. `hit` pulses the circle.
+ * `bold` (0..1, default 0; v-20261221-13, "the circle reads thin"): a thick pen circle with a stronger tint inside,
+ * and the land outside it hatched in warm red with a bright rim instead of washed pale, so the flag stays readable
+ * and the part that fails the test is the loudest thing in the shape.
  */
 export const CircleFit: React.FC<{
   name: string; x: number; y: number; size: number; k?: number; text?: string; textK?: number; fill?: string; flag?: string; flagK?: number;
-  color?: string; hit?: number; out?: number; label?: string; islands?: number;
-}> = ({ name, x, y, size, k = 1, text, textK = 1, fill = "#e8453c", flag, flagK = 1, color = "#ffd84a", hit, out, label, islands = 0.02 }) => {
+  color?: string; hit?: number; out?: number; label?: string; islands?: number; bold?: number;
+}> = ({ name, x, y, size, k = 1, text, textK = 1, fill = "#e8453c", flag, flagK = 1, color = "#ffd84a", hit, out, label, islands = 0.02, bold = 0 }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { t, fps } = useClock();
   const shape = useMemo(() => shapeOf(name, size, islands), [name, size, islands]);
@@ -222,12 +225,23 @@ export const CircleFit: React.FC<{
       {kk >= 1 ? (
         <g data-probe="skip">
           {/* the land outside the circle glows; the circle's empty bays are shaded */}
-          <g mask={`url(#cm${uid})`}><path d={shape.d} transform={`translate(${x} ${y})`} fill="#fff6c8" opacity={0.45 + 0.2 * pulse} /></g>
-          <g clipPath={`url(#cf${uid})`}><circle cx={x} cy={y} r={R} fill={color} opacity={0.18} /></g>
+          {bold > 0 ? (
+            <g mask={`url(#cm${uid})`}>
+              <defs>
+                <pattern id={`ch${uid}`} width={26} height={26} patternUnits="userSpaceOnUse" patternTransform={`rotate(35) translate(${(t * 0.6) % 26} 0)`}>
+                  <rect x={0} y={0} width={8} height={26} fill="#ff4a2e" />
+                </pattern>
+              </defs>
+              <path d={shape.d} transform={`translate(${x} ${y})`} fill={`url(#ch${uid})`} opacity={(0.38 + 0.3 * pulse) * clamp01(bold)} />
+              <path d={shape.d} transform={`translate(${x} ${y})`} fill="none" stroke="#ffe46b" strokeWidth={STROKE * (1.6 + 1.2 * pulse)} strokeLinejoin="round" opacity={clamp01(bold)} />
+            </g>
+          ) : null}
+          {bold < 1 ? <g mask={`url(#cm${uid})`}><path d={shape.d} transform={`translate(${x} ${y})`} fill="#fff6c8" opacity={(0.45 + 0.2 * pulse) * (1 - clamp01(bold))} /></g> : null}
+          <g clipPath={`url(#cf${uid})`}><circle cx={x} cy={y} r={R} fill={color} opacity={0.18 - 0.06 * clamp01(bold)} /></g>
         </g>
       ) : null}
-      <circle cx={x} cy={y} r={R * (1 + 0.04 * pulse)} fill="none" stroke={INK} strokeWidth={STROKE * 1.8} pathLength={1} strokeDasharray={kk < 1 ? `${kk} 1` : undefined} transform={`rotate(-90 ${x} ${y})`} />
-      <circle cx={x} cy={y} r={R * (1 + 0.04 * pulse)} fill="none" stroke={color} strokeWidth={STROKE} pathLength={1} strokeDasharray={kk < 1 ? `${kk} 1` : "0.03 0.02"} transform={`rotate(-90 ${x} ${y})`} />
+      <circle cx={x} cy={y} r={R * (1 + 0.04 * pulse)} fill="none" stroke={INK} strokeWidth={STROKE * (1.8 + 1.4 * clamp01(bold))} pathLength={1} strokeDasharray={kk < 1 ? `${kk} 1` : undefined} transform={`rotate(-90 ${x} ${y})`} />
+      <circle cx={x} cy={y} r={R * (1 + 0.04 * pulse)} fill="none" stroke={color} strokeWidth={STROKE * (1 + 0.9 * clamp01(bold))} pathLength={1} strokeDasharray={kk < 1 ? `${kk} 1` : "0.03 0.02"} transform={`rotate(-90 ${x} ${y})`} />
       {kk > 0 && kk < 1 ? (() => {
         const a = -Math.PI / 2 + kk * Math.PI * 2;
         return <circle cx={x + R * Math.cos(a)} cy={y + R * Math.sin(a)} r={14} fill="#fffbe6" stroke={INK} strokeWidth={4} />;
