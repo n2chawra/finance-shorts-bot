@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-21T05:56:12.458164+00:00",
+  "generatedAt": "2026-12-21T07:31:38.721329+00:00",
   "cycle": 3,
-  "running": "tech-figure-close-first",
+  "running": null,
   "thresholds": {
     "keepPoints": 5,
     "revertPoints": -5,
@@ -341,126 +341,5 @@
       }
     ]
   },
-  "experiment": {
-    "id": "tech-figure-close-first",
-    "kind": "look",
-    "area": "camera",
-    "description": "How Tech Shorts: a figure beat opens close on the thing the number sits on, then pulls out to the machine, against the champion's wide or medium framing with the figure already in frame (judged on held after the hook)",
-    "on": "Look (weekly loop, cycle 3, tech-figure-close-first, on): a beat whose figure sits on a thing (a screen, a label, a gauge, a sign on the part) opens close on that thing as the number is spoken (the figure fills the middle of the frame, the thing it sits on recognisable around it), then pulls out on the next spoken word to the machine at medium so the viewer sees what the number belongs to; never open such a beat wide with the figure already small in frame. Give the beat's params.camera a close step at the figure's word and a medium step after it. Everything else as the recipe says.",
-    "off": "Look (weekly loop, cycle 3, tech-figure-close-first, off): the champion: a beat with a figure frames the machine as the recipe directs (often wide or medium with the figure already in frame on its thing) and moves the camera as usual. Everything else as the recipe says.",
-    "startedAt": "2026-12-13",
-    "metric": "heldAfterHook",
-    "minPerArm": 8,
-    "maxDays": 14,
-    "extended": true,
-    "published": {
-      "on": 5,
-      "off": 5
-    },
-    "counted": {
-      "on": 4,
-      "off": 4
-    },
-    "value": {
-      "on": 0.246,
-      "off": 0.262
-    },
-    "points": -1.5,
-    "pOnBetter": 0.397,
-    "days": 8,
-    "verdict": "wait",
-    "why": "4 of 8 Shorts a side have two days of data; day 8 of 14",
-    "videos": [
-      {
-        "id": "v-20261220-22",
-        "title": "Why Does ASML's Mask Holder Slam Back and Forth?",
-        "side": "on",
-        "publishAt": "2026-12-21T02:07:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 486
-      },
-      {
-        "id": "v-20261220-21",
-        "title": "What Moves Inside an iPhone's Camera When You Shake?",
-        "side": "off",
-        "publishAt": "2026-12-20T22:54:00.000Z",
-        "counted": false,
-        "value": null,
-        "views": 996
-      },
-      {
-        "id": "v-20261217-22",
-        "title": "How Does Koenigsegg's Regera Drive With No Gearbox?",
-        "side": "on",
-        "publishAt": "2026-12-18T22:07:00.000Z",
-        "counted": false,
-        "value": 0.289,
-        "views": 2245
-      },
-      {
-        "id": "v-20261217-21",
-        "title": "How Can Atlas Twist Further Than Any Human?",
-        "side": "off",
-        "publishAt": "2026-12-18T02:07:00.000Z",
-        "counted": true,
-        "value": 0.114,
-        "views": 200
-      },
-      {
-        "id": "v-20261216-22",
-        "title": "Concorde Moved 20 Tons of Fuel Mid-Flight. Why?",
-        "side": "off",
-        "publishAt": "2026-12-17T22:07:00.000Z",
-        "counted": true,
-        "value": 0.27,
-        "views": 499
-      },
-      {
-        "id": "v-20261216-21",
-        "title": "Wheaton's Escalator: Where Do the Steps Go at the Top?",
-        "side": "on",
-        "publishAt": "2026-12-17T02:07:00.000Z",
-        "counted": true,
-        "value": 0.192,
-        "views": 75
-      },
-      {
-        "id": "v-20261215-22",
-        "title": "How Does SpaceX's Tower Catch a Falling Rocket?",
-        "side": "off",
-        "publishAt": "2026-12-16T22:07:00.000Z",
-        "counted": true,
-        "value": 0.32,
-        "views": 1029
-      },
-      {
-        "id": "v-20261215-21",
-        "title": "Why Doesn't Zipline's Drone Land to Deliver?",
-        "side": "on",
-        "publishAt": "2026-12-16T02:07:00.000Z",
-        "counted": true,
-        "value": 0.357,
-        "views": 66
-      },
-      {
-        "id": "v-20261214-21",
-        "title": "Why Do 2026 F1 Cars Flatten Both Wings on Straights?",
-        "side": "on",
-        "publishAt": "2026-12-15T22:07:00.000Z",
-        "counted": true,
-        "value": 0.148,
-        "views": 1249
-      },
-      {
-        "id": "v-20261214-22",
-        "title": "How Did IBM's First Hard Drive Find Anything in 50 Disks?",
-        "side": "off",
-        "publishAt": "2026-12-15T02:07:00.000Z",
-        "counted": true,
-        "value": 0.343,
-        "views": 1533
-      }
-    ]
-  }
+  "experiment": null
 }
