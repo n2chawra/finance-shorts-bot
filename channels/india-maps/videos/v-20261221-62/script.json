@@ -1,0 +1,778 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 71943,
+ "story": "india_through_time",
+ "shape": "the-melt",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "paper",
+  "genre": "monsoon",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "strip",
+   "holder": "blackboard",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Aapka state kitni riyasaton se bana? Comment karo",
+ "feed_id": "2026-12-08-565-princely-states",
+ "facts": [
+  {
+   "label": "Princely states officially recognised at independence",
+   "value": 565,
+   "unit": "count",
+   "as_of": "1947-08-15",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Princely_state",
+   "fixed": true
+  },
+  {
+   "label": "Year of independence and the States Department",
+   "value": 1947,
+   "unit": "year",
+   "as_of": "1947-08-15",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Political_integration_of_India",
+   "fixed": true
+  },
+  {
+   "label": "States of India today",
+   "value": 28,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Know India",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Union territories of India today",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-05",
+   "source": "Know India",
+   "url": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "fixed": true
+  },
+  {
+   "label": "Princely states merged to form Rajasthan",
+   "value": 19,
+   "unit": "count",
+   "as_of": "1956-11-01",
+   "source": "Government of Rajasthan",
+   "url": "https://digitallibrary.niti.gov.in/items/e7405b9f-675b-4deb-be67-1d272b253750",
+   "fixed": true,
+   "added_by": "story_editor v-20261221-62"
+  },
+  {
+   "label": "Year Jaipur, Jodhpur, Bikaner and Jaisalmer merged into Greater Rajasthan (30 March, Rajasthan Day)",
+   "value": 1949,
+   "unit": "year",
+   "as_of": "1949-03-30",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rajasthan_Day",
+   "fixed": true,
+   "added_by": "story_editor v-20261221-62"
+  }
+ ],
+ "maths": [],
+ "hook_names": "राजस्थान",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Kitni *riyasatein*?",
+  "figure": "",
+  "tag": "Rajasthan",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of Rajasthan on India's official map covered in gold crowns"
+ },
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "राजस्थान कभी एक नहीं, कई राजाओं का था।",
+   "events": {
+    "raj": {
+     "word": "राजस्थान"
+    },
+    "ek": {
+     "word": "एक"
+    },
+    "kai": {
+     "word": "कई"
+    },
+    "raja": {
+     "word": "राजाओं"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "India's official map close on Rajasthan, painted sand-gold, small gold crowns standing all over it waiting to be counted",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kai",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "raj",
+      "what": "Rajasthan traces bright and lifts off the sheet"
+     },
+     {
+      "at": "ek",
+      "what": "the state flashes once as one solid colour"
+     },
+     {
+      "at": "kai",
+      "what": "more gold crowns pop up all over Rajasthan"
+     },
+     {
+      "at": "raja",
+      "what": "every crown bobs up in turn"
+     }
+    ],
+    "things": [
+     "india official map",
+     "rajasthan",
+     "gold crowns"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  },
+  {
+   "id": "cities",
+   "role": "build",
+   "transition": "match",
+   "say": "जयपुर का अपना राजा, जोधपुर का अपना, फिर उदयपुर, बीकानेर, सबकी अपनी सेना, अपने सिक्के।",
+   "events": {
+    "jaipur": {
+     "word": "जयपुर"
+    },
+    "jodhpur": {
+     "word": "जोधपुर"
+    },
+    "udaipur": {
+     "word": "उदयपुर"
+    },
+    "bikaner": {
+     "word": "बीकानेर"
+    },
+    "sena": {
+     "word": "सेना"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Cities",
+    "place": "Rajasthan close: the camera hops from crown to crown, each city's crown lifting with its name on a flag pennant",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "jodhpur",
+      "size": "close"
+     },
+     {
+      "at": "bikaner",
+      "size": "close"
+     },
+     {
+      "at": "sena",
+      "size": "medium"
+     },
+     {
+      "sec": 6.6,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jaipur",
+      "what": "Jaipur's crown lifts with a name pennant"
+     },
+     {
+      "at": "jodhpur",
+      "what": "the camera hops west and Jodhpur's crown lifts"
+     },
+     {
+      "at": "udaipur",
+      "what": "Udaipur's crown lifts in the south"
+     },
+     {
+      "at": "bikaner",
+      "what": "Bikaner's crown lifts in the north"
+     },
+     {
+      "at": "sena",
+      "what": "under each of the four crowns a tiny row of soldiers marches out and a stack of its own coins pops up"
+     },
+     {
+      "at": "sena",
+      "what": "after the coins pop the camera drifts over the four armies to the middle of the state"
+     }
+    ],
+    "things": [
+     "rajasthan",
+     "jaipur crown",
+     "jodhpur crown",
+     "udaipur crown",
+     "bikaner crown",
+     "name pennants",
+     "tiny soldiers",
+     "coin stacks"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  },
+  {
+   "id": "count",
+   "role": "promise",
+   "transition": "match",
+   "say": "और ऐसी रियासतें, पूरे उपमहाद्वीप में लगभग {fact1} थीं!",
+   "events": {
+    "aur": {
+     "word": "और"
+    },
+    "riyasat": {
+     "word": "रियासतें"
+    },
+    "poore": {
+     "word": "पूरे"
+    },
+    "thi": {
+     "word": "लगभग"
+    },
+    "upm": {
+     "word": "उपमहाद्वीप"
+    },
+    "end": {
+     "word": "थीं"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Count",
+    "place": "the camera pulls back from Rajasthan to all of India's official map as crowns rain onto the whole country, a counter board rolling up",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "poore",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aur",
+      "what": "the camera starts pulling back from Rajasthan"
+     },
+     {
+      "at": "riyasat",
+      "what": "crowns begin dropping across the rest of India"
+     },
+     {
+      "at": "poore",
+      "what": "crowns rain over the whole map and a counter board slides in"
+     },
+     {
+      "at": "upm",
+      "what": "the map's paper yellows into an old sepia sheet as crowns keep dropping and the camera settles on the whole map"
+     },
+     {
+      "at": "thi",
+      "what": "the counter lands on the figure and punches"
+     },
+     {
+      "at": "end",
+      "what": "every crown on the map hops once as the count lands"
+     }
+    ],
+    "things": [
+     "india official map",
+     "hundreds of crowns",
+     "counter board"
+    ],
+    "fig": {
+     "n": "{fact1}"
+    },
+    "labels": {},
+    "studied": "word-triggered-icon-pop"
+   }
+  },
+  {
+   "id": "join",
+   "role": "build",
+   "transition": "match",
+   "say": "{fact2} के बाद, राजस्थान में जोड़ शुरू हुआ: पहले अलवर, भरतपुर, फिर कोटा, बूंदी।",
+   "events": {
+    "azadi": {
+     "word": "बाद"
+    },
+    "jodne": {
+     "word": "जोड़"
+    },
+    "alwar": {
+     "word": "अलवर"
+    },
+    "kota": {
+     "word": "कोटा"
+    },
+    "raj_j": {
+     "word": "राजस्थान"
+    },
+    "bharatpur": {
+     "word": "भरतपुर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Join",
+    "place": "back on Rajasthan's crowned patches: a big year sign drops, then threads pull the first crowns together, east side first",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "raj_j",
+      "size": "medium"
+     },
+     {
+      "at": "alwar",
+      "size": "medium"
+     },
+     {
+      "at": "kota",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "azadi",
+      "what": "a big year board drops onto the map, then slides away up out of the frame"
+     },
+     {
+      "at": "raj_j",
+      "what": "the camera dives back to Rajasthan and the state lifts"
+     },
+     {
+      "at": "jodne",
+      "what": "gold threads draw out from crown to crown across Rajasthan"
+     },
+     {
+      "at": "alwar",
+      "what": "the Alwar and Bharatpur crowns in the north-east slide together and merge into one bigger crown"
+     },
+     {
+      "at": "bharatpur",
+      "what": "Bharatpur's crown slides into Alwar's"
+     },
+     {
+      "at": "kota",
+      "what": "the camera slides south as the Kota and Bundi crowns merge into the next bigger crown"
+     }
+    ],
+    "things": [
+     "india official map",
+     "rajasthan",
+     "year sign",
+     "crowns",
+     "threads",
+     "alwar crown",
+     "bharatpur crown",
+     "kota crown",
+     "bundi crown"
+    ],
+    "fig": {
+     "year": "{fact2}"
+    },
+    "labels": {}
+   }
+  },
+  {
+   "id": "stitch",
+   "role": "build",
+   "transition": "match",
+   "say": "और जयपुर, जोधपुर, बीकानेर, जैसलमेर? ये {fact6} में जाकर एक हुईं, वही दिन आज राजस्थान दिवस है।",
+   "events": {
+    "jaipur2": {
+     "word": "जयपुर"
+    },
+    "bikaner2": {
+     "word": "बीकानेर"
+    },
+    "ek2": {
+     "word": "एक"
+    },
+    "divas": {
+     "word": "दिवस"
+    },
+    "sabse": {
+     "word": "और"
+    },
+    "jodhpur2": {
+     "word": "जोधपुर"
+    },
+    "jais": {
+     "word": "जैसलमेर"
+    },
+    "vahi": {
+     "word": "वही"
+    },
+    "vo": {
+     "word": "ये"
+    },
+    "jaakar": {
+     "word": "जाकर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Stitch",
+    "place": "Rajasthan close: the four big crowns of the cities beat stand apart until a year sign drops and they slide into one, a Rajasthan Day banner unrolling over the state",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bikaner2",
+      "size": "medium"
+     },
+     {
+      "at": "ek2",
+      "size": "medium"
+     },
+     {
+      "at": "divas",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sabse",
+      "what": "the small crowns shrink back and the camera eases out over the state"
+     },
+     {
+      "at": "jaipur2",
+      "what": "Jaipur's crown grows big with its pennant"
+     },
+     {
+      "at": "jodhpur2",
+      "what": "Jodhpur's crown grows big with its pennant"
+     },
+     {
+      "at": "bikaner2",
+      "what": "the camera swings north as Bikaner's crown grows with its pennant"
+     },
+     {
+      "at": "jais",
+      "what": "the camera swings west as Jaisalmer's crown grows with its pennant"
+     },
+     {
+      "at": "vo",
+      "what": "the merger year flies in big over the state"
+     },
+     {
+      "at": "jaakar",
+      "what": "the four big crowns start sliding toward the middle of the state"
+     },
+     {
+      "at": "ek2",
+      "what": "the four big crowns slide together into one great crown in the middle of the state"
+     },
+     {
+      "at": "vahi",
+      "what": "the great crown in the middle punches and the state's outline glows"
+     },
+     {
+      "at": "divas",
+      "what": "a Rajasthan Day banner unrolls across the joined state"
+     }
+    ],
+    "things": [
+     "rajasthan",
+     "jaipur crown",
+     "jodhpur crown",
+     "bikaner crown",
+     "jaisalmer crown",
+     "year sign",
+     "rajasthan day banner"
+    ],
+    "fig": {
+     "year": "{fact6}"
+    },
+    "labels": {},
+    "studied": "kinetic-date-fly-in"
+   }
+  },
+  {
+   "id": "turn",
+   "role": "turn",
+   "transition": "match",
+   "say": "तो आखिर, आज का राजस्थान कितनी रियासतों को मिलाकर बना?",
+   "events": {
+    "to": {
+     "word": "तो"
+    },
+    "aaj": {
+     "word": "आज"
+    },
+    "kitni": {
+     "word": "कितनी"
+    },
+    "milakar": {
+     "word": "मिलाकर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Turn",
+    "place": "Rajasthan almost whole, the last crowns hovering above it, a blank counter waiting",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "kitni",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "to",
+      "what": "the last crowns lift up above Rajasthan and hover"
+     },
+     {
+      "at": "aaj",
+      "what": "Rajasthan's outline traces bright"
+     },
+     {
+      "at": "kitni",
+      "what": "a blank counter board with a question mark drops beside it"
+     },
+     {
+      "at": "milakar",
+      "what": "the hovering crowns tilt down towards the state"
+     }
+    ],
+    "things": [
+     "rajasthan",
+     "hovering crowns",
+     "blank counter"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "transition": "match",
+   "say": "पूरी {fact5} रियासतें! और भारत में आईं बाकी सारी रियासतें भी, आज बस {fact3} स्टेट और {fact4} यूनियन टेरिटरी में हैं!",
+   "events": {
+    "puri": {
+     "word": "पूरी"
+    },
+    "poora": {
+     "word": "भारत"
+    },
+    "aaj2": {
+     "word": "आज"
+    },
+    "territory": {
+     "word": "यूनियन"
+    },
+    "sama": {
+     "word": "बाकी"
+    },
+    "riy1": {
+     "word": "रियासतें"
+    },
+    "st_p": {
+     "word": "स्टेट"
+    },
+    "saari": {
+     "word": "सारी"
+    },
+    "hain": {
+     "word": "हैं"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": "Rajasthan's counter board rolls to its count, then all of India's official map: crowns melt into today's states lighting up one by one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "poora",
+      "size": "wide"
+     },
+     {
+      "at": "sama",
+      "size": "wide"
+     },
+     {
+      "at": "hain",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "puri",
+      "what": "the blank counter beside Rajasthan rolls and lands on its count, one crown per tick dropping into the state"
+     },
+     {
+      "at": "riy1",
+      "what": "Rajasthan's crowns all drop into the middle of the state and the board punches"
+     },
+     {
+      "at": "poora",
+      "what": "the camera pulls out to all of India, crowns everywhere bobbing at once"
+     },
+     {
+      "at": "sama",
+      "what": "the crowns standing all over the rest of India's official map glow gold at once"
+     },
+     {
+      "at": "saari",
+      "what": "the glowing crowns hop up in a wave from west to east"
+     },
+     {
+      "at": "aaj2",
+      "what": "the crowns melt away and today's states start lighting up across the map"
+     },
+     {
+      "at": "st_p",
+      "what": "the last of today's states light up and the board shows today's state count"
+     },
+     {
+      "at": "territory",
+      "what": "the union territories light up in a second tone, their count joins the board and the last crowns sink into the map"
+     },
+     {
+      "at": "hain",
+      "what": "the camera pushes in on today's coloured map as every state lifts once"
+     }
+    ],
+    "things": [
+     "rajasthan",
+     "counter board",
+     "india official map",
+     "crowns",
+     "today's states",
+     "union territories"
+    ],
+    "fig": {
+     "raj": "{fact5}",
+     "states": "{fact3}",
+     "uts": "{fact4}"
+    },
+    "labels": {}
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "आपका स्टेट कितनी रियासतों से बना? क्योंकि,",
+   "events": {
+    "aapka": {
+     "word": "आपका"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "kitni2": {
+     "word": "कितनी"
+    },
+    "kyunki": {
+     "word": "क्योंकि"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Loop",
+    "place": "the camera dives from all of India back to Rajasthan, its crowns popping back up as at the start",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "state",
+      "size": "medium"
+     },
+     {
+      "at": "kyunki",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "aapka",
+      "what": "every state on the map pulses once"
+     },
+     {
+      "at": "state",
+      "what": "the camera dives towards Rajasthan"
+     },
+     {
+      "at": "kitni2",
+      "what": "crowns pop back up on Rajasthan"
+     },
+     {
+      "at": "kyunki",
+      "what": "the frame settles on the hook's view of Rajasthan"
+     }
+    ],
+    "things": [
+     "india official map",
+     "rajasthan",
+     "gold crowns"
+    ],
+    "fig": {},
+    "labels": {}
+   }
+  }
+ ]
+}

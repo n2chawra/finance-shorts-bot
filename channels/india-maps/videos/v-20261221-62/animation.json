@@ -1,0 +1,76 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 5,
+      "score": 8,
+      "problems": [
+        "first 2 s are one orange state with small crowns before the crack"
+      ],
+      "changed": "new Patchwork: on 'कई' Rajasthan cracks into its princely states (borders draw from the middle, each patch brushes in its own colour) under a push-in; crowns grow and hop west to east on 'राजाओं'"
+    },
+    {
+      "id": "cities",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the four armies and pennants get busy in the east at the end"
+      ],
+      "changed": "one-size eased pans capital to capital; each named kingdom's patch lifts and flashes as its crown grows; on 'सेना' the other kingdoms dim and bigger soldiers march out, coin stacks drop in on 'सिक्के'; three soldiers each, other kingdoms shrink back for focus"
+    },
+    {
+      "id": "count",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "Rajasthan's crowns crowd once the camera is wide"
+      ],
+      "changed": "one slow eased pull-back instead of two; crowns drop with weight across India west to east; the board rolls up to the count from params.fig; sheet ages smoothly; crowns hop on 'थीं'"
+    },
+    {
+      "id": "join",
+      "before": 4,
+      "score": 8,
+      "problems": [
+        "the India-wide opening is busy with crowns"
+      ],
+      "changed": "starts where count ends (no cut); year board on the year and India's outline drawn in saffron-white-green; dive into the patchwork; on each pair the patches take one colour, their line dissolves, a gold halo rings them and the two crowns slide into one; India's old crowns sweep away as the outline draws"
+    },
+    {
+      "id": "stitch",
+      "before": 6,
+      "score": 8,
+      "problems": [],
+      "changed": "the four big kingdoms lift on their names; from 'जाकर' every crown arcs to the heart while the patches flow into one colour from the middle out; one great crown lands on 'एक'; gentler camera"
+    },
+    {
+      "id": "turn",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "board and hovering crown sit still once the ghost lines are drawn"
+      ],
+      "changed": "keeps stitch's one-colour state and great crown (no reset to small crowns); the old kingdom lines return as marching white dashed ghosts on 'कितनी', the patches flicker their old colours on 'मिलाकर'"
+    },
+    {
+      "id": "payoff",
+      "before": 6,
+      "score": 8,
+      "problems": [
+        "crowns small once India is wide"
+      ],
+      "changed": "on 'पूरी' the great crown bursts back into the kingdoms: patches light west to east with a crown dropping on each capital as the board lands on the count; crowns hop; India's crowns drop in a staggered wave; patches flow back to one colour as today's states light"
+    },
+    {
+      "id": "loop",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the dive from all-India to Rajasthan is a big fast move"
+      ],
+      "changed": "one long sine-eased dive; other states un-draw instead of turning to cream with black lines, so the last frame matches the hook's first; crowns drop back onto the capitals"
+    }
+  ],
+  "rounds": 5,
+  "summary": "Rebuilt the video around a new Rajasthan patchwork of its princely states (video-local Patchwork in props.tsx: Voronoi patches from real capitals, colour/edge/lift/ghost/halo per patch) so many-to-one is visible with the sound off; sine-eased camera, continuity fixed between stitch, turn and payoff. Remaining flags: whole-frame camera dives on 'राजस्थान'/'भारत'/'स्टेट' read as jerks at 4 fps; turn is the plainest beat. Kit gap: no reusable 'state split into historic sub-regions' piece in flat/india.tsx."
+}
