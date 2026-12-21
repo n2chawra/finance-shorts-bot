@@ -1,0 +1,1096 @@
+{
+  "note": "Topics whose every format has mix 0 or sits outside its lanes/fame (generator/topics.py prune_file); each comes back to the feed when the owner reopens its format.",
+  "topics": [
+    {
+      "id": "2026-11-18-gpu-one-frame",
+      "format": "long",
+      "title": "What Happens Inside a Graphics Card to Draw One Frame",
+      "category": "chips",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "inside_when_you"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "What Happens Inside a CPU in One Second?",
+        "views": 446892,
+        "url": "https://youtube.com/watch?v=r9qDcQ_b50k",
+        "channel": "Silicon Up Close",
+        "channelSubs": 12700,
+        "outlier": 35.2
+      },
+      "hook": "Every frame of your game is drawn from scratch in a few thousandths of a second. Here is everything that happens.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Follow one frame through an RTX 4090: triangles in, corners moved into place, pixels shaded by 16,384 small maths units at billions of ticks a second, written to memory and sent to the screen. Labelled 3D cut-through: the card, the die, one core.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: inside-the-chip long, core). Viewers asked for advanced graphics (comment notes #9).",
+      "facts": [
+        {
+          "label": "NVIDIA GeForce RTX 4090: CUDA cores (its small maths units)",
+          "value": 16384,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "NVIDIA (RTX 4090 specs)",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+          "fixed": true
+        },
+        {
+          "label": "RTX 4090 boost clock, in gigahertz (billions of ticks a second)",
+          "value": 2.52,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "NVIDIA (RTX 4090 specs)",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+          "fixed": true
+        },
+        {
+          "label": "RTX 4090 graphics memory, in gigabytes (GDDR6X)",
+          "value": 24,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "NVIDIA (RTX 4090 specs)",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+          "fixed": true
+        },
+        {
+          "label": "Transistors in NVIDIA's Ada Lovelace GPUs, up to",
+          "value": 76,
+          "unit": "count_billion",
+          "as_of": "2022-09-20",
+          "source": "NVIDIA GeForce News",
+          "url": "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-graphics-cards-announcements/",
+          "fixed": true
+        },
+        {
+          "label": "Transistors in the generation before (Ampere), for comparison",
+          "value": 28,
+          "unit": "count_billion",
+          "as_of": "2022-09-20",
+          "source": "NVIDIA GeForce News",
+          "url": "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-graphics-cards-announcements/",
+          "fixed": true
+        }
+      ],
+      "demand_check": "YouTube search 2026-11-23: Branch Education 7.9M (2y), Zevo Lab 256K (8mo)",
+      "facets": {
+        "visible": "motion",
+        "users": "many",
+        "scale": "handheld",
+        "odd": false,
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-11-18-face-unlock",
+      "format": "long",
+      "title": "What Happens Inside Your Phone When You Unlock It With Your Face",
+      "category": "chips",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "inside_when_you"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "What Happens Inside an AI Chip When You Ask a Question",
+        "views": 1024094,
+        "url": "https://youtube.com/watch?v=oBKrR3i6jWM",
+        "channel": "Silicon Up Close",
+        "channelSubs": 12700,
+        "outlier": 80.6
+      },
+      "hook": "Your phone just fired thousands of invisible dots at your face. Here's what it did with them.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Face ID step by step: the dot projector, the infrared camera, the depth map, the neural engine comparing it with the stored maths of your face, the secure check, all before the screen lights. Apple's own figures only; no security how-tos.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: inside-the-chip long, example title 1).",
+      "facts": [
+        {
+          "label": "Invisible infrared dots Face ID projects onto your face, more than",
+          "value": 30000,
+          "unit": "count",
+          "as_of": "2017-09-12",
+          "source": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/",
+          "fixed": true
+        },
+        {
+          "label": "Neural engine operations per second on the iPhone X chip, up to",
+          "value": 600,
+          "unit": "count_billion",
+          "as_of": "2017-09-12",
+          "source": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/",
+          "fixed": true
+        },
+        {
+          "label": "Chance a random person unlocks it with one enrolled appearance: less than 1 in",
+          "value": 1000000,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "Apple Support (About Face ID advanced technology)",
+          "url": "https://support.apple.com/en-us/102381",
+          "fixed": true
+        },
+        {
+          "label": "Year Face ID launched, on iPhone X",
+          "value": 2017,
+          "unit": "year",
+          "as_of": "2017-09-12",
+          "source": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2017/09/the-future-is-here-iphone-x/",
+          "fixed": true
+        }
+      ],
+      "demand_check": "YouTube search 2026-11-23: PawelCodeStuff 1.1M (1mo), WSJ 12M (9y)",
+      "facets": {
+        "visible": "signal",
+        "users": "everyone",
+        "scale": "handheld",
+        "odd": false,
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-11-18-euv-prints-a-chip",
+      "format": "long",
+      "title": "How a Chip Factory Prints Billions of Switches With Light",
+      "category": "chips",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "inside_when_you"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "Semiconductor Chip कैसे बनती है? रेत से 2nm Chip तक की पूरी कहानी",
+        "views": 2201309,
+        "url": "https://youtube.com/watch?v=lvcAvPjZwxo",
+        "channel": "PROCESS BHARAT",
+        "channelSubs": 234000,
+        "outlier": 9.4
+      },
+      "hook": "To print a modern chip, a machine blasts drops of molten tin fifty thousand times a second.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Inside ASML's EUV machine: tin droplets hit twice by a laser, plasma giving off 13.5 nm light, mirrors carrying it onto a mask and down onto the wafer, layer by layer. ASML's figures; no export-control politics.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: inside-the-chip long). Viewers asked for the machines that make chips (comment notes #5).",
+      "facts": [
+        {
+          "label": "Wavelength of EUV light, in nanometres",
+          "value": 13.5,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "ASML",
+          "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+          "fixed": true
+        },
+        {
+          "label": "Times every second a tin droplet is hit and turned into light-making plasma",
+          "value": 50000,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "ASML",
+          "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+          "fixed": true
+        },
+        {
+          "label": "Diameter of each molten tin droplet, in microns (about)",
+          "value": 25,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "ASML",
+          "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+          "fixed": true
+        },
+        {
+          "label": "Speed the droplets leave the generator, in metres per second",
+          "value": 70,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "ASML",
+          "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+          "fixed": true
+        },
+        {
+          "label": "Smallest feature a standard (0.33 NA) EUV machine prints, in nanometres",
+          "value": 13,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "ASML (EUV lithography systems)",
+          "url": "https://www.asml.com/en/products/euv-lithography-systems",
+          "fixed": true
+        },
+        {
+          "label": "Smallest feature a High-NA (0.55 NA) EUV machine prints, in nanometres",
+          "value": 8,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "ASML (EUV lithography systems)",
+          "url": "https://www.asml.com/en/products/euv-lithography-systems",
+          "fixed": true
+        }
+      ],
+      "pin": 1,
+      "demand_check": "YouTube search 2026-11-23: Veritasium 67M (10mo), Branch Education 2.4M (1y), ASML 600K (2y)",
+      "facets": {
+        "visible": "signal",
+        "users": "few",
+        "scale": "room",
+        "odd": false,
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-11-18-ssd-stores-a-bit",
+      "format": "long",
+      "title": "How an SSD Stores a Bit With No Moving Parts",
+      "category": "chips",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "inside_when_you"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How do microSD Cards Store 2 TB in such a TINY space?",
+        "views": 1560892,
+        "url": "https://youtube.com/watch?v=9kM3mnxrMMM"
+      },
+      "hook": "Your files are electrons trapped in a cage far too small to see. Here's how one gets in and out.",
+      "templates": [
+        "any"
+      ],
+      "angle": "One NAND cell: trapped charge sets a 0 or 1, the read checks it, then 3D stacking piles hundreds of layers (332 in KIOXIA's 2025 generation, from 48 in 2015) into a skyscraper. Keep layers and stacked dies apart (viewers caught that slip before).",
+      "why_now": "First topics for the channel, from the setup research (advice.md: inside-the-chip long). Viewers asked about 3D NAND layers, electron trapping and wear (comment notes #11).",
+      "facts": [
+        {
+          "label": "Year Toshiba (now KIOXIA) invented NAND flash memory",
+          "value": 1987,
+          "unit": "year",
+          "as_of": "1987-01-01",
+          "source": "KIOXIA technology history",
+          "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
+          "fixed": true
+        },
+        {
+          "label": "Capacity of the first commercial NAND flash chip, in megabits",
+          "value": 4,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "KIOXIA technology history",
+          "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
+          "fixed": true
+        },
+        {
+          "label": "Year the first commercial NAND chip was commercialized",
+          "value": 1991,
+          "unit": "year",
+          "as_of": "1991-01-01",
+          "source": "KIOXIA technology history",
+          "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
+          "fixed": true
+        },
+        {
+          "label": "Year KIOXIA announced the first 3D (stacked) flash technology",
+          "value": 2007,
+          "unit": "year",
+          "as_of": "2007-01-01",
+          "source": "KIOXIA technology history",
+          "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
+          "fixed": true
+        },
+        {
+          "label": "Layers of memory cells in KIOXIA's BiCS FLASH generation 10 (2025)",
+          "value": 332,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "KIOXIA technology history",
+          "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
+          "fixed": true
+        },
+        {
+          "label": "Layers in its 2015 generation, for comparison",
+          "value": 48,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "KIOXIA technology history",
+          "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
+          "fixed": true
+        }
+      ],
+      "facets": {
+        "visible": "signal",
+        "users": "everyone",
+        "scale": "handheld",
+        "odd": false,
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-11-18-ai-question-to-answer",
+      "format": "long",
+      "title": "How an AI Turns Your Question Into an Answer, Every Step",
+      "category": "ai",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "how_ai_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How AI works, Explained with Mushrooms ! (Easiest Explanation )",
+        "views": 622117,
+        "url": "https://youtube.com/watch?v=vIM9qCyfVmg",
+        "channel": "Xplained with MUSHROOMS",
+        "channelSubs": 2320,
+        "outlier": 268.2
+      },
+      "hook": "You type a question. Seconds later, words appear. Here is every step in between, down to the chip.",
+      "templates": [
+        "any"
+      ],
+      "angle": "Text cut into tokens, tokens turned into numbers, the numbers multiplied through billions of parameters on the GPU's maths units, one next token picked, repeated. Never skip the hardware-to-answer step. No hype: it predicts text; it doesn't think.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: how-AI-works long, the best hit rate). The top ask in the comments: the missing step from transistors to an answer (comment notes #1).",
+      "facts": [
+        {
+          "label": "Parameters (adjustable numbers) in GPT-3",
+          "value": 175,
+          "unit": "count_billion",
+          "as_of": "2020-05-28",
+          "source": "Brown et al., Language Models are Few-Shot Learners (arXiv)",
+          "url": "https://arxiv.org/abs/2005.14165",
+          "fixed": true
+        },
+        {
+          "label": "Characters of English text in one token, roughly",
+          "value": 4,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "OpenAI Help Center (What are tokens)",
+          "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+          "fixed": true
+        },
+        {
+          "label": "Words in 100 tokens, roughly",
+          "value": 75,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "OpenAI Help Center (What are tokens)",
+          "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+          "fixed": true
+        }
+      ],
+      "facets": {
+        "visible": "signal",
+        "users": "everyone",
+        "scale": "room",
+        "odd": false,
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-11-18-ai-query-energy-water",
+      "format": "long",
+      "title": "What One AI Question Really Costs in Power and Water",
+      "category": "ai",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "how_ai_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "What Happens Inside an AI Chip When You Ask a Question",
+        "views": 1024094,
+        "url": "https://youtube.com/watch?v=oBKrR3i6jWM",
+        "channel": "Silicon Up Close",
+        "channelSubs": 12700,
+        "outlier": 80.6
+      },
+      "hook": "One AI question uses about five drops of water. So why are data centres running short of power?",
+      "templates": [
+        "any"
+      ],
+      "angle": "Follow one prompt into a data centre: the chip's power, the cooling, the water. Google's measured figure per prompt, OpenAI's CEO's stated figure (named as his), then the IEA's total for all data centres. Sources named on screen; no scare framing.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: how-AI-works long, example title 3). Viewers asked what one AI question costs in compute, power and water (comment notes #3).",
+      "facts": [
+        {
+          "label": "Energy used by the median Gemini Apps text prompt, in watt-hours",
+          "value": 0.24,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google Cloud blog",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Water used by the median Gemini Apps text prompt, in millilitres",
+          "value": 0.26,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google Cloud blog",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "That water as drops, about",
+          "value": 5,
+          "unit": "count",
+          "as_of": "2025-08-22",
+          "source": "Google Cloud blog",
+          "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+          "fixed": true
+        },
+        {
+          "label": "Energy an average ChatGPT query uses, in watt-hours (OpenAI CEO's figure)",
+          "value": 0.34,
+          "unit": "count",
+          "as_of": "2025-06-10",
+          "source": "Sam Altman, The Gentle Singularity",
+          "url": "https://blog.samaltman.com/the-gentle-singularity",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "The all-data-centre total: IEA 'Key Questions on Energy and AI' (April 2026) reportedly gives about 485 TWh in 2025 and 950 TWh in 2030; iea.org blocked fetching on 18 Nov, so confirm on the IEA page (or two outlets) and add it as a fact before using it"
+      ],
+      "sources": [
+        "https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+      ],
+      "facets": {
+        "visible": "signal",
+        "users": "everyone",
+        "scale": "megastructure",
+        "odd": false,
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "id": "2026-11-18-message-crosses-ocean",
+      "format": "long",
+      "title": "How Your Message Crosses the Ocean in a Tenth of a Second",
+      "category": "internet",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "how_network_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "Inside America's Only Internet Sea Cable Maker",
+        "views": 5542424,
+        "url": "https://youtube.com/watch?v=cKnwkxItL2M"
+      },
+      "hook": "Your message to London didn't go to space. It went along the bottom of the Atlantic, in a cable as wide as a garden hose.",
+      "templates": [
+        "any"
+      ],
+      "angle": "From your phone to a landing station, into a fibre pair, light pulses along MAREA's 6,605 km of Atlantic floor, boosted by repeaters, out at Bilbao. Light moves at the speed of light in glass, not in a vacuum (viewers correct this). Any travel time is computed from the length and a sourced speed.",
+      "why_now": "First topics for the channel, from the setup research (advice.md: internet long, a gap). Viewers asked how light carries data in sea cables and how they're laid (comment notes #13).",
+      "facts": [
+        {
+          "label": "Kilometres of submarine cable in service worldwide, over",
+          "value": 1.5,
+          "unit": "count_million",
+          "as_of": "2026-01-01",
+          "source": "TeleGeography Submarine Cable FAQs",
+          "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+        },
+        {
+          "label": "Active and planned submarine cables TeleGeography tracks, more than",
+          "value": 600,
+          "unit": "count",
+          "as_of": "2026-01-01",
+          "source": "TeleGeography Submarine Cable FAQs",
+          "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+        },
+        {
+          "label": "Length of the MAREA cable, Virginia Beach to Bilbao",
+          "value": 6605,
+          "unit": "km",
+          "as_of": "2018-02-01",
+          "source": "Wikipedia (MAREA)",
+          "url": "https://en.wikipedia.org/wiki/MAREA",
+          "fixed": true
+        },
+        {
+          "label": "MAREA's fibre pairs",
+          "value": 8,
+          "unit": "count",
+          "as_of": "2018-02-01",
+          "source": "Wikipedia (MAREA)",
+          "url": "https://en.wikipedia.org/wiki/MAREA",
+          "fixed": true
+        },
+        {
+          "label": "MAREA's capacity at completion, in terabits per second, up to",
+          "value": 160,
+          "unit": "count",
+          "as_of": "2017-09-23",
+          "source": "Microsoft News",
+          "url": "https://news.microsoft.com/apac/2017/09/23/microsoft-facebook-telxius-complete-advanced-cable-cross-atlantic/",
+          "fixed": true
+        },
+        {
+          "label": "How many times faster than the average home connection MAREA is, more than",
+          "value": 16,
+          "unit": "count_million",
+          "as_of": "2017-09-23",
+          "source": "Microsoft News",
+          "url": "https://news.microsoft.com/apac/2017/09/23/microsoft-facebook-telxius-complete-advanced-cable-cross-atlantic/",
+          "fixed": true
+        }
+      ],
+      "demand_check": "YouTube search 2026-11-23: VISION 11M (5y), Fluctus 4.3M (3y), RealLifeLore 1.7M (7y)",
+      "facets": {
+        "visible": "signal",
+        "users": "everyone",
+        "scale": "megastructure",
+        "odd": false,
+        "era": "now",
+        "anglo": false
+      }
+    },
+    {
+      "id": "2026-11-18-starlink-flat-dish",
+      "format": "long",
+      "title": "How Starlink's Flat Dish Aims at Satellites Without Moving",
+      "category": "internet",
+      "kind": "evergreen",
+      "priority": "normal",
+      "stories": [
+        "how_network_works"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How Starlink Actually Works",
+        "views": 4632145,
+        "url": "https://youtube.com/watch?v=DW-aL_MiUz4",
+        "channel": "The Space Race",
+        "channelSubs": 944000,
+        "outlier": 4.9
+      },
+      "hook": "This dish follows satellites racing across the sky, and it never moves. Here's how.",
+      "templates": [
+        "any"
+      ],
+      "angle": "A phased array: many tiny antennas fire a fraction of a second apart so the beam bends where it's needed, handing off between satellites about 550 km up instead of one 35,786 km up. Draw the cables right (viewers caught a power cable drawn as data).",
+      "why_now": "First topics for the channel, from the setup research (advice.md: internet long, example title 2). Viewers asked about LEO vs GEO and the phased-array dish (comment notes #14).",
+      "facts": [
+        {
+          "label": "Altitude of the Starlink constellation, about",
+          "value": 550,
+          "unit": "km",
+          "as_of": "2026-11-18",
+          "source": "Starlink (Technology)",
+          "url": "https://www.starlink.com/technology",
+          "fixed": true
+        },
+        {
+          "label": "Altitude of a geostationary satellite above the equator",
+          "value": 35786,
+          "unit": "km",
+          "as_of": "2026-11-18",
+          "source": "Wikipedia (Geostationary orbit)",
+          "url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+          "fixed": true
+        },
+        {
+          "label": "Ku-band phased-array antennas on each Starlink satellite",
+          "value": 5,
+          "unit": "count",
+          "as_of": "2026-11-18",
+          "source": "Starlink (Technology)",
+          "url": "https://www.starlink.com/technology"
+        },
+        {
+          "label": "Operational satellites in the first Starlink launch",
+          "value": 60,
+          "unit": "count",
+          "as_of": "2019-05-24",
+          "source": "Wikipedia (Starlink)",
+          "url": "https://en.wikipedia.org/wiki/Starlink",
+          "fixed": true
+        },
+        {
+          "label": "Year of that first operational launch",
+          "value": 2019,
+          "unit": "year",
+          "as_of": "2019-05-24",
+          "source": "Wikipedia (Starlink)",
+          "url": "https://en.wikipedia.org/wiki/Starlink",
+          "fixed": true
+        }
+      ],
+      "facets": {
+        "visible": "signal",
+        "users": "many",
+        "scale": "room",
+        "odd": false,
+        "era": "now",
+        "anglo": true
+      }
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "priority": "normal",
+      "id": "2026-12-09-amazon-hercules-lifts-shelf",
+      "category": "robots",
+      "stories": [
+        "ai_robots"
+      ],
+      "subject": [
+        "warehouse robot",
+        "Amazon Hercules"
+      ],
+      "title": "How a robot the height of a footstool lifts a whole shelf in Amazon's warehouses",
+      "demand": {
+        "title": "Inside #Amazon's robot-powered warehouse. Are #robots coming for our jobs?",
+        "views": 13644,
+        "url": "https://youtube.com/shorts/5caVBNe7hAQ",
+        "channel": "Business Insider",
+        "channelSubs": 10600000,
+        "outlier": 1.0
+      },
+      "hook": "This robot is shorter than your knee, and it's carrying a whole shelf.",
+      "angle": "Frame 0: an orange Hercules drive unit slides under a tall yellow pod of shelves and the pod rises off the floor. Then the grid from above: robots crossing a floor of coded stickers, each pod gliding to a person at a station who picks one item; the pod turns to show its other face. Figures on things: '1,250 lb' on the lift plate's label, '2012' and '$775M' on the Kiva crate in the corner, '1,000,000' on the fleet counter board. Payoff that moves: the pod lifts, spins and is carried to the worker, the shelf comes to the person instead of the person walking the aisles. End on the robot setting the pod down and sliding out into frame 0: loop. 3D recreation, tagged 'illustration'.",
+      "angle_vs_crowd": "Amazon robot Shorts are news clips about jobs (BI 13.6K); ours is the mechanism, the lift and the floor grid, on one named robot.",
+      "why_now": "First topic for the new ai_robots format (owner, 10 Dec). Amazon passed one million robots and the warehouse-robot story keeps coming back; a visible, mechanical AI payoff.",
+      "facts": [
+        {
+          "label": "Weight Amazon's Hercules drive unit can lift, in pounds (up to)",
+          "value": 1250,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Amazon",
+          "url": "https://www.aboutamazon.com/news/operations/amazon-hercules-robot",
+          "fixed": true
+        },
+        {
+          "label": "Year Amazon agreed to buy Kiva Systems",
+          "value": 2012,
+          "unit": "year",
+          "as_of": "2012-03-19",
+          "source": "Amazon",
+          "url": "https://press.aboutamazon.com/2012/3/amazon-com-to-acquire-kiva-systems-inc",
+          "fixed": true
+        },
+        {
+          "label": "Price Amazon paid for Kiva Systems, in millions of USD (approximately)",
+          "value": 775,
+          "unit": "money_million",
+          "as_of": "2012-03-19",
+          "source": "Amazon",
+          "url": "https://press.aboutamazon.com/2012/3/amazon-com-to-acquire-kiva-systems-inc",
+          "fixed": true,
+          "currency": "USD"
+        },
+        {
+          "label": "Robots Amazon had deployed when it announced the milestone",
+          "value": 1000000,
+          "unit": "count",
+          "as_of": "2025-07-01",
+          "source": "Amazon",
+          "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Read through web search result text on 9 Dec (this session's fetch tool could not reach the host); the fact reviewer confirms each figure on the page.",
+        "aboutamazon.com Hercules page (search text): 'Hercules can lift up to 1,250 pounds and travel across the 1 million square feet of our largest fulfillment centers'; 'Hercules slides under the appropriate pod, lifts it off the ground, and drives the pod to an employee'.",
+        "Amazon press release, 19 Mar 2012 (search text): Amazon 'will acquire all of Kiva's outstanding shares for approximately $775 million in cash'.",
+        "aboutamazon.com (search text): 'Amazon deploys over 1 million robots and launches new AI foundation model'; the one millionth robot 'was recently delivered to a fulfillment center in Japan'. Use the as_of month the page gives (mid-2025)."
+      ],
+      "sources": [
+        "https://www.aboutamazon.com/news/operations/amazon-hercules-robot",
+        "https://press.aboutamazon.com/2012/3/amazon-com-to-acquire-kiva-systems-inc",
+        "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+        "https://youtube.com/shorts/5caVBNe7hAQ"
+      ],
+      "facets": {
+        "visible": "motion",
+        "users": "many",
+        "scale": "vehicle",
+        "odd": true,
+        "era": "now",
+        "anglo": true
+      },
+      "oddity": "A robot shorter than your knee carrying a shelf taller than you"
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "priority": "normal",
+      "id": "2026-12-09-waymo-lidar-spins",
+      "category": "robots",
+      "stories": [
+        "ai_robots"
+      ],
+      "subject": [
+        "lidar",
+        "Waymo"
+      ],
+      "title": "What the spinning dome on a Waymo's roof actually sees",
+      "demand": {
+        "title": "Tesla vs Waymo: How Driverless Cars Really See the Road",
+        "views": 9415,
+        "url": "https://youtube.com/watch?v=Jm69fnqYzi4",
+        "channel": "Silicon Up Close",
+        "channelSubs": 12700,
+        "outlier": 0.4
+      },
+      "hook": "That dome on the roof is firing lasers in every direction, right now.",
+      "angle": "Frame 0: a white Waymo at a crossing, the roof dome turning. Its laser fans sweep out and the street turns into a cloud of dots: a cyclist, a parked van, a kid stepping off the curb, each a cluster that gets a box and an arrow for where it's going. Then the four small corner lidars fill the blind spots right beside the car. Figures on things: '360°' on the dome's ring, '300 m' on a range marker at the end of the street, '4' on the corner sensors' tags. Payoff that moves: the car waits while the box marked 'pedestrian' crosses, then rolls. End on the dome finishing its turn into frame 0: loop. 3D recreation, tagged 'illustration'.",
+      "angle_vs_crowd": "Driverless explainers are long comparisons (Tesla vs Waymo 9.4K); a Short that shows the street as the car sees it, dot by dot, is rare.",
+      "why_now": "ai_robots format starts 10 Dec; robotaxis are on the streets of several US cities and people film the spinning domes. The payoff is a moving picture, not a signal.",
+      "facts": [
+        {
+          "label": "Range of the 5th-generation Waymo Driver's lidar, in metres (more than)",
+          "value": 300,
+          "unit": "count",
+          "as_of": "2020-03-04",
+          "source": "Waymo",
+          "url": "https://waymo.com/blog/2020/03/introducing-5th-generation-waymo-driver/",
+          "fixed": true
+        },
+        {
+          "label": "Field of view of its roof lidar, in degrees",
+          "value": 360,
+          "unit": "count",
+          "as_of": "2020-03-04",
+          "source": "Waymo",
+          "url": "https://waymo.com/blog/2020/03/introducing-5th-generation-waymo-driver/",
+          "fixed": true
+        },
+        {
+          "label": "Perimeter lidars placed around the vehicle",
+          "value": 4,
+          "unit": "count",
+          "as_of": "2020-03-04",
+          "source": "Waymo",
+          "url": "https://waymo.com/blog/2020/03/introducing-5th-generation-waymo-driver/",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Read through web search result text on 9 Dec (this session's fetch tool could not reach the host); the fact reviewer confirms each figure on the page.",
+        "Waymo blog, 4 Mar 2020 (search text): 'Lidar: Providing higher resolution across a 360 degree field of view with > 300 meter range'; perimeter lidars 'placed at four points around the sides of the vehicle' cover nearby objects and blind spots.",
+        "Spin rate of the roof unit is not published: never put a rotations figure on screen."
+      ],
+      "sources": [
+        "https://waymo.com/blog/2020/03/introducing-5th-generation-waymo-driver/",
+        "https://youtube.com/watch?v=Jm69fnqYzi4"
+      ],
+      "facets": {
+        "visible": "motion",
+        "users": "many",
+        "scale": "vehicle",
+        "odd": true,
+        "era": "now",
+        "anglo": true
+      },
+      "oddity": "A car that turns the whole street into a cloud of dots before it moves"
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "priority": "normal",
+      "id": "2026-12-09-robot-vacuum-lidar-map",
+      "category": "robots",
+      "stories": [
+        "ai_robots"
+      ],
+      "subject": [
+        "robot vacuum",
+        "Roborock"
+      ],
+      "title": "How a robot vacuum maps your room with a laser spinning five times a second",
+      "demand": {
+        "title": "How Does a Vacuum Cleaner Work? Inside the Machine Explained! | 3D Animation",
+        "views": 11152,
+        "url": "https://youtube.com/shorts/IDLbar9A1Bg",
+        "channel": "AiEngineer",
+        "channelSubs": 65900,
+        "outlier": 1.2
+      },
+      "hook": "The bump on top of your robot vacuum is a laser, and it's spinning.",
+      "angle": "Frame 0: a Roborock on a living-room floor, the lid of its round turret cut away so the laser head is seen whirling. Each turn it fires a dot around the room and the floor plan draws itself, wall by wall, sofa leg by sofa leg; the robot then cleans in neat rows along the map. Figures on things: '5 turns a second' on the turret's label, '1,800 dots a second' on the sensor chip, '6 m' on a tape measure to the far wall; code computes dots per turn (360) for the payoff 'a dot for every degree'. End on the robot back on its dock, the turret still spinning into frame 0: loop. 3D recreation, tagged 'illustration'.",
+      "angle_vs_crowd": "Robot-vacuum Shorts are product ads ('maps your home with LIDAR'); none open the turret and show one dot per degree drawing the room.",
+      "why_now": "ai_robots format starts 10 Dec; robot vacuums are in millions of homes and the spinning turret is something viewers own.",
+      "facts": [
+        {
+          "label": "Scan rate of Roborock's LDS laser sensor, turns per second (Hz)",
+          "value": 5,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Roborock (Roborock-OpenSource on GitHub)",
+          "url": "https://github.com/Roborock-OpenSource/Cullinan",
+          "fixed": true
+        },
+        {
+          "label": "Sample frequency of the sensor, distance readings per second (Hz)",
+          "value": 1800,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Roborock (Roborock-OpenSource on GitHub)",
+          "url": "https://github.com/Roborock-OpenSource/Cullinan",
+          "fixed": true
+        },
+        {
+          "label": "Longest distance it measures, in metres",
+          "value": 6,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Roborock (Roborock-OpenSource on GitHub)",
+          "url": "https://github.com/Roborock-OpenSource/Cullinan",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Read through web search result text on 9 Dec (this session's fetch tool could not reach the host); the fact reviewer confirms each figure on the page.",
+        "Roborock-OpenSource/Cullinan README (search text): 'A Lidar based on Roborock LDS (Laser Distance Sensor)'; spec table: scan rate 5 Hz, sample frequency 1800 Hz, '150mm~6000mm detection distance, 1.8kHz sampling rate', '360 samples each rotation, at a scanning frequency of 5Hz, corresponding to approximately a sample every 1°'.",
+        "1800 / 5 = 360 readings a turn is computed by code from the two sourced figures."
+      ],
+      "sources": [
+        "https://github.com/Roborock-OpenSource/Cullinan",
+        "https://youtube.com/shorts/IDLbar9A1Bg",
+        "https://youtube.com/shorts/x21QF2dDkkM"
+      ],
+      "facets": {
+        "visible": "motion",
+        "users": "many",
+        "scale": "handheld",
+        "odd": true,
+        "era": "now",
+        "anglo": false
+      },
+      "oddity": "A spinning laser that draws your living room one dot per degree"
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-09",
+      "expires": "2027-03-09",
+      "status": "new",
+      "priority": "normal",
+      "id": "2026-12-09-unitree-go2-sees-dome",
+      "category": "robots",
+      "stories": [
+        "ai_robots"
+      ],
+      "subject": [
+        "robot dog",
+        "Unitree Go2"
+      ],
+      "title": "How a robot dog sees the ground under its feet with a laser on its chin",
+      "demand": {
+        "title": "Galgotias University's Chinese Robot",
+        "views": 186455,
+        "url": "https://youtube.com/shorts/D4fxcACCdEc",
+        "channel": "Professor Of AI",
+        "channelSubs": 400000,
+        "outlier": 0.1
+      },
+      "hook": "This robot dog can see almost everything above the ground at once.",
+      "angle": "Frame 0: a Unitree Go2 trotting toward a staircase, the small lidar under its head turning. Its view fills in as a half-dome of dots over the dog: the steps, a chair, a foot right in front of it. Each leg lifts higher where the dots show a step; the dog climbs. Figures on things: '360° × 90°' on the dome's rim, '5 cm' on a ruler at the dog's nose (closest thing it sees), '45 N·m' on a knee joint's tag. Payoff that moves: the dog steps over an obstacle it only saw in dots. End on the dog at the top, the dome of dots fading back into frame 0: loop. 3D recreation, tagged 'illustration'. Name it as Unitree's Go2; no claims about Galgotias (the demand video's story).",
+      "angle_vs_crowd": "Robot-dog Shorts are news about who showed it (Professor Of AI 186K); none show the dog's own picture of the world.",
+      "why_now": "ai_robots format starts 10 Dec; the Go2 is the robot dog people keep seeing at fairs and in viral clips.",
+      "facts": [
+        {
+          "label": "Horizontal field of view of the Go2's 4D LiDAR L1, in degrees",
+          "value": 360,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Unitree",
+          "url": "https://www.unitree.com/go2/",
+          "fixed": true
+        },
+        {
+          "label": "Vertical field of view of the LiDAR, in degrees",
+          "value": 90,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Unitree",
+          "url": "https://www.unitree.com/go2/",
+          "fixed": true
+        },
+        {
+          "label": "Closest distance it detects, in metres",
+          "value": 0.05,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Unitree",
+          "url": "https://www.unitree.com/go2/",
+          "fixed": true
+        },
+        {
+          "label": "Peak joint torque, in newton-metres (approximately)",
+          "value": 45,
+          "unit": "count",
+          "as_of": "2026-12-09",
+          "source": "Unitree",
+          "url": "https://www.unitree.com/go2/",
+          "fixed": true
+        }
+      ],
+      "verify": [
+        "Read through web search result text on 9 Dec (this session's fetch tool could not reach the host); the fact reviewer confirms each figure on the page.",
+        "unitree.com/go2 (search text): the 4D LiDAR L1 offers '360°x90° hemispherical ultra-wide recognition, super small blind spot and a minimum detection distance as low as 0.05m'; 'Peak Joint Torque Approx. 45N.m'.",
+        "Weight (15 kg) came only from third-party pages: not used."
+      ],
+      "sources": [
+        "https://www.unitree.com/go2/",
+        "https://youtube.com/shorts/D4fxcACCdEc"
+      ],
+      "facets": {
+        "visible": "motion",
+        "users": "few",
+        "scale": "handheld",
+        "odd": true,
+        "era": "now",
+        "anglo": false
+      },
+      "oddity": "A dog that sees the world as a half-dome of laser dots"
+    },
+    {
+      "format": "short",
+      "kind": "evergreen",
+      "currency": "USD",
+      "reach": "global",
+      "templates": [
+        "any"
+      ],
+      "found": "2026-12-18",
+      "expires": "2027-03-18",
+      "status": "new",
+      "priority": "normal",
+      "stories": [
+        "ai_robots"
+      ],
+      "id": "2026-12-18-ocado-grid-bots",
+      "category": "robots",
+      "subject": [
+        "Ocado"
+      ],
+      "title": "How Ocado's robots race on top of a grid of grocery crates, each in its own square, ten moves planned every second",
+      "demand": {
+        "title": "Ocado Intelligent Automation, 600 robot at Modex 2024",
+        "views": 3300000,
+        "url": "https://www.youtube.com/shorts/3aqYLmQYzzQ",
+        "channel": "STIQ Ltd"
+      },
+      "hook": "Hundreds of robots, one grid, and they never crash.",
+      "angle": "Frame 0: a top-down view of a huge metal grid with dozens of box-shaped robots zipping past each other a hand's width apart. Then down into one column: crates stacked under the grid; a robot stops over it, lowers its grabber, lifts a crate up into its own body and drives it to the pick station's edge. Why they never collide: each robot holds only one square at a time and the central system re-plans every robot's next move ten times a second. Figures on things: '10/s' on the control screen's refresh, '1,200' on the pick station's per-hour counter, '17,000' on the fleet board. Payoff that moves: two robots heading for the same square, one stopping a square short while the other passes. End on the top-down swarm, loop. 3D recreation, tagged 'illustration'.",
+      "angle_vs_crowd": "This week: two Ocado Shorts with 27 and 31 views and one about Ocado vans; not crowded. The copies retell 'robots pack groceries'; ours shows the one-square rule that keeps them from crashing.",
+      "why_now": "ai_robots is 2 behind; the Modex Short has 3.3M views and Tom Scott's Ocado video 8M.",
+      "oddity": "A metal floor crawling with hundreds of identical boxes darting past each other with no one steering.",
+      "facets": {
+        "visible": "motion",
+        "users": "many",
+        "scale": "megastructure",
+        "odd": true,
+        "era": "now",
+        "anglo": true
+      },
+      "facts": [
+        {
+          "label": "Bots working across Ocado's warehouses",
+          "value": 17000,
+          "unit": "count",
+          "as_of": "2026-12-18",
+          "source": "Ocado Group",
+          "url": "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe",
+          "latest": true,
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "Totes a fleet can present per station per hour",
+          "value": 1200,
+          "unit": "count",
+          "as_of": "2026-12-18",
+          "source": "Ocado Group",
+          "url": "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe",
+          "latest": true,
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "Times a second the software talks to the bots",
+          "value": 10,
+          "unit": "count",
+          "as_of": "2026-12-18",
+          "source": "Ocado Group",
+          "url": "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe",
+          "fixed": true
+        },
+        {
+          "label": "Kilometres the bots cover together in a year",
+          "value": 153,
+          "unit": "count_million",
+          "as_of": "2026-12-18",
+          "source": "Ocado Group",
+          "url": "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe",
+          "latest": true,
+          "checked": "2026-12-18"
+        }
+      ],
+      "verify": [
+        "Ocado newsroom 'Meet the bots': 'more than 17,000 of these bots'; 'up to 1200 totes/hour per station'; software 'communicates with the bots x10 times a second'; bots 'occupy just one cell on the grid at any given time'; '153m kilometres in a year'.",
+        "No official top speed: never say 4 m/s. Bots dig crates out of a stack: show it as an illustration only if the fact reviewer finds an Ocado source for it."
+      ],
+      "sources": [
+        "https://www.ocadogroup.com/newsroom/stories/meet-the-bots-that-power-ocado-groups-online-grocery-fulfilment-across-the-globe",
+        "https://ocadointelligentautomation.com/systems/robot",
+        "https://www.youtube.com/watch?v=ssZ_8cqfBlE"
+      ]
+    }
+  ]
+}
