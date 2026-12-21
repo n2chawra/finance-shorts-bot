@@ -99,9 +99,11 @@
       "effort": "S",
       "risk": "A topic parked when its format is closed must come back if the owner reopens the format (parked-topics.json keeps it).",
       "metric": "qa_failures",
-      "status": "new",
+      "status": "adopted",
       "route": "adopt",
-      "priority": "normal"
+      "priority": "normal",
+      "adoptedAt": "2026-12-21",
+      "note": "generator/topics.py prune_file: topics no live format can tell go to research/off-mix-topics.json before the cap, and come back when their format reopens (research's own parked-topics.json is never touched)"
     }
   ]
 }

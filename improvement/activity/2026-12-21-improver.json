@@ -1,0 +1,40 @@
+{
+  "agent": "improver",
+  "day": "2026-12-21",
+  "startedAt": "2026-12-21T15:48:49Z",
+  "finishedAt": "2026-12-21T16:13:22Z",
+  "summary": "Every active channel went strict today (owner), so no weekly-loop or category work. Built How Tech's three new study rules as 3D kit pieces and adopted research's prune fix so a strict channel's feed keeps its usable topics.",
+  "decision": "acted",
+  "why": "No Shorts experiment is running (the owner stopped geo-figures-as-quantity-2, tech-figure-close-first and im-claim-hook-2 when testing ended); strict channels take no challenger, no category verdict and no mix change. Open work in my lane: 3 How Tech study rules with kit.lack and no built.json entry (built every run), and one adopt item, kch-prune-count-usable. No owner notes for the improver on any channel.",
+  "findings": [
+    {
+      "title": "All active channels strict; experiments stopped by the owner",
+      "detail": "Geography, How Tech, Naksha Bharat and Kaise Chalta Hai: formats.json strict, no running Shorts test. Disaster Desk (paused): dd-long-title-3d 2 of 4 long a side. Craze & Crash paused."
+    },
+    {
+      "title": "Impact, week of 14 Dec",
+      "detail": "Geography 8 Shorts, median 1,029 views at 48 h, 0.521 stayed; How Tech 8, median 262, 0.601; Naksha Bharat 9, median 1,038, 0.634; Kaise Chalta Hai 8, median 1,203, 0.515."
+    },
+    {
+      "title": "Health: stale 'main's tests fail' on How Tech",
+      "detail": "main is green tonight: Python 1,087 tests, Remotion typecheck and 4,226 tests. It is the old open database notification the auditor already tracks."
+    },
+    {
+      "title": "Usage limit",
+      "detail": "Health on every active channel: video runs failed 2 days on the Pro plan's usage limit; this run kept lean (no full renders)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "How Tech 3D kit: three study pieces",
+      "detail": "remotion/src/three/Studied5.tsx (timing in studied5Geo.ts, tests in remotion/test/studied5.test.ts, sheet StudyPiecesSheet8): ExplodedAssembly (exploded-3d-assembly: parts slide out on one axis over 0.5 s on their own words, axial grid with ticks, alternating labels), MechanicalFailureImpact (mechanical-flaw-demonstration: striker lands on the word, the part breaks into fragments under gravity, shake, flash, dust, callout), CutawayLidReveal (internal-cutaway-reveal: lid hinges open in 0.4 s with a snap, particles circle the inside). Stills checked; recorded in study/built.json.",
+      "branch": "agent/improver/2026-12-21"
+    },
+    {
+      "title": "Topic prune keeps usable topics (Kaise Chalta Hai, all mix channels)",
+      "detail": "generator/topics.py prune_file: unused topics no live format can tell (formats.topic_open false) go to research/off-mix-topics.json before the 30-topic cap and come back when their format reopens; research's own parked-topics.json is never touched. Test added. Proposal kch-prune-count-usable adopted; dry run on today's feed parks 16.",
+      "branch": "agent/improver/2026-12-21",
+      "experiment": "2026-12-21-prune-off-mix-topics"
+    }
+  ]
+}

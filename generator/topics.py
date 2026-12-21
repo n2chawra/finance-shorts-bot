@@ -31,6 +31,9 @@ from .channels import cpath, rel
 # one feed per format: research writes the Shorts one, scout the long one
 FILES = {"short": Path("improvement") / "research" / "topics.json",
          "long": Path("improvement") / "longform" / "topics.json"}
+# topics no live format can tell, set aside by prune_file until their format reopens (kch-prune-count-usable,
+# 2026-12-21); research's own hand-held topics stay in parked-topics.json, which prune never touches
+OFF_MIX = Path("improvement") / "research" / "off-mix-topics.json"
 FILE = FILES["short"]   # the Shorts feed, for messages that name it
 PRIORITIES = ("breaking", "trending", "high", "normal")
 URGENT = ("breaking", "trending")   # must be taken next, and jump the upload queue
@@ -394,13 +397,17 @@ def score(topic: dict, today: str, ctx: dict | None = None) -> float:
     return round(sum(score_parts(topic, today, ctx).values()), 2)
 
 
-def prune(topics: list[dict], entries: list[dict], today: str, keep_per_story: dict[str, int] | None = None) -> tuple[list[dict], list[str]]:
+def prune(topics: list[dict], entries: list[dict], today: str, keep_per_story: dict[str, int] | None = None,
+          usable=None) -> tuple[list[dict], list[str]]:
     """The feed without what can't or shouldn't be used any more, and why each one went.
     Kept always: every topic a video used (shipped videos' fact checks look them up). Dropped: an
     unused topic that expired, was rejected or expired by status, is an evergreen idea older than
     STALE_DAYS, or falls below the best MAX_OPEN open topics by score. `keep_per_story` ({format id: n}, from
     `protected_formats`) keeps each live mixed format's best n open topics past the cap (research,
-    geo-prune-keeps-format-minimum, 2026-12-11: the cap cut every war_contested topic while the mix still asked for it)."""
+    geo-prune-keeps-format-minimum, 2026-12-11: the cap cut every war_contested topic while the mix still asked for it).
+    `usable(topic) -> bool` (from `formats.topic_open`): a topic no plan can use is left out of the cap, so it never
+    pushes a usable one out (research kch-prune-count-usable, 2026-12-21: a strict channel's prune cut five usable
+    topics and kept thirteen whose formats had mix 0); `prune_file` parks those."""
     used = used_ids(entries)
     kept, gone = [], []
     for t in topics:
@@ -420,7 +427,8 @@ def prune(topics: list[dict], entries: list[dict], today: str, keep_per_story: d
         else:
             kept.append(t)
     ctx = context(entries)
-    open_ = sorted((t for t in kept if t["id"] not in used), key=lambda t: score(t, today, ctx), reverse=True)
+    open_ = sorted((t for t in kept if t["id"] not in used and (usable is None or usable(t))),
+                   key=lambda t: score(t, today, ctx), reverse=True)
     safe: set[str] = set()
     for story, n in (keep_per_story or {}).items():
         safe.update(t["id"] for t in [t for t in open_ if story in (t.get("stories") or [])][:n])
@@ -455,10 +463,37 @@ def prune_file(entries: list[dict], today: str, root: Path = ROOT, fmt: str = "s
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
     keep = protected_formats(entries, root) if fmt == "short" else {}
-    kept, gone = prune([t for t in data.get("topics", []) if isinstance(t, dict) and t.get("id")], entries, today, keep)
-    if gone:
+    feed = [t for t in data.get("topics", []) if isinstance(t, dict) and t.get("id")]
+    parked_path = cpath(root, OFF_MIX)
+    parked, extra = [], {"note": "Topics whose every format has mix 0 or sits outside its lanes/fame (generator/topics.py "
+                                  "prune_file); each comes back to the feed when the owner reopens its format."}
+    if fmt == "short":
+        from . import formats as _formats
+        try:
+            old = json.loads(parked_path.read_text(encoding="utf-8")) if parked_path.is_file() else {}
+            parked = old.get("topics", [])
+            extra.update({k: v for k, v in old.items() if k != "topics"})
+        except (ValueError, AttributeError):
+            parked = []
+        usable = lambda t: _formats.topic_open(t, root, fmt)     # noqa: E731
+        ids = {t["id"] for t in feed}
+        back = [t for t in parked if isinstance(t, dict) and t.get("id") and t["id"] not in ids and usable(t)]
+        feed += back                      # the owner reopened its format: it competes again
+        gone_back = {t["id"] for t in back}
+        used = used_ids(entries)
+        moved = [t for t in feed if t["id"] not in used and t.get("status", "new") == "new" and not usable(t)]
+        moved_ids = {t["id"] for t in moved}
+        feed = [t for t in feed if t["id"] not in moved_ids]
+        parked = [t for t in parked if t.get("id") not in gone_back and t.get("id") not in moved_ids] + moved
+    else:
+        back, moved = [], []
+    kept, gone = prune(feed, entries, today, keep)
+    gone += [f"{t['id']}: parked, no live format can tell it ({rel(root, OFF_MIX)})" for t in moved]
+    if gone or back:
         data["topics"] = kept
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if back or moved:
+        parked_path.write_text(json.dumps({**extra, "topics": parked}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return gone
 
 

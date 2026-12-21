@@ -28,6 +28,20 @@
       "proposal": "kch-whoosh-on-match",
       "description": "A one-set channel's transition whoosh plays only on a whip or zoom-through, never on match transitions inside one set (renderer/timeline/build.py whoosh_transitions).",
       "evidence": "v-20261130-71 got five automatic whooshes on match transitions in 42 s; owner 2026-11-29: 'whooshes every 3 seconds make the viewer lose concentration'"
+    },
+    {
+      "id": "2026-12-21-prune-off-mix-topics",
+      "area": "pipeline",
+      "format": "short",
+      "status": "adopted",
+      "startedAt": "2026-12-21",
+      "templates": [
+        "short_story"
+      ],
+      "proposal": "kch-prune-count-usable",
+      "description": "prune-feed parks unused topics whose every format has mix 0 or sits outside its lanes/fame into research/off-mix-topics.json before the 30-topic cap, so they never push a usable topic out; a parked topic returns to the feed once the owner reopens its format.",
+      "evidence": "2026-12-21 prune on kaise-chalta-hai dropped 5 usable topics (Taj minarets, Alang beaching, dragline walk, Janjira gate, sea bridge) while keeping 13 unusable ones; a dry run tonight on the current feed parks 16 off-mix topics.",
+      "metric": "qa_failures"
     }
   ]
 }
