@@ -70,3 +70,4 @@ export * from "./Regera";
 export * from "./Atmos";
 export * from "./SensorShift";
 export * from "./Litho";
+export * from "./Blackbird";

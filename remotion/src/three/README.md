@@ -359,6 +359,15 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    lock ring, `engineGlow`, `drumSee`), `HydraDrum` (the HydraCoup big and cut in half: impeller and turbine vanes at `inSpin`/`outSpin`,
    `oil` fill with swirl particles crossing, `slip` gap glow, `lock` clutch ring), `ToothGear` (a toothed gear facing +z) and `GearStack`
    (a row of small gears), `REGERA` (dimensions). From Koenigsegg's Direct Drive page. Illustrations, not to scale.
+8x. **Blackbird** — `Blackbird.tsx` (2026-12-21, for v-20261221-21): `Blackbird` (an SR-71-shaped spy plane, nose toward +x, wing in
+   y = 0: chines, thin delta wing, two pods at z = ±`BB.podZ` with canted fins; `spike`, `burn`, `cut` opens the near pod, `pod` passes
+   J58Pod props, `air` runs PodAir through it, `podLit` x-rays its outline), `J58Pod` (the J58 pod cut open, inlet lip at x = 0, flow
+   toward +x, radius 1: the sliding spike `spike`/`spikeLit`, the shock cone off its tip `shock`, bypass-door louvres `doors`/`doorLit`,
+   compressor `spin`/`compLit`, the core `dim`/`coreLit`, six bypass tubes `tubes`, afterburner fuel rings `fuel` and flame `burn`, the
+   ejector nozzle, a red back-pressure band `pile`), `PodAir` (round air dots: fast ahead of the lip, bunched past it on `slow`, amber on
+   `hot`, `bypass` share round the core in cyan, `pile` stacks them at the compressor), `ThrustBar3D` (engine slice vs inlet-and-nozzle
+   slice: `fill`, `drain`, `split`, `share`), `Altimeter3D` (needle on `k`), `POD`, `BB`, `spikeTip`. From the NASA Armstrong SR-71 fact
+   sheet. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
