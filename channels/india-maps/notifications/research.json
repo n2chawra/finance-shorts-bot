@@ -32,8 +32,15 @@
    "key": "im-music-locked-to-slot",
    "severity": "info",
    "title": "The music bed is locked to the upload slot, so its effect can't be measured",
-   "detail": "With two beds (tanpura, monsoon), two Shorts a day and the variety rule 'genre not the same as the previous video', every 18:00 Short gets tanpura and every 12:00 Short gets monsoon (26 of 27 so far). The analytics row 'tanpura 1.54x' is just the 18:00 slot. Research queued a third-bed look test (im-third-bed), which breaks the lock without touching the variety rules. generator/variety.py is yours alone, so research didn't propose changing it.",
-   "fix": "1. Nothing to do: the third-bed test will break the lock when its turn comes. 2. If you'd rather keep two beds, you could let the genre alternate by day instead of by video in generator/variety.py (owner-only file)."
+   "detail": "With two beds (tanpura, monsoon), two Shorts a day and the variety rule 'genre not the same as the previous video', every 18:00 Short gets tanpura and every 12:00 Short gets monsoon (26 of 27 so far). The analytics row 'tanpura 1.54x' is just the 18:00 slot. Research had queued a third-bed look test (im-third-bed), but since 21 Dec the channel is strict and no challenger runs, so the lock stays unless you change it. generator/variety.py is yours alone, so research didn't propose changing it.",
+   "fix": "1. Nothing to do if you don't mind the bed following the slot. 2. To break the lock, either let the genre alternate by day instead of by video in generator/variety.py (owner-only file), or add a third bed to channels/india-maps/channel.json → sound yourself (the strict loop runs no look test)."
+  },
+  {
+   "key": "claude-5-6-models",
+   "severity": "info",
+   "title": "Claude Code 2.1.354 makes Opus 5.6 and Sonnet 5.6 the defaults; effort starts at medium",
+   "detail": "Claude Code 2.1.354 (changelog, 22 Dec) adds Opus 5.6 and Sonnet 5.6 and moves saved Opus 5.5 / Sonnet 5.5 picks to them. On the 5.6 models effort starts at medium, and a level saved for 5.5 doesn't carry over. Naksha Bharat's routines (video, spare, research, reviewer) may now run on a different model at a lower effort than before, which can change script and review quality and Pro-plan usage. Research can't see or change routine settings.",
+   "fix": "1. In claude.ai/code, open Scheduled tasks and check each Naksha Bharat routine's model. 2. If you want to stay on Opus 5.5, set the model to claude-opus-5-5 on each routine. 3. If you keep 5.6, watch the next two video runs' QA and story-editor scores on the dashboard; if they drop, set effort back to what you used on 5.5."
   }
  ]
 }
