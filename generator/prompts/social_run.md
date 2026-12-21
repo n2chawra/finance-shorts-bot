@@ -45,9 +45,9 @@ post's subject only if the post doesn't already give the answer away. The answer
 ## 2. One reviewer for the ideas
 
 Spawn **one fresh subagent** with `generator/prompts/social_reviewer.md`, part A, and your ideas (no arguments for them). It
-opens the sources, scores, and returns the verdicts. Take the best post per slot (both at least 8 on average, no part under
-7, different subjects), one quiz and one fact a Page. Short of one? Write up to 3 new ideas for that slot and ask the
-same reviewer once more. Still short: **that slot stays empty. A weak post is worse than none.**
+opens the sources, scores, and returns the verdicts. Take the best post per slot (both at least 7 on average, no part under
+6, different subjects; owner 2026-12-21), one quiz and one fact a Page. Short of one? Write up to 3 new ideas for that slot and ask the
+same reviewer once more. Still short: **that slot stays empty.**
 
 Write each Page's `channels/<slug>/social/<D>.json` exactly as in the contract, `passed: false` for now. `topic` is a
 few plain **English** words naming the subject (the repeat check can't read Hindi). Copy figures unchanged from the source.

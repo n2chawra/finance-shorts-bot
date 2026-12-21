@@ -110,8 +110,8 @@ def test_a_good_day_passes(repo, tmp_path):
     (1, {"caption": "पुल?"}, "characters"), (1, {"caption": "यह पुल बहुत गहरी नींव पर खड़ा है और नदी के नीचे जाता है। #भारत"}, "no question"),
     (1, {"facts": []}, "no facts"), (1, {"facts": [{"claim": "c", "value": 1, "source": "s", "url": "http://x.in", "checked": "2026-12-18"}]}, "https"),
     (1, {"facts": [{"claim": "c", "value": 1, "source": "s", "url": "https://x.in", "checked": "2026-11-18"}]}, "opened"),
-    (1, {"score": {"surprise": 10, "clarity": 10, "share": 6, "mean": 8.7}}, "one part"),
-    (1, {"score": {"surprise": 8, "clarity": 8, "share": 7, "mean": 7.7}}, "needs 8"), (1, {"score": {"surprise": 9, "clarity": 9, "share": 9, "mean": 9.5}}, "mean must be"),
+    (1, {"score": {"surprise": 10, "clarity": 10, "share": 5, "mean": 8.3}}, "one part"),
+    (1, {"score": {"surprise": 7, "clarity": 7, "share": 6, "mean": 6.7}}, "needs 7"), (1, {"score": {"surprise": 9, "clarity": 9, "share": 9, "mean": 9.5}}, "mean must be"),
     (1, {"topic": "पुल की नींव"}, "English words"), (2, {"images": ["S-20261219-kch-2-1.jpg"]}, "3 to 5 slides"),
     (4, {"caption": "x"}, "no caption"), (4, {"quizOf": "S-20261219-kch-3"}, "only the answer"), (5, {}, "quiz Story is missing"),
 ])

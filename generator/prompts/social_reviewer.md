@@ -16,7 +16,7 @@ For every idea:
    - `surprise`: would most people on this Page not have known it? 5 = "fine", 8 = "wait, really?", 10 = told to someone tonight.
    - `clarity`: is the one idea clear from the picture in 2 seconds, on a phone? Two ideas at once is at most 6.
    - `share`: would a person send this to family or friends without being asked? Pride, usefulness or a good argument.
-   If you would scroll past it, its mean is under 8. Most ideas should not reach 8.
+   If you would scroll past it, its mean is under 7.
 3. **Fit.** The Page's language and subject; its topic not one of the used topics (same subject in other words counts); no
    party politics, religion, caste or insult to a state; no engagement bait; a real question people can answer; the quiz has one right
    answer and two believable wrong ones.
@@ -41,7 +41,7 @@ if that isn't the post's idea, it fails. Fail an item for any one of these:
   same question, same three choices, the right one marked.
 - **Bait**: any order to comment, like, share, tag or follow, on the picture or in the caption.
 
-Score what you see now (the same three scores; a good idea drawn weakly scores lower). It passes only with a mean of at least 8, no part
-under 7, and none of the faults above.
+Score what you see now (the same three scores; a good idea drawn weakly scores lower). It passes with a mean of at least 7, no part
+under 6, and none of the faults above (owner, 2026-12-21: was 8 and 7).
 
 Return one JSON list: `[{"id": "...", "passed": true|false, "score": {"surprise","clarity","share","mean"}, "fix": ["what is wrong, where in the picture, what it should be"]}]`.
