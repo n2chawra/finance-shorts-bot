@@ -268,6 +268,37 @@
    "mix": 0
   },
   {
+   "id": "long_famous_machine",
+   "format": "long",
+   "markets": [
+    "global"
+   ],
+   "name": "How a famous machine works inside, every part",
+   "tier": "core",
+   "emotion": "finally seeing every part of a machine everyone knows, working",
+   "hook": "The named machine already cut open and running at frame 0 (the F1 power unit firing, the jet's fan spinning with the casing off), the title's promise as the first line; the route map of its parts by 30 s",
+   "beats": "the machine running, cut open -> the route map: the parts we will open, in order -> one chapter per part, each one deeper (what it does, how it moves, the figure that makes it hard) -> the surprise part at ~70% -> the whole machine running again with every part named -> loop to the first frame",
+   "examples": [
+    {
+     "title": "How a Jet Airliner Works",
+     "views": 19527770,
+     "url": "https://youtube.com/watch?v=NZLbTuBDhJg"
+    },
+    {
+     "title": "How a Formula 1 Race Car Works",
+     "views": 10472448,
+     "url": "https://youtube.com/watch?v=V7707zEX9X4"
+    },
+    {
+     "title": "Insane Engineering Of The Saturn F-1 Engine",
+     "views": 1279150,
+     "url": "https://youtube.com/watch?v=Z37MdvcSaFY"
+    }
+   ],
+   "_why": "owner 2026-12-21: the channel's Shorts audience watches famous named machines (Koenigsegg 2,245, Paris Metro 1,790, Maglev 1,460 views) while its AI and network longs got 1-58 views; in the 17 Dec market scan the machine longs (Inside the Formula 1 Engine 19K, McLaren MP4/4 engine 5.7K) beat the other tech longs (median 1.4K). Examples read from YouTube search pages on 2026-12-21. Warning from the same pages: anonymous 'How It Works (3D Animation)' copies sit at 15-18 views, so the machine must be famous and named.",
+   "rules": "A famous, named machine people already know (an F1 power unit, Koenigsegg's Regera, Ducati's Desmo, the GE9X, the Shinkansen or a maglev, Falcon 9's landing legs and grid fins, Super Heavy's Raptors): its brand or model in the title and on the cover, cut open in 3D, part by part, every part moving on screen. Never a generic or anonymous machine. Every figure a sourced fact or computed by code."
+  },
+  {
    "id": "inside_when_you",
    "format": "long",
    "markets": [
@@ -295,7 +326,8 @@
      "url": "https://youtube.com/watch?v=9kM3mnxrMMM"
     }
    ],
-   "_why": "chips-and-hardware long: median 132K, 20% hits, 4 channels in 30 days; a 12.7K-sub channel reached 1.02M"
+   "_why": "chips-and-hardware long: median 132K, 20% hits, 4 channels in 30 days; a 12.7K-sub channel reached 1.02M",
+   "rules": "Owner 2026-12-21: only physical things you can see move inside (a keyboard key, a phone screen, a camera, a nuclear reactor, an electron microscope); never an AI, chip-signal or network topic. The thing in the title is the cover's main picture."
   },
   {
    "id": "how_ai_works",
@@ -320,7 +352,9 @@
      "url": "https://youtube.com/watch?v=oBKrR3i6jWM"
     }
    ],
-   "_why": "ai-how-it-works long: 34% hits, 3 channels in 30 days (a gap), rising 11.4x; viewers ask for the hardware-to-answer step"
+   "_why": "ai-how-it-works long: 34% hits, 3 channels in 30 days (a gap), rising 11.4x; viewers ask for the hardware-to-answer step",
+   "retired": true,
+   "retiredWhy": "owner 2026-12-21: AI and network longs got 1-58 views (ChatGPT 4, AI power and water 1, Starlink 13, sea cable 58); the channel's viewers come for machines"
   },
   {
    "id": "how_network_works",
@@ -345,7 +379,9 @@
      "url": "https://youtube.com/watch?v=DW-aL_MiUz4"
     }
    ],
-   "_why": "internet-and-networks long: 32% hits, 1 channel in 30 days (a gap); thin data (15 videos)"
+   "_why": "internet-and-networks long: 32% hits, 1 channel in 30 days (a gap); thin data (15 videos)",
+   "retired": true,
+   "retiredWhy": "owner 2026-12-21: AI and network longs got 1-58 views (ChatGPT 4, AI power and water 1, Starlink 13, sea cable 58); the channel's viewers come for machines"
   }
  ],
  "strict": {
@@ -354,5 +390,12 @@
   "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix.",
   "picks": "machine_works: famous named machines (Paris Metro 1,790, Maglev 1,460, Crossrail 1,450; the market's breakouts are machines cut open); tech_icons: famous brand hardware (Koenigsegg 2,245, IBM hard drive 1,533 and the best Facebook Reel). Dropped ai_robots (3 of 3 under 200 views), gadget_inside, invention_story, zoom_inside.",
   "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
+ },
+ "longRotation": {
+  "formats": [
+   "long_famous_machine",
+   "inside_when_you"
+  ],
+  "note": "owner 2026-12-21: 2 long videos a week (Wed, Sat), a famous machine and an inside-when-you on a physical thing in turn (generator/formats.py long_due); the rule steps aside when no due format has an open topic in longform/topics.json"
  }
 }

@@ -185,14 +185,16 @@ in play and the places change. Two videos in a row never open on the same pictur
 
 ## Long videos (owner, 2026-12-08)
 
-Three long videos a week, **240-360 s** (4-6 min; about 185 words a minute: **750-1,050 words in 45-65 beats**, a beat
-3-6 s), one of each long format in turn (`state --format long` → `long_formats_due`: tell the first `due` one). Only the
+**Two long videos a week** (owner, 2026-12-21; was three), out Tue and Sat, **240-360 s** (4-6 min; about 185 words a
+minute: **750-1,050 words in 45-65 beats**, a beat 3-6 s), `long_elimination` and `long_world_rule` alternating
+(`state --format long` → `long_formats_due`: tell the first `due` one). `long_map_history` is dropped (owner, 2026-12-21:
+Mexico, Poland and Malaysia got 20-83 views, 2 of 3 topics killed; Mexico lost 21% at 4 s on old-history setup). Only the
 families most proven in `research/long-2026-12-08.md`. 1920×1080, the same flat kit and the same look as the Shorts:
 **close shots on the place** (a region, a border, a coast), big labels, flags and small characters on the map; a
 whole-world frame only to set up or pay off a round, never held past 4 s. Something new every 1.8 s
 (`motion.maxGapSec`), a new picture every 3-6 s, a recap-and-tease every 2 minutes or so.
 
-Rules for all three:
+Rules for both long formats:
 - **Real data only.** Every value a round, a size or a date rests on is a sourced fact or a sourced table (the topic's
   `facts` and `tables`: World Bank, CIA World Factbook final edition, UN, Natural Earth, Britannica, official
   histories), and every deletion, size, share and difference is computed by code from it. A table's figure that goes
@@ -204,14 +206,20 @@ Rules for all three:
   plan sets `topic.conflict: true` (and `topic.claims` for a disputed area).
 - `topic.map_answer` names what the map shows (check-plan), as for a Short.
 - **Title**: 40-65 characters, the words people search (the topic's `search`; check-plan's long-title rule), never a
-  title copied from the scan or a reference ("If a Line Touches Your Country…" is theirs). **Thumbnail**: the changed
-  world map (or the country's changed outline) filling the frame, readable at phone size: the one country that matters
-  in a strong colour, the rest muted; 1-3 huge words that add to the title; at most one face, reacting.
+  title copied from the scan or a reference ("If a Line Touches Your Country…" is theirs). **Thumbnail** (owner,
+  2026-12-21, the long_story README's "The cover names the thing"): the thing the title names is the picture, the
+  survivor country's map (or the changed world map) filling the frame, readable at phone size: the one country that
+  matters in a bright colour on a contrasting ground, the rest muted; 2-4 huge words that complete or answer the title's
+  promise in plain words ("ONLY CHINA SURVIVES?"; our best, "SAVED BY EVEREST", 3.4% on 5,320 impressions), never a riddle
+  word; at most one face, reacting; title and cover one promise, not the same words.
+- **The first 30 seconds** (owner, 2026-12-21; only 26-45% were still watching at 30 s): frame 0 shows the result (the
+  survivor's map with a "?", the changed world), the first line is the title's promise, no history or setup before 30 s,
+  and by 30 s the rounds or the region checklist are on screen.
 - **Payoff** near the end is the most surprising computed result or dated fact; the last line loops to the first frame.
 - **Stop rule** (formats.json `longStop`): a long video under 1,000 impressions or 3% click-through at 7 days kills its
-  topic and angle; if none of the first 4 reaches 2,000 views at 7 days, long videos pause and the owner is told.
+  topic and angle. The pause (none of the first 4 past 2,000 views at 7 days) is off since 2026-12-21 (owner: 2 a week go on).
 
-Rules for all three, from the 12 Dec study (`style-study/2026-12-12-long-references.md`; owner, 2026-12-12):
+Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.md`; owner, 2026-12-12):
 - **Cold open, then the promise.** The first 5-8 s preview the 2-3 most extreme sourced payoffs of the video, then the
   question, then the promise ("15 rounds, 1 survives" / "6 eras" / "every region, one rule"), all within ~15 s. Figures only
   from placeholders; each preview is a result the video later computes. This replaces the "first 5 seconds" picture below
@@ -257,7 +265,7 @@ Rules for all three, from the 12 Dec study (`style-study/2026-12-12-long-referen
 - **Rule choice:** one sourced, measured value per country that nobody in the scan used this month (not McDonald's,
   TikTok, Facebook, Starbucks, YouTube, population or the same clock).
 
-### How the borders got their shape (`long_map_history`)
+### How the borders got their shape (`long_map_history`; dropped 2026-12-21, owner: no new videos, kept for old ones)
 - **First 5 seconds:** today's outline of the country, its strangest past outline laid over it, the year counter
   already moving: "Poland's borders have moved hundreds of kilometres. Here is every step."
 - **Beats:** one dated step per beat or two on a year slider (a union, a treaty, a partition, a sale), each year a

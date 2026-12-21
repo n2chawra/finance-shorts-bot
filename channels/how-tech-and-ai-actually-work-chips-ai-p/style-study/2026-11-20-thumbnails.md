@@ -6,6 +6,15 @@ playbook the Studio agent and the thumbnail reviewer follow for this channel. It
 `agents/studio.md` or the long_story README. Where those rules assume a cartoon cast (Paisa
 Panchayat), the channel rules here take over for this channel (section 2.4).
 
+**Overridden where they differ (owner, 2026-12-21)**: our 10 long videos got 0.7–1.6% click-through on this playbook
+("GHOST KEYS" 0.9%, "SECRETLY TWO" 0.7%). The long_story README's "The cover names the thing" wins over sections 2.1-2.5:
+the thing the title names is the main picture, big and recognisable on a phone (the keyboard cut open with the key going
+down, the F1 engine); 2–4 words that complete or answer the title's promise in plain words ("1 KEY = 3 SIGNALS"), never a
+riddle word ("GHOST KEYS", "SECRETLY TWO", "HIDDEN GRID"), so rule 12 and "never the answer" no longer hold; the subject
+lit bright on a contrasting ground, never dark-on-dark with a generic glow (rule 3's dark stage only when the subject stays
+bright against it); at most one character or face; title and cover one promise, not the same words. Score covers on these
+five points first.
+
 **What I looked at** (built-in browser, viewed and not downloaded): about 60 thumbnails on the
 channel pages of Branch Education, Silicon Up Close, Asianometry, ColdFusion, Veritasium, Real
 Engineering, The Engineering Mindset, Kurzgesagt, TechAltar, Wendover and Ben Eater. I also read the

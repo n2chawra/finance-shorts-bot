@@ -44,8 +44,14 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
   the score keeps learning.
 - **Every topic carries an `oddity`**: what looks wrong in frame 0 (a metro on rubber tyres, a train
   floating above its track). The first frame shows it.
-- **Topic kinds (long):** what happens inside X when you Y (2 in 4), how AI actually works (1 in 4), how
-  the internet's hidden machinery works (1 in 4).
+- **Topic kinds (long)** (owner, 2026-12-21; 2 a week, out Wed and Sat, was 3): `long_famous_machine` ("How a famous
+  machine works inside, every part": a named vehicle, engine, aircraft, train or rocket people know, e.g. an F1 power
+  unit, a Koenigsegg, the Ducati Desmo, the GE9X, the Shinkansen or a maglev, a Falcon 9 landing, cut open in 3D part by
+  part) alternating with `inside_when_you` (what happens inside X when you Y), limited to physical things you can see
+  move. No AI, chip-signal or network long video: `how_ai_works` and `how_network_works` are retired for long (AI, chip
+  and network longs 1–48 views; the electron microscope 175 and the keyboard 135 did best; our Shorts audience watches
+  famous machines, Koenigsegg 2,245, Paris Metro 1,790; in the scan the machine longs, "Inside the Formula 1 Engine: How
+  It Works (3D Animation)" 19K and the McLaren MP4/4 engine 5.7K, beat the other tech longs, median 1.4K).
 - **True:** every figure is a sourced fact (transistor counts, sizes, speeds, energy, dates) or computed
   from one by code. Comparisons ("as many as the stars in 300 galaxies") are computed from sourced figures.
 
@@ -68,6 +74,14 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
 - **Long: 7–8 minutes** (owner, 2026-11-18), about 155 words a minute. A big comparison within 10 s; a route map of the
   video by 60 s; 7–10 chapters of 40–145 s, each one scale deeper or one new part; a surprise at about 70%;
   climb back out to the opening action and loop to the first line. Chapter cards between chapters.
+- **Long, the first 30 seconds** (owner, 2026-12-21; the long_story README's "The cover names the thing"): frame 0 is the
+  machine already cut open and running in cutaway, the first line is the title's promise, no history, setup or "in this
+  video" before 30 s, and the route map of the chapters is on screen by 30 s (sooner than the 60 s above).
+- **Long, the cover** (owner, 2026-12-21; click-through was 0.7–1.6%, "GHOST KEYS" 0.9%, "SECRETLY TWO" 0.7%): the thing
+  the title names is the main picture, big and recognisable on a phone (the keyboard cut open with the key going down, the
+  F1 engine), lit bright on a contrasting ground, never dark-on-dark with a generic glow; 2–4 words that complete or answer
+  the title's promise in plain words ("1 KEY = 3 SIGNALS"), never a riddle word ("GHOST KEYS", "SECRETLY TWO", "HIDDEN
+  GRID"); title and cover one promise, not the same words. This wins over `style-study/2026-11-20-thumbnails.md`.
 
 ## The look (3D)
 

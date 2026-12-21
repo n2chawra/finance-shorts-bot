@@ -855,16 +855,17 @@
           "durationSec": 592
         }
       ],
-      "_why": "long-2026-12-08.md: 'Evolution of [country]' 18 videos, 16 past 10K, 12 past 100K, median 158K; mostly one channel (Map Empire, 13) and its videos run to an invented year 10000: ours stop at today, which may be weaker"
+      "_why": "long-2026-12-08.md: 'Evolution of [country]' 18 videos, 16 past 10K, 12 past 100K, median 158K; mostly one channel (Map Empire, 13) and its videos run to an invented year 10000: ours stop at today, which may be weaker",
+      "retired": true,
+      "retiredWhy": "owner 2026-12-21: dropped; map-history longs got 20-83 views and 2.2-3.5% click-through, 2 of 3 topics killed by the long stop rule"
     }
   ],
   "longRotation": {
     "formats": [
       "long_elimination",
-      "long_world_rule",
-      "long_map_history"
+      "long_world_rule"
     ],
-    "note": "owner 2026-12-08: 3 long videos a week, one of each format in turn: a long format told in the last 2 long videos is not due (generator/formats.py long_due); the rule steps aside when no due format has an open topic in longform/topics.json"
+    "note": "owner 2026-12-08: 3 long videos a week, one of each format in turn: a long format told in the last 2 long videos is not due (generator/formats.py long_due); the rule steps aside when no due format has an open topic in longform/topics.json Owner 2026-12-21: 2 long videos a week, long_elimination and long_world_rule in turn; long_map_history dropped (Mexico, Poland, Malaysia 20-83 views, 2 of 3 topics killed by the stop rule)."
   },
   "longStop": {
     "days": 7,
@@ -873,9 +874,10 @@
     "first": 4,
     "minViews7d": 2000,
     "reachGraceDays": 7,
-    "override": false,
+    "override": true,
     "since": "2026-12-08",
-    "note": "owner 2026-12-08 (research/long-2026-12-08.md): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic (scout never proposes that format's same angle again); if none of the channel's first 4 long videos passes 2,000 views at 7 days, long videos pause and the owner gets one notification (generator/formats.py long_stop). The owner resumes with override: true."
+    "note": "owner 2026-12-08 (research/long-2026-12-08.md): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic (scout never proposes that format's same angle again); if none of the channel's first 4 long videos passes 2,000 views at 7 days, long videos pause and the owner gets one notification (generator/formats.py long_stop). The owner resumes with override: true.",
+    "overrideWhy": "owner 2026-12-21: long videos continue at 2 a week; a flop still kills its topic and angle, but the first-4 pause is off"
   },
   "strict": {
     "since": "2026-12-21",

@@ -204,6 +204,11 @@ fix any beat near a limit as well.
   the event's common name ("bp texas city refinery explosion"); the title says it, the event by its noun
   ("Inside the Texas City Refinery Explosion"), then the curiosity; an event's thumbnail shows the event (the
   fireball, the collapse), never a gauge or screen as the subject. check-plan and the thumbnail spec check fail both.
+- **A long cover names the thing; the first 30 s deliver it** (owner, 2026-12-21: click-through 0.7–1.6% on "GHOST KEYS"
+  and "SECRETLY TWO", 26–45% left at 30 s). The cover's main picture is the thing the title names, big and bright on a
+  contrasting ground, with 2–4 plain words that complete or answer the title's promise, never a riddle word; frame 0 is
+  the result or the machine cut open and moving, the first line is the title's promise, no history or setup before 30 s,
+  the route map of the chapters by 30 s (`long_story` README "The cover names the thing"). QA rejects either.
 - **A long video's camera zooms only when the line needs it** (owner, 2026-11-24, L-20261124-21: "too many zoom in and zoom outs"). That video changed shot size every 1.3 s; `lint` and the render now fail a long video under one size change per 5 s on average or with more than 3 zooms in and straight back out inside 4 s. Hold a size for the idea and drift, pan or orbit inside it.
 - **A long hook shows the everyday thing before the machine** (owner, 2026-11-24, same video): the phone, then its chip, then the system that made it, each on its word (`long_story` README, Hook).
 - **Water moves like water** (owner, 2026-11-25, v-20261125-12): a flood, sea or rising water is `MapWater` (wavy front, foam, ripples, lapping shore), never a flat shape that scales up (`generator/prompts/director.md`).

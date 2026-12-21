@@ -3,7 +3,7 @@
 **What it is.** A YouTube channel that shows how the technology people use every day actually works, all
 the way down: machines, vehicles and everyday mechanisms, chips, AI, phones, the internet and data centres. Every video
 is a 3D animated explainer: a lit object on a dark stage, opened up, taken apart and zoomed into until the
-mechanism is visible. Long-first: long videos ("what happens inside X when you Y") on chips, AI and the internet; Shorts
+mechanism is visible. Long-first: long videos on famous machines and physical things you can see move (owner, 2026-12-21; was chips, AI and the internet); Shorts
 on machines and vehicles, AI and robots you can watch move, phones, gadgets and consoles, and famous tech
 hardware, always with the part that moves on screen (owner, 2026-12-09).
 
@@ -21,9 +21,11 @@ car key, a zipper, a lock); and famous tech hardware, a brand with a moving part
 catch and Starship, ASML, Apple, Tesla, Sony). The thing explained moves on screen, never a pure invisible
 signal. **Final since 2026-12-21** (owner; strict): only famous machines (8 in 14) and famous tech hardware (6 in
 14) get Shorts; AI and robots and gadgets inside are off.
-Long videos: how chips and computers work and how they are made; how AI models turn a question into an
-answer, on real hardware, and what that costs; how the internet's physical machinery works (cables,
-satellites, wifi, data centres); how big machines (power plants, EVs, rockets) work. Within each Shorts format
+Long videos (owner, 2026-12-21; 2 a week, out Wed and Sat): how a famous machine works inside, every part
+(`long_famous_machine`: a named vehicle, engine, aircraft, train or rocket people know, cut open in 3D part by part),
+alternating with what happens inside a physical thing you can see move when you use it (`inside_when_you`). No AI,
+chip-signal or network long videos any more (`how_ai_works`, `how_network_works` retired for long: 1–48 views, while
+our Shorts audience watches famous machines). Within each Shorts format
 the topic score learns from our own Shorts which topics work.
 
 **What it never covers.** Product reviews or buying advice; hacking or bypass how-tos; AI hype stated as

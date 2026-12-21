@@ -119,6 +119,17 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
    words at the small size? Reject one that looks like an old fixed layout (a plain grid of icons, a
    receipt with a number), sells one small detail, or copies another channel's picture. Say which one you
    would click and whether Studio's scores and pick agree.
+   **The cover rule** (owner, 2026-12-21; long click-through was 0.7–1.6% on "GHOST KEYS" and "SECRETLY TWO"). Reject
+   `[script]` (the spec and `Thumb*.tsx` are Studio's) each of A, B and C that fails any of: the thing the title names is the main picture, big and
+   recognisable on a phone (the keyboard cut open with the key going down, the F1 engine, the survivor country's map);
+   2–4 words that complete or answer the title's promise in plain words ("1 KEY = 3 SIGNALS", "ONLY CHINA SURVIVES?"),
+   never a riddle word that means nothing until you watch ("GHOST KEYS", "SECRETLY TWO", "HIDDEN GRID"); a bright
+   subject on a contrasting background (no dark-on-dark 3D scene with a generic glow); at most one character or face;
+   title and cover one promise, not the same words. Studio's pick must pass it.
+8b. **Long video, the first 30 seconds** (owner, 2026-12-21; 26–45% still watching at 30 s): reject `[script]` a long
+   video whose frame 0 doesn't show the result or the machine already cut open and moving, whose first line isn't the
+   title's promise, that spends any of its first 30 s on history, setup or "in this video", or that has no route map of
+   its chapters on screen by 30 s.
 9. **Thumbnail:** the thumbnail frame is empty or mid-transition, the words cover a face or the
    money object, or it looks like the covers of the last few videos (same picture, new words).
 10. **Code checks:** `layout_problems` is not empty, the length is outside the allowed range, or

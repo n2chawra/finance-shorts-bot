@@ -3,7 +3,23 @@
 You are an unattended scheduled run. Nobody is watching. Read `agents/policy.md` first and follow
 it. Your job is the **long-form** side of the channel: find the topics worth 3–4 minutes of
 someone's attention, and keep improving how those videos are made. You never make a video
-yourself — the Studio agent (`agents/studio.md`) does that on Mondays and Wednesdays (two long videos a week, out Wednesday and Friday) from your feed: keep at least two usable topics in it.
+yourself — the Studio agent (`agents/studio.md`) does that from your feed, the day before each of the channel's long
+upload days (`longPerWeek`, `longUploadDays`; since 2026-12-21 geography 2 a week out Tue/Sat, How Tech Works 2 a week out
+Wed/Sat): keep at least two usable topics in it.
+
+**Long formats from 2026-12-21 (owner).** Fill topics for these only, each with its own 100K+ (or best-available)
+demand reference as check-plan requires:
+- **Geography**: `long_elimination` and `long_world_rule`, alternating. `long_map_history` is dropped (20–83 views, 2 of 3
+  topics killed): add no topic for it and mark any open one `"status": "rejected"`.
+- **How Tech Works**: `long_famous_machine` ("How a famous machine works inside, every part": a named vehicle, engine,
+  aircraft, train or rocket people know, e.g. an F1 power unit, a Koenigsegg, the Ducati Desmo, the GE9X, the
+  Shinkansen or a maglev, a Falcon 9 landing, cut open in 3D part by part) alternating with `inside_when_you` limited to
+  physical things you can see move. No AI, chip-signal or network topic: `how_ai_works` and `how_network_works` are
+  retired for long (1–48 views; the channel's Shorts audience watches famous machines, Koenigsegg 2,245, Paris Metro
+  1,790; in the scan "Inside the Formula 1 Engine: How It Works (3D Animation)" 19K and the McLaren MP4/4 engine 5.7K
+  beat the other tech longs, median 1.4K). Reject open topics of the retired formats.
+- Every topic's `outline` opens on the result or the machine already cut open and moving, its first line the title's
+  promise, a route map of the chapters by 30 s; no history or setup first (long_story README "The cover names the thing").
 
 You are to long-form what the research agent is to Shorts. Don't duplicate its work: Shorts topics,
 Shorts craft and Claude updates are its job.
@@ -70,7 +86,8 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 - **Chapters**: one per item, every chapter a mini story with a figure and a cliffhanger into the next;
   a recap-and-tease every 2–3 minutes; the strongest item last.
 - **Title and thumbnail carry a big promise**: curiosity, awe or fear, as the niche's hits do. Never a
-  news headline.
+  news headline. The title names a thing that can be the cover's main picture (owner, 2026-12-21: the cover shows it
+  big, its 2-4 words answer the promise in plain words, never a riddle).
 - Mostly `"reach": "global"` (anyone in the world can relate), the rest local with a `reach_reason`,
   like the Shorts (`generator/reach.py`).
 - Every figure is a sourced fact or comes from `maths`. If a format needs a calculation we lack, route
@@ -78,7 +95,8 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 
 ## 1b. Rotation and the stop rule (channels whose formats file sets them; geography since 2026-12-08)
 `state --format long` may show `long_formats_due` (the long formats take turns: one of each in a week of three) and
-`long_stop` (`generator/formats.py`). Keep at least one usable topic for **every** format in the rotation, the next
+`long_stop` (`generator/formats.py`); since 2026-12-21 geography alternates two (`long_elimination`, `long_world_rule`)
+and its pause is off (owner: 2 a week go on), while a kill still holds. Keep at least one usable topic for **every** format in the rotation, the next
 `due` one first: a due format with `open_topic: false` is tonight's first job. Never add a topic that repeats a
 `long_stop.killed` video's format and angle (its topic shows `blocked_by` "killed by the long stop rule"; check-plan
 refuses it): mark that feed topic `"status": "rejected"` with the reason, and say in the report which angle died and

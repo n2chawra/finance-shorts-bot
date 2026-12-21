@@ -536,3 +536,10 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   `machine_works` 8 (revived), `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4;
   Kaise Chalta Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2; every other format 0. Paused channels and
   long videos unchanged.
+- 2026-12-21: **Long videos reset** (owner; How Tech longs 0.7–1.6% click-through, geography 2.2–4.0% and 26–45% left at
+  30 s, views only from related videos and subscribers). Geography and How Tech make 2 a week (Tue/Sat, Wed/Sat; was 3).
+  Geography alternates `long_elimination` and `long_world_rule` (`long_map_history` dropped; the long stop pause is off,
+  kills stay); How Tech alternates the new `long_famous_machine` with `inside_when_you` on visible moving things
+  (`how_ai_works`, `how_network_works` retired for long). Cover rule (the named thing big, 2–4 plain words that answer the
+  title, no riddle words, bright on contrast) and first-30-seconds rule in the long_story README, Studio, Scout, QA, the
+  checklist and both channels' recipes; Studio asks the owner to link each new long from 2–3 Shorts on its subject.
