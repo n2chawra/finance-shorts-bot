@@ -1,0 +1,22 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-22",
+  "startedAt": "2026-12-21T15:32:53Z",
+  "finishedAt": "2026-12-21T15:42:28Z",
+  "summary": "Main is green and the data audit has no real problem. Routines are running again after the usage limit, so that notification is closed. Wrote 4 video analyses, the Monday channel summaries and the picture tally for all six channels.",
+  "decision": "nothing",
+  "why": "No data or code bugs: the one audit warning is YouTube removing invalid views on a Disaster Desk Short, and a review of the renderer and workers code found nothing new. Refactor candidates were touched on main within 3 days.",
+  "findings": [
+    {"title": "Usage limit over", "detail": "Video runs made Shorts on every active channel on 21 Dec (Geography 3, How Tech 1, India Maps 2, Kaise Chalta Hai 2); usage-limit-routines resolved."},
+    {"title": "Disaster Desk: dashboard 795 to 790 views", "detail": "Matches YouTube's own count (791) after it removed invalid views; not a code bug."},
+    {"title": "Geography v-20261218-12 got no Shorts-feed views", "detail": "24 views, 100% from search, after nearly 3 days (median 1,030): worth checking in Studio that it shows as a Short."},
+    {"title": "How Tech: ocean palette holds 10.5 points under the rest", "detail": "17.9% held after the hook (5 Shorts) vs 28.4% (29): named worst for the improver to retire."}
+  ],
+  "changes": [
+    {"title": "4 video analyses", "detail": "Geography 2, How Tech 2 (Shorts and long videos published 17-19 Dec).", "branch": "agent/auditor/2026-12-22"},
+    {"title": "Channel summaries and picture tally", "detail": "analysis/channel.json and pictures.json rewritten on all six channels; one look challenger for paused Craze & Crash.", "branch": "agent/auditor/2026-12-22"},
+    {"title": "Notifications", "detail": "usage-limit-routines resolved on Geography, How Tech, India Maps and Kaise Chalta Hai.", "branch": "agent/auditor/2026-12-22"}
+  ],
+  "nextCheck": "2026-12-23",
+  "links": [{"label": "Report", "url": "improvement/auditor/2026-12-22.md"}]
+}
