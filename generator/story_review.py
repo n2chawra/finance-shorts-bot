@@ -57,7 +57,9 @@ EARLIEST_ANSWER = 3   # 0-based beat index: the hook's question is never answere
 # The two worst (35%) showed the answer on frame 0 (AMERICA already spelled, Chile already lying across the US); the
 # next showed the odd thing late or small (the Great Wall's "?" at 3.3 s, Iceland's island a blot). `first_ten.frame0`
 # says what frame 0 shows and `first_ten.oddity` the hook's words that name the odd thing, which start within its
-# first ODDITY_BY words (lesson 2: no aside before the oddity).
+# first ODDITY_BY words (lesson 2: no aside before the oddity). A channel may tighten it with `firstTenOddityBy` in
+# its channel.json: Naksha Bharat uses 4 (Hindi puts the verb last, so its hooks kept the surprise for the end of the
+# sentence, at 3-4 s; its best hook, "चिली भारत से लंबा है…", 70% stayed, says it in four words).
 ODDITY_BY = 5
 
 
@@ -259,8 +261,13 @@ def earliest_answer(beats: list[str]) -> int:
     return max(EARLIEST_ANSWER, len(beats) // 2)
 
 
+_PUNCT = ".,!?;:\"'“”‘’()[]—–-…।॥"
+
+
 def _words(text: str) -> list[str]:
-    return re.findall(r"[\w{}'’-]+", text.lower())
+    """The line's words, lower-cased, punctuation stripped (split on spaces: a regex \\w would cut Devanagari words
+    apart at their vowel signs)."""
+    return [w for w in (t.strip(_PUNCT) for t in text.lower().split()) if w]
 
 
 def oddity_at(hook_line: str, oddity: str) -> int | None:
@@ -271,7 +278,14 @@ def oddity_at(hook_line: str, oddity: str) -> int | None:
     return next((i for i in range(len(line) - len(odd) + 1) if line[i:i + len(odd)] == odd), None)
 
 
-def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = None) -> list[str]:
+def oddity_by(root: Path = ROOT) -> int:
+    """The word the hook's odd thing must start before: the channel's `firstTenOddityBy`, else ODDITY_BY."""
+    from . import pack
+    v = pack.load(root=root).get("firstTenOddityBy")
+    return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= ODDITY_BY else ODDITY_BY
+
+
+def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = None, by: int = ODDITY_BY) -> list[str]:
     """What is wrong with story.json's `first_ten` for a script with these beat ids (empty: valid).
 
         "first_ten": {"frame0": "what frame 0 shows: the odd thing, biggest on screen, its answer not shown",
@@ -296,8 +310,8 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
         at = oddity_at(hook_line, odd)
         if at is None:
             out.append(f"first_ten.oddity {odd!r} is not in the hook's line {hook_line!r}: quote its own words")
-        elif at >= ODDITY_BY:
-            out.append(f"the hook names its odd thing ({odd!r}) at word {at + 1}: say it within the first {ODDITY_BY} "
+        elif at >= by:
+            out.append(f"the hook names its odd thing ({odd!r}) at word {at + 1}: say it within the first {by} "
                        f"words, with no aside before it ({where})")
     if not _text(ft.get("question")):
         out.append("first_ten.question must say the one question the hook leaves open")
@@ -375,7 +389,7 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
             beats = _script_beats(vid, root)
             out += validate(data, beats)
             if first_ten_on(vid, root):
-                out += validate_first_ten(data, beats, _hook_line(vid, root))
+                out += validate_first_ten(data, beats, _hook_line(vid, root), oddity_by(root))
     try:
         ang = load_angles(vid, root)
     except (OSError, ValueError) as e:

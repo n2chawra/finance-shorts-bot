@@ -259,3 +259,16 @@ def test_the_hook_names_its_odd_thing_first_and_frame_0_is_described() -> None:
     assert sr.oddity_at("Sideways, Chile nearly spans the United States.", "chile nearly spans") == 1
     out = " | ".join(sr.validate_first_ten(ten_report(frame0="", oddity=" "), BEATS, hook))
     assert "first_ten.frame0" in out and "first_ten.oddity must quote" in out
+
+
+def test_a_channel_can_ask_for_the_odd_thing_sooner(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    from generator import pack
+    hook = "महाराष्ट्र के पास कानून का दूसरा सदन है"
+    rep = ten_report(oddity="का दूसरा सदन")                                # word 5
+    assert sr.validate_first_ten(rep, BEATS, hook) == []                   # the default allows word 5
+    assert any("within the first 4 words" in p for p in sr.validate_first_ten(rep, BEATS, hook, 4))
+    assert sr.oddity_by(root) == sr.ODDITY_BY
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenOddityBy": 4})
+    assert sr.oddity_by(root) == 4
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenOddityBy": 9})
+    assert sr.oddity_by(root) == sr.ODDITY_BY                              # never looser than the default

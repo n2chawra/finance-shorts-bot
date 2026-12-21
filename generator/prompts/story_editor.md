@@ -128,7 +128,9 @@ them left between 4 and 10 s**, on beat 2, then the curve went flat. Hook length
 explain it. What beat 2 did with the hook's question did. Beat 2s that moved the question kept 75% of the 4 s
 audience at 10 s. Beat 2s that didn't kept 68%: that was 35 of the 59, including all 9 of the worst. Our own scores
 of 8 didn't catch it. So before the seven dimensions, run this test on beats 1–3, as a stranger who has just
-stopped scrolling:
+stopped scrolling. The examples below are The Why Atlas's; the channel's `prompts/recipe.md` "The first ten seconds"
+adds its own rules and examples, and where they differ the channel's win (Naksha Bharat: the odd thing in the first 4
+words, at most two names, no spoken year or long figure in beat 2):
 
 0. **The first second.** Before any of this, 45% of the people the feed showed our Shorts to swiped away at once
    (stayed 55%). Picture frame 0 with the sound off, then hear the first five words:

@@ -3,6 +3,9 @@
 Each lesson is a mistake that cost viewers, written by the reviewer (agents/reviewer.md) from where viewers
 left. The writer follows them and QA enforces them. A new channel starts with channel #1's general ones.
 
+The hook, frame 0 and beat 2 lessons are gates since 21 Dec 2026 (owner): the story editor's `first_ten`
+(`generator/story_review.py`), this channel's `prompts/director.md` and QA check 6c. Lessons alone kept repeating.
+
 ## 1. The second beat stays on the thing the hook asked about (2 Dec 2026; raised 5 Dec and 16 Dec; first repeat after it was written)
 Seen in:
 - v-20261129-62 (Kerala to Keralam; stayed 60.0%, made after the first-answer lesson) lost 36.1% at 5.2 s, the steepest drop

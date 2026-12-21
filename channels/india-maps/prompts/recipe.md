@@ -72,10 +72,66 @@ pillars, no school or GK lists. The weekly loop still changes this recipe one te
   lit for a debate. Never a title card, never a person.
 - The **first line is the title's question**, under 12 words, in Hindi ("हर स्टेट का सबसे फेमस खाना क्या है?");
   the state, place or subject named within 1 s.
-- No figure in the first 2 s; the first figure by 8 s, on a label on the map (a count, a price, a year).
+- No figure in the first 2 s. Before beat 3 a figure is only a short "×", per cent or ratio that raises the stakes,
+  on a label on the map; a year, an exact km² or a long count waits for beat 3 or later and sits on a label, never
+  spoken in full in beat 2 (see "The first ten seconds").
 - Talk to the viewer once ("आपका स्टेट कौन-सा है?").
 - **Titles** name a place, a state, a person, a brand or a figure (check-plan needs a name or a figure), as a
   question.
+
+## The first ten seconds (owner, 2026-12-21)
+
+On 46 Shorts **52.5% stayed to watch** (47.5% swiped in the first second), then **38% of those who stayed left
+between 4 and 10 s**, on beat 2, the fall starting at 5 s on nearly every Short. The voice is not the cause (Parler
+Shorts held better at 4-10 s than Kokoro ones). The story editor tests the first ten seconds of every Short
+(`generator/prompts/story_editor.md` "The first ten seconds"), the director builds them (`prompts/director.md`) and
+QA checks the frames (check 6c).
+
+**The hook line**
+- **The surprise is in the first four words.** Hindi puts the verb last, so a hook that saves its point for the end
+  lands it at 3-4 s, after viewers have decided. "चिली भारत से लंबा है, फिर भी भारत से बहुत छोटा।" (70%, our best)
+  says the odd thing at once; "महाराष्ट्र के पास कानून का दूसरा सदन है…" (34%) says nothing in its first words.
+- **At most two names**: India and one big name (a country, a person, a river). Three or more names at once
+  averaged 49%: "यूपी, एमपी, महाराष्ट्र, तीनों…" (37%), "मणिपुर, मेघालय और त्रिपुरा…" (47%), "मेक्सिको और सेंट्रल
+  अमेरिका…" (36%). Hooks with one big world name averaged 55%, hooks with only Indian states 50%.
+- **A contrast, a paradox or an action already happening**, with the question left open: "X, फिर भी Y" ("साउथ
+  कोरिया छोटा, फिर भी ज़्यादा भीड़ कैसे?" 66%), an action under way ("केरलम उठाकर रूस पर बिछाइए, गिनती रुकेगी नहीं।"
+  62%), a famous name with a twist ("महाराष्ट्र के मुकेश अंबानी, अब भारत में नंबर वन नहीं रहे।" 61%), real stakes for
+  India ("गंगा का कितना पानी बांग्लादेश, कितना भारत?" 63%).
+- **Never the answer**: "यूपी, एमपी, महाराष्ट्र, तीनों यूरोप के देशों जितने।" (37%) says the whole point. **Never a
+  school-GK fact**: the second house, number-plate codes, the High Court, the Tropic of Cancer, the sunrise clock were
+  our worst (34-43%).
+
+**Frame 0**
+- **Two clean shapes or one oddity, big and readable on a phone**, the answer not yet shown: Chile tall and thin
+  next to India (70%). Never a pile of flags and shapes (Mexico and all of Central America already laid over India,
+  36%; India with three state tags plus the UK, Poland and Italy around it, 37%), never text chips standing for the
+  story ("विधान सभा / विधान परिषद", 34%).
+
+**Beat 2 (about 4-9 s)** moves the hook's question, on the hook's own picture. On 46 Shorts, beat 2s that did kept
+67% of the 4 s audience at 10 s; the 31 that didn't kept 59%, and all 9 of the worst were among them. Three moves:
+- **act**: the experiment starts: "इंडोनेशिया अकेला ही, भारत का 58% ढक लेता है।" (81% kept), "अगर साउथ कोरिया भारत की
+  जगह आ जाए…" (82%), Algeria lifted onto India (63%).
+- **bigger**: the hook's thing grows or gets stranger (Ambani at "नंबर दो पर" before Adani is named, 80%).
+- **sharpen**: a new piece that makes the question harder to leave ("जवाब, इन दोनों में से कोई नहीं।", 70%).
+Beat 2 never:
+- **answers** the question: "सबसे पतली जगह पर, बस 22 km के आसपास।", "बंगाल के रसगुल्ले को जीआई टैग मिला, 2017 में।";
+- **opens on a year or background** (the worst, 58% kept): "1972 की जनवरी, एक ही सुबह, ये 3 पूरे स्टेट बन गए।" (41%,
+  our worst), "राजधानी पाटलिपुत्र, यानी आज का पटना…";
+- **reads out a long figure**: spoken in Hindi, "38,863 km², और भूटान की 38,390 km²" takes seconds and answers the
+  question too (46%). A figure in beat 2 is only a short "×", per cent or ratio that raises the stakes; the exact km²
+  stays on a label or sign;
+- **starts a list with item one** ("1950 में यूनाइटेड प्रोविंसेज़ बना उत्तर प्रदेश।", "चलिए, उत्तर से।"): a list format
+  still sharpens the question first.
+**The answer waits**: no earlier than beat 4 and the script's second half. Beat 3 adds the next piece, never the answer.
+
+Per format:
+- **size_battle**: beat 2 drops the first shape onto India (or India onto the other side) and a running share
+  starts; never the two areas read out.
+- **india_and_world**: beat 2 puts the first comparison on the map (the first country's tag lands, the first line
+  runs out from India); never the rule or the source read first.
+- **what_if_swap**: beat 2 has India already flying to its new place and the first thing that changes lands (a
+  latitude, a coast, a neighbour); never where India is today.
 
 ## Length and pace
 
