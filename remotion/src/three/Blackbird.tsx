@@ -116,7 +116,7 @@ export const J58Pod: React.FC<J58PodProps> = ({
       <mesh position={[0, 0, 0]} rotation-y={Math.PI / 2} material={steel("#c9ced6")}><torusGeometry args={[POD.lipR + 0.06, 0.05, 10, 48, cut ? Math.PI : Math.PI * 2]} /></mesh>
       {/* the spike: a cone and its centre body, sliding along x with `spike` */}
       <group position={[tip, 0, 0]}>
-        <mesh position={[POD.spikeLen / 2, 0, 0]} rotation-z={-Math.PI / 2} material={spikeM} {...sh}><coneGeometry args={[POD.spikeR, POD.spikeLen, 40]} /></mesh>
+        <mesh position={[POD.spikeLen / 2, 0, 0]} rotation-z={Math.PI / 2} material={spikeM} {...sh}><coneGeometry args={[POD.spikeR, POD.spikeLen, 40]} /></mesh>
         <mesh position={[POD.spikeLen + 0.6, 0, 0]} rotation-z={-Math.PI / 2} material={spikeM} {...sh}><cylinderGeometry args={[0.42, POD.spikeR, 1.2, 40]} /></mesh>
         {/* the spike's rail inside the centre body */}
         <mesh position={[POD.spikeLen + 1.6, 0, 0]} rotation-z={-Math.PI / 2} material={steel("#9aa2ac")}><cylinderGeometry args={[0.08, 0.08, 1.4, 12]} /></mesh>
