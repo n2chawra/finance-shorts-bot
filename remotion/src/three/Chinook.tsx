@@ -65,7 +65,7 @@ const lens = () => (lensGeo ??= new THREE.ShapeGeometry(lensShape(), 48));
 /** One rotor: a mast and hub with three blade cuffs, pitch links down to the swashplate, three constant-chord blades
  * (dark composite, a steel leading-edge strip, a yellow tip band), a coloured stripe along each blade and a thin
  * tip-path ring when `lit`, and a faint disc when `blur`. */
-const Rotor: React.FC<{ at: V3; angles: number[]; R: number; blur: number; lit: number; color: string; mark?: number; tilt?: number; markColor?: string }> = ({ at, angles, R, blur, lit, color, mark = -1, tilt = 0, markColor = "#ffc21a" }) => {
+const Rotor: React.FC<{ at: V3; angles: number[]; R: number; blur: number; lit: number; color: string; mark?: number; tilt?: number; markColor?: string; trail?: number; spin?: 1 | -1 }> = ({ at, angles, R, blur, lit, color, mark = -1, tilt = 0, markColor = "#ffc21a", trail = 0, spin = 1 }) => {
   const bladeM = mat("blackPlastic", "#262a30", { roughness: 0.42, emissive: color, emissiveIntensity: q(lit * 0.12) });
   const markM = mat("glossy", markColor, { emissive: markColor, emissiveIntensity: 0.55 });
   const edgeM = steel("#aeb5bf");
@@ -95,6 +95,16 @@ const Rotor: React.FC<{ at: V3; angles: number[]; R: number; blur: number; lit: 
           <mesh position={[R - 0.16, 0.088, 0]} material={glow("#ffd54a", 0.8 * bo + 0.2)}><boxGeometry args={[0.26, 0.012, chord + 0.01]} /></mesh>
         </group>
       ))}
+      {/* the marked blade's tip path just behind it: a fading arc, so its sweep through the sky reads in a still */}
+      {trail > 0.04 && mark >= 0 && angles[mark] !== undefined && [0, 1, 2, 3].map((j) => {
+        const seg = 0.28, a = angles[mark]!, s0 = spin > 0 ? a - seg * (j + 1) : a + seg * j;
+        return (
+          <mesh key={`tr${j}`} position={[0, 0.07, 0]} rotation-x={-Math.PI / 2}>
+            <ringGeometry args={[R * 0.78, R + 0.02, 24, 1, s0, seg]} />
+            <meshBasicMaterial color={markColor} transparent opacity={q(trail) * (0.34 - 0.08 * j)} depthWrite={false} side={2} toneMapped={false} />
+          </mesh>
+        );
+      })}
       {blur > 0.05 && (
         <mesh position={[0, 0.06, 0]} rotation-x={-Math.PI / 2}>
           <ringGeometry args={[0.6, R, 64]} />
@@ -135,15 +145,31 @@ export type ChinookProps = {
   darkXray?: boolean;
   /** the side sponsons (the fuel tanks) lit amber 0..1 */
   fuelLit?: number;
+  /** 0..1: the overlap patch takes the colour of the rotor whose blade is passing through it (cyan front, red rear), so the
+   * turn-taking reads with the sound off (2026-12-22, v-20261222-23) */
+  turns?: number;
+  /** 0..1: a fading tip-path arc behind each marked blade */
+  trail?: number;
+  /** radians added to the rear rotor only: the rotors falling out of step (a failed synchronising shaft) */
+  rearLag?: number;
 };
+
+/** How far a blade of each rotor is into the overlap (0..1): a front blade points at the rear hub (angle π), a rear blade at the front hub (0). */
+export function overlapOwner(psi: number, w = 0.5): { front: number; rear: number } {
+  const wrap = (x: number) => Math.atan2(Math.sin(x), Math.cos(x));
+  const { front, rear } = rotorAngles(psi);
+  const near = (as: number[], c: number) => Math.max(...as.map((a) => c01(1 - Math.abs(wrap(a - c)) / w)));
+  return { front: near(front, Math.PI), rear: near(rear, 0) };
+}
 
 /** The helicopter. */
 export const Chinook: React.FC<ChinookProps> = ({
   f = 0, hit, psi = 0, blur = 0, see = 0, frontLit = 0, rearLit = 0, overlap = 0, markFront = -1, markRear = -1,
-  engLit = 0, engOff = 0, combLit = 0, shaftLit = 0, shaftSpin = 0, fwdLit = 0, cut = 0, gearDown = true, darkXray = false, fuelLit = 0,
+  engLit = 0, engOff = 0, combLit = 0, shaftLit = 0, shaftSpin = 0, fwdLit = 0, cut = 0, gearDown = true, darkXray = false, fuelLit = 0, turns = 0, trail = 0, rearLag = 0,
 }) => {
   const k = 1 + 0.02 * punch(f, hit);
-  const { front, rear } = rotorAngles(psi);
+  const { front } = rotorAngles(psi);
+  const rear = rotorAngles(psi).rear.map((a) => a - rearLag);
   const body = see > 0.05
     ? (darkXray ? mat("glass", "#26323a", { opacity: 0.85 - 0.6 * q(see), transmission: 0, roughness: 0.25 }) : xray("#b8c8a8", 0.4 + 0.6 * (1 - q(see))))
     : paintedMetal(CHK.colors.body);
@@ -240,8 +266,17 @@ export const Chinook: React.FC<ChinookProps> = ({
         </group>
       )}
       {/* the rotors and the overlap patch between them */}
-      <Rotor at={CHK.front} angles={front} R={CHK.R} blur={blur} lit={frontLit} color={CHK.colors.front} mark={markFront} />
-      <Rotor at={CHK.rear} angles={rear} R={CHK.R} blur={blur} lit={rearLit} color={CHK.colors.rear} mark={markRear} markColor="#ff4a2a" />
+      <Rotor at={CHK.front} angles={front} R={CHK.R} blur={blur} lit={frontLit} color={CHK.colors.front} mark={markFront} trail={trail} spin={1} />
+      <Rotor at={CHK.rear} angles={rear} R={CHK.R} blur={blur} lit={rearLit} color={CHK.colors.rear} mark={markRear} markColor="#ff4a2a" trail={trail} spin={-1} />
+      {turns > 0.03 && (() => {
+        const o0 = overlapOwner(psi), o1 = overlapOwner(psi + rearLag), o = { front: o0.front, rear: o1.rear };
+        return (
+          <group position={[0, (CHK.front[1] + CHK.rear[1]) / 2 + 0.01, 0]} rotation-x={-Math.PI / 2}>
+            {o.front > 0.03 && <mesh geometry={lens()}><meshBasicMaterial color={CHK.colors.front} transparent opacity={q(turns) * q(o.front, 20) * 0.55} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>}
+            {o.rear > 0.03 && <mesh geometry={lens()}><meshBasicMaterial color={CHK.colors.rear} transparent opacity={q(turns) * q(o.rear, 20) * 0.55} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} /></mesh>}
+          </group>
+        );
+      })()}
       {overlap > 0.03 && (
         <group position={[0, (CHK.front[1] + CHK.rear[1]) / 2, 0]} rotation-x={-Math.PI / 2} scale={[0.4 + 0.6 * q(overlap, 20), 0.4 + 0.6 * q(overlap, 20), 1]}>
           <mesh geometry={lens()}>
