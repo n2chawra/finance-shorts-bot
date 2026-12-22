@@ -15,6 +15,7 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { V3 } from "./stage";
 import { finish } from "../materials";
+import { bevelBoxGeometry } from "../Bevel";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -72,10 +73,31 @@ function mats() {
   const grime = new THREE.MeshStandardMaterial({ color: "#b49b6c", roughness: 1, transparent: true, opacity: 0.55 });
   const joint = new THREE.MeshStandardMaterial({ color: "#b9b3a6", roughness: 0.7 });
   const stoneDark = finish(new THREE.MeshStandardMaterial({ color: "#a99d87", roughness: 0.9, map: plasterTex("#a99d87", "sd", 0.08) }), "clay");
-  return { plaster, plasterDark, sandstone, marble, line, lineRed, niche, iron, brass, stone, stoneDark, course, grime, joint };
+  const wallTex = stainTex("#ddc89a");
+  wallTex.repeat.set(1 / 48, 1 / 24);
+  const wallPlaster = finish(new THREE.MeshStandardMaterial({ color: "#e2cfa1", roughness: 0.92, map: wallTex }), "clay");
+  return { plaster, plasterDark, sandstone, marble, line, lineRed, niche, iron, brass, stone, stoneDark, course, grime, joint, wallPlaster };
 }
 let _m: ReturnType<typeof mats> | null = null;
 const useM = () => useMemo(() => (_m ??= mats()), []);
+
+/** a whole wall face of lime plaster: patches of re-plastering, long rain streaks from the top, a dark damp band at
+ * the foot, mottling and hairline cracks (one texture covers a whole face of the gnomon) */
+function stainTex(col: string): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 2048; c.height = 1024;
+  const g = c.getContext("2d")!;
+  g.fillStyle = col; g.fillRect(0, 0, 2048, 1024);
+  let s = 11; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 26; i++) { const x = rnd() * 2048, y = rnd() * 1024, w = 120 + rnd() * 360, h = 60 + rnd() * 200; g.fillStyle = rnd() > 0.5 ? "rgba(255,248,225,0.18)" : "rgba(150,120,70,0.16)"; g.fillRect(x, y, w, h); }
+  for (let i = 0; i < 9000; i++) { const x = rnd() * 2048, y = rnd() * 1024, r = 1 + rnd() * 3; g.fillStyle = rnd() > 0.5 ? "rgba(255,255,255,0.07)" : "rgba(70,50,25,0.09)"; g.fillRect(x, y, r, r); }
+  // canvas y runs down = world y up (flipped by the UVs), so streaks hang from the top edge (high y)
+  for (let i = 0; i < 160; i++) { const x = rnd() * 2048, l = 80 + rnd() * 420, y = 1024 - l - rnd() * 300; const gr = g.createLinearGradient(0, y, 0, y + l); gr.addColorStop(0, "rgba(95,75,45,0)"); gr.addColorStop(1, "rgba(95,75,45,0.28)"); g.fillStyle = gr; g.fillRect(x, y, 3 + rnd() * 10, l); }
+  const damp = g.createLinearGradient(0, 0, 0, 140); damp.addColorStop(0, "rgba(90,70,40,0.45)"); damp.addColorStop(1, "rgba(90,70,40,0)"); g.fillStyle = damp; g.fillRect(0, 0, 2048, 140);
+  g.strokeStyle = "rgba(80,60,35,0.35)"; g.lineWidth = 2;
+  for (let i = 0; i < 40; i++) { let x = rnd() * 2048, y = rnd() * 1024; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += (rnd() - 0.5) * 60; y += (rnd() - 0.3) * 50; g.lineTo(x, y); } g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
 
 /** lime plaster: a warm base with mottling, hairline cracks and rain darkening near the bottom */
 function plasterTex(col: string, seed: string, amt = 0.1): THREE.CanvasTexture {
@@ -157,6 +179,10 @@ const Gnomon: React.FC<{ glowEdge?: number }> = ({ glowEdge = 0 }) => {
     return out;
   }, []);
   const stepN = Math.floor(SY.H / 0.22);
+  const stepGeo = useMemo(() => bevelBoxGeometry([SY.t * 2 - 0.5, 0.22, SY.H / stepN / Math.tan(PHI) + 0.05], 0.035, 2), [stepN]);
+  // a pale worn stone top on each tread, and a darker footworn patch down the middle of the flight
+  const treads = useMemo(() => steps.map((m) => { const p = new THREE.Vector3().setFromMatrixPosition(m); return m4([p.x, p.y + 0.112, p.z], qE(0, 0, 0)); }), [steps]);
+  const wear = useMemo(() => steps.map((m, i) => { const p = new THREE.Vector3().setFromMatrixPosition(m); return m4([((i * 37) % 7 - 3) * 0.02, p.y + 0.12, p.z], qE(0, 0, 0)); }), [steps]);
   const posts = useMemo(() => {
     const out: M4[] = [];
     for (let i = 0; i <= 70; i++) {
@@ -169,10 +195,10 @@ const Gnomon: React.FC<{ glowEdge?: number }> = ({ glowEdge = 0 }) => {
   const railLen = Math.hypot(L, SY.H);
   const mid = edgeAt(SY.H / 2);
   // arched niches through the lower wall: three on each face
-  const niches = useMemo(() => [0.18, 0.34, 0.5].map((k) => {
+  const niches = useMemo(() => [0.16, 0.26, 0.36, 0.46, 0.56, 0.66, 0.76, 0.86].map((k) => {
     const z = L / 2 - k * L;
     const top = (L / 2 - z) * Math.tan(PHI);
-    return { z, h: Math.min(5.2, top * 0.55) };
+    return { z, h: Math.min(4.6, top * 0.6) };
   }), []);
   const arch = useMemo(() => {
     const s = new THREE.Shape();
@@ -180,6 +206,22 @@ const Gnomon: React.FC<{ glowEdge?: number }> = ({ glowEdge = 0 }) => {
     return new THREE.ShapeGeometry(s, 16);
   }, []);
   const top = edgeAt(SY.H);
+  // string courses at four heights (each from where the slope meets it to the north face)
+  const bands = useMemo(() => [5.6, 10.2, 14.8, 19.4].map((y) => {
+    const zs = L / 2 - y / Math.tan(PHI) - 0.4, ze = -L / 2 - 2.2;
+    return { y, z: (zs + ze) / 2, len: zs - ze };
+  }), []);
+  // nosings: a sandstone lip on the front of every tread
+  const nosings = useMemo(() => {
+    const n = Math.floor(SY.H / 0.22);
+    const out: M4[] = [];
+    for (let i = 0; i < n; i++) {
+      const y = (i + 1) * (SY.H / n);
+      const p = edgeAt(y);
+      out.push(m4([0, y + 0.01, p[2] + 0.02], qE(0, 0, 0)));
+    }
+    return out;
+  }, []);
   const courses = useMemo(() => {
     const out: M4[] = [];
     for (let y = 1.2; y < SY.H; y += 1.2) {
@@ -190,7 +232,18 @@ const Gnomon: React.FC<{ glowEdge?: number }> = ({ glowEdge = 0 }) => {
   }, []);
   return (
     <group>
-      <mesh geometry={wall} material={M.plaster} castShadow receiveShadow />
+      <mesh geometry={wall} material={M.wallPlaster} castShadow receiveShadow />
+      {/* sandstone string courses across both faces, each running from the sloping edge to the north face */}
+      {bands.map(({ y, z, len }, i) => [-1, 1].map((sx) => (
+        <group key={`sc${i}${sx}`} position={[sx * (SY.t + 0.08), y, z]}>
+          <mesh material={M.sandstone} castShadow><boxGeometry args={[0.16, 0.34, len]} /></mesh>
+          <mesh position={[sx * 0.05, -0.24, 0]} material={M.sandstone}><boxGeometry args={[0.08, 0.1, len]} /></mesh>
+        </group>
+      )))}
+      {/* rain streaks running down from each string course */}
+      {bands.map(({ y, z, len }, i) => [-1, 1].map((sx) => (
+        <mesh key={`rs${i}${sx}`} position={[sx * (SY.t + 0.066), y - 0.9, z]} material={M.grime}><boxGeometry args={[0.01, 1.4, len * 0.96]} /></mesh>
+      )))}
       {/* red sandstone coping along both sides of the sloping edge, and a band at the foot */}
       {[-1, 1].map((sx) => (
         <mesh key={sx} position={[sx * (SY.t + 0.02), mid[1] - 0.25, mid[2]]} rotation-x={PHI} material={M.sandstone} castShadow>
@@ -199,17 +252,20 @@ const Gnomon: React.FC<{ glowEdge?: number }> = ({ glowEdge = 0 }) => {
       ))}
       {[-1, 1].map((sx) => <mesh key={`b${sx}`} position={[sx * (SY.t + 0.03), 0.4, 0]} material={M.sandstone}><boxGeometry args={[0.1, 0.8, L + 3.6]} /></mesh>)}
       {/* the flight of steps up the edge */}
-      <Inst mats={steps} material={M.plasterDark}><boxGeometry args={[SY.t * 2 - 0.5, 0.22, SY.H / stepN / Math.tan(PHI) + 0.05]} /></Inst>
+      <Inst mats={steps} material={M.plasterDark}><primitive object={stepGeo} attach="geometry" /></Inst>
+      <Inst mats={treads} material={M.stone} shadow={false}><boxGeometry args={[SY.t * 2 - 0.62, 0.012, SY.H / stepN / Math.tan(PHI) - 0.06]} /></Inst>
+      <Inst mats={wear} material={M.grime} shadow={false}><boxGeometry args={[0.9, 0.004, SY.H / stepN / Math.tan(PHI) - 0.1]} /></Inst>
       {/* iron railings: posts and two rails each side */}
       <Inst mats={posts} material={M.iron}><cylinderGeometry args={[0.05, 0.05, 1.1, 8]} /></Inst>
       {[-1, 1].map((sx) => [0.55, 1.05].map((dy) => (
         <mesh key={`${sx}${dy}`} position={[sx * (SY.t - 0.12), mid[1] + dy, mid[2]]} rotation-x={PHI} material={M.iron}><boxGeometry args={[0.07, 0.07, railLen]} /></mesh>
       )))}
       {/* the sloping edge itself: a thin bright line that can glow (it points at the pole star) */}
-      <mesh position={[0, mid[1] + 0.02, mid[2] + 0.0]} rotation-x={PHI}>
+      {glowEdge > 0.01 && <mesh position={[0, mid[1] + 0.3, mid[2] + 0.0]} rotation-x={PHI}>
         <boxGeometry args={[0.12, 0.06, railLen]} />
-        <meshStandardMaterial color="#f6e7c0" emissive="#ffd27a" emissiveIntensity={glowEdge * 2.5} roughness={0.5} />
-      </mesh>
+        <meshStandardMaterial color="#f6e7c0" emissive="#ffd27a" emissiveIntensity={glowEdge * 2.5} roughness={0.5} transparent opacity={Math.min(1, glowEdge * 1.5)} />
+      </mesh>}
+      <Inst mats={nosings} material={M.sandstone}><boxGeometry args={[SY.t * 2 - 0.5, 0.06, 0.12]} /></Inst>
       {/* arched niches on both faces */}
       {niches.map(({ z, h }, i) => [-1, 1].map((sx) => (
         <group key={`${i}${sx}`} position={[sx * (SY.t + 0.07), 0.3, z]} rotation-y={sx * Math.PI / 2} scale={[1, h / 2.6, 1]}>
@@ -242,7 +298,7 @@ const Gnomon: React.FC<{ glowEdge?: number }> = ({ glowEdge = 0 }) => {
           </group>
         ))}
         {/* chhajja: one sloping eave all round, its underside shaded, a drip edge */}
-        <group position={[0, 2.5, 0]} scale={[(SY.t * 2 + 1.2) / 2.6, 1, 3.6 / 2.6]}>
+        <group position={[0, 2.5, 0]} scale={[(SY.t * 2 + 1.9) / 2.6, 1.2, 4.3 / 2.6]}>
           <mesh rotation-y={Math.PI / 4} material={M.sandstone} castShadow><cylinderGeometry args={[1.45, 1.85, 0.32, 4, 1, true]} /></mesh>
           <mesh position={[0, -0.17, 0]} rotation-y={Math.PI / 4} material={M.sandstone}><cylinderGeometry args={[1.86, 1.86, 0.05, 4, 1, false]} /></mesh>
         </group>
@@ -357,6 +413,9 @@ const Quadrant: React.FC<{ side: number; light?: (th: number) => number }> = ({ 
     }
     return out;
   }, [side]);
+  // the walkway's steps made legible: a dark shadow line at each riser and a pale worn top on each tread
+  const walkEdge = useMemo(() => walk.map((m) => { const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); m.decompose(p, q, sc); return m4([p.x - side * sc.x / 2, p.y + 0.9, p.z], qE(0, 0, 0)); }), [walk, side]);
+  const walkTop = useMemo(() => walk.map((m) => { const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); m.decompose(p, q, sc); return m4([p.x, p.y + 0.91, p.z], qE(0, 0, 0), [sc.x - 0.08, 1, 1]); }), [walk, side]);
   const glowM = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ffe08a", transparent: true, depthWrite: false }), []);
   const lit = useMemo(() => {
     if (!light) return [] as { p: V3; k: number; q: THREE.Quaternion }[];
@@ -378,6 +437,8 @@ const Quadrant: React.FC<{ side: number; light?: (th: number) => number }> = ({ 
       <mesh geometry={surf} material={M.marble} receiveShadow castShadow renderOrder={-2} />
       <Inst mats={piers} material={M.plaster} order={2}><boxGeometry args={[1, 1, 1]} /></Inst>
       <Inst mats={walk} material={M.sandstone}><boxGeometry args={[1, 1, 1]} /></Inst>
+      <Inst mats={walkEdge} material={M.niche} shadow={false}><boxGeometry args={[0.05, 0.05, 1.12]} /></Inst>
+      <Inst mats={walkTop} material={M.stone} shadow={false}><boxGeometry args={[1, 0.02, 1.0]} /></Inst>
       <Inst mats={joints} material={M.joint} shadow={false}><boxGeometry args={[0.02, 0.004, 1]} /></Inst>
       <Inst mats={lips} material={M.sandstone}><boxGeometry args={[1, 0.35, 0.22]} /></Inst>
       <Inst mats={marks.thin} material={M.line} shadow={false}><boxGeometry args={[0.012, 0.006, 1]} /></Inst>
@@ -408,6 +469,18 @@ export const SamratYantra: React.FC<{ light?: (side: number, th: number) => numb
         <mesh key={i} position={[x!, 0.12, z!]} material={M.sandstone}><boxGeometry args={[w!, 0.08, d!]} /></mesh>
       ))}
       {[-1, 1].map((sx) => <mesh key={sx} position={[sx * (SY.R + 6), 0.12, -2]} material={M.sandstone}><boxGeometry args={[0.4, 0.08, L + 12]} /></mesh>)}
+      {/* a rounded sandstone nosing along the plinth's edges, and a flight of three steps up from the south */}
+      {[[0, (L + 12) / 2 - 2, 2 * SY.R + 12.4, 0], [0, -(L + 12) / 2 - 2, 2 * SY.R + 12.4, 0], [SY.R + 6.1, -2, L + 12.4, 1], [-(SY.R + 6.1), -2, L + 12.4, 1]].map(([x, z, len, r], i) => (
+        <mesh key={`no${i}`} position={[x!, 0.06, z!]} rotation={[r ? Math.PI / 2 : 0, 0, r ? 0 : Math.PI / 2]} material={M.sandstone} castShadow>
+          <cylinderGeometry args={[0.13, 0.13, len!, 10]} />
+        </mesh>
+      ))}
+      {[0, 1, 2].map((k) => (
+        <group key={`ps${k}`} position={[0, -0.32 + k * 0.14, (L + 12) / 2 - 2 + 1.5 - k * 0.45]}>
+          <mesh material={M.stone} castShadow receiveShadow><boxGeometry args={[9 - k * 0.6, 0.14, 0.9]} /></mesh>
+          <mesh position={[0, 0.075, 0.43]} material={M.sandstone}><boxGeometry args={[9 - k * 0.6, 0.03, 0.06]} /></mesh>
+        </group>
+      ))}
       <Gnomon glowEdge={glowEdge} />
       <Quadrant side={1} light={lE} />
       <Quadrant side={-1} light={lW} />

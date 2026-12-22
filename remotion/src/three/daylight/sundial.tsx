@@ -22,11 +22,24 @@ function stoneTex(col: string, seed: string): THREE.CanvasTexture {
   for (let i = 0; i < 30; i++) { const x = rnd() * 512, y = rnd() * 300, l = 60 + rnd() * 200; const gr = g.createLinearGradient(0, y, 0, y + l); gr.addColorStop(0, "rgba(90,75,55,0.12)"); gr.addColorStop(1, "rgba(90,75,55,0)"); g.fillStyle = gr; g.fillRect(x, y, 2 + rnd() * 6, l); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+/** brass weathered unevenly: duller blotches, a green verdigris edge and fine polish streaks */
+function patinaTex(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 512, 512);
+  let s = 7; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 60; i++) { const x = rnd() * 512, y = rnd() * 512, r = 20 + rnd() * 70; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(120,100,70,0.22)"); gr.addColorStop(1, "rgba(120,100,70,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  const ring = g.createRadialGradient(256, 256, 200, 256, 256, 256); ring.addColorStop(0, "rgba(90,140,110,0)"); ring.addColorStop(1, "rgba(90,140,110,0.35)"); g.fillStyle = ring; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 120; i++) { g.strokeStyle = "rgba(255,240,200,0.10)"; g.lineWidth = 1; const y = rnd() * 512; g.beginPath(); g.moveTo(0, y); g.lineTo(512, y + (rnd() - 0.5) * 40); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
 function mats() {
   return {
     stone: finish(new THREE.MeshStandardMaterial({ color: "#d8cdb8", roughness: 0.85, map: stoneTex("#d8cdb8", "st") }), "clay"),
     stoneDark: finish(new THREE.MeshStandardMaterial({ color: "#b3a78f", roughness: 0.9, map: stoneTex("#b3a78f", "sd") }), "clay"),
-    brass: finish(new THREE.MeshStandardMaterial({ color: "#9c7a3c", roughness: 0.55, metalness: 0.6 }), "metal"),
+    brass: finish(new THREE.MeshStandardMaterial({ color: "#9c7a3c", roughness: 0.55, metalness: 0.6, map: patinaTex() }), "metal"),
+    brassDark: finish(new THREE.MeshStandardMaterial({ color: "#6f5a33", roughness: 0.62, metalness: 0.55, map: patinaTex() }), "metal"),
     line: new THREE.MeshStandardMaterial({ color: "#2b2622", roughness: 0.6 }),
     iron: finish(new THREE.MeshStandardMaterial({ color: "#3b3d40", roughness: 0.5, metalness: 0.7 }), "metal"),
   };
@@ -80,20 +93,37 @@ export const BrassSundial: React.FC<{ at?: V3; rot?: number }> = ({ at = [0, 0, 
     const hole = new THREE.Path(); hole.absarc(0.13, 0.03, 0.022, 0, TAU, false); s.holes.push(hole);
     return new THREE.ExtrudeGeometry(s, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 1 });
   }, []);
+  // a horizontal dial at Jaipur: hour h from noon lies at atan(sin(lat) * tan(h)) from the noon line, so the hours bunch
+  // near noon and spread toward six (6.9, 14.6, 24.3, 38.0, 59.4, 90 degrees)
+  const dialA = (h: number) => (Math.abs(Math.abs(h) - Math.PI / 2) < 1e-6 ? Math.sign(h) * Math.PI / 2 : Math.atan(Math.sin(PHI) * Math.tan(h)));
   const hourLines = useMemo(() => {
     const out: M4[] = [];
     for (let i = 0; i <= 12; i++) {
-      const a = -Math.PI / 2 + (i / 12) * Math.PI;
+      const a = dialA(-Math.PI / 2 + (i / 12) * Math.PI);
       out.push(m4([Math.sin(a) * 0.125, 0, -Math.cos(a) * 0.125 + 0.03], qE(0, -a, 0)));
     }
     // half- and quarter-hour marks between the hours, on the chapter ring only
     for (let i = 0; i < 48; i++) {
       if (i % 4 === 0) continue;
-      const a = -Math.PI / 2 + (i / 48) * Math.PI;
+      const a = dialA(-Math.PI / 2 + (i / 48) * Math.PI);
       const r = i % 2 ? 0.168 : 0.163;
       out.push(m4([Math.sin(a) * r, 0, -Math.cos(a) * r + 0.03], qE(0, -a, 0), [1, 1, i % 2 ? 0.12 : 0.22]));
     }
     return out;
+  }, []);
+  // engraved Roman numerals VI..XII..VI just outside the chapter ring, each at its own hour's angle
+  const numerals = useMemo(() => {
+    const names = ["VI", "VII", "VIII", "IX", "X", "XI", "XII", "I", "II", "III", "IV", "V", "VI"];
+    return names.map((n, i) => {
+      const a = dialA(-Math.PI / 2 + (i / 12) * Math.PI);
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 64;
+      const g = c.getContext("2d")!;
+      g.clearRect(0, 0, 128, 64); g.fillStyle = "#2b2622"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "bold 46px Georgia, serif"; g.fillText(n, 64, 34);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      return { a, t };
+    });
   }, []);
   const ticks = useMemo(() => {
     const out: M4[] = [];
@@ -110,7 +140,15 @@ export const BrassSundial: React.FC<{ at?: V3; rot?: number }> = ({ at = [0, 0, 
       <mesh position={[0, 0.005, 0]} material={M.stone}><boxGeometry args={[0.72, 0.02, 0.72]} /></mesh>
       <group position={[0, 1.005, 0]}>
         <mesh material={M.brass} castShadow receiveShadow><cylinderGeometry args={[0.22, 0.22, 0.012, 48]} /></mesh>
-        <mesh position={[0, 0.007, 0]} rotation-x={Math.PI / 2} material={M.brass}><torusGeometry args={[0.215, 0.006, 6, 48]} /></mesh>
+        <mesh position={[0, 0.007, 0]} rotation-x={Math.PI / 2} material={M.brassDark}><torusGeometry args={[0.215, 0.006, 8, 64]} /></mesh>
+        {/* the dial's seat: a lead-dark bedding ring and a cut stone step under the plate */}
+        <mesh position={[0, -0.009, 0]} material={M.iron}><cylinderGeometry args={[0.226, 0.226, 0.006, 64]} /></mesh>
+        <mesh position={[0, -0.018, 0]} material={M.stoneDark}><cylinderGeometry args={[0.245, 0.25, 0.014, 64]} /></mesh>
+        {numerals.map(({ a, t }, i) => (
+          <mesh key={i} position={[Math.sin(a) * 0.192, 0.0072, -Math.cos(a) * 0.192 + 0.03]} rotation-x={-Math.PI / 2} rotation-z={-a}>
+            <planeGeometry args={[0.032, 0.016]} /><meshStandardMaterial map={t} transparent depthWrite={false} roughness={0.6} />
+          </mesh>
+        ))}
         <group position={[0, 0.0065, 0]}>
           <Inst mats={hourLines} material={M.line} shadow={false}><boxGeometry args={[0.004, 0.002, 0.1]} /></Inst>
           <Inst mats={ticks} material={M.line} shadow={false}><boxGeometry args={[0.003, 0.002, 0.018]} /></Inst>
