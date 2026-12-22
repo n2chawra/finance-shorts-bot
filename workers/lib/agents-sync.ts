@@ -15,6 +15,7 @@ import path from "node:path";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
+import { docKey } from "../../apps/dashboard/src/lib/channel-scopes.ts";
 import { analyticsStartDay } from "./analytics.ts";
 import { notify, resolveOthers } from "./notify.ts";
 import { istDay, isUrgent } from "./publishing.ts";
@@ -107,7 +108,9 @@ export async function importActivity(prisma: PrismaClient, root: string): Promis
   return n;
 }
 
-export async function importAgentNotifications(prisma: PrismaClient, root: string): Promise<void> {
+/** One channel's agents' notices in. The keys are the stored ones (docKey): lib/notify.ts writes SQL, which a channel's
+ * client (lib/scoped.ts) adds no prefix and no channel to. */
+export async function importAgentNotifications(prisma: PrismaClient, root: string, channel: string): Promise<void> {
   for (const agent of AGENTS) {
     const file = path.join(cpath(root, "improvement", "notifications"), `${agent}.json`);
     const keep = new Set<string>();
@@ -126,14 +129,14 @@ export async function importAgentNotifications(prisma: PrismaClient, root: strin
           continue;
         }
         const n = item.data;
-        const key = `agent:${agent}:${n.key}`;
+        const key = docKey(`agent:${agent}:${n.key}`, channel);
         keep.add(key);
-        await notify(prisma, { key, source: agent, severity: n.severity, title: n.title, detail: n.detail, fix: n.fix,
+        await notify(prisma, { key, channelId: channel, source: agent, severity: n.severity, title: n.title, detail: n.detail, fix: n.fix,
           ...(n.proposal ? { proposal: n.proposal } : {}) });
       }
       if (skipped) continue;
     }
-    await resolveOthers(prisma, `agent:${agent}:`, keep);   // the agent dropped it: fixed
+    await resolveOthers(prisma, docKey(`agent:${agent}:`, channel), keep);   // the agent dropped it: fixed
   }
 }
 

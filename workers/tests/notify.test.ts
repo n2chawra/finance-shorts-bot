@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
 
 import { Prisma, type PrismaClient } from "@prisma/client";
 
+import { importAgentNotifications } from "../lib/agents-sync.ts";
 import { DISMISS_MS, notify, notifyAll, resolve, resolveOthers, workflowNotices } from "../lib/notify.ts";
 
 /** Keeps the statements notify.ts sends. The rules live in them (one statement a call, nothing read back; 2026-12-22). */
@@ -61,4 +65,24 @@ test("workflow notices: each workflow's latest run decides, a daily job's failur
     run("Publish", "failure", "2026-11-13T03:11:00Z")]);
   assert.deepEqual(checks.map((c) => [c.key, c.raise?.severity ?? null]), [["workflow:Data audit", "warning"], ["workflow:Publish", null]]);
   assert.match(checks[0]!.raise!.detail, /2026-11-12T16:20:00Z/);
+});
+
+/** The notices are written with SQL, which a channel's client (lib/scoped.ts) adds nothing to: on 2026-12-22 one Ingest run
+ * stored every channel's agent notices under the default channel. */
+test("an agent's notices go in under their own channel, and only that channel's dropped ones close", async () => {
+  const f = fake(), root = mkdtempSync(path.join(tmpdir(), "notices-")), before = process.env.CHANNEL;
+  try {
+    process.env.CHANNEL = "india-maps";
+    mkdirSync(path.join(root, "channels", "india-maps", "notifications"), { recursive: true });
+    writeFileSync(path.join(root, "channels", "india-maps", "notifications", "auditor.json"),
+      JSON.stringify({ notifications: [{ key: "ctr", severity: "warning", title: "t", detail: "d", fix: "f" }] }));
+    await importAgentNotifications(f.prisma, root, "india-maps");
+    const raised = f.sent.flatMap((s) => s.values).filter((v) => String(v).startsWith("[")).flatMap((v) => JSON.parse(v as string) as { key: string; channelId?: string }[]);
+    assert.deepEqual(raised.map((n) => [n.key, n.channelId]), [["india-maps:agent:auditor:ctr", "india-maps"]]);
+    const closing = f.sent.flatMap((s) => s.values.flat()).filter((v): v is string => typeof v === "string" && /agent:\w+:$/.test(v));
+    assert.ok(closing.length > 1 && closing.every((p) => p.startsWith("india-maps:agent:")), closing.join(", "));
+  } finally {
+    if (before === undefined) delete process.env.CHANNEL; else process.env.CHANNEL = before;
+    rmSync(root, { recursive: true, force: true });
+  }
 });

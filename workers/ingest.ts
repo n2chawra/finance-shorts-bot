@@ -423,7 +423,7 @@ async function main(): Promise<void> {
       if (!existsSync(path.join(ROOT, "channels", ch.id)) && ch.id !== layout().default) continue;
       process.env.CHANNEL = ch.id;
       const p = scopedPrisma(prisma, ch.id);
-      await importAgentNotifications(p, ROOT);
+      await importAgentNotifications(prisma, ROOT, ch.id);
       const docs = await snapshotDocs(p, ROOT);
       ranked = [...ranked, ...(await importEditorRanking(p, ROOT))];
       acks += await importFeedbackAcks(p, ROOT);
