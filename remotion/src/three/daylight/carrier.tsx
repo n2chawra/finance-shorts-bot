@@ -495,7 +495,7 @@ export const ArrestEngine: React.FC<{ x0: number; x1: number; z: number; ram: nu
   const sheaveAt = (sx: number, i: number) => (
     <group key={`${sx}${i}`} position={[sx, y + Math.max(1.6, r + 0.7), z + (i - 1) * 0.5]} rotation-z={spin * (sx > x0 + len / 2 ? 1 : -1)}>
       <mesh rotation-x={Math.PI / 2} material={mat("cvbigsheave", std("#3a3d41", 0.5, 0.7))} castShadow><cylinderGeometry args={[0.95, 0.95, 0.35, 24]} /></mesh>
-      {[0, 1, 2].map((k) => <mesh key={k} position={[0, 0, 0.19]} rotation-z={(k * Math.PI) / 3} material={basic("#f2c230")}><boxGeometry args={[1.8, 0.16, 0.02]} /></mesh>)}
+      {[0, 1, 2].map((k) => [-0.19, 0.19].map((zz) => <mesh key={`${k}${zz}`} position={[0, 0, zz]} rotation-z={(k * Math.PI) / 3} material={basic("#f2c230")}><boxGeometry args={[1.8, 0.2, 0.02]} /></mesh>))}
     </group>
   );
   // the cable: from the deck sheave down to the near sheave stack, then along to the far stack, a few turns
@@ -665,6 +665,34 @@ export const Splash: React.FC<{ at: V3; age: number }> = ({ at, age }) => {
         const a = (i / 16) * Math.PI * 2;
         return <mesh key={i} position={[Math.cos(a) * 3 * k, 6 * k * (1 - k * 0.6) * (0.6 + random(`sp${i}`) * 0.6), Math.sin(a) * 3 * k]} material={basic("#eef6f8", 0.85 * fade)}><sphereGeometry args={[0.7 + random(`sr${i}`) * 0.6, 10, 8]} /></mesh>;
       })}
+    </group>
+  );
+};
+
+/** a bright steel cable along a polyline (`pts`), `r` thick, with round tracers running along it (`t` frames, `k` 0..1) */
+export const CableRun: React.FC<{ pts: V3[]; r?: number; t?: number; k?: number }> = ({ pts, r = 0.3, t = 0, k = 1 }) => {
+  const m = glow("#d9b13a", "#ffcf3a", 0.6);
+  const segs = pts.slice(0, -1).map((a, i) => [a, pts[i + 1]!] as [V3, V3]);
+  const lens = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+  const total = lens.reduce((s, l) => s + l, 0);
+  const at = (u: number): V3 => {
+    let d = u * total;
+    for (let i = 0; i < segs.length; i++) {
+      if (d <= lens[i]! || i === segs.length - 1) {
+        const w = lens[i]! > 0 ? Math.min(1, d / lens[i]!) : 0;
+        const [a, b] = segs[i]!;
+        return [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w];
+      }
+      d -= lens[i]!;
+    }
+    return pts[pts.length - 1]!;
+  };
+  return (
+    <group>
+      {segs.map(([a, b], i) => <Rod key={i} a={a} b={b} r={r} m={m} />)}
+      {k > 0.02 && Array.from({ length: 14 }, (_, i) => (
+        <mesh key={`d${i}`} position={at(((i / 14) + t * 0.01) % 1)} material={basic("#fff1a8", k)}><sphereGeometry args={[r * 1.5, 10, 8]} /></mesh>
+      ))}
     </group>
   );
 };
