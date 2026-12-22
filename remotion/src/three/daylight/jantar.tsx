@@ -193,4 +193,66 @@ export const Facing: React.FC<{ at: V3; from: V3; children: React.ReactNode }> =
   return <group position={at} quaternion={q}>{children}</group>;
 };
 
+/** a brass magnifying glass hovering over the west scale at th (lens `r` metres, `lift` off the stone), showing the
+ * stone under it `mag` times bigger: the 2-second lines between minute line `th0` and the next, the first `reveal`
+ * 0..1 of them cut, the gnomon's shadow covering everything past the edge at `thEdge`, a gold line at `glowTh` (`gk`).
+ * `k` 0..1 brings it down from above; it rings on `hit`. */
+export const Loupe: React.FC<{ th: number; th0: number; thEdge: number; f: number; hit?: number; k?: number; lift?: number; r?: number; mag?: number; reveal?: number; glowTh?: number; gk?: number }> = ({
+  th, th0, thEdge, f, hit = 1e9, k = 1, lift = 0.05, r = 0.06, mag = 8, reveal = 1, glowTh = -1, gk = 0,
+}) => {
+  const q = useMemo(() => {
+    const fr = scaleFrame(th);
+    const N = new THREE.Vector3(...fr.n).normalize(), A = new THREE.Vector3(...fr.arc).normalize();
+    const B = new THREE.Vector3().crossVectors(N, A).normalize();
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(A, B, N));
+  }, [th]);
+  const brass = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b48a3c", roughness: 0.35, metalness: 0.85 }), []);
+  const wood = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5a3420", roughness: 0.6 }), []);
+  const xs = (thEdge - th) * SY.R * mag;
+  const shade = useMemo(() => {
+    const c = Math.min(1, Math.max(-1, xs / r));
+    if (c >= 0.999) return null;
+    const a = Math.acos(c);
+    const sh = new THREE.Shape();
+    sh.moveTo(Math.cos(-a) * r, Math.sin(-a) * r);
+    sh.absarc(0, 0, r, -a, a, false);
+    sh.lineTo(Math.cos(-a) * r, Math.sin(-a) * r);
+    return new THREE.ShapeGeometry(sh, 32);
+  }, [xs, r]);
+  if (k < 0.01) return null;
+  const p = scaleAt(-1, th, SY.R, 0);
+  const z = lift + (1 - k) * 0.4 + 0.004 * Math.sin(f * 0.08);
+  const ring = 1 + 0.06 * spring(f, hit);
+  const line = (x: number, w: number, col: string, op: number, key: string) => {
+    if (Math.abs(x) >= r * 0.98 || op < 0.01) return null;
+    const len = 2 * Math.sqrt(r * r * 0.96 - x * x);
+    return <mesh key={key} position={[x, 0, 0.0006]}><planeGeometry args={[w, len]} /><meshBasicMaterial color={col} transparent opacity={op} depthWrite={false} toneMapped={false} /></mesh>;
+  };
+  const marks: React.ReactNode[] = [];
+  for (let i = 0; i <= 30; i++) {
+    const thL = th0 + i * D2S;
+    const x = (thL - th) * SY.R * mag;
+    const minute = i === 0 || i === 30;
+    const cut = minute ? 1 : clamp01(reveal * 31 - Math.abs(i - 15) * 2);
+    marks.push(line(x, minute ? 0.0035 : 0.0016, "#2b2a28", minute ? 0.95 : 0.85 * cut, `m${i}`));
+  }
+  const gx = (glowTh - th) * SY.R * mag;
+  return (
+    <group position={p} quaternion={q}>
+      <group position={[0, 0, z]} scale={[ring, ring, 1]}>
+        {/* what the lens shows: the marble magnified, its lines, the shadow past the edge */}
+        <mesh><circleGeometry args={[r * 0.98, 64]} /><meshBasicMaterial color="#f3efe6" toneMapped={false} /></mesh>
+        {marks}
+        {gk > 0.01 && line(gx, 0.0032, "#ffb000", gk, "glow")}
+        {shade && <mesh geometry={shade} position={[0, 0, 0.0012]}><meshBasicMaterial color="#5f6f86" transparent opacity={0.55} depthWrite={false} /></mesh>}
+        {/* glass, brass rim, the handle's ferrule and wooden grip */}
+        <mesh position={[0, 0, 0.002]}><circleGeometry args={[r, 64]} /><meshStandardMaterial color="#dfeeff" transparent opacity={0.12} roughness={0.05} metalness={0.1} depthWrite={false} /></mesh>
+        <mesh material={brass} castShadow><torusGeometry args={[r, 0.0045, 12, 72]} /></mesh>
+        <mesh position={[0, -r - 0.012, 0]} material={brass}><cylinderGeometry args={[0.005, 0.006, 0.024, 12]} /></mesh>
+        <mesh position={[0, -r - 0.07, 0]} material={wood} castShadow><capsuleGeometry args={[0.0075, 0.085, 6, 12]} /></mesh>
+      </group>
+    </group>
+  );
+};
+
 export default {};
