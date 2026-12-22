@@ -1018,6 +1018,46 @@ def parler_pace(script: dict, fmt: str) -> float:
     return own
 
 
+def beat_voice(script: dict, speaker: str, narrator: str, speed: float, fmt: str, first: bool) -> tuple[str, float]:
+    """The voice a beat's line is spoken in and its speed."""
+    who = CAST_VOICES.get(speaker, narrator) if speaker != "narrator" else narrator
+    # a Parler narrator (Hindi) has its own speed over Parler's pace, not Kokoro's voiceSpeed (owner, 2026-12-12)
+    # (its first line is slower too, but never under Parler's own pace, which the owner approved by ear)
+    if who.startswith("parler:"):
+        own = parler_pace(script, fmt)
+        return who, min(own, max(line_speed(own, fmt, first), 1.0))
+    return who, line_speed(speed, fmt, first)
+
+
+def speak_lines(script: dict, voice: str = "kokoro") -> float:
+    """Speak every line exactly as `build` will, so the voice cache is warm, and return the video's length in seconds.
+    Needs only the lines and their numbers: `python -m generator.run voice` runs it while the beats are still being
+    coded (2026-12-22; a Hindi Short's voice takes ~15 min of CPU)."""
+    fmt = script.get("format", "long")
+    fm = money_for(script)
+    figures = {**maths.placeholders(maths.compute(script.get("maths", []), fm)), **_facts(script)[0]}
+    narrator = script.get("narrator") or random.Random(f"narrator:{int(script['seed'])}").choice(NARRATOR_VOICES)
+    pack = channel_pack.load()
+    lang = script_language(script, pack)
+    tempo = float(script.get("tempo", TEMPOS[fmt]))
+    speed = voice_speed(script, fmt, tempo)
+    soft_start = bool((pack.get("voice") or {}).get("softStart"))
+    pad = beat_pad(fmt)
+    first_said, total = True, 0.0
+    for raw in script["beats"]:
+        say, min_sec = raw.get("say") or "", float(raw.get("min_sec", Beat.min_sec))
+        spoken = tts.fill_lines({"x": say}, ["x"], figures, 2000, fm.currency, lang)["x"] if say else ""
+        if not spoken:
+            total += max(min_sec/tempo, GAP_NO_VOICE/tempo)
+            continue
+        first = first_said and fmt == "short"
+        first_said = False
+        who, b_speed = beat_voice(script, raw.get("speaker", "narrator"), narrator, speed, fmt, first)
+        line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang, soft_start)
+        total += max(min_sec/tempo, (pad[0] + (FIRST_LINE_LEAD if first else 0))/tempo + line.seconds + pad[1]/tempo)
+    return total + 0.6
+
+
 def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     """Write out/timeline.json and out/audio.wav; return the timeline."""
     fmt = script.get("format", "long")
@@ -1061,14 +1101,7 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         first_said = first_said and not spoken
         b_lead = lead + (FIRST_LINE_LEAD/tempo if first else 0)
         if spoken:
-            who = CAST_VOICES.get(b.speaker, narrator) if b.speaker != "narrator" else narrator
-            # a Parler narrator (Hindi) has its own speed over Parler's pace, not Kokoro's voiceSpeed (owner, 2026-12-12)
-            # (its first line is slower too, but never under Parler's own pace, which the owner approved by ear)
-            if who.startswith("parler:"):
-                own = parler_pace(script, fmt)
-                b_speed = min(own, max(line_speed(own, fmt, first), 1.0))
-            else:
-                b_speed = line_speed(speed, fmt, first)
+            who, b_speed = beat_voice(script, b.speaker, narrator, speed, fmt, first)
             line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang, soft_start)
             dur = max(b.min_sec/tempo, b_lead + line.seconds + tail)
         else:

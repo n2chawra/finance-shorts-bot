@@ -307,16 +307,71 @@ def stills(timeline: Path, out: Path, *, frames: list[int] | None = None, every:
     return sorted(out.glob("f*.jpg"))
 
 
-def frames(timeline: Path, out: Path, frames: list[int], *, scale: float = 1.0, bundle_dir: Path | None = None) -> list[Path]:
+FRAMES_PER_PROC = 6   # below this many frames each, another browser's start-up costs more than it saves
+
+
+def frames(timeline: Path, out: Path, frames: list[int], *, scale: float = 1.0, bundle_dir: Path | None = None,
+           probe: list[dict] | None = None) -> list[Path]:
     """Many frames as f<frame>.jpg in one pass (pages kept open and seeking: far quicker than `stills` for dozens of
-    frames), drawn at `scale` of the video's size. The animator's strips (generator/run.py strips)."""
-    args = ["frames", "--timeline", str(timeline), "--out", str(out), "--frames", ",".join(map(str, frames)),
-            "--scale", str(scale), "--concurrency", str(min(CORES, GL_TABS) if os.environ.get("REMOTION_GL") else CORES)]
-    if bundle_dir:
-        args += ["--bundle", str(bundle_dir)]
-    # only errors: a 3D video's tabs print a shader warning per frame (a failed render raises with its tail anyway)
-    _node(args, lambda line: print(line) if "rror" in line and "warning" not in line else None)
+    frames), drawn at `scale` of the video's size: the QA stills and the animator's strips (generator/run.py strips).
+    A software-GL 3D video's frames are shared between render processes, like its video chunks (`gl_procs`).
+    Pass a list as `probe` to also collect the layout probe's text boxes, one entry per frame."""
+    procs = gl_procs(len(frames) // FRAMES_PER_PROC)
+    tabs = max(1, (min(CORES, GL_TABS) if os.environ.get("REMOTION_GL") else CORES) // procs)
+    size = -(-len(frames) // procs)
+    found: dict[int, dict] = {}
+
+    def line(text: str) -> None:
+        if text.startswith("probe "):
+            p = json.loads(text[6:])
+            found[p["frame"]] = p
+        # only errors: a 3D video's tabs print a shader warning per frame (a failed render raises with its tail anyway)
+        elif "rror" in text and "warning" not in text:
+            print(text)
+
+    def one(part: list[int]) -> None:
+        args = ["frames", "--timeline", str(timeline), "--out", str(out), "--frames", ",".join(map(str, part)),
+                "--scale", str(scale), "--concurrency", str(tabs)]
+        if bundle_dir:
+            args += ["--bundle", str(bundle_dir)]
+        if probe is not None:
+            args += ["--probe", "1"]
+        _node(args, line)
+
+    parts = [frames[i:i + size] for i in range(0, len(frames), size)]
+    with ThreadPoolExecutor(max_workers=procs) as pool:
+        for f in [pool.submit(one, p) for p in parts]:
+            f.result()
+    if probe is not None:
+        if missing := sorted(set(frames) - set(found)):   # never pass the layout gate on frames nobody measured
+            raise RuntimeError(f"the layout probe measured nothing at frames {missing[:8]}")
+        probe += [found[k] for k in sorted(found)]
     return sorted(out.glob("f*.jpg"))
+
+
+def still_frames(total: int, fps: int, every: float) -> list[int]:
+    """The contact sheet's frames: one every `every` seconds and the last."""
+    return sorted({*range(0, total, max(1, round(every*fps))), total - 1})
+
+
+def draw_once(timeline: Path, folder: Path, wanted: list[int], key: str, *, bundle_dir: Path | None = None,
+              probe: bool = False) -> tuple[list[Path], list[dict]]:
+    """`frames` into `folder`, or the ones already there when they are of exactly this picture (`picture_key`: the
+    timeline and all the source), as in the full render right after QA passed the stills. -> (paths, probes)."""
+    done = folder/"done.json"
+    want = {"key": key, "frames": wanted, "probe": probe}
+    paths = [folder/f"f{f:05d}.jpg" for f in wanted]
+    try:
+        old = json.loads(done.read_text(encoding="utf-8"))
+        if old["want"] == want and all(p.is_file() for p in paths):
+            print(f"{folder.name}: reusing the {len(paths)} pictures drawn before (nothing changed)", flush=True)
+            return paths, old["probes"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    probes: list[dict] = []
+    frames(timeline, fresh(folder), wanted, bundle_dir=bundle_dir, probe=probes if probe else None)
+    done.write_text(json.dumps({"want": want, "probes": probes}), encoding="utf-8")
+    return paths, probes
 
 
 def model_sheet(video_id: str, component: str, views: tuple[str, ...], out: Path) -> Path:
@@ -349,6 +404,13 @@ def gl_procs(jobs: int, cores: int = CORES) -> int:
     if os.environ.get("REMOTION_GL") != "swangle" or jobs < 2:
         return 1
     return max(1, min(GL_PROCS, jobs, cores - 1))
+
+
+def chunk_size(total: int, chunk: int, cores: int = CORES) -> int:
+    """Frames per piece. A software-GL 3D video short enough for one round of processes is cut into equal pieces, one
+    each (2026-12-22: a 1,205-frame Short was cut 1200 + 5, so one core drew nearly all of it); others keep `chunk`."""
+    procs = gl_procs(GL_PROCS, cores)
+    return max(RETRY_PIECE, -(-total // procs)) if procs > 1 and total <= chunk*procs else chunk
 
 
 def _render_range(timeline: Path, tmp: Path, start: int, end: int, *, label: str, concurrency: int,
@@ -399,6 +461,7 @@ def video(timeline: Path, out: Path, *, chunk: int = 1200, bundle_dir: Path | No
         shutil.copyfile(cached, out)
         return out
     total = tl["durationInFrames"]
+    chunk = chunk_size(total, chunk)
     # chunks belong to this picture only: a cut-off render resumes them, a changed script never does
     parts_dir = out.parent/f"{out.stem}-parts-{key}"
     parts_dir.mkdir(parents=True, exist_ok=True)
@@ -538,6 +601,44 @@ def _use_gl(video_id: str) -> None:
         os.environ["REMOTION_GL"] = "swangle" if sys.platform.startswith("linux") else "angle"
 
 
+def _report(tl: dict) -> dict:
+    """render.json before anything is drawn: what the timeline already knows."""
+    seconds = tl["durationInFrames"]/tl["fps"]
+    lines = [{"scene": bt["id"], "text": bt["say"], "start": round(bt["from"]/tl["fps"] + bt["voice"]["start"]/tl["fps"], 2),
+              "seconds": round(bt["voice"]["words"][-1]["e"], 2) if bt["voice"]["words"] else 0.0,
+              "window": round(bt["frames"]/tl["fps"], 2)} for bt in tl["beats"] if bt.get("voice")]
+    for line in lines:
+        line["fill"] = round(line["seconds"]/line["window"], 3) if line["window"] else 0.0
+    report = {
+        "template": tl.get("template"), "renderer": "remotion", "seed": tl["seed"], "duration_sec": round(seconds),
+        "tempo": tl.get("tempo", 1.0), "style": tl.get("style") or {"palette": None, **tl["music"]},
+        "voice": {"name": tl["voices"]["narrator"], "base_speed": tl["speed"], "cast": tl["voices"], "lines": lines},
+        "layout_problems": [],
+        "experiments": tl.get("experiments") or {},
+        "chapters": chapters(tl),
+    }
+    report["audio"] = {"peak_db": tl["audio"]["peak_db"], "mean_db": tl["audio"]["mean_db"],
+                       **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db", "sfx_under_voice_db") if k in tl["audio"]}}
+    return report
+
+
+def _timeline_craft(tl: dict) -> list[str]:
+    """The craft gates that read only the timeline (renderer/craft.py)."""
+    return (sound_problems(tl) + shot_problems(tl) + camera_problems(tl) + hold_problems(tl) + picture_problems(tl)
+            + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + second_beat_problems(tl)
+            + one_stage_problems(tl) + chapter_problems(tl))
+
+
+def _stopped(report: dict, why: list[str], out: Path, drawn: str) -> dict:
+    """A render that ends at a gate before all its stills: the report says so (`stopped_early`)."""
+    msg = f"stopped early ({drawn}): " + "; ".join(why)
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+    print(msg.encode(enc, "replace").decode(enc), flush=True)   # a Windows console can't print ₹
+    report["stopped_early"] = report["video_skipped"] = why
+    (out/"render.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return report
+
+
 def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = False, every: float = 5.0,
                     chunk: int = 1200, concurrency: int = CORES,
                     stop_if: Callable[[dict], list[str]] | None = None) -> dict:
@@ -548,17 +649,31 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
     out.mkdir(parents=True, exist_ok=True)
     tl = json.loads(timeline.read_text(encoding="utf-8"))
     _use_gl(str(tl.get("id", "")))
+    # what the timeline alone can fail (length, sound, timing, shots) is checked before a picture is drawn
+    # (2026-12-22: How Tech lost ~20 min a Short drawing stills of a video that was only too long)
+    report = _report(tl)
+    craft = _timeline_craft(tl)
+    report["craft_problems"] = craft
+    early = advice.split(list(craft))[0] + (stop_if(report) if stop_if else [])
+    if early:
+        return _stopped(report, early, out, "nothing drawn yet")
     b = bundle()
-    shots = stills(timeline, fresh(work/"stills"), every=every, bundle_dir=b)
-    # layout gate: each beat once its entrances have settled (70% through), measured by the probe
-    probes: list[dict] = []
-    settled = [bt["from"] + round(bt["frames"]*0.7) for bt in tl["beats"]]
-    stills(timeline, fresh(work/"probe"), frames=settled, bundle_dir=b, probe=probes)
+    key = picture_key(tl)
+    shots, _ = draw_once(timeline, work/"stills", still_frames(tl["durationInFrames"], tl["fps"], every), key, bundle_dir=b)
     sheet(shots, tl["fps"], out/"preview.png")
-    # the motion strip (owner, 2026-12-04: "some moments are animated fantastically but other are not"): each beat
-    # at its start, middle and end in one row, so QA sees whether every thing moves and acts, not just arrives
-    strip = stills(timeline, fresh(work/"motion"), frames=motion_frames(tl), bundle_dir=b)
-    motion_sheet(strip, tl, out/"motion.png")
+    # then the most common failure of a picture, empty or repeated frames, on these few before the other ~40
+    pictures = frame_problems(_not_end_cards(shots, tl), tl["fps"])
+    report["craft_problems"] = craft + pictures
+    if early := advice.split(list(pictures))[0]:
+        return _stopped(report, early, out, "only preview.png is new")
+    # layout gate: each beat once its entrances have settled (70% through), measured by the probe; and the motion strip
+    # (owner, 2026-12-04: "some moments are animated fantastically but other are not"): each beat at its start, middle
+    # and end in one row, so QA sees whether every thing moves and acts, not just arrives. One pass draws both.
+    settled = {bt["from"] + round(bt["frames"]*0.7) for bt in tl["beats"]}
+    moving = motion_frames(tl)
+    drawn, probed = draw_once(timeline, work/"motion", sorted(settled | set(moving)), key, bundle_dir=b, probe=True)
+    report["layout_problems"] = layout_problems([p for p in probed if p["frame"] in settled], tl["format"], tl["width"], tl["height"], tl["fps"])
+    motion_sheet(drawn, tl, out/"motion.png")
     if tl.get("thumbnail"):
         _node(["thumbnail", "--timeline", str(timeline), "--out", str(out/"thumbnail.png"), "--bundle", str(b)])
     else:
@@ -573,25 +688,6 @@ def render_timeline(timeline: Path, out: Path, work: Path, *, preview: bool = Fa
         _node(["thumbnail", "--timeline", str(alt), "--out", str(out/f"thumbnail-{letter}.png"), "--bundle", str(b)])
         check_thumbnail(out/f"thumbnail-{letter}.png", tl["format"])
         cover_jpeg(out/f"thumbnail-{letter}.png")   # the publisher sets the picked one (owner's pick, else Studio's)
-    seconds = tl["durationInFrames"]/tl["fps"]
-    lines = [{"scene": bt["id"], "text": bt["say"], "start": round(bt["from"]/tl["fps"] + bt["voice"]["start"]/tl["fps"], 2),
-              "seconds": round(bt["voice"]["words"][-1]["e"], 2) if bt["voice"]["words"] else 0.0,
-              "window": round(bt["frames"]/tl["fps"], 2)} for bt in tl["beats"] if bt.get("voice")]
-    for line in lines:
-        line["fill"] = round(line["seconds"]/line["window"], 3) if line["window"] else 0.0
-    report = {
-        "template": tl.get("template"), "renderer": "remotion", "seed": tl["seed"], "duration_sec": round(seconds),
-        "tempo": tl.get("tempo", 1.0), "style": tl.get("style") or {"palette": None, **tl["music"]},
-        "voice": {"name": tl["voices"]["narrator"], "base_speed": tl["speed"], "cast": tl["voices"], "lines": lines},
-        "layout_problems": layout_problems(probes, tl["format"], tl["width"], tl["height"], tl["fps"]),
-        "experiments": tl.get("experiments") or {},
-        "chapters": chapters(tl),
-    }
-    report["audio"] = {"peak_db": tl["audio"]["peak_db"], "mean_db": tl["audio"]["mean_db"],
-                       **{k: tl["audio"][k] for k in ("lufs", "music_under_voice_db", "sfx_under_voice_db") if k in tl["audio"]}}
-    # a video that looks templated (empty frames, the same picture, one shot size, one set) fails
-    # here, on the stills, before the video is drawn (renderer/craft.py)
-    report["craft_problems"] = sound_problems(tl) + shot_problems(tl) + camera_problems(tl) + hold_problems(tl) + picture_problems(tl) + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + second_beat_problems(tl) + one_stage_problems(tl) + chapter_problems(tl) + frame_problems(_not_end_cards(shots, tl), tl["fps"])
     # no point rendering a video the gates will reject: a layout problem, or one `stop_if` finds in
     # the report (length, sound levels), skips it
     # a note (renderer/advice.py) never stops a render

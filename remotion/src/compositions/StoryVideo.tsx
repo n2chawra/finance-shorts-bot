@@ -159,7 +159,8 @@ export const StoryVideo: React.FC<StoryProps> = ({ timeline, probe, atFrame }) =
       <Grain />
       {!cover && cur.scene !== "end" && cur.scene !== "doc" && <LogoBug w={timeline.width} h={timeline.height} logo={timeline.logo} />}
       {!cover && timeline.captions && <Captions tl={timeline} frame={frame} groups={groups} scene={cur.scene} />}
-      {probe && <LayoutProbe frame={frame} />}
+      {/* keyed: a page that seeks through many frames holds each one until it is measured */}
+      {probe && <LayoutProbe key={frame} frame={frame} />}
     </AbsoluteFill>
   );
 };

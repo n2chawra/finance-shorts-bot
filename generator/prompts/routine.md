@@ -39,8 +39,8 @@ can have several Pythons and only one has the packages.
 - Run `CHANNEL=<channel> bash scripts/setup-cloud.sh $PY` once now (the spare run: without `CHANNEL=`): the
   offline voice, the Remotion packages and a headless Chrome (quick when cached). A channel whose narrator is
   `parler:…` (the Hindi channels, owner 2026-12-09) also gets Indic Parler-TTS and its aligner
-  (`scripts/setup-parler.sh`, ~5 GB the first time); its voice takes ~15 min of CPU per Short, so start each
-  Short's stills render in the background early and keep working while it speaks. If it fails, stop and report its last line: videos cannot
+  (`scripts/setup-parler.sh`, ~5 GB the first time); its voice takes ~15 min of CPU per Short, so it is
+  spoken in the background while you code the beats (section 3a-1). If it fails, stop and report its last line: videos cannot
   be voiced or drawn without it.
 - If `ffmpeg` is missing, try once:
   `apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg`.
@@ -148,6 +148,21 @@ rewrites.
 
 A fresh story editor per video; never skip it to save time. A later fix from the fact reviewer or QA changes only
 what they named and keeps the story editor's angle and payoff.
+
+## 3a-1. Voice first (every Short; 2026-12-22)
+
+The lines are final once the story editor has passed them, so speak them **before** building models or coding beats, in
+the background, and go on working (the fact review and the coding don't wait for it):
+
+```
+nohup python -m generator.run voice <id> --channel <channel> > /tmp/voice-<id>.log 2>&1 &
+```
+
+It fills the voice cache (the stills then only draw) and prints the video's real length. Look at the log before you code
+the first beat if it is done, else as soon as it is: a `FAIL: length …` is fixed in the script **now** (cut or add the
+words it names, number check, the fact reviewer on changed lines, then `voice` again), never after the beats are coded. When a
+line changes later, run it again: only the changed line is spoken. **Never start a render while it is still running** (both would
+speak the same lines): wait for its `ok` or `FAIL`.
 
 ## 3b-0. Build the models first (a channel whose `channel.json` has `models`; owner, 2026-12-22)
 
@@ -258,7 +273,10 @@ Rendering the video is the slow part, so QA looks at the stills **before** it is
    python -m generator.run render <id> --preview --channel <channel>
    ```
    It builds the voice and timeline, draws the contact sheet (`preview.png`), the thumbnail and
-   the layout probe, and checks layout, length and sound levels. It must print `ok`. `FAIL:` lines:
+   the layout probe, and checks layout, length and sound levels. It must print `ok`. It stops at the first gate that
+   fails, so a fault costs as little drawing as possible (2026-12-22): first length, timing and sound (nothing drawn),
+   then empty or repeated frames (only `preview.png` is new), then layout. Fix **every** `FAIL:` line before you run it
+   again. `FAIL:` lines:
    fix the script and go back to section 3. **`NOTE:` lines (from any check) are advice** (owner
    review, 2026-11-11): act on one only when the fix is a line or two, never rewrite or re-render
    for a note alone, and carry on. A video should be done in about ten steps.
@@ -289,6 +307,8 @@ code) and go to QA. A fresh animator per video; never skip it to save time. Anim
 7"): there is no round limit, and `record` and `ship` refuse the Short until its score is above that number. If the
 animator returns before that, send the same one back. Never mark the video failed for its animation score and never
 start the next video instead; if the usage window ends first, nothing ships.
+Its helpers (animator.md, "Rework beats side by side") each rework one beat at the same time; if it reports it cannot start
+subagents, that is fine: it reworks them itself.
 On a 3D channel the strips are slower: it renders them at 2 frames a second and re-renders only the beats it changed.
 If a QA `[script]` or `[scene]` fix later rewrites a beat's code, the fix keeps the animator's motion (its easing,
 `hit`/`out` and camera landing) and only changes what QA named.

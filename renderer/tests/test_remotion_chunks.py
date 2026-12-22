@@ -83,3 +83,58 @@ def test_a_piece_that_still_fails_raises(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError):
         remotion.video(tl, tmp_path/"silent.mp4", chunk=600)
     assert not (tmp_path/"silent-parts-k"/"part000-0-599.mp4").exists()
+
+
+def test_a_3d_short_is_cut_into_equal_pieces(tmp_path, monkeypatch):
+    monkeypatch.setenv("REMOTION_GL", "swangle")
+    assert remotion.chunk_size(1205, 1200, cores=4) == 402      # was 1200 + 5
+    assert remotion.chunk_size(13000, 1200, cores=4) == 1200    # a long video keeps its chunks
+    assert remotion.chunk_size(1205, 1200, cores=2) == 1200
+    monkeypatch.setenv("REMOTION_GL", "angle")
+    assert remotion.chunk_size(1205, 1200, cores=4) == 1200
+
+
+def _frames(tmp_path, monkeypatch, drop=()):
+    calls = []
+
+    def node(args, on_line=print):
+        a = dict(zip(args[1::2], args[2::2]))
+        mine = [int(x) for x in a["--frames"].split(",")]
+        calls.append(mine)
+        for f in mine:
+            (Path(a["--out"])/f"f{f:05d}.jpg").write_bytes(b"x")
+            if a.get("--probe") and f not in drop:
+                on_line("probe " + json.dumps({"frame": f, "items": []}))
+    monkeypatch.setattr(remotion, "_node", node)
+    return calls
+
+
+def test_stills_are_shared_between_processes_and_reused(tmp_path, monkeypatch):
+    monkeypatch.setenv("REMOTION_GL", "swangle")
+    monkeypatch.setattr(remotion, "gl_procs", lambda jobs, cores=4: min(3, max(1, jobs)))
+    calls = _frames(tmp_path, monkeypatch)
+    want = list(range(0, 400, 10))
+    paths, probes = remotion.draw_once(tmp_path/"t.json", tmp_path/"motion", want, "k", probe=True)
+    assert len(calls) == 3 and sorted(sum(calls, [])) == want
+    assert len(paths) == 40 and [p["frame"] for p in probes] == want
+    assert remotion.draw_once(tmp_path/"t.json", tmp_path/"motion", want, "k", probe=True) == (paths, probes)
+    assert len(calls) == 3                                      # the same picture is not drawn twice
+    remotion.draw_once(tmp_path/"t.json", tmp_path/"motion", want, "changed", probe=True)
+    assert len(calls) == 6
+
+
+def test_a_frame_the_probe_missed_is_never_passed(tmp_path, monkeypatch):
+    monkeypatch.delenv("REMOTION_GL", raising=False)
+    _frames(tmp_path, monkeypatch, drop=(20,))
+    with pytest.raises(RuntimeError, match="measured nothing"):
+        remotion.draw_once(tmp_path/"t.json", tmp_path/"m", [10, 20], "k", probe=True)
+
+
+def test_a_timing_fault_stops_before_anything_is_drawn(tmp_path, monkeypatch):
+    tl = {"id": "", "durationInFrames": 300, "fps": 30, "beats": [], "seed": 1, "format": "short"}
+    (tmp_path/"timeline.json").write_text(json.dumps(tl), encoding="utf-8")
+    monkeypatch.setattr(remotion, "_report", lambda t: {"layout_problems": []})
+    monkeypatch.setattr(remotion, "_timeline_craft", lambda t: [])
+    monkeypatch.setattr(remotion, "bundle", lambda: pytest.fail("drew a picture"))
+    r = remotion.render_timeline(tmp_path/"timeline.json", tmp_path/"out", tmp_path/"work", preview=True, stop_if=lambda r: ["length 62 s"])
+    assert r["stopped_early"] == ["length 62 s"] and (tmp_path/"out"/"render.json").is_file()

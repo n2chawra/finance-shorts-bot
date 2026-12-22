@@ -117,6 +117,15 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
   rounds in a row gain under 0.3, cameras and timing are no longer the problem: rebuild the model or the place in the
   weakest beats with real parts and materials (routine.md section 3b-0, including its sheet and review), then animate
   it. The score stays honest: a beat gets 7 only by the anchors above, never to end the loop.
+- **Rework beats side by side** (2026-12-22: one beat after another made this the longest step). When a round has two or
+  more beats and you can start subagents, first make any change to a shared file yourself (a kit piece, `props.tsx`,
+  `script.json`), then start one helper per beat, all in one message. Give each helper: the video id, the channel, its
+  one beat id and component file, the beat's strip PNG, what is wrong and what you want to see instead, sections 2 and 3 of
+  this page and the kit README to read. A helper edits **only its own beat's file**: not the kit, not `props.tsx`,
+  not `script.json`, not another beat; it runs no `lint`, `strips` or render, commits nothing, scores nothing, and replies
+  in two lines what it changed and any shared change it needs. When all are back, you make those shared changes, run
+  `lint` once and `strips` once for all the round's beats, look at every strip and score them yourself: the score is
+  always yours. If you can't start subagents, do the beats yourself.
 - For each: say in one line what is wrong and what you will do, then rewrite its component. Prefer the kit's
   living pieces (`flat/life.tsx` `Alive`, `Stamp`, `Ring`, `FlowArrow`, `Sign`, `Ticker`; `moments.tsx`;
   `nature.tsx`; `water.tsx`; the 3D kit's director moves) over hand-made shapes, and give every one its `hit` and

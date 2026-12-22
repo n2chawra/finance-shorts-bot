@@ -3,7 +3,7 @@
  *
  *   tsx scripts/render.ts video  --timeline t.json --out silent.mp4 [--from F --to T] [--bundle dir]
  *   tsx scripts/render.ts stills --timeline t.json --out dir/ (--frames 0,90,300 | --every 5) [--bundle dir] [--probe 1]
- *   tsx scripts/render.ts frames --timeline t.json --out dir/ --frames 0,8,16 [--scale 0.25] [--bundle dir]
+ *   tsx scripts/render.ts frames --timeline t.json --out dir/ --frames 0,8,16 [--scale 0.25] [--bundle dir] [--probe 1]
  *   tsx scripts/render.ts thumbnail --timeline t.json --out thumbnail.png [--bundle dir]
  *   tsx scripts/render.ts model --video <id> --component Model<Name> --out dir/ --frames 0,1,2,3,4,5 [--bundle dir]
  *   tsx scripts/render.ts bundle --out dir/
@@ -11,7 +11,7 @@
  * Video is silent: Python mixed the audio and muxes it on afterwards (renderer/remotion.py).
  * --from/--to render one chunk so a long video can be rendered in pieces under a command time cap.
  * Prints "progress <0..1>" lines for a monitor, and "done <path>" at the end. With --probe, stills
- * also print "probe {frame, items}" lines: every visible text box (src/fx/probe.tsx). `frames` draws many frames
+ * and frames also print "probe {frame, items}" lines: every visible text box (src/fx/probe.tsx). `frames` draws many frames
  * fast in a few long-lived tabs (the animator's dense strips, generator/run.py strips), small with --scale.
  */
 import { bundle } from "@remotion/bundler";
@@ -86,7 +86,7 @@ async function main(): Promise<void> {
   if (!opts.timeline || !opts.out) throw new Error(`${mode} needs --timeline and --out`);
 
   const timeline: unknown = JSON.parse(readFileSync(opts.timeline, "utf8"));
-  const inputProps = { timeline, probe: mode === "stills" && opts.probe === "1" };
+  const inputProps = { timeline, probe: (mode === "stills" || mode === "frames") && opts.probe === "1" };
   const url = await serveUrl(opts.bundle);
   if (mode === "thumbnail") {
     const thumb = await selectComposition({ serveUrl: url, id: thumb3d ? "LongThumb3D" : "Thumbnail", inputProps, browserExecutable, chromiumOptions, ...timeouts });
@@ -130,6 +130,7 @@ async function main(): Promise<void> {
       scale: Number(opts.scale ?? 1), concurrency, browserExecutable, chromiumOptions, ...timeouts,
       onStart: () => undefined,
       onFrameUpdate: () => undefined,
+      onBrowserLog: (log) => { if (log.text.startsWith("PROBE ")) console.log("probe " + log.text.slice(6)); },
       onFrameBuffer: (buffer, frame) => {
         writeFileSync(path.join(out, `f${String(frame).padStart(5, "0")}.jpg`), buffer);
         console.log(`progress ${(++done / frames.length).toFixed(2)}`);

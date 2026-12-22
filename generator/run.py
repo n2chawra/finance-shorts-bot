@@ -7,6 +7,7 @@ records every step in videos/<id>/run.json.
     python -m generator.run number-check <id>             number check on videos/<id>/script.json
     python -m generator.run figures <id>                  every computed figure and on-screen line (for reviewers)
     python -m generator.run record <id> <agent> --passed|--failed --note "..."
+    python -m generator.run voice <id>                  speaks the lines early (in the background) and checks the length
     python -m generator.run render <id> [--preview]       video.mp4, thumbnail.png, preview.png, render.json
     python -m generator.run models <id> [--only ModelA]   each model of a 3D Short from 6 sides, for the model reviewer
     python -m generator.run strips <id> [--beats b1,b4] [--fps 4]   each beat's frame strip + motion measures (the animator)
@@ -1016,6 +1017,55 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
     return problems
 
 
+def pick_narrator(script: dict, vid: str, d: Path, root: Path, earlier: list[dict]) -> None:
+    """Give the script its narrator and save it when it changes."""
+    # voices rotate per video (CLAUDE.md): a missing narrator, or the previous video's, gives way to the
+    # one used longest ago; it is saved in the script so a re-render keeps the same voice. The narrator
+    # never shares a voice with a cast member who speaks in the same video (Sharma, Sikka)
+    previous = (earlier[-1].get("style") or {}).get("voice") if earlier else None
+    taken = cast_voices(script)
+    if plan_format(script) == "short":
+        # one narrator for every Short (owner review, 2026-11-11): the growing channels in this niche keep
+        # one voice, and ours changed every video. Long videos still rotate.
+        voices = pack.load(root=root)["voices"]
+        narrator = voices["shortsNarrator"]   # the channel's own Shorts voice
+        # a channel whose owner wants to hear several voices (geography, owner 2026-11-20: "use more voice
+        # type so that I can know which sound better") lists them in channel.json voices.shortsNarrators or
+        # its weekly loop's cycle/voices.json: its Shorts rotate through them, the one used longest ago
+        # first, kept on a re-render
+        if pool := [v for v in shorts_narrators(voices, root) if v not in taken]:
+            # the script's narrator is kept only once this video has been voiced with it (a re-render, or the
+            # full render after the stills); a narrator a new script arrives with (copied from an earlier one)
+            # is not a choice: from 21 to 30 Nov every geography Short came in as bm_george and never rotated
+            kept = script.get("narrator") in pool and script["narrator"] == _voiced_narrator(d)
+            narrator = script["narrator"] if kept else next_narrator(earlier, taken, pool)
+        if script.get("narrator") != narrator:
+            script["narrator"] = narrator
+            _write(d / "script.json", script)
+    else:
+        narrator = long_narrator(script.get("narrator"), previous, earlier, taken, root)
+        if script.get("narrator") != narrator:
+            script["narrator"] = narrator
+            _write(d / "script.json", script)
+
+
+def voice(vid: str, root: Path = ROOT) -> list[str]:
+    """Speak every line into the voice cache before the beats are coded, and check the real length. The stills then
+    only draw. Nothing is recorded: the render is still the gate."""
+    d = _dir(vid, root)
+    script = _read(d / "script.json")
+    fmt = plan_format(script)
+    pick_narrator(script, vid, d, root, [e for e in history.of_format(history.load(root), fmt) if e["id"] != vid])
+    script["experiments"] = experiments.for_video(vid, script.get("template"), root)
+    from renderer.timeline.build import speak_lines
+    sec = round(speak_lines(script))
+    print(f"voice: {len(script['beats'])} beats spoken, about {sec} s")
+    lo, hi = length_range(length_settings(load_settings(root), script, root), fmt)
+    return [] if lo - 0.5 <= sec <= hi + 0.5 else [
+        f"length about {sec} s is outside {lo}–{hi} s: {'cut' if sec > hi else 'add'} about "
+        f"{max(1, round((sec - hi if sec > hi else lo - sec) * WORDS_PER_MIN[fmt] / 60))} spoken words before coding the beats"]
+
+
 def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = False) -> list[str]:
     """Render into videos/<id>/ and apply the mechanical QA gates (layout, length, audio levels)."""
     d = _dir(vid, root)
@@ -1034,35 +1084,8 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
         if bad := unapproved_models(vid, root):
             log_step(vid, "render", False, bad, root, started)
             return bad
-        # voices rotate per video (CLAUDE.md): a missing narrator, or the previous video's, gives way to the
-        # one used longest ago; it is saved in the script so a re-render keeps the same voice. The narrator
-        # never shares a voice with a cast member who speaks in the same video (Sharma, Sikka)
         earlier = [e for e in history.of_format(history.load(root), plan_format(script)) if e["id"] != vid]
-        previous = (earlier[-1].get("style") or {}).get("voice") if earlier else None
-        taken = cast_voices(script)
-        if plan_format(script) == "short":
-            # one narrator for every Short (owner review, 2026-11-11): the growing channels in this niche keep
-            # one voice, and ours changed every video. Long videos still rotate.
-            voices = pack.load(root=root)["voices"]
-            narrator = voices["shortsNarrator"]   # the channel's own Shorts voice
-            # a channel whose owner wants to hear several voices (geography, owner 2026-11-20: "use more voice
-            # type so that I can know which sound better") lists them in channel.json voices.shortsNarrators or
-            # its weekly loop's cycle/voices.json: its Shorts rotate through them, the one used longest ago
-            # first, kept on a re-render
-            if pool := [v for v in shorts_narrators(voices, root) if v not in taken]:
-                # the script's narrator is kept only once this video has been voiced with it (a re-render, or the
-                # full render after the stills); a narrator a new script arrives with (copied from an earlier one)
-                # is not a choice: from 21 to 30 Nov every geography Short came in as bm_george and never rotated
-                kept = script.get("narrator") in pool and script["narrator"] == _voiced_narrator(d)
-                narrator = script["narrator"] if kept else next_narrator(earlier, taken, pool)
-            if script.get("narrator") != narrator:
-                script["narrator"] = narrator
-                _write(d / "script.json", script)
-        else:
-            narrator = long_narrator(script.get("narrator"), previous, earlier, taken, root)
-            if script.get("narrator") != narrator:
-                script["narrator"] = narrator
-                _write(d / "script.json", script)
+        pick_narrator(script, vid, d, root, earlier)
         # the video's A/B variants travel in the timeline, so scenes can read them and ship records them
         script["experiments"] = experiments.for_video(vid, script.get("template"), root)
         # the channel's engine and the licence gate, before anything is drawn: every asset logged and
@@ -1072,7 +1095,13 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
             return bad
         # length, narration and sound are known before the video is drawn: a render that would fail
         # on them stops after the stills instead of after the whole video
-        gate = lambda r: gate_problems(r, settings, plan_format(script))
+        def gate(r: dict) -> list[str]:
+            out = gate_problems(r, settings, plan_format(script))
+            if preview:   # the script and timing checks below too, before the first picture is drawn (2026-12-22)
+                tl_ = _read(d / "timeline.json")
+                out += advice.split(story.timeline_problems(script, tl_, [_read_script(e["id"], root) for e in earlier[-10:]])
+                                    + images.script_problems(script, vid, root))[0]
+            return out
         report = remotion.render_story(script, d, preview=preview, stop_if=gate)
     except (ValueError, RuntimeError) as e:
         log_step(vid, "render", False, [str(e)], root, started)
@@ -1090,7 +1119,8 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
         cover_notes = [f"note: cover: {p}" for p in thumbs.short_cover_problems(script.get("thumbnail"), plan_s.get("demand") or (plan_s.get("topic") or {}).get("demand"))]
     # a long video's thumbnails sell the whole promise, in words that add to the title (renderer/thumbs.py)
     plan_ = numbers.fill_plan(_read(d / "plan.json"), script) if (d / "plan.json").is_file() else {}
-    problems += thumbs.problems({**script, "title": plan_.get("title", script.get("title", "")), "story": script.get("story") or plan_.get("story")}, d)
+    drawn = not report.get("stopped_early")     # stopped at a gate before the cover: the one on disk is an older render's
+    problems += [] if not drawn else thumbs.problems({**script, "title": plan_.get("title", script.get("title", "")), "story": script.get("story") or plan_.get("story")}, d)
     if plan_format(script) == "long" and script.get("thumbnail"):
         try:   # every reference is one of this topic's own hits (owner, 2026-11-11), not another topic's
             refs = thumbs.topic_refs(vid)
@@ -1098,7 +1128,7 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
                 problems += [f"thumbnail {k.upper()}: {p}" for p in thumbs.reference_problems(th, refs)] if refs else []
         except (OSError, RuntimeError, ValueError) as e:
             print(f"note: topic references not checked ({e})", file=sys.stderr)
-    if plan_format(script) == "long" and (d / "thumbnail.png").is_file():
+    if drawn and plan_format(script) == "long" and (d / "thumbnail.png").is_file():
         try:   # ours among the topic's hits, for QA (other channels' pictures: git-ignored, never shipped)
             thumbs.feed(vid, title=plan_.get("title"))
         except (OSError, RuntimeError, ValueError) as e:
@@ -1112,7 +1142,7 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
     problems += story.timeline_problems(script, tl_now, [_read_script(e["id"], root) for e in earlier[-10:]])
     problems += images.script_problems(script, vid, root)
     # every cover a different picture: not like the last covers of this format
-    problems += craft.cover_problems(d / "thumbnail.png", [(e["id"], cpath(root, "videos") / e["id"] / "thumbnail.png") for e in earlier])
+    problems += [] if not drawn else craft.cover_problems(d / "thumbnail.png", [(e["id"], cpath(root, "videos") / e["id"] / "thumbnail.png") for e in earlier])
     audio = report.get("audio")
     rendered = "liveliness" in report
     ok_note = f"{report['duration_sec']} s, {report['style']['palette']}/{report['style']['genre']}" + (f", peak {audio['peak_db']} dB, mean {audio['mean_db']} dB" if audio and rendered else " (preview only)")
@@ -1121,6 +1151,7 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
         warnings = [f"warning: {w}" for w in event_gaps(_read(d / "timeline.json")["beats"])]
     warnings += [f"warning: {w}" for w in loudness_warnings(audio, plan_format(script))] if rendered else []
     warnings += cover_notes
+    problems = list(dict.fromkeys(problems))
     problems, advice_ = advice.split(problems)     # notes are logged and shown, and never fail the render
     for n in advice_:
         print(n.upper()[:5] + n[5:])
@@ -1426,7 +1457,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="generator.run", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("state").add_argument("--format", choices=("short", "long"), default="short")
-    for name in ("check-plan", "number-check", "figures", "lint"):
+    for name in ("check-plan", "number-check", "figures", "lint", "voice"):
         sub.add_parser(name).add_argument("id")
     p = sub.add_parser("record")
     p.add_argument("id")
@@ -1551,7 +1582,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "template-work":
             print(json.dumps(history.append_template_work(a.template, a.action, a.enabled)))
             return 0
-        problems = {"check-plan": check_plan, "number-check": run_number_check, "lint": lint}[a.cmd](a.id) if a.cmd != "render" else render(a.id, a.preview, force=a.force)
+        problems = {"check-plan": check_plan, "number-check": run_number_check, "lint": lint, "voice": voice}[a.cmd](a.id) if a.cmd != "render" else render(a.id, a.preview, force=a.force)
     except (ValueError, subprocess.CalledProcessError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

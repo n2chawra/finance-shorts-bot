@@ -361,7 +361,9 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
    rules, tone and disclaimer.
 5b. **Director (agent)**: every beat becomes a directed shot on the channel's kit, then `lint`.
 6. **Stills (code)**: `python -m generator.run render <id> --preview` → voice + timeline, contact sheet,
-   thumbnail, layout and length gates.
+   thumbnail, layout and length gates. Fast by design (2026-12-22): `run voice <id>` speaks the lines while the beats are
+   coded; the render stops at the first failed gate (timeline, then empty frames, then layout) before drawing more; a
+   software-GL 3D video's stills and final render are shared equally between 3 processes; unchanged pictures are reused.
 6b. **Animator (separate agent, every Short; owner, 2026-12-11)**: `generator/prompts/animator.md`. Watches every
    beat as a dense strip (`python -m generator.run strips <id>`: ~4 fps per beat plus code motion flags for camera
    jumps, zoom count, frozen stretches, crowding and things that pop in and never move), scores each beat 1–10
