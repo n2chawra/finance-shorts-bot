@@ -95,7 +95,7 @@ export const World: React.FC<{ f: number; look: V3; ha?: number; shadowBox?: num
 }) => (
   <Freeze frame={f}>
     <DayStage sun={sunAt(ha, 40)} fog={{ near: 160, far: 900 }} fogColor={dusk > 0.01 ? new THREE.Color("#e8d6bd").lerp(new THREE.Color("#5b4a6a"), dusk).getStyle() : "#e8d6bd"}
-      shadowBox={shadowBox} shadowAt={[look[0], 0, look[2]]} focus={focus === undefined ? look : focus} exposure={1.35 - 0.7 * dusk}>
+      shadowBox={shadowBox} shadowAt={[look[0], 0, look[2]]} focus={focus === undefined ? null : focus} exposure={1.35 - 0.7 * dusk} quality="fast" softShadows={0}>
       <Courtyard />
       {children}
     </DayStage>

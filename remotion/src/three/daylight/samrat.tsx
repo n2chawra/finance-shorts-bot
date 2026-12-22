@@ -111,7 +111,7 @@ function plasterTex(col: string, seed: string, amt = 0.1): THREE.CanvasTexture {
 }
 
 type M4 = THREE.Matrix4;
-const Inst: React.FC<{ mats: M4[]; material: THREE.Material; children: React.ReactNode; shadow?: boolean }> = ({ mats: ms, material, children, shadow = true }) => {
+const Inst: React.FC<{ mats: M4[]; material: THREE.Material; children: React.ReactNode; shadow?: boolean; order?: number }> = ({ mats: ms, material, children, shadow = true, order = 0 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const m = ref.current;
@@ -122,7 +122,7 @@ const Inst: React.FC<{ mats: M4[]; material: THREE.Material; children: React.Rea
     m.computeBoundingSphere();
   });
   if (!ms.length) return null;
-  return <instancedMesh ref={ref} args={[undefined, undefined, ms.length]} material={material} castShadow={shadow} receiveShadow frustumCulled={false}>{children}</instancedMesh>;
+  return <instancedMesh ref={ref} args={[undefined, undefined, ms.length]} material={material} castShadow={shadow} receiveShadow frustumCulled={false} renderOrder={order}>{children}</instancedMesh>;
 };
 const m4 = (p: V3, q: THREE.Quaternion, s: V3 = [1, 1, 1]) => new THREE.Matrix4().compose(new THREE.Vector3(...p), q, new THREE.Vector3(...s));
 const qE = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
@@ -292,8 +292,9 @@ const Quadrant: React.FC<{ side: number; light?: (th: number) => number }> = ({ 
       const p = scaleAt(side, th, SY.R + 0.05, 0);
       // the top stays under the band's lower edge and the lower walkway (the band is tilted along the polar axis)
       const h = Math.max(0.3, p[1] - Math.sin(PHI) * (SY.W / 2 + 2.0) - 0.15 + 0.4);
-      const w = Math.max(0.35, SY.R * (Math.PI / 2 / n) * Math.sin(th) * 2.2 + 0.25);
-      out.push(m4([p[0] + side * 0.6, h / 2 - 0.4, p[2]], qE(0, 0, 0), [w + 1.2, h, SY.W * Math.cos(PHI) + 4.4]));
+      // each slab just meets the next (no stacked overlap: a close shot of the scale stays cheap to draw)
+      const w = Math.max(0.12, SY.R * (Math.PI / 2 / n) * Math.sin(th) * 1.08);
+      out.push(m4([p[0] + side * 0.6, h / 2 - 0.4, p[2]], qE(0, 0, 0), [w + (i === 0 ? 1.2 : 0), h, SY.W * Math.cos(PHI) + 4.4]));
     }
     return out;
   }, [side]);
@@ -374,8 +375,8 @@ const Quadrant: React.FC<{ side: number; light?: (th: number) => number }> = ({ 
   }, [light, side]);
   return (
     <group>
-      <mesh geometry={surf} material={M.marble} receiveShadow castShadow />
-      <Inst mats={piers} material={M.plaster}><boxGeometry args={[1, 1, 1]} /></Inst>
+      <mesh geometry={surf} material={M.marble} receiveShadow castShadow renderOrder={-2} />
+      <Inst mats={piers} material={M.plaster} order={2}><boxGeometry args={[1, 1, 1]} /></Inst>
       <Inst mats={walk} material={M.sandstone}><boxGeometry args={[1, 1, 1]} /></Inst>
       <Inst mats={joints} material={M.joint} shadow={false}><boxGeometry args={[0.02, 0.004, 1]} /></Inst>
       <Inst mats={lips} material={M.sandstone}><boxGeometry args={[1, 0.35, 0.22]} /></Inst>
