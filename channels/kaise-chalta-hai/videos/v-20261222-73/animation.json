@@ -1,0 +1,111 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the tar segment is quick and busy (rack in frame)"
+      ],
+      "changed": "frame 0 is now close on the petrol side pipe with gold petrol flowing and a 'पेट्रोल' sign swinging; the camera glides down to the bottoms line where black tar pours into a kerbed road bed and spreads with lines and a 'तारकोल' sign, then pulls back to the whole tower with both lines and a big ?; continuous camera, no jumps"
+    },
+    {
+      "id": "clog",
+      "before": 3,
+      "score": 8,
+      "problems": [],
+      "changed": "new what-if rig: black crude rises up an x-rayed spout, a giant kitchen sieve swings in, the black stream lands in it (jolt, mesh stains) and rains straight through in many black threads into a blue drum that fills black, then a ?; the sieve now rains a dense curtain of black threads and the stream splashes in the bowl"
+    },
+    {
+      "id": "promise",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the sorted streams are thin at the wide"
+      ],
+      "changed": "the sieve rig drops away, black crude runs along the feed line into the tower, the tower opens to show a hot-orange-to-cool-blue glow, the side pipes run in their own colours one after another (thick x-ray lines), and the camera drops to the glowing bottom under a ?"
+    },
+    {
+      "id": "furnace",
+      "before": 4,
+      "score": 7,
+      "problems": [],
+      "changed": "burners flare, tubes glow orange on 'तपकर'; on 'भाप' the black crude in the transfer line is overtaken by glowing orange vapour with a 'भाप' sign, and the camera swings to the opened column where it bursts in glowing; plumes added"
+    },
+    {
+      "id": "ladder",
+      "before": 5,
+      "score": 7,
+      "problems": [],
+      "changed": "camera continuous from the furnace; the whole tower slices open and a glow climbs it; close on the orange-hot foot with the dial swinging and a red 'गरम' sign, then up to the blue top with a blue 'ठंडा' sign (sign placement fixed)"
+    },
+    {
+      "id": "trays",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "bubble caps are many small grey shapes"
+      ],
+      "changed": "rebuilt: only five trays drawn, a big orange vapour cloud rises through the caps (vapour bubbling at each tray it passes) and turns blue at the cool tray, golden drops rain onto it; 'भाप' and 'तरल' signs on their words; the camera stays inside (no more exterior nozzle ending)"
+    },
+    {
+      "id": "heights",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the last wide makes the signs small"
+      ],
+      "changed": "camera tilts down the tower: pale gas rushes into the overhead line with an 'LPG गैस' sign, gold petrol with 'पेट्रोल', brown diesel with 'डीज़ल', then eases back so the three signs stand stacked; out-of-order camera key (नीचे before डीज़ल) removed"
+    },
+    {
+      "id": "turn",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the column's nameplate floats in the opening at the right edge"
+      ],
+      "changed": "rebuilt: looking down into the hot-orange bottom head at a glossy black pool (new HeavyPool piece) with lazy rings and a 'सबसे भारी' sign; pale vapour boils up all around while the pool stays flat; on 'नहीं' a black blob heaves up, stretches and drops back with a ring; camera eases in, no jump"
+    },
+    {
+      "id": "payoff",
+      "before": 2,
+      "score": 7,
+      "problems": [
+        "the pour from the low pipe end is small"
+      ],
+      "changed": "thick black residue crawls along the x-rayed bottoms line (glossy head), pours out onto a gravel road bed between black-and-white kerbs and spreads, steaming, with its sign; a new road roller (drums turning, steam) rolls on the fresh tar while edge lines and dashes paint on and the camera rises to the road running away"
+    },
+    {
+      "id": "scale",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the background columns are plain primitives in haze"
+      ],
+      "changed": "starts on the new road and column, lifts over the refinery to the tank farms and the Gulf of Kutch; a wave of gold/amber/orange rings lights every column's draws from ours outward; dives back to our column where the daily figure and 'मिलियन बैरल रोज़' paint on (fitted, readable, clear of the platforms); no camera jumps"
+    },
+    {
+      "id": "loop",
+      "before": 4,
+      "score": 7,
+      "problems": [],
+      "changed": "camera rises up the column as the gold petrol line fills down from the high nozzle, settles on exactly the hook's first view with the 'पेट्रोल' sign at the same swing, so the video loops"
+    }
+  ],
+  "rounds": 12,
+  "means": [
+    3.82,
+    4.55,
+    5.5,
+    5.9,
+    6.45,
+    6.68,
+    6.91,
+    6.95,
+    7.0,
+    7.0,
+    7.0,
+    7.09
+  ],
+  "summary": "Raised every beat from 3.4 to 7.1 mean in 11 rounds. Kit additions in three/daylight/jamnagar.tsx: camPath (a continuous camera that never resets) and CamNow, FlowLine (fluids you can see in each pipe run, black crude/residue and coloured products), Tag (hanging enamel signs that drop and swing on the word), Plume/Cloud (vapour and steam), Sieve, Drum, Spout, TarRoad (kerbed road bed, pour, spread, lines, steam), Roller (road roller), HeavyPool, HeatCore, FewTrays, PaintedFigure2, a stronger grade, a site-wide light-up wave and the Gulf of Kutch on the backdrop. Fixed World freezing past the composition's end (frozen strips). Still weakest: the aerial refinery is plain primitives; the hook's tar segment is busy; the bubble caps are tiny grey shapes. The approved refinery.tsx and lpgcyl.tsx were not touched."
+}

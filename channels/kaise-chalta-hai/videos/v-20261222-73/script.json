@@ -1,0 +1,820 @@
+{
+  "template": "short_story",
+  "seed": 61847,
+  "story": "how_it_works",
+  "currency": "INR",
+  "style": {
+    "palette": "sky",
+    "genre": "acoustic",
+    "key": "C",
+    "bpm": 94,
+    "look": {
+      "stage": "desert",
+      "header": "neon",
+      "holder": "receipt",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Aapki gaadi ka petrol kis tray se aaya? Comment karo",
+  "format": "short",
+  "shape": "the-hot-ladder",
+  "feed_id": "2026-12-18-jamnagar-column-78",
+  "facts": [
+    {
+      "label": "Crude processing capacity of Reliance Jamnagar, million barrels per day",
+      "value": 1.4,
+      "unit": "count",
+      "as_of": "2026-12-18",
+      "source": "Reliance Industries",
+      "url": "https://ril.com/businesses/energy/refining-marketing",
+      "fixed": true
+    },
+    {
+      "label": "Complexity index of the Jamnagar refinery",
+      "value": 21.1,
+      "unit": "count",
+      "as_of": "2026-12-18",
+      "source": "Reliance Industries",
+      "url": "https://ril.com/businesses/energy/refining-marketing",
+      "fixed": true
+    },
+    {
+      "label": "Grades of crude oil processed, over",
+      "value": 216,
+      "unit": "count",
+      "as_of": "2026-12-18",
+      "source": "Reliance Industries",
+      "url": "https://ril.com/businesses/energy/refining-marketing",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "टावर",
+  "narrator": "parler:Rohit",
+  "studied_skip": "no study rule fits better than plain moments on words here",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.2,
+    "words": "पेट्रोल और *तारकोल* साथ?",
+    "tag": "Jamnagar",
+    "angle": "question",
+    "who": "none",
+    "references": [
+      {
+        "id": "Hln5w1Yh07k",
+        "views": 2170872,
+        "what": "Jamnagar refinery engineering"
+      }
+    ],
+    "pattern": "the reference shows the refinery from outside; ours shows one tower cut open, petrol from the top and tar from the bottom"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "बाइक का पेट्रोल और सड़क का तारकोल, एक टावर से निकले।",
+      "events": {
+        "पेट्रोल": {
+          "word": "पेट्रोल"
+        },
+        "सड़क": {
+          "word": "सड़क"
+        },
+        "तारकोल": {
+          "word": "तारकोल"
+        },
+        "टावर": {
+          "word": "टावर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the crude column at the Jamnagar refinery at noon, steel platforms and pipe racks around it",
+          "the column's top outlet and its base"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "सड़क",
+            "size": "close"
+          },
+          {
+            "at": "टावर",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पेट्रोल",
+            "what": "close on a high side pipe: clear golden fuel pours out of the column into a sight glass"
+          },
+          {
+            "at": "सड़क",
+            "what": "the camera drops down the column to its base, where thick black residue oozes out of the bottom nozzle"
+          },
+          {
+            "at": "तारकोल",
+            "what": "the black residue slides along a trough, shining and steaming"
+          },
+          {
+            "at": "टावर",
+            "what": "the camera pulls back: the whole tall column stands in the refinery with the pipe at the top and the one at the bottom both flowing"
+          }
+        ],
+        "things": [
+          "crude distillation column",
+          "side-draw pipe",
+          "sight glass",
+          "bottom nozzle",
+          "black residue",
+          "platforms and ladders",
+          "pipe rack"
+        ],
+        "shows": "one tall tower with clear fuel pouring from a pipe near its top and black tar oozing from its bottom at the same time",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "clog",
+      "role": "promise",
+      "say": "काला तेल छन्नी में डालो, सब साथ छनकर निकलता है।",
+      "events": {
+        "काला": {
+          "word": "काला"
+        },
+        "छन्नी": {
+          "word": "छन्नी"
+        },
+        "डालो": {
+          "word": "डालो"
+        },
+        "छनकर": {
+          "word": "छनकर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Clog",
+        "place": "the column's base with the crude feed pipe",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "छन्नी",
+            "size": "close"
+          },
+          {
+            "at": "छनकर",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "काला",
+            "what": "black crude gushes along the feed pipe toward the column"
+          },
+          {
+            "at": "छन्नी",
+            "what": "a giant steel mesh filter swings into the pipe's path (a what-if, ghosted)"
+          },
+          {
+            "at": "डालो",
+            "what": "the crude hits the mesh and starts pushing through"
+          },
+          {
+            "at": "छनकर",
+            "what": "everything pours straight through the mesh as one black stream, nothing held back, and the outlet stays one colour under a big ?"
+          }
+        ],
+        "things": [
+          "crude feed pipe",
+          "mesh filter",
+          "pressure gauge",
+          "black crude"
+        ],
+        "shows": "black crude hits a mesh filter in the feed pipe and clogs it solid, the gauge needle swinging into the red",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "promise",
+      "role": "promise",
+      "say": "पर टावर बिना छन्नी छाँटता है, असली चाल तली में है।",
+      "events": {
+        "टावर": {
+          "word": "टावर"
+        },
+        "बिना": {
+          "word": "बिना"
+        },
+        "छाँटता": {
+          "word": "छाँटता"
+        },
+        "तली": {
+          "word": "तली"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Promise",
+        "place": "the column's base, then looking up its full height",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "बिना",
+            "size": "wide"
+          },
+          {
+            "at": "तली",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "टावर",
+            "what": "the ghost filter fades away and the crude flows into the column's base"
+          },
+          {
+            "at": "बिना",
+            "what": "the camera tilts up the column: side pipes at four heights begin to flow one after another"
+          },
+          {
+            "at": "छाँटता",
+            "what": "each side pipe's stream lights in its own colour, light at the top, darker lower down"
+          },
+          {
+            "at": "तली",
+            "what": "the camera drops to the bottom nozzle, still dark, a ? hanging over it"
+          }
+        ],
+        "things": [
+          "crude distillation column",
+          "side-draw pipes",
+          "bottom nozzle",
+          "question mark"
+        ],
+        "shows": "the crude goes into the column and side pipes at four heights start flowing, while the bottom nozzle stays dark under a ?",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "furnace",
+      "role": "build",
+      "say": "भट्ठी में तपकर ज़्यादातर तेल भाप बन जाता है।",
+      "events": {
+        "भट्ठी": {
+          "word": "भट्ठी"
+        },
+        "तपकर": {
+          "word": "तपकर"
+        },
+        "भाप": {
+          "word": "भाप"
+        },
+        "बन": {
+          "word": "बन"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Furnace",
+        "place": "inside the fired heater beside the column: rows of tubes in a firebox, burners on the floor",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "तपकर",
+            "size": "close"
+          },
+          {
+            "at": "बन",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "भट्ठी",
+            "what": "the burners on the heater's floor flare up under the tube rows"
+          },
+          {
+            "at": "तपकर",
+            "what": "the crude in the tubes glows from dark to orange as it runs through them"
+          },
+          {
+            "at": "भाप",
+            "what": "in the transfer line the crude turns to a rushing mix of vapour and liquid"
+          },
+          {
+            "at": "बन",
+            "what": "the hot vapour bursts out along the transfer line into the column's lower section, which glows"
+          }
+        ],
+        "things": [
+          "fired heater",
+          "burners",
+          "heater tubes",
+          "stack",
+          "transfer line",
+          "column base"
+        ],
+        "shows": "burners heat crude running through tubes until it glows, and it rushes as vapour into the column",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "ladder",
+      "role": "build",
+      "say": "इसकी छन्नी है गर्मी: टावर नीचे गरम, ऊपर ठंडा होता है।",
+      "events": {
+        "नीचे": {
+          "word": "नीचे"
+        },
+        "गरम": {
+          "word": "गरम"
+        },
+        "ऊपर": {
+          "word": "ऊपर"
+        },
+        "ठंडा": {
+          "word": "ठंडा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Ladder",
+        "place": "the column cut open from top to bottom",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "गरम",
+            "size": "medium"
+          },
+          {
+            "at": "ठंडा",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "नीचे",
+            "what": "the column's front wall slices away to show its inside"
+          },
+          {
+            "at": "गरम",
+            "what": "the bottom glows deep orange and a temperature gauge at the base swings high"
+          },
+          {
+            "at": "ऊपर",
+            "what": "the camera rises up the cut column past tray after tray"
+          },
+          {
+            "at": "ठंडा",
+            "what": "the glow fades to cool blue at the top and the top gauge's needle sits low"
+          }
+        ],
+        "things": [
+          "cut-away column",
+          "trays",
+          "temperature gauges",
+          "heat glow"
+        ],
+        "shows": "the cut-open column glows orange at the bottom and cools to blue at the top, gauges at each end showing it",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "trays",
+      "role": "build",
+      "say": "भाप हर ट्रे पर चढ़ती, और ठंडी पड़ते ही तरल बनती है।",
+      "events": {
+        "ट्रे": {
+          "word": "ट्रे"
+        },
+        "चढ़ती": {
+          "word": "चढ़ती"
+        },
+        "ठंडी": {
+          "word": "ठंडी"
+        },
+        "तरल": {
+          "word": "तरल"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Trays",
+        "place": "inside the column, on one tray of bubble caps",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "चढ़ती",
+            "size": "medium"
+          },
+          {
+            "at": "ठंडी",
+            "size": "close"
+          },
+          {
+            "at": "तरल",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ट्रे",
+            "what": "close on a tray of bubble caps: hot vapour pushes up under the caps and bubbles out through their slots into the liquid"
+          },
+          {
+            "at": "चढ़ती",
+            "what": "a thread of warm vapour climbs off the tray toward the tray above"
+          },
+          {
+            "at": "ठंडी",
+            "what": "cool blue light washes over the upper tray as the thread reaches it"
+          },
+          {
+            "at": "तरल",
+            "what": "the thread breaks into drops that fall into that tray, its liquid rises and spills over the weir into the side pipe, which starts running"
+          }
+        ],
+        "things": [
+          "trays",
+          "bubble caps",
+          "liquid layer",
+          "vapour thread",
+          "droplets",
+          "weir",
+          "side draw"
+        ],
+        "shows": "vapour bubbles up through a tray, climbs to a cooler tray, turns to drops there and fills it until it spills into the side pipe",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "heights",
+      "role": "build",
+      "say": "सिलेंडर की गैस सबसे ऊपर, पेट्रोल नीचे, डीज़ल और नीचे।",
+      "events": {
+        "गैस": {
+          "word": "गैस"
+        },
+        "पेट्रोल": {
+          "word": "पेट्रोल"
+        },
+        "डीज़ल": {
+          "word": "डीज़ल"
+        },
+        "नीचे": {
+          "word": "नीचे"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Heights",
+        "place": [
+          "red LPG cylinders on a pallet at the foot of the overhead gas line",
+          "the column's top and its side pipes"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "पेट्रोल",
+            "size": "medium"
+          },
+          {
+            "at": "नीचे",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "गैस",
+            "what": "from the red LPG cylinders at the gas line's foot, the camera rises up the line as clear gas streams through it from the very top"
+          },
+          {
+            "at": "पेट्रोल",
+            "what": "lower down, a pale golden liquid runs out of its side pipe"
+          },
+          {
+            "at": "डीज़ल",
+            "what": "lower again, a darker amber liquid runs out of its pipe"
+          },
+          {
+            "at": "नीचे",
+            "what": "the camera pulls back to the whole column, every pipe flowing at its own height"
+          }
+        ],
+        "things": [
+          "LPG cylinders on a pallet",
+          "overhead gas line",
+          "naphtha side draw",
+          "diesel side draw",
+          "column"
+        ],
+        "shows": "gas leaves the top, petrol's liquid a pipe lower and diesel lower still, each from its own height",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "turn",
+      "role": "turn",
+      "say": "पर सबसे भारी हिस्सा? भाप बनता ही नहीं, तली में रहता है।",
+      "events": {
+        "भारी": {
+          "word": "भारी"
+        },
+        "भाप": {
+          "word": "भाप"
+        },
+        "नहीं": {
+          "word": "नहीं"
+        },
+        "तली": {
+          "word": "तली"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Turn",
+        "place": "the column's bottom, cut open, the pool of heavy residue",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "भाप",
+            "size": "close"
+          },
+          {
+            "at": "तली",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "भारी",
+            "what": "a thick black pool lies at the bottom of the column, barely rippling"
+          },
+          {
+            "at": "भाप",
+            "what": "vapour rises from everything around it while the black pool stays flat"
+          },
+          {
+            "at": "नहीं",
+            "what": "a heavy black blob tries to rise and sinks back into the pool"
+          },
+          {
+            "at": "तली",
+            "what": "the pool drains out through the bottom nozzle, slow and thick"
+          }
+        ],
+        "things": [
+          "column bottom",
+          "residue pool",
+          "bottom nozzle",
+          "rising vapour"
+        ],
+        "shows": "vapour rises from the hot liquid but the black heavy pool never lifts, and drains out of the bottom",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "वही गाढ़ा हिस्सा आगे आपकी सड़क का तारकोल बनता है।",
+      "events": {
+        "गाढ़ा": {
+          "word": "गाढ़ा"
+        },
+        "सड़क": {
+          "word": "सड़क"
+        },
+        "तारकोल": {
+          "word": "तारकोल"
+        },
+        "बनता": {
+          "word": "बनता"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "the bottom pipe's end at the refinery's edge, where it meets a new road on gravel",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "सड़क",
+            "size": "close"
+          },
+          {
+            "at": "बनता",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "गाढ़ा",
+            "what": "the thick black residue runs out along the x-rayed bottom pipe toward the refinery's edge"
+          },
+          {
+            "at": "सड़क",
+            "what": "close: it pours out of the pipe's end onto the gravel by a road bed, hot and steaming"
+          },
+          {
+            "at": "तारकोल",
+            "what": "it spreads into a smooth black strip running away across the gravel"
+          },
+          {
+            "at": "बनता",
+            "what": "white edge lines paint themselves along the new black road as the camera rises"
+          }
+        ],
+        "things": [
+          "bottom residue pipe",
+          "hot black residue",
+          "gravel road bed",
+          "new black road strip",
+          "road edge markings"
+        ],
+        "shows": "the black residue from the tower's bottom runs out of the pipe and spreads into a black road surface",
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "scale",
+      "role": "payoff",
+      "say": "जामनगर, दुनिया की सबसे बड़ी रिफ़ाइनरी-साइट: रोज़ {fact1} मिलियन बैरल।",
+      "events": {
+        "जामनगर": {
+          "word": "जामनगर"
+        },
+        "दुनिया": {
+          "word": "दुनिया"
+        },
+        "बड़ी": {
+          "word": "बड़ी"
+        },
+        "रोज़": {
+          "word": "रोज़"
+        },
+        "मिलियन": {
+          "word": "मिलियन"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Scale",
+        "place": "the Jamnagar refinery from above at noon: many columns, pipe racks and tanks",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "दुनिया",
+            "size": "wide"
+          },
+          {
+            "at": "मिलियन",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "जामनगर",
+            "what": "the camera lifts off our column over the refinery"
+          },
+          {
+            "at": "दुनिया",
+            "what": "wide: column after column stands in rows to the sea haze"
+          },
+          {
+            "at": "बड़ी",
+            "what": "the side pipes of every column across the site light up one after another"
+          },
+          {
+            "at": "रोज़",
+            "what": "the flows in all the pipe racks and draws run together, the whole site working"
+          },
+          {
+            "at": "मिलियन",
+            "what": "in on our column: the daily figure paints itself in big letters down its cladding"
+          }
+        ],
+        "things": [
+          "many crude columns",
+          "pipe racks",
+          "figure painted on the near column's cladding",
+          "sea haze beyond"
+        ],
+        "fig": {
+          "daily": "{fact1}"
+        },
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "और ऊपर से, बाइक का पेट्रोल।",
+      "events": {
+        "ऊपर": {
+          "word": "ऊपर"
+        },
+        "बाइक": {
+          "word": "बाइक"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "the column's top pipe, back where the video starts",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ऊपर",
+            "size": "medium"
+          },
+          {
+            "at": "बाइक",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ऊपर",
+            "what": "the camera flies back to our column and rises along it toward the high side pipe"
+          },
+          {
+            "at": "बाइक",
+            "what": "close on the golden fuel running down the sight glass, the hook's first view"
+          }
+        ],
+        "things": [
+          "crude distillation column",
+          "side-draw pipe",
+          "sight glass"
+        ],
+        "ref": "Reliance Industries (ril.com): Jamnagar, the world's largest single-site refinery, 1.4 million barrels a day; a crude distillation column (Britannica 'petroleum refining'; Wikipedia 'Fractionating column', citing its sources): crude heated in a fired heater enters near the bottom as vapour and liquid, the column is hottest at the bottom and coolest at the top, vapour rises through trays with bubble caps where the heavier parts condense, side draws take off naphtha, kerosene and diesel at different heights, gas leaves the top, and the heaviest residue stays liquid and leaves at the bottom (vacuum residue becomes bitumen)"
+      }
+    }
+  ]
+}

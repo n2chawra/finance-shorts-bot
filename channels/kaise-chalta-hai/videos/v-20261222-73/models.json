@@ -1,0 +1,115 @@
+{
+  "models": [
+    {
+      "name": "Crude distillation column",
+      "component": "ModelColumn",
+      "kit": [
+        "remotion/src/three/daylight/refinery.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Crude_Oil_Distillation.png",
+        "https://commons.wikimedia.org/wiki/File:Bubble_Cap_Trays.PNG",
+        "https://en.wikipedia.org/wiki/Fractionating_column"
+      ],
+      "parts": [
+        "two-diameter shell with cone transition",
+        "elliptical top and bottom heads",
+        "aluminium insulation cladding with band seams",
+        "skirt with access opening",
+        "concrete pedestal with base ring and anchor bolts",
+        "part-ring platforms with grating, toe plates and handrails",
+        "caged ladders",
+        "flanged feed nozzle with reinforcing pad",
+        "side-draw nozzles and pipes (naphtha, kerosene, diesel)",
+        "overhead vapour line",
+        "bottom outlet pipe",
+        "manways with blind flanges, bolt rings and davits",
+        "relief valves on top",
+        "davit crane",
+        "dial thermometers",
+        "trays with bubble caps",
+        "downcomers and weirs",
+        "liquid layer on each tray",
+        "residue pool in the bottom head"
+      ],
+      "score": 8,
+      "problems": [
+        "bubble-cap slots still read weakly at close-up 1; nothing else blocks it (residue pool, cages, sight glass and valves now hold up)"
+      ]
+    },
+    {
+      "name": "Fired heater",
+      "component": "ModelHeater",
+      "kit": [
+        "remotion/src/three/daylight/refinery.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Furnace_(petroleum_refining)",
+        "https://commons.wikimedia.org/wiki/Category:Furnaces_in_oil_refineries"
+      ],
+      "parts": [
+        "legs on concrete footings",
+        "floor plate",
+        "floor burners",
+        "flames",
+        "steel casing panels",
+        "casing stiffeners",
+        "peep doors",
+        "refractory lining",
+        "vertical radiant tubes",
+        "return bends",
+        "convection section with tube bank",
+        "transition hood",
+        "stack with bands and aviation light",
+        "roof platform with handrails",
+        "ladder",
+        "inlet and outlet headers"
+      ],
+      "score": 8,
+      "problems": [
+        "the flames behind the tubes are still pale flat-looking cones; give them a brighter core and soft flicker edge so they read as fire, not glass",
+        "the convection section from outside (front 3/4, side) is still mostly a grille panel; a little more of the finned rows and header boxes should show at the wide shot"
+      ]
+    },
+    {
+      "name": "Indian domestic LPG cylinder",
+      "component": "ModelLpg",
+      "kit": [
+        "remotion/src/three/daylight/lpgcyl.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Liquefied_petroleum_gas",
+        "https://en.wikipedia.org/wiki/Gas_cylinder"
+      ],
+      "parts": [
+        "red welded body of two drawn halves",
+        "smooth domed top and bottom",
+        "circumferential weld bead",
+        "foot ring sheet band",
+        "four rounded drain slots",
+        "foot ring rolled edge",
+        "foot ring weld",
+        "guard collar sheet band",
+        "two rounded hand-holes",
+        "collar rolled rim",
+        "three stay plates",
+        "valve pad",
+        "brass self-closing valve",
+        "valve hex",
+        "valve outlet landing ring",
+        "rubber O-ring",
+        "spindle",
+        "dust cap on chain",
+        "white stencilled marking"
+      ],
+      "score": 8,
+      "problems": [
+        "a thin white strip runs above the 'DOMESTIC · HANDLE WITH CARE' stencil (close-up 2, side): it looks like a mis-mapped label edge; remove it",
+        "the hand-hole edge is jagged in close-up 1: smooth the cut outline and show the rolled rim round it",
+        "the paint is factory clean: a little scuffing on the shroud rim and foot ring would make it look used"
+      ]
+    }
+  ],
+  "rounds": 4,
+  "summary": "the crude column and its fired heater for the Jamnagar distillation Short"
+}
