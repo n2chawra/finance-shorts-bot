@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
+import { Writable } from "node:stream";
 
 import { loadConfig } from "./lib/facebook.ts";
 import { IG_SCOPES } from "./lib/instagram.ts";
@@ -26,10 +27,21 @@ async function get(url: string): Promise<Record<string, unknown>> {
   return j;
 }
 
-const rl = createInterface({ input: process.stdin, output: process.stdout });
+// what is pasted is never shown: the secret and the token stayed readable in the terminal (2026-12-22)
+let hidden = false;
+const screen = new Writable({ write(chunk, _enc, done) { if (!hidden) process.stdout.write(chunk); done(); } });
+const rl = createInterface({ input: process.stdin, output: screen, terminal: process.stdin.isTTY });
+async function askHidden(question: string): Promise<string> {
+  process.stdout.write(`${question}(paste it, nothing shows, then Enter) `);
+  hidden = true;
+  const answer = (await rl.question("")).trim();
+  hidden = false;
+  process.stdout.write(answer ? "got it\n" : "empty\n");
+  return answer;
+}
 const appId = cfg.appId || (await rl.question("Meta App ID: ")).trim();
-const secret = (await rl.question("Meta App secret (App settings → Basic): ")).trim();
-const short = (await rl.question("User token from Graph API Explorer: ")).trim();
+const secret = await askHidden("Meta App secret (App settings → Basic): ");
+const short = await askHidden("User token from Graph API Explorer: ");
 rl.close();
 
 const q = (o: Record<string, string>) => new URLSearchParams(o).toString();
@@ -41,8 +53,14 @@ const tokens: Record<string, string> = {};
 const lacking: string[] = [];
 const raw = JSON.parse(readFileSync(path.join(ROOT, "config", "facebook.json"), "utf8")) as { appId: string; pages: Record<string, { pageId: string; name: string }> };
 for (const [slug, page] of Object.entries(raw.pages)) {
-  const hit = list.find((p) => p.id === page.pageId) ?? list.find((p) => p.name.trim().toLowerCase() === page.name.trim().toLowerCase());
-  if (!hit) { console.log(`✗ ${slug}: no page "${page.name}" among ${list.map((p) => p.name).join(", ") || "none"}; grant the app this page`); continue; }
+  let hit = list.find((p) => p.id === page.pageId) ?? list.find((p) => p.name.trim().toLowerCase() === page.name.trim().toLowerCase());
+  if (!hit && page.pageId) {
+    // a Page owned by a business portfolio is left out of me/accounts without business_management; asked by its id
+    hit = await get(`${G}/${page.pageId}?${q({ fields: "id,name,access_token", access_token: String(long.access_token) })}`).then(
+      (p) => (p.access_token ? { id: String(p.id), name: String(p.name), access_token: String(p.access_token) } : undefined),
+      (e: unknown) => { console.log(`  ${page.name}, asked directly: ${e instanceof Error ? e.message : String(e)}`); return undefined; });
+  }
+  if (!hit) { console.log(`✗ ${slug}: no page "${page.name}" among ${list.map((p) => p.name).join(", ") || "none"}; grant the app this page, and business_management if a business portfolio owns it`); continue; }
   page.pageId = hit.id;
   tokens[hit.id] = hit.access_token;
   const dbg = await get(`${G}/debug_token?${q({ input_token: hit.access_token, access_token: `${appId}|${secret}` })}`);
