@@ -1,0 +1,100 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the last second on the scale is a busy diagonal frame; the hour-line flashes are small"
+      ],
+      "changed": "frame 0 now climbs the staircase (was a sideways close of the scale), reaches the pavilion and empty sky on 'कहीं', then swings to the scale where the real shadow edge sweeps it like a clock hand, each hour line flashing white and staying gold"
+    },
+    {
+      "id": "shrink",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the copy's gold shadow mark is small on a phone"
+      ],
+      "changed": "removed the tube-fingered hand; the palm-sized copy drops onto its pedestal in front of the giant on 'हथेली', the camera comes over it, its shadow edge lights gold, a thread is laid on it, and a ghost clock races round beside it while the edge stays on the thread"
+    },
+    {
+      "id": "promise",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the last push is plain marble and lines"
+      ],
+      "changed": "cranes up from the copy to the giant; a level ruler view where the real gnomon shadow (railing shadows included) crawls down the minute lines, each line flashing as it is crossed, the lines ahead glinting on 'कमाल'"
+    },
+    {
+      "id": "pole",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the plaque is on screen only briefly and the swing to the slope is fast"
+      ],
+      "changed": "night actually falls (a night dome; the stars were hidden behind the sky dome before), the camera looks straight up the slope to the pole star at its tip, a beam joins them and the whole sky wheels round that star with trails"
+    },
+    {
+      "id": "quadrant",
+      "before": 5,
+      "score": 8,
+      "problems": [],
+      "changed": "both curved stones glow orange on 'दोनों', a bright run goes down each curve on 'गोल', the equator ring grows from the globe and lands on both arcs while the camera pulls back so the full tilted circle is seen (removed the pass through the railing)"
+    },
+    {
+      "id": "steady",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the giant's bands are flat colour blocks"
+      ],
+      "changed": "the brass dial's hours fill with gold and amber wedges as its shadow sweeps: wide in the morning, thin at noon; on the giant, seen from beside its centre, the hours fill with equal bands as the edge passes"
+    },
+    {
+      "id": "turn",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the rise to the giant passes the staircase quickly"
+      ],
+      "changed": "opens on the copy on its pedestal with its tiny gold trail, rises to the giant's west quadrant where the same sun has drawn a metres-long trail; no abstract close of black slabs"
+    },
+    {
+      "id": "marks",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the close is marble and lines, plain"
+      ],
+      "changed": "level ruler view with the real shadow edge racing then slowing, the two minute lines glint as named, and the fine lines are cut one after another down the gap with a scratch of light"
+    },
+    {
+      "id": "payoff",
+      "before": 3,
+      "score": 7,
+      "problems": [],
+      "changed": "the fine lines flash in turn on 'इनमें', one goes gold on 'हर', the shadow edge steps to the next on 'निशान', and the seconds figure is carved big and upright in the open stone beside them (it was off-frame and tiny before)"
+    },
+    {
+      "id": "loop",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the sun itself is not in frame on 'सूरज', only the shadows swinging back"
+      ],
+      "changed": "pulls back to the whole yantra; a ghost battery on 'बैटरी' and a ghost winding key on 'चाबी' shrink away; the sun swings back to the hook's hour as the camera sinks to the hook's first frame"
+    }
+  ],
+  "rounds": 6,
+  "means": [
+    4.1,
+    5.8,
+    6.6,
+    6.9,
+    7.0,
+    7.1
+  ],
+  "summary": "Rewrote all ten beats (mean 4.1 to 7.1): the hook climbs the stairs from frame 0 and ends on the scale with the hour lines lighting as the real shadow reaches them; scale close-ups use a level ruler view with the gnomon's real shadow (shadow box on the look point, sun angle allowing for the wall's thickness); a ghost clock races beside the frozen shadow of the palm-sized copy; gold trails show how far each shadow ran; real night, the pole star and wheeling star trails; unequal dial wedges against equal bands; the fine lines cut one by one; a big carved seconds figure; a ghost battery and key for the loop. Kit additions in jantar.tsx/jaipur.tsx: ArcTrail, DialGaps, Facing, PoleSky spin/trails/radius, CarvedFigure size/turn, World shadowAt. Still plain: the marble close-ups of the payoff and marks beats are lines on white stone."
+}

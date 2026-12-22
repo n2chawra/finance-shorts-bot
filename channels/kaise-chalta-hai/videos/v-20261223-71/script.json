@@ -1,0 +1,748 @@
+{
+  "template": "short_story",
+  "seed": 37219,
+  "story": "famous_inside",
+  "currency": "INR",
+  "style": {
+    "palette": "ember",
+    "genre": "acoustic",
+    "key": "E",
+    "bpm": 92,
+    "look": {
+      "stage": "city",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Jaipur jaakar ye parchhai dekhi hai? Comment karo",
+  "format": "short",
+  "shape": "the-crawling-edge",
+  "feed_id": "2026-12-18-samrat-yantra-73",
+  "facts": [
+    {
+      "label": "Time resolution of the Jaipur Samrat Yantra's scale, seconds",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2024-01-01",
+      "source": "Jantar Mantar Project",
+      "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
+      "fixed": true
+    },
+    {
+      "label": "Year the Jaipur Jantar Mantar was completed",
+      "value": 1734,
+      "unit": "year",
+      "as_of": "2026-12-18",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "जयपुर की ये सीढ़ी",
+  "narrator": "parler:Rohit",
+  "studied_skip": "no study rule fits better than the shadow moving on its words here",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.2,
+    "words": "सीढ़ी जो *घड़ी* है?",
+    "tag": "Jantar Mantar",
+    "angle": "question",
+    "who": "none",
+    "references": [
+      {
+        "id": "-DmycmtEBY8",
+        "views": 733124,
+        "what": "Jantar Mantar two-second accuracy"
+      }
+    ],
+    "pattern": "the reference talks over photos; ours shows the staircase and its shadow edge moving on the scale"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "जयपुर की ये सीढ़ी कहीं नहीं जाती, फिर घड़ी क्यों है?",
+      "events": {
+        "सीढ़ी": {
+          "word": "सीढ़ी"
+        },
+        "कहीं": {
+          "word": "कहीं"
+        },
+        "घड़ी": {
+          "word": "घड़ी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the Samrat Yantra at Jantar Mantar, Jaipur, in morning sun: the giant stone staircase rising to a small pavilion against the sky",
+          "the curved stone scale beside it with the shadow edge on it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "कहीं",
+            "size": "medium"
+          },
+          {
+            "at": "घड़ी",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सीढ़ी",
+            "what": "close on the steps climbing the sloping wall, the camera rising with them toward the little pavilion on top"
+          },
+          {
+            "at": "कहीं",
+            "what": "the camera reaches the top: the stairs end at the open pavilion and empty sky, nowhere to go"
+          },
+          {
+            "at": "घड़ी",
+            "what": "down to the curved scale: the gnomon's sharp shadow edge visibly slides across the cut marks"
+          }
+        ],
+        "things": [
+          "Samrat Yantra gnomon",
+          "staircase",
+          "chhatri pavilion",
+          "quadrant scale",
+          "shadow edge",
+          "hour marks"
+        ],
+        "shows": "a huge staircase that ends in the sky, and its shadow edge sliding over a curved stone scale like a clock hand",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "shrink",
+      "role": "promise",
+      "say": "इसे हथेली जितना छोटा कर दो, तो इसकी परछाई जैसे जम जाती है।",
+      "events": {
+        "हथेली": {
+          "word": "हथेली"
+        },
+        "छोटा": {
+          "word": "छोटा"
+        },
+        "परछाई": {
+          "word": "परछाई"
+        },
+        "जम": {
+          "word": "जम"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Shrink",
+        "place": "a small brass garden sundial on a stone pedestal on the courtyard paving in front of the giant instrument",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "छोटा",
+            "size": "close"
+          },
+          {
+            "at": "जम",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "हथेली",
+            "what": "a visitor's open hand sets a palm-sized copy of the same staircase-dial on a stone pedestal in front of the giant instrument"
+          },
+          {
+            "at": "छोटा",
+            "what": "the camera drops close to the little dial: its tiny ramp throws a thin shadow on its tiny curved scale"
+          },
+          {
+            "at": "परछाई",
+            "what": "the giant scale's shadow behind it keeps sliding while the little dial's shadow line sits"
+          },
+          {
+            "at": "जम",
+            "what": "a fine thread laid across the small dial's shadow: it does not visibly move against it"
+          }
+        ],
+        "things": [
+          "brass garden sundial",
+          "stone pedestal",
+          "visitor's hand",
+          "thread",
+          "giant gnomon behind"
+        ],
+        "shows": "the same sundial at palm size: its shadow seems frozen while the giant one behind keeps moving",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "promise",
+      "role": "promise",
+      "say": "पर विशाल पत्थर पर परछाई रेंगती है, सबसे बारीक कमाल निशानों में है।",
+      "events": {
+        "विशाल": {
+          "word": "विशाल"
+        },
+        "रेंगती": {
+          "word": "रेंगती"
+        },
+        "कमाल": {
+          "word": "कमाल"
+        },
+        "निशानों": {
+          "word": "निशानों"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Promise",
+        "place": "back on the giant west quadrant, then up the gnomon's sloping edge",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "रेंगती",
+            "size": "close"
+          },
+          {
+            "at": "निशानों",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "विशाल",
+            "what": "the camera pulls up from the small dial to the giant west quadrant curving above it"
+          },
+          {
+            "at": "रेंगती",
+            "what": "close on the scale: the shadow edge crawls over one mark to the next while we watch"
+          },
+          {
+            "at": "कमाल",
+            "what": "a big ? stands over a stretch of the scale whose fine marks are still hidden in soft blur"
+          },
+          {
+            "at": "निशानों",
+            "what": "push in on the hidden marks under the ?: too fine to make out yet"
+          }
+        ],
+        "things": [
+          "west quadrant",
+          "shadow edge",
+          "gnomon edge",
+          "question mark"
+        ],
+        "shows": "the shadow edge crawling on the giant scale, then a ? on the gnomon's slope, the reason still hidden",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "pole",
+      "role": "build",
+      "say": "{fact2} तक बनी जय सिंह की ये ढलान, ध्रुव तारे की ओर तनी है।",
+      "events": {
+        "बनी": {
+          "word": "बनी"
+        },
+        "जय": {
+          "word": "जय"
+        },
+        "ढलान": {
+          "word": "ढलान"
+        },
+        "ध्रुव": {
+          "word": "ध्रुव"
+        },
+        "तनी": {
+          "word": "तनी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Pole",
+        "place": "the gnomon at dusk, side-on, the sky darkening to stars over the Nahargarh ridge",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ढलान",
+            "size": "wide"
+          },
+          {
+            "at": "ध्रुव",
+            "size": "wide"
+          },
+          {
+            "at": "तनी",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बनी",
+            "what": "a stone plaque springs up at the gnomon's foot with the year carved on it"
+          },
+          {
+            "at": "जय",
+            "what": "the sky dims to dusk around the gnomon as Sawai Jai Singh's name shows on the plaque"
+          },
+          {
+            "at": "ढलान",
+            "what": "the long sloping edge of the staircase lights up along its length"
+          },
+          {
+            "at": "ध्रुव",
+            "what": "stars come out and the pole star shines bright to the north; a beam runs from the top of the edge straight to it"
+          },
+          {
+            "at": "तनी",
+            "what": "the camera climbs along the edge: the beam and the stone line up exactly"
+          }
+        ],
+        "things": [
+          "gnomon edge",
+          "pole star",
+          "beam along the edge",
+          "stone plaque with the year"
+        ],
+        "shows": "the staircase edge extended by a beam that lands exactly on the pole star",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)",
+        "fig": {
+          "year": "{fact2}"
+        }
+      }
+    },
+    {
+      "id": "quadrant",
+      "role": "build",
+      "say": "और दोनों ओर के गोल पत्थर, भूमध्य रेखा की सीध में झुके हैं।",
+      "events": {
+        "दोनों": {
+          "word": "दोनों"
+        },
+        "गोल": {
+          "word": "गोल"
+        },
+        "भूमध्य": {
+          "word": "भूमध्य"
+        },
+        "झुके": {
+          "word": "झुके"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Quadrant",
+        "place": "the two quadrant scales either side of the gnomon, morning again, seen from the south",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "गोल",
+            "size": "medium"
+          },
+          {
+            "at": "झुके",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "दोनों",
+            "what": "day again: the two curved quadrants either side of the gnomon light up"
+          },
+          {
+            "at": "गोल",
+            "what": "the camera follows the curve of the west quadrant"
+          },
+          {
+            "at": "भूमध्य",
+            "what": "a glowing equator ring around a small globe floats over the courtyard, tilted"
+          },
+          {
+            "at": "झुके",
+            "what": "the ring settles exactly onto the quadrant's curve: the stone lies in the equator's plane"
+          }
+        ],
+        "things": [
+          "east quadrant",
+          "west quadrant",
+          "gnomon",
+          "ghost equator plane"
+        ],
+        "shows": "a disc for the plane of the equator settling into both curved scales, square to the edge pointing at the pole",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "steady",
+      "role": "build",
+      "say": "आम धूपघड़ी पर घंटे छोटे-बड़े होते हैं, यहाँ परछाई हर घंटे बराबर चलती है।",
+      "events": {
+        "आम": {
+          "word": "आम"
+        },
+        "छोटे-बड़े": {
+          "word": "छोटे-बड़े"
+        },
+        "परछाई": {
+          "word": "परछाई"
+        },
+        "बराबर": {
+          "word": "बराबर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Steady",
+        "place": "the west quadrant scale in morning sun, the shadow edge running across it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "छोटे-बड़े",
+            "size": "close"
+          },
+          {
+            "at": "परछाई",
+            "size": "medium"
+          },
+          {
+            "at": "बराबर",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "आम",
+            "what": "a flat garden sundial on the paving, its hour lines fanning out"
+          },
+          {
+            "at": "छोटे-बड़े",
+            "what": "its hour lines bunch up near noon and spread wide at the ends, the gaps visibly unequal"
+          },
+          {
+            "at": "परछाई",
+            "what": "cut to the giant quadrant: the shadow edge sweeps across its hour marks"
+          },
+          {
+            "at": "बराबर",
+            "what": "the hour marks on the quadrant light one by one, every gap the same"
+          }
+        ],
+        "things": [
+          "west quadrant",
+          "shadow edge",
+          "hour marks",
+          "sun"
+        ],
+        "shows": "the shadow edge running across the hour marks in fast motion, each hour the same distance along the curve",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "turn",
+      "role": "turn",
+      "say": "तो ये इतनी बड़ी क्यों बनी? पत्थर जितना बड़ा, परछाई उतनी तेज़।",
+      "events": {
+        "बड़ी": {
+          "word": "बड़ी"
+        },
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "बड़ा": {
+          "word": "बड़ा"
+        },
+        "उतनी": {
+          "word": "उतनी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Turn",
+        "place": "the west scale with the small brass sundial set on the paving below it, both shadows running together",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पत्थर",
+            "size": "medium"
+          },
+          {
+            "at": "बड़ा",
+            "size": "wide"
+          },
+          {
+            "at": "उतनी",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बड़ी",
+            "what": "the small dial and the giant scale side by side, both under the same sun"
+          },
+          {
+            "at": "पत्थर",
+            "what": "the giant scale's shadow edge sweeps a long way along the stone"
+          },
+          {
+            "at": "बड़ा",
+            "what": "the small dial's shadow moves only a hair in the same moment"
+          },
+          {
+            "at": "उतनी",
+            "what": "close on the big edge racing past a mark"
+          }
+        ],
+        "things": [
+          "west quadrant",
+          "small brass sundial",
+          "two shadows"
+        ],
+        "shows": "the same turn of the sun: the giant scale's shadow travels far, the small dial's barely moves",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "marks",
+      "role": "build",
+      "say": "इतनी तेज़, कि मिनटों के बीच भी पत्थर पर बारीक निशान कट सके।",
+      "events": {
+        "इतनी": {
+          "word": "इतनी"
+        },
+        "मिनटों": {
+          "word": "मिनटों"
+        },
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "बारीक": {
+          "word": "बारीक"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Marks",
+        "place": "close on the marble face of the scale, a visitor's hand laid flat on it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "पत्थर",
+            "size": "close"
+          },
+          {
+            "at": "बारीक",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "इतनी",
+            "what": "the shadow edge slides visibly fast along the giant quadrant"
+          },
+          {
+            "at": "मिनटों",
+            "what": "close on the minute marks on the stone"
+          },
+          {
+            "at": "पत्थर",
+            "what": "push in between two minute marks"
+          },
+          {
+            "at": "बारीक",
+            "what": "the ? lifts: rows of fine cut lines appear between the minute marks"
+          }
+        ],
+        "things": [
+          "minute lines",
+          "fine divisions",
+          "visitor's hand",
+          "shadow edge"
+        ],
+        "shows": "the gap of one minute on the stone is wide enough for a hand, cut into finer divisions the shadow crosses",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "और इनमें से हर एक निशान, बस {fact1} सेकंड का है।",
+      "events": {
+        "इनमें": {
+          "word": "इनमें"
+        },
+        "हर": {
+          "word": "हर"
+        },
+        "निशान": {
+          "word": "निशान"
+        },
+        "सेकंड": {
+          "word": "सेकंड"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Payoff",
+        "place": "the west scale close, then the figure cut into the marble beside the shadow",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "हर",
+            "size": "close"
+          },
+          {
+            "at": "सेकंड",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "इनमें",
+            "what": "extreme close on the fine lines, the shadow edge over them"
+          },
+          {
+            "at": "हर",
+            "what": "one single fine line glows"
+          },
+          {
+            "at": "निशान",
+            "what": "the shadow edge steps from that line onto the next"
+          },
+          {
+            "at": "सेकंड",
+            "what": "a small stone label beside the marks shows the seconds figure"
+          }
+        ],
+        "things": [
+          "fine divisions",
+          "shadow edge",
+          "carved figure",
+          "west quadrant"
+        ],
+        "shows": "the shadow edge stepping mark to mark and the seconds figure carved beside it",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)",
+        "fig": {
+          "seconds": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "न बैटरी, न चाबी, बस सूरज और यही सीढ़ी।",
+      "events": {
+        "बैटरी": {
+          "word": "बैटरी"
+        },
+        "चाबी": {
+          "word": "चाबी"
+        },
+        "सूरज": {
+          "word": "सूरज"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "the gnomon's staircase from below, back where the video starts",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "बैटरी",
+            "size": "wide"
+          },
+          {
+            "at": "सूरज",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बैटरी",
+            "what": "pull back from the scale: no battery, no machine anywhere on the stone"
+          },
+          {
+            "at": "चाबी",
+            "what": "no key, no gear: just stone"
+          },
+          {
+            "at": "सूरज",
+            "what": "the sun over the staircase, back to the first frame's view of the steps climbing to the sky"
+          }
+        ],
+        "things": [
+          "gnomon",
+          "staircase",
+          "chhatri",
+          "sun"
+        ],
+        "shows": "the staircase under the sun again, the shot the video opened on",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): a giant right-triangle gnomon in the meridian plane whose sloping edge is parallel to Earth's axis (tilted at Jaipur's latitude, pointing at the north celestial pole), with steps up the edge and a small chhatri at the top; on each side a quadrant scale lying in the plane of the equator, marked in hours, minutes and fine divisions; the edge's shadow moves across the quadrants at a constant rate (15 degrees an hour) and its size spreads the marks so local solar time is read to about 2 seconds; completed 1734 (UNESCO WHC 1338)"
+      }
+    }
+  ]
+}
