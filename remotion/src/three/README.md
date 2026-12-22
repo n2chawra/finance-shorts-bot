@@ -376,6 +376,21 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    collars turning on `shaftSpin` and a ghost break `cut`, the forward transmission `fwdLit`), `rotorAngles(psi)`, `CHK` (layout:
    60 ft discs, hubs and transmissions), `CargoBox` (an underslung container on four slings). From Boeing's H-47 page. Illustrations,
    not to scale.
+8z. **DSLR** — `Dslr.tsx` (2026-12-22, for v-20261222-22): `DslrCamera` (a pro DSLR with an integrated vertical grip, EOS-1D X
+   Mark III layout, lens toward +x, top +y, bottom of the grip on y = 0, cut in half at z = 0 by a `Cutaway` so the section faces
+   +z; the kept half carries the grips, the top LCD, the shutter button and the dial: the body shell with its mirror box, AF pocket,
+   prism pocket, eyepiece channel, electronics and battery bays; an EF lens with five glass groups and a ribbed focus ring; the main
+   mirror on its hinge `mirror` 0 down → 1 up with a half-silvered window `half`, the sub-mirror on its back `sub` (folds with it by
+   default), `mirrorLit`/`mirrorColor`/`subLit`; the focusing screen, the pentaprism, the eyepiece and eyecup (`view` lights it); the AF
+   module under the floor `afLit`/`afPoints`; the return spring `spring`; the focal-plane shutter, four blades a curtain, travelling
+   top to bottom (`first` 0 closed → 1 dropped, `second` 0 parked → 1 covering, `curtainLit` cyan/amber, `expose` lights the sensor in
+   the open slit) in front of the image sensor (`sensorLit`, its own focus boxes `dpaf`), `pull` lifts shutter and sensor out of the
+   cut face on; the light as glowing beams that follow the mirrors (`beam`, `inBeam`, `finder`, `through`, `af`, `back` overrides);
+   the top LCD (`topBars` burst segments, `topAsk` a "?", `topText`), the shutter button `press`, the back screen (`backMode` off,
+   live or sprint with `run`, `focus` box, `backText`, `backAsk`, `backGlow`); `ghostMirror` a faint mirror at another angle; `ghost`
+   the removed half as x-ray (off by default: it hides the section)), `DSLR` (layout in mm), `dslrPt(x, y, z)` (camera mm → world),
+   `mirrorAngle`, `subAngle`, `mirrorPoint`, `curtainBlades`, `SprintFrame` (one shot of the sprint picture, for a burst strip). From
+   Canon's cut-away of the EOS-1D X Mark III and the EF mount's 44 mm flange. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise

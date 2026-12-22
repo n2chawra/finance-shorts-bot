@@ -152,6 +152,8 @@ export type ChinookProps = {
   trail?: number;
   /** radians added to the rear rotor only: the rotors falling out of step (a failed synchronising shaft) */
   rearLag?: number;
+  /** scale of the combining transmission (1 = as drawn); a close shot on it may draw it a little larger */
+  combSize?: number;
 };
 
 /** How far a blade of each rotor is into the overlap (0..1): a front blade points at the rear hub (angle π), a rear blade at the front hub (0). */
@@ -165,7 +167,7 @@ export function overlapOwner(psi: number, w = 0.5): { front: number; rear: numbe
 /** The helicopter. */
 export const Chinook: React.FC<ChinookProps> = ({
   f = 0, hit, psi = 0, blur = 0, see = 0, frontLit = 0, rearLit = 0, overlap = 0, markFront = -1, markRear = -1,
-  engLit = 0, engOff = 0, combLit = 0, shaftLit = 0, shaftSpin = 0, fwdLit = 0, cut = 0, gearDown = true, darkXray = false, fuelLit = 0, turns = 0, trail = 0, rearLag = 0,
+  engLit = 0, engOff = 0, combLit = 0, shaftLit = 0, shaftSpin = 0, fwdLit = 0, cut = 0, gearDown = true, darkXray = false, fuelLit = 0, turns = 0, trail = 0, rearLag = 0, combSize = 1,
 }) => {
   const k = 1 + 0.02 * punch(f, hit);
   const { front } = rotorAngles(psi);
@@ -241,7 +243,7 @@ export const Chinook: React.FC<ChinookProps> = ({
               <cylinderGeometry args={[0.05, 0.05, Math.abs(e[2]) * 1.05, 10]} />
             </mesh>
           ))}
-          <mesh position={CHK.comb} material={combLit > 0.04 ? lamp("#ff9a1a", combLit) : mat("brushed", "#8a929c")}><BevelGeometry args={[0.6, 0.45, 0.6]} radius={0.08} /></mesh>
+          <mesh position={CHK.comb} scale={combSize} material={combLit > 0.04 ? lamp("#ff9a1a", combLit) : mat("brushed", "#8a929c")}><BevelGeometry args={[0.6, 0.45, 0.6]} radius={0.08} /></mesh>
           {/* the aft transmission up to the rear hub */}
           <mesh position={[CHK.rear[0], (CHK.comb[1] + CHK.rear[1]) / 2, 0]} material={combLit > 0.04 ? lamp("#ff9a1a", combLit * 0.8) : steel("#9aa2ac")}><cylinderGeometry args={[0.09, 0.09, CHK.rear[1] - CHK.comb[1], 12]} /></mesh>
           {/* the synchronising shaft along the spine, in two halves so it can be shown cut; collars turn with it */}
@@ -302,3 +304,26 @@ export const CargoBox: React.FC<{ drop?: number; lit?: number }> = ({ drop = 2.2
     <mesh position={[0, -drop - 0.45, 0]} material={lit > 0.04 ? mat("glossy", "#c8742e", { emissive: "#ffb340", emissiveIntensity: q(lit * 0.4) }) : paintedMetal("#b5652a")} {...sh}><BevelGeometry args={[1.8, 0.9, 1.1]} radius={0.05} /></mesh>
   </group>
 );
+
+/** DriveFlow (2026-12-22, v-20261222-23): power running along a drive shaft from `from` to `to` (model units): a lit tube
+ * that grows to `k` (0..1) of its length, with bright bands travelling along it toward `to` so the direction reads in a
+ * still. `f` frames; `speed` bands a second-ish; nothing random. */
+export const DriveFlow: React.FC<{ from: V3; to: V3; k: number; f: number; color?: string; r?: number; bands?: number; speed?: number; o?: number }> = ({ from, to, k, f, color = "#ffb340", r = 0.08, bands = 4, speed = 0.05, o = 1 }) => {
+  if (k < 0.01 || o < 0.02) return null;
+  const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  const len = d.length();
+  if (len < 1e-3) return null;
+  const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+  const kk = c01(k), L = len * kk;
+  return (
+    <group position={from} quaternion={quat}>
+      <mesh position={[0, L / 2, 0]} material={glow(color, 0.55 * o)}><cylinderGeometry args={[r, r, Math.max(0.01, L), 14]} /></mesh>
+      {Array.from({ length: bands }, (_, j) => {
+        const u = (((f * speed) + j / bands) % 1 + 1) % 1;
+        if (u * len > L) return null;
+        return <mesh key={j} position={[0, u * len, 0]} material={glow("#fff4d6", 0.95 * o)}><cylinderGeometry args={[r * 1.7, r * 1.7, Math.min(0.22, len / 8), 14]} /></mesh>;
+      })}
+      {kk < 0.999 && <mesh position={[0, L, 0]} material={glow("#fff4d6", 0.95 * o)}><sphereGeometry args={[r * 2.2, 14, 10]} /></mesh>}
+    </group>
+  );
+};

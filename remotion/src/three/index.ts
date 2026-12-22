@@ -72,3 +72,4 @@ export * from "./SensorShift";
 export * from "./Litho";
 export * from "./Blackbird";
 export * from "./Chinook";
+export * from "./Dslr";
