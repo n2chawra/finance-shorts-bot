@@ -1,0 +1,6307 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 122221,
+ "story": "long_famous_machine",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "circuit",
+  "key": "D",
+  "bpm": 72
+ },
+ "hook_style": "secret",
+ "cta": "Which machine should we cut open next? Tell us below.",
+ "feed_id": "2026-12-21-inside-a-nuclear-reactor",
+ "title": "What Actually Happens Inside a Nuclear Reactor? (Vogtle, Georgia)",
+ "facts": [
+  {
+   "label": "Plant Vogtle Unit 4 capacity, in megawatts",
+   "value": 1114,
+   "unit": "count",
+   "as_of": "2024-05-01",
+   "source": "EIA",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+   "fixed": true
+  },
+  {
+   "label": "Year Vogtle Unit 4 entered commercial operation",
+   "value": 2024,
+   "unit": "year",
+   "as_of": "2024-05-01",
+   "source": "EIA",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+   "fixed": true
+  },
+  {
+   "label": "Palo Verde nuclear plant capacity, in megawatts (the largest before Vogtle's new units)",
+   "value": 4210,
+   "unit": "count",
+   "as_of": "2024-05-01",
+   "source": "EIA",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=61963",
+   "fixed": true
+  },
+  {
+   "label": "Nuclear share of US utility-scale electricity generation, 2025 (preliminary), about",
+   "value": 18,
+   "unit": "percent",
+   "as_of": "2026-12-22",
+   "source": "EIA",
+   "url": "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php",
+   "latest": true,
+   "checked": "2026-12-22"
+  },
+  {
+   "label": "US nuclear fleet capacity factor, 2025",
+   "value": 91,
+   "unit": "percent",
+   "as_of": "2026-12-22",
+   "source": "EIA",
+   "url": "https://www.eia.gov/energyexplained/nuclear/us-nuclear-industry.php",
+   "latest": true,
+   "checked": "2026-12-22"
+  },
+  {
+   "label": "Fuel rods bundled into one fuel assembly, more than",
+   "value": 200,
+   "unit": "count",
+   "as_of": "2026-12-21",
+   "source": "US Department of Energy",
+   "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+   "latest": true,
+   "checked": "2026-12-21"
+  },
+  {
+   "label": "Share of US commercial reactors that are pressurized water reactors, more than",
+   "value": 65,
+   "unit": "percent",
+   "as_of": "2026-12-21",
+   "source": "US Department of Energy",
+   "url": "https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work",
+   "latest": true,
+   "checked": "2026-12-21"
+  },
+  {
+   "label": "Share of the fuel's potential energy still left after five years in a reactor, more than",
+   "value": 90,
+   "unit": "percent",
+   "as_of": "2026-12-21",
+   "source": "US Department of Energy",
+   "url": "https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel",
+   "latest": true,
+   "checked": "2026-12-21"
+  },
+  {
+   "label": "Year of the latest full-year US nuclear figures",
+   "value": 2025,
+   "unit": "year",
+   "as_of": "2026-12-22",
+   "source": "EIA",
+   "url": "https://www.eia.gov/energyexplained/nuclear/us-nuclear-industry.php",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "studied_skip": "no studied rule fits a reactor cutaway, fuel bench, atom lattice, water loops, turbine hall and fuel pool on the 3D kit",
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Inside Vogtle Unit Four, the newest nuclear reactor in America, nothing burns. There's no flame and no smoke, just water flowing past metal rods packed with small ceramic pellets.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "water": {
+     "word": "water"
+    },
+    "pellets": {
+     "word": "pellets"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "vogtle": {
+     "word": "vogtle"
+    },
+    "newest": {
+     "word": "newest"
+    },
+    "nuclear": {
+     "word": "nuclear"
+    },
+    "burns": {
+     "word": "burns"
+    },
+    "smoke": {
+     "word": "smoke"
+    },
+    "flowing": {
+     "word": "flowing"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "packed": {
+     "word": "packed"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "ceramic": {
+     "word": "ceramic"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "water",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "pellets",
+      "size": "extreme",
+      "on": "rod"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "flow",
+      "what": "water streams up through the core of the cut-open vessel"
+     },
+     {
+      "at": "inside",
+      "do": "glow",
+      "what": "the core brightens under the moving water"
+     },
+     {
+      "at": "vogtle",
+      "do": "plate",
+      "what": "a name plate on the vessel's flange swings into view"
+     },
+     {
+      "at": "newest",
+      "do": "crods",
+      "what": "the control rod drives above the core rise into view"
+     },
+     {
+      "at": "nuclear",
+      "do": "pumps",
+      "what": "the coolant pumps at the vessel's side spin"
+     },
+     {
+      "at": "burns",
+      "do": "flame",
+      "what": "a ghost flame flickers up over the core and is struck out in red"
+     },
+     {
+      "at": "smoke",
+      "do": "smoke",
+      "what": "a ghost puff of smoke curls up and is struck out too"
+     },
+     {
+      "at": "water",
+      "do": "bubbleup",
+      "what": "streams of water rush up between the assemblies"
+     },
+     {
+      "at": "flowing",
+      "do": "flowB",
+      "what": "the stream through the core speeds up"
+     },
+     {
+      "at": "metal",
+      "do": "rods",
+      "what": "row after row of fuel rods brightens across the core"
+     },
+     {
+      "at": "packed",
+      "do": "rodpeek",
+      "what": "the top of one fuel rod nudges up"
+     },
+     {
+      "at": "rods",
+      "do": "rodup",
+      "what": "one fuel rod slides up out of the core"
+     },
+     {
+      "at": "ceramic",
+      "do": "pellets",
+      "what": "the lifted rod turns see-through, its stack of pellets inside"
+     }
+    ],
+    "things": [
+     "the reactor vessel cut open",
+     "the glowing core",
+     "control rods",
+     "a fuel rod with its pellets"
+    ],
+    "tag": "illustration",
+    "shows": "the reactor vessel stands cut open with water streaming up through its glowing core; a ghost flame and smoke are struck out, then one rod rises and turns see-through to show its pellets",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101",
+    "labels": [
+     {
+      "at": "vogtle",
+      "text": "VOGTLE UNIT FOUR",
+      "on": "plate"
+     }
+    ],
+    "chapter": "Intro"
+   }
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Yet those quiet rods make enough heat for {fact1} megawatts of electricity. The heat comes from atoms splitting, one after another, and from one rule that keeps them in check.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "atoms": {
+     "word": "atoms"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "yet": {
+     "word": "yet"
+    },
+    "quiet": {
+     "word": "quiet"
+    },
+    "enough": {
+     "word": "enough"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "comes": {
+     "word": "comes"
+    },
+    "splitting": {
+     "word": "splitting"
+    },
+    "another": {
+     "word": "another"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "them": {
+     "word": "them"
+    },
+    "check": {
+     "word": "check"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "rod"
+     },
+     {
+      "at": "heat",
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "atoms",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "rule",
+      "size": "medium",
+      "on": "crods"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yet",
+      "do": "pellets",
+      "what": "the see-through rod's pellets turn amber"
+     },
+     {
+      "at": "quiet",
+      "do": "rodback",
+      "what": "the rod slides back down into the core"
+     },
+     {
+      "at": "enough",
+      "do": "heat",
+      "what": "heat shimmers up out of the core into the water"
+     },
+     {
+      "at": "electricity",
+      "do": "gauge",
+      "what": "the power gauge's needle on the vessel's side swings up"
+     },
+     {
+      "at": "comes",
+      "do": "bright",
+      "what": "the core turns hotter, white at its centre"
+     },
+     {
+      "at": "atoms",
+      "do": "split",
+      "what": "tiny sparks of splitting atoms burst through the core"
+     },
+     {
+      "at": "splitting",
+      "do": "splitB",
+      "what": "more sparks burst, one after another"
+     },
+     {
+      "at": "another",
+      "do": "flowB",
+      "what": "the water rushes faster to carry the heat off"
+     },
+     {
+      "at": "rule",
+      "do": "insert",
+      "what": "the control rods slide a little way down into the core"
+     },
+     {
+      "at": "keeps",
+      "do": "dim",
+      "what": "the core cools a shade"
+     },
+     {
+      "at": "them",
+      "do": "dropin",
+      "what": "the rods sink a touch deeper"
+     },
+     {
+      "at": "check",
+      "do": "steady",
+      "what": "the gauge needle settles and holds"
+     }
+    ],
+    "things": [
+     "the glowing core",
+     "a fuel rod",
+     "a power gauge",
+     "control rods"
+    ],
+    "tag": "illustration",
+    "shows": "the rod sinks back into the core, heat shimmers up, the power gauge swings up to its figure, sparks of splitting atoms run through the core and the control rods slide in until the needle holds steady",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101",
+    "labels": [
+     {
+      "at": "electricity",
+      "text": "megawatts",
+      "on": "gauge",
+      "fig": "mw"
+     }
+    ],
+    "fig": {
+     "mw": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "hook3",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "We'll follow that heat out of this building, part by part, and end on the strangest part of all: fuel that comes out of the reactor still almost full.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "end": {
+     "word": "end"
+    },
+    "strangest": {
+     "word": "strangest"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "out": {
+     "word": "out"
+    },
+    "building": {
+     "word": "building"
+    },
+    "part": {
+     "word": "part"
+    },
+    "partn2": {
+     "word": "part",
+     "nth": 2
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "comes": {
+     "word": "comes"
+    },
+    "full": {
+     "word": "full"
+    }
+   },
+   "params": {
+    "component": "Plant",
+    "place": "Plant Vogtle near Waynesboro, Georgia, at dusk: four reactor buildings, tall cooling towers breathing steam, the turbine halls and a switchyard of power lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "route"
+     },
+     {
+      "at": "end",
+      "size": "medium",
+      "on": "route"
+     },
+     {
+      "at": "strangest",
+      "size": "wide",
+      "on": "site"
+     }
+    ],
+    "moments": [
+     {
+      "at": "follow",
+      "do": "ra",
+      "what": "the route board drops in big, its first stop landing"
+     },
+     {
+      "at": "heat",
+      "do": "rb",
+      "what": "the second and third stops drop in"
+     },
+     {
+      "at": "out",
+      "do": "rc",
+      "what": "the next stops drop in, in order"
+     },
+     {
+      "at": "building",
+      "do": "rd",
+      "what": "the last stop drops in, amber"
+     },
+     {
+      "at": "part",
+      "do": "cut",
+      "what": "behind the board, Unit Four's round building slices open on the reactor inside"
+     },
+     {
+      "at": "partn2",
+      "do": "heatpath",
+      "what": "a stream of heat runs from the reactor out to the turbine hall"
+     },
+     {
+      "at": "end",
+      "do": "lines",
+      "what": "pulses run out along the power lines"
+     },
+     {
+      "at": "strangest",
+      "do": "spin",
+      "what": "the turbine hall's roof fans spin up"
+     },
+     {
+      "at": "fuel",
+      "do": "pool",
+      "what": "a small pool building beside the reactor opens its roof"
+     },
+     {
+      "at": "comes",
+      "do": "crane",
+      "what": "a crane inside it lifts something out"
+     },
+     {
+      "at": "full",
+      "do": "plume",
+      "what": "the cooling towers' plumes billow higher"
+     }
+    ],
+    "things": [
+     "Unit Four's shield building cut open",
+     "the turbine hall",
+     "power lines",
+     "the route board"
+    ],
+    "tag": "illustration",
+    "shows": "Unit Four's building slices open on its glowing reactor, a path of heat runs out to the turbine hall and the power lines, and a route board drops its stops in one by one, the last in amber",
+    "ref": "EIA Today in Energy (May of the year Unit Four opened): Vogtle's four units near Waynesboro, Georgia; the Westinghouse design's cylindrical shield building with its water tank on the roof",
+    "route": [
+     "THE PLANT",
+     "THE FUEL",
+     "THE SPLIT",
+     "THE BRAKES",
+     "THE WATER",
+     "THE TURBINE",
+     "THE LEFTOVERS"
+    ]
+   }
+  },
+  {
+   "id": "p_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "This is Plant Vogtle, near Waynesboro, Georgia. Four reactors stand here, each in its own building, while tall cooling towers breathe clouds of steam into the evening sky.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "reactors": {
+     "word": "reactors"
+    },
+    "towers": {
+     "word": "towers"
+    },
+    "vogtle": {
+     "word": "vogtle"
+    },
+    "georgia": {
+     "word": "georgia"
+    },
+    "four": {
+     "word": "four"
+    },
+    "stand": {
+     "word": "stand"
+    },
+    "building": {
+     "word": "building"
+    },
+    "own": {
+     "word": "own"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "clouds": {
+     "word": "clouds"
+    },
+    "evening": {
+     "word": "evening"
+    }
+   },
+   "params": {
+    "component": "Plant",
+    "place": "Plant Vogtle near Waynesboro, Georgia, at dusk: four reactor buildings, tall cooling towers breathing steam, the turbine halls and a switchyard of power lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "site"
+     },
+     {
+      "at": "reactors",
+      "size": "medium",
+      "on": "units"
+     },
+     {
+      "at": "towers",
+      "size": "wide",
+      "on": "towers"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "sun",
+      "what": "the low sun slides down over the plant"
+     },
+     {
+      "at": "vogtle",
+      "do": "river",
+      "what": "the river beside the plant ripples past"
+     },
+     {
+      "at": "georgia",
+      "do": "pin",
+      "what": "a map pin drops onto the site"
+     },
+     {
+      "at": "four",
+      "do": "units",
+      "what": "the four reactor buildings rise one after another"
+     },
+     {
+      "at": "stand",
+      "do": "unitsB",
+      "what": "the buildings settle on their foundations"
+     },
+     {
+      "at": "building",
+      "do": "lampsA",
+      "what": "work lamps switch on round each building"
+     },
+     {
+      "at": "own",
+      "do": "unitfour",
+      "what": "the newest building, Unit Four, rises last"
+     },
+     {
+      "at": "tall",
+      "do": "towersup",
+      "what": "the cooling towers grow up out of the ground"
+     },
+     {
+      "at": "towers",
+      "do": "plume",
+      "what": "steam billows up out of the cooling towers"
+     },
+     {
+      "at": "clouds",
+      "do": "plumeB",
+      "what": "the plumes roll higher into the sky"
+     },
+     {
+      "at": "evening",
+      "do": "dusk",
+      "what": "the sky deepens toward dusk and the site's lamps come on"
+     }
+    ],
+    "things": [
+     "four reactor buildings",
+     "cooling towers with steam",
+     "the river",
+     "power lines"
+    ],
+    "tag": "illustration",
+    "shows": "at sunset beside a river, the four reactor buildings rise one by one, the towers grow and steam billows out of them",
+    "ref": "EIA Today in Energy (May of the year Unit Four opened): Vogtle's four units near Waynesboro, Georgia; the Westinghouse design's cylindrical shield building with its water tank on the roof",
+    "chapter": "The plant",
+    "sign": {
+     "text": "THE PLANT",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "p_units",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The newest, Unit Four, has been running since {fact2}. With it, Vogtle passed Arizona's Palo Verde, at {fact3} megawatts, to become the largest nuclear plant in the country.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "passed": {
+     "word": "passed"
+    },
+    "largest": {
+     "word": "largest"
+    },
+    "newest": {
+     "word": "newest"
+    },
+    "running": {
+     "word": "running"
+    },
+    "since": {
+     "word": "since"
+    },
+    "arizona's": {
+     "word": "arizona's"
+    },
+    "verde": {
+     "word": "verde"
+    },
+    "megawatts": {
+     "word": "megawatts"
+    },
+    "become": {
+     "word": "become"
+    },
+    "nuclear": {
+     "word": "nuclear"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "params": {
+    "component": "Plant",
+    "place": "Plant Vogtle near Waynesboro, Georgia, at dusk: four reactor buildings, tall cooling towers breathing steam, the turbine halls and a switchyard of power lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "unitfour"
+     },
+     {
+      "at": "passed",
+      "size": "wide",
+      "on": "compare"
+     },
+     {
+      "at": "largest",
+      "size": "wide",
+      "on": "units"
+     }
+    ],
+    "moments": [
+     {
+      "at": "newest",
+      "do": "unitfour",
+      "what": "Unit Four's building lifts slightly and settles"
+     },
+     {
+      "at": "running",
+      "do": "lines",
+      "what": "power starts pulsing out along its lines"
+     },
+     {
+      "at": "since",
+      "do": "year",
+      "what": "a year plate swings down on the building's sign"
+     },
+     {
+      "at": "passed",
+      "do": "palo",
+      "what": "a ghost of Arizona's Palo Verde plant rises beside the site, its three domes in outline"
+     },
+     {
+      "at": "arizona's",
+      "do": "paloBar",
+      "what": "a bar rises on a board for Palo Verde"
+     },
+     {
+      "at": "verde",
+      "do": "paloSlide",
+      "what": "the ghost plant slides in beside Vogtle"
+     },
+     {
+      "at": "megawatts",
+      "do": "spin",
+      "what": "the turbine halls' roof fans spin up"
+     },
+     {
+      "at": "become",
+      "do": "vogBar",
+      "what": "Vogtle's bar rises taller than Palo Verde's"
+     },
+     {
+      "at": "largest",
+      "do": "crown",
+      "what": "a gold marker rises over Vogtle's four buildings"
+     },
+     {
+      "at": "nuclear",
+      "do": "paloOut",
+      "what": "the ghost plant sinks away"
+     },
+     {
+      "at": "country",
+      "do": "unitsB",
+      "what": "all four buildings send pulses down their lines"
+     }
+    ],
+    "things": [
+     "Unit Four's building",
+     "a ghost of Palo Verde",
+     "two bars on a board",
+     "a gold marker"
+    ],
+    "tag": "illustration",
+    "shows": "Unit Four's year plate swings down, then a ghost of Palo Verde rises beside the site and Vogtle's bar rises past Palo Verde's under a gold marker",
+    "ref": "EIA Today in Energy (May of the year Unit Four opened): Vogtle's four units near Waynesboro, Georgia; the Westinghouse design's cylindrical shield building with its water tank on the roof",
+    "labels": [
+     {
+      "at": "since",
+      "text": "since",
+      "on": "year",
+      "fig": "yr"
+     },
+     {
+      "at": "arizona's",
+      "text": "Palo Verde, MW",
+      "on": "paloBar",
+      "fig": "palo"
+     }
+    ],
+    "fig": {
+     "yr": "{fact2}",
+     "palo": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "p_unit4",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How much is that? Unit Four alone is rated at {fact1} megawatts: a single building putting out that much power, day and night, without burning anything at all.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "single": {
+     "word": "single"
+    },
+    "night": {
+     "word": "night"
+    },
+    "how": {
+     "word": "how"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "rated": {
+     "word": "rated"
+    },
+    "megawatts": {
+     "word": "megawatts"
+    },
+    "power": {
+     "word": "power"
+    },
+    "day": {
+     "word": "day"
+    },
+    "burning": {
+     "word": "burning"
+    },
+    "all": {
+     "word": "all"
+    }
+   },
+   "params": {
+    "component": "Plant",
+    "place": "Plant Vogtle near Waynesboro, Georgia, at dusk: four reactor buildings, tall cooling towers breathing steam, the turbine halls and a switchyard of power lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "unitfour"
+     },
+     {
+      "at": "single",
+      "size": "medium",
+      "on": "unitfour"
+     },
+     {
+      "at": "night",
+      "size": "wide",
+      "on": "site"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "do": "zoomin",
+      "what": "the view pushes in on Unit Four"
+     },
+     {
+      "at": "alone",
+      "do": "solo",
+      "what": "the other buildings sink into shadow"
+     },
+     {
+      "at": "rated",
+      "do": "mw",
+      "what": "its rating plate swings out with the figure"
+     },
+     {
+      "at": "megawatts",
+      "do": "tank",
+      "what": "the water tank on Unit Four's roof catches the light"
+     },
+     {
+      "at": "single",
+      "do": "drum",
+      "what": "a ring traces round the single round building"
+     },
+     {
+      "at": "power",
+      "do": "lines",
+      "what": "pulses pour out along the power lines"
+     },
+     {
+      "at": "day",
+      "do": "sun",
+      "what": "the sun climbs to full day"
+     },
+     {
+      "at": "night",
+      "do": "night",
+      "what": "the sky sweeps to night and the pulses keep running"
+     },
+     {
+      "at": "burning",
+      "do": "nochim",
+      "what": "a ghost smokestack rises on the building and is struck out"
+     },
+     {
+      "at": "all",
+      "do": "plume",
+      "what": "steam rolls from the towers"
+     }
+    ],
+    "things": [
+     "Unit Four's round building",
+     "its rating plate",
+     "power lines",
+     "a struck-out smokestack"
+    ],
+    "tag": "illustration",
+    "shows": "the other buildings fall dark, Unit Four's plate swings out with the figure, the sky swings from day to night while power keeps pulsing out, and a ghost smokestack is struck out",
+    "ref": "EIA Today in Energy (May of the year Unit Four opened): Vogtle's four units near Waynesboro, Georgia; the Westinghouse design's cylindrical shield building with its water tank on the roof",
+    "labels": [
+     {
+      "at": "rated",
+      "text": "megawatts",
+      "on": "unitfour",
+      "fig": "mw"
+     }
+    ],
+    "fig": {
+     "mw": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "p_inside",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "From outside it's a plain steel and concrete drum. Slice through its wall, and inside stands a thick steel vessel. Inside that vessel is the core, where the heat is made.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slice": {
+     "word": "slice"
+    },
+    "core": {
+     "word": "core"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "concrete": {
+     "word": "concrete"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "thick": {
+     "word": "thick"
+    },
+    "vessel": {
+     "word": "vessel"
+    },
+    "is": {
+     "word": "is"
+    },
+    "insiden2": {
+     "word": "inside",
+     "nth": 2
+    },
+    "heat": {
+     "word": "heat"
+    }
+   },
+   "params": {
+    "component": "Plant",
+    "place": "Plant Vogtle near Waynesboro, Georgia, at dusk: four reactor buildings, tall cooling towers breathing steam, the turbine halls and a switchyard of power lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "unitfour"
+     },
+     {
+      "at": "slice",
+      "size": "close",
+      "on": "unitfour"
+     },
+     {
+      "at": "core",
+      "size": "extreme",
+      "on": "vessel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "outside",
+      "do": "drum",
+      "what": "the view circles the drum-shaped building"
+     },
+     {
+      "at": "steel",
+      "do": "tank",
+      "what": "the water tank on its roof catches the light"
+     },
+     {
+      "at": "concrete",
+      "do": "solo",
+      "what": "the other buildings fade back"
+     },
+     {
+      "at": "slice",
+      "do": "cut",
+      "what": "the building's wall slices open"
+     },
+     {
+      "at": "wall",
+      "do": "wallpart",
+      "what": "the cut wall slides aside, showing how thick it is"
+     },
+     {
+      "at": "thick",
+      "do": "vessel",
+      "what": "a tall steel vessel rises inside"
+     },
+     {
+      "at": "vessel",
+      "do": "pipesin",
+      "what": "big pipes reach out from the vessel to tanks around it"
+     },
+     {
+      "at": "is",
+      "do": "spin",
+      "what": "the turbine hall's roof fans spin up"
+     },
+     {
+      "at": "insiden2",
+      "do": "vcut",
+      "what": "the vessel itself slices open"
+     },
+     {
+      "at": "core",
+      "do": "coreglow",
+      "what": "the core inside it brightens"
+     },
+     {
+      "at": "heat",
+      "do": "heatpath",
+      "what": "heat shimmers up off the core"
+     }
+    ],
+    "things": [
+     "the round shield building",
+     "its roof tank",
+     "the steel vessel",
+     "the core"
+    ],
+    "tag": "illustration",
+    "shows": "the round building's wall slices open and slides aside, a steel vessel rises inside with pipes, it opens too and the core inside brightens",
+    "ref": "EIA Today in Energy (May of the year Unit Four opened): Vogtle's four units near Waynesboro, Georgia; the Westinghouse design's cylindrical shield building with its water tank on the roof"
+   }
+  },
+  {
+   "id": "p_ap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "This one is a Westinghouse design, a pressurized water reactor, the most common kind in America. Hold on to that word, pressurized. It matters later.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "kind": {
+     "word": "kind"
+    },
+    "pressurizedn2": {
+     "word": "pressurized",
+     "nth": 2
+    },
+    "one": {
+     "word": "one"
+    },
+    "westinghouse": {
+     "word": "westinghouse"
+    },
+    "pressurized": {
+     "word": "pressurized"
+    },
+    "water": {
+     "word": "water"
+    },
+    "common": {
+     "word": "common"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "word": {
+     "word": "word"
+    },
+    "later": {
+     "word": "later"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "kind",
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "pressurizedn2",
+      "size": "medium",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "do": "turnv",
+      "what": "the cut-open vessel turns slowly on the deck"
+     },
+     {
+      "at": "westinghouse",
+      "do": "plate",
+      "what": "the vessel's flange plate swings into view"
+     },
+     {
+      "at": "pressurized",
+      "do": "squeeze",
+      "what": "rings of pressure squeeze in round the vessel"
+     },
+     {
+      "at": "water",
+      "do": "flow",
+      "what": "water streams up through the core"
+     },
+     {
+      "at": "common",
+      "do": "pumps",
+      "what": "the coolant pumps spin"
+     },
+     {
+      "at": "hold",
+      "do": "stamp",
+      "what": "the word PRESSURIZED stamps onto the deck in front of the vessel"
+     },
+     {
+      "at": "word",
+      "do": "squeezeB",
+      "what": "the pressure rings squeeze tighter round the vessel"
+     },
+     {
+      "at": "pressurizedn2",
+      "do": "crush",
+      "what": "bubbles in the core water are crushed flat"
+     },
+     {
+      "at": "later",
+      "do": "hotleg",
+      "what": "hot water surges out along the outlet pipe"
+     }
+    ],
+    "things": [
+     "the steel vessel",
+     "its flange plate",
+     "pressure rings",
+     "a stamped word"
+    ],
+    "tag": "illustration",
+    "shows": "the vessel turns on the deck, rings of pressure squeeze round it while water streams up through the core, the word PRESSURIZED stamps onto the deck and bubbles in the core are crushed",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101",
+    "labels": [
+     {
+      "at": "westinghouse",
+      "text": "WESTINGHOUSE",
+      "on": "plate"
+     },
+     {
+      "at": "hold",
+      "text": "PRESSURIZED",
+      "on": "stamp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But a core is only a tidy cage of metal rods sitting in water. So what's inside one rod that can make so much heat?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "rod": {
+     "word": "rod"
+    },
+    "core": {
+     "word": "core"
+    },
+    "tidy": {
+     "word": "tidy"
+    },
+    "cage": {
+     "word": "cage"
+    },
+    "water": {
+     "word": "water"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "heat": {
+     "word": "heat"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "core"
+     },
+     {
+      "at": "rods",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "rod",
+      "size": "extreme",
+      "on": "rod"
+     }
+    ],
+    "moments": [
+     {
+      "at": "core",
+      "do": "glow",
+      "what": "the core brightens under the water"
+     },
+     {
+      "at": "tidy",
+      "do": "grid",
+      "what": "the square pattern of assemblies traces across the core"
+     },
+     {
+      "at": "cage",
+      "do": "cage",
+      "what": "the grid of rods turns slowly like a cage"
+     },
+     {
+      "at": "rods",
+      "do": "rods",
+      "what": "row after row of rods brightens"
+     },
+     {
+      "at": "water",
+      "do": "flow",
+      "what": "water streams up between the rods"
+     },
+     {
+      "at": "inside",
+      "do": "rodup",
+      "what": "one rod rises out of the core"
+     },
+     {
+      "at": "rod",
+      "do": "ask",
+      "what": "a question mark swings up beside the lifted rod"
+     },
+     {
+      "at": "heat",
+      "do": "heat",
+      "what": "heat shimmers up off the core"
+     }
+    ],
+    "things": [
+     "the core in water",
+     "rows of rods",
+     "one lifted rod",
+     "a question mark"
+    ],
+    "tag": "illustration",
+    "shows": "the core's square pattern traces out, rows of rods brighten, and one rod rises out of the water with a question mark beside it",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101"
+   }
+  },
+  {
+   "id": "f_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Open one of those rods and tip out what's inside: low-enriched uranium, made into small ceramic pellets, stacked one on top of another.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tip": {
+     "word": "tip"
+    },
+    "stacked": {
+     "word": "stacked"
+    },
+    "open": {
+     "word": "open"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "uranium": {
+     "word": "uranium"
+    },
+    "ceramic": {
+     "word": "ceramic"
+    },
+    "small": {
+     "word": "small"
+    },
+    "another": {
+     "word": "another"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bench"
+     },
+     {
+      "at": "tip",
+      "size": "close",
+      "on": "tray"
+     },
+     {
+      "at": "stacked",
+      "size": "close",
+      "on": "pellet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "open",
+      "do": "uncap",
+      "what": "the cap twists off the end of a fuel rod on the bench"
+     },
+     {
+      "at": "rods",
+      "do": "tilt",
+      "what": "the rod tilts down over the tray"
+     },
+     {
+      "at": "tip",
+      "do": "pour",
+      "what": "pellets slide out of the tube onto the tray"
+     },
+     {
+      "at": "inside",
+      "do": "roll",
+      "what": "the pellets roll and settle on the tray"
+     },
+     {
+      "at": "uranium",
+      "do": "uranium",
+      "what": "the pellets turn a faint amber"
+     },
+     {
+      "at": "ceramic",
+      "do": "pellet",
+      "what": "one pellet lifts off the tray and turns"
+     },
+     {
+      "at": "small",
+      "do": "zoom",
+      "what": "a ring closes round the small pellet"
+     },
+     {
+      "at": "stacked",
+      "do": "column",
+      "what": "pellets stack into a column, one on another"
+     },
+     {
+      "at": "another",
+      "do": "columnB",
+      "what": "the column grows taller"
+     }
+    ],
+    "things": [
+     "a fuel rod",
+     "a tray of pellets",
+     "one ceramic pellet",
+     "a column of pellets"
+    ],
+    "tag": "illustration",
+    "shows": "the cap twists off a rod, it tilts and its pellets slide out onto a tray, one pellet lifts and turns, and the others stack into a column",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core",
+    "chapter": "The fuel",
+    "sign": {
+     "text": "THE FUEL",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "f_rod",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Pellet after pellet slides into a long, thin metal tube, and the tube is sealed shut at both ends. That sealed tube is a fuel rod.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "sealed": {
+     "word": "sealed"
+    },
+    "rod": {
+     "word": "rod"
+    },
+    "pellet": {
+     "word": "pellet"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "long": {
+     "word": "long"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "tuben2": {
+     "word": "tube",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "tube"
+     },
+     {
+      "at": "sealed",
+      "size": "close",
+      "on": "cap"
+     },
+     {
+      "at": "rod",
+      "size": "close",
+      "on": "bench"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pellet",
+      "do": "stack",
+      "what": "pellets slide one after another into an open metal tube"
+     },
+     {
+      "at": "slides",
+      "do": "push",
+      "what": "a pusher nudges the stack deeper"
+     },
+     {
+      "at": "long",
+      "do": "stackB",
+      "what": "the stack inside the tube grows along its length"
+     },
+     {
+      "at": "thin",
+      "do": "tube",
+      "what": "the thin tube turns to show its length"
+     },
+     {
+      "at": "sealed",
+      "do": "seal",
+      "what": "an end cap presses onto one end"
+     },
+     {
+      "at": "ends",
+      "do": "sealb",
+      "what": "a cap presses onto the other end"
+     },
+     {
+      "at": "tuben2",
+      "do": "weld",
+      "what": "sparks spit round each cap as it is welded"
+     },
+     {
+      "at": "rod",
+      "do": "rod",
+      "what": "the finished rod lifts upright on the rack"
+     }
+    ],
+    "things": [
+     "pellets",
+     "a metal tube",
+     "end caps",
+     "a fuel rod"
+    ],
+    "tag": "illustration",
+    "shows": "pellets slide one after another into a thin tube, caps press onto both ends with sparks of welding, and the finished rod stands up",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core"
+   }
+  },
+  {
+   "id": "f_bundle",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A rod is never used alone. More than {fact6} of them are bundled side by side into a square, held apart by thin metal grids.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "square": {
+     "word": "square"
+    },
+    "grids": {
+     "word": "grids"
+    },
+    "rod": {
+     "word": "rod"
+    },
+    "never": {
+     "word": "never"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "bundled": {
+     "word": "bundled"
+    },
+    "side": {
+     "word": "side"
+    },
+    "held": {
+     "word": "held"
+    },
+    "apart": {
+     "word": "apart"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rack"
+     },
+     {
+      "at": "square",
+      "size": "close",
+      "on": "grid"
+     },
+     {
+      "at": "grids",
+      "size": "medium",
+      "on": "assembly"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rod",
+      "do": "rod",
+      "what": "the single rod stands on the rack"
+     },
+     {
+      "at": "never",
+      "do": "ghost",
+      "what": "a dim outline of a square bundle appears around it"
+     },
+     {
+      "at": "alone",
+      "do": "rowA",
+      "what": "a first row of rods slides in beside it"
+     },
+     {
+      "at": "bundled",
+      "do": "bundle",
+      "what": "rods fill in row by row into a square bundle"
+     },
+     {
+      "at": "side",
+      "do": "bundleB",
+      "what": "the last rows slide in"
+     },
+     {
+      "at": "square",
+      "do": "topview",
+      "what": "the view tips to look down on the square of rod tops"
+     },
+     {
+      "at": "held",
+      "do": "grids",
+      "what": "thin metal grids slide down over the bundle one by one"
+     },
+     {
+      "at": "apart",
+      "do": "spread",
+      "what": "the rods ease apart to even gaps"
+     },
+     {
+      "at": "grids",
+      "do": "gridsB",
+      "what": "the grids lock in place along its height"
+     }
+    ],
+    "things": [
+     "a single rod",
+     "a square bundle of rods",
+     "spacer grids",
+     "a counter plate"
+    ],
+    "tag": "illustration",
+    "shows": "one rod stands alone, then rods slide in row by row into a square bundle and thin grids slide down and lock round it along its height",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core",
+    "labels": [
+     {
+      "at": "bundled",
+      "text": "rods, more than",
+      "on": "count",
+      "fig": "rods"
+     }
+    ],
+    "fig": {
+     "rods": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "f_assembly",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That tall square bundle is called a fuel assembly. It's what the reactor is loaded with, one assembly at a time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "loaded": {
+     "word": "loaded"
+    },
+    "time": {
+     "word": "time"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "called": {
+     "word": "called"
+    },
+    "square": {
+     "word": "square"
+    },
+    "assembly": {
+     "word": "assembly"
+    },
+    "reactor": {
+     "word": "reactor"
+    },
+    "one": {
+     "word": "one"
+    },
+    "at": {
+     "word": "at"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "assembly"
+     },
+     {
+      "at": "loaded",
+      "size": "wide",
+      "on": "corewell"
+     },
+     {
+      "at": "time",
+      "size": "medium",
+      "on": "corewell"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tall",
+      "do": "assembly",
+      "what": "the finished bundle stands up in its cradle"
+     },
+     {
+      "at": "called",
+      "do": "turnA",
+      "what": "the assembly turns in its cradle"
+     },
+     {
+      "at": "square",
+      "do": "nozzle",
+      "what": "a top nozzle drops on and locks"
+     },
+     {
+      "at": "assembly",
+      "do": "lift",
+      "what": "a hook comes down and lifts the assembly"
+     },
+     {
+      "at": "reactor",
+      "do": "swing",
+      "what": "it swings out over the open core"
+     },
+     {
+      "at": "loaded",
+      "do": "carry",
+      "what": "it travels over the empty slots"
+     },
+     {
+      "at": "one",
+      "do": "lower",
+      "what": "it lowers into an empty slot in the core"
+     },
+     {
+      "at": "at",
+      "do": "unhook",
+      "what": "the hook lets go and rises"
+     },
+     {
+      "at": "time",
+      "do": "core",
+      "what": "a second assembly drops into the next slot"
+     }
+    ],
+    "things": [
+     "a fuel assembly",
+     "a lifting hook",
+     "the open core seen from above"
+    ],
+    "tag": "illustration",
+    "shows": "the bundle stands up and its top nozzle locks on, a hook lifts it over the open core and lowers it into a slot, then another follows",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core"
+   }
+  },
+  {
+   "id": "f_core",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Row after row of assemblies stands side by side inside the vessel. Seen from above, they make a rough circle. That circle is the core.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "above": {
+     "word": "above"
+    },
+    "core": {
+     "word": "core"
+    },
+    "assemblies": {
+     "word": "assemblies"
+    },
+    "row": {
+     "word": "row"
+    },
+    "rown2": {
+     "word": "row",
+     "nth": 2
+    },
+    "stands": {
+     "word": "stands"
+    },
+    "vessel": {
+     "word": "vessel"
+    },
+    "rough": {
+     "word": "rough"
+    },
+    "circle": {
+     "word": "circle"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "corewell"
+     },
+     {
+      "at": "above",
+      "size": "wide",
+      "on": "coretop"
+     },
+     {
+      "at": "core",
+      "size": "wide",
+      "on": "coretop"
+     }
+    ],
+    "moments": [
+     {
+      "at": "assemblies",
+      "do": "hookB",
+      "what": "the hook swings the next assembly over"
+     },
+     {
+      "at": "row",
+      "do": "core",
+      "what": "assemblies drop into slot after slot"
+     },
+     {
+      "at": "rown2",
+      "do": "coreB",
+      "what": "the core fills out toward its edges"
+     },
+     {
+      "at": "stands",
+      "do": "coreC",
+      "what": "the last slots fill"
+     },
+     {
+      "at": "vessel",
+      "do": "vesselring",
+      "what": "the vessel's steel rim rises round them"
+     },
+     {
+      "at": "above",
+      "do": "tilt",
+      "what": "the view turns to look straight down"
+     },
+     {
+      "at": "rough",
+      "do": "steps",
+      "what": "the stepped edge of the assembly squares stands out"
+     },
+     {
+      "at": "circle",
+      "do": "circle",
+      "what": "a ring traces the rough circle the assemblies make"
+     },
+     {
+      "at": "core",
+      "do": "glowcore",
+      "what": "the whole circle brightens"
+     }
+    ],
+    "things": [
+     "fuel assemblies filling the core",
+     "the vessel's rim",
+     "a traced circle"
+    ],
+    "tag": "illustration",
+    "shows": "assemblies drop slot after slot until, seen from straight above, their stepped edge makes a rough circle inside the vessel's rim, which a ring traces",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core"
+   }
+  },
+  {
+   "id": "f_water",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the whole core sits under water. Pumps push that water up past every single rod, from the bottom of the core to the top.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "top": {
+     "word": "top"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "water": {
+     "word": "water"
+    },
+    "push": {
+     "word": "push"
+    },
+    "every": {
+     "word": "every"
+    },
+    "single": {
+     "word": "single"
+    },
+    "bottom": {
+     "word": "bottom"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "coretop"
+     },
+     {
+      "at": "pumps",
+      "size": "medium",
+      "on": "corewell"
+     },
+     {
+      "at": "top",
+      "size": "close",
+      "on": "corewell"
+     }
+    ],
+    "moments": [
+     {
+      "at": "whole",
+      "do": "water",
+      "what": "water rises over the core"
+     },
+     {
+      "at": "water",
+      "do": "ripple",
+      "what": "ripples spread across the water's surface"
+     },
+     {
+      "at": "pumps",
+      "do": "pumps",
+      "what": "pumps at the vessel's side start to spin"
+     },
+     {
+      "at": "push",
+      "do": "flow",
+      "what": "streams of water rise up between the assemblies"
+     },
+     {
+      "at": "every",
+      "do": "flowB",
+      "what": "the streams thicken past every rod"
+     },
+     {
+      "at": "single",
+      "do": "rods",
+      "what": "the rods shiver in the rushing water"
+     },
+     {
+      "at": "bottom",
+      "do": "bottom",
+      "what": "the water rushes in under the core"
+     },
+     {
+      "at": "top",
+      "do": "outtop",
+      "what": "it pours out over the top of the assemblies"
+     }
+    ],
+    "things": [
+     "the core",
+     "water rising over it",
+     "pumps",
+     "streams of water"
+    ],
+    "tag": "illustration",
+    "shows": "water rises over the core, pumps start to spin and streams of water rush in under the core and up between the rods to the top",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Rods of pellets, standing still in moving water. Nothing in there is on fire. So where does the heat actually come from?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "still": {
+     "word": "still"
+    },
+    "moving": {
+     "word": "moving"
+    },
+    "where": {
+     "word": "where"
+    },
+    "come": {
+     "word": "come"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "a fuel factory's clean bench: ceramic pellets on a tray, an open metal tube on a rack, a square fuel assembly standing in a cradle, the open core seen from above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "corewell"
+     },
+     {
+      "at": "fire",
+      "size": "close",
+      "on": "coretop"
+     },
+     {
+      "at": "heat",
+      "size": "extreme",
+      "on": "pellet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rods",
+      "do": "glowcore",
+      "what": "the core brightens under the water"
+     },
+     {
+      "at": "still",
+      "do": "flow",
+      "what": "water keeps streaming up past the rods"
+     },
+     {
+      "at": "moving",
+      "do": "ripple",
+      "what": "ripples run over the surface"
+     },
+     {
+      "at": "fire",
+      "do": "still",
+      "what": "a ghost flame flickers over the core and is struck out"
+     },
+     {
+      "at": "where",
+      "do": "pellet",
+      "what": "one pellet lifts out and turns"
+     },
+     {
+      "at": "heat",
+      "do": "zoom",
+      "what": "a ring closes on the pellet"
+     },
+     {
+      "at": "come",
+      "do": "uranium",
+      "what": "the pellet turns amber"
+     }
+    ],
+    "things": [
+     "the core under water",
+     "a struck-out flame",
+     "one pellet"
+    ],
+    "tag": "illustration",
+    "shows": "water streams past the still rods, a ghost flame is struck out, and one pellet lifts out and turns amber as a ring closes on it",
+    "ref": "DOE Nuclear 101 and 5 Fast Facts: ceramic pellets stacked in sealed metal tubes (fuel rods), hundreds of rods bundled into a tall square assembly, a couple hundred assemblies in the core"
+   }
+  },
+  {
+   "id": "s_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Zoom into one pellet, past its grains, down to its atoms. Most are a heavy kind of uranium. A few are a lighter kind, and those few are the ones that matter.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "atoms": {
+     "word": "atoms"
+    },
+    "matter": {
+     "word": "matter"
+    },
+    "zoom": {
+     "word": "zoom"
+    },
+    "pellet": {
+     "word": "pellet"
+    },
+    "grains": {
+     "word": "grains"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "uranium": {
+     "word": "uranium"
+    },
+    "lighter": {
+     "word": "lighter"
+    },
+    "fewn2": {
+     "word": "few",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "grain"
+     },
+     {
+      "at": "atoms",
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "matter",
+      "size": "medium",
+      "on": "light"
+     }
+    ],
+    "moments": [
+     {
+      "at": "zoom",
+      "do": "grains",
+      "what": "the pellet's surface breaks into grains as the view dives in"
+     },
+     {
+      "at": "pellet",
+      "do": "dive",
+      "what": "the view plunges between the grains"
+     },
+     {
+      "at": "grains",
+      "do": "grainsB",
+      "what": "the grains rush past and fade"
+     },
+     {
+      "at": "atoms",
+      "do": "lattice",
+      "what": "rows of round atoms fill the space"
+     },
+     {
+      "at": "heavy",
+      "do": "heavy",
+      "what": "most atoms turn a heavy grey"
+     },
+     {
+      "at": "uranium",
+      "do": "jiggle",
+      "what": "the atoms jiggle in their rows"
+     },
+     {
+      "at": "lighter",
+      "do": "light",
+      "what": "a few atoms turn amber among them"
+     },
+     {
+      "at": "fewn2",
+      "do": "lightB",
+      "what": "the amber atoms bob out of their rows"
+     },
+     {
+      "at": "matter",
+      "do": "pick",
+      "what": "one amber atom drifts forward"
+     }
+    ],
+    "things": [
+     "the pellet's grains",
+     "rows of uranium atoms",
+     "a few lighter amber atoms"
+    ],
+    "tag": "illustration",
+    "shows": "the view dives through the pellet's grains to rows of jiggling atoms, most grey, a few amber bobbing out of their rows",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons",
+    "chapter": "The split",
+    "sign": {
+     "text": "THE SPLIT",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "s_neutron",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A neutron, a tiny particle from the heart of an atom, flies in and strikes one of those lighter uranium atoms.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flies": {
+     "word": "flies"
+    },
+    "strikes": {
+     "word": "strikes"
+    },
+    "neutron": {
+     "word": "neutron"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "particle": {
+     "word": "particle"
+    },
+    "heart": {
+     "word": "heart"
+    },
+    "in": {
+     "word": "in"
+    },
+    "uranium": {
+     "word": "uranium"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "flies",
+      "size": "close",
+      "on": "pick"
+     },
+     {
+      "at": "strikes",
+      "size": "extreme",
+      "on": "pick"
+     }
+    ],
+    "moments": [
+     {
+      "at": "neutron",
+      "do": "neutron",
+      "what": "a small white neutron drifts in at the edge"
+     },
+     {
+      "at": "tiny",
+      "do": "ntag",
+      "what": "the view tightens on how tiny it is"
+     },
+     {
+      "at": "particle",
+      "do": "spinN",
+      "what": "the neutron spins as it drifts"
+     },
+     {
+      "at": "heart",
+      "do": "nucleus",
+      "what": "one atom opens to show its packed core of particles"
+     },
+     {
+      "at": "flies",
+      "do": "fly",
+      "what": "the neutron streaks in across the lattice"
+     },
+     {
+      "at": "in",
+      "do": "near",
+      "what": "it closes on one amber atom"
+     },
+     {
+      "at": "strikes",
+      "do": "hit",
+      "what": "it slams into the amber atom"
+     },
+     {
+      "at": "uranium",
+      "do": "absorbs",
+      "what": "the atom swallows it and swells"
+     }
+    ],
+    "things": [
+     "a neutron",
+     "the amber uranium atom",
+     "the atom's packed core"
+    ],
+    "tag": "illustration",
+    "shows": "a white neutron streaks in across the lattice and slams into the amber atom, which swallows it and swells",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons",
+    "labels": [
+     {
+      "at": "neutron",
+      "text": "NEUTRON",
+      "on": "neutron"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_split",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What happens next? The atom wobbles, stretches and splits in two. The two halves fly apart at enormous speed and crash into the atoms around them.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "halves": {
+     "word": "halves"
+    },
+    "crash": {
+     "word": "crash"
+    },
+    "happens": {
+     "word": "happens"
+    },
+    "wobbles": {
+     "word": "wobbles"
+    },
+    "stretches": {
+     "word": "stretches"
+    },
+    "splits": {
+     "word": "splits"
+    },
+    "twon2": {
+     "word": "two",
+     "nth": 2
+    },
+    "enormous": {
+     "word": "enormous"
+    },
+    "around": {
+     "word": "around"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme",
+      "on": "pick"
+     },
+     {
+      "at": "halves",
+      "size": "close",
+      "on": "pick"
+     },
+     {
+      "at": "crash",
+      "size": "medium",
+      "on": "lattice"
+     }
+    ],
+    "moments": [
+     {
+      "at": "happens",
+      "do": "swell",
+      "what": "the swollen atom quivers"
+     },
+     {
+      "at": "wobbles",
+      "do": "wobble",
+      "what": "it wobbles from side to side"
+     },
+     {
+      "at": "stretches",
+      "do": "stretch",
+      "what": "it stretches into a peanut shape"
+     },
+     {
+      "at": "splits",
+      "do": "split",
+      "what": "it snaps into two halves with a burst"
+     },
+     {
+      "at": "twon2",
+      "do": "twoh",
+      "what": "the two halves spin away from each other"
+     },
+     {
+      "at": "halves",
+      "do": "fly",
+      "what": "they fly apart"
+     },
+     {
+      "at": "enormous",
+      "do": "fast",
+      "what": "streaks trail behind them"
+     },
+     {
+      "at": "crash",
+      "do": "crash",
+      "what": "they crash into neighbouring atoms"
+     },
+     {
+      "at": "around",
+      "do": "shake",
+      "what": "the atoms around them shake hard"
+     }
+    ],
+    "things": [
+     "the splitting atom",
+     "two flying halves",
+     "neighbouring atoms"
+    ],
+    "tag": "illustration",
+    "shows": "the atom wobbles, stretches and snaps in two, and the halves streak apart and crash into the atoms around them, which shake",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "s_heat",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So where's the heat? It's in those crashes. Every split atom shakes its neighbours a little harder, and the whole pellet warms up from the inside.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "where's": {
+     "word": "where's"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "crashes": {
+     "word": "crashes"
+    },
+    "every": {
+     "word": "every"
+    },
+    "shakes": {
+     "word": "shakes"
+    },
+    "harder": {
+     "word": "harder"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "warms": {
+     "word": "warms"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "neighbours",
+      "size": "close",
+      "on": "lattice"
+     },
+     {
+      "at": "inside",
+      "size": "close",
+      "on": "grain"
+     }
+    ],
+    "moments": [
+     {
+      "at": "where's",
+      "do": "crash",
+      "what": "the halves hit more atoms"
+     },
+     {
+      "at": "heat",
+      "do": "heat",
+      "what": "the lattice turns warm orange"
+     },
+     {
+      "at": "crashes",
+      "do": "crashB",
+      "what": "more halves crash on through the rows"
+     },
+     {
+      "at": "every",
+      "do": "shake",
+      "what": "every atom nearby jiggles harder"
+     },
+     {
+      "at": "shakes",
+      "do": "shakeB",
+      "what": "the jiggling spreads row by row"
+     },
+     {
+      "at": "harder",
+      "do": "heatB",
+      "what": "the orange spreads outward"
+     },
+     {
+      "at": "whole",
+      "do": "pull",
+      "what": "the view pulls back to the pellet's grains"
+     },
+     {
+      "at": "warms",
+      "do": "warm",
+      "what": "the grains turn orange from the inside out"
+     }
+    ],
+    "things": [
+     "jiggling atoms",
+     "an orange glow",
+     "the pellet's grains"
+    ],
+    "tag": "illustration",
+    "shows": "the halves hit more atoms, every atom jiggles harder and orange spreads row by row, until the grains of the pellet turn orange from inside",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "s_new",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But the split also throws off two or three new neutrons. And each of those can strike another uranium atom.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "neutrons": {
+     "word": "neutrons"
+    },
+    "atom": {
+     "word": "atom"
+    },
+    "split": {
+     "word": "split"
+    },
+    "throws": {
+     "word": "throws"
+    },
+    "three": {
+     "word": "three"
+    },
+    "new": {
+     "word": "new"
+    },
+    "off": {
+     "word": "off"
+    },
+    "each": {
+     "word": "each"
+    },
+    "strike": {
+     "word": "strike"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pick"
+     },
+     {
+      "at": "neutrons",
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "atom",
+      "size": "close",
+      "on": "next"
+     }
+    ],
+    "moments": [
+     {
+      "at": "split",
+      "do": "split",
+      "what": "another amber atom snaps in two"
+     },
+     {
+      "at": "throws",
+      "do": "spawn",
+      "what": "new white neutrons shoot out of the split"
+     },
+     {
+      "at": "three",
+      "do": "spawnB",
+      "what": "a third neutron follows"
+     },
+     {
+      "at": "new",
+      "do": "spread",
+      "what": "the neutrons fan out across the lattice"
+     },
+     {
+      "at": "off",
+      "do": "flyout",
+      "what": "the neutrons streak away from the split"
+     },
+     {
+      "at": "each",
+      "do": "track",
+      "what": "each neutron heads for another amber atom"
+     },
+     {
+      "at": "strike",
+      "do": "hitb",
+      "what": "the neutrons strike new amber atoms"
+     },
+     {
+      "at": "atom",
+      "do": "swellb",
+      "what": "those atoms swell"
+     }
+    ],
+    "things": [
+     "a split atom",
+     "new neutrons",
+     "more amber atoms"
+    ],
+    "tag": "illustration",
+    "shows": "an atom splits and throws out new neutrons, which fan out toward other amber atoms and strike them",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "s_chain",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Those can split and make more, and more again. That chain of splits, each one leading to the next, is what heats the core.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "moren2": {
+     "word": "more",
+     "nth": 2
+    },
+    "core": {
+     "word": "core"
+    },
+    "split": {
+     "word": "split"
+    },
+    "more": {
+     "word": "more"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "leading": {
+     "word": "leading"
+    },
+    "next": {
+     "word": "next"
+    },
+    "splits": {
+     "word": "splits"
+    },
+    "heats": {
+     "word": "heats"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "moren2",
+      "size": "wide",
+      "on": "lattice"
+     },
+     {
+      "at": "core",
+      "size": "wide",
+      "on": "grain"
+     }
+    ],
+    "moments": [
+     {
+      "at": "split",
+      "do": "chain",
+      "what": "the struck atoms split and throw out more neutrons"
+     },
+     {
+      "at": "more",
+      "do": "chainB",
+      "what": "a wider ring of atoms splits"
+     },
+     {
+      "at": "moren2",
+      "do": "chainC",
+      "what": "splits burst across the whole lattice"
+     },
+     {
+      "at": "chain",
+      "do": "links",
+      "what": "threads join each split to the ones it caused"
+     },
+     {
+      "at": "leading",
+      "do": "linksB",
+      "what": "the threads branch outward"
+     },
+     {
+      "at": "next",
+      "do": "linksC",
+      "what": "new branches reach the edges"
+     },
+     {
+      "at": "splits",
+      "do": "chainD",
+      "what": "the newest splits go off at the edges"
+     },
+     {
+      "at": "heats",
+      "do": "heat",
+      "what": "the whole lattice turns orange"
+     }
+    ],
+    "things": [
+     "splitting atoms",
+     "neutrons",
+     "branching chain threads"
+    ],
+    "tag": "illustration",
+    "shows": "splits spread outward in rings, each joined by a thread to the splits it caused, until the whole lattice bursts and turns orange",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "s_rate",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Left alone, a chain where each split causes more than one keeps speeding up. A reactor runs by holding it level: each split causing exactly one more.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "level": {
+     "word": "level"
+    },
+    "more": {
+     "word": "more"
+    },
+    "left": {
+     "word": "left"
+    },
+    "speeding": {
+     "word": "speeding"
+    },
+    "reactor": {
+     "word": "reactor"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "holding": {
+     "word": "holding"
+    },
+    "each": {
+     "word": "each"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "causing": {
+     "word": "causing"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "lattice"
+     },
+     {
+      "at": "level",
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "more",
+      "size": "medium",
+      "on": "pick"
+     }
+    ],
+    "moments": [
+     {
+      "at": "left",
+      "do": "chainC",
+      "what": "splits multiply across the lattice"
+     },
+     {
+      "at": "speeding",
+      "do": "fastchain",
+      "what": "the branches multiply faster"
+     },
+     {
+      "at": "reactor",
+      "do": "reset",
+      "what": "the branches fade away"
+     },
+     {
+      "at": "runs",
+      "do": "lattice",
+      "what": "the rows of atoms settle"
+     },
+     {
+      "at": "holding",
+      "do": "level",
+      "what": "a single chain runs straight across, one split after another"
+     },
+     {
+      "at": "each",
+      "do": "oneone",
+      "what": "each split sends exactly one neutron on"
+     },
+     {
+      "at": "exactly",
+      "do": "levelB",
+      "what": "the next split in line goes off"
+     },
+     {
+      "at": "causing",
+      "do": "pass",
+      "what": "one neutron passes from the split to the next atom"
+     },
+     {
+      "at": "more",
+      "do": "steady",
+      "what": "a level bar slides in under the chain"
+     }
+    ],
+    "things": [
+     "a branching chain",
+     "a single level chain",
+     "a level bar"
+    ],
+    "tag": "illustration",
+    "shows": "the branching chain multiplies faster, then fades to a single straight chain where each split sends one neutron on, over a level bar",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So how do you hold a chain reaction level, with nobody inside the core? The answer hangs right above it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "nobody": {
+     "word": "nobody"
+    },
+    "above": {
+     "word": "above"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "level": {
+     "word": "level"
+    },
+    "answer": {
+     "word": "answer"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "core"
+     },
+     {
+      "at": "nobody",
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "above",
+      "size": "close",
+      "on": "crods"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hold",
+      "do": "split",
+      "what": "sparks of splitting atoms burst through the core"
+     },
+     {
+      "at": "chain",
+      "do": "splitB",
+      "what": "more sparks follow"
+     },
+     {
+      "at": "level",
+      "do": "gauge",
+      "what": "the gauge needle wavers"
+     },
+     {
+      "at": "nobody",
+      "do": "seal",
+      "what": "the vessel's lid presses down tight"
+     },
+     {
+      "at": "answer",
+      "do": "crods",
+      "what": "the control rod drives above the core rise into view"
+     },
+     {
+      "at": "above",
+      "do": "ask",
+      "what": "a question mark swings up over the rods"
+     }
+    ],
+    "things": [
+     "the core",
+     "a wavering gauge",
+     "control rod drives"
+    ],
+    "tag": "illustration",
+    "shows": "sparks run through the core, the gauge needle wavers, the lid presses down, and the control rod drives above the core rise into view with a question mark",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101"
+   }
+  },
+  {
+   "id": "b_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "These are the control rods, made of materials that soak up neutrons. They hang above the core, and they can slide down between the fuel rods.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "hang": {
+     "word": "hang"
+    },
+    "between": {
+     "word": "between"
+    },
+    "control": {
+     "word": "control"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "materials": {
+     "word": "materials"
+    },
+    "soak": {
+     "word": "soak"
+    },
+    "neutrons": {
+     "word": "neutrons"
+    },
+    "slide": {
+     "word": "slide"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "crods"
+     },
+     {
+      "at": "hang",
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "between",
+      "size": "close",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "control",
+      "do": "crods",
+      "what": "the control rods rise into view along their drives"
+     },
+     {
+      "at": "rods",
+      "do": "spider",
+      "what": "a cluster of rods turns on its spider"
+     },
+     {
+      "at": "materials",
+      "do": "crodsB",
+      "what": "their dark absorber tips turn"
+     },
+     {
+      "at": "soak",
+      "do": "soak",
+      "what": "sparks drift into the tips and vanish"
+     },
+     {
+      "at": "neutrons",
+      "do": "soakB",
+      "what": "more sparks are pulled in"
+     },
+     {
+      "at": "hang",
+      "do": "hang",
+      "what": "the rods sway, hanging over the core"
+     },
+     {
+      "at": "slide",
+      "do": "insert",
+      "what": "the rods slide down into the core"
+     },
+     {
+      "at": "between",
+      "do": "between",
+      "what": "they slip into the gaps between the fuel rods"
+     }
+    ],
+    "things": [
+     "control rods and their drives",
+     "the core",
+     "fuel rods"
+    ],
+    "tag": "illustration",
+    "shows": "the control rods rise along their drives, sparks vanish into their tips, then they slide down into the gaps between the fuel rods",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101",
+    "chapter": "The brakes",
+    "sign": {
+     "text": "THE BRAKES",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "b_in",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "When a control rod slides in, it swallows the neutrons that hit it. Fewer neutrons are left to split atoms, so the chain slows down.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "swallows": {
+     "word": "swallows"
+    },
+    "slows": {
+     "word": "slows"
+    },
+    "control": {
+     "word": "control"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "hit": {
+     "word": "hit"
+    },
+    "fewer": {
+     "word": "fewer"
+    },
+    "split": {
+     "word": "split"
+    },
+    "chain": {
+     "word": "chain"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "swallows",
+      "size": "close",
+      "on": "rod"
+     },
+     {
+      "at": "slows",
+      "size": "close",
+      "on": "lattice"
+     }
+    ],
+    "moments": [
+     {
+      "at": "control",
+      "do": "rod",
+      "what": "a dark control rod slides down through the lattice"
+     },
+     {
+      "at": "slides",
+      "do": "rodB",
+      "what": "it pushes deeper between the atoms"
+     },
+     {
+      "at": "swallows",
+      "do": "absorb",
+      "what": "neutrons fly into the rod and vanish"
+     },
+     {
+      "at": "hit",
+      "do": "absorbB",
+      "what": "more neutrons hit the rod and disappear"
+     },
+     {
+      "at": "fewer",
+      "do": "fewer",
+      "what": "only a few neutrons fly on"
+     },
+     {
+      "at": "split",
+      "do": "chain",
+      "what": "a few atoms still split"
+     },
+     {
+      "at": "chain",
+      "do": "thin",
+      "what": "the chain's threads break off"
+     },
+     {
+      "at": "slows",
+      "do": "slow",
+      "what": "the splits thin out and the orange cools"
+     }
+    ],
+    "things": [
+     "a control rod",
+     "neutrons",
+     "fewer splits"
+    ],
+    "tag": "illustration",
+    "shows": "a dark rod slides into the lattice and swallows the neutrons that hit it, so fewer atoms split, the chain's threads break and the orange cools",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "b_out",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Pull the rods up a little, and more neutrons get through. The chain speeds up, and the core runs hotter.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "neutrons": {
+     "word": "neutrons"
+    },
+    "hotter": {
+     "word": "hotter"
+    },
+    "pull": {
+     "word": "pull"
+    },
+    "little": {
+     "word": "little"
+    },
+    "through": {
+     "word": "through"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "runs": {
+     "word": "runs"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "crods"
+     },
+     {
+      "at": "neutrons",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "hotter",
+      "size": "medium",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pull",
+      "do": "withdraw",
+      "what": "the control rods rise out of the core"
+     },
+     {
+      "at": "little",
+      "do": "gauge",
+      "what": "the power gauge needle climbs"
+     },
+     {
+      "at": "neutrons",
+      "do": "split",
+      "what": "sparks of splitting atoms spread through the core"
+     },
+     {
+      "at": "through",
+      "do": "splitB",
+      "what": "more sparks join them"
+     },
+     {
+      "at": "speeds",
+      "do": "flowB",
+      "what": "the water rushes faster"
+     },
+     {
+      "at": "chain",
+      "do": "sparkC",
+      "what": "sparks burst in every row"
+     },
+     {
+      "at": "hotter",
+      "do": "bright",
+      "what": "the core turns hotter, white at its centre"
+     },
+     {
+      "at": "runs",
+      "do": "heat",
+      "what": "heat shimmers up off the core"
+     }
+    ],
+    "things": [
+     "control rods rising",
+     "the power gauge",
+     "the core turning hotter"
+    ],
+    "tag": "illustration",
+    "shows": "the control rods rise, the gauge climbs, sparks of splits multiply and the core turns white-hot with heat shimmering up",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101"
+   }
+  },
+  {
+   "id": "b_water",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the water? It helps too. Neutrons leave a split so fast they rarely split the next atom. Bumping into the water slows them down, so they can.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "watern2": {
+     "word": "water",
+     "nth": 2
+    },
+    "water": {
+     "word": "water"
+    },
+    "helps": {
+     "word": "helps"
+    },
+    "leave": {
+     "word": "leave"
+    },
+    "rarely": {
+     "word": "rarely"
+    },
+    "next": {
+     "word": "next"
+    },
+    "bumping": {
+     "word": "bumping"
+    },
+    "slows": {
+     "word": "slows"
+    },
+    "can": {
+     "word": "can"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "fast",
+      "size": "close",
+      "on": "pick"
+     },
+     {
+      "at": "watern2",
+      "size": "medium",
+      "on": "water"
+     }
+    ],
+    "moments": [
+     {
+      "at": "water",
+      "do": "water",
+      "what": "water molecules drift in between the atoms"
+     },
+     {
+      "at": "helps",
+      "do": "waterB",
+      "what": "the water molecules tumble as they flow"
+     },
+     {
+      "at": "leave",
+      "do": "fast",
+      "what": "a neutron shoots out of a split, streaking"
+     },
+     {
+      "at": "rarely",
+      "do": "miss",
+      "what": "it zips straight past an amber atom without splitting it"
+     },
+     {
+      "at": "next",
+      "do": "missB",
+      "what": "it zips past another"
+     },
+     {
+      "at": "bumping",
+      "do": "bounce",
+      "what": "it bounces off one water molecule, then another"
+     },
+     {
+      "at": "slows",
+      "do": "slowdown",
+      "what": "its streak shortens as it slows"
+     },
+     {
+      "at": "can",
+      "do": "catch",
+      "what": "the slowed neutron drifts into an amber atom, which splits"
+     }
+    ],
+    "things": [
+     "a fast neutron",
+     "water molecules",
+     "an amber uranium atom"
+    ],
+    "tag": "illustration",
+    "shows": "a fast neutron zips past amber atoms, bounces off water molecules until it slows, then drifts into an atom and splits it",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons"
+   }
+  },
+  {
+   "id": "b_mod",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "For that, the water gets a name: the moderator. It keeps the chain going, and it carries the heat away at the same time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "water": {
+     "word": "water"
+    },
+    "moderator": {
+     "word": "moderator"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "going": {
+     "word": "going"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "away": {
+     "word": "away"
+    },
+    "same": {
+     "word": "same"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": "inside one pellet at the scale of atoms: heavy and light uranium nuclei in a lattice, neutrons flying between them, water molecules around",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "water"
+     },
+     {
+      "at": "chain",
+      "size": "medium",
+      "on": "lattice"
+     },
+     {
+      "at": "heat",
+      "size": "medium",
+      "on": "lattice"
+     }
+    ],
+    "moments": [
+     {
+      "at": "water",
+      "do": "water",
+      "what": "the water molecules tumble between the atoms"
+     },
+     {
+      "at": "moderator",
+      "do": "bounce",
+      "what": "neutrons bounce off them and slow"
+     },
+     {
+      "at": "keeps",
+      "do": "level",
+      "what": "a single chain of splits runs steadily on"
+     },
+     {
+      "at": "going",
+      "do": "levelB",
+      "what": "the next split in line goes off"
+     },
+     {
+      "at": "carries",
+      "do": "carry",
+      "what": "the water molecules flow past and carry the orange off"
+     },
+     {
+      "at": "away",
+      "do": "carryB",
+      "what": "the warmed water streams out of the lattice"
+     },
+     {
+      "at": "same",
+      "do": "steady",
+      "what": "the level bar slides under the chain"
+     }
+    ],
+    "things": [
+     "water molecules",
+     "a steady chain",
+     "warm water flowing away"
+    ],
+    "tag": "illustration",
+    "shows": "neutrons bounce off tumbling water molecules and slow, a single chain of splits runs on, and the water streams away carrying the heat",
+    "ref": "DOE Nuclear 101: atoms split and release energy; neutrons from fission are slowed by the water (moderator); control rods absorb neutrons",
+    "labels": [
+     {
+      "at": "moderator",
+      "text": "MODERATOR",
+      "on": "water"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b_steady",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Rods and water together keep the core steady, hour after hour. The heat is being made. Now it has to get out of the building.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "building": {
+     "word": "building"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "water": {
+     "word": "water"
+    },
+    "steady": {
+     "word": "steady"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "made": {
+     "word": "made"
+    },
+    "get": {
+     "word": "get"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "core"
+     },
+     {
+      "at": "hour",
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "building",
+      "size": "wide",
+      "on": "outlet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rods",
+      "do": "insert",
+      "what": "the control rods ease down to their place"
+     },
+     {
+      "at": "water",
+      "do": "flow",
+      "what": "water streams up through the core"
+     },
+     {
+      "at": "steady",
+      "do": "steady",
+      "what": "the gauge needle settles and holds"
+     },
+     {
+      "at": "hour",
+      "do": "clock",
+      "what": "a clock dial beside the gauge sweeps round"
+     },
+     {
+      "at": "heat",
+      "do": "heat",
+      "what": "heat shimmers up out of the core"
+     },
+     {
+      "at": "made",
+      "do": "bright",
+      "what": "the core turns hot again"
+     },
+     {
+      "at": "get",
+      "do": "hotleg",
+      "what": "hot water surges into the big outlet pipe"
+     },
+     {
+      "at": "building",
+      "do": "pumps",
+      "what": "the pumps spin and the hot water rushes away down the pipe"
+     }
+    ],
+    "things": [
+     "control rods",
+     "the steady gauge",
+     "a clock dial",
+     "the hot outlet pipe"
+    ],
+    "tag": "illustration",
+    "shows": "the rods settle, the gauge holds steady as a clock sweeps round, and the hot water rushes out into the outlet pipe",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101"
+   }
+  },
+  {
+   "id": "w_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Here's what that word pressurized was for. In a pressurized water reactor, the kind behind more than {fact7} of American reactors, the water in the core is never allowed to boil.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "reactor": {
+     "word": "reactor"
+    },
+    "boil": {
+     "word": "boil"
+    },
+    "here's": {
+     "word": "here's"
+    },
+    "word": {
+     "word": "word"
+    },
+    "pressurized": {
+     "word": "pressurized"
+    },
+    "water": {
+     "word": "water"
+    },
+    "kind": {
+     "word": "kind"
+    },
+    "more": {
+     "word": "more"
+    },
+    "american": {
+     "word": "american"
+    },
+    "reactors": {
+     "word": "reactors"
+    },
+    "core": {
+     "word": "core"
+    },
+    "never": {
+     "word": "never"
+    },
+    "allowed": {
+     "word": "allowed"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "reactor",
+      "size": "wide",
+      "on": "loops"
+     },
+     {
+      "at": "boil",
+      "size": "close",
+      "on": "vessel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "here's",
+      "do": "core",
+      "what": "the reactor vessel's core brightens in the cutaway"
+     },
+     {
+      "at": "word",
+      "do": "squeeze",
+      "what": "arrows press in round the vessel"
+     },
+     {
+      "at": "pressurized",
+      "do": "pressure",
+      "what": "the gauge on the pressure tank swings up"
+     },
+     {
+      "at": "water",
+      "do": "primary",
+      "what": "the water in the first loop turns orange and starts to flow"
+     },
+     {
+      "at": "reactor",
+      "do": "pump",
+      "what": "the pump spins"
+     },
+     {
+      "at": "kind",
+      "do": "hot",
+      "what": "orange water starts to flow out of the vessel into the thick pipe"
+     },
+     {
+      "at": "more",
+      "do": "share",
+      "what": "a share bar on a board rises to its figure"
+     },
+     {
+      "at": "american",
+      "do": "primaryB",
+      "what": "the core water leaves orange again"
+     },
+     {
+      "at": "reactors",
+      "do": "back",
+      "what": "cooler water flows back along the lower pipe into the vessel"
+     },
+     {
+      "at": "core",
+      "do": "bubble",
+      "what": "bubbles try to form in the core water"
+     },
+     {
+      "at": "never",
+      "do": "crush",
+      "what": "the bubbles are crushed flat"
+     },
+     {
+      "at": "allowed",
+      "do": "pressureB",
+      "what": "the pressure gauge's needle pins high"
+     },
+     {
+      "at": "boil",
+      "do": "crushB",
+      "what": "the last bubbles vanish"
+     }
+    ],
+    "things": [
+     "the reactor vessel",
+     "the pressure tank and gauge",
+     "a share board",
+     "crushed bubbles"
+    ],
+    "tag": "illustration",
+    "shows": "arrows press in, the pressure gauge swings up, a share bar rises, and bubbles trying to form in the core water are crushed",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling",
+    "labels": [
+     {
+      "at": "more",
+      "text": "of US reactors, more than",
+      "on": "share",
+      "fig": "pwr"
+     }
+    ],
+    "fig": {
+     "pwr": "{fact7}"
+    },
+    "chapter": "The water",
+    "sign": {
+     "text": "THE WATER",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "w_pressure",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Pumps push it through the core under huge pressure. Squeezed that hard, the water gets far hotter than a boiling kettle, and it still stays liquid.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "liquid": {
+     "word": "liquid"
+    },
+    "pumps": {
+     "word": "pumps"
+    },
+    "push": {
+     "word": "push"
+    },
+    "core": {
+     "word": "core"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "hotter": {
+     "word": "hotter"
+    },
+    "kettle": {
+     "word": "kettle"
+    },
+    "still": {
+     "word": "still"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pump"
+     },
+     {
+      "at": "squeezed",
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "liquid",
+      "size": "medium",
+      "on": "vessel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pumps",
+      "do": "pump",
+      "what": "the coolant pump's rotor spins"
+     },
+     {
+      "at": "push",
+      "do": "back",
+      "what": "water rushes along the pipe into the vessel"
+     },
+     {
+      "at": "core",
+      "do": "primary",
+      "what": "the water swirls up through the core"
+     },
+     {
+      "at": "pressure",
+      "do": "squeeze",
+      "what": "arrows press in all round the vessel"
+     },
+     {
+      "at": "squeezed",
+      "do": "pressure",
+      "what": "the pressure gauge's needle pins high"
+     },
+     {
+      "at": "hotter",
+      "do": "thermo",
+      "what": "a thermometer by the vessel climbs past a kettle's mark"
+     },
+     {
+      "at": "kettle",
+      "do": "kettle",
+      "what": "a ghost kettle beside it puffs steam at the lower mark"
+     },
+     {
+      "at": "still",
+      "do": "bubble",
+      "what": "bubbles start to form in the core water"
+     },
+     {
+      "at": "liquid",
+      "do": "crush",
+      "what": "the bubbles are crushed again"
+     }
+    ],
+    "things": [
+     "the coolant pump",
+     "pressure arrows",
+     "a thermometer",
+     "a ghost kettle"
+    ],
+    "tag": "illustration",
+    "shows": "the pump spins and pushes water into the vessel, arrows squeeze it, and a thermometer climbs far past a steaming kettle's mark while bubbles are crushed",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling"
+   }
+  },
+  {
+   "id": "w_hot",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "How does the heat get out, then? The hot water leaves the vessel through a thick pipe, and runs to a tall tank beside it, called the steam generator.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pipe": {
+     "word": "pipe"
+    },
+    "generator": {
+     "word": "generator"
+    },
+    "how": {
+     "word": "how"
+    },
+    "out": {
+     "word": "out"
+    },
+    "hot": {
+     "word": "hot"
+    },
+    "thick": {
+     "word": "thick"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "steam": {
+     "word": "steam"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "pipe",
+      "size": "medium",
+      "on": "hotleg"
+     },
+     {
+      "at": "generator",
+      "size": "medium",
+      "on": "sg"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "do": "primary",
+      "what": "the core water swirls orange"
+     },
+     {
+      "at": "out",
+      "do": "nozzle",
+      "what": "the outlet nozzle on the vessel opens"
+     },
+     {
+      "at": "hot",
+      "do": "hot",
+      "what": "orange water flows out of the vessel into the thick pipe"
+     },
+     {
+      "at": "thick",
+      "do": "hotB",
+      "what": "the stream along the pipe grows thicker"
+     },
+     {
+      "at": "runs",
+      "do": "run",
+      "what": "the orange stream races along the pipe"
+     },
+     {
+      "at": "pipe",
+      "do": "bend",
+      "what": "the stream rounds the pipe's bend"
+     },
+     {
+      "at": "tall",
+      "do": "sg",
+      "what": "a tall tank beside the vessel rises into view"
+     },
+     {
+      "at": "steam",
+      "do": "sgin",
+      "what": "the hot water pours into the bottom of the tank"
+     }
+    ],
+    "things": [
+     "the vessel",
+     "the thick hot pipe",
+     "the tall steam generator"
+    ],
+    "tag": "illustration",
+    "shows": "orange water flows out of the vessel along a thick pipe and pours into the bottom of a tall tank beside it",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling",
+    "labels": [
+     {
+      "at": "steam",
+      "text": "STEAM GENERATOR",
+      "on": "sg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "w_tubes",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Inside, it flows through bundles of thin tubes bent into a U. Around those tubes sits a second supply of water, at much lower pressure.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tubesn2": {
+     "word": "tubes",
+     "nth": 2
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "flows": {
+     "word": "flows"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "bent": {
+     "word": "bent"
+    },
+    "around": {
+     "word": "around"
+    },
+    "second": {
+     "word": "second"
+    },
+    "supply": {
+     "word": "supply"
+    },
+    "lower": {
+     "word": "lower"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "sg"
+     },
+     {
+      "at": "tubesn2",
+      "size": "close",
+      "on": "tubes"
+     },
+     {
+      "at": "pressure",
+      "size": "medium",
+      "on": "sg"
+     }
+    ],
+    "moments": [
+     {
+      "at": "inside",
+      "do": "sgcut",
+      "what": "the tank's shell slices open"
+     },
+     {
+      "at": "flows",
+      "do": "tubes",
+      "what": "orange water runs up into thin U-shaped tubes"
+     },
+     {
+      "at": "thin",
+      "do": "tubesB",
+      "what": "the orange climbs every tube"
+     },
+     {
+      "at": "bent",
+      "do": "turn",
+      "what": "the water turns over the top of each U and runs back down"
+     },
+     {
+      "at": "around",
+      "do": "second",
+      "what": "blue water rises around the tubes"
+     },
+     {
+      "at": "second",
+      "do": "secondB",
+      "what": "the blue water fills the tank above the tubes"
+     },
+     {
+      "at": "supply",
+      "do": "inletb",
+      "what": "fresh water pours in through a side pipe"
+     },
+     {
+      "at": "lower",
+      "do": "gaugeb",
+      "what": "a second gauge on the tank swings to a lower mark"
+     }
+    ],
+    "things": [
+     "the cut-open steam generator",
+     "U-shaped tubes",
+     "blue second water",
+     "a second gauge"
+    ],
+    "tag": "illustration",
+    "shows": "the tank slices open, orange water runs up and over the U-tubes, blue water rises round them, and a second gauge swings lower",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling"
+   }
+  },
+  {
+   "id": "w_boil",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The heat passes through the tube walls, and this second water does boil. It turns into steam and rises out of the top of the tank.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "boil": {
+     "word": "boil"
+    },
+    "top": {
+     "word": "top"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "walls": {
+     "word": "walls"
+    },
+    "second": {
+     "word": "second"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "steam": {
+     "word": "steam"
+    },
+    "rises": {
+     "word": "rises"
+    },
+    "tank": {
+     "word": "tank"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme",
+      "on": "tubes"
+     },
+     {
+      "at": "boil",
+      "size": "close",
+      "on": "sg"
+     },
+     {
+      "at": "top",
+      "size": "close",
+      "on": "sgtop"
+     }
+    ],
+    "moments": [
+     {
+      "at": "heat",
+      "do": "wall",
+      "what": "heat ripples cross the tube walls into the blue water"
+     },
+     {
+      "at": "walls",
+      "do": "wallB",
+      "what": "the tube walls shimmer"
+     },
+     {
+      "at": "second",
+      "do": "warm",
+      "what": "the blue water warms in colour"
+     },
+     {
+      "at": "boil",
+      "do": "boil",
+      "what": "bubbles burst up all round the tubes"
+     },
+     {
+      "at": "turns",
+      "do": "boilB",
+      "what": "the boiling grows into a rolling froth"
+     },
+     {
+      "at": "steam",
+      "do": "steam",
+      "what": "white steam fills the top of the tank"
+     },
+     {
+      "at": "rises",
+      "do": "steamOut",
+      "what": "the steam rises out of the top into a pipe"
+     },
+     {
+      "at": "top",
+      "do": "puff",
+      "what": "puffs of steam burst from the top"
+     },
+     {
+      "at": "tank",
+      "do": "line",
+      "what": "it rushes off along the pipe"
+     }
+    ],
+    "things": [
+     "the U-tube walls",
+     "boiling second water",
+     "steam"
+    ],
+    "tag": "illustration",
+    "shows": "heat ripples cross the tube walls, the blue water warms and boils round the tubes, and steam fills the top and rushes out",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling"
+   }
+  },
+  {
+   "id": "w_never",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The two waters never mix. The water that touched the fuel stays in its own loop, and is pumped back into the core to pick up more heat.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "loop": {
+     "word": "loop"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "two": {
+     "word": "two"
+    },
+    "mix": {
+     "word": "mix"
+    },
+    "touched": {
+     "word": "touched"
+    },
+    "pumped": {
+     "word": "pumped"
+    },
+    "back": {
+     "word": "back"
+    },
+    "core": {
+     "word": "core"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sg"
+     },
+     {
+      "at": "loop",
+      "size": "wide",
+      "on": "loops"
+     },
+     {
+      "at": "heat",
+      "size": "medium",
+      "on": "vessel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "two",
+      "do": "never",
+      "what": "the orange loop and the blue water split apart in their own colours"
+     },
+     {
+      "at": "mix",
+      "do": "wallB",
+      "what": "the tube walls between them shimmer"
+     },
+     {
+      "at": "touched",
+      "do": "primary",
+      "what": "the orange water swirls all the way back to the core"
+     },
+     {
+      "at": "loop",
+      "do": "loop",
+      "what": "a ring of light runs round the whole orange loop"
+     },
+     {
+      "at": "pumped",
+      "do": "pump",
+      "what": "the pump spins"
+     },
+     {
+      "at": "back",
+      "do": "back",
+      "what": "cooler water flows back along the lower pipe into the vessel"
+     },
+     {
+      "at": "core",
+      "do": "core",
+      "what": "the core brightens"
+     },
+     {
+      "at": "heat",
+      "do": "primaryB",
+      "what": "the water leaves the core orange again"
+     }
+    ],
+    "things": [
+     "the orange first loop",
+     "the blue second water",
+     "the pump",
+     "the return pipe"
+    ],
+    "tag": "illustration",
+    "shows": "the two waters stay in their own colours either side of the tube walls, a ring of light runs round the orange loop, and the pump sends the cooler water back into the core",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling"
+   }
+  },
+  {
+   "id": "tease5",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Now there's steam, rushing down a pipe toward the next building. And what it does there, a coal plant does too.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pipe": {
+     "word": "pipe"
+    },
+    "coal": {
+     "word": "coal"
+    },
+    "steam": {
+     "word": "steam"
+    },
+    "rushing": {
+     "word": "rushing"
+    },
+    "next": {
+     "word": "next"
+    },
+    "does": {
+     "word": "does"
+    },
+    "too": {
+     "word": "too"
+    }
+   },
+   "params": {
+    "component": "Loops",
+    "place": "the reactor's two water loops in cutaway: the vessel, a thick hot pipe to a tall steam generator full of U-shaped tubes, a pump, and a steam line leaving the top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sgtop"
+     },
+     {
+      "at": "pipe",
+      "size": "medium",
+      "on": "line"
+     },
+     {
+      "at": "coal",
+      "size": "wide",
+      "on": "line"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steam",
+      "do": "steamOut",
+      "what": "steam rises out of the tank"
+     },
+     {
+      "at": "rushing",
+      "do": "line",
+      "what": "the steam rushes along a pipe to the right"
+     },
+     {
+      "at": "pipe",
+      "do": "lineB",
+      "what": "puffs of steam race along it"
+     },
+     {
+      "at": "next",
+      "do": "door",
+      "what": "a door in the far wall slides open where the pipe goes through"
+     },
+     {
+      "at": "does",
+      "do": "sweep",
+      "what": "the view follows the pipe to the wall"
+     },
+     {
+      "at": "coal",
+      "do": "coal",
+      "what": "a ghost coal plant's chimney rises beside the pipe"
+     },
+     {
+      "at": "too",
+      "do": "lineC",
+      "what": "the steam rushes on through the wall"
+     }
+    ],
+    "things": [
+     "the steam pipe",
+     "the far wall",
+     "a ghost coal plant"
+    ],
+    "tag": "illustration",
+    "shows": "steam rushes along a pipe toward a door sliding open in the far wall, beside the ghost of a coal plant's chimney",
+    "ref": "NRC, Pressurized Water Reactors: pressurized water in the primary loop carries heat to the steam generator, where it vaporizes the water of a secondary loop; DOE: high pressure keeps it from boiling"
+   }
+  },
+  {
+   "id": "t_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The steam reaches the turbine, a long shaft lined with rows of blades. It blasts through them, and the whole shaft starts to spin.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "blades": {
+     "word": "blades"
+    },
+    "spin": {
+     "word": "spin"
+    },
+    "steam": {
+     "word": "steam"
+    },
+    "turbine": {
+     "word": "turbine"
+    },
+    "long": {
+     "word": "long"
+    },
+    "rows": {
+     "word": "rows"
+    },
+    "blasts": {
+     "word": "blasts"
+    },
+    "through": {
+     "word": "through"
+    },
+    "whole": {
+     "word": "whole"
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "hall"
+     },
+     {
+      "at": "blades",
+      "size": "close",
+      "on": "blades"
+     },
+     {
+      "at": "spin",
+      "size": "close",
+      "on": "shaft"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steam",
+      "do": "steam",
+      "what": "steam pours in through the pipe into the turbine casing"
+     },
+     {
+      "at": "turbine",
+      "do": "open",
+      "what": "the casing's top half lifts away"
+     },
+     {
+      "at": "long",
+      "do": "shaft",
+      "what": "the long shaft inside turns into view"
+     },
+     {
+      "at": "rows",
+      "do": "blades",
+      "what": "rows of blades fan out one after another"
+     },
+     {
+      "at": "blasts",
+      "do": "blast",
+      "what": "the steam blasts through the blade rows"
+     },
+     {
+      "at": "through",
+      "do": "blastB",
+      "what": "steam rushes on between the rows"
+     },
+     {
+      "at": "whole",
+      "do": "spinup",
+      "what": "the shaft begins to turn"
+     },
+     {
+      "at": "spin",
+      "do": "spin",
+      "what": "the whole shaft spins up"
+     }
+    ],
+    "things": [
+     "the turbine casing",
+     "the long shaft",
+     "rows of blades",
+     "steam"
+    ],
+    "tag": "illustration",
+    "shows": "steam pours into the turbine, its casing lifts away, rows of blades fan out and the steam blasts through them as the shaft starts to spin",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water",
+    "chapter": "The turbine",
+    "sign": {
+     "text": "THE TURBINE",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "t_blades",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why are the blades all different sizes? Steam hits the small blades first. As it pushes on, it spreads out and loses pressure, so the later blades grow bigger and bigger to catch it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "spreads": {
+     "word": "spreads"
+    },
+    "catch": {
+     "word": "catch"
+    },
+    "small": {
+     "word": "small"
+    },
+    "first": {
+     "word": "first"
+    },
+    "different": {
+     "word": "different"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "pressure": {
+     "word": "pressure"
+    },
+    "later": {
+     "word": "later"
+    },
+    "biggern2": {
+     "word": "bigger",
+     "nth": 2
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hp"
+     },
+     {
+      "at": "spreads",
+      "size": "medium",
+      "on": "blades"
+     },
+     {
+      "at": "catch",
+      "size": "close",
+      "on": "lp"
+     }
+    ],
+    "moments": [
+     {
+      "at": "small",
+      "do": "hp",
+      "what": "the small first row of blades whirls"
+     },
+     {
+      "at": "first",
+      "do": "spin",
+      "what": "the shaft spins faster"
+     },
+     {
+      "at": "different",
+      "do": "sizes",
+      "what": "the blade rows spin, small at one end, huge at the other"
+     },
+     {
+      "at": "pushes",
+      "do": "flowsteam",
+      "what": "steam streams along the shaft"
+     },
+     {
+      "at": "spreads",
+      "do": "spread",
+      "what": "the steam stream widens as it goes"
+     },
+     {
+      "at": "pressure",
+      "do": "fade",
+      "what": "the steam thins out"
+     },
+     {
+      "at": "later",
+      "do": "lp",
+      "what": "the big last rows of blades whirl one by one"
+     },
+     {
+      "at": "biggern2",
+      "do": "grow",
+      "what": "each row of blades stretches longer than the last"
+     },
+     {
+      "at": "catch",
+      "do": "catch",
+      "what": "the widened steam catches on the biggest blades"
+     }
+    ],
+    "things": [
+     "small first blades",
+     "steam widening along the shaft",
+     "big last blades"
+    ],
+    "tag": "illustration",
+    "shows": "the small first blades whirl, then steam streams along the shaft widening and thinning, and bigger and bigger rows of blades whirl as it reaches them",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water"
+   }
+  },
+  {
+   "id": "t_gen",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And where does the electricity come from? At the far end of the shaft sits the generator. A spinning magnet turns inside coils of copper wire, and that makes the current.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "magnet": {
+     "word": "magnet"
+    },
+    "current": {
+     "word": "current"
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "far": {
+     "word": "far"
+    },
+    "generator": {
+     "word": "generator"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "copper": {
+     "word": "copper"
+    },
+    "wire": {
+     "word": "wire"
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gen"
+     },
+     {
+      "at": "magnet",
+      "size": "close",
+      "on": "gen"
+     },
+     {
+      "at": "current",
+      "size": "medium",
+      "on": "gen"
+     }
+    ],
+    "moments": [
+     {
+      "at": "electricity",
+      "do": "gen",
+      "what": "the generator at the shaft's end turns into view"
+     },
+     {
+      "at": "far",
+      "do": "shaftrun",
+      "what": "the spinning shaft runs on into it"
+     },
+     {
+      "at": "generator",
+      "do": "gencut",
+      "what": "its casing slices open"
+     },
+     {
+      "at": "spinning",
+      "do": "magnet",
+      "what": "the magnet inside spins with the shaft"
+     },
+     {
+      "at": "turns",
+      "do": "field",
+      "what": "the magnet's poles sweep past the coils"
+     },
+     {
+      "at": "copper",
+      "do": "coils",
+      "what": "the copper coils round it shimmer"
+     },
+     {
+      "at": "wire",
+      "do": "spark",
+      "what": "sparks of current run out of the coils"
+     },
+     {
+      "at": "current",
+      "do": "out",
+      "what": "the current pours out into thick cables"
+     }
+    ],
+    "things": [
+     "the generator",
+     "a spinning magnet",
+     "copper coils",
+     "current"
+    ],
+    "tag": "illustration",
+    "shows": "the generator opens, its magnet spins inside copper coils and sparks of current pour out into thick cables",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water"
+   }
+  },
+  {
+   "id": "t_grid",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The power leaves on high-voltage lines, out across Georgia, to homes, offices and factories, and to a light switch on someone's wall.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "georgia": {
+     "word": "georgia"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "power": {
+     "word": "power"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "lines": {
+     "word": "lines"
+    },
+    "homes": {
+     "word": "homes"
+    },
+    "offices": {
+     "word": "offices"
+    },
+    "and": {
+     "word": "and"
+    },
+    "factories": {
+     "word": "factories"
+    },
+    "wall": {
+     "word": "wall"
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "georgia",
+      "size": "wide",
+      "on": "town"
+     },
+     {
+      "at": "switch",
+      "size": "wide",
+      "on": "switch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "power",
+      "do": "lines",
+      "what": "pulses run out through the wall along the power lines"
+     },
+     {
+      "at": "leaves",
+      "do": "cables",
+      "what": "the cables hum and sway"
+     },
+     {
+      "at": "lines",
+      "do": "pylons",
+      "what": "pylons outside rise one after another"
+     },
+     {
+      "at": "georgia",
+      "do": "town",
+      "what": "a small town at the end of the lines comes into view"
+     },
+     {
+      "at": "homes",
+      "do": "homes",
+      "what": "the houses' windows switch on"
+     },
+     {
+      "at": "offices",
+      "do": "offices",
+      "what": "an office block's windows switch on floor by floor"
+     },
+     {
+      "at": "and",
+      "do": "cars",
+      "what": "cars stream along the town's roads"
+     },
+     {
+      "at": "factories",
+      "do": "factories",
+      "what": "a factory's machines start and its fans turn"
+     },
+     {
+      "at": "switch",
+      "do": "switch",
+      "what": "a light switch on a wall flips"
+     },
+     {
+      "at": "wall",
+      "do": "lamp",
+      "what": "the lamp beside it comes on"
+     }
+    ],
+    "things": [
+     "power lines and pylons",
+     "homes",
+     "an office block",
+     "a factory",
+     "a light switch"
+    ],
+    "tag": "illustration",
+    "shows": "pulses race out along the lines past pylons to a small town, where houses, an office block and a factory switch on and a wall switch flips its lamp on",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water"
+   }
+  },
+  {
+   "id": "t_condense",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the steam? Once it's pushed through the blades, it's cooled in a condenser, turns back into water, and is pumped back to the steam generator.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "condenser": {
+     "word": "condenser"
+    },
+    "generator": {
+     "word": "generator"
+    },
+    "steam": {
+     "word": "steam"
+    },
+    "pushed": {
+     "word": "pushed"
+    },
+    "cooled": {
+     "word": "cooled"
+    },
+    "water": {
+     "word": "water"
+    },
+    "pumped": {
+     "word": "pumped"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lp"
+     },
+     {
+      "at": "condenser",
+      "size": "medium",
+      "on": "cond"
+     },
+     {
+      "at": "generator",
+      "size": "medium",
+      "on": "hall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steam",
+      "do": "flowsteam",
+      "what": "steam streams out past the last blades"
+     },
+     {
+      "at": "pushed",
+      "do": "down",
+      "what": "it drops into the box under the turbine"
+     },
+     {
+      "at": "cooled",
+      "do": "cond",
+      "what": "cold water runs through the condenser's pipes"
+     },
+     {
+      "at": "condenser",
+      "do": "condB",
+      "what": "steam wraps round the cold pipes"
+     },
+     {
+      "at": "water",
+      "do": "drops",
+      "what": "the steam turns to droplets that rain down"
+     },
+     {
+      "at": "pumped",
+      "do": "water",
+      "what": "a pump sends the water back along a pipe"
+     },
+     {
+      "at": "back",
+      "do": "pumpspin",
+      "what": "the return pump spins"
+     },
+     {
+      "at": "generator",
+      "do": "returnline",
+      "what": "the water flows back out of the hall toward the steam generator"
+     }
+    ],
+    "things": [
+     "the condenser",
+     "cold pipes",
+     "droplets",
+     "the return pipe"
+    ],
+    "tag": "illustration",
+    "shows": "steam drops into the condenser, cold pipes turn it to raining droplets, and a pump sends the water back toward the steam generator",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water"
+   }
+  },
+  {
+   "id": "t_factor",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "And it hardly ever stops. In {fact9}, America's reactors made {fact5} of the electricity they could have made running flat out, all year long.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "year": {
+     "word": "year"
+    },
+    "hardly": {
+     "word": "hardly"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "america's": {
+     "word": "america's"
+    },
+    "made": {
+     "word": "made"
+    },
+    "running": {
+     "word": "running"
+    },
+    "flat": {
+     "word": "flat"
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "board"
+     },
+     {
+      "at": "electricity",
+      "size": "close",
+      "on": "board"
+     },
+     {
+      "at": "year",
+      "size": "medium",
+      "on": "board"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hardly",
+      "do": "spin",
+      "what": "the shaft keeps spinning"
+     },
+     {
+      "at": "stops",
+      "do": "board",
+      "what": "a board slides out on the hall wall"
+     },
+     {
+      "at": "america's",
+      "do": "days",
+      "what": "a strip of the year's days runs along it"
+     },
+     {
+      "at": "made",
+      "do": "fill",
+      "what": "the strip fills from left to right"
+     },
+     {
+      "at": "electricity",
+      "do": "factor",
+      "what": "the figure drops onto the strip where it stops"
+     },
+     {
+      "at": "running",
+      "do": "gap",
+      "what": "the short end of the strip stays dark"
+     },
+     {
+      "at": "flat",
+      "do": "turbo",
+      "what": "the shaft whirls at full speed"
+     },
+     {
+      "at": "year",
+      "do": "spark",
+      "what": "sparks keep leaving the generator"
+     }
+    ],
+    "things": [
+     "the spinning shaft",
+     "a board on the wall",
+     "a strip of the year's days"
+    ],
+    "tag": "illustration",
+    "shows": "a board slides out on the hall wall and a strip of the year's days fills almost to the end, its figure landing where it stops",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water",
+    "labels": [
+     {
+      "at": "america's",
+      "text": "year",
+      "on": "board",
+      "fig": "yr"
+     },
+     {
+      "at": "electricity",
+      "text": "of full output",
+      "on": "fill",
+      "fig": "cf"
+     }
+    ],
+    "fig": {
+     "yr": "{fact9}",
+     "cf": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "t_share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That steadiness adds up. Nuclear plants made about {fact4} of all the electricity generated in the US that year.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "electricity": {
+     "word": "electricity"
+    },
+    "year": {
+     "word": "year"
+    },
+    "steadiness": {
+     "word": "steadiness"
+    },
+    "plants": {
+     "word": "plants"
+    },
+    "adds": {
+     "word": "adds"
+    },
+    "nuclear": {
+     "word": "nuclear"
+    },
+    "all": {
+     "word": "all"
+    },
+    "generated": {
+     "word": "generated"
+    },
+    "us": {
+     "word": "us"
+    }
+   },
+   "params": {
+    "component": "Turbine",
+    "place": "the turbine hall: a long turbine shaft with its casing cut open over rows of blades, the generator at its end, the condenser below, power lines leaving through the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "board"
+     },
+     {
+      "at": "electricity",
+      "size": "close",
+      "on": "share"
+     },
+     {
+      "at": "year",
+      "size": "close",
+      "on": "town"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steadiness",
+      "do": "steady",
+      "what": "the year strip holds full and steady"
+     },
+     {
+      "at": "plants",
+      "do": "spin",
+      "what": "the shaft keeps spinning"
+     },
+     {
+      "at": "adds",
+      "do": "share",
+      "what": "a second bar of all US electricity slides out on the board"
+     },
+     {
+      "at": "nuclear",
+      "do": "sharefill",
+      "what": "a slice of the bar fills in"
+     },
+     {
+      "at": "electricity",
+      "do": "sharefig",
+      "what": "the slice's figure drops in"
+     },
+     {
+      "at": "all",
+      "do": "rest",
+      "what": "the rest of the bar stays grey"
+     },
+     {
+      "at": "generated",
+      "do": "town",
+      "what": "the town swings into view at the end of the lines"
+     },
+     {
+      "at": "us",
+      "do": "homes",
+      "what": "its windows switch on"
+     },
+     {
+      "at": "year",
+      "do": "lines",
+      "what": "pulses keep running out along the lines"
+     }
+    ],
+    "things": [
+     "the year strip",
+     "a bar of all US electricity",
+     "the town"
+    ],
+    "tag": "illustration",
+    "shows": "a bar of all US electricity slides out on the board and its nuclear slice fills with the figure, while the town switches on down the lines",
+    "ref": "NRC, Pressurized Water Reactors: the steamline turns the main turbine generator; unused steam goes to the condenser and is condensed into water",
+    "labels": [
+     {
+      "at": "electricity",
+      "text": "of US electricity",
+      "on": "share",
+      "fig": "share"
+     }
+    ],
+    "fig": {
+     "share": "{fact4}",
+     "cf": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "tease6",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Which brings us to the strangest part. After all of that, what happens to the fuel?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "strangest": {
+     "word": "strangest"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "brings": {
+     "word": "brings"
+    },
+    "after": {
+     "word": "after"
+    },
+    "all": {
+     "word": "all"
+    },
+    "happens": {
+     "word": "happens"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": "the spent fuel pool: a deep steel-lined concrete pool of clear water, racks of used fuel assemblies on its floor, a crane bridge above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "pool"
+     },
+     {
+      "at": "strangest",
+      "size": "medium",
+      "on": "racks"
+     },
+     {
+      "at": "fuel",
+      "size": "close",
+      "on": "one"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brings",
+      "do": "water",
+      "what": "ripples cross a deep, still pool"
+     },
+     {
+      "at": "strangest",
+      "do": "glow",
+      "what": "a soft blue light rises from the pool floor"
+     },
+     {
+      "at": "after",
+      "do": "racks",
+      "what": "racks of fuel assemblies rise into view on the pool floor"
+     },
+     {
+      "at": "all",
+      "do": "racksB",
+      "what": "the racks stretch across the whole floor"
+     },
+     {
+      "at": "happens",
+      "do": "ask",
+      "what": "a question mark swings up over the water"
+     },
+     {
+      "at": "fuel",
+      "do": "pick",
+      "what": "one assembly in the racks lifts a little"
+     }
+    ],
+    "things": [
+     "a deep pool",
+     "racks of assemblies",
+     "a question mark"
+    ],
+    "tag": "illustration",
+    "shows": "a still pool of water turns blue from below, racks of assemblies appear on its floor and one lifts under a question mark",
+    "ref": "DOE, 5 Fast Facts about Spent Nuclear Fuel: spent fuel first stored in steel-lined concrete pools surrounded by water; most of its potential energy remains after five years"
+   }
+  },
+  {
+   "id": "u_out",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Fuel assemblies stay in the core for years. When they come out, they're moved under water into a deep pool beside the reactor.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "moved": {
+     "word": "moved"
+    },
+    "reactor": {
+     "word": "reactor"
+    },
+    "assemblies": {
+     "word": "assemblies"
+    },
+    "years": {
+     "word": "years"
+    },
+    "come": {
+     "word": "come"
+    },
+    "water": {
+     "word": "water"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "pool": {
+     "word": "pool"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": "the spent fuel pool: a deep steel-lined concrete pool of clear water, racks of used fuel assemblies on its floor, a crane bridge above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bridge"
+     },
+     {
+      "at": "moved",
+      "size": "medium",
+      "on": "carry"
+     },
+     {
+      "at": "reactor",
+      "size": "wide",
+      "on": "pool"
+     }
+    ],
+    "moments": [
+     {
+      "at": "assemblies",
+      "do": "crane",
+      "what": "the crane bridge rolls along over the pool"
+     },
+     {
+      "at": "years",
+      "do": "ticks",
+      "what": "five ticks drop one after another along the bridge"
+     },
+     {
+      "at": "come",
+      "do": "lift",
+      "what": "an assembly rises on the crane's hook, still under water"
+     },
+     {
+      "at": "moved",
+      "do": "carry",
+      "what": "it glides through the water toward the racks"
+     },
+     {
+      "at": "water",
+      "do": "ripple",
+      "what": "ripples spread across the surface above it"
+     },
+     {
+      "at": "deep",
+      "do": "deep",
+      "what": "the pool's depth marker runs down its wall"
+     },
+     {
+      "at": "pool",
+      "do": "lower",
+      "what": "the assembly lowers into an empty rack slot"
+     },
+     {
+      "at": "reactor",
+      "do": "racks",
+      "what": "the racks fill out"
+     }
+    ],
+    "things": [
+     "the crane bridge",
+     "an assembly under water",
+     "the racks",
+     "the depth marker"
+    ],
+    "tag": "illustration",
+    "shows": "the crane bridge rolls over the pool, an assembly rises on its hook under water, glides across and lowers into the racks",
+    "ref": "DOE, 5 Fast Facts about Spent Nuclear Fuel: spent fuel first stored in steel-lined concrete pools surrounded by water; most of its potential energy remains after five years",
+    "chapter": "The leftovers",
+    "sign": {
+     "text": "THE LEFTOVERS",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "u_pool",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why keep them in water? The pool is lined with steel and walled with concrete, and the water over the assemblies keeps them cool while they wait.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "concrete": {
+     "word": "concrete"
+    },
+    "wait": {
+     "word": "wait"
+    },
+    "why": {
+     "word": "why"
+    },
+    "water": {
+     "word": "water"
+    },
+    "lined": {
+     "word": "lined"
+    },
+    "assemblies": {
+     "word": "assemblies"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "cool": {
+     "word": "cool"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": "the spent fuel pool: a deep steel-lined concrete pool of clear water, racks of used fuel assemblies on its floor, a crane bridge above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "concrete",
+      "size": "wide",
+      "on": "pool"
+     },
+     {
+      "at": "wait",
+      "size": "wide",
+      "on": "racks"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "do": "ripple",
+      "what": "ripples cross the pool"
+     },
+     {
+      "at": "water",
+      "do": "water",
+      "what": "the water's surface rocks gently"
+     },
+     {
+      "at": "lined",
+      "do": "steel",
+      "what": "the steel panels lining the pool slide into place one after another"
+     },
+     {
+      "at": "concrete",
+      "do": "concrete",
+      "what": "the cut edge of the pool shows its thick concrete walls"
+     },
+     {
+      "at": "assemblies",
+      "do": "pick",
+      "what": "one racked assembly lifts a little"
+     },
+     {
+      "at": "keeps",
+      "do": "haze",
+      "what": "warm haze rises off the racks"
+     },
+     {
+      "at": "cool",
+      "do": "cool",
+      "what": "the heat haze over the racks fades as the water carries it off"
+     },
+     {
+      "at": "wait",
+      "do": "bubbles",
+      "what": "slow bubbles rise from the racks"
+     }
+    ],
+    "things": [
+     "steel lining",
+     "concrete walls",
+     "racked assemblies",
+     "fading heat haze"
+    ],
+    "tag": "illustration",
+    "shows": "the pool's steel lining slides into place, its cut edge shows thick concrete, and the heat haze over the racks fades into the water",
+    "ref": "DOE, 5 Fast Facts about Spent Nuclear Fuel: spent fuel first stored in steel-lined concrete pools surrounded by water; most of its potential energy remains after five years"
+   }
+  },
+  {
+   "id": "u_full",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Now for the strange part. Even after five years in a reactor, more than {fact8} of the fuel's potential energy is still inside it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "energy": {
+     "word": "energy"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "strange": {
+     "word": "strange"
+    },
+    "five": {
+     "word": "five"
+    },
+    "reactor": {
+     "word": "reactor"
+    },
+    "potential": {
+     "word": "potential"
+    },
+    "fuel's": {
+     "word": "fuel's"
+    },
+    "still": {
+     "word": "still"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": "the spent fuel pool: a deep steel-lined concrete pool of clear water, racks of used fuel assemblies on its floor, a crane bridge above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "one"
+     },
+     {
+      "at": "energy",
+      "size": "extreme",
+      "on": "gauge"
+     },
+     {
+      "at": "inside",
+      "size": "close",
+      "on": "one"
+     }
+    ],
+    "moments": [
+     {
+      "at": "strange",
+      "do": "pick",
+      "what": "one used assembly lifts a little out of its rack"
+     },
+     {
+      "at": "five",
+      "do": "ticks",
+      "what": "five ticks drop along the bridge"
+     },
+     {
+      "at": "reactor",
+      "do": "gaugeOn",
+      "what": "an energy gauge swings up beside the assembly"
+     },
+     {
+      "at": "potential",
+      "do": "rise",
+      "what": "the gauge's level rises"
+     },
+     {
+      "at": "energy",
+      "do": "full",
+      "what": "the gauge rises almost to the top"
+     },
+     {
+      "at": "fuel's",
+      "do": "glowB",
+      "what": "the assembly's rods shimmer"
+     },
+     {
+      "at": "still",
+      "do": "sliver",
+      "what": "only a thin sliver at the top stays dark"
+     },
+     {
+      "at": "fuel's",
+      "do": "glowB",
+      "what": "the assembly's rods shimmer"
+     },
+     {
+      "at": "inside",
+      "do": "glowA",
+      "what": "the assembly turns warm from inside"
+     }
+    ],
+    "things": [
+     "a used fuel assembly",
+     "an energy gauge",
+     "five ticks"
+    ],
+    "tag": "illustration",
+    "shows": "one used assembly lifts from its rack and an energy gauge beside it rises almost to the top, with just a thin dark sliver",
+    "ref": "DOE, 5 Fast Facts about Spent Nuclear Fuel: spent fuel first stored in steel-lined concrete pools surrounded by water; most of its potential energy remains after five years",
+    "labels": [
+     {
+      "at": "energy",
+      "text": "energy left, more than",
+      "on": "gauge",
+      "fig": "left"
+     }
+    ],
+    "fig": {
+     "left": "{fact8}"
+    }
+   }
+  },
+  {
+   "id": "u_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Getting that energy back means recycling the used fuel, which some countries, like France, do. America doesn't, so its used fuel stays put, waiting.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "france": {
+     "word": "france"
+    },
+    "waiting": {
+     "word": "waiting"
+    },
+    "getting": {
+     "word": "getting"
+    },
+    "recycling": {
+     "word": "recycling"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "like": {
+     "word": "like"
+    },
+    "used": {
+     "word": "used"
+    },
+    "america": {
+     "word": "america"
+    },
+    "stays": {
+     "word": "stays"
+    },
+    "put": {
+     "word": "put"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": "the spent fuel pool: a deep steel-lined concrete pool of clear water, racks of used fuel assemblies on its floor, a crane bridge above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "one"
+     },
+     {
+      "at": "france",
+      "size": "medium",
+      "on": "recycle"
+     },
+     {
+      "at": "waiting",
+      "size": "wide",
+      "on": "pool"
+     }
+    ],
+    "moments": [
+     {
+      "at": "getting",
+      "do": "recycle",
+      "what": "a looping track runs from the assembly round to a tray of fresh pellets"
+     },
+     {
+      "at": "recycling",
+      "do": "loop",
+      "what": "pellets travel round the track"
+     },
+     {
+      "at": "countries",
+      "do": "plantB",
+      "what": "a ghost recycling plant rises at the end of the track"
+     },
+     {
+      "at": "like",
+      "do": "flagpole",
+      "what": "a flagpole rises on the ghost plant"
+     },
+     {
+      "at": "france",
+      "do": "flag",
+      "what": "a blue, white and red flag rises on the ghost plant"
+     },
+     {
+      "at": "used",
+      "do": "pelletsRound",
+      "what": "pellets roll round the track"
+     },
+     {
+      "at": "america",
+      "do": "cross",
+      "what": "the track back to fresh pellets is struck out"
+     },
+     {
+      "at": "stays",
+      "do": "lower",
+      "what": "the assembly settles back into its rack"
+     },
+     {
+      "at": "put",
+      "do": "ripple",
+      "what": "ripples spread over the pool"
+     },
+     {
+      "at": "waiting",
+      "do": "glow",
+      "what": "the pool's blue deepens"
+     }
+    ],
+    "things": [
+     "a recycling track",
+     "a ghost recycling plant",
+     "a struck-out track",
+     "the racked assembly"
+    ],
+    "tag": "illustration",
+    "shows": "a looping track carries pellets from the assembly to a ghost recycling plant under a French flag, then the track is struck out and the assembly settles back",
+    "ref": "DOE, 5 Fast Facts about Spent Nuclear Fuel: spent fuel first stored in steel-lined concrete pools surrounded by water; most of its potential energy remains after five years"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So that's the whole trip: a pellet, a split atom, a chain held level by rods and water, water that can't boil, steam, a spinning shaft, and a light switch.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "watern2": {
+     "word": "water",
+     "nth": 2
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "trip": {
+     "word": "trip"
+    },
+    "pellet": {
+     "word": "pellet"
+    },
+    "atom": {
+     "word": "atom"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "rods": {
+     "word": "rods"
+    },
+    "water": {
+     "word": "water"
+    },
+    "boil": {
+     "word": "boil"
+    },
+    "steam": {
+     "word": "steam"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "shaft": {
+     "word": "shaft"
+    }
+   },
+   "params": {
+    "component": "Plant",
+    "place": "Plant Vogtle near Waynesboro, Georgia, at dusk: four reactor buildings, tall cooling towers breathing steam, the turbine halls and a switchyard of power lines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "site"
+     },
+     {
+      "at": "watern2",
+      "size": "medium",
+      "on": "unitfour"
+     },
+     {
+      "at": "switch",
+      "size": "medium",
+      "on": "route"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trip",
+      "do": "cut",
+      "what": "Unit Four's wall slices open on the reactor"
+     },
+     {
+      "at": "pellet",
+      "do": "ra",
+      "what": "the first stop of the route board drops in"
+     },
+     {
+      "at": "atom",
+      "do": "rb",
+      "what": "the next stop drops in"
+     },
+     {
+      "at": "chain",
+      "do": "rc",
+      "what": "the next stop drops in"
+     },
+     {
+      "at": "rods",
+      "do": "rd",
+      "what": "the next stop drops in"
+     },
+     {
+      "at": "water",
+      "do": "heatpath",
+      "what": "heat streams from the reactor to the turbine hall"
+     },
+     {
+      "at": "boil",
+      "do": "re",
+      "what": "the next stop drops in"
+     },
+     {
+      "at": "steam",
+      "do": "plume",
+      "what": "the cooling towers' plumes billow"
+     },
+     {
+      "at": "spinning",
+      "do": "rf",
+      "what": "the next stop drops in"
+     },
+     {
+      "at": "shaft",
+      "do": "spin",
+      "what": "the turbine hall's roof fans spin"
+     },
+     {
+      "at": "switch",
+      "do": "lines",
+      "what": "pulses race out along the power lines"
+     }
+    ],
+    "things": [
+     "Unit Four cut open",
+     "the route board",
+     "the cooling towers",
+     "power lines"
+    ],
+    "tag": "illustration",
+    "shows": "Unit Four opens on its reactor while the route board drops in stop by stop, the cooling towers billow and power races out along the lines",
+    "ref": "EIA Today in Energy (May of the year Unit Four opened): Vogtle's four units near Waynesboro, Georgia; the Westinghouse design's cylindrical shield building with its water tank on the roof",
+    "route": [
+     "THE PLANT",
+     "THE FUEL",
+     "THE SPLIT",
+     "THE BRAKES",
+     "THE WATER",
+     "THE TURBINE",
+     "THE LEFTOVERS"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "And back inside Vogtle Unit Four, the water keeps flowing past those quiet metal rods, and still, nothing in there burns.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "water": {
+     "word": "water"
+    },
+    "burns": {
+     "word": "burns"
+    },
+    "back": {
+     "word": "back"
+    },
+    "vogtle": {
+     "word": "vogtle"
+    },
+    "flowing": {
+     "word": "flowing"
+    },
+    "quiet": {
+     "word": "quiet"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "still": {
+     "word": "still"
+    }
+   },
+   "params": {
+    "component": "Core",
+    "place": "inside Unit Four's containment: the steel reactor vessel cut open, its core of fuel assemblies glowing under flowing water, control rods hanging above in their drives",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "vessel"
+     },
+     {
+      "at": "water",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "burns",
+      "size": "close",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "back",
+      "do": "open",
+      "what": "the vessel's cutaway opens on the core"
+     },
+     {
+      "at": "vogtle",
+      "do": "plate",
+      "what": "the name plate on the vessel's flange swings into view"
+     },
+     {
+      "at": "water",
+      "do": "flow",
+      "what": "water streams up through the core"
+     },
+     {
+      "at": "flowing",
+      "do": "flowB",
+      "what": "the stream speeds up"
+     },
+     {
+      "at": "quiet",
+      "do": "pumps",
+      "what": "the pumps keep turning"
+     },
+     {
+      "at": "metal",
+      "do": "rods",
+      "what": "row after row of fuel rods brightens"
+     },
+     {
+      "at": "still",
+      "do": "glow",
+      "what": "the core brightens under the water"
+     },
+     {
+      "at": "burns",
+      "do": "flame",
+      "what": "a ghost flame flickers over the core and is struck out"
+     }
+    ],
+    "things": [
+     "the reactor vessel cut open",
+     "the glowing core",
+     "the name plate"
+    ],
+    "tag": "illustration",
+    "shows": "the vessel opens on its glowing core, water streams up past the rods and a ghost flame is struck out, back where the video began",
+    "ref": "NRC, Pressurized Water Reactors (diagram): fuel assemblies in the core inside the reactor vessel, control rods entering from above, cooled by pumped water; DOE Nuclear 101",
+    "labels": [
+     {
+      "at": "vogtle",
+      "text": "VOGTLE UNIT FOUR",
+      "on": "plate"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which machine should we cut open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: the plant, vessel, fuel, atoms and loops are drawn far from scale and with fewer parts than the real reactor. Figures are from the EIA and the US Department of Energy."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbCore",
+  "pattern_id": "P1",
+  "words": "ATOMS *SPLIT*",
+  "things": [
+   "the whole reactor vessel cut open, its rod bundles glowing",
+   "short neutron streaks in the core"
+  ],
+  "pattern": "INSIDE: the reactor vessel cut open on its glowing core, the thing the title names lit bright, two huge words that answer the title",
+  "mark": "a steel reactor vessel with its front cut away, domed lid with control rod drives, nozzles, bundles of fuel rods glowing hot inside",
+  "references": [
+   {
+    "id": "uYrhWO_ZLYw",
+    "views": 9452368,
+    "what": "a reactor core glowing blue at the bottom of its pool, seen from above"
+   },
+   {
+    "id": "Oe_zzTQFV3o",
+    "views": 20402547,
+    "what": "a reactor's top face, a grid of fuel channels filling the frame"
+   },
+   {
+    "id": "1U6Nzcv9Vws",
+    "views": 5043578,
+    "what": "a cutaway drawing of the vessel and heat exchanger with labelled parts"
+   }
+  ],
+  "score": 8,
+  "why": "Cover rule: the reactor the title names is the main picture, the whole vessel cut open and about 80% of the height, lit warm on a saturated blue ground; ATOMS SPLIT answers the title's question; no face. Playbook 1,2,3,4,5,6,7,8 = 8; missed 9 (the lid is close to the top edge) and 10. In the feed it is the only full cutaway of a real reactor vessel."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbPlant",
+   "pattern_id": "P5",
+   "words": "HEAT WITHOUT *FIRE*",
+   "things": [
+    "the reactor vessel inside its sliced-open building",
+    "the cooling towers"
+   ],
+   "pattern": "the plant people recognise, cooling towers steaming on a bright warm ground, with the round reactor building cut open to its glowing inside",
+   "mark": "a round concrete reactor building cut open on a glowing steel vessel, two hyperbolic cooling towers steaming behind",
+   "references": [
+    {
+     "id": "rcOFV4y5z8c",
+     "views": 8250615,
+     "what": "cooling towers and a plant on a bright orange ground, two huge words on top"
+    },
+    {
+     "id": "EhAemz1v7dQ",
+     "views": 9961765,
+     "what": "a cooling tower steaming in a bright split scene, a short line of huge words"
+    },
+    {
+     "id": "JVROsxtjoCw",
+     "views": 3860640,
+     "what": "a promise to finally understand nuclear power, big stacked words"
+    }
+   ],
+   "score": 7,
+   "why": "Cover rule: the cut-open vessel is the subject, now on a dark grey wall and night ground; HEAT WITHOUT FIRE answers the title. Playbook 1,2,4,5,6,8,9 = 7; missed 3 (the building walls and the towers behind merge at phone size), 7 (close to A in the feed) and 10."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbLoops",
+   "pattern_id": "P6",
+   "words": "WATER THAT *CAN'T* BOIL",
+   "things": [
+    "the reactor vessel cut open beside its steam generator",
+    "the glowing hot pipe and U-tubes"
+   ],
+   "pattern": "one labelled secret: the cut-open reactor and its steam generator side by side, the hot pipe and tubes glowing orange, steam rising, as in the hits' labelled cutaways",
+   "mark": "a steel reactor vessel cut open on its glowing rod bundles, a thick orange-hot pipe to a tall steam generator with glowing U-tubes and steam at the top",
+   "references": [
+    {
+     "id": "1U6Nzcv9Vws",
+     "views": 5043578,
+     "what": "a cutaway drawing of the vessel and heat exchanger with labelled parts"
+    },
+    {
+     "id": "uYrhWO_ZLYw",
+     "views": 9452368,
+     "what": "a reactor core glowing blue at the bottom of its pool, seen from above"
+    },
+    {
+     "id": "Oe_zzTQFV3o",
+     "views": 20402547,
+     "what": "a reactor's top face, a grid of fuel channels filling the frame"
+    }
+   ],
+   "score": 8,
+   "why": "Cover rule: the cut-open reactor is the main picture with the steam generator beside it, glowing on a deep blue ground; WATER THAT CAN'T BOIL states the video's key fact in plain words. Playbook 1,2,3,4,5,6,8,9 = 8; missed 7 (it echoes the Elearnin cutaway two places away) and 10. A stays the pick: its words answer the title's question directly."
+  }
+ ],
+ "thumbnail_pick": "a"
+}
