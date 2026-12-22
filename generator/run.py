@@ -8,6 +8,7 @@ records every step in videos/<id>/run.json.
     python -m generator.run figures <id>                  every computed figure and on-screen line (for reviewers)
     python -m generator.run record <id> <agent> --passed|--failed --note "..."
     python -m generator.run render <id> [--preview]       video.mp4, thumbnail.png, preview.png, render.json
+    python -m generator.run models <id> [--only ModelA]   each model of a 3D Short from 6 sides, for the model reviewer
     python -m generator.run strips <id> [--beats b1,b4] [--fps 4]   each beat's frame strip + motion measures (the animator)
     python -m generator.run ship <id> [--commit] [--push] [--media-branch | --release]
     python -m generator.run media <id>                    push the mp4 as branch media/<id> (retry)
@@ -38,7 +39,7 @@ from renderer.engine.formatting import CURRENCIES
 from improvement import arms
 from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
-from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, numbers, reach, shapes, story, story_review, topics, variety
+from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, models, numbers, reach, shapes, story, story_review, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
 from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit
@@ -50,7 +51,7 @@ TEMPLATES = {"long_story": "long", "short_story": "short"}   # every template, w
 TREND_EXTRA_PER_DAY = 1  # extra Shorts a day for a breaking or trending topic, past the daily target
 # the story editor scores and rewrites a Short's script after the writer and the number check, before the fact
 # review (generator/prompts/story_editor.md, owner 2026-12-16)
-AGENTS = ("planner", "writer", "story_editor", *CHECKERS, "animator", "render", "ship")
+AGENTS = ("planner", "writer", "story_editor", *CHECKERS, "models", "animator", "render", "ship")
 # the animator reworks a Short's weakest beats before QA (generator/prompts/animator.md); Shorts planned before it
 # existed are exempt, so their re-renders still pass QA
 ANIMATOR_SINCE = "2026-12-11"
@@ -580,6 +581,8 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
             s["agent"] == "story_editor" and s["status"] == "ok" for s in _steps(vid, root)):
         raise ValueError(f"the story editor must pass before the fact review: see generator/prompts/story_editor.md "
                          f"(angles.json, story.json, then `record {vid} story_editor --passed`)")
+    if agent == "models" and passed and (bad := models.problems(vid, root)):
+        raise ValueError(f"the models of {vid} can't pass: " + "; ".join(bad))
     if agent == "animator" and passed and (bad := animator_problems(vid, root)):
         raise ValueError(f"the animator can't pass {vid}: " + "; ".join(bad))
     if agent == "qa_review" and passed and needs_animator(vid, root) and not any(
@@ -663,8 +666,13 @@ def strips_dir(vid: str, root: Path = ROOT) -> Path:
 def animator_problems(vid: str, root: Path = ROOT) -> list[str]:
     """Why `record <id> animator --passed` must refuse: no valid animation.json, or no strips to have read."""
     out = animation.problems(vid, root)
-    if not out and (more := animation.short_of_target(animation.load(vid, root) or {}, root)):
-        out.append(more)   # keep improving until the mean is at least 7.5 (owner, 2026-12-12)
+    if not out:
+        data = animation.load(vid, root) or {}
+        above = animation.must_beat(vid, root)
+        # a channel without a round limit (owner, 2026-12-22) keeps going until it is above its bar; the others until
+        # the mean is at least 7.5 or six rounds are done (owner, 2026-12-12)
+        if more := animation.short_of_target(data, root) if above is None else animation.below(data, above, root):
+            out.append(more)
     s = strips_dir(vid, root)
     if not (s / "metrics.json").is_file():
         out.append(f"no strips: run `python -m generator.run strips {vid}` and read them first")
@@ -673,6 +681,36 @@ def animator_problems(vid: str, root: Path = ROOT) -> list[str]:
         if missing := [b for b in beats if not (s / f"{b}.png").is_file()]:
             out.append(f"no strip for {', '.join(missing)}: run `python -m generator.run strips {vid}`")
     return out
+
+
+def unapproved_models(vid: str, root: Path = ROOT) -> list[str]:
+    """Why no picture of this video may be drawn yet: its models are not approved (generator/models.py)."""
+    if not models.needed(vid, root):
+        return []
+    if bad := models.problems(vid, root):
+        return [f"models: {b}" for b in bad]
+    if not any(s["agent"] == "models" and s["status"] == "ok" for s in _steps(vid, root)):
+        return [f"models: not approved yet: the model reviewer records them (generator/prompts/model_reviewer.md, "
+                f"`record {vid} models --passed`)"]
+    return []
+
+
+def model_sheets(vid: str, only: list[str] | None = None, root: Path = ROOT) -> list[Path]:
+    """Each model of videos/<id>/models.json from every side: videos/<id>/models/<component>.jpg."""
+    if bad := models.shape_problems(vid, root):
+        raise ValueError("; ".join(bad))
+    if bad := remotion.custom_problems(vid, beats=False):
+        raise ValueError("; ".join(bad))
+    comps = [m["component"] for m in models.entries(vid, root)]
+    if only:
+        if unknown := [c for c in only if c not in comps]:
+            raise ValueError(f"no model {', '.join(unknown)} in models.json ({', '.join(comps)})")
+        comps = only
+    out = _dir(vid, root) / models.SHEETS
+    out.mkdir(parents=True, exist_ok=True)
+    done = [remotion.model_sheet(vid, c, models.VIEWS, out / f"{c}.jpg") for c in comps]
+    models.save_sheets(vid, comps, root)
+    return done
 
 
 def strips(vid: str, beats: list[str] | None = None, fps: float | None = None, root: Path = ROOT) -> dict:
@@ -992,6 +1030,10 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
             raise ValueError(f"template must be one of {', '.join(TEMPLATES)}")
         # a format's own length (formats.json `length`); a setup channel's sample may set its own
         settings = length_settings(settings, script, root)
+        # the things the video is about are built well and approved before any beat is drawn (owner, 2026-12-22)
+        if bad := unapproved_models(vid, root):
+            log_step(vid, "render", False, bad, root, started)
+            return bad
         # voices rotate per video (CLAUDE.md): a missing narrator, or the previous video's, gives way to the
         # one used longest ago; it is saved in the script so a re-render keeps the same voice. The narrator
         # never shares a voice with a cast member who speaks in the same video (Sharma, Sikka)
@@ -1108,6 +1150,9 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
     # the video QA passed is the one shipped: no script or plan change after it (owner, 2026-11-25)
     if (qa_fp := _fp_of(checks.get("qa_review"))) and qa_fp.split(".")[0] != fingerprint(vid, root).split(".")[0]:
         blockers.append("the script or plan changed after QA passed: render the stills, QA them, then render the video again")
+    if (above := animation.must_beat(vid, root)) is not None:   # never below the owner's bar (2026-12-22)
+        blockers += animation.problems(vid, root) or [x for x in [animation.below(animation.load(vid, root) or {}, above, root)] if x]
+    blockers += unapproved_models(vid, root)
     if not (d / "video.mp4").is_file():
         blockers.append("video.mp4 is missing (render without --preview)")
     if (d / "manifest.json").is_file():
@@ -1398,6 +1443,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("id")
     p.add_argument("--beats", default=None, help="comma-separated beat ids (default: every beat)")
     p.add_argument("--fps", type=float, default=None, help="frames per second of beat (default 4; 2 on a 3D channel)")
+    p = sub.add_parser("models")            # a 3D Short's models from every side, for the model reviewer
+    p.add_argument("id")
+    p.add_argument("--only", default=None, help="comma-separated Model<Name> components (default: all)")
     p = sub.add_parser("ship")
     p.add_argument("id")
     p.add_argument("--commit", action="store_true")
@@ -1461,6 +1509,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.cmd == "strips":
             strips(a.id, [b.strip() for b in a.beats.split(",") if b.strip()] if a.beats else None, a.fps)
+            return 0
+        if a.cmd == "models":
+            for f in model_sheets(a.id, [c.strip() for c in a.only.split(",") if c.strip()] if a.only else None):
+                print(f"model sheet: {f}")
             return 0
         if a.cmd == "ship":
             m = ship(a.id, a.commit, a.release, push=a.push, media_branch=a.media_branch)

@@ -149,6 +149,31 @@ rewrites.
 A fresh story editor per video; never skip it to save time. A later fix from the fact reviewer or QA changes only
 what they named and keeps the story editor's angle and payoff.
 
+## 3b-0. Build the models first (a channel whose `channel.json` has `models`; owner, 2026-12-22)
+
+"Even if the kit we need to build is new it should be built very well, not basic." The goods train and INS Vikrant of
+22 Dec were boxes built in the same rush as their beats, and no amount of animation could save them. So before 3b:
+
+1. List the things this Short is about: the whole machine, the mechanism inside it, the structure it stands on.
+   Reuse a kit piece only if it passes the same review; a basic one is rebuilt.
+2. Find real photos and drawings of each (Wikimedia Commons, the maker, an official page; look at them, never copy
+   a file in). Note its proportions and its real, visible parts.
+3. Build each in the kit (a new file in `remotion/src/three/daylight/`, section 3c rules): real proportions; at least
+   12 real parts (doors, vents, handrails, pipes, bolts, couplers, springs, glazing with frames); curved shapes as
+   lathe, extrude or lofted geometry, never a stretched box; bevelled edges; a different material for paint, glass,
+   rubber, bare and painted steel, with seams, markings and wear. Repeat small parts with instancing so it renders fast.
+4. Give each a turntable, `remotion/src/videos/<id>/Model<Name>.tsx`, default-exporting the model inside
+   `ModelTurntable` (`../../three/daylight/turntable`): its `size`, and two `close`-ups on its most detailed places.
+5. Write `channels/<channel>/videos/<id>/models.json` (format: top of `generator/models.py`), then
+   `python -m generator.run models <id> --channel <channel>` and look at the sheets yourself first.
+6. Spawn a fresh subagent with only the video id, the channel and the instruction to read
+   `generator/prompts/model_reviewer.md` and follow it exactly. Fix what it names, draw the sheet again (`--only
+   Model<Name>`), and ask the **same** subagent again, until every model is above 7. There is no limit on rounds.
+   Never write a score yourself.
+
+The stills refuse to render until the models are approved, and a later change to a model's code needs its sheet and
+review again. Commit the kit files on their own (3c), before ship.
+
 ## 3b. Direct (you; owner, 2026-11-13: "now new videos are made like this")
 
 Follow `generator/prompts/director.md`: every beat becomes a **directed 2D shot**. Give each its place,
@@ -260,6 +285,10 @@ instruction to read `generator/prompts/animator.md` and follow it exactly, openi
 It scores every beat, reworks the weakest (at most 4 a round) until the mean score is at least 7.5 (at most 6
 rounds), writes `animation.json` and records `animator`. QA can't pass a Short without it (`generator/run.py`). Then render the stills again (only if it changed
 code) and go to QA. A fresh animator per video; never skip it to save time. Animation alone never fails a video.
+**A channel whose `channel.json` has `animation.above`** (owner, 2026-12-22: "keep on fixing until rating is not above
+7"): there is no round limit, and `record` and `ship` refuse the Short until its score is above that number. If the
+animator returns before that, send the same one back. Never mark the video failed for its animation score and never
+start the next video instead; if the usage window ends first, nothing ships.
 On a 3D channel the strips are slower: it renders them at 2 frames a second and re-renders only the beats it changed.
 If a QA `[script]` or `[scene]` fix later rewrites a beat's code, the fix keeps the animator's motion (its easing,
 `hit`/`out` and camera landing) and only changes what QA named.

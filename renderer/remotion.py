@@ -20,7 +20,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from generator.channels import cpath
 from renderer import advice
@@ -81,11 +81,11 @@ HOOK_BANNED = ("fetch(", "eval(", "Function(", "Math.random", "Date.now", "new D
                "require(", "import(", "process.", "setTimeout", "setInterval", "XMLHttpRequest", "useFrame")
 
 
-def custom_problems(video_id: str) -> list[str]:
+def custom_problems(video_id: str, beats: bool = True) -> list[str]:
     """A video's own code (remotion/src/videos/<id>/*.tsx: Hook, other custom beats, props) may only
     build on the studio kit: known imports (and its own folder's files), nothing random or
     clock-driven (renders must be deterministic), no network, no globals, and it must type-check.
-    Nothing to check when the video has no code of its own."""
+    Nothing to check when the video has no code of its own. `beats=False`: before the beats are coded (its models)."""
     folder = REMOTION/"src"/"videos"/video_id
     files = sorted(folder.glob("*.tsx")) if folder.is_dir() else []
     out = []
@@ -108,18 +108,18 @@ def custom_problems(video_id: str) -> list[str]:
             out.append(f"{f.name} prints tl.sources on every one of its beats: print it only when showsSource(p) "
                        f"(import {{ showsSource }} from \"../../studio/source\"), so the source shows once a video")
     script = cpath(REMOTION.parent, "videos")/video_id/"script.json"
-    if script.is_file():
+    if beats and script.is_file():
         try:
-            beats = json.loads(script.read_text(encoding="utf-8")).get("beats") or []
+            rows = json.loads(script.read_text(encoding="utf-8")).get("beats") or []
         except ValueError:
-            beats = []
+            rows = []
         names = {f.stem for f in files}
-        for b in beats:
+        for b in rows:
             comp = (b.get("params") or {}).get("component")
             if b.get("scene") == "directed" and isinstance(comp, str) and comp not in names:
                 out.append(f"beat {b.get('id')!r} is directed by {comp}.tsx, which is not in remotion/src/videos/{video_id}/: write it")
-        out += map_flag_problems(beats, {f.stem: f.read_text(encoding="utf-8") for f in files})
-        out += picture_once_problems(beats, fmt=str(json.loads(script.read_text(encoding="utf-8")).get("format") or "short"))
+        out += map_flag_problems(rows, {f.stem: f.read_text(encoding="utf-8") for f in files})
+        out += picture_once_problems(rows, fmt=str(json.loads(script.read_text(encoding="utf-8")).get("format") or "short"))
     if files and not out:
         node = shutil.which("node")
         tsc = REMOTION/"node_modules"/"typescript"/"bin"/"tsc"
@@ -317,6 +317,26 @@ def frames(timeline: Path, out: Path, frames: list[int], *, scale: float = 1.0, 
     # only errors: a 3D video's tabs print a shader warning per frame (a failed render raises with its tail anyway)
     _node(args, lambda line: print(line) if "rror" in line and "warning" not in line else None)
     return sorted(out.glob("f*.jpg"))
+
+
+def model_sheet(video_id: str, component: str, views: tuple[str, ...], out: Path) -> Path:
+    """videos/<id>/<component>.tsx (a ModelTurntable) from each view, on one labelled sheet: the model reviewer's picture."""
+    _use_gl(video_id)
+    work = fresh(WORK_ROOT/f"model-{video_id}-{component}")
+    _node(["model", "--video", video_id, "--component", component, "--out", str(work), "--frames", ",".join(map(str, range(len(views)))),
+           "--bundle", str(bundle())], lambda line: print(line) if "rror" in line and "warning" not in line else None)
+    tiles = [Image.open(work/f"f{i:05d}.jpg").convert("RGB") for i in range(len(views))]
+    w, h, bar, cols = *tiles[0].size, 34, 3
+    page = Image.new("RGB", (w * cols, (h + bar) * -(-len(tiles) // cols)), "#1d1d1d")
+    draw = ImageDraw.Draw(page)
+    for i, (img, name) in enumerate(zip(tiles, views)):
+        x, y = (i % cols) * w, (i // cols) * (h + bar)
+        page.paste(img, (x, y + bar))
+        draw.text((x + 10, y + 8), name, fill="white", font_size=18)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    page.save(out, quality=90)
+    shutil.rmtree(work, ignore_errors=True)
+    return out
 
 
 GL_PROCS = 3        # render processes at once for a software-GL (swangle) 3D video

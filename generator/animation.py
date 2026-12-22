@@ -16,13 +16,22 @@ his ratings"): channels/<slug>/prompts/animation-calibration.json lists the owne
 to the animator's mean for them. The animator's recent over-scoring (`offset`: the mean gap of the last RECENT
 ratings, never below 0) is taken off its mean before the TARGET check and in the manifest, so its 7.5 means the
 owner's 7.5. `strips` prints the calibration so the animator sees it before it scores.
+
+No round limit (owner, 2026-12-22, Kaise Chalta Hai: "animator agent keep on fixing until rating is not above 7"): a
+channel whose channel.json has `animation: {"above": 7, "since": "YYYYMMDD", "ratedSince": "YYYY-MM-DD"}` never
+records or ships a Short from `since` on whose score is not above it, however many rounds it takes. `ratedSince`: only
+the owner's ratings from that day on correct the score (older ones judged a scale the animator no longer uses). Its
+report also carries `means`, the mean after each round; two rounds in a row that barely move it mean the models are
+the problem, and the message says to rebuild them.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
+from . import pack
 from .channels import cpath
 from .settings import ROOT
 
@@ -33,6 +42,36 @@ CALIBRATION = "animation-calibration.json"   # channels/<slug>/prompts/: owner r
 RECENT = 5          # the offset is the mean gap of the owner's last RECENT ratings
 MAX_PUSH = 1.0      # at most this much of the offset raises the rework target (owner, 2026-12-16: "don't push the
                     # scoring so much that videos don't get created"); the dashboard score still takes the full offset
+
+
+STUCK = 0.3         # two rounds in a row that gain less than this: polishing no longer helps, rebuild the models
+
+
+def rule(root: Path = ROOT) -> dict:
+    """The channel's no-round-limit rule ({} on a channel without one)."""
+    r = pack.load(root=root).get("animation")
+    return r if isinstance(r, dict) and _num(r.get("above")) else {}
+
+
+def must_beat(vid: str, root: Path = ROOT) -> float | None:
+    """The score this Short must be above before it can be recorded or shipped, or None."""
+    r = rule(root)
+    m = re.match(r"v-(\d{8})-", vid)
+    return float(r["above"]) if r and m and m.group(1) >= str(r.get("since", "")) else None
+
+
+def below(data: dict, above: float, root: Path = ROOT) -> str:
+    """Why a Short held to `above` isn't done yet (empty: it is above it)."""
+    m = mean(data) - offset(root)     # unrounded: 7.04 is above 7, 7.0 is not
+    if m > above:
+        return ""
+    out = (f"the score is {m:.2f} and must be above {above:g} (owner, 2026-12-22): keep reworking the weakest beats; there is "
+           f"no limit on rounds and it can't ship below that")
+    means = [float(x) for x in data.get("means") or [] if _num(x)]
+    if len(means) >= 3 and means[-1] - means[-2] < STUCK and means[-2] - means[-3] < STUCK:
+        out += (". The last two rounds barely moved it: stop polishing cameras and timing, and rebuild the models or the place "
+                "in the weakest beats with real detail (routine.md section 3b-0)")
+    return out
 
 
 def path(vid: str, root: Path = ROOT) -> Path:
@@ -122,7 +161,8 @@ def _num(x: object) -> bool:
 
 def offset(root: Path = ROOT) -> float:
     """How far the animator's means ran above the owner's ratings, on average over the last RECENT (0 if under)."""
-    rows = calibration(root)[-RECENT:]
+    since = str(rule(root).get("ratedSince") or "")
+    rows = [r for r in calibration(root) if str(r.get("date") or "") >= since][-RECENT:]
     if not rows:
         return 0.0
     gap = sum(float(r["animator"]) - float(r["owner"]) for r in rows) / len(rows)
@@ -143,7 +183,10 @@ def calibration_note(root: Path = ROOT) -> str:
     for r in rows[-RECENT:]:
         lines.append(f"  {r.get('video', '?')} ({r.get('date', '?')}): you said {float(r['animator']):g}, "
                      f"the owner said {float(r['owner']):g}: \"{r.get('words', '')}\"")
-    if off := offset(root):
+    if rule(root):
+        lines.append(f"  this channel: no round limit; the mean less {offset(root):g} must be above {rule(root)['above']:g}, or the Short "
+                     f"can't ship. Score as the owner would: 7 is not given for removing faults")
+    elif off := offset(root):
         push = min(off, MAX_PUSH)
         lines.append(f"  you over-score by about {off:g}: score as the owner would. To stop reworking, your mean must reach "
                      f"{TARGET + push:g} ({TARGET} plus at most {MAX_PUSH:g}); the dashboard shows your mean less {off:g}")

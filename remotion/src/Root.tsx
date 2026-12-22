@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Still } from "remotion";
 import "./design/fonts";
 import { calculateStoryMetadata, StoryVideo, type StoryProps } from "./compositions/StoryVideo";
+import { ModelSheet } from "./compositions/ModelSheet";
 import { calculateThumbnailMetadata, THUMB, Thumbnail } from "./compositions/Thumbnail";
 import type { Timeline } from "./contract/timeline";
 import sample from "./fixtures/sample-timeline.json";
@@ -73,6 +74,8 @@ export const Root: React.FC = () => (
     {/* a long video's 3D thumbnail (thumbnail.engine "3d"): its own Thumb3D.tsx in the thumb look, words on top */}
     <Still id="LongThumb3D" component={LongThumb3D} calculateMetadata={calculateLongThumb3DMetadata}
       defaultProps={{ timeline: sample as unknown as Timeline } satisfies StoryProps} {...LONG_THUMB3D} />
+    {/* a 3D Short's model on its turntable, one view a frame (generator/models.py) */}
+    <Composition id="ModelSheet" component={ModelSheet} defaultProps={{ video: "", component: "" }} durationInFrames={6} fps={30} width={720} height={720} />
     {/* approval sheets */}
     <Still id="CharacterSheet" component={CharacterSheet} width={1920} height={1080} />
     <Composition id="ActingTest" component={ActingTest} durationInFrames={300} fps={30} width={1920} height={1080} />

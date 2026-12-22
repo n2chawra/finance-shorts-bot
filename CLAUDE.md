@@ -368,6 +368,10 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
    against the owner's animation notes, reworks the weakest (4 a round; kit pieces too) until the mean score is at least 7.5 (at most 6 rounds; owner 2026-12-12), writes
    `animation.json` and records `animator`. QA can't pass a Short without it; the score goes in the manifest and
    on the dashboard. Animation alone never fails a video.
+   **Kaise Chalta Hai has no round limit** (owner, 2026-12-22; `channel.json` `animation.above`): the animator goes on until the
+   score is above 7, and `record` and `ship` refuse the Short before that. Its models come first (`channel.json` `models`,
+   `generator/models.py`, `generator/prompts/model_reviewer.md`): built with real detail, drawn from six sides and scored above 7
+   by a fresh reviewer before any still renders. A day may miss a slot for it.
 7. **QA review (separate agent)** on the stills: contact sheet + audio levels + lessons. Rejects overlaps, cut-off or
    tiny text, empty scenes, unreadable contrast, a repeated lesson, length outside the settings. Every fix goes
    back to step 6. **Then the full render** (`render <id>`, mp4 + motion gate): it refuses until QA has passed the

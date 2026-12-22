@@ -5,6 +5,7 @@
  *   tsx scripts/render.ts stills --timeline t.json --out dir/ (--frames 0,90,300 | --every 5) [--bundle dir] [--probe 1]
  *   tsx scripts/render.ts frames --timeline t.json --out dir/ --frames 0,8,16 [--scale 0.25] [--bundle dir]
  *   tsx scripts/render.ts thumbnail --timeline t.json --out thumbnail.png [--bundle dir]
+ *   tsx scripts/render.ts model --video <id> --component Model<Name> --out dir/ --frames 0,1,2,3,4,5 [--bundle dir]
  *   tsx scripts/render.ts bundle --out dir/
  *
  * Video is silent: Python mixed the audio and muxes it on afterwards (renderer/remotion.py).
@@ -65,6 +66,20 @@ async function main(): Promise<void> {
     if (!opts.out) throw new Error("bundle needs --out");
     const out = await bundle({ entryPoint: path.join(ROOT, "src", "index.ts"), publicDir: path.join(ROOT, "public"), outDir: path.resolve(opts.out) });
     console.log(`done ${out}`);
+    return;
+  }
+  if (mode === "model") {
+    // one of a video's 3D models on its turntable (compositions/ModelSheet.tsx): each frame is another view
+    if (!opts.video || !opts.component || !opts.out || !opts.frames) throw new Error("model needs --video, --component, --frames and --out");
+    const inputProps = { video: opts.video, component: opts.component };
+    const url = await serveUrl(opts.bundle);
+    const composition = await selectComposition({ serveUrl: url, id: "ModelSheet", inputProps, browserExecutable, chromiumOptions, ...timeouts });
+    mkdirSync(path.resolve(opts.out), { recursive: true });
+    for (const frame of opts.frames.split(",").map(Number)) {
+      await renderStill({ composition, serveUrl: url, inputProps, frame, output: path.join(path.resolve(opts.out), `f${String(frame).padStart(5, "0")}.jpg`),
+        imageFormat: "jpeg", jpegQuality: 92, browserExecutable, chromiumOptions, ...timeouts });
+    }
+    console.log(`done ${path.resolve(opts.out)}`);
     return;
   }
   if (mode !== "video" && mode !== "stills" && mode !== "frames" && mode !== "thumbnail") throw new Error("mode must be video, stills, frames, thumbnail or bundle");

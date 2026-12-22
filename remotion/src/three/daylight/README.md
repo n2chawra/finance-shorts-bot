@@ -43,6 +43,11 @@ It lives under `three/` so the pipeline treats a video that imports it as 3D (We
 
 The variety rules (`generator/variety.py`) and the craft gates (`renderer/craft.py`) still apply.
 
+**Built well, and approved first (owner, 2026-12-22).** A machine is never a box with a stripe: real proportions, at
+least 12 real parts, bevelled or curved shapes, several materials, wear. `turntable.tsx` `ModelTurntable` shows it from
+four sides and two close-ups; `python -m generator.run models <id>` draws the sheet and a fresh reviewer must score it
+above 7 before any beat is rendered (`generator/prompts/routine.md` section 3b-0).
+
 ## The grammar (from the reference)
 
 1. **A real problem in a real place first** (the first second shows the machine working, not a title).

@@ -110,6 +110,13 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
   most **4 beats a round**, at most **6 rounds**. Beats 1 and 2 first when either is under 8. `record` refuses a
   report whose mean is under 7.5 while rounds are left, so you can't stop early; don't inflate a score to stop
   either.
+- **No round limit on a channel whose `channel.json` has `animation.above`** (owner, 2026-12-22, Kaise Chalta Hai:
+  "keep on fixing until rating is not above 7"). There the 7.5 and the six rounds don't apply: go on, round after
+  round, until the mean (less the calibration, if `strips` prints one) is **above** that number; `record` and `ship`
+  refuse it before. After every round add its mean to `means` in `animation.json` (`"means": [4.1, 5.2, 5.6]`). When two
+  rounds in a row gain under 0.3, cameras and timing are no longer the problem: rebuild the model or the place in the
+  weakest beats with real parts and materials (routine.md section 3b-0, including its sheet and review), then animate
+  it. The score stays honest: a beat gets 7 only by the anchors above, never to end the loop.
 - For each: say in one line what is wrong and what you will do, then rewrite its component. Prefer the kit's
   living pieces (`flat/life.tsx` `Alive`, `Stamp`, `Ring`, `FlowArrow`, `Sign`, `Ticker`; `moments.tsx`;
   `nature.tsx`; `water.tsx`; the 3D kit's director moves) over hand-made shapes, and give every one its `hit` and
@@ -149,7 +156,7 @@ python -m generator.run record <id> animator --passed --note "<summary>" --chann
 
 Write `changed` as one plain line.
 
-Animation alone never fails a video (never a gap): after six rounds still under 7.5, record what is still weak and let QA and the
+On a channel without `animation.above`, animation alone never fails a video (never a gap): after six rounds still under 7.5, record what is still weak and let QA and the
 run go on. A kit piece the channel truly lacks goes into `summary` so the improver can build it.
 
 Reply with one line per beat: id, score before → after, what you changed.
