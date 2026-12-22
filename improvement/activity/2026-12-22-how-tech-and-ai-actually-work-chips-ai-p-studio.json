@@ -1,0 +1,40 @@
+{
+  "agent": "studio",
+  "day": "2026-12-22",
+  "startedAt": "2026-12-22T03:20:48Z",
+  "finishedAt": "2026-12-22T19:54:05Z",
+  "summary": "Made and shipped the How Tech Works long video L-20261222-21, 'What Actually Happens Inside a Nuclear Reactor? (Vogtle, Georgia)' (7:52, 51 beats on seven new 3D places), from Scout's reactor topic.",
+  "decision": "acted",
+  "why": "state --format long said video: 0 of 2 long videos for upload week 2026-W52, backlog 0. long_famous_machine was due but had no topic in the feed, and the variety rule refuses inside_when_you twice in a row, so the top usable topic (2026-12-21-inside-a-nuclear-reactor, priority high) was told as long_famous_machine: one named machine, Vogtle Unit Four, cut open part by part.",
+  "findings": [
+    {
+      "title": "Fact review: failed once, then passed",
+      "detail": "Round 1: the 2024 EIA figures (19% share, 92% capacity factor) had 2025 replacements (about 18% of utility-scale generation, preliminary; 91%), 'a couple of hundred assemblies' was wrong for an AP1000 (157), and hook3 promised why fuel is pulled out without answering it. Facts 4 and 5 were updated in the feed topic with EIA Energy Explained URLs, a 2025 year fact added, the count dropped and the hook reworded. Passed, and passed again after three beats were cut for length."
+    },
+    {
+      "title": "QA: failed once, passed on round 2",
+      "detail": "Round 1: all three covers failed the cover rule, the route map came after 30 s, the opening close-ups were unrecognisable, and the core was drawn as solid slabs. Fixed: the covers redrawn (A the whole cut-open vessel, B on a dark ground, C replaced by the vessel beside its steam generator), the route board drops in at 25-29 s, frame 0 is the whole vessel cut open, the core is built from rod bundles. Minor notes left: spent fuel in the pool is still solid slabs, a few weak frames (395 s, 405-420 s, 440 s), mean audio -16.5 dB."
+    },
+    {
+      "title": "First stills were washed out white",
+      "detail": "Large low-opacity glow() volumes (water, the core's glow, the pool) and a point light right against the core made every close shot a pale sheet; exposure and metalness changes had no effect. Fixed with unlit see-through tints. Logged as tech-long-glow-volumes-washout for the improver."
+    },
+    {
+      "title": "Length and render",
+      "detail": "The first stills ran 497 s; three beats were cut to reach 472 s. The full render took about 8 hours; chunks 3, 7 and 8 ran out of memory and were redone in 300-frame pieces automatically. The mp4 is 1.7 GB."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Long video L-20261222-21 shipped",
+      "detail": "Manifest and beat code on main (912c0c0); mp4 on media/L-20261222-21 for the release workflow. Thumbnail A (ATOMS SPLIT, 8/10) picked; B 7 and C 8 are in the folder (thumbnail-b.png, thumbnail-c.png) for a Test & Compare in Studio."
+    }
+  ],
+  "nextCheck": "2026-12-25",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261222-21/"
+    }
+  ]
+}

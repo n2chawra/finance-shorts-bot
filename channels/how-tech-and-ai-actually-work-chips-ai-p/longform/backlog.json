@@ -476,6 +476,28 @@
       "priority": "high",
       "found": "2026-12-21",
       "status": "open"
+    },
+    {
+      "id": "tech-long-glow-volumes-washout",
+      "route": "adopt",
+      "where": "scene",
+      "kind": "bug",
+      "status": "open",
+      "priority": "high",
+      "found": "2026-12-22",
+      "title": "Big low-opacity glow() volumes wash a 3D frame out to milky white",
+      "detail": "L-20261222-21's first stills were mostly white: the reactor's water cylinder and core glow (glow(c, 0.05-0.2) on large meshes), a pool's water box and a point light 0.4 units in front of the core turned every close shot into a pale sheet; changing exposure, light and metalness did nothing. What fixed it: large see-through volumes drawn with an unlit meshBasicMaterial tint (toneMapped false, opacity 0.1-0.3), and no point light right against a lit face. Improver: give the 3D kit a Tint material and have lint flag glow() on meshes wider than about a fifth of the frame."
+    },
+    {
+      "id": "tech-long-no-famous-machine-topic",
+      "route": "owner",
+      "where": "feed",
+      "kind": "craft",
+      "status": "open",
+      "priority": "high",
+      "found": "2026-12-22",
+      "title": "No long_famous_machine topic in the feed when it was due",
+      "detail": "On 22 Dec long_famous_machine was due but the feed held only inside_when_you topics (the reactor and the screen tap), and the variety rule refuses the same story twice in a row. Studio told the Vogtle Unit Four reactor as long_famous_machine (a named machine cut open part by part). Scout: keep at least one usable long_famous_machine topic in longform/topics.json at all times (a named vehicle, engine, aircraft, train or rocket)."
     }
   ]
 }

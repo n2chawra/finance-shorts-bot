@@ -1,11 +1,18 @@
 {
   "notifications": [
     {
-      "key": "L-20261218-21-test-compare",
+      "key": "related-video-L-20261222-21",
       "severity": "info",
-      "title": "Optional: test three thumbnails on the GPS long video",
-      "detail": "L-20261218-21 (How Does GPS Work? Your Phone Only Listens to Clocks in Space) goes up with thumbnail A (IT SENDS NOTHING, the phone opened with three satellites, 8/10). B (THE SECRET CLOCK, the satellite's clock cabinet ringed, 7; the QA reviewer thought it the stronger click) and C (FOUR BUBBLES, 7) are in its folder. YouTube's Test & Compare has no API.",
-      "fix": "1. Once it is published, open the video in YouTube Studio. 2. Thumbnail -> Test & Compare. 3. Upload thumbnail.png, thumbnail-b.png and thumbnail-c.png from channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261218-21/."
+      "title": "Link the reactor long video from a Short",
+      "detail": "L-20261222-21 (What Actually Happens Inside a Nuclear Reactor? (Vogtle, Georgia)) goes out Wed 23 Dec. Long views come almost only from related videos. Our published Short closest to it is 'Where Does a Power Station's Electricity Come From?' (v-20261130-22); the next closest is 'Inside the Can That Powers a Tesla' (v-20261203-24, best stayed). The API can't set the related video.",
+      "fix": "1. Once the long video is public, open YouTube Studio. 2. Open the Short 'Where Does a Power Station's Electricity Come From?' and choose Related video: 'What Actually Happens Inside a Nuclear Reactor? (Vogtle, Georgia)'. 3. Optionally do the same on 'Inside the Can That Powers a Tesla'. 4. Optionally run Test & Compare with thumbnail.png, thumbnail-b.png and thumbnail-c.png from the video folder."
+    },
+    {
+      "key": "long-famous-machine-feed-empty",
+      "severity": "info",
+      "title": "The long famous-machine format had no topic this run",
+      "detail": "long_famous_machine was due on 22 Dec but Scout's feed held only inside_when_you topics, and inside_when_you can't run twice in a row. Studio told the Vogtle reactor topic as long_famous_machine (one named machine cut open part by part). If you'd rather keep reactors and power plants out of that format, say so on the dashboard.",
+      "fix": "1. Nothing needed unless you disagree. 2. Scout is asked (longform/backlog.json, tech-long-no-famous-machine-topic) to keep a usable famous-machine topic in the feed."
     }
   ]
 }
