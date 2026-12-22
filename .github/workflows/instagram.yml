@@ -1,5 +1,5 @@
 # Posts the day's Shorts as Instagram Reels at 19:00 IST (config/facebook.json `instagram`, workers/instagram.ts).
-# The Netlify heartbeat starts it at 18:45 (GitHub's own cron runs hours late; the ones here are only a fallback). It
+# The Netlify heartbeat starts it at 18:30 (GitHub's own cron runs hours late; the ones here are only a fallback). It
 # uploads the Reels, waits for 19:00 and publishes them. "Run workflow" with check ticked posts nothing and shows what
 # is missing; with post_now it posts today's Shorts at once.
 name: Instagram

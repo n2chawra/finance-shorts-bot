@@ -60,7 +60,7 @@ async function captionOf(prisma: PrismaClient, slug: string, id: string): Promis
 
 /** Instagram refuses video over 25 Mbps (the 3D Shorts are ~35) and wants the index at the front of the file. */
 function fitForInstagram(from: string, to: string): void {
-  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", from, "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "16M", "-bufsize", "24M",
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", from, "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-maxrate", "16M", "-bufsize", "24M",
     "-pix_fmt", "yuv420p", "-flags", "+cgop", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-use_editlist", "0", to], { stdio: ["ignore", "inherit", "inherit"] });
 }
 
