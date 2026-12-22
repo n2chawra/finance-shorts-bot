@@ -1,0 +1,532 @@
+{
+  "id": "v-20261222-12",
+  "createdAt": "2026-12-22T03:02:36.736010+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Why do Ireland and Côte d'Ivoire fly the same flag backwards?",
+    "category": "flags",
+    "reach": "global",
+    "feed_id": "2026-12-21-ireland-ivory-coast-flags",
+    "map_answer": "the two tricolours laid over each other and then pinned on the map at Dublin and Abidjan, far apart on two continents, with the green or orange stripe at the pole telling them apart",
+    "facets": {
+      "places": [
+        "Ireland",
+        "Côte d'Ivoire"
+      ],
+      "region": "europe",
+      "scale": "country",
+      "fame": "known",
+      "change": "overlay",
+      "stakes": "local",
+      "era": "now",
+      "anglo": true
+    },
+    "oddity": "two countries on two continents fly the same three colours in the opposite order"
+  },
+  "title": "Ireland's flag, flipped, is another country's 🇮🇪",
+  "description": "Which country flies Ireland's flag flipped, and how do you tell the two apart?\nTwo flags drawn from their official specifications, then pinned on the map.\nSources: Irish Defence Forces.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Flags",
+    "#Ireland",
+    "#Geography"
+  ],
+  "hookStyle": "myth",
+  "cta": "Green at the pole or orange: which did you spot first? Comment",
+  "seed": 38219,
+  "style": {
+    "palette": "paper",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 88,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "stamp"
+    },
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "20-30",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Flip Ireland's flag, and you get another country.",
+        "start": 0.4,
+        "seconds": 2.85,
+        "window": 3.63,
+        "fill": 0.785
+      },
+      {
+        "scene": "swap",
+        "text": "Not a neighbour. Which continent?",
+        "start": 3.93,
+        "seconds": 1.72,
+        "window": 2.37,
+        "fill": 0.726
+      },
+      {
+        "scene": "which",
+        "text": "Head south: its orange hides a surprise.",
+        "start": 6.3,
+        "seconds": 2.23,
+        "window": 2.87,
+        "fill": 0.777
+      },
+      {
+        "scene": "length",
+        "text": "Lay them together: Ireland's sticks out, 2 times as long as tall.",
+        "start": 9.17,
+        "seconds": 3.5,
+        "window": 4.13,
+        "fill": 0.847
+      },
+      {
+        "scene": "ivory",
+        "text": "It's Côte d'Ivoire, its stripes modelled on France's.",
+        "start": 13.3,
+        "seconds": 2.76,
+        "window": 3.4,
+        "fill": 0.812
+      },
+      {
+        "scene": "ireland",
+        "text": "In Ireland, orange means Protestants, white means peace.",
+        "start": 16.7,
+        "seconds": 3.19,
+        "window": 3.83,
+        "fill": 0.833
+      },
+      {
+        "scene": "land",
+        "text": "Ivorian orange is the land, rich and generous.",
+        "start": 20.53,
+        "seconds": 2.76,
+        "window": 3.43,
+        "fill": 0.805
+      },
+      {
+        "scene": "tell",
+        "text": "Green at the pole: Ireland. Orange: Côte d'Ivoire.",
+        "start": 23.97,
+        "seconds": 2.89,
+        "window": 3.57,
+        "fill": 0.81
+      },
+      {
+        "scene": "loop",
+        "text": "Check the pole, then flip.",
+        "start": 27.53,
+        "seconds": 1.37,
+        "window": 2.03,
+        "fill": 0.675
+      }
+    ]
+  },
+  "durationSec": 30,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.6,
+    "lufs": -16.8,
+    "music_under_voice_db": 24.6,
+    "sfx_under_voice_db": 18.1
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after shortening: land now 'Ivorian orange is the land, rich and generous.' (former Ivorian Presidency via FOTW, CIA Factbook 'savannah and fertility'), correctly attributed; fact1 'two times' = Defence Forces 'width twice its depth'; CdI 2:3, orange at hoist, 'design based on France's flag' (CIA factbook.json); Ireland orange=Protestant minority, white=lasting peace (Irish Times); other shortened lines make no new claims; disclaimer ends description. Notes: 'The characters are not advisers.' in description is a finance leftover; narrator bm_lewis vs profile bm_george."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 3: flipped flag has orange at the pole and stays fully in frame through Hook and Loop, ? on the flag; Swap pole at the orange end; thumbnail is the settled Length overlay; code checks clean, 30 s, audio on target, first ten seconds hold.",
+        "[minor] Hook 0.73-3.6 s: the pole line crosses Ireland's small flag sticker on the island.",
+        "[minor] Tell 24-27.5 s: poles over the North Sea and Mali/Burkina rather than on the countries, which stay specks.",
+        "[minor] Ireland 20 s: PEACE tag under the green stripe, not the white.",
+        "fingerprint: a7afae797c354a2f.21752ddb1b067495"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-22T00:07:41.206279+00:00",
+      "finishedAt": "2026-12-22T00:07:41.206279+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video",
+        "hook style 'question' was used by the previous video",
+        "note: topic fit: scale=country, stakes=local keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-22T00:54:07.867655+00:00",
+      "finishedAt": "2026-12-22T00:54:07.867655+00:00",
+      "notes": [
+        "music genre 'atlas' was used by the previous video",
+        "note: topic fit: scale=country, stakes=local keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T00:54:09.277676+00:00",
+      "finishedAt": "2026-12-22T00:54:09.277676+00:00",
+      "notes": [
+        "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-22T00:57:01.774582+00:00",
+      "finishedAt": "2026-12-22T00:57:01.774582+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "no `promise` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: 0 questions in about 28 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T00:57:13.240183+00:00",
+      "finishedAt": "2026-12-22T00:57:13.240183+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-22T00:57:45.972113+00:00",
+      "finishedAt": "2026-12-22T00:57:45.972113+00:00",
+      "notes": []
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:20:37.897330+00:00",
+      "finishedAt": "2026-12-22T01:20:37.897330+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: region=europe, scale=country, stakes=local keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:21:00.662939+00:00",
+      "finishedAt": "2026-12-22T01:21:00.662939+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:24:21.065630+00:00",
+      "finishedAt": "2026-12-22T01:24:21.065630+00:00",
+      "notes": [
+        "fact1 Irish flag width twice depth confirmed on military.ie; CdI 2:3 and orange-at-hoist confirmed on FOTW and factbook.json (CIA: 'design based on France's flag', Ireland 'wider ... colors reversed'); Ireland orange=Protestants, white=peace confirmed on Irish Times (gov.ie: followers of William of Orange); CdI orange='colour of the land, rich and generous' is the former Ivorian Presidency site quoted on FOTW, corroborated by CIA ('savannah and fertility'); Sahara/continent/neighbour lines true; disclaimer ends description; no conflict content. Notes: CdI colour meanings have rival official readings (Coulibaly 1959: national flourishing), so 'its land' could be attributed; 'The characters are not advisers.' in the description is a finance leftover; narrator bm_lewis vs profile's bm_george."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-22T01:23:07.397005+00:00",
+      "finishedAt": "2026-12-22T01:27:22.967772+00:00",
+      "notes": [
+        "fingerprint: ed78d0401b24af52.34d3c47070cf26f0",
+        "text 'PROTESTANTS' at 21.5 s runs outside the frame",
+        "swap (beat 2): nothing changes until \"neighbour,\"; the second beat is every channel's biggest drop, so its first change lands on \"Not a\" (a moment, camera key, layer or overlay `at` one of its first 2 words; generator/prompts/director.md \"The second beat\")",
+        "4 of 8 stills are mostly empty background (at 0 s, 20 s, 25 s, 34 s): fill the frame (a set, the cast big, money as a thing)",
+        "length 35 s is outside 20–30 s: cut about 15 spoken words",
+        "the Short runs 34.5 s but its assigned length (arms.length) is 20-30 s: cut or add a beat",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 6.5 s; by 6 s, or viewers leave before they know why to stay",
+        "note: the first figure appears at 10.2 s; one by 9 s",
+        "note: the turn starts at 42% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:28:29.246384+00:00",
+      "finishedAt": "2026-12-22T01:28:29.246384+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-22T01:28:40.288680+00:00",
+      "finishedAt": "2026-12-22T01:32:44.932295+00:00",
+      "notes": [
+        "fingerprint: dae38dc57119ca28.400399ae64f4b533",
+        "length 31 s is outside 20–30 s: cut about 3 spoken words",
+        "the Short runs 31.0 s but its assigned length (arms.length) is 20-30 s: cut or add a beat",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 6.5 s; by 6 s, or viewers leave before they know why to stay",
+        "note: the first figure appears at 9.4 s; one by 9 s",
+        "note: the turn starts at 44% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:32:53.183512+00:00",
+      "finishedAt": "2026-12-22T01:32:53.183512+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:32:54.545715+00:00",
+      "finishedAt": "2026-12-22T01:36:30.752112+00:00",
+      "notes": [
+        "fingerprint: 1ea97ed59d83c838.400399ae64f4b533",
+        "30 s, paper/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 44% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-22T01:36:53.960491+00:00",
+      "finishedAt": "2026-12-22T01:36:53.960491+00:00",
+      "notes": [
+        "land: 'There, orange is the land, rich and generous.' comes straight after 'In Ireland, orange means Protestants...', so by voice 'There' reads as Ireland and attributes Côte d'Ivoire's colour meaning (former Ivorian Presidency, via FOTW) to Ireland's flag; name the country, e.g. 'In Côte d'Ivoire, orange is the land, rich and generous.' or 'Ivorian orange is the land, rich and generous.'"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:37:10.825593+00:00",
+      "finishedAt": "2026-12-22T01:37:10.825593+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas.",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-22T01:37:20.864211+00:00",
+      "finishedAt": "2026-12-22T01:37:20.864211+00:00",
+      "notes": [
+        "Re-review after shortening: land now 'Ivorian orange is the land, rich and generous.' (former Ivorian Presidency via FOTW, CIA Factbook 'savannah and fertility'), correctly attributed; fact1 'two times' = Defence Forces 'width twice its depth'; CdI 2:3, orange at hoist, 'design based on France's flag' (CIA factbook.json); Ireland orange=Protestant minority, white=lasting peace (Irish Times); other shortened lines make no new claims; disclaimer ends description. Notes: 'The characters are not advisers.' in description is a finance leftover; narrator bm_lewis vs profile bm_george."
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:32:01.679443+00:00",
+      "finishedAt": "2026-12-22T02:32:01.679443+00:00",
+      "notes": [
+        "Six rounds: mean 5.3 to 7.0 raw. Hook now a clean match from the two-flag oddity into a visible flip; one flipped flag carried through every beat. Still weak: Tell's small countries, Ireland's meanings as tags (no crowd piece in the kit). Land checked on the old timeline; stills need re-rendering."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:32:24.769261+00:00",
+      "finishedAt": "2026-12-22T02:35:46.081880+00:00",
+      "notes": [
+        "fingerprint: f997b1084b41d4a0.63441d2fefd5c040",
+        "30 s, paper/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 44% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-22T02:37:11.868463+00:00",
+      "finishedAt": "2026-12-22T02:37:11.868463+00:00",
+      "notes": [
+        "[scene] Hook (0.97-3.6 s), Swap (3.9-6.3 s) and Loop beats, Hook.tsx/Swap.tsx/Loop.tsx: the 'flipped' flag on the Dublin pole has its pole on the RIGHT, next to the GREEN stripe (strips hook 1.20-3.37 s, swap 0.00-1.57 s; preview 5.0 s). That is just Ireland's flag seen from behind; by the video's own payoff rule ('Green at the pole: Ireland. Orange: Côte d'Ivoire', 'Check the pole, then flip') it is still Ireland, so the picture contradicts the payoff. The flipped flag must have ORANGE at the pole (pole on the orange side, as Tell draws Côte d'Ivoire's), from 'Flip' onward and in the loop's turn into frame 0.",
+        "[script] Thumbnail (thumbnail.at swap, sec 2.0) is mid-transition: the flag is lifting off its pole, blurred and darkened, mostly hidden under FLIPPED, and the pole stands bare over France. Pick a settled frame with the flipped flag sharp and big (e.g. the hook's two-flag overlay or the Length overlay).",
+        "[minor] 0.00 s: the overlaid top flag runs off the right edge for the first frame (inside by 0.23 s).",
+        "[minor] Tell 24-27.5 s: Ireland's flag is planted over the North Sea east of Britain and Côte d'Ivoire's over Mali/Burkina, not on the countries; both countries are specks lit by a small glow. Plant each pole on its country and push in.",
+        "[minor] Ireland 20 s: PEACE tag sits under the green stripe, not the white; dove on the white is right.",
+        "[minor] Animator scored Hook 8 and Swap 7 with the pole on the wrong side: its hook/swap scores missed the story's own rule."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:37:55.906347+00:00",
+      "finishedAt": "2026-12-22T02:41:40.161794+00:00",
+      "notes": [
+        "fingerprint: 006c638c93333034.62d0b87671d7a7a4",
+        "30 s, paper/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 44% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:41:58.183921+00:00",
+      "finishedAt": "2026-12-22T02:45:22.955510+00:00",
+      "notes": [
+        "fingerprint: a7afae797c354a2f.62d0b87671d7a7a4",
+        "30 s, paper/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 44% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-22T02:47:00.357251+00:00",
+      "finishedAt": "2026-12-22T02:47:00.357251+00:00",
+      "notes": [
+        "[scene] Hook beat, PoleFlag (props.tsx) / Hook.tsx: the flip fix keeps the cloth on the pole's right, but the pole stands at the frame's right side, so from 1.20 s to 3.6 s (strips/hook.png) the flipped flag runs off the right edge and under the right-hand buttons: by 2.87 s only orange and part of the white are on screen, the green stripe is gone. The hook's subject no longer reads as Ireland's tricolour reversed. Move the pole left (about x 300-400 of 1080) so the whole orange-white-green flag stays inside the frame and clear of the buttons; the ? can then sit on the flag again as the script says. Same cut at Loop 0.27-1.27 s (Ireland's orange end off the edge).",
+        "[minor] Earlier big problems fixed: the flipped flag now has orange at the pole in Hook and Swap; the thumbnail is the settled Length overlay, sharp, words clear.",
+        "[minor] Tell 24-27.5 s: poles over the North Sea and Mali/Burkina rather than on the countries, which stay specks.",
+        "[minor] Ireland 20 s: PEACE tag under the green stripe, not the white."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:47:23.374603+00:00",
+      "finishedAt": "2026-12-22T02:50:37.772317+00:00",
+      "notes": [
+        "fingerprint: a7afae797c354a2f.21752ddb1b067495",
+        "30 s, paper/atlas (preview only)",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 44% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:51:54.759408+00:00",
+      "finishedAt": "2026-12-22T02:51:54.759408+00:00",
+      "notes": [
+        "Round 3: flipped flag has orange at the pole and stays fully in frame through Hook and Loop, ? on the flag; Swap pole at the orange end; thumbnail is the settled Length overlay; code checks clean, 30 s, audio on target, first ten seconds hold.",
+        "[minor] Hook 0.73-3.6 s: the pole line crosses Ireland's small flag sticker on the island.",
+        "[minor] Tell 24-27.5 s: poles over the North Sea and Mali/Burkina rather than on the countries, which stay specks.",
+        "[minor] Ireland 20 s: PEACE tag under the green stripe, not the white.",
+        "fingerprint: a7afae797c354a2f.21752ddb1b067495"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T02:52:05.102103+00:00",
+      "finishedAt": "2026-12-22T03:02:26.658475+00:00",
+      "notes": [
+        "30 s, paper/atlas, peak -1.0 dB, mean -18.6 dB",
+        "note: 2 `build` beats; at least 3: the stakes rise step by step before the turn",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'tell' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 44% of the video; between 50% and 85%",
+        "warning: integrated loudness -16.8 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-22T03:02:36.736264+00:00",
+      "finishedAt": "2026-12-22T03:02:36.736264+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261222-12",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261222-12"
+  },
+  "animation": {
+    "score": 7.0,
+    "min": 6,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6
+  }
+}

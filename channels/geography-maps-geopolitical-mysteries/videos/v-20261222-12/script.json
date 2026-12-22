@@ -1,0 +1,664 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38219,
+  "story": "flag_lookalikes",
+  "shape": "flag-twins",
+  "currency": "USD",
+  "style": {
+    "palette": "paper",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 88,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "20-30",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "myth",
+  "cta": "Green at the pole or orange: which did you spot first? Comment",
+  "feed_id": "2026-12-21-ireland-ivory-coast-flags",
+  "facts": [
+    {
+      "label": "How many times its depth the Irish flag's width is",
+      "value": 2,
+      "unit": "count",
+      "as_of": "1937-12-29",
+      "source": "Irish Defence Forces",
+      "url": "https://military.ie/en/public-information/defence-forces-museums/defence-forces-history/the-national-flag/",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "length",
+    "sec": 1.3,
+    "words": "Same flag *FLIPPED*",
+    "tag": "Ireland",
+    "angle": "question",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "PoYKoBW8vkE",
+        "views": 2110720,
+        "what": "the plan's demand Short: the two tricolours side by side, the swap between them"
+      }
+    ],
+    "pattern": "two near-identical flags side by side filling the frame; ours puts them on poles over the night map with swap arrows"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Flip Ireland's flag, and you get another country.",
+      "events": {
+        "flip": {
+          "word": "Flip"
+        },
+        "irelands": {
+          "word": "Ireland's"
+        },
+        "flag": {
+          "word": "flag"
+        },
+        "another": {
+          "word": "another"
+        },
+        "country": {
+          "word": "country"
+        }
+      },
+      "transition": "cut",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Hook",
+        "place": "Ireland on the map at night, its tricolour huge on a pole over Dublin, already turning over",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "another",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "flip",
+            "what": "the flag swings over on its pole, the far side showing orange at the hoist"
+          },
+          {
+            "at": "irelands",
+            "what": "IRELAND writes on under the flag and the island traces round in green"
+          },
+          {
+            "at": "flag",
+            "what": "the flag snaps open, flipped"
+          },
+          {
+            "at": "another",
+            "what": "a big ? drops onto the flipped flag"
+          },
+          {
+            "at": "country",
+            "what": "the ? spins and stays"
+          }
+        ],
+        "things": [
+          "Ireland's tricolour",
+          "flagpole",
+          "Ireland on the map",
+          "question mark"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "swap",
+      "role": "build",
+      "say": "Not a neighbour. Which continent?",
+      "events": {
+        "not": {
+          "word": "Not"
+        },
+        "neighbour": {
+          "word": "neighbour"
+        },
+        "which": {
+          "word": "which"
+        },
+        "continent": {
+          "word": "continent"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Swap",
+        "place": "the flipped flag over Ireland at night, the camera pulling back over Europe",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "neighbour",
+            "size": "medium"
+          },
+          {
+            "at": "continent",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "not",
+            "what": "Britain lights up and gets a red cross as the camera starts pulling back"
+          },
+          {
+            "at": "neighbour",
+            "what": "Britain, France and Spain light up one by one and each gets a red cross"
+          },
+          {
+            "at": "which",
+            "what": "the flipped flag lifts off Ireland, the ? riding on it, and Europe greys out"
+          },
+          {
+            "at": "continent",
+            "what": "the camera pulls back to show the other continents dark under small ? pins, and the flag starts to fly south, a dashed trail behind it"
+          }
+        ],
+        "things": [
+          "flipped flag",
+          "? sign",
+          "Europe crossed out",
+          "dashed trail"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "which",
+      "role": "promise",
+      "say": "Head south: its orange hides a surprise.",
+      "events": {
+        "head": {
+          "word": "Head"
+        },
+        "south": {
+          "word": "south"
+        },
+        "orange": {
+          "word": "orange"
+        },
+        "surprise": {
+          "word": "surprise"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Which",
+        "place": "the camera following the flipped flag south over the Mediterranean and the Sahara",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "surprise",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "head",
+            "what": "the camera tilts south after the flag"
+          },
+          {
+            "at": "south",
+            "what": "a compass arrow points down"
+          },
+          {
+            "at": "orange",
+            "what": "the orange stripe pulses"
+          },
+          {
+            "at": "surprise",
+            "what": "a ? tag swings onto the orange stripe"
+          }
+        ],
+        "things": [
+          "flipped flag",
+          "compass arrow",
+          "Sahara label",
+          "? tag"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "length",
+      "role": "build",
+      "say": "Lay them together: Ireland's sticks out, {fact1} times as long as tall.",
+      "events": {
+        "lay": {
+          "word": "Lay"
+        },
+        "together": {
+          "word": "together"
+        },
+        "sticks": {
+          "word": "sticks"
+        },
+        "long": {
+          "word": "long"
+        },
+        "tall": {
+          "word": "tall"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Length",
+        "place": "over the Gulf of Guinea, still unnamed: Ireland's flag flies down and the two are laid one on the other",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "sticks",
+            "size": "close"
+          },
+          {
+            "at": "tall",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lay",
+            "what": "Ireland's flag flies in from the north"
+          },
+          {
+            "at": "together",
+            "what": "it lands under the flipped flag"
+          },
+          {
+            "at": "sticks",
+            "what": "Ireland's end pokes out past the other flag"
+          },
+          {
+            "at": "long",
+            "what": "a ruler draws along its length"
+          },
+          {
+            "at": "tall",
+            "what": "a ruler draws up its height and a sign shows the ratio"
+          }
+        ],
+        "things": [
+          "two flags overlaid",
+          "length ruler",
+          "height ruler",
+          "ratio sign"
+        ],
+        "fig": {
+          "ratio": "{fact1}"
+        },
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "ivory",
+      "role": "turn",
+      "say": "It's Côte d'Ivoire, its stripes modelled on France's.",
+      "events": {
+        "côte": {
+          "word": "Côte"
+        },
+        "stripes": {
+          "word": "stripes"
+        },
+        "modelled": {
+          "word": "modelled"
+        },
+        "frances": {
+          "word": "France's"
+        }
+      },
+      "transition": "whip",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Ivory",
+        "place": "the flipped flag lands on Côte d'Ivoire on the West African coast, Abidjan pinned",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "côte",
+            "size": "medium"
+          },
+          {
+            "at": "frances",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "côte",
+            "what": "Côte d'Ivoire traces round and fills with its flag, the ? pops off"
+          },
+          {
+            "at": "stripes",
+            "what": "its three stripes light top to bottom"
+          },
+          {
+            "at": "modelled",
+            "what": "the flag stands up on a pole at Abidjan"
+          },
+          {
+            "at": "frances",
+            "what": "France's flag slides in beside it, stripes matching upright"
+          }
+        ],
+        "things": [
+          "Côte d'Ivoire in its flag",
+          "Abidjan pin",
+          "flagpole",
+          "France's flag"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves",
+        "studied": "map-whip-transition"
+      }
+    },
+    {
+      "id": "ireland",
+      "role": "turn",
+      "say": "In Ireland, orange means Protestants, white means peace.",
+      "events": {
+        "ireland": {
+          "word": "Ireland"
+        },
+        "orange": {
+          "word": "orange"
+        },
+        "protestants": {
+          "word": "Protestants"
+        },
+        "white": {
+          "word": "white"
+        },
+        "peace": {
+          "word": "peace"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Ireland",
+        "place": "back over Ireland, its flag on a pole over Dublin, labels hung on the stripes",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "protestants",
+            "size": "close"
+          },
+          {
+            "at": "peace",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ireland",
+            "what": "the camera whips north to Dublin"
+          },
+          {
+            "at": "orange",
+            "what": "the orange stripe glows"
+          },
+          {
+            "at": "protestants",
+            "what": "a label PROTESTANTS hangs on the orange stripe"
+          },
+          {
+            "at": "white",
+            "what": "the white stripe glows"
+          },
+          {
+            "at": "peace",
+            "what": "a PEACE label hangs on the white, joining green and orange"
+          }
+        ],
+        "things": [
+          "Ireland's flag",
+          "stripe labels",
+          "Dublin pin"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "land",
+      "role": "turn",
+      "say": "Ivorian orange is the land, rich and generous.",
+      "events": {
+        "ivorian": {
+          "word": "Ivorian"
+        },
+        "orange": {
+          "word": "orange"
+        },
+        "land": {
+          "word": "land"
+        },
+        "rich": {
+          "word": "rich"
+        },
+        "generous": {
+          "word": "generous"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Land",
+        "place": "south again to Côte d'Ivoire, its flag over Abidjan, the orange stripe spilling onto the country",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "land",
+            "size": "wide"
+          },
+          {
+            "at": "generous",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ivorian",
+            "what": "the camera whips back south to Abidjan"
+          },
+          {
+            "at": "orange",
+            "what": "the orange stripe glows"
+          },
+          {
+            "at": "land",
+            "what": "orange pours off the flag and fills the country's land"
+          },
+          {
+            "at": "rich",
+            "what": "a LAND label stamps on the country"
+          },
+          {
+            "at": "generous",
+            "what": "the orange settles, Ireland's orange shown small beside for contrast"
+          }
+        ],
+        "things": [
+          "Côte d'Ivoire's flag",
+          "orange land",
+          "LAND label"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "tell",
+      "role": "payoff",
+      "say": "Green at the pole: Ireland. Orange: Côte d'Ivoire.",
+      "events": {
+        "green": {
+          "word": "Green"
+        },
+        "ireland": {
+          "word": "Ireland"
+        },
+        "orange": {
+          "word": "Orange"
+        },
+        "côte": {
+          "word": "Côte"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Tell",
+        "place": "the two flags on two poles, one planted on Ireland and one on Côte d'Ivoire, the map between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "green",
+            "size": "close"
+          },
+          {
+            "at": "orange",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "green",
+            "what": "the green stripe by Ireland's pole glows and a tick stamps on it"
+          },
+          {
+            "at": "ireland",
+            "what": "Ireland lights in green on the map"
+          },
+          {
+            "at": "orange",
+            "what": "the orange stripe by the other pole glows and a tick stamps on it"
+          },
+          {
+            "at": "côte",
+            "what": "Côte d'Ivoire lights in orange on the map"
+          }
+        ],
+        "things": [
+          "two flagpoles",
+          "magnifier",
+          "ticks",
+          "Ireland and Côte d'Ivoire lit"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Check the pole, then flip.",
+      "events": {
+        "check": {
+          "word": "Check"
+        },
+        "pole": {
+          "word": "pole"
+        },
+        "flip": {
+          "word": "flip"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Loop",
+        "place": "back over Ireland at night, its flag on the pole over Dublin",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "flip",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "check",
+            "what": "the camera glides back north to Dublin"
+          },
+          {
+            "at": "pole",
+            "what": "the pole of Ireland's flag flashes"
+          },
+          {
+            "at": "flip",
+            "what": "the flag starts turning over on its pole, its far side's orange beginning to show, as the hook opens"
+          }
+        ],
+        "things": [
+          "Ireland's flag",
+          "flagpole",
+          "Ireland on the map"
+        ],
+        "fig": {},
+        "moment": "none: two flags compared and pinned on the map; no land moves"
+      }
+    }
+  ],
+  "narrator": "bm_lewis"
+}
