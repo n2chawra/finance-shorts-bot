@@ -20,6 +20,13 @@
       "title": "Voice comparison, 22 Dec read: bm_lewis still the weakest; bf_alice now leads",
       "detail": "Shorts since the rotation began (21 Nov) with numbers, stayed to watch by voice: bf_alice 57.4% (6), bm_george 55.8% (26), bm_fable 53.8% (5), bf_emma 53.4% (5), bf_isabella 53.0% (6), bm_lewis 52.6% (7). Lewis is last on all three measures again: held after the hook 0.144 (others 0.19-0.24) and average viewed 49.9% (others 55-64%). Median views are flat across voices (994-1,197), so the voice does not move reach. Still small samples (5-7 Shorts per rotated voice); no new Shorts since 18 Dec.",
       "fix": "1. To drop the weakest voice now: in channels/geography-maps-geopolitical-mysteries/cycle/voices.json remove bm_lewis from shortsNarrators. 2. Or wait another week of rotation; research rereads it every Tuesday. 3. To compare by ear: v-20261208 'geography' Short (Lewis, 35.1%) against v-20261209 'every country' Short (Isabella, 63.2%) on the dashboard."
+    },
+    {
+      "key": "opus-5-6-routines",
+      "severity": "info",
+      "title": "Claude Code 2.1.354: Opus 5.6 and Sonnet 5.6 are out and now the default models",
+      "detail": "Opus 5.6 is now the default Opus on most plans. Routines that pick 'opus' may move to it on their own; on 5.6 effort starts at medium and an effort level saved for 5.5 does not carry over, so a routine could run with less reasoning than before. Nothing is broken; watch the next video runs' QA and story scores, and Pro usage, which a new model can change.",
+      "fix": "1. In each routine's settings, check which model it runs (claude.ai > Code > Routines). 2. To stay on the current model, pick claude-opus-5-5 there; to use the new one, pick claude-opus-5-6 and set effort again. 3. Never turn on paid usage credits for it."
     }
   ]
 }
