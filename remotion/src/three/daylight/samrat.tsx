@@ -318,7 +318,12 @@ const Quadrant: React.FC<{ side: number; light?: (th: number) => number }> = ({ 
     const total = 6 * 60;
     for (let k = 0; k <= total; k++) {
       const th = (k / total) * (Math.PI / 2);
-      const p = scaleAt(side, th, SY.R - 0.012, 0);
+      // cut into the marble: the line's centre sits just under the drawn surface, which is a chord between the arc's 48
+      // vertices (up to 1.7 mm inside the arc mid-segment), so only a hairline of its top shows: a dark groove, flush
+      const seg = Math.PI / 2 / 48;
+      const mid = (Math.floor(th / seg - 1e-9) + 0.5) * seg;
+      const rc = (SY.R * Math.cos(seg / 2)) / Math.cos(th - Math.min(Math.PI / 2 - seg / 2, Math.max(seg / 2, mid)));
+      const p = scaleAt(side, th, rc - 0.0004, 0);
       // the line runs across the band (along the polar axis), lying on the surface
       const n = new THREE.Vector3(-side * Math.cos(th), -eqDown[1] * Math.sin(th), -eqDown[2] * Math.sin(th)).normalize();
       const along = new THREE.Vector3(...polar);
@@ -380,9 +385,9 @@ const Quadrant: React.FC<{ side: number; light?: (th: number) => number }> = ({ 
       <Inst mats={walk} material={M.sandstone}><boxGeometry args={[1, 1, 1]} /></Inst>
       <Inst mats={joints} material={M.joint} shadow={false}><boxGeometry args={[0.02, 0.004, 1]} /></Inst>
       <Inst mats={lips} material={M.sandstone}><boxGeometry args={[1, 0.35, 0.22]} /></Inst>
-      <Inst mats={marks.thin} material={M.line} shadow={false}><boxGeometry args={[0.012, 0.006, 1]} /></Inst>
-      <Inst mats={marks.quarter} material={M.line} shadow={false}><boxGeometry args={[0.03, 0.008, 1]} /></Inst>
-      <Inst mats={marks.hour} material={M.lineRed} shadow={false}><boxGeometry args={[0.07, 0.01, 1]} /></Inst>
+      <Inst mats={marks.thin} material={M.line} shadow={false}><boxGeometry args={[0.012, 0.0014, 1]} /></Inst>
+      <Inst mats={marks.quarter} material={M.line} shadow={false}><boxGeometry args={[0.03, 0.0014, 1]} /></Inst>
+      <Inst mats={marks.hour} material={M.lineRed} shadow={false}><boxGeometry args={[0.07, 0.0014, 1]} /></Inst>
       {lit.map(({ p, k, q }, i) => (
         <mesh key={i} position={p} quaternion={q} material={glowM} scale={[1, 1, SY.W * 0.9]}>
           <boxGeometry args={[0.09, 0.012, 1]} />
