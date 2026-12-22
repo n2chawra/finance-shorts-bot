@@ -495,7 +495,7 @@ export const ArrestEngine: React.FC<{ x0: number; x1: number; z: number; ram: nu
   const sheaveAt = (sx: number, i: number) => (
     <group key={`${sx}${i}`} position={[sx, y + Math.max(1.6, r + 0.7), z + (i - 1) * 0.5]} rotation-z={spin * (sx > x0 + len / 2 ? 1 : -1)}>
       <mesh rotation-x={Math.PI / 2} material={mat("cvbigsheave", std("#3a3d41", 0.5, 0.7))} castShadow><cylinderGeometry args={[0.95, 0.95, 0.35, 24]} /></mesh>
-      <mesh position={[0.6, 0, 0.18]} material={basic("#f2c230")}><boxGeometry args={[0.5, 0.12, 0.02]} /></mesh>
+      {[0, 1, 2].map((k) => <mesh key={k} position={[0, 0, 0.19]} rotation-z={(k * Math.PI) / 3} material={basic("#f2c230")}><boxGeometry args={[1.8, 0.16, 0.02]} /></mesh>)}
     </group>
   );
   // the cable: from the deck sheave down to the near sheave stack, then along to the far stack, a few turns
@@ -533,7 +533,7 @@ export const ArrestEngine: React.FC<{ x0: number; x1: number; z: number; ram: nu
         </mesh>
       ))}
       {[x0 - 2.2, x1 + 2.2].map((sx) => [0, 1, 2].map((i) => sheaveAt(sx, i)))}
-      {path.slice(0, -1).map((p, i) => <Rod key={i} a={p} b={path[i + 1]!} r={wireR} m={runK > 0.3 && wireR > 0.05 ? glow("#9aa0a6", "#ffcf3a", runK * 0.5) : wire} />)}
+      {path.slice(0, -1).map((p, i) => <Rod key={i} a={p} b={path[i + 1]!} r={wireR} m={wireR > 0.05 ? glow("#c9a227", "#ffcf3a", 0.45 + 0.4 * runK) : wire} />)}
       {runK > 0.02 && dots.map((d, i) => <mesh key={`d${i}`} position={d} material={basic("#ffcf3a", runK)}><sphereGeometry args={[0.11, 8, 6]} /></mesh>)}
     </group>
   );
