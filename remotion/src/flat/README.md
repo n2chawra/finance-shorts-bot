@@ -254,6 +254,7 @@ establishing or payoff moment. Nothing here changes `WorldMap` or any older piec
 
 | Piece | What it draws | For |
 |---|---|---|
+| `landNeighbours`, `colourMap`, `stuckAt` (`colouring.ts`) | map colouring from the Natural Earth topology: which countries share a land border (shared arcs, 50m), a colouring in at most `n` colours with no two neighbours alike (backtracking, deterministic; `fixed` pins colours), and the plain "next free crayon" run that returns where it jams and who blocks it; a beat paints the result with `WorldMap` `colors` (v-20261223-11) |
 | `Choropleth` (`choropleth.tsx`) | every country of a table filled by its bin's colour, swept in on `k` (`sweep` west/east/north/south or a point), `focus` + `dim` to pick some out, `hit`, `out`; frame it on one region | your_country only |
 | `Legend` | the table's bins (or categories) with Python's labels on a card, rows dropping in on `k`, `hi` a row | your_country only |
 | `FindYours`, `findYoursCamera`, `REGION_TOUR`, `regionOf` | the find-yours map as close regional shots (North and South America, Europe, Africa, West and South Asia, East Asia, Oceania; `establish` adds a brief whole world at each end), each region's `callouts` popping up with flag, name and value while the camera holds | your_country only |
