@@ -1,6 +1,6 @@
 {
  "note": "Written by python -m generator.impact (improver, nightly). weeks: Shorts by IST publish week; stayedToWatch = engaged views / views (did not swipe away); changes: Shorts 14 days before vs after each landed change (sameWeek = other changes within 3 days, so effects mix).",
- "updatedAt": "2026-12-21T16:12:33+00:00",
+ "updatedAt": "2026-12-22T15:53:04+00:00",
  "weeks": [
   {
    "week": "2026-11-23",
@@ -99,7 +99,7 @@
      "title": "This Bridge Pillar Sinks on Purpose: Narmada Bullet Train Bridge (3D Animation)",
      "day": "2026-12-07",
      "views48h": 1690,
-     "avgViewPct": 57.7,
+     "avgViewPct": 57.6,
      "stayedToWatch": 0.551
     },
     {
@@ -139,7 +139,7 @@
      "title": "Cannula की सुई निकल गई, फिर हाथ में क्या रह गया? (3D)",
      "day": "2026-12-11",
      "views48h": 362,
-     "avgViewPct": 46.4,
+     "avgViewPct": 46.1,
      "stayedToWatch": 0.448
     },
     {
@@ -147,7 +147,7 @@
      "title": "Mumbai-Pune Expressway: bina police ke challan kaise aata hai? (3D)",
      "day": "2026-12-10",
      "views48h": 295,
-     "avgViewPct": 41.6,
+     "avgViewPct": 41.7,
      "stayedToWatch": 0.487
     },
     {
@@ -162,11 +162,11 @@
   },
   {
    "week": "2026-12-14",
-   "n": 8,
+   "n": 10,
    "medianViews48h": 1202.5,
-   "avgViewPct": 56.0,
-   "stayedToWatch": 0.515,
-   "avgViewSec": 21.8,
+   "avgViewPct": 55.4,
+   "stayedToWatch": 0.518,
+   "avgViewSec": 21.5,
    "videos": [
     {
      "id": "v-20261215-71",
@@ -188,16 +188,24 @@
      "id": "v-20261217-71",
      "title": "Amul का दूध हर पैकेट में एक जैसा कैसे? (3D)",
      "day": "2026-12-17",
-     "views48h": 1371,
-     "avgViewPct": 63.5,
+     "views48h": 1369,
+     "avgViewPct": 62.6,
      "stayedToWatch": 0.523
+    },
+    {
+     "id": "v-20261218-72",
+     "title": "Gabbar ki revolver teen baar 'click' kyun hui? Sholay ka sach (3D)",
+     "day": "2026-12-18",
+     "views48h": 1239,
+     "avgViewPct": 52.5,
+     "stayedToWatch": 0.492
     },
     {
      "id": "v-20261216-72",
      "title": "Goli ki awaaz baad mein kyun aati hai, film se ulta? (3D)",
      "day": "2026-12-16",
      "views48h": 1206,
-     "avgViewPct": 54.5,
+     "avgViewPct": 54.4,
      "stayedToWatch": 0.514
     },
     {
@@ -213,29 +221,45 @@
      "title": "Splendor का इंजन चार में से तीन बार धक्का ही नहीं देता! (3D)",
      "day": "2026-12-17",
      "views48h": 1172,
-     "avgViewPct": 41.1,
+     "avgViewPct": 41,
      "stayedToWatch": 0.596
     },
     {
-     "id": "v-20261214-72",
-     "title": "Zameen par khade Tejas se bhi pilot kaise bach nikalta hai? (3D)",
-     "day": "2026-12-14",
-     "views48h": 1041,
-     "avgViewPct": 43.3,
-     "stayedToWatch": 0.613
-    },
-    {
-     "id": "v-20261216-71",
-     "title": "Siachen par jawan ke kapde garmi banate hi nahi. Phir? (3D)",
-     "day": "2026-12-16",
-     "views48h": 30,
-     "avgViewPct": 43.5,
-     "stayedToWatch": 0.182
+     "id": "v-20261218-71",
+     "title": "BrahMos ke engine mein pankha hi nahi, phir hawa kaise kheenchta hai? (3D)",
+     "day": "2026-12-18",
+     "views48h": 1063,
+     "avgViewPct": 53.8,
+     "stayedToWatch": 0.57
     }
    ]
   }
  ],
  "changes": [
+  {
+   "id": "2026-12-21-prune-off-mix-topics",
+   "area": "pipeline",
+   "status": "adopted",
+   "day": "2026-12-21",
+   "description": "prune-feed parks unused topics whose every format has mix 0 or sits outside its lanes/fame into research/off-mix-topics.json before the 30-topic cap, so they never push a usable topic out; a parked topic returns to the feed once the owner reopens its format.",
+   "before": {
+    "n": 19,
+    "medianViews48h": 1206,
+    "avgViewPct": 53.1,
+    "stayedToWatch": 0.52,
+    "avgViewSec": 21.0
+   },
+   "after": {
+    "n": 0,
+    "medianViews48h": null,
+    "avgViewPct": null,
+    "stayedToWatch": null,
+    "avgViewSec": null
+   },
+   "afterVideos": [],
+   "viewsRatio": null,
+   "sameWeek": 0
+  },
   {
    "id": "2026-12-01-no-whoosh-on-match",
    "area": "sound",
@@ -262,7 +286,7 @@
      "title": "This Bridge Pillar Sinks on Purpose: Narmada Bullet Train Bridge (3D Animation)",
      "day": "2026-12-07",
      "views48h": 1690,
-     "avgViewPct": 57.7,
+     "avgViewPct": 57.6,
      "stayedToWatch": 0.551
     },
     {

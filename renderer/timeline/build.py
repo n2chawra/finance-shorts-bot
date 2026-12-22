@@ -772,8 +772,13 @@ def directed_problems(b: "Beat", where: str) -> list[str]:
             if not isinstance(mo, dict) or not isinstance(mo.get("what"), str) or not mo["what"].strip():
                 out.append(f"{where}: every moment says `what` changes")
                 break
-            if not isinstance(mo.get("at"), str) or mo["at"] not in b.events:   # a list or dict `at` raised TypeError
-                out.append(f"{where}: moment at {mo.get('at')!r} is not one of this beat's events (name the word in `events` first)")
+            if not isinstance(mo.get("at"), str):   # a list or dict `at` raised TypeError; a missing one read "moment at None"
+                got = f"`at` is {mo['at']!r}" if "at" in mo else f"keys {', '.join(sorted(mo))}"
+                out.append(f"{where}: moment {mo['what'][:40]!r} has no `at` ({got}), so it is not one of this beat's events; "
+                           f"set `at` to one of: {', '.join(b.events) or 'none yet: name the word in `events` first'}")
+                break
+            if mo["at"] not in b.events:
+                out.append(f"{where}: moment at {mo['at']!r} is not one of this beat's events (name the word in `events` first)")
                 break
     return out
 

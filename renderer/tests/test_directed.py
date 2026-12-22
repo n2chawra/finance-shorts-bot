@@ -251,3 +251,16 @@ def test_a_long_video_is_not_the_same_marks_again_and_again() -> None:
     assert craft.repeat_problems({**long, "beats": [directed(i, "medium", f"place{i}", i * 4, moments=marks[:1] + acts) for i in range(12)]}) == []
     assert craft.repeat_problems({**long, "format": "short"}) == []                                 # Shorts are judged by the animator
     assert craft.is_mark({"what": "the Oder draws itself north"}) and not craft.is_mark({"what": "the crowd cheers"})
+
+
+def test_a_moment_without_at_says_what_it_got_and_which_words_it_may_name() -> None:
+    """2026-12-22: "moment at None is not one of this beat's events" hit 5 videos in two weeks; the note now
+    names the keys the moment had (a `sec` instead of `at`) and the beat's events to pick from."""
+    s = reference()
+    events = list(s["beats"][1]["events"])
+    s["beats"][1]["params"] = {**s["beats"][1]["params"], "moments": [{"sec": 1.2, "what": "the door opens"}]}
+    with pytest.raises(ValueError) as e:
+        tb.check_script(s)
+    msg = str(e.value)
+    assert "None" not in msg and "keys sec, what" in msg and "the door opens" in msg
+    assert all(ev in msg for ev in events)
