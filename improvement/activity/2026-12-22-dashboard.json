@@ -1,0 +1,13 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-22",
+  "startedAt": "2026-12-22T16:31:50Z",
+  "finishedAt": "2026-12-22T16:52:13Z",
+  "summary": "Bug hunt on all six live channels: everything passes. Fixed one bug: paused channels' Queue and Calendar said they were still in setup.",
+  "decision": "acted",
+  "why": "tsc, lint, build and 200 smoke tests pass; 216 page loads across 6 channels had no errors. Craze & Crash and Disaster Desk are paused but their Queue read 'uploads start at Launch' and their Calendar 'This channel is in setup'.",
+  "findings": [{"title": "Paused channels read as in setup", "detail": "Queue and Calendar treated any channel that isn't active as one in setup."}],
+  "changes": [{"title": "Paused channels say they are paused on Queue and Calendar", "detail": "d609c97, with a smoke test for both pages.", "branch": "agent/dashboard/2026-12-22"}],
+  "nextCheck": "2026-12-23",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-22.md"}]
+}
