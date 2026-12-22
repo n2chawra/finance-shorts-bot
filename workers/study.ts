@@ -13,9 +13,10 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { type Prisma, PrismaClient } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 
+import { newPrisma } from "./lib/db.ts";
 import { FREE_MODELS, GeminiUnavailable, generate, parseJson } from "./lib/gemini.ts";
 import { remapChannel } from "./remap-rules.ts";
 import { type Measures, type Sheet, SHEET_PROMPT, SHEET_VERSION, SHEET_SCHEMA, cleanSheet, gapReport, measures, measuresFromTimeline } from "./lib/sheets.ts";
@@ -125,13 +126,15 @@ async function sheetOf(key: string, youtubeId: string, long: boolean, note: stri
 async function main() {
   const key = process.env.GEMINI_API_KEY ?? "";
   if (!key || !process.env.DATABASE_URL) { console.log("GEMINI_API_KEY or DATABASE_URL is not set: nothing to do"); return; }
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   try {
     const stuck = new Date(Date.now() - 45 * 60_000);
     const todo = await prisma.study.findMany({
       // a study for a channel being deleted is left alone: delete-channel.yml removes it with the channel
       where: { OR: [{ status: "queued" }, { status: "watching", createdAt: { lt: stuck } }, { status: "failed", error: { contains: BUSY_FAILURE } }], forChannel: { status: { in: ["active", "paused", "setup", "review"] } } },
-      include: { video: { select: { id: true, title: true, format: true, upload: { select: { youtubeId: true } } } } },
+      // never the report (~7 KB a study), here or after a write (egress, 2026-12-22)
+      select: { id: true, youtubeId: true, title: true, channel: true, note: true, matchedBy: true, error: true, channelId: true,
+        video: { select: { id: true, title: true, format: true, upload: { select: { youtubeId: true } } } } },
       orderBy: { createdAt: "asc" }, take: PER_RUN,
     });
     console.log(`${todo.length} studies waiting`);
@@ -141,7 +144,7 @@ async function main() {
       if (Date.now() - started > RUN_BUDGET_MS) { console.log("run time used up: the rest wait for the next run"); break; }
       process.env.CHANNEL = s.channelId;   // every path below is the study's own channel
       touched.add(s.channelId);
-      await prisma.study.update({ where: { id: s.id }, data: { status: "watching", error: null } });
+      await prisma.study.update({ where: { id: s.id }, data: { status: "watching", error: null }, select: { id: true } });
       try {
         const theirs = await sheetOf(key, s.youtubeId, false, s.note);
         // no title match: the channel's latest published Short, so every study is measured against us
@@ -183,7 +186,7 @@ async function main() {
           rules: fresh.map((r) => ({ id: r.id, name: r.name, area: r.area, when: r.when, how: r.how, kit: r.kit, from: rules.find((m) => m.id === r.id)?.from ?? r.from })), build,
         };
         writeJson(path.join(studyDir(), `${s.id}.json`), report);
-        await prisma.study.update({ where: { id: s.id }, data: { status: "done", doneAt: new Date(), report: JSON.parse(JSON.stringify(report)) as Prisma.InputJsonValue } });
+        await prisma.study.update({ where: { id: s.id }, data: { status: "done", doneAt: new Date(), report: JSON.parse(JSON.stringify(report)) as Prisma.InputJsonValue }, select: { id: true } });
         console.log(`${s.id}: learned (${applied.writer.length} for the writer, ${fresh.length} rules${added.length ? `, test ${added.map((c) => c.id).join(" + ")}` : ""})`);
       } catch (e) {
         const quota = e instanceof GeminiUnavailable && e.quota;
@@ -194,7 +197,7 @@ async function main() {
           : busy ? `Gemini was busy (${BUSY_FAILURE}) on ${tries} run${tries === 1 ? "" : "s"}${retry ? "; it tries again at the next run" : ", so it gave up: add the link again later"}`
           : `Gemini couldn't watch it: ${String(e).split("\n").slice(0, 2).join(" ").slice(0, 300)}`;
         // out of quota or busy: back in the queue for the next run; anything else: failed, with the reason on the page
-        await prisma.study.update({ where: { id: s.id }, data: { status: retry ? "queued" : "failed", error: why } });
+        await prisma.study.update({ where: { id: s.id }, data: { status: retry ? "queued" : "failed", error: why }, select: { id: true } });
         console.error(`${s.id}: ${why}`);
         if (quota || busy) break;   // Gemini is out or busy for everyone: the rest wait for the next run
       }

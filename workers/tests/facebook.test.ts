@@ -31,3 +31,13 @@ test("insights fill the stats, shares out of social actions", async () => {
   assert.equal(refreshAfterMs(3_600_000), 7_200_000);
   assert.equal(refreshAfterMs(61 * 86_400_000), null);
 });
+
+test("the database is asked by the same rule of when to read again", async () => {
+  const { refreshAfterMs, refreshAfterSql } = await import("../lib/facebook.ts");
+  const { Prisma } = await import("@prisma/client");
+  const q = refreshAfterSql(Prisma.sql`age`), n = q.values as number[], DAY = 86_400_000;
+  assert.equal(q.sql, `CASE ${n.filter((_, i) => i % 2 === 0).map(() => "WHEN age < ?::float8 THEN ?::float8").join(" ")} END`);
+  const inSql = (age: number) => { for (let i = 0; i < n.length; i += 2) if (age < n[i]!) return n[i + 1]!; return null; };
+  for (const age of [-1, 0, 3 * DAY - 1, 3 * DAY, 14 * DAY - 1, 14 * DAY, 60 * DAY - 1, 60 * DAY]) assert.equal(inSql(age), refreshAfterMs(age), `${age / DAY} days`);
+  assert.deepEqual([refreshAfterMs(3 * DAY - 1), refreshAfterMs(3 * DAY), refreshAfterMs(14 * DAY), refreshAfterMs(60 * DAY)], [DAY / 12, DAY / 3, DAY, null]);
+});

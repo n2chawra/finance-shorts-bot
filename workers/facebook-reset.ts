@@ -12,8 +12,7 @@
  */
 import path from "node:path";
 
-import { PrismaClient } from "@prisma/client";
-
+import { newPrisma } from "./lib/db.ts";
 import { graph, loadConfig, type FbConfig } from "./lib/facebook.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -43,7 +42,7 @@ async function main(): Promise<void> {
   const cfg = loadConfig(ROOT);
   const tokens = JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>;
   const onlyPage = (process.env.FB_PAGE || "").trim();
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   let failed = 0;
   try {
     for (const [slug, page] of Object.entries(cfg.pages)) {

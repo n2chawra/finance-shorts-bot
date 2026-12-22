@@ -18,8 +18,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { PrismaClient } from "@prisma/client";
-
+import { newPrisma } from "./lib/db.ts";
 import { FamilyLabels, type KindSummary, type ScoredVideo } from "./lib/niche.ts";
 import { DAILY_UPLOADS, MARGIN } from "./lib/quota.ts";
 import { UPLOAD_CALLS, familyTrends, firstSecond, recommendCounts, styleTargets, topComments } from "./lib/research.ts";
@@ -36,15 +35,17 @@ async function freeUploads(slug: string): Promise<{ free: number; why: string }>
     const free = limit - 3 * UPLOAD_CALLS;
     return { free, why: `no database: assumed one other channel at 3 Shorts a day (${free} of ${limit} uploads a day free)` };
   }
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   try {
-    const [rows, settings] = await Promise.all([prisma.channel.findMany({ where: { status: "active", NOT: { id: slug } } }), prisma.setting.findMany({ where: { key: { in: ["dailyVideoTarget", "longPerWeek"] } } })]);
+    // the two settings, not the whole of them with the setup history (~10 KB a channel; egress, 2026-12-22)
+    const rows = await prisma.$queryRaw<{ name: string; dailyVideoTarget: number | null; longPerWeek: number | null }[]>`
+      SELECT name, settings->'dailyVideoTarget' AS "dailyVideoTarget", settings->'longPerWeek' AS "longPerWeek" FROM "Channel" WHERE status = 'active' AND id <> ${slug}`;
+    const settings = await prisma.setting.findMany({ where: { key: { in: ["dailyVideoTarget", "longPerWeek"] } } });
     const platform = Object.fromEntries(settings.map((s) => [s.key, Number(s.value)]));
     let used = 0;
     const parts: string[] = [];
     for (const c of rows) {
-      const own = (c.settings ?? {}) as { dailyVideoTarget?: number; longPerWeek?: number };
-      const perDay = own.dailyVideoTarget ?? platform.dailyVideoTarget ?? 3, perWeek = own.longPerWeek ?? platform.longPerWeek ?? 0;
+      const perDay = c.dailyVideoTarget ?? platform.dailyVideoTarget ?? 3, perWeek = c.longPerWeek ?? platform.longPerWeek ?? 0;
       const u = (perDay + (perWeek > 0 ? 1 : 0)) * UPLOAD_CALLS;
       used += u;
       parts.push(`${c.name} ${perDay}/day + ${perWeek}/week = ${u} on a peak day`);

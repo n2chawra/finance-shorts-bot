@@ -108,16 +108,23 @@ export function kindOn(page: FbPage, settings: unknown, kind: "post" | "story"):
 export const MAX_SOCIAL_TRIES = 3;
 /** A row still "posting" this long after its claim is a run that died: Facebook may or may not have the post. */
 export const STALE_CLAIM_MS = 30 * 60_000;
+export type SocialRow = { id: string; state: string; tries: number; claimedAt: Date };
 /**
  * new: never tried. retry: the last try certainly didn't reach the Page. lookup: Facebook may have it, so the Page is
  * read first. wait: another run has it now. done: posted, or out of tries.
  */
-export function actionFor(row: { state: string; tries: number; claimedAt: Date } | null | undefined, now: Date): "new" | "retry" | "lookup" | "wait" | "done" {
+export function actionFor(row: Omit<SocialRow, "id"> | null | undefined, now: Date): "new" | "retry" | "lookup" | "wait" | "done" {
   if (!row) return "new";
   if (row.state === "posted") return "done";
   if (row.state === "unsure") return "lookup";
   if (row.state === "posting") return now.getTime() - row.claimedAt.getTime() >= STALE_CLAIM_MS ? "lookup" : "wait";
   return row.tries < MAX_SOCIAL_TRIES ? "retry" : "done";
+}
+
+/** Whether a Page's run has anything to do: a post whose fate isn't known yet, or a due item that isn't out. `rows` are
+ * the Page's unsettled rows and those of its due items; most hourly runs stop here (egress, 2026-12-22). */
+export function hasWork(due: { id: string }[], rows: SocialRow[], now: Date): boolean {
+  return rows.some((r) => actionFor(r, now) === "lookup") || due.some((x) => !rows.some((r) => r.id === x.id && r.state === "posted"));
 }
 
 /** The items to post now, in slot order: due, passed, switched on, and an answer only with its quiz out (or due just before it). */

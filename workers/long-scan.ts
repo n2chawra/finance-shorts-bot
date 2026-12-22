@@ -9,7 +9,8 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
+import { newPrisma } from "./lib/db.ts";
 import { QuotaKeeper } from "./lib/quota.ts";
 import { ChannelList, SearchList, VideoDetails, durationSec, subscribersOf } from "./lib/market.ts";
 import { tokenOf } from "./lib/channel-auth.ts";
@@ -51,25 +52,19 @@ async function get<T>(token: string, url: string, schema: { parse: (x: unknown) 
   return schema.parse(await res.json());
 }
 
-async function readToken(): Promise<string | null> {
-  if (process.env.DATABASE_URL && process.env.SESSION_SECRET) {
-    const prisma = new PrismaClient();
-    try {
-      const ch = await prisma.channel.findUnique({ where: { id: layout().default } });
-      const t = ch && (ch.status === "active" || ch.status === "paused") ? tokenOf(ch) : null;
-      if (t) return accessToken(t.refreshToken, t.client);
-    } finally {
-      await prisma.$disconnect();
-    }
+async function readToken(prisma: PrismaClient | null): Promise<string | null> {
+  if (prisma && process.env.SESSION_SECRET) {
+    const ch = await prisma.channel.findUnique({ where: { id: layout().default }, select: { id: true, status: true, refreshTokenEnc: true } });
+    const t = ch && (ch.status === "active" || ch.status === "paused") ? tokenOf(ch) : null;
+    if (t) return accessToken(t.refreshToken, t.client);
   }
   return process.env.YT_REFRESH_TOKEN ? accessToken() : null;
 }
 
-async function main(): Promise<void> {
+async function scan(prisma: PrismaClient | null): Promise<void> {
   const outDir = path.resolve(process.argv[2] ?? "long-scan");
-  const token = await readToken();
+  const token = await readToken(prisma);
   if (!token) throw new Error("no YouTube sign-in");
-  const prisma = process.env.DATABASE_URL ? new PrismaClient() : null;
   const keeper = prisma ? await QuotaKeeper.load(prisma) : null;
   const plan = QUERIES.flatMap(([g, q, newest]) => [[g, q, "viewCount"], ...(newest ? [[g, q, "date"]] : [])] as [string, string, string][]);
   // leave 30 searches for tonight's saturation scan and anything else on the same quota day
@@ -117,8 +112,12 @@ async function main(): Promise<void> {
     keeper.record("stats", units);
     await keeper.save();
   }
-  await prisma?.$disconnect();
   console.log(`long scan: ${ids.length} videos, ${searches} searches, ${units} units`);
 }
 
-await main();
+const prisma = process.env.DATABASE_URL ? newPrisma() : null;
+try {
+  await scan(prisma);
+} finally {
+  await prisma?.$disconnect();
+}

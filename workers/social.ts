@@ -21,7 +21,7 @@ import { graph, loadConfig, type FbConfig, type FbPage } from "./lib/facebook.ts
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
 import { notify, resolve } from "./lib/notify.ts";
 import {
-  MAX_SOCIAL_TRIES, NEEDED_SCOPES, PublishError, STALE_CLAIM_MS, actionFor, daysToRead, duePosts, isDue, kindOn, loadDay,
+  MAX_SOCIAL_TRIES, NEEDED_SCOPES, PublishError, STALE_CLAIM_MS, actionFor, daysToRead, duePosts, hasWork, isDue, kindOn, loadDay,
   lookUp, permalinkOf, publishItem, tokenScopes, type SocialItem,
 } from "./lib/social.ts";
 
@@ -148,29 +148,38 @@ async function check(cfg: FbConfig, tokens: Record<string, string>, onlyPage: st
 /** One Page's run: what went wrong (empty when nothing did) and how many items went out. */
 async function runPage(prisma: PrismaClient, cfg: FbConfig, slug: string, page: FbPage, token: string | undefined, now: Date): Promise<{ sent: number; failed: string[]; fileProblems: string[] }> {
   const out = { sent: 0, failed: [] as string[], fileProblems: [] as string[] };
+  const jobs: Job[] = [], fileProblems: string[] = [];
+  for (const day of daysToRead(now)) {
+    try {
+      const f = loadDay(ROOT, slug, day);
+      if (!f) { console.log(`no posts made for ${day}`); continue; }
+      fileProblems.push(...f.problems.map((p) => `The day file of ${day}: ${p}`));
+      jobs.push(...f.items.filter((x) => isDue(x.slot, now)).map((x) => ({ ...x, release: f.release })));
+    } catch (e) { fileProblems.push(`The day file of ${day} can't be read: ${msg(e)}`); }
+  }
+  if (!jobs.length) console.log("Nothing due.");
+
+  // one small look decides whether there is anything to do (lib/social.ts hasWork)
+  const ids = [...new Set(jobs.flatMap((x) => [x.id, ...(x.quizOf ? [x.quizOf] : [])]))];
+  const look = () => prisma.socialPost.findMany({ where: { OR: [{ channelId: slug, state: { in: ["unsure", "posting"] } }, { id: { in: ids } }] }, select: { id: true, state: true, tries: true, claimedAt: true } });
+  let known = await look();
+  if (token && !fileProblems.length && !hasWork(jobs, known, now)) return out;
+
   // only the two switches of Channel.settings (Supabase egress)
   const [ch] = await prisma.$queryRaw<{ status: string; settings: unknown }[]>`
     SELECT status::text AS status, jsonb_build_object('socialPosts', settings->'socialPosts', 'socialStories', settings->'socialStories') AS settings
     FROM "Channel" WHERE id = ${slug}`;
   if (ch?.status !== "active") { console.log(`channel ${ch?.status ?? "missing"}, skipped`); return out; }
   if (!token && !DRY) { out.failed.push(`no token for ${page.name} in FB_PAGE_TOKENS`); return out; }
+  out.fileProblems = fileProblems;
   const target: Target = { slug, cfg, page, token: token ?? "" };
-  if (token) out.failed.push(...(await settle(prisma, target, now)));
-
-  const jobs: Job[] = [];
-  for (const day of daysToRead(now)) {
-    try {
-      const f = loadDay(ROOT, slug, day);
-      if (!f) { console.log(`no posts made for ${day}`); continue; }
-      out.fileProblems.push(...f.problems.map((p) => `The day file of ${day}: ${p}`));
-      jobs.push(...f.items.map((x) => ({ ...x, release: f.release })));
-    } catch (e) { out.fileProblems.push(`The day file of ${day} can't be read: ${msg(e)}`); }
+  if (token && known.some((r) => actionFor(r, now) === "lookup")) {
+    out.failed.push(...(await settle(prisma, target, now)));
+    known = await look();   // a settled item may be tried again now
   }
-  if (!jobs.some((x) => isDue(x.slot, now))) { console.log("Nothing due."); return out; }
 
-  const ids = [...new Set(jobs.flatMap((x) => [x.id, ...(x.quizOf ? [x.quizOf] : [])]))];
-  const rows = new Map((await prisma.socialPost.findMany({ where: { id: { in: ids } }, select: { id: true, state: true, tries: true, claimedAt: true } })).map((r) => [r.id, r]));
-  const posted = new Set([...rows.values()].filter((r) => r.state === "posted").map((r) => r.id));
+  const rows = new Map(known.map((r) => [r.id, r]));
+  const posted = new Set(known.filter((r) => r.state === "posted").map((r) => r.id));
   const { due, skipped } = duePosts(jobs, now, (k) => kindOn(page, ch.settings, k), posted);
   for (const s of skipped) console.log(s);
   for (const x of due) {

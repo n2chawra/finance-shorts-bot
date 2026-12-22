@@ -11,18 +11,20 @@
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 
+import { newPrisma } from "./lib/db.ts";
 import { istDay } from "./lib/publishing.ts";
 import { refreshPublished, youtubeClientConfigured } from "./lib/uploads.ts";
 import { TOKEN_FIX, notify, resolve } from "./lib/notify.ts";
 import { dropPoints, hookHold, spokenBeats } from "./lib/retention.ts";
 import { failKey, statsOutcome } from "./lib/stats-failures.ts";
 import { analyticsStartDay, channelDays } from "./lib/analytics.ts";
-import { DAY_METRICS, TokenError, accessToken, dailyStats, report, retentionCurve } from "./lib/youtube.ts";
+import { DAY_METRICS, TokenError, accessToken, dailyStats, report, retentionCurve, type DayStat, type Retention } from "./lib/youtube.ts";
 import { CHANNEL_ONE, videoFile } from "./lib/channels.ts";
-import { activeChannels, tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
-import { eachLimit, stalestFirst } from "./lib/stats-order.ts";
+import { tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
+import { eachLimit, statsChannels } from "./lib/stats-order.ts";
+import { type RetentionRow, channelDaysSql, retentionSql, videoDaysSql } from "./lib/stats-store.ts";
 
 const DAY_MS = 86_400_000;
 const KEEP_DAYS = 365;       // history fetched and kept per video
@@ -32,6 +34,7 @@ type Run = { channelId: string; key: (k: string) => string; label: string };
 const REFRESHED_KEY = "statsRefreshedAt";
 const FAILING_KEY = "statsFailing";   // what failed last run (lib/stats-failures.ts)
 const PARALLEL = 4;                   // videos read from YouTube Analytics at once (one at a time took ~2.5 min a channel)
+const BATCH = 24;                     // videos saved at once: a run cut short loses at most these
 /** Channel #1 kept the plain setting keys (lib/channel-scopes.ts PLAIN_KEY_CHANNEL). */
 const keyOf = (channelId: string) => (k: string) => (channelId === CHANNEL_ONE ? k : `${k}:${channelId}`);
 
@@ -63,22 +66,31 @@ function beatsOf(channelId: string, videoId: string) {
   }
 }
 
-/** Impressions and click-through per video and day, kept by stats-deep from the Reporting API. */
-async function reachRows(prisma: PrismaClient, channelId: string): Promise<Map<string, { impressions: number; ctr: number }>> {
-  const rows = await prisma.breakdown.findMany({ where: { channelId, scope: "reach", kind: "videoDay" } });
-  return new Map(rows.map((r) => [r.key, { impressions: Math.round(r.views), ctr: r.share }]));
+type Listed = { videoId: string; youtubeId: string; publishAt: Date; format: string; durationSec: number };
+type Read = RetentionRow & { days: DayStat[] };
+
+/** Saves what was read of some videos. If the database refuses the batch, one video at a time: a bad number costs only its own video. */
+async function saveVideos(prisma: PrismaClient, channelId: string, read: Read[], errors: string[]): Promise<number> {
+  if (!read.length) return 0;
+  try {
+    await prisma.$executeRaw(videoDaysSql(channelId, read));
+    await prisma.$executeRaw(retentionSql(read, new Date()));
+    return read.reduce((n, v) => n + v.days.length, 0);
+  } catch (e) {
+    if (read.length === 1) { errors.push(`${read[0]!.videoId}: ${e instanceof Error ? e.message : e}`); return 0; }
+    let rows = 0;
+    for (const v of read) rows += await saveVideos(prisma, channelId, [v], errors);
+    return rows;
+  }
 }
 
 /** Every channel with stats (active or paused) in turn; one failing channel doesn't stop the others. */
 async function main(): Promise<void> {
   if (!youtubeClientConfigured()) return;
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   const failures: string[] = [];
   try {
-    const channels = await activeChannels(prisma, true);
-    const stamps = await prisma.setting.findMany({ where: { key: { in: channels.map((c) => keyOf(c.id)(REFRESHED_KEY)) } } });
-    const stamp = new Map(stamps.map((r) => [r.key, typeof r.value === "string" ? r.value : null]));
-    for (const ch of stalestFirst(channels, (id) => stamp.get(keyOf(id)(REFRESHED_KEY)))) {
+    for (const ch of await statsChannels(prisma, (id) => keyOf(id)(REFRESHED_KEY))) {
       const run: Run = { channelId: ch.id, key: keyOf(ch.id), label: ch.id === CHANNEL_ONE ? "" : `${ch.name}: ` };
       const refreshToken = tokenOf(ch);
       if (!refreshToken) { console.log(`::notice::${ch.id} is not connected to YouTube yet.`); continue; }
@@ -113,62 +125,55 @@ async function statsChannel(prisma: PrismaClient, run: Run, refreshToken: Channe
     const refreshed = await refreshPublished(prisma, token, new Date(), channelId);
     const yesterday = istDay(new Date(Date.now() - DAY_MS));
     const earliest = istDay(new Date(Date.now() - KEEP_DAYS * DAY_MS));
-    const uploads = await prisma.upload.findMany({ where: { youtubeId: { not: null }, state: { in: ["scheduled", "published"] }, video: { deletedAt: null, channelId } }, include: { video: { select: { format: true, durationSec: true } } } });
+    const uploads = await prisma.$queryRaw<Listed[]>`
+      SELECT v.id AS "videoId", u."youtubeId", u."publishAt", v.format, v."durationSec" FROM "Upload" u JOIN "Video" v ON v.id = u."videoId"
+      WHERE v."channelId" = ${channelId} AND v."deletedAt" IS NULL AND u."youtubeId" IS NOT NULL AND u.state IN ('scheduled', 'published')`;
     let rows = 0;
     const errors: string[] = [];
-    const reach = await reachRows(prisma, channelId);
     // the channel's own day totals, all formats and per format
     try {
       const from = istDay(new Date(Date.now() - KEEP_DAYS * DAY_MS));
       const all = await report(token, { startDate: from, endDate: yesterday, dimensions: "day", metrics: DAY_METRICS, sort: "day" });
       // YouTube rejects videosAddedToPlaylists split by content type (2026-11-03), so the per-format days go without it
       const split = await report(token, { startDate: from, endDate: yesterday, dimensions: "day,creatorContentType", metrics: DAY_METRICS.replace(",videosAddedToPlaylists", ""), sort: "day" });
-      const data = channelDays(all, split);
-      await prisma.$transaction([prisma.channelDay.deleteMany({ where: { channelId } }), prisma.channelDay.createMany({ data: data.map(({ day, ...m }) => ({ channelId, day: new Date(`${day}T00:00:00Z`), ...m })) })]);
+      await prisma.$executeRaw(channelDaysSql(channelId, channelDays(all, split)));
     } catch (e) {
       errors.push(`channel totals: ${e instanceof Error ? e.message : e}`);
     }
-    await eachLimit(uploads, PARALLEL, async (u) => {
-      const start = [analyticsStartDay(u.publishAt), earliest].sort().at(-1)!;
-      if (start > yesterday) return;
-      try {
-        const days = await dailyStats(token, u.youtubeId!, start, yesterday);
-        // replace this video's history in one go: every stored row is fresh after the run
-        await prisma.$transaction([
-          prisma.videoStat.deleteMany({ where: { uploadId: u.id } }),
-          prisma.videoStat.createMany({
-            data: days.map(({ day, ...m }) => ({ uploadId: u.id, day: new Date(`${day}T00:00:00Z`), ...m, impressions: reach.get(`${u.youtubeId}|${day}`)?.impressions ?? null, ctr: reach.get(`${u.youtubeId}|${day}`)?.ctr ?? null })),
-          }),
-        ]);
-        rows += days.length;
-        // the retention curve and the hook score from it (empty until YouTube has enough views). YouTube
-        // answers some videos' curve with "Internal error" (seen 2026-10-19): that video simply has no
-        // hook score this run; it never fails the daily numbers above
-        const { curve, relative } = await retentionCurve(token, u.youtubeId!, start, yesterday).catch((e: unknown) => {
-          console.log(`no retention curve for ${u.videoId}: ${e instanceof Error ? e.message : e}`);
-          return { curve: [] as [number, number][], relative: [] as [number, number][] };
-        });
-        const format = u.video.format === "long" ? "long" : "short";
-        const drops = dropPoints(curve, u.video.durationSec, beatsOf(channelId, u.videoId));
-        await prisma.upload.update({ where: { id: u.id }, data: {
-          retention: curve.length ? curve : Prisma.DbNull, relRetention: relative.length ? relative : Prisma.DbNull,
-          drops: drops.length ? drops : Prisma.DbNull, hookHold: hookHold(curve, u.video.durationSec, format), retentionAt: new Date(),
-        } });
-      } catch (e) {
-        errors.push(`${u.videoId}: ${e instanceof Error ? e.message : e}`);
-      }
-    });
+    for (let i = 0; i < uploads.length; i += BATCH) {
+      const read: Read[] = [];
+      await eachLimit(uploads.slice(i, i + BATCH), PARALLEL, async (u) => {
+        const start = [analyticsStartDay(u.publishAt), earliest].sort().at(-1)!;
+        if (start > yesterday) return;
+        try {
+          const days = await dailyStats(token, u.youtubeId, start, yesterday);
+          // the retention curve and the hook score from it (empty until YouTube has enough views). YouTube
+          // answers some videos' curve with "Internal error" (seen 2026-10-19): that video simply has no
+          // hook score this run; it never fails the daily numbers above
+          const { curve, relative } = await retentionCurve(token, u.youtubeId, start, yesterday).catch((e: unknown): Retention => {
+            console.log(`no retention curve for ${u.videoId}: ${e instanceof Error ? e.message : e}`);
+            return { curve: [], relative: [] };
+          });
+          const drops = dropPoints(curve, u.durationSec, beatsOf(channelId, u.videoId));
+          read.push({ videoId: u.videoId, days, retention: curve.length ? curve : null, relRetention: relative.length ? relative : null,
+            drops: drops.length ? drops : null, hookHold: hookHold(curve, u.durationSec, u.format === "long" ? "long" : "short") });
+        } catch (e) {
+          errors.push(`${u.videoId}: ${e instanceof Error ? e.message : e}`);
+        }
+      });
+      rows += await saveVideos(prisma, channelId, read, errors);
+    }
     await prisma.videoStat.deleteMany({ where: { day: { lt: new Date(`${earliest}T00:00:00Z`) }, upload: { video: { channelId } } } });
     // a single passing failure is not worth an email: fail (and notify) only when the same thing failed in the
     // previous run too, or when a large share of the videos failed at once
     const failing = errors.map(failKey);
     const prevRow = await prisma.setting.findUnique({ where: { key: run.key(FAILING_KEY) } });
     const prev = Array.isArray(prevRow?.value) ? (prevRow.value as string[]) : [];
-    await prisma.setting.upsert({ where: { key: run.key(FAILING_KEY) }, update: { value: failing }, create: { key: run.key(FAILING_KEY), value: failing } });
+    await prisma.setting.upsert({ where: { key: run.key(FAILING_KEY) }, update: { value: failing }, create: { key: run.key(FAILING_KEY), value: failing }, select: { key: true } });
     const outcome = statsOutcome(failing, prev, uploads.length);
     if (outcome !== "serious") {
       const now = new Date().toISOString();
-      await prisma.setting.upsert({ where: { key: run.key(REFRESHED_KEY) }, update: { value: now }, create: { key: run.key(REFRESHED_KEY), value: now } });
+      await prisma.setting.upsert({ where: { key: run.key(REFRESHED_KEY) }, update: { value: now }, create: { key: run.key(REFRESHED_KEY), value: now }, select: { key: true } });
     }
     console.log(JSON.stringify({ uploads: uploads.length, statRows: rows, through: yesterday, ...refreshed, errors }, null, 2));
     if (outcome === "serious") {

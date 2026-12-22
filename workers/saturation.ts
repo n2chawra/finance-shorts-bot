@@ -12,8 +12,9 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 
+import { newPrisma } from "./lib/db.ts";
 import { QuotaKeeper } from "./lib/quota.ts";
 import { ChannelList, SearchList, VideoDetails, durationSec, subscribersOf } from "./lib/market.ts";
 import { FeedTopic, MAX_SEARCHES, type Verdict, dueTopics, judge, promoTopics, queryOf, roundRobin, stopsRun } from "./lib/saturation.ts";
@@ -67,16 +68,11 @@ function feedOf(slug: string): { topics: FeedTopic[]; used: Set<string> } {
   return { topics: [...seen.values(), ...promos], used };
 }
 
-async function readToken(): Promise<string | null> {
-  if (process.env.DATABASE_URL && process.env.SESSION_SECRET) {
-    const prisma = new PrismaClient();
-    try {
-      const ch = await prisma.channel.findUnique({ where: { id: layout().default } });
-      const t = ch && (ch.status === "active" || ch.status === "paused") ? tokenOf(ch) : null;
-      if (t) return accessToken(t.refreshToken, t.client);
-    } finally {
-      await prisma.$disconnect();
-    }
+async function readToken(prisma: PrismaClient | null): Promise<string | null> {
+  if (prisma && process.env.SESSION_SECRET) {
+    const ch = await prisma.channel.findUnique({ where: { id: layout().default }, select: { id: true, status: true, refreshTokenEnc: true } });
+    const t = ch && (ch.status === "active" || ch.status === "paused") ? tokenOf(ch) : null;
+    if (t) return accessToken(t.refreshToken, t.client);
   }
   return process.env.YT_REFRESH_TOKEN ? accessToken() : null;
 }
@@ -98,10 +94,10 @@ async function check(token: string, t: FeedTopic, language: string, now: Date): 
 async function main(): Promise<void> {
   if (!youtubeClientConfigured()) return;
   const now = new Date();
-  const token = await readToken();
-  if (!token) return void console.log("::notice::No YouTube sign-in to read with. Nothing to do.");
-  const prisma = process.env.DATABASE_URL ? new PrismaClient() : null;
+  const prisma = process.env.DATABASE_URL ? newPrisma() : null;
   try {
+    const token = await readToken(prisma);
+    if (!token) return void console.log("::notice::No YouTube sign-in to read with. Nothing to do.");
     const keeper = prisma ? await QuotaKeeper.load(prisma) : null;
     const budget = Math.max(0, Math.min(MAX_SEARCHES, keeper ? keeper.searchesLeft : MAX_SEARCHES));
     const channels = activeChannels();

@@ -20,7 +20,8 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
+import { newPrisma } from "./lib/db.ts";
 import { COST, QuotaKeeper } from "./lib/quota.ts";
 
 import { ChannelList, CommentThreads, LongTopic, type MarketConfig, SearchList, THUMB_REFS, type TopicRefs, VideoDetails, channelMarket, dueTopics, keepRefs, marketChannels, parsePrevRefs, pickRefs, planSearches, rankMarket, subscribersOf } from "./lib/market.ts";
@@ -103,41 +104,31 @@ async function thumbRefs(token: string, cfg: MarketConfig, now: Date, prevDir: s
   return out;
 }
 
-async function comments(token: string, now: Date, slug: string) {
-  if (!process.env.DATABASE_URL) return [];
-  const prisma = new PrismaClient();
-  try {
-    const uploads = await prisma.upload.findMany({
-      // this channel's videos only, next to its own market scan
-      where: { youtubeId: { not: null }, video: { deletedAt: null, channelId: slug }, publishAt: { gte: new Date(now.getTime() - 14 * DAY_MS), lte: now } },   // 14 days: each video costs a unit
-      include: { video: { select: { id: true, title: true, format: true } } },
-    });
-    const out = [];
-    for (const u of uploads) {
-      const params = new URLSearchParams({ part: "snippet", videoId: u.youtubeId!, order: "relevance", maxResults: "30", textFormat: "plainText" });
-      const threads = await get(token, `${API}/commentThreads?${params}`, CommentThreads).catch(() => ({ items: [] }));   // comments off: none
-      if (!threads.items.length) continue;
-      out.push({ id: u.video.id, title: u.video.title, format: u.video.format,
-        comments: threads.items.map((t) => { const c = t.snippet.topLevelComment.snippet; return { text: c.textOriginal.slice(0, 500), likes: c.likeCount, at: c.publishedAt }; }) });
-    }
-    return out;
-  } finally {
-    await prisma.$disconnect();
+async function comments(prisma: PrismaClient | null, token: string, now: Date, slug: string) {
+  if (!prisma) return [];
+  const uploads = await prisma.upload.findMany({
+    // this channel's videos only, next to its own market scan
+    where: { youtubeId: { not: null }, video: { deletedAt: null, channelId: slug }, publishAt: { gte: new Date(now.getTime() - 14 * DAY_MS), lte: now } },   // 14 days: each video costs a unit
+    select: { youtubeId: true, video: { select: { id: true, title: true, format: true } } },   // not the retention curves, ~5 KB a video (egress, 2026-12-22)
+  });
+  const out = [];
+  for (const u of uploads) {
+    const params = new URLSearchParams({ part: "snippet", videoId: u.youtubeId!, order: "relevance", maxResults: "30", textFormat: "plainText" });
+    const threads = await get(token, `${API}/commentThreads?${params}`, CommentThreads).catch(() => ({ items: [] }));   // comments off: none
+    if (!threads.items.length) continue;
+    out.push({ id: u.video.id, title: u.video.title, format: u.video.format,
+      comments: threads.items.map((t) => { const c = t.snippet.topLevelComment.snippet; return { text: c.textOriginal.slice(0, 500), likes: c.likeCount, at: c.publishedAt }; }) });
   }
+  return out;
 }
 
 /** The default channel's stored sign-in (it reads public data too, on the same project quota), else the
  * YT_REFRESH_TOKEN secret's. */
-async function readToken(): Promise<string | null> {
-  if (process.env.DATABASE_URL && process.env.SESSION_SECRET) {
-    const prisma = new PrismaClient();
-    try {
-      const ch = await prisma.channel.findUnique({ where: { id: layout().default } });
-      const t = ch && (ch.status === "active" || ch.status === "paused") ? tokenOf(ch) : null;
-      if (t) return accessToken(t.refreshToken, t.client);
-    } finally {
-      await prisma.$disconnect();
-    }
+async function readToken(prisma: PrismaClient | null): Promise<string | null> {
+  if (prisma && process.env.SESSION_SECRET) {
+    const ch = await prisma.channel.findUnique({ where: { id: layout().default }, select: { id: true, status: true, refreshTokenEnc: true } });
+    const t = ch && (ch.status === "active" || ch.status === "paused") ? tokenOf(ch) : null;
+    if (t) return accessToken(t.refreshToken, t.client);
   }
   return process.env.YT_REFRESH_TOKEN ? accessToken() : null;
 }
@@ -174,10 +165,10 @@ async function main(): Promise<void> {
   const now = new Date();
   const cfgs = channelConfigs();
   if (!cfgs.length) return void console.log("::notice::No active channel has a market.json. Nothing to do.");
-  const token = await readToken();
-  if (!token) return void console.log("::notice::No YouTube sign-in to read with (the default channel isn't connected and YT_REFRESH_TOKEN is not set). Nothing to do.");
-  const prisma = process.env.DATABASE_URL ? new PrismaClient() : null;
+  const prisma = process.env.DATABASE_URL ? newPrisma() : null;
   try {
+    const token = await readToken(prisma);
+    if (!token) return void console.log("::notice::No YouTube sign-in to read with (the default channel isn't connected and YT_REFRESH_TOKEN is not set). Nothing to do.");
     const keeper = prisma ? await QuotaKeeper.load(prisma) : null;
     const left = keeper ? keeper.searchesLeft : Number.POSITIVE_INFINITY;
     const { scan, skipped } = planSearches(cfgs, left, THUMB_REFS.perDay);
@@ -195,7 +186,7 @@ async function main(): Promise<void> {
       if (scan.includes(slug)) {
         try {
           const m = await market(token, cfg, now);
-          const c = await comments(token, now, slug);
+          const c = await comments(prisma, token, now, slug);
           write(`${slug}/market.json`, { channel: slug, ...m });
           write(`${slug}/comments.json`, { channel: slug, videos: c });
           scanned.push(slug);

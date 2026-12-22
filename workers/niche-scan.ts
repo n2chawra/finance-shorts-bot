@@ -19,9 +19,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
+import { newPrisma } from "./lib/db.ts";
 import { DAY_MS, FamilyLabels, type ScanChannel, type ScanVideo, isoSeconds, kindOf, parseChannelRef, rankFamilies, score, summarise } from "./lib/niche.ts";
 import { COST, QuotaKeeper } from "./lib/quota.ts";
 import { layout } from "./lib/channels.ts";
@@ -180,19 +181,15 @@ export async function scan(slug: string, req: ScanRequest, auth: Auth, quota: Qu
   return { kept, raw };
 }
 
-async function requestFor(slug: string): Promise<ScanRequest> {
+async function requestFor(slug: string, prisma: PrismaClient | null): Promise<ScanRequest> {
   const file = path.join(researchDir(slug), "scan-request.json");
   if (existsSync(file)) return ScanRequest.parse(JSON.parse(readFileSync(file, "utf8")));
-  if (!process.env.DATABASE_URL) throw new Error(`no ${file} and no DATABASE_URL to read the channel's request from`);
-  const prisma = new PrismaClient();
-  try {
-    const ch = await prisma.channel.findUnique({ where: { id: slug } });
-    const r = ((ch?.settings ?? {}) as { request?: { niche?: string; references?: string[] } }).request;
-    if (!r) throw new Error(`channel ${slug} has no Add-channel request`);
-    return ScanRequest.parse({ niche: r.niche ?? "", references: r.references ?? [], queries: r.niche ? [r.niche] : [] });
-  } finally {
-    await prisma.$disconnect();
-  }
+  if (!prisma) throw new Error(`no ${file} and no DATABASE_URL to read the channel's request from`);
+  // only the request: a channel's settings also hold its whole setup history, ~10 KB (egress, 2026-12-22)
+  const [ch] = await prisma.$queryRaw<{ request: { niche?: string; references?: string[] } | null }[]>`SELECT settings->'request' AS request FROM "Channel" WHERE id = ${slug}`;
+  const r = ch?.request;
+  if (!r) throw new Error(`channel ${slug} has no Add-channel request`);
+  return ScanRequest.parse({ niche: r.niche ?? "", references: r.references ?? [], queries: r.niche ? [r.niche] : [] });
 }
 
 /** Rank Claude's topic labels by the scan's numbers: research/families.json. */
@@ -214,18 +211,16 @@ async function main(): Promise<void> {
   }
   const slug = a;
   if (!slug || !/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) throw new Error("usage: niche-scan <slug> [rawDir]");
-  const req = await requestFor(slug);
-  let prisma: PrismaClient | null = null, quota: QuotaKeeper | null = null;
-  if (process.env.DATABASE_URL) {
-    prisma = new PrismaClient();
-    quota = await QuotaKeeper.load(prisma);
-  }
+  const prisma = process.env.DATABASE_URL ? newPrisma() : null;
+  let quota: QuotaKeeper | null = null;
   try {
+    const req = await requestFor(slug, prisma);
+    if (prisma) quota = await QuotaKeeper.load(prisma);
     let auth: Auth;
     if (process.env.YT_API_KEY) auth = { key: process.env.YT_API_KEY };
     else {
       // channel #1's sign-in reads public data too (youtube.readonly), on the same project quota
-      const ch = prisma ? await prisma.channel.findUnique({ where: { id: layout().default } }) : null;
+      const ch = prisma ? await prisma.channel.findUnique({ where: { id: layout().default }, select: { id: true, refreshTokenEnc: true } }) : null;
       const t = ch ? tokenOf(ch) : null;
       if (!t) throw new Error("no YT_API_KEY and no stored sign-in to read YouTube with");
       auth = { bearer: await accessToken(t.refreshToken, t.client) };
@@ -247,8 +242,7 @@ async function main(): Promise<void> {
       shorts: { videos: s.videos, medianViews90d: s.medianViews90d, smallWithHit: `${s.smallChannelsWithHit}/${s.smallChannels}`, direction: s.direction },
       long: { videos: l.videos, medianViews90d: l.medianViews90d, smallWithHit: `${l.smallChannelsWithHit}/${l.smallChannels}`, direction: l.direction } }, null, 2));
   } finally {
-    await quota?.save();
-    await prisma?.$disconnect();
+    try { await quota?.save(); } finally { await prisma?.$disconnect(); }
   }
 }
 

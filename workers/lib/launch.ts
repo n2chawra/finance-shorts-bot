@@ -61,21 +61,20 @@ export function launchUploadsWhere(now: Date): Prisma.UploadWhereInput {
 }
 
 /** Recompute and store the launch curve of every upload still being filled. A curve is never replaced by a shorter one
- * (its first snapshots may have aged out). Returns how many were written. */
+ * (its first snapshots may have aged out). Returns how many were written. Read every hour, so only the curves that can
+ * grow (none yet, or a snapshot past the last point) are asked for, each with its snapshots in one answer as
+ * [seconds, views] pairs, and the database compares before it writes (egress, 2026-12-22). */
 export async function updateLaunchCurves(prisma: PrismaClient, now = new Date()): Promise<number> {
-  const uploads = await prisma.upload.findMany({ where: launchUploadsWhere(now), select: { id: true, publishAt: true, launch: true } });
-  let n = 0;
-  for (const u of uploads) {
-    if (launchDone(u.launch)) continue;
-    const snaps = await prisma.liveSnapshot.findMany({
-      where: { uploadId: u.id, hour: { gte: new Date(u.publishAt.getTime() - HOUR), lte: new Date(u.publishAt.getTime() + (LAUNCH_HOURS + 1) * HOUR) } },
-      select: { hour: true, views: true },
-    });
-    const curve = launchCurve(u.publishAt, snaps);
-    const before = Array.isArray(u.launch) ? (u.launch as unknown[]) : [];
-    if (!curve.length || curve.length < before.length || JSON.stringify(curve) === JSON.stringify(before)) continue;
-    await prisma.upload.update({ where: { id: u.id }, data: { launch: curve }, select: { id: true } });
-    n++;
-  }
-  return n;
+  const uploads = await prisma.upload.findMany({ where: launchUploadsWhere(now), select: { id: true } });
+  if (!uploads.length) return 0;
+  const rows = await prisma.$queryRaw<{ id: string; publishAt: Date; snaps: [number, number][] }[]>`
+    SELECT u.id, u."publishAt", jsonb_agg(jsonb_build_array(extract(epoch FROM s.hour)::bigint, s.views)) AS snaps
+    FROM "Upload" u JOIN "LiveSnapshot" s ON s."uploadId" = u.id
+      AND s.hour BETWEEN u."publishAt" - interval '1 hour' AND u."publishAt" + ${LAUNCH_HOURS + 1} * interval '1 hour'
+    WHERE u.id = ANY(${uploads.map((u) => u.id)}::text[]) AND (u.launch IS NULL OR jsonb_array_length(u.launch) < ${LAUNCH_POINTS})
+    GROUP BY u.id HAVING u.launch IS NULL OR max(s.hour) >= u."publishAt" + jsonb_array_length(u.launch) * interval '1 hour'`;
+  const curves = rows.map((r) => ({ id: r.id, launch: launchCurve(r.publishAt, r.snaps.map(([sec, views]) => ({ hour: new Date(sec * 1000), views }))) }));
+  return prisma.$executeRaw`
+    UPDATE "Upload" u SET launch = n.launch FROM jsonb_to_recordset(${JSON.stringify(curves)}::jsonb) AS n(id text, launch jsonb)
+    WHERE u.id = n.id AND u.launch IS DISTINCT FROM n.launch AND jsonb_array_length(n.launch) >= greatest(1, coalesce(jsonb_array_length(u.launch), 0))`;
 }

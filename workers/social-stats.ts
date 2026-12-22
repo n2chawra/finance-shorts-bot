@@ -5,11 +5,14 @@
  */
 import path from "node:path";
 
+import { Prisma } from "@prisma/client";
+
 import { newPrisma } from "./lib/db.ts";
-import { loadConfig, refreshAfterMs } from "./lib/facebook.ts";
+import { loadConfig, refreshAfterSql } from "./lib/facebook.ts";
 import { socialNumbers } from "./lib/social.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
+const STORY_DAYS = 3;
 
 async function main(): Promise<void> {
   const cfg = loadConfig(ROOT);
@@ -19,20 +22,23 @@ async function main(): Promise<void> {
   const prisma = newPrisma();
   const now = Date.now();
   try {
-    // every item still being read, with the time of its last reading (timestamps are stored in UTC)
-    const rows = await prisma.$queryRaw<{ id: string; channelId: string; kind: string; fbId: string; postedAt: Date; last: Date | null }[]>`
-      SELECT p.id, p."channelId", p.kind, p."fbId", p."postedAt", (SELECT max(s.at) FROM "SocialStat" s WHERE s."postId" = p.id) AS last
-      FROM "SocialPost" p WHERE p.state = 'posted' AND p."fbId" IS NOT NULL
-        AND p."postedAt" >= (now() AT TIME ZONE 'utc') - CASE WHEN p.kind = 'story' THEN interval '3 days' ELSE interval '60 days' END
+    const pages = Object.entries(cfg.pages).filter(([slug, page]) => tokens[page.pageId] && (!onlyPage || slug === onlyPage));
+    // the items whose last reading is old enough, chosen in the database (egress, 2026-12-22); extract() reads the
+    // timestamps as the UTC they are stored in
+    const age = Prisma.sql`(${now}::float8 - extract(epoch FROM p."postedAt") * 1000)`;
+    const rows = await prisma.$queryRaw<{ id: string; channelId: string; kind: string; fbId: string }[]>`
+      SELECT p.id, p."channelId", p.kind, p."fbId" FROM "SocialPost" p
+      CROSS JOIN LATERAL (SELECT ${refreshAfterSql(age)} AS ms, (SELECT max(s.at) FROM "SocialStat" s WHERE s."postId" = p.id) AS last) wait
+      WHERE p.state = 'posted' AND p."fbId" IS NOT NULL AND p."channelId" = ANY(${pages.map(([slug]) => slug)}::text[])
+        AND wait.ms IS NOT NULL AND (p.kind <> 'story' OR ${age} <= ${STORY_DAYS * 86_400_000}::float8)
+        AND (${force}::boolean OR wait.last IS NULL OR ${now}::float8 - extract(epoch FROM wait.last) * 1000 >= wait.ms)
       ORDER BY p."postedAt" DESC`;
-    for (const [slug, page] of Object.entries(cfg.pages)) {
-      const token = tokens[page.pageId], mine = rows.filter((r) => r.channelId === slug);
-      if (!token || !mine.length || (onlyPage && slug !== onlyPage)) continue;
+    for (const [slug, page] of pages) {
+      const token = tokens[page.pageId]!, mine = rows.filter((r) => r.channelId === slug);
+      if (!mine.length) continue;
       const bad = new Set<string>();
       let read = 0;
       for (const r of mine) {
-        const wait = refreshAfterMs(now - r.postedAt.getTime());
-        if (wait === null || (!force && r.last && now - r.last.getTime() < wait)) continue;
         try {
           const s = await socialNumbers(cfg, r.fbId, r.kind, token, bad);
           if (Object.values(s).every((v) => v === null)) { console.log(`${r.id}: no numbers from Facebook`); continue; }
@@ -41,7 +47,7 @@ async function main(): Promise<void> {
           console.log(`${r.id}: ${s.reach ?? "?"} reached, ${s.views ?? "?"} views, ${s.shares ?? "?"} shares, ${s.reactions ?? "?"} reactions`);
         } catch (e) { console.log(`::warning::${r.id}: ${e instanceof Error ? e.message : e}`); }
       }
-      console.log(`${page.name}: ${read} of ${mine.length} image posts and Stories read`);
+      console.log(`${page.name}: ${read} of ${mine.length} due image posts and Stories read`);
       if (bad.size) console.log(`::notice::${page.name}: Facebook refused ${[...bad].join(", ")}`);
     }
   } finally {

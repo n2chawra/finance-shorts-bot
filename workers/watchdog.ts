@@ -6,12 +6,15 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-import { PrismaClient, type Channel } from "@prisma/client";
+import type { Channel, PrismaClient } from "@prisma/client";
 
-import { TOKEN_FIX, type Notice, type WorkflowRun, notify, resolve, resolveOthers, workflowNotices } from "./lib/notify.ts";
+import { AFTER_RUN } from "../apps/dashboard/src/lib/run-span.ts";
+import { newPrisma } from "./lib/db.ts";
+import { egressCheck } from "./lib/egress.ts";
+import { TOKEN_FIX, type Notice, type WorkflowRun, notifyAll, resolveOthers, workflowNotices } from "./lib/notify.ts";
 import { istHour, istWeekday } from "./lib/ist-clock.ts";
 import { istDay, missedSlots, istTime } from "./lib/publishing.ts";
-import { type ObservedRun, clusterRuns, isScheduled, scheduleOverlap, videoRunId, videoSteps } from "./lib/schedule.ts";
+import { type ObservedRun, clusterRuns, isScheduled, scheduleOverlap, videoRunId } from "./lib/schedule.ts";
 import { loadSettings, type Settings } from "./lib/settings.ts";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
 import { CHANNEL_ONE } from "./lib/channels.ts";
@@ -159,9 +162,13 @@ function agentChecks(now: Date, enabled: Record<string, boolean>, paused: boolea
 async function scheduleCheck(prisma: PrismaClient, now: Date): Promise<Check | null> {
   const since = new Date(now.getTime() - 30 * HOUR);
   const agents = await prisma.agentActivity.findMany({ where: { startedAt: { gte: since }, finishedAt: { not: null } }, select: { agent: true, startedAt: true, finishedAt: true } });
-  const steps = await prisma.agentRun.findMany({ where: { videoId: { not: null }, startedAt: { gte: since } }, select: { videoId: true, agent: true, startedAt: true, finishedAt: true } });
+  // each video's first start and last finish; its ~15 steps stay in the database (egress, 2026-12-22). The owner's later
+  // dashboard actions on a video are not part of its run
+  const videos = (await prisma.agentRun.groupBy({ by: ["videoId"], where: { videoId: { not: null }, startedAt: { gte: since }, agent: { notIn: AFTER_RUN } },
+    _min: { startedAt: true }, _max: { startedAt: true, finishedAt: true } }))
+    .map((v) => ({ videoId: v.videoId!, start: v._min.startedAt!, end: new Date(Math.max(+v._max.startedAt!, +(v._max.finishedAt ?? 0))) }));
   const observed: ObservedRun[] = agents.flatMap((a) => (isScheduled(a.agent) ? [{ id: a.agent, start: a.startedAt!, finish: a.finishedAt! }] : []));
-  for (const r of clusterRuns(videoSteps(steps))) {
+  for (const r of clusterRuns(videos)) {
     observed.push({ id: videoRunId(r.start), start: r.start, finish: r.finish });
   }
   if (!observed.length) return null;   // nothing recorded: leave any earlier verdict as it is
@@ -169,8 +176,14 @@ async function scheduleCheck(prisma: PrismaClient, now: Date): Promise<Check | n
   return { key: "schedule-overlap", raise: f ? notice("schedule-overlap", "warning", f.title, f.detail, f.fix) : null };
 }
 
+/** Closes the notices whose condition cleared: `resolve` (lib/notify.ts) for all of them at once. */
+async function resolveAll(prisma: PrismaClient, keys: string[]): Promise<void> {
+  await prisma.notification.updateMany({ where: { dedupeKey: { in: keys }, resolvedAt: null }, data: { resolvedAt: new Date() } });
+  await prisma.notification.updateMany({ where: { dedupeKey: { in: keys }, dismissedAt: { not: null } }, data: { dismissedAt: null } });
+}
+
 async function main(): Promise<void> {
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   const now = new Date();
   try {
     const s = await loadSettings(prisma);
@@ -194,15 +207,14 @@ async function main(): Promise<void> {
                             auditor: s.agents.auditor, scout: s.agents.scout, studio: s.agents.studio }, s.agents.paused));
     const sched = await scheduleCheck(prisma, now);
     if (sched) checks.push(sched);
+    checks.push(await egressCheck(prisma, now));
     const wf = await workflowChecks();
     if (wf) {
       checks.push(...wf);
       await resolveOthers(prisma, "workflow:", new Set(wf.filter((c) => c.raise).map((c) => c.key)));
     }
-    for (const c of checks) {
-      if (c.raise) await notify(prisma, c.raise);
-      else await resolve(prisma, c.key);
-    }
+    await notifyAll(prisma, checks.flatMap((c) => c.raise ?? []));
+    await resolveAll(prisma, checks.flatMap((c) => (c.raise ? [] : c.key)));
     const open = await prisma.notification.count({ where: { resolvedAt: null } });
     console.log(JSON.stringify({ raised: checks.filter((c) => c.raise).map((c) => c.key), open }, null, 2));
   } finally {

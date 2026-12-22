@@ -6,6 +6,7 @@ import { readFileSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 
 import { istDay, istSlot } from "./publishing.ts";
@@ -162,11 +163,17 @@ export async function pageInfo(cfg: FbConfig, page: FbPage, token: string): Prom
     followers: typeof r.followers_count === "number" ? r.followers_count : null, fans: typeof r.fan_count === "number" ? r.fan_count : null };
 }
 
+const HOUR_MS = 3_600_000, DAY_MS = 24 * HOUR_MS;
+/** Posted under so long ago: read again so long after the last reading. */
+const REFRESH: readonly (readonly [under: number, every: number])[] = [[3 * DAY_MS, 2 * HOUR_MS], [14 * DAY_MS, 8 * HOUR_MS], [60 * DAY_MS, DAY_MS]];
+
 /** How long after its last reading a Reel is read again: often while it's new, then less, never after 60 days. */
 export function refreshAfterMs(postedAgoMs: number): number | null {
-  const day = 86_400_000;
-  if (postedAgoMs < 3 * day) return 2 * 3_600_000;
-  if (postedAgoMs < 14 * day) return 8 * 3_600_000;
-  if (postedAgoMs < 60 * day) return day;
-  return null;
+  return REFRESH.find(([under]) => postedAgoMs < under)?.[1] ?? null;
+}
+
+/** The same in SQL, over the age in ms: the stats jobs ask the database only for what is due, not for everything ever
+ * posted (egress, 2026-12-22). */
+export function refreshAfterSql(postedAgoMs: Prisma.Sql): Prisma.Sql {
+  return Prisma.sql`CASE ${Prisma.join(REFRESH.map(([under, every]) => Prisma.sql`WHEN ${postedAgoMs} < ${under}::float8 THEN ${every}::float8`), " ")} END`;
 }

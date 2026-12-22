@@ -83,9 +83,16 @@ jobs:
           cache-dependency-path: workers/package-lock.json
       - run: npm ci
       - run: npm run generate
-      # the Facebook stats tables (apps/dashboard/prisma/migrations); a no-op once applied
+      # The tables come with migrations, which Ingest applies as they land; here too, in case this run is the first one
+      # after a new migration. Once per set of migrations, not every hour: a no-op migrate still costs 14 KB of the
+      # database's egress (2026-12-22). No marker in the cache (new migration, evicted, last run failed) = migrate.
+      - uses: actions/cache@v4
+        with:
+          path: workers/.migrated
+          key: migrated-${{ hashFiles('apps/dashboard/prisma/migrations/**') }}
       - id: ready
-        run: npm run migrate
+        shell: bash
+        run: if [ ! -f .migrated ]; then npm run migrate && touch .migrated; fi
       - name: Reset pages
         if: (inputs.reset == 'dry' || inputs.reset == 'yes' || inputs.reset == 'leftovers') && !inputs.social_dry && !inputs.social_check
         shell: bash

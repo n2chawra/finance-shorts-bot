@@ -6,58 +6,72 @@
  */
 import path from "node:path";
 
-import { PrismaClient } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 
-import { fbOf, loadConfig, pageInfo, reelStats, refreshAfterMs } from "./lib/facebook.ts";
+import { newPrisma } from "./lib/db.ts";
+import { loadConfig, pageInfo, reelStats, refreshAfterSql } from "./lib/facebook.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PAGE_EVERY_MS = 3 * 3_600_000;
-/** A reading without plays (insights refused or not in yet) is taken again after this long. */
+/** A reading without plays (insights refused or not in yet) is taken again after this long, whatever the Reel's age. */
 const NO_PLAYS_RETRY_MS = 30 * 60_000;
+
+/** The pages whose followers were last read over PAGE_EVERY_MS ago (all of them with `force`). */
+async function duePages(prisma: PrismaClient, slugs: string[], now: number, force: boolean): Promise<Set<string>> {
+  const rows = await prisma.$queryRaw<{ slug: string }[]>`
+    SELECT slug FROM unnest(${slugs}::text[]) AS slug WHERE ${force}::boolean
+      OR NOT EXISTS (SELECT 1 FROM "FacebookPageStat" s WHERE s."channelId" = slug AND s.at > ${new Date(now - PAGE_EVERY_MS)})`;
+  return new Set(rows.map((r) => r.slug));
+}
+
+type DueReel = { id: string; channelId: string; postId: string };
+/** The Reels to read now, chosen in the database: the list of every Reel ever posted, with its last reading, grew by
+ * 8 a day and came back every hour (egress, 2026-12-22). With `force` every Reel under 60 days old. */
+async function dueReels(prisma: PrismaClient, slugs: string[], now: number, force: boolean): Promise<DueReel[]> {
+  // one without its posting time counts as new
+  const age = Prisma.sql`(${now}::float8 - coalesce(extract(epoch FROM nullif(v.style->'facebook'->>'postedAt', '')::timestamptz) * 1000, ${now}::float8))`;
+  return prisma.$queryRaw<DueReel[]>`
+    SELECT v.id, v."channelId", v.style->'facebook'->>'postId' AS "postId" FROM "Video" v
+    LEFT JOIN LATERAL (SELECT s.at, s.plays FROM "FacebookStat" s WHERE s."videoId" = v.id ORDER BY s.at DESC LIMIT 1) last ON true
+    CROSS JOIN LATERAL (SELECT CASE WHEN last.at IS NOT NULL AND last.plays IS NULL THEN ${NO_PLAYS_RETRY_MS}::float8 ELSE ${refreshAfterSql(age)} END AS ms) wait
+    WHERE v."channelId" = ANY(${slugs}::text[]) AND v."deletedAt" IS NULL AND v.style->'facebook'->>'postId' <> '' AND wait.ms IS NOT NULL
+      AND (${force}::boolean OR last.at IS NULL OR ${now}::float8 - extract(epoch FROM last.at) * 1000 >= wait.ms)
+    ORDER BY v.id`;
+}
 
 async function main(): Promise<void> {
   const cfg = loadConfig(ROOT);
   const tokens = JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>;
   if (!Object.keys(tokens).length) { console.log("FB_PAGE_TOKENS isn't set: no stats."); return; }
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   const now = Date.now();
   const bad = new Set<string>();
   const force = process.env.FB_STATS_NOW === "1";   // the workflow's stats_now input
   try {
-    for (const [slug, page] of Object.entries(cfg.pages)) {
-      const token = page.pageId ? tokens[page.pageId] : undefined;
-      if (!token) continue;
+    const pages = Object.entries(cfg.pages).filter(([, page]) => page.pageId && tokens[page.pageId]), slugs = pages.map(([slug]) => slug);
+    const readPage = await duePages(prisma, slugs, now, force), reels = await dueReels(prisma, slugs, now, force);
+    for (const [slug, page] of pages) {
+      const token = tokens[page.pageId]!;
       console.log(`== ${page.name} (${slug})`);
-      const last = await prisma.facebookPageStat.findFirst({ where: { channelId: slug }, orderBy: { at: "desc" }, select: { at: true } });
-      if (force || !last || now - last.at.getTime() >= PAGE_EVERY_MS) {
+      if (readPage.has(slug)) {
         try {
           const p = await pageInfo(cfg, page, token);
-          await prisma.facebookPageStat.create({ data: { channelId: slug, pageId: page.pageId, name: p.name, link: p.link, times: page.times, ...(page.social ? { social: page.social } : {}), followers: p.followers, fans: p.fans } });
+          await prisma.facebookPageStat.create({ data: { channelId: slug, pageId: page.pageId, name: p.name, link: p.link, times: page.times, ...(page.social ? { social: page.social } : {}), followers: p.followers, fans: p.fans }, select: { id: true } });
           console.log(`page: ${p.followers ?? "?"} followers`);
         } catch (e) { console.log(`::warning::${slug}: page info: ${e instanceof Error ? e.message : e}`); }
       }
-      const rows = await prisma.$queryRaw<{ id: string; fb: unknown }[]>`SELECT id, style->'facebook' AS fb FROM "Video" WHERE "channelId" = ${slug} AND "deletedAt" IS NULL AND style->'facebook'->>'postId' IS NOT NULL`;
-      // each Reel's last reading: when, and whether it had plays (one without, e.g. before read_insights, is read again soon)
-      const lastRead = new Map((await prisma.$queryRaw<{ videoId: string; at: Date; plays: number | null }[]>`
-        SELECT DISTINCT ON ("videoId") "videoId", at, plays FROM "FacebookStat" WHERE "channelId" = ${slug} ORDER BY "videoId", at DESC`).map((g) => [g.videoId, g]));
+      const due = reels.filter((r) => r.channelId === slug);
       let read = 0;
-      for (const r of rows) {
-        const fb = fbOf({ facebook: r.fb });
-        if (!fb.postId) continue;
-        const postedAgo = now - (fb.postedAt ? Date.parse(fb.postedAt) : now);
-        const every = refreshAfterMs(postedAgo);
-        const prev = lastRead.get(r.id);
-        const wait = prev && prev.plays === null ? Math.min(every ?? NO_PLAYS_RETRY_MS, NO_PLAYS_RETRY_MS) : every;
-        if (wait === null || (!force && now - (prev?.at.getTime() ?? 0) < wait)) continue;
+      for (const r of due) {
         try {
-          const s = await reelStats(cfg, fb.postId, token, bad);
-          await prisma.facebookStat.create({ data: { videoId: r.id, channelId: slug, reelId: fb.postId, ...s,
-            avgWatchMs: s.avgWatchMs === null ? null : Math.round(s.avgWatchMs) } });
+          const s = await reelStats(cfg, r.postId, token, bad);
+          await prisma.facebookStat.create({ data: { videoId: r.id, channelId: slug, reelId: r.postId, ...s,
+            avgWatchMs: s.avgWatchMs === null ? null : Math.round(s.avgWatchMs) }, select: { id: true } });
           read++;
           console.log(`${r.id}: ${s.plays ?? "?"} plays, ${s.reach ?? "?"} reached, ${s.likes ?? "?"} likes`);
-        } catch (e) { console.log(`::warning::${r.id} (${fb.postId}): ${e instanceof Error ? e.message : e}`); }
+        } catch (e) { console.log(`::warning::${r.id} (${r.postId}): ${e instanceof Error ? e.message : e}`); }
       }
-      console.log(`${read} of ${rows.length} Reels read`);
+      console.log(`${read} of ${due.length} due Reels read`);
     }
     if (bad.size) console.log(`::notice::Facebook refused these insights: ${[...bad].join(", ")} (needs the read_insights permission: rerun npm run fb-token)`);
   } finally {

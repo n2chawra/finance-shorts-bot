@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 import { loadConfig } from "../lib/facebook.ts";
 import {
-  STALE_CLAIM_MS, PublishError, actionFor, daysToRead, duePosts, findPublished, isDue, kindOn, maybeAccepted, parseDay, publishItem,
+  STALE_CLAIM_MS, PublishError, actionFor, daysToRead, duePosts, findPublished, hasWork, isDue, kindOn, maybeAccepted, parseDay, publishItem,
   slotDate, slotOf, socialDayOf, socialMetrics, type SocialItem,
 } from "../lib/social.ts";
 import { claim } from "../social.ts";
@@ -91,6 +91,19 @@ test("what a row means for the next run: never a blind retry after an unclear an
   assert.equal(maybeAccepted(400, { code: 2 }), true);
   assert.equal(maybeAccepted(500, { code: 100 }), true);
   assert.equal(maybeAccepted(200, null), true);
+});
+
+test("a run goes on only for a due item that isn't out, or a post whose fate isn't known", () => {
+  const now = new Date("2026-12-19T06:00:00Z"), claimedAt = new Date(now.getTime() - 60_000), old = new Date(now.getTime() - STALE_CLAIM_MS);
+  const row = (id: string, state: string, at = claimedAt, tries = 1) => ({ id, state, tries, claimedAt: at });
+  assert.equal(hasWork([], [], now), false);
+  assert.equal(hasWork([{ id: "a" }], [], now), true);                                  // never tried
+  assert.equal(hasWork([{ id: "a" }], [row("a", "posted")], now), false);
+  assert.equal(hasWork([{ id: "a" }, { id: "b" }], [row("a", "posted")], now), true);
+  assert.equal(hasWork([{ id: "a" }], [row("a", "failed", old, 3)], now), true);        // out of tries: the run says so
+  assert.equal(hasWork([], [row("z", "unsure")], now), true);                           // whatever its slot
+  assert.equal(hasWork([], [row("z", "posting", old)], now), true);
+  assert.equal(hasWork([], [row("z", "posting")], now), false);                         // another run has it now
 });
 
 test("two runs can't both take an item", async () => {
