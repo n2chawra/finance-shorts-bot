@@ -1,0 +1,769 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52731,
+ "story": "how_it_works",
+ "shape": "the-high-wire",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "neon",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Aapne double-decker maalgaadi dekhi hai? Comment karo",
+ "feed_id": "2026-12-18-rail-freight-65",
+ "facts": [
+  {
+   "label": "Height of a double-stack container load above rail, metres",
+   "value": 7.1,
+   "unit": "count",
+   "as_of": "2025-03-26",
+   "source": "DFCCIL via ETV Bharat",
+   "url": "https://www.etvbharat.com/en/!bharat/double-stack-container-train-to-reduce-transportation-cost-enn25032604590",
+   "checked": "2026-12-18",
+   "fixed": true
+  },
+  {
+   "label": "Height of a single-stack load above rail, metres",
+   "value": 5.1,
+   "unit": "count",
+   "as_of": "2025-03-26",
+   "source": "DFCCIL via ETV Bharat",
+   "url": "https://www.etvbharat.com/en/!bharat/double-stack-container-train-to-reduce-transportation-cost-enn25032604590",
+   "checked": "2026-12-18",
+   "fixed": true
+  },
+  {
+   "label": "Length of a double-stack container train, metres",
+   "value": 1500,
+   "unit": "count",
+   "as_of": "2025-03-26",
+   "source": "DFCCIL via ETV Bharat",
+   "url": "https://www.etvbharat.com/en/!bharat/double-stack-container-train-to-reduce-transportation-cost-enn25032604590",
+   "checked": "2026-12-18",
+   "fixed": true
+  },
+  {
+   "label": "Contact wire height on the first high-rise electrified double-stack run, metres",
+   "value": 7.57,
+   "unit": "count",
+   "as_of": "2020-06-12",
+   "source": "Ministry of Railways via Swarajya",
+   "url": "https://swarajyamag.com/amp/story/news-brief/watch-railways-creates-world-record-successfully-runs-first-double-stack-container-train-in-electrified-territory",
+   "checked": "2026-12-18",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "मालगाड़ी",
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "डबल-डेकर मालगाड़ी, तार से टकराती क्यों नहीं?",
+   "events": {
+    "मालगाड़ी": {
+     "word": "मालगाड़ी"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "टकराती": {
+     "word": "टकराती"
+    },
+    "नहीं": {
+     "word": "नहीं"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "a broad-gauge freight line through flat Gujarat fields at mid-morning, the overhead wire on tall masts",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "तार",
+      "size": "close"
+     },
+     {
+      "at": "टकराती",
+      "size": "wide"
+     },
+     {
+      "at": "नहीं",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मालगाड़ी",
+      "what": "cut from the flash to close on the top box of a two-high stack rolling forward"
+     },
+     {
+      "at": "तार",
+      "what": "the live contact wire slides past just above the top box's roof, a blue glint running along it"
+     },
+     {
+      "at": "टकराती",
+      "what": "the camera pulls back: the whole double-stack train rolls through the fields under the wire"
+     },
+     {
+      "at": "नहीं",
+      "what": "back on the top box's roof under the wire, the thin gap marked and a ? over it"
+     }
+    ],
+    "things": [
+     "double-stack container train",
+     "stacked containers",
+     "overhead contact wire",
+     "catenary masts",
+     "fields"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "shows": "a train with two containers on every wagon rolls under the live wire and the top box misses it by a hand's width"
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "crash",
+   "role": "promise",
+   "say": "ऊपर वाला कंटेनर आम लाइन पर होता, तो सीधा तार में घुस जाता।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "आम": {
+     "word": "आम"
+    },
+    "सीधा": {
+     "word": "सीधा"
+    },
+    "घुस": {
+     "word": "घुस"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Crash",
+    "place": "the same line, now a normal line's wire hanging low ahead of the train",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सीधा",
+      "size": "close"
+     },
+     {
+      "at": "घुस",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "the top container lights at its roof edge as the camera holds on it"
+     },
+     {
+      "at": "आम",
+      "what": "ahead, the wire drops down to a normal line's height on its masts"
+     },
+     {
+      "at": "सीधा",
+      "what": "the top box rolls straight at the low wire"
+     },
+     {
+      "at": "घुस",
+      "what": "the box's roof meets the wire: sparks burst and the wire bows (a what-if, ghosted)"
+     }
+    ],
+    "things": [
+     "top container",
+     "low contact wire",
+     "sparks",
+     "catenary mast"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "shows": "the wire drops to a normal line's height and the top box drives into it with a burst of sparks"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "height",
+   "role": "promise",
+   "say": "{fact1} मीटर का ढेर, पर इसका सबसे अजीब बचाव इंजन पर है।",
+   "events": {
+    "ढेर": {
+     "word": "ढेर"
+    },
+    "अजीब": {
+     "word": "अजीब"
+    },
+    "बचाव": {
+     "word": "बचाव"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Height",
+    "place": "beside the stacked wagon at a yard, a yellow height staff on the sleepers, the engine at the front of the train",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ढेर",
+      "size": "wide"
+     },
+     {
+      "at": "इंजन",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ढेर",
+      "what": "a crane drops the second box onto the first and the yellow staff's marker shoots up to the top, its board showing the double height"
+     },
+     {
+      "at": "अजीब",
+      "what": "the camera glides along the wagons toward the front of the train"
+     },
+     {
+      "at": "बचाव",
+      "what": "the engine's roof comes into view, something folded flat on it"
+     },
+     {
+      "at": "इंजन",
+      "what": "close on the engine's roof: its folded pantograph under a big ?, twitching but still folded"
+     }
+    ],
+    "things": [
+     "container wagon",
+     "two stacked containers",
+     "height staff with board",
+     "yard crane",
+     "electric engine",
+     "folded pantograph"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "fig": {
+     "double": "{fact1}"
+    }
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "deck",
+   "role": "build",
+   "say": "पहली चाल, छोटे पहियों वाले इन वैगनों का फ़र्श आम वैगन से नीचे है।",
+   "events": {
+    "पहियों": {
+     "word": "पहियों"
+    },
+    "वैगनों": {
+     "word": "वैगनों"
+    },
+    "फ़र्श": {
+     "word": "फ़र्श"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Deck",
+    "place": "the wagon cut open from the side next to an ordinary flat wagon on the next track",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फ़र्श",
+      "size": "close"
+     },
+     {
+      "at": "नीचे",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहियों",
+      "what": "the containers lift off in a ghost and the camera drops to the wagon's small wheels"
+     },
+     {
+      "at": "वैगनों",
+      "what": "the bare wagon shows along its length"
+     },
+     {
+      "at": "फ़र्श",
+      "what": "the low deck on its small wheels glows along its edge"
+     },
+     {
+      "at": "नीचे",
+      "what": "a normal flat wagon slides in beside it and its deck sits visibly higher, the gap marked by a yellow bar"
+     }
+    ],
+    "things": [
+     "low-deck container wagon",
+     "small wheels",
+     "ordinary flat wagon",
+     "yellow gap bar"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "shows": "a bare low-deck wagon on small wheels next to an ordinary wagon whose deck stands higher"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "raise",
+   "role": "build",
+   "say": "गुजरात के पालनपुर-बोटाद रूट पर, तार {fact4} मीटर ऊपर है।",
+   "events": {
+    "गुजरात": {
+     "word": "गुजरात"
+    },
+    "रूट": {
+     "word": "रूट"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "मीटर": {
+     "word": "मीटर"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Raise",
+    "place": "the open line from the side, tall masts on both sides",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "तार",
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गुजरात",
+      "what": "a stacked container train starts rolling in from the far end of the line"
+     },
+     {
+      "at": "रूट",
+      "what": "the camera slides along a row of masts that are taller than usual"
+     },
+     {
+      "at": "तार",
+      "what": "the contact wire lifts up the masts from a normal line's height while the yellow staff draws up from the rail beside it"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the wire settles at its new height and the staff's board shows it"
+     },
+     {
+      "at": "मीटर",
+      "what": "the staff's marker touches the wire and its board flips up with the figure"
+     }
+    ],
+    "things": [
+     "tall catenary masts",
+     "contact wire rising",
+     "height staff with board",
+     "stacked train passing"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "fig": {
+     "wire": "{fact4}"
+    }
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "reach",
+   "role": "turn",
+   "say": "पर इतने ऊँचे तार तक, आम इंजन का हाथ पहुँचेगा कैसे?",
+   "events": {
+    "ऊँचे": {
+     "word": "ऊँचे"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "हाथ": {
+     "word": "हाथ"
+    },
+    "पहुँचेगा": {
+     "word": "पहुँचेगा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Reach",
+    "place": "on the engine's roof, the wire high above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "हाथ",
+      "size": "close"
+     },
+     {
+      "at": "पहुँचेगा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊँचे",
+      "what": "the camera tilts up to the raised wire high above the engine's roof"
+     },
+     {
+      "at": "इंजन",
+      "what": "the engine rolls in under the high wire"
+     },
+     {
+      "at": "हाथ",
+      "what": "its pantograph rises to a normal line's height"
+     },
+     {
+      "at": "पहुँचेगा",
+      "what": "the arm stops short of the wire and a spark gap flickers, the engine dark"
+     }
+    ],
+    "things": [
+     "electric engine",
+     "normal pantograph",
+     "high contact wire",
+     "the gap"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "shows": "the engine's normal pantograph rises and stops well below the raised wire, the engine without power"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "stretch",
+   "role": "build",
+   "say": "इसलिए इसका पैंटोग्राफ़ ख़ास लंबा है, जो खिंचकर ऊपर तार को दबाए रखता है।",
+   "events": {
+    "पैंटोग्राफ़": {
+     "word": "पैंटोग्राफ़"
+    },
+    "लंबा": {
+     "word": "लंबा"
+    },
+    "खिंचकर": {
+     "word": "खिंचकर"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "दबाए": {
+     "word": "दबाए"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Stretch",
+    "place": "the same roof, close on the pantograph's knee",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "खिंचकर",
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पैंटोग्राफ़",
+      "what": "the pantograph's knee straightens"
+     },
+     {
+      "at": "लंबा",
+      "what": "its long upper arm unfolds"
+     },
+     {
+      "at": "खिंचकर",
+      "what": "the arm stretches up and the head presses on the high wire with a spark"
+     },
+     {
+      "at": "ऊपर",
+      "what": "blue current runs down the arm into the engine and its lamps come on"
+     },
+     {
+      "at": "दबाए",
+      "what": "the head presses up on the wire and the wire lifts a little over it as the engine rolls, sparks trailing"
+     }
+    ],
+    "things": [
+     "high-reach pantograph",
+     "high contact wire",
+     "spark",
+     "current"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "shows": "the long pantograph unfolds up to the high wire, sparks on contact and current runs down into the engine"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "अब {fact3} मीटर लंबी ट्रेन, हर वैगन पर दोगुने कंटेनर लेकर दौड़ती है।",
+   "events": {
+    "अब": {
+     "word": "अब"
+    },
+    "लंबी": {
+     "word": "लंबी"
+    },
+    "ट्रेन": {
+     "word": "ट्रेन"
+    },
+    "दौड़ती": {
+     "word": "दौड़ती"
+    },
+    "दोगुने": {
+     "word": "दोगुने"
+    },
+    "वैगन": {
+     "word": "वैगन"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": "high over the fields, the whole train curving across the plain under the raised wire",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "वैगन",
+      "size": "medium"
+     },
+     {
+      "at": "दौड़ती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "अब",
+      "what": "the long train swings into view round a gentle curve under the high wire"
+     },
+     {
+      "at": "लंबी",
+      "what": "the camera pulls up and the train's length unrolls across the fields"
+     },
+     {
+      "at": "ट्रेन",
+      "what": "a lineside board at the track shows the train's length"
+     },
+     {
+      "at": "दोगुने",
+      "what": "on every wagon the second box drops on top as the camera passes"
+     },
+     {
+      "at": "दौड़ती",
+      "what": "the engine pulls ahead, the pantograph sliding along the high wire"
+     },
+     {
+      "at": "वैगन",
+      "what": "the camera skims down to the wagons, single boxes on each, as it passes along them"
+     }
+    ],
+    "things": [
+     "the whole double-stack train",
+     "lineside board",
+     "fields",
+     "raised wire"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels",
+    "fig": {
+     "len": "{fact3}"
+    }
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "ask",
+   "role": "payoff",
+   "say": "नीचा फ़र्श या खिंचा हाथ, आपको कौन-सी चाल बड़ी लगी?",
+   "events": {
+    "नीचा": {
+     "word": "नीचा"
+    },
+    "खिंचा": {
+     "word": "खिंचा"
+    },
+    "चाल": {
+     "word": "चाल"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Ask",
+    "place": "back at the train at track level",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "खिंचा",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "नीचा",
+      "what": "the low deck slides past at eye level"
+     },
+     {
+      "at": "खिंचा",
+      "what": "the camera rises to the stretched pantograph on the wire"
+     },
+     {
+      "at": "चाल",
+      "what": "the stack rolls on, the camera settling toward the hook's view"
+     }
+    ],
+    "things": [
+     "low deck",
+     "stretched pantograph",
+     "stacked containers"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "loop",
+   "role": "payoff",
+   "say": "और ऊपर, वो तार बस एक हाथ दूर।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "हाथ": {
+     "word": "हाथ"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Loop",
+    "place": "the hook's view: close on the top box under the wire",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "तार",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "the camera lifts to the top container's roof"
+     },
+     {
+      "at": "तार",
+      "what": "the wire slides past just above it"
+     },
+     {
+      "at": "हाथ",
+      "what": "the gap between box and wire holds, the hook's first frame"
+     }
+    ],
+    "things": [
+     "top container",
+     "contact wire",
+     "the gap"
+    ],
+    "ref": "DFCCIL via ETV Bharat: double-stack load 7.1 m above rail against 5.1 m single-stack, 1,500 m trains; Ministry of Railways via Swarajya: the first electrified double-stack run (Western Railway, Palanpur-Botad, June 2020) under contact wire raised to 7.57 m, hauled by a WAG-9 with a high-reach pantograph; low-deck flat wagons on small wheels"
+   },
+   "transition": "match"
+  }
+ ],
+ "studied_skip": "no study rule fits better than plain moments on words here",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.5,
+  "words": "दो कंटेनर, ऊपर *तार*?",
+  "tag": "Indian Railways",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "J_rSIYmIg24",
+    "views": 1940000,
+    "what": "double-stack container train under live wires"
+   }
+  ],
+  "pattern": "the reference shows the stacked train; ours shows the top box sliding under the live wire with the gap as the question"
+ }
+}
