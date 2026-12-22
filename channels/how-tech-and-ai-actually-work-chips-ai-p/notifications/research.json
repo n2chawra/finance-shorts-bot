@@ -13,6 +13,13 @@
    "title": "Claude Code 2.1.345: fast mode now spends usage credits on subscriptions",
    "detail": "The changelog adds a notice that fast mode uses usage credits for subscribers. The platform rule is never to spend paid credits, so the routines must stay off fast mode.",
    "fix": "1. No action needed if you never toggle /fast. 2. If a routine or session shows fast mode on, turn it off with /fast. 3. Keep paid usage credits disabled in your Claude account settings."
+  },
+  {
+   "key": "tech-opus-5-6",
+   "severity": "info",
+   "title": "Claude Code 2.1.354: Opus 5.6 and Sonnet 5.6 are out, and the default Opus on most plans is now 5.6",
+   "detail": "Opus 5.6 is now the default on most plans. Saved Opus 5.5 picks move to 5.6, but a model ID set in settings stays, and effort starts at medium on 5.6 (a level saved for 5.5 doesn't carry over). Tonight's research run still ran on Opus 5.5. Moving the routines to 5.6 could give better reviews at the same Pro-plan usage, but it hasn't been measured. Watch usage-window headroom before moving the video runs.",
+   "fix": "1. Optional: on claude.ai/code, open one non-critical routine (e.g. Tech · Research) and set its model to Opus 5.6. 2. Compare a few runs' quality and usage. 3. If it's fine, move the video routines too, and re-set effort with /effort if you rely on a level. 4. Keep fast mode off, so no paid credits are used."
   }
  ]
 }

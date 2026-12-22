@@ -6155,6 +6155,320 @@
     "anglo": true
    },
    "oddity": "One GPU made of two chips with a visible seam down the middle"
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-23",
+   "expires": "2027-03-23",
+   "status": "new",
+   "id": "2026-12-23-intel-18a-powervia-back",
+   "category": "chips",
+   "priority": "high",
+   "stories": [
+    "tech_icons"
+   ],
+   "subject": [
+    "Intel",
+    "18A",
+    "PowerVia"
+   ],
+   "title": "Why Intel flipped the chip: 18A's PowerVia feeds power from the back of the wafer so the signal wires on top stop fighting it",
+   "demand": {
+    "title": "Intel 18A Process Technology Simply Explained",
+    "views": 1333885,
+    "url": "https://www.youtube.com/watch?v=_FfoGzK4VEQ",
+    "channel": "Intel Newsroom",
+    "channelSubs": 54900,
+    "outlier": 24.3
+   },
+   "hook": "Intel's newest chips get their power from underneath.",
+   "angle": "Frame 0: a chip turned upside down on a gloved fingertip, a grid of copper on its back where there should be bare silicon. Why: on every older chip, power and signals share the wiring stacked on top, so power lines eat room and lose voltage on the way down; PowerVia moves power to the back side and the transistors sit between the two. Moving part: the wafer flips on a chuck, the power grid rises from below while signal wires stay above, and a voltage gauge on the bench stops dipping. Figures on things: '10x' on the droop gauge's label, '30%' on the density tray label versus Intel 3, '11%' on the area ruler. Payoff that moves: the gauge needle holds steady as the chip runs. End on the next wafer flipping: loop. 3D recreation, not to scale.",
+   "angle_vs_crowd": "Backside-power Shorts get 32 to 3.1K views (5 this month, most under 900); they explain the term. Ours shows one picture they skip: the chip flipped over with copper on its back, and the droop gauge that stops dipping.",
+   "why_now": "Owner 2026-12-21: tech_icons is chips first; Intel 18A is in high-volume production in the US (Intel page).",
+   "facts": [
+    {
+     "label": "Worst-case dynamic voltage droop reduced by PowerVia, times",
+     "value": 10,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Intel Foundry, Intel 18A",
+     "url": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Chip density improvement of Intel 18A versus Intel 3, percent",
+     "value": 30,
+     "unit": "percent",
+     "as_of": "2026-12-23",
+     "source": "Intel Foundry, Intel 18A",
+     "url": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Block-level area compaction from PowerVia in routed designs, up to, percent",
+     "value": 11,
+     "unit": "percent",
+     "as_of": "2026-12-23",
+     "source": "Intel Foundry, Intel 18A",
+     "url": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Higher performance of Intel 18A at the same power, up to, percent",
+     "value": 18,
+     "unit": "percent",
+     "as_of": "2026-12-23",
+     "source": "Intel Foundry, Intel 18A",
+     "url": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Lower power of Intel 18A at the same performance, percent",
+     "value": 38,
+     "unit": "percent",
+     "as_of": "2026-12-23",
+     "source": "Intel Foundry, Intel 18A",
+     "url": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+     "latest": true,
+     "checked": "2026-12-23"
+    }
+   ],
+   "verify": [
+    "Intel 18A page, read 2026-12-23: 'PowerVia reduces worst-case dynamic voltage droop by as much as 10x'; '30% chip density improvement versus Intel 3'; 'enabling up to 11% block-level area compaction in routed designs'; 'up to 18% higher performance at iso power, 38% lower power at iso performance'; 'In high-volume production in the United States.'",
+    "Say 'up to' / 'as much as' as the page does. Intel 18A-P and 18A-PT exist: say 'Intel 18A', never 'Intel's newest process' as a ranking. No yield or customer claims."
+   ],
+   "sources": [
+    "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+    "https://www.youtube.com/watch?v=_FfoGzK4VEQ"
+   ],
+   "facets": {
+    "visible": "motion",
+    "users": "many",
+    "scale": "handheld",
+    "odd": true,
+    "era": "now",
+    "anglo": true
+   },
+   "oddity": "A chip with its wiring on the back, where bare silicon should be"
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-23",
+   "expires": "2027-03-23",
+   "status": "new",
+   "id": "2026-12-23-apple-m5-unified-memory",
+   "category": "chips",
+   "priority": "normal",
+   "stories": [
+    "tech_icons"
+   ],
+   "subject": [
+    "Apple",
+    "M5"
+   ],
+   "title": "Why Apple's M5 never copies a photo from CPU to GPU: one pool of unified memory both read, at 153 GB/s",
+   "demand": {
+    "title": "Apple Microchip CPU Under Microscope 🔬",
+    "views": 1853496,
+    "url": "https://youtube.com/shorts/i2k6jHHzK4s",
+    "channel": "Learn Something New",
+    "channelSubs": 7470,
+    "outlier": 248.1
+   },
+   "hook": "Inside Apple's M5, the graphics chip never waits for a copy.",
+   "angle": "Frame 0: a photo split in two, one half stuck in a pipe between two boxes labelled CPU and GPU. Why: on a PC the CPU and graphics card keep separate memory, so data is copied across a bus before the GPU can touch it; on the M5 the CPU, GPU and Neural Engine sit on one chip beside one memory pool and read the same bytes in place. Moving part: data blocks flow from one shared memory bank to three cores without moving house; a pipe on the left (the PC way) carries a copy, slowly. Figures on things: '153 GB/s' on the memory bank's gauge, '10' on the GPU core tray (each with a Neural Accelerator), '16' on the Neural Engine's label, '3 nm' on the wafer box. Any 'times M1' comparison starts from the sourced 153 and the page's 'more than 2x over M1', computed by code. Payoff that moves: the photo edits on screen while the PC-style copy is still in the pipe. End on the next photo dropping into the pool: loop. 3D recreation, not to scale.",
+   "angle_vs_crowd": "M5 Shorts this month are buying advice (16 vs 24 GB, M5 Ultra vs NVIDIA) at 1-1.6K views for explainers and up to 1.6M for unboxings; none show why the memory is shared. Ours is the mechanism, through the data that doesn't move.",
+   "why_now": "Owner 2026-12-21: tech_icons chips first, Apple silicon named; M5 Macs are in this month's top Mac Shorts.",
+   "facts": [
+    {
+     "label": "Unified memory bandwidth of M5, gigabytes per second",
+     "value": 153,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Apple Newsroom, M5 (Oct 2025)",
+     "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "GPU cores in M5, each with a Neural Accelerator",
+     "value": 10,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Apple Newsroom, M5 (Oct 2025)",
+     "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Cores in M5's Neural Engine",
+     "value": 16,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Apple Newsroom, M5 (Oct 2025)",
+     "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "CPU cores in M5, up to",
+     "value": 10,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Apple Newsroom, M5 (Oct 2025)",
+     "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Increase in unified memory bandwidth over M4, nearly, percent",
+     "value": 30,
+     "unit": "percent",
+     "as_of": "2026-12-23",
+     "source": "Apple Newsroom, M5 (Oct 2025)",
+     "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+     "latest": true,
+     "checked": "2026-12-23"
+    }
+   ],
+   "verify": [
+    "Apple Newsroom M5 page, read 2026-12-23: 'M5 offers unified memory bandwidth of 153GB/s, providing a nearly 30 percent increase over M4 and more than 2x over M1'; '10-core GPU architecture with a Neural Accelerator in each core'; 'up to a 10-core CPU made up of six efficiency cores and up to four performance cores'; '16-core Neural Engine'; 'third-generation 3-nanometer technology'.",
+    "M5 Pro, Max and Ultra exist: tell the M5 by name, never 'Apple's newest' or 'fastest'. The PC copy-over-a-bus is the general picture of a separate graphics card: no PC brand, no PC figures."
+   ],
+   "sources": [
+    "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+    "https://youtube.com/shorts/i2k6jHHzK4s"
+   ],
+   "facets": {
+    "visible": "motion",
+    "users": "many",
+    "scale": "handheld",
+    "odd": false,
+    "era": "now",
+    "anglo": true
+   },
+   "oddity": "Three processors drinking from one memory pool with no pipe between them"
+  },
+  {
+   "format": "short",
+   "kind": "evergreen",
+   "currency": "USD",
+   "reach": "global",
+   "templates": [
+    "any"
+   ],
+   "found": "2026-12-23",
+   "expires": "2027-03-23",
+   "status": "new",
+   "id": "2026-12-23-koenigsegg-cc850-6-and-9",
+   "category": "cars",
+   "priority": "normal",
+   "stories": [
+    "machine_works"
+   ],
+   "subject": [
+    "Koenigsegg",
+    "CC850"
+   ],
+   "title": "How Koenigsegg's CC850 is a gated 6-speed manual with a clutch pedal and a 9-speed automatic in the same gearbox",
+   "demand": {
+    "title": "Koenigsegg cc850 transmission manual + automatic.",
+    "views": 142794,
+    "url": "https://youtube.com/shorts/6UrC4-oTSaw",
+    "channel": "DriverGramTV",
+    "channelSubs": 2420,
+    "outlier": 59.0
+   },
+   "hook": "This Koenigsegg has a clutch pedal and nine gears, and only six slots in its gate.",
+   "angle": "Frame 0: a metal six-slot gate with the lever in 3rd, and a dash screen beside it reading '9'. Why: the CC850's Engage Shift System sits on Koenigsegg's multi-clutch Light Speed Transmission; in manual the driver works the pedal and the gate for 6 gears, and turning the gate's mode switch hands the same gearbox to 9 automatic speeds. Moving part: the lever snicks across the gate while inside the gearbox clutch packs close; then the switch flips and the lever locks while ratios step 1 to 9 on the screen. Figures on things: '6' on the gate plate, '9' on the screen, '1,385' on the engine cover for hp and '1,385' on the scale for kg, '70' on the build plaque. Payoff: one gearbox, two ways to drive, the lever stopping still as the car shifts itself. End on the lever dropping back into 1st: loop. 3D recreation; no clutch count unless a Koenigsegg page gives one.",
+   "angle_vs_crowd": "Koenigsegg gearbox Shorts get 859 to 57K views (1.9K, 6.2K, 23K in the last 3 months), above our ~600 median: demand. They show the shifter; ours shows the six-slot gate and the 9-speed screen on one gearbox at the same time.",
+   "why_now": "Owner rule for machine_works names Koenigsegg's Light Speed Transmission; car drivetrains are our best category (relative 1.75).",
+   "facts": [
+    {
+     "label": "Gears in the CC850's gated manual mode",
+     "value": 6,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Koenigsegg, CC850",
+     "url": "https://www.koenigsegg.com/model/cc850",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "Speeds in the CC850's automatic mode",
+     "value": 9,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Koenigsegg, CC850",
+     "url": "https://www.koenigsegg.com/model/cc850",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "CC850 power, horsepower",
+     "value": 1385,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Koenigsegg, CC850",
+     "url": "https://www.koenigsegg.com/model/cc850",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "CC850 weight, kilograms",
+     "value": 1385,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Koenigsegg, CC850",
+     "url": "https://www.koenigsegg.com/model/cc850",
+     "latest": true,
+     "checked": "2026-12-23"
+    },
+    {
+     "label": "CC850 cars to be built",
+     "value": 70,
+     "unit": "count",
+     "as_of": "2026-12-23",
+     "source": "Koenigsegg, CC850",
+     "url": "https://www.koenigsegg.com/model/cc850",
+     "latest": true,
+     "checked": "2026-12-23"
+    }
+   ],
+   "verify": [
+    "Koenigsegg CC850 page, read 2026-12-23: 'The ESS combines a 6-speed manual shifting experience, complete with clutch pedal'; 'providing both a gated 6-speed manual and a 9-speed automatic in the same transmission'; 'weighing just 1,385kg and producing 1,385hp from its twin-turbo V8'; 'of 70 vehicles'.",
+    "That ESS is built on the Light Speed Transmission and how the gate's 6 positions pick ratios: confirm on a Koenigsegg page or two reputable outlets, else show the gate and the screen only, no inner mapping. 1,385 hp is on the car's E85 rating if the page says so: state the condition the page gives."
+   ],
+   "sources": [
+    "https://www.koenigsegg.com/model/cc850",
+    "https://youtube.com/shorts/6UrC4-oTSaw",
+    "https://youtube.com/shorts/dFLQjJNcu_A"
+   ],
+   "facets": {
+    "visible": "motion",
+    "users": "few",
+    "scale": "vehicle",
+    "odd": true,
+    "era": "now",
+    "anglo": false
+   },
+   "oddity": "A six-slot manual gate next to a screen counting to nine"
   }
  ]
 }
