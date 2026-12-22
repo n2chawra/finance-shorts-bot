@@ -14,6 +14,9 @@ rewound in the turn to today's latitude ("वो आज 37 डिग्री �
 the swap in the loop for Russia's size ratio, a story told on 12 Dec. The rewrite kept one picture moving north:
 Delhi's December day shrinks to Moscow's 7 hours, Kanyakumari ends above Leh, Srinagar on Anchorage's line, Kashmir's
 top above Reykjavik, the Arctic Circle just over it. Same pattern as lessons.md 2 (beat 2 as a setup or a count).
+Also v-20261223-61 (Delhi on Lisbon; story 5.71 → 8.0): beat 2 only restated the move ("पूरा भारत साथ में उत्तर
+खिसकेगा") and a later beat recapped it ("यानी पूरा दक्षिण भारत ऊपर चला गया"); the rewrite walked cities down the moved map
+onto home cities (Mumbai above Delhi, Hyderabad above Agra, Chennai on Bhopal's line) to the tip just under Mumbai.
 Think: in a swap, ask what each named place now lines up with and what changes for the people living there; the
 degrees are the code's inputs, not lines to speak.
 

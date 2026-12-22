@@ -1,0 +1,962 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 47213,
+ "story": "what_if_swap",
+ "shape": "the-tip-lands",
+ "currency": "INR",
+ "language": "hi",
+ "style": {
+  "palette": "sky",
+  "genre": "tanpura",
+  "key": "A",
+  "bpm": 106,
+  "look": {
+   "stage": "field",
+   "header": "sticky",
+   "holder": "sign",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "25-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "Portugal ki jagah India ho, to aap kahan rehte? Comment karo",
+ "feed_id": "2026-12-23-india-in-portugals-place",
+ "hook_names": "पुर्तगाल",
+ "facts": [
+  {
+   "label": "New Delhi's latitude, decimal degrees north",
+   "value": 28.62137,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/1261481/new-delhi.html",
+   "fixed": true
+  },
+  {
+   "label": "Lisbon's latitude, decimal degrees north",
+   "value": 38.72509,
+   "unit": "count",
+   "as_of": "2026-12-23",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/2267057",
+   "fixed": true
+  },
+  {
+   "label": "Mumbai's latitude, decimal degrees north",
+   "value": 19.07283,
+   "unit": "count",
+   "as_of": "2026-12-23",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/1275339",
+   "fixed": true
+  },
+  {
+   "label": "India mainland's northern limit, degrees north",
+   "value": 37,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Know India",
+   "url": "https://knowindia.india.gov.in/profile/the-land.php",
+   "fixed": true
+  },
+  {
+   "label": "India mainland's northern limit, minutes",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Know India",
+   "url": "https://knowindia.india.gov.in/profile/the-land.php",
+   "fixed": true
+  },
+  {
+   "label": "India mainland's southern limit, degrees north",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Know India",
+   "url": "https://knowindia.india.gov.in/profile/the-land.php",
+   "fixed": true
+  },
+  {
+   "label": "India mainland's southern limit, minutes",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-08",
+   "source": "Know India",
+   "url": "https://knowindia.india.gov.in/profile/the-land.php",
+   "fixed": true
+  },
+  {
+   "label": "India's surface area, km2",
+   "value": 3287263,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "Portugal's surface area, km2",
+   "value": 92230,
+   "unit": "km2",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/PRT/indicator/AG.SRF.TOTL.K2?format=json&date=2024",
+   "fixed": true
+  },
+  {
+   "label": "India's population",
+   "value": 1450935791,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2024",
+   "latest": true,
+   "checked": "2026-12-23"
+  },
+  {
+   "label": "Portugal's population",
+   "value": 11295785,
+   "unit": "count",
+   "as_of": "2024-12-31",
+   "source": "World Bank",
+   "url": "https://api.worldbank.org/v2/country/PRT/indicator/SP.POP.TOTL?format=json&date=2024",
+   "latest": true,
+   "checked": "2026-12-23"
+  },
+  {
+   "label": "Hyderabad's latitude, decimal degrees north",
+   "value": 17.384,
+   "unit": "count",
+   "as_of": "2026-12-22",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/1269843",
+   "fixed": true
+  },
+  {
+   "label": "Agra's latitude, decimal degrees north",
+   "value": 27.1833,
+   "unit": "count",
+   "as_of": "2026-12-22",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/1279259",
+   "fixed": true
+  },
+  {
+   "label": "Chennai's latitude, decimal degrees north",
+   "value": 13.0878,
+   "unit": "count",
+   "as_of": "2026-12-22",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/1264527",
+   "fixed": true
+  },
+  {
+   "label": "Bhopal's latitude, decimal degrees north",
+   "value": 23.2547,
+   "unit": "count",
+   "as_of": "2026-12-22",
+   "source": "GeoNames",
+   "url": "https://www.geonames.org/1275841",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "pa",
+   "kind": "rate",
+   "part": 92230,
+   "whole": 3287263,
+   "facts": {
+    "part": 9,
+    "whole": 8
+   }
+  },
+  {
+   "name": "pr",
+   "kind": "compare",
+   "a": "pa.whole",
+   "b": "pa.part"
+  },
+  {
+   "name": "pp",
+   "kind": "rate",
+   "part": 11295785,
+   "whole": 1450935791,
+   "facts": {
+    "part": 11,
+    "whole": 10
+   }
+  },
+  {
+   "name": "pop",
+   "kind": "compare",
+   "a": "pp.whole",
+   "b": "pp.part"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "tip",
+  "sec": 1.0,
+  "words": "India *Portugal* par?",
+  "figure": "",
+  "tag": "Portugal",
+  "angle": "question",
+  "who": "narrator",
+  "unique": "our own frame of India's official outline slid north, its southern tip hanging at home Mumbai's line"
+ },
+ "narrator": "parler:Rohit",
+ "studied_skip": "",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "transition": "cut",
+   "say": "भारत चला पुर्तगाल की जगह! कन्याकुमारी कहाँ?",
+   "events": {
+    "bharat": {
+     "word": "भारत"
+    },
+    "portugal": {
+     "word": "पुर्तगाल"
+    },
+    "jagah": {
+     "word": "जगह"
+    },
+    "kanya": {
+     "word": "कन्याकुमारी"
+    },
+    "kahan": {
+     "word": "कहाँ?"
+    },
+    "chala": {
+     "word": "चला"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": "India's official map at home on a pale world map, Portugal small and lit far to the north-west at the top of the frame, Lisbon's latitude line dashed across, the 'काल्पनिक' tag on",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "portugal",
+      "size": "wide"
+     },
+     {
+      "at": "kanya",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bharat",
+      "what": "India brushes saffron and lifts off its home with its shadow"
+     },
+     {
+      "at": "chala",
+      "what": "India rises higher, its home left as a dashed ghost"
+     },
+     {
+      "at": "portugal",
+      "what": "the camera swings to show Portugal tracing gold with its flag, Lisbon's pin drops"
+     },
+     {
+      "at": "jagah",
+      "what": "a gold dashed latitude line runs east from Lisbon across the map"
+     },
+     {
+      "at": "kanya",
+      "what": "the camera drops to India's southern tip, a ring and Kanyakumari's tag pop on it"
+     },
+     {
+      "at": "kahan",
+      "what": "a question badge pops beside the tip and a dotted arrow points north"
+     }
+    ],
+    "things": [
+     "india official outline",
+     "home ghost",
+     "portugal flag",
+     "lisbon pin",
+     "lisbon latitude line",
+     "kanyakumari tag",
+     "question badge",
+     "hypothetical tag"
+    ],
+    "fig": {},
+    "moment": "none: an outline lifted for a what-if, no change of land or sea",
+    "studied": "glowing-border-draw"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "climb",
+   "role": "promise",
+   "transition": "match",
+   "say": "दिल्ली चढ़ेगी सीधे लिस्बन की लाइन तक, और मुंबई जा बैठेगी आज की दिल्ली से भी ऊपर!",
+   "events": {
+    "delhi": {
+     "word": "दिल्ली"
+    },
+    "lisbon": {
+     "word": "लिस्बन"
+    },
+    "line": {
+     "word": "लाइन"
+    },
+    "mumbai": {
+     "word": "मुंबई"
+    },
+    "baithegi": {
+     "word": "बैठेगी"
+    },
+    "delhi2": {
+     "word": "दिल्ली",
+     "nth": 2
+    },
+    "upar": {
+     "word": "ऊपर!"
+    }
+   },
+   "params": {
+    "component": "Climb",
+    "place": "the same map, India already flying: India's official outline climbing straight north on its own meridian, Delhi's red pin riding up to Lisbon's gold latitude line, home India left as a dashed ghost below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "lisbon",
+      "size": "medium"
+     },
+     {
+      "at": "mumbai",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "delhi",
+      "what": "Delhi's pin punches and India keeps sliding north"
+     },
+     {
+      "at": "lisbon",
+      "what": "Lisbon's tag hops at the far end of the gold line"
+     },
+     {
+      "at": "line",
+      "what": "Delhi's pin clicks onto the gold line with a ring"
+     },
+     {
+      "at": "mumbai",
+      "what": "the moved Mumbai's pin and tag pop on the moved India's west coast"
+     },
+     {
+      "at": "baithegi",
+      "what": "the camera follows the moved Mumbai as it rides over home north India"
+     },
+     {
+      "at": "delhi2",
+      "what": "home Delhi's pin drops on the ghost map with its latitude line"
+     },
+     {
+      "at": "upar",
+      "what": "an up arrow bounces from home Delhi's line to the moved Mumbai, above it"
+     }
+    ],
+    "things": [
+     "moved india",
+     "delhi pin",
+     "lisbon tag",
+     "gold latitude line",
+     "moved mumbai pin",
+     "home delhi pin",
+     "delhi latitude line",
+     "up arrow",
+     "home ghost",
+     "southern tip under ?"
+    ],
+    "fig": {},
+    "moment": "none: an outline moved rigidly for a what-if, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "line"
+    },
+    {
+     "kind": "pin",
+     "at": "mumbai"
+    }
+   ]
+  },
+  {
+   "id": "hyderabad",
+   "role": "build",
+   "transition": "match",
+   "say": "हैदराबाद, ताजमहल वाले आगरा से भी ऊपर। और सबसे नीचे? असली झटका वहीं है।",
+   "events": {
+    "hyd": {
+     "word": "हैदराबाद,"
+    },
+    "taj": {
+     "word": "ताजमहल"
+    },
+    "agra": {
+     "word": "आगरा"
+    },
+    "upar": {
+     "word": "ऊपर।"
+    },
+    "asli": {
+     "word": "असली"
+    },
+    "neeche": {
+     "word": "नीचे?"
+    }
+   },
+   "params": {
+    "component": "Hyderabad",
+    "place": "home north India under the moved India: the moved Hyderabad's pin riding over Uttar Pradesh, home Agra's pin with a small Taj Mahal sign just below it, the moved southern tip still hidden under a big ?",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "agra",
+      "size": "close"
+     },
+     {
+      "at": "neeche",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hyd",
+      "what": "the moved Hyderabad's pin and tag pop on the moved India"
+     },
+     {
+      "at": "taj",
+      "what": "a small Taj Mahal sign rises on its post on the home map"
+     },
+     {
+      "at": "agra",
+      "what": "home Agra's pin drops and its latitude line draws across"
+     },
+     {
+      "at": "upar",
+      "what": "an up arrow bounces from Agra's line to the moved Hyderabad"
+     },
+     {
+      "at": "neeche",
+      "what": "the camera tilts down the moved India to the big ? over its southern tip"
+     },
+     {
+      "at": "asli",
+      "what": "the big ? over the moved southern tip pulses"
+     }
+    ],
+    "things": [
+     "moved india",
+     "moved hyderabad pin",
+     "home agra pin",
+     "taj mahal sign",
+     "agra latitude line",
+     "up arrow",
+     "question badge"
+    ],
+    "fig": {},
+    "moment": "none: an outline moved rigidly for a what-if, not a change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "chennai",
+   "role": "build",
+   "transition": "match",
+   "say": "चेन्नई जा पहुँचेगी ठीक भोपाल की लाइन पर। तो कन्याकुमारी?",
+   "events": {
+    "chennai": {
+     "word": "चेन्नई"
+    },
+    "pahunchegi": {
+     "word": "पहुँचेगी"
+    },
+    "bhopal": {
+     "word": "भोपाल"
+    },
+    "line": {
+     "word": "लाइन"
+    },
+    "kanya": {
+     "word": "कन्याकुमारी?"
+    }
+   },
+   "params": {
+    "component": "Chennai",
+    "place": "home central India under the moved India's south: the moved Chennai's pin on the east coast riding onto home Bhopal's latitude line in Madhya Pradesh, the moved southern tip below still under a big ?",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "bhopal",
+      "size": "close"
+     },
+     {
+      "at": "kanya",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chennai",
+      "what": "the moved Chennai's pin and tag pop on the moved east coast"
+     },
+     {
+      "at": "pahunchegi",
+      "what": "the camera follows it across home Madhya Pradesh"
+     },
+     {
+      "at": "bhopal",
+      "what": "home Bhopal's pin drops"
+     },
+     {
+      "at": "line",
+      "what": "Bhopal's latitude line draws across and clicks onto the moved Chennai with a ring"
+     },
+     {
+      "at": "kanya",
+      "what": "the camera slides down to the big ? over the moved tip, Kanyakumari's tag popping beside it"
+     }
+    ],
+    "things": [
+     "moved india south",
+     "moved chennai pin",
+     "home bhopal pin",
+     "bhopal latitude line",
+     "kanyakumari tag",
+     "question badge",
+     "home ghost"
+    ],
+    "fig": {},
+    "moment": "none: an outline moved rigidly for a what-if, not a change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "tip",
+   "role": "turn",
+   "transition": "match",
+   "say": "कन्याकुमारी रुकेगा आज के मुंबई से बस थोड़ा नीचे, यानी लगभग पूरा भारत, मुंबई के ऊपर!",
+   "events": {
+    "kanya": {
+     "word": "कन्याकुमारी"
+    },
+    "aaj": {
+     "word": "आज"
+    },
+    "mumbai": {
+     "word": "मुंबई"
+    },
+    "neeche": {
+     "word": "नीचे,"
+    },
+    "poora": {
+     "word": "पूरा"
+    },
+    "mumbai2": {
+     "word": "मुंबई",
+     "nth": 2
+    },
+    "upar": {
+     "word": "ऊपर!"
+    },
+    "ruk": {
+     "word": "रुकेगा"
+    }
+   },
+   "params": {
+    "component": "Tip",
+    "place": "the Konkan coast of home India: the moved India's southern tip hanging just under home Mumbai's pin and its latitude line, the Arabian Sea to the west",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "mumbai",
+      "size": "medium"
+     },
+     {
+      "at": "poora",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kanya",
+      "what": "the question badge flips away and the moved tip drops into view"
+     },
+     {
+      "at": "ruk",
+      "what": "the moved tip settles with a bump and its ring snaps shut"
+     },
+     {
+      "at": "mumbai",
+      "what": "home Mumbai's pin drops and its latitude line draws across"
+     },
+     {
+      "at": "neeche",
+      "what": "a small bracket opens between Mumbai's line and the tip just under it"
+     },
+     {
+      "at": "poora",
+      "what": "the camera pulls back: the whole moved India lights saffron above Mumbai's line"
+     },
+     {
+      "at": "mumbai2",
+      "what": "Mumbai's line glows gold across the frame"
+     },
+     {
+      "at": "upar",
+      "what": "an up arrow pulses over the moved India"
+     }
+    ],
+    "things": [
+     "moved india tip",
+     "kanyakumari tag",
+     "home mumbai pin",
+     "mumbai latitude line",
+     "gold ring",
+     "gap bracket"
+    ],
+    "fig": {},
+    "moment": "none: an outline moved rigidly for a what-if, not a change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  },
+  {
+   "id": "portugal",
+   "role": "build",
+   "transition": "cut",
+   "say": "और जिस पुर्तगाल की जगह भारत गया, उसे भारत पर रखो, तो भारत उससे {pr_ratio} बड़ा।",
+   "events": {
+    "jis": {
+     "word": "जिस"
+    },
+    "portugal": {
+     "word": "पुर्तगाल"
+    },
+    "gaya": {
+     "word": "गया,"
+    },
+    "rakho": {
+     "word": "रखो,"
+    },
+    "bharat2": {
+     "word": "भारत",
+     "nth": 3
+    },
+    "bada": {
+     "word": "बड़ा।"
+    },
+    "usse": {
+     "word": "उससे"
+    },
+    "jagah": {
+     "word": "जगह"
+    }
+   },
+   "params": {
+    "component": "Fit",
+    "place": "India's official map back at home, wide: Portugal's outline at true size lifted from Iberia and dropped onto India, a tally board on a post counting how many fit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rakho",
+      "size": "medium"
+     },
+     {
+      "sec": 5.6,
+      "size": "medium"
+     },
+     {
+      "at": "bada",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "jis",
+      "what": "India settles home and Portugal traces gold with its flag"
+     },
+     {
+      "at": "portugal",
+      "what": "Portugal lifts off Iberia with its shadow"
+     },
+     {
+      "at": "jagah",
+      "what": "Portugal's gold border glows as it rises higher with its shadow"
+     },
+     {
+      "at": "gaya",
+      "what": "the lifted Portugal swings east and flies toward India"
+     },
+     {
+      "at": "rakho",
+      "what": "Portugal drops onto India at true size with a ripple"
+     },
+     {
+      "at": "bharat2",
+      "what": "copies of Portugal start dropping across India one after another"
+     },
+     {
+      "at": "usse",
+      "what": "the tally board drops on its post and its digits start rolling"
+     },
+     {
+      "at": "bada",
+      "what": "the tally board rolls to the figure and India's border flashes"
+     }
+    ],
+    "things": [
+     "india official map",
+     "portugal flag",
+     "portugal copies",
+     "tally board",
+     "impact ripple"
+    ],
+    "fig": {
+     "times": "{pr_ratio}"
+    },
+    "moment": "none: a country dropped at true scale to compare size, no change of land or sea"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "rakho"
+    }
+   ]
+  },
+  {
+   "id": "goa",
+   "role": "payoff",
+   "transition": "match",
+   "say": "भारत में लोग भी {pop_ratio} ज़्यादा, फिर भी इसी छोटे पुर्तगाल ने, सदियों तक गोवा पर राज किया।",
+   "events": {
+    "log": {
+     "word": "लोग"
+    },
+    "bhi": {
+     "word": "भी"
+    },
+    "phir": {
+     "word": "फिर"
+    },
+    "chhote": {
+     "word": "छोटे"
+    },
+    "goa": {
+     "word": "गोवा"
+    },
+    "raaj": {
+     "word": "राज"
+    },
+    "zyada": {
+     "word": "ज़्यादा,"
+    },
+    "isi": {
+     "word": "इसी"
+    },
+    "prt": {
+     "word": "पुर्तगाल"
+    }
+   },
+   "params": {
+    "component": "Goa",
+    "place": "Goa on India's west coast, close: the tiny Portugal copy beside a crowd of dots for India's people, Goa painted with a centuries sign on a post",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "sec": 2.0,
+      "size": "medium"
+     },
+     {
+      "at": "chhote",
+      "size": "medium"
+     },
+     {
+      "at": "goa",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "log",
+      "what": "people dots pour into India while a few gather in the Portugal copy"
+     },
+     {
+      "at": "bhi",
+      "what": "a ratio sign drops between the two crowds"
+     },
+     {
+      "at": "zyada",
+      "what": "India's people dots ripple outward and the ratio tag punches"
+     },
+     {
+      "at": "phir",
+      "what": "the camera slides down the west coast"
+     },
+     {
+      "at": "isi",
+      "what": "Portugal's lone dot pulses and the Portugal copy lifts off the sea"
+     },
+     {
+      "at": "chhote",
+      "what": "the Portugal copy shrinks to a sticker and hops onto Goa"
+     },
+     {
+      "at": "prt",
+      "what": "the Portugal copy lands in the sea off Goa with a ripple"
+     },
+     {
+      "at": "goa",
+      "what": "Goa paints bright with its tag"
+     },
+     {
+      "at": "raaj",
+      "what": "a centuries sign drops on its post beside Goa"
+     }
+    ],
+    "things": [
+     "people dots",
+     "portugal copy",
+     "ratio sign",
+     "goa",
+     "goa tag",
+     "centuries sign"
+    ],
+    "fig": {
+     "people": "{pop_ratio}"
+    },
+    "moment": "none: people dots and a painted state, no change of land or sea",
+    "studied": "territory-color-fill"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": [
+    {
+     "kind": "boom",
+     "at": "raaj"
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "transition": "match",
+   "say": "इस भारत में आपका स्टेट कहाँ होगा? कमेंट करो। और अगर…",
+   "events": {
+    "iss": {
+     "word": "इस"
+    },
+    "state": {
+     "word": "स्टेट"
+    },
+    "hoga": {
+     "word": "होगा?"
+    },
+    "comment": {
+     "word": "कमेंट"
+    },
+    "agar": {
+     "word": "अगर…"
+    },
+    "aur": {
+     "word": "और"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": "India's official map at home, medium, as in the hook's first frame: India lifting again, Portugal small in the north-west",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "state",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "iss",
+      "what": "the moved India's ghost flashes over the map"
+     },
+     {
+      "at": "state",
+      "what": "each state of home India pulses in turn"
+     },
+     {
+      "at": "comment",
+      "what": "a comment bubble pops beside India"
+     },
+     {
+      "at": "aur",
+      "what": "the comment bubble flies off and the camera starts swinging back to the hook's framing"
+     },
+     {
+      "at": "agar",
+      "what": "India brushes saffron and starts to lift, as in the hook"
+     }
+    ],
+    "things": [
+     "india official map",
+     "state pulses",
+     "comment bubble",
+     "portugal flag",
+     "hypothetical tag"
+    ],
+    "fig": {},
+    "moment": "none: the loop back to the hook's picture"
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "sfx": []
+  }
+ ]
+}
