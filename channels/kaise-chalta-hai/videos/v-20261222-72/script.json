@@ -1,0 +1,863 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61973,
+ "story": "defence_inside",
+ "shape": "the-catch",
+ "currency": "INR",
+ "style": {
+  "palette": "ocean",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 88,
+  "look": {
+   "stage": "space",
+   "header": "chalk",
+   "holder": "blackboard",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "INS Vikrant dekha hai kabhi? Comment karo",
+ "feed_id": "2026-12-21-vikrant-arresting-wire",
+ "facts": [
+  {
+   "label": "Length of INS Vikrant, metres",
+   "value": 262,
+   "unit": "count",
+   "as_of": "2026-12-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/INS_Vikrant_(2013)",
+   "fixed": true
+  },
+  {
+   "label": "Arresting gears (steel cables) on the landing deck",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2026-12-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/INS_Vikrant_(2013)",
+   "fixed": true
+  },
+  {
+   "label": "Angle of the take-off ski-jump, degrees",
+   "value": 14,
+   "unit": "count",
+   "as_of": "2026-12-21",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/INS_Vikrant_(2013)",
+   "fixed": true
+  },
+  {
+   "label": "Arrested landings logged on INS Vikrant",
+   "value": 1000,
+   "unit": "count",
+   "as_of": "2026-03-03",
+   "source": "Defence Mirror",
+   "url": "https://defensemirror.com/news/41233/INS_Vikrant_Achieves_1000_Successful_Safe_Arrested_Landings",
+   "latest": true,
+   "checked": "2026-12-21"
+  }
+ ],
+ "maths": [],
+ "hook_names": "INS विक्रांत",
+ "narrator": "parler:Rohit",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "INS विक्रांत पर जेट ब्रेक से नहीं रुकता, तो रोकता कौन?",
+   "events": {
+    "विक्रांत": {
+     "word": "विक्रांत"
+    },
+    "जेट": {
+     "word": "जेट"
+    },
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "रोकता": {
+     "word": "रोकता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "the Arabian Sea at noon, INS Vikrant's grey deck ahead, a fighter on its final approach",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "विक्रांत",
+      "size": "wide"
+     },
+     {
+      "at": "ब्रेक",
+      "size": "close"
+     },
+     {
+      "at": "रोकता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "विक्रांत",
+      "what": "the camera pulls off the jet's tail to show the carrier's short deck on the sea"
+     },
+     {
+      "at": "जेट",
+      "what": "the jet slams onto the deck, tyres puffing"
+     },
+     {
+      "at": "ब्रेक",
+      "what": "close on the wheels: no brake smoke, the wheels spinning freely"
+     },
+     {
+      "at": "रोकता",
+      "what": "the jet surges on toward the bow, still fast, a ? over the deck's end"
+     }
+    ],
+    "things": [
+     "INS Vikrant's deck",
+     "fighter with tail hook down",
+     "sea",
+     "wheels"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "a fighter lands on the carrier's short deck and keeps rolling fast with no brake smoke"
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "runway",
+   "role": "promise",
+   "say": "पहिये ब्रेक मारें, तो जेट डेक पार करके सीधा समुंदर में।",
+   "events": {
+    "पहिये": {
+     "word": "पहिये"
+    },
+    "डेक": {
+     "word": "डेक"
+    },
+    "पार": {
+     "word": "पार"
+    },
+    "समुंदर": {
+     "word": "समुंदर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Runway",
+    "place": "the same deck from the island, looking along it to the bow",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "डेक",
+      "size": "wide"
+     },
+     {
+      "at": "समुंदर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहिये",
+      "what": "the wheels lock and smoke streams back"
+     },
+     {
+      "at": "डेक",
+      "what": "the jet skids down the deck, the bow close ahead"
+     },
+     {
+      "at": "पार",
+      "what": "a ghost of the jet slides past the ski-jump's end"
+     },
+     {
+      "at": "समुंदर",
+      "what": "the ghost drops toward the sea with a splash (a what-if)"
+     }
+    ],
+    "things": [
+     "fighter skidding",
+     "deck",
+     "ski-jump bow",
+     "sea splash"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "with only its brakes the jet slides the whole deck and over the bow (a what-if ghost)"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "ship",
+   "role": "build",
+   "say": "पर जेट का असली ब्रेक, इस जहाज़ की सबसे अजीब जगह है।",
+   "events": {
+    "जेट": {
+     "word": "जेट"
+    },
+    "असली": {
+     "word": "असली"
+    },
+    "जहाज़": {
+     "word": "जहाज़"
+    },
+    "अजीब": {
+     "word": "अजीब"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Ship",
+    "place": "high over the carrier on the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "असली",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जेट",
+      "what": "the next jet appears on short final over the stern, hook down"
+     },
+     {
+      "at": "असली",
+      "what": "the camera dips from the whole ship to the landing area"
+     },
+     {
+      "at": "जहाज़",
+      "what": "the jet sweeps in low over the stern toward the cables"
+     },
+     {
+      "at": "अजीब",
+      "what": "a ? rises over the landing area as the steel cables catch the light"
+     }
+    ],
+    "things": [
+     "INS Vikrant from above",
+     "landing area",
+     "jet on final",
+     "steel cables"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant)."
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "hook2",
+   "role": "build",
+   "say": "जेट की पूँछ के नीचे, लोहे का एक काँटा लटकता है।",
+   "events": {
+    "पूँछ": {
+     "word": "पूँछ"
+    },
+    "लोहे": {
+     "word": "लोहे"
+    },
+    "काँटा": {
+     "word": "काँटा"
+    },
+    "लटकता": {
+     "word": "लटकता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "TailHook",
+    "place": "under the fighter's tail on its approach, the deck rushing below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "काँटा",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पूँछ",
+      "what": "the camera slides under the jet's tail"
+     },
+     {
+      "at": "लोहे",
+      "what": "a steel arm unlatches from the belly"
+     },
+     {
+      "at": "काँटा",
+      "what": "the hook swings down"
+     },
+     {
+      "at": "लटकता",
+      "what": "it hangs low, bouncing, the deck lines flashing past under it"
+     }
+    ],
+    "things": [
+     "fighter's tail",
+     "tail hook arm",
+     "deck lines"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "the hook unlatches from under the tail and swings down toward the deck"
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "wires",
+   "role": "build",
+   "say": "डेक पर {fact2} स्टील तार तने हैं, काँटा एक में फँसता है।",
+   "events": {
+    "डेक": {
+     "word": "डेक"
+    },
+    "स्टील": {
+     "word": "स्टील"
+    },
+    "तने": {
+     "word": "तने"
+    },
+    "फँसता": {
+     "word": "फँसता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Wires",
+    "place": "low on the deck's landing area, looking back at the stern",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "स्टील",
+      "size": "close"
+     },
+     {
+      "at": "फँसता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "डेक",
+      "what": "the camera skims down to the deck"
+     },
+     {
+      "at": "स्टील",
+      "what": "the steel cables lift on their springs across the deck, one after another"
+     },
+     {
+      "at": "तने",
+      "what": "a board by the deck edge shows the count"
+     },
+     {
+      "at": "फँसता",
+      "what": "the hook hits the deck, skips and snags the second cable, which bows forward into a V"
+     }
+    ],
+    "things": [
+     "arresting cables on springs",
+     "deck board",
+     "tail hook",
+     "fighter"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "the hook drops on the deck, skips and snags a cable that bows into a V",
+    "fig": {
+     "n": "{fact2}"
+    }
+   },
+   "transition": "match"
+  },
+  {
+   "id": "under",
+   "role": "turn",
+   "say": "पर तार टूटता क्यों नहीं? क्योंकि उसका सिरा डेक के नीचे है।",
+   "events": {
+    "तार": {
+     "word": "तार"
+    },
+    "टूटता": {
+     "word": "टूटता"
+    },
+    "सिरा": {
+     "word": "सिरा"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Under",
+    "place": "the deck cut open: the cable running into a hole at the deck edge and over pulleys below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सिरा",
+      "size": "close"
+     },
+     {
+      "at": "नीचे",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तार",
+      "what": "the caught cable stretches as the jet pulls it"
+     },
+     {
+      "at": "टूटता",
+      "what": "it runs fast over the pulley at the deck edge, taut but not snapping"
+     },
+     {
+      "at": "सिरा",
+      "what": "the camera follows its end into the hole"
+     },
+     {
+      "at": "नीचे",
+      "what": "the deck goes see-through and the cable dives down to a long machine below"
+     }
+    ],
+    "things": [
+     "cut-open deck",
+     "cable",
+     "pulleys",
+     "machine below"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "the caught cable runs over a pulley at the deck edge and down through the deck to a machine below"
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "engine",
+   "role": "build",
+   "say": "नीचे एक मशीन, तार को तेल के ज़ोर के खिलाफ़ छोड़ती है।",
+   "events": {
+    "मशीन": {
+     "word": "मशीन"
+    },
+    "तेल": {
+     "word": "तेल"
+    },
+    "ज़ोर": {
+     "word": "ज़ोर"
+    },
+    "छोड़ती": {
+     "word": "छोड़ती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Engine",
+    "place": "the machine room under the deck: a long steel cylinder with pulleys at both ends",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "तेल",
+      "size": "close"
+     },
+     {
+      "at": "छोड़ती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मशीन",
+      "what": "the pulleys spin as the cable pays out"
+     },
+     {
+      "at": "तेल",
+      "what": "the cylinder goes see-through: amber oil fills it"
+     },
+     {
+      "at": "ज़ोर",
+      "what": "the ram pushes into the oil, the oil pushing back"
+     },
+     {
+      "at": "छोड़ती",
+      "what": "the cable pays out slower and slower"
+     }
+    ],
+    "things": [
+     "arresting engine cylinder",
+     "ram",
+     "oil",
+     "sheaves"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "the paying-out cable drives a ram into an oil-filled cylinder and the oil pushes back"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "valve",
+   "role": "build",
+   "say": "तेल छोटे छेद से निकलता है, जेट की रफ़्तार पी जाता है।",
+   "events": {
+    "छोटे": {
+     "word": "छोटे"
+    },
+    "छेद": {
+     "word": "छेद"
+    },
+    "रफ़्तार": {
+     "word": "रफ़्तार"
+    },
+    "पी": {
+     "word": "पी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Valve",
+    "place": "close inside the cylinder at its valve",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "रफ़्तार",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छोटे",
+      "what": "the camera pushes to the valve at the cylinder's end"
+     },
+     {
+      "at": "छेद",
+      "what": "oil jets through the small hole, hot and fast"
+     },
+     {
+      "at": "रफ़्तार",
+      "what": "up on the deck in an inset view the jet slows"
+     },
+     {
+      "at": "पी",
+      "what": "the ram stops and the jet stands still on the deck"
+     }
+    ],
+    "things": [
+     "control valve",
+     "oil jet",
+     "ram",
+     "jet stopping"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "oil squeezes through a small hole and the jet on deck comes to a stop as the ram slows"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "power",
+   "role": "turn",
+   "say": "पर उतरते ही, पायलट इंजन पूरा तेज़ क्यों करता है?",
+   "events": {
+    "उतरते": {
+     "word": "उतरते"
+    },
+    "पायलट": {
+     "word": "पायलट"
+    },
+    "इंजन": {
+     "word": "इंजन"
+    },
+    "तेज़": {
+     "word": "तेज़"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Power",
+    "place": "back on deck, close on the jet's nozzle and cockpit at touchdown",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पायलट",
+      "size": "close"
+     },
+     {
+      "at": "तेज़",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "उतरते",
+      "what": "the next jet touches down"
+     },
+     {
+      "at": "पायलट",
+      "what": "close on the pilot's hand pushing the throttle forward"
+     },
+     {
+      "at": "इंजन",
+      "what": "the nozzle flares orange"
+     },
+     {
+      "at": "तेज़",
+      "what": "the exhaust roars back across the deck"
+     }
+    ],
+    "things": [
+     "fighter at touchdown",
+     "pilot's hand on throttle",
+     "glowing nozzle",
+     "exhaust"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "at touchdown the pilot pushes the throttle full forward and the nozzle flares"
+   },
+   "transition": "cut"
+  },
+  {
+   "id": "miss",
+   "role": "build",
+   "say": "ताकि काँटा चूके, तो जेट फिर से उड़ जाए।",
+   "events": {
+    "काँटा": {
+     "word": "काँटा"
+    },
+    "चूके": {
+     "word": "चूके"
+    },
+    "फिर": {
+     "word": "फिर"
+    },
+    "उड़": {
+     "word": "उड़"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Miss",
+    "place": "the deck from the side as the hook skips over every cable",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "उड़",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "काँटा",
+      "what": "the hook bounces on the deck"
+     },
+     {
+      "at": "चूके",
+      "what": "it skips over the last cable, sparks off the steel"
+     },
+     {
+      "at": "फिर",
+      "what": "the jet runs on at full power toward the bow"
+     },
+     {
+      "at": "उड़",
+      "what": "it lifts off the angled deck's end and climbs away to try again"
+     }
+    ],
+    "things": [
+     "tail hook skipping",
+     "cables",
+     "fighter taking off",
+     "sea"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "shows": "the hook misses every cable and the jet at full power lifts off the deck's end"
+   },
+   "transition": "match"
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "विक्रांत पर {fact4} लैंडिंग, हर बार इंजन पूरे ज़ोर पर।",
+   "events": {
+    "विक्रांत": {
+     "word": "विक्रांत"
+    },
+    "लैंडिंग": {
+     "word": "लैंडिंग"
+    },
+    "ज़ोर": {
+     "word": "ज़ोर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Payoff",
+    "place": "over the stern at golden light, jets lined up on deck",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ज़ोर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "विक्रांत",
+      "what": "the camera rises over the stern"
+     },
+     {
+      "at": "लैंडिंग",
+      "what": "a counter board on the island rolls up"
+     },
+     {
+      "at": "ज़ोर",
+      "what": "another jet snags a cable with its exhaust blazing at full power, and still stops"
+     }
+    ],
+    "things": [
+     "the carrier's stern",
+     "counter board",
+     "jet caught by cable"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant).",
+    "fig": {
+     "count": "{fact4}"
+    }
+   },
+   "transition": "match"
+  },
+  {
+   "id": "ask",
+   "role": "payoff",
+   "say": "असली ब्रेक कौन, काँटा या तेल? अगला जेट आया।",
+   "events": {
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "काँटा": {
+     "word": "काँटा"
+    },
+    "तेल": {
+     "word": "तेल"
+    },
+    "अगला": {
+     "word": "अगला"
+    },
+    "जेट": {
+     "word": "जेट"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Ask",
+    "place": "the deck at the stern, the next jet on approach behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जेट",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ब्रेक",
+      "what": "a ? rises over the deck"
+     },
+     {
+      "at": "काँटा",
+      "what": "the hook lifts off and the caught cable springs back across the deck"
+     },
+     {
+      "at": "तेल",
+      "what": "the cable settles flat on its springs, ready again"
+     },
+     {
+      "at": "अगला",
+      "what": "the camera turns to the next jet coming in fast over the stern"
+     },
+     {
+      "at": "जेट",
+      "what": "close beside its wheels as it slams down, the hook's first frame"
+     }
+    ],
+    "things": [
+     "tail hook",
+     "cable resetting",
+     "next jet on approach"
+    ],
+    "ref": "Wikipedia, INS Vikrant (2013): STOBAR carrier, 14-degree ski-jump at the bow, three arresting gears across the angled landing area aft; Defence Mirror: 1,000 arrested landings logged by March 2026. Arresting gear in general (US Navy Mk 7 description): the deck pendant connects to a purchase cable reeved over sheaves to a hydraulic engine below deck, whose ram forces fluid through a control valve; pilots go to full power at touchdown so a missed wire (bolter) can fly off. Aircraft: an LCA Navy-style delta fighter with a tail hook (LCA Navy made arrested landings on Vikrant)."
+   },
+   "transition": "match"
+  }
+ ],
+ "studied_skip": "no study rule fits better than plain moments on words here",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "ब्रेक *नहीं*, फिर?",
+  "tag": "INS Vikrant",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "ZzW1wBzl8bQ",
+    "views": 662406,
+    "what": "a jet stopped by a wire on INS Vikrant"
+   }
+  ],
+  "pattern": "the reference shows the jet and wire; ours shows the jet landing fast with no brake smoke and the question"
+ }
+}
