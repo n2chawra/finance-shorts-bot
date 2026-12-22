@@ -235,29 +235,31 @@ async function syncTemplateWork(prisma: PrismaClient): Promise<void> {
   }
 }
 
+/** `full` ticked on a run started by hand (ingest.yml), or set locally: everything, whatever the hour. */
+const askedFull = (env: NodeJS.ProcessEnv): boolean => env.INGEST_FULL === "1";
+
 /**
- * Whether this run re-exports the YouTube numbers (metrics/videos.json, analytics.json): on the schedule, by hand,
- * and after Stats (which brings new numbers), not on the ~45 pushes a day that only add videos or agent files.
- * Outside Actions (no GITHUB_EVENT_NAME) always. Supabase egress, 2026-11-23.
+ * Whether this run re-exports the YouTube numbers (metrics/videos.json, analytics.json) and the channels' health: the
+ * scheduled runs, a run started by hand with `full` ticked, and always outside Actions (no GITHUB_EVENT_NAME). Not the
+ * pushes and releases that only add videos or agent files, nor the run after every agent merge (`workflow_dispatch`:
+ * 8-11 a day, each a full export of ~9 MB; Supabase egress, 2026-12-22).
  */
 export function exportsNumbers(env: NodeJS.ProcessEnv = process.env): boolean {
-  // only the four scheduled runs a day and runs started by hand (was also after every Stats run, ~8 a day: each full
-  // export reads every published video with its upload, daily stats and breakdowns, ~5 MB; Supabase egress 2026-12-14)
   const event = env.GITHUB_EVENT_NAME;
-  return !event || event === "schedule" || event === "workflow_dispatch";
+  return askedFull(env) || !event || event === "schedule";
 }
 
 /** A scheduled run rebuilds analytics.json once it is this old, whatever the hour. */
 export const ANALYTICS_MAX_AGE_MS = 20 * 3_600_000;
 
 /**
- * analytics.json ("replaced daily"): on the scheduled run before the auditor (16-22 UTC), by hand, or locally; and,
+ * analytics.json ("replaced daily"): on the scheduled run before the auditor (16-22 UTC), with `full` ticked, or locally; and,
  * given the file's `writtenAt`, on any scheduled run once it is ANALYTICS_MAX_AGE_MS old (or unstamped). GitHub starts
  * the 6-hourly cron at random hours, often none in the evening window for days (auditor 2026-12-15).
  */
 export function exportsAnalytics(env: NodeJS.ProcessEnv = process.env, now = new Date(), writtenAt?: string | null): boolean {
   const event = env.GITHUB_EVENT_NAME;
-  if (!event || event === "workflow_dispatch") return true;
+  if (askedFull(env) || !event) return true;
   if (event !== "schedule") return false;
   if (now.getUTCHours() >= 16 && now.getUTCHours() < 22) return true;
   if (writtenAt === undefined) return false;

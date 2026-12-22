@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -18,22 +18,30 @@ test("the merge log and variant log go to the database trimmed; other docs whole
   assert.equal(trimDoc("topicFeed", feed), feed);
 });
 
-test("ingest re-exports the YouTube numbers on schedule and by hand only, not on pushes, releases or after Stats", () => {
-  const dir = mkdtempSync(path.join(tmpdir(), "egress-"));
-  const event = (name: string) => { const f = path.join(dir, `${name}.json`); writeFileSync(f, JSON.stringify({ workflow_run: { name } })); return f; };
+test("ingest re-exports the YouTube numbers on schedule and when asked for, not on pushes, releases or after an agent merge", () => {
   assert.equal(exportsNumbers({}), true);
   assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "schedule" }), true);
-  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_dispatch" }), true);
   assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "push" }), false);
-  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: event("Stats") }), false);
-  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: event("Release video") }), false);
+  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_run" }), false);
+  // agent-merge.yml and delete-channel.yml start it: light, unless `full` is ticked (2026-12-22)
+  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_dispatch" }), false);
+  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_dispatch", INGEST_FULL: "" }), false);
+  assert.equal(exportsNumbers({ GITHUB_EVENT_NAME: "workflow_dispatch", INGEST_FULL: "1" }), true);
 });
 
-test("analytics.json is rebuilt once a day: the 16:23 UTC scheduled run, by hand or locally", () => {
+test("ingest.yml hands the `full` tick over, off by default, and the workflows that start it don't tick it", () => {
+  const yml = (name: string) => readFileSync(path.join(import.meta.dirname, "..", "..", ".github", "workflows", name), "utf8");
+  assert.match(yml("ingest.yml"), /INGEST_FULL: \$\{\{ inputs\.full && '1' \|\| '' \}\}/);
+  assert.match(yml("ingest.yml"), /full:\n(?: +.*\n)*? +default: false/);
+  for (const w of ["agent-merge.yml", "delete-channel.yml"]) for (const line of yml(w).split("\n").filter((l) => /workflow run ingest/.test(l))) assert.doesNotMatch(line, /full/);
+});
+
+test("analytics.json is rebuilt once a day: the 16:23 UTC scheduled run, when asked for or locally", () => {
   assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "schedule" }, new Date("2026-12-14T16:25:00Z")), true);
   assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "schedule" }, new Date("2026-12-14T10:25:00Z")), false);
   assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "push" }, new Date("2026-12-14T16:25:00Z")), false);
-  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "workflow_dispatch" }), true);
+  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "workflow_dispatch" }, new Date("2026-12-14T16:25:00Z")), false);
+  assert.equal(exportsAnalytics({ GITHUB_EVENT_NAME: "workflow_dispatch", INGEST_FULL: "1" }), true);
   assert.equal(exportsAnalytics({}), true);
 });
 

@@ -1,6 +1,8 @@
 # New manifests → Postgres, and database settings → config/settings.json (which routines read).
 # Runs on every push that adds a video, a failed video or a template run (so the dashboard shows it
-# within a minute), right after a video's release is created, and four times a day to sync settings.
+# within a minute), right after a video's release is created, after an agent merge, and four times a day.
+# Only the four scheduled runs also export the YouTube numbers (metrics/videos.json, analytics.json); by hand:
+# gh workflow run ingest.yml -f full=true
 # Its own settings commit does not re-trigger it: pushes made with the workflow token never do.
 name: Ingest
 
@@ -23,7 +25,12 @@ on:
     types: [completed]
   schedule:
     - cron: "23 */6 * * *"
-  workflow_dispatch:
+  workflow_dispatch:   # agent-merge.yml and delete-channel.yml start it too: a light run, like a push (it was a full export, 8-11 a day; 2026-12-22)
+    inputs:
+      full:
+        description: "Also export the YouTube numbers and the channels' health, as the scheduled runs do"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -62,6 +69,7 @@ jobs:
         id: ingest
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          INGEST_FULL: ${{ inputs.full && '1' || '' }}
         shell: bash   # bash -eo pipefail: a failing job turns red instead of hiding behind tee
         run: npm run ingest | tee "$GITHUB_STEP_SUMMARY"
       # Publish gives new Shorts their slots at once; with nothing new queued the hourly Publish is enough
