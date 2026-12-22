@@ -18,6 +18,10 @@ on:
         description: "Post today's Shorts now, whatever the time"
         type: boolean
         default: false
+      prepare:
+        description: "Upload today's Shorts without publishing; the 19:00 run publishes them"
+        type: boolean
+        default: false
       page:
         description: "Only this channel's slug (config/facebook.json); empty = every account"
         default: ""
@@ -42,6 +46,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       IG_CHECK: ${{ inputs.check && '1' || '0' }}
       IG_POST_NOW: ${{ inputs.post_now && '1' || '0' }}
+      IG_PREPARE: ${{ inputs.prepare && '1' || '0' }}
       IG_PAGE: ${{ inputs.page || '' }}
     steps:
       - uses: actions/checkout@v4

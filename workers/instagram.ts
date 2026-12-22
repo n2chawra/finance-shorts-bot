@@ -9,6 +9,7 @@
  * in between never posts a Reel twice.
  *
  * `IG_CHECK=1` posts nothing: it shows each account, the token's permissions and today's Shorts.
+ * `IG_PREPARE=1` uploads today's Shorts unpublished and stops; the run at the posting time publishes them.
  * `IG_POST_NOW=1` posts today's Shorts now, whatever the time.  `IG_PAGE=<slug>`: only that channel.
  */
 import { execFileSync } from "node:child_process";
@@ -153,11 +154,11 @@ async function publish(prisma: PrismaClient, cfg: FbConfig, job: Job): Promise<v
 async function main(): Promise<void> {
   const cfg = loadConfig(ROOT), now = new Date();
   const tokens = JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>;
-  const only = (process.env.IG_PAGE || "").trim(), checking = process.env.IG_CHECK === "1", postNow = process.env.IG_POST_NOW === "1";
+  const only = (process.env.IG_PAGE || "").trim(), checking = process.env.IG_CHECK === "1", postNow = process.env.IG_POST_NOW === "1", prepareOnly = process.env.IG_PREPARE === "1";
   const accounts = Object.entries(cfg.pages).filter(([slug, p]) => p.instagram && (!only || slug === only));
   if (!accounts.length) throw new Error(only ? `IG_PAGE=${only} has no instagram in config/facebook.json` : "no Instagram account in config/facebook.json");
   const due = accounts.flatMap(([slug, page]) => {
-    const slot = postNow ? { day: istDay(now), at: now } : dueSlot(page.instagram!.time, now);
+    const slot = prepareOnly ? { day: istDay(now), at: istSlot(istDay(now), page.instagram!.time) } : postNow ? { day: istDay(now), at: now } : dueSlot(page.instagram!.time, now);
     return slot ? [{ slug, page, slot }] : [];
   });
   if (!checking && !due.length) { console.log("Not posting time."); return; }   // the database isn't opened (egress)
@@ -189,6 +190,11 @@ async function main(): Promise<void> {
       } catch (e) { await report(slug, page, msg(e)); }
     }
     for (const job of jobs.sort((a, b) => a.at.getTime() - b.at.getTime())) {
+      if (prepareOnly) {
+        console.log(`${job.slug}: ${job.ready.length} uploaded, not published`);
+        if (job.errors.length) { failed = true; console.error(`::error::${job.slug}: ${job.errors.join("; ")}`); }
+        continue;
+      }
       const wait = job.at.getTime() - Date.now();
       if (wait > 0 && job.ready.length) { console.log(`Waiting ${Math.round(wait / 1000)} s for ${job.page.instagram!.time}`); await sleep(wait); }
       await publish(prisma, cfg, job);
