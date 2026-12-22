@@ -7,6 +7,8 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+import type { PrismaClient } from "@prisma/client";
+
 export type ThumbEntry = { file: string; picked?: boolean | null; score?: number | null; why?: string | null; pattern?: string | null };
 const FILE = /^thumbnail(-[bc])?\.png$/;
 
@@ -50,4 +52,24 @@ export function needsCover(style: unknown, isDefaultChannel: boolean, now: numbe
   const tries = Number(s.coverTries ?? 0) || 0;
   if (tries >= COVER_TRIES && !force) return false;
   return !isDefaultChannel || s.coverTries !== undefined;
+}
+
+/** An upload without our cover, with the style keys its cover is chosen by (`coverFile`, `coverTries`). */
+export type CoverMiss = { id: string; youtubeId: string; style: unknown };
+
+/** The channel's recent uploads that `needsCover` says yes to: refused ones last, newest first, COVERS_PER_RUN of them
+ * (60 with `force`). The rule is asked of the database, so a run with every cover in place gets nothing back (it read
+ * every style of three weeks, 224 KB an hour; egress, 2026-12-22); `needsCover` still has the last word. */
+export async function missingCovers(prisma: PrismaClient, channelId: string, isDefaultChannel: boolean, now = Date.now(), force = false): Promise<CoverMiss[]> {
+  const since = new Date(now - COVER_DAYS * 86_400_000), askAgain = new Date(now - REFUSED_RETRY_H * 3_600_000).toISOString();
+  const rows = await prisma.$queryRaw<CoverMiss[]>`
+    SELECT v.id, u."youtubeId", jsonb_strip_nulls(jsonb_build_object('coverTries', v.style->'coverTries', 'coverRefusedAt', v.style->'coverRefusedAt',
+             'thumbPick', v.style->'thumbPick', 'thumbs', v.style->'thumbs')) AS style
+    FROM "Upload" u JOIN "Video" v ON v.id = u."videoId"
+    WHERE v."channelId" = ${channelId} AND v."deletedAt" IS NULL AND u."youtubeId" IS NOT NULL AND u."publishAt" >= ${since}
+      AND u.state IN ('scheduled', 'uploaded', 'published') AND coalesce(v.style->>'coverSetAt', '') = ''
+      AND CASE WHEN jsonb_typeof(v.style->'coverRefusedAt') = 'string' THEN ${force}::boolean OR v.style->>'coverRefusedAt' <= ${askAgain} COLLATE "C"
+               ELSE (${force}::boolean OR coalesce(v.style->'coverTries', '0') < to_jsonb(${COVER_TRIES}::int)) AND (${!isDefaultChannel}::boolean OR v.style ? 'coverTries') END
+    ORDER BY v.style ? 'coverRefusedAt', u."publishAt" DESC LIMIT ${force ? 60 : COVERS_PER_RUN}`;
+  return rows.filter((r) => needsCover(r.style, isDefaultChannel, force ? Infinity : now, force));
 }

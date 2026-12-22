@@ -1,53 +1,58 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { PrismaClient } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 
-import { DISMISS_MS, notify, workflowNotices } from "../lib/notify.ts";
+import { DISMISS_MS, notify, notifyAll, resolve, resolveOthers, workflowNotices } from "../lib/notify.ts";
 
-type Row = { dedupeKey: string; resolvedAt: Date | null; decidedAt: Date | null; dismissedAt?: Date | null; [k: string]: unknown };
-
-/** Just enough of prisma.notification for notify(). */
-function fake(rows: Row[]) {
-  const writes: string[] = [];
-  const notification = {
-    findUnique: async ({ where }: { where: { dedupeKey: string } }) => rows.find((r) => r.dedupeKey === where.dedupeKey) ?? null,
-    create: async ({ data }: { data: { dedupeKey: string } & Record<string, unknown> }) => { writes.push(`create ${data.dedupeKey}`); rows.push({ ...data, resolvedAt: null, decidedAt: null, dismissedAt: null }); },
-    update: async ({ where, data }: { where: { dedupeKey: string }; data: Partial<Row> }) => {
-      writes.push(`update ${where.dedupeKey}`);
-      Object.assign(rows.find((r) => r.dedupeKey === where.dedupeKey)!, data);
-    },
+/** Keeps the statements notify.ts sends. The rules live in them (one statement a call, nothing read back; 2026-12-22). */
+function fake() {
+  const sent: { sql: string; values: unknown[] }[] = [];
+  const $executeRaw = async (strings: TemplateStringsArray, ...values: unknown[]) => {
+    const q = Prisma.sql(strings, ...values);
+    sent.push({ sql: q.sql.replace(/\s+/g, " "), values: q.values });
+    return 1;
   };
-  return { prisma: { notification } as unknown as PrismaClient, writes, rows };
+  return { prisma: { $executeRaw } as unknown as PrismaClient, sent };
 }
 
 const notice = { key: "agent:monthly:2026-11-long-length", source: "monthly", severity: "info" as const, title: "t", detail: "d", fix: "f",
   proposal: { setting: "longLengthMinSec", value: 480, current: 180 } };
 
-test("a proposal is stored with its notification", async () => {
-  const f = fake([]);
+test("a notice goes out whole, with its proposal, in one statement", async () => {
+  const f = fake();
   await notify(f.prisma, notice);
-  assert.deepEqual(f.rows[0]!.proposal, notice.proposal);
+  assert.equal(f.sent.length, 1);
+  assert.deepEqual(JSON.parse(f.sent[0]!.values.find((v) => String(v).startsWith("[")) as string), [notice]);
+  assert.match(f.sent[0]!.sql, /proposal = coalesce\(excluded\.proposal, n\.proposal\)/);   // one raised without a proposal keeps the old one
 });
 
-test("a decided proposal is never raised again, a merely resolved one is", async () => {
-  const decided = fake([{ dedupeKey: notice.key, resolvedAt: new Date(), decidedAt: new Date() }]);
-  await notify(decided.prisma, notice);
-  assert.deepEqual(decided.writes, []);
-  const resolved = fake([{ dedupeKey: notice.key, resolvedAt: new Date(), decidedAt: null }]);
-  await notify(resolved.prisma, notice);
-  assert.equal(resolved.rows[0]!.resolvedAt, null);
+test("a decided proposal is never raised again; one the owner resolved stays closed for a week, any other comes back", async () => {
+  const f = fake(), now = new Date("2026-12-22T06:00:00Z");
+  await notifyAll(f.prisma, [notice], now);
+  const { sql, values } = f.sent[0]!;
+  assert.match(sql, /WHERE n\."decidedAt" IS NULL$/);
+  assert.match(sql, /"resolvedAt" = CASE WHEN n\."dismissedAt" > \S+::timestamp THEN n\."resolvedAt" END/);
+  assert.ok(values.includes(new Date(now.getTime() - DISMISS_MS).toISOString()));
 });
 
-test("a notification the owner resolved stays closed for a week while its check still fails", async () => {
-  const resolvedAt = new Date();
-  const recent = fake([{ dedupeKey: notice.key, resolvedAt, decidedAt: null, dismissedAt: new Date(Date.now() - 86_400_000) }]);
-  await notify(recent.prisma, notice);
-  assert.equal(recent.rows[0]!.resolvedAt, resolvedAt);          // still closed, content refreshed
-  assert.equal(recent.rows[0]!.title, notice.title);
-  const old = fake([{ dedupeKey: notice.key, resolvedAt, decidedAt: null, dismissedAt: new Date(Date.now() - DISMISS_MS - 1) }]);
-  await notify(old.prisma, notice);
-  assert.equal(old.rows[0]!.resolvedAt, null);                   // a week on and still failing: back
+test("many notices take one statement, the last of a repeated key counts, and only a notice that names a channel sets it", async () => {
+  const f = fake();
+  await notifyAll(f.prisma, [notice, { ...notice, title: "newer" }, { ...notice, key: "buffer:x", channelId: "x" }, { ...notice, key: "quota", channelId: null }]);
+  const lists = f.sent.map((s) => (JSON.parse(s.values.find((v) => String(v).startsWith("[")) as string) as { key: string; title: string }[]).map((n) => `${n.key} ${n.title}`));
+  assert.deepEqual(lists, [["buffer:x t", "quota t"], [`${notice.key} newer`]]);
+  assert.deepEqual(f.sent.map((s) => /"channelId" = excluded/.test(s.sql)), [true, false]);
+  await notifyAll(f.prisma, []);
+  assert.equal(f.sent.length, 2);   // nothing to raise: nothing sent
+});
+
+test("resolving closes what is open and forgets a dismissal; resolveOthers leaves the keys to keep", async () => {
+  const f = fake();
+  await resolve(f.prisma, "k");
+  await resolveOthers(f.prisma, ["a:agent:x:", "a:agent:y:"], new Set(["a:agent:x:1"]));
+  assert.ok(f.sent.every((s) => /"dismissedAt" = NULL/.test(s.sql) && /"resolvedAt" IS NULL OR n\."dismissedAt" IS NOT NULL/.test(s.sql)));
+  assert.ok(f.sent[0]!.values.includes("k"));
+  assert.deepEqual(f.sent[1]!.values.filter(Array.isArray), [["a:agent:x:", "a:agent:y:"], ["a:agent:x:1"]]);
 });
 
 test("workflow notices: each workflow's latest run decides, a daily job's failure stays raised", () => {

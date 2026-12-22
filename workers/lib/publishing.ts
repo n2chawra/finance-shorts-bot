@@ -61,6 +61,12 @@ export function restDay(day: string, perDay: Map<string, number>, everyDays = 1)
   return false;
 }
 
+/** The earliest publish time the slot count still needs: midnight IST today, or of the first day `restDay` looks back
+ * to. The publisher reads uploads from here on, not every upload the channel ever had (egress, 2026-12-22). */
+export function uploadsSince(now: Date, everyDays = 1): Date {
+  return istSlot(istDay(new Date(now.getTime() - (Math.max(1, everyDays) - 1) * DAY_MS)), "00:00");
+}
+
 /**
  * How far ahead a slot is filled (the publish job's runs are in publish.yml): 12:37 is filled at
  * 10:07 and 19:07 at 16:07, so a trending video made at midday still gets an evening slot instead

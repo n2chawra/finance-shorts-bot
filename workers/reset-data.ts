@@ -7,9 +7,9 @@
  *
  * Remove the videos/<id>/ folders from the repo first, or the next ingest adds them back.
  */
-import { PrismaClient } from "@prisma/client";
+import { newPrisma } from "./lib/db.ts";
 
-const prisma = new PrismaClient();
+const prisma = newPrisma();
 try {
   const counts = {
     videos: await prisma.video.count(), topics: await prisma.topic.count(), checks: await prisma.qaCheck.count(),

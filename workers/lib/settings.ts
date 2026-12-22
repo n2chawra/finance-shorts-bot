@@ -60,7 +60,8 @@ export const DEFAULT_SETTINGS: Settings = {
 
 /** Settings from the database over the defaults. Rows that fail validation are ignored. */
 export async function loadSettings(prisma: PrismaClient): Promise<Settings> {
-  const rows = await prisma.setting.findMany();
+  // only the settings: over half of the table is the jobs' own marks (quotaUsage, statsDeepAt:…; egress, 2026-12-22)
+  const rows = await prisma.setting.findMany({ where: { key: { in: Object.keys(DEFAULT_SETTINGS) } } });
   const merged: Record<string, unknown> = { ...DEFAULT_SETTINGS };
   for (const row of rows) {
     if (row.key in DEFAULT_SETTINGS) merged[row.key] = row.value;
@@ -71,7 +72,6 @@ export async function loadSettings(prisma: PrismaClient): Promise<Settings> {
 
 /** Insert a row for every setting that has none, so the dashboard and SQL editor show them all. */
 export async function seedSettings(prisma: PrismaClient): Promise<void> {
-  const have = new Set((await prisma.setting.findMany({ select: { key: true } })).map((r) => r.key));
-  const missing = Object.entries(DEFAULT_SETTINGS).filter(([key]) => !have.has(key));
-  if (missing.length) await prisma.setting.createMany({ data: missing.map(([key, value]) => ({ key, value })) });
+  // ON CONFLICT DO NOTHING: nothing is read to find out what is missing
+  await prisma.setting.createMany({ data: Object.entries(DEFAULT_SETTINGS).map(([key, value]) => ({ key, value })), skipDuplicates: true });
 }

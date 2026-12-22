@@ -105,6 +105,8 @@ export class QuotaKeeper {
   private usage: Usage;
   /** The usage as last read from or written to the row: save() adds only what was spent since. */
   private base: Usage;
+  /** Whether the row lacks something: a spend since the last save, or a row that isn't today's yet. */
+  private unsaved = true;
   private limits: Limits;
   constructor(private prisma: PrismaClient | null, usage: Omit<Usage, "uploads" | "searches"> & Partial<Usage>, public uploadsLeftToday = 0, limits: Partial<Limits> = {}) {
     this.usage = { ...usage, uploads: usage.uploads ?? 0, searches: usage.searches ?? 0, byKind: { ...usage.byKind } };
@@ -114,7 +116,7 @@ export class QuotaKeeper {
 
   /** The stored usage row, moved to the buckets; null when it is missing or unreadable. */
   private static async read(prisma: PrismaClient): Promise<Usage | null> {
-    const row = await prisma.setting.findUnique({ where: { key: "quotaUsage" } });
+    const row = await prisma.setting.findUnique({ where: { key: "quotaUsage" }, select: { value: true } });
     const parsed = Usage.safeParse(row?.value);
     return parsed.success ? migrate(parsed.data) : null;
   }
@@ -122,8 +124,11 @@ export class QuotaKeeper {
   static async load(prisma: PrismaClient, uploadsLeftToday = 0, now = new Date()): Promise<QuotaKeeper> {
     const stored = await QuotaKeeper.read(prisma);
     const day = quotaDay(now);
-    const usage = stored && stored.day === day ? stored : { day, units: 0, uploads: 0, searches: 0, byKind: {}, warned: false };
-    return new QuotaKeeper(prisma, usage, uploadsLeftToday);
+    const current = stored?.day === day;
+    const usage = current ? stored! : { day, units: 0, uploads: 0, searches: 0, byKind: {}, warned: false };
+    const keeper = new QuotaKeeper(prisma, usage, uploadsLeftToday);
+    keeper.unsaved = !current;
+    return keeper;
   }
 
   /** Units-pool usage (thumbnails, lists, comments); uploads and searches have their own counts. */
@@ -140,6 +145,7 @@ export class QuotaKeeper {
     const b = bucketOf(kind);
     this.usage[b] += amount;
     this.usage.byKind[kind] = (this.usage.byKind[kind] ?? 0) + amount;
+    this.unsaved = true;
   }
 
   /** Reserve `amount` (calls for upload/search, units otherwise); false (and nothing recorded) when the budget says no. */
@@ -157,7 +163,7 @@ export class QuotaKeeper {
   shouldWarn(): boolean {
     const high = this.usage.units >= this.limits.units * 0.8 || this.usage.uploads >= this.limits.uploads * 0.8 || this.usage.searches >= this.limits.searches * 0.8;
     if (this.usage.warned || !high) return false;
-    this.usage.warned = true;
+    this.usage.warned = this.unsaved = true;
     return true;
   }
 
@@ -168,13 +174,15 @@ export class QuotaKeeper {
 
   snapshot(): Usage { return { ...this.usage, byKind: { ...this.usage.byKind } }; }
 
-  /** Adds this run's spending to the row as it is now (other workers may have saved since we loaded). */
+  /** Adds this run's spending to the row as it is now (other workers may have saved since we loaded). Nothing spent:
+   * nothing to do (publish saves once a channel, every hour; egress, 2026-12-22). */
   async save(): Promise<void> {
-    if (!this.prisma) return;
+    if (!this.prisma || !this.unsaved) return;
     const merged = mergeUsage(await QuotaKeeper.read(this.prisma), this.base, this.usage);
     if (!merged) return;
-    await this.prisma.setting.upsert({ where: { key: "quotaUsage" }, update: { value: merged }, create: { key: "quotaUsage", value: merged } });
+    await this.prisma.setting.upsert({ where: { key: "quotaUsage" }, update: { value: merged }, create: { key: "quotaUsage", value: merged }, select: { key: true } });
     this.usage = merged;
     this.base = snapshotOf(merged);
+    this.unsaved = false;
   }
 }

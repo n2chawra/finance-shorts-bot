@@ -17,21 +17,22 @@
  * workflow's manual input) uploads the next n queued Shorts the same way. A failed upload stops the
  * run and is retried on the next one; after 3 attempts the video is marked failed.
  */
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { PrismaClient, type Prisma } from "@prisma/client";
+import type { Prisma, PrismaClient } from "@prisma/client";
 
+import { newPrisma } from "./lib/db.ts";
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
 import {
-  MIN_LEAD_MINUTES, UPLOAD_LOOKAHEAD_HOURS, dueSoon, isQuotaMiss, isUrgent, istDay, istSlot, istTime, missedSlots, nextSlot, pickPromo, promoOf, quotaError, slotKey, soonSlot, withPromoLink, youtubeMeta,
+  MIN_LEAD_MINUTES, UPLOAD_LOOKAHEAD_HOURS, dueSoon, isQuotaMiss, isUrgent, istDay, istSlot, istTime, missedSlots, nextSlot, pickPromo, promoOf, quotaError, slotKey, soonSlot, uploadsSince, withPromoLink, youtubeMeta,
 } from "./lib/publishing.ts";
 import { loadSettings, type Settings } from "./lib/settings.ts";
 import { refreshPublished, youtubeClientConfigured } from "./lib/uploads.ts";
-import { TOKEN_FIX, notify, resolve } from "./lib/notify.ts";
+import { TOKEN_FIX, notify, resolve, type Notice } from "./lib/notify.ts";
 import { TokenError, accessToken, setThumbnail, uploadVideo } from "./lib/youtube.ts";
-import { COVERS_PER_RUN, COVER_DAYS, coverFile, isPermissionRefusal, needsCover } from "./lib/cover.ts";
+import { coverFile, isPermissionRefusal, missingCovers, type CoverMiss } from "./lib/cover.ts";
 import { CHANNEL_ONE, channelPack, videoFile } from "./lib/channels.ts";
 import { activeChannels, channelSettings, tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
 import { COST, QuotaKeeper } from "./lib/quota.ts";
@@ -44,65 +45,64 @@ type Format = "short" | "long";
 type Run = { channelId: string; settings: Settings; quota: QuotaKeeper; key: (k: string) => string; label: string; category: string; promoOnly: boolean; language: string };
 
 /** Our designed cover instead of the frame YouTube picks (owner, 2026-11-03: "the thumbnail is wrong").
- * The video is already uploaded, so a refused cover is reported, never a failed upload. The result is kept in
+ * The video is already uploaded, so a refused cover is reported (`why`), never a failed upload. The result is kept in
  * the video's style (`coverSetAt`, or `coverTries`) so repairCovers can retry a cover that didn't go up. */
-async function applyCover(prisma: PrismaClient, run: Run, token: string, videoId: string, youtubeId: string, style: unknown): Promise<boolean> {
+async function applyCover(prisma: PrismaClient, run: Run, token: string, { id: videoId, youtubeId, style }: CoverMiss): Promise<{ set?: true; why?: string }> {
   // the video's own channel folder: cpath alone is the default channel's, which left every other channel's
   // videos with YouTube's frame (Disaster Desk's Hyatt long video, 22 Nov)
   const dir = path.dirname(videoFile(ROOT, run.channelId, videoId, "manifest.json"));
   const file = coverFile(dir, style);   // the owner's pick, else Studio's (long videos have three; lib/cover.ts)
   const mark = async (data: Record<string, unknown>) => {
-    const base = (style && typeof style === "object" ? style : {}) as Record<string, unknown>;
-    const next = { ...base, ...data } as Prisma.InputJsonObject;
-    await prisma.video.update({ where: { id: videoId }, data: { style: next } }).catch((e) => console.log(`${videoId}: couldn't record the cover: ${e}`));
+    // merged in the database: the row doesn't come back, and what was written to the style meanwhile stays
+    await prisma.$executeRaw`UPDATE "Video" SET style = style || ${JSON.stringify(data)}::jsonb WHERE id = ${videoId}`
+      .catch((e) => console.log(`${videoId}: couldn't record the cover: ${e}`));
   };
   const tries = Number(((style ?? {}) as { coverTries?: unknown }).coverTries ?? 0) || 0;
   if (!file) {
     console.log(`::warning::${videoId}: no cover in ${path.relative(ROOT, dir)}; YouTube picks a frame`);
     await mark({ coverTries: tries + 1 });
-    return false;
+    return {};
   }
-  if (!run.quota.take("thumbnail", COST.thumbnail)) { console.log(`${videoId}: no quota left for the cover today; retried on a later run`); return false; }
+  if (!run.quota.take("thumbnail", COST.thumbnail)) { console.log(`${videoId}: no quota left for the cover today; retried on a later run`); return {}; }
   try {
     await setThumbnail(token, youtubeId, file);
     console.log(`${videoId}: cover set from ${path.basename(file)}`);
     await mark({ coverSetAt: new Date().toISOString(), coverFile: path.basename(file) });
     await resolve(prisma, run.key("cover-refused"));
-    return true;
+    return { set: true };
   } catch (e) {
     const why = e instanceof Error ? e.message : String(e);
     console.log(`${videoId}: ${why}`);
     // not verified for custom thumbnails: wait and ask again (lib/cover.ts REFUSED_RETRY_H); anything else uses a try
     await mark(isPermissionRefusal(why) ? { coverRefusedAt: new Date().toISOString() } : { coverTries: tries + 1 });
-    await notify(prisma, { key: run.key("cover-refused"), channelId: run.channelId, source: "publish", severity: "warning", title: "YouTube didn't take our cover",
-      detail: `${videoId} (${youtubeId}) shows YouTube's own frame as its cover: ${why}${isPermissionRefusal(why) ? ` ${run.label}isn't verified for custom thumbnails yet. The publisher asks again every 6 hours, so every cover of the last 3 weeks goes up within hours of verifying.` : ""}`,
-      fix: "If it says the account can't set custom thumbnails: verify the channel (youtube.com/verify, a phone number) and features such as custom thumbnails turn on. Then set this cover by hand in YouTube Studio, or ask Claude to re-apply it." });
-    return false;
+    return { why };
   }
 }
 
+const coverRefused = (run: Run, videoId: string, youtubeId: string, why: string): Notice => ({
+  key: run.key("cover-refused"), channelId: run.channelId, source: "publish", severity: "warning", title: "YouTube didn't take our cover",
+  detail: `${videoId} (${youtubeId}) shows YouTube's own frame as its cover: ${why}${isPermissionRefusal(why) ? ` ${run.label}isn't verified for custom thumbnails yet. The publisher asks again every 6 hours, so every cover of the last 3 weeks goes up within hours of verifying.` : ""}`,
+  fix: "If it says the account can't set custom thumbnails: verify the channel (youtube.com/verify, a phone number) and features such as custom thumbnails turn on. Then set this cover by hand in YouTube Studio, or ask Claude to re-apply it.",
+});
+
 /** Recent uploads that still show YouTube's frame get our cover, a few a run (lib/cover.ts needsCover). */
 async function repairCovers(prisma: PrismaClient, run: Run, token: string): Promise<void> {
-  const since = new Date(Date.now() - COVER_DAYS * 86_400_000);
-  const ups = await prisma.upload.findMany({
-    where: { youtubeId: { not: null }, publishAt: { gte: since }, state: { in: ["scheduled", "uploaded", "published"] }, video: { deletedAt: null, channelId: run.channelId } },
-    orderBy: { publishAt: "desc" }, select: { youtubeId: true, video: { select: { id: true, style: true } } },
-  });
   // COVERS_NOW=1 (Publish → covers_now, after the owner verifies a channel): every miss, refused ones too, this run
   const now = process.env.COVERS_NOW === "1";
-  const refused = (s: unknown) => (s && typeof s === "object" && "coverRefusedAt" in s ? 1 : 0);
-  const todo = ups.filter((u) => needsCover(u.video.style, run.channelId === CHANNEL_ONE, now ? Infinity : Date.now(), now))
-    .sort((a, b) => refused(a.video.style) - refused(b.video.style)).slice(0, now ? 60 : COVERS_PER_RUN);
-  for (const u of todo) {
-    console.log(`${u.video.id}: no cover of ours on YouTube yet; setting it`);
-    await applyCover(prisma, run, token, u.video.id, u.youtubeId!, u.video.style);
+  let refused: Notice | null = null;   // one notice for all of them: each raise replaces the text of the one before
+  for (const u of await missingCovers(prisma, run.channelId, run.channelId === CHANNEL_ONE, Date.now(), now)) {
+    console.log(`${u.id}: no cover of ours on YouTube yet; setting it`);
+    const { set, why } = await applyCover(prisma, run, token, u);
+    if (why) refused = coverRefused(run, u.id, u.youtubeId, why);
+    else if (set) refused = null;
   }
+  if (refused) await notify(prisma, refused);
 }
 
 /** Every active channel in turn, each with its own token and settings; one failing channel doesn't stop the others. */
 async function main(): Promise<void> {
   if (!youtubeClientConfigured()) return;
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   const failures: string[] = [];
   try {
     const base = await loadSettings(prisma);
@@ -162,12 +162,16 @@ async function publishChannel(prisma: PrismaClient, run: Run, refreshToken: Chan
     if (settings.uploadsPaused) return void console.log("Uploads are paused in settings. Nothing uploaded.");
 
     const now = new Date();
-    const existing = await prisma.upload.findMany({
-      where: { state: { in: ["scheduled", "uploaded", "published"] }, video: { deletedAt: null, channelId } },
-      select: { publishAt: true, video: { select: { format: true } } },
-    });
+    // the uploads today's slots are counted from (lib/publishing.ts uploadsSince), and the "Upload now" clicks and
+    // retries whose time has come, so a run without one doesn't ask for it (egress, 2026-12-22)
+    const uploads = await prisma.$queryRaw<{ publishAt: Date; format: string; waiting: boolean }[]>`
+      SELECT u."publishAt", v.format, u.state = 'pending' AS waiting FROM "Upload" u JOIN "Video" v ON v.id = u."videoId"
+      WHERE v."channelId" = ${channelId} AND v."deletedAt" IS NULL AND (
+        (u.state IN ('scheduled', 'uploaded', 'published') AND u."publishAt" >= ${uploadsSince(now, settings.shortEveryDays)})
+        OR (u.state = 'pending' AND u."publishAt" <= ${new Date(now.getTime() + MIN_LEAD_MINUTES * 60_000)} AND v.status IN ('queued', 'scheduled')))`;
+    const existing = uploads.filter((u) => !u.waiting), waiting = new Set(uploads.filter((u) => u.waiting).map((u) => u.format));
     const taken = new Set(existing.map((u) => slotKey(u.publishAt)));
-    const uploadsOf = (f: Format) => existing.filter((u) => (u.video.format === "long" ? "long" : "short") === f).map((u) => u.publishAt);
+    const uploadsOf = (f: Format) => existing.filter((u) => (u.format === "long" ? "long" : "short") === f).map((u) => u.publishAt);
     let soon = 0;   // videos sent to go public in a few minutes this run, spaced 5 minutes apart
     // `forSlot`: the missed slot a catch-up fills (recorded on a quota miss as the slot the video was meant for)
     const sendSoon = async (format: Format, pendingOnly = false, forSlot?: Date): Promise<boolean> => {
@@ -175,11 +179,11 @@ async function publishChannel(prisma: PrismaClient, run: Run, refreshToken: Chan
       if (!(await uploadOne(prisma, run, token, settings.disclaimer, at, format, pendingOnly ? "pending-now" : "queue", forSlot))) return false;
       soon++;
       taken.add(slotKey(at));
-      existing.push({ publishAt: at, video: { format } });
+      existing.push({ publishAt: at, format, waiting: false });
       return true;
     };
     // "Upload now" from the dashboard, then the owner's manual count from the workflow input
-    for (const format of ["long", "short"] as const) while (await sendSoon(format, true));
+    for (const format of ["long", "short"] as const) while (waiting.has(format) && await sendSoon(format, true));
     const manual = Math.max(0, Math.min(5, Number(process.env.UPLOAD_NOW) || 0));
     for (let i = 0; i < manual; i++) if (!(await sendSoon("short"))) break;
     // slots that passed (or are too close) without an upload: catch up instead of losing them
@@ -196,8 +200,8 @@ async function publishChannel(prisma: PrismaClient, run: Run, refreshToken: Chan
     const perDay: Record<Format, Map<string, number>> = { short: new Map(), long: new Map() };
     const trendTimes = new Set(settings.trendUploadTimes);
     for (const u of existing) {
-      if (u.video.format !== "long" && trendTimes.has(istTime(u.publishAt))) continue;   // trend slots are extra
-      const f: Format = u.video.format === "long" ? "long" : "short";
+      if (u.format !== "long" && trendTimes.has(istTime(u.publishAt))) continue;   // trend slots are extra
+      const f: Format = u.format === "long" ? "long" : "short";
       const day = istDay(u.publishAt);
       perDay[f].set(day, (perDay[f].get(day) ?? 0) + 1);
     }
@@ -230,12 +234,12 @@ async function publishChannel(prisma: PrismaClient, run: Run, refreshToken: Chan
     for (const time of [...trendTimes].sort()) {
       const slot = istSlot(today, time);
       if (slot.getTime() - now.getTime() < MIN_LEAD_MINUTES * 60_000 || taken.has(slotKey(slot)) || !dueSoon(now, slot)) continue;
-      const shortsToday = await prisma.upload.findMany({
-        // the last two days only (was every upload of the channel with its style); today's IST day is filtered below
-        where: { state: { in: ["scheduled", "uploaded", "published"] }, publishAt: { gte: new Date(now.getTime() - 2 * 86_400_000) }, video: { format: "short", channelId } },
-        select: { publishAt: true, video: { select: { style: true } } },
-      }).then((us) => us.filter((u) => istDay(u.publishAt) === today));
-      const urgentToday = shortsToday.filter((u) => isUrgent(u.video.style, today)).length;
+      // the last two days only (was every upload of the channel with its style); today's IST day is filtered below
+      const shortsToday = (await prisma.$queryRaw<{ publishAt: Date; urgent: unknown }[]>`
+        SELECT u."publishAt", v.style->'source'->'urgent' AS urgent FROM "Upload" u JOIN "Video" v ON v.id = u."videoId"
+        WHERE v."channelId" = ${channelId} AND v.format = 'short' AND u.state IN ('scheduled', 'uploaded', 'published')
+          AND u."publishAt" >= ${new Date(now.getTime() - 2 * 86_400_000)}`).filter((u) => istDay(u.publishAt) === today);
+      const urgentToday = shortsToday.filter((u) => isUrgent({ source: { urgent: u.urgent } }, today)).length;
       const trendUsed = shortsToday.filter((u) => trendTimes.has(istTime(u.publishAt))).length;
       // the trend video itself if it is still waiting, else (it took a regular slot) the next video
       const sent = await uploadOne(prisma, run, token, settings.disclaimer, slot, "short", "urgent")
@@ -246,14 +250,25 @@ async function publishChannel(prisma: PrismaClient, run: Run, refreshToken: Chan
 }
 
 /** The next promo Short for `slot` (lib/publishing.ts pickPromo): one whose long video is already up. */
-async function nextPromo(prisma: PrismaClient, channelId: string, slot: Date, order: Prisma.VideoOrderByWithRelationInput[]) {
-  const queued = await prisma.video.findMany({ where: { status: "queued", deletedAt: null, channelId, format: "short" }, orderBy: order, omit: { script: true } });
+async function nextPromo(prisma: PrismaClient, channelId: string, slot: Date): Promise<Sending | null> {
+  // in the queue's order (`order` in uploadOne), without the videos themselves: only the one picked is read
+  const queued = (await prisma.$queryRaw<{ id: string; pickedAt: Date | null; promoOf: string | null }[]>`
+    SELECT id, "pickedAt", style->>'promoOf' AS "promoOf" FROM "Video"
+    WHERE status = 'queued' AND "deletedAt" IS NULL AND "channelId" = ${channelId} AND format = 'short'
+    ORDER BY "pickedAt" ASC NULLS LAST, "queuePosition" ASC, "createdAt" ASC`).map((v) => ({ ...v, style: { promoOf: v.promoOf } }));
   const ids = [...new Set(queued.map((v) => promoOf(v.style)).filter((x): x is string => !!x))];
   const ups = ids.length ? await prisma.upload.findMany({ where: { videoId: { in: ids } }, select: { videoId: true, youtubeId: true, publishAt: true, state: true } }) : [];
   const video = pickPromo(queued, new Map(ups.map((u) => [u.videoId, u])), slot);
   if (!video && queued.length) console.log(`short: ${queued.length} promo Short(s) queued, none whose long video is up by ${slot.toISOString()}; a later run sends one once it is.`);
-  return video;
+  return video && prisma.video.findUnique({ where: { id: video.id }, select: SENDING });
 }
+
+/** What an upload needs of its video, read only for the video that goes out. Never the row as a whole: `script` alone is
+ * 13-17 KB (Supabase egress, 2026-11-20 and 2026-12-22), and an update gives the row back unless it selects. */
+const SENDING = { id: true, title: true, description: true, tags: true, style: true } satisfies Prisma.VideoSelect;
+type Sending = Prisma.VideoGetPayload<{ select: typeof SENDING }>;
+const PENDING = { publishAt: true, attempts: true, error: true, video: { select: SENDING } } satisfies Prisma.UploadSelect;
+const ID = { id: true } as const;
 
 /** Upload the next `format` video for `slot` (only a breaking or trending one for "urgent"; only an
  * "Upload now" click or a due retry for "pending-now").
@@ -265,23 +280,22 @@ async function uploadOne(prisma: PrismaClient, run: Run, token: string, disclaim
   // queue order: the editor's ranking, or the owner's own order where they dragged it
   const order = [{ pickedAt: { sort: "asc" as const, nulls: "last" as const } }, { queuePosition: "asc" as const }, { createdAt: "asc" as const }];
   const channelId = run.channelId;
-  // no `script` (13-17 KB a video, never read here): this runs hourly per channel and format (Supabase egress, 2026-11-20)
-  let pending = null, video = null;
+  let pending: Prisma.UploadGetPayload<{ select: typeof PENDING }> | null = null, video: Sending | null = null;
   if (pick === "pending-now") {
     // only "Upload now" clicks and retries whose time has come; a retry for a slot still ahead waits for it
-    pending = await prisma.upload.findFirst({ where: { state: "pending", publishAt: { lte: new Date(Date.now() + MIN_LEAD_MINUTES * 60_000) }, video: { deletedAt: null, channelId, format, status: { in: ["queued", "scheduled"] } } }, orderBy: { publishAt: "asc" }, include: { video: { omit: { script: true } } } });
+    pending = await prisma.upload.findFirst({ where: { state: "pending", publishAt: { lte: new Date(Date.now() + MIN_LEAD_MINUTES * 60_000) }, video: { deletedAt: null, channelId, format, status: { in: ["queued", "scheduled"] } } }, orderBy: { publishAt: "asc" }, select: PENDING });
     if (!pending) return false;
     video = pending.video;
   } else if (pick === "urgent") {
-    const queued = await prisma.video.findMany({ where: { status: "queued", deletedAt: null, channelId, format }, orderBy: order, omit: { script: true } });
-    video = queued.find((v) => isUrgent(v.style, istDay(slot))) ?? null;
+    // isUrgent (lib/publishing.ts) asked of the database: only that video comes back, not the whole queue
+    video = await prisma.video.findFirst({ where: { status: "queued", deletedAt: null, channelId, format, style: { path: ["source", "urgent", "until"], gte: istDay(slot) } }, orderBy: order, select: SENDING });
     if (!video) { console.log(`No breaking or trending ${format} is waiting: the trend slot ${slot.toISOString()} stays empty.`); return false; }
   } else {
     // a video sent with "Upload now", or a retry of a failed attempt, goes first; then the queue
-    pending = await prisma.upload.findFirst({ where: { state: "pending", video: { deletedAt: null, channelId, format, status: { in: ["queued", "scheduled"] } } }, orderBy: { publishAt: "asc" }, include: { video: { omit: { script: true } } } });
+    pending = await prisma.upload.findFirst({ where: { state: "pending", video: { deletedAt: null, channelId, format, status: { in: ["queued", "scheduled"] } } }, orderBy: { publishAt: "asc" }, select: PENDING });
     video = pending?.video ?? (run.promoOnly && format === "short"
-      ? await nextPromo(prisma, channelId, slot, order)
-      : await prisma.video.findFirst({ where: { status: "queued", deletedAt: null, channelId, format }, orderBy: order, omit: { script: true } }));
+      ? await nextPromo(prisma, channelId, slot)
+      : await prisma.video.findFirst({ where: { status: "queued", deletedAt: null, channelId, format }, orderBy: order, select: SENDING }));
     if (!video) { console.log(`::warning::No ${format} video ${run.promoOnly && format === "short" ? "whose long video is up " : ""}is queued. Nothing to upload for ${slot.toISOString()}.`); return false; }
   }
 
@@ -307,13 +321,14 @@ async function uploadOne(prisma: PrismaClient, run: Run, token: string, disclaim
       prisma.upload.upsert({
         where: { videoId: video.id },
         update: { youtubeId, publishAt: slot, state: "scheduled", attempts, error: null },
-        create: { videoId: video.id, youtubeId, publishAt: slot, state: "scheduled", attempts },
+        create: { videoId: video.id, youtubeId, publishAt: slot, state: "scheduled", attempts }, select: ID,
       }),
-      prisma.video.update({ where: { id: video.id }, data: { status: "scheduled", queuePosition: null, pickedAt: null } }),
+      prisma.video.update({ where: { id: video.id }, data: { status: "scheduled", queuePosition: null, pickedAt: null }, select: ID }),
     ]);
     await renumberQueue(prisma, channelId);
     console.log(JSON.stringify({ uploaded: video.id, youtubeId, publishAt: slot.toISOString(), attempts }, null, 2));
-    await applyCover(prisma, run, token, video.id, youtubeId, video.style);
+    const { why } = await applyCover(prisma, run, token, { id: video.id, youtubeId, style: video.style });
+    if (why) await notify(prisma, coverRefused(run, video.id, youtubeId, why));
     if (parent?.youtubeId) {
       // YouTube's API can't set a Short's related video: the owner does it in Studio (owner, 2026-11-25)
       await notify(prisma, { key: `related-video:${video.id}`, channelId, source: "publish", severity: "info", title: `${run.label}Set the related video of ${video.id}`,
@@ -327,10 +342,10 @@ async function uploadOne(prisma: PrismaClient, run: Run, token: string, disclaim
     await prisma.upload.upsert({
       where: { videoId: video.id },
       update: { state: gaveUp ? "failed" : "pending", attempts, error },
-      create: { videoId: video.id, publishAt: slot, state: gaveUp ? "failed" : "pending", attempts, error },
+      create: { videoId: video.id, publishAt: slot, state: gaveUp ? "failed" : "pending", attempts, error }, select: ID,
     });
     if (gaveUp) {
-      await prisma.video.update({ where: { id: video.id }, data: { status: "failed", failReason: `Upload failed ${attempts} times: ${error}`, queuePosition: null } });
+      await prisma.video.update({ where: { id: video.id }, data: { status: "failed", failReason: `Upload failed ${attempts} times: ${error}`, queuePosition: null }, select: ID });
       await renumberQueue(prisma, channelId);
       await notify(prisma, { key: `upload-failed:${video.id}`, channelId, source: "publish", severity: "warning", title: `Upload of ${video.id} failed 3 times`,
         detail: `"${video.title}" could not be uploaded to YouTube and was marked failed. Last error: ${error}`,
@@ -353,7 +368,7 @@ async function recordQuotaMiss(prisma: PrismaClient, run: Run, videoId: string, 
                                intended: Date, format: Format, pick: Pick, order: Prisma.VideoOrderByWithRelationInput[]): Promise<string | null> {
   const error = quotaError(run.quota.summary());
   const record = (id: string, at: Date, attempts: number) => prisma.upload.upsert({
-    where: { videoId: id }, update: { state: "pending", publishAt: at, error }, create: { videoId: id, publishAt: at, state: "pending", attempts, error },
+    where: { videoId: id }, update: { state: "pending", publishAt: at, error }, create: { videoId: id, publishAt: at, state: "pending", attempts, error }, select: ID,
   });
   // an "Upload now" click or a retry keeps its own time; a video already waiting for this slot is recorded again
   if (!pending || pick === "pending-now" || slotKey(pending.publishAt) === slotKey(intended) || !isQuotaMiss(pending.error)) {
@@ -368,9 +383,13 @@ async function recordQuotaMiss(prisma: PrismaClient, run: Run, videoId: string, 
   return next.id;
 }
 
+/** The queue's positions 1, 2, 3… in its own order, in one statement (each update gave its whole row back; 2026-12-22). */
 async function renumberQueue(prisma: PrismaClient, channelId: string): Promise<void> {
-  const queued = await prisma.video.findMany({ where: { status: "queued", deletedAt: null, channelId }, orderBy: [{ pickedAt: { sort: "asc", nulls: "last" } }, { queuePosition: "asc" }, { createdAt: "asc" }], select: { id: true } });
-  await prisma.$transaction(queued.map((v, i) => prisma.video.update({ where: { id: v.id }, data: { queuePosition: i + 1 } })));
+  await prisma.$executeRaw`
+    UPDATE "Video" v SET "queuePosition" = q.n FROM (
+      SELECT id, (row_number() OVER (ORDER BY "pickedAt" ASC NULLS LAST, "queuePosition" ASC, "createdAt" ASC))::int AS n
+      FROM "Video" WHERE status = 'queued' AND "deletedAt" IS NULL AND "channelId" = ${channelId}) q
+    WHERE v.id = q.id AND v."queuePosition" IS DISTINCT FROM q.n`;
 }
 
 try {

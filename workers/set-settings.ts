@@ -13,10 +13,11 @@
  *
  *   gh workflow run set-settings.yml -f channel=<slug> -f status=paused -f patch='{"generationPaused": true, "uploadsPaused": true}'
  */
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 
 import { CHANNEL_KEYS, channelSettings } from "./lib/channel-auth.ts";
 import { DEFAULT_SETTINGS, type Settings, SettingsSchema } from "./lib/settings.ts";
+import { newPrisma } from "./lib/db.ts";
 
 type Patch = Partial<Record<keyof Settings, unknown>>;
 
@@ -70,7 +71,7 @@ async function main(): Promise<void> {
   const status = process.env.SETTINGS_STATUS?.trim() || undefined;
   if (!channel && status) throw new Error("status needs a channel");
   if (!channel && !Object.keys(patch).length) throw new Error("pass the patch as SETTINGS_PATCH or the first argument (JSON)");
-  const prisma = new PrismaClient();
+  const prisma = newPrisma();
   try {
     if (channel) return await setChannel(prisma, channel, patch, status);
     const rows = await prisma.setting.findMany();

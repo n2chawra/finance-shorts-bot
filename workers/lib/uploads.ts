@@ -28,17 +28,18 @@ export async function refreshPublished(prisma: PrismaClient, token: string, now 
   for (const u of due) {
     const s = statuses.get(u.youtubeId!);
     if (!s) {
-      await prisma.upload.update({ where: { id: u.id }, data: { state: "failed", error: "The video is no longer on YouTube (deleted or removed)." } });
+      await prisma.upload.update({ where: { id: u.id }, data: { state: "failed", error: "The video is no longer on YouTube (deleted or removed)." }, select: { id: true } });
       result.missing.push(u.videoId);
     } else if (s.privacyStatus === "public") {
       await prisma.$transaction([
-        prisma.upload.update({ where: { id: u.id }, data: { state: "published", error: null } }),
-        prisma.video.update({ where: { id: u.videoId }, data: { status: "published" } }),
+        // only the id comes back: a video's row is up to 20 KB with its script and style (egress, 2026-12-22)
+        prisma.upload.update({ where: { id: u.id }, data: { state: "published", error: null }, select: { id: true } }),
+        prisma.video.update({ where: { id: u.videoId }, data: { status: "published" }, select: { id: true } }),
       ]);
       result.published.push(u.videoId);
     } else {
       const why = s.rejectionReason ?? s.failureReason;
-      await prisma.upload.update({ where: { id: u.id }, data: { error: why ? `YouTube: ${why}` : "Still private after its publish time (API audit pending?)" } });
+      await prisma.upload.update({ where: { id: u.id }, data: { error: why ? `YouTube: ${why}` : "Still private after its publish time (API audit pending?)" }, select: { id: true } });
       result.stillPrivate.push(u.videoId);
     }
   }

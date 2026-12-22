@@ -1,4 +1,4 @@
-import type { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 
 /**
  * Owner notifications: things that need a human (a key, a token, a setting, a broken job). Shown on
@@ -22,38 +22,48 @@ export type Notice = {
 /** How long a notification the owner marked resolved stays closed while its check still fails. */
 export const DISMISS_MS = 7 * 86_400_000;
 
-/** Whether a resolved notification is still inside the owner's dismissal (see DISMISS_MS). */
-export const stillDismissed = (n: { resolvedAt: Date | null; dismissedAt: Date | null }, now = new Date()) =>
-  Boolean(n.resolvedAt && n.dismissedAt && now.getTime() - n.dismissedAt.getTime() < DISMISS_MS);
+/** Database timestamps are UTC without a zone. */
+const utc = (d: Date) => Prisma.sql`${d.toISOString()}::timestamp`;
 
-export async function notify(prisma: PrismaClient, n: Notice): Promise<void> {
-  const data = { source: n.source, severity: n.severity, title: n.title, detail: n.detail, fix: n.fix,
-    ...(n.proposal ? { proposal: n.proposal as Prisma.InputJsonValue } : {}),
-    ...(n.channelId !== undefined ? { channelId: n.channelId } : {}) };
-  const existing = await prisma.notification.findUnique({ where: { dedupeKey: n.key } });
-  if (existing?.decidedAt) return;   // the owner approved or declined it: never raised again
-  if (!existing) {
-    await prisma.notification.create({ data: { dedupeKey: n.key, ...data } });
-  } else if (existing.resolvedAt && stillDismissed(existing)) {
-    await prisma.notification.update({ where: { dedupeKey: n.key }, data });   // keep it current, but closed
-  } else if (existing.resolvedAt) {
-    await prisma.notification.update({ where: { dedupeKey: n.key }, data: { ...data, resolvedAt: null, seenAt: null } });
-  } else {
-    await prisma.notification.update({ where: { dedupeKey: n.key }, data });
+/**
+ * Raise notices: a new key adds a row; a known one takes the new text, and opens again when it was closed. One the owner
+ * approved or declined is never touched, and one he resolved less than DISMISS_MS ago stays closed. One statement for all
+ * of them with nothing read back: every job raises the same few on every run (egress, 2026-12-22). `key` is the key as
+ * stored: a channel's client (lib/scoped.ts) adds nothing to it here.
+ */
+export async function notifyAll(prisma: PrismaClient, notices: Notice[], now = new Date()): Promise<void> {
+  const rows = [...new Map(notices.map((n) => [n.key, n])).values()];   // the same key twice: the last one counts
+  for (const given of [true, false]) {   // a notice without a channel gets the column's default, and leaves a known row's channel
+    const some = rows.filter((n) => (n.channelId !== undefined) === given);
+    if (!some.length) continue;
+    const [column, value, set] = given ? [Prisma.sql`, "channelId"`, Prisma.sql`, r."channelId"`, Prisma.sql`, "channelId" = excluded."channelId"`] : [Prisma.empty, Prisma.empty, Prisma.empty];
+    await prisma.$executeRaw`
+      INSERT INTO "Notification" AS n (id, "dedupeKey", source, severity, title, detail, fix, proposal, "createdAt", "updatedAt"${column})
+      SELECT 'c' || left(replace(gen_random_uuid()::text, '-', ''), 24), r.key, r.source, r.severity::"Severity", r.title, r.detail, r.fix, r.proposal, ${utc(now)}, ${utc(now)}${value}
+      FROM jsonb_to_recordset(${JSON.stringify(some)}::jsonb) AS r(key text, source text, severity text, title text, detail text, fix text, proposal jsonb, "channelId" text)
+      ON CONFLICT ("dedupeKey") DO UPDATE SET source = excluded.source, severity = excluded.severity, title = excluded.title, detail = excluded.detail, fix = excluded.fix,
+        proposal = coalesce(excluded.proposal, n.proposal), "updatedAt" = excluded."updatedAt"${set},
+        "resolvedAt" = CASE WHEN n."dismissedAt" > ${utc(new Date(now.getTime() - DISMISS_MS))} THEN n."resolvedAt" END,
+        "seenAt" = CASE WHEN n."resolvedAt" IS NULL OR n."dismissedAt" > ${utc(new Date(now.getTime() - DISMISS_MS))} THEN n."seenAt" END
+      WHERE n."decidedAt" IS NULL`;
   }
 }
 
-/** The condition cleared: close it, and forget an owner dismissal so a later recurrence shows at once. */
+export const notify = (prisma: PrismaClient, n: Notice): Promise<void> => notifyAll(prisma, [n]);
+
+/** Close the open notices `which` picks, and forget an owner's dismissal so a later recurrence shows at once. */
+const close = (prisma: PrismaClient, which: Prisma.Sql) => prisma.$executeRaw`
+  UPDATE "Notification" n SET "resolvedAt" = coalesce(n."resolvedAt", ${utc(new Date())}), "dismissedAt" = NULL, "updatedAt" = ${utc(new Date())}
+  WHERE (n."resolvedAt" IS NULL OR n."dismissedAt" IS NOT NULL) AND ${which}`;
+
+/** The condition cleared: close it. */
 export async function resolve(prisma: PrismaClient, key: string): Promise<void> {
-  await prisma.notification.updateMany({ where: { dedupeKey: key, resolvedAt: null }, data: { resolvedAt: new Date() } });
-  await prisma.notification.updateMany({ where: { dedupeKey: key, dismissedAt: { not: null } }, data: { dismissedAt: null } });
+  await close(prisma, Prisma.sql`n."dedupeKey" = ${key}`);
 }
 
-/** Resolve every open notification whose key starts with `prefix` and isn't in `keep`. */
-export async function resolveOthers(prisma: PrismaClient, prefix: string, keep: Set<string>): Promise<void> {
-  const live = await prisma.notification.findMany({
-    where: { dedupeKey: { startsWith: prefix }, OR: [{ resolvedAt: null }, { dismissedAt: { not: null } }] }, select: { dedupeKey: true } });
-  for (const o of live) if (!keep.has(o.dedupeKey)) await resolve(prisma, o.dedupeKey);
+/** Resolve every open notification whose key starts with `prefix` (or one of them) and isn't in `keep`: keys as stored. */
+export async function resolveOthers(prisma: PrismaClient, prefix: string | string[], keep: Set<string>): Promise<void> {
+  await close(prisma, Prisma.sql`EXISTS (SELECT 1 FROM unnest(${[prefix].flat()}::text[]) p WHERE starts_with(n."dedupeKey", p)) AND n."dedupeKey" <> ALL(${[...keep]}::text[])`);
 }
 
 export const TOKEN_FIX = [

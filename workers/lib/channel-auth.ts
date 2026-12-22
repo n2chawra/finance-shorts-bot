@@ -88,15 +88,14 @@ export function channelSettings(base: Settings, own: unknown): Settings {
  * being deleted ("deleting") is never served, nor one whose channels/<slug>/ folder is gone from the repo while
  * other channels' remain (lib/channels.ts `inRepo`): its row may still say active until the owner presses Delete. */
 export async function activeChannels(prisma: PrismaClient, withStats = false, root?: string): Promise<Channel[]> {
-  const status = withStats ? { in: ["active" as const, "paused" as const] } : "active" as const;
-  // settings without `setup` (the new-channel review history, ~10 KB a channel that no caller reads): these
-  // rows are read by every hourly and 3-hourly job (Supabase egress, 2026-12-14). Callers never write settings back.
-  if (typeof prisma.$queryRaw !== "function") return liveInRepo(await prisma.channel.findMany({ where: { status }, orderBy: { createdAt: "asc" } }), root); // test doubles
-  const rows = await prisma.channel.findMany({ where: { status }, orderBy: { createdAt: "asc" }, omit: { settings: true } });
-  const ids = rows.map((r) => r.id);
-  const lean = ids.length
-    ? await prisma.$queryRaw<{ id: string; settings: Channel["settings"] }[]>`SELECT id, settings - 'setup' AS settings FROM "Channel" WHERE id = ANY(${ids})`
-    : [];
-  const settings = new Map(lean.map((r) => [r.id, r.settings]));
-  return liveInRepo(rows.map((r) => ({ ...r, settings: settings.get(r.id) ?? null }) as Channel), root);
+  const status = withStats ? ["active" as const, "paused" as const] : ["active" as const];
+  if (typeof prisma.$queryRaw !== "function") return liveInRepo(await prisma.channel.findMany({ where: { status: { in: status } }, orderBy: { createdAt: "asc" } }), root); // test doubles
+  // settings without `setup` (the new-channel review history, ~10 KB a channel), `request` (its form) and `health`
+  // (the Channels page's), which no caller reads: these rows are read by every hourly and 3-hourly job (Supabase
+  // egress, 2026-12-14 and 2026-12-22). Callers never write settings back.
+  const rows = await prisma.$queryRaw<Channel[]>`
+    SELECT id, name, status::text AS status, "youtubeChannelId", "refreshTokenEnc", "connectedAt",
+           settings - '{setup,request,health}'::text[] AS settings, "createdAt", "updatedAt"
+    FROM "Channel" WHERE status::text = ANY(${status}::text[]) ORDER BY "createdAt"`;
+  return liveInRepo(rows, root);
 }
