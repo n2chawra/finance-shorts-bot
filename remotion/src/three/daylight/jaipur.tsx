@@ -89,13 +89,15 @@ const Courtyard: React.FC = () => {
   );
 };
 
-/** the courtyard under a sun at hour angle `ha`; `dusk` 0..1 darkens the sky toward evening */
-export const World: React.FC<{ f: number; look: V3; ha?: number; shadowBox?: number; focus?: V3 | null; dusk?: number; children: React.ReactNode }> = ({
-  f, look, ha = HA0, shadowBox = 30, focus, dusk = 0, children,
+/** the courtyard under a sun at hour angle `ha`; `dusk` 0..1 darkens the sky toward evening; `shadowAt` centres the sun's
+ * shadow box (default: on the ground under the look point; a close-up of the raised scale passes the look point itself so
+ * the gnomon's shadow edge is drawn on it) */
+export const World: React.FC<{ f: number; look: V3; ha?: number; shadowBox?: number; focus?: V3 | null; dusk?: number; shadowAt?: V3; children: React.ReactNode }> = ({
+  f, look, ha = HA0, shadowBox = 30, focus, dusk = 0, shadowAt, children,
 }) => (
   <Freeze frame={f}>
     <DayStage sun={sunAt(ha, 40)} fog={{ near: 160, far: 900 }} fogColor={dusk > 0.01 ? new THREE.Color("#e8d6bd").lerp(new THREE.Color("#5b4a6a"), dusk).getStyle() : "#e8d6bd"}
-      shadowBox={shadowBox} shadowAt={[look[0], 0, look[2]]} focus={focus === undefined ? null : focus} exposure={1.35 - 0.7 * dusk} quality="fast" softShadows={0}>
+      shadowBox={shadowBox} shadowAt={shadowAt ?? [look[0], 0, look[2]]} focus={focus === undefined ? null : focus} exposure={1.35 - 0.7 * dusk} quality="fast" softShadows={0}>
       <Courtyard />
       {children}
     </DayStage>
@@ -211,22 +213,40 @@ export const Thread: React.FC<{ at: V3; len: number; rot?: number; k: number }> 
 };
 
 /** a starry dusk dome with the pole star (bright) and a beam from the gnomon's top to it; `k` stars, `beam` 0..1 */
-export const PoleSky: React.FC<{ k: number; beam: number; t: number }> = ({ k, beam, t }) => {
+export const PoleSky: React.FC<{ k: number; beam: number; t: number; spin?: number; trail?: number; r?: number }> = ({ k, beam, t, spin = 0, trail = 0, r: R = 300 }) => {
   const top = edgeAt(SY.H);
   const dir = new THREE.Vector3(...polar).normalize();
   const star: V3 = [top[0] + dir.x * 220, top[1] + dir.y * 220, top[2] + dir.z * 220];
   const stars = useMemo(() => Array.from({ length: 140 }, (_, i) => {
     const a = (i * 2.399) % TAU, e = 0.25 + ((i * 0.618) % 1) * 1.1;
-    return [Math.cos(a) * Math.cos(e) * 300, Math.sin(e) * 300, Math.sin(a) * Math.cos(e) * 300 - 50] as V3;
-  }), []);
+    return [Math.cos(a) * Math.cos(e) * R, Math.sin(e) * R, Math.sin(a) * Math.cos(e) * R - 50 * (R / 300)] as V3;
+  }), [R]);
   if (k < 0.01 && beam < 0.01) return null;
   const len = 220 * clamp01(beam);
   const mid: V3 = [top[0] + dir.x * len / 2, top[1] + dir.y * len / 2, top[2] + dir.z * len / 2];
   return (
     <group>
-      {stars.map((p, i) => (
-        <mesh key={i} position={p}><sphereGeometry args={[0.35 + (i % 3) * 0.2, 6, 4]} /><meshBasicMaterial color="#fff8e6" transparent opacity={k * (0.5 + 0.5 * Math.sin(t * 0.1 + i))} toneMapped={false} /></mesh>
-      ))}
+      {/* the sky turns round the pole star (`spin` radians about the polar axis); `trail` draws each star's arc behind it */}
+      <group position={top}><group quaternion={new THREE.Quaternion().setFromAxisAngle(dir, spin)}><group position={[-top[0], -top[1], -top[2]]}>
+        {stars.map((p, i) => (
+          <mesh key={i} position={p}><sphereGeometry args={[0.35 + (i % 3) * 0.2, 6, 4]} /><meshBasicMaterial color="#fff8e6" transparent opacity={k * (0.5 + 0.5 * Math.sin(t * 0.1 + i))} toneMapped={false} /></mesh>
+        ))}
+      </group></group></group>
+      {trail > 0.01 && Math.abs(spin) > 0.002 && stars.map((p, i) => {
+        if (i % 2) return null;
+        const T = new THREE.Vector3(...top), v = new THREE.Vector3(...p).sub(T), a = v.clone().projectOnVector(dir), r = v.clone().sub(a).length();
+        a.add(T); v.add(T);
+        if (r < 8) return null;
+        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+        const u = v.clone().sub(a).normalize().applyQuaternion(q.clone().invert());
+        const start = Math.atan2(u.y, u.x);
+        return (
+          <mesh key={`tr${i}`} position={[a.x, a.y, a.z]} quaternion={q}>
+            <ringGeometry args={[r - 0.18, r + 0.18, 48, 1, start, spin]} />
+            <meshBasicMaterial color="#fff1c8" transparent opacity={0.45 * trail * k} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+          </mesh>
+        );
+      })}
       <mesh position={star}><sphereGeometry args={[2.2 + 0.4 * Math.sin(t * 0.2), 12, 8]} /><meshBasicMaterial color="#fffbe8" transparent opacity={k} toneMapped={false} /></mesh>
       {len > 0.5 && (
         <mesh position={mid} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)}>
@@ -282,7 +302,7 @@ export const Plaque: React.FC<{ at: V3; rot?: number; text: string; sub: string;
 };
 
 /** a figure carved into the stone of the west scale beside th (dark letters cut into the marble); `k` cuts it in */
-export const CarvedFigure: React.FC<{ th: number; text: string; sub: string; k: number }> = ({ th, text, sub, k }) => {
+export const CarvedFigure: React.FC<{ th: number; text: string; sub: string; k: number; w?: number; s?: number; turn?: number }> = ({ th, text, sub, k, w = 1.4, s: across = 0.45, turn = 0 }) => {
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 1024; c.height = 512;
@@ -295,16 +315,17 @@ export const CarvedFigure: React.FC<{ th: number; text: string; sub: string; k: 
     return t;
   }, [text, sub]);
   const f = scaleFrame(th);
-  const p = scaleAt(-1, th, SY.R - 0.035, 0.45);
+  const p = scaleAt(-1, th, SY.R - (w >= 1.4 ? 0.035 : 0.003), across);
   const q = useMemo(() => {
     const N = new THREE.Vector3(...f.n).normalize(), A = new THREE.Vector3(...f.arc).normalize();
     const B = new THREE.Vector3().crossVectors(A, N).normalize();
-    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(B, A, N));
-  }, [th]);
+    const base = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(B, A, N));
+    return turn ? base.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), turn)) : base;
+  }, [th, turn]);
   if (k < 0.01) return null;
   return (
     <mesh position={p} quaternion={q}>
-      <planeGeometry args={[1.4, 0.7]} />
+      <planeGeometry args={[w, w / 2]} />
       <meshStandardMaterial map={tex} transparent opacity={clamp01(k)} roughness={0.6} depthWrite={false} polygonOffset polygonOffsetFactor={-2} />
     </mesh>
   );
