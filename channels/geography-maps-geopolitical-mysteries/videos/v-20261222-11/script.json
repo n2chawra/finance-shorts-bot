@@ -1,0 +1,948 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 51873,
+  "story": "maps_through_time",
+  "shape": "year-slider",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "explorer",
+    "key": "G",
+    "bpm": 76,
+    "look": {
+      "stage": "flat",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "30-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "challenge",
+  "cta": "Canada's best deal: 1870 or 1949? Comment",
+  "feed_id": "2026-12-21-canada-grew-in-1870",
+  "facts": [
+    {
+      "label": "Price Canada paid the Hudson's Bay Company for Rupert's Land, pounds",
+      "value": 300000,
+      "unit": "money",
+      "currency": "GBP",
+      "as_of": "1870-07-15",
+      "source": "The Canadian Encyclopedia",
+      "url": "https://thecanadianencyclopedia.ca/en/article/ruperts-land",
+      "fixed": true
+    },
+    {
+      "label": "Year of Confederation: Nova Scotia, New Brunswick and the Province of Canada form the Dominion",
+      "value": 1867,
+      "unit": "year",
+      "as_of": "1867",
+      "source": "Government of Canada",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/historical-boundaries-canada.html",
+      "fixed": true,
+      "added_by": "story_editor v-20261222-11"
+    },
+    {
+      "label": "Year King Charles II granted the Hudson's Bay Company the territories around Hudson Bay (Rupert's Land)",
+      "value": 1670,
+      "unit": "year",
+      "as_of": "1670",
+      "source": "Canada's History",
+      "url": "https://www.canadashistory.ca/explore/fur-trade/the-hbc-charter-comes-home",
+      "fixed": true,
+      "added_by": "story_editor v-20261222-11"
+    },
+    {
+      "label": "Year the Hudson's Bay Company sold Rupert's Land to Canada and Britain transferred the North-Western Territory",
+      "value": 1870,
+      "unit": "year",
+      "as_of": "1870",
+      "source": "Government of Canada",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/historical-boundaries-canada.html",
+      "fixed": true,
+      "added_by": "story_editor v-20261222-11"
+    },
+    {
+      "label": "Year British Columbia became a province of Canada",
+      "value": 1871,
+      "unit": "year",
+      "as_of": "1871",
+      "source": "Government of Canada",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/historical-boundaries-canada.html",
+      "fixed": true,
+      "added_by": "story_editor v-20261222-11"
+    },
+    {
+      "label": "Year Britain transferred the Arctic Archipelago islands to Canada",
+      "value": 1880,
+      "unit": "year",
+      "as_of": "1880",
+      "source": "Government of Canada",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/historical-boundaries-canada.html",
+      "fixed": true,
+      "added_by": "story_editor v-20261222-11"
+    },
+    {
+      "label": "Year Newfoundland joined Confederation as the tenth province",
+      "value": 1949,
+      "unit": "year",
+      "as_of": "1949",
+      "source": "Government of Canada",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/historical-boundaries-canada.html",
+      "fixed": true,
+      "added_by": "story_editor v-20261222-11"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 1.2,
+    "words": "Who *SOLD* Canada?",
+    "tag": "Canada",
+    "angle": "question",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "RTPgJgAZ2zM",
+        "views": 7500000,
+        "what": "the plan's demand Short: countries growing on a map, the grown country bright against a muted world"
+      }
+    ],
+    "pattern": "the country's small early outline lit in its flag with the huge land it gained ghosted around it; ours adds a price tag on the north"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Someone sold Canada most of its north.",
+      "events": {
+        "someone": {
+          "word": "Someone"
+        },
+        "sold": {
+          "word": "sold"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "north": {
+          "word": "north"
+        }
+      },
+      "transition": "cut",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Hook",
+        "place": "today's map of Canada from above, the whole north lit under a huge swinging price tag stamped SOLD, the seller's name on the tag a big ?, the year slider already running back",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "north",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "someone",
+            "what": "a huge price tag swings down onto the lit north, its seller line a big ?"
+          },
+          {
+            "at": "sold",
+            "what": "a SOLD stamp slams onto the tag"
+          },
+          {
+            "at": "canada",
+            "what": "today's Canada traces round its border in the flag"
+          },
+          {
+            "at": "north",
+            "what": "the camera pulls back and the whole north pulses under the tag"
+          }
+        ],
+        "things": [
+          "today's Canada",
+          "price tag with ? seller",
+          "SOLD stamp",
+          "year slider"
+        ],
+        "fig": {},
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "four",
+      "role": "build",
+      "say": "Slide back to {fact2}: Canada is just four small provinces in the east.",
+      "events": {
+        "slide": {
+          "word": "Slide"
+        },
+        "back": {
+          "word": "back"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "four": {
+          "word": "four"
+        },
+        "small": {
+          "word": "small"
+        },
+        "east": {
+          "word": "east"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Four",
+        "place": "the same map: the slider runs back, the north empties to a pale ghost still under the price tag, only the east by the Great Lakes and the St Lawrence stays lit",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "four",
+            "size": "medium"
+          },
+          {
+            "at": "east",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "slide",
+            "what": "the year slider knob runs left, the counter rolling back"
+          },
+          {
+            "at": "back",
+            "what": "the north drains to a pale ghost under the swinging tag, piece after piece"
+          },
+          {
+            "at": "canada",
+            "what": "what is left glows in the flag"
+          },
+          {
+            "at": "four",
+            "what": "ONTARIO and QUEBEC labels pop onto their provinces"
+          },
+          {
+            "at": "small",
+            "what": "NOVA SCOTIA and NEW BRUNSWICK labels pop on the coast"
+          },
+          {
+            "at": "east",
+            "what": "the camera closes on the east, the Great Lakes shimmering and their name writing on"
+          }
+        ],
+        "things": [
+          "year slider",
+          "ghosted north",
+          "price tag",
+          "four provinces",
+          "province labels",
+          "Great Lakes"
+        ],
+        "fig": {
+          "year": "{fact2}"
+        },
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "north",
+      "role": "promise",
+      "say": "The seller wasn't a country. On paper, the land around Hudson Bay had one owner, and its price is the strangest part.",
+      "events": {
+        "seller": {
+          "word": "seller"
+        },
+        "wasnt": {
+          "word": "wasn't"
+        },
+        "country": {
+          "word": "country"
+        },
+        "land": {
+          "word": "land"
+        },
+        "hudson": {
+          "word": "Hudson"
+        },
+        "owner": {
+          "word": "owner"
+        },
+        "price": {
+          "word": "price"
+        },
+        "strangest": {
+          "word": "strangest"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "North",
+        "place": "close over Hudson Bay: the land draining into it, Rupert's Land, traced in orange around the bay, the price tag face-down on it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "land",
+            "size": "wide"
+          },
+          {
+            "at": "hudson",
+            "size": "medium"
+          },
+          {
+            "at": "price",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "seller",
+            "what": "a crown and a national flag drop beside the swinging tag"
+          },
+          {
+            "at": "country",
+            "what": "the crown and flag are struck through with a red cross"
+          },
+          {
+            "at": "land",
+            "what": "Rupert's Land traces round in orange from the bay outward"
+          },
+          {
+            "at": "hudson",
+            "what": "HUDSON BAY writes on across the water"
+          },
+          {
+            "at": "owner",
+            "what": "a single owner's sign with a big ? drops onto the land"
+          },
+          {
+            "at": "price",
+            "what": "the price tag swings over, face-down, its price hidden"
+          },
+          {
+            "at": "strangest",
+            "what": "the tag twitches but stays face-down"
+          }
+        ],
+        "things": [
+          "Rupert's Land outline",
+          "Hudson Bay label",
+          "owner sign with ?",
+          "face-down price tag",
+          "crown",
+          "national flag struck out"
+        ],
+        "fig": {},
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "king",
+      "role": "build",
+      "say": "It got that land free, from King Charles the Second, in {fact3}.",
+      "events": {
+        "got": {
+          "word": "got"
+        },
+        "free": {
+          "word": "free"
+        },
+        "king": {
+          "word": "King"
+        },
+        "charles": {
+          "word": "Charles"
+        },
+        "second": {
+          "word": "Second"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "King",
+        "place": "a royal court on the map's edge: a king on a throne hands a rolled charter across to the ? on Hudson Bay, the slider far to the left",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "king",
+            "size": "close"
+          },
+          {
+            "at": "second",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "got",
+            "what": "the slider knob jumps far left and the counter spins back"
+          },
+          {
+            "at": "free",
+            "what": "a FREE tag flips onto the land"
+          },
+          {
+            "at": "king",
+            "what": "a crowned king leans out over the map"
+          },
+          {
+            "at": "charles",
+            "what": "the king hands down a rolled charter with a red seal"
+          },
+          {
+            "at": "second",
+            "what": "the charter lands on Hudson Bay and unrolls over Rupert's Land"
+          }
+        ],
+        "things": [
+          "year slider",
+          "FREE tag",
+          "king",
+          "charter with seal",
+          "Rupert's Land"
+        ],
+        "fig": {
+          "year": "{fact3}"
+        },
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "alaska",
+      "role": "build",
+      "say": "Why would it sell? America had just bought Alaska next door, and Britain feared the north was next.",
+      "events": {
+        "sell": {
+          "word": "sell"
+        },
+        "america": {
+          "word": "America"
+        },
+        "alaska": {
+          "word": "Alaska"
+        },
+        "britain": {
+          "word": "Britain"
+        },
+        "feared": {
+          "word": "feared"
+        },
+        "next": {
+          "word": "next",
+          "nth": 2
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Alaska",
+        "place": "the north-west: Alaska beside the ghosted north, the American flag planted on Alaska, a British flag over the east",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "alaska",
+            "size": "medium"
+          },
+          {
+            "at": "next",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sell",
+            "what": "a FOR SALE sign wobbles on the ghosted north"
+          },
+          {
+            "at": "america",
+            "what": "the camera pans west and an American flag is planted on Alaska"
+          },
+          {
+            "at": "alaska",
+            "what": "Alaska fills in the American flag"
+          },
+          {
+            "at": "britain",
+            "what": "a British flag pops up on the east coast"
+          },
+          {
+            "at": "feared",
+            "what": "the British flag shakes and a worried face appears beside it"
+          },
+          {
+            "at": "next",
+            "what": "a red arrow pushes from Alaska east into the ghosted north"
+          }
+        ],
+        "things": [
+          "Alaska in the US flag",
+          "American flag",
+          "British flag",
+          "worried face",
+          "red arrow",
+          "ghosted north"
+        ],
+        "fig": {},
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves",
+        "studied": "flag-map-fill"
+      }
+    },
+    {
+      "id": "sale",
+      "role": "turn",
+      "say": "The seller? A fur company, the Hudson's Bay Company, and in {fact4} the north became Canada's.",
+      "events": {
+        "seller": {
+          "word": "seller"
+        },
+        "fur": {
+          "word": "fur"
+        },
+        "company": {
+          "word": "company"
+        },
+        "bay": {
+          "word": "Bay"
+        },
+        "north": {
+          "word": "north"
+        },
+        "became": {
+          "word": "became"
+        },
+        "canadas": {
+          "word": "Canada's"
+        },
+        "company2": {
+          "word": "Company",
+          "nth": 2
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Sale",
+        "place": "a trading fort on Hudson Bay, its company flag up, then the deed handed across and the whole north flooding into Canada",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "fur",
+            "size": "close"
+          },
+          {
+            "sec": 3.4,
+            "size": "close"
+          },
+          {
+            "at": "north",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "seller",
+            "what": "the ? on the owner sign spins"
+          },
+          {
+            "at": "fur",
+            "what": "a trading fort on the bay shore runs the company's red flag up its pole"
+          },
+          {
+            "at": "company",
+            "what": "bundles of beaver pelts drop in a stack by the fort gate"
+          },
+          {
+            "at": "bay",
+            "what": "HUDSON'S BAY CO. sign drops over the fort"
+          },
+          {
+            "at": "company2",
+            "what": "a rolled deed with a red seal pops up in the fort gate"
+          },
+          {
+            "sec": 3.4,
+            "what": "the slider knob starts sliding toward the sale year"
+          },
+          {
+            "at": "north",
+            "what": "the slider knob slides on to the sale year and a deed with a red seal slides from the fort to the small Canada"
+          },
+          {
+            "at": "became",
+            "what": "the whole north starts flooding with red from Hudson Bay outward"
+          },
+          {
+            "at": "canadas",
+            "what": "the camera pulls back over the new giant country as its edge flashes gold"
+          }
+        ],
+        "things": [
+          "trading fort",
+          "company flag",
+          "beaver pelt",
+          "fort sign",
+          "deed with seal",
+          "year slider",
+          "Rupert's Land filling"
+        ],
+        "fig": {
+          "year": "{fact4}"
+        },
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "west",
+      "role": "build",
+      "say": "British Columbia joined for a railway in {fact5}, the Arctic islands in {fact6}.",
+      "events": {
+        "british": {
+          "word": "British"
+        },
+        "columbia": {
+          "word": "Columbia"
+        },
+        "railway": {
+          "word": "railway"
+        },
+        "arctic": {
+          "word": "Arctic"
+        },
+        "islands": {
+          "word": "islands"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "West",
+        "place": "the Pacific coast and the Arctic: British Columbia with a railway line drawing to the sea, then the islands of the far north",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "railway",
+            "size": "close"
+          },
+          {
+            "at": "islands",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "british",
+            "what": "the slider knob slides on and the camera pans to the Pacific coast"
+          },
+          {
+            "at": "columbia",
+            "what": "British Columbia fills in the Canadian flag"
+          },
+          {
+            "at": "railway",
+            "what": "a railway line draws itself from the east to the Pacific, a locomotive riding its head"
+          },
+          {
+            "at": "arctic",
+            "what": "the camera rises north and the slider slides on"
+          },
+          {
+            "at": "islands",
+            "what": "the Arctic islands fill one after another, a British flag on them turning over to the Canadian flag"
+          }
+        ],
+        "things": [
+          "British Columbia",
+          "railway line",
+          "locomotive",
+          "Arctic islands",
+          "British flag",
+          "year slider",
+          "British Columbia label"
+        ],
+        "fig": {
+          "year_bc": "{fact5}",
+          "year_arctic": "{fact6}"
+        },
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "newfoundland",
+      "role": "build",
+      "say": "Newfoundland waited until {fact7}, and joined on a close vote.",
+      "events": {
+        "newfoundland": {
+          "word": "Newfoundland"
+        },
+        "waited": {
+          "word": "waited"
+        },
+        "joined": {
+          "word": "joined"
+        },
+        "close": {
+          "word": "close"
+        },
+        "vote": {
+          "word": "vote"
+        }
+      },
+      "transition": "whip",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Newfoundland",
+        "place": "the Atlantic edge: Newfoundland and Labrador still a ghost, a ballot box on the island",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "waited",
+            "size": "medium"
+          },
+          {
+            "at": "vote",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "newfoundland",
+            "what": "the camera whips east and Newfoundland's outline traces round"
+          },
+          {
+            "at": "waited",
+            "what": "the slider knob runs far to the right, the counter rolling on"
+          },
+          {
+            "at": "joined",
+            "what": "a ballot box on the island fills with ballots"
+          },
+          {
+            "at": "close",
+            "what": "the needle on its gauge wobbles near the middle"
+          },
+          {
+            "at": "vote",
+            "what": "the needle tips and Newfoundland and Labrador fill in the Canadian flag"
+          }
+        ],
+        "things": [
+          "Newfoundland",
+          "Labrador",
+          "ballot box",
+          "vote gauge",
+          "year slider"
+        ],
+        "fig": {
+          "year": "{fact7}"
+        },
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves",
+        "studied": "map-whip-transition"
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "The price for Rupert's Land, a king's free gift, over a third of Canada? Just {fact1}.",
+      "events": {
+        "price": {
+          "word": "price"
+        },
+        "ruperts": {
+          "word": "Rupert's"
+        },
+        "gift": {
+          "word": "gift"
+        },
+        "third": {
+          "word": "third"
+        },
+        "just": {
+          "word": "Just"
+        },
+        "canada": {
+          "word": "Canada"
+        },
+        "kings": {
+          "word": "king's"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Payoff",
+        "place": "the whole of today's Canada with Rupert's Land lifted out of it on the price tag",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "third",
+            "size": "medium"
+          },
+          {
+            "at": "just",
+            "size": "close"
+          },
+          {
+            "sec": 4.9,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "price",
+            "what": "the face-down price tag swings to the middle of the map"
+          },
+          {
+            "at": "ruperts",
+            "what": "Rupert's Land lifts off the map with a shadow"
+          },
+          {
+            "at": "kings",
+            "what": "the crown drops onto the lifted land"
+          },
+          {
+            "at": "gift",
+            "what": "the king's charter flashes on it with its FREE tag"
+          },
+          {
+            "at": "third",
+            "what": "the rest of Canada dims so the lifted piece reads as its share"
+          },
+          {
+            "at": "canada",
+            "what": "today's whole outline traces round in gold"
+          },
+          {
+            "at": "just",
+            "what": "the tag flips over and the price stamps onto it"
+          },
+          {
+            "sec": 4.9,
+            "what": "a SOLD stamp slams onto the price tag beside the price"
+          }
+        ],
+        "things": [
+          "today's Canada",
+          "Rupert's Land lifted",
+          "price tag",
+          "charter",
+          "FREE tag"
+        ],
+        "fig": {
+          "price": "{fact1}"
+        },
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Roll it back, and it's that small corner again, before someone sold it.",
+      "events": {
+        "roll": {
+          "word": "Roll"
+        },
+        "back": {
+          "word": "back"
+        },
+        "corner": {
+          "word": "corner"
+        },
+        "sold": {
+          "word": "sold"
+        }
+      },
+      "transition": "match",
+      "scene": "directed",
+      "speaker": "narrator",
+      "params": {
+        "component": "Loop",
+        "place": "the whole map again, the slider running back and the pieces greying out until only the first corner is lit",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "corner",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "roll",
+            "what": "the slider knob grabs and starts sliding left"
+          },
+          {
+            "at": "back",
+            "what": "the pieces grey out, newest first"
+          },
+          {
+            "at": "corner",
+            "what": "the camera settles on the corner by the Lakes"
+          },
+          {
+            "at": "sold",
+            "what": "the price tag swings back onto the ghosted north"
+          }
+        ],
+        "things": [
+          "year slider",
+          "greying pieces",
+          "small corner",
+          "price tag"
+        ],
+        "fig": {},
+        "moment": "none: a sale or a province joining is drawn as the piece filling in; no land moves"
+      }
+    }
+  ],
+  "narrator": "bf_emma"
+}

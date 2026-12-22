@@ -53,3 +53,14 @@ why the French were there and why they left (France went to war with Prussia and
 stayed inside (they called themselves prisoners), what the 1929 deal traded (Italy keeps Rome, the Pope gets a country).
 Think: for every step a map changes, ask what caused it, the named war, deal, person or place, and say that; the
 cause the viewer didn't expect (a war somewhere else) is usually the best line in the video.
+
+## 4. flag_lookalikes: the twist is what the flags hide, not when they were adopted (22 Dec 2026)
+Seen in: v-20261222-12 (story editor, 5.3 before), "Flip Ireland's flag, and you get another country.": beat 2 re-said
+the hook ("Same green, white and orange, just in the opposite order."), beat 3 switched to a new question ("who came
+first?") and the middle was two adoption years ("its Constitution named the tricolour in {fact2}", "Then, in {fact3},
+Côte d'Ivoire ... took orange, white and green by law"); the country was named at beat 5 of 8. Earlier,
+v-20261209-12 (lookalike flags merged, stayed 56.6%, few likes) listed pairs with no payoff. Rewritten around what
+each flag hides: the neighbours ruled out, a longer cloth, stripes modelled on France's, and the same orange meaning
+the island's Protestants in one country and the land in the other.
+Think: ask what a flag fan would repeat to a friend about this pair (a meaning, a hidden difference, the real reason
+they match), keep the second country unnamed until the second half, and spend no line on a date unless the date is the twist.
