@@ -88,10 +88,12 @@ function PostNext({ slot }: { slot: PlanSlot & { video: Video } }) {
   );
 }
 
-function Section({ format, items, plan, settings, paused, busy, live = true, since = 0, onMove, onAction }: {
+function Section({ format, items, plan, settings, paused, busy, live = true, held = false, since = 0, onMove, onAction }: {
   format: Format; items: Video[]; plan: PlanSlot[]; settings: Settings; paused: boolean; busy: boolean;
   /** false for a channel in setup: it has no upload slots of its own yet, so nothing can be missed */
   live?: boolean;
+  /** the owner paused the whole channel (Channels page): it launched, but nothing uploads until it's resumed */
+  held?: boolean;
   /** when the channel launched (ms): earlier slots are never "missed" */
   since?: number;
   onMove: (id: string, to: number) => void; onAction: (v: Video, a: VideoAction | "delete-confirm") => void;
@@ -116,7 +118,7 @@ function Section({ format, items, plan, settings, paused, busy, live = true, sin
         <h2 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[16px] font-semibold tracking-[-0.01em]">
           <IconTile icon={Icon} accent={format === "short" ? "pink" : "sky"} />
           {format === "short" ? "Shorts" : "Long videos"}
-          <span className="text-[13px] font-normal tracking-normal text-muted">· {r.n} ready · {!live ? "uploads start at Launch" : none ? "none: this channel makes no long videos (0 a week)" : `posts ${when}`}</span></h2>
+          <span className="text-[13px] font-normal tracking-normal text-muted">· {r.n} ready · {held ? "channel paused: nothing uploads until you resume it on Channels" : !live ? "uploads start at Launch" : none ? "none: this channel makes no long videos (0 a week)" : `posts ${when}`}</span></h2>
         {r.days !== null && <Badge tone={r.n ? "good" : "critical"} dot>{r.n ? `Enough for about ${r.days} day${r.days === 1 ? "" : "s"}` : "Nothing ready"}</Badge>}
       </div>
 
@@ -203,6 +205,8 @@ export default function QueuePage() {
   const channels = useChannels();
   const me = channels.data?.channels.find((c) => c.id === channels.data!.current);
   const live = channels.data ? me?.status === "active" : true;
+  // a paused channel isn't live either, but it launched long ago: "uploads start at Launch" was wrong for it
+  const held = me?.status === "paused";
   // a slot before the channel launched was never meant to be filled
   const launchedAt = me?.setup?.stage === "launched" && me.setup.updatedAt ? Date.parse(me.setup.updatedAt) : 0;
   const settings = useSettings();
@@ -281,7 +285,7 @@ export default function QueuePage() {
       )}
 
       {(["short", "long"] as const).map((f) => (
-        <Section key={f} format={f} items={byFormat[f]} plan={plans[f]} settings={s} paused={paused} busy={busy} live={live} since={launchedAt}
+        <Section key={f} format={f} items={byFormat[f]} plan={plans[f]} settings={s} paused={paused} busy={busy} live={live} held={held} since={launchedAt}
           onMove={(id, to) => move(f, id, to)} onAction={onAction} />
       ))}
 
