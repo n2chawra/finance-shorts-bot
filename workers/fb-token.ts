@@ -12,6 +12,8 @@ import path from "node:path";
 import { createInterface } from "node:readline/promises";
 
 import { loadConfig } from "./lib/facebook.ts";
+import { IG_SCOPES } from "./lib/instagram.ts";
+import { NEEDED_SCOPES } from "./lib/social.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const cfg = loadConfig(ROOT);
@@ -36,6 +38,7 @@ const pages = await get(`${G}/me/accounts?${q({ fields: "id,name,access_token", 
 const list = (pages.data ?? []) as { id: string; name: string; access_token: string }[];
 
 const tokens: Record<string, string> = {};
+const lacking: string[] = [];
 const raw = JSON.parse(readFileSync(path.join(ROOT, "config", "facebook.json"), "utf8")) as { appId: string; pages: Record<string, { pageId: string; name: string }> };
 for (const [slug, page] of Object.entries(raw.pages)) {
   const hit = list.find((p) => p.id === page.pageId) ?? list.find((p) => p.name.trim().toLowerCase() === page.name.trim().toLowerCase());
@@ -45,7 +48,14 @@ for (const [slug, page] of Object.entries(raw.pages)) {
   const dbg = await get(`${G}/debug_token?${q({ input_token: hit.access_token, access_token: `${appId}|${secret}` })}`);
   const d = dbg.data as { expires_at?: number; scopes?: string[] };
   console.log(`✓ ${slug}: ${hit.name} (${hit.id}), ${d.expires_at ? `expires ${new Date(d.expires_at * 1000).toISOString()}` : "never expires"}; ${(d.scopes ?? []).join(", ")}`);
+  const need = [...NEEDED_SCOPES.filter((s) => s.required).map((s) => s.scope), ...(cfg.pages[slug]?.instagram ? IG_SCOPES : [])];
+  const missing = need.filter((s) => !(d.scopes ?? []).includes(s));
+  if (missing.length) lacking.push(`${hit.name}: ${missing.join(", ")}`);
 }
+// the secret is replaced whole: a token that can do less than the stored one would stop the Facebook posts
+if (lacking.length) throw new Error(`permissions missing, nothing stored. Add them to the token in Graph API Explorer and run this again:\n  ${lacking.join("\n  ")}`);
+const left = Object.keys(raw.pages).filter((slug) => !(raw.pages[slug]!.pageId in tokens));
+if (left.length) throw new Error(`no token for ${left.join(", ")}, nothing stored. Tick every Page when Facebook asks which ones`);
 raw.appId = appId;
 writeFileSync(path.join(ROOT, "config", "facebook.json"), `${JSON.stringify(raw, null, 2)}\n`);
 

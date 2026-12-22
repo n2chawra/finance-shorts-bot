@@ -1,0 +1,60 @@
+# Posts the day's Shorts as Instagram Reels at 19:00 IST (config/facebook.json `instagram`, workers/instagram.ts).
+# The Netlify heartbeat starts it at 18:45 (GitHub's own cron runs hours late; the ones here are only a fallback). It
+# uploads the Reels, waits for 19:00 and publishes them. "Run workflow" with check ticked posts nothing and shows what
+# is missing; with post_now it posts today's Shorts at once.
+name: Instagram
+
+on:
+  schedule:
+    - cron: "9 13 * * *"
+    - cron: "39 14 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Post nothing: show each account, its permissions and today's Shorts"
+        type: boolean
+        default: false
+      post_now:
+        description: "Post today's Shorts now, whatever the time"
+        type: boolean
+        default: false
+      page:
+        description: "Only this channel's slug (config/facebook.json); empty = every account"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram
+
+jobs:
+  instagram:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: workers
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+      FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
+      GITHUB_TOKEN: ${{ github.token }}
+      IG_CHECK: ${{ inputs.check && '1' || '0' }}
+      IG_POST_NOW: ${{ inputs.post_now && '1' || '0' }}
+      IG_PAGE: ${{ inputs.page || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/package-lock.json
+      - run: npm ci
+      - run: npm run generate
+      - name: Install ffmpeg
+        if: ${{ !inputs.check }}
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Post Reels
+        shell: bash
+        run: npm run instagram | tee -a "$GITHUB_STEP_SUMMARY"

@@ -17,7 +17,9 @@ const Social = z.object({
   posts: z.object({ enabled: z.boolean(), times: z.array(Time) }),
   stories: z.object({ enabled: z.boolean(), quiz: Time, fact: Time, answer: Time }),
 });
-const Page = z.object({ pageId: z.string(), name: z.string(), times: z.array(Time), social: Social.optional() });
+/** The Instagram account linked to the Page, when it posts and how many of the day's Shorts at most (workers/instagram.ts). */
+const Instagram = z.object({ username: z.string(), time: Time, perDay: z.number().int().min(1).max(10) });
+const Page = z.object({ pageId: z.string(), name: z.string(), times: z.array(Time), social: Social.optional(), instagram: Instagram.optional() });
 export type FbSocial = z.infer<typeof Social>;
 const Config = z.object({ graphVersion: z.string(), appId: z.string(), pages: z.record(z.string(), Page) });
 export type FbConfig = z.infer<typeof Config>;
