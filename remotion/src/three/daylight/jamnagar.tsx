@@ -149,9 +149,9 @@ const Ground: React.FC = () => {
   );
 };
 
-export const World: React.FC<{ f: number; look: V3; lit?: number; shadowBox?: number; focus?: V3 | null; children: React.ReactNode }> = ({ f, look, lit = 0, shadowBox = 40, focus, children }) => (
+export const World: React.FC<{ f: number; look: V3; lit?: number; shadowBox?: number; focus?: V3 | null; overlay?: React.ReactNode; children: React.ReactNode }> = ({ f, look, lit = 0, shadowBox = 40, focus, overlay, children }) => (
   <Freeze frame={f}>
-    <DayStage sun={SUN} fog={{ near: 190, far: 950 }} fogColor="#e3dfd6" grade={{ base: "day", contrast: 0.46, saturation: 1.3, lift: -0.02, warmth: 0.07 }} shadowBox={shadowBox} shadowAt={[look[0], 0, look[2] * 0.5]} focus={focus === undefined ? look : focus}>
+    <DayStage sun={SUN} fog={{ near: 190, far: 950 }} fogColor="#e3dfd6" grade={{ base: "day", contrast: 0.46, saturation: 1.3, lift: -0.02, warmth: 0.07 }} shadowBox={shadowBox} shadowAt={[look[0], 0, look[2] * 0.5]} focus={focus === undefined ? look : focus} overlay={overlay}>
       <Ground />
       <Racks />
       <Backdrop t={f} lit={lit} />
