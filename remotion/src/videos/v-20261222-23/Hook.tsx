@@ -1,7 +1,8 @@
 // Hook: "The Chinook's two rotors overlap, and the blades never touch."
-// Frame 0: looking down on the hovering Chinook, both rotors turning. "Chinook's": its name writes on; "rotors": the front
-// disc lights cyan, the rear red; "overlap" (close): the shared patch lights yellow as the camera drops to it; "blades":
-// a yellow front blade sweeps in as the rear one leaves; "never" (medium): the camera eases back, the blades crossing.
+// Frame 0: close above the hovering Chinook, the overlap patch in the middle of the frame, a yellow front blade and a red
+// rear blade already sweeping through it in turn with their tip trails, the patch flashing the colour of whichever blade
+// is in it. "Chinook's": its name writes on; "rotors": the front disc's rim lights cyan, the rear red; "overlap": the
+// patch flares; "never" (medium): the camera eases back to the whole helicopter, the blades still crossing.
 import React from "react";
 import { Freeze } from "remotion";
 import type { SceneProps } from "../../scenes/kit";
@@ -15,15 +16,17 @@ const Hook: React.FC<SceneProps> = (p) => {
   const name = m.at("chinooks", 4);
   const rotors = m.at("rotors", 14);
   const overlap = m.at("overlap", 30);
-  const blades = m.at("blades", 46);
   const never = m.at("never", 56);
+  const touch = m.at("touch", 64);
+  // a front blade is just entering the patch at frame 0 (front blades point into it at π)
+  const psi = Math.PI - 0.45 + f * 0.075;
   return (
     <Freeze frame={f}>
       <Valley3D f={f} overlay={<IllTag />}
-        heli={{ psi: f * 0.11, blur: 0.25, frontLit: k01(f, rotors, 8) * 0.8, rearLit: k01(f, rotors + 4, 8) * 0.8, overlap: k01(f, overlap, 10), markFront: f >= blades ? 0 : -1, markRear: f >= blades ? 1 : -1 }} hit={[name, overlap, never]}>
-        <Camera3D keys={glideKeys(p, m.at, A, m.end, 24)} seed="v2221-hook" />
-        <Focus at={A.top!.look} range={8} />
-        <Label3D at={at([CHK.bodyX[0] + 0.4, CHK.h + 1.2, 0])} offset={[-0.8, 0.8, -0.6]} text="CHINOOK" start={name} end={overlap + 4} px={64} color={TECH.white} />
+        heli={{ psi, blur: 0, frontLit: 0.25 + 0.6 * k01(f, rotors, 8), rearLit: 0.25 + 0.6 * k01(f, rotors + 4, 8), overlap: 0.6 + 0.4 * k01(f, overlap, 8), turns: 0.7 + 0.3 * k01(f, overlap, 8), trail: 1, markFront: 0, markRear: 1 }} hit={[name, overlap, touch]}>
+        <Camera3D keys={glideKeys(p, m.at, A, m.end, 30)} seed="v2221-hook" />
+        <Focus at={A.overlap!.look} range={9} />
+        <Label3D at={at([CHK.bodyX[1] - 0.6, CHK.h + 1.0, 0])} offset={[0.6, 0.9, 0.8]} text="CHINOOK" start={name} end={never} px={64} color={TECH.white} />
       </Valley3D>
     </Freeze>
   );

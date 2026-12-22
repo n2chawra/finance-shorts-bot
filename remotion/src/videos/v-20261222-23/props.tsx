@@ -50,7 +50,8 @@ const mid = (CHK.front[1] + CHK.rear[1]) / 2;
 export const A: Record<string, CamAnchor> = {
   top: { look: at([0, mid, 0]), dir: [0.35, 1, 0.14], d: 22 },
   // the overlap from above and a little ahead: close (13) still holds both hubs, the spine and the crossing blades
-  overlap: { look: at([0, mid - 0.3, 0]), dir: [0.55, 1, 0.3], d: 26 },
+  // (animator: d 26 → 34, so "close" (17) keeps both hubs and most of both discs in frame instead of cropping them)
+  overlap: { look: at([0, mid - 0.3, 0]), dir: [0.55, 1, 0.3], d: 34 },
   side: { look: at([0, 1.6, 0]), dir: [0.12, 0.22, 1], d: 14 },
   aft: { look: at([-2.0, 1.8, 0]), dir: [-0.35, 0.55, 1], d: 15 },
   spine: { look: at([0, 1.7, 0]), dir: [0.1, 0.65, 1], d: 12 },
@@ -65,6 +66,28 @@ export const A: Record<string, CamAnchor> = {
   wholeLow: { look: at([0, 1.6, 0]), dir: [0.45, 0.38, 1], d: 18 },
   /** along the spine toward the front transmission, where the glow arrives */
   spineF: { look: at([1.1, 1.7, 0]), dir: [0.25, 0.6, 1], d: 13 },
+  /** high over the x-rayed body, the spine running corner to corner of the portrait frame, so the whole shaft fits */
+  spineTop: { look: at([0, 1.7, 0]), dir: [0.7, 1, 0.55], d: 16 },
+  spineTopF: { look: at([0.9, 1.7, 0]), dir: [0.7, 1, 0.55], d: 14 },
+  /** high over the tail: both engine pods either side of the aft pylon and the combining gearbox between them */
+  aftTop: { look: at([-1.9, 1.5, 0]), dir: [0.25, 0.4, 1], d: 13 },
+  /** a short push on the gearbox from the same side, the rotor plane staying above the frame's middle */
+  aftNear: { look: at([-2.2, 1.6, 0]), dir: [0.25, 0.4, 1], d: 10 },
+  /** the front disc from the side, the whole helicopter in a wide frame (the disc's size reads against the body) */
+  discSide: { look: at([0.9, 1.9, 0]), dir: [0.22, 0.32, 1], d: 9 },
+  /** close on the point over the spine where the two rotors' blades meet */
+  meet: { look: at([0, mid + 0.1, 0]), dir: [0.55, 1, 0.35], d: 20 },
+  /** close on the synchronising shaft from above (close = 8: the shaft, both transmissions and the hubs' masts) */
+  shaftClose: { look: at([0, 1.62, 0]), dir: [0.5, 1, 0.6], d: 22 },
+  /** close on the combining gearbox at the back, from above */
+  combClose: { look: at([-2.1, 1.7, 0]), dir: [0.7, 1, 0.55], d: 12 },
+  /** from behind the tail, nearly level, under the rotor plane: both engines either side, the gearbox between them */
+  aftLevel: { look: at([-2.2, 1.45, 0]), dir: [-1, 0.16, 0.22], d: 9 },
+  aftLevelN: { look: at([-2.3, 1.55, 0]), dir: [-1, 0.16, 0.22], d: 13 },
+  /** flying with the container slung under: wide (23) holds the helicopter and the load */
+  flyW: { look: at([0, -0.6, 0]), dir: [0.45, 0.22, 1], d: 11 },
+  /** the Chinook and the container hanging under it, from low on the side: tall, so it fills the portrait frame */
+  lift: { look: at([0, -1.2, 0]), dir: [0.45, 0.22, 1], d: 22 },
 };
 
 const SKY = { top: "#245ea6", bottom: "#9fc4e4", glow: "rgba(255,255,255,0.06)" };

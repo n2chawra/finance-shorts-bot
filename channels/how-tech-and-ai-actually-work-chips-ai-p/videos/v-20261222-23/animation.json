@@ -1,0 +1,84 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 6,
+      "score": 7,
+      "problems": [
+        "the camera's one move (close to medium) is small, so the hook is mostly one framing"
+      ],
+      "changed": "opens close over the overlap with a yellow front blade and red rear blade trailing their tip paths, the patch flashing the colour of whichever blade is in it; one gentle ease back on 'never'"
+    },
+    {
+      "id": "promise",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the trail arcs at the rim read as decoration on a phone"
+      ],
+      "changed": "pushes in on 'Blades' from the hook's framing, rotors slow on 'turns' for one-second cyan/red hand-offs; a '?' over the spine from about 5 s (QA)"
+    },
+    {
+      "id": "discs",
+      "before": 6,
+      "score": 7,
+      "problems": [
+        "the tape is seen nearly edge-on from the side",
+        "the helicopter is a band across the middle of the frame"
+      ],
+      "changed": "QA: its own place, a wide side view of the whole Chinook with the tape along the front disc and the diameter on it, then medium over the hubs on 'strangest'; turning rim arrows on 'opposite'; ILLUSTRATION tag moved under the source line"
+    },
+    {
+      "id": "question",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the chip's red strike is thin"
+      ],
+      "changed": "QA: close on the point where the blades meet; the ghost yellow blade creeps from 'blade', lunges on 'early' and meets the red blade on 'hit' (red ring, HIT tag); eases back to the whole helicopter on 'watching'"
+    },
+    {
+      "id": "engines",
+      "before": 6,
+      "score": 7,
+      "problems": [
+        "rotor blades still cross the top of the frame, thin and edge-on"
+      ],
+      "changed": "QA: seen from behind the tail under the rotor plane, both engine pods either side of a larger combining gearbox; on 'feed' (push in) power runs along each drive shaft into it as moving bright bands (new kit DriveFlow), the gearbox lights with ONE GEARBOX, then the light climbs to the rear rotor on 'back'"
+    },
+    {
+      "id": "shaft",
+      "before": 4,
+      "score": 7,
+      "problems": [],
+      "changed": "QA: opens close on the combining gearbox, then the cyan line grows along the spine to the front rotor as the camera widens on 'spine'"
+    },
+    {
+      "id": "locked",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the red ghost blade on 'alone' is faint"
+      ],
+      "changed": "QA: medium over the whole drive, close on the shaft on 'shaft', then the side view as the Chinook lifts the slung container on 'lifting'; both rotors speed up and slow together"
+    },
+    {
+      "id": "payoff",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the rear rotor running ahead is subtle until the last second"
+      ],
+      "changed": "QA: opens wide on the Chinook flying with the container slung under it (ENGINE OUT), medium over the drive on 'both' as power runs along the shaft, close on the shaft on 'failed' (crack, SHAFT FAILS), the rotors fall out of step and meet with a red ring"
+    },
+    {
+      "id": "loop",
+      "before": 5,
+      "score": 7,
+      "problems": [],
+      "changed": "no wide zoom-out or camera jump: x-ray shaft lit with a pulse, two chips rise over the hubs on data lines and sink after 'trust', the skin turns solid and the camera settles on the hook's exact first framing and rotor angle on 'cross'"
+    }
+  ],
+  "rounds": 7,
+  "summary": "Mean 5.2 -> 7.0 (6 animator rounds plus the QA fix round; under 7.5). Every beat reworked. After QA: discs, question, engines, shaft, locked and payoff each got their own place and shot size (wide, medium and close across the video; close-ups on the gearbox, the shaft and the meeting point), the payoff flies with the container slung under it, and the engines feed one gearbox visibly along drive shafts. Kit (additive): Chinook props turns, trail, rearLag, combSize, overlapOwner(), and a new DriveFlow piece (power travelling along a shaft)."
+}
