@@ -23,7 +23,7 @@ import { Prisma, type PrismaClient } from "@prisma/client";
 import { channelSettings } from "./lib/channel-auth.ts";
 import { newPrisma } from "./lib/db.ts";
 import {
-  MAX_REEL_SEC, MAX_TRIES, caption, dueSlots, fbOf, graph, isPosted, loadConfig, postReel, reelStatus,
+  MAX_REEL_SEC, MAX_TRIES, caption, dueSlots, fbOf, graph, isPosted, loadConfig, mark, postReel, reelStatus,
   type FbConfig, type FbPage, type FbStyle,
 } from "./lib/facebook.ts";
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
@@ -40,15 +40,6 @@ const BACKFILL_TAKE = 500;
 /** A Short that may go out: of its style only `facebook`. Its texts are read when it is posted (egress, 2026-12-22). */
 type Candidate = { id: string; durationSec: number; style: { facebook: FbStyle | null } };
 const CANDIDATE = Prisma.sql`id, "durationSec", jsonb_build_object('facebook', style->'facebook') AS style`;
-
-/** Writes a post, or a failed try, into `style.facebook` over what was there; an older error goes. Done in the
- * database: the video's row (up to 20 KB) doesn't come back, and the rest of its style stays as it is by then. */
-async function mark(prisma: PrismaClient, id: string, fb: FbStyle): Promise<void> {
-  await prisma.$executeRaw`
-    UPDATE "Video" SET style = jsonb_set(style, '{facebook}',
-      (CASE WHEN jsonb_typeof(style->'facebook') = 'object' THEN (style->'facebook') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(fb)}::jsonb)
-    WHERE id = ${id}`;
-}
 
 /** The channel's ready Shorts made in the last RECENT_DAYS days that aren't on the page yet (YouTube status doesn't
  * matter), newest first; with allAges (backfill) every ready Short, oldest first. */

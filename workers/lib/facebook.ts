@@ -3,10 +3,10 @@
  * calls. Pure helpers are exported for tests; workers/facebook.ts runs them.
  */
 import { readFileSync, statSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { open, readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { Prisma } from "@prisma/client";
+import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
 import { istDay, istSlot } from "./publishing.ts";
@@ -57,6 +57,15 @@ export type FbStyle = { postId?: string; slot?: string; postedAt?: string; manua
 export const fbOf = (style: unknown): FbStyle => ((style ?? {}) as { facebook?: FbStyle }).facebook ?? {};
 export const isPosted = (style: unknown) => Boolean(fbOf(style).postId);
 
+/** Writes a post, or a failed try, into `style.facebook` over what was there; an older error goes. Done in the
+ * database: the video's row (up to 20 KB) doesn't come back, and the rest of its style stays as it is by then. */
+export async function mark(prisma: PrismaClient, id: string, fb: FbStyle): Promise<void> {
+  await prisma.$executeRaw`
+    UPDATE "Video" SET style = jsonb_set(style, '{facebook}',
+      (CASE WHEN jsonb_typeof(style->'facebook') = 'object' THEN (style->'facebook') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(fb)}::jsonb)
+    WHERE id = ${id}`;
+}
+
 /** Graph API call; POST bodies carry the token so it never lands in a URL or a log. */
 export async function graph(cfg: FbConfig, method: "GET" | "POST" | "DELETE", p: string, params: Record<string, string>, token: string): Promise<Record<string, unknown>> {
   const base = `https://graph.facebook.com/${cfg.graphVersion}/${p}`;
@@ -85,6 +94,60 @@ export async function postReel(cfg: FbConfig, page: FbPage, token: string, file:
   if (!up.ok || !upJson.success) throw new Error(`Facebook upload: ${up.status} ${upJson.debug_info?.message ?? ""}`);
   await graph(cfg, "POST", `${page.pageId}/video_reels`, { upload_phase: "finish", video_id: videoId, video_state: "PUBLISHED", description: text }, token);
   return videoId;
+}
+
+/** Uploads a long mp4 (over 90 s, over 1 GB) as a normal video on the page, in the pieces Facebook asks for; nothing is
+ * public before the last call. Returns the Facebook video id. */
+export async function postLongVideo(cfg: FbConfig, page: FbPage, token: string, file: string, title: string, text: string): Promise<string> {
+  const url = `https://graph-video.facebook.com/${cfg.graphVersion}/${page.pageId}/videos`;
+  const call = async (fields: Record<string, string>, chunk?: Buffer, tries = 1): Promise<Record<string, unknown>> => {
+    for (let i = 1; ; i++) {
+      try {
+        const form = new FormData();
+        for (const [k, v] of Object.entries({ ...fields, access_token: token })) form.set(k, v);
+        if (chunk) form.set("video_file_chunk", new Blob([new Uint8Array(chunk)]), "chunk.mp4");
+        const res = await fetch(url, { method: "POST", body: form, signal: AbortSignal.timeout(300_000) });
+        const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+        const err = json.error as { message?: string; code?: number } | undefined;
+        if (!res.ok || err) throw new Error(`Facebook video ${fields.upload_phase}: ${res.status} ${err?.message ?? ""} (code ${err?.code ?? "?"})`);
+        return json;
+      } catch (e) {
+        if (i >= tries) throw e;
+        await new Promise((r) => setTimeout(r, i * 5_000));
+      }
+    }
+  };
+  const size = statSync(file).size;
+  const start = await call({ upload_phase: "start", file_size: String(size) }, undefined, 3);
+  const videoId = String(start.video_id ?? ""), session = String(start.upload_session_id ?? "");
+  if (!videoId || !session) throw new Error("Facebook gave no upload session");
+  const fh = await open(file, "r");
+  try {
+    let from = Number(start.start_offset), to = Number(start.end_offset), logged = 0;
+    while (from < to) {
+      const buf = Buffer.alloc(to - from);
+      const { bytesRead } = await fh.read(buf, 0, buf.length, from);
+      const next = await call({ upload_phase: "transfer", upload_session_id: session, start_offset: String(from) }, buf.subarray(0, bytesRead), 5);
+      from = Number(next.start_offset); to = Number(next.end_offset);
+      if (from / size >= logged + 0.1) { logged = from / size; console.log(`  uploaded ${Math.round(logged * 100)}%`); }
+    }
+    if (from !== size) throw new Error(`Facebook stopped at byte ${from} of ${size}`);
+  } finally { await fh.close(); }
+  // once only: a repeat after a lost answer could publish twice
+  const end = await call({ upload_phase: "finish", upload_session_id: session, title, description: text });
+  if (end.success !== true) throw new Error("Facebook didn't confirm the finished video");
+  return videoId;
+}
+
+/** Sets a video's cover picture (a JPEG or PNG). */
+export async function setVideoCover(cfg: FbConfig, videoId: string, token: string, image: string): Promise<void> {
+  const form = new FormData();
+  form.set("access_token", token);
+  form.set("is_preferred", "true");
+  form.set("source", new Blob([new Uint8Array(await readFile(image))]), path.basename(image));
+  const res = await fetch(`https://graph.facebook.com/${cfg.graphVersion}/${videoId}/thumbnails`, { method: "POST", body: form, signal: AbortSignal.timeout(90_000) });
+  const json = (await res.json().catch(() => ({}))) as { success?: boolean; error?: { message?: string } };
+  if (!res.ok || json.error) throw new Error(`Facebook cover: ${res.status} ${json.error?.message ?? ""}`);
 }
 
 /** Facebook's processing state of a video: ready, processing, error… */
