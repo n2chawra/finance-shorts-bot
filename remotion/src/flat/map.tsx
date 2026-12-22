@@ -65,6 +65,13 @@ export const REGIONS: Record<string, { of: string; keep: (lon: number, lat: numb
   alaska: { of: "United States of America", keep: (lon, lat) => lat > 51 && (lon < -129 || lon > 170) },
   // France's piece of South America, beside Brazil (v-20261212-11): its own flag and trace on a close shot
   "french guiana": { of: "France", keep: (lon, lat) => lon > -56 && lon < -50 && lat > 1 && lat < 7 },
+  // Canada's pieces that joined on their own (v-20261222-11): the islands north of the mainland (Britain's 1880
+  // transfer; the mainland's own polygon averages about 60°N, every Arctic island above 61.5°N), and the island of
+  // Prince Edward Island (Cape Breton's polygon lies east of -61.9)
+  "canadian arctic islands": { of: "Canada", keep: (_lon, lat) => lat > 61.5 },
+  "prince edward island": { of: "Canada", keep: (lon, lat) => lon > -64.6 && lon < -61.9 && lat > 45.9 && lat < 47.2 },
+  // the island of Newfoundland (Labrador is on the mainland's polygon: cut it with a ring)
+  "newfoundland island": { of: "Canada", keep: (lon, lat) => lon > -59.6 && lon < -52 && lat > 46.5 && lat < 51.8 },
 };
 const regionCache = new Map<string, Country | null>();
 export function region(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {
