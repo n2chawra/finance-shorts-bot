@@ -30,3 +30,4 @@
 2026-12-18 waited: paused, no Shorts challenger runs; dd-long-title-3d 1 of 4 long a side (long videos paused to 31 Dec). Re-check when resumed.
 2026-12-20 waited: paused, no Shorts challenger runs; dd-long-title-3d 2 of 4 long a side (long videos paused to 31 Dec); category kills on promo formats don't apply (no mix). Re-check when resumed.
 2026-12-21 waited: paused; dd-long-title-3d still 2 of 4 long a side (long videos paused to 31 Dec). Re-check when resumed.
+2026-12-22 waited: paused channel; dd-long-title-3d still 2 of 4 long videos a side. Re-check 2026-12-29.

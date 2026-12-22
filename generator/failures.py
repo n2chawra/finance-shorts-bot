@@ -35,6 +35,9 @@ KINDS: list[tuple[str, str, str]] = [
     ("number_check", r"source line .* too wide", "the source line too wide: each facts[].source is the publisher's short name"),
     ("number_check", r"not one of the feed topic's facts", "a fact that isn't the feed's: copy the feed topic's facts exactly (value, unit, date)"),
     ("number_check", r"camera key at .* not one of this beat's events", "a camera key on a word that isn't an event: key the camera only on this beat's `events`"),
+    # 2026-12-22: the commonest "other number check" notes of the last two weeks (10 and 5 videos)
+    ("number_check", r"moment .* not one of this beat's events", "a moment off the beat's events: every params.moments entry has `at` = one of this beat's `events` (a string), never `sec` or a list"),
+    ("number_check", r"params\.(component|place|camera|moments)\b", "a directed beat without its params: write each beat's component, place, camera (3+ sizes) and moments (director.md) before the number check"),
     ("planner", r"facets", "plan.topic.facets: copy the feed topic's facets (generator/facets.py)"),
     ("planner", r"used by the previous video|told in the last|already used by|opens with", "variety: rotate what the last videos used (story, hook style, music genre, opening words); `state` lists them"),
     ("planner", r"arms must be|style\.\w+ must be|must be one of", "plan values from the channel's own lists: copy arms and style options from `state`, the error lists them"),

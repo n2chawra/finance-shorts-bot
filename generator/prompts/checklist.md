@@ -45,6 +45,9 @@ fix any beat near a limit as well.
 
 - **A camera key sits on one of the beat's `events`** (2026-12-05: 9 videos in 14 days): `params.camera`
   keys name an event of that beat, never a word that has no event.
+- **Params before the number check; every moment has `at`** (2026-12-22: 10 videos ran the number check with
+  directed beats that had no params yet, 5 had a moment with no `at`): write each beat's component, place, camera
+  and moments before the first number check, and key every moment with `"at": "<event>"`, never `sec`.
 - **Copy the feed topic's facts exactly** (11 videos): value, unit and date as the feed has them; a fact the feed
   doesn't have fails the number check. The same for `plan.topic.facets` (10 plans failed with it empty).
 - **The first figure by 9 s** (37 videos): a `{figure}` on a thing in the place in the hook or the promise.

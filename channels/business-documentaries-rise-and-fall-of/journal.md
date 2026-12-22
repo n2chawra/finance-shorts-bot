@@ -29,3 +29,4 @@
 2026-12-18 waited: paused, no experiment running; categories pending. Re-check 2026-12-23.
 2026-12-20 waited: paused, no experiment running; categories pending; weekly summary W51. Re-check 2026-12-23.
 2026-12-21 waited: paused, no experiment running, no Shorts since 9 Dec. Re-check when resumed.
+2026-12-22 waited: paused channel, no experiment running. Re-check 2026-12-29.

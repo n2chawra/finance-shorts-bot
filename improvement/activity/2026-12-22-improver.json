@@ -1,0 +1,40 @@
+{
+  "agent": "improver",
+  "day": "2026-12-22",
+  "startedAt": "2026-12-22T15:47:37Z",
+  "finishedAt": "2026-12-22T15:53:28Z",
+  "summary": "Every active channel is strict, so no weekly-loop or category work. Fixed the two commonest unexplained number-check notes at their source: a moment with no `at` now says what it had and which words it may name, and both kinds get a fix in the failures report and the writers' checklist.",
+  "decision": "acted",
+  "why": "No experiment matured (none running on the active channels; Disaster Desk's dd-long-title-3d has 2 of 4 long videos a side). No owner notes for the improver, no unbuilt study rules. The failures report's top 'other number check' notes of the last 14 days were 'params.component must name its file' (10 videos: the number check run before the beats had params) and 'moment at None' (5 videos), across all four active channels.",
+  "findings": [
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "Geography, How Tech, Naksha Bharat and Kaise Chalta Hai: formats.json strict since 21 Dec; no Shorts experiment running. Disaster Desk (paused): dd-long-title-3d waits, 2 of 4 long a side. Craze & Crash paused."
+    },
+    {
+      "title": "Impact, week of 14 Dec",
+      "detail": "Geography 10 Shorts, median 1,016 views at 48 h, 0.505 stayed; How Tech 9, median 300, 0.601; Naksha Bharat 10, median 1,037, 0.621; Kaise Chalta Hai 10, median 1,203, 0.518."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Top kinds per channel are story-spine notes, picture gaps, camera variety and empty frames; each already has advice in the failures report. Two directed-params notes fell into 'other' with no fix (15 videos together)."
+    },
+    {
+      "title": "Health",
+      "detail": "Geography, How Tech, Naksha Bharat and Kaise Chalta Hai are red on an empty or near-empty queue (video runs, not the improver's lane)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "A moment with no `at` says how to fix it (all channels)",
+      "detail": "renderer/timeline/build.py directed_problems: instead of \"moment at None is not one of this beat's events\" the note names the moment, the keys it had (e.g. sec, what) and the beat's events to choose from. Test in renderer/tests/test_directed.py.",
+      "branch": "agent/improver/2026-12-22"
+    },
+    {
+      "title": "Failures report and checklist: directed params before the number check",
+      "detail": "generator/failures.py: notes on missing params.component/place/camera/moments and on moments off the events get a fix instead of 'other number check'; generator/prompts/checklist.md adds the line. Test in generator/tests/test_failures_kinds.py.",
+      "branch": "agent/improver/2026-12-22"
+    }
+  ],
+  "nextCheck": "2026-12-23"
+}

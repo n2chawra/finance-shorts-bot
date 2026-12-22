@@ -53,3 +53,12 @@ def test_the_render_fingerprint_is_not_a_failure(tmp_path):
                                                              "the hook runs 4.8 s; keep it to 4 s or less"]}]))
     kinds = [g["kind"] for g in recent(tmp_path, now=now)]
     assert kinds and not any(k.startswith("other") for k in kinds), kinds
+
+
+def test_directed_params_notes_get_a_fix() -> None:
+    """2026-12-22: the two commonest "other number check" notes (10 and 5 videos in two weeks)."""
+    assert "without its params" in _kind("number_check", "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase)")
+    assert "without its params" in _kind("number_check", "beat 'hook': params.place says where the line happens")
+    assert "moment off the beat's events" in _kind("number_check", "beat 'money': moment at None is not one of this beat's events (name the word in `events` first)")
+    assert "moment off the beat's events" in _kind("number_check", "beat 'money': moment 'x' has no `at` (keys sec, what), so it is not one of this beat's events; set `at` to one of: a")
+    assert "camera key" in _kind("number_check", "beat 'pour': params.camera key at 'another' is not one of this beat's events")
