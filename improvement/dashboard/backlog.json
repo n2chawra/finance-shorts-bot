@@ -1456,6 +1456,21 @@
       "page": "categories",
       "found": "2026-12-21",
       "status": "open"
+    },
+    {
+      "id": "queue-calendar-paused-says-launch",
+      "kind": "bug",
+      "title": "Queue and Calendar: a paused channel read as if it were still in setup",
+      "detail": "Queue headers said 'uploads start at Launch' and the Calendar said 'This channel is in setup' for Craze & Crash and Disaster Desk, which are paused (launched long ago). Both pages only checked status === 'active'. Now a paused channel says 'channel paused: nothing uploads until you resume it on Channels'.",
+      "page": "queue",
+      "found": "2026-12-22",
+      "status": "done",
+      "done": "2026-12-22",
+      "lastTouched": {
+        "queue/page.tsx": "2026-12-22",
+        "calendar/page.tsx": "2026-12-22"
+      },
+      "commit": "d609c97"
     }
   ]
 }

@@ -1247,6 +1247,24 @@ test("a paused channel sits in its own section on Channels, All channels and the
   expect(items.slice(0, label).some((t) => t.includes("Paused Sample")), "the paused channel among the running ones").toBe(false);
 });
 
+test("a paused channel's queue and calendar say it is paused, not that uploads start at Launch", async ({ page }) => {
+  // Craze & Crash and Disaster Desk are paused (launched long ago); their queue read "uploads start at Launch"
+  await page.route("**/api/channels", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    const res = await route.fetch();
+    const data = await res.json() as { current: string; channels: { id: string; status: string }[] };
+    data.channels.forEach((c) => { if (c.id === data.current) c.status = "paused"; });
+    await route.fulfill({ response: res, json: data });
+  });
+  await signIn(page);
+  await page.goto("/queue");
+  await expect(page.getByText(/channel paused: nothing uploads until you resume it/).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/uploads start at Launch/)).toHaveCount(0);
+  await page.goto("/calendar");
+  await expect(page.getByText(/This channel is paused: nothing uploads until you resume it/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/in setup/)).toHaveCount(0);
+});
+
 test("the story editor's score shows on the queue and the video page, with a Short shipped under target marked", async ({ page }) => {
   await signIn(page);
   await page.goto("/queue");

@@ -118,7 +118,7 @@ export default function CalendarPage() {
 
   return (
     <Stagger>
-      <PageHeader title="Calendar" sub={live ? `${times.length} Short${times.length === 1 ? "" : "s"} a day at ${describeTimes(times)}${longWhen}` : "This channel is in setup: its uploads start at Launch"}>
+      <PageHeader title="Calendar" sub={live ? `${times.length} Short${times.length === 1 ? "" : "s"} a day at ${describeTimes(times)}${longWhen}` : me?.status === "paused" ? "This channel is paused: nothing uploads until you resume it on Channels" : "This channel is in setup: its uploads start at Launch"}>
         {/* phones: the toolbar takes the full row and the month name the space between the arrows */}
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <Button iconOnly icon={ChevronLeft} title="Previous month" onClick={() => shift(-1)}>Previous month</Button>
