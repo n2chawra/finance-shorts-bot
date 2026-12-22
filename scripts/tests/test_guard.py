@@ -193,7 +193,7 @@ def test_auditor_writes_the_ai_analysis(repo: Path) -> None:
 
 
 def test_auditor_never_touches_uploads_sign_in_or_the_audit(repo: Path) -> None:
-    locked = ["workers/publish.ts", "workers/lib/youtube.ts", "workers/data-audit.ts", "workers/lib/data-audit.ts", "apps/dashboard/src/lib/auth.ts", ".github/workflows/x.yml", "scripts/guard.py"]
+    locked = ["workers/publish.ts", "workers/lib/youtube.ts", "workers/data-audit.ts", "workers/lib/data-audit.ts", "workers/lib/db.ts", "workers/lib/egress.ts", "apps/dashboard/src/lib/egress.ts", "apps/dashboard/src/lib/auth.ts", ".github/workflows/x.yml", "scripts/guard.py"]
     for f in locked:
         change(repo, f, "x\n")
     reasons = guard.check("auditor", "main", "HEAD")["reasons"]

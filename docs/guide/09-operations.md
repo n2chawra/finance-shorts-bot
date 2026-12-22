@@ -52,7 +52,7 @@ Routines get **none** of these.
 | Claude (routines) | Pro subscription | 2 runs/day: one long run makes 3 videos (setup paid once), a spare run makes up or does template work | The two runs sit in separate 5-hour usage windows; paid usage credits are never enabled |
 | GitHub Actions | Free (private repo: 2,000 min/month) | release + ingest per video, publish ×3, stats ×8, ingest ×4 a day: roughly 25–35 min/day | comfortable |
 | Netlify | Free | builds only when `apps/dashboard` changes; serverless functions for the API | comfortable |
-| Supabase | Free (500 MB) | a few thousand rows | years of headroom |
+| Supabase | Free (500 MB stored; 5 GB sent a month, about 165 MB a day) | a few thousand rows; about 65 MB sent a day | the owner's limit is 80 MB a day: the watchdog warns from 45 MB of counted jobs, Ingest's full export waits from 50 MB (`workers/lib/egress.ts`) |
 | YouTube Data API | 100 uploads + 100 searches + 10,000 units/day | 1 upload call + 50-unit cover per video; ≤ ~1,500 units for live counts | comfortable |
 | GitHub Releases | Free | one ~5–15 MB MP4 per video | fine |
 

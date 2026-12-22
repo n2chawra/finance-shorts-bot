@@ -29,6 +29,7 @@ import { syncSetups } from "./lib/setup-sync.ts";
 import { scopedPrisma } from "./lib/scoped.ts";
 import { syncHealth } from "./lib/health-sync.ts";
 import { newPrisma } from "./lib/db.ts";
+import { egressBrake } from "./lib/egress.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -235,7 +236,7 @@ async function syncTemplateWork(prisma: PrismaClient): Promise<void> {
   }
 }
 
-/** `full` ticked on a run started by hand (ingest.yml), or set locally: everything, whatever the hour. */
+/** `full` ticked on a run started by hand (ingest.yml), or set locally: everything, whatever the hour or the day's egress. */
 const askedFull = (env: NodeJS.ProcessEnv): boolean => env.INGEST_FULL === "1";
 
 /**
@@ -398,7 +399,8 @@ async function main(): Promise<void> {
     for (const t of await prisma.video.groupBy({ by: ["templateId"], _max: { createdAt: true } })) {
       await prisma.template.update({ where: { id: t.templateId }, data: { lastUsedAt: t._max.createdAt } });
     }
-    const numbers = exportsNumbers();
+    // the full export, unless the day's egress is past the brake (the light run then; asked for by hand, always full)
+    const numbers = exportsNumbers() && (askedFull(process.env) || !(await egressBrake(prisma, "Ingest's full export")));
     await backfillSources(prisma, feeds, numbers);
     lap("sources and thumbnails");
     lap(`long chapters (${await backfillChapters(prisma)} set)`);

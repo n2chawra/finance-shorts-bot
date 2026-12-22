@@ -86,6 +86,8 @@ LOCKED = [
     "workers/lib/settings.ts", "workers/prisma/*", "workers/scripts/*", "workers/package.json", "workers/package-lock.json",
     # deleting a channel (owner, 2026-11-23): only the dashboard's button and delete-channel.yml, never an agent
     "workers/delete-channel.ts", "workers/lib/delete-channel.ts", "workers/tests/delete-channel.test.ts",
+    # the database egress meter, its limits and the brake (owner, 2026-12-22: no day over 80 MB)
+    "workers/lib/db.ts", "workers/lib/egress.ts", "workers/tests/egress-meter.test.ts", "apps/dashboard/src/lib/egress.ts",
     # the layout gate measures the rendered text with this probe: it never changes with the scenes it measures
     "remotion/src/fx/probe.tsx",
     # the variant system (2026-11-04): its options, rules and verdicts change only by the owner or its own

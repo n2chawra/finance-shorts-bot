@@ -1,17 +1,17 @@
 /**
  * The daily egress guard (owner, 2026-12-22: no day over 80 MB). Every worker and the dashboard count their own database
  * egress (apps/dashboard/src/lib/egress.ts); here are the limits: the watchdog tells the owner which job grew long
- * before the limit, and past the brake the heavy jobs that can wait (Ingest's full export, Stats deep, Data audit) skip
- * their work until the next day, so uploads and posts always have room.
+ * before the limit, and past the brake Ingest's full export waits until the next day, so uploads and posts always have
+ * room. Not counted yet: the dashboard, Stats deep and Data audit, together about 30 MB a day; the limits leave room for them.
  */
 import type { PrismaClient } from "@prisma/client";
 
 import { EGRESS_KEY, utcDay } from "../../apps/dashboard/src/lib/egress.ts";
 import type { Notice } from "./notify.ts";
 
-export const LIMIT_MB = 80, BRAKE_MB = 60;
-/** A normal day is 10-20 MB (measured 2026-12-22): past this something changed. */
-export const WARN_MB = 40;
+export const LIMIT_MB = 80, BRAKE_MB = 50;
+/** The counted jobs take 30-40 MB on a normal day (2026-12-22): past this something changed. */
+export const WARN_MB = 45;
 const MB = 1024 * 1024;
 
 export type EgressDays = Record<string, Record<string, [bytes: number, runs: number]>>;
@@ -42,7 +42,7 @@ export function egressNotice(days: EgressDays, now = new Date()): Notice | null 
   return {
     key: "egress", source: "watchdog", channelId: null, severity: mb >= BRAKE_MB ? "critical" : "warning",
     title: `Database egress is high: ${mb.toFixed(0)} MB ${day === today ? "today" : "yesterday"} (limit ${LIMIT_MB} MB)`,
-    detail: `Most of it: ${top.join(", ")}. A normal day is under 20 MB.${mb >= BRAKE_MB ? " The heavy exports are paused until the next day (UTC); uploads go on." : ""}`,
+    detail: `Most of it: ${top.join(", ")}. These jobs normally take 30-40 MB a day; the dashboard, Stats deep and Data audit (about 30 MB) aren't counted.${mb >= BRAKE_MB ? " Ingest's full export is paused until the next day (UTC); uploads go on." : ""}`,
     fix: "Paste this into a Claude Code session in this project: the job at the top of the list reads more than it did. Supabase's free plan stops answering when a month passes 5 GB.",
   };
 }

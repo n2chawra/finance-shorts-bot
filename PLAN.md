@@ -550,3 +550,10 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   (`how_ai_works`, `how_network_works` retired for long). Cover rule (the named thing big, 2–4 plain words that answer the
   title, no riddle words, bright on contrast) and first-30-seconds rule in the long_story README, Studio, Scout, QA, the
   checklist and both channels' recipes; Studio asks the owner to link each new long from 2–3 Shorts on its subject.
+- 2026-12-22: **Database egress cut from about 156 to about 65 MB a day** (owner's limit: 80 MB a day; free plan 5 GB a
+  month). Measured on a copy of the database with a byte counter, times the real runs of 14-21 Dec. Every agent merge
+  started Ingest's full export (9.3 MB, 9-12 a day: more than half); it is a light run now (0.6 MB). KB a run: publish 347 to
+  19, stats 3,335 to 37, watchdog 107 to 16, snapshot 43 to 15, facebook 88 to 21. The jobs count their egress (`RepoDoc`
+  `egress`), the watchdog warns, Ingest's full export has a brake. Open: the dashboard's home page (3.7 MB a load), Data
+  audit (8.6 MB a day), Ingest's exports and light runs, and Stats deep, which GitHub has cut off at its 20-minute limit on
+  every run since at least 5 Dec.

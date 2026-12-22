@@ -322,6 +322,19 @@ assets/fonts/            Poppins (OFL)
 - `Setting`: platform-wide key/value (backlog cap, alert prefs, `templateWork`). Routines have no DB
   access, so ingest writes settings and backlog counts to `config/settings.json` and `config/channels.json`.
 
+**Egress: no day over 80 MB** (owner, 2026-12-22). Supabase's free plan bills every byte the database sends (5 GB a
+month; past it the database stops answering). The work of 21 Dec sent 180 MB; since the fix it sends about 67 MB. Most of
+what is left: Ingest's scheduled exports (5-9 MB each) and light runs (0.6 MB each), the dashboard's home page (3.7 MB a
+load) and Data audit (8.6 MB a day). When you change a query:
+- Name the columns (`select`); on a write `select: { id: true }`, or Prisma sends the whole row back. Sum, count and
+  compare in SQL, one batched statement instead of one per row, `settings->'x'` instead of a whole JSON column.
+- A worker takes its client only from `newPrisma()` (`workers/lib/db.ts`): it adds what the database sent to the `RepoDoc`
+  row `egress` (`{day: {job: [bytes, runs]}}`, UTC days), and the job's log ends with `database egress: N KB`. Not counted
+  yet: the dashboard, Stats deep and Data audit (about 30 MB a day). From 45 MB counted in a day the watchdog tells the
+  owner which jobs caused it; from 50 MB Ingest's full export waits for the next day (`workers/lib/egress.ts`).
+- Ingest exports every video's numbers only on its 6-hourly schedule, or by hand with `full` ticked; never after a push, a
+  release or an agent merge (that was the leak: 9 MB, ten times a day).
+
 Video status flow:
 `planned → scripted → verified → rendered → qa_passed → queued → scheduled → published`
 Any step can go to `failed` (with reason). `failed` videos are never uploaded.
