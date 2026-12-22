@@ -1,0 +1,904 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 27614,
+  "story": "gadget_inside",
+  "shape": "chain-reaction",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "circuit",
+    "key": "G",
+    "bpm": 72,
+    "look": {
+      "stage": "studio",
+      "header": "sticky",
+      "holder": "box",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Mirror or mirrorless: which would you rather shoot with?",
+  "feed_id": "2026-12-21-canon-1dx-mirror-16fps",
+  "facts": [
+    {
+      "label": "Top continuous shooting speed through the optical viewfinder, frames a second",
+      "value": 16,
+      "unit": "count",
+      "as_of": "2020-01-06",
+      "source": "Canon Asia",
+      "url": "https://asia.canon/en/consumer/eos-1d-x-mark-iii/main/specification",
+      "fixed": true
+    },
+    {
+      "label": "Top continuous shooting speed in Live View, frames a second",
+      "value": 20,
+      "unit": "count",
+      "as_of": "2020-01-06",
+      "source": "Canon Asia",
+      "url": "https://asia.canon/en/consumer/eos-1d-x-mark-iii/main/specification",
+      "fixed": true
+    },
+    {
+      "label": "Shutter durability, cycles",
+      "value": 500000,
+      "unit": "count",
+      "as_of": "2020-01-06",
+      "source": "Canon Asia",
+      "url": "https://asia.canon/en/consumer/eos-1d-x-mark-iii/main/specification",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "slam",
+    "sec": 1.0,
+    "words": "Why *faster?*",
+    "tag": "Canon",
+    "angle": "question",
+    "references": [
+      {
+        "id": "ptfSW4eW25g",
+        "views": 600832,
+        "what": "a Canon shutter filmed in slow motion"
+      }
+    ],
+    "pattern": "the reference films the shutter from outside; ours is the camera cut in half with both mirrors folding up"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "This Canon shoots faster when you can't see through it.",
+      "events": {
+        "canon": {
+          "word": "Canon"
+        },
+        "faster": {
+          "word": "faster"
+        },
+        "see": {
+          "word": "see"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a Canon EOS-1D X Mark III cut in half on a dark studio stage, seen from the side, light from the lens bouncing off its tilted mirror up into the prism"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "mirror"
+          },
+          {
+            "at": "faster",
+            "size": "medium",
+            "on": "body"
+          },
+          {
+            "at": "see",
+            "size": "close",
+            "on": "finder"
+          }
+        ],
+        "moments": [
+          {
+            "at": "canon",
+            "what": "the cut-open camera's mirrors, already slapping up and down, keep flipping, the eyepiece blinking dark and bright, and its name writes on over the body"
+          },
+          {
+            "at": "faster",
+            "what": "the mirrors slap quicker and the burst segments on the top screen tick faster as the camera pulls back to the whole body"
+          },
+          {
+            "at": "see",
+            "what": "the mirror flips up and stays, the eyepiece goes black as the camera pushes to it"
+          }
+        ],
+        "things": [
+          "cut-open Canon DSLR",
+          "main mirror",
+          "pentaprism",
+          "eyepiece",
+          "top screen frame counter",
+          "lens"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "shows": "Light from the lens bounces off the tilted mirror up into the prism, and each time the mirror flips up the eyepiece goes black.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "mirror",
+      "role": "promise",
+      "say": "On every shot, its mirror leaps up out of the light, and your view goes black.",
+      "events": {
+        "shot": {
+          "word": "shot"
+        },
+        "mirror": {
+          "word": "mirror"
+        },
+        "leaps": {
+          "word": "leaps"
+        },
+        "black": {
+          "word": "black"
+        },
+        "light": {
+          "word": "light"
+        },
+        "every": {
+          "word": "every"
+        }
+      },
+      "params": {
+        "component": "Mirror",
+        "place": [
+          "inside the same cut-open camera, close on the mirror box behind the lens mount"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "finder"
+          },
+          {
+            "at": "every",
+            "size": "close",
+            "on": "mirror"
+          },
+          {
+            "at": "black",
+            "size": "medium",
+            "on": "box"
+          }
+        ],
+        "moments": [
+          {
+            "at": "every",
+            "what": "light floods in through the lens onto the tilted mirror as the camera glides from the eyepiece to it"
+          },
+          {
+            "at": "shot",
+            "what": "the light bounces up off the mirror through the focusing screen and the prism, and the eyepiece lights"
+          },
+          {
+            "at": "mirror",
+            "what": "the mirror's silvered face lights cyan and its name writes on"
+          },
+          {
+            "at": "leaps",
+            "what": "the mirror swings up on its hinge toward the focusing screen"
+          },
+          {
+            "at": "light",
+            "what": "the mirror clears the beam, which now runs straight back to the closed shutter"
+          },
+          {
+            "at": "black",
+            "what": "the eyepiece's last glow goes out and 'view: black' lands by it as the camera pulls back to the mirror box"
+          }
+        ],
+        "things": [
+          "main mirror",
+          "mirror hinge",
+          "light beam",
+          "focusing screen",
+          "pentaprism",
+          "eyepiece"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "shows": "Light hits the tilted mirror and goes up to the prism; the mirror swings up flat, the beam to the prism cuts off and the eyepiece goes dark.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "match"
+    },
+    {
+      "id": "submirror",
+      "role": "build",
+      "say": "It isn't alone: light slips through to a smaller mirror behind, bouncing down to the focus sensor. That little one is the catch.",
+      "events": {
+        "alone": {
+          "word": "alone"
+        },
+        "slips": {
+          "word": "slips"
+        },
+        "smaller": {
+          "word": "smaller"
+        },
+        "down": {
+          "word": "down"
+        },
+        "sensor": {
+          "word": "sensor"
+        },
+        "catch": {
+          "word": "catch"
+        },
+        "little": {
+          "word": "little"
+        }
+      },
+      "params": {
+        "component": "SubMirror",
+        "place": [
+          "behind the main mirror, a small second mirror hanging on its back, the autofocus sensor in the floor of the mirror box"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "box"
+          },
+          {
+            "at": "smaller",
+            "size": "close",
+            "on": "sub"
+          },
+          {
+            "at": "sensor",
+            "size": "medium",
+            "on": "floor"
+          }
+        ],
+        "moments": [
+          {
+            "at": "alone",
+            "what": "the main mirror's centre turns see-through and is labelled"
+          },
+          {
+            "at": "slips",
+            "what": "a share of the light passes through the half-silvered centre"
+          },
+          {
+            "at": "smaller",
+            "what": "the small second mirror on the main mirror's back lights yellow, labelled sub-mirror"
+          },
+          {
+            "at": "down",
+            "what": "the light bounces off it straight down"
+          },
+          {
+            "at": "sensor",
+            "what": "the autofocus sensor in the floor lights where the light lands, labelled"
+          },
+          {
+            "at": "little",
+            "what": "the other light fades and the small mirror alone stays lit on its hinge"
+          },
+          {
+            "at": "catch",
+            "what": "the small mirror pulses amber and a '?' lands beside it"
+          }
+        ],
+        "things": [
+          "half-silvered main mirror",
+          "sub-mirror",
+          "light beam",
+          "autofocus sensor"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "shows": "Part of the light passes through the main mirror's centre, hits the small mirror behind and is bounced down onto the autofocus sensor, which lights.",
+        "studied": "color-glowing-focus",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "fold",
+      "role": "build",
+      "say": "Before any photo, both mirrors fold flat together, out of the light's way, and they can't stay there.",
+      "events": {
+        "photo": {
+          "word": "photo"
+        },
+        "both": {
+          "word": "both"
+        },
+        "fold": {
+          "word": "fold"
+        },
+        "flat": {
+          "word": "flat"
+        },
+        "way": {
+          "word": "way"
+        },
+        "stay": {
+          "word": "stay"
+        }
+      },
+      "params": {
+        "component": "Fold",
+        "place": [
+          "the mirror box seen from the side, both mirrors in it, the shutter and sensor dark behind them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "mirror"
+          },
+          {
+            "at": "fold",
+            "size": "close",
+            "on": "sub"
+          },
+          {
+            "at": "way",
+            "size": "medium",
+            "on": "shutterIn"
+          }
+        ],
+        "moments": [
+          {
+            "at": "photo",
+            "what": "the shutter button on top presses down and lights"
+          },
+          {
+            "at": "both",
+            "what": "both mirrors light"
+          },
+          {
+            "at": "fold",
+            "what": "the small mirror folds onto the big one's back as both swing up"
+          },
+          {
+            "at": "flat",
+            "what": "they lie flat under the focusing screen"
+          },
+          {
+            "at": "way",
+            "what": "the light now runs straight back onto the closed shutter, whose curtain lights"
+          },
+          {
+            "at": "stay",
+            "what": "the folded mirrors tremble and the return spring below them glows amber, straining to pull them down"
+          }
+        ],
+        "things": [
+          "shutter button",
+          "main mirror",
+          "sub-mirror",
+          "light beam",
+          "shutter curtain",
+          "return spring"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "shows": "The button presses, the small mirror folds onto the big one, both swing up flat and the light now runs straight back to the closed shutter.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "shutter",
+      "role": "build",
+      "say": "The shutter opens: two curtains race across the sensor, one uncovering it, the next covering it again, built to do it {fact3} times.",
+      "events": {
+        "shutter": {
+          "word": "shutter"
+        },
+        "curtains": {
+          "word": "curtains"
+        },
+        "race": {
+          "word": "race"
+        },
+        "uncovering": {
+          "word": "uncovering"
+        },
+        "covering": {
+          "word": "covering"
+        },
+        "built": {
+          "word": "built"
+        },
+        "times": {
+          "word": "times"
+        }
+      },
+      "params": {
+        "component": "Shutter",
+        "place": [
+          "the shutter and image sensor lifted out of the cut-open camera's body, turned face on, the body behind"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "shutter"
+          },
+          {
+            "at": "race",
+            "size": "close",
+            "on": "shutter"
+          },
+          {
+            "at": "covering",
+            "size": "medium",
+            "on": "shutter"
+          }
+        ],
+        "moments": [
+          {
+            "at": "shutter",
+            "what": "the shutter and the sensor behind it lift out of the cut and turn face on"
+          },
+          {
+            "at": "curtains",
+            "what": "the first curtain lights cyan and the second amber, each labelled"
+          },
+          {
+            "at": "race",
+            "what": "the first curtain's blades drop and stack, a slit of light racing down the sensor"
+          },
+          {
+            "at": "uncovering",
+            "what": "the sensor glows where the light paints it"
+          },
+          {
+            "at": "covering",
+            "what": "the second curtain's blades follow down and cover it again"
+          },
+          {
+            "at": "built",
+            "what": "the curtains start flicking through cycle after cycle"
+          },
+          {
+            "at": "times",
+            "what": "the rated number of shots lands on a plate over the shutter's frame"
+          }
+        ],
+        "things": [
+          "shutter blades",
+          "first curtain",
+          "second curtain",
+          "image sensor",
+          "shutter label"
+        ],
+        "fig": {
+          "cycles": "{fact3}"
+        },
+        "tag": "illustration",
+        "shows": "The first curtain drops and uncovers the sensor, which glows in the light, then the second curtain drops and covers it.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "slam",
+      "role": "turn",
+      "say": "Then everything slams back down, because the focus sensor only sees through those mirrors, to measure the next shot. Up, shoot, down: {fact1} times a second. So why can't it go faster?",
+      "events": {
+        "slams": {
+          "word": "slams"
+        },
+        "sensor": {
+          "word": "sensor"
+        },
+        "mirrors": {
+          "word": "mirrors"
+        },
+        "measure": {
+          "word": "measure"
+        },
+        "up": {
+          "word": "Up"
+        },
+        "down": {
+          "word": "down",
+          "nth": 2
+        },
+        "times": {
+          "word": "times"
+        },
+        "faster": {
+          "word": "faster"
+        },
+        "shoot": {
+          "word": "shoot"
+        },
+        "why": {
+          "word": "why"
+        }
+      },
+      "params": {
+        "component": "Slam",
+        "place": [
+          "the whole cut-open camera from the side, mirrors, shutter and prism all in view, the top screen lit"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "whole"
+          },
+          {
+            "at": "sensor",
+            "size": "close",
+            "on": "floor"
+          },
+          {
+            "at": "up",
+            "size": "close",
+            "on": "mirror"
+          },
+          {
+            "at": "times",
+            "size": "medium",
+            "on": "top"
+          },
+          {
+            "at": "faster",
+            "size": "close",
+            "on": "mirror"
+          }
+        ],
+        "moments": [
+          {
+            "at": "slams",
+            "what": "both mirrors drop back down with a small bounce, the curtains wind back and the eyepiece lights again"
+          },
+          {
+            "at": "sensor",
+            "what": "the autofocus sensor in the floor of the mirror box lights, labelled"
+          },
+          {
+            "at": "mirrors",
+            "what": "the light runs through the main mirror, off the small one and down onto the sensor"
+          },
+          {
+            "at": "measure",
+            "what": "focus points flash across the autofocus sensor"
+          },
+          {
+            "at": "up",
+            "what": "the mirrors start cycling up, shoot, down in a hard rhythm"
+          },
+          {
+            "at": "shoot",
+            "what": "the shutter fires behind the raised mirrors, the sensor flashing"
+          },
+          {
+            "at": "down",
+            "what": "the mirrors crash back down and the eyepiece lights"
+          },
+          {
+            "at": "times",
+            "what": "the shots-a-second figure lands over the top screen as its burst segments climb"
+          },
+          {
+            "at": "why",
+            "what": "a '?' lights on the top screen beside the figure"
+          },
+          {
+            "at": "faster",
+            "what": "the camera pushes close on the swinging mirror as it bounces"
+          }
+        ],
+        "things": [
+          "main mirror",
+          "sub-mirror",
+          "shutter",
+          "top screen",
+          "autofocus sensor"
+        ],
+        "fig": {
+          "fps": "{fact1}"
+        },
+        "tag": "illustration",
+        "shows": "Both mirrors drop back, light reaches the eyepiece and focus sensor again, and the whole cycle repeats over and over while the top screen shows the rate.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "Lock the mirror up, watch the screen, and the image sensor focuses itself, so nothing swings back. Same camera, same shutter: {fact2} a second. For a sports shooter, more chances at the winner breaking the tape. The part that let you see was holding it back.",
+      "events": {
+        "lock": {
+          "word": "Lock"
+        },
+        "screen": {
+          "word": "screen"
+        },
+        "image": {
+          "word": "image"
+        },
+        "swings": {
+          "word": "swings"
+        },
+        "camera": {
+          "word": "camera"
+        },
+        "shutter": {
+          "word": "shutter"
+        },
+        "sports": {
+          "word": "sports"
+        },
+        "holding": {
+          "word": "holding"
+        },
+        "back": {
+          "word": "back",
+          "nth": 2
+        },
+        "focuses": {
+          "word": "focuses"
+        },
+        "part": {
+          "word": "part"
+        },
+        "second": {
+          "word": "second"
+        },
+        "winner": {
+          "word": "winner"
+        },
+        "chances": {
+          "word": "chances"
+        },
+        "breaking": {
+          "word": "breaking"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the camera turned to show its back screen lit with the live picture, the mirror locked up inside"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "body"
+          },
+          {
+            "at": "screen",
+            "size": "close",
+            "on": "back"
+          },
+          {
+            "at": "shutter",
+            "size": "medium",
+            "on": "shutterIn"
+          },
+          {
+            "at": "winner",
+            "size": "close",
+            "on": "back"
+          },
+          {
+            "at": "holding",
+            "size": "close",
+            "on": "mirror"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lock",
+            "what": "the mirror swings up and stays parked under the screen, its return spring held stretched"
+          },
+          {
+            "at": "screen",
+            "what": "the back screen lights with the live picture of a running track"
+          },
+          {
+            "at": "image",
+            "what": "a focus box from the image sensor itself appears on the live picture, and the sensor's own focus boxes light"
+          },
+          {
+            "at": "focuses",
+            "what": "the focus box snaps tight on the runner"
+          },
+          {
+            "at": "swings",
+            "what": "a ghost of the mirror swings once beside the parked one and fades"
+          },
+          {
+            "at": "camera",
+            "what": "the shutter fires fast on its own with no mirror moving"
+          },
+          {
+            "at": "shutter",
+            "what": "the curtains flick through cycle after cycle behind the parked mirror"
+          },
+          {
+            "at": "second",
+            "what": "the Live View shots-a-second figure lands over the camera"
+          },
+          {
+            "at": "sports",
+            "what": "the runner on the back screen sprints toward the finish tape"
+          },
+          {
+            "at": "chances",
+            "what": "a strip of shots starts sliding out of the back screen, one after another"
+          },
+          {
+            "at": "winner",
+            "what": "frame after frame of the sprinter stacks up until one shows the chest on the tape"
+          },
+          {
+            "at": "breaking",
+            "what": "that frame lights brighter than the rest"
+          },
+          {
+            "at": "part",
+            "what": "the strip slides away and the figure goes"
+          },
+          {
+            "at": "holding",
+            "what": "the parked mirror glows amber, labelled"
+          },
+          {
+            "at": "back",
+            "what": "a ghost of the mirror swinging plays slowly beside it while the shutter keeps flicking fast"
+          }
+        ],
+        "things": [
+          "back screen",
+          "parked mirror",
+          "return spring",
+          "image sensor",
+          "shutter",
+          "sprinter on the back screen",
+          "strip of shots"
+        ],
+        "fig": {
+          "live": "{fact2}"
+        },
+        "tag": "illustration",
+        "shows": "With the mirror locked up the image sensor focuses for itself, the back screen shows the picture and the shutter fires fast on its own while the parked mirror sits still.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Mirror or screen: which would you shoot through? Every blink in that eyepiece is the reason. That's why",
+      "events": {
+        "mirror": {
+          "word": "Mirror"
+        },
+        "screen": {
+          "word": "screen"
+        },
+        "blink": {
+          "word": "blink"
+        },
+        "eyepiece": {
+          "word": "eyepiece"
+        },
+        "reason": {
+          "word": "reason"
+        },
+        "why": {
+          "word": "why"
+        },
+        "shoot": {
+          "word": "shoot"
+        },
+        "through": {
+          "word": "through"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back at the side-on cut-open camera, the eyepiece and the mirror"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "body"
+          },
+          {
+            "at": "blink",
+            "size": "close",
+            "on": "finder"
+          },
+          {
+            "at": "reason",
+            "size": "close",
+            "on": "mirror"
+          }
+        ],
+        "moments": [
+          {
+            "at": "mirror",
+            "what": "the mirror drops back down and the light runs up into the prism"
+          },
+          {
+            "at": "screen",
+            "what": "the back screen glows"
+          },
+          {
+            "at": "shoot",
+            "what": "the camera takes one shot: the mirror flips up, the shutter fires behind it, and it drops back"
+          },
+          {
+            "at": "through",
+            "what": "the light runs out through the eyepiece and its name writes on beside it"
+          },
+          {
+            "at": "blink",
+            "what": "the eyepiece blinks dark and bright as the mirror flicks up and back"
+          },
+          {
+            "at": "eyepiece",
+            "what": "the camera moves in to the eyepiece"
+          },
+          {
+            "at": "reason",
+            "what": "the mirror twitches on its hinge, about to flip"
+          },
+          {
+            "at": "why",
+            "what": "the mirror starts to slap up again, as in the first frame"
+          }
+        ],
+        "things": [
+          "main mirror",
+          "eyepiece",
+          "back screen",
+          "prism"
+        ],
+        "fig": {},
+        "tag": "illustration",
+        "shows": "The mirror drops back and light runs to the eyepiece, then the mirror begins to flip up again as at the start.",
+        "ref": "Canon's EOS-1D X Mark III cut-away: main mirror with a half-silvered centre, sub-mirror on its back sending light down to the AF sensor under the mirror box, pentaprism and eyepiece, vertical-travel focal-plane shutter in front of the CMOS sensor; EF mount flange 44 mm"
+      },
+      "scene": "directed",
+      "transition": "cut"
+    }
+  ]
+}

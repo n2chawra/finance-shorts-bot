@@ -26,6 +26,10 @@ at {fact1} times gravity, and the payoff only restated the rhythm ("keeps that r
 with the 32g never felt. Rewritten: the payoff gives the design reason (High NA's half-size fields mean twice the
 turnarounds; only the faster stages keep it above {fact4} wafers an hour, ASML's own page), and the 32g is felt as ASML's
 race car (0 to {fact5} km/h in {fact6} s). Ask: what forced the engineers to this figure, and does the payoff say it?
+Also seen in v-20261222-22 (Canon 1D X Mark III mirror, gadget_inside, story editor 2026-12-22): the payoff said only "The
+mirror was the part holding it back" and spent a line on shutter durability. Rewritten: the slam beat says why the mirrors
+must come back every shot (the focus sensor only sees through them), and the payoff says why locking them up is faster (the
+image sensor focuses by itself, so nothing swings back). Ask: what forces the slow part to move at all?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
