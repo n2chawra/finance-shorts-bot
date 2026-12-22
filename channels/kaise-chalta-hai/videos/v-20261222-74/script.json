@@ -1,0 +1,802 @@
+{
+  "template": "short_story",
+  "seed": 38291,
+  "story": "famous_inside",
+  "currency": "INR",
+  "style": {
+    "palette": "paper",
+    "genre": "acoustic",
+    "key": "F",
+    "bpm": 100,
+    "look": {
+      "stage": "field",
+      "header": "sticky",
+      "holder": "phone",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "challenge",
+  "cta": "Jantar Mantar gaye ho kabhi? Comment karo",
+  "format": "short",
+  "shape": "the-stone-clock",
+  "feed_id": "2026-12-18-samrat-yantra-73",
+  "facts": [
+    {
+      "label": "Time resolution of the Jaipur Samrat Yantra's scale, seconds",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2024-01-01",
+      "source": "Jantar Mantar Project",
+      "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "जंतर मंतर",
+  "narrator": "parler:Rohit",
+  "studied_skip": "no study rule fits better than plain moments on words here",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 2.0,
+    "words": "न सुई, न *गियर*?",
+    "tag": "Jantar Mantar",
+    "angle": "question",
+    "who": "none",
+    "references": [
+      {
+        "id": "-DmycmtEBY8",
+        "views": 733124,
+        "what": "Jantar Mantar two-second accuracy"
+      }
+    ],
+    "pattern": "the reference shows photos of the instrument; ours shows the shadow edge moving across the stone scale"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "बिना सुई-गियर, जंतर मंतर सेकंड गिनता है।",
+      "events": {
+        "बिना": {
+          "word": "बिना"
+        },
+        "जंतर": {
+          "word": "जंतर"
+        },
+        "सेकंड": {
+          "word": "सेकंड"
+        },
+        "गिनता": {
+          "word": "गिनता"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the Samrat Yantra at Jantar Mantar, Jaipur, on a clear morning",
+          "the curved stone scale at its foot"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "जंतर",
+            "size": "wide"
+          },
+          {
+            "at": "सेकंड",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बिना",
+            "what": "close on the sharp shadow edge sliding over the fine marks of the curved stone scale; ghost clock hands and a ghost gear flash over it and fade: there are none"
+          },
+          {
+            "at": "जंतर",
+            "what": "the camera pulls back: the giant stone triangle with its staircase to the sky stands over the courtyard"
+          },
+          {
+            "at": "सेकंड",
+            "what": "close: the shadow edge ticks past one fine mark"
+          },
+          {
+            "at": "गिनता",
+            "what": "the next gap on the scale lights under a big ?"
+          }
+        ],
+        "things": [
+          "Samrat Yantra gnomon",
+          "staircase",
+          "quadrant scale",
+          "shadow edge",
+          "ghost clock hands",
+          "ghost gear",
+          "question mark"
+        ],
+        "shows": "a giant stone triangle's shadow slides across a curved stone scale while ghosts of clock hands and gears appear and fade",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "pahunch",
+      "role": "promise",
+      "say": "पास खड़े हो, तो परछाईं आँखों के सामने सरकती है।",
+      "events": {
+        "पास": {
+          "word": "पास"
+        },
+        "परछाईं": {
+          "word": "परछाईं"
+        },
+        "आँखों": {
+          "word": "आँखों"
+        },
+        "सरकती": {
+          "word": "सरकती"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Pahunch",
+        "place": "the quadrant scale on the east side, morning, a visitor crouched beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "परछाईं",
+            "size": "close"
+          },
+          {
+            "at": "सरकती",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पास",
+            "what": "a visitor crouches right beside the curved scale"
+          },
+          {
+            "at": "परछाईं",
+            "what": "close on the shadow edge lying across the engraved marks"
+          },
+          {
+            "at": "आँखों",
+            "what": "the visitor's eyes widen as the edge visibly creeps"
+          },
+          {
+            "at": "सरकती",
+            "what": "extreme close: the shadow edge slides across a fine mark in real time, the next gap still under a ?"
+          }
+        ],
+        "things": [
+          "quadrant scale",
+          "engraved marks",
+          "shadow edge",
+          "visitor"
+        ],
+        "shows": "a visitor crouched at the scale watches the shadow edge creep across the stone in real time",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "raaz",
+      "role": "promise",
+      "say": "ये परछाईं इतनी तेज़ क्यों भागती है? जवाब सबसे अजीब है।",
+      "events": {
+        "परछाईं": {
+          "word": "परछाईं"
+        },
+        "तेज़": {
+          "word": "तेज़"
+        },
+        "क्यों": {
+          "word": "क्यों"
+        },
+        "जवाब": {
+          "word": "जवाब"
+        },
+        "अजीब": {
+          "word": "अजीब"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Raaz",
+        "place": "the curved scale beside the shadow, the giant ramp rising behind",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "क्यों",
+            "size": "medium"
+          },
+          {
+            "at": "अजीब",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "परछाईं",
+            "what": "the shadow edge keeps sliding over the stone"
+          },
+          {
+            "at": "तेज़",
+            "what": "speed streaks trail behind the moving edge"
+          },
+          {
+            "at": "क्यों",
+            "what": "a big ? rises over the ramp"
+          },
+          {
+            "at": "जवाब",
+            "what": "the camera tilts up the ramp toward the chhatri on top"
+          },
+          {
+            "at": "अजीब",
+            "what": "wide: the whole instrument towers over the visitor, the ? still hanging above it"
+          }
+        ],
+        "things": [
+          "shadow edge",
+          "quadrant scale",
+          "staircase",
+          "chhatri on top",
+          "question mark",
+          "visitor"
+        ],
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "dhruv",
+      "role": "build",
+      "say": "ये तिरछी दीवार, ठीक ध्रुव तारे की ओर इशारा करती है।",
+      "events": {
+        "तिरछी": {
+          "word": "तिरछी"
+        },
+        "दीवार": {
+          "word": "दीवार"
+        },
+        "ध्रुव": {
+          "word": "ध्रुव"
+        },
+        "इशारा": {
+          "word": "इशारा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Dhruv",
+        "place": "the Samrat Yantra seen from the side against a dusk sky, the pole star above",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ध्रुव",
+            "size": "wide"
+          },
+          {
+            "at": "इशारा",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "तिरछी",
+            "what": "the sloping top edge of the ramp lights up along its length"
+          },
+          {
+            "at": "दीवार",
+            "what": "the sky darkens to dusk behind the wall"
+          },
+          {
+            "at": "ध्रुव",
+            "what": "the pole star appears in the sky above"
+          },
+          {
+            "at": "इशारा",
+            "what": "a line of light runs from the top of the ramp straight to the pole star"
+          }
+        ],
+        "things": [
+          "gnomon ramp",
+          "sloping edge",
+          "dusk sky",
+          "pole star",
+          "line of light"
+        ],
+        "shows": "the ramp's sloping edge lights and a beam runs along it straight to the pole star",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "raftaar",
+      "role": "build",
+      "say": "इसलिए धरती घूमते ही, परछाईं एक ही रफ़्तार से सरकती है।",
+      "events": {
+        "धरती": {
+          "word": "धरती"
+        },
+        "घूमते": {
+          "word": "घूमते"
+        },
+        "परछाईं": {
+          "word": "परछाईं"
+        },
+        "रफ़्तार": {
+          "word": "रफ़्तार"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Raftaar",
+        "place": "the courtyard through the day, the sun crossing the sky",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "परछाईं",
+            "size": "medium"
+          },
+          {
+            "at": "रफ़्तार",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "धरती",
+            "what": "the sun moves across the sky in fast motion"
+          },
+          {
+            "at": "घूमते",
+            "what": "the light swings over the courtyard as the day turns"
+          },
+          {
+            "at": "परछाईं",
+            "what": "the ramp's shadow sweeps steadily across the curved scale"
+          },
+          {
+            "at": "रफ़्तार",
+            "what": "equal steps of the scale light one after another at an even beat"
+          }
+        ],
+        "things": [
+          "sun",
+          "Samrat Yantra",
+          "sweeping shadow",
+          "quadrant scale"
+        ],
+        "shows": "as the sun crosses the sky, the shadow sweeps the curved scale lighting equal steps at an even beat",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "ginti",
+      "role": "build",
+      "say": "पर पत्थर पर, एक सेकंड का निशान कितना बड़ा होगा?",
+      "events": {
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "सेकंड": {
+          "word": "सेकंड"
+        },
+        "निशान": {
+          "word": "निशान"
+        },
+        "कितना": {
+          "word": "कितना"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Ginti",
+        "place": "above the two quadrant scales on either side of the ramp, then close on one",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "सेकंड",
+            "size": "medium"
+          },
+          {
+            "at": "निशान",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पत्थर",
+            "what": "from above: the two curved quadrants on either side of the wall, the camera gliding down one engraved arc"
+          },
+          {
+            "at": "सेकंड",
+            "what": "one tiny gap between two marks glows"
+          },
+          {
+            "at": "निशान",
+            "what": "a ? appears over that gap: how wide is one second on stone?"
+          },
+          {
+            "at": "कितना",
+            "what": "the camera pushes along the glowing gap as its two marks light up one after the other"
+          }
+        ],
+        "things": [
+          "two quadrant scales",
+          "engraved marks",
+          "shadow edge",
+          "question mark"
+        ],
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "chhoti",
+      "role": "turn",
+      "say": "पर छोटी धूपघड़ी पर, एक मिनट बस धागे जितना सरकता है।",
+      "events": {
+        "छोटी": {
+          "word": "छोटी"
+        },
+        "धूपघड़ी": {
+          "word": "धूपघड़ी"
+        },
+        "मिनट": {
+          "word": "मिनट"
+        },
+        "धागे": {
+          "word": "धागे"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Chhoti",
+        "place": "a small brass garden sundial on a stone pedestal in the same courtyard",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "धूपघड़ी",
+            "size": "close"
+          },
+          {
+            "at": "धागे",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "छोटी",
+            "what": "a small brass garden sundial sits on its pedestal beside the giant"
+          },
+          {
+            "at": "धूपघड़ी",
+            "what": "close on its little shadow across the brass dial"
+          },
+          {
+            "at": "मिनट",
+            "what": "the shadow creeps for a minute"
+          },
+          {
+            "at": "धागे",
+            "what": "a thread laid across the dial: the shadow moved no wider than the thread"
+          }
+        ],
+        "things": [
+          "brass garden sundial",
+          "stone pedestal",
+          "dial shadow",
+          "thread"
+        ],
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "unchai",
+      "role": "turn",
+      "say": "इसीलिए सवाई जय सिंह ने इसे, इमारत जितना ऊँचा बनवाया।",
+      "events": {
+        "सवाई": {
+          "word": "सवाई"
+        },
+        "जय": {
+          "word": "जय"
+        },
+        "इमारत": {
+          "word": "इमारत"
+        },
+        "ऊँचा": {
+          "word": "ऊँचा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Unchai",
+        "place": "the courtyard at the foot of the Samrat Yantra, the small brass sundial beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "इमारत",
+            "size": "wide"
+          },
+          {
+            "at": "ऊँचा",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सवाई",
+            "what": "the small brass sundial in the foreground, the giant's foot behind"
+          },
+          {
+            "at": "जय",
+            "what": "a painted court portrait of Sawai Jai Singh II on a board by the path"
+          },
+          {
+            "at": "इमारत",
+            "what": "the camera tilts up the ramp as a building's floors ghost in beside it, storey by storey"
+          },
+          {
+            "at": "ऊँचा",
+            "what": "wide: the ramp's top reaches past the last floor, the brass sundial a speck below"
+          }
+        ],
+        "things": [
+          "brass garden sundial",
+          "Sawai Jai Singh II portrait board",
+          "ghost building floors",
+          "Samrat Yantra"
+        ],
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "haath",
+      "role": "turn",
+      "say": "यहाँ वही मिनट, हथेली जितनी चौड़ी जगह में फैल जाता है।",
+      "events": {
+        "यहाँ": {
+          "word": "यहाँ"
+        },
+        "मिनट": {
+          "word": "मिनट"
+        },
+        "हथेली": {
+          "word": "हथेली"
+        },
+        "फैल": {
+          "word": "फैल"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Haath",
+        "place": "on the big quadrant scale, a guide's hand laid on the stone",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "हथेली",
+            "size": "close"
+          },
+          {
+            "at": "फैल",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "यहाँ",
+            "what": "cut back to the giant scale, the shadow edge on it"
+          },
+          {
+            "at": "मिनट",
+            "what": "the shadow edge starts moving across the stone"
+          },
+          {
+            "at": "हथेली",
+            "what": "a guide lays an open hand flat on the scale beside the shadow"
+          },
+          {
+            "at": "फैल",
+            "what": "in one minute the shadow edge crosses the whole palm"
+          }
+        ],
+        "things": [
+          "quadrant scale",
+          "shadow edge",
+          "guide's hand"
+        ],
+        "shows": "on the giant scale, the shadow crosses a whole palm in a minute",
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "इन बारीक निशानों से, {fact1} सेकंड तक का फ़र्क पढ़ा जाता है।",
+      "events": {
+        "बारीक": {
+          "word": "बारीक"
+        },
+        "निशानों": {
+          "word": "निशानों"
+        },
+        "सेकंड": {
+          "word": "सेकंड"
+        },
+        "पढ़ा": {
+          "word": "पढ़ा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Payoff",
+        "place": "close on the fine engraved marks of the giant scale under the guide's palm",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "निशानों",
+            "size": "extreme"
+          },
+          {
+            "at": "पढ़ा",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बारीक",
+            "what": "the guide's palm lifts off the stone; the camera slides along the fine lines cut between the minute marks"
+          },
+          {
+            "at": "निशानों",
+            "what": "the smallest marks light one by one"
+          },
+          {
+            "at": "सेकंड",
+            "what": "the figure appears carved into the stone beside the smallest mark, filling the last ?"
+          },
+          {
+            "at": "पढ़ा",
+            "what": "the shadow edge steps from one small mark to the next"
+          }
+        ],
+        "things": [
+          "guide's hand",
+          "engraved fine marks",
+          "carved figure on stone",
+          "shadow edge"
+        ],
+        "fig": {
+          "secs": "{fact1}"
+        },
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "अगली बार जयपुर जाओ, तो हथेली रखकर परछाईं को गुज़रते देखना।",
+      "events": {
+        "जयपुर": {
+          "word": "जयपुर"
+        },
+        "हथेली": {
+          "word": "हथेली"
+        },
+        "परछाईं": {
+          "word": "परछाईं"
+        },
+        "गुज़रते": {
+          "word": "गुज़रते"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "the Samrat Yantra in morning light, back where the video starts",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "हथेली",
+            "size": "medium"
+          },
+          {
+            "at": "गुज़रते",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "जयपुर",
+            "what": "wide: visitors cross the courtyard toward the giant instrument"
+          },
+          {
+            "at": "हथेली",
+            "what": "a visitor lays a palm flat on the curved scale"
+          },
+          {
+            "at": "परछाईं",
+            "what": "the shadow edge reaches the fingertips"
+          },
+          {
+            "at": "गुज़रते",
+            "what": "close on the shadow edge sliding across the curved scale: the first frame"
+          }
+        ],
+        "things": [
+          "Samrat Yantra",
+          "visitors",
+          "visitor's hand",
+          "shadow edge",
+          "quadrant scale"
+        ],
+        "ref": "Jantar Mantar Project (jantarmantar.org, Samrat Yantra): the Jaipur Samrat Yantra is an equinoctial sundial; its gnomon is a huge triangular wall with a staircase whose hypotenuse points at the north celestial pole (tilted at Jaipur's latitude, about 27 degrees); two quadrant scales on either side lie in the plane of the equator, so the gnomon's shadow moves across them at a constant rate of 15 degrees an hour; the scales are graduated finely enough to read local solar time to 2 seconds; a small chhatri (pavilion) sits on top. UNESCO WHC 1338: Jantar Mantar Jaipur completed 1734."
+      }
+    }
+  ]
+}
