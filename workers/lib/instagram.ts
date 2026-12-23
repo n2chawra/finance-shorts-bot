@@ -2,7 +2,6 @@
  * Instagram Reels (owner, 2026-12-22): Graph API calls and slot maths for workers/instagram.ts. The Instagram account
  * is reached through the Facebook Page it is linked to, with that Page's token (FB_PAGE_TOKENS).
  */
-import { statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
 import { graph, type FbConfig, type FbPage } from "./facebook.ts";
@@ -44,17 +43,49 @@ export async function igAccount(cfg: FbConfig, page: FbPage, token: string): Pro
   return { id: a.id, username: a.username ?? "" };
 }
 
-/** Uploads an mp4 as an unpublished Reel; returns its container id. */
-export async function uploadReel(cfg: FbConfig, igId: string, token: string, file: string, caption: string): Promise<string> {
-  const made = await graph(cfg, "POST", `${igId}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" }, token);
-  const id = String(made.id ?? "");
-  if (!id) throw new Error("Instagram gave no container id");
+/** Instagram's upload server refuses a good file at random: 400 "Request processing failed", said to be final, and the same
+ * bytes are taken a minute later (probed 2026-12-23: workers/instagram-probe.ts). So an upload gets this many goes a run. */
+export const UPLOAD_GOES = 6;
+const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Uploads an mp4 as an unpublished Reel; returns its container id. A refused upload is looked at first, because
+ * Instagram sometimes kept the whole video anyway, then sent again into a new container. */
+export async function uploadReel(cfg: FbConfig, igId: string, token: string, file: string, caption: string, sleep = pause): Promise<string> {
+  const body = await readFile(file);
+  let why = "";
+  for (let go = 1; go <= UPLOAD_GOES; go++) {
+    try {
+      const made = await graph(cfg, "POST", `${igId}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true" }, token);
+      const id = String(made.id ?? "");
+      if (!id) throw new Error("Instagram gave no container id");
+      why = await sendBytes(cfg, id, token, body);
+      if (!why || (await keptAnyway(cfg, id, token, sleep))) return id;
+    } catch (e) {
+      why = e instanceof Error ? e.message : String(e);
+      if (/code (10|190|200)\)/.test(why)) throw e;   // the token or a permission: another go can't help
+    }
+    console.log(`  upload ${go} of ${UPLOAD_GOES} refused: ${why}`);
+    if (go < UPLOAD_GOES) await sleep(go * 10_000);
+  }
+  throw new Error(`${why} (${UPLOAD_GOES} uploads refused)`);
+}
+
+/** Sends the video into its container; "" when Instagram took it, else what it said. */
+async function sendBytes(cfg: FbConfig, id: string, token: string, body: Uint8Array): Promise<string> {
   const up = await fetch(`https://rupload.facebook.com/ig-api-upload/${cfg.graphVersion}/${id}`, {
-    method: "POST", headers: { authorization: `OAuth ${token}`, offset: "0", file_size: String(statSync(file).size) }, body: await readFile(file),
+    method: "POST", headers: { authorization: `OAuth ${token}`, offset: "0", file_size: String(body.length) }, body: body as BodyInit,
   });
   const json = (await up.json().catch(() => ({}))) as { success?: boolean; message?: string; debug_info?: { message?: string } };
-  if (!up.ok || !json.success) throw new Error(`Instagram upload: ${up.status} ${json.debug_info?.message ?? json.message ?? ""}`);
-  return id;
+  return up.ok && json.success ? "" : `Instagram upload: ${up.status} ${json.debug_info?.message ?? json.message ?? ""}`;
+}
+
+async function keptAnyway(cfg: FbConfig, id: string, token: string, sleep: (ms: number) => Promise<void>): Promise<boolean> {
+  for (let i = 0; i < 4; i++) {
+    await sleep(5_000);
+    const { code } = await containerStatus(cfg, id, token);
+    if (code !== "IN_PROGRESS") return code === "FINISHED";
+  }
+  return false;
 }
 
 export async function containerStatus(cfg: FbConfig, id: string, token: string): Promise<{ code: string; detail: string }> {

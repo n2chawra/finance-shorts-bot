@@ -11,6 +11,7 @@
  * `IG_CHECK=1` posts nothing: it shows each account, the token's permissions and today's Shorts.
  * `IG_PREPARE=1` uploads today's Shorts unpublished and stops; the run at the posting time publishes them.
  * `IG_POST_NOW=1` posts today's Shorts now, whatever the time.  `IG_PAGE=<slug>`: only that channel.
+ * `IG_IDS=<id,id>` posts exactly these Shorts now, whatever their day or earlier tries; one already posted is skipped.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -52,6 +53,13 @@ function todays(prisma: PrismaClient, slug: string, day: string, until: Date): P
     SELECT id, title, style->'instagram' AS ig FROM "Video"
     WHERE "channelId" = ${slug} AND format = 'short' AND id LIKE ${`${idPrefix(day)}%`} AND status IN ('queued', 'scheduled', 'published')
       AND "deletedAt" IS NULL AND "createdAt" <= ${until} ORDER BY id`;
+}
+
+/** IG_IDS: the named Shorts of this channel. */
+function named(prisma: PrismaClient, slug: string, ids: string[]): Promise<Row[]> {
+  return prisma.$queryRaw<Row[]>`
+    SELECT id, title, style->'instagram' AS ig FROM "Video"
+    WHERE "channelId" = ${slug} AND format = 'short' AND id = ANY(${ids}) AND status IN ('queued', 'scheduled', 'published') AND "deletedAt" IS NULL ORDER BY id`;
 }
 
 async function captionOf(prisma: PrismaClient, slug: string, id: string): Promise<string> {
@@ -111,15 +119,15 @@ async function check(prisma: PrismaClient, cfg: FbConfig, slug: string, page: Fb
 }
 
 /** The account's posts for this slot, uploaded and waiting to be published. */
-async function plan(prisma: PrismaClient, cfg: FbConfig, slug: string, page: FbPage, token: string, slot: { day: string; at: Date }, until: Date): Promise<Job | null> {
+async function plan(prisma: PrismaClient, cfg: FbConfig, slug: string, page: FbPage, token: string, slot: { day: string; at: Date }, until: Date, ids: string[]): Promise<Job | null> {
   const [ch] = await prisma.$queryRaw<{ status: string; alert: boolean }[]>`
     SELECT c.status::text AS status, EXISTS (SELECT 1 FROM "Notification" n WHERE n."dedupeKey" = ${`instagram:${slug}`} AND (n."resolvedAt" IS NULL OR n."dismissedAt" IS NOT NULL)) AS alert
     FROM "Channel" c WHERE c.id = ${slug}`;
   if (ch?.status !== "active") { console.log(`channel ${ch?.status ?? "missing"}, skipped`); return null; }
-  const rows = await todays(prisma, slug, slot.day, until);
-  const open = rows.filter((r) => !r.ig?.postId && (r.ig?.tries ?? 0) < MAX_TRIES);
-  let room = page.instagram!.perDay - rows.filter((r) => r.ig?.postId).length;
-  console.log(`${rows.length} Short(s) of ${slot.day} ready, ${open.length} not on Instagram yet`);
+  const rows = ids.length ? await named(prisma, slug, ids) : await todays(prisma, slug, slot.day, until);
+  const open = rows.filter((r) => !r.ig?.postId && (ids.length > 0 || (r.ig?.tries ?? 0) < MAX_TRIES));
+  let room = ids.length ? open.length : page.instagram!.perDay - rows.filter((r) => r.ig?.postId).length;
+  console.log(`${rows.length} Short(s) ${ids.length ? "named" : `of ${slot.day}`} ready, ${open.length} not on Instagram yet`);
   if (!open.length || room <= 0) return null;
   const job: Job = { slug, page, token, igId: (await igAccount(cfg, page, token)).id, ...slot, ready: [], errors: [], alert: ch.alert };
   for (const row of open) {
@@ -155,7 +163,7 @@ async function publish(prisma: PrismaClient, cfg: FbConfig, job: Job): Promise<v
 async function main(): Promise<void> {
   const cfg = loadConfig(ROOT), now = new Date();
   const tokens = JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>;
-  const only = (process.env.IG_PAGE || "").trim(), checking = process.env.IG_CHECK === "1", postNow = process.env.IG_POST_NOW === "1", prepareOnly = process.env.IG_PREPARE === "1";
+  const only = (process.env.IG_PAGE || "").trim(), checking = process.env.IG_CHECK === "1", ids = (process.env.IG_IDS || "").split(",").map((s) => s.trim()).filter(Boolean), postNow = process.env.IG_POST_NOW === "1" || ids.length > 0, prepareOnly = process.env.IG_PREPARE === "1";
   const accounts = Object.entries(cfg.pages).filter(([slug, p]) => p.instagram && (!only || slug === only));
   if (!accounts.length) throw new Error(only ? `IG_PAGE=${only} has no instagram in config/facebook.json` : "no Instagram account in config/facebook.json");
   const due = accounts.flatMap(([slug, page]) => {
@@ -186,7 +194,7 @@ async function main(): Promise<void> {
       try {
         const token = tokens[page.pageId];
         if (!token) throw new Error(`no token for the Page ${page.name}`);
-        const job = await plan(prisma, cfg, slug, page, token, slot, slot.at);
+        const job = await plan(prisma, cfg, slug, page, token, slot, slot.at, ids);
         if (job) jobs.push(job);
       } catch (e) { await report(slug, page, msg(e)); }
     }
