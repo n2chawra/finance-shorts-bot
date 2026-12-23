@@ -1,0 +1,70 @@
+{
+  "models": [
+    {
+      "name": "Apple M5 package (unified memory)",
+      "component": "ModelAppleSoc",
+      "kit": [
+        "remotion/src/three/Unified.tsx"
+      ],
+      "references": [
+        "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
+        "https://commons.wikimedia.org/wiki/File:Apple_M1.jpg"
+      ],
+      "parts": [
+        "green-black package substrate with routed top",
+        "solder ball grid underneath",
+        "gold edge plating",
+        "SMD capacitors on the substrate",
+        "capacitor row along the die edge",
+        "underfill fillet",
+        "iridescent silicon die",
+        "CPU cluster: 4 performance and 6 efficiency cores",
+        "GPU block with 10 cores",
+        "16-core Neural Engine",
+        "system-level cache arrays",
+        "media engine and IO ring",
+        "die IO pads",
+        "two LPDDR memory packages",
+        "die-to-memory wiring",
+        "brushed aluminium lid with raised centre and skirt"
+      ],
+      "score": null,
+      "problems": []
+    },
+    {
+      "name": "Gaming PC tower with graphics card",
+      "component": "ModelPcTower",
+      "kit": [
+        "remotion/src/three/Unified.tsx",
+        "remotion/src/three/Hero.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Gaming_PC_(2020).jpg",
+        "https://en.wikipedia.org/wiki/PCI_Express"
+      ],
+      "parts": [
+        "steel case with roof vents and feet",
+        "tempered glass side panel with frame and thumbscrews",
+        "vented front panel with LED seam",
+        "three front case fans with LED rings",
+        "rear exhaust fan",
+        "PSU shroud with light strip",
+        "ATX motherboard with traces and parts",
+        "IO shroud and VRM heatsinks",
+        "CPU socket with retention lever",
+        "tower cooler: copper base, heat pipes, fin stack, fan",
+        "four RAM sticks with heat-spreaders and light bars",
+        "PCIe x16 slot with gold contacts",
+        "graphics card: backplate, board, GPU die, memory chips, fins, shroud with three fans",
+        "card bracket and power plug",
+        "chipset and M.2 heatsinks",
+        "expansion brackets at the back",
+        "bus traces RAM to CPU to slot"
+      ],
+      "score": null,
+      "problems": []
+    }
+  ],
+  "rounds": 1,
+  "summary": "Kit pieces for the unified-memory Short: the M5 package and the PC it is compared with."
+}

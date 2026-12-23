@@ -1,0 +1,38 @@
+{
+  "options": [
+    {
+      "key": "A",
+      "angle": "The copy that never happens: on a PC with a graphics card, a photo is copied across a bus into the card's own memory before the GPU can touch it; inside Apple's M5 the CPU, GPU and Neural Engine sit beside one shared memory pool and work on the very same bytes in place.",
+      "why_viewers_care": "They learn the hidden step every edit on a normal PC pays for, a step the M5 simply deletes, and see why one pool is the whole design idea of Apple silicon.",
+      "key_facts": [
+        "153 GB/s unified memory bandwidth",
+        "up to 10 CPU cores",
+        "10 GPU cores, each with a Neural Accelerator",
+        "16-core Neural Engine"
+      ]
+    },
+    {
+      "key": "B",
+      "angle": "Three processors, one photo, no hand-offs: follow one photo as the CPU decodes it, the GPU's ten cores retouch it and the 16-core Neural Engine finds the faces, each reaching into the same pool, so the work passes between them like a relay with no baton to carry.",
+      "why_viewers_care": "It shows what actually happens inside the laptop when they edit a photo, step by step, with each named processor doing its own job on one shared copy.",
+      "key_facts": [
+        "up to 10 CPU cores (six efficiency, up to four performance)",
+        "10 GPU cores, each with a Neural Accelerator",
+        "16-core Neural Engine",
+        "153 GB/s unified memory bandwidth"
+      ]
+    },
+    {
+      "key": "C",
+      "angle": "Why the pool had to get faster: when three processors drink from one pool, the pipe out of it becomes the limit, so each Apple chip widened it: the M5's 153 GB/s is nearly 30 percent more than M4 and more than twice M1, felt as how fast the pool refills while all three drink.",
+      "why_viewers_care": "It reveals the catch in sharing memory (everyone queues at the same tap) and how Apple fights it, which most M-series explainers skip.",
+      "key_facts": [
+        "153 GB/s unified memory bandwidth",
+        "nearly 30 percent over M4",
+        "more than 2x over M1"
+      ]
+    }
+  ],
+  "picked": "A",
+  "why": "A is the one a viewer can watch and didn't picture: the hidden copy every PC pays (the photo crossing a bus to sit twice, once in RAM and once in the card's memory) shown beside the M5 where it simply never happens, which fits the versus shape and an impossible-fact hook ('never copies'). It must not stop at 'shared memory' (the school report Apple fans know): hold the answer past beat 3 and pay off with C's catch, that one pool means one tap all three processors drink from, which is why the 153 GB/s is the figure that matters."
+}
