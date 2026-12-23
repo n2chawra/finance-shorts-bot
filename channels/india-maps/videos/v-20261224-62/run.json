@@ -1,0 +1,347 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-23T21:40:28.084261+00:00",
+    "finishedAt": "2026-12-23T21:40:28.084261+00:00",
+    "notes": [
+      "the description's first two lines must name the subject 'UAE' (\"Elon Musk's record pay deal...\"): YouTube reads it to know who the video is about, even when the title keeps the name back",
+      "note: topic fit: facets.change 'flow' is not one of transform, close, overlay, route, oddity, claim, growth, rule, control, ownership",
+      "note: topic fit: facets.stakes 'people' is not one of world, powers, local"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:40:32.653371+00:00",
+    "finishedAt": "2026-12-23T21:40:32.653371+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:41:44.055829+00:00",
+    "finishedAt": "2026-12-23T21:41:44.055829+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:45:01.071041+00:00",
+    "finishedAt": "2026-12-23T21:45:01.071041+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:45:39.609888+00:00",
+    "finishedAt": "2026-12-23T21:45:39.609888+00:00",
+    "notes": [
+      "24 figures computed from inputs; 24 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-23T21:48:25.193157+00:00",
+    "finishedAt": "2026-12-23T21:48:25.193157+00:00",
+    "notes": [
+      "beat 'hook'.params.labels.one contains a typed number; use a placeholder: 'नंबर 1'",
+      "the picture shows figures the voice never says (usa {fact1}, usa {fact2}, saudi {fact2}, saudi {fact5}, uae {fact3}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+      "no `promise` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:48:35.830530+00:00",
+    "finishedAt": "2026-12-23T21:48:35.830530+00:00",
+    "notes": [
+      "31 figures computed from inputs; 31 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:48:50.798931+00:00",
+    "finishedAt": "2026-12-23T21:48:50.798931+00:00",
+    "notes": [
+      "31 figures computed from inputs; 31 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:49:12.786528+00:00",
+    "finishedAt": "2026-12-23T21:49:12.786528+00:00",
+    "notes": [
+      "31 figures computed from inputs; 31 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:49:16.999731+00:00",
+    "finishedAt": "2026-12-23T21:49:16.999731+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-23T21:52:00.476682+00:00",
+    "finishedAt": "2026-12-23T21:52:00.476682+00:00",
+    "notes": [
+      "Out of date: every MEA fact is 'as of January 2025' (PDF 1508-12-02-2026), but MEA's own page mea.gov.in/population-of-overseas-indians.htm now shows 'Data on Indian Diaspora Abroad (as of January 2026)': USA PIOs 37,67,737, NRIs 23,11,484, total 60,79,221; UAE PIOs 17,760, NRIs 43,26,248, total 43,44,008; Saudi Arabia NRIs 27,47,551; Kuwait 10,36,389; Qatar 8,30,491; Oman 6,76,781; Bahrain 3,15,427; world NRIs 1,77,60,528, PIOs 1,95,20,317, total 3,72,80,845. Replace facts 1-11 with these (same url as source page) and 'as of January 2026' on the source line.",
+      "Beat 'uae' ('यूएई, अमेरिका के पूरे {nri_ratio}', spoken 'पूरे दो गुना') is false on the current data: 43,26,248 / 23,11,484 = about 1.87x, not a full 2x. Reword (e.g. 'लगभग दो गुना' only if code rounds it so, or show the code ratio without 'पूरे'); the topic and title framing 'twice as many' must change too.",
+      "Beat 'origin' {usa_kept_pct} (34%) becomes about 38% (23,11,484 / 60,79,221); the code will recompute once facts are updated.",
+      "Beat 'payoff' {uae_pop_pct} uses World Bank UAE population 2024 (1,09,86,400, confirmed on api.worldbank.org), but World Bank now also publishes 2025: 1,15,13,149. Pair the January 2026 NRI count with the 2025 population (about 38%) and date it.",
+      "Still true on the January 2026 data (keep): USA has the most overseas Indians overall; Saudi Arabia alone has more NRIs than the USA; Kuwait+Qatar+Oman+Bahrain (28,59,088) exceed the USA's NRIs; the six Gulf countries hold about 56% of all NRIs (more than half). Minor: description says 'Sources: MEA.' but the UAE population is World Bank; name both."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-23T21:52:43.860968+00:00",
+    "finishedAt": "2026-12-23T21:52:43.860968+00:00",
+    "notes": [
+      "beat 'uae'.events.poore: no word 'पूरे' in this beat's spoken line",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-23T21:52:46.917446+00:00",
+    "finishedAt": "2026-12-23T21:52:46.917446+00:00",
+    "notes": [
+      "feed topic '2026-12-24-videsh-mein-bharatiya-kahan' can't be used: facts may be out of date (research must confirm the latest release): Population of the United Arab Emirates (as of 2024)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:53:04.946402+00:00",
+    "finishedAt": "2026-12-23T21:53:04.946402+00:00",
+    "notes": [
+      "31 figures computed from inputs; 31 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-23T21:53:06.310356+00:00",
+    "finishedAt": "2026-12-23T21:53:06.310356+00:00",
+    "notes": [
+      "feed topic '2026-12-24-videsh-mein-bharatiya-kahan' can't be used: facts may be out of date (research must confirm the latest release): Total overseas Indians (NRIs and PIOs) in the USA (as of 2025-01-31); NRIs (Indian citizens) in the USA (as of 2025-01-31); NRIs in the UAE (as of 2025-01-31)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:53:12.820703+00:00",
+    "finishedAt": "2026-12-23T21:53:12.820703+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:53:14.135270+00:00",
+    "finishedAt": "2026-12-23T21:53:14.135270+00:00",
+    "notes": [
+      "31 figures computed from inputs; 31 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:53:28.617234+00:00",
+    "finishedAt": "2026-12-23T21:53:28.617234+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-23T21:53:40.075423+00:00",
+    "finishedAt": "2026-12-23T21:53:40.075423+00:00",
+    "notes": [
+      "Re-review: facts 1-11 confirmed on mea.gov.in/population-of-overseas-indians.htm (as of January 2026) and fact 12 (UAE population 2025, 1,15,13,149) on api.worldbank.org; 1.9x, 38%, 38%, Saudi and the four small Gulf states above the USA, six Gulf states about 56% of NRIs all hold; neutral; disclaimer present; description names MEA and World Bank."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-23T22:12:54.916638+00:00",
+    "finishedAt": "2026-12-23T22:12:54.916638+00:00",
+    "notes": [
+      "31 figures computed from inputs; 31 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-23T22:13:08.200939+00:00",
+    "finishedAt": "2026-12-23T22:13:08.200939+00:00",
+    "notes": [
+      "Re-review of changed hook 'अमेरिका में भारतीय सबसे ज़्यादा, पर पासपोर्ट में नहीं।': true on MEA Jan 2026 (USA most overseas Indians 60,79,221; UAE 43,26,248 and Saudi 27,47,551 NRIs both above USA 23,11,484); other lines and facts unchanged from the previous pass (MEA Jan 2026 page, World Bank UAE 2025)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-23T22:34:52.677728+00:00",
+    "finishedAt": "2026-12-23T22:36:52.408740+00:00",
+    "notes": [
+      "fingerprint: f6c7f55fc8a84c2a.5e4c4dd9b8f9cab3",
+      "2.3 s with nothing new on screen in beat 'uae' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-23T22:38:08.660884+00:00",
+    "finishedAt": "2026-12-23T22:40:03.969301+00:00",
+    "notes": [
+      "fingerprint: 6286d0ee790cbd63.d4b0895300624fe2",
+      "2.2 s with nothing new on screen in beat 'gulf' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-23T22:40:23.306446+00:00",
+    "finishedAt": "2026-12-23T22:42:16.610207+00:00",
+    "notes": [
+      "fingerprint: ca04797913311dda.bf6eb471504bed1c",
+      "2.0 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-23T22:42:28.176476+00:00",
+    "finishedAt": "2026-12-23T22:45:14.066098+00:00",
+    "notes": [
+      "fingerprint: 22615073b3211281.bf6eb471504bed1c",
+      "45 s, forest/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-23T22:46:56.702534+00:00",
+    "finishedAt": "2026-12-23T22:49:39.386300+00:00",
+    "notes": [
+      "fingerprint: 22615073b3211281.da96ff046aa3df3a",
+      "45 s, forest/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-23T23:35:14.870190+00:00",
+    "finishedAt": "2026-12-23T23:35:14.870190+00:00",
+    "notes": [
+      "Reworked all 8 beats in 6 rounds (mean 4.5 to 7.0): calm one-move cameras, passport crowd that flips to US covers, booklet stacks with flags, a crown carried from the hook to the Gulf, loop matched to frame 0. Still basic: generic figures, small passports."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-23T23:38:32.653659+00:00",
+    "finishedAt": "2026-12-23T23:40:49.966309+00:00",
+    "notes": [
+      "fingerprint: 22615073b3211281.f1b778735f05dbb5",
+      "45 s, forest/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-23T23:43:41.255035+00:00",
+    "finishedAt": "2026-12-23T23:43:41.255035+00:00",
+    "notes": [
+      "[scene] Hook frame 0 (strips/hook 0.00 s, preview 0.0s) is not story.json first_ten.frame0: it shows only the USA with a small crowd, no 'नंबर वन' crown, no passport, no '?' (crown lands at 1.97 s, passport at 2.70 s, '?' at 3.70 s), and the USA spans about a fifth of the frame height, the crowd far less (check 6c: the odd thing under a third of the frame). Open on the crown already on a bigger, closer USA crowd, passport hovering. (first_ten.flash_from 'saudi' no longer matches either: the hook stopped opening on Saudi Arabia; make story.json and the hook agree.)",
+      "[scene] Beat 2 (origin, strips/origin 0.00-0.23 s): the hook's '?' and crossed passport fade out at the cut and nothing open stays on screen 4.3-6 s (no '?', no crown), so first_ten.on_screen ('crown tipped off the USA and a big ? over the dark Gulf until the UAE lights') is not visible (check 6c: the hook's '?' leaves before beat 3). Keep the '?' and the tipped crown pinned at the frame edge through origin and usa until the Gulf.",
+      "[minor] 35.0s payoff board reads 'भारतीय पासपोर्ट 38%', the same words and figure as beat 2's USA board at 5 s; on mute it looks repeated. Label it as the UAE's population share (e.g. 'यूएई की आबादी में').",
+      "[minor] usa beat 3.5-4.4 s: camera flagged by strips (2 jerks, 3 zooms) on the flight USA to India; ease it into one move.",
+      "[minor] uae beat: Saudi's dimmed stack sits still (19% of frame pops in and stays); loop 41-42 s: the house on India is half off the right edge.",
+      "[minor] Animator's 7s look fair against the stills; no big problem in a beat it scored 7+ other than the two 6c gates above, which are hook/beat-2 framing rather than per-beat motion."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-23T23:49:49.566872+00:00",
+    "finishedAt": "2026-12-23T23:52:30.348490+00:00",
+    "notes": [
+      "fingerprint: 5f79737ad718bef7.8e7979e57216c349",
+      "45 s, forest/tanpura (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-23T23:53:54.621496+00:00",
+    "finishedAt": "2026-12-23T23:53:54.621496+00:00",
+    "notes": [
+      "Round 2: both big problems fixed. Frame 0 is the saudi flash-forward (tall passport stack on a lit Saudi Arabia, no answer shown), then the USA close with crown, passport and '?' from 0.5 s, acting on ज़्यादा/पासपोर्ट/नहीं; the '?' stays through beat 2 while the crowd shrinks to 38%. Layout/craft empty, audio -1.0/-17.2 dB, 45 s, figures match facts, disclaimer present, frames as full as v-20261205-61 and v-20261214-62.",
+      "[minor] 0.0-0.4 s flash-forward: Saudi Arabia and its stack carry no flag or name, so frame 0 is an unnamed stack for a moment; give it Saudi Arabia's flag on the stack.",
+      "[minor] origin 2.5-5.4 s: the kept '?' sits on top of the fading US-passport group (strips/origin); move it a little higher or right of the crowd.",
+      "[minor] loop ends on the USA crowd, frame 0 now opens on the Saudi flash, so the loop jumps through it for 0.4 s; still runs back.",
+      "[minor] usa 3.5-4.4 s camera jerks and 3 zooms (strips flag); uae: Saudi's dimmed stack sits still; loop: house half off the right edge.",
+      "fingerprint: 5f79737ad718bef7.8e7979e57216c349"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-23T23:54:14.373498+00:00",
+    "finishedAt": "2026-12-23T23:58:04.976172+00:00",
+    "notes": [
+      "45 s, forest/tanpura, peak -1.0 dB, mean -17.2 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the promise starts at 9.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-23T23:58:19.689108+00:00",
+    "finishedAt": "2026-12-23T23:58:19.689108+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
