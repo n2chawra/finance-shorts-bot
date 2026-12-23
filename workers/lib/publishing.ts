@@ -134,8 +134,9 @@ export function youtubeMeta(v: { title: string; description: string; tags: strin
 
   const tags: string[] = [];
   let used = 0;
+  // only the video's own tags: "personal finance" and "money" went on every channel's videos until 2026-12-23;
   // no country tag: most videos are global, and "india" on a dollar story told YouTube the wrong audience (2026-11-11)
-  for (const t of [...hashtags, "personal finance", "money"]) {
+  for (const t of hashtags) {
     const cost = t.length + (t.includes(" ") ? 2 : 0) + (tags.length ? 1 : 0);
     if (used + cost > 500 || tags.includes(t)) continue;
     tags.push(t);

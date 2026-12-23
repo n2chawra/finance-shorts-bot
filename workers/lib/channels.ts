@@ -132,15 +132,20 @@ export function liveInRepo<T extends { id: string }>(rows: T[], root: string = R
 }
 
 /** A channel's pack values the workers need (channels/<slug>/channel.json, generator/pack.py); channel #1's without one. */
-export function channelPack(slug: string, root: string = REPO): { name: string | null; uploadCategory: string; promoOnly: boolean; language: string } {
+export function channelPack(slug: string, root: string = REPO): { name: string | null; uploadCategory: string; promoOnly: boolean; language: string; disclaimer: string | null } {
   const file = path.join(root, "channels", slug, "channel.json");
   try {
-    const j = JSON.parse(readFileSync(file, "utf8")) as { name?: string; uploadCategory?: string; language?: string; cadence?: { promoOnly?: unknown } };
+    const j = JSON.parse(readFileSync(file, "utf8")) as { name?: string; uploadCategory?: string; language?: string; disclaimer?: unknown; cadence?: { promoOnly?: unknown } };
     // the language the videos are spoken in: YouTube shows a video to viewers of its declared language
     const language = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(j.language ?? "") ? j.language! : "en";
     // promoOnly: its Shorts only promote its long videos (generator/promo.py; owner, 2026-11-25)
-    return { name: j.name ?? null, uploadCategory: /^\d+$/.test(j.uploadCategory ?? "") ? j.uploadCategory! : "22", promoOnly: j.cadence?.promoOnly === true, language };
+    return { name: j.name ?? null, uploadCategory: /^\d+$/.test(j.uploadCategory ?? "") ? j.uploadCategory! : "22", promoOnly: j.cadence?.promoOnly === true, language,
+      disclaimer: typeof j.disclaimer === "string" && j.disclaimer.trim() ? j.disclaimer.trim() : null };
   } catch {
-    return { name: null, uploadCategory: "22", promoOnly: false, language: "en" };
+    return { name: null, uploadCategory: "22", promoOnly: false, language: "en", disclaimer: null };
   }
 }
+
+/** The disclaimer a channel's posts carry: its pack's, else `fallback` (its settings). The platform's own is a finance
+ * line, and every channel without one in its settings got it added until 2026-12-23. */
+export const disclaimerOf = (slug: string, fallback: string, root: string = REPO): string => channelPack(slug, root).disclaimer ?? fallback;

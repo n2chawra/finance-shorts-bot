@@ -21,6 +21,7 @@ import path from "node:path";
 import { Prisma, type PrismaClient } from "@prisma/client";
 
 import { channelSettings } from "./lib/channel-auth.ts";
+import { disclaimerOf as packDisclaimer } from "./lib/channels.ts";
 import { newPrisma } from "./lib/db.ts";
 import {
   MAX_REEL_SEC, MAX_TRIES, caption, dueSlots, fbOf, graph, isPosted, loadConfig, mark, postReel, reelStatus,
@@ -92,12 +93,12 @@ async function main(): Promise<void> {
   const now = new Date();
   const prisma = newPrisma();
   let failed = 0;
-  // the captions' disclaimer, read only when a Reel goes out: the platform's settings with the channel's own over them
+  // the captions' disclaimer, read only when a Reel goes out: its pack's, else its settings'
   let base: Settings | undefined;
   const disclaimerOf = async (slug: string): Promise<string> => {
     base ??= await loadSettings(prisma);
     const [ch] = await prisma.$queryRaw<{ settings: unknown }[]>`SELECT settings - '{setup,request,health}'::text[] AS settings FROM "Channel" WHERE id = ${slug}`;
-    return channelSettings(base, ch?.settings).disclaimer;
+    return packDisclaimer(slug, channelSettings(base, ch?.settings).disclaimer);
   };
   try {
     for (const [slug, page] of Object.entries(cfg.pages)) {

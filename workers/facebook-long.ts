@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { channelSettings } from "./lib/channel-auth.ts";
+import { disclaimerOf } from "./lib/channels.ts";
 import { coverFile } from "./lib/cover.ts";
 import { newPrisma } from "./lib/db.ts";
 import { caption, fbOf, graph, loadConfig, mark, postLongVideo, reelStatus, setVideoCover } from "./lib/facebook.ts";
@@ -32,7 +33,7 @@ async function main(): Promise<void> {
     if (!v) { console.log(`${id}: not a ready long video of ${slug}, skipped`); return; }
     if (fbOf(v.style).postId) { console.log(`${id}: already on Facebook as ${fbOf(v.style).postId}`); return; }
     const ch = await prisma.channel.findUniqueOrThrow({ where: { id: slug }, select: { settings: true } });
-    const meta = youtubeMeta(v, channelSettings(await loadSettings(prisma), ch.settings).disclaimer, "long"), text = caption(meta);
+    const meta = youtubeMeta(v, disclaimerOf(slug, channelSettings(await loadSettings(prisma), ch.settings).disclaimer), "long"), text = caption(meta);
     const there = ((await graph(cfg, "GET", `${page.pageId}/videos`, { type: "uploaded", fields: "id,title,description", limit: "100" }, token)).data ?? []) as { id: string; title?: string; description?: string }[];
     const same = there.find((x) => x.title === meta.title || x.description?.startsWith(meta.title));
     if (same) { console.log(`::warning::${id}: the Page already has a video with this title (${same.id}), skipped`); return; }

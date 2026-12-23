@@ -20,6 +20,7 @@ import path from "node:path";
 import type { PrismaClient } from "@prisma/client";
 
 import { channelSettings } from "./lib/channel-auth.ts";
+import { disclaimerOf } from "./lib/channels.ts";
 import { newPrisma } from "./lib/db.ts";
 import { loadConfig, type FbConfig, type FbPage } from "./lib/facebook.ts";
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
@@ -56,7 +57,7 @@ function todays(prisma: PrismaClient, slug: string, day: string, until: Date): P
 async function captionOf(prisma: PrismaClient, slug: string, id: string): Promise<string> {
   const v = await prisma.video.findUniqueOrThrow({ where: { id }, select: { title: true, description: true, tags: true } });
   const [ch] = await prisma.$queryRaw<{ settings: unknown }[]>`SELECT settings - '{setup,request,health}'::text[] AS settings FROM "Channel" WHERE id = ${slug}`;
-  return igCaption(youtubeMeta(v, channelSettings(await loadSettings(prisma), ch?.settings).disclaimer, "short"));
+  return igCaption(youtubeMeta(v, disclaimerOf(slug, channelSettings(await loadSettings(prisma), ch?.settings).disclaimer), "short"));
 }
 
 /** Instagram refuses video over 25 Mbps (the 3D Shorts are ~35) and wants the index at the front of the file. */

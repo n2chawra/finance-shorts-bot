@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { channelPack, disclaimerOf } from "../lib/channels.ts";
 import { dueSoon, istDay, istSlot, nextSlot, slotKey, youtubeMeta } from "../lib/publishing.ts";
 
 const at = (iso: string) => new Date(iso);
@@ -53,6 +54,19 @@ test("metadata stays inside YouTube's limits and keeps the disclaimer", () => {
 test("the disclaimer is not added twice", () => {
   const m = youtubeMeta({ title: "t", description: "Hello. Illustrative only. Not financial advice.", tags: [] });
   assert.equal(m.description.match(/Illustrative only/g)?.length, 1);
+});
+
+test("a channel's posts carry its own disclaimer and only the video's own tags", () => {
+  const platform = "Illustrative only. Not financial advice.";
+  for (const slug of ["kaise-chalta-hai", "india-maps", "geography-maps-geopolitical-mysteries", "how-tech-and-ai-actually-work-chips-ai-p"]) {
+    const own = channelPack(slug).disclaimer;
+    assert.ok(own, slug);
+    const m = youtubeMeta({ title: "t", description: `A dam.\n${own}`, tags: ["Dam"] }, disclaimerOf(slug, platform));
+    assert.doesNotMatch(m.description, /financial/i);
+    assert.equal(m.description.split(own).length, 2);
+    assert.deepEqual(m.tags, ["Shorts", "Dam"]);
+  }
+  assert.equal(disclaimerOf("no-such-channel", platform), platform);
 });
 
 test("many long tags are cut to 500 characters", () => {
