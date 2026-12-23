@@ -30,6 +30,11 @@ Also seen in v-20261222-22 (Canon 1D X Mark III mirror, gadget_inside, story edi
 mirror was the part holding it back" and spent a line on shutter durability. Rewritten: the slam beat says why the mirrors
 must come back every shot (the focus sensor only sees through them), and the payoff says why locking them up is faster (the
 image sensor focuses by itself, so nothing swings back). Ask: what forces the slow part to move at all?
+Also seen in v-20261223-22 (SawStop, machine_works, story editor 2026-12-23): the angle was the blade pulling itself under
+with its own spin, but beat 2 went to the signal on the blade (the part every hot-dog-test viewer knows) and the drop was
+explained only as "all that spin has to go somewhere" (6.6). Rewritten: beat 2 says no motor pulls it down, and the spin
+beat gives the mechanism (teeth stuck in the block, the still-turning blade rolls down it like a wheel and drags its axle).
+Ask: on a famous viral test, which part has the viewer never seen, and does a line say how it happens, not only that it does?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes

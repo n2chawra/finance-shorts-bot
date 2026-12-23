@@ -1,0 +1,1004 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 62903,
+  "story": "machine_works",
+  "shape": "parts-then-proof",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "datahall",
+    "key": "E",
+    "bpm": 62,
+    "look": {
+      "stage": "kitchen",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Would you trust this saw with your own finger? Tell me",
+  "feed_id": "2026-12-18-sawstop-blade-drops",
+  "facts": [
+    {
+      "label": "Time to stop the blade, milliseconds",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2026-12-18",
+      "source": "SawStop",
+      "url": "https://www.sawstop.com/?p=1717",
+      "fixed": true
+    },
+    {
+      "label": "Brake spring pressure, pounds",
+      "value": 150,
+      "unit": "count",
+      "as_of": "2026-12-18",
+      "source": "SawStop",
+      "url": "https://www.sawstop.com/?p=1717",
+      "fixed": true
+    },
+    {
+      "label": "Year SawStop saws went on the market",
+      "value": 2003,
+      "unit": "year",
+      "as_of": "2003-08-01",
+      "source": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/2003/08/01/sawstop-revisited",
+      "fixed": true
+    },
+    {
+      "label": "Blade size of the first SawStop saws, inches",
+      "value": 10,
+      "unit": "count",
+      "as_of": "2003-08-01",
+      "source": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/2003/08/01/sawstop-revisited",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "payoff",
+    "sec": 2.0,
+    "words": "Where did it *go?*",
+    "tag": "SawStop",
+    "angle": "question",
+    "references": [
+      {
+        "id": "3DjyC9f8LPU",
+        "views": 694000000,
+        "what": "the hot dog test in slow motion"
+      }
+    ],
+    "pattern": "the reference films the test from outside; ours cuts the cabinet open with the blade swinging down below the table"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "This SawStop blade sinks away when a hot dog touches it.",
+      "events": {
+        "sawstop": {
+          "word": "SawStop"
+        },
+        "blade": {
+          "word": "blade"
+        },
+        "sinks": {
+          "word": "sinks"
+        },
+        "hot": {
+          "word": "hot"
+        },
+        "touches": {
+          "word": "touches"
+        },
+        "away": {
+          "word": "away"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "low and close on a SawStop table saw's tabletop in a woodshop, the blade spinning, a hot dog sliding toward it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "blade"
+          },
+          {
+            "at": "away",
+            "size": "medium",
+            "on": "slot"
+          },
+          {
+            "at": "touches",
+            "size": "close",
+            "on": "teeth"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sawstop",
+            "what": "the spinning blade fills the frame, already sinking into the table's slot, its name writing on beside it"
+          },
+          {
+            "at": "blade",
+            "what": "its teeth slide down past the tabletop line"
+          },
+          {
+            "at": "sinks",
+            "what": "the blade's top dips into the slot"
+          },
+          {
+            "at": "away",
+            "what": "only the empty slot is left, a curl of sawdust settling"
+          },
+          {
+            "at": "hot",
+            "what": "rewind: the hot dog slides along the table toward the spinning teeth"
+          },
+          {
+            "at": "touches",
+            "what": "it touches the teeth: a blue flash, the blade stops dead"
+          }
+        ],
+        "things": [
+          "SawStop table saw",
+          "spinning blade",
+          "hot dog",
+          "tabletop slot",
+          "sawdust"
+        ],
+        "fig": {},
+        "shows": "The blade sinks into the table's slot and vanishes; rewind to the hot dog touching the teeth.",
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "itself",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "No motor pulls it down. The blade drags itself under with its own spin, the cleverest trick here.",
+      "events": {
+        "motor": {
+          "word": "motor"
+        },
+        "down": {
+          "word": "down"
+        },
+        "drags": {
+          "word": "drags"
+        },
+        "under": {
+          "word": "under"
+        },
+        "spin": {
+          "word": "spin"
+        },
+        "cleverest": {
+          "word": "cleverest"
+        }
+      },
+      "params": {
+        "component": "Itself",
+        "place": [
+          "the same low shot on the tabletop and slot, the blade half sunk, spin arrows round it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "blade"
+          },
+          {
+            "at": "under",
+            "size": "medium",
+            "on": "slot"
+          }
+        ],
+        "moments": [
+          {
+            "at": "motor",
+            "what": "a motor sign flashes up under the blade and a red cross is drawn over it"
+          },
+          {
+            "at": "down",
+            "what": "the stopped blade starts down into the slot"
+          },
+          {
+            "at": "drags",
+            "what": "spin arrows race round the blade's rim as it sinks"
+          },
+          {
+            "at": "under",
+            "what": "its teeth slide down into the slot"
+          },
+          {
+            "at": "spin",
+            "what": "the arrows glow brightest as the last teeth slip under the table"
+          },
+          {
+            "at": "cleverest",
+            "what": "a big '?' lights over the dark slot"
+          }
+        ],
+        "things": [
+          "blade",
+          "tabletop slot",
+          "spin arrows",
+          "crossed-out motor",
+          "question mark"
+        ],
+        "fig": {},
+        "shows": "On the hook's shot, a crossed-out motor; the blade sinks with spin arrows racing round it; a '?' over the slot.",
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "signal",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "First it has to feel you. A tiny signal rides on the blade, and a hot dog, like skin, soaks it up.",
+      "events": {
+        "feel": {
+          "word": "feel"
+        },
+        "signal": {
+          "word": "signal"
+        },
+        "blade": {
+          "word": "blade"
+        },
+        "skin": {
+          "word": "skin"
+        },
+        "hot": {
+          "word": "hot"
+        },
+        "soaks": {
+          "word": "soaks"
+        }
+      },
+      "params": {
+        "component": "Signal",
+        "place": [
+          "the same tabletop, close on the spinning blade, a faint blue glow running round its teeth"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "blade"
+          },
+          {
+            "at": "blade",
+            "size": "medium",
+            "on": "front"
+          },
+          {
+            "at": "hot",
+            "size": "close",
+            "on": "contact"
+          },
+          {
+            "at": "soaks",
+            "size": "medium",
+            "on": "blade"
+          }
+        ],
+        "moments": [
+          {
+            "at": "feel",
+            "what": "rewind: the blade rises back out of the slot spinning, a fresh hot dog coming in"
+          },
+          {
+            "at": "signal",
+            "what": "a blue glow sweeps round the blade's rim"
+          },
+          {
+            "at": "blade",
+            "what": "the ring pulses steadily, the signal gauge on the cabinet holding high"
+          },
+          {
+            "at": "hot",
+            "what": "the hot dog meets the teeth"
+          },
+          {
+            "at": "skin",
+            "what": "a ghost finger outline appears beside the hot dog, then fades"
+          },
+          {
+            "at": "soaks",
+            "what": "the glow drains into the hot dog, which glows blue, and the ring dims"
+          }
+        ],
+        "things": [
+          "spinning blade",
+          "blue signal ring",
+          "hot dog",
+          "ghost finger",
+          "signal gauge"
+        ],
+        "fig": {},
+        "shows": "A blue signal ring runs round the spinning blade; where the hot dog touches, the glow drains into it and the ring dims.",
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "wood",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Dry wood barely takes any. Skin is full of water, so the signal drops, and a box below notices.",
+      "events": {
+        "dry": {
+          "word": "Dry"
+        },
+        "wood": {
+          "word": "wood"
+        },
+        "skin": {
+          "word": "Skin"
+        },
+        "water": {
+          "word": "water"
+        },
+        "drops": {
+          "word": "drops"
+        },
+        "box": {
+          "word": "box"
+        },
+        "notices": {
+          "word": "notices"
+        }
+      },
+      "params": {
+        "component": "Wood",
+        "place": [
+          "the saw in the woodshop, a pine board and then the hot dog fed into the blade, the table turning see-through to the brake cartridge behind the blade"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "table"
+          },
+          {
+            "at": "drops",
+            "size": "close",
+            "on": "meter"
+          },
+          {
+            "at": "box",
+            "size": "medium",
+            "on": "box"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dry",
+            "what": "a pine board slides through the spinning blade, sawdust flying"
+          },
+          {
+            "at": "wood",
+            "what": "the blade's ring stays bright as the board passes, 'dry wood' on it"
+          },
+          {
+            "at": "skin",
+            "what": "the hot dog slides in instead"
+          },
+          {
+            "at": "water",
+            "what": "droplets glint all over the hot dog's skin"
+          },
+          {
+            "at": "drops",
+            "what": "the signal gauge's needle falls sharply and the ring dims"
+          },
+          {
+            "at": "box",
+            "what": "the cabinet and top go see-through: the yellow brake cartridge sits behind the blade, under the table"
+          },
+          {
+            "at": "notices",
+            "what": "the cartridge's light flips from green to red"
+          }
+        ],
+        "things": [
+          "pine board",
+          "sawdust",
+          "hot dog",
+          "signal gauge",
+          "brake cartridge",
+          "status light"
+        ],
+        "fig": {},
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table",
+        "shows": "A pine board passes through the blade and its signal ring stays bright; the hot dog comes in, the gauge's needle falls, and under the see-through table the brake cartridge's light turns red.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "spring",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Inside it, a spring held back under {fact2} pounds waits on one thin wire.",
+      "events": {
+        "inside": {
+          "word": "Inside"
+        },
+        "spring": {
+          "word": "spring"
+        },
+        "pounds": {
+          "word": "pounds"
+        },
+        "waits": {
+          "word": "waits"
+        },
+        "thin": {
+          "word": "thin"
+        },
+        "wire": {
+          "word": "wire"
+        },
+        "held": {
+          "word": "held"
+        }
+      },
+      "params": {
+        "component": "Spring",
+        "place": [
+          "inside the yellow brake cartridge, opened big in a dark studio beside the spinning blade's teeth: a coiled spring, a fuse wire and an aluminium block"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "box"
+          },
+          {
+            "at": "spring",
+            "size": "close",
+            "on": "spring"
+          },
+          {
+            "at": "thin",
+            "size": "extreme",
+            "on": "wire"
+          }
+        ],
+        "moments": [
+          {
+            "at": "inside",
+            "what": "the cartridge's yellow lid swings up, open"
+          },
+          {
+            "at": "spring",
+            "what": "the coiled spring strains, trembling"
+          },
+          {
+            "at": "held",
+            "what": "an arrow along the spring shows it pushing the block toward the teeth"
+          },
+          {
+            "at": "pounds",
+            "what": "the pressure lands over the spring"
+          },
+          {
+            "at": "waits",
+            "what": "the block waits just off the spinning teeth, the gap between them lit"
+          },
+          {
+            "at": "thin",
+            "what": "the camera pushes in along the fuse wire"
+          },
+          {
+            "at": "wire",
+            "what": "the wire glows taut, holding the block back"
+          }
+        ],
+        "things": [
+          "brake cartridge",
+          "coiled spring",
+          "pressure label",
+          "aluminium block",
+          "fuse wire",
+          "blade teeth"
+        ],
+        "fig": {
+          "lb": "{fact2}"
+        },
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "fire",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "It burns through that wire, and the spring fires an aluminium block into the spinning teeth.",
+      "events": {
+        "burns": {
+          "word": "burns"
+        },
+        "wire": {
+          "word": "wire"
+        },
+        "spring": {
+          "word": "spring"
+        },
+        "fires": {
+          "word": "fires"
+        },
+        "block": {
+          "word": "block"
+        },
+        "spinning": {
+          "word": "spinning"
+        },
+        "teeth": {
+          "word": "teeth"
+        }
+      },
+      "params": {
+        "component": "Fire",
+        "place": [
+          "close inside the open cartridge at the blade's edge, in slow motion"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "wire"
+          },
+          {
+            "at": "fires",
+            "size": "medium",
+            "on": "block"
+          },
+          {
+            "at": "teeth",
+            "size": "close",
+            "on": "teeth"
+          }
+        ],
+        "moments": [
+          {
+            "at": "burns",
+            "what": "the wire glows orange-hot"
+          },
+          {
+            "at": "wire",
+            "what": "it snaps, two ends curling"
+          },
+          {
+            "at": "spring",
+            "what": "the spring uncoils in a blur"
+          },
+          {
+            "at": "fires",
+            "what": "the block swings out toward the blade"
+          },
+          {
+            "at": "block",
+            "what": "its face glows as it closes the gap"
+          },
+          {
+            "at": "spinning",
+            "what": "the blade's teeth whirl past, blurred"
+          },
+          {
+            "at": "teeth",
+            "what": "the block bites into the teeth: sparks, the teeth lodge in the aluminium and the blade stops"
+          }
+        ],
+        "things": [
+          "fuse wire",
+          "spring",
+          "aluminium block",
+          "blade teeth",
+          "sparks"
+        ],
+        "fig": {},
+        "shows": "The fuse wire glows and snaps; the spring uncoils and fires the aluminium block into the spinning teeth, which bite into it in a burst of sparks.",
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "stop",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The {fact4}-inch blade stops within {fact1} milliseconds. But its teeth still stick up where your hand is, so how do they get away?",
+      "events": {
+        "blade": {
+          "word": "blade"
+        },
+        "stops": {
+          "word": "stops"
+        },
+        "milliseconds": {
+          "word": "milliseconds"
+        },
+        "teeth": {
+          "word": "teeth"
+        },
+        "hand": {
+          "word": "hand"
+        },
+        "away": {
+          "word": "away"
+        }
+      },
+      "params": {
+        "component": "Stop",
+        "place": [
+          "back above the saw table in the woodshop, a stopwatch on the fence behind the blade, the hot dog still touching it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "blade"
+          },
+          {
+            "at": "milliseconds",
+            "size": "close",
+            "on": "watch"
+          },
+          {
+            "at": "teeth",
+            "size": "medium",
+            "on": "blade"
+          }
+        ],
+        "moments": [
+          {
+            "at": "blade",
+            "what": "the table goes see-through and a steel rule lands across the whole blade with its size"
+          },
+          {
+            "at": "stops",
+            "what": "the blade freezes mid-turn, the block lodged in its teeth behind it"
+          },
+          {
+            "at": "milliseconds",
+            "what": "the stopwatch on the fence, its hand barely moved, lands the time"
+          },
+          {
+            "at": "teeth",
+            "what": "the table turns solid again and the teeth standing up out of the slot light amber"
+          },
+          {
+            "at": "hand",
+            "what": "a ghost hand outline appears where the hot dog is"
+          },
+          {
+            "at": "away",
+            "what": "a red '?' lights over the teeth still poking up"
+          }
+        ],
+        "things": [
+          "stopped blade",
+          "steel rule",
+          "stopwatch",
+          "hot dog",
+          "ghost hand",
+          "red question mark"
+        ],
+        "fig": {
+          "inch": "{fact4}",
+          "ms": "{fact1}"
+        },
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "spin",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "The blade still wants to turn. Its teeth are stuck in the block, so it rolls down it like a wheel, taking its axle along.",
+      "events": {
+        "blade": {
+          "word": "blade"
+        },
+        "turn": {
+          "word": "turn"
+        },
+        "teeth": {
+          "word": "teeth"
+        },
+        "stuck": {
+          "word": "stuck"
+        },
+        "rolls": {
+          "word": "rolls"
+        },
+        "wheel": {
+          "word": "wheel"
+        },
+        "axle": {
+          "word": "axle"
+        }
+      },
+      "params": {
+        "component": "Spin",
+        "place": [
+          "side-on cutaway of the saw's cabinet in a dark studio: the blade on its axle, the axle on an arm that pivots at the front, the brake behind the blade"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "cabinet"
+          },
+          {
+            "at": "stuck",
+            "size": "close",
+            "on": "brake"
+          },
+          {
+            "at": "rolls",
+            "size": "medium",
+            "on": "brake"
+          },
+          {
+            "at": "axle",
+            "size": "medium",
+            "on": "arm"
+          }
+        ],
+        "moments": [
+          {
+            "at": "blade",
+            "what": "the cabinet's side goes see-through: blade on its axle, the axle on a swinging arm, the brake block behind the blade"
+          },
+          {
+            "at": "turn",
+            "what": "spin arrows keep running round the stopped blade"
+          },
+          {
+            "at": "teeth",
+            "what": "the teeth buried in the aluminium block light amber"
+          },
+          {
+            "at": "stuck",
+            "what": "the block holds firm, sparks dying"
+          },
+          {
+            "at": "rolls",
+            "what": "the blade rolls down the face of the block and the arm starts to swing down"
+          },
+          {
+            "at": "wheel",
+            "what": "a ghost wheel beside it rolls down a ghost wall the same way"
+          },
+          {
+            "at": "axle",
+            "what": "an arrow at the blade's centre drags the axle downward"
+          }
+        ],
+        "things": [
+          "saw cabinet cutaway",
+          "blade arbor",
+          "swinging arm",
+          "pivot",
+          "brake block",
+          "spin arrows"
+        ],
+        "fig": {},
+        "shows": "Side-on cutaway: the blade, its teeth stuck in the block behind it, rolls down the block's face like a wheel down a wall and drags its axle and arm down.",
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "That shove snaps its arm out of a spring-held bracket, and the blade drops below the table.",
+      "events": {
+        "shove": {
+          "word": "shove"
+        },
+        "snaps": {
+          "word": "snaps"
+        },
+        "arm": {
+          "word": "arm"
+        },
+        "bracket": {
+          "word": "bracket"
+        },
+        "drops": {
+          "word": "drops"
+        },
+        "below": {
+          "word": "below"
+        },
+        "table": {
+          "word": "table"
+        }
+      },
+      "params": {
+        "component": "Drop",
+        "place": [
+          "the same side-on cutaway, the table's slot above, the arm swinging down on its pivot"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "arm"
+          },
+          {
+            "at": "drops",
+            "size": "medium",
+            "on": "slot"
+          },
+          {
+            "at": "table",
+            "size": "wide",
+            "on": "cabinet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "shove",
+            "what": "the downward arrow at the axle hits the arm"
+          },
+          {
+            "at": "snaps",
+            "what": "the spring-held bracket under the arm snaps away"
+          },
+          {
+            "at": "arm",
+            "what": "it swings down on its pivot"
+          },
+          {
+            "at": "bracket",
+            "what": "the bracket's spring flicks, empty"
+          },
+          {
+            "at": "drops",
+            "what": "the blade sinks through the slot"
+          },
+          {
+            "at": "below",
+            "what": "its top passes under the glowing tabletop line, the hot dog above on an empty slot"
+          },
+          {
+            "at": "table",
+            "what": "the spin arrows run down the arm, the spin doing the pulling"
+          }
+        ],
+        "things": [
+          "swinging arm",
+          "bracket",
+          "blade",
+          "tabletop line",
+          "hot dog",
+          "spin arrows"
+        ],
+        "fig": {},
+        "shows": "The shove pops the arm out of its spring-held bracket; it swings down and the blade sinks below the tabletop, spin arrows running down the arm.",
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table"
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "A nicked hot dog, a ruined blade and brake, no lost finger. Fit new ones, and it spins up for the next hot dog.",
+      "events": {
+        "brake": {
+          "word": "brake"
+        },
+        "finger": {
+          "word": "finger"
+        },
+        "fit": {
+          "word": "Fit"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "next": {
+          "word": "next"
+        },
+        "nicked": {
+          "word": "nicked"
+        },
+        "blade": {
+          "word": "blade"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back at the woodshop saw from the hook, low over the tabletop"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "aftermath"
+          },
+          {
+            "at": "fit",
+            "size": "medium",
+            "on": "box"
+          },
+          {
+            "at": "next",
+            "size": "close",
+            "on": "blade"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nicked",
+            "what": "the nicked hot dog rolls to a stop beside the spent cartridge"
+          },
+          {
+            "at": "blade",
+            "what": "the chewed blade drops onto the table's wing"
+          },
+          {
+            "at": "brake",
+            "what": "the spent block's teeth marks light up"
+          },
+          {
+            "at": "finger",
+            "what": "a ghost hand above the table flexes, whole"
+          },
+          {
+            "at": "fit",
+            "what": "the table goes see-through and a new yellow cartridge slides into place behind the blade"
+          },
+          {
+            "at": "spins",
+            "what": "the blade rises through the slot and spins up to a blur"
+          },
+          {
+            "at": "next",
+            "what": "a new hot dog slides toward the teeth, as in the first frame"
+          }
+        ],
+        "things": [
+          "spent cartridge",
+          "chewed blade",
+          "nicked hot dog",
+          "new cartridge",
+          "blade",
+          "hot dog"
+        ],
+        "fig": {},
+        "ref": "SawStop's own description and Fine Homebuilding: a signal on the blade, a brake cartridge behind the blade with a spring-driven aluminium pawl held by a fuse wire, the blade's momentum retracting the arbor below the table",
+        "shows": "The spent cartridge and chewed blade lie on the table; a new cartridge slides in behind the blade, the arm lifts it back up through the slot and it spins up to a blur as a new hot dog comes in."
+      }
+    }
+  ]
+}
