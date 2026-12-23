@@ -1,0 +1,1 @@
+- 2026-12-24 · hit · v-20261221-61 · 2026-12-16-tripura-three-sides-bangladesh · had: one state's strange border seen in frame 0 (Bangladesh on three sides) and a question every viewer can answer by looking (where is the door?); a hit on Facebook, normal on YouTube, so a borders oddity travels on Facebook (yt 1,025 · fb 2,204)
