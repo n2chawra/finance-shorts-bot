@@ -90,6 +90,7 @@ async function main(): Promise<void> {
       if (mode === "leftovers") continue;
       const cleared = await prisma.$executeRaw`UPDATE "Video" SET style = style - 'facebook' WHERE "channelId" = ${slug} AND style ? 'facebook'`;
       const stats = await prisma.facebookStat.deleteMany({ where: { channelId: slug } });
+      await prisma.facebookRetention.deleteMany({ where: { channelId: slug } });
       console.log(`cleared ${cleared} videos' Facebook record and ${stats.count} stat rows`);
     }
   } finally {

@@ -1,9 +1,10 @@
 /**
- * Every channel's numbers in one pass, unscoped (prismaAll: server-side only). Five queries for all
+ * Every channel's numbers in one pass, unscoped (prismaAll: server-side only). A few queries for all
  * channels together: the channels, their day totals (ChannelDay, 12 months), the videos published in the
- * last 90 days with their summed stats, the per-channel counts, and the agents' weekly-loop docs.
+ * last 90 days with their summed stats, the per-channel counts, the agents' weekly-loop docs and the Facebook Pages' week.
  */
 import { docKey } from "./channel-scopes";
+import { facebookWeeks } from "./facebook.db";
 import { istToday, median, runningId, type Portfolio, type PortfolioChannel, type PortfolioVideo, type Today, todaySlots, verdictOf } from "./portfolio";
 import { prismaAll as db } from "./prisma";
 import { upcomingSlots } from "./slots";
@@ -23,7 +24,7 @@ export async function getPortfolio(): Promise<Portfolio> {
   // today in IST, padded an hour each side so an upload just off a slot still matches it
   const dayStart = Date.parse(`${istToday(now).day}T00:00:00+05:30`);
   const todayFrom = new Date(dayStart - 3_600_000), todayTo = new Date(dayStart + DAY + 3_600_000);
-  const [channels, days, vids, counts, firsts, upcoming, platform, docs, todays, last24] = await Promise.all([
+  const [channels, days, vids, counts, firsts, upcoming, platform, docs, todays, last24, facebook] = await Promise.all([
     db.channel.findMany({ where: { status: { not: "deleting" } }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, status: true, settings: true } }),
     db.channelDay.findMany({ where: { day: { gte: since365 } }, orderBy: { day: "asc" },
       select: { channelId: true, day: true, format: true, views: true, engagedViews: true, avgViewPct: true, watchMinutes: true, subsGained: true, subsLost: true } }) as Promise<Day[]>,
@@ -55,6 +56,7 @@ export async function getPortfolio(): Promise<Portfolio> {
       JOIN LATERAL (SELECT views FROM "LiveSnapshot" WHERE "uploadId" = u.id AND hour >= now() - interval '24 hours' ORDER BY hour DESC LIMIT 1) cur ON true
       LEFT JOIN LATERAL (SELECT views FROM "LiveSnapshot" WHERE "uploadId" = u.id AND hour <= now() - interval '24 hours' ORDER BY hour DESC LIMIT 1) prev ON true
       WHERE v."deletedAt" IS NULL GROUP BY 1`,
+    facebookWeeks(now),
   ]);
   const plat = Object.fromEntries(platform.map((s) => [s.key, s.value])) as Record<string, unknown>;
   const doc = new Map(docs.map((d) => [d.key, d.value as Record<string, unknown> | null]));
@@ -142,6 +144,7 @@ export async function getPortfolio(): Promise<Portfolio> {
     return {
       id: ch.id, name: ch.name, status: ch.status, stage: live ? null : setup?.stage ?? ch.status, health, statsThrough: through,
       subs: all.size ? [...all.values()].reduce((a, d) => a + net(d), 0) : null, subs28, views28, ...c,
+      facebook: facebook.get(ch.id) ?? null,
       spark: through ? Array.from({ length: 28 }, (_, i) => all.get(addDays(through, i - 27))?.views ?? 0) : [],
       published7: week.length, publishedTotal, firstPublishAt: first?.toISOString() ?? null, shorts14: recent.length,
       stayed28: shortViews28 > 0 ? (span(short, 0, 27, (d) => d.engagedViews) ?? 0) / shortViews28 : null,

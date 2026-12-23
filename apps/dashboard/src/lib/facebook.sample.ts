@@ -1,6 +1,6 @@
 import { getChannel } from "./channels.sample";
 import { DEFAULT_CHANNEL } from "./channels";
-import { buildFacebook, type Facebook, type FacebookAll, type FbStatIn, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbReelIn, type Social, type SocialItem } from "./facebook";
 
 const HOUR = 3_600_000;
 
@@ -27,23 +27,53 @@ async function sampleSocial(channel: string, scale: number, now: number): Promis
     on: { posts: own?.socialPosts !== false, stories: own?.socialStories !== false }, items: items.sort((a, b) => b.slot.localeCompare(a.slot)) };
 }
 
-/** Sample data for running the dashboard without a database: eight Reels over four days. */
+type SampleReel = [title: string, plays: number, story: string | null, durationSec: number];
+/** Newest first: most Reels stall at Facebook's test audience, some break out; one is a long video. */
+const REELS: SampleReel[] = [
+  ["Bijli ke taar dheele kyon?", 260, "how_it_works", 41], ["Cannula ki sui nikal gayi, phir?", 265, "how_it_works", 38],
+  ["Atal Tunnel ke andar kya hai?", 4200, "famous_inside", 52], ["SIM phenk di, phir bhi pakda", 231, "why_shaped", 29],
+  ["Amul ki factory mein ek ghanta", 1850, "famous_inside", 47], ["Cylinder ki badboo", 288, "how_it_works", 34],
+  ["Pamban Bridge kaise uthta hai?", 24600, "famous_inside", 55], ["Dialysis kaise hota hai?", 214, "how_it_works", 58],
+  ["Expressway challan", 302, "why_shaped", 27], ["Parle-G ki factory", 1240, "famous_inside", 49],
+  ["Vande Bharat barf mein", 247, "how_it_works", 44], ["Bhakra Dam kata hua", 6800, "famous_inside", 53],
+  ["Escalator ki seedhi", 208, "why_shaped", 33], ["Taj Mahal ki neev", 276, "famous_inside", 62],
+  ["Lift ka taar toot gaya?", 3100, "how_it_works", 39], ["Railway track par patthar", 229, "why_shaped", 28],
+  ["Pressure cooker ki seeti", 259, "how_it_works", 36], ["Gol manhole kyon?", 1420, "why_shaped", 31],
+  ["Dam ke darwaze: poori kahani", 2600, null, 420], ["Fan ulta kyon ghoomta hai?", 243, "how_it_works", 42],
+];
+const STORY_NAMES = { how_it_works: "How a machine works inside", famous_inside: "Famous places inside", why_shaped: "Why is it built like this?" };
+const YT_VIEWS = [820, 1430, 610, 2900, 540, 1210, 760, 980];
+
+/** Sample data for running the dashboard without a database: twenty Reels over 18 days. `scale` moves the breakouts only: a
+ * smaller Page's Reels stall at the same test audience. */
 export async function getFacebook(scale = 1, page: { name: string; link: string | null; times: string[] } = { name: "Kaise Chalta Hai", link: "https://www.facebook.com/KaiseChaltaHaibhai3d", times: ["13:00", "19:00"] }, channel: string = DEFAULT_CHANNEL): Promise<Facebook> {
-  const now = Date.now();
-  const titles = ["Bijli ke taar dheele kyon?", "Cannula ki sui nikal gayi, phir?", "SIM phenk di, phir bhi pakda", "Cylinder ki badboo", "Dialysis kaise hota hai?", "Expressway challan", "Vande Bharat barf mein", "Escalator ki seedhi"];
-  const videos = titles.map((title, i) => ({ id: `v-sample-${i + 1}`, title, durationSec: 40, reelId: String(1e15 + i), postedAt: new Date(now - (i * 12 + 3) * HOUR).toISOString(), manual: i > 4, ytViews: [820, 1430, 610, 2900, 540, 1210, 760, 980][i] }));
-  const stats: FbStatIn[] = [];
-  videos.forEach((v, i) => {
-    const top = Math.round([640, 2100, 300, 1800, 220, 950, 410, 700][i]! * scale);
-    const age = (now - Date.parse(v.postedAt!)) / HOUR;
-    for (let h = 2; h <= age; h += 6) {
-      const k = Math.min(1, h / 36);
-      stats.push({ videoId: v.id, at: new Date(Date.parse(v.postedAt!) + h * HOUR), plays: Math.round(top * k), reach: Math.round(top * k * 0.8),
-        avgWatchMs: 9000 + i * 1300, likes: Math.round(top * k * 0.04), comments: Math.round(top * k * 0.004), shares: Math.round(top * k * 0.01), followers: Math.round(top * k * 0.003) });
-    }
+  const now = Date.now(), dayAt = (back: number) => istDayOf(now - back * 24 * HOUR);
+  const grown = REELS.map(([title, plays, story, durationSec], i) => {
+    // one posted 3 hours ago, the rest from yesterday back in the Page's slots
+    const back = 1 + Math.floor((i - 1) * 0.9);
+    const posted = i === 0 ? now - 3 * HOUR : Date.parse(`${dayAt(back)}T${page.times[(i + 1) % page.times.length]}:00+05:30`);
+    const top = plays >= 1000 ? Math.max(200 + i * 5, plays * scale) : plays;
+    // most of a Reel's plays come in its first two days
+    const at = (t: number) => (t <= posted ? 0 : Math.round(top * (1 - Math.exp(-(t - posted) / (14 * HOUR)))));
+    return { i, title, story, durationSec, posted, at };
   });
-  const pages = [0, 1, 2, 3, 4, 5].map((i) => ({ ...page, at: new Date(now - (5 - i) * 12 * HOUR), followers: Math.round((5 + i * 3) * scale) }));
-  return buildFacebook(true, pages, videos, stats, now, await sampleSocial(channel, scale, now));
+  const reels = grown.map(({ i, title, story, durationSec, posted, at }): FbReelIn => {
+    const age = (now - posted) / HOUR, plays = at(now), held = 0.2 + ((i * 7) % 10) * 0.03;
+    const curve = Array.from({ length: 40 }, (_, k) => Math.round((held + (1 - held) * Math.exp((-k / 39) * (3 + (i % 4)))) * (1 - (0.25 * k) / 39) * 1000) / 1000);
+    return { id: `v-sample-${i + 1}`, title, format: durationSec > 180 ? "long" : "short", story, durationSec, reelId: String(1e15 + i), postedAt: new Date(posted).toISOString(), manual: i > 14,
+      plays, plays24: age >= 25 ? at(posted + 25 * HOUR) : null, plays48: age >= 49 ? at(posted + 49 * HOUR) : null, reach: Math.round(plays * 0.8),
+      avgWatchSec: Math.round((curve.reduce((a, b) => a + b, 0) / curve.length) * durationSec * 10) / 10,
+      likes: Math.round(plays * 0.04), comments: Math.round(plays * 0.004), shares: Math.round(plays * 0.01), follows: Math.round(plays * 0.003),
+      ytViews: YT_VIEWS[i % YT_VIEWS.length]!, readAt: new Date(now - HOUR).toISOString(), retention: i % 5 === 0 ? null : curve };
+  });
+  const oldest = Math.min(...grown.map((r) => r.posted)), days = { plays: [] as { day: string; plays: number }[], followers: [] as { day: string; followers: number }[] };
+  for (let back = Math.round((Date.parse(dayAt(0)) - Date.parse(istDayOf(oldest))) / (24 * HOUR)); back >= 0; back--) {
+    const day = dayAt(back), start = Date.parse(`${day}T00:00:00+05:30`), end = Math.min(now, start + 24 * HOUR);
+    const total = (t: number) => grown.reduce((a, r) => a + r.at(t), 0);
+    days.plays.push({ day, plays: total(end) - total(start) });
+    days.followers.push({ day, followers: Math.round(12 * scale + total(end) * 0.0035) });
+  }
+  return buildFacebook({ hasPage: true, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, social: await sampleSocial(channel, scale, now) }, now);
 }
 
 /** The All Facebook pages tab without a database: the three Pages, at different sizes. */
@@ -53,5 +83,6 @@ export async function getFacebookAll(): Promise<FacebookAll> {
     { channel: "india-maps", channelName: "Naksha Bharat", scale: 0.6, page: { name: "Naksha Bharat", link: null, times: ["13:00", "20:30"] } },
     { channel: "how-tech-and-ai-actually-work-chips-ai-p", channelName: "A Billion Switches", scale: 0.25, page: { name: "A Billion Switches", link: null, times: ["05:30", "07:30"] } },
   ];
-  return { pages: await Promise.all(pages.map(async (p) => ({ channel: p.channel, channelName: p.channelName, ...(await getFacebook(p.scale, p.page, p.channel)) }))) };
+  const rows = await Promise.all(pages.map(async (p) => summaryOf(p.channel, p.channelName, await getFacebook(p.scale, p.page, p.channel))));
+  return { pages: rows.sort((a, b) => (b.growth.plays ?? -1) - (a.growth.plays ?? -1) || (b.page?.followers ?? 0) - (a.page?.followers ?? 0)) };
 }

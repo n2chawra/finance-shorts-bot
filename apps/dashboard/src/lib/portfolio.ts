@@ -29,6 +29,9 @@ export const PortfolioChannelSchema = z.object({
   /** net subscribers from Analytics over the last 12 months (the platform keeps no lifetime counter) */
   subs: n, subs7: n, subsPrev7: n, subs28: n,
   views7: n, viewsPrev7: n, views28: n,
+  /** the Facebook Page's plays gained in the last 7 whole IST days against the 7 before (null until those were read), and its
+   * followers with their change over the week; null = the channel has no Page */
+  facebook: z.object({ plays7: n, plays7Prev: n, followers: n, followers7: n }).nullable(),
   /** daily views, the 28 days ending at statsThrough */
   spark: z.array(z.number()),
   published7: z.number(), publishedTotal: z.number(), firstPublishAt: z.string().nullable(),

@@ -1,16 +1,32 @@
 /**
- * The Facebook tab (owner, 2026-12-14): each Reel's plays, reach, watch time and reactions from FacebookStat
- * (workers/facebook-stats.ts), the Page's followers from FacebookPageStat, and the same Short's YouTube views to
- * compare. Pure: facebook.db.ts and facebook.sample.ts feed it.
+ * The Facebook pages (owner, 2026-12-14; growth view 2026-12-23): is each Page growing, and why. The database adds up the
+ * readings (lib/facebook.db.ts: plays gained per day, each Reel's plays at 24 and 48 hours); everything judged from them is
+ * here. Pure: facebook.db.ts and facebook.sample.ts feed it. A Reel either stalls at Facebook's test audience (200-300 plays)
+ * or breaks out into the thousands, so Pages are judged on how many break out, never on average plays.
  */
 import { z } from "zod";
 
 const n = z.number().nullable();
 
+/** Plays from which a Reel has left Facebook's test audience. */
+export const BREAKOUT_PLAYS = 1000;
+/** A Reel counts as stalled only once it is this old; a breakout counts at once. */
+export const SETTLED_HOURS = 48;
+/** Fewer judged Reels than this in a group is too early to call. */
+export const MIN_GROUP = 5;
+
 export const FbReelSchema = z.object({
   id: z.string(), title: z.string(), reelId: z.string(), url: z.string(), postedAt: z.string().nullable(), manual: z.boolean(),
-  durationSec: z.number(), plays: n, reach: n, avgWatchSec: n, watchShare: n, likes: n, comments: n, shares: n, follows: n,
-  engagement: n, ytViews: n, spark: z.array(z.number()), readAt: z.string().nullable(),
+  /** "short" | "long" (a long video on the Page; not in any breakout rate) */
+  format: z.string(),
+  /** the story format's id and label (script.story) */
+  story: z.string().nullable(), storyLabel: z.string().nullable(),
+  durationSec: z.number(), plays: n, plays24: n, plays48: n, reach: n, avgWatchSec: n, watchShare: n, likes: n, comments: n, shares: n, follows: n,
+  engagement: n, ytViews: n, readAt: z.string().nullable(),
+  /** breakout: past BREAKOUT_PLAYS; stalled: under it at SETTLED_HOURS or later; new: younger; unknown: no plays or posting time */
+  state: z.enum(["breakout", "stalled", "new", "unknown"]),
+  /** share of plays still watching, 0-1, at evenly spaced moments from the first frame to the last; null when Facebook gave none */
+  retention: z.array(z.number()).nullable(),
 });
 export type FbReel = z.infer<typeof FbReelSchema>;
 
@@ -54,104 +70,211 @@ export function socialTimes(s: Social, kind: "post" | "story"): string[] {
     : s.slots.stories.enabled && s.on.stories ? [s.slots.stories.quiz, s.slots.stories.fact, s.slots.stories.answer] : [];
 }
 
-export const FacebookSchema = z.object({
-  hasPage: z.boolean(),
-  page: z.object({ name: z.string(), link: z.string().nullable(), times: z.array(z.string()), followers: n, followerSeries: z.array(z.number()) }).nullable(),
+/** `out` of `of` judged Reels broke out. */
+const RateSchema = z.object({ out: z.number(), of: z.number() });
+export type Rate = z.infer<typeof RateSchema>;
+
+export const STATUSES = ["Growing", "Flat", "Falling", "Too early"] as const;
+export type FbStatus = (typeof STATUSES)[number];
+
+/** The last `days` whole IST days (today isn't over) against the same number before them. */
+export const GrowthSchema = z.object({
+  /** 7; 3 while the Page has under two weeks of readings; 0 when even that is too early */
+  days: z.number(),
+  plays: n, playsPrev: n,
+  /** net new followers */
+  followers: n, followersPrev: n,
+  followersPer1k: n,
+  status: z.enum(STATUSES),
+  why: z.string(),
+});
+export type Growth = z.infer<typeof GrowthSchema>;
+
+export const GroupSchema = z.object({ key: z.string(), label: z.string(), rate: RateSchema, medianPlays: n, early: z.boolean() });
+export type Group = z.infer<typeof GroupSchema>;
+
+/** The last 7 days in words: what broke out, what stalled, one suggestion. Written by code, never changes a setting. */
+export const VerdictSchema = z.object({ brokeOut: z.string(), stalled: z.string(), suggestion: z.string() });
+export type Verdict = z.infer<typeof VerdictSchema>;
+
+/** Plays gained that IST day (null before the first reading day) and the Page's followers at its end; the last is today, unfinished. */
+const DaySchema = z.object({ day: z.string(), plays: n, followers: n });
+export type FbDay = z.infer<typeof DaySchema>;
+
+const PageSchema = z.object({ name: z.string(), link: z.string().nullable(), times: z.array(z.string()), followers: n });
+
+/** One Page in short: the row on All Facebook pages. */
+export const FbSummarySchema = z.object({
+  page: PageSchema.nullable(),
   statsAt: z.string().nullable(),
+  totals: z.object({ reels: z.number(), plays: n }),
+  growth: GrowthSchema,
+  /** Shorts posted in the last 7 days, and in the last 28 */
+  breakout7: RateSchema, breakout28: RateSchema,
+  /** at most 28 days, oldest first */
+  daily: z.array(DaySchema),
+  verdict: VerdictSchema,
+});
+export type FbSummary = z.infer<typeof FbSummarySchema>;
+
+export const FacebookSchema = FbSummarySchema.extend({
+  hasPage: z.boolean(),
+  /** at least one Reel has plays */
   insights: z.boolean(),
-  totals: z.object({ reels: z.number(), plays: n, reach: n, likes: z.number(), comments: z.number(), shares: z.number(), follows: z.number(), avgWatchSec: n, watchShare: n, engagement: n }),
-  /** total plays of every Reel at the end of each IST day */
-  daily: z.array(z.object({ day: z.string(), plays: z.number() })),
+  /** breakout rates of the Shorts of the last 60 days, best first within each */
+  works: z.object({ story: z.array(GroupSchema), time: z.array(GroupSchema), length: z.array(GroupSchema) }),
+  /** newest first */
   reels: z.array(FbReelSchema),
   social: SocialSchema,
 });
 export type Facebook = z.infer<typeof FacebookSchema>;
 
-/** Every channel's Facebook Page side by side (the All Facebook pages tab, owner 2026-12-17): each Page's own tab data. */
+const TopReelSchema = FbReelSchema.pick({ id: true, title: true, url: true, plays: true, postedAt: true });
 export const FacebookAllSchema = z.object({
-  pages: z.array(FacebookSchema.extend({ channel: z.string(), channelName: z.string() })),
+  pages: z.array(FbSummarySchema.extend({
+    channel: z.string(), channelName: z.string(),
+    /** the most played video posted in the last 7 days */
+    best7: TopReelSchema.nullable(),
+    /** image posts and Stories of the last 7 days */
+    social7: z.object({ posted: z.number(), failed: z.number(), reach: n }),
+  })),
 });
 export type FacebookAll = z.infer<typeof FacebookAllSchema>;
 export type FacebookOfChannel = FacebookAll["pages"][number];
 
-export type FbVideoIn = { id: string; title: string; durationSec: number; reelId: string; postedAt: string | null; manual: boolean; ytViews: number | null };
-export type FbStatIn = { videoId: string; at: Date; plays: number | null; reach: number | null; avgWatchMs: number | null; likes: number | null; comments: number | null; shares: number | null; followers: number | null };
-export type FbPageIn = { name: string; link: string | null; times: string[]; at: Date; followers: number | null };
+// ---------------------------------------------------------------- what the database (or the sample) gives
 
-const IST_MS = 330 * 60_000;
-const dayOf = (t: number) => new Date(t + IST_MS).toISOString().slice(0, 10);
+export type FbReelIn = Omit<FbReel, "url" | "storyLabel" | "watchShare" | "engagement" | "state">;
+/** plays gained on a day with readings (days without are left out), and the last follower count of a day */
+export type FbDaysIn = { plays: { day: string; plays: number }[]; followers: { day: string; followers: number }[] };
+export type FbPageIn = z.infer<typeof PageSchema>;
+
+const IST_MS = 330 * 60_000, DAY_MS = 86_400_000, HOUR_MS = 3_600_000;
+export const istDayOf = (t: number) => new Date(t + IST_MS).toISOString().slice(0, 10);
+const addDays = (day: string, k: number) => new Date(Date.parse(`${day}T00:00:00Z`) + k * DAY_MS).toISOString().slice(0, 10);
 const sum = (xs: (number | null)[]) => xs.reduce<number>((a, b) => a + (b ?? 0), 0);
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+};
+const pretty = (id: string) => id.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
-/**
- * The FacebookPageStat and FacebookStat filters for one channel's tab (auditor 2026-12-16): both tables hold every
- * channel's rows (two Pages post Reels), so without the channel the header showed whichever Page was read last.
- */
-export function facebookWhere(channel: string, since: Date) {
-  return { pages: { channelId: channel, at: { gte: since } }, stats: { channelId: channel, at: { gte: since } } };
+/** Every IST day from the first reading to today, at most `max`. */
+export function fillDays(d: FbDaysIn, now: number, max = 28): FbDay[] {
+  const today = istDayOf(now), first = [...d.plays, ...d.followers].map((x) => x.day).sort()[0];
+  if (!first) return [];
+  const firstPlays = d.plays.map((x) => x.day).sort()[0];
+  const plays = new Map(d.plays.map((x) => [x.day, x.plays])), followers = new Map(d.followers.map((x) => [x.day, x.followers]));
+  const out: FbDay[] = [];
+  let last: number | null = null;
+  for (let day = first; day <= today; day = addDays(day, 1)) {
+    last = followers.get(day) ?? last;
+    out.push({ day, plays: firstPlays && day >= firstPlays ? plays.get(day) ?? 0 : null, followers: last });
+  }
+  return out.slice(-max);
 }
 
-export function buildFacebook(hasPage: boolean, pages: FbPageIn[], videos: FbVideoIn[], allStats: FbStatIn[], now = Date.now(), social: Social = NO_SOCIAL): Facebook {
-  // only the listed Reels' readings count, so "read at" and the daily chart never move on another channel's Reel
-  const listed = new Set(videos.map((v) => v.id));
-  const stats = allStats.filter((s) => listed.has(s.videoId));
-  const byVideo = new Map<string, FbStatIn[]>();
-  for (const s of [...stats].sort((a, b) => a.at.getTime() - b.at.getTime())) {
-    const list = byVideo.get(s.videoId) ?? [];
-    list.push(s);
-    byVideo.set(s.videoId, list);
+/** `days` ends with today, which is left out. The first day a Page was read is no whole day, so it isn't compared either. */
+export function growthOf(days: FbDay[]): Growth {
+  const whole = days.slice(0, -1), known = whole.filter((d) => d.plays !== null).slice(1);
+  const w = known.length >= 14 ? 7 : known.length >= 6 ? 3 : 0;
+  if (!w) return { days: 0, plays: null, playsPrev: null, followers: null, followersPrev: null, followersPer1k: null, status: "Too early", why: "Needs a week of daily numbers" };
+  const plays = sum(known.slice(-w).map((d) => d.plays)), playsPrev = sum(known.slice(-2 * w, -w).map((d) => d.plays));
+  // followers at the end of the window less those at the end of the day before it
+  const at = (back: number) => whole.at(-1 - back)?.followers ?? null;
+  const net = (a: number | null, b: number | null) => (a === null || b === null ? null : a - b);
+  const followers = net(at(0), at(w)), followersPrev = net(at(w), at(2 * w));
+  const ratio = playsPrev > 0 ? plays / playsPrev : null;
+  const status: FbStatus = ratio === null ? (plays > 0 ? "Growing" : "Flat") : ratio >= 1.15 ? "Growing" : ratio <= 0.85 ? "Falling" : "Flat";
+  const change = ratio === null ? `no plays in the ${w} days before` : `plays ${ratio >= 1 ? "+" : "−"}${Math.round(Math.abs(ratio - 1) * 100)}% on the ${w} days before`;
+  return { days: w, plays, playsPrev, followers, followersPrev, followersPer1k: followers !== null && plays > 0 ? (followers / plays) * 1000 : null, status,
+    why: `${change}${followers !== null ? `, ${followers >= 0 ? "+" : "−"}${Math.abs(followers)} followers` : ""}` };
+}
+
+/** Shorts whose result is known: broken out, or old enough to have stalled. */
+const judged = (reels: FbReel[]) => reels.filter((r) => r.format === "short" && (r.state === "breakout" || r.state === "stalled"));
+export const rateOf = (reels: FbReel[]): Rate => { const j = judged(reels); return { out: j.filter((r) => r.state === "breakout").length, of: j.length }; };
+const since = (reels: FbReel[], days: number, now: number) => reels.filter((r) => r.postedAt && now - Date.parse(r.postedAt) < days * DAY_MS);
+
+const LENGTHS: [under: number, label: string][] = [[30, "Under 30 s"], [45, "30–45 s"], [60, "45–60 s"], [Infinity, "60 s or more"]];
+
+function groups(reels: FbReel[], keyOf: (r: FbReel) => [key: string, label: string] | null): Group[] {
+  const by = new Map<string, { label: string; reels: FbReel[] }>();
+  for (const r of judged(reels)) {
+    const k = keyOf(r);
+    if (!k) continue;
+    const g = by.get(k[0]) ?? { label: k[1], reels: [] };
+    g.reels.push(r);
+    by.set(k[0], g);
   }
-  const reels: FbReel[] = videos.map((v) => {
-    const list = byVideo.get(v.id) ?? [];
-    const last = list[list.length - 1];
-    const avgWatchSec = last?.avgWatchMs != null ? last.avgWatchMs / 1000 : null;
-    const reactions = last ? (last.likes ?? 0) + (last.comments ?? 0) + (last.shares ?? 0) : null;
-    return {
-      id: v.id, title: v.title, reelId: v.reelId, url: `https://www.facebook.com/reel/${v.reelId}`, postedAt: v.postedAt, manual: v.manual,
-      durationSec: v.durationSec, plays: last?.plays ?? null, reach: last?.reach ?? null, avgWatchSec,
-      watchShare: avgWatchSec !== null && v.durationSec > 0 ? Math.min(1, avgWatchSec / v.durationSec) : null,
-      likes: last?.likes ?? null, comments: last?.comments ?? null, shares: last?.shares ?? null, follows: last?.followers ?? null,
-      engagement: reactions !== null && last?.plays ? reactions / last.plays : null,
-      ytViews: v.ytViews, spark: list.map((s) => s.plays ?? 0), readAt: last ? last.at.toISOString() : null,
-    };
-  }).sort((a, b) => (b.postedAt ?? "").localeCompare(a.postedAt ?? ""));
+  return [...by].map(([key, g]) => {
+    const rate = rateOf(g.reels);
+    return { key, label: g.label, rate, medianPlays: median(g.reels.flatMap((r) => (r.plays === null ? [] : [r.plays]))), early: rate.of < MIN_GROUP };
+  }).sort((a, b) => Number(a.early) - Number(b.early) || b.rate.out / b.rate.of - a.rate.out / a.rate.of || b.rate.of - a.rate.of);
+}
 
-  const withPlays = reels.filter((r) => r.plays !== null);
-  const watched = reels.filter((r) => r.avgWatchSec !== null);
-  const plays = withPlays.length ? sum(withPlays.map((r) => r.plays)) : null;
-  const reactions = sum(reels.map((r) => r.likes)) + sum(reels.map((r) => r.comments)) + sum(reels.map((r) => r.shares));
-
-  // total plays at the end of each day: every Reel's last reading by then
-  const daily: { day: string; plays: number }[] = [];
-  const first = Math.min(...stats.map((s) => s.at.getTime()));
-  if (Number.isFinite(first)) {
-    for (let t = first; dayOf(t) <= dayOf(now); t += 86_400_000) {
-      const day = dayOf(t);
-      let total = 0;
-      for (const list of byVideo.values()) {
-        const upTo = list.filter((s) => dayOf(s.at.getTime()) <= day && s.plays !== null);
-        total += upTo[upTo.length - 1]?.plays ?? 0;
-      }
-      daily.push({ day, plays: total });
-    }
-  }
-
-  const pagesSorted = [...pages].sort((a, b) => a.at.getTime() - b.at.getTime());
-  const lastPage = pagesSorted[pagesSorted.length - 1];
+export function worksOf(reels: FbReel[], now: number): Facebook["works"] {
+  const recent = since(reels, 60, now);
   return {
-    hasPage,
-    page: lastPage ? { name: lastPage.name, link: lastPage.link, times: lastPage.times, followers: lastPage.followers,
-      followerSeries: pagesSorted.filter((p) => p.followers !== null).map((p) => p.followers!) } : null,
-    statsAt: stats.length ? new Date(Math.max(...stats.map((s) => s.at.getTime()))).toISOString() : null,
-    insights: withPlays.length > 0,
-    totals: {
-      reels: reels.length, plays, reach: reels.some((r) => r.reach !== null) ? sum(reels.map((r) => r.reach)) : null,
-      likes: sum(reels.map((r) => r.likes)), comments: sum(reels.map((r) => r.comments)), shares: sum(reels.map((r) => r.shares)), follows: sum(reels.map((r) => r.follows)),
-      avgWatchSec: watched.length ? sum(watched.map((r) => r.avgWatchSec)) / watched.length : null,
-      watchShare: watched.length ? sum(watched.map((r) => r.watchShare)) / watched.length : null,
-      engagement: plays ? reactions / plays : null,
-    },
-    daily, reels, social,
+    story: groups(recent, (r) => (r.story ? [r.story, r.storyLabel ?? pretty(r.story)] : null)),
+    // the IST hour it went out
+    time: groups(recent, (r) => { const h = new Date(Date.parse(r.postedAt!) + IST_MS).getUTCHours(); return [String(h).padStart(2, "0"), `${String(h).padStart(2, "0")}:00–${String((h + 1) % 24).padStart(2, "0")}:00`]; }),
+    length: groups(recent, (r) => { const i = LENGTHS.findIndex(([under]) => r.durationSec < under); return [String(i), LENGTHS[i]![1]]; }),
   };
+}
+
+export function verdictOf(reels: FbReel[], works: Facebook["works"], growth: Growth, now: number): Verdict {
+  const week = since(reels, 7, now), rate = rateOf(week), all = rateOf(since(reels, 60, now));
+  const out = week.filter((r) => r.state === "breakout").sort((a, b) => (b.plays ?? 0) - (a.plays ?? 0));
+  const stalled = judged(week).filter((r) => r.state === "stalled");
+  const brokeOut = out.length ? `${out.length} video${out.length === 1 ? "" : "s"} broke out, led by “${out[0]!.title}” (${Math.round(out[0]!.plays!).toLocaleString("en-US")} plays)` : week.length ? "Nothing broke out this week" : "Nothing was posted this week";
+  const mid = median(stalled.flatMap((r) => (r.plays === null ? [] : [r.plays])));
+  const stall = stalled.length ? `${stalled.length} of ${rate.of} Shorts stalled${mid !== null ? ` at about ${Math.round(mid)} plays` : ""}` : rate.of ? "None stalled" : "None old enough to judge yet";
+  // the clearest gap between a group with enough Reels and the Page as a whole
+  const base = all.of ? all.out / all.of : 0;
+  const gaps = ([["story", works.story], ["time", works.time], ["length", works.length]] as const).flatMap(([kind, gs]) => gs.filter((g) => !g.early && g.rate.of < all.of).map((g) => ({ kind, g, gap: g.rate.out / g.rate.of - base })));
+  const best = gaps.sort((a, b) => b.gap - a.gap)[0];
+  let suggestion = `Too early for a suggestion: no group has ${MIN_GROUP} judged Reels that stand out yet.`;
+  if (best && best.gap >= 0.15) {
+    const what = best.kind === "story" ? `More “${best.g.label}”` : best.kind === "time" ? `Post more between ${best.g.label} IST` : `More Reels of ${best.g.label.toLowerCase()}`;
+    suggestion = `${what}: ${best.g.rate.out} of ${best.g.rate.of} broke out, against ${all.out} of ${all.of} on the whole Page.`;
+  } else if (growth.followersPer1k !== null && growth.plays !== null && growth.plays >= 5000 && growth.followersPer1k < 1) {
+    suggestion = `Plays aren't becoming followers (${growth.followersPer1k.toFixed(1)} per 1,000 plays): try a reason to follow in the caption or the last line.`;
+  }
+  return { brokeOut, stalled: stall, suggestion };
+}
+
+export function finishReel(r: FbReelIn, storyNames: Record<string, string>, now: number): FbReel {
+  const age = r.postedAt ? (now - Date.parse(r.postedAt)) / HOUR_MS : null;
+  const state: FbReel["state"] = r.plays === null ? "unknown" : r.plays >= BREAKOUT_PLAYS ? "breakout" : age === null ? "unknown" : age >= SETTLED_HOURS ? "stalled" : "new";
+  return { ...r, url: `https://www.facebook.com/reel/${r.reelId}`, state,
+    storyLabel: r.story ? storyNames[r.story] ?? pretty(r.story) : null,
+    watchShare: r.avgWatchSec !== null && r.durationSec > 0 ? Math.min(1, r.avgWatchSec / r.durationSec) : null,
+    engagement: r.plays ? ((r.likes ?? 0) + (r.comments ?? 0) + (r.shares ?? 0)) / r.plays : null };
+}
+
+export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string> };
+
+export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
+  const reels = d.reels.map((r) => finishReel(r, d.storyNames ?? {}, now)).sort((a, b) => (b.postedAt ?? "").localeCompare(a.postedAt ?? ""));
+  const withPlays = reels.filter((r) => r.plays !== null), read = reels.flatMap((r) => (r.readAt ? [r.readAt] : [])).sort();
+  const daily = fillDays(d.days, now), growth = growthOf(daily), works = worksOf(reels, now);
+  return {
+    hasPage: d.hasPage, page: d.page, statsAt: read.at(-1) ?? null, insights: withPlays.length > 0,
+    totals: { reels: reels.length, plays: withPlays.length ? sum(withPlays.map((r) => r.plays)) : null },
+    growth, breakout7: rateOf(since(reels, 7, now)), breakout28: rateOf(since(reels, 28, now)),
+    daily, verdict: verdictOf(reels, works, growth, now), works, reels, social: d.social,
+  };
+}
+
+/** The row on All Facebook pages, from the Page's own tab data (its reels may come without retention). */
+export function summaryOf(channel: string, channelName: string, f: Facebook, now = Date.now()): FacebookOfChannel {
+  const best = since(f.reels, 7, now).filter((r) => r.plays !== null).sort((a, b) => b.plays! - a.plays!)[0];
+  const from = istDayOf(now - 6 * DAY_MS), week = f.social.items.filter((x) => x.slot.slice(0, 10) >= from), t = socialTotals(week);
+  return { channel, channelName, page: f.page, statsAt: f.statsAt, totals: f.totals, growth: f.growth, breakout7: f.breakout7, breakout28: f.breakout28, daily: f.daily, verdict: f.verdict,
+    best7: best ? { id: best.id, title: best.title, url: best.url, plays: best.plays, postedAt: best.postedAt } : null,
+    social7: { posted: t.count, failed: week.filter((x) => x.state === "failed").length, reach: t.reach } };
 }
 
 /** The next posting slot after now, as "Today 19:00" / "Tomorrow 13:00". */

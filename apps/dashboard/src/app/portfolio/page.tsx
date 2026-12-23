@@ -97,6 +97,14 @@ function ChannelCard({ c, color }: { c: PortfolioChannel; color: string }) {
             <Metric label="% viewed" value={c.pctShort28 === null && c.pctLong28 === null ? NO : [c.pctShort28 !== null && `${c.pctShort28.toFixed(0)}% S`, c.pctLong28 !== null && `${c.pctLong28.toFixed(0)}% L`].filter(Boolean).join(" · ")}
               sub="Shorts · long, 28 days" />
           </dl>
+          {c.facebook && (
+            <p data-testid="portfolio-facebook" className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] tabular-nums">
+              <span className="text-muted">Facebook</span>
+              <span className="font-medium">{c.facebook.plays7 === null ? "no plays yet" : `${fmtCompact(c.facebook.plays7)} plays 7d`}</span>
+              <Delta value={change(c.facebook.plays7, c.facebook.plays7Prev)} />
+              {c.facebook.followers !== null && <span className="text-ink2">· {fmtNum(c.facebook.followers)} followers{c.facebook.followers7 === null ? "" : ` (${signed(c.facebook.followers7)} 7d)`}</span>}
+            </p>
+          )}
           {c.spark.length > 1 && (
             <div className="mt-4">
               <div className="mb-1 flex justify-between text-[11.5px] text-muted"><span>Daily views, 28 days</span>{c.statsThrough && <span>through {fmtDayKey(c.statsThrough)}</span>}</div>

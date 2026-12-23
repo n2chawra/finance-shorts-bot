@@ -18,6 +18,8 @@ type Spec = {
   firstDaysAgo: number; titles: string[]; health: PortfolioChannel["health"]; loop: PortfolioChannel["loop"]; backlog: { short: number; long: number };
   /** today's passed slots (by index) whose upload failed */
   missed?: number[];
+  /** the Facebook Page's week; none = no Page */
+  facebook?: NonNullable<PortfolioChannel["facebook"]>;
 };
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
@@ -29,13 +31,13 @@ const SPECS: Spec[] = [
       "Why Canada's map has a hole in it", "Why Panama raised its tolls to $4M a ship"],
     health: { color: "green", reason: "every slot filled, stayed to watch 52%", at: hoursAgo(4) },
     loop: { running: "map-zoom-open", description: "Open on a satellite zoom into the place", cycle: 1, lastVerdict: null },
-    backlog: { short: 9, long: 2 } },
+    backlog: { short: 9, long: 2 }, facebook: { plays7: 18400, plays7Prev: 11200, followers: 164, followers7: 61 } },
   { id: "how-tech-and-ai-actually-work-chips-ai-p", name: "A Billion Switches", base: 260, trend: 0.8, subs: 12, subs7: 2, subsPrev7: 5, perDay: 2, stayed: 0.36, pctS: 63, pctL: 29, longHours: 9,
     uploadTimes: ["09:07", "21:07"], longUploadTimes: ["20:37"], longUploadDays: [1, 4], firstDaysAgo: 16,
     titles: ["What's inside a $30,000 AI chip", "How your phone knows where you are without GPS", "Why ChatGPT costs $700K a day to run",
       "How a QR code still works when torn", "Why a USB plug never goes in first time"],
     health: { color: "red", reason: "the 09:07 upload failed: token refresh error", at: hoursAgo(2) },
-    loop: null, backlog: { short: 2, long: 0 }, missed: [0] },
+    loop: null, backlog: { short: 2, long: 0 }, missed: [0], facebook: { plays7: 2300, plays7Prev: null, followers: 21, followers7: 6 } },
   { id: "business-documentaries-rise-and-fall-of", name: "Craze & Crash", base: 90, trend: 1.1, subs: 4, subs7: 3, subsPrev7: 1, perDay: 1, stayed: 0.4, pctS: 66, pctL: 38, longHours: 3,
     uploadTimes: ["17:37"], longUploadTimes: ["20:37"], longUploadDays: [0, 3], firstDaysAgo: 6,
     titles: ["How Beanie Babies went from $5 to $5,000 to $0", "How Blockbuster said no to Netflix for $50M", "The fidget spinner's 6-month fortune"],
@@ -87,7 +89,7 @@ export function samplePortfolio(): Portfolio {
 
     return {
       id: s.id, name: s.name, status: "active", stage: null, health: s.health, statsThrough: through,
-      subs: s.subs, subs7: s.subs7, subsPrev7: s.subsPrev7, subs28: Math.round(s.subs * 0.7), views7, viewsPrev7, views28, spark,
+      subs: s.subs, subs7: s.subs7, subsPrev7: s.subsPrev7, subs28: Math.round(s.subs * 0.7), views7, viewsPrev7, views28, facebook: s.facebook ?? null, spark,
       published7: week.length, publishedTotal: videos.length, firstPublishAt: new Date(now - s.firstDaysAgo * DAY).toISOString(), shorts14: recent.length,
       medianShort14: c.medianShort14, medianShortBase: c.medianShortBase,
       stayed28: s.stayed, pctShort28: s.pctS, pctLong28: s.pctL,
