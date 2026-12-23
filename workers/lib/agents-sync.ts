@@ -20,6 +20,7 @@ import { analyticsStartDay } from "./analytics.ts";
 import { notify, resolveOthers } from "./notify.ts";
 import { istDay, isUrgent } from "./publishing.ts";
 import { CHANNEL_ONE, allChannels, cpath, currentChannel } from "./channels.ts";
+import { NO_REEL, facebookNumbers, type FbFields } from "./facebook-export.ts";
 import { socialExport } from "./social-export.ts";
 
 const DAY_MS = 86_400_000;
@@ -321,6 +322,9 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
   // variant system (improvement/arms.py) can judge a Short two days after it went out
   const snaps = !full ? [] : await prisma.liveSnapshot.findMany({ where: { uploadId: { in: published.map((v) => v.upload!.id) } }, select: { uploadId: true, hour: true, views: true } })
     .catch((e: unknown) => { console.log(`::warning::live snapshots unreadable, views48hLive left empty: ${e instanceof Error ? e.message : e}`); return []; });
+  // each video's Facebook Reel numbers (2026-12-23, so topic scoring can count both platforms): one statement a channel
+  const reels = !full ? new Map<string, FbFields>() : await facebookNumbers(prisma, currentChannel(root), now)
+    .catch((e: unknown) => { console.log(`::warning::Facebook Reel numbers unreadable, the fb fields are left empty: ${e instanceof Error ? e.message : e}`); return new Map<string, FbFields>(); });
   const videos = published.map((v) => {
     const u = v.upload!;
     const style = (v.style ?? {}) as Style;
@@ -350,6 +354,8 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
       // the same test by thumbnail type (long videos, 2026-10-26: grid, ladder, extremes, face, scene)
       thumbLayouts: (style.thumbs ?? []).map((t) => t.layout ?? null),
       thumbWinnerLayout: style.thumbTest?.winner ? (style.thumbs ?? []).find((t) => t.file === style.thumbTest!.winner)?.layout ?? null : null,
+      // the same Short as a Facebook Reel (lib/facebook-export.ts): fbPlays, fbPlays48h, fbReach, …; all null without a Reel
+      ...(reels.get(v.id) ?? NO_REEL),
     };
   });
   const since = new Date(now.getTime() - 60 * DAY_MS);
@@ -368,7 +374,7 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
     const next = JSON.stringify(body, null, 2) + "\n";
     if (!existsSync(file) || readFileSync(file, "utf8").replace(/\r\n/g, "\n") !== next) { writeFileSync(file, next); changed = true; }
   };
-  if (full) write("videos.json", { note: "Published videos with YouTube numbers. Written by the ingest workflow; read by improvement.evaluate.", videos });
+  if (full) write("videos.json", { note: "Published videos with YouTube numbers and, as fb* keys, their Facebook Reel numbers. Written by the ingest workflow; read by improvement.evaluate.", videos });
   write("runs.json", { note: "Every video attempted in the last 60 days. Written by the ingest workflow.", days, videos: runs });
   // the owner's answers to agents' proposed setting changes, so the monthly review learns from them
   const decided = await prisma.notification.findMany({ where: { decidedAt: { not: null } }, orderBy: { decidedAt: "asc" },
