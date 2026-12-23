@@ -1,0 +1,790 @@
+{
+  "template": "short_story",
+  "seed": 52873,
+  "story": "how_it_works",
+  "currency": "INR",
+  "style": {
+    "palette": "ocean",
+    "genre": "acoustic",
+    "key": "G",
+    "bpm": 100,
+    "look": {
+      "stage": "field",
+      "header": "strip",
+      "holder": "box",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Kaunsa dam aap dekhna chahoge? Comment karo",
+  "format": "short",
+  "shape": "the-borrowed-bed",
+  "feed_id": "2026-12-22-tehri-river-diverted",
+  "facts": [
+    {
+      "label": "Height of Tehri Dam, metres",
+      "value": 260.5,
+      "unit": "count",
+      "as_of": "2026-12-22",
+      "source": "Indian Geotechnical Society",
+      "url": "https://igs.org.in/time-capsule/geological-and-geotechnical-aspects-and-challenges-during-construction-of-the-tehri-hydropower-project",
+      "checked": "2026-12-22",
+      "fixed": true
+    },
+    {
+      "label": "Diversion tunnels bored to turn the Bhagirathi",
+      "value": 4,
+      "unit": "count",
+      "as_of": "1991-08-06",
+      "source": "Lok Sabha",
+      "url": "https://eparlib.nic.in/bitstream/123456789/39157/1/10_I_06081991_p88_p88_t159.pdf",
+      "checked": "2026-12-22",
+      "fixed": true
+    },
+    {
+      "label": "Diameter of each diversion tunnel, metres",
+      "value": 11,
+      "unit": "count",
+      "as_of": "2026-12-22",
+      "source": "THDC India",
+      "url": "https://thdc.co.in/node/258",
+      "checked": "2026-12-22",
+      "fixed": true
+    },
+    {
+      "label": "Installed capacity of Tehri hydro power plant, MW",
+      "value": 1000,
+      "unit": "count",
+      "as_of": "2026-12-18",
+      "source": "THDC India",
+      "url": "https://www.thdc.co.in/en/node/258",
+      "checked": "2026-12-22",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "टिहरी बांध",
+  "narrator": "parler:Rohit",
+  "studied_skip": "no study rule fits better than the river and machines moving on their words here",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.2,
+    "words": "नदी गई *कहाँ*?",
+    "tag": "Tehri Dam",
+    "angle": "question",
+    "who": "none",
+    "references": [
+      {
+        "id": "VrXv1C3jdXY",
+        "views": 1078588,
+        "what": "Tehri dam construction"
+      }
+    ],
+    "pattern": "the reference narrates the history over AI visuals; ours shows the river forced into tunnels and the dam rising on its dry bed"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "टिहरी बांध भागीरथी के ठीक बीच बना, तो नदी गई कहाँ?",
+      "events": {
+        "टिहरी": {
+          "word": "टिहरी"
+        },
+        "बीच": {
+          "word": "बीच"
+        },
+        "नदी": {
+          "word": "नदी"
+        },
+        "कहाँ": {
+          "word": "कहाँ"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "the Tehri gorge on the Bhagirathi: steep forested rock walls, a rushing grey-green river",
+          "the riverbed where the dam stands"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "बीच",
+            "size": "medium"
+          },
+          {
+            "at": "कहाँ",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "टिहरी",
+            "what": "the giant rock dam fills the gorge, sunlight on its stepped face"
+          },
+          {
+            "at": "बीच",
+            "what": "the camera drops to its foot: the dam stands right where the river ran"
+          },
+          {
+            "at": "नदी",
+            "what": "the river rushes toward the dam from upstream"
+          },
+          {
+            "at": "कहाँ",
+            "what": "close on the dam's dry foot: no water anywhere in front of it, a ? over the bed"
+          }
+        ],
+        "things": [
+          "Tehri dam",
+          "gorge walls",
+          "Bhagirathi river",
+          "dry riverbed",
+          "question mark"
+        ],
+        "shows": "a huge dam standing on dry ground in the bed of a rushing river, the water nowhere to be seen in front of it",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    },
+    {
+      "id": "wash",
+      "role": "promise",
+      "say": "भागीरथी में पत्थर डालो, धारा उन्हें पल में बहा ले जाती है।",
+      "events": {
+        "भागीरथी": {
+          "word": "भागीरथी"
+        },
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "धारा": {
+          "word": "धारा"
+        },
+        "बहा": {
+          "word": "बहा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Wash",
+        "place": "the same gorge before the dam: the full river rushing between the rock walls",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पत्थर",
+            "size": "close"
+          },
+          {
+            "at": "बहा",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "भागीरथी",
+            "what": "the dam is gone: the Bhagirathi runs full and fast through the gorge"
+          },
+          {
+            "at": "पत्थर",
+            "what": "a dumper tips a load of boulders into the current"
+          },
+          {
+            "at": "धारा",
+            "what": "the current hits the pile, foam bursting over it"
+          },
+          {
+            "at": "बहा",
+            "what": "the boulders roll and tumble away downstream"
+          }
+        ],
+        "things": [
+          "Bhagirathi river",
+          "dumper truck",
+          "boulders",
+          "foam"
+        ],
+        "shows": "boulders tipped into the rushing river are rolled away by the current",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    },
+    {
+      "id": "promise",
+      "role": "promise",
+      "say": "इसलिए पहले नदी को चकमा दिया गया, जो आज तक चल रहा है।",
+      "events": {
+        "इसलिए": {
+          "word": "इसलिए"
+        },
+        "नदी": {
+          "word": "नदी"
+        },
+        "चकमा": {
+          "word": "चकमा"
+        },
+        "आज": {
+          "word": "आज"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Promise",
+        "place": "the gorge from above, the river curling round the bend where the dam will stand",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "नदी",
+            "size": "wide"
+          },
+          {
+            "at": "आज",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "इसलिए",
+            "what": "the river keeps rushing; a ghost outline of the future dam flickers across the gorge"
+          },
+          {
+            "at": "नदी",
+            "what": "one boulder hangs over the water, stops and fades away unthrown"
+          },
+          {
+            "at": "चकमा",
+            "what": "the camera rises to see both mountain banks, a ? on the left bank's rock"
+          },
+          {
+            "at": "आज",
+            "what": "a faint glow pulses deep inside the left bank under the ?, the river still rushing past"
+          }
+        ],
+        "things": [
+          "gorge",
+          "river bend",
+          "ghost dam outline",
+          "question mark on the bank"
+        ],
+        "shows": "a boulder held back from the river while a ? marks the mountainside where the real trick will be",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    },
+    {
+      "id": "tunnels",
+      "role": "build",
+      "say": "दोनों किनारों में {fact2} सुरंगें खोदी गईं, हर एक {fact3} मीटर चौड़ी।",
+      "events": {
+        "दोनों": {
+          "word": "दोनों"
+        },
+        "सुरंगें": {
+          "word": "सुरंगें"
+        },
+        "खोदी": {
+          "word": "खोदी"
+        },
+        "हर": {
+          "word": "हर"
+        },
+        "मीटर": {
+          "word": "मीटर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Tunnels",
+        "place": "the mountain banks cut open like a section: rock layers and the river beside them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "सुरंगें",
+            "size": "medium"
+          },
+          {
+            "at": "हर",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "दोनों",
+            "what": "both banks open into cutaway sections of layered rock"
+          },
+          {
+            "at": "सुरंगें",
+            "what": "the bores glow as they push into the rock, four horseshoe tunnel outlines appearing two in each bank"
+          },
+          {
+            "at": "खोदी",
+            "what": "the four tunnels push through the mountain from above the bend to below it, rock spoil pouring out"
+          },
+          {
+            "at": "हर",
+            "what": "close on one tunnel mouth as a dump truck drives up to the portal"
+          },
+          {
+            "at": "मीटर",
+            "what": "its width on a sign at the portal"
+          }
+        ],
+        "things": [
+          "mountain cutaway",
+          "four diversion tunnels",
+          "tunnel portal",
+          "width board",
+          "truck for scale"
+        ],
+        "shows": "drills bore four big tunnels through both banks, from upstream of the bend to downstream, beside the river",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)",
+        "fig": {
+          "tunnels": "{fact2}",
+          "width": "{fact3}"
+        }
+      }
+    },
+    {
+      "id": "divert",
+      "role": "build",
+      "say": "दो छोटे बांध बने, और पूरी भागीरथी सुरंगों में घुस गई।",
+      "events": {
+        "छोटे": {
+          "word": "छोटे"
+        },
+        "बने": {
+          "word": "बने"
+        },
+        "भागीरथी": {
+          "word": "भागीरथी"
+        },
+        "सुरंगों": {
+          "word": "सुरंगों"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Divert",
+        "place": "the river at the gorge, the tunnel mouths open in the banks",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "बने",
+            "size": "medium"
+          },
+          {
+            "at": "सुरंगों",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "छोटे",
+            "what": "a small rock dam closes across the river upstream"
+          },
+          {
+            "at": "बने",
+            "what": "a second one closes downstream"
+          },
+          {
+            "at": "भागीरथी",
+            "what": "the water piles against the upper one and rises"
+          },
+          {
+            "at": "सुरंगों",
+            "what": "the river swings into the tunnel mouths and roars into the mountain"
+          }
+        ],
+        "things": [
+          "upstream cofferdam",
+          "downstream cofferdam",
+          "tunnel mouths",
+          "river turning into tunnels"
+        ],
+        "shows": "two small dams close across the river and the whole Bhagirathi turns into the tunnel mouths",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    },
+    {
+      "id": "dry",
+      "role": "build",
+      "say": "तली सूख गई, और उस पर पत्थर-मिट्टी का {fact1} मीटर ऊँचा बांध उठा।",
+      "events": {
+        "तली": {
+          "word": "तली"
+        },
+        "सूख": {
+          "word": "सूख"
+        },
+        "उस": {
+          "word": "उस"
+        },
+        "का": {
+          "word": "का"
+        },
+        "मीटर": {
+          "word": "मीटर"
+        },
+        "ऊँचा": {
+          "word": "ऊँचा"
+        },
+        "बांध": {
+          "word": "बांध"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Dry",
+        "place": "the riverbed between the two small dams, drained",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "सूख",
+            "size": "wide"
+          },
+          {
+            "at": "बांध",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "तली",
+            "what": "the last water drains away between the small dams"
+          },
+          {
+            "at": "सूख",
+            "what": "the bed lies dry and cracked, boulders bare"
+          },
+          {
+            "at": "उस",
+            "what": "dump trucks drive down onto the dry bed loaded with boulders"
+          },
+          {
+            "at": "का",
+            "what": "the first dumper tips its boulders onto the dry bed, the clay core strip laid down the middle"
+          },
+          {
+            "at": "मीटर",
+            "what": "the height sign rises up beside the dam on its staff"
+          },
+          {
+            "at": "ऊँचा",
+            "what": "dumpers tip the same kind of boulders that the river washed away, a clay core laid in the middle"
+          },
+          {
+            "at": "बांध",
+            "what": "the dam rises layer by layer, rock shoulders either side of the clay, its height on a staff"
+          }
+        ],
+        "things": [
+          "dry riverbed",
+          "dumpers",
+          "clay core",
+          "rockfill shoulders",
+          "height staff"
+        ],
+        "shows": "on the dry bed the dam rises layer by layer, a clay core between rock shoulders",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)",
+        "fig": {
+          "height": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "plug",
+      "role": "turn",
+      "say": "बांध ऊँचा होते ही, सुरंगें एक-एक कर बंद कर दी गईं।",
+      "events": {
+        "बांध": {
+          "word": "बांध"
+        },
+        "ऊँचा": {
+          "word": "ऊँचा"
+        },
+        "सुरंगें": {
+          "word": "सुरंगें"
+        },
+        "बंद": {
+          "word": "बंद"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Plug",
+        "place": "inside a diversion tunnel, the water running through it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "सुरंगें",
+            "size": "close"
+          },
+          {
+            "at": "बंद",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बांध",
+            "what": "the tall dam stands above the gorge"
+          },
+          {
+            "at": "ऊँचा",
+            "what": "the camera dives into a tunnel mouth along the rushing water"
+          },
+          {
+            "at": "सुरंगें",
+            "what": "a steel gate drops across the tunnel and the flow stops"
+          },
+          {
+            "at": "बंद",
+            "what": "concrete pours in behind it and fills the tunnel: a plug"
+          }
+        ],
+        "things": [
+          "dam",
+          "tunnel",
+          "steel gate",
+          "concrete plug"
+        ],
+        "shows": "a gate drops in a tunnel and concrete fills it: the river's way through the mountain is shut",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    },
+    {
+      "id": "lake",
+      "role": "build",
+      "say": "अब नदी जाए कहाँ? पीछे पूरी घाटी झील बनने लगी।",
+      "events": {
+        "नदी": {
+          "word": "नदी"
+        },
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "घाटी": {
+          "word": "घाटी"
+        },
+        "झील": {
+          "word": "झील"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Lake",
+        "place": "upstream of the dam, the gorge filling",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "पीछे",
+            "size": "wide"
+          },
+          {
+            "at": "झील",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "नदी",
+            "what": "the river runs up against the dam's upstream face and has nowhere to go"
+          },
+          {
+            "at": "पीछे",
+            "what": "the camera swings upstream behind the dam"
+          },
+          {
+            "at": "घाटी",
+            "what": "the water spreads out and climbs the gorge walls"
+          },
+          {
+            "at": "झील",
+            "what": "a lake fills the valley, trees and slopes going under its rising line"
+          }
+        ],
+        "things": [
+          "dam upstream face",
+          "rising lake",
+          "gorge walls",
+          "forest slopes"
+        ],
+        "shows": "with the tunnels shut the river backs up behind the dam and a lake rises up the gorge",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "और भागीरथी? आज भी पहाड़ के अंदर बहती है, और {fact4} मेगावॉट बिजली बनाती है।",
+      "events": {
+        "भागीरथी": {
+          "word": "भागीरथी"
+        },
+        "अंदर": {
+          "word": "अंदर"
+        },
+        "बहती": {
+          "word": "बहती"
+        },
+        "बिजली": {
+          "word": "बिजली"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "inside the left-bank mountain: a power tunnel and the underground power house",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "अंदर",
+            "size": "medium"
+          },
+          {
+            "at": "बिजली",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "भागीरथी",
+            "what": "water rushes down the steel-lined pressure tunnel toward the cavern"
+          },
+          {
+            "at": "अंदर",
+            "what": "it runs down a steel-lined tunnel inside the rock"
+          },
+          {
+            "at": "बहती",
+            "what": "in the cavern a turbine spins as the water hits its blades"
+          },
+          {
+            "at": "बिजली",
+            "what": "the power figure lights on the cavern's control board"
+          }
+        ],
+        "things": [
+          "pressure tunnel",
+          "underground power house",
+          "turbine",
+          "control board"
+        ],
+        "shows": "lake water runs through a tunnel inside the mountain and spins a turbine in the underground power house",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)",
+        "fig": {
+          "mw": "{fact4}"
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "बाहर, टिहरी बांध ठीक नदी के बीच।",
+      "events": {
+        "बाहर": {
+          "word": "बाहर"
+        },
+        "टिहरी": {
+          "word": "टिहरी"
+        },
+        "नदी": {
+          "word": "नदी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "back out over the gorge, the dam standing in the river's bed",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "बाहर",
+            "size": "wide"
+          },
+          {
+            "at": "टिहरी",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बाहर",
+            "what": "the water leaves the mountain below the dam and the camera follows it out into daylight"
+          },
+          {
+            "at": "टिहरी",
+            "what": "up the dam's face: the opening view"
+          },
+          {
+            "at": "नदी",
+            "what": "the river below the dam swells white as the tunnel water joins it, a band of spray running down the gorge"
+          }
+        ],
+        "things": [
+          "river outlet",
+          "Tehri dam",
+          "gorge"
+        ],
+        "shows": "the river comes out of the mountain below the dam, and the camera rises up the dam to the opening view",
+        "ref": "THDC India (Tehri Hydro Power Complex) and the Indian Geotechnical Society: Tehri is an earth-and-rockfill dam with a clay core, 260.5 m high, across the Bhagirathi in a narrow Himalayan gorge; before the dam was built the river was turned into four diversion tunnels, 11 m across (horseshoe section), two through each bank, with upstream and downstream cofferdams across the river; the dam was raised on the dry riverbed between them; the tunnels were later plugged with concrete and the reservoir filled; the power house is underground in the left bank, 1,000 MW (four turbines of 250 MW)"
+      }
+    }
+  ]
+}

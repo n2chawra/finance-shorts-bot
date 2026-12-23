@@ -1,0 +1,100 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the dam's downstream face is still a broad flat surface in the close shot at its foot"
+      ],
+      "changed": "frame 0 is now the dam across the gorge with the river visible behind it, not the tunnel gate (that gave away the answer); the camera drops to the dry foot as dust rises off the gravel, then cuts on 'नदी' to the river upstream running into a wall, with a ? over the spot where it stops"
+    },
+    {
+      "id": "wash",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the river is still a flat textured sheet"
+      ],
+      "changed": "new Tumble piece: the boulders come off the truck's tail one at a time on gravity arcs, splash down and sit as foam builds over them, then on 'बहा' the current rolls them downstream while the camera follows; smaller spray in place of the big white balls"
+    },
+    {
+      "id": "promise",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "the planned dam and the route through the rock are still drawn as light (a wireframe and glowing lines), not real objects"
+      ],
+      "changed": "high view straight up the gorge; a wireframe of the planned dam builds up layer by layer on 'इसलिए' and dissolves on 'नदी'; a bigger ? lands on the left bank on 'चकमा'; on 'आज' glowing tunnel routes with moving light pulses show inside the rock; on 'आज' the camera comes down over the left bank so the glowing route and pulses fill the frame under a big ?"
+    },
+    {
+      "id": "tunnels",
+      "before": 2,
+      "score": 8,
+      "problems": [],
+      "changed": "the camera used to sit inside the mountain and the tunnels never showed; now a high view looks through both banks, four glowing bores push through the rock with spoil spraying from their heads, and there is a big '4 सुरंगें' sign; it cuts on 'हर' to one portal with the water lowered so the truck drives up on dry ground, and the '11 मीटर' sign faces the camera"
+    },
+    {
+      "id": "divert",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the downstream cofferdam is small and far off when it closes"
+      ],
+      "changed": "the camera used to sit inside a crag; now the upper cofferdam rises across the river close to camera, then the view lifts above the inlets to show the river, held back by the cofferdam, splitting into the tunnel mouths on both banks (new Inflow foam streaks) while the bed behind it drains"
+    },
+    {
+      "id": "dry",
+      "before": 4,
+      "score": 8,
+      "problems": [],
+      "changed": "the camera no longer sits inside the bank, and five trucks drive onto the dry bed and tip their loads, raising rock dust; the dam rises in section from the clay core outward while the camera pulls back, and the height board rides up on the crest; benches stop at the section line now (kit fix); the dam now rises in six lifts, each one as the trucks on its crest tip again"
+    },
+    {
+      "id": "plug",
+      "before": 4,
+      "score": 7,
+      "problems": [
+        "only the left-bank pair is seen closing"
+      ],
+      "changed": "high upstream view, then down to the two left-bank portals with the water lowered so the gates show; the two steel gates drop one after the other on 'एक-एक', each with spray; the inflow streaks stop and the water stills"
+    },
+    {
+      "id": "lake",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the lake surface is a plain plane"
+      ],
+      "changed": "the beat opens over the upstream face with river foam streaming into it and spray where it hits; the water only starts rising on 'पीछे' as the camera swings up the valley, then climbs the walls and covers the pines; deeper water colour"
+    },
+    {
+      "id": "payoff",
+      "before": 3,
+      "score": 7,
+      "problems": [
+        "the water inside the casing is a soft translucent ring"
+      ],
+      "changed": "it opened on close-ups of the penstock; now it opens on the whole unit cut open, comes in to the runner as it spins up on 'बहती', and cuts on 'बिजली' to the control board with a clean view of the '1,000 मेगावॉट' sign"
+    },
+    {
+      "id": "loop",
+      "before": 3,
+      "score": 7,
+      "problems": [],
+      "changed": "water pours out of the outlets on 'बाहर' (Inflow streaks), then the camera cranes up over the river to the hook's frame 0 exactly, with the dam in view on 'टिहरी'"
+    }
+  ],
+  "rounds": 8,
+  "means": [
+    3.5,
+    5.85,
+    6.45,
+    6.65,
+    6.85,
+    7.0,
+    7.05,
+    7.2
+  ],
+  "summary": "Reworked all 10 beats. The old cameras sat inside the bank and crags, the hook opened on the answer, and the dam was a pale white slab. Fixed in the kit (tehri.tsx, a model file): darker, warmer rockfill on the dam, deeper river colour, benches clipped at the section. New pieces in tehriset.tsx: Tumble, BoreGlow, Inflow, DamHologram, finer Spray. promise is still the most abstract beat (a hologram dam and glowing routes). The river is still a flat textured sheet everywhere; the kit lacks real moving-water geometry."
+}
