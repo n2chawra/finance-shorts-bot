@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-23",
+  "startedAt": "2026-12-23T16:32:15Z",
+  "finishedAt": "2026-12-23T16:48:06Z",
+  "summary": "Bug hunt on all six live channels found no errors; fixed the Categories page, which still said verdicts push categories up or down although the mix has been final since 21 Dec.",
+  "decision": "acted",
+  "why": "Every live channel is strict since 2026-12-21 (only the owner changes the mix); the page's 'Pushed more / Dropped at the next improver run' wording was wrong system status. tsc, lint, build and 202 smoke tests pass.",
+  "findings": [
+    {"title": "Categories read as if verdicts still move the mix", "detail": "Fixed: the page reads the owner's testing-off flag and says the mix is final."},
+    {"title": "Facebook tables hide numbers on a phone", "detail": "Idea logged: a fixed name column and an edge fade on the two wide Facebook tables."}
+  ],
+  "changes": [
+    {"title": "Categories: final mix on a channel with testing off", "detail": "Going forward, each row's outlook and the verdict labels say the owner's mix is final; new smoke test.", "branch": "agent/dashboard/2026-12-23"}
+  ],
+  "nextCheck": "2026-12-24",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-23.md"}]
+}
