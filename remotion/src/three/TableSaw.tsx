@@ -344,7 +344,7 @@ export const Blade: React.FC<Group & { angle?: number; blur?: number; glow?: num
         <mesh key={`d${sd}`} position={[0, 0, sd * 0.0019]} material={blurM} userData={{ noClip: true }}><circleGeometry args={[R_TIP + 0.0003, 96]} /></mesh>
       ))}
       {gq > 0 && [-1, 1].map((sd) => (
-        <mesh key={`g${sd}`} position={[0, 0, sd * 0.0026]} material={glow("#3d9bff", gq)} userData={{ noClip: true }}>
+        <mesh key={`g${sd}`} position={[0, 0, sd * 0.0026]} rotation-y={sd < 0 ? Math.PI : 0} material={glow("#3d9bff", gq)} userData={{ noClip: true }}>
           <ringGeometry args={[0.113, R_TIP + 0.004 + 0.004 * gq, 96]} />
         </mesh>
       ))}
