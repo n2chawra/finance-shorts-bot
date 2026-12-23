@@ -1,7 +1,8 @@
 /**
  * One long video on its channel's Facebook Page (owner, 2026-12-22): FB_PAGE=<channel slug> FB_VIDEO=<L-id>. Run by
  * facebook-long.yml, one job per video, all at once. A video already on the Page (recorded in `style.facebook`, or with
- * the same title there) is left alone, so the workflow can be run again after a failure.
+ * the same title there) is left alone, so the workflow can be run again after a failure. FB_RECAPTION=1 posts nothing:
+ * it rewrites the caption of a video already posted, when ours has changed.
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -31,9 +32,22 @@ async function main(): Promise<void> {
     const v = await prisma.video.findFirst({ where: { id, channelId: slug, format: "long", deletedAt: null, status: { in: ["queued", "scheduled", "published"] } },
       select: { title: true, description: true, tags: true, style: true } });
     if (!v) { console.log(`${id}: not a ready long video of ${slug}, skipped`); return; }
-    if (fbOf(v.style).postId) { console.log(`${id}: already on Facebook as ${fbOf(v.style).postId}`); return; }
+    const recaption = process.env.FB_RECAPTION === "1", posted = fbOf(v.style).postId;
+    if (recaption && !posted) { console.log(`::warning::${id}: not on Facebook, no caption to correct`); return; }
+    if (posted && !recaption) { console.log(`${id}: already on Facebook as ${posted}`); return; }
     const ch = await prisma.channel.findUniqueOrThrow({ where: { id: slug }, select: { settings: true } });
     const meta = youtubeMeta(v, disclaimerOf(slug, channelSettings(await loadSettings(prisma), ch.settings).disclaimer), "long"), text = caption(meta);
+    if (posted) {
+      const now = async () => String((await graph(cfg, "GET", posted, { fields: "description" }, token)).description ?? "").trim();
+      const before = await now();
+      if (before === text.trim()) { console.log(`RESULT ${id} caption already right`); return; }
+      await graph(cfg, "POST", posted, { description: text }, token);
+      const after = await now();
+      console.log(`BEFORE ${JSON.stringify(before)}\nAFTER ${JSON.stringify(after)}`);
+      if (after !== text.trim()) throw new Error(`${id}: Facebook kept a different caption`);
+      console.log(`RESULT ${id} caption corrected`);
+      return;
+    }
     const there = ((await graph(cfg, "GET", `${page.pageId}/videos`, { type: "uploaded", fields: "id,title,description", limit: "100" }, token)).data ?? []) as { id: string; title?: string; description?: string }[];
     const same = there.find((x) => x.title === meta.title || x.description?.startsWith(meta.title));
     if (same) { console.log(`::warning::${id}: the Page already has a video with this title (${same.id}), skipped`); return; }

@@ -12,6 +12,10 @@ on:
         description: "Only these long videos (comma-separated ids); empty = all"
         required: false
         default: ""
+      recaption:
+        description: "Post nothing; correct the captions of videos already posted"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,6 +56,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       FB_PAGE: ${{ inputs.page }}
       FB_VIDEO: ${{ matrix.id }}
+      FB_RECAPTION: ${{ inputs.recaption && '1' || '' }}
     defaults:
       run:
         working-directory: workers
