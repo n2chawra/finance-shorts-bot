@@ -127,11 +127,12 @@ function cacheTexture(): THREE.CanvasTexture {
 
 /** An Apple-silicon package lying flat (see `UNI`). `lid` 0 on → 1 slid off along +x; `cpuLit` / `gpuLit` / `neLit` glow
  * the blocks, `coreLit(block, i)` each core on top of that; `memLit` lights both memory packages and the wiring between
- * them and the die; `glass` turns lid and substrate see-through; `f` the frame, for a faint idle shimmer. */
+ * them and the die; `glass` turns lid and substrate see-through; `f` the frame, for a faint idle shimmer. `lidTone`
+ * (optional) a darker aluminium for the lid, so a lid seen from above under a strong key light doesn't blow out. */
 export const AppleSoc: React.FC<Group & {
   lid?: number; cpuLit?: number; gpuLit?: number; neLit?: number; coreLit?: (block: SocBlock, i: number) => number;
-  memLit?: number; glass?: number; f?: number; seed?: string;
-}> = ({ lid = 0, cpuLit = 0, gpuLit = 0, neLit = 0, coreLit, memLit = 0, glass = 0, f = 0, seed = "m5", ...g }) => {
+  memLit?: number; glass?: number; f?: number; seed?: string; lidTone?: string;
+}> = ({ lid = 0, cpuLit = 0, gpuLit = 0, neLit = 0, coreLit, memLit = 0, glass = 0, f = 0, seed = "m5", lidTone, ...g }) => {
   const { sub, ball, subTop, die, dieTop, mem, lidY } = UNI;
   const gl = q(glass);
   const see = gl > 0 ? { transparent: true, opacity: q(1 - 0.82 * gl), depthWrite: gl < 0.5 } : undefined;
@@ -253,10 +254,10 @@ export const AppleSoc: React.FC<Group & {
       {/* the lid: a brushed aluminium cover with a raised centre and a skirt that sits on the substrate */}
       {lidK < 0.999 && (
         <group position={lidPos}>
-          <mesh material={mat("brushed", "#c3c9d3", see)} castShadow receiveShadow><BevelGeometry args={[3.92, 0.08, 2.76]} radius={0.03} /></mesh>
-          <mesh position={[-0.2, 0.05, 0]} material={mat("brushed", "#d6dbe3", see)} castShadow><BevelGeometry args={[3.2, 0.03, 2.2]} radius={0.012} /></mesh>
+          <mesh material={mat("brushed", lidTone ?? "#c3c9d3", see)} castShadow receiveShadow><BevelGeometry args={[3.92, 0.08, 2.76]} radius={0.03} /></mesh>
+          <mesh position={[-0.2, 0.05, 0]} material={mat("brushed", lidTone ?? "#d6dbe3", see)} castShadow><BevelGeometry args={[3.2, 0.03, 2.2]} radius={0.012} /></mesh>
           {([[0, -1.36, 3.92, 0.04], [0, 1.36, 3.92, 0.04], [-1.94, 0, 0.04, 2.76], [1.94, 0, 0.04, 2.76]] as const).map(([x, z, w, d], i) => (
-            <mesh key={i} position={[x, -0.08, z]} material={mat("brushed", "#aeb4bf", see)}><boxGeometry args={[w, 0.16, d]} /></mesh>
+            <mesh key={i} position={[x, -0.08, z]} material={mat("brushed", lidTone ?? "#aeb4bf", see)}><boxGeometry args={[w, 0.16, d]} /></mesh>
           ))}
           <mesh position={[1.62, 0.067, 1.08]} rotation-x={-Math.PI / 2} material={mat("brushed", "#9aa1ad", see)}><circleGeometry args={[0.06, 20]} /></mesh>
         </group>
