@@ -35,9 +35,9 @@ export const KS = (at: number, pos: V3, look: V3, fov = 44, glide?: number): Pat
 
 /** the Ahmedabad afternoon: a warm sun from the west, high, dust haze over the plain; `near` for the one-sector set
  * (its own sun, a tighter shadow box), else the whole bowl */
-export const MoteraWorld: React.FC<{ f: number; look: V3; near?: boolean; shadowBox?: number; sun?: V3; exposure?: number; children: React.ReactNode }> = ({ f, look, near = false, shadowBox, sun, exposure = 1.2, children }) => (
+export const MoteraWorld: React.FC<{ f: number; look: V3; near?: boolean; shadowBox?: number; sun?: V3; exposure?: number; clear?: boolean; children: React.ReactNode }> = ({ f, look, near = false, shadowBox, sun, exposure = 1.2, clear = false, children }) => (
   <Freeze frame={f}>
-    <DayStage sun={sun ?? (near ? [-20, 40, 30] : [-40, 60, -34])} fog={near ? { near: 40, far: 220 } : { near: 90, far: 420 }} fogColor="#e4dccd"
+    <DayStage sun={sun ?? (near ? [-20, 40, 30] : [-40, 60, -34])} fog={clear ? (near ? { near: 80, far: 380 } : { near: 160, far: 640 }) : near ? { near: 40, far: 220 } : { near: 90, far: 420 }} fogColor="#e4dccd"
       shadowBox={shadowBox ?? (near ? 12 : 36)} shadowAt={[look[0], 0, look[2]]} quality="fast" softShadows={0} exposure={exposure}>
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.03, 0]} receiveShadow>
         <circleGeometry args={[290, 72]} />
@@ -232,14 +232,16 @@ const ROD = new THREE.CylinderGeometry(1, 1, 1, 6);
  * flange on the inner ring, `n` spokes between. `align` 0..1: 0 the spokes are laced like a real wheel's (leaving the
  * hub at a tangent, crossing each other) and the wheel turns by `spin` radians; 1 they lie straight along the radial
  * cables. `k` how present (it fades), `y` its height */
-export const LightWheel: React.FC<{ k: number; align?: number; spin?: number; n?: number; y?: number; hubOnly?: boolean; f?: number; hit?: number }> = ({ k, align = 0, spin = 0, n = 32, y = 47, hubOnly = false, f = 0, hit }) => {
+export const LightWheel: React.FC<{ k: number; align?: number; spin?: number; n?: number; y?: number; hubOnly?: boolean; f?: number; hit?: number; thick?: number; spokeColor?: string }> = ({ k, align = 0, spin = 0, n = 32, y = 47, hubOnly = false, f = 0, hit, thick = 1, spokeColor = "#e9fbff" }) => {
   const mats = useMemo(() => ({
     tyre: new THREE.MeshBasicMaterial({ color: "#2b3036", transparent: true, depthWrite: false }),
     rim: new THREE.MeshBasicMaterial({ color: "#bff0ff", transparent: true, depthWrite: false, toneMapped: false }),
     spoke: new THREE.MeshBasicMaterial({ color: "#e9fbff", transparent: true, depthWrite: false, toneMapped: false }),
     hub: new THREE.MeshBasicMaterial({ color: "#ffd36a", transparent: true, depthWrite: false, toneMapped: false }),
   }), []);
-  const geo = useMemo(() => ({ tyre: ringGeo(MOT.outer + 2.4, y, 2.2), rim: ringGeo(MOT.outer, y, 0.9), hub: ringGeo(MOT.inner, y, 1.3), hub2: ringGeo(MOT.inner - 2, y + 1.6, 0.7) }), [y]);
+  // `thick` thickens the spokes; the rings grow only by its square root, so a bold wheel never paints over the roof
+  const ring = Math.sqrt(thick);
+  const geo = useMemo(() => ({ tyre: ringGeo(MOT.outer + 2.4, y, 2.2 * ring), rim: ringGeo(MOT.outer, y, 0.9 * ring), hub: ringGeo(MOT.inner, y, 1.3 * ring), hub2: ringGeo(MOT.inner - 2, y + 1.6, 0.7 * ring) }), [y, ring]);
   const spokes = useRef<THREE.InstancedMesh>(null);
   const lace = 0.09 * (1 - clamp01(align));
   useLayoutEffect(() => {
@@ -248,7 +250,7 @@ export const LightWheel: React.FC<{ k: number; align?: number; spin?: number; n?
     for (let i = 0; i < n; i++) {
       const t = (i / n) * TAU + spin;
       const side = i % 2 ? 1 : -1;
-      s.setMatrixAt(i, rodM(motAt(t + side * lace, MOT.inner, y), motAt(t, MOT.outer, y), 0.35));
+      s.setMatrixAt(i, rodM(motAt(t + side * lace, MOT.inner, y), motAt(t, MOT.outer, y), 0.35 * thick));
     }
     s.instanceMatrix.needsUpdate = true;
     s.computeBoundingSphere();
@@ -256,7 +258,7 @@ export const LightWheel: React.FC<{ k: number; align?: number; spin?: number; n?
   if (k < 0.01) return null;
   const kick = kickAt(f, hit, 16);
   mats.tyre.opacity = 0.55 * k; mats.rim.opacity = Math.min(1, (0.85 + 0.15 * kick) * k); mats.spoke.opacity = Math.min(1, (0.8 + 0.2 * kick) * k); mats.hub.opacity = 0.9 * k;
-  mats.spoke.color.set("#e9fbff").lerp(new THREE.Color("#ffffff"), kick);
+  mats.spoke.color.set(spokeColor).lerp(new THREE.Color("#ffffff"), kick);
   return (
     <group>
       {!hubOnly && <mesh geometry={geo.tyre} material={mats.tyre} />}
@@ -336,7 +338,7 @@ export const BayGlow: React.FC<{ k: number; tension?: number; f?: number; hit?: 
 
 /** a yellow measuring tape from `a` toward `b` (metres in the parent's frame), drawn out to `k` 0..1, with an end
  * stop at each end */
-export const Measure: React.FC<{ a: V3; b: V3; k: number; r?: number; color?: string; f?: number; hit?: number }> = ({ a, b, k, r = 0.35, color = "#ffd23a", f = 0, hit }) => {
+export const Measure: React.FC<{ a: V3; b: V3; k: number; r?: number; color?: string; f?: number; hit?: number; stop?: number }> = ({ a, b, k, r = 0.35, color = "#ffd23a", f = 0, hit, stop = 9 }) => {
   if (k < 0.01) return null;
   const e: V3 = [a[0] + (b[0] - a[0]) * clamp01(k), a[1] + (b[1] - a[1]) * clamp01(k), a[2] + (b[2] - a[2]) * clamp01(k)];
   const mk = (p: V3, q: V3, rr: number) => { const m = rodM(p, q, rr); const pp = new THREE.Vector3(), qq = new THREE.Quaternion(), ss = new THREE.Vector3(); m.decompose(pp, qq, ss); return { p: pp, q: qq, s: ss }; };
@@ -344,7 +346,7 @@ export const Measure: React.FC<{ a: V3; b: V3; k: number; r?: number; color?: st
   return (
     <group>
       <mesh position={line.p} quaternion={line.q} scale={line.s} geometry={ROD}><meshBasicMaterial color={color} toneMapped={false} /></mesh>
-      {[a, e].map((p, i) => <mesh key={i} position={p} scale={1 + 0.5 * kickAt(f, hit, 12)}><boxGeometry args={[r * 1.6, r * 9, r * 9]} /><meshBasicMaterial color={color} toneMapped={false} /></mesh>)}
+      {[a, e].map((p, i) => <mesh key={i} position={p} scale={1 + 0.5 * kickAt(f, hit, 12)}><boxGeometry args={[r * 1.6, r * stop, r * stop]} /><meshBasicMaterial color={color} toneMapped={false} /></mesh>)}
     </group>
   );
 };
@@ -393,6 +395,57 @@ export const LedScreen: React.FC<{ at: V3; w: number; h: number; yaw?: number; t
           <meshBasicMaterial map={tex} toneMapped={false} color={new THREE.Color(1, 1, 1).multiplyScalar(0.92 + 0.08 * Math.sin(f * 0.5) + 0.5 * kickAt(f, hit, 12))} />
         </mesh>
       )}
+    </group>
+  );
+};
+
+/** a pillar that is not there (bowl metres): a pale see-through column from the ground at `at` up `h` metres, `k`
+ * 0..1 how present; `gone` 0..1 dissolves it from the top down with a white flash at its head (the column the eye
+ * expects, then nothing). For "no pillar" lines: show the support people expect, then take it away */
+export const GhostPillar: React.FC<{ at: V3; h: number; r?: number; k: number; gone?: number; f?: number }> = ({ at, h, r = 2.4, k, gone = 0, f = 0 }) => {
+  const mats = useMemo(() => ({
+    body: new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, depthWrite: false, toneMapped: false }),
+    edge: new THREE.MeshBasicMaterial({ color: "#ff5a3c", transparent: true, depthWrite: false, toneMapped: false }),
+  }), []);
+  const g = clamp01(gone), kk = clamp01(k) * (1 - g);
+  if (kk < 0.01) return null;
+  const hh = h * (1 - 0.85 * g);
+  mats.body.opacity = (0.55 + 0.06 * Math.sin(f * 0.5)) * kk;
+  mats.edge.opacity = 0.9 * kk;
+  return (
+    <group position={at}>
+      <mesh position={[0, hh / 2, 0]} material={mats.body}><cylinderGeometry args={[r, r * 1.08, hh, 20, 1, true]} /></mesh>
+      {/* dashed red rings up the column: a support that is only imagined */}
+      {Array.from({ length: 7 }, (_, i) => {
+        const y = (h * (i + 0.5)) / 7;
+        if (y > hh) return null;
+        return <mesh key={i} position={[0, y, 0]} rotation-x={Math.PI / 2} material={mats.edge}><torusGeometry args={[r * 1.04, r * 0.11, 6, 28]} /></mesh>;
+      })}
+    </group>
+  );
+};
+
+/** a red arrow from `a` to `b` (metres in the parent's frame), drawn out to `k` 0..1 with its head at the moving end:
+ * which way something would go (an edge falling onto the seats); it pulses with `f` */
+export const DropArrow: React.FC<{ a: V3; b: V3; k: number; r?: number; color?: string; f?: number }> = ({ a, b, k, r = 0.4, color = "#ff3b2f", f = 0 }) => {
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, depthWrite: false, toneMapped: false }), []);
+  const kk = clamp01(k);
+  if (kk < 0.01) return null;
+  mat.color.set(color); mat.opacity = 0.92 * Math.min(1, kk * 3) * (0.85 + 0.15 * Math.sin(f * 0.5));
+  const e: V3 = [a[0] + (b[0] - a[0]) * kk, a[1] + (b[1] - a[1]) * kk, a[2] + (b[2] - a[2]) * kk];
+  const dir = new THREE.Vector3(e[0] - a[0], e[1] - a[1], e[2] - a[2]);
+  const len = dir.length();
+  if (len < 1e-3) return null;
+  const head = Math.min(len * 0.45, r * 5);
+  const shaft = rodM(a, [e[0] - (dir.x / len) * head, e[1] - (dir.y / len) * head, e[2] - (dir.z / len) * head], r);
+  const sp = new THREE.Vector3(), sq = new THREE.Quaternion(), ss = new THREE.Vector3();
+  shaft.decompose(sp, sq, ss);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  const hp = new THREE.Vector3(e[0], e[1], e[2]).sub(dir.clone().normalize().multiplyScalar(head / 2));
+  return (
+    <group>
+      <mesh position={sp} quaternion={sq} scale={ss} geometry={ROD} material={mat} />
+      <mesh position={hp} quaternion={q} material={mat}><coneGeometry args={[r * 2.6, head, 14]} /></mesh>
     </group>
   );
 };
