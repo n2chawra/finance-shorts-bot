@@ -162,11 +162,13 @@ export type ReelStats = {
   plays: number | null; reach: number | null; avgWatchMs: number | null; totalWatchMs: number | null;
   likes: number | null; comments: number | null; shares: number | null; followers: number | null;
 };
+/** Share of plays still watching, 0-1, at even steps from the first frame to the last (post_video_retention_graph). */
+export type Curve = number[];
 
-/** The Reel insights we read, and the field each fills. */
+/** The Reel insights we read, and the field each fills. Reach isn't here: Meta retired post_impressions_unique in June 2026 and
+ * its replacement answers only on the Reel's post (2026-12-23, checked with workers/facebook-probe.ts). */
 export const REEL_METRICS = {
   blue_reels_play_count: "plays",
-  post_impressions_unique: "reach",
   post_video_avg_time_watched: "avgWatchMs",
   post_video_view_time: "totalWatchMs",
   post_video_followers: "followers",
@@ -196,30 +198,53 @@ export function readInsights(data: unknown, into: ReelStats): void {
   }
 }
 
+const RETENTION = "post_video_retention_graph";
+/** The retention curve out of a video_insights response ({"0": 1, "1": 0.98, …}); null when Facebook has none yet. */
+export function readCurve(data: unknown): Curve | null {
+  const v = ((data ?? []) as { name: string; values?: { value: unknown }[] }[]).find((m) => m.name === RETENTION)?.values?.at(-1)?.value;
+  if (!v || typeof v !== "object") return null;
+  const points = Object.entries(v as Record<string, unknown>).filter((p): p is [string, number] => typeof p[1] === "number").sort((a, b) => Number(a[0]) - Number(b[0])).map((p) => p[1]);
+  return points.length > 1 ? points : null;
+}
+
+/** Refused for every Reel (a missing permission, a retired metric), not just this one. */
+const refusedForGood = (e: unknown) => /\(code (10|190|200)\)|permission|valid insights metric/i.test(e instanceof Error ? e.message : String(e));
+
 /** A Reel's insights and its like and comment counts. Metrics Facebook refuses are left null; one refused for a missing
  * permission is remembered in `bad` and not asked again this run. */
-export async function reelStats(cfg: FbConfig, reelId: string, token: string, bad: Set<string>): Promise<ReelStats> {
-  const s: ReelStats = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null };
-  const counts = await graph(cfg, "GET", reelId, { fields: "likes.summary(true).limit(0),comments.summary(true).limit(0)" }, token).catch(() => null);
+export async function reelStats(cfg: FbConfig, pageId: string, reelId: string, token: string, bad: Set<string>): Promise<ReelStats & { curve: Curve | null }> {
+  const s: ReelStats & { curve: Curve | null } = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null, curve: null };
+  const counted = "likes.summary(true).limit(0),comments.summary(true).limit(0)";
+  // a hand-posted one may be stored under its post's id, which has no post_id or views: then only the counts
+  const video = await graph(cfg, "GET", reelId, { fields: `${counted},post_id,views` }, token).catch(() => null);
+  const counts = video ?? (await graph(cfg, "GET", reelId, { fields: counted }, token).catch(() => null));
   if (counts) {
     s.likes = (counts.likes as { summary?: { total_count?: number } } | undefined)?.summary?.total_count ?? null;
     s.comments = (counts.comments as { summary?: { total_count?: number } } | undefined)?.summary?.total_count ?? null;
   }
-  const wanted = Object.keys(REEL_METRICS).filter((m) => !bad.has(m));
-  if (!wanted.length) return s;
+  const take = (data: unknown) => { readInsights(data, s); s.curve = readCurve(data) ?? s.curve; };
+  const wanted = [...Object.keys(REEL_METRICS), RETENTION].filter((m) => !bad.has(m));
   try {
-    readInsights((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: wanted.join(",") }, token)).data, s);
+    if (wanted.length) take((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: wanted.join(",") }, token)).data);
   } catch {
-    // one refused metric fails the whole call: ask one by one and remember the refused ones for this run
+    // one refused metric fails the whole call: ask one by one and remember the ones refused for good
     for (const m of wanted) {
-      try { readInsights((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: m }, token)).data, s); } catch (e) {
-        // a missing permission refuses it for every Reel; anything else (a new Reel with no data yet) only for this one
-        if (/\(code (10|190|200)\)|permission/i.test(e instanceof Error ? e.message : String(e))) bad.add(m);
-      }
+      try { take((await graph(cfg, "GET", `${reelId}/video_insights`, { metric: m }, token)).data); } catch (e) { if (refusedForGood(e)) bad.add(m); }
     }
+  }
+  // the public counter (it also counts replays) when insights give no plays
+  if (s.plays === null && typeof video?.views === "number") s.plays = video.views;
+  const post = String(video?.post_id ?? "").split("_").pop();
+  if (post && !bad.has(REACH)) {
+    try {
+      const v = ((await graph(cfg, "GET", `${pageId}_${post}/insights`, { metric: REACH, period: "lifetime" }, token)).data as { values?: { value: unknown }[] }[] | undefined)?.[0]?.values?.at(-1)?.value;
+      if (typeof v === "number") s.reach = v;
+    } catch (e) { if (refusedForGood(e)) bad.add(REACH); }
   }
   return s;
 }
+/** People who saw a post at least once. */
+const REACH = "post_total_media_view_unique";
 
 /** The page's name, link and follower counts. */
 export async function pageInfo(cfg: FbConfig, page: FbPage, token: string): Promise<{ name: string; link: string | null; followers: number | null; fans: number | null }> {

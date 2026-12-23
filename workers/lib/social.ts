@@ -272,36 +272,33 @@ export async function tokenScopes(cfg: FbConfig, token: string): Promise<string[
 
 export type SocialNumbers = { reach: number | null; views: number | null; reactions: number | null; comments: number | null; shares: number | null; clicks: number | null };
 export const NO_NUMBERS: SocialNumbers = { reach: null, views: null, reactions: null, comments: null, shares: null, clicks: null };
-/** Meta's docs (2026-12-18): post_impressions and post_impressions_unique are gone; these two media metrics replace them. */
-export const POST_METRICS: Record<string, "reach" | "views" | "clicks"> = { post_total_media_view_unique: "reach", post_media_view: "views", post_clicks: "clicks" };
+/** What Facebook answers for an image post with the permissions our tokens have (workers/facebook-probe.ts, 2026-12-23): reading
+ * reactions and comments from the post itself needs pages_read_user_content, the same counts as insights don't. */
+export const POST_METRICS = ["post_total_media_view_unique", "post_media_view", "post_clicks", "post_reactions_by_type_total", "post_activity_by_action_type"] as const;
 
 export function readPostInsights(data: unknown, into: SocialNumbers): void {
   for (const m of (data ?? []) as { name: string; values?: { value: unknown }[] }[]) {
-    const key = POST_METRICS[m.name], v = m.values?.at(-1)?.value;
-    if (key && typeof v === "number") into[key] = v;
+    const v = m.values?.at(-1)?.value;
+    if (typeof v === "number") {
+      if (m.name === "post_total_media_view_unique") into.reach = v;
+      else if (m.name === "post_media_view") into.views = v;
+      else if (m.name === "post_clicks") into.clicks = v;
+    } else if (v && typeof v === "object") {
+      // counts by kind; an empty one means none yet
+      const by = v as Record<string, number>;
+      if (m.name === "post_reactions_by_type_total") into.reactions = Object.values(by).reduce((a, x) => a + (Number(x) || 0), 0);
+      else if (m.name === "post_activity_by_action_type") { into.comments = Number(by.comment) || 0; into.shares = Number(by.share) || 0; }
+    }
   }
 }
 
-/** A post's reactions, comments and shares. Facebook leaves `shares` out when there are none. */
-export function readCounts(r: Record<string, unknown>, into: SocialNumbers): void {
-  const total = (x: unknown) => (x as { summary?: { total_count?: number } } | undefined)?.summary?.total_count ?? null;
-  into.reactions = total(r.reactions);
-  into.comments = total(r.comments);
-  into.shares = (r.shares as { count?: number } | undefined)?.count ?? 0;
-}
-
-const isRefused = (e: unknown) => /\(code (10|190|200)\)|permission|valid insights metric/i.test(e instanceof Error ? e.message : String(e));
+const isRefused = (e: unknown) => /\(code (10|190|200)\)|permission|valid insights metric|must be one of/i.test(e instanceof Error ? e.message : String(e));
 
 /** An item's numbers; what Facebook refuses stays null, and what it refuses for good isn't asked again this run (`bad`,
  * per kind). Meta names no Story metrics since June 2026, so a Story is asked for the post ones. */
 export async function socialNumbers(cfg: FbConfig, fbId: string, kind: string, token: string, bad: Set<string>): Promise<SocialNumbers> {
   const s = { ...NO_NUMBERS };
-  // one refused field fails the whole call: then without the comments, the field that may need another permission
-  for (const [name, fields] of [["comments", "shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0)"], ["counts", "shares,reactions.summary(total_count).limit(0)"]] as const) {
-    if (bad.has(`${kind}:${name}`)) continue;
-    try { readCounts(await graph(cfg, "GET", fbId, { fields }, token), s); break; } catch (e) { if (kind === "story" || isRefused(e)) bad.add(`${kind}:${name}`); }
-  }
-  const wanted = Object.keys(POST_METRICS).filter((m) => !bad.has(`${kind}:${m}`));
+  const wanted = POST_METRICS.filter((m) => !bad.has(`${kind}:${m}`));
   if (!wanted.length) return s;
   try {
     readPostInsights((await graph(cfg, "GET", `${fbId}/insights`, { metric: wanted.join(","), period: "lifetime" }, token)).data, s);

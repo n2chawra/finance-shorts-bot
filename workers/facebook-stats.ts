@@ -1,6 +1,6 @@
 /**
  * Facebook stats (owner, 2026-12-14, the dashboard's Facebook tab): each posted Reel's plays, reach, watch time,
- * likes, comments, shares and follows into FacebookStat, and each Page's followers into FacebookPageStat. A new
+ * likes, comments, shares and follows into FacebookStat, its newest retention curve into FacebookRetention, and each Page's followers into FacebookPageStat. A new
  * Reel is read every 2 hours, then every 8, then daily, and not after 60 days (lib/facebook.ts refreshAfterMs).
  * Runs after the poster in .github/workflows/facebook.yml.
  */
@@ -64,11 +64,13 @@ async function main(): Promise<void> {
       let read = 0;
       for (const r of due) {
         try {
-          const s = await reelStats(cfg, r.postId, token, bad);
+          const { curve, ...s } = await reelStats(cfg, page.pageId, r.postId, token, bad);
           await prisma.facebookStat.create({ data: { videoId: r.id, channelId: slug, reelId: r.postId, ...s,
             avgWatchMs: s.avgWatchMs === null ? null : Math.round(s.avgWatchMs) }, select: { id: true } });
+          // only the newest curve is kept: one row a video
+          if (curve) await prisma.facebookRetention.upsert({ where: { videoId: r.id }, update: { curve, at: new Date() }, create: { videoId: r.id, channelId: slug, curve }, select: { videoId: true } });
           read++;
-          console.log(`${r.id}: ${s.plays ?? "?"} plays, ${s.reach ?? "?"} reached, ${s.likes ?? "?"} likes`);
+          console.log(`${r.id}: ${s.plays ?? "?"} plays, ${s.reach ?? "?"} reached, ${s.likes ?? "?"} likes${curve ? `, ${curve.length}-point curve` : ""}`);
         } catch (e) { console.log(`::warning::${r.id} (${r.postId}): ${e instanceof Error ? e.message : e}`); }
       }
       console.log(`${read} of ${due.length} due Reels read`);

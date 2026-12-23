@@ -108,6 +108,7 @@ model Video {
   upload        Upload?
   agentRuns     AgentRun[]
   facebookStats FacebookStat[]
+  facebookRetention FacebookRetention?
 
   @@index([status, format, queuePosition])
   @@index([channelId, status])
@@ -433,6 +434,17 @@ model FacebookStat {
 
   @@index([videoId, at])
   @@index([channelId, at])
+}
+
+/// A Reel's newest retention curve (workers/facebook-stats.ts): one row per video, not one per reading.
+model FacebookRetention {
+  videoId   String   @id
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  channelId String
+  curve     Float[] // share of plays still watching, 0-1, at even steps from the first frame to the last
+  at        DateTime @default(now())
+
+  @@index([channelId])
 }
 
 /// A Facebook Page's followers at one moment, with the page's name and posting slots (workers/facebook-stats.ts).
