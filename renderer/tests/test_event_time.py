@@ -44,3 +44,10 @@ def test_repeated_event_word_is_a_note():
              {"id": "y", "say": "So why toys? It came back for toys.", "events": {"t": {"word": "toys", "nth": 2}}}]
     notes = repeated_event_words(beats)
     assert len(notes) == 1 and notes[0].startswith("note: beat 'x' event 't'")
+
+
+def test_word_count_matches_like_events() -> None:
+    """A word before a danda or in curly quotes counts (v-20261223-72: 'चौड़ी।' was said 0 times)."""
+    from renderer.timeline.build import word_count
+    assert word_count("हर एक {fact3} मीटर चौड़ी।", "चौड़ी") == 1
+    assert word_count("“toys” and toys…", "toys") == 2

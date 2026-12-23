@@ -22,6 +22,10 @@ def test_common_notes_get_a_fix():
         ("planner", "story 'why_shaped' was told in the last 2 videos", "variety"),
         ("planner", "style.bpm must be 70–99 for explorer", "own lists"),
         ("planner", "style.palette must be one of ember, forest, mint", "own lists"),
+        ("number_check", "beat 'tip': sfx kind must be one of pop, pop-high, whoosh", "sfx kind"),
+        ("number_check", "beat 'tunnels'.events.x: the word 'y' is said 1 time(s) in this beat's line, not 2", "`nth`"),
+        ("render", "models: Francis turbine unit: `score` must be the reviewer's 1 to 10", "models before stills"),
+        ("render", "models: Francis turbine unit: no reviewer's `score` (1 to 10) in models.json", "models before stills"),
     ]
     for agent, note, want in cases:
         got = _kind(agent, note)

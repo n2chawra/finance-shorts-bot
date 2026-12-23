@@ -294,9 +294,10 @@ def _event_time(spec, words: list[tuple[str, float, float]], speech_start: float
 
 
 def word_count(spoken: str, word: str) -> int:
-    """How many times a word is said in a spoken line (punctuation and case ignored)."""
-    target = word.lower().strip(".,!?;:\"'")
-    return sum(1 for t in spoken.split() if t.lower().strip(".,!?;:\"'") == target)
+    """How many times a word is said in a spoken line (punctuation and case ignored), matched as events match it
+    (`bare_word`: also the Hindi danda and curly quotes; v-20261223-72 'चौड़ी।' was found but counted 0 times)."""
+    target = bare_word(word)
+    return sum(1 for t in spoken.split() if bare_word(t) == target)
 
 
 def repeated_event_words(beats: list[dict]) -> list[str]:

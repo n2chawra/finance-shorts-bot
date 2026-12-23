@@ -38,6 +38,10 @@ KINDS: list[tuple[str, str, str]] = [
     # 2026-12-22: the commonest "other number check" notes of the last two weeks (10 and 5 videos)
     ("number_check", r"moment .* not one of this beat's events", "a moment off the beat's events: every params.moments entry has `at` = one of this beat's `events` (a string), never `sec` or a list"),
     ("number_check", r"params\.(component|place|camera|moments)\b", "a directed beat without its params: write each beat's component, place, camera (3+ sizes) and moments (director.md) before the number check"),
+    # 2026-12-23: the next commonest "other" notes (Naksha Bharat sfx kinds, Kaise Chalta Hai models and word counts)
+    ("number_check", r"sfx kind must be one of", "an sfx kind that doesn't exist: copy `kind` from the list the error gives (renderer/engine sfx), never a new name"),
+    ("number_check", r"is said \d+ time\(s\) in this beat", "an event's `nth` past the word's count in the line: `nth` counts that word in `say`; drop it when the word is said once"),
+    ("render", r"reviewer's `score`|`score` must be the reviewer's", "models before stills: a fresh model reviewer scores every model's sheet (model_reviewer.md) and writes `score` before any render"),
     ("planner", r"facets", "plan.topic.facets: copy the feed topic's facets (generator/facets.py)"),
     ("planner", r"used by the previous video|told in the last|already used by|opens with", "variety: rotate what the last videos used (story, hook style, music genre, opening words); `state` lists them"),
     ("planner", r"arms must be|style\.\w+ must be|must be one of", "plan values from the channel's own lists: copy arms and style options from `state`, the error lists them"),

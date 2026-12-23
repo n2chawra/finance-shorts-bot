@@ -121,7 +121,9 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
                        f"reviewed again")
         s = m.get("score")
         if isinstance(s, bool) or not isinstance(s, (int, float)) or not 1 <= s <= 10:
-            out.append(f"{name}: `score` must be the reviewer's 1 to 10")
+            # a missing score is the usual case (drawn, not yet reviewed: 16 Kaise Chalta Hai videos, 23 Dec): say the next step
+            out.append(f"{name}: no reviewer's `score` (1 to 10) in models.json: have a fresh model reviewer score its sheet "
+                       f"(generator/prompts/model_reviewer.md) and write `score` and `problems` before any still renders")
         elif s <= above:
             out.append(f"{name} scores {s:g}: it must be above {above:g}. Build it better (the reviewer's `problems`), draw it and "
                        f"have it reviewed again; there is no limit on rounds")
