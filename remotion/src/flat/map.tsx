@@ -72,6 +72,8 @@ export const REGIONS: Record<string, { of: string; keep: (lon: number, lat: numb
   "prince edward island": { of: "Canada", keep: (lon, lat) => lon > -64.6 && lon < -61.9 && lat > 45.9 && lat < 47.2 },
   // the island of Newfoundland (Labrador is on the mainland's polygon: cut it with a ring)
   "newfoundland island": { of: "Canada", keep: (lon, lat) => lon > -59.6 && lon < -52 && lat > 46.5 && lat < 51.8 },
+  // Indonesia's half of the island of New Guinea (v-20261223-12): with "Papua New Guinea" it makes the whole island
+  "western new guinea": { of: "Indonesia", keep: (lon, lat) => lon > 130.5 && lat < -0.2 && lat > -9.5 },
 };
 const regionCache = new Map<string, Country | null>();
 export function region(name: string, detail: "110m" | "50m" = "50m"): Country | undefined {

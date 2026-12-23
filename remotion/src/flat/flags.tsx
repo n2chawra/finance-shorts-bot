@@ -168,6 +168,35 @@ const FLAGS: Record<string, Draw> = {
       </g>
     );
   },
+  // Wales and Scotland (for v-20261223-12, places flying home to their namesakes): the Welsh dragon simplified
+  // (a red passant dragon on white over green), the Saltire
+  Wales: ({ x, y, w, h: hh }) => {
+    const u = hh / 100, cx = x + w / 2, cy = y + hh / 2;
+    const P = (a: number, b: number) => `${(cx + a * u).toFixed(1)},${(cy + b * u).toFixed(1)}`;
+    const body = [[-38, 10], [-30, -6], [-12, -10], [8, -10], [22, -18], [30, -32], [40, -30], [36, -22], [42, -18], [34, -14], [28, -4], [30, 12],
+      [38, 22], [30, 24], [22, 14], [12, 8], [6, 22], [12, 32], [2, 32], [-2, 14], [-14, 14], [-20, 30], [-28, 30], [-24, 14], [-34, 18], [-46, 30], [-52, 24], [-42, 16]];
+    const wing = [[-14, -10], [-24, -34], [-16, -30], [-10, -40], [-2, -30], [6, -38], [8, -10]];
+    return (
+      <g>
+        <rect x={x} y={y} width={w} height={hh / 2} fill={W} />
+        <rect x={x} y={y + hh / 2} width={w} height={hh / 2} fill="#00b140" />
+        <polygon points={wing.map(([a, b]) => P(a!, b!)).join(" ")} fill="#c8102e" />
+        <polygon points={body.map(([a, b]) => P(a!, b!)).join(" ")} fill="#c8102e" />
+      </g>
+    );
+  },
+  Scotland: ({ x, y, w, h: hh }) => {
+    const id = `sc${Math.round(x)}${Math.round(y)}${Math.round(w)}`, s = hh * 0.2;
+    return (
+      <g>
+        <defs><clipPath id={id}><rect x={x} y={y} width={w} height={hh} /></clipPath></defs>
+        <g clipPath={`url(#${id})`}>
+          <rect x={x} y={y} width={w} height={hh} fill="#005eb8" />
+          <path d={`M${x},${y} L${x + w},${y + hh} M${x + w},${y} L${x},${y + hh}`} stroke={W} strokeWidth={s} />
+        </g>
+      </g>
+    );
+  },
   "United Kingdom": union,
   "United States of America": ({ x, y, w, h: hh }) => {
     const sh = hh / 13, cw = w * 0.4, ch = sh * 7;
