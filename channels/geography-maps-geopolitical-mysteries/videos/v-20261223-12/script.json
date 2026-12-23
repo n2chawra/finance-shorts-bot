@@ -1,0 +1,1045 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38214,
+ "story": "what_if_world",
+ "shape": "the-homecoming",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "E",
+  "bpm": 86,
+  "look": {
+   "stage": "field",
+   "header": "sticky",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-65",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "question",
+ "cta": "New South Wales or New Guinea: which move surprised you more? Comment",
+ "feed_id": "2026-12-22-every-country-gets-its-namesakes",
+ "facts": [
+  {
+   "label": "New South Wales' total area, square km",
+   "value": 801150,
+   "unit": "km2",
+   "as_of": "2026-11-04",
+   "source": "Geoscience Australia",
+   "url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
+   "fixed": true
+  },
+  {
+   "label": "Wales' area, square km",
+   "value": 20779,
+   "unit": "km2",
+   "as_of": "2026-01-01",
+   "source": "Welsh Government",
+   "url": "https://wales.com/facts",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "sz",
+   "kind": "rate",
+   "part": 20779,
+   "whole": 801150,
+   "facts": {
+    "part": 2,
+    "whole": 1
+   }
+  },
+  {
+   "name": "gap",
+   "kind": "compare",
+   "a": "@sz.whole",
+   "b": "@sz.part"
+  }
+ ],
+ "studied_skip": "a namesake what-if: pieces of land carried to the country they are named after; no rule from the study page fits",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "cook",
+  "sec": 2.5,
+  "words": "*Wales* gets this?",
+  "tag": "New South Wales",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "tRe4YoMUV6w",
+    "views": 2500000,
+    "what": "the plan's demand Short: every country owning everything with its name"
+   }
+  ],
+  "pattern": "a world map with places moving to their namesakes; ours shows New South Wales mid-flight in the Welsh flag toward tiny Wales"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Every namesake flew home, New South Wales first. Who wins?",
+   "events": {
+    "places": {
+     "word": "Every"
+    },
+    "named": {
+     "word": "namesake"
+    },
+    "flew": {
+     "word": "flew"
+    },
+    "home": {
+     "word": "home"
+    },
+    "wales": {
+     "word": "Wales"
+    },
+    "first": {
+     "word": "first"
+    },
+    "wins": {
+     "word": "wins"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "close on Australia's south-east coast: New South Wales already lifting off in mid-air, a dashed arc rising off the frame to a big '?'",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "flew",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "places",
+      "what": "New South Wales rocks loose from Australia's coast"
+     },
+     {
+      "at": "named",
+      "what": "its outline traces round and the Welsh dragon flag fills it"
+     },
+     {
+      "at": "flew",
+      "what": "the piece lifts into the air"
+     },
+     {
+      "at": "home",
+      "what": "a dashed arc rises from it toward the top of the frame, the camera pulling back"
+     },
+     {
+      "at": "wales",
+      "what": "the NEW SOUTH WALES tag punches"
+     },
+     {
+      "at": "first",
+      "what": "Australia's label bounces as the hole opens"
+     },
+     {
+      "at": "wins",
+      "what": "a big question mark drops at the arc's end"
+     }
+    ],
+    "things": [
+     "New South Wales",
+     "dashed arc",
+     "question mark",
+     "Australia",
+     "world map"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "cook",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "It rips off Australia with Sydney aboard, and its landing is the biggest shock.",
+   "events": {
+    "rips": {
+     "word": "rips"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "sydney": {
+     "word": "Sydney"
+    },
+    "aboard": {
+     "word": "aboard"
+    },
+    "landing": {
+     "word": "landing"
+    },
+    "shock": {
+     "word": "shock"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Cook",
+    "place": "the same piece over Australia: New South Wales tearing free with Sydney's harbour on its coast, then hanging mid-arc over the Indian Ocean, its end a '?'",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sydney",
+      "size": "close"
+     },
+     {
+      "at": "landing",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rips",
+      "what": "the state tears loose, a dashed hole left in Australia's map"
+     },
+     {
+      "at": "australia",
+      "what": "Australia's label dims behind it"
+     },
+     {
+      "at": "sydney",
+      "what": "a SYDNEY sign and the harbour bridge ride on its coast"
+     },
+     {
+      "at": "aboard",
+      "what": "the piece lifts with the city on it"
+     },
+     {
+      "at": "landing",
+      "what": "it races along the arc and stops mid-air over the ocean"
+     },
+     {
+      "at": "shock",
+      "what": "the '?' at the arc's end swells"
+     }
+    ],
+    "things": [
+     "New South Wales",
+     "Sydney sign",
+     "harbour bridge",
+     "Australia",
+     "arc",
+     "question mark"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "mexico",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "New Mexico slides into Mexico, which ruled it until a war with the US.",
+   "events": {
+    "new": {
+     "word": "New"
+    },
+    "mexico": {
+     "word": "Mexico"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "ruled": {
+     "word": "ruled"
+    },
+    "war": {
+     "word": "war"
+    },
+    "us": {
+     "word": "US"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "MexicoBeat",
+    "place": "the US south-west: New Mexico's box shape breaking off the United States and sliding over the border into Mexico",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "slides",
+      "size": "close"
+     },
+     {
+      "at": "war",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "new",
+      "what": "the camera lands on the US-Mexico border"
+     },
+     {
+      "at": "mexico",
+      "what": "New Mexico's outline traces and lifts"
+     },
+     {
+      "at": "slides",
+      "what": "it slides south across the border, a dust trail behind"
+     },
+     {
+      "at": "ruled",
+      "what": "it settles into Mexico, filled with the Mexican flag"
+     },
+     {
+      "at": "war",
+      "what": "an old treaty scroll unrolls on the border"
+     },
+     {
+      "at": "us",
+      "what": "the US border line redraws itself north of it"
+     }
+    ],
+    "things": [
+     "New Mexico",
+     "US border",
+     "Mexico",
+     "Mexican flag",
+     "treaty scroll"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "scotia",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Nova Scotia means New Scotland, so it sails across the Atlantic to Scotland.",
+   "events": {
+    "nova": {
+     "word": "Nova"
+    },
+    "scotia": {
+     "word": "Scotia"
+    },
+    "means": {
+     "word": "means"
+    },
+    "sails": {
+     "word": "sails"
+    },
+    "atlantic": {
+     "word": "Atlantic"
+    },
+    "scotland": {
+     "word": "Scotland",
+     "nth": 2
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Scotia",
+    "place": "the North Atlantic: Nova Scotia breaking off Canada and sailing east like a ship toward Scotland",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "atlantic",
+      "size": "wide"
+     },
+     {
+      "at": "scotland",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nova",
+      "what": "Nova Scotia's outline traces on Canada's coast"
+     },
+     {
+      "at": "scotia",
+      "what": "a sign reads NEW SCOTLAND"
+     },
+     {
+      "at": "means",
+      "what": "the Saltire fills it"
+     },
+     {
+      "at": "sails",
+      "what": "it pushes off with a wake behind it"
+     },
+     {
+      "at": "atlantic",
+      "what": "waves roll under it across the ocean"
+     },
+     {
+      "at": "scotland",
+      "what": "it docks beside Scotland"
+     }
+    ],
+    "things": [
+     "Nova Scotia",
+     "Saltire",
+     "wake",
+     "Atlantic",
+     "Scotland"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "caledonia",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And New Caledonia flies in from the Pacific: Caledonia is Scotland's old Latin name. Scotland gets a tropical island.",
+   "events": {
+    "caledonia": {
+     "word": "Caledonia"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "latin": {
+     "word": "Latin"
+    },
+    "tropical": {
+     "word": "tropical"
+    },
+    "island": {
+     "word": "island"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Caledonia",
+    "place": "the South Pacific, then Scotland: the long island of New Caledonia flying across the world and landing by Scotland next to Nova Scotia",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "pacific",
+      "size": "wide"
+     },
+     {
+      "at": "latin",
+      "size": "medium"
+     },
+     {
+      "at": "tropical",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caledonia",
+      "what": "New Caledonia's long island traces"
+     },
+     {
+      "at": "pacific",
+      "what": "it flies off along a second arc over the Pacific"
+     },
+     {
+      "at": "latin",
+      "what": "a Roman stone tablet with CALEDONIA carved on it drops beside Scotland"
+     },
+     {
+      "at": "tropical",
+      "what": "palm trees and a reef sway on the island beside Scotland"
+     },
+     {
+      "at": "island",
+      "what": "the Saltire fills it"
+     }
+    ],
+    "things": [
+     "New Caledonia",
+     "arc",
+     "Roman tablet",
+     "Scotland",
+     "palm trees"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "guinea",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Then New Guinea lifts off: a Spanish sailor thought its people looked like Africa's Guinea coast, so Guinea gets it all.",
+   "events": {
+    "guinea": {
+     "word": "Guinea"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "spanish": {
+     "word": "Spanish"
+    },
+    "sailor": {
+     "word": "sailor"
+    },
+    "people": {
+     "word": "people"
+    },
+    "africas": {
+     "word": "Africa's"
+    },
+    "all": {
+     "word": "all"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "gets": {
+     "word": "gets"
+    },
+    "looked": {
+     "word": "looked"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "GuineaBeat",
+    "place": "the island of New Guinea north of Australia lifting off and flying west over the Indian Ocean to Guinea in West Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "lifts",
+      "size": "wide"
+     },
+     {
+      "at": "all",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "guinea",
+      "what": "New Guinea's outline traces, the biggest piece yet"
+     },
+     {
+      "at": "lifts",
+      "what": "it lifts off with a shadow beneath"
+     },
+     {
+      "at": "spanish",
+      "what": "a sailing ship with a Spanish flag crosses the frame"
+     },
+     {
+      "at": "sailor",
+      "what": "the ship's sailor points at the shore"
+     },
+     {
+      "at": "people",
+      "what": "GUINEA labels light up at both ends of the arc"
+     },
+     {
+      "at": "africas",
+      "what": "the camera swings west to Africa's coast"
+     },
+     {
+      "at": "all",
+      "what": "the whole island lands beside Guinea, dwarfing it"
+     },
+     {
+      "at": "coast",
+      "what": "West Africa's Guinea coast lights up in a gold line"
+     },
+     {
+      "at": "gets",
+      "what": "the island swoops down toward Guinea"
+     },
+     {
+      "at": "looked",
+      "what": "the sailor shades his eyes toward the shore"
+     }
+    ],
+    "things": [
+     "New Guinea",
+     "Spanish ship",
+     "sailor",
+     "Guinea",
+     "arc"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "georgia",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "But Georgia stays put: the US state is named after a British king, not the country.",
+   "events": {
+    "georgia": {
+     "word": "Georgia"
+    },
+    "stays": {
+     "word": "stays"
+    },
+    "state": {
+     "word": "state"
+    },
+    "british": {
+     "word": "British"
+    },
+    "king": {
+     "word": "king"
+    },
+    "country": {
+     "word": "country"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "GeorgiaBeat",
+    "place": "the US south-east: the state of Georgia shaking as if to lift, then held down by a crown-shaped weight",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "king",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "georgia",
+      "what": "Georgia's outline traces and starts to rise"
+     },
+     {
+      "at": "stays",
+      "what": "a big crown drops on it and pins it down"
+     },
+     {
+      "at": "state",
+      "what": "a label STATE OF GEORGIA writes on"
+     },
+     {
+      "at": "british",
+      "what": "a portrait frame of a king pops up"
+     },
+     {
+      "at": "king",
+      "what": "the crown glints and the state settles back"
+     },
+     {
+      "at": "country",
+      "what": "far off, the country of Georgia is crossed out of the arc"
+     }
+    ],
+    "things": [
+     "Georgia state",
+     "crown",
+     "king portrait",
+     "arc crossed out"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "columbus",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "And Colombia? It stays too, like British Columbia: both are named after Columbus.",
+   "events": {
+    "colombia": {
+     "word": "Colombia"
+    },
+    "stays": {
+     "word": "stays"
+    },
+    "british": {
+     "word": "British"
+    },
+    "columbia": {
+     "word": "Columbia"
+    },
+    "named": {
+     "word": "named"
+    },
+    "columbus": {
+     "word": "Columbus"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Columbus",
+    "place": "the Americas: Colombia in South America and British Columbia in Canada joined by a dashed line through a small sailing ship of Columbus between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "columbus",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "colombia",
+      "what": "Colombia's outline traces and shakes"
+     },
+     {
+      "at": "stays",
+      "what": "a stamp NOT A NAMESAKE slams across it and it settles"
+     },
+     {
+      "at": "british",
+      "what": "British Columbia's outline traces up north and stays"
+     },
+     {
+      "at": "columbia",
+      "what": "a dashed line joins the two"
+     },
+     {
+      "at": "named",
+      "what": "a portrait frame of a navigator pops up between them"
+     },
+     {
+      "at": "columbus",
+      "what": "Columbus's ship sails along the line between them"
+     }
+    ],
+    "things": [
+     "Colombia",
+     "British Columbia",
+     "dashed line",
+     "Columbus's ship",
+     "stamp"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "why",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "That leaves New South Wales. James Cook named that coast after Wales, so it lands there.",
+   "events": {
+    "leaves": {
+     "word": "leaves"
+    },
+    "james": {
+     "word": "James"
+    },
+    "cook": {
+     "word": "Cook"
+    },
+    "coast": {
+     "word": "coast"
+    },
+    "wales": {
+     "word": "Wales",
+     "nth": 2
+    },
+    "lands": {
+     "word": "lands"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Why",
+    "place": "back over the Indian Ocean to New South Wales still hanging mid-arc, then its flight to Britain's west coast, an explorer in a tricorn hat on its shore",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "cook",
+      "size": "medium"
+     },
+     {
+      "at": "lands",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "leaves",
+      "what": "the camera finds New South Wales still hanging mid-air under its '?'"
+     },
+     {
+      "at": "james",
+      "what": "an explorer in a tricorn hat stands on its coast"
+     },
+     {
+      "at": "cook",
+      "what": "a COOK name tag pops beside him"
+     },
+     {
+      "at": "coast",
+      "what": "the coastline of the piece traces in white"
+     },
+     {
+      "at": "wales",
+      "what": "the '?' at the arc's end turns into WALES"
+     },
+     {
+      "at": "lands",
+      "what": "the piece lands beside Wales with a thud and dust, the dragon flag filling it"
+     }
+    ],
+    "things": [
+     "New South Wales",
+     "James Cook",
+     "arc",
+     "Wales",
+     "Welsh flag"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "wales",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "And tiny Wales wins: its new land is {gap_ratio} its own size, and Sydney, Australia's biggest city, is now Welsh.",
+   "events": {
+    "tiny": {
+     "word": "tiny"
+    },
+    "wales": {
+     "word": "Wales"
+    },
+    "wins": {
+     "word": "wins"
+    },
+    "own": {
+     "word": "own"
+    },
+    "sydney": {
+     "word": "Sydney"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "welsh": {
+     "word": "Welsh"
+    },
+    "new": {
+     "word": "new"
+    },
+    "land": {
+     "word": "land"
+    },
+    "city": {
+     "word": "city"
+    },
+    "is": {
+     "word": "is"
+    },
+    "its": {
+     "word": "its",
+     "nth": 2
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "WalesBeat",
+    "place": "close on Wales with New South Wales beside it in the dragon flag, Sydney's skyline and harbour standing on the new land",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sydney",
+      "size": "close"
+     },
+     {
+      "at": "welsh",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tiny",
+      "what": "Wales outlined small next to the huge new land"
+     },
+     {
+      "at": "wales",
+      "what": "a podium rises and Wales jumps on it"
+     },
+     {
+      "at": "wins",
+      "what": "the dragon flag waves across both"
+     },
+     {
+      "at": "own",
+      "what": "a sign on the podium shows the times-bigger figure"
+     },
+     {
+      "at": "sydney",
+      "what": "Sydney's skyline and harbour bridge rise on its coast"
+     },
+     {
+      "at": "biggest",
+      "what": "a sign BIGGEST CITY swings down"
+     },
+     {
+      "at": "welsh",
+      "what": "a CROESO sign swings onto the harbour bridge"
+     },
+     {
+      "at": "new",
+      "what": "New South Wales lifts and glows beside Wales"
+     },
+     {
+      "at": "land",
+      "what": "a white outline traces round the new land"
+     },
+     {
+      "at": "city",
+      "what": "the harbour bridge lights come on"
+     },
+     {
+      "at": "is",
+      "what": "the sign with the times-bigger figure drops in"
+     },
+     {
+      "at": "its",
+      "what": "little Wales's outline pulses beside the new land"
+     }
+    ],
+    "things": [
+     "Wales",
+     "New South Wales",
+     "podium",
+     "Sydney skyline",
+     "sign"
+    ],
+    "fig": {
+     "ratio": "{gap_ratio}"
+    },
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "All from one name: watch New South Wales take off again.",
+   "events": {
+    "all": {
+     "word": "All"
+    },
+    "name": {
+     "word": "name"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "wales": {
+     "word": "Wales"
+    },
+    "take": {
+     "word": "take"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "back to Australia's south-east coast: New South Wales flying back home along the arc and settling, ready to lift off again",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "take",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "all",
+      "what": "the piece flies back along the arc"
+     },
+     {
+      "at": "name",
+      "what": "the NEW SOUTH WALES tag writes on again"
+     },
+     {
+      "at": "watch",
+      "what": "it settles into Australia's coast"
+     },
+     {
+      "at": "wales",
+      "what": "the arc's end becomes a '?' again"
+     },
+     {
+      "at": "take",
+      "what": "it rocks loose once more"
+     },
+     {
+      "at": "again",
+      "what": "it lifts into the air, the frame matching the first"
+     },
+     {
+      "at": "name",
+      "what": "the NEW SOUTH WALES label punches as it lands"
+     }
+    ],
+    "things": [
+     "New South Wales",
+     "arc",
+     "Australia",
+     "question mark"
+    ],
+    "fig": {},
+    "moment": "none: pieces of land are carried across the map; no coast or sea changes shape"
+   }
+  }
+ ],
+ "narrator": "bf_isabella"
+}
