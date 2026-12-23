@@ -158,6 +158,9 @@ def early_stops(entries: list[dict], root: Path = ROOT) -> dict[str, str]:
     except (OSError, ValueError):
         return {}
     views = {v.get("id"): v.get("views48h") for v in stats if isinstance(v, dict)}
+    from . import results   # a Short that did well as a Reel is not a reason to pause its format (generator/results.py)
+    if (rb := results.channel_base(root, stats))["two"]:
+        views = {v.get("id"): results.equivalent_views(v, rb) for v in stats if isinstance(v, dict)}
     override = {f["id"] for f in _all(root) if f.get("earlyStopOverride")}
     by: dict[str, list] = {}
     for e in entries:

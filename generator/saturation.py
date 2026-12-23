@@ -66,23 +66,17 @@ def fresh(v: dict | None, today: str) -> dict | None:
 
 
 def our_median(root: Path = ROOT, fmt: str = "short") -> float | None:
-    """Our channel's median 48 h views (the public counter's when Analytics hasn't one yet); a long topic uses our
-    long videos once MIN_LONGS are measured, else our Shorts."""
-    path = cpath(root, "metrics/videos.json")
-    try:
-        vids = json.loads(path.read_text(encoding="utf-8")).get("videos", []) if path.is_file() else []
-    except (OSError, ValueError):
-        return None
+    """Our channel's median result as 48 h views: YouTube's (the public counter's when Analytics hasn't one yet, the
+    total once a video is 48 h old), and YouTube and Facebook together as YouTube-equivalent views once Facebook counts
+    for the channel (generator/results.py); a long topic uses our long videos once MIN_LONGS are measured, else our
+    Shorts."""
+    from . import results
+    vids = results.load(root)
 
     def views(f: str) -> list[float]:
-        out = []
-        for v in vids:
-            if v.get("format", "short") != f:
-                continue
-            x = next((v[k] for k in ("views48h", "views48hLive") if isinstance(v.get(k), (int, float))), None)
-            if x is not None:
-                out.append(float(x))
-        return out
+        mine = [v for v in vids if v.get("format", "short") == f]
+        b = results.channel_base(root, mine, fmt=None)
+        return [float(x) for v in mine if (x := results.equivalent_views(v, b)) is not None]
     longs = views("long") if fmt == "long" else []
     xs = longs if len(longs) >= MIN_LONGS else views("short")
     return statistics.median(xs) if xs else None

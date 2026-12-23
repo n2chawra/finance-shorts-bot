@@ -112,6 +112,10 @@ BIG_CHANNEL_PENALTY = -0.6                           # fewer views than the chan
 #                         GATE_FAIL (the same rough size as log10 views, so other parts weigh as before); no breakout
 #   "categoryWeight": x   our own results per topic category count x instead of CATEGORY_WEIGHT
 #   "likes": true          our like rate per category is a small part too (topicfit has it per facet value)
+#   "shownOnly": true      a Short YouTube never showed (under results.YT_MIN_SHOWN views) is no result at all, also
+#                         while the channel has no Facebook numbers (Naksha Bharat: Longwa's 3 views)
+#   "reach": true          topic fit also learns each facet value's effect on views (YouTube and Facebook together,
+#                         generator/results.py); false turns it off; unset, the vocabularies in topicfit.REACH_VOCABS
 #   "requireFacets": true  a Short's plan carries its topic's facets, so topic fit learns from every Short
 #                         (owner, 2026-12-05: "don't make it a hard rule": what works is learned, not fixed)
 #   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made (no channel uses it)
@@ -198,8 +202,15 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
             recent[s] = recent.get(s, 0) + 1
     path = cpath(root, "metrics/videos.json")
     vids = json.loads(path.read_text(encoding="utf-8")).get("videos", []) if path.is_file() else []
+    # how a Short did is its result on YouTube and Facebook together, as YouTube-equivalent views (owner, 2026-12-23;
+    # generator/results.py): the YouTube number itself until Facebook counts for the channel. A Short YouTube never
+    # showed says nothing about stayed to watch (Longwa: 3 views, "98% stayed").
+    from . import results
+    rb = results.channel_base(root, vids)
     vids = [v for v in vids if v.get("format", "short") == "short" and v.get("id") in stories]
-    measured = [(v["id"], _views48(v), v.get("stayed") if isinstance(v.get("stayed"), (int, float)) else None) for v in vids]
+    measured = [(v["id"], results.equivalent_views(v, rb),
+                 v.get("stayed") if isinstance(v.get("stayed"), (int, float)) and not results.unseen_on_youtube(v) else None)
+                for v in vids]
     from . import saturation
     crowds = {e["id"]: saturation.group(e.get("crowd")) for e in entries if e.get("id")}
     from . import topicfit
@@ -696,7 +707,8 @@ def for_state(entries: list[dict], today: str, blocked: list[str], allowed: list
     crowd = saturation.load(root)
     keys = ("id", "title", "category", "kind", "priority", "templates", "angle", "why_now", "facts", "verify",
             "expires", "format", "outline", "sources", "reach", "reach_reason", "stories", "currency", "demand", "hook", "maths",
-            "from_short", "pin", "opportunity", "oddity")   # a long topic names the Short it expands (Scout, 2026-11-05)
+            "from_short", "pin", "opportunity", "oddity",   # a long topic names the Short it expands (Scout, 2026-11-05)
+            "card", "predicted")   # research's five answers and its prediction (generator/shortlist.py, 2026-12-23)
     return {
         "topics": [{**{k: t.get(k) for k in keys}, "score": score(t, today, ctx), "why_score": score_parts(t, today, ctx),
                     "facets": t.get("facets"), "why_fit": topicfit.part(t.get("facets"), ctx.get("fit"))[1] or None,

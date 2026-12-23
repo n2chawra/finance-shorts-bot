@@ -9,7 +9,8 @@ starts from it, looks at the top candidates' pictures and hooks, and writes
 
 The parts (each shown, so the editor can disagree with a reason):
   tier      big-money formats first (generator/formats.py): every 1K+ Short so far was one
-  ours      how its story, shape and hook style did for us (improvement/evaluate.py, 48 h views)
+  ours      how its story, shape and hook style did for us (improvement/evaluate.py, 48 h views; YouTube and
+            Facebook together once Facebook counts for the channel, generator/results.py)
   taste     the owner's picks and stales of the same story or shape (generator/feedback.py)
   quality   motion score, craft problems and how many retries the checks needed
   length    inside the settings' range
@@ -53,7 +54,9 @@ def _attribute_scores(root: Path, fmt: str) -> dict[str, float]:
     """{"story:<id>": log2 relative 48 h views, ...} from improvement/evaluate.py's attribute ranking."""
     try:
         from improvement import evaluate
-        rows = evaluate.report(root)["attributes"].get(fmt, [])
+        rows = _combined_attributes(root, fmt)
+        if rows is None:
+            rows = evaluate.report(root)["attributes"].get(fmt, [])
     except Exception:   # the editor still ranks without our numbers
         return {}
     by = {"story": "story", "shape": "shape", "hook style": "hookStyle"}
@@ -62,6 +65,23 @@ def _attribute_scores(root: Path, fmt: str) -> dict[str, float]:
         if r.get("by") in by and r.get("n", 0) >= 2 and r.get("relative"):
             out[f"{by[r['by']]}:{r['value']}"] = max(-1.0, min(1.0, math.log2(r["relative"])))
     return out
+
+
+def _combined_attributes(root: Path, fmt: str) -> list[dict] | None:
+    """The same attribute ranking on each Short's result on YouTube and Facebook together (generator/results.py), as
+    YouTube-equivalent 48 h views; None while Facebook doesn't count for the channel (the evaluator's own ranking is
+    used, as before) and for long videos, which have no Reel."""
+    from improvement import evaluate
+    from . import results, variety
+    if fmt != "short":
+        return None
+    vids = [v for v in results.load(root) if v.get("format", "short") == "short"]
+    b = results.channel_base(root, vids)
+    if not (b["two"] or b["strict"]):
+        return None
+    vids = [{**v, "views48h": results.equivalent_views(v, b)} for v in vids]
+    hist = history.load(root)
+    return evaluate.attributes(vids, {e["id"]: variety.story_of(e) for e in hist}, {e["id"]: e.get("shape") for e in hist})
 
 
 def score(vid: str, root: Path = ROOT, attrs: dict | None = None, taste: dict | None = None, now: datetime | None = None,
