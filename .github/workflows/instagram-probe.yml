@@ -1,0 +1,39 @@
+# By hand: why Instagram refuses a Short (workers/instagram-probe.ts). Uploads it several ways, publishes nothing.
+name: Instagram probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "The channel's slug"
+        default: "india-maps"
+      ids:
+        description: "Shorts to try, comma separated"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: workers
+    env:
+      FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PROBE_SLUG: ${{ inputs.slug }}
+      PROBE_IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/package-lock.json
+      - run: npm ci
+      - run: npm run generate
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: npx tsx instagram-probe.ts
