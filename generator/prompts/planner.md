@@ -108,7 +108,8 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
    **A channel whose formats carry `mix`** (owner, 2026-12-08; the geography channel) uses the mix rule
    instead: each format has a share of every 14 Shorts, and `state.formats_due` lists the formats under
    quota, most behind first. Take the first one that has a usable feed topic (check-plan fails a format
-   over its quota). Group caps over the last 14 Shorts: `group: "war"` at most 3, `group: "trial"` at most 1.
+   over its quota). `state.next_up.picks[0]` is that story with a topic every rule lets through (an over-quota format
+   may fill the slot when no format under quota can be told now); empty picks: routine.md section 2 says how to fill it. Group caps over the last 14 Shorts: `group: "war"` at most 3, `group: "trial"` at most 1.
    A format marked `retired` is never planned. A format's `length` ([min, max] s) is this Short's length
    band (it wins over the channel's length setting): pass it to the writer. A format's `rules` paragraph
    binds the plan and the script like the profile.

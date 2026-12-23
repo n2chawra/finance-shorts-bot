@@ -808,7 +808,7 @@ def visible_problems(plan: dict, root: Path = ROOT, fmt: str = "short") -> list[
     topic = plan.get("topic") if isinstance(plan.get("topic"), dict) else {}
     vis = (topic.get("facets") or {}).get("visible") if isinstance(topic.get("facets"), dict) else None
     if vis is None:
-        return ["plan.topic.facets.visible is missing: copy the feed topic's facets (and oddity) into plan.topic; "
+        return ["plan.topic.facets.visible is missing: copy the feed topic's facets (and oddity) into plan.topic, or set them yourself when it has none; "
                 'visible is "motion" when the payoff is something visibly moving, "signal" when it is invisible']
     if invisible(topic, fmt, conf):
         return [f"plan topic can't be made as a Short: {INVISIBLE}"]

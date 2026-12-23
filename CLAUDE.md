@@ -144,6 +144,9 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   `what_if_swap` 3, `india_and_world` 3, `borders_strategy` 2, `size_battle` 2; Kaise Chalta Hai `how_it_works` 6,
   `famous_inside` 5 (landmarks and famous Indian brand factories), `defence_inside` 2 (inside view only), `film_vs_real` 1. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
   checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
+  **A slot is never lost to the mix or the feed** (owner, 2026-12-23): the mix only holds a slot for a format whose topic
+  passes every other rule now (`generator/run.py` `stories_now`), else an over-quota format fills it; `state.next_up` dry-runs
+  the next 6 videos, research closes its `gap` at night and a video run fills an empty feed itself instead of stopping.
   `mixSince` counts only Shorts from a date; `earlyStop` pauses a format whose first 3 Shorts since then all
   stay under 700 views at 48 h (owner: "I don't want my views to go down"); `earlyStopOverride` on a format resumes it
   (set on every kept format since 2026-12-21).

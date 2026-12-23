@@ -324,6 +324,8 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         # the mix (owner, 2026-12-08): a channel whose formats carry `mix` fills the most-behind format first
         **({"formats_due": formats.due(entries, root, fmt, open_short_stories(entries, root, fmt))}
            if formats.has_mix(root, fmt) else {}),
+        # the next videos the feed can really make, and the gap to fill when it runs dry (2026-12-23, never a gap)
+        **({"next_up": next_up(entries, root, fmt)} if promos is None else {}),
         # long formats in turn (formats.json `longRotation`): the first `due` row is the next long video's format
         **({"long_formats_due": long_due} if long_due else {}),
         **({"long_stop": long_stop} if long_stop else {}),
@@ -438,12 +440,9 @@ def long_narrator(current: str | None, previous: str | None, earlier: list[dict]
 def long_plan_problems(plan: dict, entries: list[dict], root: Path = ROOT) -> list[str]:
     """A long plan on a channel with `longRotation` / `longStop` (formats.json): its format is due in the rotation, its
     topic and angle weren't killed by the stop rule, and long videos aren't paused."""
-    today = history.ist_day(history.now().isoformat())
-    feed = [t for t in topics.of_format(topics.load(root, "long"), "long")
-            if topics.why_unavailable(t, entries, today) is None and topics.blocked_reason(t, today, "long", root) is None]
     stop = formats.long_stop(entries, root, history.now())
     killed = stop["killed"] if stop else []
-    open_stories = {s for t in feed if not formats.killed_like(t, killed, root) for s in t.get("stories") or []}
+    open_stories = {s for t in open_topics(entries, root, "long") for s in stories_now(t, entries, root, "long")}
     out = formats.long_rotation_problems(plan, entries, root, open_stories)
     if stop:
         feed_id = (plan.get("topic") or {}).get("feed_id")
@@ -457,15 +456,88 @@ def long_plan_problems(plan: dict, entries: list[dict], root: Path = ROOT) -> li
     return out
 
 
-def open_short_stories(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> set[str]:
-    """The formats the Shorts feed has a usable topic for (open, not too close to an earlier video, not blocked, inside a
-    mix format's lanes), so the mix rule never waits on a format whose feed is empty (2026-12-21, never a gap)."""
+def open_topics(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> list[dict]:
+    """The feed's topics that are open apart from today's variety rules, best first (the order `state` shows)."""
     today = history.ist_day(history.now().isoformat())
     everything = topics._all_entries(root)
-    return {s for t in topics.of_format(topics.load(root, fmt), fmt)
-            if topics.why_unavailable(t, entries, today) is None and topics.too_close(t, everything, today) is None
-            and topics.blocked_reason(t, today, fmt, root) is None and formats.topic_open(t, root, fmt)
-            for s in t.get("stories") or []}
+    ctx = topics.context(entries, root)
+    stop = formats.long_stop(entries, root, history.now()) if fmt == "long" else None
+    out = [t for t in topics.of_format(topics.load(root, fmt), fmt)
+           if topics.why_unavailable(t, entries, today) is None and topics.too_close(t, everything, today) is None
+           and topics.blocked_reason(t, today, fmt, root) is None and formats.topic_open(t, root, fmt)
+           and not (stop and formats.killed_like(t, stop["killed"], root))]
+    return sorted(out, key=lambda t: (not topics.is_urgent(t, today), topics.pin_of(t), -topics.score(t, today, ctx)))
+
+
+def _told_rules(story: str, entries: list[dict]) -> bool:
+    """variety's story rules refuse it now: told in the last video(s), or over the projection share."""
+    return (story in [variety.story_of(e) for e in entries[-variety.STORY_WINDOW:]]
+            or (story in variety.PROJECTION and bool(variety.story_problems(story, entries))))
+
+
+def stories_now(topic: dict, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> set[str]:
+    """The formats an open topic can be told in **right now**: check-plan's variety rules on the topic itself (its
+    category in the last videos, its format told last, its reach's quota, a format's lanes). The mix rule reads this, so
+    it never holds a slot for a format that another rule refuses (2026-12-23, Naksha Bharat: the two formats under quota
+    had only topics in a category of the last 3 videos, the over-quota ones had eight usable topics, and the second
+    Short was never made)."""
+    if topic.get("category") in variety.blocked_categories(entries):
+        return set()
+    if topic.get("reach") == "local" and not reach.for_state(
+            entries, history.ist_day(history.now().isoformat()), fmt, pack.load(root=root).get("homeCountry"))["local_allowed"]:
+        return set()
+    return {s for s in topic.get("stories") or []
+            if not _told_rules(s, entries) and formats.topic_open({**topic, "stories": [s]}, root, fmt)}
+
+
+def open_short_stories(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> set[str]:
+    """The formats the Shorts feed has a topic for that every other rule lets through now, so the mix rule never waits on
+    a format nobody can tell (2026-12-21 an empty feed; 2026-12-23 a blocked category or a repeated format)."""
+    return {s for t in open_topics(entries, root, fmt) for s in stories_now(t, entries, root, fmt)}
+
+
+LOOK_AHEAD = 6     # Shorts planned ahead on paper: three days at two a day, so research has nights to fill a gap
+
+
+def next_up(entries: list[dict], root: Path = ROOT, fmt: str = "short", n: int = LOOK_AHEAD) -> dict:
+    """The next `n` videos the feed can really make, in order, by the rules check-plan uses (a dry run: each pick joins a
+    copy of the history before the next one). `picks[0]` is a story and topic that no mix, category or repeat rule refuses.
+    Fewer than `n` picks: `gap` says which formats need a topic and which categories it can't be in, so research fills it
+    the night before, and a video run fills it on the spot instead of skipping its slot."""
+    entries = list(entries)
+    left = open_topics(entries, root, fmt)
+    mixed = formats.has_mix(root, fmt)
+    picks: list[dict] = []
+    gap = None
+    while len(picks) < n:
+        told = [(t, stories_now(t, entries, root, fmt)) for t in left]
+        can = {s for _, ss in told for s in ss}
+        if mixed:
+            rows = [r for r in formats.due(entries, root, fmt, can) if not r["blocked"]]
+            order = [r["id"] for r in rows]
+        elif rows := formats.long_due(entries, root, can) if fmt == "long" else []:
+            due = [r["id"] for r in rows if r["due"]]
+            order = due if can & set(due) else [r["id"] for r in rows]
+        else:
+            order = formats.ids(root, fmt)
+        if mixed or rows:
+            pick = next(((t, s) for s in order for t, ss in told if s in ss), None)
+        else:       # no mix and no rotation: the best topic whose format may be told
+            pick = next(((t, next(s for s in t["stories"] if s in ss)) for t, ss in told if ss), None)
+        if pick is None:
+            if mixed and not order:      # every quota is full: any format with a share may take a new topic
+                order = [r["id"] for r in formats.due(entries, root, fmt) if r["mix"] and r["why"].startswith("told ")]
+            gap = {"after": len(picks), "formats": [s for s in order if not _told_rules(s, entries)] or order,
+                   "not_categories": variety.blocked_categories(entries),
+                   "why": f"after {len(picks)} more the feed has no topic that every rule lets through"}
+            break
+        topic, story = pick
+        picks.append({"story": story, "feed_id": topic["id"], "title": topic.get("title"), "category": topic.get("category")})
+        left = [t for t in left if t["id"] != topic["id"]
+                and variety.similarity(t.get("title", ""), topic.get("title", "")) <= variety.DUPLICATE_SIMILARITY]
+        entries.append({"id": f"next-{len(picks)}", "format": fmt, "story": story, "created_at": history.now().isoformat(),
+                        "topic": {k: topic.get(k) for k in ("title", "category", "reach")}})
+    return {"picks": picks, "gap": gap}
 
 
 def check_plan(vid: str, root: Path = ROOT) -> list[str]:

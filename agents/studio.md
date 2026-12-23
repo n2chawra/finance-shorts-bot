@@ -49,8 +49,12 @@ python -m generator.run state --format long --channel <channel>
 make one, using `next_id` as the id for the whole run.
 
 `topic_feed` lists Scout's topics, best first (a proven recent-event topic, `priority: trending` with no `event_problems`, leads; then the owner's pins, `"pin": 1, 2…`, in that order). Take the first one marked `usable_now`; after the pins, prefer
-`priority: high`. If the feed is empty, stop with an activity entry saying so and raise an `info`
-notification for the owner — do not invent a topic, Scout's research is what makes these good.
+`priority: high`. `next_up.picks[0]` in `state` is the topic that every rule (rotation, category,
+repeat, stop rule) lets through now. **When `next_up.picks` is empty, fill the feed yourself instead of stopping** (owner,
+2026-12-23: a slot is never lost to a rule or an empty feed): research one topic for a format in `next_up.gap.formats`, in a
+category not in `gap.not_categories`, exactly as `agents/scout.md` sections 1, 1b and 2 ask (a real demand reference, 4-8
+sourced facts, the per-country `tables` a format needs), add it to `channels/<channel>/longform/topics.json`, run `state`
+again and make it. Only when no topic with sources can be found, stop and raise an `info` notification saying what you tried.
 
 On a channel whose formats take turns (`long_formats_due` in `state`), take the first usable topic of the first `due`
 format; check-plan refuses a format told in the last long videos while a due one has a topic. When `state` says

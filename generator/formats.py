@@ -208,7 +208,8 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short",
                "deficit": round(mix - count, 2), "blocked": bool(why), "why": "; ".join(why)}
         if open_stories is not None and not why and f["id"] not in open_stories:
             row["no_topic"] = True
-            row["why"] = "no usable topic in the feed yet (research fills it); tell the next due format meanwhile"
+            row["why"] = ("no topic can be told in it now (none in the feed, its category is in the last videos, or it was "
+                          "told last); tell the next format meanwhile")
         row["_quota_only"] = mix > 0 and len(why) == 1 and why[0].startswith("told ")
         out.append(row)
     # never a gap (2026-12-21): when no unblocked format has a usable topic, a format with a mix share that is only

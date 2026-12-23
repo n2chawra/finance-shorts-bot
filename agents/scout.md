@@ -97,7 +97,8 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 `state --format long` may show `long_formats_due` (the long formats take turns: one of each in a week of three) and
 `long_stop` (`generator/formats.py`); since 2026-12-21 geography alternates two (`long_elimination`, `long_world_rule`)
 and its pause is off (owner: 2 a week go on), while a kill still holds. Keep at least one usable topic for **every** format in the rotation, the next
-`due` one first: a due format with `open_topic: false` is tonight's first job. Never add a topic that repeats a
+`due` one first: a due format with `open_topic: false` is tonight's first job. `next_up` dry-runs the next long videos by
+check-plan's own rules: when it has a `gap` within the week's videos, close it first (`gap.formats`, not in `gap.not_categories`). Never add a topic that repeats a
 `long_stop.killed` video's format and angle (its topic shows `blocked_by` "killed by the long stop rule"; check-plan
 refuses it): mark that feed topic `"status": "rejected"` with the reason, and say in the report which angle died and
 what you tried instead. When `long_stop.paused` is true, add no topics; report it (the owner was notified once).

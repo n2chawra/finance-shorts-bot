@@ -130,6 +130,11 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    part ranks a dead pile low (nothing is blocked). Give every
    new topic a `subject`: the 1-3 words that name its story in any title (`["Colgan", "3407"]`, `["Tamagotchi"]`), so
    the count matches the right videos.
+2c-1. **The next days' Shorts come first** (owner, 2026-12-23: a slot was lost because every topic of the formats under quota
+   sat in a category of the last 3 videos). `state.next_up` is a dry run of the next 6 Shorts by check-plan's own rules.
+   When it has a `gap`, tonight's first topics close it: a format in `gap.formats`, in a category not in
+   `gap.not_categories`; run `state` again after adding them until `gap` is null. Keep each format's open topics in at
+   least two honest categories where its subjects differ, so one category in the last 3 videos never locks the format.
 2d. **A channel whose formats carry `mix`** (owner, 2026-12-08: the geography channel; 2026-12-09: How Tech
    Works too): fill the feed by `state.formats_due`'s deficits. Each night add topics for the most-behind
    formats first, then the rest of every format in `formats.json` with a `mix` above 0 that is not `retired`

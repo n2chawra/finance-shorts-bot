@@ -94,6 +94,15 @@ Follow `generator/prompts/planner.md`. Use the id from `next_id` for the whole r
 its `length` is the Short's length band for every later step (writer, render, QA), and a plan with
 `topic.conflict` goes through the fact reviewer's neutrality check (fact_reviewer.md, item 7).
 
+**A slot is never skipped because of the mix, a quota, a category or the feed** (owner, 2026-12-23, after Naksha Bharat
+made one Short of two). `state.next_up.picks` lists the next Shorts the feed can really make: `picks[0]` is a story and
+topic that no mix, category or repeat rule refuses. When your own choice is refused for one of those reasons, take
+`picks[0]` and fix only what check-plan still names (style, title, hook, stakes). When `picks` is empty, **fill the feed
+yourself**: research one topic for a format in `next_up.gap.formats`, in a category not in `gap.not_categories`, by
+`agents/research.md` sections 2b, 2d and 4 (real demand reference, 3-6 sourced facts with URLs, facets), add it to
+`channels/<channel>/research/topics.json`, run `state` again and plan it. Never change `formats.json` (the mix, a quota,
+`mixSince`) to get a plan through, and never end the run with "no format can be planned".
+
 **A promo channel** (`state` has a `promo` block; owner, 2026-11-25): every Short promotes one of the channel's long
 videos (the planner's "A promo channel" section and the channel's recipe). Read that long video's `script.json` and its
 beat code in `remotion/src/videos/<L-id>/` before writing: the facts, places and vehicle are the long video's, cut to
