@@ -1,0 +1,45 @@
+{
+  "agent": "improver",
+  "day": "2026-12-23",
+  "startedAt": "2026-12-23T15:48:03Z",
+  "finishedAt": "2026-12-23T15:50:58Z",
+  "summary": "Every active channel is strict, so no weekly-loop or category work. Fixed a real bug in the number check (a Hindi event word before a danda was found but counted said 0 times, failing today's Kaise Chalta Hai v-20261223-72), and routed two more common 'other' notes (sfx kind, a model with no reviewer's score) to a fix in the failures report and the writers' checklist.",
+  "decision": "acted",
+  "why": "No experiment matured (none running on the active channels; Disaster Desk's dd-long-title-3d has 2 of 4 long videos a side). No owner notes for the improver, no unbuilt study rules, no new adopt proposals. The failures report's 'other' kinds held three fixable notes: Kaise Chalta Hai's 'the word ... is said 0 time(s)' (word_count stripped only ASCII punctuation while the event lookup also strips ।, curly quotes and …), Naksha Bharat's sfx kind list (14 videos' 'other number check'), and Kaise Chalta Hai's 'models: `score` must be the reviewer's 1 to 10' (16 videos' 'other render').",
+  "findings": [
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "Geography, How Tech, Naksha Bharat and Kaise Chalta Hai: formats.json strict since 21 Dec; no Shorts experiment running. Disaster Desk (paused): dd-long-title-3d waits, 2 of 4 long a side. Craze & Crash paused."
+    },
+    {
+      "title": "Impact, week of 14 Dec",
+      "detail": "Geography 10 Shorts, median 1,016 views at 48 h, 0.493 stayed; How Tech 9, median 298, 0.600; Naksha Bharat 10, median 1,036, 0.622; Kaise Chalta Hai 10, median 1,203, 0.516."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Top kinds: story-spine notes (every channel, 13-22 videos), picture gaps, camera variety, empty frames; each already has advice. Three fixable kinds sat in 'other'."
+    },
+    {
+      "title": "Health",
+      "detail": "All four active channels are red on an empty or near-empty queue (video runs, not the improver's lane)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Event word counts match like event lookups (all channels, Hindi especially)",
+      "detail": "renderer/timeline/build.py word_count now uses bare_word, so 'चौड़ी।' counts once (it failed v-20261223-72 with 'said 0 time(s)'); also fixes the repeated-word lint. Test in renderer/tests/test_event_time.py.",
+      "branch": "agent/improver/2026-12-23"
+    },
+    {
+      "title": "A model with no score says the next step",
+      "detail": "generator/models.py: instead of '`score` must be the reviewer's 1 to 10' the note says to have a fresh model reviewer score its sheet before any still renders.",
+      "branch": "agent/improver/2026-12-23"
+    },
+    {
+      "title": "Failures report and checklist: sfx kinds, nth counts, models before stills",
+      "detail": "generator/failures.py routes the three notes to a fix; generator/prompts/checklist.md adds the line. Tests in generator/tests/test_failures_kinds.py.",
+      "branch": "agent/improver/2026-12-23"
+    }
+  ],
+  "nextCheck": "2026-12-24"
+}
