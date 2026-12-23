@@ -1,0 +1,8 @@
+- 2026-12-24 · hit · v-20261220-22 · 2026-12-16-asml-stage-32g · had: the most famous chip machine (ASML) and one violent motion you can see in frame 0 (a holder slammed end to end at 32g); a "why does it" question, not a how-it-works lecture; carried by Facebook (yt 1,101 · fb 5,456)
+- 2026-12-24 · hit · v-20261217-22 · 2026-12-17-koenigsegg-one-gear · had: a famous hypercar name plus an impossible-sounding claim (no gearbox) that a car fan has wondered about; strong on YouTube (yt 2,098 · fb 210)
+- 2026-12-24 · hit · v-20261214-22 · 2026-12-09-ibm-ramac-50-disks · had: a known brand's first-ever machine and an absurd sight in frame 0 (50 pizza-sized disks, one arm); odd scale against today's tiny drive (yt 1,505 · fb 753)
+- 2026-12-24 · flop · v-20261213-21 · 2026-12-12-perseverance-sky-crane · lacked: a fresh question (sky crane told for five years by NASA and every big channel); known name did not save a retold story (yt 226)
+- 2026-12-24 · flop · v-20261211-22 · 2026-12-09-hovertravel-solent · lacked: a known name (Hovertravel is a local ferry firm nobody abroad searches); the hovercraft itself is no surprise (yt 305)
+- 2026-12-24 · flop · v-20261210-22 · 2026-12-04-plane-toilet-vacuum · lacked: a named famous machine (generic "a Boeing toilet"); the payoff (vacuum) is a known fact, so nobody wondered (yt 335)
+- 2026-12-24 · flop · v-20261210-21 · 2026-12-10-dualsense-trigger-motor · lacked: a visible payoff in frame 0 (a hidden motor inside a trigger is too small to read); gadget_inside on a part nobody has wondered about (yt 367)
+- 2026-12-24 · flop · v-20261209-22 · 2026-12-09-airbag-30ms · lacked: a named machine (any steering wheel) and a fresh question; airbag cutaways are a crowded generic topic (yt 486)
