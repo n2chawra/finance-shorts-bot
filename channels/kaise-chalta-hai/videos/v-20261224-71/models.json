@@ -1,0 +1,75 @@
+{
+  "models": [
+    {
+      "name": "Narendra Modi Stadium, the whole bowl with its spoked-wheel cable roof",
+      "component": "ModelStadium",
+      "kit": [
+        "remotion/src/three/daylight/motera.tsx"
+      ],
+      "references": [
+        "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
+        "https://www.constructionworld.in/latest-construction-technology/Building-worlds-largest-cricket-stadium-/25891",
+        "https://commons.wikimedia.org/wiki/Category:Narendra_Modi_Stadium"
+      ],
+      "parts": [
+        "oval bowl of three tiers of stands",
+        "seat rows in blue and orange blocks",
+        "vomitory entrances between seat blocks",
+        "outer steel compression ring (perimeter truss) round the whole bowl",
+        "steel V-shaped columns under the outer ring",
+        "radial steel cables like a wheel's spokes",
+        "inner tension ring of cables over the inner edge",
+        "translucent PTFE membrane between the rings",
+        "floodlight rows along the inner edge",
+        "outfield grass with mowing stripes",
+        "pitch square and boundary rope",
+        "sight screens",
+        "pavilion glazing band",
+        "access ramps and stair cores outside the bowl",
+        "plaza and car park around the stadium"
+      ],
+      "score": 8,
+      "problems": [
+        "outfield, plaza and car parks are still clean: cars read as dot arrays and the plaza is one flat tone; paving joints, road markings and entry gates would lift the wide shots",
+        "the membrane reads only faintly translucent in the whole-bowl views; the inner edge of the roof could show more light through the PTFE and the cable shadows on it"
+      ]
+    },
+    {
+      "name": "One roof sector: outer ring truss on V columns, radial cables, inner cable ring, membrane, stand below",
+      "component": "ModelBay",
+      "kit": [
+        "remotion/src/three/daylight/moterabay.tsx"
+      ],
+      "references": [
+        "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
+        "https://www.constructionworld.in/latest-construction-technology/Building-worlds-largest-cricket-stadium-/25891",
+        "https://commons.wikimedia.org/wiki/Category:Narendra_Modi_Stadium"
+      ],
+      "parts": [
+        "outer compression ring truss with top and bottom chords",
+        "ring truss diagonals and node plates",
+        "steel V columns of two diagonal pipes",
+        "column base plinths and pin bearings",
+        "upper and lower radial cables per spoke",
+        "cable spreaders/struts between upper and lower cables",
+        "cable clamps along the cables",
+        "socketed cable ends with pins at both rings",
+        "inner tension ring cable bundle",
+        "cast clamp nodes on the inner ring",
+        "PTFE membrane panels between the cables",
+        "catwalk with handrails on the outer ring",
+        "floodlight fitting at the inner edge",
+        "concrete upper tier with seat rows under the roof",
+        "back wall and front balcony parapet of the upper tier"
+      ],
+      "score": 8,
+      "problems": [
+        "the rear wall of the tier is one big flat concrete panel in the side and rear views: add openings, downpipes, stair doors or a concourse band so the biggest surface in those shots has something to look at",
+        "the lens profile of the upper and lower cables no longer shows in any whole view (the side view now looks along the ring); the 'pull' beat should be framed from the radial side",
+        "close-up 1 is unchanged and still good; the stand under the roof is seen mostly through the membrane, its front parapet only from above"
+      ]
+    }
+  ],
+  "rounds": 2,
+  "summary": "the Narendra Modi Stadium bowl with its spoked-wheel cable roof, and one roof sector (outer ring on V columns, cables, inner ring) for the roof Short"
+}

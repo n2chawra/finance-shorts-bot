@@ -1,0 +1,777 @@
+{
+ "template": "short_story",
+ "seed": 61937,
+ "story": "famous_inside",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 94,
+  "look": {
+   "stage": "city",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Agla kaunsa stadium dekhna hai? Comment mein likho",
+ "format": "short",
+ "shape": "the-spoked-wheel",
+ "feed_id": "2026-12-23-modi-stadium-roof",
+ "facts": [
+  {
+   "label": "Seats in Narendra Modi Stadium",
+   "value": 132000,
+   "unit": "count",
+   "as_of": "2021-02-24",
+   "source": "Walter P Moore",
+   "url": "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
+   "checked": "2026-12-23",
+   "fixed": true
+  },
+  {
+   "label": "Roof cantilever, metres",
+   "value": 30,
+   "unit": "count",
+   "as_of": "2021-02-24",
+   "source": "Walter P Moore",
+   "url": "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
+   "checked": "2026-12-23",
+   "fixed": true
+  },
+  {
+   "label": "Height of the roof above the ground, metres (about)",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2021-02-24",
+   "source": "Construction World",
+   "url": "https://www.constructionworld.in/latest-construction-technology/Building-worlds-largest-cricket-stadium-/25891",
+   "checked": "2026-12-23",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "स्टेडियम",
+ "narrator": "parler:Rohit",
+ "studied_skip": "the stadium story is told on its own structure; no study rule fits better than the roof parts moving on their words",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.3,
+  "words": "खंभा *कहाँ* है?",
+  "tag": "Narendra Modi Stadium",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "8-z_ei1cnEs",
+    "views": 3125693,
+    "what": "Wankhede stadium roof"
+   }
+  ],
+  "pattern": "the reference explains one cantilever stand; ours shows the whole roof as a spoked wheel of cables between two rings"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "एक भी खंभा नहीं, फिर भी स्टेडियम की छत हवा में।",
+   "events": {
+    "खंभा": {
+     "word": "खंभा"
+    },
+    "स्टेडियम": {
+     "word": "स्टेडियम"
+    },
+    "छत": {
+     "word": "छत"
+    },
+    "हवा": {
+     "word": "हवा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "flash: the roof's skin gone clear over one sector, steel cables fanning out over the packed upper stand like spokes, the inner edge hanging over the crowd with nothing under it, a big ? where a pillar would be",
+     "the whole Narendra Modi Stadium bowl from above, full, in afternoon sun"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "खंभा",
+      "size": "close"
+     },
+     {
+      "at": "स्टेडियम",
+      "size": "wide"
+     },
+     {
+      "at": "हवा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "खंभा",
+      "what": "after the flash of the clear roof: low under the roof's inner edge, nothing below it but the stands, and a big ? drops into the air where a pillar would be"
+     },
+     {
+      "at": "स्टेडियम",
+      "what": "the camera rises to the whole packed bowl, a six climbs off the bat toward the roof and a Mexican wave runs round the stands"
+     },
+     {
+      "at": "छत",
+      "what": "the camera runs along the roof's inner edge hanging over the crowd"
+     },
+     {
+      "at": "हवा",
+      "what": "low on the field looking up: the edge against the sky with empty air under it, the ? still there"
+     }
+    ],
+    "things": [
+     "Narendra Modi Stadium",
+     "ring roof",
+     "steel cables",
+     "cricket ball",
+     "packed stands",
+     "Mexican wave",
+     "question mark"
+    ],
+    "shows": "the roof's front edge hangs over the stands and nothing holds it from below",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "fall",
+   "role": "promise",
+   "say": "ये छत अकेली छोड़ दें, तो इसका किनारा सीधा दर्शकों पर झुक आए।",
+   "events": {
+    "छत": {
+     "word": "छत"
+    },
+    "अकेली": {
+     "word": "अकेली"
+    },
+    "किनारा": {
+     "word": "किनारा"
+    },
+    "दर्शकों": {
+     "word": "दर्शकों"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Fall",
+    "place": "the same upper stand under the roof's inner edge, seen from the side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अकेली",
+      "size": "medium"
+     },
+     {
+      "at": "किनारा",
+      "size": "close"
+     },
+     {
+      "at": "दर्शकों",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छत",
+      "what": "one roof bay over the packed seats glows orange"
+     },
+     {
+      "at": "अकेली",
+      "what": "what-if: in a white blink the bays round it are gone, the one bay left standing alone; the camera swings to its side"
+     },
+     {
+      "at": "किनारा",
+      "what": "its inner edge bows down as the cables go slack, a line of light left where the edge stood"
+     },
+     {
+      "at": "दर्शकों",
+      "what": "it hangs low over the spectators' heads, they lean back to look up, and the fall stops there"
+     }
+    ],
+    "things": [
+     "roof bay",
+     "steel cables",
+     "inner edge",
+     "spectators",
+     "ghost line",
+     "question mark"
+    ],
+    "shows": "one cable let slack lets the roof's edge sag down over the crowd",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "say": "किनारा {fact2} मीटर बाहर है, और इसे थामने वाली चीज़ अजीब जगह छिपी है।",
+   "events": {
+    "किनारा": {
+     "word": "किनारा"
+    },
+    "मीटर": {
+     "word": "मीटर"
+    },
+    "थामने": {
+     "word": "थामने"
+    },
+    "अजीब": {
+     "word": "अजीब"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "place": "the same stand, the camera along the roof's underside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "किनारा",
+      "size": "close"
+     },
+     {
+      "at": "मीटर",
+      "size": "medium"
+     },
+     {
+      "at": "थामने",
+      "size": "medium"
+     },
+     {
+      "at": "अजीब",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "किनारा",
+      "what": "the edge snaps back up level, the bays round it back in a blink; a steel tag drops onto the inner edge reading {fact2} मीटर"
+     },
+     {
+      "at": "मीटर",
+      "what": "a yellow measuring tape runs from the tip back over the roof to the outer ring"
+     },
+     {
+      "at": "थामने",
+      "what": "the camera slides under the roof from the top rows out to the tip: no pillar, nothing in the air under it"
+     },
+     {
+      "at": "अजीब",
+      "what": "pulling out wide from the pitch, the ? in the empty air under the tip grows big; whatever holds it stays hidden"
+     }
+    ],
+    "things": [
+     "edge beam tag",
+     "measuring line",
+     "empty underside",
+     "question mark"
+    ],
+    "shows": "the overhang measured on the edge beam, and nothing visible holding it",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field",
+    "fig": {
+     "edge": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "cables",
+   "role": "build",
+   "say": "छत के अंदर स्टील के तार हैं, ठीक साइकिल की तीलियों जैसे।",
+   "events": {
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "साइकिल": {
+     "word": "साइकिल"
+    },
+    "तीलियों": {
+     "word": "तीलियों"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Cables",
+    "place": "inside the roof, the membrane gone clear, at roof height",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "तार",
+      "size": "medium"
+     },
+     {
+      "at": "साइकिल",
+      "size": "close"
+     },
+     {
+      "at": "तीलियों",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "अंदर",
+      "what": "the roof's PTFE skin fades away over the sector in view"
+     },
+     {
+      "at": "तार",
+      "what": "steel cables show under it and glow, reaching inward from the outer ring to the inner edge; the hook's ? goes"
+     },
+     {
+      "at": "साइकिल",
+      "what": "a bicycle wheel drawn in light lies down over the roof, turning, its laced spokes crossing over the cables"
+     },
+     {
+      "at": "तीलियों",
+      "what": "the camera pulls up over the bowl as the wheel stops and its spokes lie straight along the cables round the whole bowl"
+     }
+    ],
+    "things": [
+     "PTFE membrane",
+     "radial steel cables",
+     "bicycle wheel in light",
+     "stadium bowl"
+    ],
+    "shows": "the roof's membrane goes clear and shows steel cables fanning round the bowl like spokes",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "inner",
+   "role": "build",
+   "say": "अंदर वाले किनारे पर, तारों का एक छल्ला है, पहिये के धुरे जैसा।",
+   "events": {
+    "किनारे": {
+     "word": "किनारे"
+    },
+    "छल्ला": {
+     "word": "छल्ला"
+    },
+    "धुरे": {
+     "word": "धुरे"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Inner",
+    "place": "above the field, looking along the roof's inner edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छल्ला",
+      "size": "close"
+     },
+     {
+      "at": "धुरे",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "किनारे",
+      "what": "the camera glides to the inner edge over the field, the bare cables converging on it"
+     },
+     {
+      "at": "छल्ला",
+      "what": "a ring of thick cables lights orange at the near spoke and the light runs both ways along the whole inner edge until it closes"
+     },
+     {
+      "at": "धुरे",
+      "what": "seen from straight above, the lit ring sits in the middle of the cables like a wheel's hub, a hub of light on it"
+     }
+    ],
+    "things": [
+     "inner cable ring",
+     "cable clamps",
+     "radial cables",
+     "field below"
+    ],
+    "shows": "a ring of cables along the inner edge where every cable meets, like a wheel's hub",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "outer",
+   "role": "build",
+   "say": "और बाहर, पूरे स्टेडियम को घेरे, स्टील का एक भारी छल्ला।",
+   "events": {
+    "बाहर": {
+     "word": "बाहर"
+    },
+    "घेरे": {
+     "word": "घेरे"
+    },
+    "भारी": {
+     "word": "भारी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Outer",
+    "place": "at the back of the top tier, outside, at the roof's outer edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बाहर",
+      "size": "medium"
+     },
+     {
+      "at": "घेरे",
+      "size": "wide"
+     },
+     {
+      "at": "भारी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बाहर",
+      "what": "the camera follows a glowing cable out over the clear roof to its back edge"
+     },
+     {
+      "at": "घेरे",
+      "what": "a heavy steel ring truss lights up there and the light runs right round the stadium as the camera pulls out wide"
+     },
+     {
+      "at": "भारी",
+      "what": "a cut in close on one stretch: its deep lattice of four chords and the cable ends pinned into its gusset plates, glowing"
+     }
+    ],
+    "things": [
+     "outer ring truss",
+     "cable ends",
+     "stadium perimeter"
+    ],
+    "shows": "a heavy steel ring truss round the whole stadium where the cables end",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "pull",
+   "role": "turn",
+   "say": "हर तार कसकर खिंचा है, बाहरी छल्ला उसे थामे, तो किनारा झुक ही नहीं सकता।",
+   "events": {
+    "हर": {
+     "word": "हर"
+    },
+    "खिंचा": {
+     "word": "खिंचा"
+    },
+    "बाहरी": {
+     "word": "बाहरी"
+    },
+    "झुक": {
+     "word": "झुक"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Pull",
+    "place": "high over the stadium, the roof cut back to its rings and cables",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "खिंचा",
+      "size": "wide"
+     },
+     {
+      "at": "बाहरी",
+      "size": "medium"
+     },
+     {
+      "at": "झुक",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हर",
+      "what": "every cable lights at once and yellow arrows start running out along each one"
+     },
+     {
+      "at": "खिंचा",
+      "what": "wide: the arrows run faster and the inner ring glows as every cable draws it outward, level, from every side"
+     },
+     {
+      "at": "बाहरी",
+      "what": "the outer ring lights and the light runs round it, taking the pull all round"
+     },
+     {
+      "at": "झुक",
+      "what": "a cut in close on one slice: its inner edge starts to dip, the taut cables flash and pull it straight back up to a level line of light: no edge dips"
+     }
+    ],
+    "things": [
+     "radial cables",
+     "pull arrows",
+     "inner ring",
+     "outer ring"
+    ],
+    "shows": "every cable pulls both rings and the outer ring holds them all at once, so the inner edge stays level",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "legs",
+   "role": "build",
+   "say": "पर ये भारी छल्ला टिका किस पर? स्टैंड पर नहीं, अपने अलग V खंभों पर।",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "स्टैंड": {
+     "word": "स्टैंड"
+    },
+    "V": {
+     "word": "V"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Legs",
+    "place": "outside the bowl on the podium, looking up at the roof's outer edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "भारी",
+      "size": "medium"
+     },
+     {
+      "at": "स्टैंड",
+      "size": "medium"
+     },
+     {
+      "at": "V",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "outside on the podium, people walking past, the outer ring overhead lights orange"
+     },
+     {
+      "at": "स्टैंड",
+      "what": "the camera pans to the concrete stand beside it, which lights in turn, a line of light marking the gap between them"
+     },
+     {
+      "at": "V",
+      "what": "close at their feet: the ring stands on steel V-shaped columns of its own, lit, people small beside their pinned bases"
+     }
+    ],
+    "things": [
+     "outer ring",
+     "concrete stand",
+     "steel V columns",
+     "people"
+    ],
+    "shows": "the outer ring standing on its own steel V columns, apart from the concrete stand",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "यानी आगे का किनारा किसी खंभे पर नहीं, चारों ओर से खिंचे तारों पर टिका है।",
+   "events": {
+    "आगे": {
+     "word": "आगे"
+    },
+    "खंभे": {
+     "word": "खंभे"
+    },
+    "चारों": {
+     "word": "चारों"
+    },
+    "टिका": {
+     "word": "टिका"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "in the upper stand, a spectator's seat, the roof edge above",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "खंभे",
+      "size": "close"
+     },
+     {
+      "at": "चारों",
+      "size": "wide"
+     },
+     {
+      "at": "टिका",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "आगे",
+      "what": "from a seat in the crowd the camera looks up at the roof's front edge, the hook's ? back in the air under it"
+     },
+     {
+      "at": "खंभे",
+      "what": "pushing in close: no pillar anywhere in front, and the ? fades away"
+     },
+     {
+      "at": "चारों",
+      "what": "the camera pulls up over the bowl as the skin goes thin and every cable glows, arrows running out along them from every side"
+     },
+     {
+      "at": "टिका",
+      "what": "back at the edge from the front: it holds level above the crowd, a level line of light along it"
+     }
+    ],
+    "things": [
+     "spectator seat",
+     "roof edge",
+     "glowing cables",
+     "pull arrows",
+     "crowd"
+    ],
+    "shows": "the roof edge held level by cables pulling from all round, nothing under it",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field"
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "और सामने, {fact1} दर्शकों के लिए, बस खुला मैदान।",
+   "events": {
+    "सामने": {
+     "word": "सामने"
+    },
+    "दर्शकों": {
+     "word": "दर्शकों"
+    },
+    "खुला": {
+     "word": "खुला"
+    },
+    "मैदान": {
+     "word": "मैदान"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "from the seat out over the open field and up to the whole bowl",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दर्शकों",
+      "size": "wide"
+     },
+     {
+      "at": "खुला",
+      "size": "wide"
+     },
+     {
+      "at": "मैदान",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सामने",
+      "what": "from the seat the camera turns to look out over the stands: nothing between it and the pitch"
+     },
+     {
+      "at": "दर्शकों",
+      "what": "the big LED screen on the far stand lights and wipes on {fact1} दर्शक"
+     },
+     {
+      "at": "खुला",
+      "what": "the camera rises out over the open field"
+     },
+     {
+      "at": "मैदान",
+      "what": "the whole packed bowl from high above, the roof edge hanging free, then a push back to the hero sector as its skin clears: back to the first frame"
+     }
+    ],
+    "things": [
+     "open field",
+     "LED screen",
+     "roof edge",
+     "stadium bowl"
+    ],
+    "shows": "a clear view of the open field from every seat, ending on the stadium from above",
+    "ref": "Walter P Moore (roof engineer), its design article, build-construct.com and Construction World: Narendra Modi Stadium, Motera, Ahmedabad, 132,000 seats; the roof is a lightweight tensile structure, a spoked wheel: radial steel cables pretensioned between an outer steel compression ring (a perimeter truss about 1 km round) and an inner tension ring of cables over the roof's inner edge, which cantilevers about 30 m over the upper stands with no column in front of the spectators; a translucent PTFE membrane is stretched between the rings; the outer ring stands on its own steel V-shaped columns on the podium, separate from the concrete bowl; the roof is about 40 m above the ground; the inner edge is open over the field",
+    "fig": {
+     "seats": "{fact1}"
+    }
+   }
+  }
+ ]
+}

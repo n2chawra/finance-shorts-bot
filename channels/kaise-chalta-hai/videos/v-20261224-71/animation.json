@@ -1,0 +1,95 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 5,
+   "score": 8,
+   "problems": [],
+   "changed": "QA round 1: frame 0 is now the low view under the inner edge against the sky, edge over the crowd, a ? about a third of the frame tall where a pillar would be, cables unlit, a 'नरेंद्र मोदी स्टेडियम' board on the edge's fascia; the ghost pillar rises round the ? on 'खंभा' and dissolves on 'नहीं'; camera holds, goes wide on 'स्टेडियम' and back to the edge on 'हवा' (two size changes); the inner edge lights cyan on 'हवा'"
+  },
+  {
+   "id": "fall",
+   "before": 3,
+   "score": 7,
+   "problems": [
+    "the edge only drops 9 m, a modest move from this distance"
+   ],
+   "changed": "camera kept over the field (it ended inside a stand wall); holds still on the bay's side as the edge bows and glows orange, a red arrow points from it down at the seats; the ? stays in the air under the edge through the beat"
+  },
+  {
+   "id": "promise",
+   "before": 3,
+   "score": 7,
+   "problems": [],
+   "changed": "QA round 1: the edge acts on its words: it snaps back level on 'किनारा', the 30 मीटर tag and the tape's end ride on it, it dips toward the seats on 'थामने' (glowing, the crowd leaning back, the ? under it) and is held back up level on 'अजीब'; opens on the fall's last frame, no haze"
+  },
+  {
+   "id": "cables",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "bare cables are thin from high up"
+   ],
+   "changed": "camera climbs to a high view as the cables glow so the bicycle wheel (bolder cyan spokes, thinner rings) is seen laced and turning, then its spokes settle onto the cables"
+  },
+  {
+   "id": "inner",
+   "before": 4,
+   "score": 7,
+   "problems": [],
+   "changed": "replaced the washed-out close inside the skin with a view from under the roof edge against the sky: the edge marks on 'किनारे', the orange ring runs both ways on 'छल्ला', then straight above with the light wheel round the hub"
+  },
+  {
+   "id": "outer",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the opening top view over the stand is busy"
+   ],
+   "changed": "opens high over the inner edge following the cables out (was a confusing close of a strut); the 'भारी' close is the orange ring truss against the sky from outside"
+  },
+  {
+   "id": "pull",
+   "before": 5,
+   "score": 7,
+   "problems": [],
+   "changed": "arrows grow with height so they read in the wide view; the close is the fall's side view of the bay alone, the edge dips 4.5 m and is pulled back level onto the green line"
+  },
+  {
+   "id": "legs",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the stand itself barely lights from outside"
+   ],
+   "changed": "ring stays lit from the last beat; blue lines mark the gap to the stand; ends pulled back on whole V columns with their pinned feet, clear of the trees"
+  },
+  {
+   "id": "payoff",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the seat view's underside is plain beams"
+   ],
+   "changed": "seat camera lifted out of a spectator's head; the front edge lights on 'किनारा', a ghost pillar appears and dissolves on 'खंभे', top view straight down with arrows round the bowl"
+  },
+  {
+   "id": "loop",
+   "before": 5,
+   "score": 7,
+   "problems": [],
+   "changed": "QA round 1: the screen lights as the seat count is spoken, the camera rises over the open field, the inner edge lights all round, and it lands on the hook's new first frame with the ? and the stadium board back"
+  }
+ ],
+ "rounds": 7,
+ "means": [
+  4.2,
+  5.6,
+  6.3,
+  6.8,
+  7.0,
+  7.1,
+  7.1
+ ],
+ "summary": "Removed the washed-out and confusing frames (cameras inside walls, a head, above the roof skin), kept every key over the field or under the roof, lit what each word names. Kit additions in moteraset.tsx: GhostPillar, DropArrow, LightWheel thick/spokeColor, Measure stop, MoteraWorld clear (less fog). Fixed a stage-vs-metre unit bug that kept the crowd wave and wide shadow box off in high views. QA round 1: hook opens under the edge with a big ? and the stadium board; the promise's edge dips on 'थामने' and is held; ? kept through beat 3; car parks hidden in the bowl views (grounds drawn without cars)."
+}
