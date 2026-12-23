@@ -29,13 +29,18 @@ stayed); against them v-20261210-62 (Mexico and Central America, a size race to 
 Think: in a size contest, once the land answer is in, ask what that land means for people (how many live on it,
 India's own count) and land that as the payoff; the area is the setup, not the wow.
 
-## 3. india_through_time: answer the title's question, with its sourced number, in the payoff
+## 3. Answer the title's own question, with its sourced number, in the payoff (india_through_time, every_state)
 Seen in: v-20261221-62 ("Rajasthan kitni riyasaton se bana?"; story 5.0 → 8.0). The first draft's turn asked the
 title's question ("तो आखिर, आज का राजस्थान कितनी रियासतों को मिलाकर बना?") and the payoff answered a different one
 (all of India's 565 into 28 states and 8 UTs); the middle only said the merging happened "कई किस्तों में". The rewrite
 sourced the count (19, Government of Rajasthan), named who joined first and that the biggest kingdoms joined last, in
 1949, on the day now kept as Rajasthan Day, and landed 19 before melting the whole map.
-Think: when the title asks "how many", ask whether the feed carries that number before writing; if not, source it
+Also v-20261224-61 (every_state, petrol VAT; story 5.57 → 8.14): the hook asked "एक ही पेट्रोल, पर कोलकाता में दिल्ली
+से महंगा क्यों?", beat 2 gave the answer away and changed the question ("हर स्टेट… अपना अलग टैक्स लगाता है। सबसे ज़्यादा
+कौन?"), and the payoff landed Telangana against Andaman with Kolkata never mentioned again; West Bengal's rate wasn't even
+in the feed. The rewrite sourced Bengal's rate from the same PPAC table (25% VAT plus 20% tax on that VAT), kept Kolkata
+padlocked through the ladder and paid off on the tax on a tax and the litre gap.
+Think: when the title asks "how many" or "why X and not Y", ask whether the feed carries X's own number before writing; if not, source it
 (story_editor may add facts) and spend the middle on the order and the surprise in how it got there.
 
 ## 4. every_state countdown: give each stop its origin, and pin down the name the hook races against
