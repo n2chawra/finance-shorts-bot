@@ -64,3 +64,12 @@ each flag hides: the neighbours ruled out, a longer cloth, stripes modelled on F
 the island's Protestants in one country and the land in the other.
 Think: ask what a flag fan would repeat to a friend about this pair (a meaning, a hidden difference, the real reason
 they match), keep the second country unnamed until the second half, and spend no line on a date unless the date is the twist.
+
+## 5. The thing that carries the wow is named or landed in beat 2, so the payoff is already given away (23 Dec 2026)
+Seen in: v-20261222-12 (lesson 4: the second country named early) and v-20261223-12 (story editor, 6.3 before), "What
+if every country got the places named after it?": beat 2 flew New South Wales straight to Wales ("New South Wales
+tears off Australia and crosses the whole planet, to Wales.") and beat 3 explained it, so "Tiny Wales wins" at the
+payoff was the hook's answer told at 5 s. Rewritten: New South Wales rips off with Sydney aboard and hangs mid-air
+("its landing is the biggest shock"), the other namesakes and the lookalikes go first, and it lands only at beat 9.
+Think: find the one piece of the story that carries the payoff, start it moving in beat 2 on the hook's picture, and
+leave it unfinished on screen until the second half while the smaller steps race past it.

@@ -1,0 +1,465 @@
+{
+  "id": "v-20261223-11",
+  "createdAt": "2026-12-23T01:07:18.701433+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Can you colour every country in Europe with just 4 colours?",
+    "category": "map experiment",
+    "reach": "global",
+    "feed_id": "2026-12-23-europe-four-colours",
+    "map_answer": "the land borders of Europe's countries: four of them (Belgium, France, Germany, Luxembourg) all touch each other where their borders meet, so three colours jam there and a fourth is forced; the colouring is computed in code from the Natural Earth borders",
+    "facets": {
+      "places": [
+        "Europe",
+        "Belgium",
+        "Luxembourg"
+      ],
+      "region": "europe",
+      "scale": "continent",
+      "fame": "famous",
+      "change": "rule",
+      "stakes": "world",
+      "era": "now",
+      "anglo": false
+    }
+  },
+  "title": "Can you colour Europe with just three colours?",
+  "description": "Colour every country in Europe so no two neighbours match: how few colours do you need?\nA map experiment coloured in code from real Natural Earth borders, and the maths proof that took more than a century.\nSources: University of Illinois Library.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Geography",
+    "#Maps",
+    "#Europe",
+    "#Maths"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Could you have coloured it with three? Tell us where you'd get stuck",
+  "seed": 61427,
+  "style": {
+    "palette": "sky",
+    "genre": "explorer",
+    "key": "A",
+    "bpm": 78,
+    "look": {
+      "stage": "space",
+      "header": "chalk",
+      "holder": "blackboard",
+      "entrance": "draw"
+    },
+    "voice": "bf_isabella",
+    "arms": {
+      "length": "30-45",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bf_isabella",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bf_isabella",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Can three colours fill Europe, with no two neighbours matching?",
+        "start": 0.4,
+        "seconds": 3.19,
+        "window": 3.83,
+        "fill": 0.833
+      },
+      {
+        "scene": "race",
+        "text": "Portugal, Spain, France: each takes the next free crayon, racing east.",
+        "start": 4.13,
+        "seconds": 3.63,
+        "window": 4.3,
+        "fill": 0.844
+      },
+      {
+        "scene": "easy",
+        "text": "Italy, Switzerland, Germany, Belgium, the Netherlands: no clash. Now watch one of Europe's smallest countries.",
+        "start": 8.43,
+        "seconds": 5.29,
+        "window": 5.97,
+        "fill": 0.886
+      },
+      {
+        "scene": "lux",
+        "text": "Luxembourg. France, Belgium and Germany press in on it. Which colour is left?",
+        "start": 14.4,
+        "seconds": 3.82,
+        "window": 4.47,
+        "fill": 0.855
+      },
+      {
+        "scene": "stuck",
+        "text": "Those three all touch each other too, so they hold all three colours. Luxembourg has none left.",
+        "start": 18.87,
+        "seconds": 4.42,
+        "window": 5.1,
+        "fill": 0.867
+      },
+      {
+        "scene": "fourth",
+        "text": "Bad luck? No: in any order, this knot beats three. Add a fourth, and the rest fills, all the way to Russia.",
+        "start": 23.97,
+        "seconds": 4.82,
+        "window": 5.47,
+        "fill": 0.881
+      },
+      {
+        "scene": "proof",
+        "text": "But is four enough for any map, if every country is one piece? A man colouring England's counties asked in 1852. A computer helped prove it only in 1976, a first in maths.",
+        "start": 29.43,
+        "seconds": 9.42,
+        "window": 10.1,
+        "fill": 0.933
+      },
+      {
+        "scene": "loop",
+        "text": "So wipe Europe clean, and try three colours again.",
+        "start": 39.53,
+        "seconds": 2.53,
+        "window": 3.07,
+        "fill": 0.824
+      }
+    ]
+  },
+  "durationSec": 43,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.3,
+    "lufs": -14.0,
+    "music_under_voice_db": 30.1,
+    "sfx_under_voice_db": 23.2
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "bf_isabella",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review: proof beat now limits the four colour theorem to maps where every country is one piece (correct). 1852 (Guthrie, England's counties) and 1976 (Appel and Haken, first major theorem proved with a computer's aid) confirmed on guides.library.illinois.edu/four_color_fest; Luxembourg jam, no 3-colouring and full 4-colouring confirmed by running flat/colouring.ts on the video's Natural Earth land borders; disclaimer ends description; Kosovo uncoloured, neutral."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed map experiment on real borders: frame 0 big blank Luxembourg with ? between three coloured neighbours (flash-forward of lux), rule shown in the hook (Spain refused Portugal's colour), race/easy fill on the hook's map, the knot drawn as a triangle with crayons landing, fourth colour + wave to Russia, 1852/1976 on signs, loop to blank Iberia; facts match the source, 43 s inside 30-45, layout/craft empty, audio peak -1.0 / mean -16.3 dB, disclaimer in description",
+        "[minor] 6c: the hook's yellow ? beside the crayon sign leaves at ~4.4 s (race 0.27 s), before beat 3 and before first_ten.on_screen's 6 s; the open thing (three crayons, Europe still blank east) stays, so it reads, but keep the ? on the sign through race next time",
+        "[minor] race 2.0-2.8 s (~6.1-6.9 s): the caption 'each takes the next / free crayon' runs into the SPAIN label (reads 'Seach', 'SPAINfree')",
+        "[minor] stuck 18.9-23.9 s (and lux end): the grey crayon covers the G of GERMANY ('ERMANY'), then the red ? covers it to 'MANY' on 'left'; the country still reads from its colour",
+        "[minor] proof 33-39 s: the 1852 asker is the generic modern cast man grinning wide the whole beat, not a Victorian figure; the 'room-sized computer' is a small cabinet; the first 3 s of the beat are a mostly empty blackboard with a small map and a ?",
+        "[minor] fourth ~25.9 s: one mid-flip frame of the 'any order' reshuffle shows Belgium and Germany both blue; harmless at speed",
+        "[minor] animator mean 6.1 (under 7.5 after 6 rounds): scores look fair against the strips; still basic flat crayon-on-map colouring",
+        "fingerprint: 39f27e3afd298505.b0f890033e4482b2"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:21:47.157039+00:00",
+      "finishedAt": "2026-12-22T23:21:47.157039+00:00",
+      "notes": [
+        "style.bpm must be 72–80 for explorer",
+        "note: topic fit: region=europe keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:21:50.412865+00:00",
+      "finishedAt": "2026-12-22T23:21:50.412865+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: region=europe keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:22:47.058107+00:00",
+      "finishedAt": "2026-12-22T23:22:47.058107+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: region=europe keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:25:32.731793+00:00",
+      "finishedAt": "2026-12-22T23:25:32.731793+00:00",
+      "notes": [
+        "thumbnail.words contains a typed number; use a placeholder: '*3* colours? Stuck.'",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:25:40.099215+00:00",
+      "finishedAt": "2026-12-22T23:25:40.099215+00:00",
+      "notes": [
+        "title mentions '3', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}…) or drop it",
+        "the source line 'Data: University of Illinois Library, Four Color Fest · Jun 1976' is too wide for the frame (1510 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'University of Illinois Library'), one name per publisher"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:25:46.572853+00:00",
+      "finishedAt": "2026-12-22T23:25:46.572853+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: region=europe keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:25:47.494053+00:00",
+      "finishedAt": "2026-12-22T23:25:47.494053+00:00",
+      "notes": [
+        "facts[0].source must be 'University of Illinois Library, Four Color Fest' as in the feed, or its start cut at a word or before '(' (e.g. 'University of Illinois Library')"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:25:51.185283+00:00",
+      "finishedAt": "2026-12-22T23:25:51.185283+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:27:54.686840+00:00",
+      "finishedAt": "2026-12-22T23:27:54.686840+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:28:11.219501+00:00",
+      "finishedAt": "2026-12-22T23:28:11.219501+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:28:38.374562+00:00",
+      "finishedAt": "2026-12-22T23:28:38.374562+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:28:42.744958+00:00",
+      "finishedAt": "2026-12-22T23:28:42.744958+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:32:11.448694+00:00",
+      "finishedAt": "2026-12-22T23:32:11.448694+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:41:45.852257+00:00",
+      "finishedAt": "2026-12-22T23:41:45.852257+00:00",
+      "notes": [
+        "Beat 'proof': 'But is four enough for every map? ... A computer helped prove it only in 1976' states the theorem for every map, which is false: the four colour theorem holds only for maps whose regions are each one connected piece (a country with an exclave can force a fifth colour). The topic's verify list asks for exactly this caveat. Fix the line, e.g. 'But is four enough for any map, if every country is one piece? A man colouring England's counties asked in 1852. A computer helped prove it only in 1976, a first in maths.' Everything else checked: 1852 and 1976 confirmed on guides.library.illinois.edu/four_color_fest (Guthrie colouring England's counties; Appel and Haken; first major theorem proved with a computer's aid); the jam at Luxembourg (blocked by Belgium, France, Germany), no 3-colouring in any order and a full 4-colouring are the code's results on the Natural Earth land borders; disclaimer ends the description; Kosovo left uncoloured, no side."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:42:01.652280+00:00",
+      "finishedAt": "2026-12-22T23:42:01.652280+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:40:45.557482+00:00",
+      "finishedAt": "2026-12-22T23:42:08.858326+00:00",
+      "notes": [
+        "fingerprint: b80588034257a074.fb6d479efdea05af",
+        "2.2 s with nothing new on screen in beat 'stuck' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 45% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:42:15.664043+00:00",
+      "finishedAt": "2026-12-22T23:42:15.664043+00:00",
+      "notes": [
+        "Re-review: proof beat now limits the four colour theorem to maps where every country is one piece (correct). 1852 (Guthrie, England's counties) and 1976 (Appel and Haken, first major theorem proved with a computer's aid) confirmed on guides.library.illinois.edu/four_color_fest; Luxembourg jam, no 3-colouring and full 4-colouring confirmed by running flat/colouring.ts on the video's Natural Earth land borders; disclaimer ends description; Kosovo uncoloured, neutral."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:43:17.755264+00:00",
+      "finishedAt": "2026-12-22T23:44:44.312245+00:00",
+      "notes": [
+        "fingerprint: b80588034257a074.fb6d479efdea05af",
+        "2.2 s with nothing new on screen in beat 'stuck' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:44:56.204867+00:00",
+      "finishedAt": "2026-12-22T23:47:44.540297+00:00",
+      "notes": [
+        "fingerprint: 39f27e3afd298505.4512c11f33f769a5",
+        "text 'SPAIN' at 6.8 s runs outside the frame",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-22T23:49:26.690253+00:00",
+      "finishedAt": "2026-12-22T23:51:54.936425+00:00",
+      "notes": [
+        "fingerprint: 39f27e3afd298505.ccbc315d851ed0c5",
+        "text 'SPAIN' at 6.8 s runs outside the frame",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-22T23:53:07.918672+00:00",
+      "finishedAt": "2026-12-22T23:55:34.682948+00:00",
+      "notes": [
+        "fingerprint: 39f27e3afd298505.edd6f25b8e305877",
+        "43 s, sky/explorer (preview only)",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-23T00:46:42.113861+00:00",
+      "finishedAt": "2026-12-23T00:46:42.113861+00:00",
+      "notes": [
+        "Animator 4.75 -> 6.1 over 6 rounds: Luxembourg big on the knot shots, the no-match rule shown in the hook, crayons taken from the sign and flown onto countries, colour wave by land hops, payoff room fixed (Europe on the board, 1976 sign on screen). Still basic: flat map coloured by a crayon prop; kit lacks a textured crayon-hatch fill and a colour-flip piece."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-23T00:50:27.161365+00:00",
+      "finishedAt": "2026-12-23T00:52:36.569950+00:00",
+      "notes": [
+        "fingerprint: 39f27e3afd298505.b0f890033e4482b2",
+        "43 s, sky/explorer (preview only)",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-23T00:55:46.142816+00:00",
+      "finishedAt": "2026-12-23T00:55:46.142816+00:00",
+      "notes": [
+        "Directed map experiment on real borders: frame 0 big blank Luxembourg with ? between three coloured neighbours (flash-forward of lux), rule shown in the hook (Spain refused Portugal's colour), race/easy fill on the hook's map, the knot drawn as a triangle with crayons landing, fourth colour + wave to Russia, 1852/1976 on signs, loop to blank Iberia; facts match the source, 43 s inside 30-45, layout/craft empty, audio peak -1.0 / mean -16.3 dB, disclaimer in description",
+        "[minor] 6c: the hook's yellow ? beside the crayon sign leaves at ~4.4 s (race 0.27 s), before beat 3 and before first_ten.on_screen's 6 s; the open thing (three crayons, Europe still blank east) stays, so it reads, but keep the ? on the sign through race next time",
+        "[minor] race 2.0-2.8 s (~6.1-6.9 s): the caption 'each takes the next / free crayon' runs into the SPAIN label (reads 'Seach', 'SPAINfree')",
+        "[minor] stuck 18.9-23.9 s (and lux end): the grey crayon covers the G of GERMANY ('ERMANY'), then the red ? covers it to 'MANY' on 'left'; the country still reads from its colour",
+        "[minor] proof 33-39 s: the 1852 asker is the generic modern cast man grinning wide the whole beat, not a Victorian figure; the 'room-sized computer' is a small cabinet; the first 3 s of the beat are a mostly empty blackboard with a small map and a ?",
+        "[minor] fourth ~25.9 s: one mid-flip frame of the 'any order' reshuffle shows Belgium and Germany both blue; harmless at speed",
+        "[minor] animator mean 6.1 (under 7.5 after 6 rounds): scores look fair against the strips; still basic flat crayon-on-map colouring",
+        "fingerprint: 39f27e3afd298505.b0f890033e4482b2"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-23T00:57:16.212569+00:00",
+      "finishedAt": "2026-12-23T01:06:45.678927+00:00",
+      "notes": [
+        "43 s, sky/explorer, peak -1.0 dB, mean -16.3 dB",
+        "note: the first figure appears at 29.1 s; one by 9 s",
+        "note: the turn starts at 43% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-23T01:07:18.701649+00:00",
+      "finishedAt": "2026-12-23T01:07:18.701649+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261223-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261223-11"
+  },
+  "animation": {
+    "score": 6.1,
+    "min": 6,
+    "beats": 8,
+    "reworked": 8,
+    "rounds": 6
+  }
+}

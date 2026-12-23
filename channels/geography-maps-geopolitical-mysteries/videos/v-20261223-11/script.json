@@ -1,0 +1,795 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61427,
+ "story": "map_experiment",
+ "shape": "the-jam",
+ "currency": "USD",
+ "style": {
+  "palette": "sky",
+  "genre": "explorer",
+  "key": "A",
+  "bpm": 78,
+  "look": {
+   "stage": "space",
+   "header": "chalk",
+   "holder": "blackboard",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Could you have coloured it with three? Tell us where you'd get stuck",
+ "feed_id": "2026-12-23-europe-four-colours",
+ "facts": [
+  {
+   "label": "Year Appel and Haken announced the computer proof that four colours suffice",
+   "value": 1976,
+   "unit": "year",
+   "as_of": "1976-06-21",
+   "source": "University of Illinois Library",
+   "url": "https://guides.library.illinois.edu/four_color_fest",
+   "fixed": true
+  },
+  {
+   "label": "Year Francis Guthrie, colouring a map of England's counties, noticed only four colours were needed",
+   "value": 1852,
+   "unit": "year",
+   "as_of": "1852",
+   "source": "University of Illinois Library",
+   "url": "https://guides.library.illinois.edu/four_color_fest",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "studied_skip": "a map experiment coloured in code: no country is lifted or compared in size and no real person appears",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "stuck",
+  "sec": 2.5,
+  "words": "*Three* colours? Stuck.",
+  "tag": "Luxembourg",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "H28ZMTKA4uU",
+    "views": 2014990,
+    "what": "the plan's demand Short: Europe being coloured with four pencils"
+   }
+  ],
+  "pattern": "a map being coloured with pencils; ours shows the jam: three coloured neighbours around blank Luxembourg with a red question mark"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "speaker": "narrator",
+   "say": "Can three colours fill Europe, with no two neighbours matching?",
+   "events": {
+    "three": {
+     "word": "three"
+    },
+    "colour": {
+     "word": "colours"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "match": {
+     "word": "matching"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "close on Iberia and France on a blank map of Europe, a giant crayon already colouring Portugal, a three-crayon tray chalked on a blackboard sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "neighbours",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "colour",
+      "what": "the crayon finishes Portugal and lifts toward Spain"
+     },
+     {
+      "at": "europe",
+      "what": "the camera pulls out a little: Europe's blank outline below, EUROPE written on the sea"
+     },
+     {
+      "at": "neighbours",
+      "what": "Portugal and Spain's shared border flashes white"
+     },
+     {
+      "at": "match",
+      "what": "a red cross stamps between two same-coloured swatches on the sign"
+     },
+     {
+      "at": "three",
+      "what": "the blackboard sign's three crayons pop up one by one"
+     }
+    ],
+    "things": [
+     "blank Europe map",
+     "giant crayon",
+     "three-crayon blackboard sign",
+     "Portugal fill"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "race",
+   "scene": "directed",
+   "role": "promise",
+   "speaker": "narrator",
+   "say": "Portugal, Spain, France: each takes the next free crayon, racing east.",
+   "events": {
+    "portugal": {
+     "word": "Portugal"
+    },
+    "spain": {
+     "word": "Spain"
+    },
+    "france": {
+     "word": "France"
+    },
+    "map": {
+     "word": "crayon"
+    },
+    "race": {
+     "word": "racing"
+    },
+    "east": {
+     "word": "east"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Race",
+    "place": "the same map, the crayon sweeping from Iberia into France, a trail of colour behind it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "france",
+      "size": "close"
+     },
+     {
+      "at": "east",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "portugal",
+      "what": "Portugal's colour sets with a bounce"
+     },
+     {
+      "at": "spain",
+      "what": "the crayon paints Spain in the second colour"
+     },
+     {
+      "at": "france",
+      "what": "France is painted in the third colour, its border tracing round"
+     },
+     {
+      "at": "race",
+      "what": "the crayon speeds up, a dotted trail behind it"
+     },
+     {
+      "at": "east",
+      "what": "the camera pans east toward Italy and Switzerland"
+     },
+     {
+      "at": "map",
+      "what": "tiny Andorra and Monaco pop in their colours"
+     }
+    ],
+    "things": [
+     "Portugal",
+     "Spain",
+     "France",
+     "Andorra",
+     "Monaco",
+     "crayon"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "easy",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Italy, Switzerland, Germany, Belgium, the Netherlands: no clash. Now watch one of Europe's smallest countries.",
+   "events": {
+    "italy": {
+     "word": "Italy"
+    },
+    "switzerland": {
+     "word": "Switzerland"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "belgium": {
+     "word": "Belgium"
+    },
+    "netherlands": {
+     "word": "Netherlands"
+    },
+    "easy": {
+     "word": "clash"
+    },
+    "smallest": {
+     "word": "smallest"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Easy",
+    "place": "the Alps and the Rhine: Italy's boot, Switzerland, Germany, Belgium and the Netherlands filling one after another, a small blank gap left between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "germany",
+      "size": "wide"
+     },
+     {
+      "at": "smallest",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "italy",
+      "what": "Italy paints in down the boot"
+     },
+     {
+      "at": "switzerland",
+      "what": "Switzerland fills between France and Italy"
+     },
+     {
+      "at": "germany",
+      "what": "Germany fills in a big sweep, the camera pulling back"
+     },
+     {
+      "at": "belgium",
+      "what": "Belgium fills"
+     },
+     {
+      "at": "netherlands",
+      "what": "the Netherlands fills above it"
+     },
+     {
+      "at": "easy",
+      "what": "a tick chalks onto the blackboard sign: no clash"
+     },
+     {
+      "at": "smallest",
+      "what": "the camera pushes in on the small blank gap between France, Belgium and Germany"
+     }
+    ],
+    "things": [
+     "Italy",
+     "Switzerland",
+     "Germany",
+     "Belgium",
+     "Netherlands",
+     "blank gap",
+     "blackboard sign"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "lux",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Luxembourg. France, Belgium and Germany press in on it. Which colour is left?",
+   "events": {
+    "luxembourg": {
+     "word": "Luxembourg"
+    },
+    "france": {
+     "word": "France"
+    },
+    "belgium": {
+     "word": "Belgium"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "squeezed": {
+     "word": "press"
+    },
+    "which": {
+     "word": "Which"
+    },
+    "left": {
+     "word": "left"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Lux",
+    "place": "close on the corner where France, Belgium, Germany and Luxembourg meet, Luxembourg still blank",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "luxembourg",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "luxembourg",
+      "what": "the crayon drops onto the blank gap, Luxembourg's border traces round, LUXEMBOURG on a tag"
+     },
+     {
+      "at": "squeezed",
+      "what": "the three neighbours swell in toward it"
+     },
+     {
+      "at": "france",
+      "what": "France's shared border flashes"
+     },
+     {
+      "at": "belgium",
+      "what": "Belgium's shared border flashes"
+     },
+     {
+      "at": "germany",
+      "what": "Germany's shared border flashes"
+     },
+     {
+      "at": "left",
+      "what": "the crayon hovers over Luxembourg, its tip flickering between the three colours"
+     }
+    ],
+    "things": [
+     "Luxembourg",
+     "France",
+     "Belgium",
+     "Germany",
+     "crayon",
+     "name tag"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "stuck",
+   "scene": "directed",
+   "role": "turn",
+   "speaker": "narrator",
+   "say": "Those three all touch each other too, so they hold all three colours. Luxembourg has none left.",
+   "events": {
+    "those": {
+     "word": "Those"
+    },
+    "touch": {
+     "word": "touch"
+    },
+    "taken": {
+     "word": "hold"
+    },
+    "luxembourg": {
+     "word": "Luxembourg"
+    },
+    "none": {
+     "word": "none"
+    },
+    "left": {
+     "word": "left"
+    },
+    "each": {
+     "word": "each"
+    },
+    "other": {
+     "word": "other"
+    },
+    "colours": {
+     "word": "colours"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Stuck",
+    "place": "the four-way knot seen close: three coloured countries around blank Luxembourg, the crayon tray on the sign empty",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "taken",
+      "size": "extreme"
+     },
+     {
+      "at": "left",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "those",
+      "what": "lines join France, Belgium and Germany's middles into a triangle"
+     },
+     {
+      "at": "touch",
+      "what": "France's border with Belgium glows"
+     },
+     {
+      "at": "taken",
+      "what": "the three crayons fly from the sign onto the three countries"
+     },
+     {
+      "at": "none",
+      "what": "the crayon over Luxembourg shakes and snaps"
+     },
+     {
+      "at": "left",
+      "what": "Luxembourg flashes red with a big question mark"
+     },
+     {
+      "at": "each",
+      "what": "Belgium's border with Germany glows"
+     },
+     {
+      "at": "other",
+      "what": "France's border with Germany glows"
+     },
+     {
+      "at": "colours",
+      "what": "the three crayons land on France, Belgium and Germany and stamp their colours"
+     }
+    ],
+    "things": [
+     "Luxembourg",
+     "triangle of lines",
+     "snapped crayon",
+     "empty crayon tray",
+     "question mark"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "fourth",
+   "scene": "directed",
+   "role": "build",
+   "speaker": "narrator",
+   "say": "Bad luck? No: in any order, this knot beats three. Add a fourth, and the rest fills, all the way to Russia.",
+   "events": {
+    "order": {
+     "word": "order"
+    },
+    "knot": {
+     "word": "knot"
+    },
+    "add": {
+     "word": "Add"
+    },
+    "fourth": {
+     "word": "fourth"
+    },
+    "whole": {
+     "word": "rest"
+    },
+    "closes": {
+     "word": "fills"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "luck": {
+     "word": "luck"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Fourth",
+    "place": "Luxembourg filling in the fourth colour, then the whole of Europe from Iceland to Russia filling in a wave",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "add",
+      "size": "medium"
+     },
+     {
+      "at": "whole",
+      "size": "wide"
+     },
+     {
+      "at": "russia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "luck",
+      "what": "a chalk question mark scribbles over the crayon tray"
+     },
+     {
+      "at": "order",
+      "what": "the four-country knot reshuffles its three colours in quick flips, Luxembourg always left blank"
+     },
+     {
+      "at": "knot",
+      "what": "a red ring locks round France, Belgium, Germany and Luxembourg"
+     },
+     {
+      "at": "add",
+      "what": "a fourth crayon drops onto the blackboard sign"
+     },
+     {
+      "at": "fourth",
+      "what": "Luxembourg fills in the fourth colour with a burst"
+     },
+     {
+      "at": "whole",
+      "what": "the camera pulls back as the colour wave spreads north and east"
+     },
+     {
+      "at": "closes",
+      "what": "the last Balkan countries click in"
+     },
+     {
+      "at": "russia",
+      "what": "Russia fills in last, the camera pushing toward it"
+     }
+    ],
+    "things": [
+     "Luxembourg",
+     "red ring on the knot",
+     "Europe political map",
+     "fourth crayon",
+     "colour wave",
+     "Russia"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "proof",
+   "scene": "directed",
+   "role": "payoff",
+   "speaker": "narrator",
+   "say": "But is four enough for any map, if every country is one piece? A man colouring England's counties asked in {fact2}. A computer helped prove it only in {fact1}, a first in maths.",
+   "events": {
+    "four": {
+     "word": "four"
+    },
+    "every": {
+     "word": "every"
+    },
+    "england": {
+     "word": "England's"
+    },
+    "asked": {
+     "word": "asked"
+    },
+    "computer": {
+     "word": "computer"
+    },
+    "proved": {
+     "word": "prove"
+    },
+    "first": {
+     "word": "first"
+    },
+    "man": {
+     "word": "man"
+    },
+    "counties": {
+     "word": "counties"
+    },
+    "helped": {
+     "word": "helped"
+    },
+    "maths": {
+     "word": "maths"
+    },
+    "only": {
+     "word": "only"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Proof",
+    "place": "a maths room: a blackboard with an old county map of England, then a room-sized computer printing a long proof beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "england",
+      "size": "close"
+     },
+     {
+      "at": "computer",
+      "size": "wide"
+     },
+     {
+      "at": "first",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "four",
+      "what": "the coloured Europe shrinks onto the blackboard"
+     },
+     {
+      "at": "every",
+      "what": "strange invented maps fill the blackboard, each in four colours"
+     },
+     {
+      "at": "england",
+      "what": "an old map of England's counties takes the board, a quill colouring it in four colours"
+     },
+     {
+      "at": "asked",
+      "what": "the first year chalks onto a sign by the map"
+     },
+     {
+      "at": "computer",
+      "what": "the computer's lights blink and paper spills out of its printer"
+     },
+     {
+      "at": "proved",
+      "what": "the second year slams onto the sign above the printout"
+     },
+     {
+      "at": "first",
+      "what": "the printout piles up to the floor, a gold star stamped on top"
+     },
+     {
+      "at": "man",
+      "what": "a Victorian man in a suit walks in beside the board"
+     },
+     {
+      "at": "counties",
+      "what": "the coloured counties fill in on the map he holds"
+     },
+     {
+      "at": "helped",
+      "what": "the computer's tape reels start spinning"
+     },
+     {
+      "at": "maths",
+      "what": "a chalk tick writes itself across the blackboard maps"
+     },
+     {
+      "at": "only",
+      "what": "the printout spills over the edge and piles onto the floor"
+     }
+    ],
+    "things": [
+     "blackboard",
+     "England county map",
+     "quill",
+     "computer",
+     "printout",
+     "year sign"
+    ],
+    "fig": {
+     "asked": "{fact2}",
+     "year": "{fact1}"
+    },
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "speaker": "narrator",
+   "say": "So wipe Europe clean, and try three colours again.",
+   "events": {
+    "wipe": {
+     "word": "wipe"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "clean": {
+     "word": "clean"
+    },
+    "colour": {
+     "word": "colours"
+    },
+    "three": {
+     "word": "three"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Loop",
+    "place": "back on the map of Europe: a sponge wiping the colours off from Russia west until only blank land is left by Portugal",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "clean",
+      "size": "medium"
+     },
+     {
+      "at": "three",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wipe",
+      "what": "a big sponge sweeps over the map, colours vanishing behind it"
+     },
+     {
+      "at": "europe",
+      "what": "the colour drains from the east"
+     },
+     {
+      "at": "clean",
+      "what": "the map is blank again"
+     },
+     {
+      "at": "colour",
+      "what": "the camera glides down to Portugal"
+     },
+     {
+      "at": "three",
+      "what": "three crayons drop onto the blackboard sign, the first already touching Portugal"
+     }
+    ],
+    "things": [
+     "sponge",
+     "blank Europe map",
+     "three-crayon blackboard sign",
+     "crayon"
+    ],
+    "fig": {},
+    "moment": "none: countries are coloured in place; no land or sea changes shape"
+   }
+  }
+ ],
+ "narrator": "bf_isabella"
+}
