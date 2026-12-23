@@ -1,0 +1,42 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-24",
+  "startedAt": "2026-12-23T15:33:23Z",
+  "finishedAt": "2026-12-23T15:38:55Z",
+  "summary": "Main is green and the data audit is clean on every channel. Last night's egress fix was blocked because the file is protected, so it is now an owner notification with the patch; 6 new video analyses written.",
+  "decision": "nothing",
+  "why": "No errors or warnings in today's data audit (23 Dec 08:58 UTC); every check passes (Python 1,143, workers 355, dashboard typecheck and lint); no new bugs in today's results.py, turns.py, in_work or the Facebook growth code; the refactor candidates were changed within 3 days.",
+  "findings": [
+    {
+      "title": "Last night's branch blocked: egress.ts is protected",
+      "detail": "agent/auditor/2026-12-23 changed workers/lib/egress.ts and its test, which only the owner may change. The bug (the alert says Ingest's export is paused when only yesterday passed the brake) is now owner notification egress-notice-pause-wording on Geography, with the patch."
+    },
+    {
+      "title": "Kaise Chalta Hai: Kolkata underwater metro is the biggest Reel yet",
+      "detail": "v-20261221-71: 46,960 Facebook plays at 48 h against a Page median of 404, 65 new followers; 1,468 YouTube views vs a median of 1,199."
+    },
+    {
+      "title": "How Tech: ASML mask holder a hit on both platforms",
+      "detail": "v-20261220-22: 1,101 YouTube views at 48 h vs 702 and 5,462 Facebook plays vs 209."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Analytics: 6 new video analyses",
+      "detail": "Geography 1, How Tech 2, India Maps 2, Kaise Chalta Hai 1.",
+      "branch": "agent/auditor/2026-12-24"
+    },
+    {
+      "title": "Notifications",
+      "detail": "Geography: egress alert wording (owner patch) added, data-audit timing updated. How Tech: the stale 'main's tests fail' notice cleared (no longer in its health).",
+      "branch": "agent/auditor/2026-12-24"
+    }
+  ],
+  "nextCheck": "2026-12-25",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-24.md"
+    }
+  ]
+}

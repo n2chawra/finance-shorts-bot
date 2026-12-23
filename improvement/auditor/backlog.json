@@ -325,14 +325,14 @@
       "id": "dui-q01",
       "kind": "quality",
       "title": "Step timeline copied between Runs and video page",
-      "detail": "app/runs/page.tsx and app/videos/[id]/page.tsx render the same step list; one component.",
+      "detail": "app/runs/page.tsx and app/videos/[id]/page.tsx render the same step list; one component. 2026-12-24: the Runs page is gone (apps/dashboard/src/app/runs no longer exists); only the video page shows the steps.",
       "files": [
         "apps/dashboard/src/app/runs/page.tsx",
         "apps/dashboard/src/app/videos/[id]/page.tsx"
       ],
       "severity": "low",
       "found": "2026-10-23",
-      "status": "open"
+      "status": "obsolete"
     },
     {
       "id": "dui-q02",
@@ -351,13 +351,13 @@
       "id": "dui-q03",
       "kind": "quality",
       "title": "Overview hardcodes the daily target",
-      "detail": "DAILY_TARGET = 3 in app/page.tsx instead of settings; TAB/WEEKDAYS constants duplicated across pages.",
+      "detail": "DAILY_TARGET = 3 in app/page.tsx instead of settings; TAB/WEEKDAYS constants duplicated across pages. 2026-12-24: fixed on main: app/page.tsx reads settings.dailyVideoTarget (DEFAULT_TARGET only as the fallback).",
       "files": [
         "apps/dashboard/src/app/page.tsx"
       ],
       "severity": "low",
       "found": "2026-10-23",
-      "status": "open"
+      "status": "done"
     },
     {
       "id": "wrk-004",
@@ -1440,6 +1440,19 @@
       ],
       "severity": "low",
       "found": "2026-12-17",
+      "status": "open"
+    },
+    {
+      "id": "wrk-020",
+      "kind": "bug",
+      "title": "The egress notice says Ingest's full export is paused when only yesterday passed the brake",
+      "detail": "workers/lib/egress.ts egressNotice reports the worse of today and yesterday; when yesterday passed the 50 MB brake and today is low, it still says the export is paused, but egressBrake reads only today's count. Fix written on 2026-12-23 (commit 3315a16) and blocked: the file and its test are protected (guard, owner 2026-12-22). Owner notification egress-notice-pause-wording carries the patch.",
+      "files": [
+        "workers/lib/egress.ts",
+        "workers/tests/egress-meter.test.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-23",
       "status": "open"
     }
   ]
