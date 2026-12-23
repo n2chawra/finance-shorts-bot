@@ -391,6 +391,38 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    the removed half as x-ray (off by default: it hides the section)), `DSLR` (layout in mm), `dslrPt(x, y, z)` (camera mm → world),
    `mirrorAngle`, `subAngle`, `mirrorPoint`, `curtainBlades`, `SprintFrame` (one shot of the sprint picture, for a burst strip). From
    Canon's cut-away of the EOS-1D X Mark III and the EF mount's 44 mm flange. Illustrations, not to scale.
+8z3. **Unified memory** — `Unified.tsx` (2026-12-23, for v-20261223-21): `AppleSoc` (an Apple-silicon package lying flat, top +y,
+   solder balls on y = 0: green-black substrate with SMD capacitors, the die split into a CPU cluster of 4 performance + 6
+   efficiency cores, a 10-core GPU block, a 16-core Neural Engine, cache and IO; two LPDDR packages beside it on the same
+   substrate wired to the die; a brushed lid `lid` 0 on → 1 slid off along +x; `cpuLit`/`gpuLit`/`neLit` block glow,
+   `coreLit(block, i)` per core, `memLit` the memory and its wiring, `glass` lid and substrate see-through, `f` shimmer),
+   `UNI` (layout and world points: die, cpu, gpu, ne, cache, memA, memB, lid), `socTiles(block)`, `socCore(block, i)`;
+   `MemoryPool` (a shallow cyan tank, `r`, `level`, `ripple` on `f`, a ring from `rippleAt` starting at `rippleF`, `lit`);
+   `PhotoTile` (a landscape photo card, flat or `upright`: `bright`, `split` into drifting tiles, `grid` [cols, rows] with
+   `tileLit(i)`, `opacity`); `CoreBeam` (`from` → `to` drawn on by `k`, `color`); `PcTower` (front +x, glass side panel on
+   +z `panel` 0 on → 1 slid off; motherboard, CPU `cpuLit` under a tower cooler, RAM `ramLit`, a graphics card in the top
+   PCIe x16 slot with its own memory chips `vramLit`, die `gpuLit`, `cardSee` shroud to x-ray, slot contacts `slotLit`,
+   bus traces RAM → CPU → slot `busLit` with pulses, case fans `fanLed`, `f` spins them), `PC` (layout and world points:
+   cpu, ram, slot, chip, vram[], cooler, bus[]); `CopyPipe` (a glass tube `from` → `to`, `n` data blocks queued then
+   travelling on `flow`, `jam` bunches them at the far end, `dir`, `opacity`); `Tap` (one outlet under a tank, its stream
+   `stream` split into one trough per `targets` point, `limit` a red ring) and `TapGauge` (a bandwidth dial, needle `k`, no
+   numbers). Turntables in `videos/v-20261223-21/ModelAppleSoc.tsx` and `ModelPcTower.tsx`. Illustrations, not to scale.
+8z2. **Table saw** — `TableSaw.tsx` (2026-12-23, for v-20261223-22): `TableSaw` (a cabinet table saw in metres: operator at +x,
+   wood fed toward -x, blade in the x-y plane at z = 0 turning clockwise seen from +z, fence and motor cover on +z, floor y = 0,
+   table surface `SAW.top` 0.86; ground cast-iron top with two mitre slots, a throat plate with its blade slot, cast wings, front
+   rail with a yellow brand stripe and badge plate (no lettering) and a tick scale, rear rail, T-square rip fence with HDPE faces,
+   lock lever and cursor, the cabinet with vents and a louvred motor cover, the height handwheel at the front, the bevel wheel and
+   scale on the side, the switch box with its red paddle and status LEDs, dust port, power cord, plinth and feet; inside the
+   trunnions, the arbor arm on its pivot, arbor pulley, belt and motor, elevation shaft and lead screw, riving knife and the brake
+   cartridge behind the blade (outfeed side, where the teeth move up, so the bite rolls the blade down). Props: `blade` angle
+   (radians), `blur` 0..1 spinning disc, `bladeGlow` 0..1 blue signal ring, `drop` 0 raised → 1 arm swung down, blade under the
+   table, `see` 0..1 cabinet and top as an x-ray shell, `brake` 0..1 block swung into the teeth, `cartridgeOpen`, `spring`
+   0 compressed → 1 released, `wire` 0 intact / 0.5 hot / 1 snapped, `spark`, `light` "green" | "red", `meter` 0..1 (a needle
+   gauge; left out, none), `f`), `Blade` (10-inch, 40 carbide teeth, expansion slots, flanges, nut; `angle`, `blur`, `glow`),
+   `BrakeCartridge` (alone at any size: +x toward the blade, lid on +z; `brake`, `open`, `spring`, `wire`, `spark`, `f`),
+   `HotDog` (`nick` 0..1, `length`), `PineBoard` (`size` [length, thick, width], `seed`), `Workshop` (concrete floor, pegboard
+   wall of tools at z = -1.8, workbench, shelf, shop vac, shop light and clamp lamp; `lamp`, `f`), `SAW`, `CART` (layout),
+   `bladeCentre(drop)`, `toothTop(drop)`, `cartridgeCentre(drop)`, `brakeContact(drop)`. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
