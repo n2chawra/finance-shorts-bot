@@ -12,7 +12,7 @@ import { Freeze, random } from "remotion";
 import * as THREE from "three";
 import { DayStage } from "./stage";
 import type { V3 } from "./stage";
-import { MOT, MoteraStadium, TIERS, motAt, ms } from "./motera";
+import { MOT, MoteraGrounds, MoteraStadium, TIERS, motAt, ms } from "./motera";
 import { SEC, onRing, sector, upperCable } from "./moterabay";
 import type { PathKey } from "./jamnagar";
 
@@ -55,7 +55,9 @@ const BS_H = SEC.R / (MOT.B + MOT.outer), BS_V = SEC.ringTop / MOT.outerTop;
 /** the bowl round the one-sector set, in sector metres (inside SectorScale) */
 export const SectorBowl: React.FC<{ cut?: number; membrane?: number; cables?: number; outerRing?: number; columns?: number }> = ({ cut = 0.46, membrane = 0.94, cables = 0, outerRing = 0, columns = 0 }) => (
   <group position={[SEC.R, 0, 0]} rotation-y={-Math.PI / 2} scale={[BS_H, BS_V, BS_H]}>
-    <MoteraStadium cut={cut} cutAt={HERO} membrane={membrane} cables={cables} outerRing={outerRing} columns={columns} field={false} lights={0.3} />
+    <MoteraStadium cut={cut} cutAt={HERO} membrane={membrane} cables={cables} outerRing={outerRing} columns={columns} field={false} lights={0.3} grounds={false} />
+    {/* the grounds without the car parks (they read as dark specks behind the stands) */}
+    <MoteraGrounds cars={false} />
     <BowlCrowd gap={cut} />
   </group>
 );
