@@ -1452,10 +1452,15 @@
       "id": "categories-strict-verdicts",
       "kind": "bug",
       "title": "Categories: on a strict channel the page reads as if category verdicts still move the mix",
-      "detail": "Since 21 Dec every live channel's research/formats.json is `strict`: no keep/kill/extend verdict changes the mix, only the owner does. The Categories page doesn't know (RepoDoc carries only longRules from formats.json, workers/lib/agents-sync.ts longRulesOf strips `strict`), so verdict wording can mislead. Needs the auditor to pass `strict` (since, why) into a RepoDoc first; then the page can say 'Final mix, set by you on <day>' and show verdicts as information only.",
+      "detail": "Since 21 Dec every live channel's research/formats.json is `strict`: no keep/kill/extend verdict changes the mix, only the owner does. The Categories page doesn't know (RepoDoc carries only longRules from formats.json, workers/lib/agents-sync.ts longRulesOf strips `strict`), so verdict wording can mislead. Needs the auditor to pass `strict` (since, why) into a RepoDoc first; then the page can say 'Final mix, set by you on <day>' and show verdicts as information only. Done 2026-12-23 without waiting on the auditor: the page reads the owner's 'testing off' flag (cycle/backlog.json `paused`, written beside `strict` on every live channel) from the cycleBacklog RepoDoc in SQL, only that key.",
       "page": "categories",
       "found": "2026-12-21",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-23",
+      "lastTouched": {
+        "component": "app/categories/page.tsx",
+        "day": "2026-12-23"
+      }
     },
     {
       "id": "queue-calendar-paused-says-launch",
@@ -1471,6 +1476,15 @@
         "calendar/page.tsx": "2026-12-22"
       },
       "commit": "d609c97"
+    },
+    {
+      "id": "fb-phone-tables-sticky-name",
+      "kind": "idea",
+      "title": "Facebook pages: keep the Page / Reel name fixed while a wide table scrolls on a phone",
+      "detail": "On a phone the 'Is each Page growing' table (All Facebook pages) and 'Every Reel' (Facebook) show only the name and status; followers and plays sit off-screen with no cue. A sticky first column with a divider plus an edge fade keeps each row identifiable and signals the scroll (NN/g mobile tables, Morningstar responsive tables). Or a card per Page on a phone, as categories-phone-cards proposes for Categories.",
+      "page": "facebook",
+      "found": "2026-12-23",
+      "status": "open"
     }
   ]
 }

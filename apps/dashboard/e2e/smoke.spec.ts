@@ -1207,6 +1207,28 @@ test("categories name each category's detail, not its short label cut to 'Flags:
 });
 
 
+test("categories on a channel with testing off say the mix is final, and no verdict pushes a category up or down", async ({ page }) => {
+  // every live channel is strict since 2026-12-21: only the owner changes the mix, but the page still said
+  // "Pushed more", "Losing: dropped" and "Dropped at the next improver run"
+  const errors = watchConsole(page);
+  await signIn(page);
+  await page.route("**/api/categories", async (route) => {
+    const body = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...body, final: { since: "2026-12-21", why: "Testing is over" } } });
+  });
+  await page.goto("/categories");
+  await expect(page.getByTestId("categories-final")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Your final mix, set 21 Dec/)).toBeVisible();
+  await expect(page.getByText(/Pushed more|Pushed less|Dropped at the next improver run|Losing: dropped|Kept by the rules/)).toHaveCount(0);
+  await expect(page.getByText(/Stays at 3 of every 14 Shorts: your final mix/).first()).toBeVisible();
+  // and without the flag the page still explains what the verdicts change
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.reload();
+  await expect(page.getByText("Pushed more:", { exact: false }).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("categories-final")).toHaveCount(0);
+  expect(errors, errors.join("\n")).toEqual([]);
+});
+
 test("a paused channel sits in its own section on Channels, All channels and the switcher, apart from the live ones", async ({ page }) => {
   // owner, 2026-12-16: "so that it doesn't mix up with others"
   const paused = <T extends { id: string; name: string }>(c: T) => ({ ...c, id: "paused-sample", name: "Paused Sample", status: "paused" });
