@@ -66,6 +66,9 @@ export const CategoriesSchema = z.object({
   baseline: z.object({ n: z.number(), medianViews: num, medianStayed: num }).nullable(),
   totals: z.object({ published: z.number(), upcoming: z.number(), before: z.number() }),
   leader: z.object({ id: z.string(), name: z.string(), judged: z.boolean(), reason: z.string() }).nullable(),
+  /** The owner set the final mix and turned testing off (cycle/backlog.json `paused`, kept while research/formats.json is
+   * `strict`, owner 2026-12-21): verdicts are shown, but none moves the mix. */
+  final: z.object({ since: z.string().nullable(), why: z.string().nullable() }).nullable().default(null),
   rows: z.array(RowSchema),
   old: z.array(RowSchema),
 });
@@ -115,7 +118,7 @@ function statsOf(vs: CategoryVideo[], now: number): Stats {
 const ORDER: Record<CategoryRow["verdict"], number> = { keep: 0, extend: 1, pending: 2, untracked: 3, paused: 4, kill: 5, retired: 6 };
 
 /** Joins the live videos with the improver's verdicts and the planner's mix into the page. */
-export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo[], now = Date.now()): Categories {
+export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo[], now = Date.now(), final: Categories["final"] = null): Categories {
   const shorts = videos.filter((v) => v.story);
   const catalog = doc?.catalog ?? [];
   const hasMix = catalog.some((c) => c.mix !== null && !c.retired);
@@ -230,6 +233,15 @@ export function buildCategories(doc: CategoriesDoc | null, videos: CategoryVideo
     rules: doc?.rules ?? null,
     baseline: doc?.baseline ? { n: doc.baseline.n, medianViews: doc.baseline.medianViews, medianStayed: doc.baseline.medianStayed } : null,
     totals: { published: rows.reduce((a, r) => a + r.published, 0), upcoming: rows.reduce((a, r) => a + r.upcoming, 0), before: before.filter((v) => isOut(v, now)).length },
-    leader, rows, old,
+    final: hasMix ? final : null, leader, rows, old,
   };
+}
+
+/** What happens next to a category once the owner's mix is final: its share stays as set, whatever its verdict. A retired,
+ * early-stopped or limited-ads category keeps its own line. */
+export function finalOutlook(r: CategoryRow): CategoryRow["outlook"] {
+  if (r.retired || r.verdict === "paused" || r.verdict === "retired" || r.verdict === "untracked" || (r.outlook.direction === "stop" && r.verdict !== "pending")) return r.outlook;
+  if (r.mix !== null && r.mix > 0) return { direction: "same", text: `Stays at ${+r.mix.toFixed(1)} of every ${MIX_WINDOW} Shorts: your final mix` };
+  if (r.group === "trial") return { direction: "same", text: `Trial: shares one slot in ${MIX_WINDOW} with the other trials, as you set it` };
+  return { direction: "stop", text: "Not in your final mix" };
 }
