@@ -43,7 +43,7 @@ from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, 
 from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, models, numbers, reach, shapes, story, story_review, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
-from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit
+from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit, turns
 from .channels import cpath
 
 CHECKERS = ("number_check", "fact_review", "qa_review")
@@ -265,6 +265,10 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
     else:
         mode, why = "idle", f"today's {target} videos are made"
 
+    # the Shorts this run is already making count as told for everything the planner reads below (2026-12-23: a run
+    # works on two at once), never for what is made, the backlog or the mode above
+    ahead = in_work(root, fmt)
+    entries = entries + ahead
     last = entries[-1] if entries else None
     allowed = variety.allowed_templates(entries, enabled)
     blocked = variety.blocked_categories(entries)
@@ -300,6 +304,8 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         **({"sample": True} if sample else {}),
         "backlog_cap": long_cap if fmt == "long" else settings["backlogCap"],
         "videos_today": made_today, "daily_target": target,
+        # Shorts planned in this run and not shipped yet: start a second one only while made + in work < target
+        "in_work": [e["id"] for e in ahead],
         "videos_this_week": made_week, "weekly_target": per_week,
         "next_id": (next_id := history.next_id(everything, root=root, fmt=fmt)),
         "experiments": experiments.prompt_notes(next_id, root),
@@ -540,6 +546,40 @@ def next_up(entries: list[dict], root: Path = ROOT, fmt: str = "short", n: int =
     return {"picks": picks, "gap": gap}
 
 
+IN_WORK_HOURS = 12   # a plan older than this is a run that died, not a video being made
+
+
+def in_work(root: Path = ROOT, fmt: str = "short", before: str | None = None) -> list[dict]:
+    """The Shorts this run is making now, as history entries: a plan that passed check-plan, not shipped and not
+    failed, at most IN_WORK_HOURS old. A run works on two Shorts at once (2026-12-23), so the second plan must count
+    the first as told: its format, category, title and look. `before`: only ids under it, so the first video's own
+    checks never count the second."""
+    if fmt != "short":
+        return []
+    told = {e["id"] for e in history.load(root)}
+    out = []
+    for d in sorted(cpath(root, "videos").glob("v-*")):
+        f = d / "plan.json"
+        if not f.is_file() or (d / "manifest.json").exists() or d.name in told or (before and d.name >= before):
+            continue
+        made = datetime.fromtimestamp(f.stat().st_mtime, tz=history.now().tzinfo)
+        if (history.now() - made).total_seconds() > IN_WORK_HOURS * 3600:
+            continue
+        try:
+            plan = _read(f)
+        except ValueError:
+            continue
+        if any(k not in plan for k in PLAN_KEYS) or plan_format(plan) != fmt:
+            continue
+        if not any(s["agent"] == "planner" and s["status"] == "ok" for s in _steps(d.name, root)):
+            continue
+        out.append({"id": d.name, "created_at": made.isoformat(), "template": plan["template"], "topic": plan["topic"],
+                    "title": plan["title"], "description": plan["description"], "hook_style": plan["hook_style"],
+                    "cta": plan["cta"], "style": plan["style"], "format": fmt, "story": plan.get("story"),
+                    "shape": shapes.shape_id(plan.get("shape")), "in_work": True})
+    return out
+
+
 def check_plan(vid: str, root: Path = ROOT) -> list[str]:
     plan = _read(_dir(vid, root) / "plan.json")
     missing = [k for k in PLAN_KEYS if k not in plan]
@@ -547,7 +587,7 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         problems = [f"plan.json is missing {', '.join(missing)}"]
     else:
         fmt = plan_format(plan)
-        entries = history.of_format(history.load(root), fmt)
+        entries = history.of_format(history.load(root), fmt) + in_work(root, fmt, before=vid)
         enabled = enabled_templates(load_settings(root), fmt, root)
         problems = variety.check_plan(plan, entries, enabled)
         problems += looks.palette_problems(plan.get("style"))
@@ -1599,6 +1639,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: channel {channels.current()!r} was deleted: nothing to do", file=sys.stderr)
         return 2
 
+    if a.cmd in turns.HEAVY:   # one heavy job at a time on this machine: a run works on two Shorts at once (2026-12-23)
+        with turns.turn(f"{a.cmd} {a.id}" + (" --preview" if getattr(a, "preview", False) else "")):
+            return _run(a)
+    return _run(a)
+
+
+def _run(a: argparse.Namespace) -> int:
     try:
         if a.cmd == "state":
             print(json.dumps(state(fmt=a.format), indent=2, ensure_ascii=False))

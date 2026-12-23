@@ -344,6 +344,13 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
 
 ## Generation run (what each video routine does, `generator/prompts/routine.md`)
 
+**Two Shorts at once** (owner, 2026-12-23; `routine.md` 1b): a run keeps two videos in work, video 1 in front and
+video 2 in every wait (reviewers, animator, voice, renders); video 1 ships first. `state.in_work` and `check-plan` count
+a plan in work as told (`generator/run.py` `in_work`), so the second plan obeys the variety rules against the first.
+Heavy jobs (`voice`, `render`, `strips`, `models`) take turns on the machine by a lock (`generator/turns.py`). Inside
+one video the fact review runs beside the voice and the coding, and a 3D Short's models start after the angle pick,
+one builder per model.
+
 1. **Read state** (`python -m generator.run state --channel <slug>`): history, backlog, settings, topic
    feed, owner feedback, lessons. Backlog full → recipe work (step T) and stop.
 2. **Planner (agent)**: topic + format + shape that pass the variety rules → `plan.json`; `check-plan`.

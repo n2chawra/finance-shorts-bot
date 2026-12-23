@@ -59,8 +59,8 @@ you already ended (the rule at the top of this page). Otherwise read `mode`:
 ## 1a. The video loop
 
 One run makes all of the day's missing videos, so the setup above happens once a day instead of
-once per video. For each video, do sections 2 to 7 (or the failure path), then run
-`python -m generator.run state --channel <channel>` again:
+once per video. **Two Shorts are worked on at once** (section 1b). For each video, do sections 2 to 7 (or the
+failure path), then run `python -m generator.run state --channel <channel>` again:
 
 - If `mode` is still `video`, start the next video with the new `next_id`. **Always** (owner, 2026-12-08, after a
   run shipped one Short and left the second slot to the spare run "to keep the run lean": "Never do this mistake
@@ -78,9 +78,45 @@ below) and go on to the next one with a different template. Only the run-level b
 under "Rules for every run" end the run early.
 
 Keep each video lean: a brand-new fact-review subagent and a brand-new QA subagent per video
-(never reuse the previous video's), and don't re-read files you already read this run unless
+(never reuse the other video's), and don't re-read files you already read this run unless
 they changed (a template README you haven't read yet is fine). Pick a different template for
 each video; `state` already excludes recently used ones.
+
+## 1b. Two Shorts at once: video 1 in front, video 2 in every wait (owner, 2026-12-23)
+
+Most of a Short's time is waiting: for a reviewer, the animator, the voice, a render. On 23 Dec Kaise Chalta Hai made
+its two Shorts strictly one after another and the day took 10 h 46 min. So whenever `daily_target` − `videos_today`
+is 2 or more, the run keeps **two videos in work**, never more:
+
+1. **Video 1 is the front video.** Plan it (section 2) and get its `check-plan` to `ok`. It always has first call on
+   you: when one of its steps can move, that comes first.
+2. **Start video 2 as soon as video 1 is waiting**: the first time a subagent or a background job of video 1 is
+   running and nothing of video 1 needs you (usually the story agent of 2a). Run `state` again: `in_work` lists
+   video 1, `next_id` is video 2's id, and everything the planner reads (`formats_due`, `next_up`, `topic_feed`,
+   `blocked_categories`, `allowed_stories`, `shapes`) already counts video 1 as told. `check-plan` on video 2 does
+   too, so the two can never be the same format in a row, the same category or the same look. Never plan video 2
+   before video 1's `check-plan` printed `ok`.
+3. **From then on, fill every wait.** Spawn every subagent (story agent, hook judge, story editor, fact reviewer,
+   model builders and reviewer, animator, QA) **in the background** and start voice, stills and renders with
+   `nohup … &`. While one video waits, do the other's next step. When both wait, check the logs; don't sit idle on
+   one video's subagent while the other has a step you can do.
+4. **Heavy jobs take turns, by code**: `voice`, `render` (stills and full), `strips` and `models` use every core,
+   so `python -m generator.run` runs one at a time on the machine and the next waits ("waiting for a turn: …").
+   You never need to hold one back yourself. Give video 1's heavy job first when both are ready at the same moment.
+   Writing, reviewing and coding never wait.
+5. **Keep the two apart.** Every command carries its video id; every subagent gets exactly one id; each video's files
+   are `channels/<channel>/videos/<id>/` and `remotion/src/videos/<id>/`. Kit pieces (3c) are added in separate
+   commits per video; when both need the same kit file, video 1's change goes in first. Keep a two-line note of where
+   each video stands (step, what it waits for) and update it whenever you switch.
+6. **Video 1 ships first** and is never slowed to help video 2: if the usage window runs short, stop working on video 2
+   and finish video 1. When video 1 ships or fails, video 2 becomes the front video; run `state` again and, while
+   `mode` is `video` and the run's limits allow, start the next one as the new second video.
+7. `ship` commits only its own video's folders (and the feed and lessons files), so video 2's unfinished files stay
+   out of video 1's commit. Never `git add` anything of one video while the other's commit is being made, and never
+   leave files staged: a kit commit (3c) is added and committed in one command.
+
+One video to make (`daily_target` − `videos_today` is 1): there is no second lane, but sections 3b-0 and 4 still run
+their steps side by side. A trend run and the spare run follow the same rule.
 
 Video runs never build or change templates: that is the improver agent's job (`agents/improver.md`).
 The one exception is the channel's **kit** (`look.kits` in its `channel.json`, else its `look.engine`, else
@@ -170,19 +206,36 @@ nohup python -m generator.run voice <id> --channel <channel> > /tmp/voice-<id>.l
 It fills the voice cache (the stills then only draw) and prints the video's real length. Look at the log before you code
 the first beat if it is done, else as soon as it is: a `FAIL: length …` is fixed in the script **now** (cut or add the
 words it names, number check, the fact reviewer on changed lines, then `voice` again), never after the beats are coded. When a
-line changes later, run it again: only the changed line is spoken. **Never start a render while it is still running** (both would
-speak the same lines): wait for its `ok` or `FAIL`.
+line changes later, run it again: only the changed line is spoken. A render started while it is still running waits for it by
+itself (heavy jobs take turns, section 1b), so the same lines are never spoken twice.
+
+**At the same moment, start the fact review** (section 4) in the background: the lines are final, and it needs neither
+the voice nor the pictures. Direct and code (3b) while both run.
 
 ## 3b-0. Build the models first (a channel whose `channel.json` has `models`; owner, 2026-12-22)
 
 "Even if the kit we need to build is new it should be built very well, not basic." The goods train and INS Vikrant of
 22 Dec were boxes built in the same rush as their beats, and no amount of animation could save them. So before 3b:
 
+**Start early and build side by side** (2026-12-23: on v-20261223-72 one agent built four models and the review took
+8 rounds, 2 h 45 min of a 6 h 37 min Short). What the Short is about is known from the plan and the picked angle, so
+do steps 1 and 2 right after the angle pick (2a) and start the builders (step 3) then, **while the script is being
+written and edited**. Only the review (step 6) waits for the story editor's script, because the reviewer checks the
+models against it; if the final script names a thing no model covers, add that model then.
+
 1. List the things this Short is about: the whole machine, the mechanism inside it, the structure it stands on.
    Reuse a kit piece only if it passes the same review; a basic one is rebuilt.
 2. Find real photos and drawings of each (Wikimedia Commons, the maker, an official page; look at them, never copy
    a file in). Note its proportions and its real, visible parts.
-3. Build each in the kit (a new file in `remotion/src/three/daylight/`, section 3c rules): real proportions; at least
+3. **One builder per model, all at once**: with two or more models, spawn one background subagent per model and give
+   it only the video id, the channel, the model's name, its file names (its own new kit file and its own
+   `Model<Name>.tsx`; never another model's file, never a shared kit file), its references and this step and step 4.
+   It builds, runs `cd remotion && npx tsc --noEmit -p .`, draws only its own sheet (`models <id> --only Model<Name>`,
+   once `models.json` lists it), looks at it and improves it until it would pass, and replies with what it built. It
+   commits nothing and scores nothing. You write `models.json` first (step 5) so each builder can draw its sheet. After
+   a review round, send each failed model's notes back to **its own** builder, again all at once; a passed model is
+   not touched. If subagents cannot be started, build them yourself, one after another.
+   Build each in the kit (a new file in `remotion/src/three/daylight/`, section 3c rules): real proportions; at least
    12 real parts (doors, vents, handrails, pipes, bolts, couplers, springs, glazing with frames); curved shapes as
    lathe, extrude or lofted geometry, never a stretched box; bevelled edges; a different material for paint, glass,
    rubber, bare and painted steel, with seams, markings and wear. Repeat small parts with instancing so it renders fast.
@@ -258,9 +311,11 @@ stills; it is never a reason to fail the video while QA rounds remain.
 
 ## 4. Fact review (a subagent with fresh context)
 
-Spawn one subagent. Give it only this: the video id, and the instruction to read
-`generator/prompts/fact_reviewer.md` and follow it exactly. Do not tell it what you think of the
-script or why you wrote it that way. Wait for its verdict.
+Spawn one subagent, in the background, as soon as the story editor has passed the script (together with the voice,
+3a-1), and go on to the models and the beats while it works. Give it only this: the video id, and the instruction to
+read `generator/prompts/fact_reviewer.md` and follow it exactly. Do not tell it what you think of the
+script or why you wrote it that way. Read its verdict as soon as it arrives; the stills (section 5) are never rendered
+before it has passed. A line it changes is coded again only where that line's picture changes.
 
 If it fails the script: fix the lines it named (section 3 again, including the number check),
 then ask the **same** subagent to review again. Two rewrites at most.
@@ -314,8 +369,10 @@ rounds), writes `animation.json` and records `animator`. QA can't pass a Short w
 code) and go to QA. A fresh animator per video; never skip it to save time. Animation alone never fails a video.
 **A channel whose `channel.json` has `animation.above`** (owner, 2026-12-22: "keep on fixing until rating is not above
 7"): there is no round limit, and `record` and `ship` refuse the Short until its score is above that number. If the
-animator returns before that, send the same one back. Never mark the video failed for its animation score and never
-start the next video instead; if the usage window ends first, nothing ships.
+animator returns before that, send the same one back. Never mark the video failed for its animation score, never drop
+it and never ship it at or under that number. The other video's steps go on in the waits as on every channel (section
+1b; owner, 2026-12-23), and this video keeps first call on you and on the machine; if the usage window ends first, it
+does not ship.
 Its helpers (animator.md, "Rework beats side by side") each rework one beat at the same time; if it reports it cannot start
 subagents, that is fine: it reworks them itself.
 On a 3D channel the strips are slower: it renders them at 2 frames a second and re-renders only the beats it changed.
