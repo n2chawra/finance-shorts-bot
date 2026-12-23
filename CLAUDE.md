@@ -150,6 +150,21 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   `mixSince` counts only Shorts from a date; `earlyStop` pauses a format whose first 3 Shorts since then all
   stay under 700 views at 48 h (owner: "I don't want my views to go down"); `earlyStopOverride` on a format resumes it
   (set on every kept format since 2026-12-21).
+- **A topic is judged on YouTube and Facebook together** (owner, 2026-12-23: "my Shorts are doing good on Facebook, so
+  judging from just YouTube would hurt"). Ingest's full export writes each Short's Reel numbers into `metrics/videos.json`
+  (`fb*` keys, `workers/lib/facebook-export.ts`); `generator/results.py` turns both into one result per video: each platform
+  against the channel's own median there, weighed by its share of the last 14 days' views (Facebook counts from 5 shown
+  Reels; before that a channel is read as YouTube only). A flop is weak on every platform that showed it, a hit is strong
+  on either, and a video under 150 views or plays was **not shown**: no result, and never a lesson on stayed to watch.
+  The topic score, topic fit, the editor's ranking, early stop and research read this result
+  (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views
+  (Naksha Bharat), `topics.shownOnly` drops not-shown Shorts from that too (Naksha Bharat, Kaise Chalta Hai).
+- **Research shortlists, then chooses** (owner, 2026-12-23; `agents/research.md` 0a and 2b step 3, `generator/shortlist.py`):
+  each night a post-mortem of its own topics on both platforms (one line per hit and flop in `research/topic-lessons.md`),
+  then twelve candidate subjects (siblings of our hits, small-channel breakouts, what viewers search for), the same
+  five-question `card` on each, a `predicted` flop, normal or hit, and only the best three kept (more only for a
+  `next_up` gap or a feed under 14 open topics; the bar never drops). `python -m generator.shortlist check` must pass;
+  `scorecard` shows its predictions against the verdicts.
 - **Never a gap.** Each channel makes its `dailyVideoTarget` Shorts a day and every ready one goes out
   in its upload slots; one long video per slot on its long days. Each format fills from its own queue,
   so a missing long video never costs a Short its slot. A long topic never needs one of our Shorts
@@ -218,7 +233,7 @@ prompt names.
   (`data-audit.yml` → `channels/<slug>/metrics/data-audit.json`), fixes data and code bugs, one refactor
   a night, writes the Analytics page's AI analysis into `channels/<slug>/analysis/`, runs the weekly
   picture tally.
-- **research** (nightly, per channel): demand scan from `market.yml`'s `market-data` and the niche scan;
+- **research** (nightly, per channel): topic post-mortem, a shortlist of twelve with three kept, demand scan from `market.yml`'s `market-data` and the niche scan;
   reports, the topic feed and challengers, never code.
 - **improver** (06:17): applies weekly-loop verdicts and kept changes, fixes recurring failures, changes
   scenes, kits, camera and design in `remotion/src` behind flags.

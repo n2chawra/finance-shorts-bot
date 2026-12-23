@@ -136,7 +136,7 @@ topic that no mix, category or repeat rule refuses. When your own choice is refu
 `picks[0]` and fix only what check-plan still names (style, title, hook, stakes). When `picks` is empty, **fill the feed
 yourself**: research one topic for a format in `next_up.gap.formats`, in a category not in `gap.not_categories`, by
 `agents/research.md` sections 2b, 2d and 4 (real demand reference, 3-6 sourced facts with URLs, facets), add it to
-`channels/<channel>/research/topics.json`, run `state` again and plan it. Never change `formats.json` (the mix, a quota,
+`channels/<channel>/research/topics.json` with `"added_by": "video run <id>"` (it skipped research's shortlist), run `state` again and plan it. Never change `formats.json` (the mix, a quota,
 `mixSince`) to get a plan through, and never end the run with "no format can be planned".
 
 **A promo channel** (`state` has a `promo` block; owner, 2026-11-25): every Short promotes one of the channel's long

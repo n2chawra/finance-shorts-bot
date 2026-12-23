@@ -557,3 +557,12 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   `egress`), the watchdog warns, Ingest's full export has a brake. Open: the dashboard's home page (3.7 MB a load), Data
   audit (8.6 MB a day), Ingest's exports and light runs, and Stats deep, which GitHub has cut off at its 20-minute limit on
   every run since at least 5 Dec.
+- 2026-12-23: **Topics judged on YouTube and Facebook together; research shortlists before it picks.** A review of every
+  Short of 29 Nov to 20 Dec: 21-37% flopped (under half the channel's median), the reference video's views did not predict
+  ours (rank correlation -0.28 to +0.18), and two never-shown Shorts drove the learning (Longwa, 3 views, gave Naksha
+  Bharat's border topics the full +1.5; Siachen, 34 views, put Kaise Chalta Hai's defence topics at -1.5; now +0.61).
+  Built: Reel numbers in the full export (`fb*` keys), `generator/results.py` (one result per video, not-shown rule), read by
+  the topic score, topic fit, the editor and early stop; research's nightly post-mortem, shortlist of twelve, five-question
+  card and prediction (`generator/shortlist.py`). Open: the export's query has not run on the real database yet; Facebook
+  counts per channel only from 5 shown Reels; `FB_MIN_SHOWN` 150 is uncalibrated; viewer search terms reach the repo for
+  Geography and How Tech only, comments for no channel; judge the flop rate and research's hit rate around 2027-01-06.

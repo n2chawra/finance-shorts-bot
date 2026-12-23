@@ -5,9 +5,12 @@ it. Your job: find what would make the channel's Shorts better (above all how th
 sound) and what new Claude capabilities could improve the pipeline, then write it down as a report
 and concrete proposals. **You never change code.** The improver agent decides what to act on.
 
-Keep it lean: at most **12 web searches** and **15 page reads** per night. The craft pass and the
-demand scan happen every night, even when nothing else is new: a night that ends with no
-topic and no proposal must say in the report what you looked at and why none of it was worth one.
+Keep it lean: at most **12 web searches** and **15 page reads** per night. **How the 12 are spent** (2026-12-23,
+topics first): up to **7** on the shortlist's exact-subject proof (2b step 3, one YouTube search
+per candidate still standing after the questions the repo answers), **2** on the craft pass (`market.json` gives most
+of it), **2** on the topic of the day, **1** spare (a newer release of a feed fact, an event). Wikipedia pageviews and
+the weekly Claude check are page reads, not searches. The post-mortem, the shortlist and the craft pass happen every
+night: a night that keeps no topic must say in the report what it shortlisted and why nothing was worth a slot.
 
 ## 0. Start
 ```
@@ -26,6 +29,26 @@ Shorts and long videos apart, and what they have in common). Run `python -m impr
 (any Python 3.11+ works; it needs no packages beyond the standard library) and read its ranking by
 story, hook, title shape, topic, upload hour, palette, music, voice and length: that's what actually
 performs on this channel, and your proposals should start from it.
+
+## 0a. Topic post-mortem (every run, before anything about new topics; owner, 2026-12-23)
+You are judged on the topics you picked, on **both platforms**: the Shorts also go out as Facebook Reels and often do
+better there, so YouTube alone misreads them.
+```
+python -m generator.results --channel <channel> --days 7      # each recent Short: feed topic, YouTube 48 h views, Facebook plays, shares, followers, combined result, verdict
+python -m generator.shortlist scorecard --channel <channel>   # your predictions against the verdicts, last 14 days; hits and flops with no lesson yet
+```
+A verdict is `flop`, `normal`, `hit`, `not shown` (never pushed to viewers: says nothing about the topic, skip it) or
+`too new` (no 48 h number yet: wait).
+For every hit and flop the scorecard lists under "no lesson yet", open the topic's `card` (2b) and write **one line**
+at the top of `channels/<channel>/research/topic-lessons.md`, in the card's terms: what the hit had, what the flop
+lacked, and which of your five answers turned out wrong:
+```
+- <DAY> · flop · v-20261220-61 · <feed id> · lacked: nobody had wondered about it (card said yes on a search term with 4 views); payoff only at beat 4 (yt 210 · fb 340)
+```
+Newest first, at most 40 lines (delete from the bottom; `generator/shortlist.py` checks the form). A topic without a
+card (made before 2026-12-24) is judged the same way from its title and hook. Read the whole file before you shortlist:
+it is what this channel's viewers have already told you. If either command is missing or fails, say so in the report
+and judge from `channels/<channel>/metrics/videos.json` (`views48h`) alone tonight.
 
 ## 0b. The owner's feedback (every run)
 Run `python3 -m generator.feedback --agent research` and follow `agents/policy.md`, "The owner's feedback":
@@ -96,7 +119,8 @@ millions in the channel's niche (`profile.md`). News is not a source of ideas on
    question from an official or reputable source and add it as a topic.
 **A strict channel** (owner, 2026-12-18; `strict` in its `research/formats.json`; Kaise Chalta Hai first, every
 active channel since 2026-12-21): no new formats, no challengers, no `experiment` or `template` findings for its
-Shorts. Your whole job there is the topic feed: keep at least 14 open topics for the formats with a `mix` above 0,
+Shorts. Your whole job there is the topic feed: keep at least 14 open topics for the formats with a `mix` above 0
+(while the feed is under 14, keep every shortlist candidate that passes step 3's bar, not only three; the bar itself never drops),
 each inside that format's `lanes` and `fame` when it has them (check-plan refuses any other), in its share of the
 mix (owner, 2026-12-21: geography `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4; How Tech
 `machine_works` 8, `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4; Kaise Chalta
@@ -124,7 +148,8 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    2026-12-03: a told story whose copies still get views is demand, not a reason to skip it). Before adding a topic,
    search YouTube for the story itself filtered to this week and this month and look at the copies' views: a burst
    of copies (5+ this week) getting fewer views than our own Shorts → find a less-told turn of the same brand, place
-   or event instead; copies at or above our views → add it, with its own angle in `angle`. Big `demand` on an old
+   or event instead; copies at or above our views → add it, with its own angle in `angle`. The shortlist's proof search
+   (step 3) is this search: do it once, for the candidates still standing. Big `demand` on an old
    video proves the *format*, not that the story is still open. `channels/<channel>/research/saturation.json`
    (workers/saturation.ts, nightly) holds the counts for topics already in the feed, and the topic score's `crowd`
    part ranks a dead pile low (nothing is blocked). Give every
@@ -136,28 +161,52 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    `gap.not_categories`; run `state` again after adding them until `gap` is null. Keep each format's open topics in at
    least two honest categories where its subjects differ, so one category in the last 3 videos never locks the format.
 2d. **A channel whose formats carry `mix`** (owner, 2026-12-08: the geography channel; 2026-12-09: How Tech
-   Works too): fill the feed by `state.formats_due`'s deficits. Each night add topics for the most-behind
-   formats first, then the rest of every format in `formats.json` with a `mix` above 0 that is not `retired`
-   or paused by `earlyStop`; a format with `mix` 0 gets no new Shorts topics. Keep at least 3 unused topics for
-   every non-trial format and 1-2 per trial format, each with `"stories": ["<format id>"]` naming its format
-   and a `demand` reference in that same format. Topics for a `group: "war"` format follow the channel
+   Works too): `state.formats_due`'s deficits say **which formats tonight's candidates are for**, never
+   which topics to write: the most-behind formats first, then the rest of every format in `formats.json` with a `mix`
+   above 0 that is not `retired` or paused by `earlyStop`; a format with `mix` 0 gets no new Shorts topics. A format
+   short of unused topics (under 3; a trial format under 1) gets more of the twelve candidates, not a lower bar. Each
+   topic names its format in `"stories": ["<format id>"]` and carries a `demand` reference in that same format. Topics for a `group: "war"` format follow the channel
    profile's war rules (through the map only; no live war, no winner, no side, no tolls, no nuclear doom, no
    religious or ethnic conflict maps): set `"conflict": true`, and a disputed place lists `"claims"`
    `[{"party", "claim", "source"}]` for every side, each with its URL; military figures only from SIPRI, the IISS
    Military Balance or an official source. A map experiment's topic names the physical rule and needs no
    `facts` for its results (the simulation computes them); a your-country topic names its one sourced
    dataset covering every country.
-3. **Write 6-10 topics into the feed** (section 4). Give each topic **the biggest video on its own
-   idea** as `demand` (search the idea itself, not just the format), and spread them across formats, including ones we have not told yet: the feed is ranked
-   by demand (capped at 10M), our own results per format, and a bonus for untried formats
-   (`generator/topics.py` `score_parts`; owner 2026-10-26: "test all kinds of video"), mostly
-   `"reach": "global"` (anyone in the world can relate) and the rest `"reach": "local"` with a
-   `reach_reason` (an occasion within two weeks or a local reference with 1M+ views;
-   `generator/reach.py`). Each tagged with its `format` (the story id), a concrete situation inside it, the
-   reference video (`demand`: title, views, url, channel, `channelSubs`, `outlier` = views ÷ subscribers;
-   prefer a breakout, and `check-plan` fails a reference with fewer views than its channel's
-   subscribers), the hook line, and `maths` inputs that make the
-   numbers real. Priority `high` for formats whose reference has 5M+ views, else `normal`.
+3. **Shortlist twelve subjects, keep the best three** (owner, 2026-12-23: two or three topics a night for two Shorts
+   a day meant nothing competed and nearly everything written got made; 21-37% of Shorts flopped). A format being
+   short tells you where to look; the subject must be one people already want.
+   - **Twelve candidates** for the formats that are due (2c-1 and 2d first), each from a named `source`:
+     `sibling`: the same trait as one of our own hits on either platform (0a, `topic-lessons.md`), a different
+     subject; `breakout`: this month's breakout on a small channel (`market.json` → `breakout`, the niche scan);
+     `asked`: what viewers ask for: the search terms that found us (`channels/<channel>/metrics/analytics.json` →
+     `channel` → `short:28` → `search`, and each video's `searches`) and the comments under ours (`comments.json` on
+     `market-data`, each video's `comments` in `analytics.json`). Use at least two sources. Where a channel has no
+     search terms or comments yet, say so in the report and never invent a request. `source_ref` names the hit, the
+     video or the term.
+   - **The same five questions on every candidate** (its `card`), each yes or no with one line of evidence:
+     `known`: is the name known (Wikipedia pageviews, `fame_views`, a named famous thing)? `wondered`: has the viewer
+     already wondered about it (a search term, a comment, an everyday sight)? `first_second`: can the payoff be seen
+     in the first second? `proof`: do 2+ videos on this **exact subject**, from channels whose views beat their
+     subscribers, prove it in the last 12 months (their `urls`)? `like_hits`: is it close to one of our hits and
+     unlike our flops (`topic-lessons.md`, `topic_feed.topic_fit`)? Answer the four the repo can answer first, for all
+     twelve; spend the proof searches only on the best six or seven, and give the rest `"yes": false, "why": "not
+     searched: lost on …"`.
+   - **Predict** each one: `"predicted": "flop" | "normal" | "hit"` against the channel's own verdicts in 0a. Be
+     honest: you are scored on it.
+   - **Keep the best three** (more only while `state.next_up` has a `gap`, and then only enough to close it, or while
+     the feed is under 14 open topics: write `state.topic_feed.open_total` as it was into `open_before`): at least
+     4 yes, predicted `normal` or `hit`, and `proof` yes. One kept without exact-subject proof says in `proof_waived`
+     why it is still worth a slot (nobody has told it yet and it is the sibling of our best Short). Every other
+     candidate gets `"kept": false` and one line in `lost_because`. Fewer than twelve only when honestly impossible,
+     with `fewer_because`.
+   - Write the night to `channels/<channel>/research/shortlist/<DAY>.json` (the form is in `generator/shortlist.py`)
+     and each kept one into the feed (section 4) with the same `card` and `predicted`. Its `demand` is **the biggest
+     video on its own subject** from the proof search (title, views, url, channel, `channelSubs`, `outlier` = views ÷
+     subscribers; `check-plan` fails a reference with fewer views than its channel's subscribers), with the hook line,
+     a concrete situation and `maths` inputs that make the numbers real. `"reach": "global"` mostly; `"local"` needs a
+     `reach_reason` (an occasion within two weeks or a local reference with 1M+ views; `generator/reach.py`).
+     Priority `high` when that reference has 5M+ views, else `normal`.
+   - `python -m generator.shortlist check --channel <channel> --day $DAY` must print `ok` before you push.
 4. **News only when it is a trend people are already talking about**, told in one of the formats,
    never as a bulletin: `"kind": "trend", "priority": "trending"`, `expires` in 2-4 days, with the
    source URLs. Routine releases and announcements are not video ideas on their own.
@@ -188,8 +237,8 @@ The calendar (`channels/<channel>/research/calendar.json`, where a channel has o
 moments and anniversaries, each told in a format. Announcement
 days and event-day runs are retired.
 
-## 3. Every night: Claude updates
-Check the Claude Code changelog (github.com/anthropics/claude-code, CHANGELOG.md), Anthropic's
+## 3. Saturdays only: Claude updates
+(Weekly since 2026-12-23, to leave the nightly budget to topics; other nights write "checked Saturdays".) Check the Claude Code changelog (github.com/anthropics/claude-code, CHANGELOG.md), Anthropic's
 release notes and news for new models, routine/subagent/skill features, limits or pricing changes.
 Compare with `seen.json`; record what's new. For each, say plainly whether it could improve the
 pipeline (cheaper or better runs, better reviews, better video generation) and what would change.
@@ -220,7 +269,8 @@ Short-only ideas go nowhere.
 `python -m generator.run prune-feed --channel <channel>`**: it drops unused topics that expired, were rejected, waited
 over three weeks, or fall below the best 30 by score, and keeps every topic a video used (owner,
 2026-10-24: old topics compete with new ones, and the feed must not pile up). Then add new ones
-only when they beat what is already open (compare `score` in `python -m generator.run state --channel <channel>`);
+only from tonight's shortlist (2b step 3: a kept candidate, with its `card` and `predicted`), and only when they beat
+what is already open (compare `score` in `python -m generator.run state --channel <channel>`);
 set `"status": "rejected"` with a `reason` on any open topic you now judge weak, and the next prune
 removes it:
 ```json
@@ -236,6 +286,9 @@ removes it:
             "currency": "USD|GBP|EUR|INR (the currency it was published in; money_* units use it)",
             "as_of": "YYYY-MM-DD", "source": "Federal Reserve", "url": "https://page-where-the-exact-figure-appears"}],
  "verify": ["claims the fact reviewer must confirm"], "sources": ["https://…"],
+ "card": {"known": {"yes": true, "why": "…"}, "wondered": {"yes": true, "why": "…"}, "first_second": {"yes": true, "why": "…"},
+          "proof": {"yes": true, "why": "…", "urls": ["https://…", "https://…"]}, "like_hits": {"yes": false, "why": "…"}},
+ "predicted": "normal|hit",
  "found": "<DAY>", "expires": "YYYY-MM-DD", "status": "new"}
 ```
 - **Facets** (the geography channel, owner 2026-12-04): every Shorts topic also carries `"facets"` as in
@@ -272,14 +325,12 @@ removes it:
   News topics keep 1–3, the headline one first. A fact you can't tie to a URL showing that exact figure stays out.
 - `expires`: `trending` topics 2–4 days; seasonal moments the day after; evergreen 90 days.
 - `stories`: the format the topic is told in, one id from `channels/<channel>/research/formats.json` (a
-  story in `generator/variety.py` `STORIES`). Spread ideas across formats; the planner may not tell
-  the same format twice in a row.
+  story in `generator/variety.py` `STORIES`). The planner may not tell the same format twice in a row.
 - `templates`: always `["any"]`: every video is a storyboard from the story templates. If a story
   needs a recipe or a calculation the templates don't have (`renderer/templates/short_story/README.md`),
   add a `template` proposal for it as well.
-- The video run marks nothing: it records the topic id in the video's history. Read
-  `channels/<channel>/history/history.json` (`topic.feed_id`) to see which topics were used, and note in your report
-  how those videos did once `channels/<channel>/metrics/videos.json` has their numbers.
+- The video run marks nothing: it records the topic id in the video's history (`topic.feed_id` in
+  `channels/<channel>/history/history.json`); 0a's results read it from there.
 
 ## 4b. Write the report and proposals
 `channels/<channel>/research/<DAY>.md`:
@@ -287,8 +338,10 @@ removes it:
 # Research <DAY> (<topic>)
 ## What I looked at        (sources with links)
 ## What top Shorts do that we don't
-## Claude updates
-## Topic feed               (topics added, with route, priority and why)
+## Claude updates           (Saturdays)
+## Topic post-mortem        (0a: each new hit and flop on both platforms with its lesson; then the scorecard's "Hit rate" line, word for word)
+## Shortlist                (the twelve: subject, source, yes count, predicted; kept or the line it lost on)
+## Topic feed               (topics kept, with route, priority and why)
 ## Doable changes, ranked  (effect × confidence ÷ effort; area; route; how to measure)
 ## Not doable              (ideas that break agents/policy.md, and why)
 ```
@@ -310,8 +363,8 @@ added topics or proposals, otherwise `nothing`; findings = top 3–5 with links)
 ```
 git checkout -B agent/research/$DAY
 date -u +%FT%TZ   # finishedAt: take it now, right before the commit; write it and START into the activity file (startedAt / finishedAt), then commit
-git add improvement/research improvement/activity channels/<channel>/notifications/research.json $(ls channels/<channel>/feedback-acks/research.json 2>/dev/null)
+git add channels/<channel>/research improvement/activity channels/<channel>/notifications/research.json $(ls channels/<channel>/feedback-acks/research.json 2>/dev/null)
 git commit -q -m "Research $DAY: <topic>, <n> topics, <n> proposals"
 git push origin HEAD:refs/heads/agent/research/$DAY
 ```
-End with a 5-line report: topic, proposals added, Claude updates, anything for the owner.
+End with a 5-line report: topic, the shortlist (kept of listed) and the hit rate, proposals added, anything for the owner.
