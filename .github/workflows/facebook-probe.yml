@@ -1,0 +1,28 @@
+# By hand: which insights metrics and fields Facebook still answers for each Page (workers/facebook-probe.ts). Reads only.
+name: Facebook probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: workers
+    env:
+      FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/package-lock.json
+      - run: npm ci
+      - run: npm run generate
+      - run: npx tsx facebook-probe.ts
