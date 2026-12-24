@@ -1,0 +1,255 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:35:07.958508+00:00",
+    "finishedAt": "2026-12-24T16:35:07.958508+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T16:41:50.934404+00:00",
+    "finishedAt": "2026-12-24T16:41:50.934404+00:00",
+    "notes": [
+      "beat 'cost'.params.things[1] contains a typed number; use a placeholder: 'P.1127 prototype'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 0 questions in about 50 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T16:42:01.929537+00:00",
+    "finishedAt": "2026-12-24T16:42:01.929537+00:00",
+    "notes": [
+      "beat 'cost'.params.shows contains a typed number; use a placeholder: 'On the x-ray, air leaves the engine for the ducts and the lift columns thin; then the P.1127 hovers on the test pad and a slice of its thrust gauge peels off to the wingtips.'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:42:22.229005+00:00",
+    "finishedAt": "2026-12-24T16:42:22.229005+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T16:42:33.604601+00:00",
+    "finishedAt": "2026-12-24T16:42:33.604601+00:00",
+    "notes": [
+      "voice.x contains a typed number; use a placeholder: 'But every puff is lift the jet loses. When its prototype ancestor first hovered in 1960, the puffs came out of its {fact2} pounds of thrust.'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:42:48.273939+00:00",
+    "finishedAt": "2026-12-24T16:42:48.273939+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:43:44.427595+00:00",
+    "finishedAt": "2026-12-24T16:43:44.427595+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:46:41.481919+00:00",
+    "finishedAt": "2026-12-24T16:46:41.481919+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 1 questions in about 49 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:46:49.652560+00:00",
+    "finishedAt": "2026-12-24T16:46:49.652560+00:00",
+    "notes": [
+      "4 figures computed from inputs; 4 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:47:20.833775+00:00",
+    "finishedAt": "2026-12-24T16:47:20.833775+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-24T16:49:21.456688+00:00",
+    "finishedAt": "2026-12-24T16:49:21.456688+00:00",
+    "notes": [
+      "fact1 (4 rotatable nozzles) confirmed on the ASME landmark #168 PDF, which also confirms bleed air from the compressors ejected at wingtips, nose and tail; NASA TM-104021 (ntrs 19940030488 full PDF) confirms the butterfly valve opened by a mechanical link to nozzle angle, ducts forward to front pitch and wing nozzles and aft to rear pitch and yaw, aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the yaw valves, conventional surfaces linked in parallel, RCS bleed reduces engine thrust; facts 2-4 unused on screen or voice; verify items met (no valve count, no P.1127 claim made); no advice, tone fine; description ends with the disclaimer. Note: 'nothing turns' in the ailerons beat (and its crossed-out roll arrow) means the ailerons alone; it is resolved by the next beat."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-24T17:11:32.188478+00:00",
+    "finishedAt": "2026-12-24T17:13:16.962128+00:00",
+    "notes": [
+      "fingerprint: ff0e612ea580e215.d3a326637b933f73",
+      "2.0 s with nothing new on screen in beat 'cost' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-24T17:17:42.717601+00:00",
+    "finishedAt": "2026-12-24T17:21:24.537184+00:00",
+    "notes": [
+      "fingerprint: 9826e197d91efd5d.6ccce7317ae12249",
+      "2 of 12 stills are mostly empty background (at 15 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-24T17:28:05.828569+00:00",
+    "finishedAt": "2026-12-24T17:30:53.424552+00:00",
+    "notes": [
+      "fingerprint: 9826e197d91efd5d.d27ff7fe03f69c19",
+      "2 of 12 stills are mostly empty background (at 15 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-24T17:31:11.877085+00:00",
+    "finishedAt": "2026-12-24T17:36:06.132335+00:00",
+    "notes": [
+      "fingerprint: 9826e197d91efd5d.14b1f812dabc02ef",
+      "53 s, ocean/datahall (preview only)",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-24T18:36:07.022931+00:00",
+    "finishedAt": "2026-12-24T18:41:11.258865+00:00",
+    "notes": [
+      "fingerprint: 37c5e583888909ec.45b8f904d3ece1e4",
+      "53 s, ocean/datahall (preview only)",
+      "note: only 2 shot sizes (close, medium); a short video needs at least 3 of wide, medium, close, extreme",
+      "note: four shots in a row open medium (from 'nozzles'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'puffs' holds one shot size for 6.9 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-24T18:43:27.826426+00:00",
+    "finishedAt": "2026-12-24T18:48:42.536798+00:00",
+    "notes": [
+      "fingerprint: 825bc96e0476973a.7558619faeff12c5",
+      "53 s, ocean/datahall (preview only)",
+      "note: four shots in a row open medium (from 'nozzles'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-24T18:49:12.696803+00:00",
+    "finishedAt": "2026-12-24T18:49:12.696803+00:00",
+    "notes": [
+      "Reworked every beat over 6 rounds: whole-jet framings instead of crops, bigger puffs, a visible gust; still basic puffs, glove and small valve rings."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-24T18:56:39.157452+00:00",
+    "finishedAt": "2026-12-24T18:56:39.157452+00:00",
+    "notes": [
+      "[scene] 0:09-0:15 nozzles beat (remotion/src/videos/v-20261224-21/Nozzles.tsx): the sourced figure '4 NOZZLES' (fact1, ASME) is shown, but the video never draws the 'Data: ASME · Dec 2026' line (timeline.sources has it; no beat uses SourceLine/showsSource). Hard rule for sourced facts: print it once, on this beat, as v-20261208-21 does",
+      "[minor] 0:00 frame 0 is the whole jet three-quarter, not story.json first_ten.frame0 (close on the wing with a '?'); the '?' only lands at 3.2 s. It reads well and matches the puffs flash-forward, but update first_ten or the frame so they agree",
+      "[minor] 0:03-0:09 ailerons: the aileron is already down at 0.97 s, before 'tilt' (2.4 s), and is a small lit slab (well under a quarter of the frame, lessons.md #1); line 2 also names two controls (stick, ailerons). Make it swing on 'tilt' and bigger",
+      "[minor] 0:46-0:52 cost: the lift columns thinning and the jet sinking are faint (beat change 2.5); the x-ray opening repeats the hook/puffs three-quarter framing",
+      "[minor] 0:47-0:52 payoff: the 'puff near the middle barely turns it' half of the comparison doesn't read; only the wingtip puff and roll do",
+      "[minor] 0:31-0:38 puffs: the nose puff/rise and the wingtip puff are pale columns; the camera stays on the nose through 'Push sideways'",
+      "[minor] camera jump flags in most beats (strips metrics); the pilot's glove in stick is a clay mitten; the '?' tag in ailerons sits by the right edge; thumbnail crops the nose at the right edge; audio mean -16.1 dB (target about -18)",
+      "[minor] animator mean 6.2 after 6 rounds; its scores match what the stills show (no beat scored 7+ with a big problem)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-24T19:00:51.321044+00:00",
+    "finishedAt": "2026-12-24T19:05:36.764970+00:00",
+    "notes": [
+      "fingerprint: 825bc96e0476973a.9d620392644184f2",
+      "53 s, ocean/datahall (preview only)",
+      "note: four shots in a row open medium (from 'nozzles'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-24T19:13:45.122499+00:00",
+    "finishedAt": "2026-12-24T19:13:45.122499+00:00",
+    "notes": [
+      "Round 2: 'Data: ASME · Dec 2026' now on the nozzles beat (0:09-0:15) above the ILLUSTRATION tag; aileron bigger in frame; layout clean, 53 s, disclaimer in description, hook/loop fine",
+      "[minor] 0:04-0:06 ailerons: the aileron already sits down from 0.97 s and holds the same angle through 'tilt' (1.4-2.4 s), so its swing still doesn't land on the word",
+      "[minor] 0:04-0:09 ailerons: the '?' tag now sits in the top-right corner right against the ILLUSTRATION tag and by the right edge; readable, but move it onto the wing",
+      "[minor] 0:00 frame 0 is the whole jet, not story.json first_ten.frame0 (close wing with '?'); '?' lands at 3.2 s",
+      "[minor] cost (0:46-0:52) lift columns thinning and sinking faint; payoff's 'puff near the middle' half doesn't read; puffs are pale columns; camera jump flags in most beats; clay-mitten glove in stick; audio mean -16.1 dB",
+      "fingerprint: 825bc96e0476973a.9d620392644184f2"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-24T19:13:57.331329+00:00",
+    "finishedAt": "2026-12-24T19:53:26.841566+00:00",
+    "notes": [
+      "53 s, ocean/datahall, peak -1.0 dB, mean -16.1 dB",
+      "note: four shots in a row open medium (from 'nozzles'): vary the shot size",
+      "note: 30 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-24T19:57:23.718540+00:00",
+    "finishedAt": "2026-12-24T19:57:23.718540+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

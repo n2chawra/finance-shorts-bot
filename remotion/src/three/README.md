@@ -452,6 +452,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    places and effects `Puff`, `LiftJet`, `DesertPad`, `SandRing`, `SandGust`, `HarrierCockpit` (panel, stick, pedals, throttle,
    nozzle lever and dial).
 
+8z4. **Ball mouse** — `BallMouse.tsx` (2026-12-24, for v-20261224-22): `BallMouse` (the Apple Lisa/Mac one-button ball mouse in mm,
+   112×62×36: extruded beige shell, button, base pan with ball hole, feet, retainer ring; steel ball, two steel shafts at right angles,
+   two slotted encoder wheels, two detector blocks each with an LED and two sensors out of step, nylon idler in its yoke with a spring,
+   ribcage, board, switch, cord). Props: see-through, explode, open, seat, travel, beam, press, idler, highlights. Also `EncoderWheel`,
+   `Detector`, `LabMouse` (the older mouse with contact disks and brushes), `ContactDisk`, `EraserCrumbs`, `FormicaDesk`, `AppleScreen`,
+   `MouseHand`, `PaperSheet`, `FreeCord`; helpers `MOUSE`, `mousePt`, `rollMouse`, `slotOpen`, `sensorOpen`, `flashCount`, `screenPt`.
+
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
   value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:

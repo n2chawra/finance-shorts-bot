@@ -1,0 +1,1023 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 51873,
+  "story": "machine_works",
+  "shape": "stick-to-blade",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "datahall",
+    "key": "A",
+    "bpm": 66,
+    "look": {
+      "stage": "desert",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "myth",
+  "cta": "Could you hold a jet level with puffs of air? Tell me",
+  "feed_id": "2026-12-17-harrier-puffer-jets",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "Rotatable nozzles on the Pegasus engine",
+      "value": 4,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "ASME",
+      "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/Who%20We%20Are/Engineering%20History/Landmarks/168-Pegasus-3-Engine-BS-916.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Engine thrust at the first hover, pounds",
+      "value": 12000,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "ASME",
+      "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/Who%20We%20Are/Engineering%20History/Landmarks/168-Pegasus-3-Engine-BS-916.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Year of the first hover",
+      "value": 1960,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "ASME",
+      "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/Who%20We%20Are/Engineering%20History/Landmarks/168-Pegasus-3-Engine-BS-916.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Engine thrust at the first test-bed run, pounds",
+      "value": 9000,
+      "unit": "count",
+      "as_of": "2026-12-17",
+      "source": "ASME",
+      "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/Who%20We%20Are/Engineering%20History/Landmarks/168-Pegasus-3-Engine-BS-916.pdf",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.3,
+    "words": "Who *steers* it?",
+    "tag": "Harrier",
+    "angle": "question",
+    "references": [
+      {
+        "id": "C_tIOShGYZc",
+        "views": 25820545,
+        "what": "an AV-8B Harrier lifting straight up off a carrier deck"
+      }
+    ],
+    "pattern": "the reference shows the jet hanging over the deck from outside; ours is close on the hovering Harrier with a white puff spitting from its wingtip"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "A hovering Harrier's wings do nothing at all.",
+      "events": {
+        "hovering": {
+          "word": "hovering"
+        },
+        "harriers": {
+          "word": "Harrier's"
+        },
+        "wings": {
+          "word": "wings"
+        },
+        "nothing": {
+          "word": "nothing"
+        },
+        "all": {
+          "word": "all"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close on a Harrier hanging still above a desert pad, heat shimmer and sand blowing out from under it, a wingtip spitting a short white puff"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hero"
+          },
+          {
+            "at": "harriers",
+            "size": "medium",
+            "on": "hero",
+            "move": "orbit"
+          },
+          {
+            "at": "nothing",
+            "size": "close",
+            "on": "wingTop"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hovering",
+            "what": "the wingtip puffs a short white jet and the hovering Harrier rocks back level, dust boiling from under it"
+          },
+          {
+            "at": "harriers",
+            "what": "the camera eases out to the whole jet, its name writing on beside the nose"
+          },
+          {
+            "at": "wings",
+            "what": "both wings light pale blue along their length"
+          },
+          {
+            "at": "nothing",
+            "what": "the camera pushes along the left wing: no airflow lines over it, only still air"
+          },
+          {
+            "at": "all",
+            "what": "a '?' stamps onto the wing's top skin and stays"
+          }
+        ],
+        "things": [
+          "Harrier jump jet",
+          "desert pad",
+          "blowing sand",
+          "wingtip puff",
+          "question mark"
+        ],
+        "fig": {},
+        "shows": "A Harrier hangs over the desert pad; a white puff from a wingtip rocks it level while its wings sit in still air with a '?' on them.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "ailerons",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Its pilot rolls the stick, the ailerons tilt, and nothing turns: no air is flowing past them.",
+      "events": {
+        "its": {
+          "word": "Its"
+        },
+        "ailerons": {
+          "word": "ailerons"
+        },
+        "tilt": {
+          "word": "tilt"
+        },
+        "turns": {
+          "word": "turns"
+        },
+        "air": {
+          "word": "air"
+        },
+        "flowing": {
+          "word": "flowing"
+        }
+      },
+      "params": {
+        "component": "Ailerons",
+        "place": [
+          "the same close shot along the hovering Harrier's wing, the aileron at its trailing edge"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "wingTop"
+          },
+          {
+            "at": "its",
+            "size": "close",
+            "on": "wingBack"
+          },
+          {
+            "at": "turns",
+            "size": "medium",
+            "on": "rear"
+          },
+          {
+            "at": "air",
+            "size": "close",
+            "on": "wingBack"
+          }
+        ],
+        "moments": [
+          {
+            "at": "its",
+            "what": "the aileron at the wing's trailing edge lights amber"
+          },
+          {
+            "at": "ailerons",
+            "what": "it swings up and down on its hinge, the biggest moving thing in frame"
+          },
+          {
+            "at": "tilt",
+            "what": "it tilts hard down and holds"
+          },
+          {
+            "at": "turns",
+            "what": "the whole jet stays dead level, a roll arrow above it drawing on and then crossing out"
+          },
+          {
+            "at": "air",
+            "what": "faint airflow streak lines try to form over the wing and break apart"
+          },
+          {
+            "at": "flowing",
+            "what": "the streaks fade to nothing; the '?' on the wing stays"
+          }
+        ],
+        "things": [
+          "aileron",
+          "wing trailing edge",
+          "hinge",
+          "crossed-out roll arrow",
+          "broken airflow lines",
+          "question mark"
+        ],
+        "fig": {},
+        "shows": "The aileron swings down on its hinge, but the jet doesn't roll: the airflow lines over the wing break up and vanish.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "nozzles",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "It's held up by {fact1} swivelled nozzles blowing straight down, yet that same stick still flies it.",
+      "events": {
+        "held": {
+          "word": "held"
+        },
+        "swivelled": {
+          "word": "swivelled"
+        },
+        "nozzles": {
+          "word": "nozzles"
+        },
+        "blowing": {
+          "word": "blowing"
+        },
+        "down": {
+          "word": "down"
+        },
+        "stick": {
+          "word": "stick"
+        }
+      },
+      "params": {
+        "component": "Nozzles",
+        "place": [
+          "low under the hovering Harrier, looking up at the four nozzles on its sides, the sand below hammered flat"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "belly"
+          },
+          {
+            "at": "nozzles",
+            "size": "close",
+            "on": "under"
+          },
+          {
+            "at": "stick",
+            "size": "medium",
+            "on": "front"
+          }
+        ],
+        "moments": [
+          {
+            "at": "held",
+            "what": "the camera drops under the jet: the belly fills the top of frame"
+          },
+          {
+            "at": "swivelled",
+            "what": "the four nozzles swing from pointing back to pointing down, one after another"
+          },
+          {
+            "at": "nozzles",
+            "what": "the count lands on a tag hanging from the front nozzle"
+          },
+          {
+            "at": "blowing",
+            "what": "four columns of shimmering air shoot down from them"
+          },
+          {
+            "at": "down",
+            "what": "the sand under the jet blasts outward in a ring"
+          },
+          {
+            "at": "stick",
+            "what": "inset: the pilot's stick rocks and the hovering jet answers, rolling a touch, with a '?' over its wingtip"
+          }
+        ],
+        "things": [
+          "Pegasus nozzles",
+          "Harrier belly",
+          "air columns",
+          "nozzle count tag",
+          "sand ring"
+        ],
+        "fig": {
+          "nozzles": "{fact1}"
+        },
+        "shows": "The four nozzles swing from back to down and four columns of air blast down into the sand, holding the jet up.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "gust",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "It has to: it balances on columns of air, and any gust tips it. So what catches it?",
+      "events": {
+        "balances": {
+          "word": "balances"
+        },
+        "gust": {
+          "word": "gust"
+        },
+        "tips": {
+          "word": "tips"
+        },
+        "catches": {
+          "word": "catches"
+        },
+        "columns": {
+          "word": "columns"
+        }
+      },
+      "params": {
+        "component": "Gust",
+        "place": [
+          "side-on wide of the Harrier over the desert pad, perched on its four air columns, a sand gust rolling in from the left"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "front"
+          },
+          {
+            "at": "gust",
+            "size": "medium",
+            "on": "front",
+            "move": "orbit"
+          }
+        ],
+        "moments": [
+          {
+            "at": "balances",
+            "what": "the jet sways on its four air columns like a plate on fingertips, the columns glowing blue and a level bubble over it wobbling"
+          },
+          {
+            "at": "columns",
+            "what": "the four air columns under it light up blue"
+          },
+          {
+            "at": "gust",
+            "what": "a wall of blown sand rolls in from the left and hits the jet"
+          },
+          {
+            "at": "tips",
+            "what": "the jet tips toward one wing, the level bubble sliding to the end"
+          },
+          {
+            "at": "catches",
+            "what": "the jet hangs tipped, a '?' lighting over the low wingtip"
+          }
+        ],
+        "things": [
+          "Harrier",
+          "four air columns",
+          "level bubble",
+          "sand gust",
+          "desert pad"
+        ],
+        "fig": {},
+        "shows": "The jet sits on four air columns; a sand gust hits it and it tips toward one wing, the level bubble sliding over.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "bleed",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "As those nozzles swing down, a valve opens with them, and air bled off the engine rushes through pipes",
+      "events": {
+        "nozzles": {
+          "word": "nozzles"
+        },
+        "swing": {
+          "word": "swing"
+        },
+        "valve": {
+          "word": "valve"
+        },
+        "opens": {
+          "word": "opens"
+        },
+        "engine": {
+          "word": "engine"
+        },
+        "rushes": {
+          "word": "rushes"
+        },
+        "pipes": {
+          "word": "pipes"
+        },
+        "bled": {
+          "word": "bled"
+        }
+      },
+      "params": {
+        "component": "Bleed",
+        "place": [
+          "x-ray of the Harrier from above in a dark studio: its skin going see-through over the Pegasus engine, a valve on top of it and pipes running out"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "jet"
+          },
+          {
+            "at": "valve",
+            "size": "close",
+            "on": "valve"
+          },
+          {
+            "at": "engine",
+            "size": "medium",
+            "on": "jet"
+          },
+          {
+            "at": "pipes",
+            "size": "medium",
+            "on": "ducts"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nozzles",
+            "what": "the skin fades to glass and the nozzles turn down on the engine's sides"
+          },
+          {
+            "at": "swing",
+            "what": "a linkage from the nozzles turns a disc inside a valve on the engine"
+          },
+          {
+            "at": "valve",
+            "what": "the valve lights amber as its disc turns"
+          },
+          {
+            "at": "opens",
+            "what": "the disc turns edge-on and the valve opens"
+          },
+          {
+            "at": "bled",
+            "what": "a stream of glowing air starts peeling off the compressor toward the valve"
+          },
+          {
+            "at": "engine",
+            "what": "the engine's fan spins up and lights, the stream into the valve thickening"
+          },
+          {
+            "at": "rushes",
+            "what": "glowing particles rush out of the valve into the ducts"
+          },
+          {
+            "at": "pipes",
+            "what": "the ducts light up, splitting forward and back"
+          }
+        ],
+        "things": [
+          "Pegasus engine",
+          "compressor",
+          "butterfly valve",
+          "nozzle linkage",
+          "bleed air ducts",
+          "air particles"
+        ],
+        "fig": {},
+        "shows": "Under the see-through skin, the nozzles turn down and turn a valve open; glowing air peels off the engine's compressor into the valve and rushes into the ducts.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "ends",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "to the nose, the tail and both wingtips.",
+      "events": {
+        "nose": {
+          "word": "nose"
+        },
+        "tail": {
+          "word": "tail"
+        },
+        "both": {
+          "word": "both"
+        },
+        "wingtips": {
+          "word": "wingtips"
+        }
+      },
+      "params": {
+        "component": "Ends",
+        "place": [
+          "the same x-ray from above, the glowing ducts racing out to the jet's four ends"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "ducts"
+          },
+          {
+            "at": "both",
+            "size": "medium",
+            "on": "centre"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nose",
+            "what": "the air races forward along the duct and a valve under the nose lights"
+          },
+          {
+            "at": "tail",
+            "what": "a second stream runs back to the tail and its valves light"
+          },
+          {
+            "at": "both",
+            "what": "the camera pulls up to the whole jet as two branches race out along the wings"
+          },
+          {
+            "at": "wingtips",
+            "what": "both wingtip valves light at once, a ring round each"
+          }
+        ],
+        "things": [
+          "bleed air ducts",
+          "nose valve",
+          "tail valves",
+          "wingtip valves",
+          "air particles"
+        ],
+        "fig": {},
+        "shows": "Glowing air races along the ducts: forward to the nose valve, back to the tail, out along both wings to the tip valves.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust",
+        "studied": "directional-particle-flow"
+      }
+    },
+    {
+      "id": "stick",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "So does the pilot need new controls? No. The same stick and pedals now work them:",
+      "events": {
+        "pilot": {
+          "word": "pilot"
+        },
+        "controls": {
+          "word": "controls"
+        },
+        "same": {
+          "word": "same"
+        },
+        "stick": {
+          "word": "stick"
+        },
+        "pedals": {
+          "word": "pedals"
+        }
+      },
+      "params": {
+        "component": "Stick",
+        "place": [
+          "inside the Harrier's cockpit: the control stick between the pilot's knees, the rudder pedals"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "cockpit"
+          },
+          {
+            "at": "same",
+            "size": "medium",
+            "on": "stick"
+          },
+          {
+            "at": "pedals",
+            "size": "medium",
+            "on": "cockpit",
+            "move": "orbit"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pilot",
+            "what": "the pilot's gloved hand settles on the stick between his knees"
+          },
+          {
+            "at": "controls",
+            "what": "glowing lines run from the cockpit floor out toward the nose, tail and wingtip valves"
+          },
+          {
+            "at": "same",
+            "what": "the stick rocks forward and back, the attitude ball on the panel rocking with it"
+          },
+          {
+            "at": "stick",
+            "what": "the stick lights amber and tips"
+          },
+          {
+            "at": "pedals",
+            "what": "the rudder pedals light and one presses in"
+          }
+        ],
+        "things": [
+          "control stick",
+          "rudder pedals",
+          "instrument panel",
+          "control lines"
+        ],
+        "fig": {},
+        "shows": "The pilot's hand rests on his ordinary stick; it and the pedals move, and glowing lines run from them out to the valves at the ends.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "puffs",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "pull back, and the nose puffs down and rises. Push sideways, and one wingtip puffs down, rolling it. Pedals swing the tail.",
+      "events": {
+        "pull": {
+          "word": "pull"
+        },
+        "nose": {
+          "word": "nose"
+        },
+        "rises": {
+          "word": "rises"
+        },
+        "sideways": {
+          "word": "sideways"
+        },
+        "wingtip": {
+          "word": "wingtip"
+        },
+        "rolling": {
+          "word": "rolling"
+        },
+        "pedals": {
+          "word": "Pedals"
+        },
+        "swing": {
+          "word": "swing"
+        }
+      },
+      "params": {
+        "component": "Puffs",
+        "place": [
+          "back outside over the desert pad, the hovering Harrier three-quarter on, an inset of the stick in the corner"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hero"
+          },
+          {
+            "at": "nose",
+            "size": "medium",
+            "on": "nose"
+          },
+          {
+            "at": "wingtip",
+            "size": "medium",
+            "on": "front"
+          },
+          {
+            "at": "pedals",
+            "size": "wide",
+            "on": "pad"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pull",
+            "what": "the stick in the inset tips back"
+          },
+          {
+            "at": "nose",
+            "what": "a white jet blasts down from under the nose"
+          },
+          {
+            "at": "rises",
+            "what": "the nose lifts, the jet pitching up"
+          },
+          {
+            "at": "sideways",
+            "what": "the inset stick tips sideways"
+          },
+          {
+            "at": "wingtip",
+            "what": "one wingtip valve puffs down hard"
+          },
+          {
+            "at": "rolling",
+            "what": "that wing rises and the jet rolls"
+          },
+          {
+            "at": "pedals",
+            "what": "the inset swaps to the pedals, one pressing in"
+          },
+          {
+            "at": "swing",
+            "what": "the tail valves puff sideways and the tail swings round"
+          }
+        ],
+        "things": [
+          "Harrier",
+          "nose puff",
+          "wingtip puff",
+          "tail puffs",
+          "stick inset",
+          "pedals inset"
+        ],
+        "fig": {},
+        "shows": "The stick tips back and the nose valve blows down so the nose rises; the stick tips sideways and a wingtip blows down so it rolls; a pedal goes in and the tail puffs sideways and swings.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "cost",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "But every puff is air the lift nozzles never get, so each one costs the hovering jet a little lift.",
+      "events": {
+        "puff": {
+          "word": "puff"
+        },
+        "nozzles": {
+          "word": "nozzles"
+        },
+        "costs": {
+          "word": "costs"
+        },
+        "hovering": {
+          "word": "hovering"
+        },
+        "lift": {
+          "word": "lift",
+          "nth": 2
+        },
+        "never": {
+          "word": "never"
+        },
+        "each": {
+          "word": "each"
+        }
+      },
+      "params": {
+        "component": "Cost",
+        "place": [
+          "an x-ray of the hovering Harrier over the desert pad, the Pegasus engine glowing inside, four lift columns under it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hero"
+          },
+          {
+            "at": "costs",
+            "size": "medium",
+            "on": "wingTop"
+          },
+          {
+            "at": "lift",
+            "size": "medium",
+            "on": "front"
+          }
+        ],
+        "moments": [
+          {
+            "at": "puff",
+            "what": "on the x-ray engine, a glowing stream leaves for the ducts"
+          },
+          {
+            "at": "nozzles",
+            "what": "the four lift columns below dim a shade"
+          },
+          {
+            "at": "never",
+            "what": "the glowing air runs past the nozzle ducts and out along the pipes to the ends"
+          },
+          {
+            "at": "each",
+            "what": "the right wingtip valve rings amber as its pipe fills"
+          },
+          {
+            "at": "costs",
+            "what": "a white puff flicks from the wingtip"
+          },
+          {
+            "at": "hovering",
+            "what": "the whole jet sinks a hand's width"
+          },
+          {
+            "at": "lift",
+            "what": "the lift columns thin again and dust settles under the jet"
+          }
+        ],
+        "things": [
+          "Pegasus engine x-ray",
+          "lift columns",
+          "bleed ducts",
+          "wingtip puff",
+          "desert pad"
+        ],
+        "fig": {},
+        "shows": "On the x-ray, air leaves the engine for the ducts, the lift columns thin, a wingtip puffs and the jet sinks a little.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "So the puffers sit at the very ends: that far from the middle, even a small puff turns the whole jet.",
+      "events": {
+        "puffers": {
+          "word": "puffers"
+        },
+        "ends": {
+          "word": "ends"
+        },
+        "far": {
+          "word": "far"
+        },
+        "middle": {
+          "word": "middle"
+        },
+        "small": {
+          "word": "small"
+        },
+        "turns": {
+          "word": "turns"
+        }
+      },
+      "params": {
+        "component": "Lever",
+        "place": [
+          "top-down on the Harrier in a dark studio, lines drawn from its centre to the nose, tail and wingtips"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "centre"
+          },
+          {
+            "at": "middle",
+            "size": "medium",
+            "on": "front"
+          },
+          {
+            "at": "turns",
+            "size": "medium",
+            "on": "front",
+            "move": "orbit"
+          }
+        ],
+        "moments": [
+          {
+            "at": "puffers",
+            "what": "the four valves at the ends light at once"
+          },
+          {
+            "at": "ends",
+            "what": "lines draw from the jet's centre out to each one"
+          },
+          {
+            "at": "far",
+            "what": "the wingtip line grows long and bright"
+          },
+          {
+            "at": "middle",
+            "what": "a ghost valve near the middle puffs and the jet barely turns"
+          },
+          {
+            "at": "small",
+            "what": "the same small puff at the wingtip"
+          },
+          {
+            "at": "turns",
+            "what": "the whole jet swings round its centre"
+          }
+        ],
+        "things": [
+          "Harrier top view",
+          "centre point",
+          "lever lines",
+          "wingtip valve",
+          "ghost valve near the middle"
+        ],
+        "fig": {},
+        "shows": "A puff near the middle barely turns the jet; the same small puff at the wingtip, at the end of a long line from the centre, swings the whole jet round.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "And that's why the wings can keep doing nothing.",
+      "events": {
+        "wings": {
+          "word": "wings"
+        },
+        "keep": {
+          "word": "keep"
+        },
+        "nothing": {
+          "word": "nothing"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back to the desert pad from the hook, close on the hovering Harrier's wing"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "wingTop"
+          },
+          {
+            "at": "keep",
+            "size": "medium",
+            "on": "hero"
+          }
+        ],
+        "moments": [
+          {
+            "at": "wings",
+            "what": "the jet settles level over the pad, its wings still in still air"
+          },
+          {
+            "at": "keep",
+            "what": "a small puff flicks from the wingtip"
+          },
+          {
+            "at": "nothing",
+            "what": "the camera pushes onto the wingtip, the shot the hook opens on"
+          }
+        ],
+        "things": [
+          "Harrier",
+          "desert pad",
+          "wingtip valve",
+          "wingtip puff"
+        ],
+        "fig": {},
+        "shows": "The jet hangs level over the pad, wings still, and a wingtip puffs as the camera closes in on it.",
+        "ref": "ASME landmark #168 (Pegasus): four rotatable nozzles, air bled from the compressor ejected at the wing tips, nose and tail, one extra cockpit lever for the nozzles; NASA TM (YAV-8B RCS, ntrs 19940030488): a butterfly valve opened by the nozzle angle feeds ducts forward to the front pitch nozzle and both wingtip nozzles and aft to the rear pitch and two opposed yaw nozzles; aft stick opens the downblowing nose valve, lateral stick a downblowing wingtip valve, pedals the tail yaw valves; RCS bleed reduces engine thrust"
+      }
+    }
+  ]
+}
