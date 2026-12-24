@@ -1,0 +1,7366 @@
+{
+  "template": "long_story",
+  "format": "long",
+  "id": "L-20261224-11",
+  "seed": 241217,
+  "title": "If Your Country Is Too Low, It's Deleted. Only 1 Survives",
+  "story": "long_elimination",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "explorer",
+    "key": "E",
+    "bpm": 78
+  },
+  "feed_id": "2026-12-17-too-low-deleted",
+  "hook_style": "challenge",
+  "cta": "Which floor took your country out? Tell me below",
+  "shape": "the-rising-floor",
+  "structure": {
+    "progress": {
+      "kind": "rounds",
+      "steps": [
+        "The coasts",
+        "The plains",
+        "The hills",
+        "One kilometre",
+        "The plateaus",
+        "Two kilometres",
+        "The last floor"
+      ],
+      "label": "LEFT"
+    }
+  },
+  "tables": [
+    {
+      "name": "elev",
+      "label": "Mean elevation, m",
+      "unit": "m",
+      "as_of": "2025",
+      "source": "CIA World Factbook",
+      "url": "https://github.com/factbook/factbook.json",
+      "values": {
+        "Afghanistan": 1884,
+        "Albania": 708,
+        "Algeria": 800,
+        "Andorra": 1996,
+        "Angola": 1112,
+        "Argentina": 595,
+        "Armenia": 1792,
+        "Australia": 330,
+        "Austria": 910,
+        "Azerbaijan": 384,
+        "Bangladesh": 85,
+        "Belarus": 160,
+        "Belgium": 181,
+        "Belize": 173,
+        "Benin": 273,
+        "Bhutan": 2220,
+        "Bolivia": 1192,
+        "Bosnia and Herz.": 500,
+        "Botswana": 1013,
+        "Brazil": 320,
+        "Brunei": 478,
+        "Bulgaria": 472,
+        "Burkina Faso": 297,
+        "Burundi": 1504,
+        "Cambodia": 126,
+        "Cameroon": 667,
+        "Canada": 487,
+        "Central African Rep.": 635,
+        "Chad": 543,
+        "Chile": 1871,
+        "China": 1840,
+        "Colombia": 593,
+        "Congo": 430,
+        "Costa Rica": 746,
+        "Croatia": 331,
+        "Cuba": 108,
+        "Cyprus": 91,
+        "Czechia": 433,
+        "Dem. Rep. Congo": 726,
+        "Denmark": 34,
+        "Djibouti": 430,
+        "Dominican Rep.": 424,
+        "Ecuador": 1117,
+        "Egypt": 321,
+        "El Salvador": 442,
+        "Eq. Guinea": 577,
+        "Eritrea": 853,
+        "Estonia": 61,
+        "Ethiopia": 1330,
+        "Finland": 164,
+        "France": 375,
+        "Gabon": 377,
+        "Gambia": 34,
+        "Georgia": 1432,
+        "Germany": 263,
+        "Ghana": 190,
+        "Greece": 498,
+        "Guatemala": 759,
+        "Guinea": 472,
+        "Guinea-Bissau": 70,
+        "Guyana": 207,
+        "Haiti": 470,
+        "Honduras": 684,
+        "Hungary": 143,
+        "Iceland": 557,
+        "India": 160,
+        "Indonesia": 367,
+        "Iran": 1305,
+        "Iraq": 312,
+        "Ireland": 118,
+        "Israel": 508,
+        "Italy": 538,
+        "Jamaica": 18,
+        "Japan": 438,
+        "Jordan": 812,
+        "Kazakhstan": 387,
+        "Kenya": 762,
+        "Kiribati": 2,
+        "Kuwait": 108,
+        "Kyrgyzstan": 2988,
+        "Laos": 710,
+        "Latvia": 87,
+        "Lebanon": 1250,
+        "Lesotho": 2161,
+        "Liberia": 243,
+        "Libya": 423,
+        "Lithuania": 110,
+        "Luxembourg": 325,
+        "Macedonia": 741,
+        "Madagascar": 615,
+        "Malawi": 779,
+        "Malaysia": 419,
+        "Maldives": 2,
+        "Mali": 343,
+        "Marshall Is.": 2,
+        "Mauritania": 276,
+        "Mexico": 1111,
+        "Moldova": 139,
+        "Mongolia": 1528,
+        "Montenegro": 1086,
+        "Morocco": 909,
+        "Mozambique": 345,
+        "Myanmar": 702,
+        "Namibia": 1141,
+        "Nepal": 2565,
+        "Netherlands": 30,
+        "New Zealand": 388,
+        "Nicaragua": 298,
+        "Niger": 474,
+        "Nigeria": 380,
+        "North Korea": 600,
+        "Norway": 460,
+        "Oman": 310,
+        "Pakistan": 900,
+        "Panama": 360,
+        "Papua New Guinea": 667,
+        "Paraguay": 178,
+        "Peru": 1555,
+        "Philippines": 442,
+        "Poland": 173,
+        "Portugal": 372,
+        "Qatar": 28,
+        "Romania": 414,
+        "Russia": 600,
+        "Rwanda": 1598,
+        "Saudi Arabia": 665,
+        "Senegal": 69,
+        "Serbia": 442,
+        "Sierra Leone": 279,
+        "Slovakia": 458,
+        "Slovenia": 492,
+        "Somalia": 410,
+        "South Africa": 1034,
+        "South Korea": 282,
+        "Spain": 660,
+        "Sri Lanka": 228,
+        "Sudan": 568,
+        "Suriname": 246,
+        "Sweden": 320,
+        "Switzerland": 1350,
+        "Syria": 514,
+        "Tajikistan": 3186,
+        "Tanzania": 1018,
+        "Thailand": 287,
+        "Togo": 236,
+        "Trinidad and Tobago": 83,
+        "Tunisia": 246,
+        "Turkey": 1132,
+        "Turkmenistan": 230,
+        "Ukraine": 175,
+        "United Arab Emirates": 149,
+        "United Kingdom": 162,
+        "United States of America": 760,
+        "Uruguay": 109,
+        "Venezuela": 450,
+        "Vietnam": 398,
+        "Yemen": 999,
+        "Zambia": 1138,
+        "Zimbabwe": 961,
+        "eSwatini": 305,
+        "Côte d'Ivoire": 250
+      }
+    }
+  ],
+  "maths": [
+    {
+      "name": "cut",
+      "kind": "elimination",
+      "rounds": [
+        {
+          "table": "elev",
+          "min": 100
+        },
+        {
+          "table": "elev",
+          "min": 250
+        },
+        {
+          "table": "elev",
+          "min": 500
+        },
+        {
+          "table": "elev",
+          "min": 1000
+        },
+        {
+          "table": "elev",
+          "min": 1500
+        },
+        {
+          "table": "elev",
+          "min": 2000
+        },
+        {
+          "table": "elev",
+          "min": 3000
+        }
+      ],
+      "picks": {
+        "netherlands": [
+          "elev",
+          "Netherlands"
+        ],
+        "denmark": [
+          "elev",
+          "Denmark"
+        ],
+        "maldives": [
+          "elev",
+          "Maldives"
+        ],
+        "india": [
+          "elev",
+          "India"
+        ],
+        "uk": [
+          "elev",
+          "United Kingdom"
+        ],
+        "ivory": [
+          "elev",
+          "Côte d'Ivoire"
+        ],
+        "germany": [
+          "elev",
+          "Germany"
+        ],
+        "canada": [
+          "elev",
+          "Canada"
+        ],
+        "greece_v": [
+          "elev",
+          "Greece"
+        ],
+        "bosnia": [
+          "elev",
+          "Bosnia and Herz."
+        ],
+        "usa": [
+          "elev",
+          "United States of America"
+        ],
+        "russia": [
+          "elev",
+          "Russia"
+        ],
+        "austria": [
+          "elev",
+          "Austria"
+        ],
+        "yemen_v": [
+          "elev",
+          "Yemen"
+        ],
+        "swiss": [
+          "elev",
+          "Switzerland"
+        ],
+        "bolivia": [
+          "elev",
+          "Bolivia"
+        ],
+        "china": [
+          "elev",
+          "China"
+        ],
+        "andorra_v": [
+          "elev",
+          "Andorra"
+        ],
+        "lesotho": [
+          "elev",
+          "Lesotho"
+        ],
+        "bhutan": [
+          "elev",
+          "Bhutan"
+        ],
+        "nepal": [
+          "elev",
+          "Nepal"
+        ],
+        "kyrgyz_v": [
+          "elev",
+          "Kyrgyzstan"
+        ],
+        "tajik_v": [
+          "elev",
+          "Tajikistan"
+        ]
+      },
+      "misses": {
+        "greece": [
+          3,
+          "Greece"
+        ],
+        "yemen": [
+          4,
+          "Yemen"
+        ],
+        "andorra": [
+          6,
+          "Andorra"
+        ],
+        "kyrgyz": [
+          7,
+          "Kyrgyzstan"
+        ],
+        "tajik": [
+          7,
+          "Tajikistan"
+        ],
+        "germany_m": [
+          2,
+          "Germany"
+        ]
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "say": "If your country is too low, it's deleted. A floor of water rises round by round, until one country is left.",
+      "events": {
+        "country": {
+          "word": "country"
+        },
+        "low": {
+          "word": "low"
+        },
+        "deleted": {
+          "word": "deleted"
+        },
+        "floor": {
+          "word": "floor"
+        },
+        "rises": {
+          "word": "rises"
+        },
+        "round": {
+          "word": "round"
+        },
+        "until": {
+          "word": "until"
+        },
+        "one": {
+          "word": "one"
+        },
+        "left": {
+          "word": "left"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "a sea cliff marked like a giant ruler, a cloaked tower with a question on it high on the cliff, country towers standing in rising water below",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "country",
+            "what": "the low towers at the foot of the ruler shudder as the water climbs past their doors"
+          },
+          {
+            "at": "low",
+            "what": "the Netherlands tower goes under, its flag sliding down the pole"
+          },
+          {
+            "at": "deleted",
+            "what": "the drowned towers turn to dashed ghosts under the surface, bubbles rising"
+          },
+          {
+            "at": "floor",
+            "what": "a red floor line rides the water's surface up the ruler"
+          },
+          {
+            "at": "rises",
+            "what": "the water surges up a whole step, waves rolling against the towers"
+          },
+          {
+            "at": "round",
+            "what": "India's and Britain's towers go under one after the other"
+          },
+          {
+            "at": "until",
+            "what": "the camera climbs the ruler past the clouds"
+          },
+          {
+            "at": "one",
+            "what": "the cloaked tower stands alone above the clouds, its cloak snapping"
+          },
+          {
+            "at": "left",
+            "what": "seabirds wheel round the cloaked tower"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "mystery"
+          },
+          {
+            "at": "country",
+            "do": "rise",
+            "to": 60,
+            "dur": 30
+          },
+          {
+            "at": "low",
+            "do": "rise",
+            "to": 140,
+            "dur": 26
+          },
+          {
+            "at": "deleted",
+            "do": "ghost"
+          },
+          {
+            "at": "floor",
+            "do": "rope"
+          },
+          {
+            "at": "rises",
+            "do": "rise",
+            "to": 330,
+            "dur": 40
+          },
+          {
+            "at": "round",
+            "do": "wave"
+          },
+          {
+            "at": "until",
+            "do": "span",
+            "lo": 2300,
+            "hi": 3500
+          },
+          {
+            "at": "one",
+            "do": "flap"
+          },
+          {
+            "at": "left",
+            "do": "birds"
+          }
+        ],
+        "hud": {
+          "step": 1,
+          "count": "{cut_start}",
+          "card": false
+        },
+        "chapter": "Intro",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Netherlands",
+          "India",
+          "United Kingdom",
+          "Germany",
+          "Brazil",
+          "France",
+          "Japan"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 0,
+            "hi": 620
+          }
+        ],
+        "floor0": 0,
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "mystery": "@cut.left_7"
+      }
+    },
+    {
+      "id": "open-miss",
+      "scene": "directed",
+      "role": "level",
+      "say": "One country will miss a floor by {cut_yemen}. A single step of a staircase.",
+      "events": {
+        "one": {
+          "word": "One"
+        },
+        "country": {
+          "word": "country"
+        },
+        "miss": {
+          "word": "miss"
+        },
+        "floor": {
+          "word": "floor"
+        },
+        "single": {
+          "word": "single"
+        },
+        "staircase": {
+          "word": "staircase"
+        }
+      },
+      "params": {
+        "component": "Highland",
+        "place": "a cliff-top town of tall mud tower houses, the water stopping just under the last doorstep",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "one",
+            "what": "tower houses stack up on the cliff edge, lamps coming on in their windows"
+          },
+          {
+            "at": "country",
+            "what": "a goat trots along the terrace wall"
+          },
+          {
+            "at": "miss",
+            "what": "the water climbs the cliff and stops one stair short of the red floor line"
+          },
+          {
+            "at": "floor",
+            "what": "a measuring stick drops into the gap between water and line, its plate showing the miss"
+          },
+          {
+            "at": "single",
+            "what": "a villager on the top stair stretches one foot down toward the water"
+          },
+          {
+            "at": "staircase",
+            "what": "the stair crumbles under the foot and the villager jumps back"
+          }
+        ],
+        "acts": [
+          {
+            "at": "one",
+            "do": "houses"
+          },
+          {
+            "at": "country",
+            "do": "goat"
+          },
+          {
+            "at": "miss",
+            "do": "rise",
+            "to": 0.94
+          },
+          {
+            "at": "floor",
+            "do": "gap",
+            "fig": "miss"
+          },
+          {
+            "at": "single",
+            "do": "villager"
+          },
+          {
+            "at": "staircase",
+            "do": "crumble"
+          }
+        ],
+        "hud": {
+          "card": {
+            "title": "WHO MISSES?",
+            "sub": "Short by {cut_yemen}"
+          }
+        },
+        "variant": "towers",
+        "fig": {
+          "miss": "{cut_yemen}"
+        },
+        "flag": null
+      }
+    },
+    {
+      "id": "open-last",
+      "scene": "directed",
+      "role": "level",
+      "say": "Here's the twist: the last country standing isn't Nepal, isn't Bhutan, and isn't China.",
+      "events": {
+        "last": {
+          "word": "last"
+        },
+        "standing": {
+          "word": "standing"
+        },
+        "nepal": {
+          "word": "Nepal"
+        },
+        "bhutan": {
+          "word": "Bhutan"
+        },
+        "china": {
+          "word": "China"
+        },
+        "isntc": {
+          "word": "isn't",
+          "nth": 3
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the top of the ruler above the clouds, three famous mountain countries' towers and the cloaked tower beside them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "last",
+            "what": "the cloaked tower leans out of the clouds, still hidden"
+          },
+          {
+            "at": "standing",
+            "what": "the water races up the ruler toward the high towers"
+          },
+          {
+            "at": "nepal",
+            "what": "Nepal's tower rocks as the water takes it, its flag dipping"
+          },
+          {
+            "at": "bhutan",
+            "what": "Bhutan's tower goes under next, bubbles streaming up"
+          },
+          {
+            "at": "china",
+            "what": "China's tower is already a ghost far below, the camera tilting down to find it"
+          },
+          {
+            "at": "isntc",
+            "what": "the cloaked tower hops, untouched and dry"
+          }
+        ],
+        "acts": [
+          {
+            "at": "last",
+            "do": "mystery"
+          },
+          {
+            "at": "standing",
+            "do": "rise",
+            "to": 2100,
+            "dur": 30
+          },
+          {
+            "at": "nepal",
+            "do": "rise",
+            "to": 2600,
+            "dur": 16
+          },
+          {
+            "at": "bhutan",
+            "do": "dunk",
+            "name": "Bhutan"
+          },
+          {
+            "at": "china",
+            "do": "span",
+            "lo": 1500,
+            "hi": 3500
+          },
+          {
+            "at": "isntc",
+            "do": "flap"
+          }
+        ],
+        "hud": {
+          "card": false
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "China",
+          "Bhutan",
+          "Nepal"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1700,
+            "hi": 3500
+          }
+        ],
+        "floor0": 1700,
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "mystery": "@cut.left_7"
+      }
+    },
+    {
+      "id": "promise",
+      "scene": "directed",
+      "role": "promise",
+      "say": "Seven floors, each one higher. So where does your country go under? Find it now.",
+      "events": {
+        "seven": {
+          "word": "Seven"
+        },
+        "floors": {
+          "word": "floors"
+        },
+        "higher": {
+          "word": "higher"
+        },
+        "where": {
+          "word": "where"
+        },
+        "country": {
+          "word": "country"
+        },
+        "under": {
+          "word": "under"
+        },
+        "find": {
+          "word": "Find"
+        },
+        "now": {
+          "word": "now"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the whole ruler from the beach to the clouds, seven floor marks stepping up it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "seven",
+            "what": "seven red floor marks clack out of the ruler one after another, from the beach to the clouds"
+          },
+          {
+            "at": "floors",
+            "what": "the lowest mark flips over into a buoy on the water"
+          },
+          {
+            "at": "higher",
+            "what": "a lift cage rattles up the ruler past every mark"
+          },
+          {
+            "at": "where",
+            "what": "the row of country towers stretches up, each to its own height"
+          },
+          {
+            "at": "country",
+            "what": "the towers' flags unroll and their faces look down at the water"
+          },
+          {
+            "at": "under",
+            "what": "the water climbs a first step and the smallest tower gulps"
+          },
+          {
+            "at": "find",
+            "what": "a spyglass swings along the row of towers"
+          },
+          {
+            "at": "now",
+            "what": "the spyglass stops and the towers all hold their breath"
+          }
+        ],
+        "acts": [
+          {
+            "at": "seven",
+            "do": "marks"
+          },
+          {
+            "at": "floors",
+            "do": "rope"
+          },
+          {
+            "at": "higher",
+            "do": "lift"
+          },
+          {
+            "at": "where",
+            "do": "cheer",
+            "names": "all"
+          },
+          {
+            "at": "country",
+            "do": "sweat",
+            "names": "all"
+          },
+          {
+            "at": "under",
+            "do": "rise",
+            "to": 60,
+            "dur": 24
+          },
+          {
+            "at": "find",
+            "do": "glass"
+          },
+          {
+            "at": "now",
+            "do": "hush"
+          }
+        ],
+        "hud": {
+          "card": false
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Netherlands",
+          "India",
+          "Brazil",
+          "Canada",
+          "United States of America",
+          "Mexico",
+          "China",
+          "Nepal"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 0,
+            "hi": 3400
+          }
+        ],
+        "floor0": 0,
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "source": true
+      }
+    },
+    {
+      "id": "rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "The number is mean elevation. Take Nepal: push Everest and every peak down into the valleys, and the land levels out at {cut_nepal}.",
+      "events": {
+        "number": {
+          "word": "number"
+        },
+        "elevation": {
+          "word": "elevation"
+        },
+        "nepal": {
+          "word": "Nepal"
+        },
+        "push": {
+          "word": "push"
+        },
+        "everest": {
+          "word": "Everest"
+        },
+        "peak": {
+          "word": "peak"
+        },
+        "valleys": {
+          "word": "valleys"
+        },
+        "levels": {
+          "word": "levels"
+        },
+        "out": {
+          "word": "out"
+        }
+      },
+      "params": {
+        "component": "Level",
+        "place": "a surveyor's camp in front of Nepal cut open side on, Everest at one end and the flat southern plain at the other",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "push",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "number",
+            "what": "a surveyor walks in and plants a tripod"
+          },
+          {
+            "at": "elevation",
+            "what": "the surveyor's staff telescopes up beside the mountains"
+          },
+          {
+            "at": "nepal",
+            "what": "Nepal's side view rises: a wall of white peaks dropping to a flat green plain, its flag on top"
+          },
+          {
+            "at": "push",
+            "what": "a giant roller starts across the summits"
+          },
+          {
+            "at": "everest",
+            "what": "Everest's top shears off and tumbles down the slope"
+          },
+          {
+            "at": "peak",
+            "what": "the other peaks crumble after it"
+          },
+          {
+            "at": "valleys",
+            "what": "the rubble pours into the valleys and they fill to the brim"
+          },
+          {
+            "at": "levels",
+            "what": "the whole country settles into one flat slab, dust puffing off its edge"
+          },
+          {
+            "at": "out",
+            "what": "the staff's marker slides down to the slab's top and its plate shows the height"
+          }
+        ],
+        "acts": [
+          {
+            "at": "number",
+            "do": "surveyor"
+          },
+          {
+            "at": "elevation",
+            "do": "staff"
+          },
+          {
+            "at": "nepal",
+            "do": "peaks"
+          },
+          {
+            "at": "push",
+            "do": "roller"
+          },
+          {
+            "at": "everest",
+            "do": "flatten",
+            "k": 0.45
+          },
+          {
+            "at": "peak",
+            "do": "flatten",
+            "k": 0.8
+          },
+          {
+            "at": "valleys",
+            "do": "flatten",
+            "k": 1
+          },
+          {
+            "at": "levels",
+            "do": "settle"
+          },
+          {
+            "at": "out",
+            "do": "mark",
+            "fig": "mean"
+          }
+        ],
+        "hud": {
+          "step": 1,
+          "card": {
+            "name": "Nepal",
+            "title": "NEPAL",
+            "sub": "Levelled out: {cut_nepal}"
+          }
+        },
+        "chapter": "The rule",
+        "shape": "nepal",
+        "fig": {
+          "mean": "{cut_nepal}"
+        },
+        "flag": "Nepal",
+        "shows": "a roller shears Nepal's peaks off, the rubble fills its valleys, and the country settles into a flat slab whose height a staff reads off"
+      }
+    },
+    {
+      "id": "rule-field",
+      "scene": "directed",
+      "role": "level",
+      "say": "{cut_start} countries on this board carry that number from the CIA World Factbook. The rest sit out, in stripes.",
+      "events": {
+        "countries": {
+          "word": "countries"
+        },
+        "number": {
+          "word": "number"
+        },
+        "factbook": {
+          "word": "Factbook"
+        },
+        "rest": {
+          "word": "rest"
+        },
+        "sit": {
+          "word": "sit"
+        },
+        "stripes": {
+          "word": "stripes"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the whole board: every country in the game painted sand gold, the rest striped grey",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "countries",
+            "what": "every country in the game rises a little off the map, gold, with a calm face"
+          },
+          {
+            "at": "number",
+            "what": "a height gauge with seven notches slides in at the edge of the map"
+          },
+          {
+            "at": "factbook",
+            "what": "a Factbook ledger drops beside the gauge and flips open"
+          },
+          {
+            "at": "rest",
+            "what": "the places that are not in the game step back and turn to grey stripes"
+          },
+          {
+            "at": "sit",
+            "what": "their faces shrug and they sit down on the map"
+          },
+          {
+            "at": "stripes",
+            "what": "the camera drifts east across the gold field"
+          }
+        ],
+        "acts": [
+          {
+            "at": "countries",
+            "do": "hi",
+            "names": "@cut.left_0"
+          },
+          {
+            "at": "number",
+            "do": "gaugein"
+          },
+          {
+            "at": "factbook",
+            "do": "ledger"
+          },
+          {
+            "at": "rest",
+            "do": "stripes"
+          },
+          {
+            "at": "sit",
+            "do": "sit"
+          }
+        ],
+        "hud": {
+          "count": "{cut_start}",
+          "card": false
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              15,
+              22
+            ],
+            "s": 300
+          },
+          {
+            "at": "stripes",
+            "c": [
+              45,
+              22
+            ],
+            "s": 330
+          }
+        ],
+        "board": {
+          "round": 1,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_1",
+          "gone": [],
+          "done": []
+        },
+        "gauge": {
+          "i": 1,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_1}"
+        },
+        "source": true
+      }
+    },
+    {
+      "id": "r1-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Floor one. Any country averaging under {cut_min_1} goes under.",
+      "events": {
+        "floor": {
+          "word": "Floor"
+        },
+        "one": {
+          "word": "one"
+        },
+        "country": {
+          "word": "country"
+        },
+        "averaging": {
+          "word": "averaging"
+        },
+        "goes": {
+          "word": "goes"
+        },
+        "underb": {
+          "word": "under",
+          "nth": 2
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the foot of the ruler at the beach, low towers standing in the shallows",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the round's sign swings down on its chains"
+          },
+          {
+            "at": "one",
+            "what": "the low towers along the beach start to sweat"
+          },
+          {
+            "at": "country",
+            "what": "the water climbs to the first mark, the red floor line riding it"
+          },
+          {
+            "at": "averaging",
+            "what": "the Maldives' and the Netherlands' towers gulp and go under"
+          },
+          {
+            "at": "goes",
+            "what": "Denmark's tower sinks to its flag"
+          },
+          {
+            "at": "underb",
+            "what": "the towers still dry blow out their cheeks in relief"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sign",
+            "round": "Floor one",
+            "rule": "Under {cut_min_1}: out",
+            "hit": "underb"
+          },
+          {
+            "at": "one",
+            "do": "sweat",
+            "names": "all"
+          },
+          {
+            "at": "country",
+            "do": "rise",
+            "to": "@cut.min_1",
+            "dur": 40
+          },
+          {
+            "at": "averaging",
+            "do": "wave"
+          },
+          {
+            "at": "goes",
+            "do": "dunk",
+            "name": "Denmark"
+          },
+          {
+            "at": "underb",
+            "do": "cheer",
+            "names": [
+              "Cuba",
+              "Ireland",
+              "India"
+            ]
+          }
+        ],
+        "hud": {
+          "step": 1,
+          "card": false
+        },
+        "chapter": "Floor one: the coasts",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Maldives",
+          "Netherlands",
+          "Denmark",
+          "Bangladesh",
+          "Cuba",
+          "Ireland",
+          "India"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 0,
+            "hi": 260
+          }
+        ],
+        "floor0": 0,
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_1}"
+        }
+      }
+    },
+    {
+      "id": "r1-polder",
+      "scene": "directed",
+      "role": "level",
+      "say": "How low is the Netherlands? It averages just {cut_netherlands}. Dikes, windmills, and the sea already at the door.",
+      "events": {
+        "netherlands": {
+          "word": "Netherlands"
+        },
+        "low": {
+          "word": "low"
+        },
+        "dikes": {
+          "word": "Dikes"
+        },
+        "windmills": {
+          "word": "windmills"
+        },
+        "sea": {
+          "word": "sea"
+        },
+        "door": {
+          "word": "door"
+        }
+      },
+      "params": {
+        "component": "Shore",
+        "place": "a Dutch polder behind its sea dike: windmills, cows and tulip rows lower than the sea beside them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "netherlands",
+            "what": "the Dutch flag runs up a pole on the dike"
+          },
+          {
+            "at": "low",
+            "what": "a height post hammers into the field, its plate showing the country's number"
+          },
+          {
+            "at": "dikes",
+            "what": "the dike's stone blocks stack up along the shore"
+          },
+          {
+            "at": "windmills",
+            "what": "two windmills pop up behind it and their sails start turning"
+          },
+          {
+            "at": "sea",
+            "what": "the sea swells against the far side of the dike, higher than the cows"
+          },
+          {
+            "at": "door",
+            "what": "a wave slaps the top of the dike and spray lands on a cow"
+          }
+        ],
+        "acts": [
+          {
+            "at": "netherlands",
+            "do": "flag"
+          },
+          {
+            "at": "low",
+            "do": "post",
+            "fig": "mean"
+          },
+          {
+            "at": "dikes",
+            "do": "dike"
+          },
+          {
+            "at": "windmills",
+            "do": "mills"
+          },
+          {
+            "at": "sea",
+            "do": "tide",
+            "to": 0.55
+          },
+          {
+            "at": "door",
+            "do": "spray"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Netherlands",
+            "title": "NETHERLANDS",
+            "sub": "Average {cut_netherlands}"
+          }
+        },
+        "variant": "polder",
+        "flag": "Netherlands",
+        "fig": {
+          "mean": "{cut_netherlands}"
+        }
+      }
+    },
+    {
+      "id": "r1-polder-out",
+      "scene": "directed",
+      "role": "level",
+      "say": "The floor passes over the dike and the Netherlands is out. Denmark, at {cut_denmark}, follows it down.",
+      "events": {
+        "floor": {
+          "word": "floor"
+        },
+        "passes": {
+          "word": "passes"
+        },
+        "dike": {
+          "word": "dike"
+        },
+        "netherlands": {
+          "word": "Netherlands"
+        },
+        "out": {
+          "word": "out"
+        },
+        "denmark": {
+          "word": "Denmark"
+        },
+        "follows": {
+          "word": "follows"
+        }
+      },
+      "params": {
+        "component": "Shore",
+        "place": "the same polder as the floor line passes over the dike and the fields go under",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the red floor line slides in over the sea, above the dike"
+          },
+          {
+            "at": "passes",
+            "what": "the water pours over the dike in a rolling front"
+          },
+          {
+            "at": "dike",
+            "what": "the tulip rows go under and the cows climb onto a raft"
+          },
+          {
+            "at": "netherlands",
+            "what": "the windmills sink to their sails, still turning"
+          },
+          {
+            "at": "out",
+            "what": "the Dutch flag slides down its pole into the water"
+          },
+          {
+            "at": "denmark",
+            "what": "a Danish beach hut with its flag floats past and tips over"
+          },
+          {
+            "at": "follows",
+            "what": "the hut's plate with Denmark's number bobs once and sinks"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "flag"
+          },
+          {
+            "at": null,
+            "do": "post",
+            "fig": "mean"
+          },
+          {
+            "at": null,
+            "do": "dike"
+          },
+          {
+            "at": null,
+            "do": "mills"
+          },
+          {
+            "at": null,
+            "do": "tide",
+            "to": 0.55
+          },
+          {
+            "at": "floor",
+            "do": "rope"
+          },
+          {
+            "at": "passes",
+            "do": "tide",
+            "to": 0.8
+          },
+          {
+            "at": "dike",
+            "do": "raft"
+          },
+          {
+            "at": "netherlands",
+            "do": "tide",
+            "to": 1
+          },
+          {
+            "at": "out",
+            "do": "flagdown"
+          },
+          {
+            "at": "denmark",
+            "do": "hut",
+            "flag": "Denmark"
+          },
+          {
+            "at": "follows",
+            "do": "plate",
+            "fig": "second"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Denmark",
+            "title": "DENMARK",
+            "sub": "Average {cut_denmark}"
+          }
+        },
+        "variant": "polder",
+        "flag": "Netherlands",
+        "fig": {
+          "mean": "{cut_netherlands}",
+          "second": "{cut_denmark}",
+          "floor": "{cut_min_1}"
+        }
+      }
+    },
+    {
+      "id": "r1-atoll",
+      "scene": "directed",
+      "role": "level",
+      "say": "Lowest of all are the coral islands. The Maldives, Kiribati and the Marshall Islands each average {cut_maldives}.",
+      "events": {
+        "lowest": {
+          "word": "Lowest"
+        },
+        "coral": {
+          "word": "coral"
+        },
+        "islands": {
+          "word": "islands"
+        },
+        "maldives": {
+          "word": "Maldives"
+        },
+        "kiribati": {
+          "word": "Kiribati"
+        },
+        "marshall": {
+          "word": "Marshall"
+        },
+        "average": {
+          "word": "average"
+        },
+        "each": {
+          "word": "each"
+        }
+      },
+      "params": {
+        "component": "Shore",
+        "place": "a coral atoll barely above the waves: a ring of sand, palms and a fishing hut",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lowest",
+            "what": "a ring of white sand rises a hand's width out of the lagoon"
+          },
+          {
+            "at": "coral",
+            "what": "palms spring up and lean in the wind"
+          },
+          {
+            "at": "islands",
+            "what": "a fishing hut on stilts unfolds, a crab scuttling under it"
+          },
+          {
+            "at": "maldives",
+            "what": "the Maldives' flag runs up the first palm"
+          },
+          {
+            "at": "kiribati",
+            "what": "Kiribati's flag runs up the second"
+          },
+          {
+            "at": "marshall",
+            "what": "the Marshall Islands' flag runs up the third"
+          },
+          {
+            "at": "average",
+            "what": "a tide post beside the hut shows their height, the lagoon already lapping it"
+          },
+          {
+            "at": "each",
+            "what": "the lagoon rolls over the sand and the hut floats away"
+          }
+        ],
+        "acts": [
+          {
+            "at": "lowest",
+            "do": "sand"
+          },
+          {
+            "at": "coral",
+            "do": "palms"
+          },
+          {
+            "at": "islands",
+            "do": "hut"
+          },
+          {
+            "at": "maldives",
+            "do": "flag",
+            "flag": "Maldives",
+            "i": 0
+          },
+          {
+            "at": "kiribati",
+            "do": "flag",
+            "flag": "Kiribati",
+            "i": 1
+          },
+          {
+            "at": "marshall",
+            "do": "flag",
+            "flag": "Marshall Is.",
+            "i": 2
+          },
+          {
+            "at": "average",
+            "do": "post",
+            "fig": "mean"
+          },
+          {
+            "at": "each",
+            "do": "tide",
+            "to": 1
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Maldives",
+            "title": "CORAL ISLANDS",
+            "sub": "Average {cut_maldives}"
+          }
+        },
+        "variant": "atoll",
+        "fig": {
+          "mean": "{cut_maldives}"
+        }
+      }
+    },
+    {
+      "id": "r1-map",
+      "scene": "directed",
+      "role": "level",
+      "say": "Bangladesh, Qatar and Senegal sink with them. So do Latvia and Estonia.",
+      "events": {
+        "bangladesh": {
+          "word": "Bangladesh"
+        },
+        "qatar": {
+          "word": "Qatar"
+        },
+        "senegal": {
+          "word": "Senegal"
+        },
+        "sink": {
+          "word": "sink"
+        },
+        "latvia": {
+          "word": "Latvia"
+        },
+        "estonia": {
+          "word": "Estonia"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the board from the Bay of Bengal to the Baltic, low coasts going under",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bangladesh",
+            "what": "Bangladesh takes its flag, then drops under the board with a splash"
+          },
+          {
+            "at": "qatar",
+            "what": "the camera sweeps west to the Gulf and Qatar goes down"
+          },
+          {
+            "at": "senegal",
+            "what": "on Africa's western tip, Senegal and its small neighbours go together"
+          },
+          {
+            "at": "sink",
+            "what": "rings of ripples spread where each one stood"
+          },
+          {
+            "at": "latvia",
+            "what": "the camera runs north to the Baltic and Latvia goes under"
+          },
+          {
+            "at": "estonia",
+            "what": "Estonia follows right beside it"
+          }
+        ],
+        "acts": [
+          {
+            "at": "bangladesh",
+            "do": "sink",
+            "names": [
+              "Bangladesh"
+            ]
+          },
+          {
+            "at": "qatar",
+            "do": "sink",
+            "names": [
+              "Qatar"
+            ]
+          },
+          {
+            "at": "senegal",
+            "do": "sink",
+            "names": [
+              "Senegal",
+              "Gambia",
+              "Guinea-Bissau"
+            ]
+          },
+          {
+            "at": "sink",
+            "do": "ripples"
+          },
+          {
+            "at": "latvia",
+            "do": "sink",
+            "names": [
+              "Latvia"
+            ]
+          },
+          {
+            "at": "estonia",
+            "do": "sink",
+            "names": [
+              "Estonia"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Bangladesh",
+            "title": "LOW COASTS",
+            "sub": "All under {cut_min_1}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              88,
+              22
+            ],
+            "s": 900
+          },
+          {
+            "at": "qatar",
+            "c": [
+              52,
+              25
+            ],
+            "s": 900
+          },
+          {
+            "at": "senegal",
+            "c": [
+              -14,
+              14
+            ],
+            "s": 900
+          },
+          {
+            "at": "latvia",
+            "c": [
+              25,
+              57.5
+            ],
+            "s": 1500
+          }
+        ],
+        "board": {
+          "round": 1,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_1",
+          "gone": [],
+          "done": [
+            "Maldives",
+            "Kiribati",
+            "Marshall Is.",
+            "Netherlands",
+            "Denmark"
+          ]
+        },
+        "gauge": {
+          "i": 1,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_1}"
+        }
+      }
+    },
+    {
+      "id": "r1-count",
+      "scene": "directed",
+      "role": "level",
+      "say": "{cut_out_1} countries are out. {cut_left_1} are still dry.",
+      "events": {
+        "countries": {
+          "word": "countries"
+        },
+        "out": {
+          "word": "out"
+        },
+        "still": {
+          "word": "still"
+        },
+        "dry": {
+          "word": "dry"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the whole board after the first floor, dashed holes along the coasts",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "countries",
+            "what": "the last low islands drop out in one ripple across the board"
+          },
+          {
+            "at": "out",
+            "what": "the survivors' board on its chains rolls down to the new count"
+          },
+          {
+            "at": "still",
+            "what": "every country still in puffs up and grins"
+          },
+          {
+            "at": "dry",
+            "what": "the gauge's red marker clicks up to the second notch"
+          }
+        ],
+        "acts": [
+          {
+            "at": "countries",
+            "do": "sweep"
+          },
+          {
+            "at": "out",
+            "do": "tally",
+            "from": "start",
+            "to": "left"
+          },
+          {
+            "at": "still",
+            "do": "relief",
+            "names": [
+              "India",
+              "United Kingdom",
+              "Brazil",
+              "Germany",
+              "Australia"
+            ]
+          },
+          {
+            "at": "dry",
+            "do": "notch",
+            "i": 2
+          }
+        ],
+        "hud": {
+          "count": "{cut_left_1}",
+          "card": false
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              10,
+              22
+            ],
+            "s": 300
+          },
+          {
+            "at": "still",
+            "c": [
+              20,
+              25
+            ],
+            "s": 340
+          }
+        ],
+        "board": {
+          "round": 1,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_1",
+          "gone": [],
+          "done": [
+            "Bangladesh",
+            "Denmark",
+            "Estonia",
+            "Gambia",
+            "Guinea-Bissau",
+            "Kiribati",
+            "Latvia",
+            "Maldives",
+            "Marshall Is.",
+            "Netherlands",
+            "Qatar",
+            "Senegal"
+          ]
+        },
+        "gauge": {
+          "i": 1,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_1}",
+          "start": "{cut_start}",
+          "left": "{cut_left_1}"
+        }
+      }
+    },
+    {
+      "id": "r2-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Floor two climbs to {cut_min_2}. Now the great plains are in trouble.",
+      "events": {
+        "floor": {
+          "word": "Floor"
+        },
+        "climbs": {
+          "word": "climbs"
+        },
+        "now": {
+          "word": "Now"
+        },
+        "great": {
+          "word": "great"
+        },
+        "plains": {
+          "word": "plains"
+        },
+        "trouble": {
+          "word": "trouble"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the ruler a little higher, plains countries' towers standing just above the wet mark",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the sign for the round swings down"
+          },
+          {
+            "at": "climbs",
+            "what": "the water climbs the ruler to the second mark"
+          },
+          {
+            "at": "now",
+            "what": "India's tower and Britain's tower go under side by side"
+          },
+          {
+            "at": "great",
+            "what": "Poland's and Ukraine's towers sink to their flags"
+          },
+          {
+            "at": "plains",
+            "what": "a barge drifts over the drowned towers"
+          },
+          {
+            "at": "trouble",
+            "what": "Germany's tower, a hair above the water, wipes its brow"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sign",
+            "round": "Floor two",
+            "rule": "Under {cut_min_2}: out",
+            "hit": "climbs"
+          },
+          {
+            "at": "climbs",
+            "do": "rise",
+            "to": "@cut.min_2",
+            "dur": 44
+          },
+          {
+            "at": "now",
+            "do": "wave"
+          },
+          {
+            "at": "great",
+            "do": "dunk",
+            "name": "Poland"
+          },
+          {
+            "at": "plains",
+            "do": "boat"
+          },
+          {
+            "at": "trouble",
+            "do": "cheer",
+            "names": [
+              "Germany",
+              "Côte d'Ivoire"
+            ]
+          }
+        ],
+        "hud": {
+          "step": 2,
+          "card": false
+        },
+        "chapter": "Floor two: the plains",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Ireland",
+          "India",
+          "United Kingdom",
+          "Poland",
+          "Ukraine",
+          "Côte d'Ivoire",
+          "Germany",
+          "Brazil"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 60,
+            "hi": 420
+          }
+        ],
+        "floor0": "@cut.min_1",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_2}"
+        }
+      }
+    },
+    {
+      "id": "r2-india",
+      "scene": "directed",
+      "role": "level",
+      "say": "India has the Himalayas. But the Factbook puts its whole average at just {cut_india}. Out.",
+      "events": {
+        "india": {
+          "word": "India"
+        },
+        "himalayas": {
+          "word": "Himalayas"
+        },
+        "factbook": {
+          "word": "Factbook"
+        },
+        "puts": {
+          "word": "puts"
+        },
+        "whole": {
+          "word": "whole"
+        },
+        "average": {
+          "word": "average"
+        },
+        "just": {
+          "word": "just"
+        },
+        "out": {
+          "word": "Out"
+        }
+      },
+      "params": {
+        "component": "Level",
+        "place": "India cut open side on: the Himalayan wall at one end, the long flat Ganges plain and the plateau stretching away from it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "india",
+            "what": "India's side view rises with its flag: a white wall of peaks, then a very long flat plain"
+          },
+          {
+            "at": "himalayas",
+            "what": "prayer flags string out between the two highest peaks"
+          },
+          {
+            "at": "factbook",
+            "what": "the plain stretches wider and wider, a river winding across it"
+          },
+          {
+            "at": "puts",
+            "what": "boats drift down the river past rice fields"
+          },
+          {
+            "at": "whole",
+            "what": "the roller shears the peaks off into the plain"
+          },
+          {
+            "at": "average",
+            "what": "the slab settles low and the staff reads its height"
+          },
+          {
+            "at": "just",
+            "what": "the red floor line drops in above the slab"
+          },
+          {
+            "at": "out",
+            "what": "the water closes over India's slab and its flag floats off"
+          }
+        ],
+        "acts": [
+          {
+            "at": "india",
+            "do": "peaks"
+          },
+          {
+            "at": "himalayas",
+            "do": "bunting"
+          },
+          {
+            "at": "factbook",
+            "do": "plain"
+          },
+          {
+            "at": "puts",
+            "do": "river"
+          },
+          {
+            "at": "whole",
+            "do": "flatten",
+            "k": 1
+          },
+          {
+            "at": "average",
+            "do": "mark",
+            "fig": "mean"
+          },
+          {
+            "at": "just",
+            "do": "rope",
+            "fig": "floor"
+          },
+          {
+            "at": "out",
+            "do": "flood"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "India",
+            "title": "INDIA",
+            "sub": "Average {cut_india}"
+          }
+        },
+        "shape": "india",
+        "flag": "India",
+        "fig": {
+          "mean": "{cut_india}",
+          "floor": "{cut_min_2}"
+        },
+        "v": "@cut.pick_india",
+        "floor": "@cut.min_2",
+        "shows": "the roller pushes India's Himalayan peaks into its wide plain, the slab settles below the red floor line and the water closes over it"
+      }
+    },
+    {
+      "id": "r2-uk",
+      "scene": "directed",
+      "role": "level",
+      "say": "How about the United Kingdom? {cut_uk}. Ireland, Poland, Belgium and Ukraine all go with it.",
+      "events": {
+        "united": {
+          "word": "United"
+        },
+        "kingdom": {
+          "word": "Kingdom"
+        },
+        "ireland": {
+          "word": "Ireland"
+        },
+        "poland": {
+          "word": "Poland"
+        },
+        "belgium": {
+          "word": "Belgium"
+        },
+        "ukraine": {
+          "word": "Ukraine"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "close on north-west Europe, low green countries side by side",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "united",
+            "what": "Britain takes its flag and its plate shows its number"
+          },
+          {
+            "at": "kingdom",
+            "what": "Britain tips and drops under the board"
+          },
+          {
+            "at": "ireland",
+            "what": "Ireland slides under beside it"
+          },
+          {
+            "at": "poland",
+            "what": "the camera runs east and Poland goes"
+          },
+          {
+            "at": "belgium",
+            "what": "little Belgium pops under like a cork"
+          },
+          {
+            "at": "ukraine",
+            "what": "Ukraine's wide plain sinks last, Belarus and Lithuania with it"
+          }
+        ],
+        "acts": [
+          {
+            "at": "united",
+            "do": "plate",
+            "name": "United Kingdom",
+            "fig": "uk",
+            "out": "ireland"
+          },
+          {
+            "at": "united",
+            "do": "flags",
+            "names": [
+              "United Kingdom"
+            ]
+          },
+          {
+            "at": "kingdom",
+            "do": "sink",
+            "names": [
+              "United Kingdom"
+            ]
+          },
+          {
+            "at": "ireland",
+            "do": "sink",
+            "names": [
+              "Ireland"
+            ]
+          },
+          {
+            "at": "poland",
+            "do": "sink",
+            "names": [
+              "Poland"
+            ]
+          },
+          {
+            "at": "belgium",
+            "do": "sink",
+            "names": [
+              "Belgium"
+            ]
+          },
+          {
+            "at": "ukraine",
+            "do": "sink",
+            "names": [
+              "Ukraine",
+              "Belarus",
+              "Lithuania",
+              "Hungary",
+              "Moldova"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "United Kingdom",
+            "title": "UNITED KINGDOM",
+            "sub": "Average {cut_uk}"
+          }
+        },
+        "detail": "fine",
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -3,
+              54
+            ],
+            "s": 1700
+          },
+          {
+            "at": "poland",
+            "c": [
+              16,
+              52
+            ],
+            "s": 1500
+          },
+          {
+            "at": "ukraine",
+            "c": [
+              28,
+              50
+            ],
+            "s": 1300
+          }
+        ],
+        "board": {
+          "round": 2,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_2",
+          "gone": [
+            "@cut.out_1"
+          ],
+          "done": []
+        },
+        "gauge": {
+          "i": 2,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_2}",
+          "uk": "{cut_uk}"
+        }
+      }
+    },
+    {
+      "id": "r2-ivory",
+      "scene": "directed",
+      "role": "level",
+      "say": "And Ivory Coast? Exactly {cut_ivory}. It stays in, standing right on the line.",
+      "events": {
+        "ivory": {
+          "word": "Ivory"
+        },
+        "coast": {
+          "word": "Coast"
+        },
+        "exactly": {
+          "word": "Exactly"
+        },
+        "stays": {
+          "word": "stays"
+        },
+        "standing": {
+          "word": "standing"
+        },
+        "line": {
+          "word": "line"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "close on West Africa's coast, Ivory Coast standing exactly on the floor line",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ivory",
+            "what": "Ivory Coast takes its flag and starts to sweat"
+          },
+          {
+            "at": "coast",
+            "what": "its neighbours Ghana, Togo and Liberia drop under around it"
+          },
+          {
+            "at": "exactly",
+            "what": "the gauge's marker stops level with its plate"
+          },
+          {
+            "at": "stays",
+            "what": "Ivory Coast wobbles on the edge, arms out, and holds"
+          },
+          {
+            "at": "standing",
+            "what": "it lets out a breath and grins"
+          },
+          {
+            "at": "line",
+            "what": "a thin red line runs under it"
+          }
+        ],
+        "acts": [
+          {
+            "at": "ivory",
+            "do": "flags",
+            "names": [
+              "Côte d'Ivoire"
+            ]
+          },
+          {
+            "at": "coast",
+            "do": "sink",
+            "names": [
+              "Ghana",
+              "Togo",
+              "Liberia"
+            ]
+          },
+          {
+            "at": "exactly",
+            "do": "plate",
+            "name": "Côte d'Ivoire",
+            "fig": "ivory"
+          },
+          {
+            "at": "stays",
+            "do": "wobble",
+            "name": "Côte d'Ivoire"
+          },
+          {
+            "at": "standing",
+            "do": "relief",
+            "names": [
+              "Côte d'Ivoire"
+            ]
+          },
+          {
+            "at": "line",
+            "do": "underline",
+            "name": "Côte d'Ivoire"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Côte d'Ivoire",
+            "title": "IVORY COAST",
+            "sub": "Exactly {cut_ivory}"
+          }
+        },
+        "detail": "fine",
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -5,
+              8
+            ],
+            "s": 1900
+          }
+        ],
+        "board": {
+          "round": 2,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_2",
+          "gone": [
+            "@cut.out_1"
+          ],
+          "done": [
+            "United Kingdom",
+            "Ireland",
+            "Poland",
+            "Belgium",
+            "Ukraine",
+            "Belarus",
+            "Lithuania",
+            "Hungary",
+            "Moldova"
+          ]
+        },
+        "gauge": {
+          "i": 2,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_2}",
+          "ivory": "{cut_ivory}"
+        }
+      }
+    },
+    {
+      "id": "r2-count",
+      "scene": "directed",
+      "role": "level",
+      "say": "Germany scrapes through by {cut_germany_m}. {cut_left_2} countries left, and the next floor doubles.",
+      "events": {
+        "germany": {
+          "word": "Germany"
+        },
+        "scrapes": {
+          "word": "scrapes"
+        },
+        "through": {
+          "word": "through"
+        },
+        "countries": {
+          "word": "countries"
+        },
+        "left": {
+          "word": "left"
+        },
+        "next": {
+          "word": "next"
+        },
+        "doubles": {
+          "word": "doubles"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the whole board after the second floor, Europe's north and India gone",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "countries",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "germany",
+            "what": "Germany takes its flag and stands on tiptoe"
+          },
+          {
+            "at": "scrapes",
+            "what": "the water line slides just under Germany's feet"
+          },
+          {
+            "at": "through",
+            "what": "Germany's plate shows how little room it had"
+          },
+          {
+            "at": "countries",
+            "what": "the rest of the round's losers drop out in one ripple"
+          },
+          {
+            "at": "left",
+            "what": "the survivors' board rolls down again"
+          },
+          {
+            "at": "next",
+            "what": "the gauge's marker jumps up a notch"
+          },
+          {
+            "at": "doubles",
+            "what": "Germany looks up at the marker and gulps"
+          }
+        ],
+        "acts": [
+          {
+            "at": "germany",
+            "do": "flags",
+            "names": [
+              "Germany"
+            ]
+          },
+          {
+            "at": "scrapes",
+            "do": "wobble",
+            "name": "Germany"
+          },
+          {
+            "at": "through",
+            "do": "plate",
+            "name": "Germany",
+            "fig": "room",
+            "label": "Germany: spare"
+          },
+          {
+            "at": "countries",
+            "do": "sweep"
+          },
+          {
+            "at": "left",
+            "do": "tally",
+            "from": "was",
+            "to": "left"
+          },
+          {
+            "at": "next",
+            "do": "notch",
+            "i": 3
+          },
+          {
+            "at": "doubles",
+            "do": "worry",
+            "names": [
+              "Germany",
+              "France",
+              "Brazil"
+            ]
+          }
+        ],
+        "hud": {
+          "count": "{cut_left_2}",
+          "card": false
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              10,
+              51
+            ],
+            "s": 1300
+          },
+          {
+            "at": "countries",
+            "c": [
+              15,
+              25
+            ],
+            "s": 310
+          }
+        ],
+        "board": {
+          "round": 2,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_2",
+          "gone": [
+            "@cut.out_1"
+          ],
+          "done": [
+            "United Kingdom",
+            "Ireland",
+            "Poland",
+            "Belgium",
+            "Ukraine",
+            "Belarus",
+            "Lithuania",
+            "Hungary",
+            "Moldova",
+            "Ghana",
+            "Togo",
+            "Liberia"
+          ]
+        },
+        "gauge": {
+          "i": 2,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_2}",
+          "room": "{cut_germany_m}",
+          "was": "{cut_left_1}",
+          "left": "{cut_left_2}"
+        }
+      }
+    },
+    {
+      "id": "r3-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Floor three: {cut_min_3}. And this one takes giants.",
+      "events": {
+        "floor": {
+          "word": "Floor"
+        },
+        "three": {
+          "word": "three"
+        },
+        "this": {
+          "word": "this"
+        },
+        "takes": {
+          "word": "takes"
+        },
+        "giants": {
+          "word": "giants"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "higher up the ruler, big famous countries' towers crowded just above the water",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the round's sign swings down"
+          },
+          {
+            "at": "three",
+            "what": "the water climbs to the third mark"
+          },
+          {
+            "at": "this",
+            "what": "Brazil's and Australia's towers go under together"
+          },
+          {
+            "at": "takes",
+            "what": "France's tower sinks, then Japan's"
+          },
+          {
+            "at": "giants",
+            "what": "Canada's tower reaches for the surface and slips under"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sign",
+            "round": "Floor three",
+            "rule": "Under {cut_min_3}: out",
+            "hit": "three"
+          },
+          {
+            "at": "three",
+            "do": "rise",
+            "to": "@cut.min_3",
+            "dur": 44
+          },
+          {
+            "at": "this",
+            "do": "wave"
+          },
+          {
+            "at": "takes",
+            "do": "dunk",
+            "name": "Japan"
+          },
+          {
+            "at": "giants",
+            "do": "dunk",
+            "name": "Canada"
+          }
+        ],
+        "hud": {
+          "step": 3,
+          "card": false
+        },
+        "chapter": "Floor three: the hills",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Germany",
+          "Brazil",
+          "Australia",
+          "France",
+          "Japan",
+          "Canada",
+          "Greece",
+          "Italy"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 200,
+            "hi": 640
+          }
+        ],
+        "floor0": "@cut.min_2",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_3}"
+        }
+      }
+    },
+    {
+      "id": "r3-big",
+      "scene": "directed",
+      "role": "level",
+      "say": "Brazil, Australia, France and Japan all fall short. Germany's luck runs out too.",
+      "events": {
+        "brazil": {
+          "word": "Brazil"
+        },
+        "australia": {
+          "word": "Australia"
+        },
+        "france": {
+          "word": "France"
+        },
+        "japan": {
+          "word": "Japan"
+        },
+        "short": {
+          "word": "short"
+        },
+        "germanys": {
+          "word": "Germany's"
+        },
+        "luck": {
+          "word": "luck"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the board swinging from South America across to the Pacific",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "brazil",
+            "what": "Brazil takes its flag and drops under, the Amazon basin going first"
+          },
+          {
+            "at": "australia",
+            "what": "the camera crosses the Pacific and Australia sinks"
+          },
+          {
+            "at": "france",
+            "what": "France goes under in Europe"
+          },
+          {
+            "at": "japan",
+            "what": "Japan's islands slip down one after another"
+          },
+          {
+            "at": "short",
+            "what": "ripples spread across four empty outlines"
+          },
+          {
+            "at": "germanys",
+            "what": "Germany's flag comes out one last time"
+          },
+          {
+            "at": "luck",
+            "what": "Germany drops and its neighbours Czechia and Sweden follow"
+          }
+        ],
+        "acts": [
+          {
+            "at": "brazil",
+            "do": "sink",
+            "names": [
+              "Brazil"
+            ]
+          },
+          {
+            "at": "australia",
+            "do": "sink",
+            "names": [
+              "Australia"
+            ]
+          },
+          {
+            "at": "france",
+            "do": "sink",
+            "names": [
+              "France"
+            ]
+          },
+          {
+            "at": "japan",
+            "do": "sink",
+            "names": [
+              "Japan"
+            ]
+          },
+          {
+            "at": "short",
+            "do": "ripples"
+          },
+          {
+            "at": "germanys",
+            "do": "flags",
+            "names": [
+              "Germany"
+            ]
+          },
+          {
+            "at": "luck",
+            "do": "sink",
+            "names": [
+              "Germany",
+              "Czechia",
+              "Sweden",
+              "Norway"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Brazil",
+            "title": "BIG NAMES",
+            "sub": "All under {cut_min_3}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -55,
+              -12
+            ],
+            "s": 560
+          },
+          {
+            "at": "australia",
+            "c": [
+              134,
+              -25
+            ],
+            "s": 620
+          },
+          {
+            "at": "france",
+            "c": [
+              3,
+              47
+            ],
+            "s": 1300
+          },
+          {
+            "at": "japan",
+            "c": [
+              138,
+              37
+            ],
+            "s": 1100
+          },
+          {
+            "at": "germanys",
+            "c": [
+              11,
+              53
+            ],
+            "s": 1100
+          }
+        ],
+        "board": {
+          "round": 3,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_3",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2"
+          ],
+          "done": []
+        },
+        "gauge": {
+          "i": 3,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_3}"
+        }
+      }
+    },
+    {
+      "id": "r3-canada",
+      "scene": "directed",
+      "role": "level",
+      "say": "And Canada, Rockies and all? It averages {cut_canada}. Gone.",
+      "events": {
+        "canada": {
+          "word": "Canada"
+        },
+        "rockies": {
+          "word": "Rockies"
+        },
+        "all": {
+          "word": "all"
+        },
+        "averages": {
+          "word": "averages"
+        },
+        "gone": {
+          "word": "Gone"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "close on North America, Canada's Rockies on one side and its endless lowlands on the other",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "canada",
+            "what": "Canada takes its flag, a line of peaks pushing up along its west"
+          },
+          {
+            "at": "rockies",
+            "what": "the peaks glitter and Canada grins"
+          },
+          {
+            "at": "all",
+            "what": "its plate drops in with the number and the grin falls"
+          },
+          {
+            "at": "averages",
+            "what": "the water line slides over Hudson Bay's flat shores"
+          },
+          {
+            "at": "gone",
+            "what": "Canada tips west side up and slides under"
+          }
+        ],
+        "acts": [
+          {
+            "at": "canada",
+            "do": "flags",
+            "names": [
+              "Canada"
+            ]
+          },
+          {
+            "at": "rockies",
+            "do": "relief",
+            "names": [
+              "Canada"
+            ]
+          },
+          {
+            "at": "all",
+            "do": "plate",
+            "name": "Canada",
+            "fig": "canada"
+          },
+          {
+            "at": "averages",
+            "do": "worry",
+            "names": [
+              "Canada"
+            ]
+          },
+          {
+            "at": "gone",
+            "do": "sink",
+            "names": [
+              "Canada"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Canada",
+            "title": "CANADA",
+            "sub": "Average {cut_canada}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -98,
+              58
+            ],
+            "s": 560
+          }
+        ],
+        "board": {
+          "round": 3,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_3",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2"
+          ],
+          "done": [
+            "Brazil",
+            "Australia",
+            "France",
+            "Japan",
+            "Germany",
+            "Czechia",
+            "Sweden",
+            "Norway"
+          ]
+        },
+        "gauge": {
+          "i": 3,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_3}",
+          "canada": "{cut_canada}"
+        }
+      }
+    },
+    {
+      "id": "r3-greece",
+      "scene": "directed",
+      "role": "level",
+      "say": "Then the cruelest cut so far. Greece, a country of mountains, misses by {cut_greece}.",
+      "events": {
+        "cruelest": {
+          "word": "cruelest"
+        },
+        "cut": {
+          "word": "cut"
+        },
+        "greece": {
+          "word": "Greece"
+        },
+        "country": {
+          "word": "country"
+        },
+        "mountains": {
+          "word": "mountains"
+        },
+        "misses": {
+          "word": "misses"
+        },
+        "far": {
+          "word": "far"
+        }
+      },
+      "params": {
+        "component": "Shore",
+        "place": "a Greek harbour town climbing a hill, white houses and a temple on top, the floor line just above the roofs",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "misses",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cruelest",
+            "what": "white houses stack up the hillside above a harbour"
+          },
+          {
+            "at": "cut",
+            "what": "fishing boats rock at the quay"
+          },
+          {
+            "at": "greece",
+            "what": "the Greek flag runs up beside a temple on the hilltop"
+          },
+          {
+            "at": "country",
+            "what": "the water climbs the harbour steps house by house"
+          },
+          {
+            "at": "mountains",
+            "what": "the red floor line slides in a finger's width over the temple roof"
+          },
+          {
+            "at": "misses",
+            "what": "a measuring stick drops between roof and line, its plate showing the gap"
+          },
+          {
+            "at": "far",
+            "what": "the water takes the temple and a cat leaps to a floating boat"
+          }
+        ],
+        "acts": [
+          {
+            "at": "cruelest",
+            "do": "houses"
+          },
+          {
+            "at": "cut",
+            "do": "boats"
+          },
+          {
+            "at": "greece",
+            "do": "flag",
+            "flag": "Greece",
+            "i": 0
+          },
+          {
+            "at": "country",
+            "do": "tide",
+            "to": 0.7
+          },
+          {
+            "at": "mountains",
+            "do": "rope"
+          },
+          {
+            "at": "misses",
+            "do": "gap",
+            "fig": "miss"
+          },
+          {
+            "at": "far",
+            "do": "tide",
+            "to": 1
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Greece",
+            "title": "GREECE",
+            "sub": "Short by {cut_greece}"
+          }
+        },
+        "variant": "harbour",
+        "fig": {
+          "miss": "{cut_greece}",
+          "floor": "{cut_min_3}"
+        }
+      }
+    },
+    {
+      "id": "r3-bosnia",
+      "scene": "directed",
+      "role": "level",
+      "say": "Further up the Balkans, Bosnia lands exactly on {cut_bosnia}, and survives. {cut_left_3} countries remain.",
+      "events": {
+        "further": {
+          "word": "Further"
+        },
+        "balkans": {
+          "word": "Balkans"
+        },
+        "bosnia": {
+          "word": "Bosnia"
+        },
+        "lands": {
+          "word": "lands"
+        },
+        "survives": {
+          "word": "survives"
+        },
+        "countries": {
+          "word": "countries"
+        },
+        "remain": {
+          "word": "remain"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "close on the Balkans, Bosnia ringed by neighbours that are already gone",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "countries",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "further",
+            "what": "the camera slides north from Greece's empty outline"
+          },
+          {
+            "at": "balkans",
+            "what": "Croatia, Serbia and Slovenia drop under around Bosnia"
+          },
+          {
+            "at": "bosnia",
+            "what": "Bosnia takes its flag and squeezes its eyes shut"
+          },
+          {
+            "at": "lands",
+            "what": "its plate drops in level with the gauge's marker"
+          },
+          {
+            "at": "survives",
+            "what": "Bosnia opens one eye, then jumps for joy"
+          },
+          {
+            "at": "countries",
+            "what": "the rest of the round's losers ripple off the board"
+          },
+          {
+            "at": "remain",
+            "what": "the survivors' board rolls down to the new count"
+          }
+        ],
+        "acts": [
+          {
+            "at": "balkans",
+            "do": "sink",
+            "names": [
+              "Croatia",
+              "Serbia",
+              "Slovenia",
+              "Greece"
+            ]
+          },
+          {
+            "at": "bosnia",
+            "do": "flags",
+            "names": [
+              "Bosnia and Herz."
+            ]
+          },
+          {
+            "at": "lands",
+            "do": "plate",
+            "name": "Bosnia and Herz.",
+            "fig": "bosnia",
+            "out": "countries"
+          },
+          {
+            "at": "survives",
+            "do": "relief",
+            "names": [
+              "Bosnia and Herz."
+            ]
+          },
+          {
+            "at": "countries",
+            "do": "sweep"
+          },
+          {
+            "at": "remain",
+            "do": "tally",
+            "from": "was",
+            "to": "left"
+          }
+        ],
+        "hud": {
+          "count": "{cut_left_3}",
+          "card": {
+            "name": "Bosnia and Herz.",
+            "title": "BOSNIA",
+            "sub": "Exactly {cut_bosnia}"
+          }
+        },
+        "detail": "fine",
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              19,
+              42
+            ],
+            "s": 2000
+          },
+          {
+            "at": "bosnia",
+            "c": [
+              17.8,
+              44.2
+            ],
+            "s": 2400
+          },
+          {
+            "at": "countries",
+            "c": [
+              15,
+              25
+            ],
+            "s": 310
+          }
+        ],
+        "board": {
+          "round": 3,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_3",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2"
+          ],
+          "done": [
+            "Brazil",
+            "Australia",
+            "France",
+            "Japan",
+            "Germany",
+            "Czechia",
+            "Sweden",
+            "Norway",
+            "Canada"
+          ]
+        },
+        "gauge": {
+          "i": 3,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_3}",
+          "bosnia": "{cut_bosnia}",
+          "was": "{cut_left_2}",
+          "left": "{cut_left_3}"
+        }
+      }
+    },
+    {
+      "id": "recap",
+      "scene": "directed",
+      "role": "tease",
+      "say": "Halfway up, who's still dry? The United States, Russia and Mexico. Spain, Italy and China.",
+      "events": {
+        "dry": {
+          "word": "dry"
+        },
+        "united": {
+          "word": "United"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "mexico": {
+          "word": "Mexico"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "italy": {
+          "word": "Italy"
+        },
+        "china": {
+          "word": "China"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "halfway up the ruler, the big survivors' towers standing in a row above the water",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dry",
+            "what": "the water lies still at the third mark, drowned towers ghosted beneath it"
+          },
+          {
+            "at": "united",
+            "what": "the United States' tower rises out of the mist with its flag"
+          },
+          {
+            "at": "russia",
+            "what": "Russia's tower rises beside it, lower than you'd think"
+          },
+          {
+            "at": "mexico",
+            "what": "Mexico's tower rises well above both"
+          },
+          {
+            "at": "spain",
+            "what": "Spain's tower rises"
+          },
+          {
+            "at": "italy",
+            "what": "Italy's tower rises just clear of the water"
+          },
+          {
+            "at": "china",
+            "what": "China's tower climbs highest of the six"
+          }
+        ],
+        "acts": [
+          {
+            "at": "dry",
+            "do": "ghost"
+          },
+          {
+            "at": "united",
+            "do": "show",
+            "names": [
+              "United States of America"
+            ]
+          },
+          {
+            "at": "russia",
+            "do": "show",
+            "names": [
+              "Russia"
+            ]
+          },
+          {
+            "at": "mexico",
+            "do": "show",
+            "names": [
+              "Mexico"
+            ]
+          },
+          {
+            "at": "spain",
+            "do": "show",
+            "names": [
+              "Spain"
+            ]
+          },
+          {
+            "at": "italy",
+            "do": "show",
+            "names": [
+              "Italy"
+            ]
+          },
+          {
+            "at": "china",
+            "do": "show",
+            "names": [
+              "China"
+            ]
+          }
+        ],
+        "hud": {
+          "card": false
+        },
+        "chapter": "Who's still dry",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Italy",
+          "Russia",
+          "Spain",
+          "United States of America",
+          "Mexico",
+          "China"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 300,
+            "hi": 2100
+          }
+        ],
+        "floor0": "@cut.min_3",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "hidden": true
+      }
+    },
+    {
+      "id": "recap-tease",
+      "scene": "directed",
+      "role": "tease",
+      "say": "And the tallest mountain on Earth won't save any of them. Watch.",
+      "events": {
+        "tallest": {
+          "word": "tallest"
+        },
+        "mountain": {
+          "word": "mountain"
+        },
+        "earth": {
+          "word": "Earth"
+        },
+        "save": {
+          "word": "save"
+        },
+        "them": {
+          "word": "them"
+        },
+        "watch": {
+          "word": "Watch"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the same row of big towers, a snowy giant mountain painted on the far sky",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tallest",
+            "what": "a huge snowy peak pushes up on the horizon behind the towers"
+          },
+          {
+            "at": "mountain",
+            "what": "the towers turn their flags toward it, hopeful"
+          },
+          {
+            "at": "earth",
+            "what": "a cloud slides across the peak and hides it"
+          },
+          {
+            "at": "save",
+            "what": "the water lurches up a step and the towers flinch"
+          },
+          {
+            "at": "them",
+            "what": "Italy's and Russia's towers are wet to the knees"
+          },
+          {
+            "at": "watch",
+            "what": "the gauge's red marker rattles, ready to jump"
+          }
+        ],
+        "acts": [
+          {
+            "at": "tallest",
+            "do": "peak"
+          },
+          {
+            "at": "mountain",
+            "do": "cheer",
+            "names": "all"
+          },
+          {
+            "at": "earth",
+            "do": "cloud"
+          },
+          {
+            "at": "save",
+            "do": "rise",
+            "to": 620,
+            "dur": 20
+          },
+          {
+            "at": "them",
+            "do": "sweat",
+            "names": [
+              "Italy",
+              "Russia"
+            ]
+          },
+          {
+            "at": "watch",
+            "do": "rope"
+          }
+        ],
+        "hud": {
+          "card": false
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Italy",
+          "Russia",
+          "Spain",
+          "United States of America",
+          "Mexico",
+          "China"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 300,
+            "hi": 2100
+          }
+        ],
+        "floor0": "@cut.min_3",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in"
+      }
+    },
+    {
+      "id": "r4-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Floor four: {cut_min_4}. A full kilometre above the sea.",
+      "events": {
+        "floor": {
+          "word": "Floor"
+        },
+        "four": {
+          "word": "four"
+        },
+        "full": {
+          "word": "full"
+        },
+        "kilometre": {
+          "word": "kilometre"
+        },
+        "above": {
+          "word": "above"
+        },
+        "sea": {
+          "word": "sea"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the ruler at its kilometre mark, the big countries' towers bracketing it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the round's sign swings down"
+          },
+          {
+            "at": "four",
+            "what": "the water climbs toward the kilometre mark"
+          },
+          {
+            "at": "full",
+            "what": "Russia's tower goes under, then Italy's and Spain's"
+          },
+          {
+            "at": "kilometre",
+            "what": "the United States' tower sinks to its flag"
+          },
+          {
+            "at": "above",
+            "what": "Mexico's tower stands just clear, dripping"
+          },
+          {
+            "at": "sea",
+            "what": "a lifebuoy bobs where America's tower stood"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sign",
+            "round": "Floor four",
+            "rule": "Under {cut_min_4}: out",
+            "hit": "four"
+          },
+          {
+            "at": "four",
+            "do": "rise",
+            "to": "@cut.min_4",
+            "dur": 50
+          },
+          {
+            "at": "full",
+            "do": "wave"
+          },
+          {
+            "at": "kilometre",
+            "do": "dunk",
+            "name": "United States of America"
+          },
+          {
+            "at": "above",
+            "do": "cheer",
+            "names": [
+              "Mexico",
+              "South Africa"
+            ]
+          },
+          {
+            "at": "sea",
+            "do": "boat"
+          }
+        ],
+        "hud": {
+          "step": 4,
+          "card": false
+        },
+        "chapter": "Floor four: one kilometre",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Russia",
+          "Italy",
+          "Spain",
+          "United States of America",
+          "Austria",
+          "Yemen",
+          "South Africa",
+          "Mexico"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 480,
+            "hi": 1250
+          }
+        ],
+        "floor0": "@cut.min_3",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_4}"
+        }
+      }
+    },
+    {
+      "id": "r4-usa",
+      "scene": "directed",
+      "role": "level",
+      "say": "What about the United States? It has Alaska and the Rockies. Flattened out, it's only {cut_usa}.",
+      "events": {
+        "united": {
+          "word": "United"
+        },
+        "alaska": {
+          "word": "Alaska"
+        },
+        "rockies": {
+          "word": "Rockies"
+        },
+        "flattened": {
+          "word": "Flattened"
+        },
+        "out": {
+          "word": "out"
+        },
+        "only": {
+          "word": "only"
+        }
+      },
+      "params": {
+        "component": "Level",
+        "place": "the United States cut open side on: Alaska's peaks and the Rockies in the west, the flat Great Plains and the Mississippi running east",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "united",
+            "what": "America's side view rises with its flag: high snowy ranges in the west, a long low plain to the east"
+          },
+          {
+            "at": "alaska",
+            "what": "an eagle circles the tallest northern peak"
+          },
+          {
+            "at": "rockies",
+            "what": "a freight train winds out of the Rockies onto the plain"
+          },
+          {
+            "at": "flattened",
+            "what": "the roller shears the ranges off and the rubble slides east"
+          },
+          {
+            "at": "out",
+            "what": "the slab settles and the staff reads its height"
+          },
+          {
+            "at": "only",
+            "what": "the red floor line drops in well above the slab"
+          }
+        ],
+        "acts": [
+          {
+            "at": "united",
+            "do": "peaks"
+          },
+          {
+            "at": "alaska",
+            "do": "eagle"
+          },
+          {
+            "at": "rockies",
+            "do": "train"
+          },
+          {
+            "at": "flattened",
+            "do": "flatten",
+            "k": 1
+          },
+          {
+            "at": "out",
+            "do": "mark",
+            "fig": "mean"
+          },
+          {
+            "at": "only",
+            "do": "rope",
+            "fig": "floor"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "United States of America",
+            "title": "UNITED STATES",
+            "sub": "Average {cut_usa}"
+          }
+        },
+        "shape": "usa",
+        "flag": "United States of America",
+        "fig": {
+          "mean": "{cut_usa}",
+          "floor": "{cut_min_4}"
+        },
+        "v": "@cut.pick_usa",
+        "floor": "@cut.min_4",
+        "shows": "the roller pushes Alaska's peaks and the Rockies into the Great Plains; the flat slab ends up below the red floor line"
+      }
+    },
+    {
+      "id": "r4-usa-out",
+      "scene": "directed",
+      "role": "level",
+      "say": "America sinks, and Russia, at {cut_russia}, sinks with it.",
+      "events": {
+        "america": {
+          "word": "America"
+        },
+        "sinks": {
+          "word": "sinks"
+        },
+        "russia": {
+          "word": "Russia"
+        },
+        "at": {
+          "word": "at"
+        },
+        "with": {
+          "word": "with"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "North America, then across the Arctic to Russia",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "america",
+            "what": "the United States takes its flag and sweats"
+          },
+          {
+            "at": "sinks",
+            "what": "it tips and drops under the board, Alaska last"
+          },
+          {
+            "at": "russia",
+            "what": "the camera swings over the pole to Russia, already wearing its flag"
+          },
+          {
+            "at": "at",
+            "what": "Russia's plate shows a number even lower than America's"
+          },
+          {
+            "at": "with",
+            "what": "the biggest country on the board slides under from west to east"
+          }
+        ],
+        "acts": [
+          {
+            "at": "america",
+            "do": "flags",
+            "names": [
+              "United States of America"
+            ]
+          },
+          {
+            "at": "sinks",
+            "do": "sink",
+            "names": [
+              "United States of America"
+            ]
+          },
+          {
+            "at": "russia",
+            "do": "flags",
+            "names": [
+              "Russia"
+            ]
+          },
+          {
+            "at": "at",
+            "do": "plate",
+            "name": "Russia",
+            "fig": "russia"
+          },
+          {
+            "at": "with",
+            "do": "sink",
+            "names": [
+              "Russia"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Russia",
+            "title": "RUSSIA",
+            "sub": "Average {cut_russia}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -100,
+              42
+            ],
+            "s": 620
+          },
+          {
+            "at": "russia",
+            "c": [
+              95,
+              62
+            ],
+            "s": 480
+          }
+        ],
+        "board": {
+          "round": 4,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_4",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3"
+          ],
+          "done": []
+        },
+        "gauge": {
+          "i": 4,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_4}",
+          "russia": "{cut_russia}"
+        }
+      }
+    },
+    {
+      "id": "r4-europe",
+      "scene": "directed",
+      "role": "level",
+      "say": "Out go Italy, Spain, Argentina and Kenya. So does Austria, in the heart of the Alps, at {cut_austria}.",
+      "events": {
+        "italy": {
+          "word": "Italy"
+        },
+        "spain": {
+          "word": "Spain"
+        },
+        "argentina": {
+          "word": "Argentina"
+        },
+        "kenya": {
+          "word": "Kenya"
+        },
+        "austria": {
+          "word": "Austria"
+        },
+        "heart": {
+          "word": "heart"
+        },
+        "alps": {
+          "word": "Alps"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "close on the Alps and the Mediterranean, then the far south of the Americas and East Africa",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "austria",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "italy",
+            "what": "Italy's boot takes its flag and kicks once before going under"
+          },
+          {
+            "at": "spain",
+            "what": "Spain drops beside it"
+          },
+          {
+            "at": "argentina",
+            "what": "far south, Argentina's long tail slides down"
+          },
+          {
+            "at": "kenya",
+            "what": "Kenya goes under in East Africa"
+          },
+          {
+            "at": "austria",
+            "what": "the camera pushes in on Austria, flag out, peaks all along it"
+          },
+          {
+            "at": "heart",
+            "what": "its plate lands with the number and Austria's face falls"
+          },
+          {
+            "at": "alps",
+            "what": "Austria sinks while Switzerland next door stays dry"
+          }
+        ],
+        "acts": [
+          {
+            "at": "italy",
+            "do": "sink",
+            "names": [
+              "Italy"
+            ]
+          },
+          {
+            "at": "spain",
+            "do": "sink",
+            "names": [
+              "Spain"
+            ]
+          },
+          {
+            "at": "argentina",
+            "do": "sink",
+            "names": [
+              "Argentina"
+            ]
+          },
+          {
+            "at": "kenya",
+            "do": "sink",
+            "names": [
+              "Kenya"
+            ]
+          },
+          {
+            "at": "austria",
+            "do": "flags",
+            "names": [
+              "Austria"
+            ]
+          },
+          {
+            "at": "heart",
+            "do": "plate",
+            "name": "Austria",
+            "fig": "austria"
+          },
+          {
+            "at": "alps",
+            "do": "sink",
+            "names": [
+              "Austria"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Austria",
+            "title": "AUSTRIA",
+            "sub": "Average {cut_austria}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              8,
+              42
+            ],
+            "s": 1300
+          },
+          {
+            "at": "argentina",
+            "c": [
+              -64,
+              -36
+            ],
+            "s": 700
+          },
+          {
+            "at": "kenya",
+            "c": [
+              38,
+              0
+            ],
+            "s": 1000
+          },
+          {
+            "at": "austria",
+            "c": [
+              12,
+              47
+            ],
+            "s": 2300
+          }
+        ],
+        "board": {
+          "round": 4,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_4",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3"
+          ],
+          "done": [
+            "United States of America",
+            "Russia"
+          ]
+        },
+        "gauge": {
+          "i": 4,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_4}",
+          "austria": "{cut_austria}"
+        }
+      }
+    },
+    {
+      "id": "r4-yemen",
+      "scene": "directed",
+      "role": "level",
+      "say": "And Yemen. It averages {cut_yemen_v}, a single metre under the floor.",
+      "events": {
+        "yemen": {
+          "word": "Yemen"
+        },
+        "averages": {
+          "word": "averages"
+        },
+        "single": {
+          "word": "single"
+        },
+        "metre": {
+          "word": "metre"
+        },
+        "under": {
+          "word": "under"
+        },
+        "floor": {
+          "word": "floor"
+        }
+      },
+      "params": {
+        "component": "Highland",
+        "place": "the cliff-top town of tall mud tower houses again, now with its flag, the water one stair below the floor line",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "yemen",
+            "what": "Yemen's flag runs up over the tower houses"
+          },
+          {
+            "at": "averages",
+            "what": "a height post on the cliff shows the country's number"
+          },
+          {
+            "at": "single",
+            "what": "the water climbs to the last stair and the villager lifts the goat onto a roof"
+          },
+          {
+            "at": "metre",
+            "what": "the measuring stick in the gap shows how short it is"
+          },
+          {
+            "at": "under",
+            "what": "the red floor line holds one step above the top roof"
+          },
+          {
+            "at": "floor",
+            "what": "the water rolls over the roofs and the lamps go out one by one"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "houses"
+          },
+          {
+            "at": null,
+            "do": "goat"
+          },
+          {
+            "at": null,
+            "do": "villager"
+          },
+          {
+            "at": "yemen",
+            "do": "flag"
+          },
+          {
+            "at": "averages",
+            "do": "post",
+            "fig": "mean"
+          },
+          {
+            "at": "single",
+            "do": "rise",
+            "to": 0.94
+          },
+          {
+            "at": "metre",
+            "do": "gap",
+            "fig": "miss"
+          },
+          {
+            "at": "under",
+            "do": "rope"
+          },
+          {
+            "at": "floor",
+            "do": "rise",
+            "to": 1.12
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Yemen",
+            "title": "YEMEN",
+            "sub": "Short by {cut_yemen}"
+          }
+        },
+        "variant": "towers",
+        "flag": "Yemen",
+        "fig": {
+          "mean": "{cut_yemen_v}",
+          "miss": "{cut_yemen}"
+        }
+      }
+    },
+    {
+      "id": "r4-count",
+      "scene": "directed",
+      "role": "level",
+      "say": "That floor deletes {cut_out_4} countries. Only {cut_left_4} are left on the whole map.",
+      "events": {
+        "floor": {
+          "word": "floor"
+        },
+        "deletes": {
+          "word": "deletes"
+        },
+        "countries": {
+          "word": "countries"
+        },
+        "only": {
+          "word": "Only"
+        },
+        "left": {
+          "word": "left"
+        },
+        "map": {
+          "word": "map"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the whole board, almost empty: a scatter of high countries on four continents",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the rest of the round's losers fall away in a long ripple from west to east"
+          },
+          {
+            "at": "deletes",
+            "what": "empty outlines are all that is left of Europe"
+          },
+          {
+            "at": "countries",
+            "what": "the survivors' board rolls down"
+          },
+          {
+            "at": "only",
+            "what": "the countries still standing rise a little, proud"
+          },
+          {
+            "at": "left",
+            "what": "the gauge's marker climbs another notch"
+          },
+          {
+            "at": "map",
+            "what": "the camera drifts over the high survivors of Africa and Asia"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sweep"
+          },
+          {
+            "at": "deletes",
+            "do": "ripples"
+          },
+          {
+            "at": "countries",
+            "do": "tally",
+            "from": "was",
+            "to": "left"
+          },
+          {
+            "at": "only",
+            "do": "hi",
+            "names": "@cut.left_4"
+          },
+          {
+            "at": "left",
+            "do": "notch",
+            "i": 5
+          }
+        ],
+        "hud": {
+          "count": "{cut_left_4}",
+          "card": false
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              10,
+              20
+            ],
+            "s": 300
+          },
+          {
+            "at": "map",
+            "c": [
+              45,
+              15
+            ],
+            "s": 360
+          }
+        ],
+        "board": {
+          "round": 4,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_4",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3"
+          ],
+          "done": [
+            "United States of America",
+            "Russia",
+            "Italy",
+            "Spain",
+            "Argentina",
+            "Kenya",
+            "Austria",
+            "Yemen"
+          ]
+        },
+        "gauge": {
+          "i": 4,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_4}",
+          "was": "{cut_left_3}",
+          "left": "{cut_left_4}"
+        }
+      }
+    },
+    {
+      "id": "r5-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Floor five: {cut_min_5}. Even mountain countries start to fall.",
+      "events": {
+        "floor": {
+          "word": "Floor"
+        },
+        "five": {
+          "word": "five"
+        },
+        "even": {
+          "word": "Even"
+        },
+        "mountain": {
+          "word": "mountain"
+        },
+        "start": {
+          "word": "start"
+        },
+        "fall": {
+          "word": "fall"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the ruler above the kilometre mark, thin air, plateau countries' towers",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the round's sign swings down"
+          },
+          {
+            "at": "five",
+            "what": "the water climbs past the kilometre mark"
+          },
+          {
+            "at": "even",
+            "what": "Mexico's tower goes under, then Turkey's"
+          },
+          {
+            "at": "mountain",
+            "what": "Iran's and Ethiopia's towers sink to their flags"
+          },
+          {
+            "at": "start",
+            "what": "Switzerland's tower stretches on tiptoe"
+          },
+          {
+            "at": "fall",
+            "what": "and Switzerland slips under anyway"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sign",
+            "round": "Floor five",
+            "rule": "Under {cut_min_5}: out",
+            "hit": "five"
+          },
+          {
+            "at": "five",
+            "do": "rise",
+            "to": "@cut.min_5",
+            "dur": 44
+          },
+          {
+            "at": "even",
+            "do": "wave"
+          },
+          {
+            "at": "mountain",
+            "do": "dunk",
+            "name": "Ethiopia"
+          },
+          {
+            "at": "start",
+            "do": "sweat",
+            "names": [
+              "Switzerland"
+            ]
+          },
+          {
+            "at": "fall",
+            "do": "dunk",
+            "name": "Switzerland"
+          }
+        ],
+        "hud": {
+          "step": 5,
+          "card": false
+        },
+        "chapter": "Floor five: the plateaus",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Mexico",
+          "Turkey",
+          "Bolivia",
+          "Iran",
+          "Ethiopia",
+          "Switzerland",
+          "Mongolia",
+          "Peru"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 950,
+            "hi": 1750
+          }
+        ],
+        "floor0": "@cut.min_4",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_5}"
+        }
+      }
+    },
+    {
+      "id": "r5-swiss",
+      "scene": "directed",
+      "role": "level",
+      "say": "Surely Switzerland is safe? The country of the Alps averages {cut_swiss}. Not enough.",
+      "events": {
+        "switzerland": {
+          "word": "Switzerland"
+        },
+        "country": {
+          "word": "country"
+        },
+        "alps": {
+          "word": "Alps"
+        },
+        "safe": {
+          "word": "safe"
+        },
+        "averages": {
+          "word": "averages"
+        },
+        "not": {
+          "word": "Not"
+        },
+        "enough": {
+          "word": "enough"
+        }
+      },
+      "params": {
+        "component": "Level",
+        "place": "Switzerland cut open side on: the Alps' sharp white peaks with deep valleys and a lake plateau between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "switzerland",
+            "what": "Switzerland's side view rises with its flag: sharp peaks, deep valleys"
+          },
+          {
+            "at": "country",
+            "what": "a red cog train climbs the steepest slope"
+          },
+          {
+            "at": "alps",
+            "what": "a cable car swings out across a valley"
+          },
+          {
+            "at": "safe",
+            "what": "a herd of cows with bells wanders the high meadow"
+          },
+          {
+            "at": "averages",
+            "what": "the roller shears the peaks into the deep valleys"
+          },
+          {
+            "at": "not",
+            "what": "the staff reads the slab and the red floor line drops in just above it"
+          },
+          {
+            "at": "enough",
+            "what": "the water closes over the slab and the train's whistle bubbles"
+          }
+        ],
+        "acts": [
+          {
+            "at": "not",
+            "do": "rope",
+            "fig": "floor"
+          },
+          {
+            "at": "switzerland",
+            "do": "peaks"
+          },
+          {
+            "at": "country",
+            "do": "train"
+          },
+          {
+            "at": "alps",
+            "do": "cable"
+          },
+          {
+            "at": "safe",
+            "do": "yaks"
+          },
+          {
+            "at": "averages",
+            "do": "flatten",
+            "k": 1
+          },
+          {
+            "at": "not",
+            "do": "mark",
+            "fig": "mean"
+          },
+          {
+            "at": "enough",
+            "do": "flood"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Switzerland",
+            "title": "SWITZERLAND",
+            "sub": "Average {cut_swiss}"
+          }
+        },
+        "shape": "swiss",
+        "flag": "Switzerland",
+        "fig": {
+          "mean": "{cut_swiss}",
+          "floor": "{cut_min_5}"
+        },
+        "v": "@cut.pick_swiss",
+        "floor": "@cut.min_5",
+        "shows": "the roller pushes the Alps' peaks into Switzerland's deep valleys; the slab lands just under the red floor line and goes under"
+      }
+    },
+    {
+      "id": "r5-map",
+      "scene": "directed",
+      "role": "level",
+      "say": "Mexico, Turkey, Iran and Ethiopia go under too.",
+      "events": {
+        "mexico": {
+          "word": "Mexico"
+        },
+        "turkey": {
+          "word": "Turkey"
+        },
+        "iran": {
+          "word": "Iran"
+        },
+        "ethiopia": {
+          "word": "Ethiopia"
+        },
+        "under": {
+          "word": "under"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the board from Mexico's plateau across to Iran and the Horn of Africa",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "mexico",
+            "what": "Mexico takes its flag and drops off its plateau"
+          },
+          {
+            "at": "turkey",
+            "what": "the camera crosses to Turkey as it tips under"
+          },
+          {
+            "at": "iran",
+            "what": "Iran slides down next to it"
+          },
+          {
+            "at": "ethiopia",
+            "what": "Ethiopia's highlands sink in the Horn of Africa"
+          },
+          {
+            "at": "under",
+            "what": "southern Africa's high countries drop out in a row"
+          }
+        ],
+        "acts": [
+          {
+            "at": "mexico",
+            "do": "sink",
+            "names": [
+              "Mexico"
+            ]
+          },
+          {
+            "at": "turkey",
+            "do": "sink",
+            "names": [
+              "Turkey"
+            ]
+          },
+          {
+            "at": "iran",
+            "do": "sink",
+            "names": [
+              "Iran"
+            ]
+          },
+          {
+            "at": "ethiopia",
+            "do": "sink",
+            "names": [
+              "Ethiopia"
+            ]
+          },
+          {
+            "at": "under",
+            "do": "sink",
+            "names": [
+              "South Africa",
+              "Namibia",
+              "Botswana",
+              "Zambia",
+              "Angola",
+              "Tanzania"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Mexico",
+            "title": "PLATEAUS",
+            "sub": "All under {cut_min_5}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -102,
+              24
+            ],
+            "s": 1000
+          },
+          {
+            "at": "turkey",
+            "c": [
+              35,
+              39
+            ],
+            "s": 1100
+          },
+          {
+            "at": "iran",
+            "c": [
+              53,
+              32
+            ],
+            "s": 1000
+          },
+          {
+            "at": "ethiopia",
+            "c": [
+              40,
+              9
+            ],
+            "s": 1000
+          },
+          {
+            "at": "under",
+            "c": [
+              25,
+              -20
+            ],
+            "s": 700
+          }
+        ],
+        "board": {
+          "round": 5,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_5",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3",
+            "@cut.out_4"
+          ],
+          "done": [
+            "Switzerland"
+          ]
+        },
+        "gauge": {
+          "i": 5,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_5}"
+        }
+      }
+    },
+    {
+      "id": "r5-bolivia",
+      "scene": "directed",
+      "role": "level",
+      "say": "Even Bolivia, with a capital in the clouds, falls at {cut_bolivia}, because most of it is tropical lowland.",
+      "events": {
+        "bolivia": {
+          "word": "Bolivia"
+        },
+        "capital": {
+          "word": "capital"
+        },
+        "clouds": {
+          "word": "clouds"
+        },
+        "falls": {
+          "word": "falls"
+        },
+        "because": {
+          "word": "because"
+        },
+        "tropical": {
+          "word": "tropical"
+        },
+        "lowland": {
+          "word": "lowland"
+        }
+      },
+      "params": {
+        "component": "Level",
+        "place": "Bolivia cut open side on: the high Andes and La Paz at one end, a wide green Amazon lowland at the other",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bolivia",
+            "what": "Bolivia's side view rises with its flag: a high shelf of mountains, then a long drop to green jungle"
+          },
+          {
+            "at": "capital",
+            "what": "a little city of lights clings to the high shelf"
+          },
+          {
+            "at": "clouds",
+            "what": "clouds drift through the city's streets"
+          },
+          {
+            "at": "falls",
+            "what": "the roller pushes the high shelf over the edge into the lowland"
+          },
+          {
+            "at": "because",
+            "what": "the slab settles and the staff reads it, the red floor line above"
+          },
+          {
+            "at": "tropical",
+            "what": "parrots burst out of the jungle as the water comes in"
+          },
+          {
+            "at": "lowland",
+            "what": "the water closes over the slab"
+          }
+        ],
+        "acts": [
+          {
+            "at": "because",
+            "do": "rope",
+            "fig": "floor"
+          },
+          {
+            "at": "bolivia",
+            "do": "peaks"
+          },
+          {
+            "at": "capital",
+            "do": "city"
+          },
+          {
+            "at": "clouds",
+            "do": "cloud"
+          },
+          {
+            "at": "falls",
+            "do": "flatten",
+            "k": 1
+          },
+          {
+            "at": "because",
+            "do": "mark",
+            "fig": "mean"
+          },
+          {
+            "at": "tropical",
+            "do": "birds"
+          },
+          {
+            "at": "lowland",
+            "do": "flood"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Bolivia",
+            "title": "BOLIVIA",
+            "sub": "Average {cut_bolivia}"
+          }
+        },
+        "shape": "bolivia",
+        "flag": "Bolivia",
+        "fig": {
+          "mean": "{cut_bolivia}",
+          "floor": "{cut_min_5}"
+        },
+        "v": "@cut.pick_bolivia",
+        "floor": "@cut.min_5",
+        "shows": "the roller pushes Bolivia's high Andean shelf into its wide jungle lowland; the slab settles under the red floor line and floods"
+      }
+    },
+    {
+      "id": "r5-count",
+      "scene": "directed",
+      "role": "level",
+      "say": "{cut_left_5} survivors. Look who they are.",
+      "events": {
+        "survivors": {
+          "word": "survivors"
+        },
+        "look": {
+          "word": "Look"
+        },
+        "who": {
+          "word": "who"
+        },
+        "are": {
+          "word": "are"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the whole board with only a handful of gold countries left",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "survivors",
+            "what": "the round's last losers drop and the survivors' board rolls down"
+          },
+          {
+            "at": "look",
+            "what": "the countries still standing rise off the board"
+          },
+          {
+            "at": "who",
+            "what": "the camera starts toward the heart of Africa"
+          },
+          {
+            "at": "are",
+            "what": "the gauge's marker climbs to the sixth notch"
+          }
+        ],
+        "acts": [
+          {
+            "at": "survivors",
+            "do": "tally",
+            "from": "was",
+            "to": "left"
+          },
+          {
+            "at": "look",
+            "do": "hi",
+            "names": "@cut.left_5"
+          },
+          {
+            "at": "who",
+            "do": "sweep"
+          },
+          {
+            "at": "are",
+            "do": "notch",
+            "i": 6
+          }
+        ],
+        "hud": {
+          "count": "{cut_left_5}",
+          "card": false
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              20,
+              20
+            ],
+            "s": 300
+          },
+          {
+            "at": "who",
+            "c": [
+              28,
+              5
+            ],
+            "s": 420
+          }
+        ],
+        "board": {
+          "round": 5,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_5",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3",
+            "@cut.out_4"
+          ],
+          "done": [
+            "Switzerland",
+            "Mexico",
+            "Turkey",
+            "Iran",
+            "Ethiopia",
+            "South Africa",
+            "Namibia",
+            "Botswana",
+            "Zambia",
+            "Angola",
+            "Tanzania"
+          ]
+        },
+        "gauge": {
+          "i": 5,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_5}",
+          "was": "{cut_left_4}",
+          "left": "{cut_left_5}"
+        }
+      }
+    },
+    {
+      "id": "r5-who",
+      "scene": "directed",
+      "role": "level",
+      "say": "Tiny Rwanda and Burundi. Mongolia. Peru and Chile on the Andes. Armenia, Afghanistan, and China.",
+      "events": {
+        "rwanda": {
+          "word": "Rwanda"
+        },
+        "burundi": {
+          "word": "Burundi"
+        },
+        "mongolia": {
+          "word": "Mongolia"
+        },
+        "peru": {
+          "word": "Peru"
+        },
+        "chile": {
+          "word": "Chile"
+        },
+        "andes": {
+          "word": "Andes"
+        },
+        "armenia": {
+          "word": "Armenia"
+        },
+        "afghanistan": {
+          "word": "Afghanistan"
+        },
+        "china": {
+          "word": "China"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the high end of the ruler, the round's survivors' towers lined up in thin air",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rwanda",
+            "what": "Rwanda's small tower rises with its flag"
+          },
+          {
+            "at": "burundi",
+            "what": "Burundi's rises beside it, barely clear of the water"
+          },
+          {
+            "at": "mongolia",
+            "what": "Mongolia's tower rises with a horse on its roof"
+          },
+          {
+            "at": "peru",
+            "what": "Peru's tower rises"
+          },
+          {
+            "at": "chile",
+            "what": "Chile's thin tower shoots up past it"
+          },
+          {
+            "at": "andes",
+            "what": "a condor glides between the two"
+          },
+          {
+            "at": "armenia",
+            "what": "Armenia's tower rises"
+          },
+          {
+            "at": "afghanistan",
+            "what": "Afghanistan's rises higher"
+          },
+          {
+            "at": "china",
+            "what": "China's wide tower rises last, flag snapping"
+          }
+        ],
+        "acts": [
+          {
+            "at": "rwanda",
+            "do": "show",
+            "names": [
+              "Rwanda"
+            ]
+          },
+          {
+            "at": "burundi",
+            "do": "show",
+            "names": [
+              "Burundi"
+            ]
+          },
+          {
+            "at": "mongolia",
+            "do": "show",
+            "names": [
+              "Mongolia"
+            ]
+          },
+          {
+            "at": "peru",
+            "do": "show",
+            "names": [
+              "Peru"
+            ]
+          },
+          {
+            "at": "chile",
+            "do": "show",
+            "names": [
+              "Chile"
+            ]
+          },
+          {
+            "at": "andes",
+            "do": "birds"
+          },
+          {
+            "at": "armenia",
+            "do": "show",
+            "names": [
+              "Armenia"
+            ]
+          },
+          {
+            "at": "afghanistan",
+            "do": "show",
+            "names": [
+              "Afghanistan"
+            ]
+          },
+          {
+            "at": "china",
+            "do": "show",
+            "names": [
+              "China"
+            ]
+          }
+        ],
+        "hud": {
+          "card": false
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Burundi",
+          "Mongolia",
+          "Peru",
+          "Rwanda",
+          "Armenia",
+          "China",
+          "Chile",
+          "Afghanistan"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1300,
+            "hi": 2100
+          }
+        ],
+        "floor0": "@cut.min_5",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "hidden": true
+      }
+    },
+    {
+      "id": "r6-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "Floor six: {cut_min_6}. Two kilometres up.",
+      "events": {
+        "floor": {
+          "word": "Floor"
+        },
+        "six": {
+          "word": "six"
+        },
+        "two": {
+          "word": "Two"
+        },
+        "kilometres": {
+          "word": "kilometres"
+        },
+        "up": {
+          "word": "up"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the ruler two kilometres up, snow on the towers",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "floor",
+            "what": "the round's sign swings down, frost on its chains"
+          },
+          {
+            "at": "six",
+            "what": "the water climbs toward the two-kilometre mark"
+          },
+          {
+            "at": "two",
+            "what": "Rwanda's, Peru's and Armenia's towers go under"
+          },
+          {
+            "at": "kilometres",
+            "what": "Chile's thin tower sinks like a pencil"
+          },
+          {
+            "at": "up",
+            "what": "snow starts to fall on the towers that are left"
+          }
+        ],
+        "acts": [
+          {
+            "at": "floor",
+            "do": "sign",
+            "round": "Floor six",
+            "rule": "Under {cut_min_6}: out",
+            "hit": "six"
+          },
+          {
+            "at": "six",
+            "do": "rise",
+            "to": "@cut.min_6",
+            "dur": 44
+          },
+          {
+            "at": "two",
+            "do": "wave"
+          },
+          {
+            "at": "kilometres",
+            "do": "dunk",
+            "name": "Chile"
+          },
+          {
+            "at": "up",
+            "do": "snow"
+          }
+        ],
+        "hud": {
+          "step": 6,
+          "card": false
+        },
+        "chapter": "Floor six: two kilometres",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Mongolia",
+          "Peru",
+          "Rwanda",
+          "Armenia",
+          "China",
+          "Chile",
+          "Afghanistan",
+          "Andorra",
+          "Lesotho"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1400,
+            "hi": 2350
+          }
+        ],
+        "floor0": "@cut.min_5",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_6}"
+        }
+      }
+    },
+    {
+      "id": "r6-china",
+      "scene": "directed",
+      "role": "level",
+      "say": "Can China hold on? It has Everest on its border and most of the Tibetan plateau. Its average: {cut_china}. Deleted.",
+      "events": {
+        "hold": {
+          "word": "hold"
+        },
+        "china": {
+          "word": "China"
+        },
+        "everest": {
+          "word": "Everest"
+        },
+        "border": {
+          "word": "border"
+        },
+        "tibetan": {
+          "word": "Tibetan"
+        },
+        "average": {
+          "word": "average"
+        },
+        "itsb": {
+          "word": "its",
+          "nth": 2
+        },
+        "deleted": {
+          "word": "Deleted"
+        }
+      },
+      "params": {
+        "component": "Level",
+        "place": "China cut open side on: the Tibetan plateau and Everest in the west, falling in steps to a huge low eastern plain",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "deleted",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hold",
+            "what": "the water laps at the foot of the eastern plain"
+          },
+          {
+            "at": "china",
+            "what": "China's side view rises with its flag: a huge high plateau in the west stepping down to a wide low plain"
+          },
+          {
+            "at": "everest",
+            "what": "a climber plants a pennant on the highest summit"
+          },
+          {
+            "at": "border",
+            "what": "yaks plod across the plateau"
+          },
+          {
+            "at": "tibetan",
+            "what": "a long train crosses the plateau toward the plain"
+          },
+          {
+            "at": "average",
+            "what": "the roller pushes the plateau's edge down the steps into the east"
+          },
+          {
+            "at": "itsb",
+            "what": "the staff reads the slab, the red floor line just above it"
+          },
+          {
+            "at": "deleted",
+            "what": "the water closes over the slab and the pennant floats away"
+          }
+        ],
+        "acts": [
+          {
+            "at": "itsb",
+            "do": "rope",
+            "fig": "floor"
+          },
+          {
+            "at": "hold",
+            "do": "lap"
+          },
+          {
+            "at": "china",
+            "do": "peaks"
+          },
+          {
+            "at": "everest",
+            "do": "climber"
+          },
+          {
+            "at": "border",
+            "do": "yaks"
+          },
+          {
+            "at": "tibetan",
+            "do": "train"
+          },
+          {
+            "at": "average",
+            "do": "flatten",
+            "k": 1
+          },
+          {
+            "at": "itsb",
+            "do": "mark",
+            "fig": "mean"
+          },
+          {
+            "at": "deleted",
+            "do": "flood"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "China",
+            "title": "CHINA",
+            "sub": "Average {cut_china}"
+          }
+        },
+        "shape": "china",
+        "flag": "China",
+        "fig": {
+          "mean": "{cut_china}",
+          "floor": "{cut_min_6}"
+        },
+        "v": "@cut.pick_china",
+        "floor": "@cut.min_6",
+        "shows": "the roller pushes the Tibetan plateau down China's steps into its low eastern plain; the slab stops just under the red floor line and goes under"
+      }
+    },
+    {
+      "id": "r6-andes",
+      "scene": "directed",
+      "role": "level",
+      "say": "Chile, Peru, Afghanistan and Armenia sink. Mongolia too.",
+      "events": {
+        "chile": {
+          "word": "Chile"
+        },
+        "peru": {
+          "word": "Peru"
+        },
+        "afghanistan": {
+          "word": "Afghanistan"
+        },
+        "armenia": {
+          "word": "Armenia"
+        },
+        "sink": {
+          "word": "sink"
+        },
+        "mongolia": {
+          "word": "Mongolia"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the board from the Andes across to the Caucasus and the Hindu Kush",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "chile",
+            "what": "Chile's long strip takes its flag and slides under from the south"
+          },
+          {
+            "at": "peru",
+            "what": "Peru drops beside it"
+          },
+          {
+            "at": "afghanistan",
+            "what": "the camera crosses to Afghanistan as it goes down"
+          },
+          {
+            "at": "armenia",
+            "what": "little Armenia pops under in the Caucasus"
+          },
+          {
+            "at": "sink",
+            "what": "China's empty outline stretches across the east"
+          },
+          {
+            "at": "mongolia",
+            "what": "Mongolia tips and follows, Rwanda and Burundi with it"
+          }
+        ],
+        "acts": [
+          {
+            "at": "chile",
+            "do": "sink",
+            "names": [
+              "Chile"
+            ]
+          },
+          {
+            "at": "peru",
+            "do": "sink",
+            "names": [
+              "Peru"
+            ]
+          },
+          {
+            "at": "afghanistan",
+            "do": "sink",
+            "names": [
+              "Afghanistan"
+            ]
+          },
+          {
+            "at": "armenia",
+            "do": "sink",
+            "names": [
+              "Armenia"
+            ]
+          },
+          {
+            "at": "sink",
+            "do": "sink",
+            "names": [
+              "China"
+            ]
+          },
+          {
+            "at": "mongolia",
+            "do": "sink",
+            "names": [
+              "Mongolia",
+              "Rwanda",
+              "Burundi"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Chile",
+            "title": "ROOF COUNTRIES",
+            "sub": "All under {cut_min_6}"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              -70,
+              -25
+            ],
+            "s": 700
+          },
+          {
+            "at": "afghanistan",
+            "c": [
+              66,
+              34
+            ],
+            "s": 1100
+          },
+          {
+            "at": "armenia",
+            "c": [
+              45,
+              40
+            ],
+            "s": 1500
+          },
+          {
+            "at": "mongolia",
+            "c": [
+              100,
+              45
+            ],
+            "s": 700
+          }
+        ],
+        "board": {
+          "round": 6,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_6",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3",
+            "@cut.out_4",
+            "@cut.out_5"
+          ],
+          "done": []
+        },
+        "gauge": {
+          "i": 6,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_6}"
+        }
+      }
+    },
+    {
+      "id": "r6-andorra",
+      "scene": "directed",
+      "role": "level",
+      "say": "And little Andorra, high in the Pyrenees, reaches almost to the line. It ends {cut_andorra} short.",
+      "events": {
+        "little": {
+          "word": "little"
+        },
+        "andorra": {
+          "word": "Andorra"
+        },
+        "high": {
+          "word": "high"
+        },
+        "pyrenees": {
+          "word": "Pyrenees"
+        },
+        "reaches": {
+          "word": "reaches"
+        },
+        "short": {
+          "word": "short"
+        }
+      },
+      "params": {
+        "component": "Highland",
+        "place": "a stone village high in the Pyrenees: a church tower, a ski lift, pines, the water a few steps below the floor line",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "reaches",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "little",
+            "what": "stone houses and a church tower rise on a mountain shelf"
+          },
+          {
+            "at": "andorra",
+            "what": "Andorra's flag runs up the church tower"
+          },
+          {
+            "at": "high",
+            "what": "ski lift chairs start gliding up the slope"
+          },
+          {
+            "at": "pyrenees",
+            "what": "pines shake snow off their branches"
+          },
+          {
+            "at": "reaches",
+            "what": "a height post by the church shows the country's number as the water climbs the shelf"
+          },
+          {
+            "at": "short",
+            "what": "the measuring stick drops into the last gap under the red floor line, then the water takes the bell tower"
+          }
+        ],
+        "acts": [
+          {
+            "at": "reaches",
+            "do": "rise",
+            "to": 0.9
+          },
+          {
+            "at": "pyrenees",
+            "do": "rope"
+          },
+          {
+            "at": "short",
+            "do": "rise",
+            "to": 1.1,
+            "dur": 70
+          },
+          {
+            "at": "little",
+            "do": "houses"
+          },
+          {
+            "at": "andorra",
+            "do": "flag"
+          },
+          {
+            "at": "high",
+            "do": "lift"
+          },
+          {
+            "at": "pyrenees",
+            "do": "pines"
+          },
+          {
+            "at": "reaches",
+            "do": "post",
+            "fig": "mean"
+          },
+          {
+            "at": "short",
+            "do": "gap",
+            "fig": "miss"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Andorra",
+            "title": "ANDORRA",
+            "sub": "Short by {cut_andorra}"
+          }
+        },
+        "variant": "pyrenees",
+        "flag": "Andorra",
+        "fig": {
+          "mean": "{cut_andorra_v}",
+          "miss": "{cut_andorra}"
+        }
+      }
+    },
+    {
+      "id": "turn",
+      "scene": "directed",
+      "role": "turn",
+      "say": "Five countries are left, and not one of them is a giant. From here, the ruler decides.",
+      "events": {
+        "five": {
+          "word": "Five"
+        },
+        "countries": {
+          "word": "countries"
+        },
+        "left": {
+          "word": "left"
+        },
+        "giant": {
+          "word": "giant"
+        },
+        "here": {
+          "word": "here"
+        },
+        "ruler": {
+          "word": "ruler"
+        },
+        "decides": {
+          "word": "decides"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the top of the ruler, five small towers alone above a drowned world",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "five",
+            "what": "five towers stand in a row above the water, everything else ghosted below"
+          },
+          {
+            "at": "countries",
+            "what": "their five flags unroll together"
+          },
+          {
+            "at": "left",
+            "what": "the camera drops down the ruler to show how many ghosts lie under them"
+          },
+          {
+            "at": "giant",
+            "what": "the ghost towers of Russia, China and America shimmer far below"
+          },
+          {
+            "at": "here",
+            "what": "the camera climbs back to the five"
+          },
+          {
+            "at": "ruler",
+            "what": "the red floor line tightens across the water"
+          },
+          {
+            "at": "decides",
+            "what": "the five towers look at each other and gulp"
+          }
+        ],
+        "acts": [
+          {
+            "at": "five",
+            "do": "show",
+            "names": "all"
+          },
+          {
+            "at": "countries",
+            "do": "cheer",
+            "names": "all"
+          },
+          {
+            "at": "left",
+            "do": "span",
+            "lo": 0,
+            "hi": 3400
+          },
+          {
+            "at": "giant",
+            "do": "ghost"
+          },
+          {
+            "at": "here",
+            "do": "span",
+            "lo": 1900,
+            "hi": 3400
+          },
+          {
+            "at": "ruler",
+            "do": "rope"
+          },
+          {
+            "at": "decides",
+            "do": "sweat",
+            "names": "all"
+          }
+        ],
+        "hud": {
+          "count": "{cut_left_6}",
+          "card": false
+        },
+        "chapter": "The last five",
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Lesotho",
+          "Bhutan",
+          "Nepal",
+          "Kyrgyzstan",
+          "Tajikistan"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1900,
+            "hi": 3400
+          }
+        ],
+        "floor0": "@cut.min_6",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "hidden": true,
+        "ghosts": [
+          "Russia",
+          "United States of America",
+          "China",
+          "Brazil",
+          "India"
+        ]
+      }
+    },
+    {
+      "id": "f-rule",
+      "scene": "directed",
+      "role": "level",
+      "say": "The last floor climbs to {cut_min_7}, and it takes them one at a time.",
+      "events": {
+        "last": {
+          "word": "last"
+        },
+        "floor": {
+          "word": "floor"
+        },
+        "climbs": {
+          "word": "climbs"
+        },
+        "takes": {
+          "word": "takes"
+        },
+        "one": {
+          "word": "one"
+        },
+        "time": {
+          "word": "time"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "the same five towers as the last floor starts to rise without stopping",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "last",
+            "what": "the round's sign swings down"
+          },
+          {
+            "at": "floor",
+            "what": "the water starts to climb, slowly, and does not stop"
+          },
+          {
+            "at": "climbs",
+            "what": "spray reaches Lesotho's doorstep"
+          },
+          {
+            "at": "takes",
+            "what": "the five towers shuffle apart along the ruler"
+          },
+          {
+            "at": "one",
+            "what": "an eagle circles the tallest two"
+          },
+          {
+            "at": "time",
+            "what": "Lesotho's tower looks down at its wet feet"
+          }
+        ],
+        "acts": [
+          {
+            "at": "last",
+            "do": "sign",
+            "round": "Last floor",
+            "rule": "Under {cut_min_7}: out",
+            "hit": "floor"
+          },
+          {
+            "at": "floor",
+            "do": "rise",
+            "to": 2120,
+            "dur": 60
+          },
+          {
+            "at": "climbs",
+            "do": "sweat",
+            "names": [
+              "Lesotho"
+            ]
+          },
+          {
+            "at": "takes",
+            "do": "hush"
+          },
+          {
+            "at": "one",
+            "do": "birds"
+          },
+          {
+            "at": "time",
+            "do": "spot",
+            "name": "Lesotho"
+          }
+        ],
+        "hud": {
+          "step": 7,
+          "card": false
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Lesotho",
+          "Bhutan",
+          "Nepal",
+          "Kyrgyzstan",
+          "Tajikistan"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1900,
+            "hi": 3400
+          }
+        ],
+        "floor0": "@cut.min_6",
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_7}"
+        }
+      }
+    },
+    {
+      "id": "f-lesotho",
+      "scene": "directed",
+      "role": "level",
+      "say": "First Lesotho, the kingdom in the sky, at {cut_lesotho}. Its lowest point is higher than any other country's, and it still isn't enough.",
+      "events": {
+        "first": {
+          "word": "First"
+        },
+        "lesotho": {
+          "word": "Lesotho"
+        },
+        "kingdom": {
+          "word": "kingdom"
+        },
+        "sky": {
+          "word": "sky"
+        },
+        "lowest": {
+          "word": "lowest"
+        },
+        "higher": {
+          "word": "higher"
+        },
+        "still": {
+          "word": "still"
+        },
+        "enough": {
+          "word": "enough"
+        }
+      },
+      "params": {
+        "component": "Highland",
+        "place": "a Lesotho highland village: round stone huts with thatched roofs, a shepherd in a blanket with ponies, clouds below the cliff",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "first",
+            "what": "round stone huts with thatched hats pop up on a green shelf"
+          },
+          {
+            "at": "lesotho",
+            "what": "Lesotho's flag runs up beside them"
+          },
+          {
+            "at": "kingdom",
+            "what": "a shepherd in a blanket leads two ponies along the ridge"
+          },
+          {
+            "at": "sky",
+            "what": "a height post by the huts shows the country's number"
+          },
+          {
+            "at": "lowest",
+            "what": "clouds roll past far below the cliff edge"
+          },
+          {
+            "at": "higher",
+            "what": "the water breaks through the cloud layer and climbs the cliff"
+          },
+          {
+            "at": "still",
+            "what": "the shepherd lifts a lamb onto a pony"
+          },
+          {
+            "at": "enough",
+            "what": "the water rolls over the huts and the ponies swim for it"
+          }
+        ],
+        "acts": [
+          {
+            "at": "first",
+            "do": "houses"
+          },
+          {
+            "at": "lesotho",
+            "do": "flag"
+          },
+          {
+            "at": "kingdom",
+            "do": "ponies"
+          },
+          {
+            "at": "sky",
+            "do": "post",
+            "fig": "mean"
+          },
+          {
+            "at": "lowest",
+            "do": "clouds"
+          },
+          {
+            "at": "higher",
+            "do": "rise",
+            "to": 0.8
+          },
+          {
+            "at": "still",
+            "do": "lamb"
+          },
+          {
+            "at": "enough",
+            "do": "rise",
+            "to": 1.12
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Lesotho",
+            "title": "LESOTHO",
+            "sub": "Average {cut_lesotho}"
+          }
+        },
+        "variant": "lesotho",
+        "flag": "Lesotho",
+        "fig": {
+          "mean": "{cut_lesotho}"
+        }
+      }
+    },
+    {
+      "id": "f-bhutan",
+      "scene": "directed",
+      "role": "level",
+      "say": "Then Bhutan, at {cut_bhutan}.",
+      "events": {
+        "then": {
+          "word": "Then"
+        },
+        "bhutan": {
+          "word": "Bhutan"
+        },
+        "at": {
+          "word": "at"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "four towers left on the ruler, the water still climbing",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "then",
+            "what": "the water climbs past Lesotho's ghost"
+          },
+          {
+            "at": "bhutan",
+            "what": "Bhutan's tower gulps, its plate showing its number, and goes under"
+          },
+          {
+            "at": "at",
+            "what": "prayer flags float up from where it stood"
+          }
+        ],
+        "acts": [
+          {
+            "at": "then",
+            "do": "rise",
+            "to": 2240,
+            "dur": 30
+          },
+          {
+            "at": "bhutan",
+            "do": "spot",
+            "name": "Bhutan"
+          },
+          {
+            "at": "at",
+            "do": "boat"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Bhutan",
+            "title": "BHUTAN",
+            "sub": "Average {cut_bhutan}"
+          }
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Lesotho",
+          "Bhutan",
+          "Nepal",
+          "Kyrgyzstan",
+          "Tajikistan"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1900,
+            "hi": 3400
+          }
+        ],
+        "floor0": 2120,
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in"
+      }
+    },
+    {
+      "id": "f-nepal",
+      "scene": "directed",
+      "role": "level",
+      "say": "Then Nepal. The home of Everest finishes third, at {cut_nepal}, because its southern plains lie almost at sea level.",
+      "events": {
+        "nepal": {
+          "word": "Nepal"
+        },
+        "home": {
+          "word": "home"
+        },
+        "everest": {
+          "word": "Everest"
+        },
+        "finishes": {
+          "word": "finishes"
+        },
+        "third": {
+          "word": "third"
+        },
+        "at": {
+          "word": "at"
+        },
+        "because": {
+          "word": "because"
+        },
+        "southern": {
+          "word": "southern"
+        },
+        "plains": {
+          "word": "plains"
+        },
+        "sea": {
+          "word": "sea"
+        }
+      },
+      "params": {
+        "component": "Ladder",
+        "place": "three towers left, Nepal's with Everest painted behind it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nepal",
+            "what": "Nepal's tower takes the light, the giant snowy peak rising behind it"
+          },
+          {
+            "at": "home",
+            "what": "a climber waves from the peak's summit"
+          },
+          {
+            "at": "everest",
+            "what": "Nepal's plate shows its number"
+          },
+          {
+            "at": "finishes",
+            "what": "the water climbs to Nepal's roof"
+          },
+          {
+            "at": "third",
+            "what": "Nepal's tower goes under, its two-pointed flag last"
+          },
+          {
+            "at": "at",
+            "what": "a raft of prayer flags drifts over the spot"
+          },
+          {
+            "at": "because",
+            "what": "the ghosts of Bhutan and Lesotho shimmer under the surface"
+          },
+          {
+            "at": "southern",
+            "what": "the camera drops down the ruler to Nepal's flat plain far below"
+          },
+          {
+            "at": "plains",
+            "what": "rice fields and an elephant stand on the low plain, level with the old beach"
+          },
+          {
+            "at": "sea",
+            "what": "the camera climbs back to the last two towers"
+          }
+        ],
+        "acts": [
+          {
+            "at": "nepal",
+            "do": "peak"
+          },
+          {
+            "at": "home",
+            "do": "climber"
+          },
+          {
+            "at": "everest",
+            "do": "spot",
+            "name": "Nepal"
+          },
+          {
+            "at": "finishes",
+            "do": "rise",
+            "to": 2580,
+            "dur": 36
+          },
+          {
+            "at": "third",
+            "do": "dunk",
+            "name": "Nepal"
+          },
+          {
+            "at": "at",
+            "do": "boat"
+          },
+          {
+            "at": "because",
+            "do": "ghost"
+          },
+          {
+            "at": "southern",
+            "do": "span",
+            "lo": 0,
+            "hi": 2800
+          },
+          {
+            "at": "plains",
+            "do": "plain"
+          },
+          {
+            "at": "sea",
+            "do": "span",
+            "lo": 2300,
+            "hi": 3400
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Nepal",
+            "title": "NEPAL",
+            "sub": "Third: {cut_nepal}"
+          }
+        },
+        "marks": [
+          "@cut.min_1",
+          "@cut.min_2",
+          "@cut.min_3",
+          "@cut.min_4",
+          "@cut.min_5",
+          "@cut.min_6",
+          "@cut.min_7"
+        ],
+        "data": "@table.elev",
+        "cols": [
+          "Lesotho",
+          "Bhutan",
+          "Nepal",
+          "Kyrgyzstan",
+          "Tajikistan"
+        ],
+        "span": [
+          {
+            "at": null,
+            "lo": 1900,
+            "hi": 3400
+          }
+        ],
+        "floor0": 2240,
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in"
+      }
+    },
+    {
+      "id": "f-two",
+      "scene": "directed",
+      "role": "level",
+      "say": "So who's left? Two neighbours, side by side in Central Asia: Kyrgyzstan and Tajikistan.",
+      "events": {
+        "two": {
+          "word": "Two"
+        },
+        "neighbours": {
+          "word": "neighbours"
+        },
+        "side": {
+          "word": "side"
+        },
+        "central": {
+          "word": "Central"
+        },
+        "kyrgyzstan": {
+          "word": "Kyrgyzstan"
+        },
+        "tajikistan": {
+          "word": "Tajikistan"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "close on Central Asia: two mountain neighbours, the only gold left on the board",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "kyrgyzstan",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "two",
+            "what": "the board is empty except for two small gold countries"
+          },
+          {
+            "at": "neighbours",
+            "what": "Nepal, Bhutan and Lesotho drop out far away"
+          },
+          {
+            "at": "side",
+            "what": "the camera dives toward the two"
+          },
+          {
+            "at": "central",
+            "what": "snowy ranges ripple up across both of them"
+          },
+          {
+            "at": "kyrgyzstan",
+            "what": "Kyrgyzstan takes its flag"
+          },
+          {
+            "at": "tajikistan",
+            "what": "Tajikistan takes its flag, and the two eye each other"
+          }
+        ],
+        "acts": [
+          {
+            "at": "two",
+            "do": "hi",
+            "names": "@cut.left_6"
+          },
+          {
+            "at": "neighbours",
+            "do": "sweep"
+          },
+          {
+            "at": "central",
+            "do": "ranges"
+          },
+          {
+            "at": "kyrgyzstan",
+            "do": "flags",
+            "names": [
+              "Kyrgyzstan"
+            ]
+          },
+          {
+            "at": "tajikistan",
+            "do": "flags",
+            "names": [
+              "Tajikistan"
+            ]
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Kyrgyzstan",
+            "title": "THE FINAL",
+            "sub": "Kyrgyzstan x Tajikistan"
+          }
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              60,
+              30
+            ],
+            "s": 420
+          },
+          {
+            "at": "side",
+            "c": [
+              72,
+              40
+            ],
+            "s": 1500
+          },
+          {
+            "at": "kyrgyzstan",
+            "c": [
+              73,
+              40
+            ],
+            "s": 2200
+          }
+        ],
+        "board": {
+          "round": 7,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "out": "@cut.out_7",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3",
+            "@cut.out_4",
+            "@cut.out_5",
+            "@cut.out_6"
+          ],
+          "done": []
+        },
+        "gauge": {
+          "i": 7,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_7}"
+        },
+        "keep": [
+          "Kyrgyzstan"
+        ]
+      }
+    },
+    {
+      "id": "f-kyrgyz",
+      "scene": "directed",
+      "role": "level",
+      "say": "Kyrgyzstan climbs almost to the line. It stops {cut_kyrgyz} below the floor.",
+      "events": {
+        "kyrgyzstan": {
+          "word": "Kyrgyzstan"
+        },
+        "climbs": {
+          "word": "climbs"
+        },
+        "almost": {
+          "word": "almost"
+        },
+        "stops": {
+          "word": "stops"
+        },
+        "below": {
+          "word": "below"
+        },
+        "floor": {
+          "word": "floor"
+        }
+      },
+      "params": {
+        "component": "Summit",
+        "place": "a high pass between two snowy peaks, a Kyrgyz yurt camp on the left one and a Tajik camp on the right, the water climbing between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "stops",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "kyrgyzstan",
+            "what": "a yurt camp with Kyrgyzstan's flag stands on the left peak, horses grazing"
+          },
+          {
+            "at": "climbs",
+            "what": "the water climbs the pass between the two peaks"
+          },
+          {
+            "at": "almost",
+            "what": "a height post by the yurts shows Kyrgyzstan's number"
+          },
+          {
+            "at": "stops",
+            "what": "the red floor line slides in just above the yurts' roofs"
+          },
+          {
+            "at": "below",
+            "what": "a measuring stick drops into the gap, its plate showing how short"
+          },
+          {
+            "at": "floor",
+            "what": "the water rolls over the camp and the horses gallop off along the ridge"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "campT"
+          },
+          {
+            "at": "kyrgyzstan",
+            "do": "campK"
+          },
+          {
+            "at": "climbs",
+            "do": "rise",
+            "to": 0.82
+          },
+          {
+            "at": "almost",
+            "do": "post",
+            "fig": "kyrgyz"
+          },
+          {
+            "at": "stops",
+            "do": "rope"
+          },
+          {
+            "at": "below",
+            "do": "gap",
+            "fig": "miss"
+          },
+          {
+            "at": "floor",
+            "do": "rise",
+            "to": 1
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Kyrgyzstan",
+            "title": "KYRGYZSTAN",
+            "sub": "Short by {cut_kyrgyz}"
+          }
+        },
+        "fig": {
+          "kyrgyz": "{cut_kyrgyz_v}",
+          "miss": "{cut_kyrgyz}",
+          "floor": "{cut_min_7}"
+        }
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "say": "Tajikistan clears it, at {cut_tajik_v}. Mountains cover nearly all of it, and it's the last country standing.",
+      "events": {
+        "tajikistan": {
+          "word": "Tajikistan"
+        },
+        "clears": {
+          "word": "clears"
+        },
+        "at": {
+          "word": "at"
+        },
+        "mountains": {
+          "word": "Mountains"
+        },
+        "cover": {
+          "word": "cover"
+        },
+        "nearly": {
+          "word": "nearly"
+        },
+        "last": {
+          "word": "last"
+        },
+        "standing": {
+          "word": "standing"
+        }
+      },
+      "params": {
+        "component": "Summit",
+        "place": "the same pass, only the right-hand peak and its Tajik camp still above the water",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "last",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tajikistan",
+            "what": "Tajikistan's flag snaps open over the camp on the right peak"
+          },
+          {
+            "at": "clears",
+            "what": "the water stops a ladder's length below the camp"
+          },
+          {
+            "at": "at",
+            "what": "a height post shows Tajikistan's number"
+          },
+          {
+            "at": "mountains",
+            "what": "more snowy peaks rise in a row behind the camp"
+          },
+          {
+            "at": "cover",
+            "what": "a shepherd climbs onto a rock and waves his hat"
+          },
+          {
+            "at": "nearly",
+            "what": "an eagle lands on the flagpole"
+          },
+          {
+            "at": "last",
+            "what": "the camera pulls back: one dry peak in a sea that covers the world"
+          },
+          {
+            "at": "standing",
+            "what": "the sun breaks through and the camp cheers"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "campT"
+          },
+          {
+            "at": null,
+            "do": "sunk"
+          },
+          {
+            "at": null,
+            "do": "rope"
+          },
+          {
+            "at": "tajikistan",
+            "do": "flagT"
+          },
+          {
+            "at": "clears",
+            "do": "rise",
+            "to": 1
+          },
+          {
+            "at": "at",
+            "do": "post",
+            "fig": "tajik"
+          },
+          {
+            "at": "mountains",
+            "do": "ranges"
+          },
+          {
+            "at": "cover",
+            "do": "shepherd"
+          },
+          {
+            "at": "nearly",
+            "do": "eagle"
+          },
+          {
+            "at": "last",
+            "do": "pull"
+          },
+          {
+            "at": "standing",
+            "do": "sun"
+          }
+        ],
+        "hud": {
+          "count": "{cut_survivors}",
+          "card": {
+            "name": "Tajikistan",
+            "title": "TAJIKISTAN",
+            "sub": "Last country standing"
+          }
+        },
+        "fig": {
+          "tajik": "{cut_tajik_v}",
+          "floor": "{cut_min_7}"
+        }
+      }
+    },
+    {
+      "id": "payoff-gap",
+      "scene": "directed",
+      "role": "level",
+      "say": "Not the biggest, not the most famous. It cleared the last floor by {cut_tajik}.",
+      "events": {
+        "biggest": {
+          "word": "biggest"
+        },
+        "famous": {
+          "word": "famous"
+        },
+        "cleared": {
+          "word": "cleared"
+        },
+        "last": {
+          "word": "last"
+        },
+        "floor": {
+          "word": "floor"
+        }
+      },
+      "params": {
+        "component": "Summit",
+        "place": "close on the Tajik camp's doorstep and the water just under it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "biggest",
+            "what": "a huge ghost of Russia's outline drifts past under the water"
+          },
+          {
+            "at": "famous",
+            "what": "a ghost of the snowy giant peak drifts after it"
+          },
+          {
+            "at": "cleared",
+            "what": "the measuring stick stands between the water and the camp's doorstep"
+          },
+          {
+            "at": "last",
+            "what": "the shepherd dangles his feet over the gap"
+          },
+          {
+            "at": "floor",
+            "what": "the red floor line bobs on the water below his boots"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "campT"
+          },
+          {
+            "at": null,
+            "do": "sunk"
+          },
+          {
+            "at": null,
+            "do": "flagT"
+          },
+          {
+            "at": null,
+            "do": "sun"
+          },
+          {
+            "at": "biggest",
+            "do": "ghost",
+            "name": "Russia"
+          },
+          {
+            "at": "famous",
+            "do": "ghost",
+            "name": "peak"
+          },
+          {
+            "at": "cleared",
+            "do": "clear",
+            "fig": "by"
+          },
+          {
+            "at": "last",
+            "do": "shepherd"
+          },
+          {
+            "at": "floor",
+            "do": "rope"
+          }
+        ],
+        "hud": {
+          "card": {
+            "name": "Tajikistan",
+            "title": "TAJIKISTAN",
+            "sub": "Clear by {cut_tajik}"
+          }
+        },
+        "fig": {
+          "by": "{cut_tajik}"
+        },
+        "zoom": true
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "level",
+      "say": "Now the water drains and every country comes back. Which floor took yours? Tell me below.",
+      "events": {
+        "water": {
+          "word": "water"
+        },
+        "drains": {
+          "word": "drains"
+        },
+        "every": {
+          "word": "every"
+        },
+        "back": {
+          "word": "back"
+        },
+        "which": {
+          "word": "Which"
+        },
+        "yours": {
+          "word": "yours"
+        }
+      },
+      "params": {
+        "component": "Map",
+        "place": "the whole board as the water drains and every country rises back, gold again",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "water",
+            "what": "the gauge's red marker slides all the way back down"
+          },
+          {
+            "at": "drains",
+            "what": "Tajikistan stands alone and gold for one more moment"
+          },
+          {
+            "at": "every",
+            "what": "every country rises back out of the board from west to east"
+          },
+          {
+            "at": "back",
+            "what": "their faces shake off the water and grin"
+          },
+          {
+            "at": "which",
+            "what": "a spyglass swings across the board"
+          },
+          {
+            "at": "yours",
+            "what": "the low coasts shiver as the first floor line reappears under them"
+          }
+        ],
+        "acts": [
+          {
+            "at": null,
+            "do": "only",
+            "names": "@cut.left_7"
+          },
+          {
+            "at": "water",
+            "do": "notch",
+            "i": 0
+          },
+          {
+            "at": "drains",
+            "do": "hi",
+            "names": "@cut.left_7"
+          },
+          {
+            "at": "every",
+            "do": "back",
+            "field": "@cut.left_0"
+          },
+          {
+            "at": "back",
+            "do": "ripples"
+          },
+          {
+            "at": "which",
+            "do": "glass"
+          },
+          {
+            "at": "yours",
+            "do": "worry",
+            "names": [
+              "Netherlands",
+              "Denmark",
+              "Bangladesh"
+            ]
+          }
+        ],
+        "hud": {
+          "count": "{cut_start}",
+          "card": false
+        },
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              50,
+              30
+            ],
+            "s": 420
+          },
+          {
+            "at": "every",
+            "c": [
+              10,
+              22
+            ],
+            "s": 300
+          }
+        ],
+        "board": {
+          "round": 7,
+          "style": "drop",
+          "field": "@cut.left_0",
+          "gone": [
+            "@cut.out_1",
+            "@cut.out_2",
+            "@cut.out_3",
+            "@cut.out_4",
+            "@cut.out_5",
+            "@cut.out_6",
+            "@cut.out_7"
+          ],
+          "done": []
+        },
+        "gauge": {
+          "i": 7,
+          "n": 7
+        },
+        "moment": "none: a game round on a measured number; a country under the floor sinks out of the board by the elimination kit's own drop (flat/eliminate.tsx), no real sea rises and no land floods, splits or closes in",
+        "fig": {
+          "floor": "{cut_min_7}"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "scene": "end",
+      "role": "end",
+      "params": {
+        "cta": "Which floor took your country out? Tell me below",
+        "follow": "Follow for more maps",
+        "assumption": "Mean elevation from the CIA World Factbook's final edition; places not in the table sit out",
+        "backdrop": "last"
+      }
+    }
+  ],
+  "studied_skip": "an elimination on a sourced table: the study's rules for this format (HUD, faces, insets) are built into the elimination kit",
+  "thumbnail": {
+    "layout": "custom",
+    "component": "Thumb",
+    "words": "Last one *dry*",
+    "things": [
+      "the whole world map under water with one country still dry, glowing gold",
+      "a huge question mark over it"
+    ],
+    "pattern": "the changed world map fills the frame, the one country that matters glowing, the rest sunk, a question and huge stacked words",
+    "unique": "A reference sheet and a live search could not run: this cloud session's network refuses YouTube and its image host, and the topic has no market search yet. The demand video (an elimination on the world map where one country survives) and the family's hits in the market data share one pattern, the emptied world map with the last country lit; designed from it, from the channel's own best long thumbnail ('Saved by Everest') and this video's strongest pictures.",
+    "score": 7,
+    "why": "Cover rule: the survivor's own map is the picture, bright gold on dark water under a huge question mark; three plain words that answer the title's 'only one survives'; no face; no word shared with the title. At phone size the words and the gold shape read, but most viewers won't know the outline, so it is a guess-the-country hook rather than a clear picture: weaker than B."
+  },
+  "thumbnails": [
+    {
+      "layout": "custom",
+      "component": "ThumbB",
+      "words": "Even *Nepal* sinks",
+      "things": [
+        "Nepal's tower with its flag going under the rising water, crying",
+        "a giant snowy peak behind it"
+      ],
+      "pattern": "one strong scene with a clear loser, one short line of words",
+      "unique": "A reference sheet and a live search could not run: this cloud session's network refuses YouTube and its image host, and the topic has no market search yet. The demand video (an elimination on the world map where one country survives) and the family's hits in the market data share one pattern, the emptied world map with the last country lit; designed from it, from the channel's own best long thumbnail ('Saved by Everest') and this video's strongest pictures.",
+      "score": 8,
+      "why": "Cover rule: the thing the title names (a country too low, going under) is the whole picture: Nepal's tower with its flag, crying, at the red floor line in front of a giant snowy peak; three plain words that surprise ('Even Nepal sinks', true: Nepal goes out on the last floor); bright warm sky against blue water; one face; no word shared with the title. Reads at phone size and I would click it over a plain map."
+    },
+    {
+      "layout": "custom",
+      "component": "ThumbC",
+      "words": "America *deleted*",
+      "things": [
+        "the United States wearing its flag on the map, half under water",
+        "the red floor line passing over it"
+      ],
+      "pattern": "one famous country on the map at the moment it goes out, words in a block",
+      "unique": "A reference sheet and a live search could not run: this cloud session's network refuses YouTube and its image host, and the topic has no market search yet. The demand video (an elimination on the world map where one country survives) and the family's hits in the market data share one pattern, the emptied world map with the last country lit; designed from it, from the channel's own best long thumbnail ('Saved by Everest') and this video's strongest pictures.",
+      "score": 7,
+      "why": "Cover rule: a famous country on the map wearing its flag, half under water with the red floor line over it; two plain words that are true in the video (the United States goes out on floor four) and share only 'deleted' with the title; no face. Reads at phone size; the flag under the water is a little dull, so below B."
+    }
+  ],
+  "thumbnail_pick": "b",
+  "narrator": "bm_george"
+}
