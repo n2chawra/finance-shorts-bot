@@ -1,6 +1,6 @@
 # Puts a channel's long videos on its Facebook Page (workers/facebook-long.ts; owner, 2026-12-22), one job per video,
 # all at once. Every hour by itself (owner, 2026-12-24): for the Pages with `long: true` in config/facebook.json, each
-# long video once it is public on YouTube (workers/facebook-long-due.ts). By hand: no `page` = the same; `page` with `ids` empty = every long
+# long video as soon as it is ready, whatever its YouTube status (workers/facebook-long-due.ts). By hand: no `page` = the same; `page` with `ids` empty = every long
 # video of the channel; one already on the Page is skipped.
 name: Facebook long videos
 
@@ -54,7 +54,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: workers/package-lock.json
-      - name: Long videos due (public on YouTube, not on the Page)
+      - name: Long videos due (ready, not on the Page)
         id: due
         if: inputs.page == ''
         working-directory: workers

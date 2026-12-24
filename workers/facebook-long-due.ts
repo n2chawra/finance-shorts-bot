@@ -1,7 +1,8 @@
 /**
  * Lists the long videos that are due on Facebook (owner, 2026-12-24), as the job matrix of facebook-long.yml:
  * `[{ "page": <channel slug>, "id": <L-id> }]` on the last line. Due = a Page with `long: true` in config/facebook.json,
- * public on YouTube within the last LONG_DAYS days (never before YouTube), not on the Page yet and under MAX_TRIES tries.
+ * ready (queued, scheduled or published; YouTube doesn't matter, as for Reels), made in the last LONG_DAYS days, not on
+ * the Page yet and under MAX_TRIES tries.
  */
 import path from "node:path";
 
@@ -17,13 +18,13 @@ if (slugs.length) {
   try {
     due = await prisma.$queryRaw<{ page: string; id: string }[]>`
       SELECT v."channelId" AS page, v.id
-      FROM "Video" v JOIN "Upload" u ON u."videoId" = v.id
+      FROM "Video" v
       WHERE v.format = 'long' AND v."deletedAt" IS NULL AND v."channelId" IN (${Prisma.join(slugs)})
-        AND v.status::text IN ('scheduled', 'published') AND u."youtubeId" IS NOT NULL
-        AND u."publishAt" <= now() AND u."publishAt" > now() - make_interval(days => ${LONG_DAYS}::int)
+        AND v.status::text IN ('queued', 'scheduled', 'published')
+        AND v."createdAt" > now() - make_interval(days => ${LONG_DAYS}::int)
         AND v.style->'facebook'->>'postId' IS NULL
         AND coalesce((v.style->'facebook'->>'tries')::int, 0) < ${MAX_TRIES}::int
-      ORDER BY u."publishAt"`;
+      ORDER BY v."createdAt"`;
   } finally {
     await prisma.$disconnect();
   }

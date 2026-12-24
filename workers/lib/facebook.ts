@@ -19,7 +19,7 @@ const Social = z.object({
 });
 /** The Instagram account linked to the Page, when it posts and how many of the day's Shorts at most (workers/instagram.ts). */
 const Instagram = z.object({ username: z.string(), time: Time, perDay: z.number().int().min(1).max(10) });
-/** `long`: the channel's long videos go to the Page too, each once it is public on YouTube (workers/facebook-long-due.ts). */
+/** `long`: the channel's long videos go to the Page too, each as soon as it is ready (workers/facebook-long-due.ts). */
 const Page = z.object({ pageId: z.string(), name: z.string(), times: z.array(Time), long: z.boolean().optional(), social: Social.optional(), instagram: Instagram.optional() });
 export type FbSocial = z.infer<typeof Social>;
 const Config = z.object({ graphVersion: z.string(), appId: z.string(), pages: z.record(z.string(), Page) });
@@ -35,7 +35,7 @@ export const CATCH_UP_MS = 3 * 3_600_000;
 /** Facebook takes Reels of 3 to 90 seconds. */
 export const MAX_REEL_SEC = 90;
 export const MAX_TRIES = 3;
-/** A long video is posted by itself only this long after it went public on YouTube; an older one is the owner's call. */
+/** A long video is posted by itself only this long after it was made; an older one is the owner's call. */
 export const LONG_DAYS = 14;
 export const longPages = (cfg: FbConfig): string[] => Object.entries(cfg.pages).filter(([, p]) => p.long).map(([slug]) => slug);
 

@@ -267,7 +267,7 @@ next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer 
 `passed`. Agents never edit these files (`scripts/guard.py`).
 
 **Long videos** (owner, 2026-12-24): a Page with `long: true` in `config/facebook.json` (The Why Atlas, A Billion Switches)
-gets each long video once it is public on YouTube, never before: `facebook-long.yml` every hour (`workers/facebook-long-due.ts`
+gets each long video as soon as it is ready, whatever its YouTube status: `facebook-long.yml` every hour (`workers/facebook-long-due.ts`
 lists what is due from the last 14 days, `workers/facebook-long.ts` posts it with its cover; three tries, then it stops).
 
 ## Two formats
