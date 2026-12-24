@@ -1,13 +1,18 @@
-# Puts a channel's long videos on its Facebook Page (workers/facebook-long.ts; owner, 2026-12-22), by hand only: one job
-# per video, all at once. `ids` empty = every long video of the channel; one already on the Page is skipped.
+# Puts a channel's long videos on its Facebook Page (workers/facebook-long.ts; owner, 2026-12-22), one job per video,
+# all at once. Every hour by itself (owner, 2026-12-24): for the Pages with `long: true` in config/facebook.json, each
+# long video once it is public on YouTube (workers/facebook-long-due.ts). By hand: no `page` = the same; `page` with `ids` empty = every long
+# video of the channel; one already on the Page is skipped.
 name: Facebook long videos
 
 on:
+  schedule:
+    - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
       page:
-        description: "The channel's slug (config/facebook.json)"
-        required: true
+        description: "The channel's slug (config/facebook.json); empty = what is due, as every hour"
+        required: false
+        default: ""
       ids:
         description: "Only these long videos (comma-separated ids); empty = all"
         required: false
@@ -33,29 +38,58 @@ jobs:
       IDS: ${{ inputs.ids }}
     steps:
       - uses: actions/checkout@v4
-        if: inputs.ids == ''
+        if: inputs.page != '' && inputs.ids == ''
         with:
           sparse-checkout: channels/${{ inputs.page }}/videos
+      - uses: actions/checkout@v4
+        if: inputs.page == ''
+        with:
+          sparse-checkout: |
+            workers
+            config
+            apps/dashboard
+      - uses: actions/setup-node@v4
+        if: inputs.page == ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/package-lock.json
+      - name: Long videos due (public on YouTube, not on the Page)
+        id: due
+        if: inputs.page == ''
+        working-directory: workers
+        shell: bash
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+        run: |
+          npm ci
+          npm run generate
+          echo "ids=$(npm run -s facebook-long-due | grep '^\[' | tail -n 1)" >> "$GITHUB_OUTPUT"
       - id: ids
         shell: bash
+        env:
+          DUE: ${{ steps.due.outputs.ids }}
         run: |
+          if [ -z "$FB_PAGE" ]; then echo "ids=${DUE:-[]}" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -n "$IDS" ]; then list=$(tr ',' '\n' <<<"$IDS"); else list=$(ls "channels/$FB_PAGE/videos" | grep '^L-'); fi
-          echo "ids=$(jq -Rnc '[inputs | gsub("\\s";"") | select(. != "")]' <<<"$list")" >> "$GITHUB_OUTPUT"
+          echo "ids=$(jq -Rnc --arg page "$FB_PAGE" '[inputs | gsub("\\s";"") | select(. != "") | {page: $page, id: .}]' <<<"$list")" >> "$GITHUB_OUTPUT"
   post:
     needs: list
+    if: needs.list.outputs.ids != '[]' && needs.list.outputs.ids != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        id: ${{ fromJSON(needs.list.outputs.ids) }}
+        video: ${{ fromJSON(needs.list.outputs.ids) }}
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       DIRECT_URL: ${{ secrets.DIRECT_URL }}
       FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
       GITHUB_TOKEN: ${{ github.token }}
-      FB_PAGE: ${{ inputs.page }}
-      FB_VIDEO: ${{ matrix.id }}
+      FB_PAGE: ${{ matrix.video.page }}
+      FB_VIDEO: ${{ matrix.video.id }}
       FB_RECAPTION: ${{ inputs.recaption && '1' || '' }}
     defaults:
       run:
@@ -67,7 +101,7 @@ jobs:
             workers
             config
             apps/dashboard
-            channels/${{ inputs.page }}/videos/${{ matrix.id }}
+            channels/${{ matrix.video.page }}/videos/${{ matrix.video.id }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

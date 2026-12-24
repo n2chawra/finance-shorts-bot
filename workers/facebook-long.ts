@@ -1,6 +1,6 @@
 /**
  * One long video on its channel's Facebook Page (owner, 2026-12-22): FB_PAGE=<channel slug> FB_VIDEO=<L-id>. Run by
- * facebook-long.yml, one job per video, all at once. A video already on the Page (recorded in `style.facebook`, or with
+ * facebook-long.yml, one job per video, all at once: every hour for the videos facebook-long-due.ts lists, or by hand. A video already on the Page (recorded in `style.facebook`, or with
  * the same title there) is left alone, so the workflow can be run again after a failure. FB_RECAPTION=1 posts nothing:
  * it rewrites the caption of a video already posted, when ours has changed.
  */
@@ -50,15 +50,24 @@ async function main(): Promise<void> {
     }
     const there = ((await graph(cfg, "GET", `${page.pageId}/videos`, { type: "uploaded", fields: "id,title,description", limit: "100" }, token)).data ?? []) as { id: string; title?: string; description?: string }[];
     const same = there.find((x) => x.title === meta.title || x.description?.startsWith(meta.title));
-    if (same) { console.log(`::warning::${id}: the Page already has a video with this title (${same.id}), skipped`); return; }
+    if (same) {
+      // remembered, so the hourly list doesn't offer it again
+      await mark(prisma, id, { postId: same.id, slot: "long found on the Page", postedAt: new Date().toISOString() });
+      console.log(`::warning::${id}: the Page already has a video with this title (${same.id}), skipped`);
+      return;
+    }
 
     const file = path.join(dir, "video.mp4");
     await downloadReleaseAsset(repoSlug(ROOT), `video-${id}`, "video.mp4", file);
     console.log(`${id}: downloaded, uploading to ${page.name}`);
-    const postId = await postLongVideo(cfg, page, token, file, meta.title, text);
+    // a failed try is counted: the hourly list gives up on a video after MAX_TRIES (lib/facebook.ts)
+    const postId = await postLongVideo(cfg, page, token, file, meta.title, text).catch(async (e) => {
+      await mark(prisma, id, { tries: (fbOf(v.style).tries ?? 0) + 1, error: why(e).slice(0, 300) });
+      throw e;
+    });
     const at = new Date().toISOString();
     console.log(`${id}: posted as ${postId}`);
-    await mark(prisma, id, { postId, slot: `long ${at}`, postedAt: at, tries: 1 });
+    await mark(prisma, id, { postId, slot: `long ${at}`, postedAt: at, tries: (fbOf(v.style).tries ?? 0) + 1 });
 
     let status = "unknown";
     for (let i = 0; i < 80 && status !== "ready" && !status.startsWith("error"); i++) {

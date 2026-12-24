@@ -1,5 +1,5 @@
 {
-  "_comment": "Facebook Pages that get each channel's Shorts as Reels (workers/facebook.ts, .github/workflows/facebook.yml). Times are IST. Page tokens live in the FB_PAGE_TOKENS secret (npm run fb-token). `social`: image posts and Stories (workers/social.ts, docs/plans/facebook-posts.md); a time before 09:00 belongs to the next calendar date.",
+  "_comment": "Facebook Pages that get each channel's Shorts as Reels (workers/facebook.ts, .github/workflows/facebook.yml). Times are IST. Page tokens live in the FB_PAGE_TOKENS secret (npm run fb-token). `long`: the channel's long videos go to the Page too, each once it is public on YouTube (workers/facebook-long-due.ts, facebook-long.yml, hourly). `social`: image posts and Stories (workers/social.ts, docs/plans/facebook-posts.md); a time before 09:00 belongs to the next calendar date.",
   "graphVersion": "v27.0",
   "appId": "1122134430829012",
   "pages": {
@@ -62,6 +62,7 @@
     "how-tech-and-ai-actually-work-chips-ai-p": {
       "pageId": "1523510227512255",
       "name": "A Billion Switches",
+      "long": true,
       "times": [
         "05:30",
         "20:00"
@@ -85,6 +86,7 @@
     "geography-maps-geopolitical-mysteries": {
       "pageId": "1515653761630160",
       "name": "The Why Atlas",
+      "long": true,
       "times": [
         "23:00",
         "06:30"
