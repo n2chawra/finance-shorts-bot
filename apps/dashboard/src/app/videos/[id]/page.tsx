@@ -14,7 +14,7 @@ import { fmtCompact, fmtDateTime, fmtDayKey, fmtDuration, fmtNum, fmtRelative, t
 import { animTone, fmtAnim, storyTone } from "@/lib/animation";
 import { postingPlan } from "@/lib/posting-plan";
 import { queueNumber } from "@/lib/queue-order";
-import { useQueue, useSettings, useThumbWinner, useVideo, useVideoAction, useVideos } from "@/lib/queries";
+import { useChannels, useQueue, useSettings, useThumbWinner, useVideo, useVideoAction, useVideos } from "@/lib/queries";
 import type { VideoAction, VideoDetail } from "@/lib/schemas";
 
 import { EditDetails, MarkUploaded, YouTubeDetails } from "./publish-tools";
@@ -93,6 +93,9 @@ export default function VideoPage() {
   // a queued video's slot, by the queue page's own posting plan
   const queue = useQueue();
   const settings = useSettings();
+  // a Facebook-only channel (Body Opened Up, 2026-12-24): its Page posts the queue, so no YouTube upload actions
+  const channels = useChannels();
+  const fbOnly = channels.data?.channels.find((c) => c.id === channels.data!.current)?.settings.facebookOnly === true;
   const published = useVideos({ status: "published" });
   const scheduled = useVideos({ status: "scheduled" });
   if (isLoading) return <Loading />;
@@ -119,7 +122,7 @@ export default function VideoPage() {
     ...(v.status === "queued" ? [
       v.pickedAt ? { label: "Remove my pick", icon: XCircle, disabled: act.isPending, onSelect: () => run("unpick") }
         : { label: "Pick for the next upload…", icon: Award, disabled: act.isPending, onSelect: () => setAsk("pick") },
-      { label: "Upload now", icon: Upload, disabled: act.isPending, onSelect: () => run("upload-now") },
+      ...(fbOnly ? [] : [{ label: "Upload now", icon: Upload, disabled: act.isPending, onSelect: () => run("upload-now") }]),
       { label: "Skip to end of queue", icon: ChevronsDown, disabled: act.isPending, onSelect: () => run("skip") },
     ] as MenuItem[] : []),
     ...(v.status === "queued" ? [{ label: "Mark stale…", icon: XCircle, disabled: act.isPending, onSelect: () => setAsk("stale") }] as MenuItem[] : []),
@@ -151,7 +154,7 @@ export default function VideoPage() {
         <div className="flex flex-wrap items-center gap-2">
           {v.status !== "failed" && v.fileUrl && <a href={v.fileUrl} download={`${fileSlug(v)}.mp4`} className={buttonClass("default", false, "tap")}><Download aria-hidden className="size-4" />Download video</a>}
           {v.status !== "failed" && <a href={v.thumbnailUrl} download={`${fileSlug(v)}-thumbnail.png`} className={buttonClass("default")}><ImageDown aria-hidden className="size-4" />Download thumbnail</a>}
-          {v.status !== "published" && <MarkUploaded v={v} />}
+          {v.status !== "published" && !fbOnly && <MarkUploaded v={v} />}
           <EditDetails v={v} />
           {menu.length > 0 && <ActionMenu items={menu} />}
         </div>

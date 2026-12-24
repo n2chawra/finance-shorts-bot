@@ -88,12 +88,14 @@ function PostNext({ slot }: { slot: PlanSlot & { video: Video } }) {
   );
 }
 
-function Section({ format, items, plan, settings, paused, busy, live = true, held = false, since = 0, onMove, onAction }: {
+function Section({ format, items, plan, settings, paused, busy, live = true, held = false, fbOnly = false, since = 0, onMove, onAction }: {
   format: Format; items: Video[]; plan: PlanSlot[]; settings: Settings; paused: boolean; busy: boolean;
   /** false for a channel in setup: it has no upload slots of its own yet, so nothing can be missed */
   live?: boolean;
   /** the owner paused the whole channel (Channels page): it launched, but nothing uploads until it's resumed */
   held?: boolean;
+  /** the channel posts to its Facebook Page only (owner, 2026-12-24): no YouTube upload, no "Upload now" */
+  fbOnly?: boolean;
   /** when the channel launched (ms): earlier slots are never "missed" */
   since?: number;
   onMove: (id: string, to: number) => void; onAction: (v: Video, a: VideoAction | "delete-confirm") => void;
@@ -118,7 +120,7 @@ function Section({ format, items, plan, settings, paused, busy, live = true, hel
         <h2 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[16px] font-semibold tracking-[-0.01em]">
           <IconTile icon={Icon} accent={format === "short" ? "pink" : "sky"} />
           {format === "short" ? "Shorts" : "Long videos"}
-          <span className="text-[13px] font-normal tracking-normal text-muted">· {r.n} ready · {held ? "channel paused: nothing uploads until you resume it on Channels" : !live ? "uploads start at Launch" : none ? "none: this channel makes no long videos (0 a week)" : `posts ${when}`}</span></h2>
+          <span className="text-[13px] font-normal tracking-normal text-muted">· {r.n} ready · {held ? "channel paused: nothing uploads until you resume it on Channels" : !live ? "uploads start at Launch" : none ? "none: this channel makes no long videos (0 a week)" : `${fbOnly ? "its Facebook Page posts" : "posts"} ${when}`}</span></h2>
         {r.days !== null && <Badge tone={r.n ? "good" : "critical"} dot>{r.n ? `Enough for about ${r.days} day${r.days === 1 ? "" : "s"}` : "Nothing ready"}</Badge>}
       </div>
 
@@ -180,7 +182,7 @@ function Section({ format, items, plan, settings, paused, busy, live = true, hel
                           { label: "Download thumbnail", icon: ImageDown, onSelect: () => download(v.thumbnailUrl, `${fileSlug(v)}-thumbnail.png`) },
                           v.pickedAt ? { label: "Remove my pick", icon: XCircle, disabled: busy, onSelect: () => onAction(v, "unpick") }
                             : { label: "Pick for the next upload…", icon: Award, disabled: busy, onSelect: () => onAction(v, "pick") },
-                          { label: "Upload now", icon: Upload, disabled: busy || paused, onSelect: () => onAction(v, "upload-now") },
+                          ...(fbOnly ? [] : [{ label: "Upload now", icon: Upload, disabled: busy || paused, onSelect: () => onAction(v, "upload-now") }]),
                           { label: "Skip to end", icon: ChevronsDown, disabled: busy || i === items.length - 1, onSelect: () => onAction(v, "skip") },
                           "separator",
                           { label: "Mark stale…", icon: XCircle, disabled: busy, onSelect: () => onAction(v, "stale") },
@@ -207,6 +209,8 @@ export default function QueuePage() {
   const live = channels.data ? me?.status === "active" : true;
   // a paused channel isn't live either, but it launched long ago: "uploads start at Launch" was wrong for it
   const held = me?.status === "paused";
+  // Body Opened Up (2026-12-24): its Page posts the queue; the YouTube hand-upload card and "Upload now" don't apply
+  const fbOnly = me?.settings.facebookOnly === true;
   // a slot before the channel launched was never meant to be filled
   const launchedAt = me?.setup?.stage === "launched" && me.setup.updatedAt ? Date.parse(me.setup.updatedAt) : 0;
   const settings = useSettings();
@@ -247,7 +251,7 @@ export default function QueuePage() {
 
   return (
     <Stagger>
-      <PageHeader title="Queue" sub={paused ? "You post by hand: each video below has its slot. Post the top card, then mark it uploaded." : "The bot uploads these in order, one per slot."}>
+      <PageHeader title="Queue" sub={fbOnly ? "This channel posts to Facebook only: its Page posts these in order, one Reel per slot." : paused ? "You post by hand: each video below has its slot. Post the top card, then mark it uploaded." : "The bot uploads these in order, one per slot."}>
         <label className="flex h-9 items-center gap-2.5 rounded-lg border border-ring bg-surface px-3 text-[13px] shadow-xs">
           <span className="font-medium">{paused ? "Uploads paused" : "Uploads on"}</span>
           <Toggle label="Uploads on" checked={!paused} disabled={patch.isPending}
@@ -264,9 +268,9 @@ export default function QueuePage() {
 
       <HandUploads />
 
-      {paused && next && <PostNext slot={next} />}
+      {paused && !fbOnly && next && <PostNext slot={next} />}
 
-      {!paused && overview.data.nextUpload && (
+      {!paused && !fbOnly && overview.data.nextUpload && (
         <section className="panel hero-glow mb-8 bg-surface">
           <div className="flex items-center gap-4 p-4">
             <span className="hidden sm:block"><IconTile icon={CalendarClock} accent="sky" size="lg" /></span>
@@ -285,7 +289,7 @@ export default function QueuePage() {
       )}
 
       {(["short", "long"] as const).map((f) => (
-        <Section key={f} format={f} items={byFormat[f]} plan={plans[f]} settings={s} paused={paused} busy={busy} live={live} held={held} since={launchedAt}
+        <Section key={f} format={f} items={byFormat[f]} plan={plans[f]} settings={s} paused={paused} busy={busy} live={live} held={held} fbOnly={fbOnly} since={launchedAt}
           onMove={(id, to) => move(f, id, to)} onAction={onAction} />
       ))}
 

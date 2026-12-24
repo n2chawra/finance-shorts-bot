@@ -1363,3 +1363,41 @@ test("growth loop says testing is off when the owner paused it, and promises no 
   await expect(page.getByText("Between tests")).toHaveCount(0);
   expect(errors, errors.join("\n")).toEqual([]);
 });
+
+test("a Facebook-only channel's queue and video page say its Page posts, with no YouTube upload actions", async ({ page }) => {
+  // Body Opened Up (2026-12-24): "Upload now" and "Mark as uploaded" are YouTube steps, and the server refuses Upload now for it
+  await page.route("**/api/channels", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    const res = await route.fetch();
+    const data = await res.json() as { current: string; channels: { id: string; settings: Record<string, unknown> }[] };
+    data.channels.forEach((c) => { if (c.id === data.current) c.settings = { ...c.settings, facebookOnly: true }; });
+    await route.fulfill({ response: res, json: data });
+  });
+  await signIn(page);
+  await page.goto("/queue");
+  await expect(page.getByText(/This channel posts to Facebook only/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/its Facebook Page posts daily at/).first()).toBeVisible();
+  await expect(page.getByText("Already scheduled on YouTube")).toHaveCount(0);
+  await page.getByRole("button", { name: "More actions" }).first().click();
+  await expect(page.getByRole("menuitem", { name: /Open video/ })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: /Upload now/ })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await page.goto("/videos/v031");
+  await expect(page.getByRole("button", { name: /Download video|Edit/ }).or(page.getByRole("link", { name: /Download video/ })).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: /Mark as uploaded/ })).toHaveCount(0);
+});
+
+test("on a phone the Facebook tables keep the Reel and Page names in view while the numbers scroll", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the name column only sticks below the md breakpoint");
+  await signIn(page);
+  for (const [path, head] of [["/facebook", /^Reel$/i], ["/all-facebook", /^Page$/i]] as const) {
+    await page.goto(path);
+    const table = page.locator("table", { has: page.locator("thead th", { hasText: head }) }).first();
+    await expect(table).toBeVisible({ timeout: 30_000 });
+    await table.scrollIntoViewIfNeeded();
+    const left = (await table.evaluate((el) => el.parentElement!.getBoundingClientRect().left));
+    await table.evaluate((el) => { el.parentElement!.scrollLeft = 400; });
+    const cell = table.locator("tbody tr").first().locator("td, th").first();
+    await expect.poll(async () => Math.round((await cell.boundingBox())!.x - left), { timeout: 5_000 }).toBe(0);
+  }
+});

@@ -1481,10 +1481,31 @@
       "id": "fb-phone-tables-sticky-name",
       "kind": "idea",
       "title": "Facebook pages: keep the Page / Reel name fixed while a wide table scrolls on a phone",
-      "detail": "On a phone the 'Is each Page growing' table (All Facebook pages) and 'Every Reel' (Facebook) show only the name and status; followers and plays sit off-screen with no cue. A sticky first column with a divider plus an edge fade keeps each row identifiable and signals the scroll (NN/g mobile tables, Morningstar responsive tables). Or a card per Page on a phone, as categories-phone-cards proposes for Categories.",
+      "detail": "On a phone the 'Is each Page growing' table (All Facebook pages) and 'Every Reel' (Facebook) show only the name and status; followers and plays sit off-screen with no cue. A sticky first column with a divider plus an edge fade keeps each row identifiable and signals the scroll (NN/g mobile tables, Morningstar responsive tables). Or a card per Page on a phone, as categories-phone-cards proposes for Categories. Done 2026-12-24: below the md breakpoint the Reel and Page cells stick to the left edge with a thin divider (the edge fade was left out: the divider is enough). Phone smoke test.",
       "page": "facebook",
       "found": "2026-12-23",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-24",
+      "commit": "3696b4a",
+      "lastTouched": {
+        "facebook/reels.tsx": "2026-12-24",
+        "all-facebook/page.tsx": "2026-12-24"
+      }
+    },
+    {
+      "id": "queue-video-fb-only-youtube-actions",
+      "kind": "bug",
+      "title": "Queue and video page: a Facebook-only channel offered YouTube upload actions",
+      "detail": "Body Opened Up (facebookOnly, launched 2026-12-24) is posted by its Facebook Page, but its Queue offered 'Upload now' (the server refuses it with an error toast), the hand-upload 'Post next' card for YouTube Studio when uploads are paused, and the video page offered 'Upload now' and 'Mark as uploaded' (a YouTube link). Now the Queue says its Page posts the queue, one Reel per slot, and those actions are gone on such a channel.",
+      "page": "queue",
+      "found": "2026-12-24",
+      "status": "done",
+      "done": "2026-12-24",
+      "commit": "45958ed",
+      "lastTouched": {
+        "queue/page.tsx": "2026-12-24",
+        "videos/[id]/page.tsx": "2026-12-24"
+      }
     }
   ]
 }

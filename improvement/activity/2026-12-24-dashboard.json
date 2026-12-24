@@ -1,0 +1,19 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T16:31:42Z",
+  "finishedAt": "2026-12-24T17:10:28Z",
+  "summary": "Bug hunt on all seven live channels found no page errors. Fixed the Queue and video page offering YouTube upload actions on the new Facebook-only channel, and kept the name column in view on the two wide Facebook tables on a phone.",
+  "decision": "acted",
+  "why": "Body Opened Up launched today as Facebook-only. Its Queue offered Upload now, which the server refuses, plus YouTube hand-upload steps. The sticky-name idea was the top small item for the Facebook pages. tsc, lint, build and 205 smoke tests pass.",
+  "findings": [
+    {"title": "Facebook-only channel offered YouTube upload actions", "detail": "Fixed: Queue and video page drop Upload now, Mark as uploaded and the Post next card on such a channel, and say its Page posts the queue."},
+    {"title": "Sweep: 266 page loads, 7 channels, desktop and phone", "detail": "No page errors, no overflow, no error screens; only sample-data media 404s."}
+  ],
+  "changes": [
+    {"title": "Facebook-only channel: no YouTube upload actions", "detail": "Queue wording, menu and Post next card; the video page's Upload now and Mark as uploaded. New smoke test.", "branch": "agent/dashboard/2026-12-24"},
+    {"title": "Facebook tables: fixed name column on a phone", "detail": "Every Reel and Is each Page growing keep the name in view while numbers scroll. New phone smoke test.", "branch": "agent/dashboard/2026-12-24"}
+  ],
+  "nextCheck": "2026-12-25",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-24.md"}]
+}

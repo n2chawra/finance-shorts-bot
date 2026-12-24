@@ -47,7 +47,8 @@ function Row({ r }: { r: FbReel }) {
   return (
     <Fragment>
       <tr className="align-middle">
-        <td className="max-w-[320px] py-2.5 pl-3 pr-2.5">
+        {/* on a phone the Reel stays in view while the numbers scroll (2026-12-24) */}
+        <td className="max-w-[320px] py-2.5 pl-3 pr-2.5 max-md:min-w-[190px] max-md:max-w-[190px] max-md:sticky max-md:left-0 max-md:z-[1] max-md:bg-surface max-md:shadow-[inset_-1px_0_0_var(--color-line)]">
           <div className="flex items-center gap-2.5">
             <button type="button" aria-expanded={open} aria-controls={panel} aria-label={`Retention of ${r.title}`} onClick={() => setOpen((o) => !o)}
               className="grid size-7 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-surface-3 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
@@ -105,7 +106,7 @@ export function ReelsCard({ reels, statsAt }: { reels: FbReel[]; statsAt: string
           <table className="w-full min-w-[1060px] text-left text-[13px]">
             <thead className="border-b border-line text-[11.5px] font-medium uppercase tracking-wide text-muted">
               <tr>
-                <th className="py-2.5 pl-5 pr-2.5">Reel</th>
+                <th className="py-2.5 pl-5 pr-2.5 max-md:sticky max-md:left-0 max-md:z-[1] max-md:bg-surface max-md:shadow-[inset_-1px_0_0_var(--color-line)]">Reel</th>
                 <th className="px-2.5 py-2.5">Posted</th>
                 <th className="px-2.5 py-2.5 text-right">Plays 24 h</th>
                 <th className="px-2.5 py-2.5 text-right">Plays 48 h</th>

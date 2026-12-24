@@ -36,7 +36,8 @@ function PageRow({ p, color }: { p: FacebookOfChannel; color: string }) {
   const line = p.daily.slice(0, -1).flatMap((d) => (d.plays === null ? [] : [d.plays]));
   return (
     <tr data-testid={`fb-page-${p.channel}`} className="align-middle">
-      <th scope="row" className="px-5 py-3 text-left font-normal">
+      {/* on a phone the Page stays in view while followers and plays scroll (2026-12-24) */}
+      <th scope="row" className="px-5 py-3 text-left font-normal max-md:px-3 max-md:sticky max-md:left-0 max-md:z-[1] max-md:bg-surface max-md:shadow-[inset_-1px_0_0_var(--color-line)]">
         <div className="flex items-center gap-3">
           <Avatar id={p.channel} name={p.channelName} />
           <div className="min-w-0">
@@ -82,7 +83,7 @@ function PagesTable({ pages, colors }: { pages: FacebookOfChannel[]; colors: Map
         <table className="w-full min-w-[980px] text-[13px]">
           <thead className="border-b border-line text-left text-[11.5px] text-muted">
             <tr>
-              <th scope="col" className="px-5 py-2.5 font-medium">Page</th>
+              <th scope="col" className="px-5 py-2.5 font-medium max-md:sticky max-md:left-0 max-md:z-[1] max-md:bg-surface max-md:shadow-[inset_-1px_0_0_var(--color-line)]">Page</th>
               <th scope="col" className="px-3 py-2.5 font-medium">Status</th>
               <th scope="col" className="px-3 py-2.5 text-right font-medium">Followers</th>
               <th scope="col" className="px-3 py-2.5 text-right font-medium">Plays gained</th>
