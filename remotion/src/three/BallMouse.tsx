@@ -329,8 +329,8 @@ export const sensorAt = (which: 0 | 1): V3 => {
  * z = 0): a black U housing over the rim, the small light (LED) at -z, two sensors side by side at +z set a little
  * out of step round the rim, and the beams. `angle` is the wheel's angle (it decides which sensor sees light); `beam`
  * 0..1 the light on; `see` 0..1 the housing see-through; `hiA` / `hiB` ring one sensor's window. */
-export const Detector: React.FC<Group & { angle?: number; beam?: number; hi?: number; see?: number; hiA?: number; hiB?: number }> = ({
-  angle = 0, beam = 0, hi = 0, see = 0, hiA = 0, hiB = 0, ...g
+export const Detector: React.FC<Group & { angle?: number; beam?: number; hi?: number; see?: number; hiA?: number; hiB?: number; flare?: number }> = ({
+  angle = 0, beam = 0, hi = 0, see = 0, hiA = 0, hiB = 0, flare = 0, ...g
 }) => {
   const by = MOUSE.beamAt * WHEEL_R;
   const housing = q(see) > 0 ? faded("#18191c", see) : black();
@@ -357,6 +357,9 @@ export const Detector: React.FC<Group & { angle?: number; beam?: number; hi?: nu
             {beam > 0.05 && <Seg a={[0, by, -2.2]} b={[x, y, -0.45]} r={0.32} material={glow(MOUSE.colors.beam, q(0.3 + 0.4 * beam))} cast={false} />}
             {lit > 0.05 && <Seg a={[x, y, -0.45]} b={[x, y, 2.0]} r={0.36} material={glow(MOUSE.colors.beam, q(0.4 + 0.6 * lit))} cast={false} />}
             {lit > 0.05 && <mesh position={[x, y, 1.9]} rotation-y={Math.PI} material={glow(cols[w]!, q(0.35 * lit))}><circleGeometry args={[1.5, 20]} /></mesh>}
+            {/* flare: a bright burst round the sensor on each flash, big enough to read from a medium shot */}
+            {flare > 0.04 && lit > 0.05 && <mesh position={[x, y, 2.6]} material={xray(cols[w]!, q(Math.min(1, flare) * lit) * 2)} userData={{ noClip: true }}><sphereGeometry args={[1.6 + 2.2 * Math.min(2, flare), 20, 14]} /></mesh>}
+            {flare > 0.04 && lit > 0.05 && <mesh position={[x, y, 2.7]} material={glow(cols[w]!, q(0.6 + 0.4 * lit))} userData={{ noClip: true }}><sphereGeometry args={[0.6 + 0.6 * Math.min(2, flare), 14, 10]} /></mesh>}
           </group>
         );
       })}
@@ -399,11 +402,13 @@ export type BallMouseProps = Group & {
   /** frame(s) of the spoken word(s) the mouse reacts on (a small punch of scale; needs `f`) */
   hit?: number | number[];
   f?: number;
+  /** 0..2 each flash bursts round its sensor (1 reads from a close shot, 2 from a medium one) */
+  flare?: number;
 };
 
 /** The Apple ball mouse (world units; its own millimetre frame scaled by MOUSE.S). */
 export const BallMouse: React.FC<BallMouseProps> = ({
-  see = 0, explode = 0, travel = [0, 0], beam = 0, press = 0, idler = 1, seat = 1, hi = {}, cable = true, works = false, open = 0, openBy = 60, detSee, hit, f = 0, ...g
+  see = 0, explode = 0, travel = [0, 0], beam = 0, press = 0, idler = 1, seat = 1, hi = {}, cable = true, works = false, open = 0, openBy = 60, detSee, hit, f = 0, flare = 0, ...g
 }) => {
   const pk = 1 + 0.018 * punch(f, hit);
   const e = c01(explode);
@@ -472,14 +477,14 @@ export const BallMouse: React.FC<BallMouseProps> = ({
         <group position={[a.x, BALL[1] + 18 * e, 0]}>
           <Shaft z0={a.z0} z1={a.z1} contact={0} angle={roll.shaftX} hi={hi.shaftX} />
           <EncoderWheel position={[0, 0, a.zw]} angle={roll.shaftX} hi={hi.wheelX} />
-          <Detector position={[0, 6 * e, a.zw]} angle={roll.shaftX} beam={beam} hi={hi.detX} see={ds} />
+          <Detector position={[0, 6 * e, a.zw]} angle={roll.shaftX} beam={beam} hi={hi.detX} see={ds} flare={flare} />
         </group>
 
         {/* ---- shaft Z (axis x, the ball's -z side): the same parts turned a quarter (local z = world -x) */}
         <group position={[0, BALL[1] + 18 * e, b.z]} rotation-y={-Math.PI / 2}>
           <Shaft z0={-b.x1} z1={-b.x0} contact={-BALL[0]} angle={roll.shaftZ} hi={hi.shaftZ} />
           <EncoderWheel position={[0, 0, -b.xw]} angle={roll.shaftZ} hi={hi.wheelZ} />
-          <Detector position={[0, 6 * e, -b.xw]} angle={roll.shaftZ} beam={beam} hi={hi.detZ} see={ds} />
+          <Detector position={[0, 6 * e, -b.xw]} angle={roll.shaftZ} beam={beam} hi={hi.detZ} see={ds} flare={flare} />
         </group>
 
         {/* ---- the idler: a white nylon wheel in its yoke, pushed onto the ball by a coil spring */}
@@ -556,8 +561,9 @@ export const cordPt = (t: number): V3 => {
 /** The costly earlier mouse (world units, the same millimetre frame and scale; front +x): a heavier, squarer grey body
  * on metal runners with three square buttons, its ball held by three ball bearings, and each axis read by a copper
  * contact disk with two brushes pressing on it. `see` opens the body, `wear` 0..1 rubs the brushes down to stubs and
- * dusts the disks, `angle` turns the disks, `jam` 0..1 packs crumbs round the ball, `ballTurn` turns the ball. */
-export const LabMouse: React.FC<Group & { see?: number; wear?: number; angle?: number; jam?: number; ballTurn?: number; hit?: number | number[]; f?: number }> = ({ see = 0, wear = 0, angle = 0, jam = 0, ballTurn = 0, hit, f = 0, ...g }) => {
+ * dusts the disks, `angle` turns the disks, `jam` 0..1 packs crumbs round the ball, `ballTurn` turns the ball, `hiBrush`
+ * lights the brushes. */
+export const LabMouse: React.FC<Group & { see?: number; wear?: number; angle?: number; jam?: number; ballTurn?: number; hit?: number | number[]; f?: number; hiBrush?: number }> = ({ see = 0, wear = 0, angle = 0, jam = 0, ballTurn = 0, hit, f = 0, hiBrush = 0, ...g }) => {
   const pk = 1 + 0.02 * punch(f, hit);
   const body = geo("labbody", () => {
     const s = new THREE.Shape();
@@ -582,8 +588,8 @@ export const LabMouse: React.FC<Group & { see?: number; wear?: number; angle?: n
             <mesh position={[0, 3.6, 0]} material={steel("#6d7279")}><cylinderGeometry args={[1.4, 1.4, 5, 10]} /></mesh>
           </group>
         ))}
-        <ContactDisk position={labPart("diskX")} angle={angle} wear={wear} seed="x" />
-        <ContactDisk position={labPart("diskZ")} rotation-y={Math.PI / 2} angle={angle} wear={wear} seed="z" />
+        <ContactDisk position={labPart("diskX")} angle={angle} wear={wear} seed="x" hi={hiBrush} />
+        <ContactDisk position={labPart("diskZ")} rotation-y={Math.PI / 2} angle={angle} wear={wear} seed="z" hi={hiBrush} />
         {c01(jam) > 0.05 && <EraserCrumbs k={jam} n={26} spread={[16, 6]} at={[ball[0], 1.5, 0]} seed="jam" mm />}
       </group>
     </group>
@@ -743,31 +749,81 @@ export const AppleScreen: React.FC<Group & { cursor?: P2; glowK?: number; childr
 };
 
 /** A right hand cupping the mouse (world units, the mouse's millimetre frame: give it the mouse's position): the palm
- * over the rear of the shell, four fingers along the button toward +x, the thumb on the -z side. `lift` raises it
- * (mm), `ghost` 0..1 fades it to an outline. */
-export const MouseHand: React.FC<Group & { lift?: number; ghost?: number }> = ({ lift = 0, ghost = 0, ...g }) => {
+ * over the rear of the shell, the back of the hand with its four knuckles, four jointed fingers (three phalanges with
+ * knuckle joints and nails, the middle longest) lying along the shell and the button toward +x, the thumb in two joints
+ * on the -z side, the wrist and forearm going back and up (animator 2026-12-24: was capsules). `lift` raises it (mm),
+ * `ghost` 0..1 fades it to a glowing outline (`outline` its colour), `curl` 0..1 bends the fingers a little more. */
+export const MouseHand: React.FC<Group & { lift?: number; ghost?: number; outline?: string; curl?: number }> = ({ lift = 0, ghost = 0, outline = "#ffd9b0", curl = 0, ...g }) => {
   const gq = q(ghost);
-  const skin = gq > 0 ? mat("white", MOUSE.colors.skin, { transparent: true, opacity: Math.max(0.05, 1 - gq), depthWrite: false, roughness: 0.7 }) : mat("clay", MOUSE.colors.skin, { roughness: 0.62 });
-  const rim = gq > 0 ? xray("#ffd9b0", Math.round(gq * 10) / 10) : null;
-  const part = (key: string, p: V3, r: V3, s: V3, len?: number) => (
+  const solid = gq <= 0;
+  const skin = solid ? mat("clay", MOUSE.colors.skin, { roughness: 0.62 }) : mat("white", MOUSE.colors.skin, { transparent: true, opacity: Math.max(0.04, 1 - gq), depthWrite: false, roughness: 0.7 });
+  const knuckleSkin = solid ? mat("clay", "#b98063", { roughness: 0.66 }) : skin;
+  const nail = solid ? mat("glossy", "#f0cdb8") : skin;
+  const rim = !solid ? xray(outline, Math.round((0.5 + 0.9 * gq) * 10) / 10) : null;
+  const sphereG = geo("hand-sph", () => new THREE.SphereGeometry(1, 28, 18));
+  const blob = (key: string, p: V3, s: V3, r: V3 = [0, 0, 0], m: THREE.Material = skin) => (
     <group key={key} position={p} rotation={r} scale={s}>
-      <mesh material={skin} castShadow={gq < 0.5}>{len ? <capsuleGeometry args={[1, len, 8, 16]} /> : <sphereGeometry args={[1, 32, 20]} />}</mesh>
-      {rim && <mesh material={rim} scale={1.02}>{len ? <capsuleGeometry args={[1, len, 8, 16]} /> : <sphereGeometry args={[1, 32, 20]} />}</mesh>}
+      <mesh geometry={sphereG} material={m} castShadow={solid} receiveShadow={solid} />
+      {rim && <mesh geometry={sphereG} material={rim} scale={1.03} userData={{ noClip: true }} />}
     </group>
   );
-  const fingers: { z: number; len: number; r: number }[] = [{ z: -13, len: 2.6, r: 4.6 }, { z: -4, len: 3, r: 4.8 }, { z: 5, len: 2.8, r: 4.6 }, { z: 13.5, len: 2.2, r: 4 }];
+  /** a rounded bone from a to b (mm) of radius r (r2 at b), a capsule */
+  const bone = (key: string, a: V3, b: V3, r: number, r2 = r) => {
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const len = d.length() || 1e-3;
+    const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+    const rr = (r + r2) / 2;
+    return (
+      <group key={key} position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={quat}>
+        <mesh material={skin} castShadow={solid} receiveShadow={solid}><capsuleGeometry args={[rr, Math.max(0.01, len - 2 * rr * 0.6), 8, 18]} /></mesh>
+        {rim && <mesh material={rim} userData={{ noClip: true }}><capsuleGeometry args={[rr * 1.03, Math.max(0.01, len - 2 * rr * 0.6), 6, 14]} /></mesh>}
+      </group>
+    );
+  };
+  // fingers: z across the shell (index at -z next to the thumb), lengths of the three phalanges, radius
+  const fingers: { z: number; l: [number, number, number]; r: number }[] = [
+    { z: -13.5, l: [17, 10, 8], r: 4.3 }, { z: -4.5, l: [19, 11, 8.5], r: 4.5 }, { z: 4.6, l: [18, 10.5, 8], r: 4.3 }, { z: 13.2, l: [14, 8, 7], r: 3.7 },
+  ];
+  const kx = 3; // the knuckle line (mm along x)
+  const out: React.ReactNode[] = [];
+  fingers.forEach((fg, i) => {
+    const sp = (i - 1.5) * 0.04; // the fingers fan a little
+    let x = kx - (i === 3 ? 3 : i === 0 ? 1 : 0), z = fg.z;
+    let y = shellTop(x) + fg.r * 0.95;
+    out.push(blob(`k${i}`, [x, y + 0.6, z], [fg.r * 1.15, fg.r * 0.95, fg.r * 1.1], [0, 0, 0], knuckleSkin));
+    let ang = 0;
+    fg.l.forEach((len, j) => {
+      // follow the shell's top, bending down a little more at each joint (and more with curl)
+      const x2 = x + len * Math.cos(ang);
+      const zz = z + len * sp;
+      const lift2 = j === 2 ? -1.2 - 2.2 * curl : -0.4 * curl;
+      const y2 = Math.max(shellTop(Math.min(x2, L / 2 - 4)) + fg.r * (0.92 - j * 0.08) + lift2, 2);
+      const r1 = fg.r * (1 - j * 0.1), r2 = fg.r * (0.92 - j * 0.1);
+      out.push(bone(`p${i}${j}`, [x, y, z], [x2, y2, zz], r1, r2));
+      if (j < 2) out.push(blob(`j${i}${j}`, [x2, y2 + 0.2, zz], [r2 * 1.06, r2 * 1.0, r2 * 1.04], [0, 0, 0], knuckleSkin));
+      else out.push(blob(`n${i}`, [x2 - r2 * 0.55, y2 + r2 * 0.72, zz], [r2 * 1.05, r2 * 0.22, r2 * 0.72], [0, 0, -0.12], nail));
+      ang -= 0.08 + 0.1 * curl;
+      x = x2; y = y2; z = zz;
+    });
+  });
   return (
     <group {...g}>
       <group scale={MOUSE.S} position={[0, lift * MOUSE.S, 0]}>
-        {part("palm", [-24, shellTop(-24) + 9, 1], [0, 0, -0.12], [32, 11, 27])}
-        {part("wrist", [-62, shellTop(-56) + 12, 2], [0, 0, Math.PI / 2 - 0.3], [19, 14, 17], 1.4)}
-        {fingers.map((fg, i) => (
-          <group key={i}>
-            {part(`f${i}a`, [12, shellTop(12) + fg.r * 0.9, fg.z], [0, 0, Math.PI / 2 + 0.12], [fg.r, fg.r * 1.6, fg.r], fg.len)}
-            {part(`f${i}b`, [40, shellTop(40) + fg.r * 0.8, fg.z], [0, 0, Math.PI / 2 + 0.3], [fg.r * 0.92, fg.r * 1.3, fg.r * 0.92], fg.len * 0.8)}
-          </group>
-        ))}
-        {part("thumb", [-4, 17, -33], [0.9, 0, Math.PI / 2 + 0.1], [5.2, 6.6, 5.2], 2.4)}
+        {/* the palm and the back of the hand over the rear of the shell, the heel of the hand behind it */}
+        {blob("palm", [-24, shellTop(-24) + 6.5, 0], [29, 7.5, 23], [0, 0, -0.1])}
+        {blob("back", [-8, shellTop(-8) + 6, 0.5], [15, 6, 21], [0, 0, -0.06])}
+        {blob("heel", [-45, shellTop(-45) + 5, 5], [12, 7.5, 15])}
+        {blob("pad", [-36, shellTop(-36) + 3.5, -16], [11, 6.5, 8.5])}
+        {/* the wrist and forearm, going back and up off the mouse */}
+        {bone("wrist", [-50, shellTop(-50) + 9, 2], [-80, shellTop(-56) + 22, 6], 14, 16)}
+        {bone("arm", [-78, shellTop(-56) + 23, 6], [-150, shellTop(-56) + 52, 12], 17, 20)}
+        {out}
+        {/* the thumb on the -z side: its base on the palm, two joints, the nail */}
+        {blob("thumbBase", [-20, 16, -26], [10, 8, 7.5], [0.5, 0.3, 0])}
+        {bone("thumb1", [-14, 14, -30], [0, 11.5, -34.5], 5.4, 5)}
+        {blob("thumbJ", [0, 11.6, -34.5], [5.1, 5, 5.1], [0, 0, 0], knuckleSkin)}
+        {bone("thumb2", [0, 11.5, -34.5], [11, 9.5, -34], 5, 4.4)}
+        {blob("thumbNail", [9.5, 9.8, -37.8], [3.4, 2.4, 0.9], [0, -0.1, 0], nail)}
       </group>
     </group>
   );
