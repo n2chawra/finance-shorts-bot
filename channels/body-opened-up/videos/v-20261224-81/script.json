@@ -1,0 +1,1374 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 31877,
+ "story": "everyday_reflex",
+ "shape": "the-chain",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "lofi",
+  "key": "D",
+  "bpm": 84,
+  "look": {
+   "stage": "space",
+   "header": "strip",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "65-75",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "What always sets off your hiccups? Tell me",
+ "feed_id": "2026-12-24-hiccups",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Healthy participants who got hiccups from a balloon in the upper esophagus",
+   "value": 40,
+   "unit": "percent",
+   "as_of": "2012-12-14",
+   "source": "Frontiers in Physiology",
+   "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2012.00467/full"
+  },
+  {
+   "label": "Hiccups count as persistent after this long, hours",
+   "value": 48,
+   "unit": "count",
+   "as_of": "2024-04-17",
+   "source": "Cleveland Clinic",
+   "url": "https://my.clevelandclinic.org/health/symptoms/17672-hiccups"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "cords",
+  "sec": 3.0,
+  "words": "Not a *breath*",
+  "tag": "Hiccups",
+  "angle": "question",
+  "references": [
+   {
+    "id": "8WZkCey0g5A",
+    "views": 36000000,
+    "what": "a cartoon body with the diaphragm lit and a question about hiccups"
+   }
+  ],
+  "pattern": "the reference shows the diaphragm inside a drawn body with a question; ours shows the two vocal cords snapping shut inside the glass throat"
+ },
+ "narrator": "af_heart",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Hiccups are not a gulp of air,",
+   "events": {
+    "hiccups": {
+     "word": "Hiccups"
+    },
+    "gulp": {
+     "word": "gulp"
+    },
+    "air": {
+     "word": "air"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "inside the glass figure's chest, the red dome of the diaphragm big and kicking down on its own"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "diaphragm"
+     },
+     {
+      "at": "gulp",
+      "size": "medium",
+      "on": "windpipe"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hiccups",
+      "what": "the diaphragm dome kicks down hard, the lungs above it jolt"
+     },
+     {
+      "at": "gulp",
+      "what": "a blue puff of air starts up the windpipe"
+     },
+     {
+      "at": "air",
+      "what": "the puff is crossed out with a quick stroke"
+     }
+    ],
+    "things": [
+     "diaphragm dome",
+     "lungs",
+     "windpipe",
+     "air puff"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The diaphragm kicks down, blue air streams in down the windpipe, then a red cross lands over it."
+   }
+  },
+  {
+   "id": "door",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "each one is a door slamming shut in your throat.",
+   "events": {
+    "each": {
+     "word": "each"
+    },
+    "one": {
+     "word": "one"
+    },
+    "door": {
+     "word": "door"
+    },
+    "slamming": {
+     "word": "slamming"
+    },
+    "throat": {
+     "word": "throat"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": [
+     "inside the voice box, the two vocal cords seen from above around their open gap"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cords"
+     },
+     {
+      "at": "throat",
+      "size": "medium",
+      "on": "throat"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "what": "the voice box from above: the two vocal cords wide open, air streaming up through the gap"
+     },
+     {
+      "at": "door",
+      "what": "the cords start to swing toward each other"
+     },
+     {
+      "at": "slamming",
+      "what": "they snap shut with a gold flash"
+     },
+     {
+      "at": "throat",
+      "what": "the camera eases back: the closed cords in the glass throat"
+     }
+    ],
+    "things": [
+     "vocal cords",
+     "voice box",
+     "air stream",
+     "windpipe"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The two vocal cords swing together and snap shut over the gap the air was rushing through."
+   }
+  },
+  {
+   "id": "dive",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your diaphragm, the dome of muscle under your lungs, is kicking on its own.",
+   "events": {
+    "diaphragm": {
+     "word": "diaphragm"
+    },
+    "dome": {
+     "word": "dome"
+    },
+    "muscle": {
+     "word": "muscle"
+    },
+    "lungs": {
+     "word": "lungs"
+    },
+    "kicking": {
+     "word": "kicking"
+    }
+   },
+   "params": {
+    "component": "Dive",
+    "place": [
+     "outside the whole glass figure on deep blue, then through its chest wall to the diaphragm"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "body"
+     },
+     {
+      "at": "diaphragm",
+      "size": "medium",
+      "on": "chest"
+     },
+     {
+      "at": "kicking",
+      "size": "close",
+      "on": "diaphragm"
+     }
+    ],
+    "moments": [
+     {
+      "at": "diaphragm",
+      "what": "the camera dives through the glass skin of the chest, a scale badge flips to 'chest'"
+     },
+     {
+      "at": "dome",
+      "what": "the diaphragm's dome lights warm red under the lungs"
+     },
+     {
+      "at": "muscle",
+      "what": "its muscle fibres show as stripes running up the dome"
+     },
+     {
+      "at": "lungs",
+      "what": "the two lungs above it swell with a slow breath"
+     },
+     {
+      "at": "kicking",
+      "what": "the dome jerks down on its own, the lungs jolt"
+     }
+    ],
+    "things": [
+     "glass body",
+     "chest wall",
+     "diaphragm",
+     "lungs",
+     "scale badge"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic"
+   }
+  },
+  {
+   "id": "stretch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It starts below. Eat too fast or gulp a fizzy drink, and your stomach stretches",
+   "events": {
+    "starts": {
+     "word": "starts"
+    },
+    "below": {
+     "word": "below"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "fizzy": {
+     "word": "fizzy"
+    },
+    "stomach": {
+     "word": "stomach"
+    },
+    "stretches": {
+     "word": "stretches"
+    }
+   },
+   "params": {
+    "component": "Stretch",
+    "place": [
+     "the stomach under the diaphragm, the food pipe running down into it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chest"
+     },
+     {
+      "at": "below",
+      "size": "medium",
+      "on": "stomach"
+     },
+     {
+      "at": "stretches",
+      "size": "close",
+      "on": "stomach"
+     }
+    ],
+    "moments": [
+     {
+      "at": "starts",
+      "what": "the camera slides down past the diaphragm"
+     },
+     {
+      "at": "fast",
+      "what": "bites of food drop quickly down the food pipe"
+     },
+     {
+      "at": "fizzy",
+      "what": "a stream of fizzing bubbles pours down after them"
+     },
+     {
+      "at": "stomach",
+      "what": "the stomach fills, bubbles rising inside it"
+     },
+     {
+      "at": "stretches",
+      "what": "the stomach balloons out and presses up against the diaphragm"
+     }
+    ],
+    "things": [
+     "stomach",
+     "food pipe",
+     "food bites",
+     "fizzy bubbles",
+     "diaphragm"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "Food and fizzing bubbles drop down the food pipe, the stomach swells and presses up on the diaphragm."
+   }
+  },
+  {
+   "id": "nerve",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "right against a long nerve beside it, the vagus, and it fires.",
+   "events": {
+    "against": {
+     "word": "against"
+    },
+    "long": {
+     "word": "long"
+    },
+    "nerve": {
+     "word": "nerve"
+    },
+    "vagus": {
+     "word": "vagus"
+    },
+    "fires": {
+     "word": "fires"
+    }
+   },
+   "params": {
+    "component": "Nerve",
+    "place": [
+     "along the food pipe, the vagus nerve running up beside it like a gold cable"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stomach"
+     },
+     {
+      "at": "long",
+      "size": "medium",
+      "on": "vagus"
+     },
+     {
+      "at": "fires",
+      "size": "close",
+      "on": "vagusLow"
+     }
+    ],
+    "moments": [
+     {
+      "at": "against",
+      "what": "the swollen stomach wall bulges into the nerve"
+     },
+     {
+      "at": "long",
+      "what": "the vagus nerve draws on up beside the food pipe"
+     },
+     {
+      "at": "vagus",
+      "what": "its name writes on along it"
+     },
+     {
+      "at": "fires",
+      "what": "a gold spark bursts at the pressed spot and starts up the nerve"
+     }
+    ],
+    "things": [
+     "stomach wall",
+     "vagus nerve",
+     "food pipe",
+     "gold spark"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The stretched stomach presses on the nerve beside it, and a gold spark fires at the pressed spot."
+   }
+  },
+  {
+   "id": "brain",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its signal races up your neck to a control spot at the base of your brain.",
+   "events": {
+    "signal": {
+     "word": "signal"
+    },
+    "races": {
+     "word": "races"
+    },
+    "neck": {
+     "word": "neck"
+    },
+    "spot": {
+     "word": "spot"
+    },
+    "base": {
+     "word": "base"
+    },
+    "brain": {
+     "word": "brain"
+    }
+   },
+   "params": {
+    "component": "Brain",
+    "place": [
+     "up the glass neck to the brainstem at the base of the glass head"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "neck"
+     },
+     {
+      "at": "spot",
+      "size": "close",
+      "on": "brainstem"
+     },
+     {
+      "at": "brain",
+      "size": "medium",
+      "on": "head"
+     }
+    ],
+    "moments": [
+     {
+      "at": "signal",
+      "what": "the gold spark streaks up the nerve"
+     },
+     {
+      "at": "races",
+      "what": "the camera rides with it up the neck"
+     },
+     {
+      "at": "neck",
+      "what": "it passes the voice box on its way up"
+     },
+     {
+      "at": "spot",
+      "what": "it reaches a small spot in the brainstem, which lights gold"
+     },
+     {
+      "at": "base",
+      "what": "the brainstem's spot pulses, rings spreading from it"
+     },
+     {
+      "at": "brain",
+      "what": "the camera eases back: the spot glows at the base of the glass brain"
+     }
+    ],
+    "things": [
+     "vagus nerve",
+     "gold signal",
+     "neck",
+     "brainstem",
+     "glass brain"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The gold signal travels up the nerve through the neck and lights a small control spot in the brainstem."
+   }
+  },
+  {
+   "id": "down",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That spot answers at once, down another nerve, the phrenic,",
+   "events": {
+    "answers": {
+     "word": "answers"
+    },
+    "once": {
+     "word": "once"
+    },
+    "down": {
+     "word": "down"
+    },
+    "another": {
+     "word": "another"
+    },
+    "phrenic": {
+     "word": "phrenic"
+    }
+   },
+   "params": {
+    "component": "Down",
+    "place": [
+     "from the brainstem down the other side of the neck, the phrenic nerve"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "brainstem"
+     },
+     {
+      "at": "down",
+      "size": "medium",
+      "on": "neck"
+     },
+     {
+      "at": "phrenic",
+      "size": "medium",
+      "on": "phrenic"
+     }
+    ],
+    "moments": [
+     {
+      "at": "answers",
+      "what": "the brainstem spot flashes and sends a new gold spark out"
+     },
+     {
+      "at": "once",
+      "what": "the spark drops into a second nerve"
+     },
+     {
+      "at": "down",
+      "what": "it races down the neck"
+     },
+     {
+      "at": "another",
+      "what": "the second nerve lights all the way down to the chest"
+     },
+     {
+      "at": "phrenic",
+      "what": "its name writes on beside it"
+     }
+    ],
+    "things": [
+     "brainstem",
+     "phrenic nerve",
+     "gold signal",
+     "neck"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The control spot sends a new spark down a second nerve, which lights from the neck to the chest."
+   }
+  },
+  {
+   "id": "kick",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and your diaphragm jerks down, hard.",
+   "events": {
+    "diaphragm": {
+     "word": "diaphragm"
+    },
+    "jerks": {
+     "word": "jerks"
+    },
+    "hard": {
+     "word": "hard"
+    }
+   },
+   "params": {
+    "component": "Kick",
+    "place": [
+     "the chest from the side, the diaphragm under the lungs, the phrenic nerve reaching it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chest"
+     },
+     {
+      "at": "jerks",
+      "size": "close",
+      "on": "diaphragm"
+     },
+     {
+      "at": "hard",
+      "size": "medium",
+      "on": "chest"
+     }
+    ],
+    "moments": [
+     {
+      "at": "diaphragm",
+      "what": "the spark reaches the dome, which flashes gold"
+     },
+     {
+      "at": "jerks",
+      "what": "the dome snaps down and flattens, the lungs above it yanked open"
+     },
+     {
+      "at": "hard",
+      "what": "a shake runs through the glass chest"
+     }
+    ],
+    "things": [
+     "diaphragm",
+     "lungs",
+     "phrenic nerve",
+     "glass chest"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The spark reaches the diaphragm, the dome snaps down flat and the lungs above it are pulled open."
+   }
+  },
+  {
+   "id": "rush",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So air rushes in, a breath you never asked for.",
+   "events": {
+    "air": {
+     "word": "air"
+    },
+    "rushes": {
+     "word": "rushes"
+    },
+    "breath": {
+     "word": "breath"
+    },
+    "asked": {
+     "word": "asked"
+    }
+   },
+   "params": {
+    "component": "Rush",
+    "place": [
+     "the windpipe from the mouth down into the lungs, cool blue air streaming down it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "windpipe"
+     },
+     {
+      "at": "rushes",
+      "size": "close",
+      "on": "cords"
+     },
+     {
+      "at": "breath",
+      "size": "medium",
+      "on": "lungs"
+     }
+    ],
+    "moments": [
+     {
+      "at": "air",
+      "what": "blue air streams in at the mouth"
+     },
+     {
+      "at": "rushes",
+      "what": "it races down the windpipe in a stream of dots, pouring through the open gap between the vocal cords"
+     },
+     {
+      "at": "breath",
+      "what": "it spreads into the lungs, which swell"
+     },
+     {
+      "at": "asked",
+      "what": "the camera settles on the lungs filling"
+     }
+    ],
+    "things": [
+     "windpipe",
+     "blue air",
+     "vocal cords",
+     "lungs"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "Blue air streams in at the mouth, down through the open vocal cords and into the swelling lungs: a breath nobody asked for."
+   }
+  },
+  {
+   "id": "cords",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But where is the hic? Your vocal cords, atop your windpipe, snap shut to stop it,",
+   "events": {
+    "where": {
+     "word": "where"
+    },
+    "vocal": {
+     "word": "vocal"
+    },
+    "cords": {
+     "word": "cords"
+    },
+    "windpipe": {
+     "word": "windpipe"
+    },
+    "snap": {
+     "word": "snap"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "stop": {
+     "word": "stop"
+    }
+   },
+   "params": {
+    "component": "Cords",
+    "place": [
+     "inside the voice box, the two vocal cords seen from above, air rushing past"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cords"
+     },
+     {
+      "at": "windpipe",
+      "size": "medium",
+      "on": "larynx"
+     },
+     {
+      "at": "snap",
+      "size": "close",
+      "on": "cords"
+     }
+    ],
+    "moments": [
+     {
+      "at": "where",
+      "what": "the air stream slows to slow motion, a 'slow motion' badge on"
+     },
+     {
+      "at": "vocal",
+      "what": "the two pale cords light at the edges of the gap"
+     },
+     {
+      "at": "cords",
+      "what": "their names write on"
+     },
+     {
+      "at": "windpipe",
+      "what": "the camera eases back: the voice box on top of the windpipe"
+     },
+     {
+      "at": "snap",
+      "what": "the cords swing toward each other"
+     },
+     {
+      "at": "shut",
+      "what": "they close with a gold flash, the gap gone"
+     },
+     {
+      "at": "stop",
+      "what": "the air stream below them stalls against the closed gap"
+     }
+    ],
+    "things": [
+     "vocal cords",
+     "voice box",
+     "windpipe",
+     "air stream",
+     "slow motion badge"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "In slow motion the two vocal cords swing toward each other and close the gap the air was rushing through."
+   }
+  },
+  {
+   "id": "slam",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and the rushing air hits a closed door. That slam is the hic.",
+   "events": {
+    "rushing": {
+     "word": "rushing"
+    },
+    "closed": {
+     "word": "closed"
+    },
+    "door": {
+     "word": "door"
+    },
+    "slam": {
+     "word": "slam"
+    },
+    "hic": {
+     "word": "hic"
+    }
+   },
+   "params": {
+    "component": "Slam",
+    "place": [
+     "just under the closed vocal cords, the air piling up against them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "under"
+     },
+     {
+      "at": "slam",
+      "size": "close",
+      "on": "cords"
+     },
+     {
+      "at": "hic",
+      "size": "medium",
+      "on": "throat"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rushing",
+      "what": "the blue dots crash up against the closed cords"
+     },
+     {
+      "at": "closed",
+      "what": "they pile up and bounce back"
+     },
+     {
+      "at": "door",
+      "what": "the cords hold shut, bulging a little"
+     },
+     {
+      "at": "slam",
+      "what": "a shock ring bursts out from them"
+     },
+     {
+      "at": "hic",
+      "what": "a sound wave pops out of the glass throat, the whole chest jolts"
+     }
+    ],
+    "things": [
+     "closed vocal cords",
+     "blue air dots",
+     "shock ring",
+     "sound wave"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The rushing air crashes into the closed vocal cords, piles up and a sound wave bursts out of the throat."
+   }
+  },
+  {
+   "id": "again",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Then it fires again, and again, a reflex left over from before you were born. What for? Nobody is sure.",
+   "events": {
+    "fires": {
+     "word": "fires"
+    },
+    "again": {
+     "word": "again"
+    },
+    "again2": {
+     "word": "again",
+     "nth": 2
+    },
+    "reflex": {
+     "word": "reflex"
+    },
+    "born": {
+     "word": "born"
+    },
+    "what": {
+     "word": "What"
+    },
+    "nobody": {
+     "word": "Nobody"
+    },
+    "sure": {
+     "word": "sure"
+    },
+    "left": {
+     "word": "left"
+    }
+   },
+   "params": {
+    "component": "Again",
+    "place": [
+     "the whole glass figure side on, the loop drawn: stomach, nerve, brainstem, nerve, diaphragm"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "torso"
+     },
+     {
+      "at": "again2",
+      "size": "wide",
+      "on": "body"
+     },
+     {
+      "at": "left",
+      "size": "wide",
+      "on": "torso"
+     },
+     {
+      "at": "nobody",
+      "size": "medium",
+      "on": "head"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fires",
+      "what": "the whole path lights as one gold loop from the stomach up to the brain and down to the diaphragm, a spark runs round it, the diaphragm kicks"
+     },
+     {
+      "at": "again",
+      "what": "another spark runs round, another kick"
+     },
+     {
+      "at": "again2",
+      "what": "a third, faster"
+     },
+     {
+      "at": "reflex",
+      "what": "a small glass tag on the loop writes on: 'reflex'"
+     },
+     {
+      "at": "left",
+      "what": "the diaphragm gives one more, smaller kick and the loop's spark slows"
+     },
+     {
+      "at": "born",
+      "what": "a second line writes on under it: 'since before birth'"
+     },
+     {
+      "at": "what",
+      "what": "a question mark lights at the middle of the loop"
+     },
+     {
+      "at": "nobody",
+      "what": "the question mark holds, unanswered"
+     },
+     {
+      "at": "sure",
+      "what": "the loop fades to a dim, unlit ring around the question mark"
+     }
+    ],
+    "things": [
+     "gold loop",
+     "glass body",
+     "diaphragm",
+     "question mark"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic; Frontiers in Neuroscience 2020 review: hiccupping is a physiologic occurrence during intrauterine life, a primitive reflex suppressed in the adult; Frontiers in Physiology 2012: the functional role of hiccough is not clear",
+    "shows": "A spark runs round the loop from the stomach to the brain and down to the diaphragm, and the diaphragm kicks each time."
+   }
+  },
+  {
+   "id": "balloon",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Yet a lab can switch it on: one study blew up a tiny balloon at the top of the food pipe,",
+   "events": {
+    "lab": {
+     "word": "lab"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "study": {
+     "word": "study"
+    },
+    "blew": {
+     "word": "blew"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "balloon": {
+     "word": "balloon"
+    },
+    "top": {
+     "word": "top"
+    }
+   },
+   "params": {
+    "component": "Balloon",
+    "place": [
+     "the top of the food pipe behind the windpipe, cut open, a tiny balloon inside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "neck"
+     },
+     {
+      "at": "balloon",
+      "size": "close",
+      "on": "esoTop"
+     },
+     {
+      "at": "top",
+      "size": "medium",
+      "on": "neck"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lab",
+      "what": "the loop dims, the neck in view"
+     },
+     {
+      "at": "switch",
+      "what": "a switch flips on a lab tag beside the neck"
+     },
+     {
+      "at": "study",
+      "what": "the food pipe opens in a cut-away"
+     },
+     {
+      "at": "blew",
+      "what": "a tiny deflated balloon slides down into it"
+     },
+     {
+      "at": "balloon",
+      "what": "it settles at the top of the food pipe and starts to swell"
+     },
+     {
+      "at": "top",
+      "what": "it inflates, stretching the pipe's wall, and the nerve beside it sparks gold"
+     }
+    ],
+    "things": [
+     "food pipe",
+     "tiny balloon",
+     "lab tag",
+     "vagus nerve"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "A tiny balloon slides into the top of the food pipe, inflates and stretches its wall, and the nerve beside it sparks."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "and hiccups started in {fact1} of the healthy people tested. Just a stretch, no food.",
+   "events": {
+    "hiccups": {
+     "word": "hiccups"
+    },
+    "started": {
+     "word": "started"
+    },
+    "healthy": {
+     "word": "healthy"
+    },
+    "people": {
+     "word": "people"
+    },
+    "tested": {
+     "word": "tested"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "just": {
+     "word": "Just"
+    },
+    "in": {
+     "word": "in"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "a row of ten small glass figures on deep blue, each with a tiny balloon glowing in its throat"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "healthy",
+      "size": "medium",
+      "on": "board"
+     },
+     {
+      "at": "tested",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hiccups",
+      "what": "the first glass figure's diaphragm kicks and it jolts"
+     },
+     {
+      "at": "started",
+      "what": "three more jolt one after another, their throats flashing gold"
+     },
+     {
+      "at": "in",
+      "what": "the lab board above the rows switches on, its counter at zero"
+     },
+     {
+      "at": "healthy",
+      "what": "the counter on the lab board counts up to the share"
+     },
+     {
+      "at": "people",
+      "what": "the four hiccuping figures glow warm red, the other six stay calm blue"
+     },
+     {
+      "at": "tested",
+      "what": "the four keep jolting in time"
+     },
+     {
+      "at": "just",
+      "what": "the tiny balloons in all ten throats light up yellow"
+     },
+     {
+      "at": "stretch",
+      "what": "the balloons in the four throats pulse, the stomachs below them empty"
+     }
+    ],
+    "things": [
+     "ten glass figures",
+     "tiny balloons",
+     "lab board counter",
+     "glowing diaphragms"
+    ],
+    "fig": {
+     "share": "{fact1}"
+    },
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "Ten glass figures each have a balloon in the throat; four of them start jolting with hiccups and the board counts up to the share."
+   }
+  },
+  {
+   "id": "doctor",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Most bouts stop on their own; one lasting past {fact2} hours is worth a doctor's look.",
+   "events": {
+    "most": {
+     "word": "most"
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "lasting": {
+     "word": "lasting"
+    },
+    "past": {
+     "word": "past"
+    },
+    "doctor's": {
+     "word": "doctor's"
+    },
+    "worth": {
+     "word": "worth"
+    }
+   },
+   "params": {
+    "component": "Doctor",
+    "place": [
+     "one glass figure, a clock face on a glass panel beside its chest"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "torso"
+     },
+     {
+      "at": "lasting",
+      "size": "medium",
+      "on": "clock"
+     },
+     {
+      "at": "doctor's",
+      "size": "medium",
+      "on": "torso"
+     }
+    ],
+    "moments": [
+     {
+      "at": "most",
+      "what": "the diaphragm's kicks slow down"
+     },
+     {
+      "at": "stop",
+      "what": "they stop, the dome rests in a calm breath"
+     },
+     {
+      "at": "lasting",
+      "what": "a clock panel beside the chest sweeps its hand round"
+     },
+     {
+      "at": "past",
+      "what": "its counter shows the hours"
+     },
+     {
+      "at": "worth",
+      "what": "the clock's hand stops on the mark and the panel's ring turns calm green"
+     },
+     {
+      "at": "doctor's",
+      "what": "a calm plus sign lights on the panel"
+     }
+    ],
+    "things": [
+     "glass figure",
+     "clock panel",
+     "hours counter",
+     "diaphragm",
+     "plus sign"
+    ],
+    "fig": {
+     "hours": "{fact2}"
+    },
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "What always sets off yours? Tell me, before that door slams again.",
+   "events": {
+    "sets": {
+     "word": "sets"
+    },
+    "yours": {
+     "word": "yours"
+    },
+    "tell": {
+     "word": "Tell"
+    },
+    "door": {
+     "word": "door"
+    },
+    "slams": {
+     "word": "slams"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back inside the glass chest from the hook, the diaphragm under the lungs"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chest"
+     },
+     {
+      "at": "door",
+      "size": "close",
+      "on": "diaphragm"
+     },
+     {
+      "at": "slams",
+      "size": "close",
+      "on": "cords"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sets",
+      "what": "a fizzy drink, a fast bite and sudden excitement float up as small tags beside the stomach"
+     },
+     {
+      "at": "yours",
+      "what": "the tags pulse, one by one"
+     },
+     {
+      "at": "tell",
+      "what": "the camera glides back into the chest"
+     },
+     {
+      "at": "door",
+      "what": "the dome tenses and kicks down, as in the first frame"
+     },
+     {
+      "at": "slams",
+      "what": "the vocal cords snap shut with the gold flash of the hook"
+     },
+     {
+      "at": "again",
+      "what": "the camera holds on the closed cords, the loop into frame 0"
+     }
+    ],
+    "things": [
+     "diaphragm",
+     "lungs",
+     "stomach",
+     "vocal cords",
+     "trigger tags"
+    ],
+    "fig": {},
+    "ref": "Cleveland Clinic (hiccups) and Frontiers in Neuroscience 2020 review: irritation of the vagus or phrenic nerve, a hiccup centre in the brainstem, the phrenic nerve fires, the diaphragm contracts and air rushes in, the glottis (the gap between the vocal cords) closes about a split second later, making the hic",
+    "shows": "The diaphragm kicks down again and the vocal cords snap shut, exactly as the video began."
+   }
+  }
+ ]
+}
