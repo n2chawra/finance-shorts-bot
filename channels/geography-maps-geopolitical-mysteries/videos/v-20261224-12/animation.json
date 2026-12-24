@@ -1,0 +1,98 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "Russia's cave-in is a colour change and a modest shrink, not yet a big event",
+    "the tiny country is only a ? beside India"
+   ],
+   "changed": "camera now fills the frame (no empty sky, no map rim); India swells in its flag, Russia caves from true size on 'land', ? beside India"
+  },
+  {
+   "id": "india",
+   "before": 5,
+   "score": 6,
+   "problems": [
+    "India's swell 0.75 to 1 is small next to the hook",
+    "crowd dots over the Himalayas too small to read on a phone"
+   ],
+   "changed": "framed close on India in its flag, duplicate plate removed (the counting sign carries the figure), sign moved off the source line"
+  },
+  {
+   "id": "china",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "Russia caving in reads only as a thinner blue band under the ruler"
+   ],
+   "changed": "China balloons in its flag on 'balloons', clutter (?, ring, second plate, extra glow) removed, ruler kept inside the frame, Russia caves further"
+  },
+  {
+   "id": "russia",
+   "before": 3,
+   "score": 6,
+   "problems": [
+    "the shrink is a band narrowing at the top third; China and India still take most of the frame"
+   ],
+   "changed": "camera stays on Russia instead of leaving for Moscow's west; Russia traced in its flag shrinks from 0.55 to its population size inside its dashed outline; sign and ring moved apart"
+  },
+  {
+   "id": "empty",
+   "before": 3,
+   "score": 6,
+   "problems": [
+    "Australia's plate covers its shrunken shape",
+    "the whip from Canada to Australia passes India in a flash (flagged jerk at 2.0 s, on the word)"
+   ],
+   "changed": "Canada framed whole and caving in, then Australia filling the frame and shrinking to a speck in its ghost outline"
+  },
+  {
+   "id": "who",
+   "before": 3,
+   "score": 7,
+   "problems": [
+    "the three flown-in countries crowd the Nigeria plate a little"
+   ],
+   "changed": "new 'beside' act: shrunk Russia, Canada and Australia fly in at their table sizes beside the grown Nigeria on their words; ? leaves on 'African'; off-screen plates no longer hang on stems"
+  },
+  {
+   "id": "west",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "western Europe's swell is many small reddish shapes; only Germany and the UK carry flags"
+   ],
+   "changed": "USA shrinks in its flag under its dashed outline, Europe framed close as it swells, Germany and UK in their flags"
+  },
+  {
+   "id": "bangladesh",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "the closing pull-back is a big zoom (flagged at 5.0 s, on 'Ganges')"
+   ],
+   "changed": "? sits on the delta and lifts on 'Bangladesh', which swells in its flag with its plate; Russia's shrunken sliver ringed on 'Russia'"
+  },
+  {
+   "id": "loop",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "the reset is a fade of every resize at once, little else happens"
+   ],
+   "changed": "camera ends on the hook's exact first frame with India bulging in its flag again"
+  }
+ ],
+ "rounds": 6,
+ "means": [
+  3.9,
+  4.8,
+  5.3,
+  5.6,
+  6.0,
+  6.2
+ ],
+ "summary": "Every beat was framed too wide (top 40% empty sky, map rim visible, plates on stems to off-screen countries). Sized.tsx now keeps the camera on the map (minimum scale, polar overshoot limit), the map is drawn without its rim (new additive WorldMap rim prop), plates only for countries in frame, resized subjects painted in their flags (new additive SizedBy flags prop), a 'beside' act for the Nigeria comparison and a leaving '?'. Still basic: the Russia shrink and the Europe swell are colour-and-size changes on flat shapes; the kit has no piece for a country visibly 'emptying' (people leaving, land fading)."
+}
