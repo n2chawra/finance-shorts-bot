@@ -2,36 +2,47 @@
   "agent": "studio",
   "day": "2026-12-24",
   "startedAt": "2026-12-24T04:09:20Z",
-  "finishedAt": "2026-12-24T04:13:05Z",
-  "summary": "No long video made. Elimination is the only long format the rules allow now and its maths is still only on an unmerged branch; the open world-rule topic (coastline) is refused by check-plan. Saturday 26 Dec has no long video waiting.",
-  "decision": "blocked",
-  "why": "state --format long said video (1 of 2 for upload week 52, backlog 0) with next_up.picks empty and gap.formats = long_elimination. Number check on main refuses the `elimination` maths kind (it is only on branch claude/factbook-tables-1797229635, unmerged since 2026-12-14), so no elimination topic, old or newly researched, can be computed. Studio never changes code, so the branch is the owner's to merge.",
+  "finishedAt": "2026-12-24T05:54:05Z",
+  "summary": "Shipped L-20261224-11 'If Your Country Is Too Low, It's Deleted. Only 1 Survives' (4:56, elimination, 50 directed beats): a floor rises through seven rounds over the Factbook's mean elevation of 161 countries, and Tajikistan is the last one dry. Before that the owner had the elimination maths merged into main, with a guard so it can't be left behind again.",
+  "decision": "acted",
+  "why": "The first pass of this run was blocked: elimination was the only long format the rules allowed and its maths was only on an unmerged branch. The owner then asked to merge it, stop it happening again and make the video. The branch's two commits are on main (one conflict in renderer/models/maths.py resolved by keeping both roundness and elimination), ship now refuses while shared code is uncommitted, and a test fails if a shipped script uses a maths kind main lacks.",
   "findings": [
     {
-      "title": "World rule can't step in this time",
-      "detail": "A draft plan for 2026-12-08-sized-by-coastline failed check-plan on five rules: long_world_rule was told in the last video, the topic is 0.75 similar to L-20261221-11 within 60 days, the title opening 'what if every' was just used, the music genre repeats, and the story is crowded (10 same-story videos in 7 days, median 13 views). The draft was removed; no id was used."
+      "title": "Fact review failed once, then passed",
+      "detail": "All 161 table values matched the Factbook copy. Five lines were reworded: 'the few without a figure' (some striped places do have one), Bosnia 'next door' to Greece, 'the Pamir fills almost all' of Tajikistan, Jamaica named as a low coast, and Lesotho 'above the clouds' (now its sourced fact: the highest low point of any country)."
     },
     {
-      "title": "Filling the feed would not help",
-      "detail": "The gap asks for a long_elimination topic. Two already wait with their tables (too-low-deleted, most-neighbours-deleted); a third would need the same missing maths, so none was researched."
+      "title": "QA failed once, then passed twice",
+      "detail": "Round 1: in two map beats the camera took the short way round the date line and left the board (empty ocean for about 4 s each). Fixed in the video's own map code. Round 3 followed one more fix: the big counter rolled to 1 while two countries were still in."
     },
     {
-      "title": "The fix is small",
-      "detail": "On a throwaway copy of today's main the branch's first commit applies cleanly and the second conflicts only in renderer/models/maths.py, where main added `roundness` at the same place as `elimination`: keep both."
+      "title": "The voice rounds four-digit figures",
+      "detail": "The shared voice says 1,996 m as 'about two thousand' and 2,988 m as 'about three thousand', which in this video would equal the floor each one misses. The script avoids speaking those two values (the screen shows them exactly). Improver: an option to speak a figure exactly would help near-miss stories."
+    },
+    {
+      "title": "Five places with a Factbook figure sit out",
+      "detail": "Taiwan, Kosovo, Western Sahara, Greenland and Puerto Rico have a mean elevation in the Factbook but are not in Scout's table of UN members, so they are striped with the places that sit out; the video says 'the rest sit out'. None would change the winner."
+    },
+    {
+      "title": "Thumbnail reference sheet couldn't run",
+      "detail": "www.youtube.com and i.ytimg.com are blocked here, so the three covers were designed from the family's known pattern and this channel's best long cover. Pick B 'Even Nepal sinks' 8/10; A 'Last one dry' 7; C 'America deleted' 7. QA agreed with B."
     }
   ],
   "changes": [
     {
-      "title": "Owner notification raised to critical",
-      "detail": "merge-factbook-fix now says Saturday's long slot is empty and gives the merge steps; a push notification was sent too.",
-      "branch": "agent/studio/2026-12-24/geography-maps-geopolitical-mysteries"
+      "title": "Elimination maths and Factbook tables are on main",
+      "detail": "The two commits of claude/factbook-tables-1797229635, plus a ship check for uncommitted shared code (generator/run.py shared_code_left_behind) and renderer/tests/test_shipped_maths_kinds.py. Both elimination topics are 'new' again; the neighbours topic is next for this format."
+    },
+    {
+      "title": "Long video L-20261224-11 shipped",
+      "detail": "Six scene components of its own (height ladder, board, shore, levelling, highland, summit), three thumbnails, manifest on main, mp4 on branch media/L-20261224-11 for the release workflow."
     }
   ],
   "nextCheck": "2026-12-25",
   "links": [
     {
-      "label": "Notifications",
-      "url": "channels/geography-maps-geopolitical-mysteries/notifications/studio.json"
+      "label": "Video",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261224-11/manifest.json"
     }
   ]
 }
