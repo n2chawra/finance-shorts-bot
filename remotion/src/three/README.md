@@ -444,6 +444,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    pulse, and carry a bright bead tail to tip, for an invisible push (current on a pillar, water pressure, a load, wind);
    red a load, blue water, green what resists; `label` from params. Stills in `StudyPiecesSheet4`.
 
+8z3. **Harrier** — `Harrier.tsx` (2026-12-24, for v-20261224-21): `Harrier` (a Harrier jump jet in metres: lofted fuselage with seams,
+   radome and pitot, intake cheeks with blow-in doors, bubble canopy with pilot, shoulder wing with anhedral, ailerons, flaps and a fence,
+   outrigger pods and wheels, fin and rudder, anhedral tailplane, bicycle gear, four swivelling Pegasus nozzles with vanes and lift-air
+   columns, nose, tail and wingtip reaction-control valves with puffs, and an x-ray mode showing the engine, the butterfly bleed valve,
+   the four reaction-control ducts and air dots flowing in them); helpers `HAR`, `harrierPoint`, `ductAt`, `nozzleMouth`, `DUCTS`;
+   places and effects `Puff`, `LiftJet`, `DesertPad`, `SandRing`, `SandGust`, `HarrierCockpit` (panel, stick, pedals, throttle,
+   nozzle lever and dial).
+
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
   value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:
