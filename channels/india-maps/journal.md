@@ -28,3 +28,4 @@
 2026-12-21 waited: strict since today (im-claim-hook-2 stopped by the owner), so no challenger, no mix change; desert set stays out of the rotation; week of 14 Dec 9 Shorts, median 1,038 views, 0.634 stayed. Re-check 2026-12-28.
 2026-12-22 waited: no weekly-loop or category work because formats.json is strict (owner, 2026-12-21); fixed two recurring number-check notes (directed params before the number check, a moment with no `at`) at their source in shared code. Re-check 2026-12-23.
 2026-12-23 waited: no weekly-loop or category work because formats.json is strict (owner, 2026-12-21); fixed three recurring notes at their source (Hindi event word counted 0 times before a danda, sfx kind and model score routed to a fix in the failures report and checklist). Re-check 2026-12-24.
+2026-12-24 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules. Shared fix tonight: map labels keep in frame (flat kit). Re-check 2026-12-25.
