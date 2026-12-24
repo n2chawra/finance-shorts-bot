@@ -75,3 +75,4 @@ export * from "./Chinook";
 export * from "./Dslr";
 export * from "./Unified";
 export * from "./TableSaw";
+export * from "./Body";
