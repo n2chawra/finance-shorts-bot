@@ -92,3 +92,9 @@ test("a channel's own buffer notice is not read back as an outside critical prob
   const h = health(base({ queuedShorts: 9, critical: outsideCritical([open[0]!], "c") }));
   assert.equal(h.color, "green");
 });
+
+test("a Facebook-only channel has no buffer alarm", () => {
+  const h = health(base({ queuedShorts: 0, shortsPostedPerDay: 1, facebookOnly: true, weeks: [] }));
+  assert.deepEqual(h.notices, []);
+  assert.notEqual(h.color, "red");
+});

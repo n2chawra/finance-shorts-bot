@@ -178,3 +178,14 @@ test("a fix closes a note even when an agent it was handed to never answered (20
   assert.equal(s.addressed, true);
   assert.doesNotMatch(s.response, /waiting/);
 });
+
+test("a Facebook-only channel exports its Reels without an Upload", async () => {
+  const { facebookOnlyVideos } = await import("../lib/agents-sync.ts");
+  const { NO_REEL } = await import("../lib/facebook-export.ts");
+  const row = (id: string, style: object) => ({ id, format: "short", templateId: "short_story", hookStyle: null, title: id, durationSec: 70, style, createdAt: new Date("2026-12-24T17:00:00Z"), topic: { category: "heart" } });
+  const p = { video: { findMany: async () => [row("a", {}), row("b", { facebook: { postedAt: "2026-12-26T01:53:00.000Z" } }), row("c", {})] } };
+  const out = await facebookOnlyVideos(p as never, new Map([["a", { ...NO_REEL, fbPlays: 900, fbPostedAt: "2026-12-25T01:53:00.000Z" }]]));
+  assert.deepEqual(out.map((v) => v.publishAt), ["2026-12-25T01:53:00.000Z", "2026-12-26T01:53:00.000Z", "2026-12-24T17:00:00.000Z"]);
+  assert.equal(out[0]!.fbPlays, 900);
+  assert.ok(out.every((v) => v.views === null && v.fbPostedAt === v.publishAt));
+});

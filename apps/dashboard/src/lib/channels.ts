@@ -30,6 +30,11 @@ export const ChannelSettingsSchema = z.object({
   /** the Facebook Page's image posts and Stories (workers/social.ts); unset = on */
   socialPosts: z.boolean(),
   socialStories: z.boolean(),
+  /** posts to its Facebook Page and never to YouTube (owner, 2026-12-24) */
+  facebookOnly: z.boolean(),
+  /** a fixed IST start for its video run, and whether it gets the weekly reviewer (unset = the plan's own) */
+  videoRunTime: time,
+  reviewer: z.boolean(),
 }).partial();
 export type ChannelSettings = z.infer<typeof ChannelSettingsSchema>;
 
@@ -146,3 +151,21 @@ export function slugify(s: string): string {
 /** The cookie value if it's a valid slug (and, given the live channels, one of them), else the default channel. */
 export const channelFromCookie = (v: string | undefined | null, live?: ReadonlySet<string>): string =>
   (v && SLUG.test(v) && (!live || live.has(v)) ? v : DEFAULT_CHANNEL);
+
+/**
+ * What Launch sets, or why it can't. A Facebook-only channel (owner, 2026-12-24: "directly live") starts from any setup stage
+ * with no verdict, samples or YouTube sign-in, on its own counts; every other channel needs its approved samples and sign-in.
+ */
+export function launchPlan(row: { status: string; settings: unknown; signedIn: boolean }): { shortsPerDay: number; longPerWeek: number; setup: Record<string, unknown>; note: string } | { error: string } {
+  const stored = (row.settings ?? {}) as { setup?: unknown };
+  const setup = SetupSchema.safeParse(stored.setup);
+  const own = ChannelSettingsSchema.safeParse(stored).data ?? {};
+  if (own.facebookOnly) {
+    if (!["setup", "review"].includes(row.status)) return { error: `This channel is already ${row.status}` };
+    return { shortsPerDay: own.dailyVideoTarget ?? 1, longPerWeek: own.longPerWeek ?? 0, setup: setup.data ?? { verdict: null, decision: null }, note: "the first Reel goes out at the Page's next time" };
+  }
+  const approved = setup.success ? setup.data.review?.approved : null;
+  if (!setup.success || setup.data.stage !== "review" || !approved) return { error: "Approve the samples on the Launch review first" };
+  if (!row.signedIn) return { error: "Connect YouTube first: the channel has no sign-in yet" };
+  return { shortsPerDay: approved.shortsPerDay, longPerWeek: approved.longPerWeek, setup: setup.data, note: "the approved samples go out first" };
+}

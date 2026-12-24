@@ -304,14 +304,37 @@ export async function applyTemplateDecisions(prisma: PrismaClient, root: string)
 type Style = { palette?: string; genre?: string; bpm?: number; voice?: string | null; experiments?: Record<string, string>;
   thumbs?: { file: string; angle: string | null; layout?: string | null }[]; thumbTest?: { winner: string; at: string } };
 
+/** metrics/videos.json for a Facebook-only channel (owner, 2026-12-24): its videos have no Upload, so `publishAt` is when the
+ * Reel went up, the fb* keys hold the numbers and every YouTube number is null, never 0 (0 would read as a flop). */
+export async function facebookOnlyVideos(prisma: PrismaClient, reels: Map<string, FbFields>) {
+  const rows = await prisma.video.findMany({
+    where: { status: "published", deletedAt: null }, orderBy: { createdAt: "asc" },
+    select: { id: true, format: true, templateId: true, hookStyle: true, title: true, durationSec: true, style: true, createdAt: true, topic: { select: { category: true } } },
+  });
+  return rows.map((v) => {
+    const style = (v.style ?? {}) as Style & { facebook?: { postedAt?: string } };
+    const at = new Date(reels.get(v.id)?.fbPostedAt ?? style.facebook?.postedAt ?? v.createdAt);
+    const publishAt = (Number.isNaN(at.getTime()) ? v.createdAt : at).toISOString();
+    return {
+      id: v.id, format: v.format, template: v.templateId, category: v.topic.category, hookStyle: v.hookStyle, title: v.title,
+      palette: style.palette ?? null, genre: style.genre ?? null, bpm: style.bpm ?? null, voice: style.voice ?? null, durationSec: v.durationSec,
+      experiments: style.experiments ?? {}, publishAt, manual: false,
+      views48h: null, views7d: null, avgViewPct: null, views: null, likes: null, subsGained: null, views48hLive: null, hookHold: null,
+      analyticsViews: null, engagedViews: null, stayed: null, endHold: null, heldAfterHook: null,
+      thumbAngles: [], thumbWinner: null, thumbLayouts: [], thumbWinnerLayout: null,
+      ...(reels.get(v.id) ?? NO_REEL), fbPostedAt: publishAt,
+    };
+  });
+}
+
 /**
  * metrics/videos.json, analytics.json, runs.json, decisions.json and feedback.json. Returns true when a file changed.
  * `full: false` leaves videos.json and analytics.json as they are: they read every published video with its daily
  * stats, curves and comments, and only change when stats.yml brings new numbers (which runs ingest itself). Ingest
  * runs ~50 times a day on pushes; doing them every time was most of its Supabase egress (2026-11-23).
  */
-export async function exportMetrics(prisma: PrismaClient, root: string, now = new Date(), full = true, analytics = full): Promise<boolean> {
-  const published = !full ? [] : await prisma.video.findMany({
+export async function exportMetrics(prisma: PrismaClient, root: string, now = new Date(), full = true, analytics = full, facebookOnly = false): Promise<boolean> {
+  const published = !full || facebookOnly ? [] : await prisma.video.findMany({
     where: { status: "published", deletedAt: null, upload: { isNot: null } },
     // the upload's curves other than `retention` are never read here (~0.5 MB a run; Supabase egress 2026-12-14)
     include: { topic: { select: { category: true } }, upload: { omit: { relRetention: true, drops: true, launch: true }, include: { stats: true } } },
@@ -325,7 +348,7 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
   // each video's Facebook Reel numbers (2026-12-23, so topic scoring can count both platforms): one statement a channel
   const reels = !full ? new Map<string, FbFields>() : await facebookNumbers(prisma, currentChannel(root), now)
     .catch((e: unknown) => { console.log(`::warning::Facebook Reel numbers unreadable, the fb fields are left empty: ${e instanceof Error ? e.message : e}`); return new Map<string, FbFields>(); });
-  const videos = published.map((v) => {
+  const videos = full && facebookOnly ? await facebookOnlyVideos(prisma, reels) : published.map((v) => {
     const u = v.upload!;
     const style = (v.style ?? {}) as Style;
     const byDay = new Map(u.stats.map((s) => [s.day.toISOString().slice(0, 10), s]));

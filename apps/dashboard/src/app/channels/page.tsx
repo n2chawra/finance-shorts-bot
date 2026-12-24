@@ -233,7 +233,7 @@ const DAILY_UPLOADS = 100, UPLOAD_STOP = 95, READ_UNITS = 700, COVER_UNITS = 50,
 
 /** YouTube quota a day across the live channels: upload calls on a peak day (Shorts + a long video) and the units pool. */
 function QuotaLine({ channels, platform }: { channels: Channel[]; platform?: { dailyVideoTarget: number; longPerWeek: number } }) {
-  const live = channels.filter((c) => c.status === "active");
+  const live = channels.filter((c) => c.status === "active" && !c.settings.facebookOnly);
   const perChannel = live.map((c) => ({ perDay: c.settings.dailyVideoTarget ?? platform?.dailyVideoTarget ?? 3, perWeek: c.settings.longPerWeek ?? platform?.longPerWeek ?? 0 }));
   const uploads = perChannel.reduce((a, c) => a + c.perDay + (c.perWeek > 0 ? 1 : 0), 0);
   const units = READ_UNITS + perChannel.reduce((a, c) => a + (c.perDay + c.perWeek / 7) * COVER_UNITS, 0);
@@ -278,14 +278,16 @@ function ChannelCard({ c, current }: { c: Channel; current: boolean }) {
   const [times, setTimes] = useState((c.settings.uploadTimes ?? platform?.uploadTimes ?? []).join(", "));
   const run = (body: Parameters<typeof patch.mutate>[0], ok: string) => patch.mutate(body, { onSuccess: () => toast(ok), onError: (e) => toast(e.message, "error") });
   const live = c.status === "active" || c.status === "paused";
+  const fbOnly = c.settings.facebookOnly === true;
+  const launch = useLaunchChannel();
 
   return (
     <div id={c.id} className="scroll-mt-20">
     <Card icon={Tv} accent={current ? "lime" : "surface"} title={<span className="flex flex-wrap items-center gap-2">{c.name}<Badge tone={s.tone} dot>{s.label}</Badge>{current && <Badge tone="brand">Showing</Badge>}</span>}
       description={c.health && c.status !== "setup" ? <span className="flex items-center gap-1.5"><HealthDot color={c.health.color} />{c.health.reason}{c.health.usageShare != null ? ` · ${Math.round(c.health.usageShare * 100)}% of the week's routine time` : ""}</span> : s.why}
       action={!current && <Button size="sm" onClick={() => switchTo(c.id)}>Show this channel</Button>}>
-      {c.setup && c.status === "setup" && <SetupPanel c={c} />}
-      {c.setup && c.status === "setup" && ["samples", "review"].includes(c.setup.stage) && <ReviewPanel c={c} />}
+      {c.setup && c.status === "setup" && !fbOnly && <SetupPanel c={c} />}
+      {c.setup && c.status === "setup" && !fbOnly && ["samples", "review"].includes(c.setup.stage) && <ReviewPanel c={c} />}
       <dl className="grid grid-cols-3 gap-3 text-[12.5px]">
         <div><dt className="text-muted">Ready to upload</dt><dd className="mt-0.5 text-[18px] font-semibold tabular-nums">{fmtN(c.counts.queued)}</dd></div>
         <div><dt className="text-muted">Published</dt><dd className="mt-0.5 text-[18px] font-semibold tabular-nums">{fmtN(c.counts.published)}</dd></div>
@@ -294,8 +296,8 @@ function ChannelCard({ c, current }: { c: Channel; current: boolean }) {
 
       <div className="mt-5 grid gap-4 border-t border-line pt-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <span className="text-[12.5px] font-medium text-ink2">YouTube</span>
-          <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[12.5px] font-medium text-ink2">{fbOnly ? "Posts to" : "YouTube"}</span>
+          {fbOnly ? <div><Badge tone="info">Facebook only</Badge></div> : <div className="flex flex-wrap items-center gap-2">
             {c.connected
               ? <Badge tone="good" icon={MonitorPlay}>{c.youtubeChannelId ? "Connected" : "Connected (sign-in secret)"}</Badge>
               : <Badge tone="neutral" icon={MonitorPlay}>Not connected</Badge>}
@@ -307,7 +309,7 @@ function ChannelCard({ c, current }: { c: Channel; current: boolean }) {
                 <ExternalLink aria-hidden className="size-4" />Open
               </a>
             )}
-          </div>
+          </div>}
         </div>
 
         <div className="flex flex-col gap-2">
@@ -315,7 +317,11 @@ function ChannelCard({ c, current }: { c: Channel; current: boolean }) {
           <div className="flex flex-wrap items-center gap-2">
             {c.status === "active" && <Button size="sm" icon={CirclePause} disabled={patch.isPending} onClick={() => run({ id: c.id, status: "paused" }, `${c.name} paused`)}>Pause</Button>}
             {c.status === "paused" && <Button size="sm" tone="primary" icon={CirclePlay} disabled={patch.isPending} onClick={() => run({ id: c.id, status: "active" }, `${c.name} resumed`)}>Resume</Button>}
-            {!live && <span className="text-[12.5px] text-muted">Starts with Launch, after its samples are reviewed.</span>}
+            {fbOnly && c.status === "setup" && (
+              <Button size="sm" tone="primary" icon={Rocket} disabled={launch.isPending}
+                onClick={() => launch.mutate(c.id, { onSuccess: () => toast(`${c.name} is live`), onError: (e) => toast(e.message, "error") })}>Launch</Button>
+            )}
+            {!live && !fbOnly && <span className="text-[12.5px] text-muted">Starts with Launch, after its samples are reviewed.</span>}
             {c.status === "setup" && !c.connected && (
               <Button size="sm" disabled={remove.isPending}
                 onClick={() => { if (window.confirm(`Remove "${c.name}" (${c.id})? This can't be undone.`)) remove.mutate(c.id, { onSuccess: () => toast(`${c.name} removed`), onError: (e) => toast(e.message, "error") }); }}>
@@ -341,7 +347,7 @@ function ChannelCard({ c, current }: { c: Channel; current: boolean }) {
           <span className="text-[11.5px] text-muted">Each upload uses 1 of YouTube&apos;s 100 uploads a day (shared by all channels) and 50 of its 10,000 other units.</span>
         </div>
 
-        <form className="flex flex-col gap-2" onSubmit={(e) => {
+        {!fbOnly && <form className="flex flex-col gap-2" onSubmit={(e) => {
           e.preventDefault();
           const list = times.split(/[,\s]+/).filter(Boolean);
           run({ id: c.id, settings: { uploadTimes: list } }, `${c.name}: upload times saved`);
@@ -352,7 +358,7 @@ function ChannelCard({ c, current }: { c: Channel; current: boolean }) {
             <Button size="sm" type="submit" disabled={patch.isPending}>Save</Button>
           </div>
           <span className="text-[11.5px] text-muted">Keep different channels at least 20 minutes apart.</span>
-        </form>
+        </form>}
 
         {perWeek > 0 && <LongSlots c={c} run={run} pending={patch.isPending} platformTimes={platform?.longUploadTimes} platformDays={platform?.longUploadDays} perWeek={perWeek} />}
       </div>

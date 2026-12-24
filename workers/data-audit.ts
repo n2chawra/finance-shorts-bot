@@ -20,7 +20,7 @@ import { z } from "zod";
 import { audit, persistent, type DashVideo, type Issue, type YtVideo } from "./lib/data-audit.ts";
 import { notify, resolveOthers } from "./lib/notify.ts";
 import { accessToken, videoInfo } from "./lib/youtube.ts";
-import { CHANNEL_ONE, cpath, layout } from "./lib/channels.ts";
+import { CHANNEL_ONE, cpath, layout, isFacebookOnly } from "./lib/channels.ts";
 import { activeChannels, tokenOf } from "./lib/channel-auth.ts";
 import { COST, QuotaKeeper } from "./lib/quota.ts";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
@@ -150,6 +150,7 @@ async function main(): Promise<void> {
     const store = (await import(pathToFileURL(STORE).href)) as Store;
     const quota = await QuotaKeeper.load(prisma);
     for (const ch of await activeChannels(prisma, true)) {
+      if (isFacebookOnly(ch.settings)) continue;   // nothing on YouTube to compare with
       if (!existsSync(path.join(ROOT, "channels", ch.id)) && ch.id !== layout().default) {
         console.log(`::notice::${ch.id} has no channel folder yet: skipped.`);
         continue;

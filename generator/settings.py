@@ -35,7 +35,8 @@ DEFAULTS: dict = {
 
 # what a channel may set for itself (workers/lib/channel-auth.ts CHANNEL_KEYS); the rest is platform-wide
 CHANNEL_KEYS = ("uploadTimes", "trendUploadTimes", "shortEveryDays", "dailyVideoTarget", "longUploadTimes", "longUploadDays",
-                "longPerWeek", "longBacklogCap", "backlogCap", "lengthMinSec", "lengthMaxSec", "longLengthMinSec", "longLengthMaxSec", "disclaimer", "uploadsPaused", "generationPaused")
+                "longPerWeek", "longBacklogCap", "backlogCap", "lengthMinSec", "lengthMaxSec", "longLengthMinSec", "longLengthMaxSec", "disclaimer", "uploadsPaused", "generationPaused",
+                "facebookOnly", "videoRunTime", "reviewer")
 
 
 def pack_lengths(root: Path = ROOT) -> dict:
@@ -52,6 +53,27 @@ def pack_lengths(root: Path = ROOT) -> dict:
         if isinstance(r, list) and len(r) == 2:
             out[lo], out[hi] = int(r[0]), int(r[1])
     return out
+
+
+def facebook_only(root: Path = ROOT) -> bool:
+    """Whether the current channel posts only to its Facebook Page, never to YouTube (Channel.settings.facebookOnly)."""
+    from .channels import current   # late: channels reads the layout file
+    f = root / "config" / "channels.json"
+    try:
+        entry = json.loads(f.read_text(encoding="utf-8")).get("channels", {}).get(current()) if f.is_file() else None
+    except ValueError:
+        return False
+    return ((entry or {}).get("settings") or {}).get("facebookOnly") is True
+
+
+def _day_cut(run_time: object) -> list[str]:
+    """Where a channel with a fixed video run changes day: 30 minutes before it. The run makes the new day's video;
+    until the next one, the spare run finds that day's video made, or makes it when it is missing."""
+    if not isinstance(run_time, str) or ":" not in run_time:
+        return []
+    h, m = run_time.split(":")
+    cut = (int(h) * 60 + int(m) - 30) % 1440
+    return [f"{cut // 60:02d}:{cut % 60:02d}"]
 
 
 def load(root: Path = ROOT) -> dict:
@@ -72,6 +94,9 @@ def load(root: Path = ROOT) -> dict:
             for k in ("backlog", "backlogByFormat"):
                 if k in entry:
                     out[k] = entry[k]
+            if out.get("facebookOnly") is True:
+                # no YouTube slots: the platform's would ask for a Short each. `slotDays` ends its day (run.py)
+                out.update(uploadTimes=[], trendUploadTimes=[], slotDays=_day_cut(out.get("videoRunTime")))
             out["channelStatus"] = entry.get("status", "active")
             out["channelStage"] = (entry.get("setup") or {}).get("stage")
             if out["channelStatus"] != "active":

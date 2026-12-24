@@ -266,6 +266,10 @@ next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer 
 (from a cloud session through a `social/<day>/…` branch and `release-social.yml`) and commits `channels/<slug>/social/<day>.json`; `workers/social.ts` posts what is
 `passed`. Agents never edit these files (`scripts/guard.py`).
 
+**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`): `Channel.settings.facebookOnly` true. It launches from any setup
+stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
+and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.
+
 **Long videos** (owner, 2026-12-24): a Page with `long: true` in `config/facebook.json` (The Why Atlas, A Billion Switches)
 gets each long video as soon as it is ready, whatever its YouTube status: `facebook-long.yml` every hour (`workers/facebook-long-due.ts`
 lists what is due from the last 14 days, `workers/facebook-long.ts` posts it with its cover; three tries, then it stops).

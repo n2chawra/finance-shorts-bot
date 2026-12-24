@@ -110,11 +110,13 @@ export async function getPortfolio(): Promise<Portfolio> {
 
     const pick = <T,>(k: string, d: T): T => (own[k] ?? plat[k] ?? d) as T;
     const uploadsPaused = Boolean(pick("uploadsPaused", false));
+    // a Facebook-only channel has no YouTube slots; the platform's would all read "missed"
+    const uploadTimes = own.facebookOnly === true ? [] : pick<string[]>("uploadTimes", []);
     const backlog = { short: count("queued", "short"), long: count("queued", "long") };
     const up = upcoming.find((u) => u.channelId === ch.id);
     let nextUpload: PortfolioChannel["nextUpload"] = up ? { at: up.publishAt.toISOString(), kind: "scheduled", title: up.title, format: up.format } : null;
     if (!nextUpload && live && !uploadsPaused && backlog.short > 0) {
-      const at = upcomingSlots(now, pick<string[]>("uploadTimes", []), 1)[0];
+      const at = upcomingSlots(now, uploadTimes, 1)[0];
       if (at) nextUpload = { at: new Date(at).toISOString(), kind: "slot", title: null, format: "short" };
     }
 
@@ -132,7 +134,7 @@ export async function getPortfolio(): Promise<Portfolio> {
 
     if (live) {
       const ups = todays.filter((u) => u.channelId === ch.id).map((u) => ({ publishAt: u.publishAt.getTime(), state: u.state, youtubeId: u.youtubeId, title: u.title, format: u.format, views: u.views }));
-      const slots = todaySlots(now, { uploadTimes: pick<string[]>("uploadTimes", []), longUploadTimes: pick<string[]>("longUploadTimes", []), longUploadDays: pick<number[]>("longUploadDays", []), uploadsPaused, live }, ups);
+      const slots = todaySlots(now, { uploadTimes, longUploadTimes: own.facebookOnly === true ? [] : pick<string[]>("longUploadTimes", []), longUploadDays: pick<number[]>("longUploadDays", []), uploadsPaused, live }, ups);
       const v24 = last24.find((r) => r.channelId === ch.id);
       today.push({ channelId: ch.id, views24h: v24 ? Number(v24.views) : null, slots });
     }

@@ -6,7 +6,7 @@
  */
 import type { Channel, PrismaClient } from "@prisma/client";
 
-import { liveInRepo } from "./channels.ts";
+import { facebookOnlyChannels, liveInRepo } from "./channels.ts";
 
 /** What a stats job needs of a channel: its sign-in (lib/channel-auth.ts `tokenOf`) and a name for the log. */
 export type StatsChannel = Pick<Channel, "id" | "name" | "refreshTokenEnc">;
@@ -18,6 +18,8 @@ export type StatsChannel = Pick<Channel, "id" | "name" | "refreshTokenEnc">;
  */
 export async function statsChannels(prisma: PrismaClient, stampKey?: (channelId: string) => string): Promise<StatsChannel[]> {
   const channels = liveInRepo(await prisma.channel.findMany({ where: { status: { in: ["active", "paused"] } }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, refreshTokenEnc: true } }));
+  const facebookOnly = facebookOnlyChannels();   // nothing on YouTube to read
+  for (let i = channels.length - 1; i >= 0; i--) if (facebookOnly.has(channels[i]!.id)) channels.splice(i, 1);
   if (!stampKey) return channels;
   const stamps = await prisma.setting.findMany({ where: { key: { in: channels.map((c) => stampKey(c.id)) } } });
   const at = new Map(stamps.map((r) => [r.key, typeof r.value === "string" ? r.value : null]));

@@ -207,3 +207,32 @@ def test_shown_only_keeps_an_unseen_short_out_of_reach_on_youtube_alone(tmp_path
     m = topicfit.model(entries, tmp_path, "2026-12-23")
     assert "scale=local" not in m["values"] and all(r["id"] != "lost" for r in m["rows"])
     assert "borders" not in topics.context(entries, tmp_path)["categories"]
+
+
+def reel(i, plays, day=15, **extra):
+    at = f"2026-12-{day:02d}T01:53:00Z"
+    return {"id": f"v{i}", "format": "short", "views": None, "views48h": None, "publishAt": at, "fbPostedAt": at,
+            "fbPlays": plays, "fbPlays48h": plays, **extra}
+
+
+def test_a_facebook_only_channel_is_read_on_facebook_alone_from_its_first_reel():
+    vids = [reel(0, 1000), reel(1, 4000), reel(2, 400), reel(3, 20)]
+    b = results.base(vids, NOW, fb_only=True)
+    assert b["two"] and b["weights"] == {"youtube": 0.0, "facebook": 1.0}
+    assert [results.verdict(v, b) for v in vids] == ["normal", "hit", "normal", "not shown"]
+    assert results.equivalent_views(vids[1], b) > 3500 and results.equivalent_views(vids[3], b) is None
+    fresh = results.base([reel(0, None)], NOW, fb_only=True)
+    assert results.verdict(reel(0, None), fresh) == "not shown" and not results._in(reel(0, None), fresh)
+
+
+def test_facebook_only_settings_have_no_youtube_slots_and_their_own_day(tmp_path, monkeypatch):
+    from generator import channels, history, settings
+    monkeypatch.setattr(channels, "current", lambda *a, **k: "body")
+    (tmp_path / "config").mkdir()
+    own = {"facebookOnly": True, "videoRunTime": "20:30", "dailyVideoTarget": 1}
+    (tmp_path / "config" / "channels.json").write_text(json.dumps({"channels": {"body": {"status": "active", "settings": own}}}))
+    s = settings.load(tmp_path)
+    assert settings.facebook_only(tmp_path) and s["uploadTimes"] == [] and s["slotDays"] == ["20:00"]
+    day = lambda t: history.slot_day(t, s["slotDays"])   # noqa: E731
+    made, spare, tonight = "2026-12-25T22:10:00+05:30", "2026-12-26T09:07:00+05:30", "2026-12-26T20:30:00+05:30"
+    assert day(made) == day(spare) == "2026-12-26" and day(tonight) == "2026-12-27"

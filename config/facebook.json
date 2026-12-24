@@ -1,5 +1,5 @@
 {
-  "_comment": "Facebook Pages that get each channel's Shorts as Reels (workers/facebook.ts, .github/workflows/facebook.yml). Times are IST. Page tokens live in the FB_PAGE_TOKENS secret (npm run fb-token). `long`: the channel's long videos go to the Page too, each as soon as it is ready (workers/facebook-long-due.ts, facebook-long.yml, hourly). `social`: image posts and Stories (workers/social.ts, docs/plans/facebook-posts.md); a time before 09:00 belongs to the next calendar date.",
+  "_comment": "Facebook Pages that get each channel's Shorts as Reels (workers/facebook.ts, .github/workflows/facebook.yml). Times are IST. Page tokens live in the FB_PAGE_TOKENS secret (npm run fb-token). `long`: the channel's long videos go to the Page too, each as soon as it is ready (workers/facebook-long-due.ts, facebook-long.yml, hourly). `facebookOnly`: only tells `npm run routines -- --add` about a channel config/channels.json has no settings for yet; the switch itself is Channel.settings.facebookOnly. `social`: image posts and Stories (workers/social.ts, docs/plans/facebook-posts.md); a time before 09:00 belongs to the next calendar date.",
   "graphVersion": "v27.0",
   "appId": "1122134430829012",
   "pages": {
@@ -106,6 +106,14 @@
           "answer": "07:30"
         }
       }
+    },
+    "body-opened-up": {
+      "pageId": "1522677554265459",
+      "name": "Body Opened Up",
+      "facebookOnly": true,
+      "times": [
+        "07:00"
+      ]
     }
   }
 }

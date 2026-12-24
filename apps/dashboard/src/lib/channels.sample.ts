@@ -101,7 +101,9 @@ export async function reviewChannel(id: string, a: import("./channels").ReviewAc
 
 export async function launchChannel(id: string): Promise<Channel | { error: string }> {
   const c = channels.find((x) => x.id === id);
-  if (!c?.setup?.review?.approved) return { error: "Approve the samples on the Launch review first" };
+  if (!c) return { error: "No such channel" };
+  if (c.settings.facebookOnly) return Object.assign(c, { status: "active" as const, setup: c.setup ? { ...c.setup, stage: "launched" as const } : null });
+  if (!c.setup?.review?.approved) return { error: "Approve the samples on the Launch review first" };
   if (!c.connected) return { error: "Connect YouTube first: the channel has no sign-in yet" };
   c.status = "active";
   c.setup = { ...c.setup, stage: "launched" };

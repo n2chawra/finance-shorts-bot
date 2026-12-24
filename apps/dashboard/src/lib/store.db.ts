@@ -254,6 +254,8 @@ export async function videoAction(id: string, action: VideoAction, reason?: stri
     return { ok: true };
   }
   if ((await getSettings()).uploadsPaused) return { ok: false, error: "Uploads are paused" };
+  const own = await prismaAll.channel.findUnique({ where: { id: v.channelId }, select: { settings: true } });
+  if ((own?.settings as { facebookOnly?: boolean } | null)?.facebookOnly === true) return { ok: false, error: "This channel posts to Facebook only: its next Reel takes the first video in the queue" };
   // the publisher picks up pending uploads on its next run, which the dispatch below starts
   await prisma.$transaction([
     prisma.video.update({ where: { id }, data: uploadNow() }),

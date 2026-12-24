@@ -13,6 +13,7 @@ one result:
 - **weights**: each platform's share of the channel's views of the last `WEIGHT_DAYS` days; a platform with
   `MIN_MEASURED` shown videos never counts under `WEIGHT_FLOOR`. Facebook counts from `MIN_MEASURED` shown Reels;
   before that the channel is 100% YouTube and every reader of this module gets exactly the old YouTube numbers.
+- A **Facebook-only channel** (Channel.settings.facebookOnly) is read on Facebook alone from its first Reel.
 - **combined**: the weighted mean over the platforms that showed it; shown on neither, None.
 - **verdict**: `hit` when strong on either platform, `flop` only when weak on every platform that showed it,
   `not shown`, else `normal`.
@@ -30,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .channels import cpath
-from .settings import ROOT
+from .settings import ROOT, facebook_only
 
 PLATFORMS = ("youtube", "facebook")
 YT_MIN_SHOWN = 150      # views: under this YouTube never took the Short past its first handful of viewers (our Shorts
@@ -94,7 +95,8 @@ def unseen_on_youtube(video: dict) -> bool:
     return x is not None and x < YT_MIN_SHOWN
 
 
-def base(videos: list[dict], now: datetime | None = None, fmt: str | None = "short", strict: bool = False) -> dict:
+def base(videos: list[dict], now: datetime | None = None, fmt: str | None = "short", strict: bool = False,
+         fb_only: bool = False) -> dict:
     """The channel's own yardstick: each platform's median, the Page's share and follower rates, how many videos each
     platform showed, and the platform weights. `two` is True once Facebook counts. `strict` (channel.json
     `topics.shownOnly`) applies the not-shown rule to `equivalent_views` on YouTube alone too."""
@@ -102,13 +104,16 @@ def base(videos: list[dict], now: datetime | None = None, fmt: str | None = "sho
     vids = [v for v in videos if isinstance(v, dict) and (fmt is None or v.get("format", "short") == fmt)]
     nums = {p: [x for v in vids if (x := number(v, p, now)) is not None] for p in PLATFORMS}
     measured = {p: sum(1 for v in vids if shown(v, p, now)) for p in PLATFORMS}
-    two = measured["facebook"] >= MIN_MEASURED
+    two = fb_only or measured["facebook"] >= MIN_MEASURED
     reels = [v for v in vids if shown(v, "facebook", now) and (_num(v.get("fbPlays")) or number(v, "facebook", now))]
     plays = sum(_num(v.get("fbPlays")) or number(v, "facebook", now) or 0.0 for v in reels)
     rates = {k: (sum(_num(v.get(key)) or 0.0 for v in reels) / plays if plays else None)
              for k, key in (("shares", "fbShares"), ("followers", "fbFollowers"))}
     weights = {"youtube": 1.0, "facebook": 0.0}
-    if two:
+    if fb_only:
+        weights = {"youtube": 0.0, "facebook": 1.0}
+        nums["youtube"], measured["youtube"] = [], 0
+    elif two:
         def total(days: int | None) -> dict[str, float]:
             cut = now - timedelta(days=days) if days else None
             inside = [v for v in vids if cut is None or ((d := _when(v.get("publishAt"))) is not None and d >= cut)]
@@ -124,7 +129,7 @@ def base(videos: list[dict], now: datetime | None = None, fmt: str | None = "sho
             share = max(lo, min(hi, share))
             weights = {"youtube": round(1.0 - share, 3), "facebook": round(share, 3)}
     return {"median": {p: statistics.median(nums[p]) if nums[p] else None for p in PLATFORMS},
-            "measured": measured, "weights": weights, "two": two, "strict": bool(strict), "rates": rates,
+            "measured": measured, "weights": weights, "two": two, "strict": bool(strict), "fb_only": fb_only, "rates": rates,
             "now": now.isoformat()}
 
 
@@ -132,7 +137,8 @@ def channel_base(root: Path = ROOT, videos: list[dict] | None = None, fmt: str |
                  now: datetime | None = None) -> dict:
     """`base` for the active channel, with its `topics.shownOnly` rule."""
     from . import topics
-    return base(load(root) if videos is None else videos, now, fmt, strict=topics.rules(root).get("shownOnly") is True)
+    return base(load(root) if videos is None else videos, now, fmt, strict=topics.rules(root).get("shownOnly") is True,
+                fb_only=facebook_only(root))
 
 
 def _now(b: dict) -> datetime:
@@ -254,12 +260,13 @@ def table(root: Path = ROOT, days: int = 14, now: datetime | None = None) -> dic
     cut = now - timedelta(days=days)
     rows = []
     for v in vids:
-        d = _when(v.get("publishAt"))
+        at = v.get("publishAt") or v.get("fbPostedAt")
+        d = _when(at)
         if d is None or d < cut or d > now:
             continue
         rs, c = per_platform(v, b), combined(v, b)
         rows.append({"id": v["id"], "feed_id": feed.get(v["id"]), "title": v.get("title") or title.get(v["id"]),
-                     "publishAt": v.get("publishAt"),
+                     "publishAt": at,
                      "youtube48h": number(v, "youtube", now), "facebookPlays": number(v, "facebook", now),
                      "shares": _num(v.get("fbShares")), "followers": _num(v.get("fbFollowers")),
                      "youtube": round(rs["youtube"], 2) if "youtube" in rs else None,
@@ -282,7 +289,7 @@ def table(root: Path = ROOT, days: int = 14, now: datetime | None = None) -> dic
 def _in(video: dict, b: dict) -> bool:
     """Whether any platform that counts for the channel has the video's number yet."""
     now = _now(b)
-    return any(number(video, p, now) is not None for p in PLATFORMS if p == "youtube" or b.get("two"))
+    return any(number(video, p, now) is not None for p in PLATFORMS if (b.get("two") if p == "facebook" else not b.get("fb_only")))
 
 
 def main(argv: list[str] | None = None) -> int:

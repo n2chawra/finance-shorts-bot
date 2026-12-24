@@ -21,7 +21,7 @@ import { FeedTopic, MAX_SEARCHES, type Verdict, dueTopics, judge, promoTopics, q
 import { youtubeClientConfigured } from "./lib/uploads.ts";
 import { tokenOf } from "./lib/channel-auth.ts";
 import { accessToken } from "./lib/youtube.ts";
-import { allChannels, crel, layout } from "./lib/channels.ts";
+import { allChannels, crel, layout, isFacebookOnly } from "./lib/channels.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const API = "https://www.googleapis.com/youtube/v3";
@@ -44,8 +44,8 @@ const readJson = (rel: string) => {
 };
 
 function activeChannels(): string[] {
-  const entries = (readJson("config/channels.json")?.channels ?? {}) as Record<string, { status?: string }>;
-  return allChannels(ROOT).filter((s) => entries[s]?.status === "active");
+  const entries = (readJson("config/channels.json")?.channels ?? {}) as Record<string, { status?: string; settings?: unknown }>;
+  return allChannels(ROOT).filter((s) => entries[s]?.status === "active" && !isFacebookOnly(entries[s]?.settings));
 }
 
 /** A channel's open topics from both feeds (ids are unique across them), and the feed ids its videos used. */

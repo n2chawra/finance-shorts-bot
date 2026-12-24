@@ -92,9 +92,11 @@ def shorts(root: Path = ROOT, now: datetime | None = None) -> list[dict]:
         if views is None:
             views = _num(a.get("views"))
         if views is None:
+            views = _num(v.get("fbPlays"))   # a Facebook-only channel's Reel
+        if views is None:
             continue
         out.append({"id": v["id"], "story": variety.story_of(h) if h else None, "publishAt": when.isoformat(),
-                    "views": views, "likes": _num(v.get("likes")), "shares": _num(a.get("shares")),
+                    "views": views, "likes": _num(v.get("likes") if v.get("likes") is not None else v.get("fbLikes")), "shares": _num(a.get("shares")) if a else _num(v.get("fbShares")),
                     "stayed": _num(a.get("engagedRatio")) if a.get("engagedRatio") is not None else _num(v.get("stayed")),
                     "vsSimilar": _num(a.get("vsSimilarLength"))})
     return sorted(out, key=lambda r: r["publishAt"])

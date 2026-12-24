@@ -32,6 +32,8 @@ export function loadConfig(root: string): FbConfig {
 
 /** A slot passed this long ago without a post is still filled (GitHub starts cron runs late). */
 export const CATCH_UP_MS = 3 * 3_600_000;
+/** A Facebook-only channel's one Reel a day may be up to this late: the spare run (09:07) makes a missing one before noon. */
+export const FB_ONLY_CATCH_UP_MS = 13 * 3_600_000;
 /** Facebook takes Reels of 3 to 90 seconds. */
 export const MAX_REEL_SEC = 90;
 export const MAX_TRIES = 3;
@@ -40,12 +42,12 @@ export const LONG_DAYS = 14;
 export const longPages = (cfg: FbConfig): string[] => Object.entries(cfg.pages).filter(([, p]) => p.long).map(([slug]) => slug);
 
 /** The slot keys (`YYYY-MM-DD HH:MM` IST) that have passed in the last CATCH_UP_MS. */
-export function dueSlots(times: string[], now: Date): string[] {
+export function dueSlots(times: string[], now: Date, catchUpMs = CATCH_UP_MS): string[] {
   const out: string[] = [];
-  for (const day of new Set([istDay(new Date(now.getTime() - CATCH_UP_MS)), istDay(now)])) {
+  for (const day of new Set([istDay(new Date(now.getTime() - catchUpMs)), istDay(now)])) {
     for (const t of times) {
       const at = istSlot(day, t).getTime();
-      if (at <= now.getTime() && now.getTime() - at < CATCH_UP_MS) out.push(`${day} ${t}`);
+      if (at <= now.getTime() && now.getTime() - at < catchUpMs) out.push(`${day} ${t}`);
     }
   }
   return out;
@@ -56,6 +58,20 @@ export function caption(meta: { title: string; description: string }): string {
   const body = meta.description.replace(/#Shorts\b\s?/g, "").trim();
   return `${meta.title}\n\n${body}`.slice(0, 2200);
 }
+
+/** A Facebook-only channel's caption: title, description without YouTube links or "subscribe" sentences, then the
+ * disclaimer and hashtags, which a long description never pushes out. */
+export function pageCaption(v: { title: string; description: string; tags: string[] }, disclaimer: string): string {
+  const body = v.description.replaceAll(disclaimer, "").split("\n")
+    .map((l) => l.split(/(?<=[.!?])\s+/).filter((s) => !/youtu\.?be|subscribe|#shorts\b/i.test(s)).join(" ").trimEnd())
+    .join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  const tags = [...new Set(v.tags.map((t) => t.replace(/^#/, "").replace(/\s+/g, "")))].filter((t) => t && !/^(shorts|subscribe|youtube.*)$/i.test(t));
+  const tail = [disclaimer.trim(), tags.map((t) => `#${t}`).join(" ")].filter(Boolean).join("\n\n");
+  return `${`${v.title}\n\n${body}`.trim().slice(0, 2198 - tail.length).trimEnd()}\n\n${tail}`;
+}
+
+/** An error of the Page or its token (expired, no permission, rate limit), not of the video: trying another won't help. */
+export const isPageFault = (why: string): boolean => /\(code (4|10|17|32|102|190|200|341|368)\)/.test(why);
 
 export type FbStyle = { postId?: string; slot?: string; postedAt?: string; manual?: boolean; tries?: number; error?: string };
 export const fbOf = (style: unknown): FbStyle => ((style ?? {}) as { facebook?: FbStyle }).facebook ?? {};
@@ -68,6 +84,20 @@ export async function mark(prisma: PrismaClient, id: string, fb: FbStyle): Promi
     UPDATE "Video" SET style = jsonb_set(style, '{facebook}',
       (CASE WHEN jsonb_typeof(style->'facebook') = 'object' THEN (style->'facebook') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(fb)}::jsonb)
     WHERE id = ${id}`;
+}
+
+/** A Facebook-only channel's Reel is out: recorded like `mark`, and the video is published and leaves the queue (no publish
+ * job does that for it; 30 posted ones left `queued` would stop generation at the backlog cap). */
+export async function markPublished(prisma: PrismaClient, id: string, fb: FbStyle): Promise<void> {
+  await prisma.$executeRaw`
+    UPDATE "Video" SET status = 'published', "queuePosition" = NULL, "pickedAt" = NULL, "failReason" = NULL, style = jsonb_set(style, '{facebook}',
+      (CASE WHEN jsonb_typeof(style->'facebook') = 'object' THEN (style->'facebook') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(fb)}::jsonb)
+    WHERE id = ${id}`;
+}
+
+/** A Facebook-only channel's video that can't go out leaves the queue as `rejected` (ingest would queue a `failed` one again). */
+export async function setAside(prisma: PrismaClient, id: string, why: string): Promise<void> {
+  await prisma.$executeRaw`UPDATE "Video" SET status = 'rejected', "queuePosition" = NULL, "pickedAt" = NULL, "failReason" = ${`Facebook: ${why}`.slice(0, 500)} WHERE id = ${id}`;
 }
 
 /** Graph API call; POST bodies carry the token so it never lands in a URL or a log. */

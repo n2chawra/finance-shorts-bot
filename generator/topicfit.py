@@ -29,7 +29,7 @@ from pathlib import Path
 
 from . import facets as F
 from .channels import cpath
-from .settings import ROOT
+from .settings import ROOT, facebook_only
 
 OUT = "improvement/analysis/topic-fit.json"           # channels/<slug>/analysis/topic-fit.json
 MARKET = "improvement/research/facets-market.json"   # channels/<slug>/research/facets-market.json
@@ -72,6 +72,8 @@ def learns_reach(root: Path = ROOT, kind: str | None = None) -> bool:
     """Whether the active channel's topic fit learns from views: channel.json `topics.reach`, else REACH_VOCABS."""
     from . import topics
     r = topics.rules(root).get("reach")
+    if facebook_only(root):   # plays are the only result it has: no stayed to watch or % viewed
+        return True
     return r if isinstance(r, bool) else (kind or F.kind_of(root)) in REACH_VOCABS
 
 

@@ -31,6 +31,9 @@ story, hook, title shape, topic, upload hour, palette, music, voice and length: 
 performs on this channel, and your proposals should start from it.
 
 ## 0a. Topic post-mortem (every run, before anything about new topics; owner, 2026-12-23)
+
+A channel with `facebookOnly: true` (its `settings` in `config/channels.json`) has no YouTube numbers: judge by
+`generator.results`, which reads its Reels alone. YouTube is only where you check demand.
 You are judged on the topics you picked, on **both platforms**: the Shorts also go out as Facebook Reels and often do
 better there, so YouTube alone misreads them.
 ```

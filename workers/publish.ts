@@ -33,7 +33,7 @@ import { refreshPublished, youtubeClientConfigured } from "./lib/uploads.ts";
 import { TOKEN_FIX, notify, resolve, type Notice } from "./lib/notify.ts";
 import { TokenError, accessToken, setThumbnail, uploadVideo } from "./lib/youtube.ts";
 import { coverFile, isPermissionRefusal, missingCovers, type CoverMiss } from "./lib/cover.ts";
-import { CHANNEL_ONE, channelPack, disclaimerOf, videoFile } from "./lib/channels.ts";
+import { CHANNEL_ONE, channelPack, disclaimerOf, videoFile, isFacebookOnly } from "./lib/channels.ts";
 import { activeChannels, channelSettings, tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
 import { COST, QuotaKeeper } from "./lib/quota.ts";
 
@@ -120,6 +120,7 @@ async function main(): Promise<void> {
         // Shorts that only promote the channel's long videos go out after their long (lib/publishing.ts pickPromo)
         promoOnly: channelPack(ch.id).promoOnly };
       console.log(`== ${ch.name} (${ch.id})`);
+      if (isFacebookOnly(ch.settings)) { console.log("Facebook only: never uploaded to YouTube."); continue; }
       try {
         await publishChannel(prisma, run, tokenOf(ch));
       } catch (e) {

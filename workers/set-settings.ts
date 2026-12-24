@@ -15,7 +15,7 @@
  */
 import type { PrismaClient } from "@prisma/client";
 
-import { CHANNEL_KEYS, channelSettings } from "./lib/channel-auth.ts";
+import { CHANNEL_KEYS, FACEBOOK_KEYS, FacebookKeysSchema, channelSettings } from "./lib/channel-auth.ts";
 import { DEFAULT_SETTINGS, type Settings, SettingsSchema } from "./lib/settings.ts";
 import { newPrisma } from "./lib/db.ts";
 
@@ -38,9 +38,10 @@ export function applyPatch(stored: Record<string, unknown>, patch: Patch): { nex
  * schema refuses (checked over the platform settings, as channelSettings reads it). */
 export function applyChannelPatch(base: Settings, stored: Record<string, unknown>, patch: Patch): Record<string, unknown> {
   for (const key of Object.keys(patch)) {
-    if (!(CHANNEL_KEYS as readonly string[]).includes(key)) throw new Error(`${key} is not a channel setting (${CHANNEL_KEYS.join(", ")})`);
+    if (!([...CHANNEL_KEYS, ...FACEBOOK_KEYS] as readonly string[]).includes(key)) throw new Error(`${key} is not a channel setting (${CHANNEL_KEYS.join(", ")})`);
   }
-  const next = { ...stored, ...patch };
+  const next: Record<string, unknown> = { ...stored, ...patch };
+  FacebookKeysSchema.parse(next);
   SettingsSchema.parse({ ...base, ...Object.fromEntries(CHANNEL_KEYS.filter((k) => k in next).map((k) => [k, next[k]])) });
   return next;
 }

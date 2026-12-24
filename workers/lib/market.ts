@@ -3,6 +3,7 @@
  * themselves: routines never hold credentials). Pure helpers; workers/market.ts does the fetching.
  */
 import { z } from "zod";
+import { isFacebookOnly } from "./channels.ts";
 
 /** Reference thumbnails per open long topic (thumbRefs in config/market.json; see dueTopics below). */
 export const ThumbRefsConfig = z.object({
@@ -50,9 +51,9 @@ export function searchCost(cfg: MarketConfig): number {
   return cfg.queries.length * new Set([cfg.regionCode, ...cfg.regions]).size;
 }
 
-/** Channels the market scan covers (config/channels.json `channels`): active or paused, and still in the repo. */
-export function marketChannels(entries: Record<string, { status?: string }>, inRepo: string[]): string[] {
-  const live = new Set(Object.entries(entries).filter(([, c]) => c.status === "active" || c.status === "paused").map(([id]) => id));
+/** Channels the market scan covers (config/channels.json `channels`): active or paused, not Facebook only, and still in the repo. */
+export function marketChannels(entries: Record<string, { status?: string; settings?: unknown }>, inRepo: string[]): string[] {
+  const live = new Set(Object.entries(entries).filter(([, c]) => (c.status === "active" || c.status === "paused") && !isFacebookOnly(c.settings)).map(([id]) => id));
   return inRepo.filter((s) => live.has(s));
 }
 

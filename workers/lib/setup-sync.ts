@@ -9,7 +9,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { Prisma, PrismaClient } from "@prisma/client";
-import { z } from "zod";
+import { z } from "zod";
+import { isFacebookOnly } from "./channels.ts";
 
 export const STAGES = ["scanning", "verdict", "research", "build", "samples", "review", "launched", "stopped"] as const;
 type Stage = (typeof STAGES)[number];
@@ -34,6 +35,7 @@ export function nextStage(current: Stage | undefined, fromRepo: Stage, decided: 
 export async function syncSetups(prisma: PrismaClient, root: string): Promise<string[]> {
   const changed: string[] = [];
   for (const ch of await prisma.channel.findMany({ where: { status: "setup" } })) {
+    if (isFacebookOnly(ch.settings)) continue;   // it goes live straight from Launch: no scan, verdict or review (owner, 2026-12-24)
     const dir = path.join(root, "channels", ch.id);
     const setupFile = path.join(dir, "setup.json"), verdictFile = path.join(dir, "research", "verdict.json");
     const repo = existsSync(setupFile) ? SetupFile.safeParse(JSON.parse(readFileSync(setupFile, "utf8"))) : null;

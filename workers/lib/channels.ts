@@ -94,6 +94,17 @@ export function deletingChannels(root: string = REPO): Set<string> {
   return out;
 }
 
+/** Whether a channel posts only to its Facebook Page and never to YouTube (Channel.settings.facebookOnly; owner, 2026-12-24). */
+export const isFacebookOnly = (settings: unknown): boolean => (settings as { facebookOnly?: unknown } | null | undefined)?.facebookOnly === true;
+
+/** The Facebook-only channels by config/channels.json, for a job that decides before it opens the database. */
+export function facebookOnlyChannels(root: string = REPO): Set<string> {
+  try {
+    const j = JSON.parse(readFileSync(path.join(root, "config", "channels.json"), "utf8")) as { channels?: Record<string, { settings?: unknown }> };
+    return new Set(Object.entries(j.channels ?? {}).filter(([, c]) => isFacebookOnly(c?.settings)).map(([slug]) => slug));
+  } catch { return new Set(); }
+}
+
 /** Every channel with a folder (minus channels being deleted), else just the default (before the move). */
 export function allChannels(root: string = REPO): string[] {
   const base = path.join(root, "channels");

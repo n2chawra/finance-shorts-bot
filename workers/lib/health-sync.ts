@@ -8,7 +8,7 @@ import path from "node:path";
 
 import type { Prisma, PrismaClient } from "@prisma/client";
 
-import { CHANNEL_ONE, layout, liveInRepo } from "./channels.ts";
+import { CHANNEL_ONE, layout, liveInRepo, isFacebookOnly } from "./channels.ts";
 import { type Week, digest, health, istWeek, outsideCritical } from "./health.ts";
 import { notify, resolve } from "./notify.ts";
 import { loadSettings } from "./settings.ts";
@@ -65,6 +65,7 @@ export async function syncHealth(prisma: PrismaClient, root: string, now = new D
       weeks: [...byWeek.values()].sort((a, b) => a.week.localeCompare(b.week)),
       usageMinutes: minutes.get(ch.id) ?? 0, allUsageMinutes: all, critical,
       generationPaused: Boolean((own.generationPaused as boolean | undefined) ?? platform.generationPaused),
+      facebookOnly: isFacebookOnly(own),
       stopRuleActions: ch.id !== CHANNEL_ONE,
     });
     // the channel's notices: raised while the condition holds, resolved when it clears
@@ -79,7 +80,7 @@ export async function syncHealth(prisma: PrismaClient, root: string, now = new D
     }
     // the Monday digest, once a week per channel
     const istDay = new Date(now.getTime() + 330 * 60_000).getUTCDay();
-    if (istDay === 1 && ch.status === "active") {
+    if (istDay === 1 && ch.status === "active" && !isFacebookOnly(own)) {   // the digest is YouTube numbers
       const status = readJson(path.join(root, ch.id === layout().default && !existsSync(path.join(root, "channels", ch.id)) ? "improvement/cycle/status.json" : `channels/${ch.id}/cycle/status.json`)) ?? {};
       const uploads = await prisma.upload.count({ where: { publishAt: { gte: new Date(now.getTime() - 7 * DAY), lte: now }, video: { channelId: ch.id, format: "short" } } });
       const d = digest(ch.name, h, { running: (status.running as string | null) ?? null, lastVerdict: ((status.experiment as { verdict?: string } | undefined)?.verdict) ?? null }, uploads);

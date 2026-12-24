@@ -21,6 +21,17 @@ const read = (f: string) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8"))
 const is3D = (id: string): boolean =>
   ((read(path.join(ROOT, "channels", id, "channel.json")).look ?? {}) as { engine?: string }).engine === "three";
 
+/** The settings a Facebook-only channel's plan honours (owner, 2026-12-24). */
+const fixed = (own: Record<string, unknown>): Pick<PlanChannel, "videoRunTime" | "reviewer" | "facebookOnly"> => ({
+  ...(typeof own.videoRunTime === "string" ? { videoRunTime: own.videoRunTime } : {}), ...(own.reviewer === false ? { reviewer: false } : {}),
+  ...(own.facebookOnly === true ? { facebookOnly: true } : {}) });
+
+/** A channel not in config/channels.json yet: Facebook only when its Page is `facebookOnly` in config/facebook.json. */
+export function newChannel(id: string, counts: { shortsPerDay: number; longPerWeek: number }, pages: Record<string, { name?: string; facebookOnly?: boolean }>): PlanChannel {
+  const page = pages[id];
+  return { id, name: page?.name ?? id, uploadTimes: [], ...counts, ...(page?.facebookOnly ? fixed({ facebookOnly: true, videoRunTime: "20:30", reviewer: false }) : {}) };
+}
+
 type Entry = { name: string; status: string; settings?: Record<string, unknown>; setup?: { stage?: string } };
 
 export function planChannels(channels: Record<string, Entry>, platform: Record<string, unknown>, counts: Record<string, { shortsPerDay: number; longPerWeek: number }> = {}): { live: PlanChannel[]; all: Record<string, PlanChannel> } {
@@ -32,6 +43,7 @@ export function planChannels(channels: Record<string, Entry>, platform: Record<s
       uploadTimes: pick<string[]>("uploadTimes", []), longUploadTimes: pick<string[]>("longUploadTimes", []),
       // a 3D channel's cloud renders have no GPU: its video run starts 6 h before its first Short
       // (owner, 2026-12-03: runs take up to ~4.5 h; tech's slots moved to 03:37 and 07:37, run at 21:37)
+      ...fixed(own),
       ...(is3D(id) ? { videoLeadMin: 360 } : {}) };
   }
   const live = Object.entries(channels).filter(([, c]) => c.status === "active" || c.status === "paused").map(([id]) => all[id]!);
@@ -52,7 +64,7 @@ function main(): void {
   }
   const { live, all } = planChannels(channels, platform, counts);
   if (add) {
-    const next = all[add] ?? { id: add, name: add, uploadTimes: [], ...counts[add]! };
+    const next = all[add] ?? newChannel(add, counts[add]!, (read(path.join(ROOT, "config", "facebook.json")).pages ?? {}) as Parameters<typeof newChannel>[2]);
     const f = fitCheck(live, next);
     console.log(f.fits ? `${add} fits. Its routines:` : `${add} does NOT fit:\n  ${f.problems.join("\n  ")}`);
     for (const m of f.moved) console.log(`Also move the shared ${m.routine} routine: ${m.from} → ${m.to} IST, cron (UTC) "${m.cron}"`);

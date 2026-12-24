@@ -26,3 +26,9 @@ test("a channel patch keeps its other settings and refuses platform-only keys", 
   assert.throws(() => applyChannelPatch(DEFAULT_SETTINGS, {}, { agents: {} } as never), /not a channel setting/);
   assert.throws(() => applyChannelPatch(DEFAULT_SETTINGS, {}, { uploadTimes: ["25:00"] }));
 });
+
+test("a channel can be made Facebook only, with its run time and no reviewer", () => {
+  const patch = { facebookOnly: true, videoRunTime: "20:30", reviewer: false };
+  assert.deepEqual(applyChannelPatch(DEFAULT_SETTINGS, {}, patch as never), patch);
+  assert.throws(() => applyChannelPatch(DEFAULT_SETTINGS, {}, { videoRunTime: "8pm" } as never));
+});

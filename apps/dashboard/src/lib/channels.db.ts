@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 
-import { type Channel, type ChannelCreate, type ChannelPatch, ChannelSchema, ChannelSettingsSchema, type ReviewAction, ReviewSchema, SetupSchema, slugify } from "./channels";
+import { type Channel, type ChannelCreate, type ChannelPatch, ChannelSchema, ChannelSettingsSchema, type ReviewAction, ReviewSchema, SetupSchema, launchPlan, slugify } from "./channels";
 import { dispatchWorkflow } from "./dispatch";
 import { type PlanChannel, type Slot, fitCheck, promptFor } from "./routine-plan";
 import { prismaAll as db } from "./prisma";
@@ -135,25 +135,23 @@ export async function reviewChannel(id: string, a: ReviewAction): Promise<Channe
   return (await getChannel(id))!;
 }
 
-/** Launch: an approved, connected channel goes live with the video counts the owner accepted. */
+/** Launch: the channel goes live when `launchPlan` lets it and its routines fit. */
 export async function launchChannel(id: string): Promise<Channel | { error: string }> {
   const row = await db.channel.findUnique({ where: { id } });
   if (!row) return { error: "No such channel" };
   const stored = (row.settings ?? {}) as Stored;
-  const setup = SetupSchema.safeParse(stored.setup);
-  const approved = setup.success ? setup.data.review?.approved : null;
-  if (!setup.success || setup.data.stage !== "review" || !approved) return { error: "Approve the samples on the Launch review first" };
-  if (!row.refreshTokenEnc) return { error: "Connect YouTube first: the channel has no sign-in yet" };
+  const plan = launchPlan({ status: row.status, settings: stored, signedIn: Boolean(row.refreshTokenEnc) });
+  if ("error" in plan) return plan;
   const fit = await channelFit(id);
   if ("error" in fit) return fit;
   if (!fit.fits) return { error: `It doesn't fit the routine schedule: ${fit.problems.join("; ")}` };
   const now = new Date().toISOString();
   await db.channel.update({ where: { id }, data: { status: "active", settings: {
-    ...stored, dailyVideoTarget: approved.shortsPerDay, longPerWeek: approved.longPerWeek, generationPaused: false, uploadsPaused: false,
+    ...stored, dailyVideoTarget: plan.shortsPerDay, longPerWeek: plan.longPerWeek, generationPaused: false, uploadsPaused: false,
     // its own trend slots, none by default: inheriting the platform's put the geography channel's trend
     // slots on the same minutes as the first channel's (2026-11-18)
     trendUploadTimes: (stored as Record<string, unknown>).trendUploadTimes ?? [],
-    setup: { ...setup.data, stage: "launched", note: `Launched ${now.slice(0, 10)}: the approved samples go out first`, updatedAt: now },
+    setup: { ...plan.setup, stage: "launched", note: `Launched ${now.slice(0, 10)}: ${plan.note}`, updatedAt: now },
   } as Prisma.InputJsonValue } });
   return (await getChannel(id))!;
 }
@@ -166,7 +164,8 @@ async function planOf(rows: { id: string; name: string; settings: unknown }[], o
     const pick = <T,>(k: string, d: T): T => (own[k] ?? platform[k] ?? d) as T;
     const o = override?.id === r.id ? override : null;
     return { id: r.id, name: r.name, shortsPerDay: o?.shortsPerDay ?? pick("dailyVideoTarget", 3), longPerWeek: o?.longPerWeek ?? pick("longPerWeek", 0),
-      uploadTimes: pick<string[]>("uploadTimes", []), longUploadTimes: pick<string[]>("longUploadTimes", []) };
+      uploadTimes: pick<string[]>("uploadTimes", []), longUploadTimes: pick<string[]>("longUploadTimes", []),
+      videoRunTime: own.videoRunTime as string | undefined, reviewer: own.reviewer as boolean | undefined, facebookOnly: own.facebookOnly === true };
   });
 }
 

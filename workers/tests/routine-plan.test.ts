@@ -88,3 +88,33 @@ test("a run that would miss a later slot starts before the day's first slot (own
   assert.equal(v.ist, "21:37");
   assert.equal(v.cron, "7 16 * * *");
 });
+
+test("a Facebook-only channel gets research and its fixed video run, and moves nothing", () => {
+  const live = [ch(0), ch(1), ch(2), ch(3)];
+  const f = fitCheck(live, ch(9, { shortsPerDay: 1, uploadTimes: ["07:07"], facebookOnly: true, videoRunTime: "20:30", reviewer: false }));   // same minute as channel 0's slot
+  assert.deepEqual(f.problems, []);
+  assert.deepEqual(f.moved, []);
+  assert.deepEqual(f.slots.map((s) => [s.routine, s.ist, s.cron]), [["research", "01:27", "57 19 * * *"], ["video", "20:30", "0 15 * * *"]]);
+});
+
+test("Launch: a Facebook-only channel starts from scanning, the others keep their gates", async () => {
+  const { launchPlan } = await import("../../apps/dashboard/src/lib/channels.ts");
+  const setup = { stage: "scanning", verdict: null, decision: null, note: "", updatedAt: "2026-12-24T00:00:00.000Z" };
+  const row = { status: "setup", signedIn: false };
+  const p = launchPlan({ ...row, settings: { facebookOnly: true, dailyVideoTarget: 1, longPerWeek: 0, setup } });
+  assert.ok(!("error" in p) && p.shortsPerDay === 1 && p.longPerWeek === 0);
+  assert.ok(!("error" in launchPlan({ ...row, settings: { facebookOnly: true } })));
+  assert.ok("error" in launchPlan({ ...row, status: "active", settings: { facebookOnly: true, setup } }));
+  assert.ok("error" in launchPlan({ ...row, signedIn: true, settings: { dailyVideoTarget: 1, setup } }));
+  const approved = { ...setup, stage: "review", review: { approved: { at: "2026-12-24T00:00:00.000Z", shortsPerDay: 2, longPerWeek: 0 } } };
+  assert.match((launchPlan({ ...row, settings: { setup: approved } }) as { error: string }).error, /Connect YouTube/);
+  assert.ok(!("error" in launchPlan({ ...row, signedIn: true, settings: { setup: approved } })));
+});
+
+test("setup sync leaves a Facebook-only channel alone", async () => {
+  const { syncSetups } = await import("../lib/setup-sync.ts");
+  let writes = 0;
+  const p = { channel: { findMany: async () => [{ id: "body-opened-up", settings: { facebookOnly: true, setup: { stage: "scanning" } } }], update: async () => { writes++; } } };
+  assert.deepEqual(await syncSetups(p as never, new URL("../..", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1")), []);
+  assert.equal(writes, 0);
+});

@@ -36,7 +36,7 @@ test("a slot is due for 3 hours, across the day's edge too", () => {
 });
 
 test("every Page has the contract's slots", () => {
-  for (const p of Object.values(cfg.pages)) {
+  for (const p of Object.values(cfg.pages).filter((x) => x.social)) {   // a Page without `social` posts Reels only
     assert.equal(p.social?.posts.times.length, 2);
     for (const t of [...p.social!.posts.times, p.social!.stories.quiz, p.social!.stories.fact, p.social!.stories.answer]) assert.equal(socialDayOf(ist(slotOf("2026-12-19", t))), "2026-12-19");
     const s = p.social!.stories;

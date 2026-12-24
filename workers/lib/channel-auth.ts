@@ -74,6 +74,11 @@ export const CHANNEL_KEYS = [
 /** A channel's own switches with no platform default: its Facebook image posts and Stories (workers/social.ts; unset = on). */
 export const SOCIAL_KEYS = ["socialPosts", "socialStories"] as const;
 
+/** A Facebook-only channel's own keys (owner, 2026-12-24), none with a platform default: `facebookOnly` posts to its Page and
+ * never to YouTube, `videoRunTime` ("20:30" IST) fixes its video run, `reviewer: false` leaves out the weekly reviewer. */
+export const FACEBOOK_KEYS = ["facebookOnly", "videoRunTime", "reviewer"] as const;
+export const FacebookKeysSchema = z.object({ facebookOnly: z.boolean(), videoRunTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), reviewer: z.boolean() }).partial();
+
 /** The platform settings with the channel's own values over them. Invalid channel values are ignored. */
 export function channelSettings(base: Settings, own: unknown): Settings {
   const parsed = z.record(z.string(), z.unknown()).safeParse(own);

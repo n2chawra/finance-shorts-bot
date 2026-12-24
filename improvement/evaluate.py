@@ -46,6 +46,7 @@ sys.path.insert(0, str(ROOT))
 from generator import experiments as exps  # noqa: E402
 from generator import variety  # noqa: E402
 from generator.channels import cpath
+from generator.settings import facebook_only
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -377,6 +378,8 @@ def report(root: Path = ROOT, now: datetime | None = None) -> dict:
     for v in videos:
         if v.get("views48hLive") is not None:
             v["views48h"] = v["views48hLive"]
+        elif facebook_only(root) and v.get("views48h") is None:
+            v["views48h"] = v.get("fbPlays48h")
     attempts = _read(cpath(root, "metrics/runs.json"), {"videos": []})["videos"]
     stories = {e["id"]: variety.story_of(e) for e in _read(cpath(root, "history/history.json"), [])}
     shapes = {e["id"]: e.get("shape") for e in _read(cpath(root, "history/history.json"), [])}

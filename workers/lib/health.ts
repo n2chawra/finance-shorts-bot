@@ -24,6 +24,8 @@ export type HealthInput = {
   critical: string[];
   /** generation paused on purpose: no buffer alarm */
   generationPaused?: boolean;
+  /** posts one Reel a day from the evening's run: 0 or 1 ready is normal, no buffer alarm */
+  facebookOnly?: boolean;
   /** the stop rule's notice and 1 a day: every channel but channel #1 (deleted 2026-11-23), which kept the improver's escalation */
   stopRuleActions?: boolean;
 };
@@ -59,7 +61,7 @@ export function health(h: HealthInput): Health {
   if (h.status === "paused") reasons.push({ level: 1, text: "paused" });
   for (const c of h.critical) reasons.push({ level: 2, text: c });
   if (h.generationPaused) reasons.push({ level: 1, text: "making videos is paused" });
-  if (h.status === "active" && !h.generationPaused && bufferDays != null) {
+  if (h.status === "active" && !h.generationPaused && !h.facebookOnly && bufferDays != null) {
     if (bufferDays < 1) {
       reasons.push({ level: 2, text: `${h.queuedShorts} Short${h.queuedShorts === 1 ? "" : "s"} ready: under a day` });
       notices.push({ key: `buffer:${h.channel}`, severity: "critical", title: `${h.name}: under a day of Shorts ready`,

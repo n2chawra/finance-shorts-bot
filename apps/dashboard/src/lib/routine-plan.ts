@@ -18,6 +18,12 @@ export type PlanChannel = {
   /** minutes the video run must start before the channel's first Short slot (default 120; a 3D channel,
    *  whose cloud renders have no GPU, 270), so a slow run never misses its slot (owner, 2026-11-18) */
   videoLeadMin?: number;
+  /** a fixed IST start for the video run, instead of a place in windows B and C (owner, 2026-12-24) */
+  videoRunTime?: string;
+  /** false: no weekly reviewer */
+  reviewer?: boolean;
+  /** never on YouTube: no market scan of its own, and its times can't clash with an upload slot */
+  facebookOnly?: boolean;
 };
 
 export type Routine = "auditor" | "research" | "video" | "improver" | "dashboard" | "spare" | "studio" | "scout" | "reviewer" | "monthly" | "market";
@@ -48,6 +54,9 @@ const slot = (routine: Routine, channel: string | null, ist: number, days: strin
 
 export const LIMITS = { researchDone: toMin("02:30"), videoB: 4, freeGap: toMin("12:00"), auditor: toMin("23:00"), uploadGapMin: 20, videoLeadMin: 120 };
 
+/** The usage window an IST minute falls in. */
+const windowAt = (m: number): Slot["window"] => (m >= toMin("23:00") || m < toMin("04:07") ? "A" : m < toMin("09:07") ? "B" : m < toMin("14:07") ? "C" : "D");
+
 /** Every routine for these channels, channel #1 first, in the order they were added. */
 export function planRoutines(channels: PlanChannel[]): RoutinePlan {
   const slots: Slot[] = [], problems: string[] = [];
@@ -57,7 +66,9 @@ export function planRoutines(channels: PlanChannel[]): RoutinePlan {
     slots.push(slot("research", c.id, at, "daily", "A"));
     if ((at % 1440) > LIMITS.researchDone && (at % 1440) < toMin("12:00")) problems.push(`${c.name}: research would start at ${fmt(at)}, after 02:30 (window A is full)`);
   });
-  const making = channels.filter((c) => c.shortsPerDay > 0 || c.longPerWeek > 0);
+  const makes = channels.filter((c) => c.shortsPerDay > 0 || c.longPerWeek > 0);
+  const making = makes.filter((c) => !c.videoRunTime);
+  for (const c of makes) if (c.videoRunTime) slots.push(slot("video", c.id, toMin(c.videoRunTime), "daily", windowAt(toMin(c.videoRunTime))));
   let lastB = toMin("04:07") - 40, inC = 0;
   making.forEach((c, i) => {
     let at: number, win: Slot["window"];
@@ -85,14 +96,14 @@ export function planRoutines(channels: PlanChannel[]): RoutinePlan {
   // once a week per channel (owner, 2026-12-10: twice a week kept re-finding the same beat-2 lesson, now a
   // code rule); three reviewers fit 21:07–23:00 before the auditor, so channels fill Tue, Wed, Thu, Fri, Sat, Sun
   const REVIEW_DAYS = ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  channels.filter((c) => c.shortsPerDay > 0).forEach((c, k) => {
+  channels.filter((c) => c.shortsPerDay > 0 && c.reviewer !== false).forEach((c, k) => {
     const at = toMin("21:07") + 30 * (k % 3);
     const days = REVIEW_DAYS[Math.floor(k / 3)];
     if (!days) { problems.push(`${c.name}: no reviewer slot left (eighteen channels review in window D)`); return; }
     slots.push(slot("reviewer", c.id, at, days, "D"));
   });
   slots.push(slot("monthly", null, toMin("12:07"), "1st", "C"));
-  channels.forEach((c, i) => slots.push(slot("market", c.id, toMin("22:17") + 10 * i, "daily", "GitHub")));
+  channels.filter((c) => !c.facebookOnly).forEach((c, i) => slots.push(slot("market", c.id, toMin("22:17") + 10 * i, "daily", "GitHub")));
   problems.push(...uploadClashes(channels));
   return { slots, problems };
 }
@@ -100,7 +111,7 @@ export function planRoutines(channels: PlanChannel[]): RoutinePlan {
 /** Pairs of upload slots from different channels under 20 minutes apart. */
 export function uploadClashes(channels: PlanChannel[]): string[] {
   // a channel that makes no long videos has no long slot to clash with (geography, 0 a week, inherited the platform's 20:07)
-  const all = channels.flatMap((c) => [...c.uploadTimes, ...(c.longPerWeek > 0 ? c.longUploadTimes ?? [] : [])].map((t) => ({ c, t: toMin(t) })));
+  const all = channels.filter((c) => !c.facebookOnly).flatMap((c) => [...c.uploadTimes, ...(c.longPerWeek > 0 ? c.longUploadTimes ?? [] : [])].map((t) => ({ c, t: toMin(t) })));
   const out: string[] = [];
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
     const a = all[i]!, b = all[j]!;

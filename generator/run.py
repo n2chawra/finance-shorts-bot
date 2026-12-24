@@ -211,7 +211,7 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
     target = settings["dailyVideoTarget"]
     # Shorts count toward the day of the upload slot they feed (history.slot_day; owner, 2026-12-08): an evening
     # run that fills the next morning's slots makes the whole day's target
-    slots = settings.get("uploadTimes") if fmt == "short" else None
+    slots = (settings.get("slotDays") or settings.get("uploadTimes")) if fmt == "short" else None
     slot_today = history.slot_day(history.now().isoformat(), slots)
     made_today = sum(1 for e in entries if history.slot_day(e["created_at"], slots) == slot_today)
     n_templates = len(TEMPLATES)

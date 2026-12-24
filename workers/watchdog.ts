@@ -17,7 +17,7 @@ import { istDay, missedSlots, istTime } from "./lib/publishing.ts";
 import { type ObservedRun, clusterRuns, isScheduled, scheduleOverlap, videoRunId } from "./lib/schedule.ts";
 import { loadSettings, type Settings } from "./lib/settings.ts";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
-import { CHANNEL_ONE } from "./lib/channels.ts";
+import { CHANNEL_ONE, isFacebookOnly } from "./lib/channels.ts";
 import { activeChannels, channelSettings, tokenOf } from "./lib/channel-auth.ts";
 import { scopedPrisma } from "./lib/scoped.ts";
 import { TokenError, accessToken } from "./lib/youtube.ts";
@@ -38,9 +38,14 @@ const notice = (key: string, severity: Notice["severity"], title: string, detail
  * give another channel "<key>:<slug>" and its name, the convention stats and publish use.
  */
 const PIPELINE_KEYS = ["no-videos", "made-today-zero", "queue-empty", "backlog-low", "slot-missed", "uploads-paused"] as const;
+/** What a Facebook-only channel keeps of them: it makes one video at 20:30 and has no upload slots or queue to fill. */
+const FACEBOOK_PIPELINE = new Set<string>(["no-videos", "uploads-paused"]);
+/** The channel's checks to keep: a Facebook-only one's YouTube checks are closed, never raised. */
+export const checksFor = (checks: Check[], facebookOnly: boolean, key: (k: string) => string): Check[] =>
+  !facebookOnly ? checks : checks.map((c) => ([...FACEBOOK_PIPELINE].some((k) => key(k) === c.key) ? c : { key: c.key, raise: null }));
 type ChannelRun = { key: (k: string) => string; label: string; channelId?: string };
 
-async function pipelineChecks(prisma: PrismaClient, now: Date, s: Settings, run: ChannelRun): Promise<Check[]> {
+async function pipelineChecks(prisma: PrismaClient, now: Date, s: Settings, run: ChannelRun, quietHours = 26): Promise<Check[]> {
   const notice = (key: string, severity: Notice["severity"], title: string, detail: string, fix: string): Notice =>
     ({ key: run.key(key), source: "watchdog", severity, title: `${run.label}${title}`, detail, fix, ...(run.channelId ? { channelId: run.channelId } : {}) });
   const latest = await prisma.video.findFirst({ orderBy: { createdAt: "desc" }, select: { createdAt: true } });
@@ -57,7 +62,7 @@ async function pipelineChecks(prisma: PrismaClient, now: Date, s: Settings, run:
              publishAt: { gte: new Date(`${today}T00:00:00+05:30`) } }, select: { publishAt: true } })).map((u) => u.publishAt);
   const empty = s.uploadsPaused ? [] : missedSlots(now, s.uploadTimes, shortUploads, -20, 24).map((d) => istTime(d));
   return [
-    { key: run.key("no-videos"), raise: !s.generationPaused && hours > 26 ? notice("no-videos", "critical", `No new videos for ${Number.isFinite(hours) ? Math.floor(hours) : "many"} hours`,
+    { key: run.key("no-videos"), raise: !s.generationPaused && hours > quietHours ? notice("no-videos", "critical", `No new videos for ${Number.isFinite(hours) ? Math.floor(hours) : "many"} hours`,
       "The nightly video run hasn't produced anything. The queue will run dry.",
       `1. Open ${ROUTINES} → Finance Shorts generation and read the latest run.\n2. If it hit the Pro usage limit, nothing to do: the next run continues.\n3. If it errored, paste its report into a Claude Code session in this project.`) : null },
     { key: run.key("made-today-zero"), raise: !s.generationPaused && istHour(now) >= 11 && madeToday === 0 && hours <= 26 ? notice("made-today-zero", "warning", "No videos made today yet",
@@ -162,9 +167,11 @@ function agentChecks(now: Date, enabled: Record<string, boolean>, paused: boolea
 async function scheduleCheck(prisma: PrismaClient, now: Date): Promise<Check | null> {
   const since = new Date(now.getTime() - 30 * HOUR);
   const agents = await prisma.agentActivity.findMany({ where: { startedAt: { gte: since }, finishedAt: { not: null } }, select: { agent: true, startedAt: true, finishedAt: true } });
+  // a Facebook-only channel's fixed 20:30 run would melt into the 21:37 one and read as one run far too long
+  const fbOnly = (await prisma.channel.findMany({ where: { settings: { path: ["facebookOnly"], equals: true } }, select: { id: true } })).map((c) => c.id);
   // each video's first start and last finish; its ~15 steps stay in the database (egress, 2026-12-22). The owner's later
   // dashboard actions on a video are not part of its run
-  const videos = (await prisma.agentRun.groupBy({ by: ["videoId"], where: { videoId: { not: null }, startedAt: { gte: since }, agent: { notIn: AFTER_RUN } },
+  const videos = (await prisma.agentRun.groupBy({ by: ["videoId"], where: { videoId: { not: null }, startedAt: { gte: since }, agent: { notIn: AFTER_RUN }, ...(fbOnly.length ? { video: { channelId: { notIn: fbOnly } } } : {}) },
     _min: { startedAt: true }, _max: { startedAt: true, finishedAt: true } }))
     .map((v) => ({ videoId: v.videoId!, start: v._min.startedAt!, end: new Date(Math.max(+v._max.startedAt!, +(v._max.finishedAt ?? 0))) }));
   const observed: ObservedRun[] = agents.flatMap((a) => (isScheduled(a.agent) ? [{ id: a.agent, start: a.startedAt!, finish: a.finishedAt! }] : []));
@@ -195,8 +202,9 @@ async function main(): Promise<void> {
       // a paused channel's pipeline notices close: nothing is expected of it
       if (ch.status !== "active") { checks.push(...PIPELINE_KEYS.map((k) => ({ key: run.key(k), raise: null }))); continue; }
       try {
-        checks.push(...(await pipelineChecks(scopedPrisma(prisma, ch.id), now, channelSettings(s, ch.settings), run)));
-        const token = await tokenCheck(ch, run);
+        const fbOnly = isFacebookOnly(ch.settings);
+        checks.push(...checksFor(await pipelineChecks(scopedPrisma(prisma, ch.id), now, channelSettings(s, ch.settings), run, fbOnly ? 36 : 26), fbOnly, run.key));
+        const token = fbOnly ? null : await tokenCheck(ch, run);
         if (token) checks.push(token);
       } catch (e) {
         console.error(`::warning::${ch.id}: ${e instanceof Error ? e.message : e}`);   // the other channels' checks still run

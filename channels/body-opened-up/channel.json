@@ -1,0 +1,83 @@
+{
+ "name": "Body Opened Up",
+ "language": "en-us",
+ "voices": {
+  "shortsNarrator": "af_heart",
+  "longNarrators": [
+   "af_heart"
+  ],
+  "_why": "a warm, calm US voice for an older US audience; no other channel's Shorts use it"
+ },
+ "currency": "USD",
+ "currencies": [
+  "USD"
+ ],
+ "numbers": "simple",
+ "disclaimer": "For education only, not medical advice. Animations are simplified illustrations, not to scale. Ask a health professional about your own health.",
+ "stories": "true",
+ "look": {
+  "cast": "none",
+  "palettes": null,
+  "engine": "three",
+  "style": "see-inside 3D body: an anonymous translucent glass figure on deep blue, warm red and pink organs lit from within, cut open and working; the camera dives through the skin to the part and back out"
+ },
+ "uploadCategory": "27",
+ "note": "Facebook-only channel (owner, 2026-12-24). Standard animator rule (7.5, at most 6 rounds). generator/pack.py reads this.",
+ "voiceSpeed": {
+  "_why": "about 180 words a minute (Kokoro speaks about 164 per unit of speed): clear for viewers over 35, never slow",
+  "short": 1.1
+ },
+ "length": {
+  "_why": "owner 2026-12-24: 70-second videos, one a day; never under 60 s (Facebook reportedly pays more over a minute)",
+  "short": [
+   65,
+   75
+  ]
+ },
+ "motion": {
+  "_why": "as How Tech Works: something always moves (blood, breath, the camera)",
+  "maxGapSec": 1.8
+ },
+ "sound": {
+  "_why": "a soft, warm bed far under the voice and soft body sounds: a low heartbeat (subboom), air and blood (rush). Levels start from How Tech Works' measured ones; not measured on this channel yet",
+  "genres": [
+   "lofi",
+   "cinematic"
+  ],
+  "bedLevel": 0.2,
+  "duck": 0.8,
+  "sfx": [
+   "subboom",
+   "rush",
+   "whoosh",
+   "swell",
+   "thud",
+   "pop",
+   "tick",
+   "glass"
+  ],
+  "transitionSfx": "whoosh",
+  "sfxPerMinute": {
+   "short": 12
+  },
+  "preRevealDrop": {
+   "db": -20,
+   "sec": 2.0,
+   "shortSec": 0.4
+  }
+ },
+ "topics": {
+  "note": "Topic fit learns from our own Reels. Facets use the tech vocabulary: visible = the payoff moves on screen; users = who has felt it; scale = handheld for one part or organ, room for the whole body; odd = frame 0 looks wrong or surprising.",
+  "facets": "tech",
+  "shownOnly": true,
+  "reach": true,
+  "demand": "gate",
+  "categoryWeight": 0.6,
+  "requireFacets": true,
+  "likes": true
+ },
+ "firstTenSince": "20261225",
+ "firstTenAnswerFrom": 1,
+ "firstTenNoQuestion": true,
+ "_firstTenSince": "First-ten-seconds gate from the first video. Statement hooks held better than Why/How questions on How Tech Works (75% vs 64% from 4 to 10 s), so the spoken hook is a statement; the title may still ask the question."
+}
