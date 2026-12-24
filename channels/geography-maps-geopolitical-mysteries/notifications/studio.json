@@ -8,11 +8,18 @@
       "fix": "1. In claude.ai/code, open the environment used by the geography routines -> Network access. 2. Allow www.cia.gov, www.youtube.com and i.ytimg.com (or full access)."
     },
     {
-      "key": "thumbs-l-20261221-11",
+      "key": "thumbs-l-20261224-11",
       "severity": "info",
-      "title": "Check the thumbnail of L-20261221-11 (highest mountain)",
-      "detail": "Studio picked A ('As big as China': Nepal swollen red, ringed, next to shrunk China, 8/10); QA agreed. B 'Russia collapses' (7), C 'Bigger than America' with a shocked face (6). No reference sheet could run (YouTube is blocked here).",
-      "fix": "1. On the dashboard open L-20261221-11 and use 'Pick the thumbnail' if you prefer another. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+      "title": "Check the thumbnail of L-20261224-11 (too low, deleted)",
+      "detail": "Studio picked B ('Even Nepal sinks': Nepal's tower with its flag going under at the red floor line, a snowy peak behind, 8/10); QA agreed. A 'Last one dry' (the survivor's map in gold with a question mark, 7), C 'America deleted' (the US flag half under water, 7). No reference sheet could run (YouTube is blocked here).",
+      "fix": "1. On the dashboard open L-20261224-11 and use 'Pick the thumbnail' if you prefer another. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+    },
+    {
+      "key": "related-l-20261224-11",
+      "severity": "info",
+      "title": "Link the new long video from three Shorts",
+      "detail": "Long views come almost only from related videos. These published Shorts are on the same subject (heights, sea level, who survives): 'Every continent's highest peak, side by side' (v-20261210-12), 'If Earth stopped spinning, would your country survive?' (v-20261206-12), 'Why is there a hole in the Sahara below sea level?' (v-20261201-11).",
+      "fix": "1. Once L-20261224-11 is public, open each of the three Shorts in YouTube Studio. 2. Related video -> pick 'If Your Country Is Too Low, It's Deleted. Only 1 Survives'. (The API can't set it.)"
     }
   ]
 }
