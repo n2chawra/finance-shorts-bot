@@ -38,6 +38,8 @@ const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   // India Maps and Kaise Chalta Hai make no long videos (no scout or studio routines)
   "india-maps": { research: t("01:27", 1, 27), reviewer: t("21:37 Wed, Sat", 21, 37, [3, 6]) },
   "kaise-chalta-hai": { research: t("01:52", 1, 52), reviewer: t("22:07 Wed, Sat", 22, 7, [3, 6]) },
+  // Facebook only: no reviewer (owner, 2026-12-24)
+  "body-opened-up": { research: t("02:17", 2, 17) },
 };
 
 /** The channel's agent times: the shared agents' times plus its own; a channel not listed yet has no own routines here. */
