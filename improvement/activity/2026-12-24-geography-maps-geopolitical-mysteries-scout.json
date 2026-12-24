@@ -1,21 +1,20 @@
 {
   "agent": "scout",
   "day": "2026-12-24",
-  "startedAt": "2026-12-24T05:11:31Z",
-  "finishedAt": "2026-12-24T05:15:27Z",
-  "summary": "Added one world-rule long topic (every country sized by its land borders), which closes the feed's gap, rejected the two map-history topics the owner dropped, and studied where our long videos lose viewers.",
+  "startedAt": "2026-12-24T10:33:51Z",
+  "finishedAt": "2026-12-24T10:37:12Z",
+  "summary": "Second run today, by hand: added one elimination long topic (a population bar that doubles every round, India against China in the final) because Studio used the 'too low' topic and long videos are back to 3 a week. The morning run added the land-borders topic and studied where our long videos lose viewers.",
   "decision": "acted",
-  "why": "next_up had no world-rule topic after 3 videos. On our five measured longs only 29-44% of viewers are left at 0:40 and 5-11% reach the end, and the drop at 29-39 s always sits on a line that explains instead of showing a result.",
+  "why": "After Studio shipped L-20261224-11 the feed had 3 usable topics and one elimination topic; the bar is two per format and next_up showed a gap after 3 videos. It now covers 4.",
   "findings": [
-    {"title": "Chapter 1 opens on an explanation and loses 7-10 points", "detail": "Airports 0.41 to 0.33 at 36 s, Malaysia 0.41 to 0.31 at 39 s, Mexico 0.39 to 0.29 at 32 s, elimination 0.51 to 0.44 at 29 s."},
-    {"title": "No retention data after 0:40", "detail": "Only the 3 biggest drops per video are kept and all 15 fall in the first 40 s."},
-    {"title": "Both long families still hold", "detail": "Market 2026-12-21: 6 of 6 new sized-by longs and 5 of 7 new elimination longs passed 10K views, most from channels under 5K subscribers."},
-    {"title": "Factbook parser bug", "detail": "Niger and Chad areas come out as 1.267 and 1.284 km2 and the EU is listed as a country; no topic in the feed is affected."}
+    {"title": "The elimination family still holds", "detail": "Market 2026-12-21: 5 of 7 new elimination longs passed 10K views; two 'sized by population' longs got 64K and 31K, so population is being clicked this month."},
+    {"title": "Morning: chapter 1 opens on an explanation and loses 7-10 points", "detail": "Airports 0.41 to 0.33 at 36 s, Malaysia 0.41 to 0.31 at 39 s, Mexico 0.39 to 0.29 at 32 s, elimination 0.51 to 0.44 at 29 s."},
+    {"title": "Morning: no retention data after 0:40", "detail": "Only the 3 biggest drops per video are kept and all 15 fall in the first 40 s."}
   ],
   "changes": [
-    {"title": "Topic 2026-12-24-sized-by-land-borders", "detail": "190 countries from the Factbook's final edition; usable now, score 6.95.", "branch": "agent/scout/2026-12-24/geography-maps-geopolitical-mysteries"},
-    {"title": "Saudi Arabia and Siam topics rejected", "detail": "Map history was dropped by the owner on 2026-12-21.", "branch": "agent/scout/2026-12-24/geography-maps-geopolitical-mysteries"},
-    {"title": "5 backlog items, 5 closed", "detail": "adopt: first result by 0:30, per-chapter retention, Factbook parser fix; template: sized by crowding; owner: length. The five map-history craft items are closed.", "branch": "agent/scout/2026-12-24/geography-maps-geopolitical-mysteries"}
+    {"title": "Topic 2026-12-24-population-bar-doubles", "detail": "192 countries from the Factbook's final edition (2025 estimates); usable now, score 7.02. The bar doubles 18 times from 10,000; India beats China by about 12 million.", "branch": "agent/scout/2026-12-24-2/geography-maps-geopolitical-mysteries"},
+    {"title": "Feed pruned", "detail": "The two rejected map-history topics (Saudi Arabia, Siam) are removed.", "branch": "agent/scout/2026-12-24-2/geography-maps-geopolitical-mysteries"},
+    {"title": "Morning: topic 2026-12-24-sized-by-land-borders and 5 backlog items", "detail": "Merged at 05:20 UTC.", "branch": "agent/scout/2026-12-24/geography-maps-geopolitical-mysteries"}
   ],
   "nextCheck": "2026-12-28",
   "links": [{"label": "Report", "url": "channels/geography-maps-geopolitical-mysteries/longform/2026-12-24.md"}]
