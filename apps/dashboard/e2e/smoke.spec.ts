@@ -1386,3 +1386,18 @@ test("a Facebook-only channel's queue and video page say its Page posts, with no
   await expect(page.getByRole("button", { name: /Download video|Edit/ }).or(page.getByRole("link", { name: /Download video/ })).first()).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: /Mark as uploaded/ })).toHaveCount(0);
 });
+
+test("on a phone the Facebook tables keep the Reel and Page names in view while the numbers scroll", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the name column only sticks below the md breakpoint");
+  await signIn(page);
+  for (const [path, head] of [["/facebook", /^Reel$/i], ["/all-facebook", /^Page$/i]] as const) {
+    await page.goto(path);
+    const table = page.locator("table", { has: page.locator("thead th", { hasText: head }) }).first();
+    await expect(table).toBeVisible({ timeout: 30_000 });
+    await table.scrollIntoViewIfNeeded();
+    const left = (await table.evaluate((el) => el.parentElement!.getBoundingClientRect().left));
+    await table.evaluate((el) => { el.parentElement!.scrollLeft = 400; });
+    const cell = table.locator("tbody tr").first().locator("td, th").first();
+    await expect.poll(async () => Math.round((await cell.boundingBox())!.x - left), { timeout: 5_000 }).toBe(0);
+  }
+});
