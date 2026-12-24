@@ -51,6 +51,10 @@ is the engaging part ... right now script is very basic like a school presentati
 lands" · "But when the French left, Italy's army marched into Rome". Each line said what happened and skipped why:
 why the French were there and why they left (France went to war with Prussia and called them home), why the Popes
 stayed inside (they called themselves prisoners), what the 1929 deal traded (Italy keeps Rome, the Pope gets a country).
+Seen again in v-20261224-11 (24 Dec, story editor, 5.7 before), Poland's partitions as a date list ("In {fact2},
+Russia and Prussia took more."): rewritten with the causes (one noble could veto the parliament and neighbours paid
+nobles; Poland answered with Europe's first modern constitution; the Soviet Union kept its east) and one human wow
+(Marie Curie named polonium after a Poland that had no state).
 Think: for every step a map changes, ask what caused it, the named war, deal, person or place, and say that; the
 cause the viewer didn't expect (a war somewhere else) is usually the best line in the video.
 

@@ -1,0 +1,6773 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 30417,
+ "story": "maps_through_time",
+ "shape": "the-shrinking-map",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "explorer",
+  "key": "C",
+  "bpm": 74,
+  "look": {
+   "stage": "office",
+   "header": "ribbon",
+   "holder": "receipt",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "30-50",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Did you know Poland moved? Tell us which step surprised you",
+ "feed_id": "2026-12-23-poland-erased-and-back",
+ "title": "Why isn't Poland where it used to be?",
+ "facts": [
+  {
+   "label": "Year of the first partition (treaty of Russia, Prussia and Austria)",
+   "value": 1772,
+   "unit": "year",
+   "as_of": "1772-08-05",
+   "source": "German History in Documents and Images",
+   "url": "https://germanhistorydocs.org/the-holy-roman-empire-1648-1815/the-partitions-of-poland-1772-1795",
+   "fixed": true
+  },
+  {
+   "label": "Year of the second partition",
+   "value": 1793,
+   "unit": "year",
+   "as_of": "1793",
+   "source": "German History in Documents and Images",
+   "url": "https://germanhistorydocs.org/the-holy-roman-empire-1648-1815/the-partitions-of-poland-1772-1795",
+   "fixed": true
+  },
+  {
+   "label": "Year of the third partition, which divided what was left of Poland",
+   "value": 1795,
+   "unit": "year",
+   "as_of": "1795-10-24",
+   "source": "German History in Documents and Images",
+   "url": "https://germanhistorydocs.org/the-holy-roman-empire-1648-1815/the-partitions-of-poland-1772-1795",
+   "fixed": true
+  },
+  {
+   "label": "Year Poland regained its independence",
+   "value": 1918,
+   "unit": "year",
+   "as_of": "1918-11-11",
+   "source": "Government of Poland",
+   "url": "https://www.gov.pl/web/unitedkingdom/national-independence-day",
+   "fixed": true
+  },
+  {
+   "label": "Year of the Potsdam Conference, which moved Poland's western border to the Oder and Neisse rivers",
+   "value": 1945,
+   "unit": "year",
+   "as_of": "1945-08-02",
+   "source": "Britannica",
+   "url": "https://www.britannica.com/event/Potsdam-Conference",
+   "fixed": true,
+   "added_by": "video run v-20261224-11 (QA: year on screen at the shift)"
+  }
+ ],
+ "maths": [],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Poland *MOVED*?",
+  "tag": "Poland",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "30a4knrfxAQ",
+    "views": 6900000,
+    "what": "the plan's demand Short: Poland's borders changing on a map"
+   }
+  ],
+  "pattern": "today's Poland bright in its flag with its far bigger old outline glowing to the east and a ? on the gap"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Poland isn't where it used to be.",
+   "events": {
+    "poland": {
+     "word": "Poland"
+    },
+    "isnt": {
+     "word": "isn't"
+    },
+    "where": {
+     "word": "where"
+    },
+    "used": {
+     "word": "used"
+    }
+   },
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the map of central Europe: today's Poland in its flag, the far bigger old outline before the partitions glowing over it and stretching far east, a big ? on the gap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "used",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "poland",
+      "what": "today's Poland traces round its border in its flag"
+     },
+     {
+      "at": "isnt",
+      "what": "the old outline before the partitions draws itself round the land far to the east"
+     },
+     {
+      "at": "where",
+      "what": "a big ? drops onto the gap between the two shapes"
+     },
+     {
+      "at": "used",
+      "what": "the camera pulls back to show the whole old shape"
+     }
+    ],
+    "things": [
+     "today's Poland",
+     "old Poland outline",
+     "question mark",
+     "label POLAND"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       22.0,
+       52.3
+      ],
+      "s": 4300
+     },
+     {
+      "at": "used",
+      "c": [
+       24.2,
+       52.0
+      ],
+      "s": 3300
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "names": [
+       "Poland"
+      ],
+      "fill": "pl",
+      "flag": true,
+      "at": null,
+      "trace": "poland"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "comlate"
+      ],
+      "fill": "com",
+      "at": null,
+      "opacity": 0.35,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "line",
+      "line": "comlate",
+      "color": "gold",
+      "width": 10,
+      "dur": 1,
+      "at": null
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       27.4,
+       52.7
+      ],
+      "at": null,
+      "size": 300,
+      "hit": "where"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       19.2,
+       52.4
+      ],
+      "text": "POLAND",
+      "at": "poland",
+      "size": 60
+     },
+     {
+      "t": "glowline",
+      "line": "comlate",
+      "color": "gold",
+      "at": "isnt"
+     },
+     {
+      "t": "ring",
+      "ll": [
+       27.4,
+       52.3
+      ],
+      "r": 190,
+      "at": "where"
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ]
+    },
+    "fig": {},
+    "moment": "none: the hook sets two outlines side by side; nothing moves yet"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bigger",
+   "role": "promise",
+   "say": "The old Poland reached deep into today's Belarus and Ukraine. Then it vanished.",
+   "events": {
+    "old": {
+     "word": "old"
+    },
+    "reached": {
+     "word": "reached"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "belarus": {
+     "word": "Belarus"
+    },
+    "ukraine": {
+     "word": "Ukraine"
+    },
+    "vanish": {
+     "word": "vanished"
+    },
+    "todays": {
+     "word": "today's"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Bigger",
+    "place": "the same map: the old Poland-Lithuania filling in red-brown over today's borders, pushing east across Belarus and Ukraine",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "belarus",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "old",
+      "what": "the old outline fills in, spreading east from today's Poland"
+     },
+     {
+      "at": "reached",
+      "what": "a gold arrow runs east across the old land"
+     },
+     {
+      "at": "belarus",
+      "what": "a BELARUS label pops inside the old shape"
+     },
+     {
+      "at": "ukraine",
+      "what": "a UKRAINE label pops in the south-east of it"
+     },
+     {
+      "at": "vanish",
+      "what": "the old outline flickers and starts to fade, a ? left on the gap"
+     },
+     {
+      "at": "deep",
+      "what": "the far east of the old shape glows as the camera follows the arrow"
+     },
+     {
+      "at": "todays",
+      "what": "today's borders ink on over the old shape"
+     }
+    ],
+    "things": [
+     "old Poland-Lithuania",
+     "today's borders",
+     "arrow east",
+     "Belarus and Ukraine labels"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       24.2,
+       52.0
+      ],
+      "s": 3300
+     },
+     {
+      "at": "belarus",
+      "c": [
+       27.0,
+       52.0
+      ],
+      "s": 3700
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "names": [
+       "Poland"
+      ],
+      "fill": "pl",
+      "flag": true,
+      "at": null
+     },
+     {
+      "t": "realm",
+      "names": [
+       "Belarus"
+      ],
+      "fill": "pale",
+      "at": "belarus",
+      "opacity": 0.35
+     },
+     {
+      "t": "realm",
+      "names": [
+       "Ukraine"
+      ],
+      "fill": "blue",
+      "at": "ukraine",
+      "opacity": 0.35
+     },
+     {
+      "t": "realm",
+      "add": [
+       "comlate"
+      ],
+      "fill": "com",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "opacity": 0.62,
+      "face": "happy",
+      "faceAt": [
+       24.0,
+       53.3
+      ],
+      "faceSize": 260,
+      "moods": [
+       {
+        "at": "reached",
+        "mood": "proud"
+       },
+       {
+        "at": "vanish",
+        "mood": "shock"
+       }
+      ],
+      "out": "vanish"
+     },
+     {
+      "t": "arrow",
+      "from": [
+       21.5,
+       52.0
+      ],
+      "to": [
+       31.0,
+       51.4
+      ],
+      "color": "gold",
+      "width": 44,
+      "at": "reached"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       28.6,
+       54.5
+      ],
+      "text": "BELARUS",
+      "at": "belarus",
+      "color": "slate",
+      "size": 52
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       29.6,
+       49.4
+      ],
+      "text": "UKRAINE",
+      "at": "ukraine",
+      "color": "slate",
+      "size": 52
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       28.4,
+       52.1
+      ],
+      "at": null,
+      "size": 220,
+      "hit": "vanish"
+     },
+     {
+      "t": "glow",
+      "ll": [
+       28.5,
+       51.5
+      ],
+      "r": 260,
+      "at": "deep"
+     },
+     {
+      "t": "note",
+      "text": "BORDERS APPROXIMATE",
+      "at": null,
+      "color": "slate",
+      "y": 380
+     },
+     {
+      "t": "line",
+      "line": "comlate",
+      "color": "gold",
+      "width": 10,
+      "dur": 20,
+      "at": null
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       21.6,
+       52.4
+      ],
+      "text": "POLAND",
+      "size": 60,
+      "at": null
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ]
+    },
+    "fig": {},
+    "moment": "none: the old state is shown filling its real extent; no land moves"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "bites",
+   "role": "build",
+   "say": "Its neighbours bribed nobles to block its parliament. In {fact1}, Russia, Prussia and Austria each took a bite.",
+   "events": {
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "prussia": {
+     "word": "Prussia"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "bite": {
+     "word": "bite"
+    },
+    "bribed": {
+     "word": "bribed"
+    },
+    "block": {
+     "word": "block"
+    },
+    "parliament": {
+     "word": "parliament"
+    },
+    "in": {
+     "word": "In"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Bites",
+    "place": "the old state's edges: three powers closing in from the east, the north-west and the south, each piece breaking away in its own colour",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "russia",
+      "size": "medium"
+     },
+     {
+      "at": "bite",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "block",
+      "what": "a red VETO stamp slams on the old state's parliament in Warsaw"
+     },
+     {
+      "at": "neighbours",
+      "what": "three coloured arrows push in from the edges"
+     },
+     {
+      "at": "bribed",
+      "what": "coins slide in from the three edges and the old state's edge starts to crumble"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's green bite breaks off the east"
+     },
+     {
+      "at": "prussia",
+      "what": "Prussia's blue bite breaks off the north-west"
+     },
+     {
+      "at": "austria",
+      "what": "Austria's gold bite breaks off the south"
+     },
+     {
+      "at": "bite",
+      "what": "a PARTITION ONE stamp slams on what is left"
+     },
+     {
+      "at": "parliament",
+      "what": "the parliament hall rises at Warsaw under the stamp"
+     },
+     {
+      "at": "in",
+      "what": "the year slider lands on the first partition and a ring closes round Warsaw"
+     }
+    ],
+    "things": [
+     "old state",
+     "Russian piece",
+     "Prussian piece",
+     "Austrian piece",
+     "year slider",
+     "stamp"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       24.0,
+       52.2
+      ],
+      "s": 3250
+     },
+     {
+      "at": "bite",
+      "c": [
+       23.6,
+       52.0
+      ],
+      "s": 3550
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "add": [
+       "comlate"
+      ],
+      "fill": "com",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "opacity": 0.62,
+      "face": "worried",
+      "faceAt": [
+       25.6,
+       52.4
+      ],
+      "faceSize": 260,
+      "moods": [
+       {
+        "at": "russia",
+        "mood": "shock"
+       },
+       {
+        "at": "bite",
+        "mood": "cry"
+       }
+      ],
+      "label": ""
+     },
+     {
+      "t": "slider",
+      "stops": [
+       {
+        "at": "in",
+        "fig": "ya"
+       }
+      ],
+      "x": 240,
+      "y": 470,
+      "w": 600
+     },
+     {
+      "t": "arrow",
+      "from": [
+       33.5,
+       55.5
+      ],
+      "to": [
+       29.5,
+       54.6
+      ],
+      "color": "green",
+      "at": "neighbours"
+     },
+     {
+      "t": "arrow",
+      "from": [
+       15.0,
+       55.6
+      ],
+      "to": [
+       18.0,
+       54.2
+      ],
+      "color": "blue",
+      "at": "neighbours"
+     },
+     {
+      "t": "arrow",
+      "from": [
+       22.0,
+       46.8
+      ],
+      "to": [
+       22.5,
+       48.8
+      ],
+      "color": "amber",
+      "at": "neighbours"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "rua"
+      ],
+      "fill": "ru",
+      "at": "russia",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 12,
+      "lift": {
+       "at": "russia",
+       "dx": 45,
+       "dy": -10,
+       "dur": 16
+      }
+     },
+     {
+      "t": "realm",
+      "add": [
+       "pra"
+      ],
+      "fill": "pr",
+      "at": "prussia",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 12,
+      "lift": {
+       "at": "prussia",
+       "dx": -30,
+       "dy": -30,
+       "dur": 16
+      }
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ata"
+      ],
+      "fill": "at",
+      "at": "austria",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 12,
+      "lift": {
+       "at": "austria",
+       "dx": 10,
+       "dy": 40,
+       "dur": 16
+      }
+     },
+     {
+      "t": "pill",
+      "ll": [
+       29.8,
+       53.6
+      ],
+      "text": "RUSSIA",
+      "color": "ru",
+      "at": "russia"
+     },
+     {
+      "t": "pill",
+      "ll": [
+       17.8,
+       54.1
+      ],
+      "text": "PRUSSIA",
+      "color": "pr",
+      "at": "prussia"
+     },
+     {
+      "t": "pill",
+      "ll": [
+       22.5,
+       48.0
+      ],
+      "text": "AUSTRIA",
+      "color": "at",
+      "at": "austria"
+     },
+     {
+      "t": "stamp",
+      "ll": [
+       24.2,
+       50.2
+      ],
+      "text": "PARTITION ONE",
+      "color": "red",
+      "at": "bite",
+      "size": 64
+     },
+     {
+      "t": "stamp",
+      "ll": [
+       21.0,
+       51.5
+      ],
+      "text": "BLOCKED",
+      "color": "red",
+      "at": "block"
+     },
+     {
+      "t": "coins",
+      "ll": [
+       28.6,
+       54.4
+      ],
+      "at": "bribed"
+     },
+     {
+      "t": "coins",
+      "ll": [
+       18.4,
+       53.6
+      ],
+      "at": "bribed"
+     },
+     {
+      "t": "coins",
+      "ll": [
+       22.3,
+       49.6
+      ],
+      "at": "bribed"
+     },
+     {
+      "t": "note",
+      "text": "BORDERS APPROXIMATE",
+      "at": null,
+      "color": "slate",
+      "y": 600
+     },
+     {
+      "t": "thing",
+      "kind": "hall",
+      "ll": [
+       21.0,
+       51.9
+      ],
+      "s": 1.3,
+      "at": "parliament"
+     },
+     {
+      "t": "clash",
+      "ll": [
+       29.2,
+       54.4
+      ],
+      "at": "russia"
+     },
+     {
+      "t": "clash",
+      "ll": [
+       18.3,
+       53.9
+      ],
+      "at": "prussia"
+     },
+     {
+      "t": "clash",
+      "ll": [
+       22.8,
+       49.6
+      ],
+      "at": "austria"
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "rua": [
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       27.0,
+       55.8
+      ]
+     ],
+     "pra": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "ata": [
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ]
+     ]
+    },
+    "fig": {
+     "ya": "{fact1}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "more",
+   "role": "build",
+   "say": "Poland answered with Europe's first modern constitution. In {fact2}, Russia and Prussia took more.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "prussia": {
+     "word": "Prussia"
+    },
+    "took": {
+     "word": "took"
+    },
+    "more": {
+     "word": "more"
+    },
+    "constitution": {
+     "word": "constitution"
+    },
+    "answered": {
+     "word": "answered"
+    },
+    "modern": {
+     "word": "modern"
+    },
+    "in": {
+     "word": "In"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "More",
+    "place": "closer on the shrunken middle: two more bites, Russia's huge eastern slice and Prussia's around Poznań",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "more",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "constitution",
+      "what": "a scroll unrolls over Warsaw, then the two powers close in"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's second, bigger slice tears off the east"
+     },
+     {
+      "at": "prussia",
+      "what": "Prussia's second slice tears off the west"
+     },
+     {
+      "at": "took",
+      "what": "both new pieces flash their colour"
+     },
+     {
+      "at": "more",
+      "what": "what is left of Poland shrinks to a pale strip, a ring drawn round it"
+     },
+     {
+      "at": "answered",
+      "what": "Warsaw's pin drops in what is left"
+     },
+     {
+      "at": "modern",
+      "what": "the scroll glows as it opens"
+     },
+     {
+      "at": "in",
+      "what": "the year slider jumps to the second partition"
+     },
+     {
+      "at": "first",
+      "what": "an EUROPE'S FIRST tag lands under the scroll"
+     }
+    ],
+    "things": [
+     "shrunken Poland",
+     "second Russian slice",
+     "second Prussian slice",
+     "year slider"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       23.4,
+       52.3
+      ],
+      "s": 3300
+     },
+     {
+      "at": "more",
+      "c": [
+       22.0,
+       52.2
+      ],
+      "s": 3900
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "add": [
+       "comlate"
+      ],
+      "fill": "com",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "opacity": 0.62,
+      "cut": [
+       "rua",
+       "pra",
+       "ata"
+      ],
+      "face": "worried",
+      "faceAt": [
+       24.4,
+       52.4
+      ],
+      "faceSize": 240,
+      "moods": [
+       {
+        "at": "constitution",
+        "mood": "proud"
+       },
+       {
+        "at": "russia",
+        "mood": "shock"
+       },
+       {
+        "at": "more",
+        "mood": "sad"
+       }
+      ],
+      "label": ""
+     },
+     {
+      "t": "realm",
+      "add": [
+       "rua"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "pra"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ata"
+      ],
+      "fill": "at",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "slider",
+      "stops": [
+       {
+        "at": null,
+        "fig": "ya"
+       },
+       {
+        "at": "in",
+        "fig": "yb"
+       }
+      ],
+      "x": 240,
+      "y": 470,
+      "w": 600
+     },
+     {
+      "t": "realm",
+      "add": [
+       "rub"
+      ],
+      "fill": "ru",
+      "at": "russia",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 14,
+      "lift": {
+       "at": "russia",
+       "dx": 40,
+       "dy": 0,
+       "dur": 16
+      }
+     },
+     {
+      "t": "realm",
+      "add": [
+       "prb"
+      ],
+      "fill": "pr",
+      "at": "prussia",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 14,
+      "lift": {
+       "at": "prussia",
+       "dx": -35,
+       "dy": 0,
+       "dur": 16
+      }
+     },
+     {
+      "t": "line",
+      "line": "rub",
+      "color": "green",
+      "width": 6,
+      "dur": 14,
+      "at": "took"
+     },
+     {
+      "t": "line",
+      "line": "prb",
+      "color": "blue",
+      "width": 6,
+      "dur": 14,
+      "at": "took"
+     },
+     {
+      "t": "ring",
+      "ll": [
+       21.8,
+       51.6
+      ],
+      "r": 200,
+      "at": "more"
+     },
+     {
+      "t": "thing",
+      "kind": "paper",
+      "ll": [
+       21.0,
+       51.5
+      ],
+      "s": 2.0,
+      "at": "constitution"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       21.0,
+       53.5
+      ],
+      "text": "CONSTITUTION",
+      "at": "constitution",
+      "color": "pl"
+     },
+     {
+      "t": "pin",
+      "ll": [
+       21.01,
+       52.23
+      ],
+      "at": "answered"
+     },
+     {
+      "t": "label",
+      "ll": [
+       21.01,
+       52.62
+      ],
+      "text": "WARSAW",
+      "size": 48,
+      "at": "answered"
+     },
+     {
+      "t": "glow",
+      "ll": [
+       21.0,
+       52.0
+      ],
+      "r": 220,
+      "at": "modern"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       21.0,
+       50.3
+      ],
+      "text": "EUROPE'S FIRST",
+      "at": "first",
+      "color": "amber"
+     },
+     {
+      "t": "clash",
+      "ll": [
+       28.6,
+       52.0
+      ],
+      "at": "russia"
+     },
+     {
+      "t": "clash",
+      "ll": [
+       17.9,
+       52.0
+      ],
+      "at": "prussia"
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "rua": [
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       27.0,
+       55.8
+      ]
+     ],
+     "pra": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "ata": [
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ]
+     ],
+     "rub": [
+      [
+       27.0,
+       55.8
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       27.0,
+       54.8
+      ]
+     ],
+     "prb": [
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.0,
+       50.6
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ]
+     ]
+    },
+    "fig": {
+     "ya": "{fact1}",
+     "yb": "{fact2}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "gone",
+   "role": "build",
+   "say": "In {fact3}, they split the rest. Poland was gone.",
+   "events": {
+    "split": {
+     "word": "split"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "poland": {
+     "word": "Poland"
+    },
+    "gone": {
+     "word": "gone"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Gone",
+    "place": "the last of Poland around Warsaw and Kraków cracking along the rivers and swallowed by all three colours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "gone",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "split",
+      "what": "the last land cracks along a line"
+     },
+     {
+      "at": "rest",
+      "what": "the three colours flood over the pieces"
+     },
+     {
+      "at": "poland",
+      "what": "the name POLAND fades on the map"
+     },
+     {
+      "at": "gone",
+      "what": "a GONE stamp slams where Poland was"
+     }
+    ],
+    "things": [
+     "last piece of Poland",
+     "crack line",
+     "three colours",
+     "GONE stamp",
+     "year slider"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       22.5,
+       52.3
+      ],
+      "s": 4300
+     },
+     {
+      "at": "gone",
+      "c": [
+       23.0,
+       52.0
+      ],
+      "s": 3600
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "add": [
+       "comlate"
+      ],
+      "fill": "pl",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "opacity": 0.8,
+      "cut": [
+       "rua",
+       "pra",
+       "ata",
+       "rub",
+       "prb"
+      ],
+      "out": "rest",
+      "face": "worried",
+      "faceAt": [
+       22.6,
+       52.6
+      ],
+      "faceSize": 240,
+      "moods": [
+       {
+        "at": "split",
+        "mood": "cry"
+       }
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "rua"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "pra"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ata"
+      ],
+      "fill": "at",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "rub"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "prb"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "slider",
+      "stops": [
+       {
+        "at": null,
+        "fig": "yb"
+       },
+       {
+        "at": "split",
+        "fig": "yc"
+       }
+      ],
+      "x": 240,
+      "y": 470,
+      "w": 600
+     },
+     {
+      "t": "crack",
+      "line": "bug",
+      "at": "split"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "prc"
+      ],
+      "fill": "pr",
+      "at": "rest",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 14
+     },
+     {
+      "t": "realm",
+      "add": [
+       "atc"
+      ],
+      "fill": "at",
+      "at": "rest",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 14
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ruc"
+      ],
+      "fill": "ru",
+      "at": "rest",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 14
+     },
+     {
+      "t": "label",
+      "ll": [
+       21.0,
+       51.0
+      ],
+      "text": "POLAND",
+      "size": 62,
+      "out": "poland"
+     },
+     {
+      "t": "stamp",
+      "ll": [
+       22.0,
+       51.6
+      ],
+      "text": "GONE",
+      "color": "red",
+      "at": "gone",
+      "size": 96
+     },
+     {
+      "t": "glowline",
+      "line": "comlate",
+      "color": "gold",
+      "at": "gone"
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "rua": [
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       27.0,
+       55.8
+      ]
+     ],
+     "pra": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "ata": [
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ]
+     ],
+     "rub": [
+      [
+       27.0,
+       55.8
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       27.0,
+       54.8
+      ]
+     ],
+     "prb": [
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.0,
+       50.6
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ]
+     ],
+     "prc": [
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       23.6,
+       53.2
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       22.0,
+       52.4
+      ],
+      [
+       21.3,
+       52.2
+      ],
+      [
+       21.2,
+       51.9
+      ],
+      [
+       20.4,
+       51.5
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       19.2,
+       53.3
+      ]
+     ],
+     "atc": [
+      [
+       19.6,
+       51.2
+      ],
+      [
+       20.4,
+       51.5
+      ],
+      [
+       21.2,
+       51.9
+      ],
+      [
+       21.3,
+       52.2
+      ],
+      [
+       22.0,
+       52.4
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       23.6,
+       51.6
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       19.0,
+       50.6
+      ]
+     ],
+     "ruc": [
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       27.0,
+       55.8
+      ],
+      [
+       27.0,
+       54.8
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.6,
+       51.6
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       23.6,
+       53.2
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ]
+     ],
+     "bug": [
+      [
+       24.8,
+       49.8
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.9,
+       51.5
+      ],
+      [
+       23.65,
+       52.1
+      ],
+      [
+       22.6,
+       52.5
+      ],
+      [
+       21.5,
+       52.5
+      ],
+      [
+       21.05,
+       52.42
+      ]
+     ]
+    },
+    "fig": {
+     "yb": "{fact2}",
+     "yc": "{fact3}"
+    },
+    "moment": "none: a partition is drawn as the last land taken by three powers along a dividing line; no land pulls apart"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "wait",
+   "role": "turn",
+   "say": "For over a century, no independent Poland on the map. Yet Marie Curie named an element after it: polonium.",
+   "events": {
+    "century": {
+     "word": "century"
+    },
+    "map": {
+     "word": "map"
+    },
+    "curie": {
+     "word": "Curie"
+    },
+    "element": {
+     "word": "element"
+    },
+    "polonium": {
+     "word": "polonium"
+    },
+    "independent": {
+     "word": "independent"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Wait",
+    "place": "the map with no Poland on it: three empires' colours meeting where it was, a counter of years off the map ticking up on a sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "polonium",
+      "size": "close"
+     },
+     {
+      "at": "curie",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "century",
+      "what": "the year slider's knob starts creeping on as a clock spins faster"
+     },
+     {
+      "at": "map",
+      "what": "a clock spins on the empty spot"
+     },
+     {
+      "at": "curie",
+      "what": "a pin drops on Warsaw, still inside the three colours, with a lab flask beside it"
+     },
+     {
+      "at": "element",
+      "what": "the three colours pulse where Poland was"
+     },
+     {
+      "at": "polonium",
+      "what": "a POLONIUM tile, Po, stamps over the empty spot and the camera pushes in"
+     },
+     {
+      "at": "independent",
+      "what": "a NOT INDEPENDENT tag stamps over the empty spot"
+     }
+    ],
+    "things": [
+     "three empires' colours",
+     "NOT INDEPENDENT tag",
+     "clock",
+     "question mark",
+     "year slider"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       22.6,
+       52.0
+      ],
+      "s": 3600
+     },
+     {
+      "at": "curie",
+      "c": [
+       21.4,
+       52.1
+      ],
+      "s": 4300,
+      "dur": 36
+     },
+     {
+      "at": "polonium",
+      "c": [
+       21.6,
+       52.1
+      ],
+      "s": 4900,
+      "dur": 36
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "add": [
+       "rua"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "pra"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ata"
+      ],
+      "fill": "at",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "rub"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "prb"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "prc"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "atc"
+      ],
+      "fill": "at",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ruc"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "slider",
+      "stops": [
+       {
+        "at": null,
+        "fig": "yc"
+       }
+      ],
+      "x": 240,
+      "y": 470,
+      "w": 600
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       24.2,
+       54.4
+      ],
+      "text": "NOT INDEPENDENT",
+      "at": "independent",
+      "color": "red"
+     },
+     {
+      "t": "clock",
+      "ll": [
+       23.5,
+       51.0
+      ],
+      "at": "map"
+     },
+     {
+      "t": "glowline",
+      "line": "comlate",
+      "color": "gold",
+      "at": "element"
+     },
+     {
+      "t": "pin",
+      "ll": [
+       21.01,
+       52.23
+      ],
+      "at": "curie"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       19.7,
+       50.7
+      ],
+      "text": "MARIE CURIE",
+      "at": "curie"
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "rua": [
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       27.0,
+       55.8
+      ]
+     ],
+     "pra": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "ata": [
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ]
+     ],
+     "rub": [
+      [
+       27.0,
+       55.8
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       27.0,
+       54.8
+      ]
+     ],
+     "prb": [
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.0,
+       50.6
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ]
+     ],
+     "prc": [
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       23.6,
+       53.2
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       22.0,
+       52.4
+      ],
+      [
+       21.3,
+       52.2
+      ],
+      [
+       21.2,
+       51.9
+      ],
+      [
+       20.4,
+       51.5
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       19.2,
+       53.3
+      ]
+     ],
+     "atc": [
+      [
+       19.6,
+       51.2
+      ],
+      [
+       20.4,
+       51.5
+      ],
+      [
+       21.2,
+       51.9
+      ],
+      [
+       21.3,
+       52.2
+      ],
+      [
+       22.0,
+       52.4
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       23.6,
+       51.6
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       19.0,
+       50.6
+      ]
+     ],
+     "ruc": [
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       27.0,
+       55.8
+      ],
+      [
+       27.0,
+       54.8
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.6,
+       51.6
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       23.6,
+       53.2
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ]
+     ]
+    },
+    "fig": {
+     "yc": "{fact3}"
+    },
+    "moment": "none: years pass with the map unchanged"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "back",
+   "role": "build",
+   "say": "In {fact4}, it returned. But it wouldn't stay put.",
+   "events": {
+    "returned": {
+     "word": "returned"
+    },
+    "put": {
+     "word": "put"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Back",
+    "place": "Warsaw on the plain: the empires' colours draining away and Poland's red filling back in around the capital",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "returned",
+      "size": "medium"
+     },
+     {
+      "at": "put",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "returned",
+      "what": "the year slider jumps forward"
+     },
+     {
+      "at": "returned",
+      "what": "the empires' colours drain off the land"
+     },
+     {
+      "at": "returned",
+      "what": "Poland fills back in red from Warsaw outwards"
+     },
+     {
+      "at": "returned",
+      "what": "Warsaw's pin drops with its label"
+     },
+     {
+      "at": "put",
+      "what": "a Polish flag is planted at Warsaw and the new outline wobbles on the paper"
+     }
+    ],
+    "things": [
+     "returning Poland",
+     "draining empire colours",
+     "Warsaw pin",
+     "planted flag",
+     "year slider"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       21.0,
+       52.2
+      ],
+      "s": 4400
+     },
+     {
+      "at": "returned",
+      "c": [
+       22.8,
+       52.2
+      ],
+      "s": 3600
+     },
+     {
+      "at": "put",
+      "c": [
+       21.0,
+       52.2
+      ],
+      "s": 4600
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "add": [
+       "rua",
+       "rub",
+       "ruc"
+      ],
+      "fill": "ru",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "out": "war"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "pra",
+       "prb",
+       "prc"
+      ],
+      "fill": "pr",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "out": "war"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "ata",
+       "atc"
+      ],
+      "fill": "at",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "out": "war"
+     },
+     {
+      "t": "slider",
+      "stops": [
+       {
+        "at": null,
+        "fig": "yc"
+       },
+       {
+        "at": "returned",
+        "fig": "yd"
+       }
+      ],
+      "x": 240,
+      "y": 470,
+      "w": 600
+     },
+     {
+      "t": "realm",
+      "add": [
+       "plriga"
+      ],
+      "fill": "pl",
+      "at": "returned",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 30,
+      "cut": [
+       "free",
+       "vil"
+      ],
+      "face": "happy",
+      "faceAt": [
+       22.0,
+       50.9
+      ],
+      "faceSize": 220,
+      "moods": [
+       {
+        "at": "put",
+        "mood": "worried"
+       }
+      ],
+      "lift": {
+       "at": "put",
+       "dx": -70,
+       "dy": 0,
+       "dur": 24
+      }
+     },
+     {
+      "t": "pin",
+      "ll": [
+       21.01,
+       52.23
+      ],
+      "at": "returned"
+     },
+     {
+      "t": "label",
+      "ll": [
+       21.01,
+       52.6
+      ],
+      "text": "WARSAW",
+      "size": 50,
+      "at": "returned"
+     },
+     {
+      "t": "flagpole",
+      "ll": [
+       21.01,
+       52.23
+      ],
+      "name": "Poland",
+      "at": "put"
+     },
+     {
+      "t": "arrow",
+      "from": [
+       24.5,
+       48.4
+      ],
+      "to": [
+       19.0,
+       48.4
+      ],
+      "color": "gold",
+      "width": 40,
+      "at": "put"
+     }
+    ],
+    "geo": {
+     "rua": [
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       27.0,
+       55.8
+      ]
+     ],
+     "rub": [
+      [
+       27.0,
+       55.8
+      ],
+      [
+       28.8,
+       55.4
+      ],
+      [
+       29.6,
+       54.2
+      ],
+      [
+       30.0,
+       53.4
+      ],
+      [
+       30.3,
+       52.6
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       27.0,
+       54.8
+      ]
+     ],
+     "ruc": [
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       27.0,
+       55.8
+      ],
+      [
+       27.0,
+       54.8
+      ],
+      [
+       26.6,
+       53.5
+      ],
+      [
+       26.1,
+       52.1
+      ],
+      [
+       26.0,
+       50.5
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.6,
+       51.6
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       23.6,
+       53.2
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ]
+     ],
+     "pra": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ],
+     "prb": [
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.1
+      ],
+      [
+       17.6,
+       52.95
+      ],
+      [
+       18.6,
+       53.0
+      ],
+      [
+       19.2,
+       53.3
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.0,
+       50.6
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ]
+     ],
+     "prc": [
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       23.6,
+       53.2
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       22.0,
+       52.4
+      ],
+      [
+       21.3,
+       52.2
+      ],
+      [
+       21.2,
+       51.9
+      ],
+      [
+       20.4,
+       51.5
+      ],
+      [
+       19.6,
+       51.2
+      ],
+      [
+       19.9,
+       51.9
+      ],
+      [
+       20.2,
+       52.7
+      ],
+      [
+       19.5,
+       53.2
+      ],
+      [
+       19.2,
+       53.3
+      ]
+     ],
+     "ata": [
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       25.6,
+       50.0
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ]
+     ],
+     "atc": [
+      [
+       19.6,
+       51.2
+      ],
+      [
+       20.4,
+       51.5
+      ],
+      [
+       21.2,
+       51.9
+      ],
+      [
+       21.3,
+       52.2
+      ],
+      [
+       22.0,
+       52.4
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       23.6,
+       51.6
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.0,
+       50.8
+      ],
+      [
+       21.3,
+       50.5
+      ],
+      [
+       19.6,
+       50.0
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       19.0,
+       50.6
+      ]
+     ],
+     "plriga": [
+      [
+       17.9,
+       54.83
+      ],
+      [
+       18.5,
+       54.55
+      ],
+      [
+       18.45,
+       54.38
+      ],
+      [
+       18.8,
+       54.2
+      ],
+      [
+       18.95,
+       53.95
+      ],
+      [
+       19.3,
+       53.55
+      ],
+      [
+       19.9,
+       53.35
+      ],
+      [
+       20.6,
+       53.2
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.4,
+       53.5
+      ],
+      [
+       22.8,
+       54.35
+      ],
+      [
+       23.6,
+       54.1
+      ],
+      [
+       24.4,
+       54.25
+      ],
+      [
+       25.0,
+       54.7
+      ],
+      [
+       25.6,
+       55.2
+      ],
+      [
+       26.6,
+       55.7
+      ],
+      [
+       27.7,
+       55.6
+      ],
+      [
+       27.5,
+       54.6
+      ],
+      [
+       26.8,
+       53.9
+      ],
+      [
+       26.6,
+       53.4
+      ],
+      [
+       27.5,
+       52.6
+      ],
+      [
+       27.7,
+       51.6
+      ],
+      [
+       27.2,
+       51.0
+      ],
+      [
+       26.5,
+       50.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.4,
+       48.45
+      ],
+      [
+       25.2,
+       47.95
+      ],
+      [
+       24.6,
+       47.95
+      ],
+      [
+       23.0,
+       48.95
+      ],
+      [
+       22.5,
+       49.1
+      ],
+      [
+       21.0,
+       49.4
+      ],
+      [
+       19.8,
+       49.2
+      ],
+      [
+       18.85,
+       49.5
+      ],
+      [
+       18.6,
+       49.95
+      ],
+      [
+       18.45,
+       50.2
+      ],
+      [
+       18.7,
+       50.55
+      ],
+      [
+       18.4,
+       50.95
+      ],
+      [
+       17.7,
+       51.2
+      ],
+      [
+       17.0,
+       51.55
+      ],
+      [
+       16.4,
+       51.75
+      ],
+      [
+       15.9,
+       52.25
+      ],
+      [
+       16.2,
+       52.6
+      ],
+      [
+       16.6,
+       53.0
+      ],
+      [
+       17.3,
+       53.1
+      ],
+      [
+       17.5,
+       53.5
+      ],
+      [
+       17.4,
+       53.95
+      ],
+      [
+       17.6,
+       54.4
+      ]
+     ],
+     "free": [
+      [
+       18.4,
+       54.4
+      ],
+      [
+       18.7,
+       54.45
+      ],
+      [
+       19.3,
+       54.35
+      ],
+      [
+       19.1,
+       54.1
+      ],
+      [
+       18.8,
+       54.2
+      ],
+      [
+       18.45,
+       54.3
+      ]
+     ],
+     "vil": [
+      [
+       24.0,
+       54.15
+      ],
+      [
+       24.4,
+       54.25
+      ],
+      [
+       25.0,
+       54.7
+      ],
+      [
+       25.6,
+       55.2
+      ],
+      [
+       26.6,
+       55.7
+      ],
+      [
+       27.7,
+       55.6
+      ],
+      [
+       27.5,
+       54.6
+      ],
+      [
+       26.8,
+       54.2
+      ],
+      [
+       25.8,
+       54.0
+      ],
+      [
+       24.9,
+       53.9
+      ]
+     ]
+    },
+    "fig": {
+     "yc": "{fact3}",
+     "yd": "{fact4}"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "shift",
+   "role": "turn",
+   "say": "In {fact5}, the Soviets kept its east, and the country shifted west.",
+   "events": {
+    "country": {
+     "word": "country"
+    },
+    "shifted": {
+     "word": "shifted"
+    },
+    "west": {
+     "word": "west"
+    },
+    "kept": {
+     "word": "kept"
+    },
+    "soviets": {
+     "word": "Soviets"
+    },
+    "in": {
+     "word": "In"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Shift",
+    "place": "the Poland of the twenties lifting off the map and sliding west across the plains until it sits on today's outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "shifted",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "in",
+      "what": "the Poland of the twenties glows gold round its edge"
+     },
+     {
+      "at": "kept",
+      "what": "the old eastern half fills with the Soviet colour and stays behind"
+     },
+     {
+      "at": "country",
+      "what": "the whole shape lifts off the paper"
+     },
+     {
+      "at": "shifted",
+      "what": "it slides west across the map"
+     },
+     {
+      "at": "west",
+      "what": "a big gold arrow sweeps west under it and today's outline traces in gold where it lands"
+     },
+     {
+      "at": "in",
+      "what": "the year slider runs on from 1918 to the new date"
+     }
+    ],
+    "things": [
+     "Poland of the twenties",
+     "sliding shape",
+     "west arrow",
+     "today's outline"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       21.8,
+       52.0
+      ],
+      "s": 3500
+     },
+     {
+      "at": "shifted",
+      "c": [
+       20.2,
+       52.0
+      ],
+      "s": 3400,
+      "dur": 40
+     }
+    ],
+    "layers": [
+     {
+      "t": "pulse",
+      "ring": "plriga",
+      "cut": [
+       "vil"
+      ],
+      "color": "gold",
+      "at": "in"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "plriga"
+      ],
+      "fill": "plo",
+      "at": null,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "lift": {
+       "at": "shifted",
+       "dx": -260,
+       "dy": 0,
+       "dur": 40
+      },
+      "cut": [
+       "vil",
+       "eastriga"
+      ],
+      "face": "worried",
+      "faceAt": [
+       20.0,
+       52.2
+      ],
+      "faceSize": 220,
+      "moods": [
+       {
+        "at": "kept",
+        "mood": "shock"
+       },
+       {
+        "at": "west",
+        "mood": "dizzy"
+       }
+      ]
+     },
+     {
+      "t": "realm",
+      "add": [
+       "eastriga"
+      ],
+      "fill": "su",
+      "at": "kept",
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ],
+      "dur": 16
+     },
+     {
+      "t": "arrow",
+      "from": [
+       26.0,
+       49.8
+      ],
+      "to": [
+       17.0,
+       49.8
+      ],
+      "color": "gold",
+      "width": 56,
+      "at": "west"
+     },
+     {
+      "t": "line",
+      "line": "pltrace",
+      "color": "gold",
+      "width": 10,
+      "dur": 22,
+      "at": "west"
+     },
+     {
+      "t": "pill",
+      "ll": [
+       25.8,
+       53.2
+      ],
+      "text": "SOVIET UNION",
+      "color": "su",
+      "at": "soviets"
+     },
+     {
+      "t": "slider",
+      "stops": [
+       {
+        "at": null,
+        "fig": "yd"
+       },
+       {
+        "at": "in",
+        "fig": "ye"
+       }
+      ],
+      "x": 240,
+      "y": 470,
+      "w": 600
+     }
+    ],
+    "geo": {
+     "plriga": [
+      [
+       17.9,
+       54.83
+      ],
+      [
+       18.5,
+       54.55
+      ],
+      [
+       18.45,
+       54.38
+      ],
+      [
+       18.8,
+       54.2
+      ],
+      [
+       18.95,
+       53.95
+      ],
+      [
+       19.3,
+       53.55
+      ],
+      [
+       19.9,
+       53.35
+      ],
+      [
+       20.6,
+       53.2
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.4,
+       53.5
+      ],
+      [
+       22.8,
+       54.35
+      ],
+      [
+       23.6,
+       54.1
+      ],
+      [
+       24.4,
+       54.25
+      ],
+      [
+       25.0,
+       54.7
+      ],
+      [
+       25.6,
+       55.2
+      ],
+      [
+       26.6,
+       55.7
+      ],
+      [
+       27.7,
+       55.6
+      ],
+      [
+       27.5,
+       54.6
+      ],
+      [
+       26.8,
+       53.9
+      ],
+      [
+       26.6,
+       53.4
+      ],
+      [
+       27.5,
+       52.6
+      ],
+      [
+       27.7,
+       51.6
+      ],
+      [
+       27.2,
+       51.0
+      ],
+      [
+       26.5,
+       50.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.4,
+       48.45
+      ],
+      [
+       25.2,
+       47.95
+      ],
+      [
+       24.6,
+       47.95
+      ],
+      [
+       23.0,
+       48.95
+      ],
+      [
+       22.5,
+       49.1
+      ],
+      [
+       21.0,
+       49.4
+      ],
+      [
+       19.8,
+       49.2
+      ],
+      [
+       18.85,
+       49.5
+      ],
+      [
+       18.6,
+       49.95
+      ],
+      [
+       18.45,
+       50.2
+      ],
+      [
+       18.7,
+       50.55
+      ],
+      [
+       18.4,
+       50.95
+      ],
+      [
+       17.7,
+       51.2
+      ],
+      [
+       17.0,
+       51.55
+      ],
+      [
+       16.4,
+       51.75
+      ],
+      [
+       15.9,
+       52.25
+      ],
+      [
+       16.2,
+       52.6
+      ],
+      [
+       16.6,
+       53.0
+      ],
+      [
+       17.3,
+       53.1
+      ],
+      [
+       17.5,
+       53.5
+      ],
+      [
+       17.4,
+       53.95
+      ],
+      [
+       17.6,
+       54.4
+      ]
+     ],
+     "pltrace": [
+      [
+       14.2,
+       53.95
+      ],
+      [
+       17.9,
+       54.83
+      ],
+      [
+       19.6,
+       54.45
+      ],
+      [
+       22.8,
+       54.35
+      ],
+      [
+       23.5,
+       54.2
+      ],
+      [
+       23.9,
+       53.9
+      ],
+      [
+       23.2,
+       52.3
+      ],
+      [
+       24.1,
+       50.85
+      ],
+      [
+       22.6,
+       49.1
+      ],
+      [
+       19.8,
+       49.2
+      ],
+      [
+       18.85,
+       49.5
+      ],
+      [
+       16.3,
+       50.6
+      ],
+      [
+       14.95,
+       50.85
+      ],
+      [
+       14.65,
+       52.05
+      ],
+      [
+       14.2,
+       53.95
+      ]
+     ],
+     "eastriga": [
+      [
+       24.2,
+       54.0
+      ],
+      [
+       27.7,
+       55.6
+      ],
+      [
+       27.5,
+       54.6
+      ],
+      [
+       26.8,
+       53.9
+      ],
+      [
+       26.6,
+       53.4
+      ],
+      [
+       27.5,
+       52.6
+      ],
+      [
+       27.7,
+       51.6
+      ],
+      [
+       27.2,
+       51.0
+      ],
+      [
+       26.5,
+       50.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.4,
+       48.45
+      ],
+      [
+       24.0,
+       48.4
+      ],
+      [
+       24.2,
+       50.6
+      ],
+      [
+       23.8,
+       52.2
+      ]
+     ],
+     "vil": [
+      [
+       24.0,
+       54.15
+      ],
+      [
+       24.4,
+       54.25
+      ],
+      [
+       25.0,
+       54.7
+      ],
+      [
+       25.6,
+       55.2
+      ],
+      [
+       26.6,
+       55.7
+      ],
+      [
+       27.7,
+       55.6
+      ],
+      [
+       27.5,
+       54.6
+      ],
+      [
+       26.8,
+       54.2
+      ],
+      [
+       25.8,
+       54.0
+      ],
+      [
+       24.9,
+       53.9
+      ]
+     ]
+    },
+    "fig": {
+     "yd": "{fact4}",
+     "ye": "{fact5}"
+    },
+    "studied": "geographic-comparison-overlay"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "cities",
+   "role": "payoff",
+   "say": "Lviv is now in Ukraine, and its new west, around Wrocław, was German.",
+   "events": {
+    "lviv": {
+     "word": "Lviv"
+    },
+    "ukraine": {
+     "word": "Ukraine"
+    },
+    "new": {
+     "word": "new"
+    },
+    "wroclaw": {
+     "word": "Wrocław"
+    },
+    "german": {
+     "word": "German"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Cities",
+    "place": "today's map: the lost east with Lviv pinned inside Ukraine, and the new west around Wrocław lit as once-German land",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lviv",
+      "size": "medium"
+     },
+     {
+      "at": "wroclaw",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lviv",
+      "what": "Lviv's pin drops"
+     },
+     {
+      "at": "ukraine",
+      "what": "Ukraine fills with its flag under Lviv"
+     },
+     {
+      "at": "new",
+      "what": "the camera swings west, today's Poland in its flag"
+     },
+     {
+      "at": "wroclaw",
+      "what": "Wrocław's pin drops in the west"
+     },
+     {
+      "at": "german",
+      "what": "a ONCE GERMAN tag stamps on the western lands"
+     }
+    ],
+    "things": [
+     "Lviv pin",
+     "Ukraine flag",
+     "Wrocław pin",
+     "once-German tag",
+     "old eastern border"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       21.0,
+       51.6
+      ],
+      "s": 3400
+     },
+     {
+      "at": "lviv",
+      "c": [
+       22.6,
+       51.0
+      ],
+      "s": 3800,
+      "dur": 36
+     },
+     {
+      "at": "new",
+      "c": [
+       18.6,
+       51.6
+      ],
+      "s": 3800,
+      "dur": 45
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "names": [
+       "Poland"
+      ],
+      "fill": "pl",
+      "at": null,
+      "opacity": 0.8
+     },
+     {
+      "t": "pin",
+      "ll": [
+       24.03,
+       49.84
+      ],
+      "at": "lviv"
+     },
+     {
+      "t": "label",
+      "ll": [
+       24.03,
+       50.25
+      ],
+      "text": "LVIV",
+      "size": 56,
+      "at": "lviv"
+     },
+     {
+      "t": "realm",
+      "names": [
+       "Ukraine"
+      ],
+      "fill": "blue",
+      "at": "ukraine",
+      "opacity": 0.7
+     },
+     {
+      "t": "pin",
+      "ll": [
+       17.04,
+       51.11
+      ],
+      "at": "wroclaw"
+     },
+     {
+      "t": "label",
+      "ll": [
+       17.04,
+       51.5
+      ],
+      "text": "WROCŁAW",
+      "size": 56,
+      "at": "wroclaw"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       16.8,
+       52.9
+      ],
+      "text": "ONCE GERMAN",
+      "at": "german",
+      "color": "de",
+      "size": 56
+     },
+     {
+      "t": "ring",
+      "ll": [
+       17.04,
+       51.11
+      ],
+      "r": 170,
+      "at": "german"
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       22.6,
+       48.8
+      ],
+      "text": "UKRAINE",
+      "at": "ukraine",
+      "color": "slate",
+      "size": 52
+     },
+     {
+      "t": "line",
+      "line": "plriga",
+      "color": "cream",
+      "width": 6,
+      "dur": 30,
+      "at": "lviv"
+     },
+     {
+      "t": "ring",
+      "ll": [
+       24.03,
+       49.84
+      ],
+      "r": 130,
+      "at": "ukraine"
+     }
+    ],
+    "geo": {
+     "plriga": [
+      [
+       17.9,
+       54.83
+      ],
+      [
+       18.5,
+       54.55
+      ],
+      [
+       18.45,
+       54.38
+      ],
+      [
+       18.8,
+       54.2
+      ],
+      [
+       18.95,
+       53.95
+      ],
+      [
+       19.3,
+       53.55
+      ],
+      [
+       19.9,
+       53.35
+      ],
+      [
+       20.6,
+       53.2
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.4,
+       53.5
+      ],
+      [
+       22.8,
+       54.35
+      ],
+      [
+       23.6,
+       54.1
+      ],
+      [
+       24.4,
+       54.25
+      ],
+      [
+       25.0,
+       54.7
+      ],
+      [
+       25.6,
+       55.2
+      ],
+      [
+       26.6,
+       55.7
+      ],
+      [
+       27.7,
+       55.6
+      ],
+      [
+       27.5,
+       54.6
+      ],
+      [
+       26.8,
+       53.9
+      ],
+      [
+       26.6,
+       53.4
+      ],
+      [
+       27.5,
+       52.6
+      ],
+      [
+       27.7,
+       51.6
+      ],
+      [
+       27.2,
+       51.0
+      ],
+      [
+       26.5,
+       50.3
+      ],
+      [
+       26.2,
+       49.4
+      ],
+      [
+       26.4,
+       48.45
+      ],
+      [
+       25.2,
+       47.95
+      ],
+      [
+       24.6,
+       47.95
+      ],
+      [
+       23.0,
+       48.95
+      ],
+      [
+       22.5,
+       49.1
+      ],
+      [
+       21.0,
+       49.4
+      ],
+      [
+       19.8,
+       49.2
+      ],
+      [
+       18.85,
+       49.5
+      ],
+      [
+       18.6,
+       49.95
+      ],
+      [
+       18.45,
+       50.2
+      ],
+      [
+       18.7,
+       50.55
+      ],
+      [
+       18.4,
+       50.95
+      ],
+      [
+       17.7,
+       51.2
+      ],
+      [
+       17.0,
+       51.55
+      ],
+      [
+       16.4,
+       51.75
+      ],
+      [
+       15.9,
+       52.25
+      ],
+      [
+       16.2,
+       52.6
+      ],
+      [
+       16.6,
+       53.0
+      ],
+      [
+       17.3,
+       53.1
+      ],
+      [
+       17.5,
+       53.5
+      ],
+      [
+       17.4,
+       53.95
+      ],
+      [
+       17.6,
+       54.4
+      ]
+     ]
+    },
+    "fig": {}
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "Next time you see Poland on a map:",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "see": {
+     "word": "see"
+    },
+    "poland": {
+     "word": "Poland"
+    },
+    "map": {
+     "word": "map"
+    }
+   },
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "back on today's Poland in its flag, the old far-eastern outline drawing round it again as at the start",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "poland",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the pins and tags clear away"
+     },
+     {
+      "at": "see",
+      "what": "today's Poland flashes in its flag"
+     },
+     {
+      "at": "poland",
+      "what": "the camera settles on Poland as in the first frame"
+     }
+    ],
+    "things": [
+     "today's Poland",
+     "old outline",
+     "label POLAND"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       20.0,
+       52.0
+      ],
+      "s": 3900
+     },
+     {
+      "at": "poland",
+      "c": [
+       22.0,
+       52.3
+      ],
+      "s": 4300
+     }
+    ],
+    "layers": [
+     {
+      "t": "realm",
+      "names": [
+       "Poland"
+      ],
+      "fill": "pl",
+      "flag": true,
+      "at": null
+     },
+     {
+      "t": "statelabel",
+      "ll": [
+       19.2,
+       52.4
+      ],
+      "text": "POLAND",
+      "at": "see"
+     },
+     {
+      "t": "line",
+      "line": "comlate",
+      "color": "gold",
+      "width": 10,
+      "dur": 40,
+      "at": "map"
+     },
+     {
+      "t": "realm",
+      "add": [
+       "comlate"
+      ],
+      "fill": "com",
+      "at": "map",
+      "opacity": 0.35,
+      "dur": 30,
+      "clip": [
+       "Poland",
+       "Germany",
+       "Czechia",
+       "Russia",
+       "Lithuania",
+       "Latvia",
+       "Belarus",
+       "Ukraine",
+       "Slovakia",
+       "Moldova",
+       "Romania",
+       "Hungary"
+      ]
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       27.4,
+       52.7
+      ],
+      "size": 300,
+      "at": "map"
+     }
+    ],
+    "geo": {
+     "comlate": [
+      [
+       17.4,
+       54.75
+      ],
+      [
+       18.4,
+       54.8
+      ],
+      [
+       18.65,
+       54.35
+      ],
+      [
+       19.6,
+       54.4
+      ],
+      [
+       19.5,
+       53.7
+      ],
+      [
+       20.5,
+       53.3
+      ],
+      [
+       21.5,
+       53.15
+      ],
+      [
+       22.5,
+       53.6
+      ],
+      [
+       22.9,
+       54.4
+      ],
+      [
+       22.0,
+       55.05
+      ],
+      [
+       21.2,
+       55.2
+      ],
+      [
+       21.05,
+       55.9
+      ],
+      [
+       26.5,
+       56.1
+      ],
+      [
+       28.5,
+       56.2
+      ],
+      [
+       30.5,
+       55.9
+      ],
+      [
+       31.3,
+       55.0
+      ],
+      [
+       31.8,
+       53.8
+      ],
+      [
+       31.0,
+       52.4
+      ],
+      [
+       30.6,
+       51.3
+      ],
+      [
+       30.3,
+       50.6
+      ],
+      [
+       31.0,
+       49.9
+      ],
+      [
+       31.8,
+       49.2
+      ],
+      [
+       29.8,
+       48.1
+      ],
+      [
+       28.3,
+       48.3
+      ],
+      [
+       26.6,
+       48.3
+      ],
+      [
+       25.2,
+       48.1
+      ],
+      [
+       24.2,
+       48.3
+      ],
+      [
+       23.4,
+       48.7
+      ],
+      [
+       22.6,
+       49.0
+      ],
+      [
+       21.8,
+       49.25
+      ],
+      [
+       20.8,
+       49.35
+      ],
+      [
+       19.9,
+       49.25
+      ],
+      [
+       19.2,
+       49.45
+      ],
+      [
+       19.1,
+       49.9
+      ],
+      [
+       19.0,
+       50.4
+      ],
+      [
+       18.6,
+       51.0
+      ],
+      [
+       17.5,
+       51.4
+      ],
+      [
+       16.0,
+       51.8
+      ],
+      [
+       15.6,
+       52.4
+      ],
+      [
+       16.0,
+       53.0
+      ],
+      [
+       16.8,
+       53.5
+      ]
+     ]
+    },
+    "fig": {},
+    "moment": "none: the loop returns to the first frame"
+   },
+   "scene": "directed",
+   "speaker": "narrator"
+  }
+ ],
+ "narrator": "bm_fable"
+}
