@@ -625,3 +625,16 @@ def test_a_new_short_does_not_keep_a_pool_narrator_it_arrived_with(root: Path) -
     run.render(VID, preview=True, root=root)
     assert json.loads((root / "videos" / VID / "script.json").read_text(encoding="utf-8"))["narrator"] == "af_heart"
     f.unlink()
+
+
+def test_shared_code_left_behind_lists_uncommitted_shared_code(tmp_path):
+    """Ship refuses while shared code is uncommitted; a video's own folder doesn't count (owner, 2026-12-24)."""
+    import subprocess
+    from generator import run as R
+    assert R.shared_code_left_behind(tmp_path) == []          # not a git checkout
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / "renderer" / "models").mkdir(parents=True)
+    (tmp_path / "renderer" / "models" / "maths.py").write_text("x = 1\n")
+    (tmp_path / "remotion" / "src" / "videos" / "L-1").mkdir(parents=True)
+    (tmp_path / "remotion" / "src" / "videos" / "L-1" / "Beat.tsx").write_text("export {}\n")
+    assert R.shared_code_left_behind(tmp_path) == ["renderer/models/maths.py"]

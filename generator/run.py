@@ -1276,6 +1276,22 @@ def _latest_checks(steps: list[dict]) -> dict[str, dict]:
     return {s["agent"]: s for s in steps if s["agent"] in CHECKERS}
 
 
+SHARED_CODE = ("renderer", "generator", "remotion/src")
+
+
+def shared_code_left_behind(root: Path = ROOT) -> list[str]:
+    """Changed or new shared code files that are not committed (owner, 2026-12-24: the first elimination long video
+    shipped on 14 Dec while its `elimination` maths stayed on a session branch, so main could not make another one
+    for ten days and a long slot was lost). A video's own folder under remotion/src/videos/ ships with it and is
+    not counted. Empty outside a git checkout."""
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", *SHARED_CODE],
+                       cwd=root, capture_output=True, text=True)
+    if r.returncode != 0:
+        return []
+    files = [line[3:].split(" -> ")[-1].strip('"') for line in r.stdout.splitlines() if len(line) > 3]
+    return sorted(f for f in files if not f.startswith("remotion/src/videos/") and "__pycache__" not in f)
+
+
 def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROOT, push: bool = False, media_branch: bool = False) -> dict:
     """Write manifest.json and append to history. Refuses unless all three checks passed and the
     video is rendered. `release` uploads the mp4 with gh, then `commit` makes a git commit (so the
@@ -1300,6 +1316,9 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
         blockers.append("video.mp4 is missing (render without --preview)")
     if (d / "manifest.json").is_file():
         blockers.append("already shipped (manifest.json exists)")
+    if commit and (left := shared_code_left_behind(root)):
+        blockers.append("shared code this video was made with is not committed, so main could never compute or re-render "
+                        f"it ({', '.join(left[:6])}): commit it first (ship pushes it to main with the video)")
     if blockers:
         raise ValueError("cannot ship: " + "; ".join(blockers))
     # another run (another channel's, or this one's) may have shipped this id while we made the video:

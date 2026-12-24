@@ -1,13 +1,6 @@
 {
   "notifications": [
     {
-      "key": "merge-factbook-fix",
-      "severity": "critical",
-      "title": "No long video for Saturday 26 Dec until the Factbook-tables fix is merged (Studio may not push generator code)",
-      "detail": "Branch claude/factbook-tables-1797229635 adds generator/factbook.py and the `elimination` maths kind. It has not been on main since 14 Dec, so elimination long videos can't compute their rounds. On 21 Dec Studio stepped aside to a world-rule video. On 24 Dec that was no longer possible: elimination is the only format the rotation allows, and check-plan refuses the one open world-rule topic (coastline) because world rule was the last long video, the topic is 0.75 similar to the highest-mountain video and the title opens the same way. So no long video was made on 24 Dec and upload week 52 has 1 of 2. A new elimination topic would not help: it needs the same maths.",
-      "fix": "1. Merge branch claude/factbook-tables-1797229635 into main. Studio tried it on a copy: the first commit applies cleanly, the second has one small conflict in renderer/models/maths.py (keep both the `roundness` and the `elimination` function, and both entries in KINDS and INPUTS). Run the tests. 2. Set status back to 'new' (and remove waiting_for) on topics 2026-12-17-too-low-deleted and 2026-12-08-most-neighbours-deleted in channels/geography-maps-geopolitical-mysteries/longform/topics.json. 3. Run the 'Geography · Studio (long videos)' routine by hand to fill Saturday's slot. 4. Ignore the older claude/factbook-tables-1797221917."
-    },
-    {
       "key": "allow-cia-youtube",
       "severity": "info",
       "title": "Allow www.cia.gov and YouTube's image host for fuller checks",
