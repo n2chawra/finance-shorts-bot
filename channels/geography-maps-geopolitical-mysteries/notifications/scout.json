@@ -11,7 +11,7 @@
       "key": "worldbank-api-blocked",
       "severity": "info",
       "title": "api.worldbank.org can't be reached from the routine",
-      "detail": "World-rule long topics need one measured number per country. The Factbook gives seven such fields and five are now used, so new rules (farmland, forest, rail) would come from the World Bank's open data, which the cloud environment blocks. Nothing is blocked today: the long feed covers the next four videos.",
+      "detail": "World-rule long topics need one measured number per country. The Factbook gives seven such fields and six are now used, so new rules (farmland, forest, rail) would come from the World Bank's open data, which the cloud environment blocks. Nothing is blocked today: the long feed covers the next four videos.",
       "fix": "1. Optional: in the claude.ai/code environment used by the Scout routines, add api.worldbank.org to the allowed network domains. 2. The next Scout run will then add World Bank rules to the long feed."
     }
   ]
