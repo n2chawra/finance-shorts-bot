@@ -35,6 +35,11 @@ with its own spin, but beat 2 went to the signal on the blade (the part every ho
 explained only as "all that spin has to go somewhere" (6.6). Rewritten: beat 2 says no motor pulls it down, and the spin
 beat gives the mechanism (teeth stuck in the block, the still-turning blade rolls down it like a wheel and drags its axle).
 Ask: on a famous viral test, which part has the viewer never seen, and does a line say how it happens, not only that it does?
+Also seen in v-20261224-21 (Harrier puffer jets, machine_works, story editor 2026-12-24): the beat before the payoff spent
+itself on history ("When its prototype ancestor first hovered in nineteen sixty, the puffs came out of its {fact2} pounds of
+thrust"), so the payoff's "the puffers sit at the very ends" arrived without a reason. Rewritten: that beat says the cost
+(every puff is air the lift nozzles never get), and the payoff follows from it (so they sit at the ends, where a small puff
+turns the whole jet). Ask: does the line before the payoff give the constraint the payoff answers, or a date?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
@@ -44,3 +49,9 @@ is "The Blackbird's engine barely pushes it at top speed. So what does?", the fi
 payoff adds who does the rest (the cone and the inlet squeezing the air).
 Think: is the hook's fact the same as the payoff's? If so, keep the oddity in the hook and save the measured figure,
 plus the answer it implies, for the payoff.
+Also seen in v-20261224-22 (Apple ball mouse, gadget_inside, story editor 2026-12-24): the hook said "It counts light",
+beat 2 showed the slotted wheel, and the payoff only said it again ("Only light reads them"), after beat 9 had re-told
+beat 2 ("Each one turns its own slotted wheel between a tiny light and a sensor"): 6.4. Rewritten: beat 3 leaves the
+open part ("a flash alone can't tell left from right"), and the payoff is the piece nobody pictures (two sensors a
+little out of step: whichever flashes first is the direction). Ask: when beat 2 may show the mechanism, what part of
+it is still unexplained, and does the payoff land that, not the hook again?
