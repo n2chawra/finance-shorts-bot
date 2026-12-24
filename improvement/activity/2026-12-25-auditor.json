@@ -1,0 +1,42 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-25",
+  "startedAt": "2026-12-24T15:32:59Z",
+  "finishedAt": "2026-12-24T15:39:16Z",
+  "summary": "Main is green and the data audit is clean on every channel. Fixed one ingest bug (a resumed video left its old Topic row behind) and wrote 7 new video analyses.",
+  "decision": "acted",
+  "why": "No errors or warnings in today's data audit (24 Dec 09:04 UTC); all checks pass (Python 1,163, workers 365, dashboard typecheck and lint). Backlog item wrk-015 was a contained fix in workers/ingest.ts with a test; no new bugs in today's Facebook-only and Facebook long-video code.",
+  "findings": [
+    {
+      "title": "How Tech: Blackbird Short is a hit on both platforms",
+      "detail": "v-20261221-21: 1,330 YouTube views vs a median of 980, 94.3% viewed, and 35,608 Facebook plays vs a Page median of 210 with 105 new followers."
+    },
+    {
+      "title": "India Maps: Tata Steel or Parle-G broke out on Facebook",
+      "detail": "v-20261222-61: 8,004 Facebook plays vs a Page median of 231; 829 YouTube views vs 896."
+    },
+    {
+      "title": "Two public Shorts were hardly shown by YouTube",
+      "detail": "Kaise Chalta Hai v-20261221-72 (2 views in 3 days) and How Tech v-20261222-21 (1 view); YouTube's own count agrees, so it isn't a data bug."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Ingest: a resumed video keeps its Topic row",
+      "detail": "workers/ingest.ts topicFor reuses and updates the failed run's Topic on resume instead of leaving it behind (wrk-015), with a test.",
+      "branch": "agent/auditor/2026-12-25"
+    },
+    {
+      "title": "Analytics: 7 new video analyses",
+      "detail": "Geography 3, How Tech 1, India Maps 2, Kaise Chalta Hai 1.",
+      "branch": "agent/auditor/2026-12-25"
+    }
+  ],
+  "nextCheck": "2026-12-26",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-25.md"
+    }
+  ]
+}

@@ -1183,13 +1183,14 @@
       "id": "wrk-015",
       "kind": "quality",
       "title": "A resumed video leaves its failed run's Topic row behind",
-      "detail": "workers/ingest.ts ingestOne(resume=true) creates a new Topic and points the video at it; the Topic created when the video was first ingested as failed stays with no video. Harmless today (nothing counts topics outside reset-data and delete-channel, which delete by channel), but the near-duplicate check will read topics once embeddings are used. Fix: reuse the row's topicId on resume (update its title/category).",
+      "detail": "workers/ingest.ts ingestOne(resume=true) creates a new Topic and points the video at it; the Topic created when the video was first ingested as failed stays with no video. Harmless today (nothing counts topics outside reset-data and delete-channel, which delete by channel), but the near-duplicate check will read topics once embeddings are used. Fix: reuse the row's topicId on resume (update its title/category). Fixed 2026-12-25: ingestOne uses topicFor, which reuses and updates the failed run's Topic row on resume (test in workers/tests/ingest.test.ts).",
       "files": [
         "workers/ingest.ts"
       ],
       "severity": "low",
       "found": "2026-12-03",
-      "status": "open"
+      "status": "fixed",
+      "fixed": "2026-12-25"
     },
     {
       "id": "dd-016",

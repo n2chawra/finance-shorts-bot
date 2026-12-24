@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { manifestPaths, newestStamp, queueSlot, readmeSummary, templateIds } from "../ingest.ts";
+import { manifestPaths, newestStamp, queueSlot, readmeSummary, templateIds, topicFor } from "../ingest.ts";
 import { Manifest, VIDEO_ID, type ShippedManifest } from "../lib/manifest.ts";
 
 test("every manifest in the repo parses", () => {
@@ -83,4 +83,29 @@ test("the newest stamp is picked by time, not by string order across UTC offsets
   // 01:00+05:30 on the 14th is 19:30Z on the 13th: older than 19:42Z, though it sorts later as text
   assert.equal(newestStamp(["2026-10-13T19:42:29.386511+00:00", "2026-10-14T01:00:00+05:30"]), "2026-10-13T19:42:29.386511+00:00");
   assert.equal(newestStamp([]), null);
+});
+
+/** A stand-in for the transaction's topic and video tables (wrk-015). */
+function topicTx(rows: Record<string, string>) {
+  const topics: { id: string; title: string; category: string; channelId?: string }[] = [{ id: "t-old", title: "old", category: "x" }];
+  const tx = {
+    video: { findUnique: async ({ where }: { where: { id: string } }) => (rows[where.id] ? { topicId: rows[where.id] } : null) },
+    topic: {
+      create: async ({ data }: { data: { title: string; category: string; channelId: string } }) => { const t = { id: `t-${topics.length}`, ...data }; topics.push(t); return { id: t.id }; },
+      update: async ({ where, data }: { where: { id: string }; data: { title: string; category: string } }) => { Object.assign(topics.find((t) => t.id === where.id)!, data); return { id: where.id }; },
+    },
+  };
+  return { tx: tx as unknown as Parameters<typeof topicFor>[0], topics };
+}
+
+test("a resumed video keeps its failed run's Topic row, updated; a new video gets a new row", async () => {
+  const a = topicTx({ "L-20261201-11": "t-old" });
+  assert.equal(await topicFor(a.tx, { title: "shipped", category: "maps" }, "geo", "L-20261201-11"), "t-old");
+  assert.deepEqual(a.topics, [{ id: "t-old", title: "shipped", category: "maps" }]);   // no orphan row
+  const b = topicTx({});
+  assert.equal(await topicFor(b.tx, { title: "new", category: "maps" }, "geo", null), "t-1");
+  assert.equal(b.topics.length, 2);
+  // a resume whose row has gone falls back to a new Topic
+  const c = topicTx({});
+  assert.equal(await topicFor(c.tx, { title: "new", category: "maps" }, "geo", "L-20261201-12"), "t-1");
 });

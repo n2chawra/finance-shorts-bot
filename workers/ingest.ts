@@ -128,7 +128,7 @@ async function ingestOne(prisma: PrismaClient, file: string, repo: string | null
 
   await prisma.$transaction(async (tx) => {
     const queuePosition = await queueSlot(tx, m, new Date(), channelId);
-    const topic = await tx.topic.create({ data: { title: m.topic.title, category: m.topic.category, channelId } });
+    const topic = { id: await topicFor(tx, m.topic, channelId, resume ? m.id : null) };
     if (resume) {
       await tx.qaCheck.deleteMany({ where: { videoId: m.id } });
       await tx.agentRun.deleteMany({ where: { videoId: m.id } });
@@ -146,6 +146,17 @@ async function ingestOne(prisma: PrismaClient, file: string, repo: string | null
     await tx.agentRun.createMany({ data: runRows(m.id, m.agentRuns) });
   });
   return "queued";
+}
+
+/** The video's Topic row: a resumed video (`resumeOf`, its id) keeps the row its failed run made, updated to the shipped
+ * topic, so no Topic is left behind with no video; otherwise a new row. */
+export async function topicFor(tx: Pick<Prisma.TransactionClient, "topic" | "video">, t: { title: string; category: string }, channelId: string, resumeOf: string | null): Promise<string> {
+  const had = resumeOf ? (await tx.video.findUnique({ where: { id: resumeOf }, select: { topicId: true } }))?.topicId : null;
+  if (had) {
+    await tx.topic.update({ where: { id: had }, data: { title: t.title, category: t.category }, select: { id: true } });
+    return had;
+  }
+  return (await tx.topic.create({ data: { title: t.title, category: t.category, channelId }, select: { id: true } })).id;
 }
 
 /** Where a new video joins the upload queue: at the back, or at the front of its format's queue if
