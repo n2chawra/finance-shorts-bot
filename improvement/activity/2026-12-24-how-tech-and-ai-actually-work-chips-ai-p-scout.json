@@ -2,10 +2,10 @@
   "agent": "scout",
   "day": "2026-12-24",
   "startedAt": "2026-12-24T04:39:17Z",
-  "finishedAt": "2026-12-24T04:44:56Z",
-  "summary": "Closed the long feed's famous-machine gap: added SR-71 Blackbird, Koenigsegg Regera and Japan's L0 maglev as long_famous_machine topics, plus an elevator inside_when_you topic. Competitor scan: new 3D clone channels with template titles all stay under 400 views.",
+  "finishedAt": "2026-12-24T10:37:13Z",
+  "summary": "Closed the long feed's famous-machine gap: added SR-71 Blackbird, Koenigsegg Regera and Japan's L0 maglev as long_famous_machine topics, plus an elevator inside_when_you topic. Competitor scan: new 3D clone channels with template titles all stay under 400 views. A second run, by hand, closed the next gap with a pin-tumbler lock inside_when_you topic; next_up now fills 6 longs with no gap.",
   "decision": "acted",
-  "why": "next_up showed a gap after 1 long with no usable long_famous_machine topic (Studio had to stretch the reactor on 22 Dec). Now 5 usable topics, next_up fills 4.",
+  "why": "next_up showed a gap after 1 long with no usable long_famous_machine topic (Studio had to stretch the reactor on 22 Dec). Now 5 usable topics, next_up fills 4. Second run: next_up still had an inside_when_you gap after 4 (outside cars, gadgets, planes); the lock (5.1M Jared Owen reference, 1 copy this month at 3 views) closes it.",
   "findings": [
     {
       "title": "Template 3D titles are a dead pile",
@@ -15,6 +15,11 @@
     {
       "title": "Market queries still search AI and robots",
       "detail": "20 of 24 long movers in market.json are AI/Optimus; queries need famous-machine terms (routed adopt)."
+    },
+    {
+      "title": "Lock lane is open",
+      "detail": "Jared Owen pin tumbler 5.1M and combination 7.6M; this month one copy at 3 views. Mechanical watch 6.4M but 6 copies this month (one at 75K): Monday candidate.",
+      "link": "https://www.youtube.com/watch?v=smIdInCQ-kU"
     }
   ],
   "changes": [
@@ -27,6 +32,11 @@
       "title": "2 backlog items",
       "detail": "experiment tech-long-not-the-clone-title; adopt tech-long-market-queries-retired-lanes",
       "branch": "agent/scout/2026-12-24/how-tech-and-ai-actually-work-chips-ai-p"
+    },
+    {
+      "title": "1 long topic added (second run)",
+      "detail": "2026-12-24-lock-turn-the-key: inside_when_you, home; 6 facts from Google Patents (US 31,278, US 48,475) and the Lemelson Center",
+      "branch": "agent/scout/2026-12-24-2/how-tech-and-ai-actually-work-chips-ai-p"
     }
   ],
   "nextCheck": "2026-12-28",
