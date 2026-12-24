@@ -1,0 +1,37 @@
+{
+  "agent": "studio",
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T04:09:20Z",
+  "finishedAt": "2026-12-24T04:13:05Z",
+  "summary": "No long video made. Elimination is the only long format the rules allow now and its maths is still only on an unmerged branch; the open world-rule topic (coastline) is refused by check-plan. Saturday 26 Dec has no long video waiting.",
+  "decision": "blocked",
+  "why": "state --format long said video (1 of 2 for upload week 52, backlog 0) with next_up.picks empty and gap.formats = long_elimination. Number check on main refuses the `elimination` maths kind (it is only on branch claude/factbook-tables-1797229635, unmerged since 2026-12-14), so no elimination topic, old or newly researched, can be computed. Studio never changes code, so the branch is the owner's to merge.",
+  "findings": [
+    {
+      "title": "World rule can't step in this time",
+      "detail": "A draft plan for 2026-12-08-sized-by-coastline failed check-plan on five rules: long_world_rule was told in the last video, the topic is 0.75 similar to L-20261221-11 within 60 days, the title opening 'what if every' was just used, the music genre repeats, and the story is crowded (10 same-story videos in 7 days, median 13 views). The draft was removed; no id was used."
+    },
+    {
+      "title": "Filling the feed would not help",
+      "detail": "The gap asks for a long_elimination topic. Two already wait with their tables (too-low-deleted, most-neighbours-deleted); a third would need the same missing maths, so none was researched."
+    },
+    {
+      "title": "The fix is small",
+      "detail": "On a throwaway copy of today's main the branch's first commit applies cleanly and the second conflicts only in renderer/models/maths.py, where main added `roundness` at the same place as `elimination`: keep both."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Owner notification raised to critical",
+      "detail": "merge-factbook-fix now says Saturday's long slot is empty and gives the merge steps; a push notification was sent too.",
+      "branch": "agent/studio/2026-12-24/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-25",
+  "links": [
+    {
+      "label": "Notifications",
+      "url": "channels/geography-maps-geopolitical-mysteries/notifications/studio.json"
+    }
+  ]
+}
