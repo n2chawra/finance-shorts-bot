@@ -8,10 +8,11 @@ from datetime import datetime, timezone
 import pytest
 from PIL import Image
 
-from generator import social
+from generator import history, social
 
 KCH, NB, ABS, WA = social.CODES
 DAY = "2026-12-19"
+EVE = datetime(2026, 12, 18, 14, 37, tzinfo=history.IST)   # the daily run, the afternoon before
 TIMES = {KCH: (["09:00", "16:00"], "10:00", "14:00", "21:00"), NB: (["09:30", "17:00"], "10:30", "14:00", "21:30"),
          ABS: (["18:30", "22:30"], "19:30", "08:30", "04:30"), WA: (["18:30", "03:30"], "19:30", "00:00", "07:30")}
 
@@ -38,9 +39,11 @@ def item(slug, n, day=DAY, **over):
     fmt = social.FORMATS[slug][n - 1] if post else social.STORIES[n]
     words = "इस पुल के नीचे की नींव कितनी गहरी है? आपको क्या लगता है, नदी के नीचे क्या छिपा है? #भारत" if hindi \
         else "What do you think this part does inside the machine? Most people get it wrong. #engineering"
+    if fmt in social.QUIZ_POSTS:   # one picture: the answer waits in the caption
+        words += "\n\n\n\n" + ("जवाब: बिहार" if hindi else "Answer: the valve")
     out = {"id": iid, "kind": "post" if post else "story", "format": fmt, "slot": social.slot(day, times[n]), "title": "t", "alt": "a picture",
            "topic": {1: "bridge foundation depth", 2: "tunnel boring machine", 3: "quiz river dam", 4: "longest railway platform", 5: "quiz river dam"}[n],
-           "caption": words if post else "", "images": [f"{iid}-{i}.jpg" for i in range(1, 4 if n == 2 else 2)],
+           "caption": words if post else "", "images": [f"{iid}-1.jpg"],
            "facts": [{"claim": "c", "value": 5, "source": "s", "url": "https://example.gov.in/p", "checked": "2026-12-18"}],
            "score": {"surprise": 9, "clarity": 9, "share": 8, "mean": 8.7}, "passed": True}
     if n == 5:
@@ -81,15 +84,28 @@ def test_state_lists_what_is_left_and_respects_every_switch(repo):
     chans["channels"][ABS]["status"] = "paused"
     dump(repo / "config/channels.json", chans)
     dump(repo / "channels" / KCH / "research/topics.json", {"topics": [{"id": "a", "title": "T", "found": "2026-12-01", "facets": {"lane": "infra"}}, {"id": "b", "title": "U", "status": "rejected"}, {"id": "c", "title": "V", "facets": {"lane": "everyday"}}]})
-    s = social.state(DAY, repo)
+    s = social.state(DAY, repo, EVE)
     kch, nb, wa = s["pages"]
-    assert [i["done"] for i in kch["items"]] == [True, False, False, False, False] and kch["to_make"] == 4
+    assert [i["done"] for i in kch["items"]] == [True, False] and kch["to_make"] == 1   # one post, one Story a day
     assert [t["title"] for t in kch["ideas"]["feed"]] == ["T"]
-    assert [i["format"] for i in kch["items"]] == ["cutaway", "why_built", "quiz", "fact", "answer"]
-    assert [i["kind"] for i in nb["items"]] == ["story"] * 3
+    assert [i["format"] for i in kch["items"]] == ["cutaway", "fact"]
+    assert [i["id"][-1] for i in wa["items"]] == ["1", "4"]
+    assert [i["kind"] for i in nb["items"]] == ["story"]
     assert s["skipped"] == {ABS: "the channel is paused"}
-    assert wa["items"][1]["slot"] == "2026-12-20 03:30"
-    assert s["to_make"] == 4 + 3 + 5 and "stop" not in s
+    assert wa["items"][1]["slot"] == "2026-12-20 00:00"
+    assert s["to_make"] == 1 + 1 + 2 and "stop" not in s
+
+
+def test_a_run_by_hand_for_today_skips_the_slots_that_are_gone(repo):
+    """At 12:30 on the day itself: 09:00 and 10:00 can't be posted any more (3 hours of catch-up, an hour to make them)."""
+    s = social.state(DAY, repo, datetime(2026, 12, 19, 12, 30, tzinfo=history.IST))
+    kch = s["pages"][0]
+    assert {i["id"][-1]: i["late"] for i in kch["items"]} == {"2": False, "4": False}   # the post moves to the second time
+    assert kch["items"][0]["slot"] == "2026-12-19 16:00" and kch["to_make"] == 2
+    late = social.state(DAY, repo, datetime(2026, 12, 19, 19, tzinfo=history.IST))["pages"][0]
+    assert [i["late"] for i in late["items"]] == [True, True] and late["to_make"] == 0
+    assert not any(i["late"] for i in s["pages"][-1]["items"])   # The Why Atlas starts at 18:30
+    assert social.state(DAY, repo, datetime(2026, 12, 21, tzinfo=history.IST))["stop"]
 
 
 def test_a_missing_social_config_says_what_is_missing(repo):
@@ -112,7 +128,7 @@ def test_a_good_day_passes(repo, tmp_path):
     (1, {"facts": [{"claim": "c", "value": 1, "source": "s", "url": "https://x.in", "checked": "2026-11-18"}]}, "opened"),
     (1, {"score": {"surprise": 10, "clarity": 10, "share": 5, "mean": 8.3}}, "one part"),
     (1, {"score": {"surprise": 7, "clarity": 7, "share": 6, "mean": 6.7}}, "needs 7"), (1, {"score": {"surprise": 9, "clarity": 9, "share": 9, "mean": 9.5}}, "mean must be"),
-    (1, {"topic": "पुल की नींव"}, "English words"), (2, {"images": ["S-20261219-kch-2-1.jpg"]}, "3 to 5 slides"),
+    (1, {"topic": "पुल की नींव"}, "English words"), (2, {"images": ["S-20261219-kch-2-1.jpg", "S-20261219-kch-2-2.jpg"]}, "one image"),
     (4, {"caption": "x"}, "no caption"), (4, {"quizOf": "S-20261219-kch-3"}, "only the answer"), (5, {}, "quiz Story is missing"),
 ])
 def test_the_checks_name_what_is_wrong(repo, n, over, why):
@@ -190,9 +206,11 @@ def test_weights_move_toward_the_shared_format_once_a_week(repo):
 
 
 def test_a_heavier_format_gets_more_posts(repo, monkeypatch):
-    assert social.due_formats(KCH, DAY, repo) == ["cutaway", "why_built"]
+    assert social.due_formats(KCH, DAY, repo) == ["cutaway"]
+    write_day(repo, KCH, [item(KCH, 1, day="2026-12-18", slot="2026-12-18 09:00")], day="2026-12-18")
+    assert social.due_formats(KCH, DAY, repo) == ["why_built"]
     monkeypatch.setattr(social, "weights", lambda *_: {"cutaway": 2.0, "why_built": 0.5})
-    assert social.due_formats(KCH, DAY, repo) == ["cutaway", "cutaway"]
+    assert social.due_formats(KCH, DAY, repo) == ["cutaway"]
 
 
 def test_prune_only_deletes_old_item_art(repo, monkeypatch):

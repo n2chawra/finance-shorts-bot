@@ -4,10 +4,12 @@
  *
  *   npx tsx scripts/social.ts --items S-20261219-kch-1,S-… --out out/social [--lax]
  *
- * Writes <out>/report.json; exits 1 when a slide has a problem (--lax only reports). One render at a time on a
- * machine: a lock in the temp folder makes a second call wait.
+ * Writes <out>/report.json; exits 1 when a slide has a problem (--lax only reports). Only the items asked for are
+ * built (a small entry file next to index.tsx, deleted afterwards), so a call stays fast however many items the folder
+ * holds and another item's half-written file can't break it. Calls take turns by lock folders in the temp folder: one
+ * at a time on a PC, 3 at a time on Linux (the cloud runs); SOCIAL_RENDER_SLOTS overrides.
  */
-import { mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -24,20 +26,35 @@ const want = o.items.split(",").map((s) => s.trim()).filter(Boolean);
 const out = path.resolve(o.out);
 mkdirSync(out, { recursive: true });
 
-const LOCK = path.join(tmpdir(), "social-render.lock");
-for (;;) {
-  try { mkdirSync(LOCK); break; } catch {
-    if (Date.now() - (statSync(LOCK, { throwIfNoEntry: false })?.mtimeMs ?? 0) > 15 * 60_000) { rmSync(LOCK, { recursive: true, force: true }); continue; }
-    await new Promise((r) => setTimeout(r, 2000));
+const SLOTS = Math.max(1, Number(process.env.SOCIAL_RENDER_SLOTS) || (process.platform === "linux" ? 3 : 1));
+const lockOf = (i: number) => path.join(tmpdir(), i ? `social-render-${i}.lock` : "social-render.lock");
+let LOCK = "";
+while (!LOCK) {
+  for (let i = 0; i < SLOTS && !LOCK; i++) {
+    try { mkdirSync(lockOf(i)); LOCK = lockOf(i); } catch {
+      if (Date.now() - (statSync(lockOf(i), { throwIfNoEntry: false })?.mtimeMs ?? 0) > 15 * 60_000) rmSync(lockOf(i), { recursive: true, force: true });
+    }
   }
+  if (!LOCK) await new Promise((r) => setTimeout(r, 1000));
 }
-const unlock = () => rmSync(LOCK, { recursive: true, force: true });
+const SOCIAL = path.join(ROOT, "src", "social");
+const entry = path.join(SOCIAL, `_entry-${process.pid}.tsx`);
+const unlock = () => { rmSync(entry, { force: true }); rmSync(LOCK, { recursive: true, force: true }); };
 process.on("exit", unlock);
 process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));
 
 type Found = { slide: string; problems: string[] };
 const report: Found[] = [];
-const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "social", "index.tsx"), publicDir: path.join(ROOT, "public") });
+const have = [...new Set(want)].filter((id) => /^S-[\w-]+$/.test(id) && existsSync(path.join(SOCIAL, "items", `${id}.tsx`)));
+writeFileSync(entry, [
+  `// one stills call's items; ./root calls registerRoot (the bundler looks for that word here)`,
+  `import { register } from "./root";`,
+  ...have.map((id, i) => `import * as m${i} from "./items/${id}";`),
+  `register([${have.map((id, i) => `[${JSON.stringify(id)}, m${i}]`).join(", ")}]);`, "",
+].join("\n"));
+const serveUrl = await bundle({ entryPoint: entry, publicDir: path.join(ROOT, "public") });
+rmSync(entry, { force: true });
 const browserExecutable = findBrowser();
 const chromiumOptions = { gl: process.platform === "linux" ? "swangle" : "angle" } as const;
 const browser = await openBrowser("chrome", { browserExecutable, chromiumOptions });

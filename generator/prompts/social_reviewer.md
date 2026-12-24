@@ -12,6 +12,8 @@ For every idea:
    can't be reached from here: search (WebSearch) and accept only the official source's own result, or two independent reputable
    outlets that agree. Not confirmed = `facts: fail`, whatever the idea is worth. A "largest", "first" or "only" needs a source that
    says exactly that. Wikipedia alone is not enough when an official page exists. Give the URL you opened.
+   Be quick: check the ideas' sources side by side (several tool calls in one message), not one after another. If the first
+   two WebFetch calls are refused (the cloud runs block most hosts), stop trying it and use WebSearch for the rest.
 2. **Scores**, 0 to 10, using the whole scale:
    - `surprise`: would most people on this Page not have known it? 5 = "fine", 8 = "wait, really?", 10 = told to someone tonight.
    - `clarity`: is the one idea clear from the picture in 2 seconds, on a phone? Two ideas at once is at most 6.

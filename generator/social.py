@@ -1,6 +1,7 @@
 """Facebook image posts and Stories: the making half (docs/plans/facebook-posts.md is the contract).
 
-    python -m generator.social state [--day YYYY-MM-DD]             what to make for social day D (default tomorrow, IST)
+    python -m generator.social state [--day YYYY-MM-DD]             what to make for social day D (default tomorrow, IST);
+                                                                    an item whose slot can't be posted any more is `late`
     python -m generator.social check --day D [--images DIR] [--channel S]      the code checks, per item
     python -m generator.social publish --day D --images DIR [--channel S]      upload the images, commit and push the day
     python -m generator.social weights                              each Page's format weights, from its own results
@@ -40,6 +41,7 @@ HINDI = ("kaise-chalta-hai", "india-maps")
 QUIZ_POSTS = ("guess_place", "map_puzzle", "part_for")
 LANES = {"kaise-chalta-hai": ("infra", "famous")}   # only real Indian infrastructure and landmarks (owner, 2026-12-18)
 STORIES = {3: "quiz", 4: "fact", 5: "answer"}
+STORY = 4                     # owner, 2026-12-24: one post (one image) and one Story a day; the Story is the fact
 SIZE = {"post": (1080, 1350), "story": (1080, 1920)}
 MAX_BYTES = 4_000_000
 CAPTION = (40, 900)           # characters, hashtags included
@@ -49,6 +51,8 @@ CHECKED_DAYS = 2              # a fact's page was opened at most this long befor
 PRUNE_DAYS = 30
 WEIGHT_AFTER, WEIGHT_RANGE = 4, (0.5, 2.0)
 WEIGHT_WINDOW = 14            # posts the format shares are balanced over
+CATCH_UP_MIN = 180            # workers/lib/facebook.ts CATCH_UP_MS: a slot is posted up to 3 hours late
+MAKE_MIN = 60                 # an item is `late` when it can't be made, published and picked up by the hourly run in time
 UPLOAD_WAIT = 480             # seconds to wait for release-social.yml in a cloud session
 ITEMS = "remotion/src/social/items"
 ITEM_ID = re.compile(r"^S-(\d{8})-([a-z]+)-([1-5])$")
@@ -198,13 +202,10 @@ def weights(slug: str, root: Path = ROOT, now: datetime | None = None) -> dict[s
 
 
 def due_formats(slug: str, day: str, root: Path = ROOT) -> list[str]:
-    """The formats of the day's two posts: the ones furthest behind their weight over the last posts."""
+    """The format of the day's post: the one furthest behind its weight over the last posts."""
     w = weights(slug, root)
     recent = [i.get("format") for i in past_items(slug, day, root) if i.get("kind") == "post"][-WEIGHT_WINDOW:]
-    out: list[str] = []
-    for _ in range(2):
-        out.append(min(FORMATS[slug], key=lambda f: ((recent + out).count(f) + 1) / w[f]))
-    return sorted(out, key=FORMATS[slug].index)
+    return [min(FORMATS[slug], key=lambda f: (recent.count(f) + 1) / w[f])]
 
 
 def _results(slug: str, root: Path) -> dict:
@@ -237,8 +238,17 @@ def _ideas(slug: str, root: Path) -> dict:
             "top_shorts": [{"title": v.get("title"), "views": v["views"]} for v in shorts[:5]]}
 
 
-def state(day: str, root: Path = ROOT) -> dict:
-    """What the daily run makes for social day `day`, per Page."""
+def too_late(slot_ist: str, now: datetime) -> bool:
+    """Whether a slot (IST) can't go out any more: the hourly run posts it up to 3 hours late, and making takes time."""
+    at = datetime.strptime(slot_ist, "%Y-%m-%d %H:%M").replace(tzinfo=history.IST)
+    return now > at + timedelta(minutes=CATCH_UP_MIN - MAKE_MIN)
+
+
+def state(day: str, root: Path = ROOT, now: datetime | None = None) -> dict:
+    """What the daily run makes for social day `day`, per Page: one post and the fact Story. A `late` item's slot has
+    passed (a run made by hand for today) and is not made; the post moves to the Page's second time when only the
+    first has passed."""
+    now = now or history.now()
     pages, skipped = [], {}
     for slug in CODES:
         if channels.deleted(slug, root):
@@ -250,17 +260,20 @@ def state(day: str, root: Path = ROOT) -> dict:
             continue
         done = {i.get("id") for i in _json(day_file(slug, day, root)).get("items") or [] if i.get("passed") is True}
         due, items = due_formats(slug, day, root), []
-        for n, t in p["times"].items():
+        late = {n: too_late(slot(day, t), now) for n, t in p["times"].items()}
+        post = next((n for n in (1, 2) if item_id(day, slug, n) in done), 2 if late[1] and not late[2] else 1)
+        for n in (post, STORY):
             kind, iid = "post" if n <= 2 else "story", item_id(day, slug, n)
             if p["on"][kind]:
-                items.append({"id": iid, "kind": kind, "format": due[n - 1] if n <= 2 else STORIES[n], "slot": slot(day, t), "done": iid in done})
+                items.append({"id": iid, "kind": kind, "format": due[0] if n <= 2 else STORIES[n], "slot": slot(day, p["times"][n]),
+                              "done": iid in done, "late": iid not in done and late[n]})
         pages.append({"channel": slug, "name": p["name"], "language": "Hindi (Devanagari)" if slug in HINDI else "English",
-                      "file": day_file(slug, day, root).relative_to(root).as_posix(), "to_make": sum(not i["done"] for i in items), "items": items,
+                      "file": day_file(slug, day, root).relative_to(root).as_posix(), "to_make": sum(not i["done"] and not i["late"] for i in items), "items": items,
                       "formats": weights(slug, root), "results": _results(slug, root), "ideas": _ideas(slug, root),
                       "used_topics": [f"{i['day']} {i.get('format')}: {i.get('topic')}" for i in past_items(slug, day, root) if i.get("format") != "answer"]})
     out = {"day": day, "release": f"social-{day}", "to_make": sum(p["to_make"] for p in pages), "pages": pages, "skipped": skipped}
     if not out["to_make"]:
-        out["stop"] = "nothing to make: every item is done, or every page is off"
+        out["stop"] = "nothing to make: every item is done or late, or every page is off"
     return out
 
 
@@ -391,12 +404,10 @@ def _structure(item: dict, slug: str, day: str, p: dict) -> list[str]:
     names = item.get("images")
     if not isinstance(names, list) or not names or names != [f"{item['id']}-{i}.jpg" for i in range(1, len(names) + 1)]:
         out.append(f"images must be {item['id']}-1.jpg, -2.jpg, ... in order")
-    elif len(names) > (5 if kind == "post" else 1):
-        out.append("a post has at most 5 slides" if kind == "post" else "a Story has one image")
-    elif item.get("format") == "why_built" and len(names) < 3:
-        out.append("why_built is an album of 3 to 5 slides")
-    elif item.get("format") in QUIZ_POSTS and len(names) == 1 and not re.search(r"\n(?:[ \t]*\n){3}\s*[^\s#]", str(item.get("caption") or "")):
-        out.append("a quiz post puts its answer on the last slide, or in the caption after three blank lines")
+    elif len(names) > 1:
+        out.append("a post is one image, not an album (owner, 2026-12-24)" if kind == "post" else "a Story has one image")
+    elif item.get("format") in QUIZ_POSTS and not re.search(r"\n(?:[ \t]*\n){3}\s*[^\s#]", str(item.get("caption") or "")):
+        out.append("a quiz post puts its answer in the caption after three blank lines")
     return out
 
 

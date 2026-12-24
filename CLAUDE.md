@@ -256,11 +256,13 @@ new format; `owner` → notifications.
 
 ## Facebook posts and Stories
 
-(Owner, 2026-12-18; contract in `docs/plans/facebook-posts.md`.) Each Page in `config/facebook.json` gets 2 image posts and 3
-image Stories a day next to its Reels, **images only**. One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
+(Owner, 2026-12-18; contract in `docs/plans/facebook-posts.md`.) Each Page in `config/facebook.json` gets **one image post (a single
+picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
 next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer (`social_reviewer.md`: facts opened, score at least 7, no part under 6; owner 2026-12-21) → art in
 `remotion/src/social/items/` → the reviewer on the finished pictures → `python -m generator.social
-<state|check|publish|weights|prune>`. A slot without a strong idea stays empty. `publish` puts the images on Release `social-<day>`
+<state|check|publish|weights|prune>`. A slot without a strong idea stays empty. The run works side by side
+(owner, 2026-12-24: it took 60 to 85 minutes, aim 30): one idea reviewer a Page, one art subagent an item, each picture reviewed as it lands,
+`scripts/social.ts` builds only the items asked for; `state --day <today>` marks slots that can't be posted any more `late`. `publish` puts the images on Release `social-<day>`
 (from a cloud session through a `social/<day>/…` branch and `release-social.yml`) and commits `channels/<slug>/social/<day>.json`; `workers/social.ts` posts what is
 `passed`. Agents never edit these files (`scripts/guard.py`).
 

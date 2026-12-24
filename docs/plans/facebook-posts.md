@@ -1,6 +1,9 @@
 # Facebook image posts and Stories (owner, 2026-12-18)
 
-2 image posts and 3 image Stories a day on each Page in `config/facebook.json`, next to the Reels. **Images only: no
+**One image post (a single picture, never an album) and one image Story (the `fact`) a day** on each Page in
+`config/facebook.json`, next to the Reels (owner, 2026-12-24; from 18 Dec it was 2 posts and 3 Stories, which is why ids
+and times still have five places: `state` asks for the post at the Page's first time, or its second when the first has
+passed, in the format furthest behind, and for Story 4). **Images only: no
 video, no video clips, no video screenshots.** All 4 Pages go live together. Nobody reviews a post before it goes out,
 so the checks below are the review.
 
@@ -18,14 +21,14 @@ so the checks below are the review.
 ## Formats (role → formats)
 | Page (slug, short code) | post 1 | post 2 |
 |---|---|---|
-| kaise-chalta-hai (`kch`) | `cutaway` a big Indian structure cut open | `why_built` why it is built like this (album, 3-5) |
+| kaise-chalta-hai (`kch`) | `cutaway` a big Indian structure cut open | `why_built` why it is built like this |
 | india-maps (`nb`) | `rank_map` a map ranking every state | `guess_place` guess the state or district |
 | how-tech-and-ai-actually-work-chips-ai-p (`abs`) | `cutaway` an everyday machine cut open | `part_for` what is this part for? |
 | geography-maps-geopolitical-mysteries (`wa`) | `size_map` a surprising size or border map | `map_puzzle` a map puzzle |
 
 Stories, every Page: `quiz` (picture, question, 3 choices), `fact` ("did you know"), `answer` (that day's quiz answered).
-A quiz post (`guess_place`, `map_puzzle`, `part_for`) puts its answer on the last slide of an album, or in the caption
-after three blank lines, never on slide 1.
+A quiz post (`guess_place`, `map_puzzle`, `part_for`) puts its answer in the caption after three blank lines, never on
+the picture.
 
 ## The social day
 Social day D runs from 09:00 IST on D to 08:59 on D+1. `config/facebook.json` `pages.<slug>.social`:
