@@ -47,7 +47,7 @@ sourced `facts` entry; one narrator; captions of every word. Sources: `research/
   the score keeps learning.
 - **Every topic carries an `oddity`**: what looks wrong in frame 0 (a metro on rubber tyres, a train
   floating above its track). The first frame shows it.
-- **Topic kinds (long)** (owner, 2026-12-21; 2 a week, out Wed and Sat, was 3): `long_famous_machine` ("How a famous
+- **Topic kinds (long)** (owner, 2026-12-21; 3 a week, out Mon, Wed and Sat since 2026-12-24, was 2): `long_famous_machine` ("How a famous
   machine works inside, every part": a named vehicle, engine, aircraft, train or rocket people know, e.g. an F1 power
   unit, a Koenigsegg, the Ducati Desmo, the GE9X, the Shinkansen or a maglev, a Falcon 9 landing, cut open in 3D part by
   part) alternating with `inside_when_you` (what happens inside X when you Y), limited to physical things you can see

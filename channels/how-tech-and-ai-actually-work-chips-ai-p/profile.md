@@ -22,7 +22,7 @@ catch and Starship, ASML, Apple, Tesla, Sony). The thing explained moves on scre
 signal. **Strict since 2026-12-21** (owner; mix of that evening, after a live YouTube demand check): famous machines
 8 in 14, famous tech hardware 4 (chips first: NVIDIA, ASML, TSMC) and gadgets inside 2 (mechanical parts only); AI
 and robots are off.
-Long videos (owner, 2026-12-21; 2 a week, out Wed and Sat): how a famous machine works inside, every part
+Long videos (owner, 2026-12-21; 3 a week, out Mon, Wed and Sat since 2026-12-24): how a famous machine works inside, every part
 (`long_famous_machine`: a named vehicle, engine, aircraft, train or rocket people know, cut open in 3D part by part),
 alternating with what happens inside a physical thing you can see move when you use it (`inside_when_you`). No AI,
 chip-signal or network long videos any more (`how_ai_works`, `how_network_works` retired for long: 1–48 views, while

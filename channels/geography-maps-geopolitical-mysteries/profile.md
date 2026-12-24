@@ -66,7 +66,7 @@ and never speak. No footage, no faces on camera. Wars and conflicts (owner, 2026
 place, figures on signs and labels, a camera that pushes in, pulls out and follows routes; one British
 narrator (`bm_george`), about 185 words a minute; 15-65 s by format (`research/formats.json` `length`).
 
-**Long videos** (owner, 2026-12-08; `research/long-2026-12-08.md`; changed 2026-12-21). Two a week (Tue, Sat; was three),
+**Long videos** (owner, 2026-12-08; `research/long-2026-12-08.md`; changed 2026-12-21). Three a week, out Tue, Thu and Sat (owner, 2026-12-24; two from 2026-12-21 to then),
 4-6 min, the two long formats in turn (`research/formats.json` `longRotation`): elimination rounds on real data and the
 world by one rule ("what if every country" / "sized by"). How a country's borders got their shape (`long_map_history`) is
 dropped (owner, 2026-12-21: 20-83 views, 2 of 3 topics killed). Only those families: the scan found most of their videos past 10K views from channels of a few thousand
@@ -79,4 +79,4 @@ videos past 10K"). When most of the family's recent videos no longer pass 10K, i
 says so in its report. Other channels keep Scout's 500K rule. The stop rule (`longStop`): a long video under 1,000
 impressions or 3% click-through at 7 days kills its topic, and Scout never proposes that format's same angle again
 (`state --format long` → `long_stop.killed`). The pause (none of the first 4 past 2,000 views at 7 days) is off since
-2026-12-21 (owner: 2 a week go on).
+2026-12-21 (owner: the long videos go on; three a week since 2026-12-24).

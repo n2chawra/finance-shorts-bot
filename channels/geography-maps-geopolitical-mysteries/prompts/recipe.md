@@ -212,7 +212,7 @@ in play and the places change. Two videos in a row never open on the same pictur
 
 ## Long videos (owner, 2026-12-08)
 
-**Two long videos a week** (owner, 2026-12-21; was three), out Tue and Sat, **240-360 s** (4-6 min; about 185 words a
+**Three long videos a week** (owner, 2026-12-24; two from 2026-12-21 to then), out Tue, Thu and Sat, **240-360 s** (4-6 min; about 185 words a
 minute: **750-1,050 words in 45-65 beats**, a beat 3-6 s), `long_elimination` and `long_world_rule` alternating
 (`state --format long` → `long_formats_due`: tell the first `due` one). `long_map_history` is dropped (owner, 2026-12-21:
 Mexico, Poland and Malaysia got 20-83 views, 2 of 3 topics killed; Mexico lost 21% at 4 s on old-history setup). Only the
@@ -244,7 +244,7 @@ Rules for both long formats:
   and by 30 s the rounds or the region checklist are on screen.
 - **Payoff** near the end is the most surprising computed result or dated fact; the last line loops to the first frame.
 - **Stop rule** (formats.json `longStop`): a long video under 1,000 impressions or 3% click-through at 7 days kills its
-  topic and angle. The pause (none of the first 4 past 2,000 views at 7 days) is off since 2026-12-21 (owner: 2 a week go on).
+  topic and angle. The pause (none of the first 4 past 2,000 views at 7 days) is off since 2026-12-21 (owner: the long videos go on; three a week since 2026-12-24).
 
 Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.md`; owner, 2026-12-12):
 - **Cold open, then the promise.** The first 5-8 s preview the 2-3 most extreme sourced payoffs of the video, then the
