@@ -1,0 +1,1109 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 30417,
+  "story": "gadget_inside",
+  "shape": "fix-by-fix",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "C",
+    "bpm": 70,
+    "look": {
+      "stage": "office",
+      "header": "chalk",
+      "holder": "phone",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Did you ever clean the ball in your mouse? Comment",
+  "feed_id": "2026-12-09-apple-mouse-ball",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "Cost of the earlier mouse, USD (around)",
+      "value": 400,
+      "unit": "money",
+      "as_of": "1982-12-31",
+      "source": "Stanford Making the Macintosh",
+      "url": "https://web.stanford.edu/dept/SUL/sites/mac/primary/docs/lore.html",
+      "fixed": true,
+      "currency": "USD"
+    },
+    {
+      "label": "Most the new mouse could cost, USD",
+      "value": 35,
+      "unit": "money",
+      "as_of": "1982-12-31",
+      "source": "Stanford Making the Macintosh",
+      "url": "https://web.stanford.edu/dept/SUL/sites/mac/primary/docs/lore.html",
+      "fixed": true,
+      "currency": "USD"
+    }
+  ],
+  "maths": [],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "light",
+    "sec": 1.5,
+    "words": "It counts *light*",
+    "tag": "Apple",
+    "angle": "secret",
+    "references": [
+      {
+        "id": "PE7MIF2YMWk",
+        "views": 1346050,
+        "what": "How Mouse Works? (3D)"
+      }
+    ],
+    "pattern": "the reference shows a generic mouse; ours is Apple's see-through mouse with its slotted wheel chopping light"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Apple's mouse never feels your hand. It counts light.",
+      "events": {
+        "apples": {
+          "word": "Apple's"
+        },
+        "never": {
+          "word": "never"
+        },
+        "hand": {
+          "word": "hand"
+        },
+        "counts": {
+          "word": "counts"
+        },
+        "light": {
+          "word": "light"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close on a see-through beige Apple mouse on a desk, its steel ball rolling, a slotted wheel flickering light past a tiny sensor"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hero"
+          },
+          {
+            "at": "counts",
+            "size": "close",
+            "on": "chain"
+          }
+        ],
+        "moments": [
+          {
+            "at": "apples",
+            "what": "the shell already see-through, the ball rolling and the slotted wheel spinning, light flickering through its slots"
+          },
+          {
+            "at": "never",
+            "what": "a hand outline on the shell fades to a ghost: the hand never reaches inside"
+          },
+          {
+            "at": "hand",
+            "what": "the hand pushes the mouse forward and the ball rolls under it"
+          },
+          {
+            "at": "counts",
+            "what": "the camera pushes in on the sensor as each flash lands on it"
+          },
+          {
+            "at": "light",
+            "what": "each flash on the sensor pulses brighter and a '?' glows over it, the wheel still flickering"
+          }
+        ],
+        "things": [
+          "see-through Apple mouse",
+          "steel ball",
+          "slotted wheel",
+          "light beam",
+          "tiny sensor",
+          "hand"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "The hand pushes the see-through mouse, its ball rolls, a slotted wheel spins and light flickers through its slots onto a tiny sensor.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "wheel",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Inside, a slotted wheel spins, and every slot lets one flash of light through.",
+      "events": {
+        "inside": {
+          "word": "Inside"
+        },
+        "slotted": {
+          "word": "slotted"
+        },
+        "wheel": {
+          "word": "wheel"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "slot": {
+          "word": "slot"
+        },
+        "flash": {
+          "word": "flash"
+        },
+        "light": {
+          "word": "light"
+        },
+        "through": {
+          "word": "through"
+        }
+      },
+      "params": {
+        "component": "Wheel",
+        "place": [
+          "the same close shot inside the see-through mouse, pushing in on the slotted wheel"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "chain"
+          },
+          {
+            "at": "slotted",
+            "size": "close",
+            "on": "wheel"
+          },
+          {
+            "at": "flash",
+            "size": "extreme",
+            "on": "sensor"
+          }
+        ],
+        "moments": [
+          {
+            "at": "inside",
+            "what": "on the hook's shot the shell clears, the works lit inside"
+          },
+          {
+            "at": "slotted",
+            "what": "the slotted wheel on the shaft's end lights up, the brightest thing in frame"
+          },
+          {
+            "at": "wheel",
+            "what": "the camera pushes in until the wheel fills the frame, its slots passing a small light"
+          },
+          {
+            "at": "spins",
+            "what": "it spins faster as the ball rolls"
+          },
+          {
+            "at": "slot",
+            "what": "the travel slows: one window lines up and a single bright flash shoots through"
+          },
+          {
+            "at": "flash",
+            "what": "the flash lands on the sensor, the flash counter ticks once, the cursor on the screen inset steps"
+          },
+          {
+            "at": "light",
+            "what": "flash after flash bursts on the sensor, the counter running"
+          },
+          {
+            "at": "through",
+            "what": "the beam through the slot glows, the '?' still over the screen's direction arrow"
+          }
+        ],
+        "things": [
+          "slotted wheel",
+          "steel ball",
+          "shaft",
+          "small light",
+          "sensor",
+          "flash counter",
+          "screen inset with cursor and '?'"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "On the hook's shot the slotted wheel fills the frame and spins; each slot passing the small light sends one flash onto the sensor, and a flash counter ticks with every one."
+      }
+    },
+    {
+      "id": "count",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Count the flashes and the computer knows how far you went, but a flash can't tell left from right.",
+      "events": {
+        "count": {
+          "word": "Count"
+        },
+        "flashes": {
+          "word": "flashes"
+        },
+        "computer": {
+          "word": "computer"
+        },
+        "far": {
+          "word": "far"
+        },
+        "went": {
+          "word": "went"
+        },
+        "flash": {
+          "word": "flash"
+        },
+        "left": {
+          "word": "left"
+        },
+        "right": {
+          "word": "right"
+        }
+      },
+      "params": {
+        "component": "Count",
+        "place": [
+          "pulled back over the desk: the see-through mouse on its cable beside an early Apple screen with a moving cursor"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "run"
+          },
+          {
+            "at": "flash",
+            "size": "medium",
+            "on": "runIn"
+          }
+        ],
+        "moments": [
+          {
+            "at": "count",
+            "what": "tick marks pile up on a strip along the mouse's cable as the flashes come"
+          },
+          {
+            "at": "flashes",
+            "what": "the flashes run down the cable to the screen as pulses"
+          },
+          {
+            "at": "computer",
+            "what": "the arrow cursor steps across the screen, one step per pulse"
+          },
+          {
+            "at": "far",
+            "what": "the hand slides the mouse further and the cursor runs on in step"
+          },
+          {
+            "at": "went",
+            "what": "the hand stops and the cursor stops with it"
+          },
+          {
+            "at": "flash",
+            "what": "the hand pulls the mouse back: the pulses on the cable look exactly the same"
+          },
+          {
+            "at": "left",
+            "what": "a left arrow and a right arrow light over the cursor, a '?' between them"
+          },
+          {
+            "at": "right",
+            "what": "the cursor wobbles between the two arrows, not knowing which"
+          }
+        ],
+        "things": [
+          "see-through mouse",
+          "cable",
+          "pulses",
+          "early Apple screen",
+          "arrow cursor",
+          "hand",
+          "direction arrows"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "Each flash runs down the cable as a pulse and the cursor steps once per pulse; when the hand pulls back the pulses look the same and the cursor's two arrows show a '?'."
+      }
+    },
+    {
+      "id": "brief",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Light was Apple's answer to a brief: match a mouse that cost {fact1},",
+      "events": {
+        "light": {
+          "word": "Light"
+        },
+        "answer": {
+          "word": "answer"
+        },
+        "brief": {
+          "word": "brief"
+        },
+        "match": {
+          "word": "match"
+        },
+        "cost": {
+          "word": "cost"
+        }
+      },
+      "params": {
+        "component": "Brief",
+        "place": [
+          "a 1980 design studio bench under a lamp: the see-through Apple mouse at one end, the older, costly mouse with ball bearings and a price tag at the other"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "apple"
+          },
+          {
+            "at": "answer",
+            "size": "medium",
+            "on": "old"
+          },
+          {
+            "at": "cost",
+            "size": "close",
+            "on": "tag"
+          }
+        ],
+        "moments": [
+          {
+            "at": "light",
+            "what": "on a design studio bench, the see-through Apple mouse's beam flickers in its wheel"
+          },
+          {
+            "at": "answer",
+            "what": "the camera slides along the bench past the Apple mouse"
+          },
+          {
+            "at": "brief",
+            "what": "a brief sheet slides onto the bench beside the older, costlier mouse"
+          },
+          {
+            "at": "match",
+            "what": "the old mouse rolls forward on the bench, its ball bearings glinting through a cutaway"
+          },
+          {
+            "at": "cost",
+            "what": "its price tag swings round to face the camera, the figure on it"
+          }
+        ],
+        "things": [
+          "design studio bench",
+          "see-through Apple mouse",
+          "old mouse",
+          "ball bearings",
+          "price tag",
+          "brief sheet"
+        ],
+        "fig": {
+          "old": "{fact1}"
+        },
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure."
+      }
+    },
+    {
+      "id": "faults",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "one that jammed on eraser crumbs, slid on formica and wore its brushes away,",
+      "events": {
+        "jammed": {
+          "word": "jammed"
+        },
+        "crumbs": {
+          "word": "crumbs"
+        },
+        "slid": {
+          "word": "slid"
+        },
+        "formica": {
+          "word": "formica"
+        },
+        "wore": {
+          "word": "wore"
+        },
+        "brushes": {
+          "word": "brushes"
+        }
+      },
+      "params": {
+        "component": "Faults",
+        "place": [
+          "the old mouse cut open on a formica desk top, eraser crumbs scattered, its brushes inside"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "old"
+          },
+          {
+            "at": "brushes",
+            "size": "close",
+            "on": "brushes"
+          }
+        ],
+        "moments": [
+          {
+            "at": "jammed",
+            "what": "eraser crumbs roll in under the mouse and its ball stops dead"
+          },
+          {
+            "at": "crumbs",
+            "what": "the crumbs pack round the bearings, a red stop mark on them"
+          },
+          {
+            "at": "slid",
+            "what": "the mouse skids across the shiny formica, the ball not turning"
+          },
+          {
+            "at": "formica",
+            "what": "the formica's sheen streaks under the skid"
+          },
+          {
+            "at": "wore",
+            "what": "inside, the brushes rubbing a disk shrink with each turn"
+          },
+          {
+            "at": "brushes",
+            "what": "the brushes are worn to stubs, dust falling off them"
+          }
+        ],
+        "things": [
+          "old mouse cutaway",
+          "eraser crumbs",
+          "ball bearings",
+          "formica desk",
+          "contact brushes",
+          "brush dust"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "Crumbs jam the old mouse's ball, it skids on formica without turning, and its contact brushes rub down to stubs.",
+        "studied": "mechanical-flaw-demonstration"
+      }
+    },
+    {
+      "id": "spec",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "but with none of those faults, for at most {fact2}. So how do you read a rolling ball with nothing rubbing on it?",
+      "events": {
+        "none": {
+          "word": "none"
+        },
+        "faults": {
+          "word": "faults"
+        },
+        "most": {
+          "word": "most"
+        },
+        "how": {
+          "word": "how"
+        },
+        "read": {
+          "word": "read"
+        },
+        "rubbing": {
+          "word": "rubbing"
+        },
+        "so": {
+          "word": "So"
+        }
+      },
+      "params": {
+        "component": "Spec",
+        "place": [
+          "Apple's spec sheet pinned on a drafting board, the old mouse beside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "sheet"
+          },
+          {
+            "at": "most",
+            "size": "close",
+            "on": "tag"
+          },
+          {
+            "at": "read",
+            "size": "medium",
+            "on": "box"
+          }
+        ],
+        "moments": [
+          {
+            "at": "none",
+            "what": "a red cross strikes through the old mouse's faults on the sheet: crumbs, skids, brushes"
+          },
+          {
+            "at": "faults",
+            "what": "the third cross lands: every fault struck off"
+          },
+          {
+            "at": "most",
+            "what": "a new price tag stamps down on the sheet with the figure"
+          },
+          {
+            "at": "so",
+            "what": "the old mouse is lifted off the board and out of frame, the sheet's empty bottom box left"
+          },
+          {
+            "at": "how",
+            "what": "the camera tilts down the sheet to an empty box where the mechanism should be drawn"
+          },
+          {
+            "at": "read",
+            "what": "a ball rolls across the sheet under a big '?'"
+          },
+          {
+            "at": "rubbing",
+            "what": "a pair of brushes reaches for the ball and is crossed out"
+          }
+        ],
+        "things": [
+          "spec sheet",
+          "drafting board",
+          "red crosses",
+          "new price tag",
+          "old mouse"
+        ],
+        "fig": {
+          "max": "{fact2}"
+        },
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "Red crosses strike the old mouse's faults off the spec sheet, the price tag stamps down, then a ball rolls across the sheet under a '?' while a pair of brushes reaching for it is crossed out."
+      }
+    },
+    {
+      "id": "shafts",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Hovey-Kelley, Apple's outside designers, let a loose steel ball ride on two shafts at right angles,",
+      "events": {
+        "outside": {
+          "word": "outside"
+        },
+        "let": {
+          "word": "let"
+        },
+        "loose": {
+          "word": "loose"
+        },
+        "steel": {
+          "word": "steel"
+        },
+        "ball": {
+          "word": "ball"
+        },
+        "shafts": {
+          "word": "shafts"
+        },
+        "angles": {
+          "word": "angles"
+        },
+        "apples": {
+          "word": "Apple's"
+        }
+      },
+      "params": {
+        "component": "Shafts",
+        "place": [
+          "a workbench at Hovey-Kelley: the see-through Apple mouse lifted apart in layers above its base"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "mouse"
+          },
+          {
+            "at": "ball",
+            "size": "medium",
+            "on": "ball"
+          },
+          {
+            "at": "angles",
+            "size": "close",
+            "on": "shafts"
+          }
+        ],
+        "moments": [
+          {
+            "at": "apples",
+            "what": "the see-through mouse on the bench glows at its seams, about to open"
+          },
+          {
+            "at": "outside",
+            "what": "the shell lifts off the base and the parts float apart in layers"
+          },
+          {
+            "at": "let",
+            "what": "a designer's pencil sketch of the layout fades in on the bench mat"
+          },
+          {
+            "at": "loose",
+            "what": "the steel ball drops back into its socket and rolls free"
+          },
+          {
+            "at": "steel",
+            "what": "the ball's steel catches the lamp as it turns"
+          },
+          {
+            "at": "ball",
+            "what": "it settles against the two shafts"
+          },
+          {
+            "at": "shafts",
+            "what": "both shafts light up where they touch the ball"
+          },
+          {
+            "at": "angles",
+            "what": "a right-angle mark draws between the two shafts"
+          }
+        ],
+        "things": [
+          "workbench",
+          "see-through shell",
+          "steel ball",
+          "two steel shafts",
+          "base plate",
+          "sketch",
+          "idler wheel"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "The mouse lifts apart in layers, the loose steel ball drops into its socket and settles on two steel shafts that meet at a right angle.",
+        "studied": "procedural-exploded-view"
+      }
+    },
+    {
+      "id": "axes",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "one for left and right, one for up and down, each spinning its own slotted wheel between a tiny light and a sensor.",
+      "events": {
+        "one": {
+          "word": "one"
+        },
+        "right": {
+          "word": "right"
+        },
+        "up": {
+          "word": "up"
+        },
+        "down": {
+          "word": "down"
+        },
+        "spinning": {
+          "word": "spinning"
+        },
+        "slotted": {
+          "word": "slotted"
+        },
+        "tiny": {
+          "word": "tiny"
+        },
+        "sensor": {
+          "word": "sensor"
+        },
+        "one2": {
+          "word": "one",
+          "nth": 2
+        }
+      },
+      "params": {
+        "component": "Axes",
+        "place": [
+          "top-down inside the mouse's base: the ball, the two shafts with their slotted wheels and detector blocks, the sprung idler wheel"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "ball"
+          },
+          {
+            "at": "spinning",
+            "size": "medium",
+            "on": "wheels"
+          },
+          {
+            "at": "sensor",
+            "size": "close",
+            "on": "detector"
+          }
+        ],
+        "moments": [
+          {
+            "at": "one",
+            "what": "the hand pushes sideways: the ball rolls and only the left-right shaft spins, an arrow on it"
+          },
+          {
+            "at": "right",
+            "what": "the up-down shaft stays still, the sprung idler wheel holding the ball on both"
+          },
+          {
+            "at": "one2",
+            "what": "the hand pushes forward: now only the up-down shaft spins"
+          },
+          {
+            "at": "down",
+            "what": "the up-down shaft's arrow runs as the ball rolls forward"
+          },
+          {
+            "at": "spinning",
+            "what": "the camera rides out along both shafts to the slotted wheels on their ends, both spinning"
+          },
+          {
+            "at": "slotted",
+            "what": "the slots blur past in the wheel nearest the camera"
+          },
+          {
+            "at": "tiny",
+            "what": "the light in its detector block glows on one side of the wheel"
+          },
+          {
+            "at": "sensor",
+            "what": "the flashes land on the sensor on the far side"
+          }
+        ],
+        "things": [
+          "ball",
+          "left-right shaft",
+          "up-down shaft",
+          "idler wheel",
+          "spring",
+          "slotted wheels",
+          "detector blocks",
+          "direction arrows"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "A sideways push spins only one shaft, a forward push only the other; each shaft's slotted wheel spins in its detector block, chopping a small light into flashes on a sensor."
+      }
+    },
+    {
+      "id": "light",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "But which way? Each wheel has two sensors, set a little out of step, so one always sees the flash first.",
+      "events": {
+        "which": {
+          "word": "which"
+        },
+        "way": {
+          "word": "way"
+        },
+        "each": {
+          "word": "Each"
+        },
+        "two": {
+          "word": "two"
+        },
+        "sensors": {
+          "word": "sensors"
+        },
+        "step": {
+          "word": "step"
+        },
+        "always": {
+          "word": "always"
+        },
+        "sees": {
+          "word": "sees"
+        },
+        "first": {
+          "word": "first"
+        },
+        "little": {
+          "word": "little"
+        }
+      },
+      "params": {
+        "component": "Light",
+        "place": [
+          "extreme close on one wheel in its detector block: the light on one side, two sensors side by side on the other"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "wheel"
+          },
+          {
+            "at": "two",
+            "size": "extreme",
+            "on": "sensors"
+          },
+          {
+            "at": "first",
+            "size": "close",
+            "on": "traces"
+          }
+        ],
+        "moments": [
+          {
+            "at": "which",
+            "what": "the wheel turns one way, then the other, a '?' over it"
+          },
+          {
+            "at": "way",
+            "what": "the '?' swings between two arrows"
+          },
+          {
+            "at": "each",
+            "what": "close on the wheel in its detector block, the beam through a slot"
+          },
+          {
+            "at": "two",
+            "what": "the block turns see-through: two sensors side by side behind the slots"
+          },
+          {
+            "at": "sensors",
+            "what": "each sensor's window lights in turn as a slot passes"
+          },
+          {
+            "at": "step",
+            "what": "a bracket shows the second sensor sitting half a slot along from the first"
+          },
+          {
+            "at": "little",
+            "what": "the second sensor's window lights a moment after the first"
+          },
+          {
+            "at": "always",
+            "what": "the wheel turns: the first sensor flashes, then the second, two traces drawing below"
+          },
+          {
+            "at": "sees",
+            "what": "the first sensor's flash lands ahead of the second's on the traces"
+          },
+          {
+            "at": "first",
+            "what": "the leading trace lights up"
+          }
+        ],
+        "things": [
+          "slotted wheel",
+          "detector block",
+          "light",
+          "two sensors",
+          "two pulse traces",
+          "question mark"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "The wheel turns in its detector block: a slot passes the first sensor, then the second, half a slot behind, and their two pulse traces show which flashed first."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "Whichever flashes first is the direction. Only light touches those wheels, so there's nothing left to wear away.",
+      "events": {
+        "whichever": {
+          "word": "Whichever"
+        },
+        "flashes": {
+          "word": "flashes"
+        },
+        "direction": {
+          "word": "direction"
+        },
+        "only": {
+          "word": "Only"
+        },
+        "light": {
+          "word": "light"
+        },
+        "touches": {
+          "word": "touches"
+        },
+        "wheels": {
+          "word": "wheels"
+        },
+        "nothing": {
+          "word": "nothing"
+        },
+        "wear": {
+          "word": "wear"
+        },
+        "first": {
+          "word": "first"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the same detector block, then pulled back on the bench: Apple's slotted wheel beside the old mouse's worn brushes and contact disk"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "traces"
+          },
+          {
+            "at": "only",
+            "size": "medium",
+            "on": "pair"
+          }
+        ],
+        "moments": [
+          {
+            "at": "whichever",
+            "what": "the wheel stops and turns back: now the second sensor flashes first"
+          },
+          {
+            "at": "flashes",
+            "what": "the lead swaps on the two traces"
+          },
+          {
+            "at": "first",
+            "what": "the trace that leads lights up"
+          },
+          {
+            "at": "direction",
+            "what": "the cursor arrow over the wheel flips to point the other way"
+          },
+          {
+            "at": "only",
+            "what": "the camera pulls back: Apple's wheel beside the old mouse's contact disk and brushes"
+          },
+          {
+            "at": "light",
+            "what": "the beam passes the spinning slots, a clear gap all round the wheel"
+          },
+          {
+            "at": "touches",
+            "what": "the old mouse's brushes scrape their disk beside it, dust falling"
+          },
+          {
+            "at": "wheels",
+            "what": "Apple's wheel spins on, untouched"
+          },
+          {
+            "at": "nothing",
+            "what": "the brushes wear to stubs and fade out"
+          },
+          {
+            "at": "wear",
+            "what": "the slotted wheel keeps spinning, unmarked, its flashes running on"
+          }
+        ],
+        "things": [
+          "slotted wheel",
+          "two sensors",
+          "pulse traces",
+          "direction arrow",
+          "old contact disk",
+          "worn brushes",
+          "brush dust"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "The wheel reverses and the other sensor flashes first, flipping the arrow; then beside the old mouse's brushes grinding their disk to dust, Apple's wheel spins untouched with only light passing through."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Your hand just spins the ball. The rest is light.",
+      "events": {
+        "hand": {
+          "word": "hand"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "rest": {
+          "word": "rest"
+        },
+        "light": {
+          "word": "light"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back on the desk from the hook, close on the beige Apple mouse under a hand"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "heroWide"
+          },
+          {
+            "at": "rest",
+            "size": "medium",
+            "on": "hero"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hand",
+            "what": "the hand pushes the beige mouse across the desk"
+          },
+          {
+            "at": "spins",
+            "what": "the shell turns see-through and the ball rolls"
+          },
+          {
+            "at": "rest",
+            "what": "the slotted wheel spins and light flickers past the sensor, as in the first frame"
+          },
+          {
+            "at": "light",
+            "what": "the flashes land on the sensor, matching the hook's opening"
+          }
+        ],
+        "things": [
+          "beige Apple mouse",
+          "hand",
+          "steel ball",
+          "slotted wheel",
+          "sensor"
+        ],
+        "fig": {},
+        "ref": "Stanford Making the Macintosh, 'Lore of the Mice' (Bill Lapson, 1982): Hovey/Kelley's photo-optical mouse, a ball on steel shafts held by a sprung idler wheel, a detector block and photo-optics per axis; the earlier mouse used ball bearings and brushes that wore away. Slotted encoder wheels between a light and a sensor: general ball-mouse mechanics, no figure.",
+        "shows": "The hand pushes the mouse, the shell turns see-through, the ball rolls and the slotted wheel flickers light onto the sensor, as in the first frame."
+      }
+    }
+  ]
+}
