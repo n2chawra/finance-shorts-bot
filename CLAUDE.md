@@ -384,6 +384,11 @@ one builder per model.
    Writes `story.json` (`generator/story_review.py`); the fact review can't pass a Short from 2026-12-17 without it;
    the score goes in the manifest and on the dashboard. It thinks per topic and audience, not by category rules, and
    keeps `prompts/story-lessons.md`, which the reviewer checks weekly against real stayed-to-watch.
+   **Told as one story** (owner, 2026-12-24: "one-liners put together"): Shorts dated from 2026-12-25 also need `flow`
+   in story.json (read aloud in one go: one thread, lines that need the line before, sentences running over two beats,
+   mixed lengths, one teaser; at least 8 or another round) and `"flow": 1` in the script, which makes the voice pause by
+   the sense (`renderer/timeline/build.py` `voiced`: a sentence over several beats is one take, a short breath before a
+   connective, the full pause only at a turn). Scripts without it are timed as before.
 5. **Fact review (separate agent, fresh context)**: checks every claim and sourced fact, the field's
    rules, tone and disclaimer.
 5b. **Director (agent)**: every beat becomes a directed shot on the channel's kit, then `lint`.

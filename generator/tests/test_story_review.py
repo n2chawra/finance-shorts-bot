@@ -323,3 +323,44 @@ def test_a_channel_can_ban_hook_words(monkeypatch: pytest.MonkeyPatch, root: Pat
     assert any("the hook uses 'कैसे'" in p for p in sr.validate_first_ten(rep, BEATS, hook, hook_not=("कैसे",)))
     monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {"firstTenHookNot": ["कैसे", 3]})
     assert sr.first_ten_opts(root)["hook_not"] == ("कैसे",)
+
+
+# ---------------- told as one story (flow; owner, 2026-12-24) ----------------
+
+FLOW = {"score": 8, "thread": "one chip of rock from the bit to the cloud", "shuffle": "the hammer needs the air first"}
+CHAIN = ["The drill's cloud isn't dust.", "It is rock, carried up", "by the same air that broke it.",
+         "So where does the air come from?", "A compressor forces it down the pipe, to a hammer at the very bottom of the hole.",
+         "But the hammer only makes more rock."]
+LIST = ["Delhi charges this much tax here.", "Gujarat charges a little less tax.", "Rajasthan charges much more tax now.",
+        "Telangana charges the most tax today.", "Andaman charges the least tax of all."]
+
+
+def _script(says: list[str], flow: int | None = 1) -> dict:
+    return {"beats": [{"id": f"b{i}", "say": s} for i, s in enumerate(says)], **({"flow": flow} if flow else {})}
+
+
+def test_flow_is_needed_from_its_day_on() -> None:
+    assert sr.flow_on("v-20261225-11") and not sr.flow_on("v-20261224-72") and not sr.flow_on("L-20261225-01")
+    assert sr.validate_flow(report(flow=FLOW), _script(CHAIN)) == []
+    assert "needs `flow`" in sr.validate_flow(report(), _script(CHAIN))[0]
+    assert any('"flow": 1' in p for p in sr.validate_flow(report(flow=FLOW), _script(CHAIN, None)))
+    bad = sr.validate_flow(report(flow={"score": 11, "thread": "", "shuffle": " "}), _script(CHAIN))
+    assert len(bad) == 3
+
+
+def test_a_list_of_equal_lines_is_refused() -> None:
+    out = sr.validate_flow(report(flow=FLOW), _script(LIST))
+    assert any("follow from the line before" in p for p in out) and any("vary the rhythm" in p for p in out)
+    assert sr.flow_links(CHAIN) >= sr.FLOW_LINKS and sr.flow_links(LIST) == 0
+
+
+def test_a_weak_flow_holds_the_report_but_never_fails_the_video(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    weak = report(flow={**FLOW, "score": 6})
+    assert sr.flow_weak(weak) and sr.must_continue(weak) and sr.verdict(weak) == "continue"
+    assert sr.verdict(report(rounds=3, flow={**FLOW, "score": 6})) == "ship"
+    assert sr.verdict(report(flow=FLOW)) == "pass" and not sr.flow_weak(report())
+    d = short(root, NEW)
+    with_reports(d, weak)
+    monkeypatch.setattr(sr, "problems", lambda vid, root=root: [])
+    out = run.story_problems(NEW, root)
+    assert len(out) == 1 and "flow scores 6, under 8" in out[0]

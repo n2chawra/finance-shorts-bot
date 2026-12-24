@@ -112,6 +112,116 @@ def beat_pad(fmt: str) -> tuple[float, float]:
     return LEAD, TAIL
 
 
+# Told as one story, not one-liners (owner, 2026-12-24: "it doesn't feel like it is telling a story but one-liners put
+# together"). Measured on that day's six Shorts: every line was its own take, ending on a full stop, with the same
+# ~0.75 s of silence after it, eight to ten times a video. A Short whose script sets "flow": 1 pauses by the sense:
+#  - a beat whose line does not end a sentence (no . ? ! । at its end) runs on into the next beat: the two are spoken
+#    as one take (one breath, the voice doesn't drop) and the picture cuts inside it, on the word;
+#  - a line that starts on a connective (so, but, then, तो, पर, फिर…) follows the last after a short breath;
+#  - only a real turn keeps the full pause.
+# Without "flow" a script is timed exactly as before, so published videos re-render as they were.
+FLOW_LEAD, FLOW_TAIL = 0.12, 0.16      # story seconds around a line that carries on the thought (~0.23 s heard)
+FLOW_TAKE = 3                          # beats one take may cover
+_STOPS_END = re.compile(r"[.?!।॥…][\"'”’)\]]*$")
+FLOW_WORDS = frozenset((
+    "so", "but", "and", "then", "because", "yet", "which", "until", "that's", "thats", "instead", "still", "or",
+    "तो", "पर", "और", "फिर", "क्योंकि", "इसलिए", "लेकिन", "यानी", "मगर", "तभी", "इसीलिए", "तब", "वरना", "जबकि", "या"))
+
+
+def flow_on(script: dict, fmt: str) -> bool:
+    return fmt == "short" and bool(script.get("flow"))
+
+
+def runs_on(say: str) -> bool:
+    """A line that stops mid-sentence: its sentence ends in the next beat."""
+    return bool(say.strip()) and not _STOPS_END.search(say.strip())
+
+
+def carries_on(say: str) -> bool:
+    """A line that opens on a connective: it follows from the line before."""
+    w = say.split()
+    return bool(w) and bare_word(w[0]) in FLOW_WORDS
+
+
+def split_take(take: "tts.Timed", texts: list[str]) -> "list[tts.Timed] | None":
+    """One take cut into its beats' lines, between the last word of one and the first of the next. None when the
+    take's words don't match the lines' (then each line is spoken on its own)."""
+    counts = [len(t.split()) for t in texts]
+    words = take.words
+    if len(words) != sum(counts) or not all(counts):
+        return None
+    cuts, k = [0.0], 0
+    for c in counts[:-1]:
+        k += c
+        cuts.append(min(take.seconds, max(cuts[-1], (words[k - 1][2] + words[k][1])/2)))
+    cuts.append(take.seconds)
+    out, k = [], 0
+    for text, c, a, b in zip(texts, counts, cuts, cuts[1:]):
+        ws = [(w, max(0.0, s - a), max(0.0, e - a)) for w, s, e in words[k:k + c]]
+        k += c
+        ph = [(p, max(0.0, s - a), max(0.0, e - a)) for p, s, e in take.phonemes if a <= (s + e)/2 < b]
+        out.append(tts.Timed(text, take.voice, take.speed, take.samples[int(round(a*SR)):int(round(b*SR))], ph, ws))
+    return out
+
+
+def beat_seconds(row: dict, min_sec: float, tempo: float) -> float:
+    """How long a beat lasts: its line with its silences, or its `min_sec` when that is longer (never for a beat whose
+    sentence runs on into the next: its take can't wait)."""
+    if row["line"] is None:
+        return max(min_sec/tempo, GAP_NO_VOICE/tempo)
+    own = row["lead"]/tempo + row["line"].seconds + row["tail"]/tempo
+    return own if row.get("runs") else max(min_sec/tempo, own)
+
+
+def voiced(script: dict, spoken: list[str], fmt: str, speak) -> list[dict]:
+    """Every beat's line with its silences: [{line, take, first, lead, tail, joined}], story seconds for lead and tail.
+    `speak(text, speaker, first)` speaks one take. `take` is the audio to place at the beat's first word: the line
+    itself, or for a sentence running over several beats the whole take on its first beat and None on the rest
+    (`joined`: this beat's line follows the one before inside the same take, with no silence added)."""
+    pad = beat_pad(fmt)
+    raws = script["beats"]
+    rows, first_said = [], True
+    for raw, text in zip(raws, spoken):
+        first = first_said and bool(text) and fmt == "short"
+        first_said = first_said and not text
+        rows.append({"spoken": text, "first": first, "lead": pad[0] + (FIRST_LINE_LEAD if first else 0), "tail": pad[1],
+                     "line": None, "take": None, "joined": False, "speaker": raw.get("speaker", "narrator")})
+    flow = flow_on(script, fmt)
+    i = 0
+    while i < len(rows):
+        if not rows[i]["spoken"]:
+            i += 1
+            continue
+        j = i
+        while flow and j + 1 < len(rows) and j - i + 1 < FLOW_TAKE and rows[j + 1]["spoken"] \
+                and rows[j + 1]["speaker"] == rows[i]["speaker"] and runs_on(raws[j].get("say") or ""):
+            j += 1
+        texts = [rows[k]["spoken"] for k in range(i, j + 1)]
+        parts = None
+        if j > i:
+            take = speak(" ".join(texts), rows[i]["speaker"], rows[i]["first"])
+            parts = split_take(take, texts)
+        if parts:
+            for n, k in enumerate(range(i, j + 1)):
+                rows[k]["line"], rows[k]["take"], rows[k]["joined"] = parts[n], take if n == 0 else None, n > 0
+                if n:
+                    rows[k]["lead"] = 0.0
+                if k < j:
+                    rows[k]["tail"], rows[k]["runs"] = 0.0, True
+        else:
+            for k in range(i, j + 1):
+                rows[k]["line"] = rows[k]["take"] = speak(rows[k]["spoken"], rows[k]["speaker"], rows[k]["first"])
+                if k > i:      # a take that could not be cut: the lines still follow each other closely
+                    rows[k - 1]["tail"], rows[k]["lead"] = FLOW_TAIL, FLOW_LEAD
+        i = j + 1
+    if flow:
+        for a, b in zip(rows, rows[1:]):
+            if a["spoken"] and b["spoken"] and not b["joined"] and a["speaker"] == b["speaker"] \
+                    and (carries_on(b["spoken"]) or runs_on(a["spoken"])):
+                a["tail"], b["lead"] = FLOW_TAIL, FLOW_LEAD + (FIRST_LINE_LEAD if b["first"] else 0)
+    return rows
+
+
 def voice_speed(script: dict, fmt: str, tempo: float) -> float:
     """The voice's speed: the script's speed at the video's tempo. Every Short speaks at the October pace since
     2026-11-12 (the experiment was adopted into the weekly loop's first champion recipe)."""
@@ -959,9 +1069,9 @@ def check_script(script: dict) -> dict:
     scenes, out, timed = scene_names(), [], []
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)
-    pad = beat_pad(fmt)
-    first_said = True
-    for b in beats:
+    all_said = [tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else "" for b in beats]
+    rows = voiced(script, all_said, fmt, lambda text, _who, first: _estimate(text, line_speed(speed, fmt, first))) if fmt == "short" else []
+    for n, b in enumerate(beats):
         where = f"beat {b.id!r}"
         if b.scene not in scenes:
             raise ValueError(f"{where}: no scene called {b.scene!r}; scenes are {', '.join(sorted(scenes))}")
@@ -971,7 +1081,7 @@ def check_script(script: dict) -> dict:
             raise ValueError("; ".join(bad))
         _one_string(b.params, _resolve(b.params, figures, results, f"{where}.params"), f"{where}.params", fm)
         text = _fill(b.say, figures, f"{where}.say") if b.say else ""
-        spoken = tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else ""
+        spoken = all_said[n]
         words = {bare_word(w) for w in spoken.split()}
         for name, spec in b.events.items():
             w = spec.get("word") if isinstance(spec, dict) else None
@@ -987,11 +1097,9 @@ def check_script(script: dict) -> dict:
                 raise ValueError(f"{where}: sfx kind must be one of {', '.join(SFX)}")
         out.append({"id": b.id, "scene": b.scene, "speaker": b.speaker, "say": text, "spoken": spoken})
         if fmt == "short":
-            first = first_said and bool(spoken)
-            b_lead = (pad[0] + (FIRST_LINE_LEAD if first else 0))/tempo
-            line = _estimate(spoken, line_speed(speed, fmt, first)) if spoken else None
-            first_said = first_said and not spoken
-            dur = max(b.min_sec/tempo, b_lead + line.seconds + pad[1]/tempo) if line else max(b.min_sec/tempo, GAP_NO_VOICE/tempo)
+            row = rows[n]
+            b_lead, line = row["lead"]/tempo, row["line"]
+            dur = beat_seconds(row, b.min_sec, tempo)
             frames = max(1, round(dur*FPS))
             events = {n: round(_event_time(spec, line.words if line else [], b_lead, frames/FPS, where, tempo)*FPS)
                       for n, spec in b.events.items()}
@@ -1054,19 +1162,14 @@ def speak_lines(script: dict, voice: str = "kokoro") -> float:
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)
     soft_start = bool((pack.get("voice") or {}).get("softStart"))
-    pad = beat_pad(fmt)
-    first_said, total = True, 0.0
-    for raw in script["beats"]:
-        say, min_sec = raw.get("say") or "", float(raw.get("min_sec", Beat.min_sec))
-        spoken = tts.fill_lines({"x": say}, ["x"], figures, 2000, fm.currency, lang)["x"] if say else ""
-        if not spoken:
-            total += max(min_sec/tempo, GAP_NO_VOICE/tempo)
-            continue
-        first = first_said and fmt == "short"
-        first_said = False
-        who, b_speed = beat_voice(script, raw.get("speaker", "narrator"), narrator, speed, fmt, first)
-        line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang, soft_start)
-        total += max(min_sec/tempo, (pad[0] + (FIRST_LINE_LEAD if first else 0))/tempo + line.seconds + pad[1]/tempo)
+    said = [tts.fill_lines({"x": raw.get("say")}, ["x"], figures, 2000, fm.currency, lang)["x"] if raw.get("say") else ""
+            for raw in script["beats"]]
+
+    def speak(text: str, speaker: str, first: bool) -> tts.Timed:
+        who, b_speed = beat_voice(script, speaker, narrator, speed, fmt, first)
+        return _estimate(text, b_speed) if voice == "estimate" else tts.speak_timed(text, who, b_speed, lang, soft_start)
+    total = sum(beat_seconds(row, float(raw.get("min_sec", Beat.min_sec)), tempo)
+                for raw, row in zip(script["beats"], voiced(script, said, fmt, speak)))
     return total + 0.6
 
 
@@ -1089,13 +1192,16 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     tempo = float(script.get("tempo", TEMPOS[fmt]))
     speed = voice_speed(script, fmt, tempo)        # the voice, at the video's pace
     soft_start = bool((channel_pack.load().get("voice") or {}).get("softStart"))   # channel.json voice.softStart
-    pad = beat_pad(fmt)
-    lead, tail, gap = pad[0]/tempo, pad[1]/tempo, GAP_NO_VOICE/tempo
-    first_said = True    # the first spoken line of a Short is slower (FIRST_LINE_SLOW)
-
     beats = [Beat(**b) for b in script["beats"]]
     if len({b.id for b in beats}) != len(beats):
         raise ValueError("beat ids must be unique")
+    said = [tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else "" for b in beats]
+
+    def speak(text: str, speaker: str, first: bool) -> tts.Timed:   # the first spoken line of a Short is slower
+        who, b_speed = beat_voice(script, speaker, narrator, speed, fmt, first)
+        return _estimate(text, b_speed) if voice == "estimate" else tts.speak_timed(text, who, b_speed, lang, soft_start)
+    rows = voiced(script, said, fmt, speak)
+    take_at = 0.0        # where the running take's next line starts in the video (a sentence over several beats)
 
     timeline_beats, lines, cursor, drops = [], [], 0.0, []
     drop_shape = own_drop(own_sound, fmt)
@@ -1103,21 +1209,18 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
     # a channel with its own effects list first (2026-11-21); channel #1's Shorts change one sound at a time
     # (its own tune tonight), so its directed cues wait for their own change
     directed_ok = auto_directed(out) and bool(own_sound) and bool(own_sound.get("sfx"))
-    for b in beats:
+    for n, b in enumerate(beats):
         where = f"beat {b.id!r}"
         params = _resolve(b.params, figures, results, f"{where}.params")
         _one_string(b.params, params, f"{where}.params", fm)
         text = _fill(b.say, figures, f"{where}.say") if b.say else ""
-        spoken = tts.fill_lines({"x": b.say}, ["x"], figures, 2000, fm.currency, lang)["x"] if b.say else ""
-        first = first_said and bool(spoken) and fmt == "short"
-        first_said = first_said and not spoken
-        b_lead = lead + (FIRST_LINE_LEAD/tempo if first else 0)
-        if spoken:
-            who, b_speed = beat_voice(script, b.speaker, narrator, speed, fmt, first)
-            line = _estimate(spoken, b_speed) if voice == "estimate" else tts.speak_timed(spoken, who, b_speed, lang, soft_start)
-            dur = max(b.min_sec/tempo, b_lead + line.seconds + tail)
-        else:
-            line, dur = None, max(b.min_sec/tempo, gap)
+        row = rows[n]
+        line = row["line"]
+        # a line inside a running take starts where the take has got to, not on the beat's (frame-rounded) start
+        b_lead = max(0.0, take_at - cursor) if row["joined"] else row["lead"]/tempo
+        dur = beat_seconds({**row, "lead": b_lead*tempo}, b.min_sec, tempo)
+        if line is not None:
+            take_at = cursor + b_lead + line.seconds
         frames = max(1, round(dur*FPS))
         dur = frames/FPS
         # captions show figures as they appear on screen ("₹1.7 L"), not as they are spoken
@@ -1125,8 +1228,8 @@ def build(script: dict, out: Path, voice: str = "kokoro") -> dict:
         events = {"start": 0, "speech": round(b_lead*FPS) if line else 0, "end": frames}
         for name, spec in b.events.items():
             events[name] = round(_event_time(spec, words, b_lead, dur, f"{where}.events.{name}", tempo)*FPS)
-        if line is not None:
-            lines.append((cursor + b_lead, line, b.speaker))
+        if row["take"] is not None:
+            lines.append((cursor + b_lead, row["take"], b.speaker))
         timeline_beats.append({
             "id": b.id, "scene": b.scene, "from": round(cursor*FPS), "frames": frames, "params": params,
             "events": events, "camera": b.camera, "transition": b.transition, "speaker": b.speaker,

@@ -757,7 +757,11 @@ def story_problems(vid: str, root: Path = ROOT) -> list[str]:
         return out
     data = story_review.load(vid, root) or {}
     v, o = story_review.verdict(data), story_review.overall(data)
-    if v == "continue" and o >= story_review.TARGET:
+    if v == "continue" and o >= story_review.TARGET and not story_review.beat2_weak(data):
+        out.append(f"flow scores {data['flow']['score']}, under {story_review.FLOW_TARGET}: it still sounds like one-liners; "
+                   f"re-tell the middle as one chain (round {story_review.rounds_done(data) + 1} of at most "
+                   f"{story_review.MAX_ROUNDS}; generator/prompts/story_editor.md \"Told as one story\")")
+    elif v == "continue" and o >= story_review.TARGET:
         out.append(f"beat 2 scores {story_review.beat2_score(data)}, under {story_review.BEAT2_TARGET}: rewrite it first "
                    f"(round {story_review.rounds_done(data) + 1} of at most {story_review.MAX_ROUNDS}; "
                    f"generator/prompts/story_editor.md \"The first ten seconds\")")

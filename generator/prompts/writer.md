@@ -61,6 +61,22 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
   - **Write to the picked angle** (owner, 2026-12-16): `channels/<channel>/videos/<id>/angles.json` → `picked`
     names the story this video tells and the facts it is built on; every beat serves it. Read
     `channels/<channel>/prompts/story-lessons.md` first: what the story editor found weak in our earlier scripts.
+  - **Tell it as one story, not one-liners** (owner, 2026-12-24: "it doesn't feel like it is telling a story but
+    one-liners put together"; `generator/prompts/story_editor.md` "Told as one story" has the test and the examples).
+    Set `"flow": 1` in the script. Before writing lines, tell the whole Short aloud in four or five sentences as you
+    would to a friend, then cut that telling into beats:
+    - **One thread**: one thing followed from the first line to the last (one chip of rock, one litre of petrol
+      crossing state borders, one family whose town changes country). A list format keeps its items but hangs them
+      on a thread (a traveller, a running total, a race); never "X is this. And Y is that."
+    - **Each line needs the one before**: linked by so, because, but, until, तो, इसलिए, पर, यानी, with the reason
+      said. If two middle lines can swap, it is a list.
+    - **A beat is a picture, not a sentence**: let a sentence run over two beats (the first ends on a comma or no
+      mark; the voice speaks both in one breath and the picture cuts on the word). At least three lines of a Short
+      run on or open on a connective; at most three beats a sentence.
+    - **Mix the lengths**: a three-word line after a long one; never every line the same size (code refuses lines
+      all within six words of each other).
+    - **One teaser only** (the first-ten promise), a fact of this story, never "the strangest part", "सबसे अजीब",
+      "असली झटका".
   - **Never the school report** (owner, 2026-12-16: "Will the script or story actually engage users, or is it
     just a school-level script?"). True facts in the obvious order are not a story. `v-20261215-11` had a great
     topic (what if the Soviet Union never broke up) and spent its lines laying the United States and Canada on

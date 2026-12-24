@@ -418,3 +418,58 @@ def test_event_words_match_with_the_same_punctuation_on_both_sides(tmp_path: Pat
     assert tb.bare_word("है।") == "है" and tb.bare_word("भरिए:") == "भरिए" and tb.bare_word("“Costs”") == "costs"
     beat = {"id": "a", "scene": "bignumber", "say": "It costs {card_amount}.", "events": {"x": {"word": "costs:"}}}
     tb.build(script([beat]), tmp_path, voice="estimate")
+
+
+# ---- told as one story: pauses by the sense ("flow": 1; owner, 2026-12-24)
+
+def _flow_script(flow: int | None, says: list[str]) -> dict:
+    beats = [{"id": f"b{i}", "scene": "directed", "say": s} for i, s in enumerate(says)]
+    return {"format": "short", "seed": 7, "beats": beats, **({"flow": flow} if flow else {})}
+
+
+def _rows(flow: int | None, says: list[str]) -> list[dict]:
+    return tb.voiced(_flow_script(flow, says), says, "short", lambda text, _who, _first: tb._estimate(text, 1.0))
+
+
+def test_without_flow_every_line_keeps_the_full_pause() -> None:
+    rows = _rows(None, ["The air goes down the pipe,", "and comes back up.", "So the rock rides it."])
+    lead, tail = tb.beat_pad("short")
+    assert [r["tail"] for r in rows] == [tail]*3 and [r["lead"] for r in rows[1:]] == [lead]*2
+    assert all(r["take"] is r["line"] and not r["joined"] for r in rows)
+
+
+def test_a_sentence_over_two_beats_is_one_take_cut_between_its_words() -> None:
+    says = ["The air goes down the pipe,", "and comes back up.", "A new picture starts here."]
+    rows = _rows(1, says)
+    a, b, c = rows
+    assert a["take"] is not None and b["take"] is None and b["joined"] and not c["joined"]
+    assert a["tail"] == 0 and b["lead"] == 0                       # no silence added inside the take
+    assert a["line"].seconds + b["line"].seconds == pytest.approx(a["take"].seconds, abs=1e-3)
+    assert [w for w, _, _ in b["line"].words] == says[1].split() and b["line"].words[0][1] < 0.2
+    lead, tail = tb.beat_pad("short")
+    assert b["tail"] == tail and c["lead"] == lead                 # a real turn keeps the full pause
+
+
+def test_a_line_that_opens_on_a_connective_follows_after_a_short_breath() -> None:
+    rows = _rows(1, ["हवा नीचे हथौड़ा चलाती है।", "तो चूरा बनता है।", "Rock dust fills the hole."])
+    assert rows[0]["tail"] == tb.FLOW_TAIL and rows[1]["lead"] == tb.FLOW_LEAD
+    assert rows[1]["tail"] == tb.beat_pad("short")[1] and rows[1]["take"] is rows[1]["line"]
+
+
+def test_a_take_covers_at_most_three_beats_and_a_mismatch_falls_back() -> None:
+    rows = _rows(1, ["one two,", "three four,", "five six,", "seven eight."])
+    assert [r["joined"] for r in rows] == [False, True, True, False]
+    assert rows[2]["tail"] == tb.FLOW_TAIL and rows[3]["lead"] == tb.FLOW_LEAD
+    take = tb._estimate("a b c", 1.0)
+    assert tb.split_take(take, ["a b", "c d"]) is None
+
+
+def test_flow_shortens_a_short_and_the_voice_is_placed_once(tmp_path: Path) -> None:
+    says = ["The air goes down the pipe,", "and comes back up.", "So the rock rides it."]
+    def made(flow):
+        s = _flow_script(flow, says)
+        for b in s["beats"]:
+            b["scene"] = "title"
+        return s
+    plain, flowing = tb.speak_lines(made(None), "estimate"), tb.speak_lines(made(1), "estimate")
+    assert flowing < plain - 0.8

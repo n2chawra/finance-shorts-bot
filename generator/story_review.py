@@ -62,6 +62,19 @@ EARLIEST_ANSWER = 3   # 0-based beat index: the hook's question is never answere
 # sentence, at 3-4 s; its best hook, "चिली भारत से लंबा है…", 70% stayed, says it in four words).
 ODDITY_BY = 5
 
+# ---- told as one story (owner, 2026-12-24: "script and voice is more one-liners. It doesn't feel like it is telling a
+# story but one-liners put together"). Measured on that day's six Shorts: all scored 8.0-8.14, yet in four the middle
+# lines could be shuffled without anyone noticing (a list of states, countries, parts), every beat was one closed
+# sentence of nearly the same length (Kaise Chalta Hai: 11-14 words, ten times) and the voice stopped ~0.75 s after
+# each. The seven scores judge lines one by one; none hears the script told aloud. Shorts dated from FLOW_SINCE need
+# `flow` in story.json (the editor's read-aloud test), "flow": 1 in the script (renderer/timeline/build.py pauses by
+# the sense) and lines that are really linked; a flow score under FLOW_TARGET keeps the editor rewriting while rounds
+# are left, and never fails a video alone.
+FLOW_SINCE = "20261225"
+FLOW_TARGET = 8
+FLOW_LINKS = 3       # beats that run on from the line before (one sentence over two beats) or open on a connective
+FLOW_SPREAD = 6      # words between the shortest and the longest line: a script of equal lines is a drumbeat
+
 
 def path(vid: str, root: Path = ROOT) -> Path:
     return cpath(root, "videos") / vid / FILE
@@ -426,6 +439,50 @@ def validate_first_ten(data: dict, beats: list[str], hook_line: str | None = Non
     return out
 
 
+def flow_on(vid: str) -> bool:
+    m = re.match(r"v-(\d{8})-", vid)
+    return bool(m) and m.group(1) >= FLOW_SINCE
+
+
+def flow_links(says: list[str]) -> int:
+    """How many lines follow from the one before: that one stops mid-sentence, or this one opens on a connective."""
+    from renderer.timeline.build import carries_on, runs_on
+    return sum(1 for a, b in zip(says, says[1:]) if a and b and (runs_on(a) or carries_on(b)))
+
+
+def validate_flow(data: dict, script: dict) -> list[str]:
+    """What is wrong with a report's `flow` and the script's own flow (empty: fine)."""
+    out = []
+    fl = data.get("flow")
+    if not isinstance(fl, dict):
+        return ["story.json needs `flow` {score, thread, shuffle} (generator/prompts/story_editor.md \"Told as one story\")"]
+    if not _score(fl.get("score")):
+        out.append("flow.score must be a whole number from 1 to 10")
+    if not _text(fl.get("thread")):
+        out.append("flow.thread must name the one thing the viewer follows from the first line to the last")
+    if not _text(fl.get("shuffle")):
+        out.append("flow.shuffle must say what breaks when two middle lines swap places (nothing breaks: it is a list)")
+    if not script.get("flow"):
+        out.append('script.json needs "flow": 1, so the voice pauses by the sense instead of after every line')
+    says = [str(b.get("say") or "") for b in script.get("beats") or [] if isinstance(b, dict) and b.get("say")]
+    if len(says) >= 5:
+        if (n := flow_links(says)) < FLOW_LINKS:
+            out.append(f"only {n} of {len(says)} lines follow from the line before (at least {FLOW_LINKS}): let a sentence "
+                       f"run over two beats (no full stop at the end of the first) or open the next line on so, but, "
+                       f"then, तो, पर, फिर…")
+        counts = [len(x.split()) for x in says]
+        if max(counts) - min(counts) < FLOW_SPREAD:
+            out.append(f"every line is {min(counts)}-{max(counts)} words: vary the rhythm (a line of three or four words "
+                       f"next to a long one; at least {FLOW_SPREAD} words between the shortest and the longest)")
+    return out
+
+
+def flow_weak(data: dict) -> bool:
+    """A report with `flow` scored under FLOW_TARGET."""
+    fl = data.get("flow")
+    return isinstance(fl, dict) and _score(fl.get("score")) and fl["score"] < FLOW_TARGET
+
+
 def beat2_score(data: dict) -> int | None:
     """Beat 2's score in a report with `first_ten` (None without one)."""
     ft = data.get("first_ten")
@@ -449,15 +506,15 @@ def rounds_done(data: dict) -> int:
 
 def must_continue(data: dict) -> bool:
     """Under TARGET (or, with `first_ten`, beat 2 under BEAT2_TARGET) with rounds left: the story editor rewrites again."""
-    return (overall(data) < TARGET or beat2_weak(data)) and rounds_done(data) < MAX_ROUNDS
+    return (overall(data) < TARGET or beat2_weak(data) or flow_weak(data)) and rounds_done(data) < MAX_ROUNDS
 
 
 def verdict(data: dict) -> str:
     """"pass" (at least TARGET, and with `first_ten` beat 2 at least BEAT2_TARGET), "continue" (short of that with
     rounds left), "ship" (at least FLOOR after MAX_ROUNDS) or "fail" (under FLOOR after MAX_ROUNDS: the video fails
-    and its topic goes back to the feed). A weak beat 2 alone never fails a video."""
+    and its topic goes back to the feed). A weak beat 2 or a weak flow score alone never fails a video."""
     o = overall(data)
-    if o >= TARGET and not beat2_weak(data):
+    if o >= TARGET and not beat2_weak(data) and not flow_weak(data):
         return "pass"
     if rounds_done(data) < MAX_ROUNDS:
         return "continue"
@@ -481,6 +538,9 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
                 o = first_ten_opts(root)
                 out += validate_first_ten(data, beats, _hook_line(vid, root), o["by"], o["answer_from"], o["no_question"],
                                           o["hook_not"], _script_lines(vid, root), recent_promises(vid, root))
+            if flow_on(vid):
+                f = cpath(root, "videos") / vid / "script.json"
+                out += validate_flow(data, json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {})
     try:
         ang = load_angles(vid, root)
     except (OSError, ValueError) as e:

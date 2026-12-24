@@ -195,7 +195,8 @@ words, at most two names, no spoken year or long figure in beat 2):
    worst first seconds showed nothing odd (ISRO: a whole rocket rising calmly, 38% stayed); the best were already
    mid-action (the sugarcane machine mid-cut, stalks flying, 68%). `frame0` describes that picture.
 6. **A promise at the 5-6 s cliff.** Beat 2 or beat 3 carries one short, true line that the best part is still to
-   come ("and the strangest part is the last one", "पर असली चाल आख़िर में है"), quoted in `first_ten.promise`
+   come, said as a fact of this story and never as a label like "the strangest part" or "असली चाल" ("Told as one
+   story", point 6: "and to get here, it first had to vanish"), quoted in `first_ten.promise`
    {beat, words}. It must be true: the payoff has to be the surprise it promises. Word it fresh: code refuses a
    promise one of the channel's last 20 Shorts already used (a repeated phrase reads as mass-produced). Fold it
    into the line; never a line of its own that only promises.
@@ -218,6 +219,50 @@ the hook's place and picture on screen (the director builds beat 2 on the hook's
               "promise": {"beat": "steppe", "words": "and what's out there is the strangest part"},
               "on_screen": "the far side of the wall stays dark under a big ? until beat 4"}
 ```
+
+### Told as one story (Shorts dated from 2026-12-25)
+
+(Owner, 2026-12-24: "script and voice is more one-liners. It doesn't feel like it is telling a story but one-liners
+put together.") That day's six Shorts all scored 8.0-8.14 on the seven dimensions, which judge lines one at a time.
+Heard as a whole, four were lists: Delhi's rate, Gujarat's, Rajasthan's, Telangana's, Andaman's · Saudi, "और" Kuwait,
+"और सबसे ऊपर?" the UAE · "wires inside", "a ring on the inner edge", "and a heavy ring outside". Every beat was one
+closed sentence of the same length (the borewell Short: ten lines of 11-14 words), and each carried the same bolted-on
+teaser ("असली झटका वहीं है", "सबसे अजीब है", "the biggest shock"). After the seven scores, **read the whole script
+aloud once, in one go, as you would tell it to a friend**, and score `flow` 1-10:
+
+1. **The shuffle test.** Swap any two middle lines. If nobody would notice, it is a list (flow 5 at most). In a
+   story each line needs the one before it: it answers it, breaks it or pays for it. Say in `flow.shuffle` what
+   breaks when two lines swap.
+2. **One thread** (`flow.thread`): one thing the viewer follows from the first line to the last, and the picture
+   stays with: one chip of rock from the drill bit up to the cloud; one litre of petrol bought in Delhi and carried
+   to Jaipur, Hyderabad and Kolkata, dearer at each stop for a reason; one Polish family whose town changes country
+   without moving. A list format (every state, every country, a ranking) keeps its items and still gets a thread: a
+   traveller, a running total, a race, a question each item makes worse. Never "X is this. And Y is that. And Z?"
+3. **"So" and "but", not "and".** Between two lines the link is a cause or a reversal (so, because, but, until,
+   which means; तो, इसलिए, पर, लेकिन, यानी, तभी). "And then" and "और" only join items. Say the reason at each
+   step: not "Rajasthan: {rate}. More than double!" but why it is double.
+4. **Sentences run across beats.** A beat is a picture, not a sentence: let one sentence cover two beats, the first
+   beat ending on a comma or no mark at all, the second finishing it ("हवा नीचे हथौड़ा चलाती है," / "और लौटते हुए
+   वही हवा चूरा ऊपर ले आती है।"). The voice speaks both in one breath and the picture cuts on the word. At most
+   three beats a sentence. A line that ends a sentence ends on . ? ! or ।
+5. **Rhythm.** Mix the lengths: a line of three or four words after a long one ("Poland was gone."), a question
+   answered in the same breath. Never ten lines of twelve words.
+6. **One teaser, in the story's own words.** The first-ten promise is the only one, and it is a fact of this story
+   ("और बांध बनने के बाद भी नदी पहाड़ के अंदर ही रही"), never a label on what's coming ("सबसे अजीब", "असली
+   झटका", "the cleverest trick", "the biggest shock"). No second "और … सबसे …" clause anywhere.
+
+Set `"flow": 1` in script.json: the voice then takes a short breath (about a quarter second) before a line that runs
+on or opens on a connective, and keeps the long pause for a real turn (`renderer/timeline/build.py`). Code refuses a
+report whose script has fewer than three such linked lines, or whose lines are all within six words of each other.
+Write in story.json:
+
+```json
+"flow": {"score": 8, "thread": "one chip of rock: broken by the hammer, blown up the pipe, landing in the cloud",
+         "shuffle": "the hammer line can't come before the air goes down; the cloud's colour only means something after the chip's trip"}
+```
+
+A `flow` under 8 keeps the report at "continue" while rounds are left: re-tell the middle as one chain (re-cut it,
+don't patch connectives onto a list), then score all eight again. Flow alone never fails a video.
 
 ### Rework until it is at least 8
 
@@ -255,6 +300,7 @@ Write `channels/<channel>/videos/<id>/story.json`:
             {"beat": "usa", "score": 3, "why": "a size comparison nobody asked for", "fix": "its fleet: the Black Sea and Baltic ports it would still hold"}],
   "rounds": [{"round": 1, "overall": 5.5, "changed": ["glue", "usa", "canada"]},
              {"round": 2, "overall": 8.29, "changed": ["payoff"]}],
+  "flow": {"score": 8, "thread": "what one country would hold today, piece by piece", "shuffle": "the fleet needs the ports named a line earlier"},
   "first_lines": {"usa": "Drop the United States on it, from coast to coast, and it covers just {us_pct}."},
   "lessons": ["alternate histories: viewers want what would be different (power, reach, their own country), not area"]
 }
@@ -262,7 +308,8 @@ Write `channels/<channel>/videos/<id>/story.json`:
 
 `scores` are integers 1–10 after your last round; `overall` is their mean; `beats` has every beat of the final
 script once (its final score; `fix` empty when nothing is left to fix); `rounds` one entry per round with the
-overall after it. On a channel with `firstTenSince`, add `first_ten` ("The first ten seconds"); a report passes only
+overall after it. From 2026-12-25 add `flow` ("Told as one story"; it is not one of the seven and not in `overall`).
+On a channel with `firstTenSince`, add `first_ten` ("The first ten seconds"); a report passes only
 with beat 2 at least 8, and after 3 rounds it ships on `overall` as below. Then:
 
 - **overall at least 8**, or **at least 7 after 3 rounds**: `python -m generator.run record <id> story_editor
