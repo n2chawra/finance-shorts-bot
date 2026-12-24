@@ -266,6 +266,10 @@ next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer 
 (from a cloud session through a `social/<day>/…` branch and `release-social.yml`) and commits `channels/<slug>/social/<day>.json`; `workers/social.ts` posts what is
 `passed`. Agents never edit these files (`scripts/guard.py`).
 
+**Long videos** (owner, 2026-12-24): a Page with `long: true` in `config/facebook.json` (The Why Atlas, A Billion Switches)
+gets each long video once it is public on YouTube, never before: `facebook-long.yml` every hour (`workers/facebook-long-due.ts`
+lists what is due from the last 14 days, `workers/facebook-long.ts` posts it with its cover; three tries, then it stops).
+
 ## Two formats
 
 Every video has a `format`. The frame and its layout rules come from a `Frame`
