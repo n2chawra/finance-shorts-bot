@@ -493,11 +493,34 @@
       "route": "owner",
       "where": "feed",
       "kind": "craft",
-      "status": "open",
+      "status": "done",
       "priority": "high",
       "found": "2026-12-22",
       "title": "No long_famous_machine topic in the feed when it was due",
-      "detail": "On 22 Dec long_famous_machine was due but the feed held only inside_when_you topics (the reactor and the screen tap), and the variety rule refuses the same story twice in a row. Studio told the Vogtle Unit Four reactor as long_famous_machine (a named machine cut open part by part). Scout: keep at least one usable long_famous_machine topic in longform/topics.json at all times (a named vehicle, engine, aircraft, train or rocket)."
+      "detail": "On 22 Dec long_famous_machine was due but the feed held only inside_when_you topics (the reactor and the screen tap), and the variety rule refuses the same story twice in a row. Studio told the Vogtle Unit Four reactor as long_famous_machine (a named machine cut open part by part). Scout: keep at least one usable long_famous_machine topic in longform/topics.json at all times (a named vehicle, engine, aircraft, train or rocket).",
+      "resolved": "2026-12-24: three long_famous_machine topics added (SR-71, Regera, L0 maglev), all usable_now"
+    },
+    {
+      "id": "tech-long-not-the-clone-title",
+      "kind": "craft",
+      "title": "Put the machine's one surprising fact in the long title, never the clone template 'How X Works (3D Animation)'",
+      "detail": "Competitor scan 2026-12-24: a wave of new faceless 3D channels (Cut Away, Inside Machines, How It Works Inside, 10 Seconds In, Global Maker Network, Nass Animation) publish the same title template and die: GE9X this month 5 copies at 13-266 views; F1 engine this month 8-394 views (one exception, Sirr Explains 34.6K in 12 days); SR-71 13-246; bullet train under 300. The hits that survive are years old and from known channels (Animagraffs 12.0M SR-71, 10.5M F1 car; Real Engineering 10.4M, 4.3M). A template title looks like the pile. Test: half the longs carry the machine's surprising fact or figure in the title (\"Inside Koenigsegg's Regera: 1,500 hp and No Gearbox\", \"How Does Japan's Maglev Train Float at 603 km/h?\"), half the plain 'How the X Works Inside'. Judge on impressions CTR and first-30-s hold, at least 3 longs a side. Studio picks the title at write time; the improver adds the flag.",
+      "where": "thumbnail",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-market-queries-retired-lanes",
+      "kind": "bug",
+      "title": "The channel's market scan still searches AI and humanoid-robot queries, so the long movers list is AI clickbait",
+      "detail": "channels/how-tech-and-ai-actually-work-chips-ai-p/market.json queries include 'how humanoid robot hands work', 'how nvidia gpu works 3d' and 'how does AI actually work explained'. Since 2026-12-21 long videos are famous machines and physical things only and AI/robots are off for Shorts; this week's market long list is 20 of 24 AI/Optimus videos and only one machine video (McLaren MP4/4 engine). Replace the AI and robot queries with lane queries in viewers' words, e.g. 'how the sr-71 blackbird works', 'formula 1 engine how it works 3d', 'how koenigsegg works inside', 'how japan maglev train works'. Done when the next market.json long list is mostly machines. (Research or improver: scout does not edit market.json.)",
+      "where": "feed",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-24",
+      "status": "open"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "agent": "scout",
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T04:39:17Z",
+  "finishedAt": "2026-12-24T04:44:56Z",
+  "summary": "Closed the long feed's famous-machine gap: added SR-71 Blackbird, Koenigsegg Regera and Japan's L0 maglev as long_famous_machine topics, plus an elevator inside_when_you topic. Competitor scan: new 3D clone channels with template titles all stay under 400 views.",
+  "decision": "acted",
+  "why": "next_up showed a gap after 1 long with no usable long_famous_machine topic (Studio had to stretch the reactor on 22 Dec). Now 5 usable topics, next_up fills 4.",
+  "findings": [
+    {
+      "title": "Template 3D titles are a dead pile",
+      "detail": "This month GE9X copies 13-266 views, F1 8-394 (one 34.6K), SR-71 13-246, while the old references hold 4-12M.",
+      "link": "https://www.youtube.com/watch?v=gkyVZxtsubM"
+    },
+    {
+      "title": "Market queries still search AI and robots",
+      "detail": "20 of 24 long movers in market.json are AI/Optimus; queries need famous-machine terms (routed adopt)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "4 long topics added",
+      "detail": "SR-71, Regera (from_short v-20261217-22), L0 maglev, elevator; 6-8 sourced facts each from NASA, Koenigsegg, JR Central, Otis",
+      "branch": "agent/scout/2026-12-24/how-tech-and-ai-actually-work-chips-ai-p"
+    },
+    {
+      "title": "2 backlog items",
+      "detail": "experiment tech-long-not-the-clone-title; adopt tech-long-market-queries-retired-lanes",
+      "branch": "agent/scout/2026-12-24/how-tech-and-ai-actually-work-chips-ai-p"
+    }
+  ],
+  "nextCheck": "2026-12-28",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-24.md"
+    }
+  ]
+}
