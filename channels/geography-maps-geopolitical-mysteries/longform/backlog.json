@@ -53,7 +53,9 @@
       "route": "experiment",
       "priority": "normal",
       "found": "2026-12-08",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-24",
+      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
     },
     {
       "id": "geo-long-elimination-tables",
@@ -75,7 +77,9 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-11",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-24",
+      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
     },
     {
       "id": "geo-long-heritage-sized-by",
@@ -97,7 +101,9 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-14",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-24",
+      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
     },
     {
       "id": "geo-long-no-placeholder-shapes",
@@ -108,7 +114,9 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-12-14",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-24",
+      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
     },
     {
       "id": "geo-long-close-every-15s",
@@ -142,7 +150,9 @@
       "route": "experiment",
       "priority": "high",
       "found": "2026-12-17",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-24",
+      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
     },
     {
       "id": "geo-long-sized-by-phrase",
@@ -220,6 +230,61 @@
       "status": "done",
       "done": "2026-12-24",
       "result": "Owner had the branch merged on 2026-12-24; both topics are new again."
+    },
+    {
+      "id": "geo-long-first-result-by-30s",
+      "kind": "craft",
+      "title": "Chapter 1 opens on its first result, not on a definition or background",
+      "detail": "Retention shape of our five measured longs: after the hook, the third big drop always sits at 29-39 s, on the first line of chapter 1, and each time that line explains instead of showing a result. Airports 'A long concrete runway counts. So does a strip of grass...' (0.41 -> 0.33 at 36 s), Malaysia 'The port city of Malacca filled with merchants...' (0.41 -> 0.31 at 39 s), Mexico 'The new country took over Spain's lands...' (0.39 -> 0.29 at 32 s), elimination 'Here's the field: 194 countries with all five numbers...' (0.51 -> 0.44 at 29 s). By 40 s only 29-44% are left and 5-11% reach the end. Change (long_story README and Studio's script): the first beat of chapter 1, by 0:30, is the first result on the map (round 1's countries greying out; the first continent resizing with its biggest winner named). What counts, the method and the field size go on a sign inside that shot or after the first result. Worked if: the drop at the first chapter-1 line is under 5 points and retention at 0:40 is above 45% on the next 3 longs (analytics.json drops).",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-drops-after-40s",
+      "kind": "bug",
+      "title": "We can't see where long viewers leave after 0:40: only the 3 biggest drops are kept",
+      "detail": "metrics/analytics.json keeps 3 drop points per video. On every long all 3 fall inside the first 40 s, so the other 3.5-4.5 minutes, where 30-40% of the audience shrinks to 5-11%, are blind: no chapter, recap or reveal can be judged. Change (auditor, stats export; not upload or sign-in code): for format long, also keep the retention value at each chapter's first beat and the biggest drop inside each chapter (a `chapters` list: beat, at, from, to), a few numbers per video, so egress stays flat. Worked if: analytics.json shows a per-chapter retention line for L-20261221-11 and later longs, and Scout's next retention run can name the weakest chapter.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "geo-factbook-area-million-and-eu",
+      "kind": "bug",
+      "title": "Factbook parser: Niger and Chad areas read as 1.267 and 1.284 km2, the EU listed as country 'ee', Vatican area 0",
+      "detail": "`python -c \"from generator import factbook as F; print(F.table('area')['values']['Niger'])\"` gives 1.267: the mirror writes '1.267 million sq km' and `_first_number` drops the 'million' (Chad 1.284 the same; real values 1,267,000 and 1,284,000). The Vatican's 0.44 sq km comes out as 0. Every table also carries an entry 'ee' (the European Union's file) because `is_dependency` doesn't skip it: land_border 13,770, population 451,815,312, area 4,236,351. Today's topics are not affected (their tables were trimmed to UN members by hand and the 5-rules area table has the right values), but any topic that runs `factbook fill` on `area` gets a wrong Niger and Chad and an 'ee' row. Fix in generator/factbook.py: multiply by 1e6 when the number is followed by 'million', keep decimals under 1, skip the 'ee' entry (and 'World'); add a test with Niger, Chad, the Vatican and 'ee'. Worked if: the test passes and table('area') has Niger 1,267,000 and no 'ee'.",
+      "where": "template",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-sized-by-crowding",
+      "kind": "idea",
+      "title": "Topic held: every country sized by how crowded it is (people per km2)",
+      "detail": "A world-rule long nobody in the market data has: Monaco, Singapore, Bahrain, Malta and Bangladesh become the giants, Mongolia, Namibia, Australia and Canada all but vanish. Both numbers are Factbook fields (population, area) and the size is their ratio, computed by code. Held for two reasons: the area parser bug (geo-factbook-area-million-and-eu) puts Niger and Chad on top by mistake, and the format's rule asks for 'one sourced, measured number per country' while this is two numbers divided. Scout adds it once the parser is fixed, if the improver confirms a ratio of two sourced tables counts as a rule (a `ratio` kind in the world-rule maths).",
+      "where": "topics",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-length-vs-family",
+      "kind": "idea",
+      "title": "The family's hits run 8-11 minutes; ours run 4-5",
+      "detail": "Market 2026-12-21: the six sized-by longs past 10K run 6:10-9:16 (median about 8:40) and the five elimination longs past 10K run 8:20-11:40. Ours are 4:00-5:04 (the channel's long length is 4-6 min). Longer videos give the suggested feed more watch time per click, and the one long of ours the feed picked up is our longest (5:04). This is not proof that length causes views, and our retention after 0:40 can't be read yet (geo-long-drops-after-40s), so no change is proposed now. Length is the owner's setting on the dashboard.",
+      "where": "script",
+      "route": "owner",
+      "priority": "low",
+      "found": "2026-12-24",
+      "status": "open"
     }
   ]
 }
