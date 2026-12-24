@@ -247,7 +247,8 @@ const ValvePort: React.FC<{ at: V3; normal: V3; r?: number; lit?: number; color?
 };
 
 /** A short white jet of air out of a valve: `k` 0..1 strength, `dir` the way it blows, `f` frames. Seeded billows. */
-export const Puff: React.FC<{ at: V3; dir: V3; k: number; f: number; len?: number; r?: number; seed?: string; color?: string }> = ({ at, dir, k, f, len = 1.6, r = 0.15, seed = "puff", color = "#f4fbff" }) => {
+export const Puff: React.FC<{ at: V3; dir: V3; k: number; f: number; len?: number; r?: number; seed?: string; color?: string; scale?: number }> = ({ at, dir, k, f, len: len0 = 1.6, r: r0 = 0.15, seed = "puff", color = "#f4fbff", scale = 1 }) => {
+  const len = len0 * scale, r = r0 * Math.sqrt(scale);
   const quat = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...dir).normalize()), [dir[0], dir[1], dir[2]]);
   if (k < 0.03) return null;
   const L = len * (0.4 + 0.6 * c01(k));
@@ -356,12 +357,14 @@ export type HarrierProps = {
   proto?: boolean;
   /** the pilot's helmet in the canopy */
   pilot?: boolean;
+  /** every reaction-control puff this many times longer (default 1): reads on a phone from a whole-jet shot */
+  puffSize?: number;
 };
 
 /** The jet. */
 export const Harrier: React.FC<HarrierProps> = ({
   f = 0, hit, nozzle = 1, aileronR = 0, aileronL = 0, stab = 0, rudder = 0, aileronLit = 0, wingLit = 0, gear = 1, see = 0, darkXray = true,
-  valve = 0, valveLit = 0, ducts = {}, air = 0, spin = 0, engineLit = 0, bleed = 0, valveRing = {}, puff = {}, jets = 0, jetLen = 3, nozzleLit = 0, proto = false, pilot = true,
+  valve = 0, valveLit = 0, ducts = {}, air = 0, spin = 0, engineLit = 0, bleed = 0, valveRing = {}, puff = {}, jets = 0, jetLen = 3, nozzleLit = 0, proto = false, pilot = true, puffSize = 1,
 }) => {
   const k = 1 + 0.015 * punch(f, hit);
   const xr = see > 0.05;
@@ -561,17 +564,17 @@ export const Harrier: React.FC<HarrierProps> = ({
         });
       })}
       {/* the puffs */}
-      <Puff at={[HAR.nose[0], HAR.nose[1] - 0.04, 0]} dir={[0, -1, 0]} k={puff.nose ?? 0} f={f} seed="pn" />
-      <Puff at={[HAR.tail[0], HAR.tail[1] - 0.18, 0]} dir={[0, -1, 0]} k={puff.tailDown ?? 0} f={f} seed="ptd" len={1.2} r={0.12} />
-      <Puff at={[HAR.tail[0], HAR.tail[1] + 0.18, 0]} dir={[0, 1, 0]} k={puff.tailUp ?? 0} f={f} seed="ptu" len={1.2} r={0.12} />
-      <Puff at={[HAR.tail[0] + 0.12, HAR.tail[1], 0.18]} dir={[0, 0, 1]} k={puff.yawR ?? 0} f={f} seed="pyr" len={1.3} r={0.11} />
-      <Puff at={[HAR.tail[0] + 0.12, HAR.tail[1], -0.18]} dir={[0, 0, -1]} k={puff.yawL ?? 0} f={f} seed="pyl" len={1.3} r={0.11} />
+      <Puff scale={puffSize} at={[HAR.nose[0], HAR.nose[1] - 0.04, 0]} dir={[0, -1, 0]} k={puff.nose ?? 0} f={f} seed="pn" />
+      <Puff scale={puffSize} at={[HAR.tail[0], HAR.tail[1] - 0.18, 0]} dir={[0, -1, 0]} k={puff.tailDown ?? 0} f={f} seed="ptd" len={1.2} r={0.12} />
+      <Puff scale={puffSize} at={[HAR.tail[0], HAR.tail[1] + 0.18, 0]} dir={[0, 1, 0]} k={puff.tailUp ?? 0} f={f} seed="ptu" len={1.2} r={0.12} />
+      <Puff scale={puffSize} at={[HAR.tail[0] + 0.12, HAR.tail[1], 0.18]} dir={[0, 0, 1]} k={puff.yawR ?? 0} f={f} seed="pyr" len={1.3} r={0.11} />
+      <Puff scale={puffSize} at={[HAR.tail[0] + 0.12, HAR.tail[1], -0.18]} dir={[0, 0, -1]} k={puff.yawL ?? 0} f={f} seed="pyl" len={1.3} r={0.11} />
       {([1, -1] as const).map((sd) => {
         const p = tipPoint(sd);
         return (
           <group key={`pw${sd}`}>
-            <Puff at={[p[0] + 0.5, p[1] - 0.18, p[2]]} dir={[0, -1, 0]} k={(sd === 1 ? puff.wingR : puff.wingL) ?? 0} f={f} seed={`pw${sd}`} />
-            <Puff at={[p[0] + 0.5, p[1] + 0.18, p[2]]} dir={[0, 1, 0]} k={(sd === 1 ? puff.wingRUp : puff.wingLUp) ?? 0} f={f} seed={`pwu${sd}`} len={1.2} r={0.11} />
+            <Puff scale={puffSize} at={[p[0] + 0.5, p[1] - 0.18, p[2]]} dir={[0, -1, 0]} k={(sd === 1 ? puff.wingR : puff.wingL) ?? 0} f={f} seed={`pw${sd}`} />
+            <Puff scale={puffSize} at={[p[0] + 0.5, p[1] + 0.18, p[2]]} dir={[0, 1, 0]} k={(sd === 1 ? puff.wingRUp : puff.wingLUp) ?? 0} f={f} seed={`pwu${sd}`} len={1.2} r={0.11} />
           </group>
         );
       })}
