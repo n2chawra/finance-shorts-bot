@@ -1,0 +1,75 @@
+{
+  "models": [
+    {
+      "name": "Truck-mounted borewell (DTH) drilling rig with its compressor",
+      "component": "ModelRig",
+      "kit": [
+        "remotion/src/three/daylight/borerig.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Drilling_rigs_in_India",
+        "https://en.wikipedia.org/wiki/Down-the-hole_drill",
+        "https://commons.wikimedia.org/wiki/Category:Water_well_drilling"
+      ],
+      "parts": [
+        "truck chassis with cab, bumper and headlights",
+        "six wheels with tread and hubs",
+        "rear outrigger jacks with foot pads",
+        "folding drill mast with lattice sides",
+        "rotary head (top drive) riding on the mast",
+        "hydraulic feed cylinder",
+        "drill pipe string through the table",
+        "rod rack holding spare drill pipes",
+        "screw air compressor with louvred housing on a second truck",
+        "high-pressure air hose from the compressor to the rotary head",
+        "control panel with levers and gauges",
+        "casing pipe at the hole mouth",
+        "operator platform with handrail",
+        "hydraulic hoses along the mast",
+        "diesel tank and exhaust stack"
+      ],
+      "score": 8,
+      "problems": [
+        "In close-up 2 the cuttings around the casing are white low-poly icosahedra that look like dice or popcorn. Make them grey-brown, irregular, mostly small chips sitting in a pale dust ring around the hole mouth.",
+        "The pipe clamp table in close-up 2 is a plain orange slab, and the two clamp jaws are bare grey cubes with red rod handles. Give the table its bolted plates and edge chamfers, and give the jaws serrated faces gripping the pipe.",
+        "The cabs read better now, but the roof and front are still flat panels from the side. A slight crown to the roof and a visible sun visor or roof-light bar would finish them."
+      ]
+    },
+    {
+      "name": "DTH hammer and button bit at the bottom of the hole, cut away",
+      "component": "ModelHammer",
+      "kit": [
+        "remotion/src/three/daylight/dthhammer.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Down-the-hole_drill",
+        "https://commons.wikimedia.org/wiki/Category:Drill_bits"
+      ],
+      "parts": [
+        "hammer outer casing (wear sleeve) cut away",
+        "top sub with thread to the drill pipe",
+        "check valve",
+        "air distributor / feed tube",
+        "free piston",
+        "piston cylinder chambers",
+        "drive sub with splines",
+        "retaining ring",
+        "button bit head with carbide buttons",
+        "flushing holes in the bit face",
+        "exhaust channels along the bit",
+        "drill pipe joint above",
+        "borehole wall of layered rock",
+        "crushed rock chips in the annulus",
+        "foot valve"
+      ],
+      "score": 8,
+      "problems": [
+        "In the whole section the bit at the hole bottom is a short brown band, and its buttons and the gap to the crushed floor don't read. Let a few gauge buttons show at the cut edge, biting the floor.",
+        "The spare bit lies loose on the ground beside the cut-away block in every whole view. Give it a stand or a wooden chock so it sits as a display piece and not a dropped part.",
+        "The particles above the open drill pipe float in the air beside the column. Tie them to the exhaust coming out of the annulus at the top of the block, so they read as the dust cloud rising."
+      ]
+    }
+  ],
+  "rounds": 2,
+  "summary": "the truck rig with its compressor, and the DTH hammer and bit cut away, for the borewell Short"
+}

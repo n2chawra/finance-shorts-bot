@@ -1,0 +1,93 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 5,
+   "score": 8,
+   "problems": [],
+   "changed": "frame 0's fountain is now a streaming water column with streaks, crown, mist and splash (no white balls); the grey cloud billows round the rig on 'बादल'; the red X slams across the ghost bucket over the mouth; the ? lands in frame by the bouncing chips; on 'धूल नहीं' sharp stones pelt down out of the cloud round the rig, so the line reads with the sound off"
+  },
+  {
+   "id": "choke",
+   "before": 5,
+   "score": 7,
+   "problems": [],
+   "changed": "blurry scrape puffs replaced by grit flicked off the floor; a chip heap grows and buries the bit on 'जमकर' with the camera held at the bit; on 'जकड़' the locked string pulses red, packed grit drawn at the bottom, bigger X, shorter flash"
+  },
+  {
+   "id": "promise",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the second half is a still close of the pipe bottom; only the gap glow and ? change"
+   ],
+   "changed": "air shown as dashes, not beads; one dive ends close on the hammer, which starts on 'दूसरा' (chips knocked off at each blow); on 'अजीब' the empty gap either side glows with ghost air drifting up and a ? beside it, nothing cut off"
+  },
+  {
+   "id": "hammer",
+   "before": 6,
+   "score": 7,
+   "problems": [],
+   "changed": "one push from the air coming down to the piston instead of four size changes; chip bursts at the bit's edges on every strike (no mist bubbles); a chip heap grows under the strikes"
+  },
+  {
+   "id": "pile",
+   "before": 5,
+   "score": 7,
+   "problems": [],
+   "changed": "a heap of crushed rock visibly grows at the bit's corners strike after strike; the 'ऊपर' move is a level pull-back up the empty gap instead of a tilt into a black tunnel"
+  },
+  {
+   "id": "lift",
+   "before": 4,
+   "score": 7,
+   "problems": [],
+   "changed": "the air out of the flushing holes kicks the heap off the floor at 'बाहर' and the chips are swept up; dense air streaks and big dark chips race up both gaps as the camera cranes beside them (no tilt into the pipe)"
+  },
+  {
+   "id": "cloud",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "the field-stage hammer still reads a little glassy in the cut"
+   ],
+   "changed": "denser brown cloud in frame that turns grey on 'सलेटी'; the cut-away shows the cut-open hammer, bigger chips rising past it, a chip burst as the bit bites into the granite"
+  },
+  {
+   "id": "water",
+   "before": 5,
+   "score": 7,
+   "problems": [],
+   "changed": "water wells out of the cracks at the bit on 'बिट', streams out of the wet layer on 'परत', light-blue water streaks race up the gap on 'हवा'; the flash no longer whites out the fountain cut; the new fountain"
+  },
+  {
+   "id": "payoff",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the very first wide is a thin line until the blue path starts"
+   ],
+   "changed": "one blue air path drawn thick down the middle, an impact star at the bit on each strike, two dust streams with dark chips riding up both sides to the mouth, and the burst out of the top on 'लिफ़्ट'; two size changes instead of four"
+  },
+  {
+   "id": "share",
+   "before": 2,
+   "score": 7,
+   "problems": [
+    "the pump head's delivery pipe is simple"
+   ],
+   "changed": "fixed a frozen beat (its stage's Freeze frame ran past the video's end, so the 3D never updated): now the rig drives off, water pours from the pump along the channel into the crops, the farmer's slate with the share is in frame, then under the field water seeps from the wet layer into the hole and rushes up the cut-open riser to the mouth"
+  }
+ ],
+ "rounds": 7,
+ "means": [
+  4.5,
+  5.8,
+  6.3,
+  6.6,
+  6.85,
+  7.0,
+  7.1
+ ],
+ "summary": "Water reads as water (streaming fountain, pour arc, water rising in a cut-open riser, seeping layers), air as dashes not beads; chips drawn big (heaps, bursts, streams); fewer camera size changes; the share beat was frozen (Freeze past the video's end) and is rebuilt. Kit additions in three/daylight/boreset.tsx: WellWater, FaceSeep, ChipBurst, ChipHeap, PathChips, PourArc; Fountain, AirPath, Shaft (size/dense/y0/bare/wetCol) and PackedGrit (s) improved, props unchanged."
+}

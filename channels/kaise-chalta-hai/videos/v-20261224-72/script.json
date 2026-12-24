@@ -1,0 +1,925 @@
+{
+ "template": "short_story",
+ "seed": 38214,
+ "story": "how_it_works",
+ "currency": "INR",
+ "style": {
+  "palette": "forest",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 104,
+  "look": {
+   "stage": "desert",
+   "header": "sticky",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Aapke gaon mein borewell kitna gehra hai? Comment karo",
+ "format": "short",
+ "shape": "the-air-elevator",
+ "feed_id": "2026-12-07-borewell-dth-rig",
+ "facts": [
+  {
+   "label": "Ground water minor irrigation schemes in India (6th Minor Irrigation Census, reference year 2017-18), million",
+   "value": 21.93,
+   "unit": "count_million",
+   "as_of": "2023-08-26",
+   "source": "PIB",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1952480",
+   "checked": "2026-12-07",
+   "latest": true
+  },
+  {
+   "label": "Share of all minor irrigation schemes that draw ground water",
+   "value": 94.8,
+   "unit": "percent",
+   "as_of": "2023-08-26",
+   "source": "PIB",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1952480",
+   "checked": "2026-12-07",
+   "latest": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "बोरवेल",
+ "narrator": "parler:Rohit",
+ "studied_skip": "the air path is told on its own structure; no study rule fits better than the air, hammer and chips moving on their words",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.3,
+  "words": "धूल या *पानी*?",
+  "tag": "Borewell",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "_G9hvpb4uM4",
+    "views": 488872,
+    "what": "borewell drilling process"
+   }
+  ],
+  "pattern": "the reference shows the drilling steps from outside; ours opens the pipe to show the one air doing both jobs"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "बोरवेल का ये बादल धूल नहीं, बिना बाल्टी ऊपर आया पत्थर है।",
+   "events": {
+    "बोरवेल": {
+     "word": "बोरवेल"
+    },
+    "बादल": {
+     "word": "बादल"
+    },
+    "धूल": {
+     "word": "धूल"
+    },
+    "बाल्टी": {
+     "word": "बाल्टी"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "बिना": {
+     "word": "बिना"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "flash: the casing mouth behind the rig, the grey cloud of rock chips bursting into a white fountain past the mast",
+     "a dry village field in late-morning sun, a truck rig with its mast up over the hole, villagers watching from the field's edge"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बोरवेल",
+      "size": "wide"
+     },
+     {
+      "at": "बादल",
+      "size": "medium"
+     },
+     {
+      "at": "बाल्टी",
+      "size": "medium"
+     },
+     {
+      "at": "पत्थर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बोरवेल",
+      "what": "the flash cuts away and the camera pulls back from the hole to the whole rig in the field, its pipe spinning"
+     },
+     {
+      "at": "बादल",
+      "what": "a thick grey cloud bursts out of the hole round the pipe"
+     },
+     {
+      "at": "धूल",
+      "what": "the cloud rolls over the field, grains glinting in the sun as they fall"
+     },
+     {
+      "at": "बिना",
+      "what": "the camera tips down over the casing mouth: only the spinning pipe goes into it"
+     },
+     {
+      "at": "बाल्टी",
+      "what": "a ghost bucket on a rope drops over the hole and a red X slams across it"
+     },
+     {
+      "at": "पत्थर",
+      "what": "close at the ground: the grains landing are sharp rock chips bouncing by the casing, a big ? drops over the hole"
+     }
+    ],
+    "things": [
+     "borewell rig",
+     "drill pipe",
+     "grey cloud",
+     "water fountain",
+     "rock chips",
+     "ghost bucket",
+     "red X",
+     "question mark",
+     "villagers"
+    ],
+    "shows": "a grey cloud bursting out of a hand-wide hole; its grains are rock chips, with nothing lifting them",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "choke",
+   "role": "promise",
+   "say": "सिर्फ़ बिट घुमाओ, तो ये पत्थर नीचे जमकर पूरी पाइप जकड़ ले।",
+   "events": {
+    "घुमाओ": {
+     "word": "घुमाओ"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "जमकर": {
+     "word": "जमकर"
+    },
+    "जकड़": {
+     "word": "जकड़"
+    },
+    "बिट": {
+     "word": "बिट"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Choke",
+    "place": [
+     "underground in section: the hole through grey rock, the bit at the bottom",
+     "the rig over the ground cut open down to the jammed bit"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बिट",
+      "size": "close"
+     },
+     {
+      "at": "पत्थर",
+      "size": "close"
+     },
+     {
+      "at": "जमकर",
+      "size": "close"
+     },
+     {
+      "at": "जकड़",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बिट",
+      "what": "the camera pushes in on the button bit at the hole bottom and it starts to turn"
+     },
+     {
+      "at": "घुमाओ",
+      "what": "what-if: the bit only spins, scraping grey dust off the rock"
+     },
+     {
+      "at": "पत्थर",
+      "what": "crushed rock piles up round the bit"
+     },
+     {
+      "at": "जमकर",
+      "what": "the grit packs tight up the gap round the hammer, the bit slows and stops, buried in it"
+     },
+     {
+      "at": "जकड़",
+      "what": "wide: the whole pipe string locks in the rock, the rig on top shudders and its head stalls, a red X slams over the jammed bottom, the ? still over the hole"
+     }
+    ],
+    "things": [
+     "button bit",
+     "rock section",
+     "crushed rock",
+     "packed grit",
+     "drill pipe string",
+     "rig",
+     "red X",
+     "question mark"
+    ],
+    "shows": "a bit that only spins grinds the rock to grit that packs round it until it stops turning, and the whole pipe up to the rig locks",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "say": "तो कंप्रेसर पाइप में हवा ठूँसता है, और इसका दूसरा काम सबसे अजीब है।",
+   "events": {
+    "कंप्रेसर": {
+     "word": "कंप्रेसर"
+    },
+    "पाइप": {
+     "word": "पाइप"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "अजीब": {
+     "word": "अजीब"
+    },
+    "ठूँसता": {
+     "word": "ठूँसता"
+    },
+    "दूसरा": {
+     "word": "दूसरा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "place": [
+     "the compressor truck beside the rig in the field",
+     "the ground cut open under the rig, the drill pipe going down through soil into rock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पाइप",
+      "size": "close"
+     },
+     {
+      "at": "हवा",
+      "size": "wide"
+     },
+     {
+      "at": "दूसरा",
+      "size": "medium"
+     },
+     {
+      "at": "अजीब",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कंप्रेसर",
+      "what": "the compressor starts: its canopy shudders, the cooling fan spins and the rain cap flaps as the camera slides along the truck"
+     },
+     {
+      "at": "पाइप",
+      "what": "blue air streaks shoot out of the compressor into the red hose and run along it to the rig, the hose jerking and kicking up dust"
+     },
+     {
+      "at": "हवा",
+      "what": "the ground opens in section and the blue air races up the mast and down inside the drill pipe"
+     },
+     {
+      "at": "ठूँसता",
+      "what": "the camera dives with the air through the brown soil into the grey rock"
+     },
+     {
+      "at": "दूसरा",
+      "what": "the air reaches the bottom of the pipe"
+     },
+     {
+      "at": "अजीब",
+      "what": "the empty gap outside the pipe glows faintly under a big ?: the second job, not yet shown"
+     }
+    ],
+    "things": [
+     "compressor truck",
+     "air hose",
+     "mast",
+     "drill pipe in section",
+     "blue air streaks",
+     "soil and rock layers",
+     "question mark"
+    ],
+    "shows": "the compressor sends blue air along the hose and down inside the drill pipe to the bottom; the gap outside the pipe stays empty under a ?",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "hammer",
+   "role": "build",
+   "say": "सबसे नीचे, वही हवा एक हथौड़ा चलाती है, जो पत्थर पर बार-बार मारता है।",
+   "events": {
+    "सबसे": {
+     "word": "सबसे"
+    },
+    "हथौड़ा": {
+     "word": "हथौड़ा"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "बार-बार": {
+     "word": "बार-बार"
+    },
+    "चलाती": {
+     "word": "चलाती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Hammer",
+    "place": "at the bottom of the hole, the DTH hammer cut open in its rock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "हथौड़ा",
+      "size": "close"
+     },
+     {
+      "at": "पत्थर",
+      "size": "close"
+     },
+     {
+      "at": "बार-बार",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सबसे",
+      "what": "the blue air runs down the pipe into the hammer, through the check valve into its chambers"
+     },
+     {
+      "at": "हथौड़ा",
+      "what": "inside it the gold piston is driven up and slams down on the bit"
+     },
+     {
+      "at": "चलाती",
+      "what": "the piston rises again on the air and drops, the bit jolting"
+     },
+     {
+      "at": "पत्थर",
+      "what": "the bit's carbide buttons crack the rock floor, chips burst out"
+     },
+     {
+      "at": "बार-बार",
+      "what": "the piston hammers again and again while the bit turns, chips flying at every strike"
+     }
+    ],
+    "things": [
+     "DTH hammer",
+     "gold piston",
+     "check valve",
+     "button bit",
+     "rock cracks",
+     "rock chips"
+    ],
+    "shows": "air drives a piston that hammers the bit into the rock again and again",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "pile",
+   "role": "build",
+   "say": "हर चोट नया चूरा बनाती है, तो इसे ऊपर ले कौन जाता है?",
+   "events": {
+    "चोट": {
+     "word": "चोट"
+    },
+    "चूरा": {
+     "word": "चूरा"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "कौन": {
+     "word": "कौन"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Pile",
+    "place": [
+     "at the bottom of the hole, the bit face and the rock under it in section",
+     "the long dark hole above the bit"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "चूरा",
+      "size": "close"
+     },
+     {
+      "at": "ऊपर",
+      "size": "wide"
+     },
+     {
+      "at": "कौन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चोट",
+      "what": "another strike: the bit jolts and the rock under it cracks"
+     },
+     {
+      "at": "चूरा",
+      "what": "a fresh heap of chips spills round the bit's buttons and climbs the gap"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the camera pulls back up the long dark hole, the pipe running up to a far speck of daylight"
+     },
+     {
+      "at": "कौन",
+      "what": "down at the bottom the chips sit in a heap under a big ?, the gap outside the pipe empty"
+     }
+    ],
+    "things": [
+     "button bit",
+     "carbide buttons",
+     "rock cracks",
+     "chip heap",
+     "long borehole",
+     "daylight speck",
+     "question mark"
+    ],
+    "shows": "every strike makes a new heap of chips at the bottom of a long hole, with nothing yet carrying them up",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "lift",
+   "role": "turn",
+   "say": "फिर यही हवा पाइप के बाहर से ऊपर भागती है, चूरा साथ लिए।",
+   "events": {
+    "बाहर": {
+     "word": "बाहर"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "चूरा": {
+     "word": "चूरा"
+    },
+    "साथ": {
+     "word": "साथ"
+    },
+    "हवा": {
+     "word": "हवा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Lift",
+    "place": [
+     "the hole bottom in section, the gap between the hammer and the rock wall",
+     "the long hole above, the pipe and the gap running up to daylight"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ऊपर",
+      "size": "medium"
+     },
+     {
+      "at": "चूरा",
+      "size": "medium"
+     },
+     {
+      "at": "साथ",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हवा",
+      "what": "the ? lifts off as blue air fills the hammer and runs down to the bit"
+     },
+     {
+      "at": "बाहर",
+      "what": "the air spills out of the bit's flushing holes into the gap outside, kicking the loose chips off the floor"
+     },
+     {
+      "at": "ऊपर",
+      "what": "it turns and races up the gap past the hammer"
+     },
+     {
+      "at": "चूरा",
+      "what": "the heap of chips is swept up with it, chips tumbling up the gap"
+     },
+     {
+      "at": "साथ",
+      "what": "the camera rides up the hole with the stream of chips toward the daylight"
+     }
+    ],
+    "things": [
+     "exhaust air",
+     "annulus gap",
+     "rock chips",
+     "DTH hammer",
+     "drill pipe",
+     "daylight"
+    ],
+    "shows": "the used air leaves the bit, turns and races up the gap outside the pipe, sweeping the heap of chips up the hole with it",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "cloud",
+   "role": "build",
+   "say": "बादल भूरे से सलेटी हुआ, यानी बिट मिट्टी छोड़ चट्टान में पहुँचा।",
+   "events": {
+    "बादल": {
+     "word": "बादल"
+    },
+    "सलेटी": {
+     "word": "सलेटी"
+    },
+    "मिट्टी": {
+     "word": "मिट्टी"
+    },
+    "चट्टान": {
+     "word": "चट्टान"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Cloud",
+    "place": [
+     "back in the field at the casing mouth",
+     "the ground cut open beside the hole: brown soil over grey granite"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सलेटी",
+      "size": "wide"
+     },
+     {
+      "at": "मिट्टी",
+      "size": "close"
+     },
+     {
+      "at": "चट्टान",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बादल",
+      "what": "back in the field, a brown cloud pours out of the hole"
+     },
+     {
+      "at": "सलेटी",
+      "what": "it turns grey as the camera pulls back over the field"
+     },
+     {
+      "at": "मिट्टी",
+      "what": "cut-away beside the hole: the bit drills down out of the brown soil layer, brown chips rising past it"
+     },
+     {
+      "at": "चट्टान",
+      "what": "it bites into speckled grey granite and the chips rising past it turn grey like the cloud"
+     }
+    ],
+    "things": [
+     "casing mouth",
+     "brown cloud",
+     "grey cloud",
+     "soil layer",
+     "granite layer",
+     "drill bit",
+     "chips"
+    ],
+    "shows": "the cloud's colour changing from brown to grey as the bit passes from soil into rock",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "water",
+   "role": "build",
+   "say": "फिर बिट पानी वाली परत छूता है, और वही हवा अब पानी उछालती है।",
+   "events": {
+    "बिट": {
+     "word": "बिट"
+    },
+    "परत": {
+     "word": "परत"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "उछालती": {
+     "word": "उछालती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Water",
+    "place": [
+     "underground in section: the hammer at the hole bottom and the water-bearing layer cut open",
+     "the field: the fountain at the casing mouth"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "परत",
+      "size": "close"
+     },
+     {
+      "at": "हवा",
+      "size": "medium"
+     },
+     {
+      "at": "उछालती",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बिट",
+      "what": "the bit strikes through the last of the hard rock, a crack and a burst of chips"
+     },
+     {
+      "at": "परत",
+      "what": "the dark wet layer above it shines and water seeps out of the wall into the hole"
+     },
+     {
+      "at": "हवा",
+      "what": "the rising air now carries the water drops up the gap with the chips"
+     },
+     {
+      "at": "उछालती",
+      "what": "up top a white fountain shoots out of the hole past the mast"
+     }
+    ],
+    "things": [
+     "DTH hammer",
+     "water-bearing layer",
+     "seeping water",
+     "rising water",
+     "fountain",
+     "rig mast"
+    ],
+    "shows": "the bit breaks into a wet layer, water seeps into the hole, and the same rising air throws it out of the top as a fountain",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "यानी एक ही हवा के दो काम: नीचे हथौड़ा, और ऊपर पत्थर की लिफ़्ट।",
+   "events": {
+    "एक": {
+     "word": "एक"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "हथौड़ा": {
+     "word": "हथौड़ा"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "लिफ़्ट": {
+     "word": "लिफ़्ट"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "the whole borehole in one tall section, from the rig and compressor down to the bit",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नीचे",
+      "size": "medium"
+     },
+     {
+      "at": "हथौड़ा",
+      "size": "close"
+     },
+     {
+      "at": "ऊपर",
+      "size": "medium"
+     },
+     {
+      "at": "लिफ़्ट",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "एक",
+      "what": "one blue air path runs from the compressor along the hose, up the mast and down inside the pipe"
+     },
+     {
+      "at": "नीचे",
+      "what": "the blue path reaches the hammer at the bottom"
+     },
+     {
+      "at": "हथौड़ा",
+      "what": "close: the piston slams the bit into the rock, chips bursting"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the path turns at the bit and climbs back up outside the pipe, carrying chips"
+     },
+     {
+      "at": "लिफ़्ट",
+      "what": "out of the top a cloud of chips and a spray of water shoot out: the gap outside the pipe a lift"
+     }
+    ],
+    "things": [
+     "rig",
+     "compressor",
+     "air path",
+     "DTH hammer",
+     "annulus",
+     "chip cloud",
+     "fountain",
+     "soil and rock section"
+    ],
+    "shows": "one air path: down the pipe to drive the hammer, up outside it to lift the rock out",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure)."
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "छोटी सिंचाई का {fact2}, ज़मीन के इसी पानी से चलता है।",
+   "events": {
+    "छोटी": {
+     "word": "छोटी"
+    },
+    "सिंचाई": {
+     "word": "सिंचाई"
+    },
+    "ज़मीन": {
+     "word": "ज़मीन"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "का": {
+     "word": "का"
+    },
+    "इसी": {
+     "word": "इसी"
+    },
+    "furrow": {
+     "word": 5
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Share",
+    "place": [
+     "the field after the drilling: the casing capped, a pump pipe feeding a channel into green crops",
+     "the ground cut open under the field down to the water layer"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सिंचाई",
+      "size": "wide"
+     },
+     {
+      "at": "ज़मीन",
+      "size": "medium"
+     },
+     {
+      "at": "पानी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छोटी",
+      "what": "the rig and the compressor drive away; a cap drops onto the casing and the pump starts, water gushing from its pipe"
+     },
+     {
+      "at": "सिंचाई",
+      "what": "water runs from the well along the mud channel into the crops"
+     },
+     {
+      "at": "का",
+      "what": "the farmer's slate drops onto its stake by the channel, the figure chalked on it"
+     },
+     {
+      "what": "the water reaches the crop rows and spreads into the furrows",
+      "at": "furrow"
+     },
+     {
+      "at": "ज़मीन",
+      "what": "the camera sinks below the field through the cut-open ground to the wet layer"
+     },
+     {
+      "at": "इसी",
+      "what": "water seeps out of the wet layer into the pump's pipe"
+     },
+     {
+      "at": "पानी",
+      "what": "close: the water rises up the pipe inside the casing toward the mouth"
+     }
+    ],
+    "things": [
+     "capped casing",
+     "delivery pipe",
+     "irrigation channel",
+     "farmer's slate",
+     "farmer",
+     "crops",
+     "water layer"
+    ],
+    "shows": "a capped borewell's pump fills a channel that waters the crops, drawn from the wet layer under the field",
+    "ref": "PIB, Ministry of Jal Shakti, and the standard down-the-hole (DTH) borewell method: a truck-mounted rig turns a string of drill pipe; a compressor sends compressed air down inside the pipe; at the bottom it drives a DTH hammer whose piston strikes the bit many times a second while the string turns; the exhaust air rushes back up the annulus outside the pipe and carries the crushed rock (cuttings) out of the hole as a grey cloud; when the bit reaches a water-bearing layer the return air lifts water out as a fountain; the hole is then cased with pipe and capped. No drilling depth or hammer rate is shown (no sourced figure).",
+    "fig": {
+     "share": "{fact2}"
+    }
+   }
+  }
+ ]
+}
