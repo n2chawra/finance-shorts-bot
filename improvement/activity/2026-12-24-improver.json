@@ -1,0 +1,21 @@
+{
+  "agent": "improver",
+  "day": "2026-12-24",
+  "startedAt": "2026-12-24T15:47:23Z",
+  "finishedAt": "2026-12-24T16:10:07Z",
+  "summary": "Every active channel is strict, so no weekly-loop or category work. Fixed the geography channel's most frequent recent render failure at its source: country and realm names on a map now slide inside the frame when the camera cuts them (videos from 25 Dec). Also fixed a Remotion test that failed on main after a video run added the Wales and Scotland flags.",
+  "decision": "acted",
+  "why": "No experiment matured (none running on the active channels; Disaster Desk's dd-long-title-3d has 2 of 4 long videos a side). No owner notes for the improver, no unbuilt study rules, no new adopt proposals. Geography's failures over the last 3 days: 'text off the frame' hit 6 Shorts (18 notes), nearly all map names cut at a side or top edge by the camera (NOVA SCOTIA, PRUSSIA, SOVIET UNION, UKRAINE), each costing a render round.",
+  "findings": [
+    {"title": "Weekly loop and categories off", "detail": "Geography, How Tech, Naksha Bharat, Kaise Chalta Hai and Body Opened Up (from today): formats.json strict; no Shorts experiment running. Disaster Desk (paused): dd-long-title-3d waits, 2 of 4 long a side. Craze & Crash paused."},
+    {"title": "Impact, latest weeks", "detail": "Week of 14 Dec: Geography 10 Shorts, median 1,016 views at 48 h, 0.497 stayed; Kaise Chalta Hai 10, median 1,203, 0.515. Week of 21 Dec so far: How Tech 2 Shorts, median 1,064, 0.635; Naksha Bharat 1, 1,126, 0.618. Body Opened Up: no data yet."},
+    {"title": "Recurring failures (3 days)", "detail": "Geography: text off the frame 6 videos, map names below 44 px 4 videos. Every channel: story-spine notes, gaps with nothing new, camera variety, already with advice. How Tech: plan values off the channel's lists 5 videos (planner, already routed)."},
+    {"title": "Remotion test broken on main", "detail": "flags.test.ts failed on Wales (added by a video run for v-20261223-12): Wales and Scotland are nations inside a country, not Natural Earth countries."},
+    {"title": "Health", "detail": "All active channels are red on an empty or near-empty queue (video runs, not the improver's lane)."}
+  ],
+  "changes": [
+    {"title": "Map names keep themselves in the frame (flat kit, every channel drawing maps)", "detail": "MapLabel and a Realm's label slide in just far enough when the camera cuts them at a side or the top (View now passes its camera to the pieces inside: useKeepIn in flat/kit.tsx, keepInShift in flat/camera.ts). Labels that fit, or lie wholly off the frame, stay where they are; only videos from 25 Dec, so published videos re-render unchanged. Checked on v-20261224-11's stills: no change and no layout problems; with a test name half off the left edge, it slides in whole. Tests in remotion/test/keepin.test.ts; checklist and kit README say so.", "branch": "agent/improver/2026-12-24"},
+    {"title": "Flag test knows nations inside a country", "detail": "remotion/src/flat/flags.tsx NATION_FLAGS (Wales, Scotland); flags.test.ts checks them like historic and union flags. The Remotion suite passes again (4,232 tests).", "branch": "agent/improver/2026-12-24"}
+  ],
+  "nextCheck": "2026-12-27"
+}

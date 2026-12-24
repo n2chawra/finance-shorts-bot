@@ -823,3 +823,7 @@ export const HISTORIC_FLAGS: string[] = ["Soviet Union", "Federation of Malaya"]
  * map fill standing in for a country that joins one, as in v-20261207-12). The flag test checks every other name
  * against the map. */
 export const UNION_FLAGS: string[] = ["European Union"];
+
+/** Flags of nations inside a country (Wales and Scotland, for v-20261223-12), so not countries on the Natural Earth
+ * map: a sign, a sticker, a flag on a ship; never a map fill. The flag test checks every other name against the map. */
+export const NATION_FLAGS: string[] = ["Wales", "Scotland"];

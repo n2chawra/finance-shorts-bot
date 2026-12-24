@@ -21,7 +21,7 @@
 import React, { useId, useMemo } from "react";
 import { geoArea, geoCentroid } from "d3-geo";
 import type { Feature, Geometry, Polygon } from "geojson";
-import { INK, STROKE, shade } from "./kit";
+import { INK, STROKE, shade, useKeepIn } from "./kit";
 import { life, useClock } from "./life";
 import { countries, country, useAt, useMap } from "./map";
 import { textWidth } from "../design/fit";
@@ -66,6 +66,7 @@ export const Realm: React.FC<{
   const { path } = useMap();
   const toXY = useAt();
   const { t, fps } = useClock();
+  const keepIn = useKeepIn();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const parts = useMemo(() => [
     ...names.map((n) => country(n, detail)).filter((c): c is Country => !!c),
@@ -89,11 +90,17 @@ export const Realm: React.FC<{
   const [bx, by] = src ?? [(x0 + x1) / 2, (y0 + y1) / 2];
   const R = Math.max(Math.hypot(bx - x0, by - y0), Math.hypot(bx - x1, by - y1), Math.hypot(bx - x0, by - y1), Math.hypot(bx - x1, by - y0)) + 4;
   const r = R * (1 - Math.pow(1 - kk, 2));
-  const xyLabel = label ? (labelAt ? toXY(labelAt) : (() => {
+  const xyLabel0 = label ? (labelAt ? toXY(labelAt) : (() => {
     let best = parts[0]!, area = -1;
     for (const p of parts) { const a = geoArea(p); if (a > area && a < 2 * Math.PI) { area = a; best = p; } }
     return toXY(geoCentroid(best) as [number, number]);
   })()) : null;
+  // a name cut by the frame's edge slides in just far enough to be read whole (from KEEP_IN_SINCE; `shift` included)
+  const xyLabel = (() => {
+    if (!label || !xyLabel0) return xyLabel0;
+    const [kx, ky] = keepIn(xyLabel0[0] + shift[0], xyLabel0[1] + shift[1] - up, (textWidth(label, labelSize, true, labelSize * 0.06) / 2 + labelSize * 0.1) * 1.12, labelSize * 0.6);
+    return [xyLabel0[0] + kx, xyLabel0[1] + ky] as [number, number];
+  })();
   const labelK = clamp01((kk - 0.5) * 2.5);
   const faceXY = face ? (faceAt ? toXY(faceAt) : (() => {
     let best = parts[0]!, area = -1;

@@ -25,7 +25,7 @@ import type { SceneProps } from "../scenes/kit";
 import { FONT } from "../design/fonts";
 import { minText } from "../design/fit";
 import { showsSource } from "../studio/source";
-import { maxZoomFor } from "./camera";
+import { keepInFor, keepInShift, maxZoomFor } from "./camera";
 import { ClockCtx, life, notePop, useClock } from "./life";
 
 /* Life for small things (life.tsx, owner 2026-12-04): Tag, Display (here) and MapPin, MapLabel, MapRoute (map.tsx)
@@ -96,14 +96,14 @@ export function countText(final: string, k: number): string {
 
 // ------------------------------------------------------------------ the frame and the camera
 
-const FrameCtx = createContext({ w: 1080, h: 1920, maxZoom: Infinity });
+const FrameCtx = createContext({ w: 1080, h: 1920, maxZoom: Infinity, keepIn: false });
 export const useFrameSize = () => useContext(FrameCtx);
 /** The frame size for pieces drawn outside a `Stage` (a test reel at 1920 × 1080): `Stage` provides it in a video. */
 export const FrameSize: React.FC<{ w: number; h: number; children: React.ReactNode }> = ({ w, h, children }) => (
-  <FrameCtx.Provider value={{ w, h, maxZoom: Infinity }}>{children}</FrameCtx.Provider>
+  <FrameCtx.Provider value={{ w, h, maxZoom: Infinity, keepIn: false }}>{children}</FrameCtx.Provider>
 );
 
-export { MAX_ZOOM, MAX_ZOOM_SINCE, maxZoomFor } from "./camera";
+export { MAX_ZOOM, MAX_ZOOM_SINCE, maxZoomFor, KEEP_IN_SINCE, keepInFor } from "./camera";
 
 /** The drawing surface for one directed shot: an SVG the size of the frame, a lens vignette over it. */
 export const Stage: React.FC<{ p: SceneProps; bg: string; defs?: React.ReactNode; vignette?: number; children: React.ReactNode }> = ({
@@ -111,8 +111,9 @@ export const Stage: React.FC<{ p: SceneProps; bg: string; defs?: React.ReactNode
 }) => {
   const w = p.tl.width, h = p.tl.height;
   const maxZoom = maxZoomFor(p.tl.id);
+  const keepIn = keepInFor(p.tl.id);
   return (
-    <FrameCtx.Provider value={{ w, h, maxZoom }}>
+    <FrameCtx.Provider value={{ w, h, maxZoom, keepIn }}>
       <ClockCtx.Provider value={{ t: p.frame, fps: p.fps }}>
       <AbsoluteFill style={{ background: bg, overflow: "hidden" }}>
         <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{ position: "absolute", inset: 0 }}>
@@ -130,15 +131,41 @@ export const Stage: React.FC<{ p: SceneProps; bg: string; defs?: React.ReactNode
  * Push in on the thing being said, pull out for a reveal, dive into a window between shots. From
  * MAX_ZOOM_SINCE the zoom stops at MAX_ZOOM (a nested View counts its parent's zoom too). */
 const ZoomCtx = createContext(1);
+type ToScreen = (p: [number, number]) => [number, number];
+/** A point in the current View's coordinates → frame pixels, through every View around it. */
+const ScreenCtx = createContext<ToScreen>((p) => p);
 export const View: React.FC<{ zoom?: number; cx?: number; cy?: number; rot?: number; children: React.ReactNode }> = ({ zoom = 1, cx, cy, rot = 0, children }) => {
   const { w, h, maxZoom } = useFrameSize();
   const outer = useContext(ZoomCtx);
   const z = Math.min(zoom, maxZoom / outer);
+  const up = useContext(ScreenCtx);
+  const ox = cx ?? w / 2, oy = cy ?? h / 2, cs = Math.cos((rot * Math.PI) / 180), sn = Math.sin((rot * Math.PI) / 180);
+  const toScreen: ToScreen = ([x, y]) => {
+    const dx = (x - ox) * z, dy = (y - oy) * z;
+    return up([w / 2 + dx * cs - dy * sn, h / 2 + dx * sn + dy * cs]);
+  };
   return (
     <ZoomCtx.Provider value={outer * z}>
-      <g transform={`translate(${w / 2} ${h / 2}) rotate(${rot}) scale(${z}) translate(${-(cx ?? w / 2)} ${-(cy ?? h / 2)})`}>{children}</g>
+      <ScreenCtx.Provider value={toScreen}>
+      <g transform={`translate(${w / 2} ${h / 2}) rotate(${rot}) scale(${z}) translate(${-ox} ${-oy})`}>{children}</g>
+      </ScreenCtx.Provider>
     </ZoomCtx.Provider>
   );
+};
+
+/** For a label that must be read whole (MapLabel, a Realm's name): the shift, in the label's own coordinates, that keeps
+ * a box centred at (x, y) of half-size (hw, hh) inside the frame however the camera moves; [0, 0] before
+ * KEEP_IN_SINCE, when it already fits, or when it is wholly off the frame. */
+export const useKeepIn = () => {
+  const { w, h, keepIn } = useFrameSize();
+  const z = useContext(ZoomCtx);
+  const toScreen = useContext(ScreenCtx);
+  return (x: number, y: number, hw: number, hh: number): [number, number] => {
+    if (!keepIn || !(z > 0)) return [0, 0];
+    const [sx, sy] = toScreen([x, y]);
+    const [dx, dy] = keepInShift(sx, sy, hw * z, hh * z, w, h);
+    return [dx / z, dy / z];
+  };
 };
 
 /** Parallax: a layer that moves `depth` times as much as the camera's pan (0 = sky, 1 = the action). */

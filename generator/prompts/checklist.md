@@ -184,6 +184,9 @@ fix any beat near a limit as well.
   `Stage` and `View` for the frame and camera, `rng(seed)` for scatter (never `Math.random`).
 - Size every word with `fitLine` / `fitWords` and `minText(w, h)` from `../../design/fit`, and keep
   it inside `safeBox(w, h)`. That avoids every "runs outside the frame" and "below the minimum" failure.
+- Country and region names on a map: use `MapLabel` or a `Realm`'s `label`, not your own `<text>`. From 25 Dec
+  2026 they slide in by themselves when the camera cuts them at a side or the top edge (the geography channel's
+  top render failure: 'NOVA SCOTIA', 'PRUSSIA', 'SOVIET UNION' cut off). A `Tag` or hand-written name doesn't.
 - Type-safe: a lookup that may be undefined gets `!` or `?? fallback` (`tsc` fails the file).
 - Only kit imports, no randomness or clocks: use `random(seed)` from remotion.
 - **A place reads as that place** (owner, 2026-11-04: "the city props is shit", a tilted glass slab

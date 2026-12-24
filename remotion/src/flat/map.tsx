@@ -28,7 +28,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import world110 from "world-atlas/countries-110m.json";
 import world50 from "world-atlas/countries-50m.json";
 
-import { INK, STROKE, shade } from "./kit";
+import { INK, STROKE, shade, useKeepIn } from "./kit";
 import { textWidth } from "../design/fit";
 import { FlagArt, RATIO, hasFlag } from "./flags";
 import { ImpactRing, life, sinceOf, useClock } from "./life";
@@ -408,9 +408,13 @@ export const WorldMap: React.FC<{
 export const MapLabel: React.FC<{ at: [number, number]; text: string; size?: number; fill?: string; k?: number; dy?: number; type?: number; hit?: number; out?: number; idle?: boolean; enter?: number; underline?: boolean }> = ({
   at, text, size = 42, fill = "#ffffff", k = 1, dy = 0, type, hit, out, idle = true, enter, underline = true,
 }) => {
-  const xy = useAt()(at);
+  const xy0 = useAt()(at);
   const { t, fps } = useClock();
-  if (!xy || k <= 0) return null;
+  const keepIn = useKeepIn();
+  if (!xy0 || k <= 0) return null;
+  // a name cut by the frame's edge slides in just far enough to be read whole (from KEEP_IN_SINCE)
+  const [kx, ky] = keepIn(xy0[0], xy0[1] + dy, textWidth(text, size, false) / 2 + size * 0.1, size * 0.6);
+  const xy: [number, number] = [xy0[0] + kx, xy0[1] + ky];
   // `type` writes the name on letter by letter (0 -> 1); the rest of the word holds its place, unseen
   const n = type === undefined ? text.length : Math.round(text.length * Math.max(0, Math.min(1, type)));
   if (n <= 0) return null;
