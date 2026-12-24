@@ -8,18 +8,11 @@
       "fix": "1. Optional: in the claude.ai/code environment used by the Scout routines, add whc.unesco.org to the allowed network domains. 2. The next Scout run will source the table and add the topic."
     },
     {
-      "key": "long-stop-pause-coming",
-      "severity": "warning",
-      "title": "Long videos will pause around 23-24 Dec under the stop rule",
-      "detail": "The rule pauses long videos if none of the first 4 passes 2,000 views at 7 days. The first four have 45, 84, 245 and 32 views (Mexico, Poland, 5 Map Rules, Airports). The last of them reaches 7 days on 23 Dec 23:07 UTC, so the pause is almost certain then. The best one (5 Map Rules, elimination) got 5,320 impressions and 3.35% click-through, mostly from suggested videos, so the format may still be worth keeping.",
-      "fix": "1. Do nothing to let the pause happen as you set it. 2. Or, to keep long videos going, set longStop.override to true in channels/geography-maps-geopolitical-mysteries/research/formats.json (or on the dashboard), perhaps only for elimination longs."
-    },
-    {
-      "key": "britannica-saudipedia-blocked",
+      "key": "worldbank-api-blocked",
       "severity": "info",
-      "title": "Britannica and Saudipedia can't be opened from the routine",
-      "detail": "Tonight the map-history topics had to be re-sourced from search results because britannica.com, saudipedia.com and countrystudies.us are outside the cloud environment's allowed domains. It worked, but one Saudi year (Ha'il, 1921) had to be dropped.",
-      "fix": "1. Optional: add britannica.com and saudipedia.com to the Scout and Studio routines' allowed network domains."
+      "title": "api.worldbank.org can't be reached from the routine",
+      "detail": "World-rule long topics need one measured number per country. The Factbook gives seven such fields and five are now used, so new rules (farmland, forest, rail) would come from the World Bank's open data, which the cloud environment blocks. Nothing is blocked today: the long feed covers the next four videos.",
+      "fix": "1. Optional: in the claude.ai/code environment used by the Scout routines, add api.worldbank.org to the allowed network domains. 2. The next Scout run will then add World Bank rules to the long feed."
     }
   ]
 }
