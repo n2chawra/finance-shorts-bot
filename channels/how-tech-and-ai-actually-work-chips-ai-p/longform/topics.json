@@ -933,278 +933,6 @@
       "status": "new"
     },
     {
-      "id": "2026-12-10-wifi-through-the-wall",
-      "format": "long",
-      "title": "How Does WiFi Get Through Your Wall?",
-      "stories": [
-        "how_network_works"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "How WiFi Actually Works (3D Animation)",
-        "views": 580860,
-        "url": "https://www.youtube.com/watch?v=Lv8aTcYV_MI",
-        "channel": "Exploded Works"
-      },
-      "category": "internet",
-      "kind": "evergreen",
-      "priority": "normal",
-      "templates": [
-        "long_story"
-      ],
-      "subject": [
-        "WiFi",
-        "Wi-Fi"
-      ],
-      "search": "how does wifi actually work",
-      "hook": "Your router is in the next room. Between it and your phone there's a wall, and nothing touches either of them. Yet a photo crosses that gap in a blink. What actually goes through the wall?",
-      "angle": "Follow one photo from the router to the phone in the next room: the wave the antenna makes, why the longer 2.4 GHz wave gets through the wall better than the shorter 5 GHz one, every device on the network waiting its turn so the radio doesn't collide,, and the echo problem OFDM solves by splitting the signal across many narrow channels (802.11a, 1999). No buying advice, no router ranking.",
-      "angle_vs_crowd": "The breakout copy (Exploded Works, 580K in its first week of December) proves viewers want it now; ours stays on one photo crossing one wall and shows the two wavelengths hitting the same brick, which the generic explainers skip.",
-      "why_now": "Market data 8 Dec: 'How WiFi Actually Works (3D Animation)' is at 580K and gaining about 3,600 views an hour, the fastest in-lane long video this week. The feed has no open topic in the internet family, one of the channel's three long families.",
-      "outline": [
-        "hook (show first: a phone on a sofa, the router glowing through a see-through wall -> one photo leaving as a ripple): what actually goes through the wall?",
-        "ch1 the antenna: electrons shaken back and forth billions of times a second throw off a wave; the 2.4 GHz wave is about 120 mm from crest to crest (the picture the video hangs on: one wave front crossing the wall)",
-        "ch2 the wall: bricks, plaster, water in a person; the 5 GHz wave, about 60 mm, fades faster, which is why the far bedroom gets the slow band; indoor range about 20 m",
-        "recap and tease: the wave gets through; but every phone in the house is shouting on the same air",
-        "ch3 taking turns: each device listens before it talks and backs off a random moment if the air is busy",
-        "ch4 the echo: the wave bounces off every wall and arrives several times; the 1992 CSIRO patent and splitting one stream into many narrow channels so the echoes stop smearing",
-        "recap and tease: one clean signal; now how fast can it go",
-        "ch5 strongest last: 2 Mbit/s in the first 802.11 of 1997 against 23,059 Mbit/s for Wi-Fi 7, drawn as a ladder of tenfold steps, not one bar",
-        "loop: the photo lands on the phone, back to the sofa"
-      ],
-      "maths": "the speed ladder 2 to 9,600 Mbit/s as computed tenfold steps (x_ratio from the 1997 and 2021 facts; tech-long-series-as-steps), plus 11, 54 and 600 as rungs",
-      "verify": [
-        "802.11 in 1997 at up to 2 Mbit/s on unlicensed 2.4 GHz; 802.11b 1999 11 Mbit/s; 802.11a 1999 5 GHz with OFDM; 802.11g 2003 54 Mbit/s; 802.11n 2009 600 Mbit/s; Wi-Fi 6 2021 theoretical 9.6 Gbit/s (IEEE SA, 16 May 2023)",
-        "Wi-Fi 7 320 MHz channels in 6 GHz; 12.8 billion Wi-Fi devices in use in 2026 (Wi-Fi Alliance, Wi-Fi CERTIFIED 7 page)",
-        "devices listen before transmitting (CSMA/CA): confirm on an IEEE or university page before telling",
-        "no wavelength is stated as a number (the 2.4 GHz wave is longer than the 5 GHz one; no maths for c/f yet)",
-        "no Wikipedia fact (check-plan refuses them on this channel)"
-      ],
-      "facts": [
-        {
-          "label": "Year the first IEEE 802.11 standard came out",
-          "value": 1997,
-          "unit": "year",
-          "as_of": "1997-01-01",
-          "source": "IEEE SA",
-          "url": "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-          "fixed": true
-        },
-        {
-          "label": "Top data rate of the first 802.11, in Mbit/s",
-          "value": 2,
-          "unit": "count",
-          "as_of": "1997-01-01",
-          "source": "IEEE SA",
-          "url": "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-          "fixed": true
-        },
-        {
-          "label": "Top data rate of 802.11b (1999), in Mbit/s",
-          "value": 11,
-          "unit": "count",
-          "as_of": "1999-01-01",
-          "source": "IEEE SA",
-          "url": "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-          "fixed": true
-        },
-        {
-          "label": "Top data rate of 802.11g (2003), in Mbit/s",
-          "value": 54,
-          "unit": "count",
-          "as_of": "2003-01-01",
-          "source": "IEEE SA",
-          "url": "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-          "fixed": true
-        },
-        {
-          "label": "Top data rate of 802.11n, Wi-Fi 4 (2009), in Mbit/s",
-          "value": 600,
-          "unit": "count",
-          "as_of": "2009-01-01",
-          "source": "IEEE SA",
-          "url": "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-          "fixed": true
-        },
-        {
-          "label": "Theoretical top data rate of 802.11ax, Wi-Fi 6 (2021), in Mbit/s",
-          "value": 9600,
-          "unit": "count",
-          "as_of": "2021-01-01",
-          "source": "IEEE SA",
-          "url": "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-          "fixed": true
-        },
-        {
-          "label": "Widest Wi-Fi 7 channel, in MHz",
-          "value": 320,
-          "unit": "count",
-          "as_of": "2026-12-14",
-          "source": "Wi-Fi Alliance",
-          "url": "https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7",
-          "latest": true,
-          "checked": "2026-12-14"
-        },
-        {
-          "label": "Wi-Fi devices in use in 2026, in billions",
-          "value": 12.8,
-          "unit": "count_billion",
-          "as_of": "2026-01-01",
-          "source": "Wi-Fi Alliance",
-          "url": "https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7",
-          "latest": true,
-          "checked": "2026-12-14"
-        }
-      ],
-      "sources": [
-        "https://standards.ieee.org/uncategorized/the-evolution-of-wi-fi-technology-and-standards",
-        "https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7"
-      ],
-      "found": "2026-12-10",
-      "expires": "2027-12-10",
-      "status": "rejected",
-      "resourced": "2026-12-14: Wikipedia facts replaced with IEEE SA and Wi-Fi Alliance",
-      "rejectedWhy": "owner 2026-12-21: How Tech longs are famous machines and physical things you can see move; AI, chip-signal and network topics are out"
-    },
-    {
-      "id": "2026-12-10-ai-noise-to-picture",
-      "format": "long",
-      "title": "How Does an AI Turn Static Into a Picture?",
-      "stories": [
-        "how_ai_works"
-      ],
-      "currency": "USD",
-      "reach": "global",
-      "demand": {
-        "title": "But how do AI images and videos actually work? | Guest video by Welch Labs",
-        "views": 1800000,
-        "url": "https://www.youtube.com/watch?v=iv-5mZ_9CPY",
-        "channel": "3Blue1Brown"
-      },
-      "category": "ai",
-      "kind": "evergreen",
-      "priority": "normal",
-      "templates": [
-        "long_story"
-      ],
-      "subject": [
-        "diffusion",
-        "AI image"
-      ],
-      "search": "how do ai image generators work",
-      "hook": "Every AI picture starts as pure static, like an old TV with no signal. Fifty small steps later there's a cat in a spacesuit. Nothing was copied from a database. So where did the cat come from?",
-      "angle": "Follow one picture from static to image on real hardware: training by adding noise to millions of photos and learning to take it back out, the text prompt turned into numbers that steer each step, the small hidden 'sketch' space the work happens in, and what one training run cost (256 A100 GPUs, 150,000 GPU-hours, $600,000 for Stable Diffusion). Breaks the common belief that it stitches stored images. No hype, no predictions, no art-copyright argument.",
-      "why_now": "3Blue1Brown and Welch Labs' diffusion video is at 1.8M, Computerphile's at about 1.1M; image generators are on every phone, and the 'it searches a database' myth is widespread. Our feed's only open AI topic (energy) scores lowest.",
-      "outline": [
-        "hook (show first: a phone screen of TV static -> it settles, step by step, into a cat in a spacesuit): where did the cat come from?",
-        "ch1 the myth: no folder of pictures inside; the model is a file of numbers (860 million in Stable Diffusion's denoiser)",
-        "ch2 training backwards: take a real photo, add noise in steps until it's static, and teach the network to guess the noise at each step (the picture the video hangs on: one photo dissolving and re-forming)",
-        "recap and tease: it can clean noise; but how does it know to make a cat?",
-        "ch3 the words: the prompt becomes numbers (a 123-million-parameter text encoder) that nudge every cleaning step toward 'cat' and 'spacesuit'",
-        "ch4 the hidden sketch: the work happens on a small compressed grid, not the full 512 x 512 picture, then is blown back up",
-        "recap and tease: we have the recipe; what did it cost to learn it?",
-        "ch5 strongest last: 5 billion image-text pairs, 256 A100 GPUs, 150,000 GPU-hours, $600,000, all for a file you can download",
-        "loop: the static on the phone again, about to become something else"
-      ],
-      "maths": "GPU-hours per GPU (150,000 / 256) as days of non-stop running; cost per GPU-hour ($600,000 / 150,000); pixels in a 512 x 512 image",
-      "verify": [
-        "860M U-Net, 123M text encoder, trained on 512x512 images, a subset of LAION-5B (CompVis GitHub README)",
-        "LAION-5B: 5.85 billion CLIP-filtered image-text pairs (LAION blog, 31 Mar 2022)",
-        "Hours used 150000, A100 PCIe 40GB, AWS, 32 x 8 A100 (Hugging Face model card v1-4)",
-        "\"We actually used 256 A100s ... 150k hours in total so at market price $600k\" (Mostaque, quoted by InfoQ 6 Sep 2022): say it is his market-price estimate, not a bill",
-        "public release announced 22 Aug (Stability AI news post; year from InfoQ)",
-        "the latent is smaller than the image: confirm the factor (8) on the Latent Diffusion paper before stating a number",
-        "no Wikipedia fact (check-plan refuses them on this channel)"
-      ],
-      "facts": [
-        {
-          "label": "Year Stable Diffusion was released to the public",
-          "value": 2022,
-          "unit": "year",
-          "as_of": "2022-09-06",
-          "source": "InfoQ",
-          "url": "https://www.infoq.com/news/2022/09/stable-diffusion-image-gen/",
-          "fixed": true
-        },
-        {
-          "label": "Parameters in Stable Diffusion's U-Net, in millions",
-          "value": 860,
-          "unit": "count_million",
-          "as_of": "2022-08-22",
-          "source": "CompVis (Stable Diffusion repository)",
-          "url": "https://github.com/CompVis/stable-diffusion",
-          "fixed": true
-        },
-        {
-          "label": "Parameters in its text encoder, in millions",
-          "value": 123,
-          "unit": "count_million",
-          "as_of": "2022-08-22",
-          "source": "CompVis (Stable Diffusion repository)",
-          "url": "https://github.com/CompVis/stable-diffusion",
-          "fixed": true
-        },
-        {
-          "label": "Training image size, in pixels per side",
-          "value": 512,
-          "unit": "count",
-          "as_of": "2022-08-22",
-          "source": "CompVis (Stable Diffusion repository)",
-          "url": "https://github.com/CompVis/stable-diffusion",
-          "fixed": true
-        },
-        {
-          "label": "Image-text pairs in LAION-5B, in billions",
-          "value": 5.85,
-          "unit": "count_billion",
-          "as_of": "2022-03-31",
-          "source": "LAION",
-          "url": "https://laion.ai/blog/laion-5b/",
-          "fixed": true
-        },
-        {
-          "label": "Nvidia A100 GPUs used to train it",
-          "value": 256,
-          "unit": "count",
-          "as_of": "2022-09-06",
-          "source": "InfoQ (quoting Emad Mostaque)",
-          "url": "https://www.infoq.com/news/2022/09/stable-diffusion-image-gen/",
-          "fixed": true
-        },
-        {
-          "label": "Hours of A100 time used in training",
-          "value": 150000,
-          "unit": "count",
-          "as_of": "2022-08-22",
-          "source": "CompVis model card (Hugging Face)",
-          "url": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
-          "fixed": true
-        },
-        {
-          "label": "Market price of that compute, per Stability AI founder Emad Mostaque",
-          "value": 600000,
-          "unit": "money",
-          "as_of": "2022-09-06",
-          "source": "InfoQ (quoting Emad Mostaque)",
-          "url": "https://www.infoq.com/news/2022/09/stable-diffusion-image-gen/",
-          "fixed": true
-        }
-      ],
-      "sources": [
-        "https://github.com/CompVis/stable-diffusion",
-        "https://huggingface.co/CompVis/stable-diffusion-v1-4",
-        "https://laion.ai/blog/laion-5b/",
-        "https://www.infoq.com/news/2022/09/stable-diffusion-image-gen/",
-        "http://stability.ai/news-updates/stable-diffusion-public-release"
-      ],
-      "found": "2026-12-10",
-      "expires": "2027-12-10",
-      "status": "rejected",
-      "resourced": "2026-12-14: Wikipedia facts replaced with CompVis, Hugging Face, LAION and InfoQ",
-      "rejectedWhy": "owner 2026-12-21: How Tech longs are famous machines and physical things you can see move; AI, chip-signal and network topics are out"
-    },
-    {
       "id": "2026-11-18-ai-query-energy-water",
       "format": "long",
       "title": "What One AI Question Really Costs in Power and Water",
@@ -1819,115 +1547,541 @@
       "status": "new"
     },
     {
-      "id": "2026-12-21-phone-signal-to-tower",
+      "id": "2026-12-24-sr71-blackbird-inside",
       "format": "long",
-      "title": "How Does Your Phone Actually Talk to a Cell Tower?",
+      "title": "How the SR-71 Blackbird Works Inside, Every Part",
       "stories": [
-        "how_network_works"
+        "long_famous_machine"
       ],
       "currency": "USD",
       "reach": "global",
       "demand": {
-        "title": "How Cell Service Actually Works",
-        "views": 3555539,
-        "url": "https://www.youtube.com/watch?v=0faCad2kKeg",
-        "channel": "Wendover Productions"
+        "title": "How the Lockheed SR-71 Blackbird Works",
+        "views": 11972707,
+        "url": "https://www.youtube.com/watch?v=gkyVZxtsubM",
+        "channel": "Animagraffs"
       },
-      "category": "phones",
+      "category": "planes",
+      "kind": "evergreen",
+      "priority": "high",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "SR-71",
+        "Blackbird"
+      ],
+      "search": "how the sr-71 blackbird works",
+      "hook": "At Mach 3, this plane's two giant engines make less than a fifth of the push. So what's flying it?",
+      "angle": "Cut the SR-71 open part by part and find out why, at full speed, the engines are almost passengers: the moving spike at each inlet, the air that skips the engine and goes straight to the afterburner, a titanium skin hot enough to cook on, and 80,000 pounds of fuel in a plane that weighs 140,000. The one picture: the Blackbird cut open in 3D, running, with the air drawn as a stream that takes a different path at each speed.",
+      "angle_vs_crowd": "The hits are years old (Animagraffs 12.0M, Real Engineering 10.4M, the J58 clip 5.2M). This month's four copies have 13-246 views and Exploded Works' month-old 3D one has 11K. Ours is the parts tour with one through-line (who really makes the thrust), told in 7-8 minutes instead of 55. Our own Short on it reached 32,679 views on Facebook (v-20261221-21).",
+      "why_now": "A famous named machine with three references over 5M views and a weak crowd this month. The feed has no long_famous_machine topic and next_up shows a gap for one outside gadgets, power and space: this is planes.",
+      "outline": [
+        "hook (show first: the Blackbird already cut open at Mach 3.2, inlet spikes and engines visible, air streaming through): less than 20% of the thrust comes from the engines. So what's pushing it?",
+        "route map by 30 s: the spike, the engine, the bypass doors, the afterburner, the skin, the fuel: in that order, nose to tail",
+        "ch1 the shape and the numbers: 107.4 ft long, 55.6 ft wingspan, built almost entirely of titanium; first flight 22 Dec 1964; designed to cruise at Mach 3.2, more than 2,200 mph, up to 85,000 ft",
+        "ch2 the spike: a moving cone at the front of each nacelle slides back as the plane speeds up, slowing the air before it reaches the engine",
+        "ch3 the J58: two Pratt & Whitney turbojets with afterburners, 32,500 lb of thrust each; at take-off they do the work",
+        "recap and tease: two big engines, a sliding cone; now watch the air change its route as the plane goes faster",
+        "ch4 the turn (the surprise at ~70%): at cruise, air entering the inlet bypasses the engine and goes straight to the afterburner and ejector nozzle; the nacelle acts like a ramjet, and less than 20% of the thrust is the engine's own",
+        "ch5 the heat: surfaces reach 800 °F at sustained Mach 3; heat soak above 600 °F; why the airframe is titanium",
+        "recap and tease: a hot titanium tube flying on its inlet; what feeds it?",
+        "ch6 strongest last: about 140,000 lb at take-off, 80,000 lb of it fuel; more than half the plane is fuel, and it could cruise at Mach 3 for over an hour",
+        "loop: back to the cut-open Blackbird, every part named, air streaming past the spike"
+      ],
+      "maths": "share: fuel 80,000 lb of 140,000 lb gross take-off weight (57%); combined thrust 2 x 32,500 lb; the engine's share under 20% at cruise. Simple shares and a sum.",
+      "verify": [
+        "J58 32,500 lb each; less than 20% of the Mach 3 thrust from the engine itself; inlet air bypassing to the afterburners and ejector nozzles (NASA Dryden fact sheet FS-030)",
+        "107.4 ft long, 55.6 ft wingspan, 18.5 ft high; gross take-off about 140,000 lb incl. 80,000 lb fuel (same sheet)",
+        "first flight 22 Dec 1964; Mach 3.2, more than 2,200 mph, up to 85,000 ft; 800 °F surface temperatures at sustained Mach 3 (same sheet)",
+        "the fuel-leak, JP-7 and record-flight claims are not in our sources: leave them out or confirm on NASA or the Smithsonian first",
+        "no Wikipedia fact"
+      ],
+      "facts": [
+        {
+          "label": "J58 engine thrust each, in pounds",
+          "value": 32500,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Share of the Mach 3 thrust made by the engine itself, less than",
+          "value": 20,
+          "unit": "percent",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "SR-71 length, in feet",
+          "value": 107.4,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "SR-71 wingspan, in feet",
+          "value": 55.6,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Gross take-off weight, about, in pounds",
+          "value": 140000,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Fuel weight at take-off, in pounds",
+          "value": 80000,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Surface temperature at sustained Mach 3, in degrees Fahrenheit",
+          "value": 800,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Year of the SR-71's first flight",
+          "value": 1964,
+          "unit": "year",
+          "as_of": "2026-12-24",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+          "fixed": true
+        }
+      ],
+      "sources": [
+        "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf"
+      ],
+      "found": "2026-12-24",
+      "expires": "2027-12-24",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-24-koenigsegg-regera-inside",
+      "format": "long",
+      "title": "Inside Koenigsegg's Regera: 1,500 hp and No Gearbox",
+      "stories": [
+        "long_famous_machine"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How Koenigsegg's Tiny Engine Makes 600 Horsepower - Only 3 Cylinders!",
+        "views": 3639060,
+        "url": "https://www.youtube.com/watch?v=WwlNqaz9q_0",
+        "channel": "Engineering Explained"
+      },
+      "category": "cars",
+      "kind": "evergreen",
+      "priority": "high",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "Regera",
+        "Koenigsegg"
+      ],
+      "search": "how koenigsegg regera works",
+      "from_short": "v-20261217-22",
+      "hook": "This 1,500-horsepower car has no gearbox. From standing still to 400 kilometres an hour, it stays in one gear.",
+      "angle": "Open the Regera part by part to show how one gear can do the job of seven: the twin-turbo 5.0-litre V8, the three electric motors (one on each rear wheel, one on the crankshaft), the 800-volt battery that weighs 66 kg, and the Koenigsegg Direct Drive that replaces the gearbox. The one picture: the car cut open on a turntable, the V8 and the motors lighting up in turn as it accelerates.",
+      "angle_vs_crowd": "Koenigsegg hits are about the Freevalve engine (3.6M, 3.2M, 1.1M) and this month's copies are Freevalve explainers with 35-432 views; nobody has toured the Regera's drivetrain. It is our best Short ever (v-20261217-22, 2,349 views, 60% stayed), so the long opens on its hook.",
+      "why_now": "Our own viewers' favourite machine, a brand everyone knows, and an empty lane this month. A second long_famous_machine topic so the format never runs dry.",
+      "outline": [
+        "hook (show first: the Regera cut open on a turntable, the V8 running, the three motors glowing): no gearbox, one gear, 0 to 400 km/h",
+        "route map by 30 s: engine, motors, battery, the direct drive, and the trick that replaces the gears",
+        "ch1 the car: only 80 built, 1,590 kg, 1,500 hp combined, 1,280 Nm",
+        "ch2 the V8: a dry-sump, twin-turbo 5.0-litre V8 behind the seats; why a normal engine needs gears at all (it only makes power in a band of revs)",
+        "ch3 the three motors: one on each rear wheel and one on the crankshaft, about 700 hp of electric push on their own",
+        "recap and tease: an engine that needs gears and motors that don't; how do they share one gear?",
+        "ch4 the battery: 4.5 kWh at 800 volts, only 66 kg, 525 kW out and up to 200 kW back in",
+        "ch5 the turn (~70%): Koenigsegg Direct Drive: the engine drives the rear axle straight through a hydraulic coupling, and at low speed the motors fill the gap a gearbox would fill",
+        "recap and tease: what that feels like from standstill to top speed",
+        "ch6 strongest last: 0 to 400 km/h in one gear, the whole drivetrain lit up part by part",
+        "loop: back to the turntable, every part named"
+      ],
+      "maths": "compare: electric hp against combined hp (share of the push that is electric); battery mass against curb weight (share). Simple shares.",
+      "verify": [
+        "1,500 hp total, 1,280 Nm, 800 V battery, 1,590 kg curb, three e-motors (one per rear wheel, one on the crankshaft), 0-400 km/h in one gear, 80 built (koenigsegg.com Regera page)",
+        "the page gives electric output as 700 hp in its specs panel and 670 hp in the battery section: use 700 'electric-only output' as Koenigsegg's spec panel says, or say 'about 700'",
+        "4.5 kWh, 525 kW discharge, up to 200 kW recharge, 66 kg with cooling fluids (same page)",
+        "how the hydraulic coupling works: confirm on Koenigsegg's own technology page before telling; no top-speed claim (not on the page)",
+        "no Wikipedia fact"
+      ],
+      "facts": [
+        {
+          "label": "Regera combined output, in horsepower",
+          "value": 1500,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regera maximum torque, in newton-metres",
+          "value": 1280,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regera electric-only output, in horsepower",
+          "value": 700,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regera battery capacity, in kilowatt-hours",
+          "value": 4.5,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regera battery voltage",
+          "value": 800,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regera battery mass with cooling fluids, in kilograms",
+          "value": 66,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regera curb weight, in kilograms",
+          "value": 1590,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Regeras produced in total",
+          "value": 80,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Koenigsegg",
+          "url": "https://www.koenigsegg.com/model/regera",
+          "latest": true,
+          "checked": "2026-12-24"
+        }
+      ],
+      "sources": [
+        "https://www.koenigsegg.com/model/regera"
+      ],
+      "found": "2026-12-24",
+      "expires": "2027-12-24",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-24-japan-maglev-inside",
+      "format": "long",
+      "title": "How Does Japan's Maglev Train Float at 603 km/h?",
+      "stories": [
+        "long_famous_machine"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How Japan's Maglev Train Works",
+        "views": 4312056,
+        "url": "https://www.youtube.com/watch?v=S4L_0CDsd1I",
+        "channel": "Real Engineering"
+      },
+      "category": "trains",
       "kind": "evergreen",
       "priority": "normal",
       "templates": [
         "long_story"
       ],
       "subject": [
-        "cell tower",
-        "phone signal"
+        "maglev",
+        "L0",
+        "Chuo Shinkansen"
       ],
-      "search": "how do cell towers work",
-      "hook": "You walk down the street on a call and your voice jumps from one tower to the next, maybe three times, and you never hear the join. Your phone did that on its own. Here's how.",
-      "angle": "Follow one sentence of a phone call from your mouth to the other person's ear: the phone turns it into radio, the nearest tower's panel antennas catch it in one slice of the sky, a box at the tower's foot sends it down a fibre, and when you walk out of that slice the call hands over to the next tower without a gap. The one picture: a street seen from above with each tower's coverage drawn as a coloured wedge, and the call's dot crossing from wedge to wedge. Small cells on lamp posts explain why the city needs so many. No carrier comparison, no 5G health claims, no buying advice.",
-      "angle_vs_crowd": "Exploded Works' 'How Phone Signal Actually Works (3D Animation)' got 256K views in 12 days, and at least two smaller channels have since posted the same title with almost no views. The older hits still hold (Wendover 3.56M, Sabin 7.41M on the phone side). Viewers clearly want it; ours stays on one call crossing towers on one street (the handover) instead of a tour of network generations, and never reuses that title.",
-      "why_now": "A topic with a fresh hit and two old multi-million explainers: the demand is live right now. The profile lists the internet's physical machinery as a long lane, and it gives Studio a second network topic in a category (phones) apart from wifi's internet.",
+      "search": "how japan's maglev train works",
+      "hook": "This train has no wheels touching the track at full speed. It floats about ten centimetres up, and it holds the world record: 603 kilometres an hour.",
+      "angle": "Cut JR Central's Series L0 open part by part: the superconducting magnets in the bogies, why they must be supercooled, the coils in the guideway walls that lift, steer and pull it, the rubber wheels it still needs to start and stop, and the 285.6 km line being dug, mostly in tunnels. The one picture: the L0 cut open in its U-shaped guideway, the magnets and coils glowing as it lifts off.",
+      "angle_vs_crowd": "The hits are old (Real Engineering 4.3M, Quest 626K, TED-Ed's 4-month-old maglev 389K); this month's three bullet-train copies have under 300 views. Ours tours the one real train, the L0, with JR Central's own figures. Our Short on it (v-20261130-21, 1,460 views) is a sibling, not the hook.",
+      "why_now": "A third famous machine in a third category (trains), so the long rotation never meets a category block.",
       "outline": [
-        "hook (show first: a walking caller's dot crossing three coloured coverage wedges on a street map, the voice never breaking)",
-        "ch1 the phone: your voice becomes numbers, the numbers ride a radio wave from the phone's antenna; it is the same kind of light as a lamp's, just far too long-waved to see",
-        "ch2 the tower: three panel antennas, each covering one slice of the sky; the call lands in one slice",
-        "recap and tease: the tower has heard you; but it can't keep you forever",
-        "ch3 the foot of the tower: the radio box turns the wave back into numbers and sends them down a fibre into the network",
-        "ch4 the handover: as you walk, your phone keeps reporting how loud the next tower sounds; when it wins, the network moves the call over between two words",
-        "recap and tease: one call, one street; now multiply it by a city",
-        "ch5 crowds: more than 600 million US wireless connections; one tower slice can only hear so many at once, so cities add small cells on lamp posts, about 40% of all US cell sites now, up nearly 120% since 2018",
-        "ch6 strongest last: all of it adds up to 159.3 trillion megabytes Americans moved by wireless in 2025, and every one of those passed through a slice like yours",
-        "loop: the caller's dot enters the first wedge again"
+        "hook (show first: the L0 cut open in its guideway, lifting off its wheels): it floats, and it holds the rail speed record of 603 km/h (April 2015)",
+        "route map by 30 s: the magnet, the cold, the walls, the wheels, the line",
+        "ch1 the train and the line: Series L0, Tokyo (Shinagawa) to Nagoya in 40 minutes at 500 km/h operating speed, 505 km/h design maximum",
+        "ch2 the superconducting magnet: below a certain temperature a wire's resistance vanishes, so the current never fades and the magnet is huge for its size",
+        "ch3 the lift: magnets on the train against coils in the guideway walls lift it about 10 cm, which is what makes it safe in earthquake-prone Japan",
+        "recap and tease: it floats; but a floating train has to be pushed and steered too",
+        "ch4 the pull: the coils switch ahead of the train and pull it forward; the same walls keep it centred",
+        "ch5 the turn (~70%): it still has rubber tyres, because the lift only works once it is moving fast",
+        "recap and tease: the line it will run on",
+        "ch6 strongest last: two L0s passing at 1,026 km/h relative to each other (Nov 2004 test) and 4,064 km driven in one day (April 2015)",
+        "loop: back to the L0 lifting off its wheels"
       ],
-      "maths": "compare: the small-cell share (about 40%) against the rest of the sites; 159.3 trillion MB spread over 600 million connections needs a division template (backlog tech-long-maths-light-time asks for one); until then, say the two sides, not the per-connection figure.",
+      "maths": "compare: 603 km/h record against 500 km/h operating speed; time at 500 km/h over 285.6 km against the 40-minute timetable figure (the gap is stops and acceleration). Simple ratio and division.",
       "verify": [
-        "CTIA 2026 Annual Survey (2025 data): 159.3 trillion MB of US wireless data in 2025, more than 600 million wireless connections, small cells about 40% of cell sites and up nearly 120% since 2018. Source here is the IEEE ComSoc report of it: confirm each figure on CTIA's own survey highlights (ctia.org) before telling, and prefer CTIA as the shown source",
-        "a total US cell-site count is left out: CTIA's 2025 survey said nearly 450,000 for 2024; use a 2025 count only if CTIA's 2026 highlights state it",
-        "how sectors, handover and backhaul work: confirm on a carrier, FCC or university page before telling",
-        "no claim about 5G and health, no carrier ranking",
+        "603 km/h world speed record for a manned rail vehicle, April 2015; levitates about 10 cm; operating speed 500 km/h; design max 505 km/h; Shinagawa-Nagoya 40 minutes max; line extension 285.6 km; 1,026 km/h relative passing Nov 2004; 4,064 km in one day April 2015 (JR Central Integrated Report 2025)",
+        "the rubber wheels used at low speed, and the coil layout (levitation, guidance, propulsion): confirm on a JR Central page before telling",
+        "the magnet's operating temperature is not in the report: leave the number out unless a JR Central or RTRI page gives it",
+        "no opening date: JR Central has not set one (Southern Alps tunnel in Shizuoka not started)",
         "no Wikipedia fact"
       ],
       "facts": [
         {
-          "label": "US wireless data used in 2025, in trillion megabytes",
-          "value": 159.3,
+          "label": "L0 world speed record for a manned rail vehicle, in km/h",
+          "value": 603,
           "unit": "count",
-          "as_of": "2026-09-10",
-          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
-          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
           "latest": true,
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
         },
         {
-          "label": "US wireless connections in 2025, more than",
-          "value": 600,
-          "unit": "count_million",
-          "as_of": "2026-09-10",
-          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
-          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
-          "latest": true,
-          "checked": "2026-12-21"
-        },
-        {
-          "label": "Small cells' share of all US cell sites, about",
-          "value": 40,
-          "unit": "percent",
-          "as_of": "2026-09-10",
-          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
-          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
-          "latest": true,
-          "checked": "2026-12-21"
-        },
-        {
-          "label": "Growth in US small-cell deployments since 2018, nearly",
-          "value": 120,
-          "unit": "percent",
-          "as_of": "2026-09-10",
-          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
-          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
-          "latest": true,
-          "checked": "2026-12-21"
-        },
-        {
-          "label": "Year from which small-cell growth is counted",
-          "value": 2018,
+          "label": "Year of the 603 km/h record",
+          "value": 2015,
           "unit": "year",
-          "as_of": "2026-09-10",
-          "source": "CTIA Annual Survey 2026 (via IEEE ComSoc)",
-          "url": "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
+          "fixed": true
+        },
+        {
+          "label": "Chuo Shinkansen operating speed, in km/h",
+          "value": 500,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
           "latest": true,
-          "checked": "2026-12-21"
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Superconducting maglev levitation height, about, in centimetres",
+          "value": 10,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Tokyo (Shinagawa) to Nagoya travel time, maximum, in minutes",
+          "value": 40,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Chuo Shinkansen line extension, Tokyo to Nagoya, in km",
+          "value": 285.6,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Relative speed of two maglev trains passing in a 2004 test, in km/h",
+          "value": 1026,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Distance travelled in one day in April 2015, in km",
+          "value": 4064,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "JR Central",
+          "url": "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf",
+          "latest": true,
+          "checked": "2026-12-24"
         }
       ],
       "sources": [
-        "https://techblog.comsoc.org/2026/09/10/ctia-americans-used-more-wireless-data-in-2025-than-in-the-entire-4g-decade-but-growth-slowed-from-2023-2024/",
-        "https://www.youtube.com/watch?v=tt9U3MjpTm0"
+        "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2025-12.pdf"
       ],
-      "found": "2026-12-21",
-      "expires": "2027-12-21",
-      "status": "rejected",
-      "rejectedWhy": "owner 2026-12-21: How Tech longs are famous machines and physical things you can see move; AI, chip-signal and network topics are out"
+      "found": "2026-12-24",
+      "expires": "2027-12-24",
+      "status": "new"
+    },
+    {
+      "id": "2026-12-24-elevator-press-button",
+      "format": "long",
+      "title": "What Happens Inside an Elevator When You Press the Button?",
+      "stories": [
+        "inside_when_you"
+      ],
+      "currency": "USD",
+      "reach": "global",
+      "demand": {
+        "title": "How does an Elevator work?",
+        "views": 8051959,
+        "url": "https://www.youtube.com/watch?v=rKp4pe92ljg",
+        "channel": "Jared Owen"
+      },
+      "category": "buildings",
+      "kind": "evergreen",
+      "priority": "normal",
+      "templates": [
+        "long_story"
+      ],
+      "subject": [
+        "elevator",
+        "lift"
+      ],
+      "search": "how do elevators work",
+      "hook": "You press one button. Somewhere above you, a motor wakes up, a counterweight starts to fall, and a brake that has waited since 1854 lets go.",
+      "angle": "Follow one button press through a real Otis elevator: the controller choosing a car, the motor and the sheave at the top of the shaft, the steel ropes, the counterweight that does most of the lifting, the doors, and the safety brake Elisha Otis showed in New York in 1854 by having his own rope cut. Then up to the Burj Khalifa's double-deck cars at 10 metres a second. The one picture: a glass shaft cut open with the car and the counterweight passing each other.",
+      "angle_vs_crowd": "Jared Owen's 8.1M and EMecha3D's 974K are years old; this month's three copies have 15-129 views. Ours follows one press with the parts moving in a glass shaft and ends in the world's tallest building.",
+      "why_now": "A physical machine nearly everyone uses daily, outside the blocked categories, keeping an inside_when_you topic behind the screen tap. Our safety-brake Short (v-20261203-21, 1,192 views, 57% stayed) shows the audience wants it.",
+      "outline": [
+        "hook (show first: the glass shaft cut open, a finger on the button, the car and the counterweight starting to move)",
+        "route map by 60 s: the button, the controller, the motor, the ropes, the counterweight, the doors, the brake",
+        "ch1 the button and the controller: the call goes to a controller that picks which car comes",
+        "ch2 the motor and the sheave: at the top of the shaft a motor turns a grooved wheel; the ropes ride in its grooves",
+        "ch3 the counterweight: it balances the car, so the motor lifts only the difference",
+        "recap and tease: a car hanging from ropes; what if they break?",
+        "ch4 the brake: 1854, New York, the Exhibition of the Industry of All Nations: Otis on a platform has the rope cut, and the safety catches bite the rails",
+        "ch5 the doors: why the car doors drive the landing doors, so a shaft never opens without a car",
+        "ch6 the first passenger elevator: E.V. Haughwout Building, New York, 1857",
+        "ch7 strongest last: the Burj Khalifa: 65 Otis elevators, the fastest double-deck cars at 10 m/s, more than 20 mph",
+        "loop: back to the button"
+      ],
+      "maths": "compare: 10 m/s in km/h (unit conversion); years from 1854 to 2010 (difference). No new calculation needed.",
+      "verify": [
+        "1854 demonstration at the Exhibition of the Industry of All Nations, New York, with the rope cut (Otis history page)",
+        "1857 first passenger elevator, E.V. Haughwout Building (Otis history)",
+        "Burj Khalifa 2010: 65 Otis elevators, eight escalators, fastest double-deck elevator at 10 m/s, more than 20 mph (Otis history)",
+        "the controller, sheave, counterweight balance and door-coupling details are general engineering: confirm on Otis or an engineering source before telling; no counterweight percentage without a source",
+        "no Wikipedia fact"
+      ],
+      "facts": [
+        {
+          "label": "Year Elisha Otis demonstrated his safety brake in New York",
+          "value": 1854,
+          "unit": "year",
+          "as_of": "2026-12-24",
+          "source": "Otis",
+          "url": "https://www.otis.com/en/us/our-company/history",
+          "fixed": true
+        },
+        {
+          "label": "Year of Otis's first passenger elevator, E.V. Haughwout Building",
+          "value": 1857,
+          "unit": "year",
+          "as_of": "2026-12-24",
+          "source": "Otis",
+          "url": "https://www.otis.com/en/us/our-company/history",
+          "fixed": true
+        },
+        {
+          "label": "Otis elevators in the Burj Khalifa",
+          "value": 65,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Otis",
+          "url": "https://www.otis.com/en/us/our-company/history",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Burj Khalifa's fastest double-deck elevator speed, in metres per second",
+          "value": 10,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Otis",
+          "url": "https://www.otis.com/en/us/our-company/history",
+          "latest": true,
+          "checked": "2026-12-24"
+        },
+        {
+          "label": "Year the Burj Khalifa opened with its Otis elevators",
+          "value": 2010,
+          "unit": "year",
+          "as_of": "2026-12-24",
+          "source": "Otis",
+          "url": "https://www.otis.com/en/us/our-company/history",
+          "fixed": true
+        },
+        {
+          "label": "Otis passenger elevators in the Empire State Building, 1931",
+          "value": 61,
+          "unit": "count",
+          "as_of": "2026-12-24",
+          "source": "Otis",
+          "url": "https://www.otis.com/en/us/our-company/history",
+          "latest": true,
+          "checked": "2026-12-24"
+        }
+      ],
+      "sources": [
+        "https://www.otis.com/en/us/our-company/history"
+      ],
+      "found": "2026-12-24",
+      "expires": "2027-12-24",
+      "status": "new"
     }
   ]
 }
