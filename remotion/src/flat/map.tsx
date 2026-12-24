@@ -172,8 +172,12 @@ export const WorldMap: React.FC<{
   /** "polar"/"arctic" only: how far from the pole the map reaches, in degrees (default 75, i.e. down to 15°N on
    * "arctic"); 86 keeps India's southern tip on an arctic map (v-20261212-61) */
   clip?: number;
+  /** "world" only: false fills past the map's rim with sea and draws no rim line, so a camera close on the far north
+   * (Russia, Canada) can frame the place in the middle of a tall frame: past the pole reads as more Arctic sea
+   * (2026-12-24, v-20261224-12) */
+  rim?: boolean;
   children?: React.ReactNode;
-}> = ({ w, h, fit, pad = 80, center, scale, lon0 = 0, clip = 75, kind = "world", look = "flat", political = 0, names = false, land: land0, sea: sea0, border, colors = {}, hide = [], only, detail, children }) => {
+}> = ({ w, h, fit, pad = 80, center, scale, lon0 = 0, clip = 75, kind = "world", look = "flat", political = 0, names = false, land: land0, sea: sea0, border, colors = {}, hide = [], only, detail, rim = true, children }) => {
   const vintage = look === "vintage";
   const land = land0 ?? (vintage ? "#e8d4a2" : "#e9dcc1");
   const sea = sea0 ?? (vintage ? "#5f9fae" : "#8ec5e0");
@@ -267,7 +271,7 @@ export const WorldMap: React.FC<{
             <path d={sphere} fill={sea} stroke={INK} strokeWidth={STROKE} />
           </g>
         );
-      })() : kind === "world" ? <path d={sphere} fill={sea} stroke={INK} strokeWidth={STROKE} /> : <rect x={-w} y={-h} width={w * 3} height={h * 3} fill={sea} />}
+      })() : kind === "world" && rim ? <path d={sphere} fill={sea} stroke={INK} strokeWidth={STROKE} /> : <rect x={-w} y={-h} width={w * 3} height={h * 3} fill={sea} />}
       {vintage ? (
         <g clipPath={kind === "globe" ? `url(#sph${uid})` : undefined}>
           {/* rings of shallow water along every coast, like an old chart */}

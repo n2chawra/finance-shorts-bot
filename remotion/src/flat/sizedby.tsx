@@ -15,7 +15,7 @@
  * outlines); every figure on screen is the table's `text` (Python's shown strings). `factors` (from params) replaces
  * the computed ones when Python supplies them.
  */
-import React, { useMemo } from "react";
+import React, { useId, useMemo } from "react";
 import { geoArea, geoCentroid } from "d3-geo";
 import type { Feature, Geometry, Position } from "geojson";
 import { INK, STROKE, shade, useFrameSize } from "./kit";
@@ -100,10 +100,14 @@ export const SizedBy: React.FC<{
   /** faces on the resized countries (all, or these names): a grin as it grows, a frown as it shrinks (faces.tsx);
    * none on a country too small on screen */
   faces?: boolean | string[]; faceMax?: number;
+  /** these countries' resized shapes painted in their flags (clipped to the shape, under the ink outline), faded in by
+   * `flagK` 0..1: the subject of a line reads by name at a glance, not only by its colour (2026-12-24, v-20261224-12) */
+  flags?: string[]; flagK?: number;
 }> = ({
   data, k = 1, factors: given, cap = 12, stagger = 0.3, only, color = "change", fill = "#f2b544", grow = "#e8453c", shrink = "#3a7fd5",
-  land = "#e9dcc1", sea = "#8ec5e0", ghost = 0.5, labels = [], labelSize = 46, hit, out, detail = "110m", faces = false, faceMax = 150,
+  land = "#e9dcc1", sea = "#8ec5e0", ghost = 0.5, labels = [], labelSize = 46, hit, out, detail = "110m", faces = false, faceMax = 150, flags = [], flagK = 1,
 }) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { proj, path } = useMap();
   const { t, fps } = useClock();
   const { w: fw, h: fh } = useFrameSize();
@@ -121,9 +125,10 @@ export const SizedBy: React.FC<{
     const kk = smooth((clamp01(k) * (1 + stagger) - r * stagger));
     const s = Math.exp(Math.log(f) * kk);   // true size (1) → sized (f), even on a log curve
     const parts = pieces(c).map((pc) => {
-      const d = path({ type: "Polygon", coordinates: pc.poly }) ?? "";
+      const g = { type: "Polygon" as const, coordinates: pc.poly };
+      const d = path(g) ?? "";
       const pv = proj(pc.pivot);
-      return { d, pv };
+      return { d, pv, b: path.bounds(g) };
     }).filter((p) => p.d && p.pv);
     const col = color === "change" ? changeColor(f, grow, shrink, land) : fill;
     return { name, c, f, s, kk, parts, col, d: path(c) ?? "" };
@@ -145,6 +150,18 @@ export const SizedBy: React.FC<{
               <g key={i}>
                 <path d={p.d} transform={`translate(5 7) ${tr}`} fill={INK} opacity={0.22} />
                 <path d={p.d} transform={tr} fill={it.col} stroke={INK} strokeWidth={STROKE * 0.55} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                {flagK > 0 && flags.includes(it.name) && hasFlag(it.name) ? (() => {
+                  const id = `sbf${uid}${it.name.replace(/[^a-zA-Z0-9]/g, "")}${i}`;
+                  const [[bx0, by0], [bx1, by1]] = p.b;
+                  if (!(bx1 - bx0 > 1 && by1 - by0 > 1)) return null;
+                  return (
+                    <g transform={tr} opacity={Math.min(1, flagK)}>
+                      <defs><clipPath id={id}><path d={p.d} /></clipPath></defs>
+                      <g clipPath={`url(#${id})`}><FlagArt name={it.name} x={bx0} y={by0} w={bx1 - bx0} h={by1 - by0} cover /></g>
+                      <path d={p.d} fill="none" stroke={INK} strokeWidth={STROKE * 0.55} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                    </g>
+                  );
+                })() : null}
               </g>
             );
           })}
