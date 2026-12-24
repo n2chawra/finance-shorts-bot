@@ -423,6 +423,13 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `HotDog` (`nick` 0..1, `length`), `PineBoard` (`size` [length, thick, width], `seed`), `Workshop` (concrete floor, pegboard
    wall of tools at z = -1.8, workbench, shelf, shop vac, shop light and clamp lamp; `lamp`, `f`), `SAW`, `CART` (layout),
    `bladeCentre(drop)`, `toothTop(drop)`, `cartridgeCentre(drop)`, `brakeContact(drop)`. Illustrations, not to scale.
+8z4. **Glass body** — `Body.tsx` (2026-12-24, for v-20261224-81, Body Opened Up): `GlassBody` (an anonymous faceless glass figure, 1.75 m,
+   facing +z: `k`, `breath`, `jolt`), `Lungs` (`fill`, `lit`, `jolt`), `Diaphragm` (the dome under the lungs with a small heart above it:
+   `kick` flattens it, `lit` gold, `hit`), `Airway` (windpipe with C rings, voice box, bronchi; `shut`), `VocalCords` (the voice box from
+   above: folds round the V gap, `shut`, `flash`, `bulge`), `FoodPipe` (oesophagus into a J-shaped stomach: `stomach`, `cut`, `balloon`),
+   `Nerve` (`VAGUS`, `PHRENIC_L`, `PHRENIC_R`: `draw`, `lit`, `spark`), `GlassBrain` (`spot`, `rings` at the brainstem), `BodyAir` (air
+   dots along a path: `flow`, `pile`), `SoundRings`, `BODY` (layout points), `BODYC` (colours), `varTube`, `nervePoint`. Shapes after
+   OpenStax Anatomy & Physiology. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
