@@ -3,6 +3,12 @@ name: Facebook probe
 
 on:
   workflow_dispatch:
+    inputs:
+      audience:
+        description: "Only who watches and from where (countries, age, traffic) and the Page's daily history"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -16,6 +22,7 @@ jobs:
         working-directory: workers
     env:
       FB_PAGE_TOKENS: ${{ secrets.FB_PAGE_TOKENS }}
+      PROBE: ${{ inputs.audience && 'audience' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
