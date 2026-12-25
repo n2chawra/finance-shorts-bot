@@ -1,0 +1,6880 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 122521,
+ "story": "inside_when_you",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "datahall",
+  "key": "A",
+  "bpm": 62
+ },
+ "hook_style": "myth",
+ "cta": "Which everyday machine should we cut open next? Tell us below.",
+ "feed_id": "2026-12-24-lock-turn-the-key",
+ "title": "What Happens Inside a Lock When You Turn the Key?",
+ "facts": [
+  {
+   "label": "Year Linus Yale Jr. patented his cylinder pin-tumbler lock (US 31,278)",
+   "value": 1861,
+   "unit": "year",
+   "as_of": "2026-12-24",
+   "source": "Google Patents, US31278A",
+   "url": "https://patents.google.com/patent/US31278A/en",
+   "fixed": true
+  },
+  {
+   "label": "Year Linus Yale Jr. patented the thin flat steel key lock (US 48,475)",
+   "value": 1865,
+   "unit": "year",
+   "as_of": "2026-12-24",
+   "source": "Google Patents, US48475A",
+   "url": "https://patents.google.com/patent/US48475A/en",
+   "fixed": true
+  },
+  {
+   "label": "Year Yale and Henry R. Towne founded the Yale Lock Manufacturing Company in Stamford",
+   "value": 1868,
+   "unit": "year",
+   "as_of": "2026-12-24",
+   "source": "Lemelson Center, MIT",
+   "url": "https://lemelson.mit.edu/resources/linus-yale",
+   "fixed": true
+  },
+  {
+   "label": "Year Linus Yale Jr. was born",
+   "value": 1821,
+   "unit": "year",
+   "as_of": "2026-12-24",
+   "source": "Lemelson Center, MIT",
+   "url": "https://lemelson.mit.edu/resources/linus-yale",
+   "fixed": true
+  },
+  {
+   "label": "Year Linus Yale Jr. invented the Yale Infallible Bank Lock",
+   "value": 1851,
+   "unit": "year",
+   "as_of": "2026-12-24",
+   "source": "Lemelson Center, MIT",
+   "url": "https://lemelson.mit.edu/resources/linus-yale",
+   "fixed": true
+  },
+  {
+   "label": "About how many years ago the pin-tumbler idea was used in ancient Egypt",
+   "value": 4000,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "Lemelson Center, MIT",
+   "url": "https://lemelson.mit.edu/resources/linus-yale",
+   "latest": true,
+   "checked": "2026-12-24"
+  }
+ ],
+ "maths": [],
+ "studied_skip": "no studied rule fits a cut-open pin-tumbler lock, a key bench, a door edge, an Egyptian wooden lock, a 1860s workshop and an office corridor on the 3D kit",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Your front door lock is jammed solid by a row of tiny metal pins, until your key slides in. Then every pin jumps to one exact height, and the lock turns free.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "door": {
+     "word": "door"
+    },
+    "jammed": {
+     "word": "jammed"
+    },
+    "row": {
+     "word": "row"
+    },
+    "metal": {
+     "word": "metal"
+    },
+    "key": {
+     "word": "key"
+    },
+    "every": {
+     "word": "every"
+    },
+    "jumps": {
+     "word": "jumps"
+    },
+    "exact": {
+     "word": "exact"
+    },
+    "free": {
+     "word": "free"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "slides",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "turns",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "jam",
+      "what": "the clear-case lock stands cut open, its tumbler stacks pressed down by their springs"
+     },
+     {
+      "at": "door",
+      "do": "drivers",
+      "what": "the steel top tumblers brighten where they straddle the plug and the case"
+     },
+     {
+      "at": "jammed",
+      "do": "stuck",
+      "what": "the brass plug twitches and stops dead"
+     },
+     {
+      "at": "row",
+      "do": "rowsweep",
+      "what": "a sweep of light runs along the row of stacks"
+     },
+     {
+      "at": "metal",
+      "do": "springs",
+      "what": "the springs squeeze and settle"
+     },
+     {
+      "at": "key",
+      "do": "keyrise",
+      "what": "the key swings up in front of the keyway"
+     },
+     {
+      "at": "slides",
+      "do": "slidein",
+      "what": "the key slides into the plug, its cuts lifting each stack in turn"
+     },
+     {
+      "at": "every",
+      "do": "line",
+      "what": "every break between tumblers meets one bright line"
+     },
+     {
+      "at": "jumps",
+      "do": "jump",
+      "what": "the stacks jump the last hair to the line together"
+     },
+     {
+      "at": "exact",
+      "do": "lineflash",
+      "what": "the line flares once along its whole length"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the plug and key turn together while the top tumblers stay up"
+     },
+     {
+      "at": "free",
+      "do": "bolt",
+      "what": "the bolt behind the lock slides out"
+     }
+    ],
+    "things": [
+     "the clear-case lock cut in half",
+     "a row of tumbler stacks and springs",
+     "the key",
+     "the shear line"
+    ],
+    "tag": "illustration",
+    "shows": "the clear lock stands cut open with its stacks pressed down; the key slides in, every stack rises to one bright line and the plug turns",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "door",
+      "text": "FRONT DOOR LOCK",
+      "on": "lock"
+     }
+    ],
+    "chapter": "Intro"
+   }
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Each pin is cut in two, and the key lifts every break to the same thin line. Miss that line by a hair, and nothing turns at all.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "break": {
+     "word": "break"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "each": {
+     "word": "each"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "key": {
+     "word": "key"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "same": {
+     "word": "same"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "miss": {
+     "word": "miss"
+    },
+    "hair": {
+     "word": "hair"
+    },
+    "all": {
+     "word": "all"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "break",
+      "size": "extreme",
+      "on": "mid"
+     },
+     {
+      "at": "nothing",
+      "size": "close",
+      "on": "pins"
+     }
+    ],
+    "moments": [
+     {
+      "at": "each",
+      "do": "split",
+      "what": "one stack parts in two, top tumbler and bottom tumbler"
+     },
+     {
+      "at": "cut",
+      "do": "splitall",
+      "what": "every stack parts in two along the row"
+     },
+     {
+      "at": "key",
+      "do": "slidein",
+      "what": "the key slides home under the row"
+     },
+     {
+      "at": "lifts",
+      "do": "lift",
+      "what": "the bottom tumblers ride up on the key's cuts"
+     },
+     {
+      "at": "break",
+      "do": "breaks",
+      "what": "a bright tick marks each break between tumblers"
+     },
+     {
+      "at": "same",
+      "do": "line",
+      "what": "the breaks meet the bright line"
+     },
+     {
+      "at": "thin",
+      "do": "lineflash",
+      "what": "the line flares, thin as a hair"
+     },
+     {
+      "at": "miss",
+      "do": "miss",
+      "what": "one bottom tumbler sinks a little below the line"
+     },
+     {
+      "at": "hair",
+      "do": "gap",
+      "what": "a red sliver opens between the break and the line"
+     },
+     {
+      "at": "nothing",
+      "do": "stuck",
+      "what": "the plug twitches and stops dead"
+     },
+     {
+      "at": "all",
+      "do": "red",
+      "what": "the top tumbler across the gap turns red"
+     }
+    ],
+    "things": [
+     "the row of split tumbler stacks",
+     "the key's cuts",
+     "the shear line",
+     "one stack a hair too low"
+    ],
+    "tag": "illustration",
+    "shows": "each stack parts in two, the key lifts every break onto the bright line, then one stack drops a hair low and the plug stops dead",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "We'll follow one turn of the key, part by part: the pins, the key, the turn, the wrong key, the old locks, the flat key, and the strangest part, a key that opens every door.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pins": {
+     "word": "pins"
+    },
+    "strangest": {
+     "word": "strangest"
+    },
+    "part": {
+     "word": "part"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "keyn2": {
+     "word": "key",
+     "nth": 2
+    },
+    "turnn2": {
+     "word": "turn",
+     "nth": 2
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "old": {
+     "word": "old"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "opens": {
+     "word": "opens"
+    },
+    "every": {
+     "word": "every"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "edge"
+     },
+     {
+      "at": "pins",
+      "size": "medium",
+      "on": "route"
+     },
+     {
+      "at": "strangest",
+      "size": "wide",
+      "on": "door"
+     }
+    ],
+    "moments": [
+     {
+      "at": "part",
+      "do": "cutaway",
+      "what": "the door's edge slices open on the lock inside"
+     },
+     {
+      "at": "follow",
+      "do": "keyhole",
+      "what": "the porch light comes on over the front door"
+     },
+     {
+      "at": "turn",
+      "do": "ins",
+      "what": "a key slides into the door's lock"
+     },
+     {
+      "at": "pins",
+      "do": "ra",
+      "what": "the first stop drops onto the board by the door"
+     },
+     {
+      "at": "keyn2",
+      "do": "rb",
+      "what": "the second stop drops in"
+     },
+     {
+      "at": "turnn2",
+      "do": "rc",
+      "what": "the third stop drops in"
+     },
+     {
+      "at": "wrong",
+      "do": "rd",
+      "what": "the fourth stop drops in"
+     },
+     {
+      "at": "old",
+      "do": "re",
+      "what": "the fifth stop drops in"
+     },
+     {
+      "at": "flat",
+      "do": "rf",
+      "what": "the sixth stop drops in"
+     },
+     {
+      "at": "strangest",
+      "do": "rg",
+      "what": "the last stop drops in, amber"
+     },
+     {
+      "at": "opens",
+      "do": "turn",
+      "what": "the key turns and the bolt slides out of the door"
+     },
+     {
+      "at": "every",
+      "do": "cutaway",
+      "what": "the door's edge slices open on the lock inside"
+     }
+    ],
+    "things": [
+     "the front door at night",
+     "the route board",
+     "the door's cut-open edge"
+    ],
+    "tag": "illustration",
+    "shows": "a key slides into the front door's lock, a route board drops its seven stops one by one, the last in amber, and the door's edge slices open on the lock",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "route": [
+     "THE PINS",
+     "THE KEY",
+     "THE TURN",
+     "THE WRONG KEY",
+     "THE OLD LOCKS",
+     "THE FLAT KEY",
+     "THE MASTER KEY"
+    ]
+   }
+  },
+  {
+   "id": "p_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Slice the lock open and you find two parts. The outer case, the housing, stays fixed in the door. Inside it sits a smaller cylinder, the plug, that turns with the key.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "housing": {
+     "word": "housing"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "slice": {
+     "word": "slice"
+    },
+    "open": {
+     "word": "open"
+    },
+    "two": {
+     "word": "two"
+    },
+    "outer": {
+     "word": "outer"
+    },
+    "fixed": {
+     "word": "fixed"
+    },
+    "door": {
+     "word": "door"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "key": {
+     "word": "key"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "housing",
+      "size": "medium",
+      "on": "housing"
+     },
+     {
+      "at": "plug",
+      "size": "close",
+      "on": "plug"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lock",
+      "do": "housing",
+      "what": "the clear housing brightens round the lock"
+     },
+     {
+      "at": "slice",
+      "do": "slice",
+      "what": "the case slides apart, showing the lock cut in half"
+     },
+     {
+      "at": "open",
+      "do": "open",
+      "what": "the cut face swings toward us"
+     },
+     {
+      "at": "two",
+      "do": "parts",
+      "what": "the plug slides a little way out of the case and back"
+     },
+     {
+      "at": "outer",
+      "do": "housing",
+      "what": "the clear housing brightens round the plug"
+     },
+     {
+      "at": "fixed",
+      "do": "clamp",
+      "what": "two screws bite the housing to its mount"
+     },
+     {
+      "at": "door",
+      "do": "mount",
+      "what": "the mount plate settles behind it"
+     },
+     {
+      "at": "inside",
+      "do": "plug",
+      "what": "the brass plug brightens inside"
+     },
+     {
+      "at": "smaller",
+      "do": "plugout",
+      "what": "the plug slides forward out of the housing"
+     },
+     {
+      "at": "turns",
+      "do": "plugspin",
+      "what": "the plug spins round once on its own"
+     },
+     {
+      "at": "key",
+      "do": "plugin",
+      "what": "the plug slides back home"
+     }
+    ],
+    "things": [
+     "the clear housing",
+     "the brass plug",
+     "the mount screws",
+     "the chapter sign"
+    ],
+    "tag": "illustration",
+    "shows": "the case splits to show the lock cut in half; the brass plug slides out of the clear housing, spins once and slides back",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "housing",
+      "text": "HOUSING",
+      "on": "housing"
+     },
+     {
+      "at": "plug",
+      "text": "PLUG",
+      "on": "plug"
+     }
+    ],
+    "chapter": "The pins",
+    "sign": {
+     "text": "THE PINS",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "p_holes",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A row of holes runs straight down through the housing and into the plug. In each hole sits a stack: a spring on top, then two little pins.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "row": {
+     "word": "row"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "housing": {
+     "word": "housing"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "each": {
+     "word": "each"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "two": {
+     "word": "two"
+    },
+    "pins": {
+     "word": "pins"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "holes",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "stack",
+      "size": "extreme",
+      "on": "mid"
+     }
+    ],
+    "moments": [
+     {
+      "at": "row",
+      "do": "empty",
+      "what": "the stacks lift out, leaving the row of chambers bare"
+     },
+     {
+      "at": "holes",
+      "do": "holes",
+      "what": "the empty chambers shine through the clear case"
+     },
+     {
+      "at": "straight",
+      "do": "drill",
+      "what": "a bright drill line runs down each chamber"
+     },
+     {
+      "at": "housing",
+      "do": "housing",
+      "what": "the housing's half of each chamber brightens"
+     },
+     {
+      "at": "plug",
+      "do": "plug",
+      "what": "the plug's half of each chamber brightens"
+     },
+     {
+      "at": "each",
+      "do": "refill",
+      "what": "the stacks drop back into their chambers"
+     },
+     {
+      "at": "stack",
+      "do": "mid",
+      "what": "one stack slides forward out of the row"
+     },
+     {
+      "at": "spring",
+      "do": "springs",
+      "what": "its spring stretches and squeezes"
+     },
+     {
+      "at": "two",
+      "do": "split",
+      "what": "its two tumblers part"
+     },
+     {
+      "at": "pins",
+      "do": "stackback",
+      "what": "the stack slides back into its chamber"
+     }
+    ],
+    "things": [
+     "the row of chambers",
+     "one stack pulled forward",
+     "a spring",
+     "two tumblers"
+    ],
+    "tag": "illustration",
+    "shows": "the stacks lift out to show a row of bare chambers through housing and plug, then drop back; one stack slides forward, its spring and two tumblers parting",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "p_springs",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why springs at all? They keep every stack pressed down hard, so with no key in, the pins always fall back into place, however the door is shaken.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pressed": {
+     "word": "pressed"
+    },
+    "shaken": {
+     "word": "shaken"
+    },
+    "always": {
+     "word": "always"
+    },
+    "springs": {
+     "word": "springs"
+    },
+    "keep": {
+     "word": "keep"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "key": {
+     "word": "key"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "place": {
+     "word": "place"
+    },
+    "door": {
+     "word": "door"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "pressed",
+      "size": "close",
+      "on": "chamber"
+     },
+     {
+      "at": "shaken",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "always",
+      "do": "springs",
+      "what": "the springs squeeze and stretch again"
+     },
+     {
+      "at": "springs",
+      "do": "springs",
+      "what": "every spring along the row brightens and squeezes"
+     },
+     {
+      "at": "keep",
+      "do": "push",
+      "what": "the springs press the stacks down"
+     },
+     {
+      "at": "pressed",
+      "do": "squeeze",
+      "what": "one spring coils tight, then stretches"
+     },
+     {
+      "at": "hard",
+      "do": "drop",
+      "what": "the stacks are driven down into the keyway"
+     },
+     {
+      "at": "key",
+      "do": "keyout",
+      "what": "no key in the plug"
+     },
+     {
+      "at": "fall",
+      "do": "settle",
+      "what": "each stack bounces and settles"
+     },
+     {
+      "at": "place",
+      "do": "floor",
+      "what": "the bottom tumblers rest on the keyway floor"
+     },
+     {
+      "at": "door",
+      "do": "rattle",
+      "what": "the whole lock rattles side to side"
+     },
+     {
+      "at": "shaken",
+      "do": "rattleb",
+      "what": "it rattles again, and every stack stays down"
+     }
+    ],
+    "things": [
+     "the springs",
+     "the stacks pressed down",
+     "the lock rattling"
+    ],
+    "tag": "illustration",
+    "shows": "the springs press every stack down onto the keyway floor, and when the lock rattles side to side the stacks stay down",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "p_stack",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So what are the two pins? The top one is the driver pin. The bottom one, the key pin, is the part your key will touch, and each one is cut to its own length.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "length": {
+     "word": "length"
+    },
+    "part": {
+     "word": "part"
+    },
+    "onen2": {
+     "word": "one",
+     "nth": 2
+    },
+    "top": {
+     "word": "top"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "key": {
+     "word": "key"
+    },
+    "touch": {
+     "word": "touch"
+    },
+    "each": {
+     "word": "each"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "own": {
+     "word": "own"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "chamber"
+     },
+     {
+      "at": "bottom",
+      "size": "close",
+      "on": "keypin"
+     },
+     {
+      "at": "length",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "part",
+      "do": "point",
+      "what": "the bottom tumbler's point turns down toward the keyway"
+     },
+     {
+      "at": "onen2",
+      "do": "lengths",
+      "what": "the bottom tumblers rise out of the plug side by side"
+     },
+     {
+      "at": "top",
+      "do": "drivers",
+      "what": "the steel top tumbler brightens cyan"
+     },
+     {
+      "at": "driver",
+      "do": "push",
+      "what": "the spring presses the driver down a little"
+     },
+     {
+      "at": "bottom",
+      "do": "keypins",
+      "what": "the brass bottom tumbler below it brightens amber"
+     },
+     {
+      "at": "key",
+      "do": "point",
+      "what": "its pointed tip turns toward the keyway"
+     },
+     {
+      "at": "touch",
+      "do": "keypeek",
+      "what": "a key's tip slides in and taps the point"
+     },
+     {
+      "at": "each",
+      "do": "row",
+      "what": "the camera's row of bottom tumblers brightens"
+     },
+     {
+      "at": "cut",
+      "do": "lengths",
+      "what": "the bottom tumblers rise out of the plug side by side"
+     },
+     {
+      "at": "own",
+      "do": "measure",
+      "what": "a steel rule swings up beside them"
+     },
+     {
+      "at": "length",
+      "do": "sort",
+      "what": "the bottom tumblers settle back, each a different height"
+     }
+    ],
+    "things": [
+     "the steel driver",
+     "the brass key tumbler",
+     "a steel rule",
+     "the row of bottom tumblers"
+    ],
+    "tag": "illustration",
+    "shows": "the steel driver presses down on the brass bottom tumbler, a key's tip taps its point, then all the bottom tumblers rise beside a steel rule, each a different height",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "driver",
+      "text": "DRIVER PIN",
+      "on": "driver"
+     },
+     {
+      "at": "bottom",
+      "text": "KEY PIN",
+      "on": "keypin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p_rest",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "With no key in, the springs push every stack down as far as it goes. And look where the driver pins end up.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "springs": {
+     "word": "springs"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "key": {
+     "word": "key"
+    },
+    "push": {
+     "word": "push"
+    },
+    "every": {
+     "word": "every"
+    },
+    "down": {
+     "word": "down"
+    },
+    "far": {
+     "word": "far"
+    },
+    "look": {
+     "word": "look"
+    },
+    "end": {
+     "word": "end"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "springs",
+      "size": "close",
+      "on": "chamber"
+     },
+     {
+      "at": "driver",
+      "size": "close",
+      "on": "gap"
+     }
+    ],
+    "moments": [
+     {
+      "at": "key",
+      "do": "keyout",
+      "what": "the key slides out of the plug"
+     },
+     {
+      "at": "springs",
+      "do": "springs",
+      "what": "the springs stretch out above the stacks"
+     },
+     {
+      "at": "push",
+      "do": "drop",
+      "what": "the stacks snap down into the keyway"
+     },
+     {
+      "at": "every",
+      "do": "settle",
+      "what": "each stack bounces and settles"
+     },
+     {
+      "at": "down",
+      "do": "floor",
+      "what": "the bottom tumblers rest on the keyway's floor"
+     },
+     {
+      "at": "far",
+      "do": "dust",
+      "what": "a puff of dust rises from the bottom of the chamber"
+     },
+     {
+      "at": "look",
+      "do": "drivers",
+      "what": "the top tumblers brighten cyan"
+     },
+     {
+      "at": "end",
+      "do": "straddle",
+      "what": "the camera finds each top tumbler crossing into the plug"
+     }
+    ],
+    "things": [
+     "the springs",
+     "the stacks pressed down",
+     "the empty keyway"
+    ],
+    "tag": "illustration",
+    "shows": "the key slides out, the springs push every stack down until the bottom tumblers rest on the keyway floor, and the top tumblers end up reaching into the plug",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "p_block",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each one now sits half in the housing and half in the plug, straddling the gap between them. Like a bolt through both parts, it holds the plug still.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "sits": {
+     "word": "sits"
+    },
+    "parts": {
+     "word": "parts"
+    },
+    "half": {
+     "word": "half"
+    },
+    "halfn2": {
+     "word": "half",
+     "nth": 2
+    },
+    "straddling": {
+     "word": "straddling"
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "both": {
+     "word": "both"
+    },
+    "still": {
+     "word": "still"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "gap"
+     },
+     {
+      "at": "gap",
+      "size": "extreme",
+      "on": "gap"
+     },
+     {
+      "at": "holds",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sits",
+      "do": "drivers",
+      "what": "the top tumblers brighten cyan across the gap"
+     },
+     {
+      "at": "parts",
+      "do": "boltghost",
+      "what": "the ghost bar locks across both parts"
+     },
+     {
+      "at": "half",
+      "do": "upperhalf",
+      "what": "the upper half of the top tumbler brightens in the housing"
+     },
+     {
+      "at": "halfn2",
+      "do": "lowerhalf",
+      "what": "its lower half brightens inside the plug"
+     },
+     {
+      "at": "straddling",
+      "do": "line",
+      "what": "the bright shear line appears across the tumbler"
+     },
+     {
+      "at": "gap",
+      "do": "gapzoom",
+      "what": "the narrow gap between plug and housing opens up"
+     },
+     {
+      "at": "bolt",
+      "do": "boltghost",
+      "what": "a ghost steel bar slides through both parts beside it"
+     },
+     {
+      "at": "both",
+      "do": "drivers",
+      "what": "every top tumbler brightens along the row"
+     },
+     {
+      "at": "holds",
+      "do": "stuck",
+      "what": "the plug twitches and stops dead"
+     },
+     {
+      "at": "still",
+      "do": "red",
+      "what": "the top tumblers flash red where they cross the line"
+     }
+    ],
+    "things": [
+     "the top tumbler across the gap",
+     "the shear line",
+     "a ghost bar"
+    ],
+    "tag": "illustration",
+    "shows": "the top tumbler sits half in each part across the bright line, a ghost bar slides through both, and the plug twitches and stops",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "p_line",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That gap, where plug meets housing, has a name: the shear line. Every pin stack crosses it, so the plug can't turn even a little.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "shear": {
+     "word": "shear"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "housing": {
+     "word": "housing"
+    },
+    "name": {
+     "word": "name"
+    },
+    "every": {
+     "word": "every"
+    },
+    "crosses": {
+     "word": "crosses"
+    },
+    "little": {
+     "word": "little"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "gap"
+     },
+     {
+      "at": "shear",
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "turn",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gap",
+      "do": "gapzoom",
+      "what": "the gap between plug and housing opens wide"
+     },
+     {
+      "at": "plug",
+      "do": "plug",
+      "what": "the brass plug brightens"
+     },
+     {
+      "at": "housing",
+      "do": "housing",
+      "what": "the clear housing brightens"
+     },
+     {
+      "at": "name",
+      "do": "line",
+      "what": "a bright line runs the whole length of the gap"
+     },
+     {
+      "at": "shear",
+      "do": "lineflash",
+      "what": "the shear line flares along its length"
+     },
+     {
+      "at": "every",
+      "do": "red",
+      "what": "each top tumbler turns red where it crosses"
+     },
+     {
+      "at": "crosses",
+      "do": "rowsweep",
+      "what": "a sweep runs along the row of crossings"
+     },
+     {
+      "at": "turn",
+      "do": "stuck",
+      "what": "the plug tries to turn and stops dead"
+     },
+     {
+      "at": "little",
+      "do": "shake",
+      "what": "it rattles once and holds"
+     }
+    ],
+    "things": [
+     "the shear line",
+     "the row of crossing stacks",
+     "the plug that can't turn"
+    ],
+    "tag": "illustration",
+    "shows": "the gap opens and a bright line runs its length; every top tumbler turns red where it crosses it, and the plug tries to turn and stops",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "shear",
+      "text": "SHEAR LINE",
+      "on": "gap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So the only way to free the plug is to move every pin break to that line at once. And that is exactly what the key is for.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "break": {
+     "word": "break"
+    },
+    "key": {
+     "word": "key"
+    },
+    "way": {
+     "word": "way"
+    },
+    "at": {
+     "word": "at"
+    },
+    "only": {
+     "word": "only"
+    },
+    "free": {
+     "word": "free"
+    },
+    "move": {
+     "word": "move"
+    },
+    "line": {
+     "word": "line"
+    },
+    "once": {
+     "word": "once"
+    },
+    "exactly": {
+     "word": "exactly"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "break",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "key",
+      "size": "close",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "way",
+      "do": "breaks",
+      "what": "a tick marks each break between tumblers"
+     },
+     {
+      "at": "at",
+      "do": "lineflash",
+      "what": "the line flares as the ticks meet it"
+     },
+     {
+      "at": "only",
+      "do": "red",
+      "what": "the top tumblers flash red across the line"
+     },
+     {
+      "at": "free",
+      "do": "plug",
+      "what": "the plug brightens"
+     },
+     {
+      "at": "move",
+      "do": "breaks",
+      "what": "a tick marks each break between tumblers"
+     },
+     {
+      "at": "line",
+      "do": "line",
+      "what": "the shear line appears"
+     },
+     {
+      "at": "once",
+      "do": "lineflash",
+      "what": "the line flares"
+     },
+     {
+      "at": "exactly",
+      "do": "keyrise",
+      "what": "the key swings up beside the keyway"
+     },
+     {
+      "at": "key",
+      "do": "ask",
+      "what": "a question mark rises over the key"
+     }
+    ],
+    "things": [
+     "the clear lock",
+     "the breaks and the shear line",
+     "the key"
+    ],
+    "tag": "illustration",
+    "shows": "red crossings flash on the line, a tick marks each break, then the key swings up in front of the keyway with a question mark over it",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "k_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Look closely at your key. Its edge is a row of cuts, some deep, some shallow, one for each pin stack in the lock.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "look": {
+     "word": "look"
+    },
+    "closely": {
+     "word": "closely"
+    },
+    "key": {
+     "word": "key"
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "shallow": {
+     "word": "shallow"
+    },
+    "each": {
+     "word": "each"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a key cutter's counter: a big front-door key on a green cutting mat, a steel depth gauge with stepped notches, an uncut blank and the cutting wheel of a key machine",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "key"
+     },
+     {
+      "at": "edge",
+      "size": "close",
+      "on": "edge"
+     },
+     {
+      "at": "lock",
+      "size": "medium",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "look",
+      "do": "keydrop",
+      "what": "the key drops onto the cutting mat"
+     },
+     {
+      "at": "closely",
+      "do": "lamp",
+      "what": "the lamp swings over it"
+     },
+     {
+      "at": "key",
+      "do": "spin",
+      "what": "the key turns to show its edge"
+     },
+     {
+      "at": "edge",
+      "do": "edge",
+      "what": "the cut edge catches the light along its length"
+     },
+     {
+      "at": "cuts",
+      "do": "cutsweep",
+      "what": "each cut is traced in turn"
+     },
+     {
+      "at": "deep",
+      "do": "deep",
+      "what": "the deepest cut fills with amber light"
+     },
+     {
+      "at": "shallow",
+      "do": "shallow",
+      "what": "the shallowest cut fills with cyan light"
+     },
+     {
+      "at": "each",
+      "do": "ghoststacks",
+      "what": "a ghost tumbler stack stands over each cut"
+     },
+     {
+      "at": "lock",
+      "do": "ghostlock",
+      "what": "the ghost of the lock's row appears over the key"
+     }
+    ],
+    "things": [
+     "the front-door key",
+     "its row of cuts",
+     "ghost tumbler stacks over the cuts",
+     "the cutting mat"
+    ],
+    "tag": "illustration",
+    "shows": "the key drops onto the mat and turns to show its edge; each cut is traced, the deepest amber, the shallowest cyan, and a ghost stack stands over each",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "chapter": "The key",
+    "sign": {
+     "text": "THE KEY",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "k_depth",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Locksmiths write those depths as a code called the bitting. Why does depth matter? A deep cut lets its pin sink low. A shallow cut holds its pin up high.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bitting": {
+     "word": "bitting"
+    },
+    "high": {
+     "word": "high"
+    },
+    "write": {
+     "word": "write"
+    },
+    "locksmiths": {
+     "word": "locksmiths"
+    },
+    "depths": {
+     "word": "depths"
+    },
+    "code": {
+     "word": "code"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "sink": {
+     "word": "sink"
+    },
+    "shallow": {
+     "word": "shallow"
+    },
+    "holds": {
+     "word": "holds"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a key cutter's counter: a big front-door key on a green cutting mat, a steel depth gauge with stepped notches, an uncut blank and the cutting wheel of a key machine",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "gauge"
+     },
+     {
+      "at": "bitting",
+      "size": "close",
+      "on": "edge"
+     },
+     {
+      "at": "high",
+      "size": "close",
+      "on": "edge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "write",
+      "do": "barsweep",
+      "what": "the bars step along the key one by one"
+     },
+     {
+      "at": "locksmiths",
+      "do": "gauge",
+      "what": "the steel depth gauge slides in beside the key"
+     },
+     {
+      "at": "depths",
+      "do": "gaugefit",
+      "what": "the key slides into the gauge's stepped notches"
+     },
+     {
+      "at": "code",
+      "do": "bars",
+      "what": "a bar for each cut rises on the gauge, short for shallow, tall for deep"
+     },
+     {
+      "at": "bitting",
+      "do": "barsweep",
+      "what": "the bars step along the key one by one"
+     },
+     {
+      "at": "deep",
+      "do": "deep",
+      "what": "the deep cut fills with amber"
+     },
+     {
+      "at": "sink",
+      "do": "sinklow",
+      "what": "its ghost tumbler sinks low into the cut"
+     },
+     {
+      "at": "shallow",
+      "do": "shallow",
+      "what": "the shallow cut fills with cyan"
+     },
+     {
+      "at": "holds",
+      "do": "holdhigh",
+      "what": "its ghost tumbler stays up high"
+     },
+     {
+      "at": "high",
+      "do": "compare",
+      "what": "the two ghost tumblers stand side by side, low and high"
+     }
+    ],
+    "things": [
+     "the depth gauge",
+     "bars for each cut",
+     "a ghost tumbler sinking and one held high"
+    ],
+    "tag": "illustration",
+    "shows": "the key slides into a stepped depth gauge, a bar rises for each cut, a ghost tumbler sinks into the deep cut and another stays high on the shallow one",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "bitting",
+      "text": "BITTING",
+      "on": "gauge"
+     }
+    ]
+   }
+  },
+  {
+   "id": "k_copy",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's also how a key gets copied. A machine runs a pointer along your key, while a cutting wheel beside it carves the same cuts into a blank.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pointer": {
+     "word": "pointer"
+    },
+    "blank": {
+     "word": "blank"
+    },
+    "same": {
+     "word": "same"
+    },
+    "copied": {
+     "word": "copied"
+    },
+    "machine": {
+     "word": "machine"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "key": {
+     "word": "key"
+    },
+    "cutting": {
+     "word": "cutting"
+    },
+    "wheel": {
+     "word": "wheel"
+    },
+    "carves": {
+     "word": "carves"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a key cutter's counter: a big front-door key on a green cutting mat, a steel depth gauge with stepped notches, an uncut blank and the cutting wheel of a key machine",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "machine"
+     },
+     {
+      "at": "pointer",
+      "size": "close",
+      "on": "tracer"
+     },
+     {
+      "at": "blank",
+      "size": "close",
+      "on": "wheel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "same",
+      "do": "carve",
+      "what": "the same cuts appear on the blank"
+     },
+     {
+      "at": "copied",
+      "do": "machine",
+      "what": "the key machine slides in beside the mat"
+     },
+     {
+      "at": "machine",
+      "do": "clampkeys",
+      "what": "your key and an uncut blank lock into its two jaws"
+     },
+     {
+      "at": "runs",
+      "do": "tracer",
+      "what": "the pointer starts along your key's edge"
+     },
+     {
+      "at": "pointer",
+      "do": "trace",
+      "what": "it rides up and down over each cut"
+     },
+     {
+      "at": "key",
+      "do": "carriage",
+      "what": "the carriage carrying both keys slides along"
+     },
+     {
+      "at": "cutting",
+      "do": "grind",
+      "what": "the cutting wheel spins up"
+     },
+     {
+      "at": "wheel",
+      "do": "sparks",
+      "what": "sparks fly as it bites into the blank"
+     },
+     {
+      "at": "carves",
+      "do": "carve",
+      "what": "the same cuts appear on the blank, one by one"
+     },
+     {
+      "at": "blank",
+      "do": "done",
+      "what": "the copy lifts out beside the original"
+     }
+    ],
+    "things": [
+     "the key machine",
+     "the pointer on your key",
+     "the cutting wheel and the blank"
+    ],
+    "tag": "illustration",
+    "shows": "in a key machine the pointer rides along your key's cuts while the cutting wheel beside it carves the same cuts into a blank, which lifts out beside the original",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "k_slide",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Now slide the key in. Its tip pushes up each key pin in turn, then lets it fall, like fingers running over the keys of a piano.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tip": {
+     "word": "tip"
+    },
+    "piano": {
+     "word": "piano"
+    },
+    "slide": {
+     "word": "slide"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "fingers": {
+     "word": "fingers"
+    },
+    "running": {
+     "word": "running"
+    },
+    "keys": {
+     "word": "keys"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "tip",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "piano",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slide",
+      "do": "halfin",
+      "what": "the key starts into the keyway"
+     },
+     {
+      "at": "tip",
+      "do": "tip",
+      "what": "the key's bevelled tip meets the first stack"
+     },
+     {
+      "at": "pushes",
+      "do": "slowa",
+      "what": "the first stack rides up over the tip"
+     },
+     {
+      "at": "turn",
+      "do": "slowb",
+      "what": "the key slides on and the next stacks rise and fall"
+     },
+     {
+      "at": "fall",
+      "do": "springs",
+      "what": "the springs snap each stack back down behind the tip"
+     },
+     {
+      "at": "fingers",
+      "do": "ripple",
+      "what": "a ripple runs along the row as the stacks bob"
+     },
+     {
+      "at": "running",
+      "do": "slowc",
+      "what": "the key slides deeper, the stacks bobbing over its cuts"
+     },
+     {
+      "at": "keys",
+      "do": "pianokeys",
+      "what": "a ghost row of piano keys dips in step with the stacks"
+     },
+     {
+      "at": "piano",
+      "do": "nearin",
+      "what": "the key is nearly all the way in"
+     }
+    ],
+    "things": [
+     "the key sliding in",
+     "the stacks bobbing",
+     "a ghost row of piano keys"
+    ],
+    "tag": "illustration",
+    "shows": "the key slides into the clear lock and each stack rides up over its tip and drops back as the springs push, like a ripple of piano keys",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "k_seat",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "When the key is all the way in, each key pin rests in its own cut, and every spring is squeezed back up into the housing.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rests": {
+     "word": "rests"
+    },
+    "housing": {
+     "word": "housing"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "key": {
+     "word": "key"
+    },
+    "way": {
+     "word": "way"
+    },
+    "in": {
+     "word": "in"
+    },
+    "own": {
+     "word": "own"
+    },
+    "every": {
+     "word": "every"
+    },
+    "squeezed": {
+     "word": "squeezed"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "rests",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "housing",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cut",
+      "do": "seatsweep",
+      "what": "a sweep runs from cut to cut along the key"
+     },
+     {
+      "at": "key",
+      "do": "nearin",
+      "what": "the key is almost home"
+     },
+     {
+      "at": "way",
+      "do": "slidein",
+      "what": "the key's shoulder meets the plug face"
+     },
+     {
+      "at": "in",
+      "do": "seat",
+      "what": "the key settles with a click"
+     },
+     {
+      "at": "rests",
+      "do": "keypins",
+      "what": "each bottom tumbler brightens amber in its own cut"
+     },
+     {
+      "at": "own",
+      "do": "seatsweep",
+      "what": "a sweep runs from cut to cut along the key"
+     },
+     {
+      "at": "every",
+      "do": "springs",
+      "what": "the springs squeeze up"
+     },
+     {
+      "at": "squeezed",
+      "do": "squeeze",
+      "what": "each spring coils tighter into the tower"
+     },
+     {
+      "at": "housing",
+      "do": "housing",
+      "what": "the housing brightens round the squeezed springs"
+     }
+    ],
+    "things": [
+     "the key all the way in",
+     "bottom tumblers in their cuts",
+     "squeezed springs"
+    ],
+    "tag": "illustration",
+    "shows": "the key's shoulder meets the plug face, each bottom tumbler sits in its own cut and the springs above coil tight into the housing",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "k_match",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Can they all end up level? A long key pin sits in a deep cut, a short key pin in a shallow cut, so the top of every key pin lands at the same height.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "height": {
+     "word": "height"
+    },
+    "pinn2": {
+     "word": "pin",
+     "nth": 2
+    },
+    "same": {
+     "word": "same"
+    },
+    "end": {
+     "word": "end"
+    },
+    "long": {
+     "word": "long"
+    },
+    "short": {
+     "word": "short"
+    },
+    "shallow": {
+     "word": "shallow"
+    },
+    "top": {
+     "word": "top"
+    },
+    "every": {
+     "word": "every"
+    },
+    "lands": {
+     "word": "lands"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "row"
+     },
+     {
+      "at": "deep",
+      "size": "close",
+      "on": "deep"
+     },
+     {
+      "at": "height",
+      "size": "medium",
+      "on": "row"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pinn2",
+      "do": "shortpin",
+      "what": "the shortest bottom tumbler brightens cyan"
+     },
+     {
+      "at": "same",
+      "do": "level",
+      "what": "a level bar slides across the tops"
+     },
+     {
+      "at": "end",
+      "do": "drivers",
+      "what": "the top tumblers dim to show the bottom ones"
+     },
+     {
+      "at": "long",
+      "do": "longpin",
+      "what": "the longest bottom tumbler brightens amber"
+     },
+     {
+      "at": "deep",
+      "do": "deepcut",
+      "what": "it slides down into the key's deepest cut"
+     },
+     {
+      "at": "short",
+      "do": "shortpin",
+      "what": "the shortest bottom tumbler brightens cyan"
+     },
+     {
+      "at": "shallow",
+      "do": "shallowcut",
+      "what": "it rides on the key's shallowest cut"
+     },
+     {
+      "at": "top",
+      "do": "tops",
+      "what": "a bright cap marks the top of every bottom tumbler"
+     },
+     {
+      "at": "every",
+      "do": "rowsweep",
+      "what": "a sweep runs along the tops"
+     },
+     {
+      "at": "lands",
+      "do": "level",
+      "what": "a level bar slides across the tops: they are all even"
+     },
+     {
+      "at": "height",
+      "do": "line",
+      "what": "the level bar becomes the shear line"
+     }
+    ],
+    "things": [
+     "the longest and shortest bottom tumblers",
+     "the key's deep and shallow cuts",
+     "a level bar across the tops"
+    ],
+    "tag": "illustration",
+    "shows": "a long bottom tumbler sinks into a deep cut, a short one rides a shallow cut, and a level bar slides across their even tops and becomes the shear line",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "k_gap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And that height is the shear line. The break between each key pin and its driver pin now sits exactly on the gap.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "break": {
+     "word": "break"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "now": {
+     "word": "now"
+    },
+    "height": {
+     "word": "height"
+    },
+    "shear": {
+     "word": "shear"
+    },
+    "key": {
+     "word": "key"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "exactly": {
+     "word": "exactly"
+    }
+   },
+   "params": {
+    "component": "Chamber",
+    "place": "inside one chamber of the cut-open lock, up close: the spring, the top and bottom tumblers, the brass plug wall and the gap of the shear line, a steel rule beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "row"
+     },
+     {
+      "at": "break",
+      "size": "extreme",
+      "on": "gap"
+     },
+     {
+      "at": "gap",
+      "size": "close",
+      "on": "gap"
+     }
+    ],
+    "moments": [
+     {
+      "at": "now",
+      "do": "breaks",
+      "what": "the ticks on every break brighten"
+     },
+     {
+      "at": "height",
+      "do": "line",
+      "what": "the shear line runs along the row"
+     },
+     {
+      "at": "shear",
+      "do": "lineflash",
+      "what": "the line flares"
+     },
+     {
+      "at": "break",
+      "do": "breaks",
+      "what": "a tick marks each break"
+     },
+     {
+      "at": "key",
+      "do": "keypins",
+      "what": "the bottom tumblers below the line brighten amber"
+     },
+     {
+      "at": "driver",
+      "do": "drivers",
+      "what": "the top tumblers above it brighten cyan"
+     },
+     {
+      "at": "exactly",
+      "do": "align",
+      "what": "every break and the line meet with a click"
+     },
+     {
+      "at": "gap",
+      "do": "gapclear",
+      "what": "the gap runs clear, nothing crossing it"
+     }
+    ],
+    "things": [
+     "the shear line",
+     "the breaks on the line",
+     "amber below, cyan above"
+    ],
+    "tag": "illustration",
+    "shows": "the line runs along the row, amber bottom tumblers below and cyan tops above, and every break clicks onto it so nothing crosses the gap",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Nothing is crossing the gap any more. The plug is free for the first time. So what does turning it actually move?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "free": {
+     "word": "free"
+    },
+    "move": {
+     "word": "move"
+    },
+    "actually": {
+     "word": "actually"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "crossing": {
+     "word": "crossing"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "first": {
+     "word": "first"
+    },
+    "turning": {
+     "word": "turning"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "free",
+      "size": "close",
+      "on": "plug"
+     },
+     {
+      "at": "move",
+      "size": "medium",
+      "on": "back"
+     }
+    ],
+    "moments": [
+     {
+      "at": "actually",
+      "do": "wiggle",
+      "what": "the plug turns a fraction and back"
+     },
+     {
+      "at": "nothing",
+      "do": "gapclear",
+      "what": "the gap runs clear along the whole lock"
+     },
+     {
+      "at": "crossing",
+      "do": "line",
+      "what": "the shear line stays bright"
+     },
+     {
+      "at": "plug",
+      "do": "plug",
+      "what": "the plug brightens"
+     },
+     {
+      "at": "free",
+      "do": "wiggle",
+      "what": "the plug turns a fraction and back, free"
+     },
+     {
+      "at": "first",
+      "do": "lineflash",
+      "what": "the line flares"
+     },
+     {
+      "at": "turning",
+      "do": "peekback",
+      "what": "the camera slides toward the back of the lock"
+     },
+     {
+      "at": "move",
+      "do": "ask",
+      "what": "a question mark rises over the cam at the back"
+     }
+    ],
+    "things": [
+     "the clear gap",
+     "the free plug",
+     "the cam at the back"
+    ],
+    "tag": "illustration",
+    "shows": "the gap runs clear, the plug turns a fraction and back, and a question mark rises over the cam at the lock's back",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "t_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Turn the key, and the plug turns with it. The key pins ride along inside the plug, while the driver pins stay up in the housing.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "housing": {
+     "word": "housing"
+    },
+    "along": {
+     "word": "along"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "key": {
+     "word": "key"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "pins": {
+     "word": "pins"
+    },
+    "ride": {
+     "word": "ride"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "stay": {
+     "word": "stay"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "edge"
+     },
+     {
+      "at": "plug",
+      "size": "close",
+      "on": "cyl"
+     },
+     {
+      "at": "housing",
+      "size": "close",
+      "on": "cyl"
+     }
+    ],
+    "moments": [
+     {
+      "at": "along",
+      "do": "ride",
+      "what": "they swing round inside the plug"
+     },
+     {
+      "at": "turn",
+      "do": "cutaway",
+      "what": "the door's edge opens on the lock inside"
+     },
+     {
+      "at": "key",
+      "do": "ins",
+      "what": "the key is in the door's lock"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the key and plug turn a quarter round"
+     },
+     {
+      "at": "pins",
+      "do": "keypins",
+      "what": "the bottom tumblers brighten amber and swing round with the plug"
+     },
+     {
+      "at": "ride",
+      "do": "ride",
+      "what": "they ride round inside the plug"
+     },
+     {
+      "at": "driver",
+      "do": "drivers",
+      "what": "the top tumblers brighten cyan"
+     },
+     {
+      "at": "stay",
+      "do": "stay",
+      "what": "they stay up in the housing as the plug turns under them"
+     },
+     {
+      "at": "housing",
+      "do": "housing",
+      "what": "the clear housing brightens"
+     }
+    ],
+    "things": [
+     "the front door's cut-open edge",
+     "the turning plug",
+     "the top tumblers left above"
+    ],
+    "tag": "illustration",
+    "shows": "the door's edge opens, the key and plug turn a quarter round carrying the amber bottom tumblers, while the cyan tops stay above in the housing",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "chapter": "The turn",
+    "sign": {
+     "text": "THE TURN",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "t_cam",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At the back of the plug is a small lever called the cam. As the plug turns, the cam swings round with it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "round": {
+     "word": "round"
+    },
+    "back": {
+     "word": "back"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "small": {
+     "word": "small"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "plugn2": {
+     "word": "plug",
+     "nth": 2
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "swings": {
+     "word": "swings"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cam"
+     },
+     {
+      "at": "cam",
+      "size": "close",
+      "on": "cam"
+     },
+     {
+      "at": "round",
+      "size": "medium",
+      "on": "edge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "back",
+      "do": "back",
+      "what": "the camera slides to the back of the cylinder"
+     },
+     {
+      "at": "plug",
+      "do": "plug",
+      "what": "the plug's back end brightens"
+     },
+     {
+      "at": "small",
+      "do": "cam",
+      "what": "the steel cam brightens"
+     },
+     {
+      "at": "lever",
+      "do": "camwiggle",
+      "what": "the cam nudges to and fro"
+     },
+     {
+      "at": "cam",
+      "do": "camname",
+      "what": "the cam's lobe swings into view"
+     },
+     {
+      "at": "plugn2",
+      "do": "turnback",
+      "what": "the plug turns back"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the plug turns again"
+     },
+     {
+      "at": "swings",
+      "do": "camswing",
+      "what": "the cam's lobe sweeps round in a bright arc"
+     }
+    ],
+    "things": [
+     "the back of the cylinder",
+     "the steel cam",
+     "its bright arc"
+    ],
+    "tag": "illustration",
+    "shows": "at the cylinder's back the steel cam nudges, then the plug turns back and round again and the cam's lobe sweeps a bright arc",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "cam",
+      "text": "CAM",
+      "on": "cam"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_bolt",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And what does the cam move? It catches the bolt, the thick steel bar in the edge of the door, and pushes it out into the door frame.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "frame": {
+     "word": "frame"
+    },
+    "bar": {
+     "word": "bar"
+    },
+    "out": {
+     "word": "out"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "catches": {
+     "word": "catches"
+    },
+    "thick": {
+     "word": "thick"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "pushes": {
+     "word": "pushes"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "cam"
+     },
+     {
+      "at": "bolt",
+      "size": "medium",
+      "on": "bolt"
+     },
+     {
+      "at": "frame",
+      "size": "medium",
+      "on": "frame"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bar",
+      "do": "boltpeek",
+      "what": "the bolt edges forward"
+     },
+     {
+      "at": "out",
+      "do": "frame",
+      "what": "the frame beside it brightens"
+     },
+     {
+      "at": "cam",
+      "do": "turnback",
+      "what": "the plug turns back, the cam lobe down"
+     },
+     {
+      "at": "catches",
+      "do": "catch",
+      "what": "the plug turns and the cam's lobe meets the bolt's tail"
+     },
+     {
+      "at": "bolt",
+      "do": "boltlit",
+      "what": "the steel bolt brightens"
+     },
+     {
+      "at": "thick",
+      "do": "boltpeek",
+      "what": "the bolt edges forward"
+     },
+     {
+      "at": "steel",
+      "do": "glint",
+      "what": "light runs along the bolt"
+     },
+     {
+      "at": "edge",
+      "do": "edgelit",
+      "what": "the door's edge plate brightens round the bolt"
+     },
+     {
+      "at": "pushes",
+      "do": "bolt",
+      "what": "the bolt slides out of the door's edge"
+     },
+     {
+      "at": "frame",
+      "do": "frame",
+      "what": "the door frame beside it brightens"
+     }
+    ],
+    "things": [
+     "the cam",
+     "the steel bolt",
+     "the door frame"
+    ],
+    "tag": "illustration",
+    "shows": "the turning cam catches the bolt's tail and pushes the steel bolt out of the door's edge toward the frame",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "t_strike",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The bolt slides into a metal plate in the frame called the strike. Now the door can't swing open, however hard someone pulls.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "strike": {
+     "word": "strike"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "plate": {
+     "word": "plate"
+    },
+    "door": {
+     "word": "door"
+    },
+    "swing": {
+     "word": "swing"
+    },
+    "hard": {
+     "word": "hard"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "frame"
+     },
+     {
+      "at": "strike",
+      "size": "close",
+      "on": "strike"
+     },
+     {
+      "at": "pulls",
+      "size": "medium",
+      "on": "edge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bolt",
+      "do": "bolt",
+      "what": "the bolt slides out"
+     },
+     {
+      "at": "slides",
+      "do": "strikein",
+      "what": "the bolt slides into the frame"
+     },
+     {
+      "at": "plate",
+      "do": "strike",
+      "what": "the strike plate brightens"
+     },
+     {
+      "at": "strike",
+      "do": "strikering",
+      "what": "a ring closes round the strike"
+     },
+     {
+      "at": "door",
+      "do": "doorwide",
+      "what": "the camera pulls out to the whole front door"
+     },
+     {
+      "at": "swing",
+      "do": "pull",
+      "what": "the door jolts against the bolt and stops"
+     },
+     {
+      "at": "hard",
+      "do": "pullhard",
+      "what": "it jolts harder and holds"
+     },
+     {
+      "at": "pulls",
+      "do": "hold",
+      "what": "the bolt holds in the frame, unmoved"
+     }
+    ],
+    "things": [
+     "the bolt in the strike",
+     "the strike plate",
+     "the front door jolting"
+    ],
+    "tag": "illustration",
+    "shows": "the bolt slides into the strike plate in the frame, then the whole door jolts against it twice and holds",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "strike",
+      "text": "STRIKE",
+      "on": "strike"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_outside",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "From outside, all of it hides behind a small brass circle with a slot. The pins, the cam and the bolt all sit inside the thickness of the door.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "circle": {
+     "word": "circle"
+    },
+    "door": {
+     "word": "door"
+    },
+    "small": {
+     "word": "small"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "hides": {
+     "word": "hides"
+    },
+    "brass": {
+     "word": "brass"
+    },
+    "slot": {
+     "word": "slot"
+    },
+    "pins": {
+     "word": "pins"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "thickness": {
+     "word": "thickness"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "door"
+     },
+     {
+      "at": "circle",
+      "size": "close",
+      "on": "face"
+     },
+     {
+      "at": "door",
+      "size": "medium",
+      "on": "edge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "small",
+      "do": "facering",
+      "what": "a ring closes round the brass face"
+     },
+     {
+      "at": "outside",
+      "do": "close",
+      "what": "the door's cut-away edge closes up"
+     },
+     {
+      "at": "hides",
+      "do": "doorwide",
+      "what": "the camera finds the plain outside of the door"
+     },
+     {
+      "at": "brass",
+      "do": "face",
+      "what": "the lock's round brass face brightens"
+     },
+     {
+      "at": "circle",
+      "do": "facering",
+      "what": "a ring closes round it"
+     },
+     {
+      "at": "slot",
+      "do": "slot",
+      "what": "the keyway slot brightens"
+     },
+     {
+      "at": "pins",
+      "do": "cutaway",
+      "what": "the edge slices open again"
+     },
+     {
+      "at": "cam",
+      "do": "cam",
+      "what": "the cam brightens behind the plug"
+     },
+     {
+      "at": "bolt",
+      "do": "boltlit",
+      "what": "the bolt brightens"
+     },
+     {
+      "at": "thickness",
+      "do": "thick",
+      "what": "a bracket spans the door's thickness"
+     }
+    ],
+    "things": [
+     "the door's outside",
+     "the brass lock face and slot",
+     "the door's thickness"
+    ],
+    "tag": "illustration",
+    "shows": "the door closes up to its plain outside with only a brass circle and slot, then its edge slices open again to show the cylinder, cam and bolt inside its thickness",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "t_back",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Turn the key back, and the cam pulls the bolt home. Only when the key is straight again can it slide out.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "again": {
+     "word": "again"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "key": {
+     "word": "key"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "home": {
+     "word": "home"
+    },
+    "slide": {
+     "word": "slide"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "edge"
+     },
+     {
+      "at": "cam",
+      "size": "close",
+      "on": "cam"
+     },
+     {
+      "at": "straight",
+      "size": "close",
+      "on": "cyl"
+     }
+    ],
+    "moments": [
+     {
+      "at": "again",
+      "do": "straight",
+      "what": "the key comes upright"
+     },
+     {
+      "at": "turn",
+      "do": "turnback",
+      "what": "the key turns back"
+     },
+     {
+      "at": "key",
+      "do": "keylit",
+      "what": "the key's bow brightens"
+     },
+     {
+      "at": "cam",
+      "do": "camswing",
+      "what": "the cam sweeps back"
+     },
+     {
+      "at": "pulls",
+      "do": "boltback",
+      "what": "the bolt slides back into the door"
+     },
+     {
+      "at": "home",
+      "do": "home",
+      "what": "the bolt settles inside the edge"
+     },
+     {
+      "at": "straight",
+      "do": "straight",
+      "what": "the key comes upright, the plug back to its start"
+     },
+     {
+      "at": "slide",
+      "do": "keyout",
+      "what": "the key slides out of the lock"
+     }
+    ],
+    "things": [
+     "the key turning back",
+     "the bolt sliding home",
+     "the key sliding out"
+    ],
+    "tag": "illustration",
+    "shows": "the key turns back, the cam pulls the bolt home into the door, and with the key upright again it slides out",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "t_reset",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why straight? Only then do the holes in plug and housing line up, and the springs snap every driver pin back down, locking the plug again.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "springs": {
+     "word": "springs"
+    },
+    "plugn2": {
+     "word": "plug",
+     "nth": 2
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "housing": {
+     "word": "housing"
+    },
+    "line": {
+     "word": "line"
+    },
+    "snap": {
+     "word": "snap"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "locking": {
+     "word": "locking"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "springs",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "plugn2",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "straight",
+      "do": "turnshow",
+      "what": "the plug turns a quarter round in the clear lock, tops riding on its surface"
+     },
+     {
+      "at": "holes",
+      "do": "turnhome",
+      "what": "the plug turns back until its chambers face up"
+     },
+     {
+      "at": "plug",
+      "do": "holes",
+      "what": "the plug's chambers brighten"
+     },
+     {
+      "at": "housing",
+      "do": "housing",
+      "what": "the housing's chambers brighten above them"
+     },
+     {
+      "at": "line",
+      "do": "holesline",
+      "what": "the two halves of each chamber line up"
+     },
+     {
+      "at": "springs",
+      "do": "springs",
+      "what": "the springs stretch"
+     },
+     {
+      "at": "snap",
+      "do": "snapdown",
+      "what": "the key slides out and every stack snaps down"
+     },
+     {
+      "at": "driver",
+      "do": "drivers",
+      "what": "the top tumblers brighten cyan across the line"
+     },
+     {
+      "at": "locking",
+      "do": "red",
+      "what": "they flash red where they cross"
+     },
+     {
+      "at": "again",
+      "do": "stuck",
+      "what": "the plug twitches and stops dead"
+     }
+    ],
+    "things": [
+     "the clear lock",
+     "chambers lining up",
+     "the stacks snapping down"
+    ],
+    "tag": "illustration",
+    "shows": "the plug turns back until its chambers line up with the housing's, the key slides out and the springs snap every stack down across the line, locking it",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So the right key turns it. But almost every key on Earth is the wrong one. What do they do inside?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "one": {
+     "word": "one"
+    },
+    "right": {
+     "word": "right"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "earth": {
+     "word": "earth"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "wrong",
+      "size": "close",
+      "on": "key"
+     },
+     {
+      "at": "inside",
+      "size": "close",
+      "on": "pins"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "do": "wrongkey",
+      "what": "the red-handled key swings up in front of the keyway"
+     },
+     {
+      "at": "right",
+      "do": "slidein",
+      "what": "the right key slides in"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the plug turns"
+     },
+     {
+      "at": "almost",
+      "do": "turnhome",
+      "what": "the plug turns back"
+     },
+     {
+      "at": "earth",
+      "do": "keyout",
+      "what": "the key slides out"
+     },
+     {
+      "at": "wrong",
+      "do": "wrongkey",
+      "what": "a red-handled key swings up in front of the keyway"
+     },
+     {
+      "at": "inside",
+      "do": "ask",
+      "what": "a question mark rises over the stacks"
+     }
+    ],
+    "things": [
+     "the right key",
+     "a red-handled wrong key",
+     "a question mark"
+    ],
+    "tag": "illustration",
+    "shows": "the right key slides in and turns, then slides out and a red-handled key swings up with a question mark over the stacks",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "w_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Here's a key from a different door. It fits into the slot just fine, and its pins still rise and fall as it slides in.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fits": {
+     "word": "fits"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "key": {
+     "word": "key"
+    },
+    "different": {
+     "word": "different"
+    },
+    "door": {
+     "word": "door"
+    },
+    "slot": {
+     "word": "slot"
+    },
+    "fine": {
+     "word": "fine"
+    },
+    "rise": {
+     "word": "rise"
+    },
+    "fall": {
+     "word": "fall"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "fits",
+      "size": "close",
+      "on": "lock"
+     },
+     {
+      "at": "slides",
+      "size": "close",
+      "on": "pins"
+     }
+    ],
+    "moments": [
+     {
+      "at": "key",
+      "do": "pick",
+      "what": "a red-handled key lifts off its hook on the key wall"
+     },
+     {
+      "at": "different",
+      "do": "fly",
+      "what": "it floats over to the clear lock"
+     },
+     {
+      "at": "door",
+      "do": "door",
+      "what": "a small door sign on its tag swings"
+     },
+     {
+      "at": "fits",
+      "do": "front",
+      "what": "it lines up with the keyway"
+     },
+     {
+      "at": "slot",
+      "do": "slot",
+      "what": "the keyway's outline brightens"
+     },
+     {
+      "at": "fine",
+      "do": "halfin",
+      "what": "the key slides halfway in"
+     },
+     {
+      "at": "rise",
+      "do": "bob",
+      "what": "the stacks bob up over its cuts"
+     },
+     {
+      "at": "fall",
+      "do": "springs",
+      "what": "the springs push them back down"
+     },
+     {
+      "at": "slides",
+      "do": "slidein",
+      "what": "the key slides all the way in"
+     }
+    ],
+    "things": [
+     "the key wall",
+     "the red-handled key",
+     "the clear lock"
+    ],
+    "tag": "illustration",
+    "shows": "a red-handled key lifts off the key wall, floats to the clear lock and slides in, the stacks bobbing over its cuts like before",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "chapter": "The wrong key",
+    "sign": {
+     "text": "THE WRONG KEY",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "w_high",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But one cut is too shallow. It lifts its key pin too far, and that key pin now pokes up across the shear line.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "shallow": {
+     "word": "shallow"
+    },
+    "line": {
+     "word": "line"
+    },
+    "too": {
+     "word": "too"
+    },
+    "now": {
+     "word": "now"
+    },
+    "one": {
+     "word": "one"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "far": {
+     "word": "far"
+    },
+    "pokes": {
+     "word": "pokes"
+    },
+    "across": {
+     "word": "across"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "shallow",
+      "size": "extreme",
+      "on": "sa"
+     },
+     {
+      "at": "line",
+      "size": "close",
+      "on": "sa"
+     }
+    ],
+    "moments": [
+     {
+      "at": "too",
+      "do": "saup",
+      "what": "the bottom tumbler rises past the line"
+     },
+     {
+      "at": "now",
+      "do": "saring",
+      "what": "a red ring closes round the crossing"
+     },
+     {
+      "at": "one",
+      "do": "cutlit",
+      "what": "one cut on the key brightens"
+     },
+     {
+      "at": "shallow",
+      "do": "sa",
+      "what": "its stack is pushed up too far"
+     },
+     {
+      "at": "lifts",
+      "do": "saup",
+      "what": "the brass bottom tumbler rises past the line"
+     },
+     {
+      "at": "far",
+      "do": "line",
+      "what": "the shear line appears"
+     },
+     {
+      "at": "pokes",
+      "do": "sared",
+      "what": "the bottom tumbler turns red where it pokes across"
+     },
+     {
+      "at": "across",
+      "do": "saring",
+      "what": "a red ring closes round the crossing"
+     },
+     {
+      "at": "line",
+      "do": "lineflash",
+      "what": "the line flares"
+     }
+    ],
+    "things": [
+     "one shallow cut",
+     "a bottom tumbler poking up",
+     "the shear line"
+    ],
+    "tag": "illustration",
+    "shows": "one shallow cut pushes its brass bottom tumbler up past the bright line, and it turns red where it pokes across",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "w_low",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Now the opposite problem. Another cut is too deep. Its key pin sinks, and the driver pin above it follows down, half in the plug again.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "above": {
+     "word": "above"
+    },
+    "again": {
+     "word": "again"
+    },
+    "another": {
+     "word": "another"
+    },
+    "sinks": {
+     "word": "sinks"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "follows": {
+     "word": "follows"
+    },
+    "half": {
+     "word": "half"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "deep",
+      "size": "extreme",
+      "on": "sc"
+     },
+     {
+      "at": "plug",
+      "size": "close",
+      "on": "sc"
+     }
+    ],
+    "moments": [
+     {
+      "at": "above",
+      "do": "follow",
+      "what": "the spring pushes the top tumbler down after it"
+     },
+     {
+      "at": "again",
+      "do": "scring",
+      "what": "a red ring closes round it"
+     },
+     {
+      "at": "another",
+      "do": "cutlitb",
+      "what": "another cut brightens further along"
+     },
+     {
+      "at": "deep",
+      "do": "sc",
+      "what": "its stack sinks low"
+     },
+     {
+      "at": "sinks",
+      "do": "scdown",
+      "what": "the bottom tumbler drops into the deep cut"
+     },
+     {
+      "at": "driver",
+      "do": "drivers",
+      "what": "the top tumbler above it brightens"
+     },
+     {
+      "at": "follows",
+      "do": "follow",
+      "what": "the spring pushes the top tumbler down after it"
+     },
+     {
+      "at": "half",
+      "do": "scred",
+      "what": "the top tumbler turns red where it crosses the line"
+     },
+     {
+      "at": "plug",
+      "do": "scring",
+      "what": "a red ring closes round it"
+     }
+    ],
+    "things": [
+     "one deep cut",
+     "a top tumbler pushed down across the line",
+     "the red ring"
+    ],
+    "tag": "illustration",
+    "shows": "a deep cut lets its bottom tumbler sink, the spring pushes the top tumbler after it across the line, and it turns red",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "w_stuck",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Try to turn it, and the plug moves a tiny bit and stops hard. A single pin in the wrong place is enough to hold it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "try": {
+     "word": "try"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "moves": {
+     "word": "moves"
+    },
+    "single": {
+     "word": "single"
+    },
+    "wrong": {
+     "word": "wrong"
+    },
+    "enough": {
+     "word": "enough"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "stops",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "hold",
+      "size": "close",
+      "on": "sc"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tiny",
+      "do": "shake",
+      "what": "it rattles again"
+     },
+     {
+      "at": "try",
+      "do": "lamp",
+      "what": "the red warning lamp comes on"
+     },
+     {
+      "at": "turn",
+      "do": "stuck",
+      "what": "the plug turns a hair and stops"
+     },
+     {
+      "at": "moves",
+      "do": "shake",
+      "what": "it rattles"
+     },
+     {
+      "at": "stops",
+      "do": "thud",
+      "what": "it jams hard with a jolt"
+     },
+     {
+      "at": "single",
+      "do": "saclear",
+      "what": "the first wrong stack drops back to its right height"
+     },
+     {
+      "at": "wrong",
+      "do": "scred",
+      "what": "the last red top tumbler stays across the line"
+     },
+     {
+      "at": "enough",
+      "do": "stuckb",
+      "what": "the plug tries again and stops"
+     },
+     {
+      "at": "hold",
+      "do": "scring",
+      "what": "a red ring closes round the one crossing"
+     }
+    ],
+    "things": [
+     "the red warning lamp",
+     "the plug jamming",
+     "one red tumbler holding it"
+    ],
+    "tag": "illustration",
+    "shows": "the plug turns a hair and jams; even with the first stack fixed, the one red tumbler still across the line stops it again",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "w_many",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why lock makers vary the cuts from one key to the next. Each stack can take several lengths, and every new mix makes a different key.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lengths": {
+     "word": "lengths"
+    },
+    "key": {
+     "word": "key"
+    },
+    "take": {
+     "word": "take"
+    },
+    "vary": {
+     "word": "vary"
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "next": {
+     "word": "next"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "several": {
+     "word": "several"
+    },
+    "mix": {
+     "word": "mix"
+    },
+    "different": {
+     "word": "different"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "lengths",
+      "size": "close",
+      "on": "lock"
+     },
+     {
+      "at": "key",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "take",
+      "do": "ladderlit",
+      "what": "each rung of the ladder brightens in turn"
+     },
+     {
+      "at": "vary",
+      "do": "wallsweep",
+      "what": "a sweep of light runs along the key wall"
+     },
+     {
+      "at": "cuts",
+      "do": "cutsmorph",
+      "what": "the key's cuts shift up and down"
+     },
+     {
+      "at": "next",
+      "do": "swap",
+      "what": "the key in the lock swaps for another"
+     },
+     {
+      "at": "stack",
+      "do": "sz",
+      "what": "one stack rises and falls through its heights"
+     },
+     {
+      "at": "several",
+      "do": "ladder",
+      "what": "a ladder of bottom tumblers of each length stands beside it"
+     },
+     {
+      "at": "lengths",
+      "do": "ladderlit",
+      "what": "each rung of the ladder brightens in turn"
+     },
+     {
+      "at": "mix",
+      "do": "shuffle",
+      "what": "the stacks in the lock shuffle to new heights"
+     },
+     {
+      "at": "different",
+      "do": "newkey",
+      "what": "a new key drops onto the wall with its own cuts"
+     }
+    ],
+    "things": [
+     "the key wall",
+     "a ladder of tumbler lengths",
+     "shuffling stacks"
+    ],
+    "tag": "illustration",
+    "shows": "along the key wall the key's cuts shift, a ladder of tumbler lengths stands beside the lock, the stacks shuffle to new heights and a new key drops onto the wall",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "w_lines",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A neighbour's key can look almost the same as yours. Inside, a single different cut leaves a pin across the line, and their key stays stuck.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "stuck": {
+     "word": "stuck"
+    },
+    "key": {
+     "word": "key"
+    },
+    "look": {
+     "word": "look"
+    },
+    "same": {
+     "word": "same"
+    },
+    "yours": {
+     "word": "yours"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "stays": {
+     "word": "stays"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "keys"
+     },
+     {
+      "at": "inside",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "stuck",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "key",
+      "do": "pair",
+      "what": "two keys hang side by side on the wall"
+     },
+     {
+      "at": "look",
+      "do": "overlay",
+      "what": "they slide together and overlap"
+     },
+     {
+      "at": "same",
+      "do": "match",
+      "what": "their cuts line up all but one"
+     },
+     {
+      "at": "yours",
+      "do": "odd",
+      "what": "the one cut that differs brightens red"
+     },
+     {
+      "at": "inside",
+      "do": "slidein",
+      "what": "the neighbour's key slides into the lock"
+     },
+     {
+      "at": "cut",
+      "do": "sc",
+      "what": "one stack sits too low"
+     },
+     {
+      "at": "leaves",
+      "do": "scred",
+      "what": "its top tumbler crosses the line in red"
+     },
+     {
+      "at": "stays",
+      "do": "stuck",
+      "what": "the plug tries to turn and stops"
+     },
+     {
+      "at": "stuck",
+      "do": "lamp",
+      "what": "the red lamp comes on"
+     }
+    ],
+    "things": [
+     "two nearly matching keys",
+     "the one different cut",
+     "the stuck plug"
+    ],
+    "tag": "illustration",
+    "shows": "two keys overlap, their cuts matching all but one; that key slides into the lock, one top tumbler crosses the line in red and the plug won't turn",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "This whole idea, pins that drop into a bolt until a key lifts them, is far older than your door. How old?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "old": {
+     "word": "old"
+    },
+    "idea": {
+     "word": "idea"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "older": {
+     "word": "older"
+    },
+    "door": {
+     "word": "door"
+    }
+   },
+   "params": {
+    "component": "Wrong",
+    "place": "a hardware store's key wall at night: a pegboard of hanging keys beside the clear cut-open lock on a stand, a red warning lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "bolt",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "old",
+      "size": "wide",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "idea",
+      "do": "drop",
+      "what": "the stacks drop down onto the ghost bar"
+     },
+     {
+      "at": "whole",
+      "do": "keyout",
+      "what": "the key slides out"
+     },
+     {
+      "at": "drop",
+      "do": "drop",
+      "what": "the stacks drop down"
+     },
+     {
+      "at": "bolt",
+      "do": "boltghost",
+      "what": "a ghost bar slides under them"
+     },
+     {
+      "at": "lifts",
+      "do": "slidein",
+      "what": "the right key slides in and lifts them"
+     },
+     {
+      "at": "older",
+      "do": "sand",
+      "what": "warm sand-coloured light washes over the wall"
+     },
+     {
+      "at": "door",
+      "do": "fade",
+      "what": "the key wall dims"
+     },
+     {
+      "at": "old",
+      "do": "ask",
+      "what": "a question mark rises"
+     }
+    ],
+    "things": [
+     "the stacks dropping",
+     "a ghost bar",
+     "warm sand light"
+    ],
+    "tag": "illustration",
+    "shows": "the stacks drop onto a ghost bar, the right key lifts them, and warm sand-coloured light washes over the wall with a question mark",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "e_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "About {fact6} years ago, in ancient Egypt, doors were held shut by a wooden bolt. Wooden pegs dropped from above into holes in the bolt.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "doors": {
+     "word": "doors"
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "ago": {
+     "word": "ago"
+    },
+    "ancient": {
+     "word": "ancient"
+    },
+    "egypt": {
+     "word": "egypt"
+    },
+    "held": {
+     "word": "held"
+    },
+    "wooden": {
+     "word": "wooden"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "above": {
+     "word": "above"
+    }
+   },
+   "params": {
+    "component": "Egypt",
+    "place": "an ancient Egyptian doorway in bright sun: a mud-brick wall, a wooden door, a heavy wooden bolt across it and a wooden lock box above, a wooden key with pegs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "door"
+     },
+     {
+      "at": "bolt",
+      "size": "medium",
+      "on": "bolt"
+     },
+     {
+      "at": "holes",
+      "size": "close",
+      "on": "box"
+     }
+    ],
+    "moments": [
+     {
+      "at": "doors",
+      "do": "door",
+      "what": "the wooden door swings shut"
+     },
+     {
+      "at": "shut",
+      "do": "boltin",
+      "what": "the heavy wooden bolt slides across it"
+     },
+     {
+      "at": "ago",
+      "do": "sun",
+      "what": "sunlight sweeps across the mud-brick wall"
+     },
+     {
+      "at": "ancient",
+      "do": "dust",
+      "what": "dust drifts in the light"
+     },
+     {
+      "at": "egypt",
+      "do": "door",
+      "what": "the wooden door swings shut"
+     },
+     {
+      "at": "held",
+      "do": "boltin",
+      "what": "the heavy wooden bolt slides across it"
+     },
+     {
+      "at": "wooden",
+      "do": "box",
+      "what": "the wooden lock box above it comes into view"
+     },
+     {
+      "at": "dropped",
+      "do": "pegs",
+      "what": "wooden pegs fall from the box into the bolt"
+     },
+     {
+      "at": "above",
+      "do": "pegsettle",
+      "what": "the pegs settle, each in its hole"
+     },
+     {
+      "at": "holes",
+      "do": "holes",
+      "what": "the holes in the bolt show through a cut in the box"
+     }
+    ],
+    "things": [
+     "the mud-brick doorway",
+     "the wooden bolt",
+     "pegs dropping from the box"
+    ],
+    "tag": "illustration",
+    "shows": "in bright sun a wooden door swings shut, a heavy bolt slides across and wooden pegs drop from the box above into holes in the bolt",
+    "ref": "Lemelson Center, MIT: the pin-tumbler idea used in ancient Egypt about four thousand years ago (wooden bolt, pins dropping from above, a wooden key with pegs lifting them)",
+    "labels": [
+     {
+      "at": "egypt",
+      "text": "years ago",
+      "on": "door",
+      "fig": "ago"
+     }
+    ],
+    "fig": {
+     "ago": "{fact6}"
+    },
+    "chapter": "The old locks",
+    "sign": {
+     "text": "THE OLD LOCKS",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "e_key",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the key? A long piece of wood with pegs on it. Pushed in under the bolt and lifted, its pegs raised every pin out of the way.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "way": {
+     "word": "way"
+    },
+    "piece": {
+     "word": "piece"
+    },
+    "key": {
+     "word": "key"
+    },
+    "long": {
+     "word": "long"
+    },
+    "wood": {
+     "word": "wood"
+    },
+    "pegs": {
+     "word": "pegs"
+    },
+    "pushed": {
+     "word": "pushed"
+    },
+    "lifted": {
+     "word": "lifted"
+    },
+    "raised": {
+     "word": "raised"
+    }
+   },
+   "params": {
+    "component": "Egypt",
+    "place": "an ancient Egyptian doorway in bright sun: a mud-brick wall, a wooden door, a heavy wooden bolt across it and a wooden lock box above, a wooden key with pegs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "key"
+     },
+     {
+      "at": "bolt",
+      "size": "close",
+      "on": "box"
+     },
+     {
+      "at": "way",
+      "size": "close",
+      "on": "box"
+     }
+    ],
+    "moments": [
+     {
+      "at": "piece",
+      "do": "keyturn",
+      "what": "the key turns to show its pegs"
+     },
+     {
+      "at": "key",
+      "do": "keyshow",
+      "what": "a long wooden key rises beside the door"
+     },
+     {
+      "at": "long",
+      "do": "keyturn",
+      "what": "it turns to show its row of pegs"
+     },
+     {
+      "at": "wood",
+      "do": "grain",
+      "what": "its wood grain catches the sun"
+     },
+     {
+      "at": "pegs",
+      "do": "keypegs",
+      "what": "the pegs on the key brighten"
+     },
+     {
+      "at": "pushed",
+      "do": "keyin",
+      "what": "the key slides into the hollow of the bolt"
+     },
+     {
+      "at": "bolt",
+      "do": "under",
+      "what": "it lines up under the dropped pegs"
+     },
+     {
+      "at": "lifted",
+      "do": "lift",
+      "what": "the key lifts and its pegs push the locking pegs up"
+     },
+     {
+      "at": "raised",
+      "do": "raise",
+      "what": "the locking pegs rise out of the bolt into the box"
+     },
+     {
+      "at": "way",
+      "do": "clear",
+      "what": "the bolt's holes stand empty"
+     }
+    ],
+    "things": [
+     "the wooden key with pegs",
+     "the key in the bolt",
+     "the locking pegs lifted"
+    ],
+    "tag": "illustration",
+    "shows": "a long wooden key with pegs slides into the bolt's hollow, lifts, and pushes every locking peg up out of the bolt into the box",
+    "ref": "Lemelson Center, MIT: the pin-tumbler idea used in ancient Egypt about four thousand years ago (wooden bolt, pins dropping from above, a wooden key with pegs lifting them)"
+   }
+  },
+  {
+   "id": "e_match",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each peg sat in its own hole, so only a key with pegs in the matching places could lift them all at once, just like the cuts on yours.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "key": {
+     "word": "key"
+    },
+    "yours": {
+     "word": "yours"
+    },
+    "sat": {
+     "word": "sat"
+    },
+    "all": {
+     "word": "all"
+    },
+    "each": {
+     "word": "each"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "matching": {
+     "word": "matching"
+    },
+    "places": {
+     "word": "places"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "once": {
+     "word": "once"
+    },
+    "cuts": {
+     "word": "cuts"
+    }
+   },
+   "params": {
+    "component": "Egypt",
+    "place": "an ancient Egyptian doorway in bright sun: a mud-brick wall, a wooden door, a heavy wooden bolt across it and a wooden lock box above, a wooden key with pegs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "box"
+     },
+     {
+      "at": "key",
+      "size": "medium",
+      "on": "key"
+     },
+     {
+      "at": "yours",
+      "size": "close",
+      "on": "box"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sat",
+      "do": "pegsettle",
+      "what": "the pegs settle in their holes"
+     },
+     {
+      "at": "all",
+      "do": "raise",
+      "what": "every peg rises out of the bolt"
+     },
+     {
+      "at": "each",
+      "do": "pegs",
+      "what": "the locking pegs drop into the bolt"
+     },
+     {
+      "at": "hole",
+      "do": "holes",
+      "what": "the holes in the bolt show through a cut in the box"
+     },
+     {
+      "at": "key",
+      "do": "wrongwood",
+      "what": "a second wooden key with its pegs in other places slides in"
+     },
+     {
+      "at": "matching",
+      "do": "wronglift",
+      "what": "it lifts and only some pegs rise; the bolt stays"
+     },
+     {
+      "at": "places",
+      "do": "wrongout",
+      "what": "it slides back out"
+     },
+     {
+      "at": "lift",
+      "do": "keyin",
+      "what": "the right wooden key slides in"
+     },
+     {
+      "at": "once",
+      "do": "lift",
+      "what": "it lifts every peg at once"
+     },
+     {
+      "at": "cuts",
+      "do": "ghostlock",
+      "what": "a ghost of the modern key's cuts floats up beside the box"
+     }
+    ],
+    "things": [
+     "the locking pegs in their holes",
+     "a wrong wooden key",
+     "the right wooden key"
+    ],
+    "tag": "illustration",
+    "shows": "a wooden key with its pegs in other places lifts only some pegs and the bolt stays; the right key slides in and lifts every peg at once",
+    "ref": "Lemelson Center, MIT: the pin-tumbler idea used in ancient Egypt about four thousand years ago (wooden bolt, pins dropping from above, a wooden key with pegs lifting them)"
+   }
+  },
+  {
+   "id": "e_slide",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "With every pin clear, the bolt could slide back, and the door opened. The same idea as your lock: pins block, the right key lifts them.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "door": {
+     "word": "door"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "every": {
+     "word": "every"
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "slide": {
+     "word": "slide"
+    },
+    "same": {
+     "word": "same"
+    },
+    "idea": {
+     "word": "idea"
+    },
+    "block": {
+     "word": "block"
+    },
+    "right": {
+     "word": "right"
+    }
+   },
+   "params": {
+    "component": "Egypt",
+    "place": "an ancient Egyptian doorway in bright sun: a mud-brick wall, a wooden door, a heavy wooden bolt across it and a wooden lock box above, a wooden key with pegs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bolt"
+     },
+     {
+      "at": "door",
+      "size": "wide",
+      "on": "door"
+     },
+     {
+      "at": "lifts",
+      "size": "medium",
+      "on": "bolt"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "do": "clear",
+      "what": "the bolt's holes stand empty"
+     },
+     {
+      "at": "bolt",
+      "do": "boltback",
+      "what": "the key pulls the bolt back"
+     },
+     {
+      "at": "slide",
+      "do": "boltslide",
+      "what": "the bolt slides out of its keeper"
+     },
+     {
+      "at": "door",
+      "do": "open",
+      "what": "the door swings open into the light"
+     },
+     {
+      "at": "same",
+      "do": "ghostlock",
+      "what": "a ghost of the modern lock floats up beside the door"
+     },
+     {
+      "at": "idea",
+      "do": "pair",
+      "what": "the wooden bolt and the ghost lock line up side by side"
+     },
+     {
+      "at": "block",
+      "do": "block",
+      "what": "the pegs drop and the bolt locks again"
+     },
+     {
+      "at": "right",
+      "do": "keyin",
+      "what": "the wooden key slides back in"
+     },
+     {
+      "at": "lifts",
+      "do": "lift",
+      "what": "it lifts the pegs once more"
+     }
+    ],
+    "things": [
+     "the bolt sliding back",
+     "the door opening",
+     "a ghost of the modern lock"
+    ],
+    "tag": "illustration",
+    "shows": "with the pegs lifted the bolt slides back and the door swings open; a ghost of the modern lock rises beside it as pegs drop and lift again",
+    "ref": "Lemelson Center, MIT: the pin-tumbler idea used in ancient Egypt about four thousand years ago (wooden bolt, pins dropping from above, a wooden key with pegs lifting them)"
+   }
+  },
+  {
+   "id": "e_big",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But those keys were big and heavy, and the pegs worked from above, in a wooden box. Shrinking the idea took a very long time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "box": {
+     "word": "box"
+    },
+    "shrinking": {
+     "word": "shrinking"
+    },
+    "keys": {
+     "word": "keys"
+    },
+    "big": {
+     "word": "big"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "pegs": {
+     "word": "pegs"
+    },
+    "above": {
+     "word": "above"
+    },
+    "long": {
+     "word": "long"
+    },
+    "idea": {
+     "word": "idea"
+    }
+   },
+   "params": {
+    "component": "Egypt",
+    "place": "an ancient Egyptian doorway in bright sun: a mud-brick wall, a wooden door, a heavy wooden bolt across it and a wooden lock box above, a wooden key with pegs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "key"
+     },
+     {
+      "at": "box",
+      "size": "close",
+      "on": "box"
+     },
+     {
+      "at": "shrinking",
+      "size": "medium",
+      "on": "key"
+     }
+    ],
+    "moments": [
+     {
+      "at": "keys",
+      "do": "keyshow",
+      "what": "the wooden key lifts out"
+     },
+     {
+      "at": "big",
+      "do": "big",
+      "what": "the key grows next to a hand-sized ghost key"
+     },
+     {
+      "at": "heavy",
+      "do": "heavy",
+      "what": "the key dips under its weight"
+     },
+     {
+      "at": "pegs",
+      "do": "pegs",
+      "what": "the pegs drop into the bolt"
+     },
+     {
+      "at": "above",
+      "do": "pegsettle",
+      "what": "they settle from above"
+     },
+     {
+      "at": "box",
+      "do": "box",
+      "what": "the box above the door brightens"
+     },
+     {
+      "at": "long",
+      "do": "sunset",
+      "what": "the sun slides lower and turns gold"
+     },
+     {
+      "at": "shrinking",
+      "do": "shrink",
+      "what": "the wooden key shrinks toward a small metal key"
+     },
+     {
+      "at": "idea",
+      "do": "metal",
+      "what": "it turns to bright steel"
+     }
+    ],
+    "things": [
+     "the big wooden key",
+     "a small ghost key",
+     "the key shrinking into steel"
+    ],
+    "tag": "illustration",
+    "shows": "the big wooden key dips under its weight next to a small ghost key, the pegs drop from the box above, the sun sinks and the key shrinks into a small steel one",
+    "ref": "Lemelson Center, MIT: the pin-tumbler idea used in ancient Egypt about four thousand years ago (wooden bolt, pins dropping from above, a wooden key with pegs lifting them)"
+   }
+  },
+  {
+   "id": "y_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The man who did it was Linus Yale Junior, born in {fact4}, the son of a lock maker. By {fact5} he had built a lock for bank vaults.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "vaults": {
+     "word": "vaults"
+    },
+    "did": {
+     "word": "did"
+    },
+    "man": {
+     "word": "man"
+    },
+    "linus": {
+     "word": "linus"
+    },
+    "yale": {
+     "word": "yale"
+    },
+    "son": {
+     "word": "son"
+    },
+    "maker": {
+     "word": "maker"
+    },
+    "built": {
+     "word": "built"
+    },
+    "bank": {
+     "word": "bank"
+    },
+    "born": {
+     "word": "born"
+    }
+   },
+   "params": {
+    "component": "Yale",
+    "place": "a lock maker's workshop in New England in the 1860s: a wooden workbench by a window, an oil lamp, a patent drawing pinned to a board, a round grooved key and a thin flat key",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "bench"
+     },
+     {
+      "at": "lock",
+      "size": "medium",
+      "on": "vault"
+     },
+     {
+      "at": "vaults",
+      "size": "medium",
+      "on": "vault"
+     }
+    ],
+    "moments": [
+     {
+      "at": "did",
+      "do": "lamp",
+      "what": "the oil lamp flares"
+     },
+     {
+      "at": "vaults",
+      "do": "bolts",
+      "what": "the vault door's bolts slide out"
+     },
+     {
+      "at": "man",
+      "do": "lamp",
+      "what": "the oil lamp on the workbench flares up"
+     },
+     {
+      "at": "linus",
+      "do": "portrait",
+      "what": "a framed engraving-style portrait swings up on the wall"
+     },
+     {
+      "at": "yale",
+      "do": "nameplate",
+      "what": "a brass name plate under it brightens"
+     },
+     {
+      "at": "son",
+      "do": "tools",
+      "what": "old lock-making tools roll out on the bench"
+     },
+     {
+      "at": "maker",
+      "do": "file",
+      "what": "a file rasps along a brass part"
+     },
+     {
+      "at": "built",
+      "do": "vault",
+      "what": "a heavy vault door rolls in behind the bench"
+     },
+     {
+      "at": "lock",
+      "do": "dial",
+      "what": "its round dial spins"
+     },
+     {
+      "at": "bank",
+      "do": "bolts",
+      "what": "the vault door's bolts slide out"
+     }
+    ],
+    "things": [
+     "the workshop bench",
+     "a framed portrait",
+     "a bank vault door with a dial"
+    ],
+    "tag": "illustration",
+    "shows": "in a lamplit workshop a framed portrait swings up over a name plate, tools roll out on the bench and a vault door rolls in, its dial spinning and bolts sliding out",
+    "ref": "Google Patents US 31,278 (spring-loaded pin pairs, grooved round key) and US 48,475 (thin flat steel key in a narrow slit through the cylinder); Lemelson Center, MIT, Linus Yale Jr.",
+    "labels": [
+     {
+      "at": "born",
+      "text": "born",
+      "on": "portrait",
+      "fig": "born"
+     },
+     {
+      "at": "built",
+      "text": "bank lock",
+      "on": "vault",
+      "fig": "bank"
+     }
+    ],
+    "fig": {
+     "born": "{fact4}",
+     "bank": "{fact5}"
+    },
+    "chapter": "The flat key",
+    "sign": {
+     "text": "THE FLAT KEY",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "y_patent",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "In {fact1}, he patented a cylinder lock with pairs of pins pressed down by springs, opened by a round key with grooves along it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cylinder": {
+     "word": "cylinder"
+    },
+    "grooves": {
+     "word": "grooves"
+    },
+    "patented": {
+     "word": "patented"
+    },
+    "springs": {
+     "word": "springs"
+    },
+    "pairs": {
+     "word": "pairs"
+    },
+    "opened": {
+     "word": "opened"
+    },
+    "round": {
+     "word": "round"
+    },
+    "along": {
+     "word": "along"
+    }
+   },
+   "params": {
+    "component": "Yale",
+    "place": "a lock maker's workshop in New England in the 1860s: a wooden workbench by a window, an oil lamp, a patent drawing pinned to a board, a round grooved key and a thin flat key",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "patent"
+     },
+     {
+      "at": "cylinder",
+      "size": "close",
+      "on": "round"
+     },
+     {
+      "at": "grooves",
+      "size": "close",
+      "on": "round"
+     }
+    ],
+    "moments": [
+     {
+      "at": "patented",
+      "do": "patent",
+      "what": "a patent drawing unrolls on the board"
+     },
+     {
+      "at": "cylinder",
+      "do": "cyl",
+      "what": "a brass cylinder lock rises on the bench"
+     },
+     {
+      "at": "springs",
+      "do": "springs",
+      "what": "springs bob inside its cut-open side"
+     },
+     {
+      "at": "pairs",
+      "do": "pairs",
+      "what": "pairs of tumblers rise and fall in it"
+     },
+     {
+      "at": "opened",
+      "do": "roundkey",
+      "what": "a round key rises beside it"
+     },
+     {
+      "at": "round",
+      "do": "roundspin",
+      "what": "the round key spins slowly"
+     },
+     {
+      "at": "grooves",
+      "do": "grooves",
+      "what": "the grooves along it catch the lamplight"
+     },
+     {
+      "at": "along",
+      "do": "roundin",
+      "what": "the round key slides into the cylinder"
+     }
+    ],
+    "things": [
+     "the patent drawing",
+     "the round grooved key",
+     "the brass cylinder"
+    ],
+    "tag": "illustration",
+    "shows": "a patent drawing unrolls, a brass cylinder rises with pairs of tumblers bobbing on springs, and a round grooved key spins and slides into it",
+    "ref": "Google Patents US 31,278 (spring-loaded pin pairs, grooved round key) and US 48,475 (thin flat steel key in a narrow slit through the cylinder); Lemelson Center, MIT, Linus Yale Jr.",
+    "labels": [
+     {
+      "at": "patented",
+      "text": "patent",
+      "on": "patent",
+      "fig": "ypat"
+     }
+    ],
+    "fig": {
+     "ypat": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "y_flat",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What changed next? In {fact2} came the change you carry today: a thin, flat steel key, slid into a narrow slot cut through the cylinder.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "cylinder": {
+     "word": "cylinder"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "changed": {
+     "word": "changed"
+    },
+    "change": {
+     "word": "change"
+    },
+    "carry": {
+     "word": "carry"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "slid": {
+     "word": "slid"
+    },
+    "narrow": {
+     "word": "narrow"
+    }
+   },
+   "params": {
+    "component": "Yale",
+    "place": "a lock maker's workshop in New England in the 1860s: a wooden workbench by a window, an oil lamp, a patent drawing pinned to a board, a round grooved key and a thin flat key",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "round"
+     },
+     {
+      "at": "flat",
+      "size": "close",
+      "on": "flat"
+     },
+     {
+      "at": "cylinder",
+      "size": "close",
+      "on": "flat"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steel",
+      "do": "flatlit",
+      "what": "the flat key brightens"
+     },
+     {
+      "at": "changed",
+      "do": "roundout",
+      "what": "the round key slides out and sets down"
+     },
+     {
+      "at": "change",
+      "do": "flatrise",
+      "what": "a thin flat steel key rises from the bench"
+     },
+     {
+      "at": "carry",
+      "do": "flatturn",
+      "what": "it turns edge-on, then flat to us"
+     },
+     {
+      "at": "thin",
+      "do": "thin",
+      "what": "its thin edge catches the light"
+     },
+     {
+      "at": "flat",
+      "do": "flatlit",
+      "what": "the flat key brightens"
+     },
+     {
+      "at": "slid",
+      "do": "flatin",
+      "what": "it slides into a narrow slot in a new cylinder"
+     },
+     {
+      "at": "narrow",
+      "do": "slot",
+      "what": "the narrow slot's outline brightens"
+     },
+     {
+      "at": "cylinder",
+      "do": "turnflat",
+      "what": "the cylinder's plug turns with the flat key"
+     }
+    ],
+    "things": [
+     "the round key set down",
+     "the thin flat steel key",
+     "the narrow slot"
+    ],
+    "tag": "illustration",
+    "shows": "the round key sets down and a thin flat steel key rises, turns and slides into a narrow slot in a new cylinder, which turns with it",
+    "ref": "Google Patents US 31,278 (spring-loaded pin pairs, grooved round key) and US 48,475 (thin flat steel key in a narrow slit through the cylinder); Lemelson Center, MIT, Linus Yale Jr.",
+    "labels": [
+     {
+      "at": "change",
+      "text": "flat key patent",
+      "on": "flat",
+      "fig": "yflat"
+     }
+    ],
+    "fig": {
+     "yflat": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "y_small",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why did that matter? A flat key is thin enough for a ring in your pocket, and its lock is small enough for an ordinary front door.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "door": {
+     "word": "door"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "matter": {
+     "word": "matter"
+    },
+    "pocket": {
+     "word": "pocket"
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "small": {
+     "word": "small"
+    },
+    "ordinary": {
+     "word": "ordinary"
+    }
+   },
+   "params": {
+    "component": "Yale",
+    "place": "a lock maker's workshop in New England in the 1860s: a wooden workbench by a window, an oil lamp, a patent drawing pinned to a board, a round grooved key and a thin flat key",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "flat"
+     },
+     {
+      "at": "ring",
+      "size": "close",
+      "on": "ring"
+     },
+     {
+      "at": "door",
+      "size": "medium",
+      "on": "door"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flat",
+      "do": "flatlit",
+      "what": "the flat key brightens"
+     },
+     {
+      "at": "thin",
+      "do": "thin",
+      "what": "it turns edge-on, thin as a coin"
+     },
+     {
+      "at": "matter",
+      "do": "ring",
+      "what": "a steel key ring swings up"
+     },
+     {
+      "at": "ring",
+      "do": "onring",
+      "what": "the key threads onto the ring with two others"
+     },
+     {
+      "at": "pocket",
+      "do": "jingle",
+      "what": "the ring jingles and swings"
+     },
+     {
+      "at": "lock",
+      "do": "cyl",
+      "what": "the small cylinder stands up on the bench"
+     },
+     {
+      "at": "small",
+      "do": "shrinkcyl",
+      "what": "the cylinder slides into a small model door"
+     },
+     {
+      "at": "ordinary",
+      "do": "door",
+      "what": "the model front door swings shut on its new lock"
+     },
+     {
+      "at": "door",
+      "do": "doorlock",
+      "what": "the flat key turns in the door"
+     }
+    ],
+    "things": [
+     "the flat key on a ring",
+     "the small cylinder",
+     "a model front door"
+    ],
+    "tag": "illustration",
+    "shows": "the flat key turns edge-on and threads onto a jingling ring, and the small cylinder slides into a model front door that swings shut and locks",
+    "ref": "Google Patents US 31,278 (spring-loaded pin pairs, grooved round key) and US 48,475 (thin flat steel key in a narrow slit through the cylinder); Lemelson Center, MIT, Linus Yale Jr."
+   }
+  },
+  {
+   "id": "y_company",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "In {fact3}, Yale and Henry Towne founded the Yale Lock Manufacturing Company in Stamford, Connecticut, and his name went onto doors around the world.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "company": {
+     "word": "company"
+    },
+    "world": {
+     "word": "world"
+    },
+    "yale": {
+     "word": "yale"
+    },
+    "henry": {
+     "word": "henry"
+    },
+    "founded": {
+     "word": "founded"
+    },
+    "stamford": {
+     "word": "stamford"
+    },
+    "connecticut": {
+     "word": "connecticut"
+    },
+    "name": {
+     "word": "name"
+    },
+    "doors": {
+     "word": "doors"
+    }
+   },
+   "params": {
+    "component": "Yale",
+    "place": "a lock maker's workshop in New England in the 1860s: a wooden workbench by a window, an oil lamp, a patent drawing pinned to a board, a round grooved key and a thin flat key",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "window"
+     },
+     {
+      "at": "company",
+      "size": "medium",
+      "on": "sign"
+     },
+     {
+      "at": "world",
+      "size": "wide",
+      "on": "window"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yale",
+      "do": "nameplate",
+      "what": "the name plate brightens"
+     },
+     {
+      "at": "henry",
+      "do": "portraitb",
+      "what": "a second framed portrait swings up beside the first"
+     },
+     {
+      "at": "founded",
+      "do": "sign",
+      "what": "a painted company sign drops over the window"
+     },
+     {
+      "at": "company",
+      "do": "signlit",
+      "what": "the sign's letters catch the lamplight"
+     },
+     {
+      "at": "stamford",
+      "do": "factory",
+      "what": "a brick factory with smoking chimneys rises outside the window"
+     },
+     {
+      "at": "connecticut",
+      "do": "smoke",
+      "what": "smoke drifts from the chimneys"
+     },
+     {
+      "at": "name",
+      "do": "stamp",
+      "what": "the maker's mark presses into a brass lock face"
+     },
+     {
+      "at": "doors",
+      "do": "doors",
+      "what": "small doors with brass locks line up on the bench"
+     },
+     {
+      "at": "world",
+      "do": "globe",
+      "what": "a globe on the shelf spins"
+     }
+    ],
+    "things": [
+     "the company sign",
+     "a brick factory outside the window",
+     "doors with brass locks"
+    ],
+    "tag": "illustration",
+    "shows": "a second portrait swings up, a company sign drops over the window, a smoking brick factory rises outside and small doors with brass locks line up as a globe spins",
+    "ref": "Google Patents US 31,278 (spring-loaded pin pairs, grooved round key) and US 48,475 (thin flat steel key in a narrow slit through the cylinder); Lemelson Center, MIT, Linus Yale Jr.",
+    "labels": [
+     {
+      "at": "founded",
+      "text": "founded",
+      "on": "sign",
+      "fig": "yco"
+     }
+    ],
+    "fig": {
+     "yco": "{fact3}"
+    }
+   }
+  },
+  {
+   "id": "y_same",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The lock in your door today works almost exactly the way his did: a plug, a row of pin stacks, and a flat key.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "key": {
+     "word": "key"
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "door": {
+     "word": "door"
+    },
+    "today": {
+     "word": "today"
+    },
+    "almost": {
+     "word": "almost"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "row": {
+     "word": "row"
+    },
+    "stacks": {
+     "word": "stacks"
+    },
+    "flat": {
+     "word": "flat"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "plug",
+      "size": "close",
+      "on": "plug"
+     },
+     {
+      "at": "key",
+      "size": "close",
+      "on": "pins"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lock",
+      "do": "lamp",
+      "what": "the bench lamp swings over the clear lock"
+     },
+     {
+      "at": "door",
+      "do": "jam",
+      "what": "its stacks press down on their springs"
+     },
+     {
+      "at": "today",
+      "do": "housing",
+      "what": "the housing brightens"
+     },
+     {
+      "at": "almost",
+      "do": "plugout",
+      "what": "the plug slides out"
+     },
+     {
+      "at": "exactly",
+      "do": "plugin",
+      "what": "the plug slides home"
+     },
+     {
+      "at": "plug",
+      "do": "plug",
+      "what": "the brass plug brightens"
+     },
+     {
+      "at": "row",
+      "do": "rowsweep",
+      "what": "a sweep runs along the row of stacks"
+     },
+     {
+      "at": "stacks",
+      "do": "springs",
+      "what": "the springs squeeze"
+     },
+     {
+      "at": "flat",
+      "do": "keyrise",
+      "what": "the flat key swings up"
+     },
+     {
+      "at": "key",
+      "do": "slidein",
+      "what": "the flat key slides in and the stacks rise to the line"
+     }
+    ],
+    "things": [
+     "the clear lock",
+     "the plug",
+     "the flat key"
+    ],
+    "tag": "illustration",
+    "shows": "the bench lamp swings over the clear lock; the plug slides out and home, a sweep runs along the stacks and the flat key slides in",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "tease6",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "That leaves the strangest part. How can one key open every door in a building, while each tenant's key opens only one?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "strangest": {
+     "word": "strangest"
+    },
+    "only": {
+     "word": "only"
+    },
+    "key": {
+     "word": "key"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "one": {
+     "word": "one"
+    },
+    "open": {
+     "word": "open"
+    },
+    "building": {
+     "word": "building"
+    },
+    "each": {
+     "word": "each"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "strangest",
+      "size": "close",
+      "on": "mid"
+     },
+     {
+      "at": "only",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "key",
+      "do": "keyout",
+      "what": "the key slides out of the lock"
+     },
+     {
+      "at": "leaves",
+      "do": "turn",
+      "what": "the plug turns"
+     },
+     {
+      "at": "strangest",
+      "do": "turnhome",
+      "what": "the plug turns back"
+     },
+     {
+      "at": "one",
+      "do": "keyout",
+      "what": "the key slides out"
+     },
+     {
+      "at": "open",
+      "do": "ring",
+      "what": "a caretaker's key ring swings up beside the lock"
+     },
+     {
+      "at": "building",
+      "do": "doors",
+      "what": "a row of small door outlines appears behind the lock"
+     },
+     {
+      "at": "each",
+      "do": "tenant",
+      "what": "a single key lifts off the ring"
+     },
+     {
+      "at": "only",
+      "do": "ask",
+      "what": "a question mark rises over the stacks"
+     }
+    ],
+    "things": [
+     "the caretaker's key ring",
+     "a row of door outlines",
+     "a question mark"
+    ],
+    "tag": "illustration",
+    "shows": "the key slides out, a caretaker's key ring swings up, a row of door outlines appears behind the lock and a question mark rises over the stacks",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "m_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Take an office building where every room has its own key, but the caretaker carries one key that opens them all.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "room": {
+     "word": "room"
+    },
+    "all": {
+     "word": "all"
+    },
+    "take": {
+     "word": "take"
+    },
+    "office": {
+     "word": "office"
+    },
+    "every": {
+     "word": "every"
+    },
+    "own": {
+     "word": "own"
+    },
+    "caretaker": {
+     "word": "caretaker"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "opens": {
+     "word": "opens"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "hall"
+     },
+     {
+      "at": "room",
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "all",
+      "size": "wide",
+      "on": "hall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "take",
+      "do": "lights",
+      "what": "the corridor's ceiling lights flicker on"
+     },
+     {
+      "at": "office",
+      "do": "doors",
+      "what": "the row of office doors lines up down the corridor"
+     },
+     {
+      "at": "every",
+      "do": "plates",
+      "what": "a number plate swings on each door"
+     },
+     {
+      "at": "room",
+      "do": "roomkey",
+      "what": "a room key slides into the first door's lock"
+     },
+     {
+      "at": "own",
+      "do": "openone",
+      "what": "the first door swings open"
+     },
+     {
+      "at": "caretaker",
+      "do": "ringlift",
+      "what": "the caretaker's key ring lifts off its hook"
+     },
+     {
+      "at": "carries",
+      "do": "jingle",
+      "what": "the ring jingles"
+     },
+     {
+      "at": "opens",
+      "do": "masterwalk",
+      "what": "the master key slides into each lock in turn"
+     },
+     {
+      "at": "all",
+      "do": "openall",
+      "what": "every door swings open down the corridor"
+     }
+    ],
+    "things": [
+     "the office corridor",
+     "the room key",
+     "the caretaker's key ring",
+     "every door opening"
+    ],
+    "tag": "illustration",
+    "shows": "the corridor lights flicker on, one room key opens the first door, then the caretaker's key slides into each lock in turn and every door swings open",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "chapter": "The master key",
+    "sign": {
+     "text": "THE MASTER KEY",
+     "at": "start",
+     "on": "sign"
+    }
+   }
+  },
+  {
+   "id": "m_wafer",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The trick is one more tiny pin, called a master pin, dropped into a stack between the key pin and the driver pin.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "master": {
+     "word": "master"
+    },
+    "driver": {
+     "word": "driver"
+    },
+    "trick": {
+     "word": "trick"
+    },
+    "one": {
+     "word": "one"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "dropped": {
+     "word": "dropped"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "key": {
+     "word": "key"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "master",
+      "size": "close",
+      "on": "stack"
+     },
+     {
+      "at": "driver",
+      "size": "extreme",
+      "on": "stack"
+     }
+    ],
+    "moments": [
+     {
+      "at": "trick",
+      "do": "cutopen",
+      "what": "the lock beside the first door is shown cut open"
+     },
+     {
+      "at": "one",
+      "do": "lift",
+      "what": "one stack's top tumbler lifts up out of the way"
+     },
+     {
+      "at": "tiny",
+      "do": "wafer",
+      "what": "a short tumbler floats above the stack"
+     },
+     {
+      "at": "master",
+      "do": "waferlit",
+      "what": "the short tumbler brightens blue"
+     },
+     {
+      "at": "dropped",
+      "do": "waferdrop",
+      "what": "it drops into the chamber"
+     },
+     {
+      "at": "stack",
+      "do": "settle",
+      "what": "the stack settles onto it"
+     },
+     {
+      "at": "key",
+      "do": "keypins",
+      "what": "the bottom tumbler beneath it brightens amber"
+     },
+     {
+      "at": "driver",
+      "do": "drivers",
+      "what": "the top tumbler above it brightens cyan"
+     }
+    ],
+    "things": [
+     "the cut-open lock by the door",
+     "the short master tumbler",
+     "the stack of three"
+    ],
+    "tag": "illustration",
+    "shows": "the lock by the first door is cut open, one top tumbler lifts aside and a short blue master tumbler drops into the stack between the amber and the cyan ones",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": [
+     {
+      "at": "master",
+      "text": "MASTER PIN",
+      "on": "stack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m_two",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What does it change? That stack now has two breaks instead of one. Either break can sit on the shear line, and the plug will turn.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "either": {
+     "word": "either"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "instead": {
+     "word": "instead"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "two": {
+     "word": "two"
+    },
+    "breaks": {
+     "word": "breaks"
+    },
+    "sit": {
+     "word": "sit"
+    },
+    "shear": {
+     "word": "shear"
+    },
+    "plug": {
+     "word": "plug"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stack"
+     },
+     {
+      "at": "either",
+      "size": "extreme",
+      "on": "stack"
+     },
+     {
+      "at": "turn",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "instead",
+      "do": "breakpulse",
+      "what": "the two ticks blink one after the other"
+     },
+     {
+      "at": "stack",
+      "do": "stacklit",
+      "what": "the three-part stack brightens"
+     },
+     {
+      "at": "two",
+      "do": "breaks",
+      "what": "a tick marks each of its two breaks"
+     },
+     {
+      "at": "breaks",
+      "do": "breakpulse",
+      "what": "the two ticks blink one after the other"
+     },
+     {
+      "at": "either",
+      "do": "line",
+      "what": "the shear line appears"
+     },
+     {
+      "at": "sit",
+      "do": "lowbreak",
+      "what": "the lower break lifts onto the line"
+     },
+     {
+      "at": "shear",
+      "do": "highbreak",
+      "what": "then the upper break drops onto it instead"
+     },
+     {
+      "at": "plug",
+      "do": "plug",
+      "what": "the plug brightens"
+     },
+     {
+      "at": "turn",
+      "do": "wiggle",
+      "what": "the plug turns a fraction"
+     }
+    ],
+    "things": [
+     "the stack of three",
+     "its two breaks",
+     "the shear line"
+    ],
+    "tag": "illustration",
+    "shows": "a tick marks the stack's two breaks; first the lower then the upper one lands on the shear line, and the plug turns either way",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "m_room",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "The room key lifts the stack so the lower break reaches the line. The master key's cut is different, and lifts the upper break there instead.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "master": {
+     "word": "master"
+    },
+    "instead": {
+     "word": "instead"
+    },
+    "room": {
+     "word": "room"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "lower": {
+     "word": "lower"
+    },
+    "line": {
+     "word": "line"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "different": {
+     "word": "different"
+    },
+    "upper": {
+     "word": "upper"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "lock"
+     },
+     {
+      "at": "master",
+      "size": "close",
+      "on": "stack"
+     },
+     {
+      "at": "instead",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "room",
+      "do": "roomkey",
+      "what": "the room key slides into the cut-open lock"
+     },
+     {
+      "at": "lifts",
+      "do": "roomlift",
+      "what": "the stack rides up on the room key's cut"
+     },
+     {
+      "at": "lower",
+      "do": "lowbreak",
+      "what": "the lower break lands on the line"
+     },
+     {
+      "at": "line",
+      "do": "turn",
+      "what": "the plug turns, the master tumbler staying above"
+     },
+     {
+      "at": "master",
+      "do": "turnhome",
+      "what": "the plug turns back and the room key slides out"
+     },
+     {
+      "at": "cut",
+      "do": "masterkey",
+      "what": "the master key slides in, its cut shallower"
+     },
+     {
+      "at": "different",
+      "do": "cutlit",
+      "what": "its shallower cut brightens"
+     },
+     {
+      "at": "upper",
+      "do": "highbreak",
+      "what": "the upper break lands on the line"
+     },
+     {
+      "at": "instead",
+      "do": "turnb",
+      "what": "the plug turns, carrying the master tumbler with it"
+     }
+    ],
+    "things": [
+     "the room key",
+     "the master key",
+     "the stack's two breaks"
+    ],
+    "tag": "illustration",
+    "shows": "the room key lifts the lower break to the line and turns; then the master key's shallower cut lifts the upper break there and the plug turns with the master tumbler inside",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "m_all",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Put master pins in every lock, each one set for its own room key, and the master key's cuts line up in all of them.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "room": {
+     "word": "room"
+    },
+    "them": {
+     "word": "them"
+    },
+    "put": {
+     "word": "put"
+    },
+    "every": {
+     "word": "every"
+    },
+    "each": {
+     "word": "each"
+    },
+    "own": {
+     "word": "own"
+    },
+    "master": {
+     "word": "master"
+    },
+    "cuts": {
+     "word": "cuts"
+    },
+    "line": {
+     "word": "line"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hall"
+     },
+     {
+      "at": "room",
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "them",
+      "size": "wide",
+      "on": "hall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "put",
+      "do": "lockrow",
+      "what": "a cut-open lock appears on every door"
+     },
+     {
+      "at": "every",
+      "do": "wafers",
+      "what": "a short master tumbler drops into each one"
+     },
+     {
+      "at": "each",
+      "do": "plates",
+      "what": "the number plates swing on each door"
+     },
+     {
+      "at": "room",
+      "do": "roomkeys",
+      "what": "each door's own room key slides into its lock"
+     },
+     {
+      "at": "own",
+      "do": "openone",
+      "what": "each opens only its own door"
+     },
+     {
+      "at": "master",
+      "do": "masterwalk",
+      "what": "the master key slides along the corridor, lock by lock"
+     },
+     {
+      "at": "cuts",
+      "do": "linesall",
+      "what": "a shear line brightens in every lock"
+     },
+     {
+      "at": "line",
+      "do": "openall",
+      "what": "every door swings open"
+     },
+     {
+      "at": "them",
+      "do": "lights",
+      "what": "the corridor lights blaze"
+     }
+    ],
+    "things": [
+     "a cut-open lock on every door",
+     "the room keys",
+     "the master key opening all"
+    ],
+    "tag": "illustration",
+    "shows": "a master tumbler drops into a cut-open lock on every door; each room key opens only its own, then the master key slides along and every door swings open",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "m_levels",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Big buildings stack this up. A grand master key opens every floor, a master key opens one floor, and a room key opens a single door.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "mastern2": {
+     "word": "master",
+     "nth": 2
+    },
+    "door": {
+     "word": "door"
+    },
+    "opens": {
+     "word": "opens"
+    },
+    "big": {
+     "word": "big"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "grand": {
+     "word": "grand"
+    },
+    "every": {
+     "word": "every"
+    },
+    "floorn2": {
+     "word": "floor",
+     "nth": 2
+    },
+    "room": {
+     "word": "room"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "hall"
+     },
+     {
+      "at": "mastern2",
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "door",
+      "size": "close",
+      "on": "stack"
+     }
+    ],
+    "moments": [
+     {
+      "at": "opens",
+      "do": "allfloors",
+      "what": "every floor's doors open"
+     },
+     {
+      "at": "big",
+      "do": "floors",
+      "what": "the corridor pulls back to show floors stacked above it"
+     },
+     {
+      "at": "stack",
+      "do": "plan",
+      "what": "a key plan chart unrolls on the wall"
+     },
+     {
+      "at": "grand",
+      "do": "gm",
+      "what": "the top of the chart brightens: one key"
+     },
+     {
+      "at": "every",
+      "do": "allfloors",
+      "what": "every floor's doors open"
+     },
+     {
+      "at": "mastern2",
+      "do": "floorkey",
+      "what": "the next row of the chart brightens"
+     },
+     {
+      "at": "floorn2",
+      "do": "onefloor",
+      "what": "the doors of one floor open"
+     },
+     {
+      "at": "room",
+      "do": "roomkey",
+      "what": "a room key slides into the first door's lock"
+     },
+     {
+      "at": "door",
+      "do": "openone",
+      "what": "only the first door swings open"
+     }
+    ],
+    "things": [
+     "floors of doors",
+     "the key plan chart",
+     "the room key"
+    ],
+    "tag": "illustration",
+    "shows": "floors of doors stack above the corridor; a chart unrolls and the grand master opens every floor, a master one floor and a room key a single door",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "m_care",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "With two breaks in a stack, more than one key can turn it. That's the point, and why these systems are planned so carefully.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "key": {
+     "word": "key"
+    },
+    "planned": {
+     "word": "planned"
+    },
+    "two": {
+     "word": "two"
+    },
+    "stack": {
+     "word": "stack"
+    },
+    "more": {
+     "word": "more"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "point": {
+     "word": "point"
+    },
+    "systems": {
+     "word": "systems"
+    },
+    "carefully": {
+     "word": "carefully"
+    }
+   },
+   "params": {
+    "component": "Master",
+    "place": "a corridor of office doors at night, each with its own lock and room number plate, a caretaker's key ring on a hook, and one lock cut open beside the first door",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stack"
+     },
+     {
+      "at": "key",
+      "size": "close",
+      "on": "lock"
+     },
+     {
+      "at": "planned",
+      "size": "medium",
+      "on": "plan"
+     }
+    ],
+    "moments": [
+     {
+      "at": "two",
+      "do": "breaks",
+      "what": "a tick marks the stack's two breaks"
+     },
+     {
+      "at": "stack",
+      "do": "stacklit",
+      "what": "the stack brightens"
+     },
+     {
+      "at": "more",
+      "do": "roomkey",
+      "what": "the room key slides in and the plug turns"
+     },
+     {
+      "at": "turn",
+      "do": "masterkey",
+      "what": "the master key slides in and turns it too"
+     },
+     {
+      "at": "point",
+      "do": "turn",
+      "what": "the plug turns"
+     },
+     {
+      "at": "systems",
+      "do": "plan",
+      "what": "a key plan chart unrolls on the wall"
+     },
+     {
+      "at": "planned",
+      "do": "plantree",
+      "what": "lines branch on it from the master key down to each room"
+     },
+     {
+      "at": "carefully",
+      "do": "plantick",
+      "what": "each branch ends on a door"
+     }
+    ],
+    "things": [
+     "the stack's two breaks",
+     "two keys turning one lock",
+     "a key plan chart"
+    ],
+    "tag": "illustration",
+    "shows": "both keys turn the same lock, then a key plan chart unrolls on the wall, its lines branching from the master key down to each room",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One turn of the key, then: pins that block, a key that lines up every break, a plug that turns, and a cam that throws the bolt.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "break": {
+     "word": "break"
+    },
+    "bolt": {
+     "word": "bolt"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "pins": {
+     "word": "pins"
+    },
+    "block": {
+     "word": "block"
+    },
+    "lines": {
+     "word": "lines"
+    },
+    "plug": {
+     "word": "plug"
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "throws": {
+     "word": "throws"
+    }
+   },
+   "params": {
+    "component": "Door",
+    "place": "a front door at night under a porch light, its edge cut away to show the lock cylinder, the cam at its back, the steel bolt and the strike plate in the door frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "route"
+     },
+     {
+      "at": "break",
+      "size": "close",
+      "on": "cyl"
+     },
+     {
+      "at": "bolt",
+      "size": "medium",
+      "on": "edge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turn",
+      "do": "ins",
+      "what": "the key is in the door's lock"
+     },
+     {
+      "at": "pins",
+      "do": "ra",
+      "what": "the route board's stops light up again, one by one"
+     },
+     {
+      "at": "block",
+      "do": "red",
+      "what": "the top tumblers flash red across the line"
+     },
+     {
+      "at": "lines",
+      "do": "align",
+      "what": "the key lines every break up"
+     },
+     {
+      "at": "break",
+      "do": "line",
+      "what": "the shear line brightens"
+     },
+     {
+      "at": "plug",
+      "do": "turn",
+      "what": "the plug turns"
+     },
+     {
+      "at": "cam",
+      "do": "camswing",
+      "what": "the cam sweeps round"
+     },
+     {
+      "at": "throws",
+      "do": "bolt",
+      "what": "the bolt slides out into the frame"
+     },
+     {
+      "at": "bolt",
+      "do": "strike",
+      "what": "the strike plate brightens"
+     }
+    ],
+    "things": [
+     "the route board",
+     "the cut-open cylinder",
+     "the bolt in the frame"
+    ],
+    "tag": "illustration",
+    "shows": "the route board's stops light again as the door's lock lines up every break, the plug turns, the cam sweeps and the bolt slides into the frame",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "route": [
+     "THE PINS",
+     "THE KEY",
+     "THE TURN",
+     "THE WRONG KEY",
+     "THE OLD LOCKS",
+     "THE FLAT KEY",
+     "THE MASTER KEY"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "And next time your key slides in, picture that row of tiny metal pins jumping to one exact line, and the lock turning free. What should we cut open next?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "turning": {
+     "word": "turning"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "next": {
+     "word": "next"
+    },
+    "key": {
+     "word": "key"
+    },
+    "picture": {
+     "word": "picture"
+    },
+    "row": {
+     "word": "row"
+    },
+    "jumping": {
+     "word": "jumping"
+    },
+    "exact": {
+     "word": "exact"
+    },
+    "free": {
+     "word": "free"
+    }
+   },
+   "params": {
+    "component": "Clear",
+    "place": "a locksmith's bench at night: the front-door lock cut in half inside a clear acrylic case on a stand, a brass desk lamp, a tray of loose springs and tumblers",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "lock"
+     },
+     {
+      "at": "slides",
+      "size": "close",
+      "on": "pins"
+     },
+     {
+      "at": "turning",
+      "size": "medium",
+      "on": "lock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tiny",
+      "do": "springs",
+      "what": "the springs squeeze"
+     },
+     {
+      "at": "next",
+      "do": "jam",
+      "what": "the stacks press down on their springs"
+     },
+     {
+      "at": "key",
+      "do": "keyrise",
+      "what": "the key swings up"
+     },
+     {
+      "at": "slides",
+      "do": "slidein",
+      "what": "the key slides in, lifting the stacks"
+     },
+     {
+      "at": "picture",
+      "do": "drivers",
+      "what": "the top tumblers brighten cyan"
+     },
+     {
+      "at": "row",
+      "do": "rowsweep",
+      "what": "a sweep runs along the row"
+     },
+     {
+      "at": "jumping",
+      "do": "jump",
+      "what": "the stacks jump to the line"
+     },
+     {
+      "at": "exact",
+      "do": "line",
+      "what": "every break meets the bright line"
+     },
+     {
+      "at": "turning",
+      "do": "turn",
+      "what": "the plug turns"
+     },
+     {
+      "at": "free",
+      "do": "bolt",
+      "what": "the bolt slides out"
+     }
+    ],
+    "things": [
+     "the clear-case lock",
+     "the key",
+     "the shear line"
+    ],
+    "tag": "illustration",
+    "shows": "back on the bench the key slides into the clear lock, every stack jumps to the bright line and the plug turns free, as at the start",
+    "ref": "Schlage / Allegion cylinder definitions (Small Format Cores Service Manual; key systems guide): a shell round a plug, chambers through both holding a spring, a top pin and a bottom pin with a conical point; the cam turns the bolt; master pins between the bottom and top pins make extra shear lines",
+    "labels": []
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which everyday machine should we cut open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: the lock is drawn with fewer chambers, no tolerances and far from scale. Facts from Google Patents and the Lemelson Center, MIT; lock parts as Schlage and Allegion define them."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbInside",
+  "pattern_id": "P1",
+  "words": "PINS *LINE* UP",
+  "things": [
+   "the front-door lock cut in half, key in, every pin stack on one bright line"
+  ],
+  "pattern": "INSIDE: the lock cut open along its pins with the key in, the stacks lifted, as the topic's 3D hits show it",
+  "references": [
+   {
+    "id": "smIdInCQ-kU",
+    "views": 5118985,
+    "what": "a grey 3D key under five spring pin stacks in a cut-open lock, two huge words"
+   },
+   {
+    "id": "TjRj69P5rKM",
+    "views": 1801416,
+    "what": "a cutaway cylinder with its brass and red pin stacks under springs"
+   },
+   {
+    "id": "T_sy3dLwHkc",
+    "views": 2322878,
+    "what": "a real brass cutaway lock filling the frame, its pin stacks and springs visible"
+   }
+  ],
+  "score": 8,
+  "why": "Cover rule: the lock the title names is the main picture, cut open along its pins with the key in and every stack on one bright line, brass and steel on a deep blue pegboard; PINS LINE UP answers the title in plain words; no face; title and cover one promise, no shared words. In the feed it reads at once as the same picture the 5.1M demand video sells, brighter. Playbook 1,2,3,4,5,6,8,9 = 8; missed 7 (close to the demand video in look) and 10."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbKey",
+   "pattern_id": "P6",
+   "words": "CUTS *LIFT* PINS",
+   "things": [
+    "the lock cut open close on the key in its keyway, each stack on its cut",
+    "an arrow at one cut"
+   ],
+   "pattern": "one labelled secret: the key itself big and bright with an arrow at the part that matters",
+   "arrow": {
+    "from": [
+     0.2,
+     0.62
+    ],
+    "to": [
+     0.42,
+     0.5
+    ]
+   },
+   "references": [
+    {
+     "id": "D1r2B8IGicA",
+     "views": 8259887,
+     "what": "a key held up on bright green, a red arrow at its blade"
+    },
+    {
+     "id": "smIdInCQ-kU",
+     "views": 5118985,
+     "what": "the key big under the pin stacks it lifts"
+    },
+    {
+     "id": "X0-KWHSJLGE",
+     "views": 1204128,
+     "what": "bright cut-open locks with their pins coloured on a plain ground"
+    }
+   ],
+   "score": 7,
+   "why": "Cover rule: the lock is cut open close on the key in its keyway, each brass tumbler sitting in its cut on one bright line, an arrow at one cut, on a warm orange pegboard; CUTS LIFT PINS answers how the key works in plain words; no face. Playbook 1,2,3,4,5,6,8 = 7; missed 7 (the same subject as A, closer), 9 and 10. Not the pick: A shows the whole lock."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbParts",
+   "pattern_id": "P4",
+   "words": "KEY LIFTS *EVERY* PIN",
+   "things": [
+    "the whole lock cut open with the key in, its stacks lifted apart over the plug"
+   ],
+   "pattern": "exploded stack: the lock's parts floating apart in order on a bright ground",
+   "references": [
+    {
+     "id": "X0-KWHSJLGE",
+     "views": 1204128,
+     "what": "two cut-open locks side by side, every part coloured"
+    },
+    {
+     "id": "TjRj69P5rKM",
+     "views": 1801416,
+     "what": "a cutaway cylinder with its pin stacks under springs"
+    },
+    {
+     "id": "smIdInCQ-kU",
+     "views": 5118985,
+     "what": "the key under five spring pin stacks"
+    }
+   ],
+   "score": 7,
+   "why": "Cover rule: the whole lock cut open with the key in, its stacks lifted apart over the plug, on teal; KEY LIFTS EVERY PIN answers the title; no face. Playbook 1,2,3,4,5,6,8 = 7; missed 7 (the stacks read smaller than on A), 9 and 10. Not the pick."
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "af_heart"
+}
