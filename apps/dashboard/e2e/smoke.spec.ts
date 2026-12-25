@@ -988,3 +988,20 @@ test("categories show only the fixed mix: each category, its detail and its shar
   const stubs = await details.evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().width < 80).map((e) => e.textContent));
   expect(stubs, "detail squeezed to a stub").toEqual([]);
 });
+
+test("no Analytics tab scrolls the whole page sideways, and a change that rounds to nothing has no minus sign", async ({ page }) => {
+  // 2026-12-25: the Reels table's hidden "above/below the median" labels escaped its scroller and widened the page
+  // (by 336 px on a phone, 975 px on a laptop); the overview showed "−0.0 pts" for Views by followers
+  await signIn(page);
+  for (const tab of ["overview", "reels", "audience", "works", "posts"]) {
+    await page.goto(`/analytics#${tab}`);
+    await expect(page.getByRole("tabpanel")).toBeVisible({ timeout: 30_000 });
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(600);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(over, `#${tab} is ${over} px wider than the screen`).toBeLessThanOrEqual(1);
+  }
+  await page.goto("/analytics#overview");
+  await expect(page.getByText("Views by followers")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/−0(\.0+)?(?![.\d])/)).toHaveCount(0);
+});
