@@ -8,8 +8,9 @@ channel.json `topics.reelJudge: true` is judged here instead, on Facebook alone:
 - **verdict**: `stuck` under PASS plays, `moving` from PASS, `breakout` from BREAKOUT; a first read once the newest
   reading is 24 h after posting, final at 48 h (a late riser still moves up). Under MIN_SHOWN plays Facebook never
   showed it: `not shown`, no result.
-- **cause** of a stuck one: `opening` when far fewer viewers than on our working Reels were left at 3 s, else `story`.
-  An opening failure counts half against its kind of topic.
+- **cause** of a stuck one: `opening` when far fewer viewers than on our working Reels were left at 10 s, else `story`.
+  (Facebook's curve reads 97-100% at 3 s on every Reel, so 3 s says nothing.) It guides the next script; it is no excuse
+  for the topic: a kind whose viewers leave early three times running rests like any other.
 - **kinds** (`research/topic-kinds.json`, kept by the research agent): what a topic really is ("huge structure against
   nature"), across formats. `proven`, `testing`, `new`, or `resting`: REST_AFTER stuck Reels in a row (final verdicts)
   rest a kind for REST_DAYS days, then it gets one try. Kinds change at most once a day.
@@ -45,7 +46,7 @@ NOTICE = "improvement/notifications/reel-judge.json"
 PASS, BREAKOUT, MIN_SHOWN = 1_000, 5_000, 100
 FIRST_H, FINAL_H = 24, 48
 REST_AFTER, REST_DAYS = 3, 30
-OPENING_SHARE = 0.8        # left at 3 s, against the median of our Reels that passed
+OPENING_SHARE = 0.8        # left at 10 s, against the median of our Reels that passed
 EXPLORE = 10               # judged Reels before the lanes start
 WINDOW = 14
 TARGET = {"proven": 8, "relative": 4, "new": 2}
@@ -142,13 +143,13 @@ def reels(root: Path = ROOT, kf: dict | None = None) -> list[dict]:
         out.append({"id": v.get("id"), "title": v.get("title") or e.get("title"), "feedId": feed_id, "kind": kind,
                     "kindName": names.get(kind, kind.replace("_", " ")), "postedAt": v["fbPostedAt"],
                     "plays": None if plays is None else int(plays), "avgWatchSec": None if watch is None else round(watch / 1000, 1),
-                    "hold3": _num(v.get("fbHold3")), "endHold": _num(v.get("fbEndHold")),
+                    "hold3": _num(v.get("fbHold3")), "hold10": _num(v.get("fbHold10")), "endHold": _num(v.get("fbEndHold")),
                     "verdict": what, "stage": stage, "cause": None, "predicted": said.get(feed_id or "")})
     out.sort(key=lambda r: str(r["postedAt"]))
-    good = [r["hold3"] for r in out if passed(r["verdict"]) and r["hold3"] is not None]
+    good = [r["hold10"] for r in out if passed(r["verdict"]) and r["hold10"] is not None]
     for r in out:
-        if r["verdict"] == "stuck" and r["hold3"] is not None and good:
-            r["cause"] = "opening" if r["hold3"] < OPENING_SHARE * statistics.median(good) else "story"
+        if r["verdict"] == "stuck" and r["hold10"] is not None and good:
+            r["cause"] = "opening" if r["hold10"] < OPENING_SHARE * statistics.median(good) else "story"
     return out
 
 
@@ -165,15 +166,15 @@ def _status(rows: list[dict], old: dict, today: str) -> tuple[str, str | None, s
         return "new", until, "no judged Reel yet"
     # after a rest it has one try: only Reels posted since count, and one stuck rests it again
     since = [r for r in rows if not until or str(r["postedAt"])[:10] >= until]
-    streak, run_ = 0.0, 0
+    streak = 0
     for r in reversed(since):
         if passed(r["verdict"]):
             break
         if r["stage"] == "48h":
-            streak, run_ = streak + (0.5 if r["cause"] == "opening" else 1.0), run_ + 1
+            streak += 1
     if streak >= (1 if until else REST_AFTER):
         end = (date.fromisoformat(today) + timedelta(days=REST_DAYS)).isoformat()
-        return "resting", end, ("stuck again after its rest" if until else f"{run_} stuck Reels in a row")
+        return "resting", end, ("stuck again after its rest" if until else f"{streak} stuck Reels in a row")
     ok, best = sum(passed(r["verdict"]) for r in rows), max(r["plays"] for r in rows)
     why = f"{ok} of {len(rows)} passed {PASS:,} plays"
     if ok / len(rows) >= 1 / 3 and (ok >= 2 or best >= BREAKOUT):

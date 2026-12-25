@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-25T07:32:56.871755+00:00",
+  "writtenAt": "2026-12-25T07:36:15.619567+00:00",
   "phase": "steady",
   "judged": 13,
   "passed": 3,
@@ -23,6 +23,7 @@
       "plays": 280,
       "avgWatchSec": 11.1,
       "hold3": 0.992,
+      "hold10": 0.434,
       "endHold": 0.086,
       "verdict": "waiting",
       "stage": null,
@@ -39,6 +40,7 @@
       "plays": 1308,
       "avgWatchSec": 22.7,
       "hold3": 0.996,
+      "hold10": 0.731,
       "endHold": 0.223,
       "verdict": "moving",
       "stage": "24h",
@@ -55,10 +57,11 @@
       "plays": 352,
       "avgWatchSec": 9.8,
       "hold3": 0.988,
+      "hold10": 0.453,
       "endHold": 0.074,
       "verdict": "stuck",
       "stage": "24h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -71,6 +74,7 @@
       "plays": 19,
       "avgWatchSec": 16.0,
       "hold3": 1.0,
+      "hold10": 0.8,
       "endHold": 0.2,
       "verdict": "not shown",
       "stage": "48h",
@@ -87,6 +91,7 @@
       "plays": 24,
       "avgWatchSec": 39.3,
       "hold3": 0.989,
+      "hold10": 0.611,
       "endHold": 0.444,
       "verdict": "not shown",
       "stage": "48h",
@@ -103,6 +108,7 @@
       "plays": 39472,
       "avgWatchSec": 22.3,
       "hold3": 1.0,
+      "hold10": 0.711,
       "endHold": 0.164,
       "verdict": "breakout",
       "stage": "48h",
@@ -119,10 +125,11 @@
       "plays": 324,
       "avgWatchSec": 6.0,
       "hold3": 0.988,
+      "hold10": 0.359,
       "endHold": 0.02,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -135,6 +142,7 @@
       "plays": 5477,
       "avgWatchSec": 9.1,
       "hold3": 0.995,
+      "hold10": 0.35,
       "endHold": 0.041,
       "verdict": "breakout",
       "stage": "48h",
@@ -151,10 +159,11 @@
       "plays": 205,
       "avgWatchSec": 7.0,
       "hold3": 1.0,
+      "hold10": 0.304,
       "endHold": 0.009,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -167,10 +176,11 @@
       "plays": 215,
       "avgWatchSec": 5.3,
       "hold3": 1.0,
+      "hold10": 0.238,
       "endHold": 0.016,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -183,10 +193,11 @@
       "plays": 208,
       "avgWatchSec": 8.2,
       "hold3": 0.986,
+      "hold10": 0.382,
       "endHold": 0.117,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -199,10 +210,11 @@
       "plays": 364,
       "avgWatchSec": 10.8,
       "hold3": 0.98,
+      "hold10": 0.496,
       "endHold": 0.107,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -215,10 +227,11 @@
       "plays": 767,
       "avgWatchSec": 9.7,
       "hold3": 0.97,
+      "hold10": 0.412,
       "endHold": 0.065,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -231,10 +244,11 @@
       "plays": 215,
       "avgWatchSec": 6.0,
       "hold3": 1.0,
+      "hold10": 0.333,
       "endHold": 0.053,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -247,10 +261,11 @@
       "plays": 207,
       "avgWatchSec": 5.2,
       "hold3": 1.0,
+      "hold10": 0.231,
       "endHold": 0.013,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -263,10 +278,11 @@
       "plays": 216,
       "avgWatchSec": 5.3,
       "hold3": 0.976,
+      "hold10": 0.251,
       "endHold": 0.037,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     }
   ],
@@ -376,7 +392,62 @@
     },
     "due": "relative"
   },
-  "next": [],
+  "next": [
+    {
+      "feedId": "2026-12-24-big-boy-hinged-frame",
+      "title": "How Union Pacific's Big Boy, a 133-foot steam locomotive, takes a curve: its frame is hinged, and two engines of eight wheels each swing apart",
+      "kind": "famous_vehicle",
+      "kindName": "Famous aircraft, train or rocket",
+      "lane": "proven",
+      "score": 10.08,
+      "why": "1 of 3 passed 1,000 plays; reviewer 8/10: A 133-foot steam engine bending in the middle is huge and odd at a glance; like the Blackbird (38K), a big part moves, unlike Paris Metro tyres (216)"
+    },
+    {
+      "feedId": "2026-12-24-asml-tin-hit-twice",
+      "title": "How ASML's EUV machine makes its light: a laser hits each falling drop of tin twice, 50,000 times a second",
+      "kind": "violent_machine",
+      "kindName": "Machine with one violent motion",
+      "lane": "proven",
+      "score": 9.24,
+      "why": "1 of 1 passed 1,000 plays; reviewer 8/10: A laser blasting a falling metal drop to plasma is the ASML mask holder's violence (5.5K) again; keep the hit in frame 0, not the drop falling"
+    },
+    {
+      "feedId": "2026-12-25-f14-wings-sweep-themselves",
+      "title": "How the F-14 Tomcat swept its wings from 20 to 68 degrees in flight, with a computer choosing the angle",
+      "kind": "famous_vehicle",
+      "kindName": "Famous aircraft, train or rocket",
+      "lane": "proven",
+      "score": 9.35,
+      "why": "1 of 3 passed 1,000 plays; reviewer 9/10: A famous jet visibly changing shape as it speeds up: the Blackbird's sliding spike (38K) again, with a bigger moving part"
+    },
+    {
+      "feedId": "2026-12-25-spacex-raptor-two-preburners",
+      "title": "How SpaceX's Raptor engine burns its fuel twice: each propellant has its own preburner and turbopump before the main chamber",
+      "kind": "famous_vehicle",
+      "kindName": "Famous aircraft, train or rocket",
+      "lane": "proven",
+      "score": 8.39,
+      "why": "1 of 3 passed 1,000 plays; reviewer 8/10: Fire inside a rocket engine and a name everyone knows, closest to the Blackbird's engine (38K); loses a point if the plumbing diagram comes first"
+    },
+    {
+      "feedId": "2026-12-16-tesla-giga-press-one-shot",
+      "title": "How Tesla's Giga Press squeezes a Model Y's whole rear floor into one piece instead of 70",
+      "kind": "violent_machine",
+      "kindName": "Machine with one violent motion",
+      "lane": "proven",
+      "score": 7.77,
+      "why": "1 of 1 passed 1,000 plays; reviewer 7/10: Car-sized dies slamming shut and a glowing part pulled out: the ASML mask holder's slam (5.5K) at huge scale; a factory, so slightly less strange"
+    },
+    {
+      "feedId": "2026-12-07-mcb-trip-1924",
+      "title": "What happens inside a circuit breaker when it trips: the bending strip and the snapping magnet from Stotz's 1924 design",
+      "kind": "danger_stop",
+      "kindName": "Danger stopped in a blink",
+      "lane": "new",
+      "score": 6.46,
+      "why": "1 of 1 passed 1,000 plays; reviewer 5/10: A snap that stops danger like SawStop (1.3K), but the switch is small and no hand is at risk in frame 0; an arc flash in the first second would lift it"
+    }
+  ],
   "changes": [],
   "predictions": {
     "measured": 0,

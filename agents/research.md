@@ -56,7 +56,7 @@ and judge from `channels/<channel>/metrics/videos.json` (`views48h`) alone tonig
 **On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches,
 Body Opened Up) Facebook alone decides, against fixed bars: `flop` = stuck under 1,000 plays, `normal` = 1,000 to 5,000,
 `hit` = above. Read `python -m generator.reeljudge show --channel <channel>` too: each Reel's cause and how each **kind of
-topic** does. A lesson on a stuck Reel whose cause is `opening` is about its first second, not its subject.
+topic** does. A lesson on a stuck Reel whose cause is `opening` (viewers gone within 10 s) says what its first seconds lacked.
 
 ## 0b. The owner's feedback (every run)
 Run `python3 -m generator.feedback --agent research` and follow `agents/policy.md`, "The owner's feedback":

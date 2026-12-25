@@ -37,7 +37,7 @@ def test_three_stuck_in_a_row_rest_a_kind_and_a_pass_breaks_the_row() -> None:
     assert (k["status"], k["restUntil"]) == ("resting", "2027-01-19")
     assert status([reel("stuck"), reel("moving"), reel("stuck"), reel("stuck")])["status"] == "testing"
     assert status([reel("stuck")] * 2 + [reel("stuck", stage="24h")])["status"] == "testing"     # a first read never rests one
-    assert status([reel("stuck", cause="opening")] * 3)["status"] == "testing"                   # the opening failed, half a strike
+    assert status([reel("stuck", cause="opening")] * 3)["status"] == "resting"                   # a cause is no excuse
     assert status([reel("not shown")] * 4)["status"] == "new"
 
 

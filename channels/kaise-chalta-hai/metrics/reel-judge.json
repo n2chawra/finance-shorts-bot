@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-25T07:32:56.825411+00:00",
+  "writtenAt": "2026-12-25T07:36:09.710228+00:00",
   "phase": "steady",
   "judged": 13,
   "passed": 4,
@@ -23,6 +23,7 @@
       "plays": 218,
       "avgWatchSec": 8.1,
       "hold3": 1.0,
+      "hold10": 0.732,
       "endHold": 0.174,
       "verdict": "waiting",
       "stage": null,
@@ -39,6 +40,7 @@
       "plays": 4860,
       "avgWatchSec": 15.7,
       "hold3": 0.989,
+      "hold10": 0.646,
       "endHold": 0.172,
       "verdict": "moving",
       "stage": "24h",
@@ -55,10 +57,11 @@
       "plays": 226,
       "avgWatchSec": 7.5,
       "hold3": 1.0,
+      "hold10": 0.473,
       "endHold": 0.161,
       "verdict": "stuck",
       "stage": "24h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -71,6 +74,7 @@
       "plays": 200,
       "avgWatchSec": 13.2,
       "hold3": 1.0,
+      "hold10": 0.558,
       "endHold": 0.268,
       "verdict": "stuck",
       "stage": "24h",
@@ -87,6 +91,7 @@
       "plays": 48732,
       "avgWatchSec": 16.8,
       "hold3": 0.991,
+      "hold10": 0.643,
       "endHold": 0.252,
       "verdict": "breakout",
       "stage": "48h",
@@ -103,10 +108,11 @@
       "plays": 202,
       "avgWatchSec": 6.4,
       "hold3": 0.989,
+      "hold10": 0.37,
       "endHold": 0.109,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -119,6 +125,7 @@
       "plays": 234,
       "avgWatchSec": 10.3,
       "hold3": 0.983,
+      "hold10": 0.595,
       "endHold": 0.193,
       "verdict": "stuck",
       "stage": "48h",
@@ -135,6 +142,7 @@
       "plays": 119,
       "avgWatchSec": 10.8,
       "hold3": 1.0,
+      "hold10": 0.536,
       "endHold": 0.217,
       "verdict": "stuck",
       "stage": "48h",
@@ -151,10 +159,11 @@
       "plays": 258,
       "avgWatchSec": 8.4,
       "hold3": 0.924,
+      "hold10": 0.454,
       "endHold": 0.105,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -167,10 +176,11 @@
       "plays": 400,
       "avgWatchSec": 10.8,
       "hold3": 0.962,
+      "hold10": 0.46,
       "endHold": 0.134,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "story",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -183,6 +193,7 @@
       "plays": 569,
       "avgWatchSec": 12.0,
       "hold3": 0.986,
+      "hold10": 0.637,
       "endHold": 0.27,
       "verdict": "stuck",
       "stage": "48h",
@@ -199,6 +210,7 @@
       "plays": 458,
       "avgWatchSec": 17.0,
       "hold3": 0.983,
+      "hold10": 0.724,
       "endHold": 0.323,
       "verdict": "stuck",
       "stage": "48h",
@@ -215,6 +227,7 @@
       "plays": 2722,
       "avgWatchSec": 14.5,
       "hold3": 0.989,
+      "hold10": 0.59,
       "endHold": 0.315,
       "verdict": "moving",
       "stage": "48h",
@@ -231,6 +244,7 @@
       "plays": 71291,
       "avgWatchSec": 22.1,
       "hold3": 0.993,
+      "hold10": 0.666,
       "endHold": 0.44,
       "verdict": "breakout",
       "stage": "48h",
@@ -334,7 +348,62 @@
     },
     "due": "proven"
   },
-  "next": [],
+  "next": [
+    {
+      "feedId": "2026-12-23-kavach-two-trains",
+      "title": "Ek hi patri par do trainen aamne-saamne: Kavach driver se pehle brake kaise laga deta hai?",
+      "kind": "big_machine",
+      "kindName": "Big machine or train at work",
+      "lane": "proven",
+      "score": 9.88,
+      "why": "2 of 2 passed 1,000 plays; reviewer 8/10: Two trains rushing at each other is danger anyone feels at once; train kin of Vande Bharat in snow (2.7K). Risk: radio tags explain it, so stay on the trains"
+    },
+    {
+      "feedId": "2026-12-25-kedarnath-flood-stone",
+      "title": "2013 ki baadh mein poora Kedarnath beh gaya, mandir khada raha: patthar ki banawat aur peeche aakar ruki ek chattan",
+      "kind": "heritage",
+      "kindName": "Old monument and its secret",
+      "lane": "relative",
+      "score": 5.31,
+      "why": "0 of 2 passed 1,000 plays; reviewer 8/10: Boulders and flood pouring at one temple left standing: nature's force held off, as over the Kolkata Metro tunnel (48.7K), not the still Iron Pillar (202)"
+    },
+    {
+      "feedId": "2026-12-21-bullet-undersea-tbm",
+      "title": "How the bullet train's 13.6-metre drill digs 7 km under Thane creek while the sea pushes on its face",
+      "kind": "built_vs_nature",
+      "kindName": "Huge structure against nature",
+      "lane": "proven",
+      "score": 9.14,
+      "why": "2 of 3 passed 1,000 plays; reviewer 9/10: Giant cutter chewing rock with the sea pressing above: the Kolkata Metro river tunnel (48.7K) plus the borewell's digging (4.8K); keep the machine moving in frame 0"
+    },
+    {
+      "feedId": "2026-12-24-pamban-lift-span",
+      "title": "Naya Pamban pul jahaz aate hi apna 72.5 metre ka hissa seedha upar kaise utha leta hai?",
+      "kind": "built_vs_nature",
+      "kindName": "Huge structure against nature",
+      "lane": "proven",
+      "score": 6.91,
+      "why": "2 of 3 passed 1,000 plays; reviewer 8/10: A whole rail span rising out of the sea for a ship looks impossible in one second; closest to the Narmada bridge pillar (71K), though calmer"
+    },
+    {
+      "feedId": "2026-12-18-rail-cable-bridge-61",
+      "title": "How the Anji Khad rail bridge hangs from one tower on 96 cables over a Himalayan gorge",
+      "kind": "built_vs_nature",
+      "kindName": "Huge structure against nature",
+      "lane": "proven",
+      "score": 7.93,
+      "why": "2 of 3 passed 1,000 plays; reviewer 7/10: A train over a gorge with no pillar below is huge and scary; Narmada bridge kin (71K), but nothing bursts or sinks, and calm Tehri stuck at 200"
+    },
+    {
+      "feedId": "2026-12-09-marine-drive-tetrapods",
+      "title": "How Marine Drive's four-legged concrete blocks break Mumbai's monsoon waves",
+      "kind": "built_vs_nature",
+      "kindName": "Huge structure against nature",
+      "lane": "proven",
+      "score": 6.5,
+      "why": "2 of 3 passed 1,000 plays; reviewer 7/10: A monsoon wave smashing into a wall everyone knows is violent in frame 0; sea force like the Kolkata Metro tunnel (48.7K), smaller in scale"
+    }
+  ],
   "changes": [],
   "predictions": {
     "measured": 0,

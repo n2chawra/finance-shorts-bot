@@ -97,7 +97,8 @@ jobs:
       # which kinds of topics work on Facebook (owner, 2026-12-25): every channel with topics.reelJudge in its channel.json
       - name: Judge the Reels
         working-directory: .
-        run: python -m generator.reeljudge run --all || echo "::warning::Reel judge failed"
+        # the next picks come from the video run's own dry run (generator.run), which imports these
+        run: pip install -q numpy scipy pillow && python -m generator.reeljudge run --all || echo "::warning::Reel judge failed"
       - name: Sync the new agent files to the dashboard
         run: npm run sync-docs || echo "::warning::agent doc sync failed"
       - name: Commit settings and metrics for routines and agents
