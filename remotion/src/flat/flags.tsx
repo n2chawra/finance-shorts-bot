@@ -506,6 +506,20 @@ const FLAGS: Record<string, Draw> = {
       <path d={`M ${x + w * 0.11} ${y + hh * 0.3} A ${hh * 0.12} ${hh * 0.12} 0 1 0 ${x + w * 0.25} ${y + hh * 0.36}`} fill="none" stroke="#ffd700" strokeWidth={hh * 0.045} strokeLinecap="round" />
     </g>
   )),
+  // Zimbabwe (v-20261225-12): seven stripes, the white hoist triangle with its red star
+  Zimbabwe: both(h(["#319208", "#ffd200", "#de2010", "#000000", "#de2010", "#ffd200", "#319208"]), ({ x, y, w: _w, h: hh }) => {
+    const cx = x + hh * 0.2, cy = y + hh / 2, R = hh * 0.13;
+    const pts = Array.from({ length: 10 }, (_, i) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? R * 0.42 : R;
+      return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+    }).join(" ");
+    return (
+      <g>
+        <path d={`M${x},${y} L${x + hh * 0.58},${y + hh / 2} L${x},${y + hh} Z`} fill={W} stroke={K} strokeWidth={hh * 0.02} />
+        <polygon points={pts} fill="#de2010" />
+      </g>
+    );
+  }),
   Mexico: both(v(["#006847", W, "#ce1126"]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.1} fill="#8c5a2b" />),
   Argentina: both(h(["#74acdf", W, "#74acdf"]), ({ x, y, w, h: hh }) => <circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.09} fill="#f6b40e" />),
   // South Africa (for v-20261124-11): red over blue, the white-edged green Y from the hoist, the yellow-edged
