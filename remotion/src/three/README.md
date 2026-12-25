@@ -572,6 +572,24 @@ scale tools, overlays, look morph). Still open:
    `stretchLit` (the stretch section ahead of the wing), `tailLit`, `pistonLit`, `leverLit`, `linkLit`, `legLit` + `legColor`,
    `wellLit` + `wellColor` (the wheel wells), `bellyOnly`, `f` + `hit`), `MainLeg`, `Runway` (`shift` scrolls the centre line and
    edge lights), `DesertRidge`, `mountY`, `bellyY`, `tailPoint`, `tailClear(len, extend, pitch)`, `JET`. Illustrations, not to scale.
+8q. **Big Boy** — `BigBoy.tsx` (2026-12-25, for v-20261225-21): Union Pacific's 4-8-8-4 articulated steam locomotive in metres, nose
+   toward +x, rails on y = 0, origin at the rear driver set's centre. `BigBoy` (boiler, firebox, cab and rear engine rigid; the front
+   engine on the hinge pin at `BB.hinge`: `swing` yaws it, `wheelTurn` turns the drivers and drives side rods, main rods and crossheads,
+   `xray` shows the frames, hinge, bearing and fire tubes, `split` tints front blue / rear orange, `gap` pulls the front off the pin,
+   `lead`/`trail` + shifts, `tender` + `tenderYaw`, `smoke`, `steam`, `f`, `headlight`, `number` (a params.fig string), `highlight` +
+   `hot`), `CurvedTrack` (rails, instanced ties, ballast on an arc; floor at `TRACK.base`), `bigBoyOnTrack(s, radius, side)` (spread
+   it onto `BigBoy`), `bigBoyPoint`, `bigBoyWorld`, `trackPose`, `trackPoint`, `BB`, `TRACK`. Not in `index.ts`: import the file.
+8r2. **Raptor** — `Raptor.tsx` (2026-12-25, for v-20261225-22): rocket engines in metres, nozzle exit centre at the origin, standing
+   along +y, +z toward the camera (cutaways open the +z half). `RaptorEngine` (full-flow staged combustion, ~3.2 m tall, 1.3 m bell:
+   methane turbopump and fuel-rich preburner at -x, oxygen turbopump and oxygen-rich preburner at +x, each pump on its own shaft with
+   inducer, impeller, turbine and stator; hot-gas ducts into the injector dome; injector posts; copper liner with instanced cooling
+   channels inside a steel jacket; coolant manifold on the bell; dark bell; gimbal, mount plate, two actuators; inlet, cross-feed,
+   igniter and purge lines, valves, instanced bolts. Props `cut`, `fuelFire`, `oxFire`, `fuelSpin`, `oxSpin`, `mainFire`, `flow`
+   (phase) + `flowK` + `streams` (methane blue, oxygen pale, hot gas orange, exhaust), `highlight` + `highlightColor`, `plume`,
+   `plumeLen`, `actuate`, `f` + `hit`), `RAPTOR`, `raptorPoint`, `raptorStreamAt`, `raptorRadius`; `MerlinEngine` (gas generator: one
+   turbopump with gas generator on top, exhaust pipe down the +x side; `dump` pours a dark sooty stream from it; `cut`, `spin`,
+   `mainFire`, `ggFire`, `flow`, `highlight`), `MERLIN`, `merlinPoint`, `merlinStreamAt`; `RocketPlume` (methalox with shock
+   diamonds, or kerolox), `SootStream`, `STREAM_COLORS`. Not in `index.ts`: import the file.
 
 ## Materials and bevels
 
