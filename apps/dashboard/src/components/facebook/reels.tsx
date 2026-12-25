@@ -206,8 +206,9 @@ export function ReelsCard({ reels, statsAt }: { reels: FbReel[]; statsAt: string
             <span className="inline-flex items-center gap-1"><span aria-hidden className="size-2.5 rounded-sm bg-tint-green ring-1 ring-inset ring-line" />over 10% above the median</span>
             <span className="inline-flex items-center gap-1"><span aria-hidden className="size-2.5 rounded-sm bg-tint-red ring-1 ring-inset ring-line" />over 10% below</span>
           </div>
+          {/* relative: the cells' sr-only labels are absolute, and without a positioned scroller they escape it and widen the whole page */}
           {matches.length ? (
-            <div ref={wrap} className="overflow-x-auto">
+            <div ref={wrap} className="relative overflow-x-auto">
               <table className="w-full border-separate border-spacing-0 text-left text-[13px]" style={{ minWidth: REEL_W + cols.reduce((s, c) => s + c.w, 0) }}>
                 <thead ref={headRef} className="text-[12px] text-muted">
                   <tr>

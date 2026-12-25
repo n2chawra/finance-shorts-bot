@@ -46,8 +46,11 @@ function KpiDelta({ delta, now, prev, fmt, upIsGood = true, neutral }: { delta?:
   );
   if (now !== undefined && now !== null && prev !== undefined) {
     const diff = now - (prev ?? 0);
-    const tone = (d: number): keyof typeof PILL => (d === 0 ? "neutral" : d > 0 === upIsGood ? "good" : "critical");
-    const abs = (d: number) => `${d > 0 ? "+" : d < 0 ? "−" : ""}${(fmt ?? fmtCompact)(Math.abs(d))}`;
+    // a change too small to show ("0.0 pts") is no change: no sign and no colour, never "−0.0"
+    const shown = (d: number) => (fmt ?? fmtCompact)(Math.abs(d));
+    const zero = (d: number) => !/[1-9]/.test(shown(d));
+    const tone = (d: number): keyof typeof PILL => (zero(d) ? "neutral" : d > 0 === upIsGood ? "good" : "critical");
+    const abs = (d: number) => `${zero(d) ? "" : d > 0 ? "+" : "−"}${shown(d)}`;
     if (neutral) return pill("neutral", abs(diff), `${abs(diff)} against the previous period`);
     if (prev === null || prev <= 0) {
       if (now > 0 && (prev === null || prev === 0)) return pill("brand", "New", "Nothing in the previous period");
