@@ -2,9 +2,11 @@
 "use client";
 
 import { AlertTriangle, Sparkles, ThumbsDown, ThumbsUp, Minus, type LucideIcon } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 
-import { Delta, tabClass } from "@/components/ui";
+import { Sparkline } from "@/components/charts";
+import { type Accent, Delta, IconTile, Num, tabClass } from "@/components/ui";
 import { fmtCompact, fmtDate, fmtRelative } from "@/lib/format";
 import type { AiVideo } from "@/lib/studio-schema";
 import { onTabListKeyDown, tabIndexFor } from "@/lib/tab-keys";
@@ -36,9 +38,9 @@ const PILL = { good: "bg-good-soft text-good-text", critical: "bg-critical-soft 
  * The change badge for a KPI. With `now` and `prev` it decides itself: "New" when the previous
  * period had nothing, the absolute change ("+17.8K") when the percentage would be silly (> +500%
  * or a previous value too small to compare), else the percentage. With only `delta` it caps big
- * rises as "×N".
+ * rises as "×N". `neutral` always shows the absolute change, in grey: for a value where neither way is better.
  */
-function KpiDelta({ delta, now, prev, fmt, upIsGood = true }: { delta?: number | null; now?: number | null; prev?: number | null; fmt?: (n: number) => string; upIsGood?: boolean }) {
+function KpiDelta({ delta, now, prev, fmt, upIsGood = true, neutral }: { delta?: number | null; now?: number | null; prev?: number | null; fmt?: (n: number) => string; upIsGood?: boolean; neutral?: boolean }) {
   const pill = (tone: keyof typeof PILL, text: string, title?: string) => (
     <span title={title} className={`inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums ${PILL[tone]}`}>{text}</span>
   );
@@ -46,6 +48,7 @@ function KpiDelta({ delta, now, prev, fmt, upIsGood = true }: { delta?: number |
     const diff = now - (prev ?? 0);
     const tone = (d: number): keyof typeof PILL => (d === 0 ? "neutral" : d > 0 === upIsGood ? "good" : "critical");
     const abs = (d: number) => `${d > 0 ? "+" : d < 0 ? "−" : ""}${(fmt ?? fmtCompact)(Math.abs(d))}`;
+    if (neutral) return pill("neutral", abs(diff), `${abs(diff)} against the previous period`);
     if (prev === null || prev <= 0) {
       if (now > 0 && (prev === null || prev === 0)) return pill("brand", "New", "Nothing in the previous period");
       return diff === 0 ? null : pill(tone(diff), abs(diff), `${abs(diff)} against the previous period`);
@@ -59,19 +62,56 @@ function KpiDelta({ delta, now, prev, fmt, upIsGood = true }: { delta?: number |
   return <Delta value={delta} upIsGood={upIsGood} />;
 }
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** The chart colours map onto the flat fills. */
+const FILL: Record<string, Accent> = { "var(--c1)": "sky", "var(--c3)": "mint", "var(--c7)": "grape", "var(--c6)": "lime", "var(--c2)": "tang", "var(--c4)": "sun", "var(--c5)": "pink" };
+
+/** A big number with its change and a trend line along the bottom. */
+export function HeroStat({ label, value, fmt, prev, deltaFmt = fmt, spark, sub, icon: Icon, accent = "var(--c1)" }: {
+  label: string; value: number | null; fmt: (n: number) => string;
+  /** the previous period's value; leave out when there is nothing to compare with */
+  prev?: number | null;
+  /** how a change is written when it isn't a percentage; without a sign of its own */
+  deltaFmt?: (n: number) => string;
+  spark?: number[]; sub?: React.ReactNode; icon: LucideIcon; accent?: string;
+}) {
+  // the trend line starts at zero, so days that lost more than they won lift the rest
+  const low = Math.min(0, ...(spark ?? []));
+  return (
+    <motion.div variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.32, ease: EASE }}
+      className="panel relative min-w-0 overflow-hidden bg-surface p-4 sm:p-5">
+      {spark && spark.length > 1 && (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0"><Sparkline values={spark.map((v) => v - low)} height={44} color={accent} /></div>
+      )}
+      <div className="relative">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center gap-2 text-[13px] font-medium text-ink2"><IconTile icon={Icon} accent={FILL[accent] ?? "sky"} size="sm" />{label}</span>
+          {prev !== undefined && <KpiDelta now={value} prev={prev} fmt={deltaFmt} />}
+        </div>
+        <div className="mt-3.5 text-[26px] font-semibold leading-none tracking-[-0.03em] sm:text-[30px] md:text-[32px]">
+          {value === null ? <span className="text-muted">—</span> : <Num value={value} fmt={fmt} />}
+        </div>
+        {sub && <div className="mt-2 text-[12.5px] text-muted">{sub}</div>}
+        <div className="h-10" />
+      </div>
+    </motion.div>
+  );
+}
+
 /** A small number row under the hero: label, value, change. */
-export function MiniStat({ label, value, delta, now, prev, fmt, upIsGood = true, hint }: {
+export function MiniStat({ label, value, delta, now, prev, fmt, upIsGood = true, neutral, hint }: {
   label: string; value: React.ReactNode; delta?: number | null;
   /** the raw value now and in the previous period: the badge then shows "New" or the absolute change when a percentage would be silly */
   now?: number | null; prev?: number | null; fmt?: (n: number) => string;
-  upIsGood?: boolean; hint?: string;
+  upIsGood?: boolean; neutral?: boolean; hint?: string;
 }) {
   return (
     <div className="panel min-w-0 bg-surface px-4 py-3.5" title={hint}>
       <div className="truncate text-[12px] text-muted">{label}</div>
       <div className="mt-1.5 flex items-baseline justify-between gap-2">
         <span className="truncate text-[18px] font-semibold tabular-nums tracking-tight">{value}</span>
-        {prev !== undefined ? <KpiDelta now={now} prev={prev} fmt={fmt} upIsGood={upIsGood} /> : delta !== undefined && <KpiDelta delta={delta} upIsGood={upIsGood} />}
+        {prev !== undefined ? <KpiDelta now={now} prev={prev} fmt={fmt} upIsGood={upIsGood} neutral={neutral} /> : delta !== undefined && <KpiDelta delta={delta} upIsGood={upIsGood} />}
       </div>
     </div>
   );

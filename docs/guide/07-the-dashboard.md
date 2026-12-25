@@ -51,8 +51,10 @@ template and topic. Click a row to open it.
 - **Script** tab: the inputs the code computes from, and the on-screen text in order.
 
 ### Analytics
-The channel's Facebook Page: followers, plays, which Reels break out, what works, every Reel, image posts and
-Stories. **All Facebook pages** shows every Page side by side.
+The channel's Facebook Page, in tabs, over 7, 28 or 90 days. **Overview**: views, reach, watch time and new followers against the
+days before, over time. **Reels**: every Reel in a table that sorts by any column, with search and filters. **Audience**: followers by
+country and city, and views by followers and by everyone else. **What works** and **Posts & Stories**. Facebook gives no viewers'
+country, age, gender or traffic source. **All Facebook pages** shows every Page side by side.
 
 ### Categories
 The channel's fixed mix: how many of every 14 Shorts each category gets.

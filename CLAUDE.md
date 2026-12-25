@@ -280,6 +280,11 @@ names who in the viewer's life it is about (`share` in the script) and never ask
 demotes (`generator/sendable.py`, checked by check-plan and number-check). A Reel's caption opens on the description's first line,
 the plain question people search, above the title (`workers/lib/facebook.ts` `searchFirst`).
 
+**Facebook analytics** (owner, 2026-12-25; the dashboard's Analytics page): `workers/facebook-stats.ts` also stores each Page's numbers per
+US Pacific day (`FacebookPageDay`, 90 days back on the first reading), where its followers live (`FacebookAudience`, countries and cities, newest
+reading with a week-earlier count; none under about 100 followers) and each Reel's views by followers and by others (`workers/lib/facebook-page.ts`).
+Facebook refuses viewers' country, age, gender and traffic source; `facebook-probe.yml` with `audience` ticked asks again.
+
 **Facebook-only channel** (owner, 2026-12-24; `body-opened-up`): `Channel.settings.facebookOnly` true. It launches from any setup
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.

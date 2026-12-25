@@ -27,6 +27,8 @@ export const FbReelSchema = z.object({
   state: z.enum(["breakout", "stalled", "new", "unknown"]),
   /** share of plays still watching, 0-1, at evenly spaced moments from the first frame to the last; null when Facebook gave none */
   retention: z.array(z.number()).nullable(),
+  /** views by people who follow the Page and by people who don't (Facebook's split; the two can add up to less than all views) */
+  followerViews: n, otherViews: n,
 });
 export type FbReel = z.infer<typeof FbReelSchema>;
 
@@ -122,6 +124,22 @@ export type Verdict = z.infer<typeof VerdictSchema>;
 const DaySchema = z.object({ day: z.string(), plays: n, followers: n });
 export type FbDay = z.infer<typeof DaySchema>;
 
+/** One whole day of the Page as Facebook counts it (workers/facebook-stats.ts, up to 90 days back). Its days run on US Pacific
+ * time and the newest is one or two days old. `views` is every view of anything on the Page, `followerViews` those by followers. */
+export const FbPageDaySchema = z.object({
+  day: z.string(), views: n, followerViews: n, reach: n, watchMin: n, views30s: n, reactions: n, follows: n, unfollows: n, visits: n,
+});
+export type FbPageDay = z.infer<typeof FbPageDaySchema>;
+
+/** Where the Page's followers are. Facebook gives nothing under about 100 followers, and never where the viewers are.
+ * `prev` = the same count `days` days earlier (null when Facebook has none). Largest first. */
+export const FbAudienceSchema = z.object({
+  at: z.string(), days: z.number(),
+  countries: z.array(z.object({ code: z.string(), followers: z.number(), prev: n })),
+  cities: z.array(z.object({ name: z.string(), followers: z.number(), prev: n })),
+});
+export type FbAudience = z.infer<typeof FbAudienceSchema>;
+
 const PageSchema = z.object({ name: z.string(), link: z.string().nullable(), times: z.array(z.string()), followers: n });
 
 /** One Page in short: the row on All Facebook pages. */
@@ -149,6 +167,9 @@ export const FacebookSchema = FbSummarySchema.extend({
   social: SocialSchema,
   /** null on a Page without the Reel judge */
   judge: ReelJudgeSchema.nullable(),
+  /** oldest first; empty until the first reading */
+  history: z.array(FbPageDaySchema),
+  audience: FbAudienceSchema.nullable(),
 });
 export type Facebook = z.infer<typeof FacebookSchema>;
 
@@ -277,7 +298,7 @@ export function finishReel(r: FbReelIn, storyNames: Record<string, string>, now:
     engagement: r.plays ? ((r.likes ?? 0) + (r.comments ?? 0) + (r.shares ?? 0)) / r.plays : null };
 }
 
-export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string>; judge?: ReelJudge | null };
+export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string>; judge?: ReelJudge | null; history?: FbPageDay[]; audience?: FbAudience | null };
 
 export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
   const reels = d.reels.map((r) => finishReel(r, d.storyNames ?? {}, now)).sort((a, b) => (b.postedAt ?? "").localeCompare(a.postedAt ?? ""));
@@ -288,6 +309,7 @@ export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
     totals: { reels: reels.length, plays: withPlays.length ? sum(withPlays.map((r) => r.plays)) : null },
     growth, breakout7: rateOf(since(reels, 7, now)), breakout28: rateOf(since(reels, 28, now)),
     daily, verdict: verdictOf(reels, works, growth, now), works, reels, social: d.social, judge: d.judge ?? null,
+    history: d.history ?? [], audience: d.audience ?? null,
   };
 }
 

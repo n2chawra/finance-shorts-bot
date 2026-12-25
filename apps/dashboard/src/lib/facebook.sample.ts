@@ -1,6 +1,6 @@
 import { getChannel } from "./channels.sample";
 import { DEFAULT_CHANNEL } from "./channels";
-import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbAudience, type FbPageDay, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
 
 const HOUR = 3_600_000;
 
@@ -87,7 +87,7 @@ export async function getFacebook(scale = 1, page: { name: string; link: string 
     return { id: `v-sample-${i + 1}`, title, format: durationSec > 180 ? "long" : "short", story, durationSec, reelId: String(1e15 + i), postedAt: new Date(posted).toISOString(), manual: i > 14,
       plays, plays24: age >= 25 ? at(posted + 25 * HOUR) : null, plays48: age >= 49 ? at(posted + 49 * HOUR) : null, reach: Math.round(plays * 0.8),
       avgWatchSec: Math.round((curve.reduce((a, b) => a + b, 0) / curve.length) * durationSec * 10) / 10,
-      likes: Math.round(plays * 0.04), comments: Math.round(plays * 0.004), shares: Math.round(plays * 0.01), follows: Math.round(plays * 0.003),
+      likes: Math.round(plays * 0.04), comments: Math.round(plays * 0.004), shares: Math.round(plays * 0.01), follows: Math.round(plays * 0.003), followerViews: Math.round(plays * 0.012), otherViews: Math.round(plays * 0.95),
       ytViews: YT_VIEWS[i % YT_VIEWS.length]!, readAt: new Date(now - HOUR).toISOString(), retention: i % 5 === 0 ? null : curve };
   });
   const oldest = Math.min(...grown.map((r) => r.posted)), days = { plays: [] as { day: string; plays: number }[], followers: [] as { day: string; followers: number }[] };
@@ -97,7 +97,16 @@ export async function getFacebook(scale = 1, page: { name: string; link: string 
     days.plays.push({ day, plays: total(end) - total(start) });
     days.followers.push({ day, followers: Math.round(12 * scale + total(end) * 0.0035) });
   }
-  return buildFacebook({ hasPage: true, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, judge: sampleJudge(now), social: await sampleSocial(channel, scale, now) }, now);
+  // the Page's own days: 70 of them, growing, the newest two days old
+  const history = Array.from({ length: 70 }, (_, k): FbPageDay => {
+    const views = Math.round((900 + k * 160) * scale * (1 + 0.35 * Math.sin(k * 1.7)));
+    return { day: dayAt(71 - k), views, followerViews: Math.round(views * 0.006), reach: Math.round(views * 0.82), watchMin: Math.round(views * 0.22), views30s: Math.round(views * 0.23),
+      reactions: Math.round(views * 0.007), follows: Math.round(views * 0.0016), unfollows: k % 6 === 0 ? 1 : 0, visits: Math.round(views * 0.004) };
+  });
+  const audience: FbAudience = { at: new Date(now - HOUR).toISOString(), days: 7,
+    countries: ([["IN", 208, 151], ["PK", 42, 39], ["BD", 5, 5], ["SA", 3, 1], ["NP", 1, 1], ["AE", 1, 0], ["US", 1, 1]] as const).map(([code, followers, prev]) => ({ code, followers, prev })),
+    cities: ([["Delhi, India", 14, 9], ["Lahore, Pakistan", 9, 9], ["Patna, Bihar, India", 8, 4], ["Mumbai, Maharashtra, India", 7, 5], ["Lucknow, Uttar Pradesh, India", 5, null], ["Dubai, United Arab Emirates", 1, null]] as const).map(([name, followers, prev]) => ({ name, followers, prev })) };
+  return buildFacebook({ hasPage: true, history, audience, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, judge: sampleJudge(now), social: await sampleSocial(channel, scale, now) }, now);
 }
 
 /** The All Facebook pages tab without a database: the three Pages, at different sizes. */

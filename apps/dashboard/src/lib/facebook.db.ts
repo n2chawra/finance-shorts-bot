@@ -11,7 +11,7 @@ import { Prisma } from "@prisma/client";
 import { shortName } from "./categories";
 import { currentChannel } from "./channel-scope";
 import { docKey } from "./channel-scopes";
-import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, FbAudienceSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
 import { prismaAll as prisma } from "./prisma";
 
 const DAY_MS = 86_400_000;
@@ -109,7 +109,7 @@ async function reelsOf(channel: string, lean: boolean): Promise<FbReelIn[]> {
     SELECT v.id, v.title, v.format, v.script->>'story' AS story, v."durationSec"::float8 AS "durationSec",
       v.style->'facebook'->>'postId' AS "reelId", nullif(v.style->'facebook'->>'postedAt', '') AS "postedAt",
       coalesce(v.style->'facebook'->>'manual' = 'true', false) AS manual,
-      cur.plays, cur.reach, cur."avgWatchMs"::float8 / 1000 AS "avgWatchSec", cur.likes, cur.comments, cur.shares, cur.followers AS follows,
+      cur.plays, cur.reach, cur."avgWatchMs"::float8 / 1000 AS "avgWatchSec", cur.likes, cur.comments, cur.shares, cur.followers AS follows, cur."followerViews", cur."otherViews",
       to_char(cur.at, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "readAt",
       ${playsAt(24, 36)} AS plays24, ${playsAt(48, 60)} AS plays48,
       coalesce(u."liveViews", (SELECT sum(d.views) FROM "VideoStat" d WHERE d."uploadId" = u.id))::float8 AS "ytViews",
@@ -117,7 +117,7 @@ async function reelsOf(channel: string, lean: boolean): Promise<FbReelIn[]> {
     FROM "Video" v
     CROSS JOIN LATERAL (SELECT ${POSTED} AS posted OFFSET 0) p
     LEFT JOIN LATERAL (
-      SELECT s.at, s.plays, s.reach, s."avgWatchMs", s.likes, s.comments, s.shares, s.followers
+      SELECT s.at, s.plays, s.reach, s."avgWatchMs", s.likes, s.comments, s.shares, s.followers, s."followerViews", s."otherViews"
       FROM "FacebookStat" s WHERE s."videoId" = v.id ORDER BY (s.plays IS NULL), s.at DESC LIMIT 1
     ) cur ON true
     LEFT JOIN "Upload" u ON u."videoId" = v.id
@@ -164,22 +164,27 @@ async function judgeOf(channel: string): Promise<ReelJudge | null> {
   return reelJudgeOf(row?.value);
 }
 
+/** Days of the Page's own numbers read: 90 to show and the 90 before to compare with. */
+const HISTORY_DAYS = 180;
+
 /** One channel's Facebook tab: every query names the channel, on the unscoped client, so any channel can be read. `lean`
  * (All Facebook pages) leaves out the retention curves, the Reel judge and all but the last 8 days of image posts. */
 async function facebookOf(channel: string, { lean = false }: { lean?: boolean } = {}): Promise<Facebook> {
   const now = Date.now();
-  const [reels, days, page, storyNames, social, judge] = await Promise.all([
+  const [reels, days, page, storyNames, social, judge, history, audience] = await Promise.all([
     reelsOf(channel, lean),
     daysOf(channel, now),
     prisma.facebookPageStat.findFirst({ where: { channelId: channel }, orderBy: { at: "desc" }, select: { name: true, link: true, times: true, followers: true, social: true } }),
     storyNamesOf(channel),
     socialOf(channel, lean ? dayBack(7, now) : undefined),
     lean ? null : judgeOf(channel),
+    lean ? [] : prisma.facebookPageDay.findMany({ where: { channelId: channel, day: { gte: dayBack(HISTORY_DAYS + 2, now) } }, orderBy: { day: "asc" }, omit: { channelId: true } }),
+    lean ? null : prisma.facebookAudience.findUnique({ where: { channelId: channel }, omit: { channelId: true } }),
   ]);
   return buildFacebook({
     hasPage: page !== null || reels.length > 0,
     // a reading Facebook gave no follower count for falls back to the day before's
     page: page && { name: page.name, link: page.link, times: page.times, followers: page.followers ?? days.followers.at(-1)?.followers ?? null },
-    days, reels, storyNames, judge, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
+    days, reels, storyNames, judge, history, audience: FbAudienceSchema.safeParse(audience && { ...audience, at: audience.at.toISOString() }).data ?? null, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
   }, now);
 }

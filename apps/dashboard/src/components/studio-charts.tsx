@@ -10,7 +10,7 @@ import type { Drop, Slice } from "@/lib/studio-schema";
 export const CAT = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)"];
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
+export function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement | null>(null);
   const [w, setW] = useState(0);
   useEffect(() => {
@@ -23,7 +23,7 @@ function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   return [ref, w];
 }
 
-function Tooltip({ x, y, width, children }: { x: number; y: number; width: number; children: React.ReactNode }) {
+export function Tooltip({ x, y, width, children }: { x: number; y: number; width: number; children: React.ReactNode }) {
   return (
     <div className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full border border-ring bg-surface px-2.5 py-1.5 text-xs shadow-xs rounded-lg"
       style={{ left: Math.min(Math.max(x, 80), width - 80), top: Math.max(y - 10, 40) }}>

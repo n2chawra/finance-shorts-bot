@@ -857,7 +857,7 @@ test("analytics shows image posts and Stories with their slots, a failed post's 
   // sample Reels have no thumbnail files, so only page errors count here (not the thumbnails' 404s)
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/analytics");
+  await page.goto("/analytics#posts");
   await expect(page.getByText("Image posts and Stories", { exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("09:00 IST").first()).toBeVisible();
   await expect(page.getByText(/Invalid parameter \(code 100\)/).first()).toBeVisible();
@@ -902,7 +902,7 @@ test("a Facebook-only channel's queue and video page say its Page posts, with no
 test("on a phone the Facebook tables keep the Reel and Page names in view while the numbers scroll", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the name column only sticks below the md breakpoint");
   await signIn(page);
-  for (const [path, head] of [["/analytics", /^Reel$/i], ["/all-facebook", /^Page$/i]] as const) {
+  for (const [path, head] of [["/analytics#reels", /^Reel$/i], ["/all-facebook", /^Page$/i]] as const) {
     await page.goto(path);
     const table = page.locator("table", { has: page.locator("thead th", { hasText: head }) }).first();
     await expect(table).toBeVisible({ timeout: 30_000 });

@@ -12,7 +12,7 @@ let made = 0;
 const reel = (over: Partial<fb.FbReelIn> = {}): fb.FbReelIn => {
   const id = `v-${++made}`;
   return { id, title: id, reelId: `r-${id}`, postedAt: ago(72), manual: false, format: "short", story: "a_story", durationSec: 40, plays: 250, plays24: null, plays48: null,
-    reach: null, avgWatchSec: 10, likes: 5, comments: 0, shares: 0, follows: 0, ytViews: null, readAt: ago(1), retention: null, ...over };
+    reach: null, avgWatchSec: 10, likes: 5, comments: 0, shares: 0, follows: 0, ytViews: null, readAt: ago(1), retention: null, followerViews: null, otherViews: null, ...over };
 };
 const page = { name: "P", link: null, times: ["19:00"], followers: 10 };
 const input = (over: Partial<fb.FbIn> = {}): fb.FbIn => ({ hasPage: true, page, days: { plays: [], followers: [] }, reels: [], social: fb.NO_SOCIAL, ...over });

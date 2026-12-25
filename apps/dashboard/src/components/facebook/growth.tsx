@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Eye, Lightbulb, type LucideIcon, MessageSquareText, Pause, Rocket, TrendingUp, UserPlus, Users } from "lucide-react";
+import { Eye, Lightbulb, type LucideIcon, MessageSquareText, Pause, Rocket, TrendingUp, UserPlus } from "lucide-react";
 
 import { LineChart } from "@/components/charts";
 import { Badge, Card, Delta, IconTile, Stat, type Accent, type Tone } from "@/components/ui";
@@ -8,7 +8,7 @@ import { BREAKOUT_PLAYS, type Facebook, type FbStatus, type Growth, type Rate } 
 import { fmtCompact, fmtDayKey, fmtNum } from "@/lib/format";
 
 /*
- * Is the Page growing (owner, 2026-12-23): four tiles, plays gained per day and the week in words. Everything is judged in
+ * Is the Page growing (owner, 2026-12-23): three tiles, Reel plays gained per day and the week in words. Everything is judged in
  * lib/facebook.ts; these only show it.
  */
 
@@ -29,22 +29,16 @@ export function GrowthBadge({ g }: { g: Growth }) {
 
 const TooEarly = () => <span className="text-[20px] text-ink2">Too early</span>;
 
-/** Followers, plays gained, followers per 1,000 plays and how many Shorts broke out. */
+/** Reel plays gained, followers per 1,000 of them and how many Shorts broke out. */
 export function GrowthTiles({ d }: { d: Facebook }) {
   const g = d.growth, early = g.days === 0, span = `last ${g.days} days`;
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-      <Stat label="Followers" icon={Users} accent="sky" value={<span className="tabular-nums">{num(d.page?.followers)}</span>}
-        sub={<>
-          {early ? "New followers: too early" : g.followers === null ? "New followers: not known yet" : `${signed(g.followers)} in the ${span}`}
-          {d.page?.link && <> · <a href={d.page.link} target="_blank" rel="noreferrer" aria-label={`Open ${d.page.name} on Facebook`}
-            className="inline-flex items-center gap-1 whitespace-nowrap text-brand-text hover:underline">Open Page<ExternalLink aria-hidden className="size-3" /></a></>}
-        </>} />
-      <Stat label="Plays gained" icon={Eye} accent="lime"
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+      <Stat label="Reel plays" icon={Eye} accent="lime"
         delta={<GrowthBadge g={g} />}
         value={early ? <TooEarly /> : <span className="flex flex-wrap items-center gap-2 tabular-nums">{num(g.plays)}<Delta value={playsChange(g)} /></span>}
         sub={early ? g.why : `In the ${span}${g.playsPrev === null ? "" : ` · ${g.playsPrev > 0 ? fmtCompact(g.playsPrev) : "none"} in the ${g.days} before`}`} />
-      <Stat label="Followers per 1,000 plays" icon={UserPlus} accent="grape"
+      <Stat label="Followers per 1,000 Reel plays" icon={UserPlus} accent="grape"
         value={early ? <TooEarly /> : <span className="tabular-nums">{g.followersPer1k === null ? "—" : g.followersPer1k.toFixed(1).replace("-", "−")}</span>}
         sub={early ? g.why : `New followers against plays, ${span}`} />
       <Stat label="Broke out" icon={Rocket} accent="tang" value={<span className="tabular-nums">{rate(d.breakout7)}</span>}
@@ -58,7 +52,7 @@ export function PlaysCard({ d }: { d: Facebook }) {
   const today = d.daily.at(-1)?.day;
   const days = d.daily.flatMap((x) => (x.plays === null ? [] : [{ day: x.day, plays: x.plays, followers: x.followers }]));
   return (
-    <Card title="Plays gained per day" icon={TrendingUp} accent="lime" description="All videos on the Page. Today is shaded: it isn't over yet.">
+    <Card title="Reel plays per day" icon={TrendingUp} accent="lime" description="Plays gained by all videos on the Page, IST days. Today is shaded: it isn't over yet.">
       {days.length > 1
         ? <LineChart height={180} data={days.map((x) => ({ label: fmtDayKey(x.day), value: x.plays, estimated: x.day === today }))} fmt={fmtCompact} fmtFull={(v) => `${fmtNum(v)} plays`}
             ariaLabel={`Facebook plays gained per day, ${fmtDayKey(days[0].day)} to today. Today isn't over yet.`}
