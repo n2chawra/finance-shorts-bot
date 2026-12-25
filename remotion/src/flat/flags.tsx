@@ -762,6 +762,36 @@ const FLAGS: Record<string, Draw> = {
   },
   // Suriname: green, white, red (wide), white, green stripes, a yellow star in the red
   Suriname: both(h(["#377e3f", W, "#b40a2d", W, "#377e3f"], [2, 1, 4, 1, 2]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.17, "#ecc81d")),
+  // added for L-20261225-11 (the island countries and Cuba)
+  Cuba: both(h(["#002a8f", W, "#002a8f", W, "#002a8f"]), ({ x, y, w, h: hh }) => (
+    <g><polygon points={`${x},${y} ${x + hh * 0.866},${y + hh / 2} ${x},${y + hh}`} fill="#cf142b" />{star(x + hh * 0.29, y + hh / 2, hh * 0.17, W)}</g>
+  )),
+  "Sri Lanka": ({ x, y, w, h: hh }) => (
+    <g><rect x={x} y={y} width={w} height={hh} fill="#ffbe29" /><rect x={x + w * 0.05} y={y + hh * 0.08} width={w * 0.13} height={hh * 0.84} fill="#00534e" /><rect x={x + w * 0.18} y={y + hh * 0.08} width={w * 0.13} height={hh * 0.84} fill="#eb7400" />
+      <rect x={x + w * 0.37} y={y + hh * 0.08} width={w * 0.58} height={hh * 0.84} fill="#8d153a" />
+      <g fill="#ffbe29"><ellipse cx={x + w * 0.68} cy={y + hh * 0.52} rx={w * 0.13} ry={hh * 0.1} /><circle cx={x + w * 0.55} cy={y + hh * 0.38} r={hh * 0.11} />{[0.58, 0.64, 0.74, 0.79].map((q) => <rect key={q} x={x + w * q} y={y + hh * 0.55} width={w * 0.025} height={hh * 0.22} />)}<rect x={x + w * 0.46} y={y + hh * 0.22} width={w * 0.018} height={hh * 0.5} />
+        <path d={`M${x + w * 0.8},${y + hh * 0.5} q${w * 0.09},${-hh * 0.1} ${w * 0.03},${-hh * 0.24}`} fill="none" stroke="#ffbe29" strokeWidth={hh * 0.04} /></g></g>
+  ),
+  Madagascar: ({ x, y, w, h: hh }) => (
+    <g><rect x={x} y={y} width={w} height={hh} fill={W} /><rect x={x + w / 3} y={y} width={(w * 2) / 3} height={hh / 2} fill="#fc3d32" /><rect x={x + w / 3} y={y + hh / 2} width={(w * 2) / 3} height={hh / 2} fill="#007e3a" /></g>
+  ),
+  Barbados: both(v(["#00267f", "#ffc726", "#00267f"]), ({ x, y, w, h: hh }) => (
+    <path d={`M${x + w / 2},${y + hh * 0.75} V${y + hh * 0.26} M${x + w * 0.41},${y + hh * 0.3} Q${x + w * 0.42},${y + hh * 0.56} ${x + w / 2},${y + hh * 0.56} Q${x + w * 0.58},${y + hh * 0.56} ${x + w * 0.59},${y + hh * 0.3}`} fill="none" stroke={K} strokeWidth={hh * 0.06} />
+  )),
+  Bahamas: both(h(["#00778b", "#ffc72c", "#00778b"]), ({ x, y, h: hh }) => <polygon points={`${x},${y} ${x + hh * 0.866},${y + hh / 2} ${x},${y + hh}`} fill={K} />),
+  Haiti: both(h(["#00209f", "#d21034"]), ({ x, y, w, h: hh }) => (
+    <g><rect x={x + w * 0.4} y={y + hh * 0.34} width={w * 0.2} height={hh * 0.32} fill={W} /><rect x={x + w * 0.49} y={y + hh * 0.44} width={w * 0.02} height={hh * 0.18} fill="#7a5130" /><ellipse cx={x + w / 2} cy={y + hh * 0.43} rx={w * 0.055} ry={hh * 0.05} fill="#016a16" /></g>
+  )),
+  "Dominican Rep.": ({ x, y, w, h: hh }) => (
+    <g><rect x={x} y={y} width={w} height={hh} fill={W} />{[[0, 0, "#002d62"], [0.58, 0, "#ce1126"], [0, 0.62, "#ce1126"], [0.58, 0.62, "#002d62"]].map(([a, b, c]) => <rect key={`${a}${b}`} x={x + w * Number(a)} y={y + hh * Number(b)} width={w * 0.42} height={hh * 0.38} fill={String(c)} />)}<circle cx={x + w / 2} cy={y + hh / 2} r={hh * 0.07} fill="#016a16" /></g>
+  ),
+  Fiji: ({ x, y, w, h: hh }) => (
+    <g><rect x={x} y={y} width={w} height={hh} fill="#68bfe5" />{union({ x, y, w: w / 2, h: hh / 2 })}<path d={`M${x + w * 0.65},${y + hh * 0.3} h${w * 0.2} v${hh * 0.28} q0,${hh * 0.12} ${-w * 0.1},${hh * 0.18} q${-w * 0.1},${-hh * 0.06} ${-w * 0.1},${-hh * 0.18} Z`} fill={W} stroke="#ce1126" strokeWidth={hh * 0.02} /><rect x={x + w * 0.65} y={y + hh * 0.3} width={w * 0.2} height={hh * 0.09} fill="#ce1126" /><rect x={x + w * 0.738} y={y + hh * 0.39} width={w * 0.024} height={hh * 0.33} fill="#ce1126" /><rect x={x + w * 0.65} y={y + hh * 0.51} width={w * 0.2} height={hh * 0.04} fill="#ce1126" /></g>
+  ),
+  Ecuador: both(h(["#ffdd00", "#034ea2", "#ed1c24"], [2, 1, 1]), ({ x, y, w, h: hh }) => <ellipse cx={x + w / 2} cy={y + hh * 0.47} rx={w * 0.09} ry={hh * 0.17} fill="#8fb9d6" stroke="#7a5130" strokeWidth={hh * 0.03} />),
+  Philippines: both(h(["#0038a8", "#ce1126"]), ({ x, y, h: hh }) => (
+    <g><polygon points={`${x},${y} ${x + hh * 0.866},${y + hh / 2} ${x},${y + hh}`} fill={W} /><circle cx={x + hh * 0.29} cy={y + hh / 2} r={hh * 0.1} fill="#fcd116" /></g>
+  )),
 };
 
 /** Whether the table can draw this country's flag. */
