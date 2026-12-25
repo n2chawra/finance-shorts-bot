@@ -1,0 +1,302 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:10:47.284481+00:00",
+    "finishedAt": "2026-12-25T04:10:47.284481+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky",
+      "title opens with 'what if every', already used by L-20261221-11"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:11:28.986895+00:00",
+    "finishedAt": "2026-12-25T04:11:28.986895+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:24:24.680427+00:00",
+    "finishedAt": "2026-12-25T04:24:24.680427+00:00",
+    "notes": [
+      "tables[0].values: not a country name the map draws: Tuvalu (Natural Earth names: \"United States of America\", \"United Kingdom\", \"Dem. Rep. Congo\")",
+      "note: beat 'hook' opens like a line in one of the last scripts ('this is the'): new words",
+      "note: beat 'question' opens like a line in one of the last scripts ('so what happens'): new words",
+      "note: beat 'eu-lane' opens like a line in one of the last scripts ('the united kingdom'): new words",
+      "note: beat 'turn' opens like a line in one of the last scripts ('so who is'): new words",
+      "note: beat 'loop' opens like a line in one of the last scripts ('because on this'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:24:38.666843+00:00",
+    "finishedAt": "2026-12-25T04:24:38.666843+00:00",
+    "notes": [
+      "beat 'open-kaz'.params.acts[0].do contains a typed number; use a placeholder: 'drop0'",
+      "note: beat 'loop' opens like a line in one of the last scripts ('on this map'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:24:47.624749+00:00",
+    "finishedAt": "2026-12-25T04:24:47.624749+00:00",
+    "notes": [
+      "beat 'oc-count'.params.acts[1].bg contains a typed number; use a placeholder: '#ffd84a'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:24:54.612378+00:00",
+    "finishedAt": "2026-12-25T04:24:54.612378+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:25:26.823652+00:00",
+    "finishedAt": "2026-12-25T04:25:26.823652+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:31:52.263380+00:00",
+    "finishedAt": "2026-12-25T04:31:52.263380+00:00",
+    "notes": [
+      "end card 'assumption': 'Israel, Cyprus and other places with disputed borders sit out' is false: India, Pakistan, China, Morocco, Russia and Ukraine all have disputed borders and are in the table. Say only which places sit out, and that totals are the Factbook's and include disputed lines such as Kashmir's.",
+      "verify list / beats 'top-roll', 'top-figs', 'payoff': 'China wins, by just 50 km' is told as settled. China's total includes disputed lines and other sources give Russia a different total (22,125 km), so the 50 km gap holds only on the Factbook's measure. Say 'as the Factbook measures it' in the voice here.",
+      "beat 'loop': the red rope round China (acts: rope, name China) draws the disputed India-China line, Aksai Chin inside China, as a settled border; the verify list forbids it. Rope an undisputed country instead, e.g. Laos.",
+      "beat 'eu-rock': Hans Island was not split 'down the middle': the 2022 border follows a natural ridge, about 60% to Denmark. Say they split it, or share it."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:32:18.908261+00:00",
+    "finishedAt": "2026-12-25T04:32:18.908261+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:29:50.923321+00:00",
+    "finishedAt": "2026-12-25T04:33:07.527195+00:00",
+    "notes": [
+      "fingerprint: 09694c9c6cf9ef46.edc7d892d36d3823",
+      "3.6 s with nothing new on screen in beat 'am-vista' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:33:24.656788+00:00",
+    "finishedAt": "2026-12-25T04:35:35.100671+00:00",
+    "notes": [
+      "fingerprint: 09694c9c6cf9ef46.edc7d892d36d3823",
+      "3.6 s with nothing new on screen in beat 'am-vista' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:35:48.734806+00:00",
+    "finishedAt": "2026-12-25T04:35:48.734806+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:35:49.603051+00:00",
+    "finishedAt": "2026-12-25T04:38:39.246989+00:00",
+    "notes": [
+      "fingerprint: 1a89397e79acd330.edc7d892d36d3823",
+      "10 of 49 stills are mostly empty background (at 5 s, 25 s, 50 s, 90 s, 145 s, 150 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:40:09.611258+00:00",
+    "finishedAt": "2026-12-25T04:40:09.611258+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:40:24.643498+00:00",
+    "finishedAt": "2026-12-25T04:40:24.643498+00:00",
+    "notes": [
+      "Re-review of the rewritten script: the four failures are fixed (end card wording, 'By the Factbook's count', loop rope round Laos, Hans Island shared). All 191 table values and the 4 facts match factbook.json; size claims recomputed; verify list met; description ends with the disclaimer. Note: top-figs voice still rounds both totals to the same 'about twenty two thousand'."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:40:10.409251+00:00",
+    "finishedAt": "2026-12-25T04:43:17.139275+00:00",
+    "notes": [
+      "fingerprint: c732388d633adde8.911989486f8110dc",
+      "thumbnail.png is flat at phone size (contrast 32.9, at least 45.0): bolder colours, darker outlines",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:44:34.275874+00:00",
+    "finishedAt": "2026-12-25T04:44:34.275874+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:44:35.242747+00:00",
+    "finishedAt": "2026-12-25T04:44:35.242747+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:44:36.032270+00:00",
+    "finishedAt": "2026-12-25T04:47:28.288400+00:00",
+    "notes": [
+      "fingerprint: 28d962ceffea51a5.3abd2d5f3403e909",
+      "247 s, night/atlas (preview only)",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:47:51.867599+00:00",
+    "finishedAt": "2026-12-25T04:47:51.867599+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:47:53.037861+00:00",
+    "finishedAt": "2026-12-25T04:51:01.107442+00:00",
+    "notes": [
+      "fingerprint: 44336ca854e38430.7e5fb5e025874b87",
+      "247 s, night/atlas (preview only)",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:51:11.156842+00:00",
+    "finishedAt": "2026-12-25T04:51:11.156842+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T04:53:42.504115+00:00",
+    "finishedAt": "2026-12-25T04:53:42.504115+00:00",
+    "notes": [
+      "[script] 0:46-0:47 as-sing: 'so it sinks too' but Singapore never sinks; skyline stands dry to the beat's last frame (1416). The act {do: sink, at: water} has no 'to', and level() skips acts without one: add \"to\": 1 and check the skyline is under before the cut",
+      "[script] 2:39-2:40 am-vista: the push-in on 'straight' runs the 8,891 km sign off the left edge, its first digit cut (frames 4791-4803): move the post right, or push in less",
+      "[script] 2:51-2:56 am-haiti: Haiti's face floats on the green mat in the gulf, outside the country, for the whole beat and largest in the close-up: anchor it on the land (Versus.tsx)",
+      "[minor] 0:08-0:11 and 3:16-3:19 USA's eyes stick out above its northern edge; same face-anchor fix in Versus.tsx",
+      "[minor] 0:13-0:16 question: Germany and its rope are small on a very wide map, the thick rope covers its face; a closer camera would sell the rule",
+      "[minor] 2:27-2:29 af-gambia: The Gambia only swells in the last half second; start grow on 'country'",
+      "[minor] 1:38 eu-rock: under the DENMARK card the diving seal shows as a grey box; 1:37 a stray triangle on the right iceberg",
+      "[minor] 2:15 af-islets: the sinking Mauritius label touches the caption for a moment",
+      "[minor] 1:15 as-tease: 'nearly as big as Canada' has no Canada on screen and Mongolia barely grows",
+      "[minor] covers A, B, C pass the cover rule; A is the right pick; B's dashed outline is busy small, C says least about the title. First 30 s passes"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:54:45.203349+00:00",
+    "finishedAt": "2026-12-25T04:54:45.203349+00:00",
+    "notes": [
+      "20 figures computed from inputs; 20 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:54:46.016248+00:00",
+    "finishedAt": "2026-12-25T04:57:46.638717+00:00",
+    "notes": [
+      "fingerprint: 0c9cc227e90f57d3.2fccf7e1c47dd873",
+      "247 s, night/atlas (preview only)",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:58:50.462647+00:00",
+    "finishedAt": "2026-12-25T04:58:50.462647+00:00",
+    "notes": [
+      "Round 2: Singapore now slides under on 'sinks', the 8,891 km sign stays whole through the push-in, faces sit on Haiti and the USA; nothing else broke; layout_problems empty; covers and first 30 s pass, A is the pick",
+      "[minor] 2:28 af-gambia: The Gambia's eyes touch its name plate as the plate fades in",
+      "[minor] 2:51-2:56 am-haiti: Haiti's dark smile is low contrast on the blue of its flag",
+      "[minor] 2:15 af-islets: the sinking Mauritius label touches the caption for a moment",
+      "[minor] 1:15 as-tease: 'nearly as big as Canada' has no Canada on screen",
+      "[minor] 1:37 eu-rock: a stray triangle on the right iceberg",
+      "fingerprint: 0c9cc227e90f57d3.2fccf7e1c47dd873"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T04:59:04.345649+00:00",
+    "finishedAt": "2026-12-25T05:12:04.025282+00:00",
+    "notes": [
+      "247 s, night/atlas, peak -1.0 dB, mean -16.8 dB",
+      "note: 29 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: directed:World is 20 of 45 composed beats (at most 40%): vary how each idea is shown"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-25T05:12:31.367904+00:00",
+    "finishedAt": "2026-12-25T05:12:31.367904+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

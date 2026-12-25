@@ -1,0 +1,6237 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "id": "L-20261225-11",
+ "seed": 251217,
+ "title": "The World If Every Country Was Sized By Its Land Borders",
+ "story": "long_world_rule",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "atlas",
+  "key": "G",
+  "bpm": 90
+ },
+ "feed_id": "2026-12-24-sized-by-land-borders",
+ "hook_style": "conflict",
+ "cta": "Did your country grow, shrink or vanish? Tell me below",
+ "shape": "border-rope",
+ "structure": {
+  "progress": {
+   "kind": "steps",
+   "steps": [
+    "Oceania",
+    "Asia",
+    "Europe",
+    "Africa",
+    "The Americas",
+    "The giants"
+   ]
+  }
+ },
+ "facts": [
+  {
+   "label": "Canada–United States land border (Alaska included), km",
+   "value": 8891,
+   "unit": "km",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  },
+  {
+   "label": "Russia–Kazakhstan land border, km",
+   "value": 7644,
+   "unit": "km",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  },
+  {
+   "label": "French Guiana (France)–Brazil land border, km",
+   "value": 649,
+   "unit": "km",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  },
+  {
+   "label": "France–Spain land border, km",
+   "value": 646,
+   "unit": "km",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "fixed": true
+  }
+ ],
+ "tables": [
+  {
+   "name": "bord",
+   "label": "Land borders, km",
+   "unit": "km",
+   "as_of": "2025",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json",
+   "values": {
+    "Afghanistan": 5987,
+    "Albania": 691,
+    "Algeria": 6734,
+    "Andorra": 118,
+    "Angola": 5369,
+    "Antigua and Barb.": 0,
+    "Argentina": 11968,
+    "Armenia": 1570,
+    "Australia": 0,
+    "Austria": 2524,
+    "Azerbaijan": 2468,
+    "Bahamas": 0,
+    "Bahrain": 0,
+    "Bangladesh": 4413,
+    "Barbados": 0,
+    "Belarus": 3599,
+    "Belgium": 1297,
+    "Belize": 542,
+    "Benin": 2123,
+    "Bhutan": 1136,
+    "Bolivia": 7252,
+    "Bosnia and Herz.": 1543,
+    "Botswana": 4347.15,
+    "Brazil": 16145,
+    "Brunei": 266,
+    "Bulgaria": 1806,
+    "Burkina Faso": 3611,
+    "Burundi": 1140,
+    "Cabo Verde": 0,
+    "Cambodia": 2530,
+    "Cameroon": 5018,
+    "Canada": 8892,
+    "Central African Rep.": 5920,
+    "Chad": 6406,
+    "Chile": 7801,
+    "China": 22457,
+    "Colombia": 6672,
+    "Comoros": 0,
+    "Congo": 5554,
+    "Costa Rica": 661,
+    "Croatia": 2237,
+    "Cuba": 28.5,
+    "Czechia": 2046,
+    "Côte d'Ivoire": 3458,
+    "Dem. Rep. Congo": 11027,
+    "Denmark": 141,
+    "Djibouti": 528,
+    "Dominica": 0,
+    "Dominican Rep.": 376,
+    "Ecuador": 2237,
+    "Egypt": 2612,
+    "El Salvador": 590,
+    "Eq. Guinea": 528,
+    "Eritrea": 1840,
+    "Estonia": 657,
+    "Ethiopia": 5925,
+    "Fiji": 0,
+    "Finland": 2563,
+    "France": 3956,
+    "Gabon": 3261,
+    "Gambia": 749,
+    "Georgia": 1814,
+    "Germany": 3694,
+    "Ghana": 2420,
+    "Greece": 1110,
+    "Grenada": 0,
+    "Guatemala": 1667,
+    "Guinea": 4046,
+    "Guinea-Bissau": 762,
+    "Guyana": 2933,
+    "Haiti": 376,
+    "Honduras": 1575,
+    "Hungary": 2106,
+    "Iceland": 0,
+    "India": 13888,
+    "Indonesia": 2958,
+    "Iran": 5894,
+    "Iraq": 3809,
+    "Ireland": 490,
+    "Italy": 1836.4,
+    "Jamaica": 0,
+    "Japan": 0,
+    "Jordan": 1744,
+    "Kazakhstan": 13364,
+    "Kenya": 3457,
+    "Kiribati": 0,
+    "Kuwait": 475,
+    "Kyrgyzstan": 4573,
+    "Laos": 5274,
+    "Latvia": 1370,
+    "Lebanon": 484,
+    "Lesotho": 1106,
+    "Liberia": 1667,
+    "Libya": 4339,
+    "Liechtenstein": 75,
+    "Lithuania": 1545,
+    "Luxembourg": 327,
+    "Macedonia": 838,
+    "Madagascar": 0,
+    "Malawi": 2857,
+    "Malaysia": 2742,
+    "Maldives": 0,
+    "Mali": 7908,
+    "Malta": 0,
+    "Marshall Is.": 0,
+    "Mauritania": 5002,
+    "Mauritius": 0,
+    "Mexico": 4389,
+    "Micronesia": 0,
+    "Moldova": 1885,
+    "Monaco": 6,
+    "Mongolia": 8082,
+    "Montenegro": 680,
+    "Morocco": 3523.5,
+    "Mozambique": 4783,
+    "Myanmar": 6522,
+    "Namibia": 4220,
+    "Nauru": 0,
+    "Nepal": 3159,
+    "Netherlands": 1053,
+    "New Zealand": 0,
+    "Nicaragua": 1253,
+    "Niger": 5834,
+    "Nigeria": 4477,
+    "North Korea": 1607,
+    "Norway": 2566,
+    "Oman": 1561,
+    "Pakistan": 7257,
+    "Palau": 0,
+    "Panama": 687,
+    "Papua New Guinea": 824,
+    "Paraguay": 4655,
+    "Peru": 7062,
+    "Philippines": 0,
+    "Poland": 2865,
+    "Portugal": 1224,
+    "Qatar": 87,
+    "Romania": 2844,
+    "Russia": 22407,
+    "Rwanda": 930,
+    "S. Sudan": 6018,
+    "Saint Lucia": 0,
+    "Samoa": 0,
+    "San Marino": 37,
+    "Saudi Arabia": 4272,
+    "Senegal": 2684,
+    "Serbia": 2322,
+    "Seychelles": 0,
+    "Sierra Leone": 1093,
+    "Singapore": 0,
+    "Slovakia": 1587,
+    "Slovenia": 1211,
+    "Solomon Is.": 0,
+    "Somalia": 2385,
+    "South Africa": 5244,
+    "South Korea": 237,
+    "Spain": 1952.7,
+    "Sri Lanka": 0,
+    "St. Kitts and Nevis": 0,
+    "St. Vin. and Gren.": 0,
+    "Sudan": 6819,
+    "Suriname": 1907,
+    "Sweden": 2211,
+    "Switzerland": 1770,
+    "Syria": 2363,
+    "São Tomé and Principe": 0,
+    "Tajikistan": 4130,
+    "Tanzania": 4161,
+    "Thailand": 5673,
+    "Timor-Leste": 253,
+    "Togo": 1880,
+    "Tonga": 0,
+    "Trinidad and Tobago": 0,
+    "Tunisia": 1495,
+    "Turkey": 2816,
+    "Turkmenistan": 4158,
+    "Uganda": 2729,
+    "Ukraine": 5581,
+    "United Arab Emirates": 1066,
+    "United Kingdom": 499,
+    "United States of America": 12002,
+    "Uruguay": 1591,
+    "Uzbekistan": 6893,
+    "Vanuatu": 0,
+    "Vatican": 3.4,
+    "Venezuela": 5267,
+    "Vietnam": 4616,
+    "Yemen": 1601,
+    "Zambia": 6043.15,
+    "Zimbabwe": 3229,
+    "eSwatini": 546
+   }
+  }
+ ],
+ "maths": [
+  {
+   "name": "cut",
+   "kind": "elimination",
+   "rounds": [
+    {
+     "table": "bord",
+     "min": 1
+    },
+    {
+     "table": "bord",
+     "min": 22407
+    }
+   ],
+   "picks": {
+    "china": [
+     "bord",
+     "China"
+    ],
+    "russia": [
+     "bord",
+     "Russia"
+    ],
+    "bangladesh": [
+     "bord",
+     "Bangladesh"
+    ],
+    "mongolia": [
+     "bord",
+     "Mongolia"
+    ],
+    "uk": [
+     "bord",
+     "United Kingdom"
+    ],
+    "vatican": [
+     "bord",
+     "Vatican"
+    ],
+    "cuba": [
+     "bord",
+     "Cuba"
+    ]
+   },
+   "misses": {
+    "gap": [
+     2,
+     "China"
+    ]
+   }
+  }
+ ],
+ "studied_skip": "a world-rule cartogram: the study rules for this format (the HUD, faces on the resized countries) are built into the sized-by kit",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "say": "Make every country as big as its land borders, and the world looks like this. Australia is gone.",
+   "events": {
+    "world": {
+     "word": "world"
+    },
+    "every": {
+     "word": "every"
+    },
+    "big": {
+     "word": "big"
+    },
+    "looks": {
+     "word": "looks"
+    },
+    "land": {
+     "word": "land"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "gone": {
+     "word": "gone"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "the resized world close over Asia and the Pacific, Australia trembling at the bottom, then an empty hole in the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "australia",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "world",
+      "what": "the swollen countries of Asia jump and land with a thud"
+     },
+     {
+      "at": "every",
+      "what": "Australia starts to tremble in the south"
+     },
+     {
+      "at": "big",
+      "what": "a container ship sets off past Indonesia"
+     },
+     {
+      "at": "looks",
+      "what": "Australia rocks harder, its face worried"
+     },
+     {
+      "at": "australia",
+      "what": "Australia shrinks, spins and goes under with a splash"
+     },
+     {
+      "at": "gone",
+      "what": "a big question mark bobs up in the empty sea"
+     }
+    ],
+    "things": [
+     "resized map",
+     "australia",
+     "container ship",
+     "gulls"
+    ],
+    "acts": [
+     {
+      "do": "hop",
+      "at": "world",
+      "names": [
+       "Laos",
+       "Bangladesh",
+       "Nepal",
+       "Tajikistan",
+       "Vietnam",
+       "Thailand"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "every",
+      "names": [
+       "Australia"
+      ]
+     },
+     {
+      "do": "ship",
+      "at": "big",
+      "via": [
+       [
+        92,
+        -12
+       ],
+       [
+        118,
+        -13
+       ]
+      ],
+      "dur": 120,
+      "s": 0.8
+     },
+     {
+      "do": "shake",
+      "at": "looks",
+      "names": [
+       "Australia"
+      ]
+     },
+     {
+      "do": "mood",
+      "at": "land",
+      "names": [
+       "Australia"
+      ],
+      "mood": "shock"
+     },
+     {
+      "do": "vanish",
+      "at": "australia",
+      "names": [
+       "Australia"
+      ],
+      "dur": 20
+     },
+     {
+      "do": "question",
+      "at": "gone",
+      "ll": [
+       134,
+       -25
+      ]
+     },
+     {
+      "do": "gulls",
+      "at": "gone",
+      "ll": [
+       134,
+       -25
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       116,
+       -3
+      ],
+      "s": 600
+     },
+     {
+      "at": "australia",
+      "c": [
+       128,
+       -14
+      ],
+      "s": 700
+     }
+    ],
+    "data": "@table.bord",
+    "chapter": "Intro",
+    "hud": {
+     "step": 1,
+     "card": false
+    },
+    "done": [
+     "ALL"
+    ],
+    "except": [
+     "Australia"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "australia"
+    }
+   ]
+  },
+  {
+   "id": "open-fence",
+   "scene": "directed",
+   "role": "level",
+   "say": "One island is saved by a single fence.",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "island": {
+     "word": "island"
+    },
+    "saved": {
+     "word": "saved"
+    },
+    "single": {
+     "word": "single"
+    },
+    "fence": {
+     "word": "fence"
+    }
+   },
+   "params": {
+    "component": "Fence",
+    "place": "a dry hillside above a blue bay, an unnamed flag with a question mark, a fence going up as the sea climbs",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fence",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "the sea climbs the hillside"
+     },
+     {
+      "at": "island",
+      "what": "an iguana scrambles uphill away from the water"
+     },
+     {
+      "at": "saved",
+      "what": "the water halts and falls back"
+     },
+     {
+      "at": "single",
+      "what": "steel posts drop into the ground one after another"
+     },
+     {
+      "at": "fence",
+      "what": "wire unrolls from post to post"
+     }
+    ],
+    "things": [
+     "fence",
+     "mystery flag",
+     "iguana",
+     "rising sea",
+     "cactus"
+    ],
+    "acts": [
+     {
+      "do": "tide",
+      "at": "one",
+      "to": 0.75
+     },
+     {
+      "do": "lizard",
+      "at": "island"
+     },
+     {
+      "do": "tide",
+      "at": "saved",
+      "to": 0.25
+     },
+     {
+      "do": "posts",
+      "at": "single"
+     },
+     {
+      "do": "wire",
+      "at": "fence"
+     },
+     {
+      "do": "rope",
+      "at": "fence"
+     }
+    ],
+    "shows": "the sea climbs a hillside, posts slam in, wire runs between them and the water stops at the fence",
+    "hud": {
+     "card": false
+    },
+    "mystery": true
+   }
+  },
+  {
+   "id": "open-kaz",
+   "scene": "directed",
+   "role": "level",
+   "say": "And a country with no ocean at all outgrows the United States.",
+   "events": {
+    "country": {
+     "word": "country"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "outgrows": {
+     "word": "outgrows"
+    },
+    "united": {
+     "word": "United"
+    },
+    "states": {
+     "word": "States"
+    }
+   },
+   "params": {
+    "component": "Versus",
+    "place": "a map maker's cutting mat, a covered country beside the United States",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "states",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "country",
+      "what": "a mystery country drops onto the mat"
+     },
+     {
+      "at": "ocean",
+      "what": "an old map maker leans in from the side"
+     },
+     {
+      "at": "outgrows",
+      "what": "one country swells while the other shrinks beside it"
+     },
+     {
+      "at": "united",
+      "what": "the shrunken United States hops in surprise"
+     },
+     {
+      "at": "states",
+      "what": "the map maker throws up a hand"
+     }
+    ],
+    "things": [
+     "cutting mat",
+     "paper countries",
+     "scissors",
+     "map maker"
+    ],
+    "acts": [
+     {
+      "do": "dropA",
+      "at": "country"
+     },
+     {
+      "do": "maker",
+      "at": "ocean"
+     },
+     {
+      "do": "resize",
+      "at": "outgrows"
+     },
+     {
+      "do": "hop",
+      "at": "united",
+      "i": 1
+     },
+     {
+      "do": "gasp",
+      "at": "states"
+     },
+     {
+      "do": "mood",
+      "at": "united",
+      "i": 1,
+      "mood": "shock"
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "pair": [
+     "Kazakhstan",
+     "United States of America"
+    ],
+    "mystery": "Kazakhstan"
+   }
+  },
+  {
+   "id": "question",
+   "scene": "directed",
+   "role": "promise",
+   "say": "How big would yours be? Every border you share makes you bigger. Share none, and you vanish.",
+   "events": {
+    "yours": {
+     "word": "yours"
+    },
+    "border": {
+     "word": "border"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "share": {
+     "word": "share",
+     "nth": 1
+    },
+    "none": {
+     "word": "none"
+    },
+    "vanish": {
+     "word": "vanish"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "Europe and Africa close, a red rope running round the shared borders",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "vanish",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "yours",
+      "what": "countries jump all over Europe"
+     },
+     {
+      "at": "border",
+      "what": "a red rope runs round Germany's shared borders"
+     },
+     {
+      "at": "share",
+      "what": "Germany bounces inside its rope"
+     },
+     {
+      "at": "bigger",
+      "what": "Germany swells past its old borders"
+     },
+     {
+      "at": "none",
+      "what": "Iceland trembles alone in the north"
+     },
+     {
+      "at": "vanish",
+      "what": "Iceland spins down into the sea"
+     }
+    ],
+    "things": [
+     "true map",
+     "red rope",
+     "germany",
+     "iceland"
+    ],
+    "acts": [
+     {
+      "do": "hop",
+      "at": "yours",
+      "names": [
+       "France",
+       "Italy",
+       "Spain",
+       "Poland",
+       "Romania",
+       "Ukraine"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "border",
+      "name": "Germany",
+      "dur": 22,
+      "w": 8,
+      "out": "bigger"
+     },
+     {
+      "do": "hop",
+      "at": "share",
+      "names": [
+       "Germany"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "bigger",
+      "names": [
+       "Germany",
+       "Austria",
+       "Czechia"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "none",
+      "names": [
+       "Iceland"
+      ]
+     },
+     {
+      "do": "vanish",
+      "at": "vanish",
+      "names": [
+       "Iceland"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       10,
+       47
+      ],
+      "s": 1150
+     },
+     {
+      "at": "none",
+      "c": [
+       -4,
+       56
+      ],
+      "s": 900
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "oc-shore",
+   "scene": "directed",
+   "role": "level",
+   "say": "Start here, on an Australian beach. A whole continent, and nobody next door.",
+   "events": {
+    "start": {
+     "word": "Start"
+    },
+    "beach": {
+     "word": "beach"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "nobody": {
+     "word": "nobody"
+    },
+    "next": {
+     "word": "next"
+    },
+    "door": {
+     "word": "door"
+    }
+   },
+   "params": {
+    "component": "Shore",
+    "place": "a customs booth and a boom gate on an empty beach, nothing but sea beyond",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "nobody",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "what": "the Australian flag runs up its pole"
+     },
+     {
+      "at": "beach",
+      "what": "a crab marches past the barrier"
+     },
+     {
+      "at": "whole",
+      "what": "the boom gate lifts for no one"
+     },
+     {
+      "at": "continent",
+      "what": "the officer shades his eyes and scans the sea"
+     },
+     {
+      "at": "nobody",
+      "what": "a ship slides past far out without stopping"
+     },
+     {
+      "at": "next",
+      "what": "the officer throws up his hands"
+     },
+     {
+      "at": "door",
+      "what": "the boom drops again"
+     }
+    ],
+    "things": [
+     "customs booth",
+     "boom gate",
+     "officer",
+     "crab",
+     "beach"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "start"
+     },
+     {
+      "do": "crab",
+      "at": "beach"
+     },
+     {
+      "do": "boom",
+      "at": "whole"
+     },
+     {
+      "do": "look",
+      "at": "continent"
+     },
+     {
+      "do": "ship",
+      "at": "nobody"
+     },
+     {
+      "do": "shrug",
+      "at": "next"
+     },
+     {
+      "do": "boomdown",
+      "at": "door"
+     }
+    ],
+    "chapter": "Oceania",
+    "hud": {
+     "step": 1,
+     "card": {
+      "name": "Australia",
+      "title": "AUSTRALIA",
+      "sub": "No land border"
+     }
+    }
+   }
+  },
+  {
+   "id": "oc-gone",
+   "scene": "directed",
+   "role": "level",
+   "say": "No land border, no country. Australia sinks. New Zealand follows, then Fiji, Samoa and Tonga.",
+   "events": {
+    "land": {
+     "word": "land"
+    },
+    "country": {
+     "word": "country"
+    },
+    "sinks": {
+     "word": "sinks"
+    },
+    "zealand": {
+     "word": "Zealand"
+    },
+    "fiji": {
+     "word": "Fiji"
+    },
+    "samoa": {
+     "word": "Samoa"
+    },
+    "tonga": {
+     "word": "Tonga"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "Oceania close, one island country after another spinning down into the sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "fiji",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "land",
+      "what": "Australia trembles"
+     },
+     {
+      "at": "sinks",
+      "what": "Australia shrinks and goes under"
+     },
+     {
+      "at": "zealand",
+      "what": "New Zealand spins down after it"
+     },
+     {
+      "at": "zealand",
+      "what": "gulls scatter from where it stood"
+     },
+     {
+      "at": "fiji",
+      "what": "Fiji drops out of the sea"
+     },
+     {
+      "at": "samoa",
+      "what": "Samoa goes under"
+     },
+     {
+      "at": "tonga",
+      "what": "Tonga goes under"
+     }
+    ],
+    "things": [
+     "australia",
+     "new zealand",
+     "pacific islands",
+     "gulls"
+    ],
+    "acts": [
+     {
+      "do": "shake",
+      "at": "land",
+      "names": [
+       "Australia"
+      ]
+     },
+     {
+      "do": "mood",
+      "at": "country",
+      "names": [
+       "Australia"
+      ],
+      "mood": "cry"
+     },
+     {
+      "do": "vanish",
+      "at": "sinks",
+      "names": [
+       "Australia"
+      ]
+     },
+     {
+      "do": "vanish",
+      "at": "zealand",
+      "names": [
+       "New Zealand"
+      ]
+     },
+     {
+      "do": "gulls",
+      "at": "zealand",
+      "ll": [
+       172,
+       -41
+      ]
+     },
+     {
+      "do": "vanish",
+      "at": "fiji",
+      "names": [
+       "Fiji"
+      ]
+     },
+     {
+      "do": "vanish",
+      "at": "samoa",
+      "names": [
+       "Samoa"
+      ]
+     },
+     {
+      "do": "vanish",
+      "at": "tonga",
+      "names": [
+       "Tonga",
+       "Vanuatu",
+       "Solomon Is."
+      ]
+     },
+     {
+      "do": "ship",
+      "at": "tonga",
+      "via": [
+       [
+        150,
+        -22
+       ],
+       [
+        176,
+        -24
+       ]
+      ],
+      "dur": 110
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       148,
+       -28
+      ],
+      "s": 700
+     },
+     {
+      "at": "fiji",
+      "c": [
+       166,
+       -22
+      ],
+      "s": 820
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "step": 1,
+     "card": false
+    },
+    "detail": "fine",
+    "reach": 46,
+    "lon0": 0
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "sinks"
+    }
+   ]
+  },
+  {
+   "id": "oc-png",
+   "scene": "directed",
+   "role": "level",
+   "say": "Only Papua New Guinea holds on, because it shares one big island with Indonesia.",
+   "events": {
+    "papua": {
+     "word": "Papua"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "shares": {
+     "word": "shares"
+    },
+    "big": {
+     "word": "big"
+    },
+    "indonesia": {
+     "word": "Indonesia"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "New Guinea close, the red rope down the middle of the island",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "papua",
+      "what": "Papua New Guinea wears its flag"
+     },
+     {
+      "at": "holds",
+      "what": "it jumps and digs in"
+     },
+     {
+      "at": "shares",
+      "what": "a red rope drops down the middle of the island"
+     },
+     {
+      "at": "big",
+      "what": "a ship rounds the island"
+     },
+     {
+      "at": "indonesia",
+      "what": "Indonesia's half answers with its own flag"
+     },
+     {
+      "at": "indonesia",
+      "what": "both countries shrink to the size of the rope"
+     }
+    ],
+    "things": [
+     "new guinea",
+     "red rope",
+     "ship"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "papua",
+      "names": [
+       "Papua New Guinea"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "holds",
+      "names": [
+       "Papua New Guinea"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "shares",
+      "name": "Papua New Guinea"
+     },
+     {
+      "do": "ship",
+      "at": "big",
+      "via": [
+       [
+        136,
+        -10.5
+       ],
+       [
+        152,
+        -12
+       ]
+      ],
+      "dur": 90,
+      "s": 0.8
+     },
+     {
+      "do": "flag",
+      "at": "indonesia",
+      "names": [
+       "Indonesia"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "indonesia",
+      "names": [
+       "Papua New Guinea"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       141,
+       -5.5
+      ],
+      "s": 2300
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "step": 1,
+     "card": {
+      "name": "Papua New Guinea",
+      "title": "PAPUA NEW GUINEA"
+     }
+    },
+    "done": [
+     "OC"
+    ],
+    "except": [
+     "Papua New Guinea"
+    ]
+   }
+  },
+  {
+   "id": "oc-count",
+   "scene": "directed",
+   "role": "level",
+   "say": "{cut_out_1} countries vanish from this map. It's a thought experiment, but every number is real.",
+   "events": {
+    "this": {
+     "word": "this"
+    },
+    "countries": {
+     "word": "countries"
+    },
+    "vanish": {
+     "word": "vanish"
+    },
+    "thought": {
+     "word": "thought"
+    },
+    "every": {
+     "word": "every"
+    },
+    "real": {
+     "word": "real"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "the wide Pacific, a ship crossing where Australia stood, a board with the count",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "this",
+      "what": "a ship sails straight across where Australia stood"
+     },
+     {
+      "at": "vanish",
+      "what": "Japan, the Philippines and Sri Lanka tremble and drop away"
+     },
+     {
+      "at": "thought",
+      "what": "a stamp slams onto the ocean: thought experiment"
+     },
+     {
+      "at": "every",
+      "what": "the mainland countries jump one by one"
+     },
+     {
+      "at": "real",
+      "what": "gulls lift off the empty sea"
+     }
+    ],
+    "things": [
+     "empty pacific",
+     "ship",
+     "count board",
+     "stamp"
+    ],
+    "acts": [
+     {
+      "do": "ship",
+      "at": "this",
+      "via": [
+       [
+        108,
+        -26
+       ],
+       [
+        158,
+        -27
+       ]
+      ],
+      "dur": 130,
+      "s": 1.2
+     },
+     {
+      "do": "board",
+      "at": "countries",
+      "fig": "n",
+      "x": 110,
+      "y": 120,
+      "w": 430,
+      "size": 76
+     },
+     {
+      "do": "vanish",
+      "at": "vanish",
+      "names": [
+       "Kiribati",
+       "Micronesia",
+       "Marshall Is.",
+       "Nauru",
+       "Palau"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "vanish",
+      "names": [
+       "Japan",
+       "Philippines",
+       "Sri Lanka",
+       "Madagascar"
+      ]
+     },
+     {
+      "do": "stamp",
+      "at": "thought",
+      "text": "THOUGHT EXPERIMENT",
+      "xy": [
+       960,
+       560
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "every",
+      "names": [
+       "India",
+       "China",
+       "Thailand",
+       "Vietnam",
+       "Myanmar"
+      ]
+     },
+     {
+      "do": "gulls",
+      "at": "real",
+      "ll": [
+       134,
+       -24
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       125,
+       -4
+      ],
+      "s": 430
+     }
+    ],
+    "data": "@table.bord",
+    "fig": {
+     "n": "{cut_out_1} GONE"
+    },
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "OC"
+    ],
+    "source": true
+   }
+  },
+  {
+   "id": "as-islets",
+   "scene": "directed",
+   "role": "level",
+   "say": "Next, Asia. Japan, with no neighbours by land, is gone. So are the Philippines and Sri Lanka.",
+   "events": {
+    "asia": {
+     "word": "Asia"
+    },
+    "japan": {
+     "word": "Japan"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "philippines": {
+     "word": "Philippines"
+    },
+    "sri": {
+     "word": "Sri"
+    },
+    "lanka": {
+     "word": "Lanka"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    }
+   },
+   "params": {
+    "component": "Islets",
+    "place": "three islands in one sea: a snow-capped volcano with a shrine gate, palms and a stilt hut, a tea hill with a white dome",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "philippines",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "asia",
+      "what": "a ferry chugs in between the islands"
+     },
+     {
+      "at": "japan",
+      "what": "Japan's volcano rocks"
+     },
+     {
+      "at": "gone",
+      "what": "the volcano tips over and slides under"
+     },
+     {
+      "at": "philippines",
+      "what": "palms, hut and all go down"
+     },
+     {
+      "at": "lanka",
+      "what": "the tea hill lists and sinks, bubbles rising"
+     },
+     {
+      "at": "neighbours",
+      "what": "the palms sway as the next island shakes"
+     }
+    ],
+    "things": [
+     "volcano",
+     "shrine gate",
+     "stilt hut",
+     "tea hill",
+     "ferry"
+    ],
+    "acts": [
+     {
+      "do": "boat",
+      "at": "asia"
+     },
+     {
+      "do": "wobble",
+      "at": "japan",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "gone",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "philippines",
+      "i": 1
+     },
+     {
+      "do": "wobble",
+      "at": "sri",
+      "i": 2
+     },
+     {
+      "do": "sink",
+      "at": "lanka",
+      "i": 2
+     },
+     {
+      "do": "wobble",
+      "at": "neighbours",
+      "i": 1
+     }
+    ],
+    "chapter": "Asia",
+    "hud": {
+     "step": 2,
+     "card": false
+    },
+    "isles": [
+     {
+      "kind": "fuji",
+      "flag": "Japan",
+      "name": "Japan"
+     },
+     {
+      "kind": "hut",
+      "flag": "Philippines",
+      "name": "Philippines"
+     },
+     {
+      "kind": "stupa",
+      "flag": "Sri Lanka",
+      "name": "Sri Lanka"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "gone"
+    }
+   ]
+  },
+  {
+   "id": "as-sing",
+   "scene": "directed",
+   "role": "level",
+   "say": "What about Singapore? It has a road to Malaysia. But the border runs down the middle of the water, so it sinks too.",
+   "events": {
+    "singapore": {
+     "word": "Singapore"
+    },
+    "road": {
+     "word": "road"
+    },
+    "malaysia": {
+     "word": "Malaysia"
+    },
+    "border": {
+     "word": "border"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "water": {
+     "word": "water"
+    },
+    "sinks": {
+     "word": "sinks"
+    }
+   },
+   "params": {
+    "component": "Causeway",
+    "place": "the strait between two skylines, a causeway of lorries, the border floating on buoys",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "border",
+      "size": "close"
+     },
+     {
+      "at": "sinks",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "singapore",
+      "what": "fish dart through the strait"
+     },
+     {
+      "at": "road",
+      "what": "a causeway pushes out across the water"
+     },
+     {
+      "at": "malaysia",
+      "what": "lorries stream over it"
+     },
+     {
+      "at": "border",
+      "what": "buoys pop up and a red rope floats out between them"
+     },
+     {
+      "at": "middle",
+      "what": "the camera sinks to the waterline"
+     },
+     {
+      "at": "water",
+      "what": "the skyline tips and slides under"
+     }
+    ],
+    "things": [
+     "causeway",
+     "lorries",
+     "buoys",
+     "skyline"
+    ],
+    "acts": [
+     {
+      "do": "fish",
+      "at": "singapore"
+     },
+     {
+      "do": "road",
+      "at": "road"
+     },
+     {
+      "do": "trucks",
+      "at": "malaysia"
+     },
+     {
+      "do": "rope",
+      "at": "border"
+     },
+     {
+      "do": "dive",
+      "at": "middle"
+     },
+     {
+      "do": "sink",
+      "at": "water",
+      "to": 1
+     }
+    ],
+    "shows": "lorries cross the causeway, buoys pop up in mid-strait with a rope between them, and the island city slides under",
+    "hud": {
+     "card": {
+      "name": "Singapore",
+      "title": "SINGAPORE"
+     }
+    }
+   }
+  },
+  {
+   "id": "as-indo",
+   "scene": "directed",
+   "role": "level",
+   "say": "Indonesia has thousands of islands, but only a few of them touch a neighbour. It shrinks hard.",
+   "events": {
+    "indonesia": {
+     "word": "Indonesia"
+    },
+    "thousands": {
+     "word": "thousands"
+    },
+    "few": {
+     "word": "few"
+    },
+    "touch": {
+     "word": "touch"
+    },
+    "neighbour": {
+     "word": "neighbour"
+    },
+    "shrinks": {
+     "word": "shrinks"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "the Indonesian islands close, red rope only on Borneo, Timor and New Guinea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "indonesia",
+      "what": "Indonesia wears its flag from end to end"
+     },
+     {
+      "at": "thousands",
+      "what": "a ship threads between the islands"
+     },
+     {
+      "at": "few",
+      "what": "red rope snaps onto a few short lines"
+     },
+     {
+      "at": "touch",
+      "what": "Malaysia jumps on the far side of the rope"
+     },
+     {
+      "at": "neighbour",
+      "what": "Timor-Leste jumps too"
+     },
+     {
+      "at": "shrinks",
+      "what": "every island shrivels inside its dashed outline"
+     }
+    ],
+    "things": [
+     "indonesia",
+     "red rope",
+     "ship"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "indonesia",
+      "names": [
+       "Indonesia"
+      ]
+     },
+     {
+      "do": "ship",
+      "at": "thousands",
+      "via": [
+       [
+        104,
+        -8.5
+       ],
+       [
+        130,
+        -8
+       ]
+      ],
+      "dur": 100,
+      "s": 0.8
+     },
+     {
+      "do": "rope",
+      "at": "few",
+      "name": "Indonesia",
+      "dur": 14
+     },
+     {
+      "do": "hop",
+      "at": "touch",
+      "names": [
+       "Malaysia"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "neighbour",
+      "names": [
+       "Timor-Leste",
+       "Papua New Guinea"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "shrinks",
+      "names": [
+       "Indonesia",
+       "Malaysia",
+       "Brunei",
+       "Timor-Leste"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       118,
+       -2
+      ],
+      "s": 1150
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": {
+      "name": "Indonesia",
+      "title": "INDONESIA"
+     }
+    },
+    "done": [
+     "OC",
+     "Japan",
+     "Philippines",
+     "Sri Lanka",
+     "Singapore"
+    ]
+   }
+  },
+  {
+   "id": "as-bangla",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now the winners. Bangladesh is small, but its border twists so much that it stretches {cut_bangladesh}.",
+   "events": {
+    "winners": {
+     "word": "winners"
+    },
+    "small": {
+     "word": "small"
+    },
+    "border": {
+     "word": "border"
+    },
+    "twists": {
+     "word": "twists"
+    },
+    "stretches": {
+     "word": "stretches"
+    }
+   },
+   "params": {
+    "component": "Ropes",
+    "place": "a long quay, a reel with Bangladesh's flag paying out red rope",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "stretches",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "winners",
+      "what": "a crowd jumps and cheers along the quay"
+     },
+     {
+      "at": "border",
+      "what": "the reel starts to roll, rope running out behind it"
+     },
+     {
+      "at": "twists",
+      "what": "the reel bounces over the planks"
+     },
+     {
+      "at": "stretches",
+      "what": "rope covers the quay from end to end"
+     },
+     {
+      "at": "stretches",
+      "what": "a board swings up with the length"
+     }
+    ],
+    "things": [
+     "quay",
+     "rope reel",
+     "cranes",
+     "crowd"
+    ],
+    "acts": [
+     {
+      "do": "crowd",
+      "at": "winners"
+     },
+     {
+      "do": "roll",
+      "at": "border",
+      "i": 0,
+      "dur": 95
+     },
+     {
+      "do": "plate",
+      "at": "stretches",
+      "i": 0
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": {
+      "name": "Bangladesh",
+      "title": "BANGLADESH"
+     }
+    },
+    "rows": [
+     {
+      "name": "Bangladesh"
+     }
+    ],
+    "scaleTo": "Bangladesh"
+   }
+  },
+  {
+   "id": "as-mexico",
+   "scene": "directed",
+   "role": "level",
+   "say": "That makes little Bangladesh as big as Mexico.",
+   "events": {
+    "makes": {
+     "word": "makes"
+    },
+    "little": {
+     "word": "little"
+    },
+    "big": {
+     "word": "big"
+    },
+    "mexico": {
+     "word": "Mexico"
+    }
+   },
+   "params": {
+    "component": "Versus",
+    "place": "the cutting mat, Bangladesh and Mexico at one scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "makes",
+      "what": "Bangladesh jumps on the mat"
+     },
+     {
+      "at": "little",
+      "what": "Mexico thumps down beside it"
+     },
+     {
+      "at": "big",
+      "what": "Bangladesh balloons while Mexico shrinks"
+     },
+     {
+      "at": "mexico",
+      "what": "Bangladesh slides right over Mexico"
+     }
+    ],
+    "things": [
+     "cutting mat",
+     "bangladesh",
+     "mexico"
+    ],
+    "acts": [
+     {
+      "do": "hop",
+      "at": "makes",
+      "i": 0
+     },
+     {
+      "do": "dropB",
+      "at": "little"
+     },
+     {
+      "do": "resize",
+      "at": "big"
+     },
+     {
+      "do": "overlay",
+      "at": "mexico"
+     },
+     {
+      "do": "mood",
+      "at": "mexico",
+      "i": 1,
+      "mood": "shock"
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "pair": [
+     "Bangladesh",
+     "Mexico"
+    ]
+   }
+  },
+  {
+   "id": "as-laos",
+   "scene": "directed",
+   "role": "level",
+   "say": "Laos, boxed in by five neighbours, swells until it's bigger than France.",
+   "events": {
+    "laos": {
+     "word": "Laos"
+    },
+    "boxed": {
+     "word": "boxed"
+    },
+    "five": {
+     "word": "five"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "france": {
+     "word": "France"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "mainland Southeast Asia close, Laos roped on every side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "bigger",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "laos",
+      "what": "Laos wears its flag"
+     },
+     {
+      "at": "boxed",
+      "what": "its neighbours press in and it trembles"
+     },
+     {
+      "at": "five",
+      "what": "a rope closes right round it"
+     },
+     {
+      "at": "neighbours",
+      "what": "the neighbours jump around it"
+     },
+     {
+      "at": "swells",
+      "what": "Laos bursts out over its borders"
+     },
+     {
+      "at": "bigger",
+      "what": "the rest of the peninsula swells after it"
+     }
+    ],
+    "things": [
+     "laos",
+     "red rope",
+     "neighbours"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "laos",
+      "names": [
+       "Laos"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "boxed",
+      "names": [
+       "Laos",
+       "Thailand",
+       "Vietnam"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "five",
+      "name": "Laos",
+      "out": "swells"
+     },
+     {
+      "do": "hop",
+      "at": "neighbours",
+      "names": [
+       "Thailand",
+       "Vietnam",
+       "Cambodia",
+       "Myanmar"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "swells",
+      "names": [
+       "Laos"
+      ],
+      "dur": 36
+     },
+     {
+      "do": "grow",
+      "at": "bigger",
+      "names": [
+       "Thailand",
+       "Vietnam",
+       "Cambodia",
+       "Myanmar"
+      ]
+     },
+     {
+      "do": "plate",
+      "at": "france",
+      "name": "Laos",
+      "dy": -240,
+      "dx": 160
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       104.5,
+       18
+      ],
+      "s": 2300
+     },
+     {
+      "at": "bigger",
+      "c": [
+       104,
+       17
+      ],
+      "s": 1500
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": {
+      "name": "Laos",
+      "title": "LAOS"
+     }
+    },
+    "done": [
+     "OC",
+     "Japan",
+     "Philippines",
+     "Sri Lanka",
+     "Singapore",
+     "Indonesia",
+     "Malaysia",
+     "Brunei",
+     "Timor-Leste"
+    ]
+   }
+  },
+  {
+   "id": "as-mongolia",
+   "scene": "directed",
+   "role": "level",
+   "say": "And Mongolia? Only two neighbours, Russia and China. But follow those lines on horseback, and you'd ride {cut_mongolia}.",
+   "events": {
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "china": {
+     "word": "China"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "horseback": {
+     "word": "horseback"
+    },
+    "lines": {
+     "word": "lines"
+    },
+    "ride": {
+     "word": "ride"
+    }
+   },
+   "params": {
+    "component": "Steppe",
+    "place": "the green steppe, a white felt tent, a rider galloping from the Russian post to the Chinese one",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ride",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mongolia",
+      "what": "a white felt tent springs up on the grass"
+     },
+     {
+      "at": "russia",
+      "what": "the Russian post slams into the ground"
+     },
+     {
+      "at": "china",
+      "what": "the Chinese post slams down far to the right"
+     },
+     {
+      "at": "follow",
+      "what": "a rider trots in"
+     },
+     {
+      "at": "horseback",
+      "what": "the horse gallops off, rope unrolling behind it"
+     },
+     {
+      "at": "lines",
+      "what": "an eagle swoops overhead"
+     },
+     {
+      "at": "ride",
+      "what": "dust flies as the rider reaches the far post"
+     }
+    ],
+    "things": [
+     "felt tent",
+     "rider",
+     "horse",
+     "border posts",
+     "eagle"
+    ],
+    "acts": [
+     {
+      "do": "ger",
+      "at": "mongolia"
+     },
+     {
+      "do": "russia",
+      "at": "russia"
+     },
+     {
+      "do": "china",
+      "at": "china"
+     },
+     {
+      "do": "horse",
+      "at": "follow"
+     },
+     {
+      "do": "ride",
+      "at": "horseback"
+     },
+     {
+      "do": "eagle",
+      "at": "lines"
+     }
+    ],
+    "shows": "a rider gallops from one post to the other and the red rope unrolls behind the horse",
+    "hud": {
+     "card": {
+      "name": "Mongolia",
+      "title": "MONGOLIA",
+      "sub": "{cut_mongolia}"
+     }
+    },
+    "variant": "mongolia"
+   }
+  },
+  {
+   "id": "as-tease",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So Mongolia ends up nearly as big as Canada. And Russia and China? They shrink, side by side. Remember that.",
+   "events": {
+    "mongolia": {
+     "word": "Mongolia"
+    },
+    "big": {
+     "word": "big"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "side": {
+     "word": "side",
+     "nth": 1
+    },
+    "remember": {
+     "word": "Remember"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "northern Asia, Russia and China shrinking inside their dashed outlines",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "remember",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mongolia",
+      "what": "Mongolia swells out over the Gobi"
+     },
+     {
+      "at": "big",
+      "what": "Mongolia jumps for joy"
+     },
+     {
+      "at": "shrink",
+      "what": "Russia and China shrink deep inside their old outlines"
+     },
+     {
+      "at": "canada",
+      "what": "the two giants start to tremble"
+     },
+     {
+      "at": "side",
+      "what": "both giants jump at once"
+     },
+     {
+      "at": "remember",
+      "what": "a question mark drops between them"
+     }
+    ],
+    "things": [
+     "russia",
+     "china",
+     "mongolia"
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "mongolia",
+      "names": [
+       "Mongolia"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "big",
+      "names": [
+       "Mongolia"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "shrink",
+      "names": [
+       "Russia",
+       "China"
+      ],
+      "dur": 36,
+      "spread": 6
+     },
+     {
+      "do": "shake",
+      "at": "canada",
+      "names": [
+       "Russia",
+       "China"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "side",
+      "names": [
+       "Russia",
+       "China"
+      ]
+     },
+     {
+      "do": "question",
+      "at": "remember",
+      "ll": [
+       100,
+       48
+      ],
+      "s": 0.8
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       98,
+       50
+      ],
+      "s": 560
+     },
+     {
+      "at": "remember",
+      "c": [
+       98,
+       48
+      ],
+      "s": 680
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "OC",
+     "Japan",
+     "Philippines",
+     "Sri Lanka",
+     "Singapore",
+     "Indonesia",
+     "Malaysia",
+     "Brunei",
+     "Timor-Leste",
+     "Laos",
+     "Thailand",
+     "Vietnam",
+     "Cambodia",
+     "Myanmar",
+     "Bangladesh"
+    ]
+   }
+  },
+  {
+   "id": "eu-islets",
+   "scene": "directed",
+   "role": "level",
+   "say": "In Europe, Iceland and Malta go straight under.",
+   "events": {
+    "europe": {
+     "word": "Europe"
+    },
+    "iceland": {
+     "word": "Iceland"
+    },
+    "malta": {
+     "word": "Malta"
+    }
+   },
+   "params": {
+    "component": "Islets",
+    "place": "a cold sea at sunset, a steaming geyser island and a sandstone fort",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "europe",
+      "what": "a ferry steams across the sunset"
+     },
+     {
+      "at": "iceland",
+      "what": "the geyser island tips and sinks, still steaming"
+     },
+     {
+      "at": "malta",
+      "what": "the sandstone fort slides after it"
+     }
+    ],
+    "things": [
+     "geyser island",
+     "sandstone fort",
+     "ferry"
+    ],
+    "acts": [
+     {
+      "do": "boat",
+      "at": "europe"
+     },
+     {
+      "do": "sink",
+      "at": "iceland",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "malta",
+      "i": 1
+     }
+    ],
+    "chapter": "Europe",
+    "hud": {
+     "step": 3,
+     "card": false
+    },
+    "isles": [
+     {
+      "kind": "geyser",
+      "flag": "Iceland",
+      "name": "Iceland"
+     },
+     {
+      "kind": "fort",
+      "flag": "Malta",
+      "name": "Malta"
+     }
+    ],
+    "dusk": true
+   }
+  },
+  {
+   "id": "eu-lane",
+   "scene": "directed",
+   "role": "level",
+   "say": "What saves the United Kingdom? One line, right here: {cut_uk} of quiet lanes, shared with Ireland.",
+   "events": {
+    "kingdom": {
+     "word": "Kingdom"
+    },
+    "saves": {
+     "word": "saves"
+    },
+    "line": {
+     "word": "line"
+    },
+    "here": {
+     "word": "here"
+    },
+    "lanes": {
+     "word": "lanes"
+    },
+    "shared": {
+     "word": "shared"
+    }
+   },
+   "params": {
+    "component": "Lane",
+    "place": "a green lane between stone walls on the Irish border, sheep and a tractor crossing the rope",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lanes",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kingdom",
+      "what": "two flags run up either side of the lane"
+     },
+     {
+      "at": "saves",
+      "what": "a red tractor rumbles through"
+     },
+     {
+      "at": "line",
+      "what": "a red rope drops across the road"
+     },
+     {
+      "at": "here",
+      "what": "a surveyor sets off with a measuring wheel"
+     },
+     {
+      "at": "lanes",
+      "what": "sheep trot over the border"
+     },
+     {
+      "at": "shared",
+      "what": "a post thuds in with the length"
+     }
+    ],
+    "things": [
+     "stone walls",
+     "tractor",
+     "sheep",
+     "cottage",
+     "measuring wheel"
+    ],
+    "acts": [
+     {
+      "do": "flags",
+      "at": "kingdom"
+     },
+     {
+      "do": "tractor",
+      "at": "saves"
+     },
+     {
+      "do": "rope",
+      "at": "line"
+     },
+     {
+      "do": "walk",
+      "at": "here"
+     },
+     {
+      "do": "sheep",
+      "at": "lanes"
+     },
+     {
+      "do": "post",
+      "at": "shared"
+     }
+    ],
+    "fig": {
+     "len": "{cut_uk}"
+    },
+    "hud": {
+     "card": false
+    }
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "shared"
+    }
+   ]
+  },
+  {
+   "id": "eu-uk",
+   "scene": "directed",
+   "role": "level",
+   "say": "So the United Kingdom halves in size, and Ireland catches it up.",
+   "events": {
+    "united": {
+     "word": "United"
+    },
+    "ireland": {
+     "word": "Ireland"
+    },
+    "halves": {
+     "word": "halves"
+    },
+    "catches": {
+     "word": "catches"
+    }
+   },
+   "params": {
+    "component": "Versus",
+    "place": "the cutting mat, the United Kingdom and Ireland at one scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "united",
+      "what": "the United Kingdom hops on the mat"
+     },
+     {
+      "at": "halves",
+      "what": "the United Kingdom shrinks as Ireland puffs up"
+     },
+     {
+      "at": "ireland",
+      "what": "Ireland bounces next to it"
+     },
+     {
+      "at": "catches",
+      "what": "the map maker peers in to compare"
+     }
+    ],
+    "things": [
+     "cutting mat",
+     "united kingdom",
+     "ireland",
+     "map maker"
+    ],
+    "acts": [
+     {
+      "do": "hop",
+      "at": "united",
+      "i": 0
+     },
+     {
+      "do": "mood",
+      "at": "ireland",
+      "i": 1,
+      "mood": "grin"
+     },
+     {
+      "do": "resize",
+      "at": "halves"
+     },
+     {
+      "do": "hop",
+      "at": "ireland",
+      "i": 1
+     },
+     {
+      "do": "maker",
+      "at": "catches"
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "pair": [
+     "United Kingdom",
+     "Ireland"
+    ]
+   }
+  },
+  {
+   "id": "eu-rock",
+   "scene": "directed",
+   "role": "level",
+   "say": "Denmark borders Germany. And Canada! The two of them share this bare Arctic rock, called Hans Island.",
+   "events": {
+    "denmark": {
+     "word": "Denmark"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "two": {
+     "word": "two"
+    },
+    "share": {
+     "word": "share"
+    },
+    "arctic": {
+     "word": "Arctic"
+    },
+    "island": {
+     "word": "Island"
+    },
+    "called": {
+     "word": "called"
+    },
+    "rock": {
+     "word": "rock"
+    }
+   },
+   "params": {
+    "component": "Rock",
+    "place": "a bare rock in an icy strait, a Danish flag and a Canadian flag, a rope across it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "rock",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "denmark",
+      "what": "the Danish flag climbs its pole"
+     },
+     {
+      "at": "germany",
+      "what": "a seal pops up to look"
+     },
+     {
+      "at": "canada",
+      "what": "the Canadian flag climbs the other pole"
+     },
+     {
+      "at": "two",
+      "what": "a Dane strides in from the left"
+     },
+     {
+      "at": "share",
+      "what": "a Canadian strides in from the right"
+     },
+     {
+      "at": "arctic",
+      "what": "a chunk breaks off an iceberg and crashes into the sea"
+     },
+     {
+      "at": "island",
+      "what": "the two shake hands over the line"
+     },
+     {
+      "at": "called",
+      "what": "a red rope falls across the rock"
+     }
+    ],
+    "things": [
+     "bare rock",
+     "two flags",
+     "icebergs",
+     "seal"
+    ],
+    "acts": [
+     {
+      "do": "flagdk",
+      "at": "denmark"
+     },
+     {
+      "do": "seal",
+      "at": "germany"
+     },
+     {
+      "do": "flagca",
+      "at": "canada"
+     },
+     {
+      "do": "dane",
+      "at": "two"
+     },
+     {
+      "do": "canadian",
+      "at": "share"
+     },
+     {
+      "do": "calve",
+      "at": "arctic"
+     },
+     {
+      "do": "shake",
+      "at": "island"
+     },
+     {
+      "do": "rope",
+      "at": "called"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Denmark",
+      "title": "DENMARK"
+     }
+    }
+   }
+  },
+  {
+   "id": "eu-middle",
+   "scene": "directed",
+   "role": "level",
+   "say": "But look at the crowded middle. Austria, with eight neighbours, ends up bigger than Spain.",
+   "events": {
+    "crowded": {
+     "word": "crowded"
+    },
+    "austria": {
+     "word": "Austria"
+    },
+    "eight": {
+     "word": "eight"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "neighbours": {
+     "word": "neighbours"
+    },
+    "spain": {
+     "word": "Spain"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "central Europe close, Austria roped on every side and swelling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "austria",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "crowded",
+      "what": "central Europe jostles, every country shoving"
+     },
+     {
+      "at": "austria",
+      "what": "Austria wears its flag"
+     },
+     {
+      "at": "eight",
+      "what": "a rope closes round Austria"
+     },
+     {
+      "at": "neighbours",
+      "what": "its neighbours jump in a ring"
+     },
+     {
+      "at": "ends",
+      "what": "Austria bursts out over the Alps"
+     },
+     {
+      "at": "spain",
+      "what": "the neighbours swell too"
+     }
+    ],
+    "things": [
+     "austria",
+     "red rope",
+     "alps neighbours"
+    ],
+    "acts": [
+     {
+      "do": "shake",
+      "at": "crowded",
+      "names": [
+       "Austria",
+       "Czechia",
+       "Hungary",
+       "Slovakia",
+       "Switzerland",
+       "Slovenia",
+       "Germany"
+      ]
+     },
+     {
+      "do": "flag",
+      "at": "austria",
+      "names": [
+       "Austria"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "eight",
+      "name": "Austria",
+      "dur": 18,
+      "out": "ends"
+     },
+     {
+      "do": "hop",
+      "at": "neighbours",
+      "names": [
+       "Czechia",
+       "Hungary",
+       "Slovakia",
+       "Switzerland",
+       "Slovenia",
+       "Italy"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "ends",
+      "names": [
+       "Austria"
+      ],
+      "dur": 32
+     },
+     {
+      "do": "plate",
+      "at": "spain",
+      "name": "Austria",
+      "dy": -230
+     },
+     {
+      "do": "grow",
+      "at": "spain",
+      "names": [
+       "Czechia",
+       "Hungary",
+       "Slovakia",
+       "Slovenia"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       11,
+       48
+      ],
+      "s": 1500
+     },
+     {
+      "at": "austria",
+      "c": [
+       13.5,
+       47.5
+      ],
+      "s": 2500
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "Iceland",
+     "Malta",
+     "United Kingdom",
+     "Ireland"
+    ]
+   }
+  },
+  {
+   "id": "eu-swiss",
+   "scene": "directed",
+   "role": "level",
+   "say": "Switzerland swells to almost the size of Italy, and Germany nearly catches France.",
+   "events": {
+    "switzerland": {
+     "word": "Switzerland"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "size": {
+     "word": "size"
+    },
+    "italy": {
+     "word": "Italy"
+    },
+    "germany": {
+     "word": "Germany"
+    },
+    "nearly": {
+     "word": "nearly"
+    },
+    "france": {
+     "word": "France"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "western Europe, the small Alpine countries swollen over their neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "swells",
+      "what": "Switzerland balloons over the Alps"
+     },
+     {
+      "at": "size",
+      "what": "Switzerland bounces beside Italy"
+     },
+     {
+      "at": "italy",
+      "what": "Italy stretches down the sea"
+     },
+     {
+      "at": "germany",
+      "what": "Germany swells to the Baltic"
+     },
+     {
+      "at": "nearly",
+      "what": "Germany leaps up next to France"
+     },
+     {
+      "at": "france",
+      "what": "France puffs out in answer"
+     }
+    ],
+    "things": [
+     "switzerland",
+     "italy",
+     "germany",
+     "france"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "switzerland",
+      "names": [
+       "Switzerland"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "swells",
+      "names": [
+       "Switzerland",
+       "Belgium",
+       "Netherlands",
+       "Luxembourg"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "size",
+      "names": [
+       "Switzerland"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "italy",
+      "names": [
+       "Italy"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "germany",
+      "names": [
+       "Germany",
+       "Poland",
+       "Denmark"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "nearly",
+      "names": [
+       "Germany"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "france",
+      "names": [
+       "France",
+       "Spain",
+       "Portugal"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       8,
+       47.5
+      ],
+      "s": 1500
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "Iceland",
+     "Malta",
+     "United Kingdom",
+     "Ireland",
+     "Austria",
+     "Czechia",
+     "Hungary",
+     "Slovakia",
+     "Slovenia"
+    ]
+   }
+  },
+  {
+   "id": "eu-vatican",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Vatican's whole border is {cut_vatican}. Set off after breakfast, and you're round it before lunch.",
+   "events": {
+    "whole": {
+     "word": "whole"
+    },
+    "border": {
+     "word": "border"
+    },
+    "set": {
+     "word": "Set"
+    },
+    "breakfast": {
+     "word": "breakfast"
+    },
+    "round": {
+     "word": "round"
+    },
+    "lunch": {
+     "word": "lunch"
+    }
+   },
+   "params": {
+    "component": "Wall",
+    "place": "an old brick wall with a great dome behind, a walker rolling a measuring wheel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "lunch",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "whole",
+      "what": "a guard steps up and salutes"
+     },
+     {
+      "at": "border",
+      "what": "a post thuds in with the length"
+     },
+     {
+      "at": "set",
+      "what": "the walker sets off, wheel rolling, rope behind him"
+     },
+     {
+      "at": "breakfast",
+      "what": "the sun climbs over the dome"
+     },
+     {
+      "at": "round",
+      "what": "pigeons burst up from the pavement"
+     },
+     {
+      "at": "lunch",
+      "what": "a table with a hot lunch slides in"
+     }
+    ],
+    "things": [
+     "brick wall",
+     "dome",
+     "measuring wheel",
+     "guard",
+     "lunch table"
+    ],
+    "acts": [
+     {
+      "do": "guard",
+      "at": "whole"
+     },
+     {
+      "do": "post",
+      "at": "border"
+     },
+     {
+      "do": "walk",
+      "at": "set"
+     },
+     {
+      "do": "sun",
+      "at": "breakfast"
+     },
+     {
+      "do": "pigeons",
+      "at": "round"
+     },
+     {
+      "do": "lunch",
+      "at": "lunch"
+     }
+    ],
+    "fig": {
+     "len": "{cut_vatican}"
+    },
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "eu-board",
+   "scene": "directed",
+   "role": "level",
+   "say": "Here's a strange one. France shares {fact4} with Spain. But its longest border isn't in Europe. It's {fact3}, with Brazil.",
+   "events": {
+    "france": {
+     "word": "France"
+    },
+    "spain": {
+     "word": "Spain"
+    },
+    "longest": {
+     "word": "longest"
+    },
+    "europe": {
+     "word": "Europe"
+    },
+    "brazil": {
+     "word": "Brazil"
+    }
+   },
+   "params": {
+    "component": "River",
+    "place": "a map maker's workbench, two ropes measured against one ruler",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "france",
+      "what": "a rope rolls out for Spain"
+     },
+     {
+      "at": "spain",
+      "what": "the ruler slides down level with it"
+     },
+     {
+      "at": "longest",
+      "what": "a second rope rolls out below it"
+     },
+     {
+      "at": "europe",
+      "what": "the second reel keeps on rolling"
+     },
+     {
+      "at": "brazil",
+      "what": "Brazil's rope runs just past the end of Spain's"
+     }
+    ],
+    "things": [
+     "workbench",
+     "ruler",
+     "two ropes"
+    ],
+    "acts": [
+     {
+      "do": "spain",
+      "at": "france"
+     },
+     {
+      "do": "slide",
+      "at": "spain"
+     },
+     {
+      "do": "brazil",
+      "at": "longest"
+     },
+     {
+      "do": "win",
+      "at": "brazil"
+     }
+    ],
+    "fig": {
+     "spain": "{fact4}",
+     "brazil": "{fact3}"
+    },
+    "hud": {
+     "card": {
+      "name": "France",
+      "title": "FRANCE"
+     }
+    },
+    "variant": "board"
+   }
+  },
+  {
+   "id": "eu-guiana",
+   "scene": "directed",
+   "role": "level",
+   "say": "Because French Guiana, in the rainforest of South America, is part of France.",
+   "events": {
+    "french": {
+     "word": "French"
+    },
+    "guiana": {
+     "word": "Guiana"
+    },
+    "rainforest": {
+     "word": "rainforest"
+    },
+    "south": {
+     "word": "South"
+    },
+    "america": {
+     "word": "America"
+    },
+    "part": {
+     "word": "part"
+    }
+   },
+   "params": {
+    "component": "River",
+    "place": "a brown river through rainforest, a French post, a Brazilian post, a cable bridge between them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "part",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "french",
+      "what": "giant leaves swing aside on a jungle river"
+     },
+     {
+      "at": "guiana",
+      "what": "a Brazilian post slams into the far bank"
+     },
+     {
+      "at": "rainforest",
+      "what": "two macaws flap across the river"
+     },
+     {
+      "at": "south",
+      "what": "a cable bridge swings out from both banks"
+     },
+     {
+      "at": "america",
+      "what": "a boatman paddles under it"
+     },
+     {
+      "at": "part",
+      "what": "a French post slams into the near bank"
+     }
+    ],
+    "things": [
+     "jungle leaves",
+     "cable bridge",
+     "macaws",
+     "canoe",
+     "border posts"
+    ],
+    "acts": [
+     {
+      "do": "part",
+      "at": "french"
+     },
+     {
+      "do": "label",
+      "at": "guiana"
+     },
+     {
+      "do": "brazil",
+      "at": "guiana"
+     },
+     {
+      "do": "macaw",
+      "at": "rainforest"
+     },
+     {
+      "do": "bridge",
+      "at": "south"
+     },
+     {
+      "do": "boat",
+      "at": "america"
+     },
+     {
+      "do": "france",
+      "at": "part"
+     },
+     {
+      "do": "rope",
+      "at": "part"
+     }
+    ],
+    "hud": {
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "tease",
+   "say": "So islands lose, and crowded countries win. Which makes the next continent a monster.",
+   "events": {
+    "islands": {
+     "word": "islands"
+    },
+    "lose": {
+     "word": "lose"
+    },
+    "crowded": {
+     "word": "crowded"
+    },
+    "win": {
+     "word": "win"
+    },
+    "next": {
+     "word": "next"
+    },
+    "monster": {
+     "word": "monster"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "Europe swollen, the camera sliding south to an Africa still at its true size",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "islands",
+      "what": "a ship passes where Iceland was"
+     },
+     {
+      "at": "lose",
+      "what": "small islands drop away off Africa"
+     },
+     {
+      "at": "crowded",
+      "what": "the crowded middle of Europe jumps"
+     },
+     {
+      "at": "win",
+      "what": "the Balkans swell"
+     },
+     {
+      "at": "next",
+      "what": "Africa begins to rumble"
+     },
+     {
+      "at": "monster",
+      "what": "its biggest countries leap"
+     }
+    ],
+    "things": [
+     "resized europe",
+     "rumbling africa"
+    ],
+    "acts": [
+     {
+      "do": "ship",
+      "at": "islands",
+      "via": [
+       [
+        -24,
+        63
+       ],
+       [
+        -6,
+        58
+       ]
+      ],
+      "dur": 90
+     },
+     {
+      "do": "vanish",
+      "at": "lose",
+      "names": [
+       "Cabo Verde",
+       "São Tomé and Principe",
+       "Comoros"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "crowded",
+      "names": [
+       "Austria",
+       "Switzerland",
+       "Czechia",
+       "Hungary",
+       "Germany"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "win",
+      "names": [
+       "EU"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "next",
+      "names": [
+       "AF"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "monster",
+      "names": [
+       "Dem. Rep. Congo",
+       "Mali",
+       "Chad",
+       "Sudan",
+       "Algeria",
+       "Niger"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       8,
+       48
+      ],
+      "s": 700
+     },
+     {
+      "at": "next",
+      "c": [
+       16,
+       10
+      ],
+      "s": 560
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "Iceland",
+     "Malta",
+     "United Kingdom",
+     "Ireland",
+     "Austria",
+     "Czechia",
+     "Hungary",
+     "Slovakia",
+     "Slovenia",
+     "Switzerland",
+     "Belgium",
+     "Netherlands",
+     "Luxembourg",
+     "Italy",
+     "Germany",
+     "Poland",
+     "Denmark",
+     "France",
+     "Spain",
+     "Portugal"
+    ]
+   }
+  },
+  {
+   "id": "af-islets",
+   "scene": "directed",
+   "role": "level",
+   "say": "Africa loses Madagascar first, then Mauritius and the Seychelles.",
+   "events": {
+    "africa": {
+     "word": "Africa"
+    },
+    "loses": {
+     "word": "loses"
+    },
+    "madagascar": {
+     "word": "Madagascar"
+    },
+    "mauritius": {
+     "word": "Mauritius"
+    },
+    "seychelles": {
+     "word": "Seychelles"
+    }
+   },
+   "params": {
+    "component": "Islets",
+    "place": "the Indian Ocean, a baobab island and two palm islands",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "mauritius",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "africa",
+      "what": "a ferry ploughs past the baobab"
+     },
+     {
+      "at": "loses",
+      "what": "the baobab island rocks"
+     },
+     {
+      "at": "madagascar",
+      "what": "baobab and all, it lists and sinks"
+     },
+     {
+      "at": "mauritius",
+      "what": "the palm island follows"
+     },
+     {
+      "at": "seychelles",
+      "what": "the last palms go under"
+     }
+    ],
+    "things": [
+     "baobab",
+     "palm islands",
+     "ferry"
+    ],
+    "acts": [
+     {
+      "do": "boat",
+      "at": "africa"
+     },
+     {
+      "do": "wobble",
+      "at": "loses",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "madagascar",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "mauritius",
+      "i": 1
+     },
+     {
+      "do": "sink",
+      "at": "seychelles",
+      "i": 2
+     }
+    ],
+    "chapter": "Africa",
+    "hud": {
+     "step": 4,
+     "card": false
+    },
+    "isles": [
+     {
+      "kind": "baobab",
+      "flag": "Madagascar",
+      "name": "Madagascar"
+     },
+     {
+      "kind": "palm",
+      "flag": "Mauritius",
+      "name": "Mauritius"
+     },
+     {
+      "kind": "palm",
+      "flag": "Seychelles",
+      "name": "Seychelles"
+     }
+    ]
+   }
+  },
+  {
+   "id": "af-congo",
+   "scene": "directed",
+   "role": "level",
+   "say": "But most of the mainland swells. The Democratic Republic of the Congo touches nine neighbours, and becomes its giant.",
+   "events": {
+    "mainland": {
+     "word": "mainland"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "republic": {
+     "word": "Republic"
+    },
+    "congo": {
+     "word": "Congo"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "becomes": {
+     "word": "becomes"
+    },
+    "nine": {
+     "word": "nine"
+    },
+    "democratic": {
+     "word": "Democratic"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "central Africa, the whole mainland swelling around the Congo",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "democratic",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mainland",
+      "what": "the whole continent shudders"
+     },
+     {
+      "at": "swells",
+      "what": "country after country swells across it"
+     },
+     {
+      "at": "congo",
+      "what": "the Congo jumps"
+     },
+     {
+      "at": "touches",
+      "what": "a rope races round all its borders"
+     },
+     {
+      "at": "nine",
+      "what": "its neighbours jump round it"
+     },
+     {
+      "at": "becomes",
+      "what": "it swells into the middle of everything"
+     }
+    ],
+    "things": [
+     "swelling africa",
+     "congo",
+     "red rope"
+    ],
+    "acts": [
+     {
+      "do": "shake",
+      "at": "mainland",
+      "names": [
+       "AF"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "swells",
+      "names": [
+       "AF"
+      ],
+      "not": [
+       "Dem. Rep. Congo",
+       "Mali",
+       "Algeria",
+       "Lesotho",
+       "Gambia",
+       "South Africa",
+       "Senegal"
+      ],
+      "spread": 26
+     },
+     {
+      "do": "flag",
+      "at": "republic",
+      "names": [
+       "Dem. Rep. Congo"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "congo",
+      "names": [
+       "Dem. Rep. Congo"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "touches",
+      "name": "Dem. Rep. Congo",
+      "dur": 26,
+      "out": "becomes"
+     },
+     {
+      "do": "hop",
+      "at": "nine",
+      "names": [
+       "Angola",
+       "Zambia",
+       "Tanzania",
+       "Burundi",
+       "Rwanda",
+       "Uganda",
+       "S. Sudan",
+       "Central African Rep.",
+       "Congo"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "becomes",
+      "names": [
+       "Dem. Rep. Congo"
+      ]
+     },
+     {
+      "do": "plate",
+      "at": "becomes",
+      "name": "Dem. Rep. Congo",
+      "dy": -220
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       18,
+       4
+      ],
+      "s": 600
+     },
+     {
+      "at": "democratic",
+      "c": [
+       24,
+       -4
+      ],
+      "s": 1000
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "EU",
+     "Madagascar",
+     "Mauritius",
+     "Seychelles",
+     "Comoros",
+     "Cabo Verde",
+     "São Tomé and Principe"
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "becomes"
+    }
+   ]
+  },
+  {
+   "id": "af-gambia",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Gambia, a thin strip along one river, is almost all border. No country on the mainland grows more.",
+   "events": {
+    "gambia": {
+     "word": "Gambia"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "river": {
+     "word": "river"
+    },
+    "border": {
+     "word": "border"
+    },
+    "country": {
+     "word": "country"
+    },
+    "grows": {
+     "word": "grows"
+    },
+    "more": {
+     "word": "more"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "West Africa close, The Gambia a sliver inside Senegal, then swelling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "gambia",
+      "what": "The Gambia lights up in its flag"
+     },
+     {
+      "at": "thin",
+      "what": "the sliver wriggles inside Senegal"
+     },
+     {
+      "at": "river",
+      "what": "a boat heads up the river"
+     },
+     {
+      "at": "border",
+      "what": "a rope hugs both its banks"
+     },
+     {
+      "at": "grows",
+      "what": "Senegal hops around it"
+     },
+     {
+      "at": "country",
+      "what": "it fattens into a real shape, bursting its banks"
+     }
+    ],
+    "things": [
+     "gambia",
+     "river boat",
+     "senegal"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "gambia",
+      "names": [
+       "Gambia"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "thin",
+      "names": [
+       "Gambia"
+      ]
+     },
+     {
+      "do": "ship",
+      "at": "river",
+      "via": [
+       [
+        -18.2,
+        13.4
+       ],
+       [
+        -14.6,
+        13.5
+       ]
+      ],
+      "dur": 70,
+      "s": 0.6
+     },
+     {
+      "do": "rope",
+      "at": "border",
+      "name": "Gambia",
+      "dur": 18,
+      "out": "country"
+     },
+     {
+      "do": "hop",
+      "at": "grows",
+      "names": [
+       "Senegal"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "country",
+      "names": [
+       "Gambia"
+      ],
+      "dur": 34
+     },
+     {
+      "do": "plate",
+      "at": "more",
+      "name": "Gambia",
+      "dy": -230,
+      "dx": 120
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       -14.6,
+       13.6
+      ],
+      "s": 7600
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": {
+      "name": "Gambia",
+      "title": "THE GAMBIA"
+     }
+    },
+    "detail": "fine",
+    "reach": 14,
+    "done": []
+   }
+  },
+  {
+   "id": "af-lesotho",
+   "scene": "directed",
+   "role": "level",
+   "say": "And Lesotho, with South Africa on every side, puffs up like a balloon.",
+   "events": {
+    "lesotho": {
+     "word": "Lesotho"
+    },
+    "south": {
+     "word": "South"
+    },
+    "every": {
+     "word": "every"
+    },
+    "puffs": {
+     "word": "puffs"
+    },
+    "balloon": {
+     "word": "balloon"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "southern Africa close, Lesotho roped inside South Africa",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lesotho",
+      "what": "Lesotho puts on its flag"
+     },
+     {
+      "at": "south",
+      "what": "South Africa jumps around it"
+     },
+     {
+      "at": "every",
+      "what": "a rope closes in a perfect loop"
+     },
+     {
+      "at": "puffs",
+      "what": "Lesotho inflates to several times its size"
+     },
+     {
+      "at": "balloon",
+      "what": "it bounces like a balloon"
+     }
+    ],
+    "things": [
+     "lesotho",
+     "south africa",
+     "red rope"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "lesotho",
+      "names": [
+       "Lesotho"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "south",
+      "names": [
+       "South Africa"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "every",
+      "name": "Lesotho",
+      "dur": 18,
+      "out": "puffs"
+     },
+     {
+      "do": "grow",
+      "at": "puffs",
+      "names": [
+       "Lesotho"
+      ],
+      "dur": 34
+     },
+     {
+      "do": "hop",
+      "at": "balloon",
+      "names": [
+       "Lesotho"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       27,
+       -29.5
+      ],
+      "s": 2900
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": {
+      "name": "Lesotho",
+      "title": "LESOTHO"
+     }
+    },
+    "done": []
+   }
+  },
+  {
+   "id": "am-vista",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now the longest border on Earth, between Canada and the United States: {fact1}, some of it cut straight through the forest.",
+   "events": {
+    "longest": {
+     "word": "longest"
+    },
+    "earth": {
+     "word": "Earth"
+    },
+    "states": {
+     "word": "States"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "united": {
+     "word": "United"
+    },
+    "some": {
+     "word": "some"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "forest": {
+     "word": "forest"
+    }
+   },
+   "params": {
+    "component": "Vista",
+    "place": "a straight clearing through pine forest to the horizon, flags either side, white markers down the line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "straight",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "longest",
+      "what": "the camera sweeps low over the treetops"
+     },
+     {
+      "at": "earth",
+      "what": "pines sway as the ground slides past"
+     },
+     {
+      "at": "states",
+      "what": "a post thuds in with the length"
+     },
+     {
+      "at": "canada",
+      "what": "the Canadian flag runs up on the left"
+     },
+     {
+      "at": "united",
+      "what": "the American flag runs up on the right"
+     },
+     {
+      "at": "some",
+      "what": "a moose strolls from one country into the other"
+     },
+     {
+      "at": "cut",
+      "what": "pines topple away from us, opening a clearing to the horizon"
+     },
+     {
+      "at": "straight",
+      "what": "white markers rise one behind another"
+     },
+     {
+      "at": "forest",
+      "what": "a red rope shoots down the middle"
+     }
+    ],
+    "things": [
+     "pine forest",
+     "clearing",
+     "white markers",
+     "moose",
+     "two flags"
+    ],
+    "acts": [
+     {
+      "do": "fly",
+      "at": "longest"
+     },
+     {
+      "do": "post",
+      "at": "states"
+     },
+     {
+      "do": "canada",
+      "at": "canada"
+     },
+     {
+      "do": "usa",
+      "at": "united"
+     },
+     {
+      "do": "moose",
+      "at": "some"
+     },
+     {
+      "do": "cut",
+      "at": "cut"
+     },
+     {
+      "do": "markers",
+      "at": "straight"
+     },
+     {
+      "do": "rope",
+      "at": "forest"
+     }
+    ],
+    "fig": {
+     "len": "{fact1}"
+    },
+    "chapter": "The Americas",
+    "hud": {
+     "step": 5,
+     "card": false
+    }
+   }
+  },
+  {
+   "id": "am-canada",
+   "scene": "directed",
+   "role": "level",
+   "say": "But Canada has almost no other neighbour. So the second biggest country on Earth collapses to about a fifth of its size.",
+   "events": {
+    "canada": {
+     "word": "Canada"
+    },
+    "other": {
+     "word": "other"
+    },
+    "collapses": {
+     "word": "collapses"
+    },
+    "neighbour": {
+     "word": "neighbour"
+    },
+    "second": {
+     "word": "second"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "fifth": {
+     "word": "fifth"
+    },
+    "size": {
+     "word": "size"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "North America, Canada shrinking hard inside its dashed outline",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "canada",
+      "what": "Canada pulls on its flag"
+     },
+     {
+      "at": "other",
+      "what": "a rope runs along its southern edge only"
+     },
+     {
+      "at": "neighbour",
+      "what": "the United States jumps below it"
+     },
+     {
+      "at": "second",
+      "what": "Canada shakes from coast to coast"
+     },
+     {
+      "at": "biggest",
+      "what": "a ship crosses the bay behind it"
+     },
+     {
+      "at": "collapses",
+      "what": "Canada crumples deep inside its old outline"
+     },
+     {
+      "at": "fifth",
+      "what": "what is left of it hops, alone"
+     }
+    ],
+    "things": [
+     "canada",
+     "red rope",
+     "dashed outline"
+    ],
+    "acts": [
+     {
+      "do": "flag",
+      "at": "canada",
+      "names": [
+       "Canada"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "other",
+      "name": "Canada",
+      "dur": 26,
+      "out": "collapses"
+     },
+     {
+      "do": "hop",
+      "at": "neighbour",
+      "names": [
+       "United States of America"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "second",
+      "names": [
+       "Canada"
+      ]
+     },
+     {
+      "do": "ship",
+      "at": "biggest",
+      "via": [
+       [
+        -60,
+        57
+       ],
+       [
+        -52,
+        50
+       ]
+      ],
+      "dur": 80
+     },
+     {
+      "do": "grow",
+      "at": "collapses",
+      "names": [
+       "Canada"
+      ],
+      "dur": 34
+     },
+     {
+      "do": "hop",
+      "at": "fifth",
+      "names": [
+       "Canada"
+      ]
+     },
+     {
+      "do": "plate",
+      "at": "size",
+      "name": "Canada",
+      "dy": -230
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       -96,
+       55
+      ],
+      "s": 640
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": []
+   },
+   "sfx": [
+    {
+     "kind": "thud",
+     "at": "collapses"
+    }
+   ]
+  },
+  {
+   "id": "am-carib",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Caribbean empties out: Jamaica, Barbados, the Bahamas.",
+   "events": {
+    "caribbean": {
+     "word": "Caribbean"
+    },
+    "empties": {
+     "word": "empties"
+    },
+    "jamaica": {
+     "word": "Jamaica"
+    },
+    "barbados": {
+     "word": "Barbados"
+    },
+    "bahamas": {
+     "word": "Bahamas"
+    }
+   },
+   "params": {
+    "component": "Islets",
+    "place": "a turquoise sea at dusk, three palm islands with their flags",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "caribbean",
+      "what": "a cruise ferry steams in"
+     },
+     {
+      "at": "empties",
+      "what": "the first island rocks"
+     },
+     {
+      "at": "jamaica",
+      "what": "Jamaica tips under"
+     },
+     {
+      "at": "barbados",
+      "what": "Barbados slides after it"
+     },
+     {
+      "at": "bahamas",
+      "what": "the Bahamas vanish in bubbles"
+     }
+    ],
+    "things": [
+     "palm islands",
+     "ferry"
+    ],
+    "acts": [
+     {
+      "do": "boat",
+      "at": "caribbean"
+     },
+     {
+      "do": "wobble",
+      "at": "empties",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "jamaica",
+      "i": 0
+     },
+     {
+      "do": "sink",
+      "at": "barbados",
+      "i": 1
+     },
+     {
+      "do": "sink",
+      "at": "bahamas",
+      "i": 2
+     }
+    ],
+    "hud": {
+     "card": false
+    },
+    "isles": [
+     {
+      "kind": "palm",
+      "flag": "Jamaica",
+      "name": "Jamaica"
+     },
+     {
+      "kind": "hut",
+      "flag": "Barbados",
+      "name": "Barbados"
+     },
+     {
+      "kind": "palm",
+      "flag": "Bahamas",
+      "name": "Bahamas"
+     }
+    ],
+    "dusk": true
+   }
+  },
+  {
+   "id": "am-haiti",
+   "scene": "directed",
+   "role": "level",
+   "say": "Haiti and the Dominican Republic split one island, with one line, so they finish exactly the same size.",
+   "events": {
+    "haiti": {
+     "word": "Haiti"
+    },
+    "dominican": {
+     "word": "Dominican"
+    },
+    "line": {
+     "word": "line"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "same": {
+     "word": "same"
+    },
+    "size": {
+     "word": "size"
+    }
+   },
+   "params": {
+    "component": "Versus",
+    "place": "the cutting mat, Haiti and the Dominican Republic at one scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "exactly",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "haiti",
+      "what": "Haiti lands on the mat"
+     },
+     {
+      "at": "dominican",
+      "what": "the Dominican Republic lands beside it"
+     },
+     {
+      "at": "line",
+      "what": "both change size until they match"
+     },
+     {
+      "at": "exactly",
+      "what": "Haiti hops"
+     },
+     {
+      "at": "same",
+      "what": "the Dominican Republic hops back"
+     },
+     {
+      "at": "size",
+      "what": "the map maker nods over them"
+     }
+    ],
+    "things": [
+     "cutting mat",
+     "haiti",
+     "dominican republic"
+    ],
+    "acts": [
+     {
+      "do": "dropA",
+      "at": "haiti"
+     },
+     {
+      "do": "dropB",
+      "at": "dominican"
+     },
+     {
+      "do": "resize",
+      "at": "line"
+     },
+     {
+      "do": "hop",
+      "at": "exactly",
+      "i": 0
+     },
+     {
+      "do": "hop",
+      "at": "same",
+      "i": 1
+     },
+     {
+      "do": "maker",
+      "at": "size"
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "pair": [
+     "Haiti",
+     "Dominican Rep."
+    ]
+   }
+  },
+  {
+   "id": "am-cuba",
+   "scene": "directed",
+   "role": "level",
+   "say": "And here's that fence. It's in Cuba, round the naval base the United States leases at Guantanamo Bay.",
+   "events": {
+    "fence": {
+     "word": "fence"
+    },
+    "cuba": {
+     "word": "Cuba"
+    },
+    "round": {
+     "word": "round"
+    },
+    "base": {
+     "word": "base"
+    },
+    "leases": {
+     "word": "leases"
+    },
+    "guantanamo": {
+     "word": "Guantanamo"
+    },
+    "bay": {
+     "word": "Bay"
+    }
+   },
+   "params": {
+    "component": "Fence",
+    "place": "the hillside above Guantanamo Bay, the Cuban flag, the fence and its gate",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "guantanamo",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fence",
+      "what": "wire races along the posts"
+     },
+     {
+      "at": "cuba",
+      "what": "the Cuban flag runs up beside it"
+     },
+     {
+      "at": "round",
+      "what": "the sea creeps up the hillside"
+     },
+     {
+      "at": "base",
+      "what": "a gate slides open in the fence"
+     },
+     {
+      "at": "leases",
+      "what": "a surveyor wheels along the wire"
+     },
+     {
+      "at": "guantanamo",
+      "what": "a red rope pulls tight along the top"
+     },
+     {
+      "at": "bay",
+      "what": "an iguana trots by below"
+     }
+    ],
+    "things": [
+     "fence",
+     "gate",
+     "cuban flag",
+     "iguana",
+     "measuring wheel"
+    ],
+    "acts": [
+     {
+      "do": "wire",
+      "at": "fence"
+     },
+     {
+      "do": "flag",
+      "at": "cuba"
+     },
+     {
+      "do": "tide",
+      "at": "round",
+      "to": 0.6
+     },
+     {
+      "do": "gate",
+      "at": "base"
+     },
+     {
+      "do": "walk",
+      "at": "leases"
+     },
+     {
+      "do": "rope",
+      "at": "guantanamo"
+     },
+     {
+      "do": "lizard",
+      "at": "bay"
+     }
+    ],
+    "hud": {
+     "card": {
+      "name": "Cuba",
+      "title": "CUBA"
+     }
+    }
+   }
+  },
+  {
+   "id": "am-cuba2",
+   "scene": "directed",
+   "role": "level",
+   "say": "The Factbook counts it as a land border: {cut_cuba}. So Cuba stays on the map, as a speck.",
+   "events": {
+    "counts": {
+     "word": "counts"
+    },
+    "land": {
+     "word": "land"
+    },
+    "border": {
+     "word": "border"
+    },
+    "stays": {
+     "word": "stays"
+    },
+    "map": {
+     "word": "map"
+    },
+    "speck": {
+     "word": "speck"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "Cuba close, shrinking to a speck but still afloat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "counts",
+      "what": "a short red rope lands on the island's corner"
+     },
+     {
+      "at": "land",
+      "what": "Cuba jumps with relief"
+     },
+     {
+      "at": "stays",
+      "what": "Cuba shrinks and shrinks, and stops"
+     },
+     {
+      "at": "map",
+      "what": "a ship steers round what is left"
+     },
+     {
+      "at": "speck",
+      "what": "a ring closes on the speck"
+     }
+    ],
+    "things": [
+     "cuba",
+     "ship",
+     "ring"
+    ],
+    "acts": [
+     {
+      "do": "rope",
+      "at": "counts",
+      "name": "Cuba",
+      "dur": 10
+     },
+     {
+      "do": "hop",
+      "at": "land",
+      "names": [
+       "Cuba"
+      ]
+     },
+     {
+      "do": "plate",
+      "at": "border",
+      "name": "Cuba",
+      "dy": -250
+     },
+     {
+      "do": "grow",
+      "at": "stays",
+      "names": [
+       "Cuba"
+      ],
+      "dur": 36
+     },
+     {
+      "do": "ship",
+      "at": "map",
+      "via": [
+       [
+        -84,
+        24.4
+       ],
+       [
+        -73,
+        21.8
+       ]
+      ],
+      "dur": 80,
+      "s": 0.8
+     },
+     {
+      "do": "ring",
+      "at": "speck",
+      "name": "Cuba",
+      "r": 70
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       -79,
+       21.8
+      ],
+      "s": 3000
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "Jamaica",
+     "Bahamas",
+     "Barbados",
+     "Haiti",
+     "Dominican Rep.",
+     "United States of America",
+     "Canada"
+    ]
+   }
+  },
+  {
+   "id": "am-south",
+   "scene": "directed",
+   "role": "level",
+   "say": "Down south, Chile, a ribbon of edge, outgrows Pakistan. And Brazil touches every country in South America but two.",
+   "events": {
+    "south": {
+     "word": "south",
+     "nth": 1
+    },
+    "chile": {
+     "word": "Chile"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    },
+    "brazil": {
+     "word": "Brazil"
+    },
+    "outgrows": {
+     "word": "outgrows"
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "every": {
+     "word": "every"
+    },
+    "two": {
+     "word": "two"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "South America, Chile roped along the Andes, Brazil roped against its neighbours",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "south",
+      "what": "the northern Andes swell"
+     },
+     {
+      "at": "chile",
+      "what": "Chile puts on its flag"
+     },
+     {
+      "at": "ribbon",
+      "what": "a rope races down the Andes"
+     },
+     {
+      "at": "outgrows",
+      "what": "Chile thickens from top to toe"
+     },
+     {
+      "at": "touches",
+      "what": "a rope sweeps round Brazil's inland side"
+     },
+     {
+      "at": "every",
+      "what": "neighbour after neighbour jumps"
+     },
+     {
+      "at": "two",
+      "what": "Chile and Ecuador sulk on the far coast"
+     }
+    ],
+    "things": [
+     "chile",
+     "brazil",
+     "red rope"
+    ],
+    "acts": [
+     {
+      "do": "grow",
+      "at": "south",
+      "names": [
+       "Peru",
+       "Bolivia",
+       "Paraguay",
+       "Uruguay",
+       "Guyana",
+       "Suriname",
+       "Venezuela"
+      ]
+     },
+     {
+      "do": "flag",
+      "at": "chile",
+      "names": [
+       "Chile"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "ribbon",
+      "name": "Chile",
+      "out": "brazil"
+     },
+     {
+      "do": "grow",
+      "at": "outgrows",
+      "names": [
+       "Chile"
+      ],
+      "dur": 32
+     },
+     {
+      "do": "flag",
+      "at": "brazil",
+      "names": [
+       "Brazil"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "touches",
+      "name": "Brazil",
+      "dur": 30
+     },
+     {
+      "do": "hop",
+      "at": "every",
+      "names": [
+       "Argentina",
+       "Uruguay",
+       "Paraguay",
+       "Bolivia",
+       "Peru",
+       "Colombia",
+       "Venezuela",
+       "Guyana",
+       "Suriname"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "two",
+      "names": [
+       "Chile",
+       "Ecuador"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       -66,
+       -22
+      ],
+      "s": 700
+     },
+     {
+      "at": "brazil",
+      "c": [
+       -60,
+       -16
+      ],
+      "s": 740
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "Jamaica",
+     "Bahamas",
+     "Barbados",
+     "Haiti",
+     "Dominican Rep.",
+     "United States of America",
+     "Canada",
+     "Cuba",
+     "Mexico"
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "say": "Remember the country with no ocean, the one that beats America? It's Kazakhstan.",
+   "events": {
+    "country": {
+     "word": "country"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "beats": {
+     "word": "beats"
+    },
+    "kazakhstan": {
+     "word": "Kazakhstan"
+    },
+    "america": {
+     "word": "America"
+    }
+   },
+   "params": {
+    "component": "Versus",
+    "place": "the cutting mat, Kazakhstan and the United States at one scale",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "kazakhstan",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "country",
+      "what": "the United States thumps onto the mat"
+     },
+     {
+      "at": "ocean",
+      "what": "the map maker rolls up"
+     },
+     {
+      "at": "beats",
+      "what": "the United States shrivels"
+     },
+     {
+      "at": "kazakhstan",
+      "what": "the purple cover flies off: Kazakhstan, bigger"
+     },
+     {
+      "at": "america",
+      "what": "the United States hops in protest"
+     }
+    ],
+    "things": [
+     "cutting mat",
+     "kazakhstan",
+     "united states"
+    ],
+    "acts": [
+     {
+      "do": "dropB",
+      "at": "country"
+     },
+     {
+      "do": "maker",
+      "at": "ocean"
+     },
+     {
+      "do": "resize",
+      "at": "beats"
+     },
+     {
+      "do": "reveal",
+      "at": "kazakhstan"
+     },
+     {
+      "do": "hop",
+      "at": "kazakhstan",
+      "i": 0
+     },
+     {
+      "do": "mood",
+      "at": "kazakhstan",
+      "i": 0,
+      "mood": "proud"
+     },
+     {
+      "do": "mood",
+      "at": "america",
+      "i": 1,
+      "mood": "cry"
+     },
+     {
+      "do": "hop",
+      "at": "america",
+      "i": 1
+     }
+    ],
+    "data": "@table.bord",
+    "chapter": "The giants",
+    "hud": {
+     "step": 6,
+     "card": false
+    },
+    "pair": [
+     "Kazakhstan",
+     "United States of America"
+    ],
+    "mystery": "Kazakhstan"
+   }
+  },
+  {
+   "id": "turn-steppe",
+   "scene": "directed",
+   "role": "level",
+   "say": "Its border with Russia alone runs {fact2}, the longest unbroken line between any two countries.",
+   "events": {
+    "border": {
+     "word": "border"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "longest": {
+     "word": "longest"
+    },
+    "unbroken": {
+     "word": "unbroken"
+    },
+    "two": {
+     "word": "two"
+    }
+   },
+   "params": {
+    "component": "Steppe",
+    "place": "the golden Kazakh steppe, a train beside the red rope, posts marching to the horizon",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "longest",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "border",
+      "what": "the Kazakh post slams into the steppe"
+     },
+     {
+      "at": "russia",
+      "what": "the Russian post slams down far away"
+     },
+     {
+      "at": "alone",
+      "what": "a red rope whips out between them"
+     },
+     {
+      "at": "runs",
+      "what": "a train thunders along the line"
+     },
+     {
+      "at": "longest",
+      "what": "a post thuds in with the length"
+     },
+     {
+      "at": "unbroken",
+      "what": "more posts march away along the line"
+     },
+     {
+      "at": "two",
+      "what": "an eagle glides over the plain"
+     }
+    ],
+    "things": [
+     "steppe",
+     "train",
+     "border posts",
+     "eagle"
+    ],
+    "acts": [
+     {
+      "do": "kaz",
+      "at": "border"
+     },
+     {
+      "do": "russia",
+      "at": "russia"
+     },
+     {
+      "do": "rope",
+      "at": "alone"
+     },
+     {
+      "do": "train",
+      "at": "runs"
+     },
+     {
+      "do": "post",
+      "at": "longest"
+     },
+     {
+      "do": "stretch",
+      "at": "unbroken"
+     },
+     {
+      "do": "eagle",
+      "at": "two"
+     }
+    ],
+    "fig": {
+     "len": "{fact2}"
+    },
+    "hud": {
+     "card": {
+      "name": "Kazakhstan",
+      "title": "KAZAKHSTAN"
+     }
+    },
+    "variant": "kazakhstan"
+   }
+  },
+  {
+   "id": "yours",
+   "scene": "directed",
+   "role": "level",
+   "say": "And your country? Red grew, blue shrank, and a dashed hole means it's gone. Find yours.",
+   "events": {
+    "country": {
+     "word": "country"
+    },
+    "red": {
+     "word": "Red"
+    },
+    "blue": {
+     "word": "blue"
+    },
+    "hole": {
+     "word": "hole"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "find": {
+     "word": "Find"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "the whole resized world drifting past",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "country",
+      "what": "countries bounce across the whole map"
+     },
+     {
+      "at": "red",
+      "what": "the swollen red countries jump"
+     },
+     {
+      "at": "blue",
+      "what": "then the shrunken blue ones"
+     },
+     {
+      "at": "hole",
+      "what": "a ship sails over the hole where Australia was"
+     },
+     {
+      "at": "gone",
+      "what": "gulls rise from the empty sea"
+     },
+     {
+      "at": "find",
+      "what": "a question mark drops into the Atlantic"
+     }
+    ],
+    "things": [
+     "resized world",
+     "ship",
+     "gulls"
+    ],
+    "acts": [
+     {
+      "do": "hop",
+      "at": "country",
+      "names": [
+       "India",
+       "Nigeria",
+       "Germany",
+       "United States of America",
+       "Brazil",
+       "Mexico",
+       "South Africa",
+       "Turkey"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "red",
+      "names": [
+       "Laos",
+       "Austria",
+       "Chile",
+       "Congo",
+       "Nepal",
+       "Bangladesh",
+       "Uzbekistan",
+       "Belarus",
+       "Guinea",
+       "Kyrgyzstan"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "blue",
+      "names": [
+       "Canada",
+       "Russia",
+       "China",
+       "United States of America",
+       "Brazil",
+       "Mexico",
+       "Libya",
+       "Saudi Arabia"
+      ]
+     },
+     {
+      "do": "ship",
+      "at": "hole",
+      "via": [
+       [
+        106,
+        -26
+       ],
+       [
+        160,
+        -28
+       ]
+      ],
+      "dur": 110
+     },
+     {
+      "do": "gulls",
+      "at": "gone",
+      "ll": [
+       134,
+       -22
+      ]
+     },
+     {
+      "do": "question",
+      "at": "find",
+      "ll": [
+       -32,
+       24
+      ],
+      "s": 0.8
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       -20,
+       14
+      ],
+      "s": 330
+     },
+     {
+      "at": "hole",
+      "c": [
+       70,
+       6
+      ],
+      "s": 360
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "ALL"
+    ]
+   }
+  },
+  {
+   "id": "top-roll",
+   "scene": "directed",
+   "role": "level",
+   "say": "Last question: who's the biggest of all? China and Russia each border fourteen countries. So unroll both.",
+   "events": {
+    "biggest": {
+     "word": "biggest"
+    },
+    "china": {
+     "word": "China"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "fourteen": {
+     "word": "fourteen"
+    },
+    "unroll": {
+     "word": "unroll"
+    },
+    "both": {
+     "word": "both"
+    }
+   },
+   "params": {
+    "component": "Ropes",
+    "place": "the quay, two huge reels in their lanes, China's and Russia's",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "biggest",
+      "what": "a crowd leaps up along the quay"
+     },
+     {
+      "at": "china",
+      "what": "China's reel rolls into its lane"
+     },
+     {
+      "at": "russia",
+      "what": "Russia's reel rolls in below"
+     },
+     {
+      "at": "fourteen",
+      "what": "both reels rock on their marks"
+     },
+     {
+      "at": "unroll",
+      "what": "China's reel shoots off down the quay"
+     },
+     {
+      "at": "both",
+      "what": "Russia's reel tears after it, neck and neck"
+     }
+    ],
+    "things": [
+     "quay",
+     "two reels",
+     "crowd"
+    ],
+    "acts": [
+     {
+      "do": "crowd",
+      "at": "biggest"
+     },
+     {
+      "do": "inA",
+      "at": "china"
+     },
+     {
+      "do": "inB",
+      "at": "russia"
+     },
+     {
+      "do": "roll",
+      "at": "unroll",
+      "i": 0,
+      "dur": 44
+     },
+     {
+      "do": "roll",
+      "at": "both",
+      "i": 1,
+      "dur": 40
+     }
+    ],
+    "data": "@table.bord",
+    "shows": "two reels roll down the quay side by side, each laying out its country's border as red rope",
+    "hud": {
+     "card": false
+    },
+    "rows": [
+     {
+      "name": "China"
+     },
+     {
+      "name": "Russia"
+     }
+    ]
+   }
+  },
+  {
+   "id": "top-figs",
+   "scene": "directed",
+   "role": "level",
+   "say": "Both ropes stop almost level. Russia at {cut_russia}. China at {cut_china}.",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "china": {
+     "word": "China"
+    },
+    "level": {
+     "word": "level"
+    }
+   },
+   "params": {
+    "component": "Ropes",
+    "place": "the end of the quay, two ropes almost level",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "Russia's board swings up"
+     },
+     {
+      "at": "stop",
+      "what": "the crowd jumps to see over the ropes"
+     },
+     {
+      "at": "china",
+      "what": "China's board drops in above it"
+     },
+     {
+      "at": "level",
+      "what": "both reels rock to a halt"
+     }
+    ],
+    "things": [
+     "quay",
+     "two ropes",
+     "crowd"
+    ],
+    "acts": [
+     {
+      "do": "plate",
+      "at": "russia",
+      "i": 1
+     },
+     {
+      "do": "crowd",
+      "at": "stop"
+     },
+     {
+      "do": "plate",
+      "at": "china",
+      "i": 0
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "rows": [
+     {
+      "name": "China",
+      "static": true
+     },
+     {
+      "name": "Russia",
+      "static": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "say": "By the Factbook's count, China wins, by just {cut_gap}. After all that rope, the two giants are a morning's bike ride apart.",
+   "events": {
+    "wins": {
+     "word": "wins"
+    },
+    "just": {
+     "word": "just"
+    },
+    "after": {
+     "word": "After"
+    },
+    "rope": {
+     "word": "rope"
+    },
+    "giants": {
+     "word": "giants"
+    },
+    "ride": {
+     "word": "ride"
+    }
+   },
+   "params": {
+    "component": "Ropes",
+    "place": "the two rope ends close up on the planks, a tape between them, a cyclist riding the gap",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wins",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wins",
+      "what": "the picture jumps in on the two rope ends"
+     },
+     {
+      "at": "just",
+      "what": "a yellow tape snaps across the gap"
+     },
+     {
+      "at": "rope",
+      "what": "a cyclist sets off along the tape"
+     },
+     {
+      "at": "giants",
+      "what": "China beams while Russia gapes"
+     },
+     {
+      "at": "ride",
+      "what": "the cyclist rolls up to China's rope end"
+     }
+    ],
+    "things": [
+     "rope ends",
+     "yellow tape",
+     "cyclist"
+    ],
+    "acts": [
+     {
+      "do": "macro",
+      "at": "wins"
+     },
+     {
+      "do": "tape",
+      "at": "just"
+     },
+     {
+      "do": "gap",
+      "at": "after"
+     },
+     {
+      "do": "bike",
+      "at": "rope"
+     }
+    ],
+    "data": "@table.bord",
+    "fig": {
+     "gap": "{cut_gap}"
+    },
+    "shows": "the gap between the two rope ends is taped, and a cyclist rides across it from Russia's end to China's",
+    "hud": {
+     "card": false
+    },
+    "rows": [
+     {
+      "name": "China",
+      "static": true
+     },
+     {
+      "name": "Russia",
+      "static": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "kind": "chime",
+     "at": "wins"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "scene": "directed",
+   "role": "level",
+   "say": "Now let them all go home. Russia swells, Canada stretches out, and Australia climbs back out of the sea.",
+   "events": {
+    "let": {
+     "word": "let"
+    },
+    "home": {
+     "word": "home"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "sea": {
+     "word": "sea"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "the whole world easing back to its true sizes, west to east",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "australia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "let",
+      "what": "every giant trembles"
+     },
+     {
+      "at": "home",
+      "what": "country after country slides back to its true size"
+     },
+     {
+      "at": "russia",
+      "what": "Russia leaps as it fills its outline"
+     },
+     {
+      "at": "canada",
+      "what": "Canada stretches and jumps"
+     },
+     {
+      "at": "australia",
+      "what": "Australia bounces back up"
+     },
+     {
+      "at": "sea",
+      "what": "gulls circle back to land"
+     }
+    ],
+    "things": [
+     "true world",
+     "australia",
+     "gulls"
+    ],
+    "acts": [
+     {
+      "do": "shake",
+      "at": "let",
+      "names": [
+       "Russia",
+       "Canada",
+       "China",
+       "United States of America"
+      ]
+     },
+     {
+      "do": "home",
+      "at": "home"
+     },
+     {
+      "do": "hop",
+      "at": "russia",
+      "names": [
+       "Russia"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "canada",
+      "names": [
+       "Canada"
+      ]
+     },
+     {
+      "do": "hop",
+      "at": "australia",
+      "names": [
+       "Australia"
+      ]
+     },
+     {
+      "do": "gulls",
+      "at": "sea",
+      "ll": [
+       134,
+       -16
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       30,
+       22
+      ],
+      "s": 330
+     },
+     {
+      "at": "australia",
+      "c": [
+       118,
+       -8
+      ],
+      "s": 520
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": [
+     "ALL"
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "level",
+   "say": "It turns out land isn't what makes you big. Neighbours are. So, did yours grow, shrink or vanish?",
+   "events": {
+    "turns": {
+     "word": "turns"
+    },
+    "big": {
+     "word": "big"
+    },
+    "neighbours": {
+     "word": "Neighbours"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "shrink": {
+     "word": "shrink"
+    },
+    "vanish": {
+     "word": "vanish"
+    }
+   },
+   "params": {
+    "component": "World",
+    "place": "Asia and Oceania at true size, then swelling again as Australia trembles",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turns",
+      "what": "Asia's countries jump"
+     },
+     {
+      "at": "big",
+      "what": "Australia trembles again"
+     },
+     {
+      "at": "neighbours",
+      "what": "a red rope runs round Laos"
+     },
+     {
+      "at": "grow",
+      "what": "Asia's small countries swell"
+     },
+     {
+      "at": "shrink",
+      "what": "China shrinks beside them"
+     },
+     {
+      "at": "vanish",
+      "what": "Japan shudders at the edge"
+     }
+    ],
+    "things": [
+     "asia",
+     "australia",
+     "red rope"
+    ],
+    "acts": [
+     {
+      "do": "hop",
+      "at": "turns",
+      "names": [
+       "India",
+       "China",
+       "Thailand",
+       "Vietnam",
+       "Myanmar",
+       "Pakistan"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "big",
+      "names": [
+       "Australia"
+      ]
+     },
+     {
+      "do": "rope",
+      "at": "neighbours",
+      "name": "Laos",
+      "dur": 26
+     },
+     {
+      "do": "grow",
+      "at": "grow",
+      "names": [
+       "Laos",
+       "Bangladesh",
+       "Nepal",
+       "Vietnam",
+       "Thailand",
+       "Cambodia",
+       "Myanmar",
+       "Bhutan"
+      ]
+     },
+     {
+      "do": "grow",
+      "at": "shrink",
+      "names": [
+       "China",
+       "Indonesia"
+      ]
+     },
+     {
+      "do": "shake",
+      "at": "vanish",
+      "names": [
+       "Japan",
+       "Philippines",
+       "Australia"
+      ]
+     }
+    ],
+    "cams": [
+     {
+      "c": [
+       112,
+       2
+      ],
+      "s": 560
+     }
+    ],
+    "data": "@table.bord",
+    "hud": {
+     "card": false
+    },
+    "done": []
+   }
+  },
+  {
+   "id": "end",
+   "scene": "end",
+   "role": "end",
+   "min_sec": 5,
+   "params": {
+    "cta": "Did your country grow, shrink or vanish? Tell me below",
+    "follow": "Follow for more maps",
+    "assumption": "Each country's area follows the length of its land borders as the CIA World Factbook (final edition) measures them, disputed lines such as Kashmir's included. Israel and Cyprus sit out: the status of their lines is disputed. Microstates capped, Tuvalu too small to draw",
+    "backdrop": "last"
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "component": "Thumb",
+  "words": "Where's *Australia?*",
+  "things": [
+   "a dashed Australia-shaped hole in a bright sea with a huge question mark",
+   "the swollen countries of Asia above it"
+  ],
+  "pattern": "the changed world map fills the frame, one famous thing missing from it, a question in huge words",
+  "unique": "The reference sheet could not run here if YouTube is blocked; designed from the family's shared pattern, the resized world map filling the frame, and the channel's own best long thumbnails.",
+  "score": 9,
+  "why": "Cover rule: the changed map is the whole picture, a famous outline punched out of a bright sea, dark on cyan; two plain words ask the question the title raises and the video answers in its first line; no face; no word shared with the title. Reads instantly at phone size, and a missing Australia needs no geography to understand."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "component": "ThumbB",
+   "words": "Canada *collapses*",
+   "things": [
+    "Canada in its flag, tiny inside its own dashed outline"
+   ],
+   "pattern": "one giant shrunk inside its own outline",
+   "unique": "The reference sheet could not run here if YouTube is blocked; designed from the family's shared pattern, the resized world map filling the frame, and the channel's own best long thumbnails.",
+   "score": 7,
+   "why": "Cover rule: a famous country in its flag, tiny inside its real outline, two plain words, true in the video; the dashed outline is busy at phone size, so below A."
+  },
+  {
+   "layout": "custom",
+   "component": "ThumbC",
+   "words": "Who's *bigger?*",
+   "things": [
+    "China cut out in its flag",
+    "Russia cut out in its flag, the same size",
+    "a red rope behind them"
+   ],
+   "pattern": "two rivals facing each other with a question",
+   "unique": "The reference sheet could not run here if YouTube is blocked; designed from the family's shared pattern, the resized world map filling the frame, and the channel's own best long thumbnails.",
+   "score": 7,
+   "why": "Cover rule: two giants in their flags with a two-word question, very bright and clear; it is the payoff of the video but says little about the rule in the title, so below A."
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "bf_emma"
+}
