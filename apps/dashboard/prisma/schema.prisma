@@ -98,7 +98,7 @@ model Video {
   pickedAt      DateTime?
   pickReason    String?
   orderLocked   Boolean     @default(false)
-  // a long video's chapters from its timeline, [{ title, startSec }] (ingest; Long videos tab, owner 2026-12-09)
+  // a long video's chapters from its timeline, [{ title, startSec }] (ingest; Long videos tab, owner 2026-12-09); no longer written since 2026-12-25
   chapters      Json?
   channelId     String      @default("geography-maps-geopolitical-mysteries")
   channel       Channel     @relation(fields: [channelId], references: [id])
@@ -150,7 +150,7 @@ model Upload {
   // three steepest drops matched to the script's spoken lines (workers/lib/retention.ts dropPoints)
   relRetention Json?
   drops        Json?
-  // cumulative public views at each hour since publish, hours 0..72 (watchdog, kept after LiveSnapshot's 7 days)
+  // cumulative public views at each hour since publish, hours 0..72; not written since 2026-12-25 (Long videos page removed)
   launch       Json?
   snapshots    LiveSnapshot[]
   comments     Comment[]
@@ -181,7 +181,8 @@ model VideoStat {
   @@unique([uploadId, day])
 }
 
-/// The channel's day totals from YouTube Analytics, per format ("short" | "long" | "all").
+/// The channel's day totals from YouTube Analytics, per format ("short" | "long" | "all"). Not written since
+/// 2026-12-25 (owner: no YouTube analytics pages); the old rows stay until the owner decides.
 model ChannelDay {
   day          DateTime @db.Date
   format       String
@@ -204,7 +205,7 @@ model ChannelDay {
 }
 
 /// One row of a breakdown: traffic source, search term, country, age and gender, device, subscribed or
-/// not, sharing app. scope is "video:<videoId>" or "channel:<all|short|long>:<days>" (7, 28, 90, 365).
+/// not, sharing app. scope is "video:<videoId>" or "reach"; "channel:…" rows are not written since 2026-12-25.
 model Breakdown {
   scope        String
   kind         String

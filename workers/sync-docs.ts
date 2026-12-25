@@ -1,7 +1,7 @@
 /**
  * Copy the agents' repo files into RepoDoc again (the dashboard reads them there). Ingest runs it after
- * the Python steps that write new files, e.g. the weekly loop's scoreboard (improvement/cycle/status.json),
- * so the Growth loop page shows them in the same run instead of six hours later.
+ * the Python steps that write new files, e.g. the Reel judge's (metrics/reel-judge.json), so its
+ * page shows them in the same run instead of six hours later.
  *
  * Per live channel, like ingest: each channel's files under its own keys (lib/scoped.ts). A channel being
  * deleted (allChannels leaves it out; the database's "deleting" ones too) is skipped.

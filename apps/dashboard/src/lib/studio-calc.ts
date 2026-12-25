@@ -1,5 +1,5 @@
 /** Pure calculations for the Studio-grade analytics (shared by studio.db.ts and studio.sample.ts). */
-import type { Attribute, Day, Totals } from "./studio-types";
+import type { Day, Totals } from "./studio-types";
 
 export type Curve = [number, number][];
 
@@ -110,26 +110,6 @@ export function hourlyGains(snaps: Snap[], end: Date, hours = 48): number[] {
   return out.map((v) => Math.round(v));
 }
 
-export type Attr = { attrs: Record<string, string | null>; avgViewPct: number | null; views48: number | null; engagedRatio: number | null; hookHold: number | null };
-
-/** "What works": for each attribute, each value's medians, best first by % viewed. */
-export function whatWorks(rows: Attr[], labels: Record<string, string>): Attribute[] {
-  return Object.entries(labels).map(([attribute, label]) => {
-    const groups = new Map<string, Attr[]>();
-    for (const r of rows) {
-      const v = r.attrs[attribute];
-      if (!v) continue;
-      groups.set(v, [...(groups.get(v) ?? []), r]);
-    }
-    const m = (xs: Attr[], k: "avgViewPct" | "views48" | "engagedRatio" | "hookHold") => median(xs.map((x) => x[k]).filter((v): v is number => v !== null));
-    return {
-      attribute, label,
-      groups: [...groups].map(([value, xs]) => ({ value, n: xs.length, avgViewPct: m(xs, "avgViewPct"), views48: m(xs, "views48"), engagedRatio: m(xs, "engagedRatio"), hookHold: m(xs, "hookHold") }))
-        .sort((a, b) => (b.n >= 3 ? 1 : 0) - (a.n >= 3 ? 1 : 0) || (b.avgViewPct ?? 0) - (a.avgViewPct ?? 0)),
-    };
-  }).filter((a) => a.groups.length > 1);
-}
-
 export const lengthBucket = (sec: number, format: string) =>
   format === "long" ? (sec < 420 ? "under 7 min" : sec < 540 ? "7–9 min" : "9 min+") : sec < 45 ? "under 45 s" : sec < 60 ? "45–60 s" : sec < 75 ? "60–75 s" : "75 s+";
 
@@ -143,9 +123,6 @@ export function quickVerdict(vs48: number | null, vsPct: number | null): "hit" |
   const score = (vs48 ?? 1) * 0.6 + (vsPct ?? 1) * 0.4;
   return score >= 1.35 ? "hit" : score <= 0.7 ? "miss" : "okay";
 }
-
-/** % change, null without a base. */
-export const pctChange = (now: number, before: number | null | undefined) => (before && before > 0 ? ((now - before) / before) * 100 : null);
 
 /** The `n` newest items by `at` (newest first), whatever order they came in: the database returns rows unordered. */
 export function latest<T>(items: T[], at: (t: T) => Date, n: number): T[] {

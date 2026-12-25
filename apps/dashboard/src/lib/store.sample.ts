@@ -8,12 +8,10 @@ import path from "node:path";
 import { recentAnimation, recentStory } from "./animation";
 import { istDay } from "./format";
 import { missReason, type HandUpload } from "./hand-uploads";
-import type { Analytics, Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
-import { mostLoved } from "./schemas";
+import type { Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
 import { feedIndex, originOf } from "./origin";
 import { NO_PICK, canMarkStale, uploadNow } from "./queue-actions";
 import { picksToClear } from "./queue-order";
-import { windowStart } from "./totals";
 import { manualState } from "./youtube-link";
 
 const VERSION = 10; // bump to regenerate the sample data without restarting the server
@@ -358,24 +356,10 @@ export function getOverview(): Overview {
   const counts: Record<string, number> = {};
   for (const v of s.videos) counts[v.status] = (counts[v.status] ?? 0) + 1;
   const next = s.videos.filter((v) => v.status === "scheduled").sort((a, b) => a.upload!.publishAt.localeCompare(b.upload!.publishAt))[0];
-  const since = windowStart(istDay(new Date()), 7);   // 7 days, today included
-  const recentStats = s.videos.flatMap((v) => v.stats).filter((x) => x.day >= since);
   return {
     source: "sample", counts, backlog: (counts.queued ?? 0), backlogCap: s.settings.backlogCap, uploadsPaused: s.settings.uploadsPaused,
     generation: generationState(s, counts.queued ?? 0),
     nextUpload: next ? { videoId: next.id, title: next.title, publishAt: next.upload!.publishAt, thumbnailUrl: next.thumbnailUrl } : null,
-    recentFailures: s.videos.filter((v) => v.status === "failed").sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .map((v) => ({ videoId: v.id, title: v.title, reason: v.failReason ?? "Unknown", at: v.createdAt })),
-    last7: {
-      views: recentStats.reduce((a, x) => a + x.views, 0), subsGained: recentStats.reduce((a, x) => a + x.subsGained, 0),
-      uploads: s.videos.filter((v) => v.status === "published" && istDay(new Date(v.upload!.publishAt)) >= since).length,
-      likes: recentStats.reduce((a, x) => a + x.likes, 0), comments: recentStats.reduce((a, x) => a + x.comments, 0),
-    },
-    allTime: {
-      views: s.videos.flatMap((v) => v.stats).reduce((a, x) => a + x.views, 0), likes: s.videos.flatMap((v) => v.stats).reduce((a, x) => a + x.likes, 0),
-      comments: s.videos.flatMap((v) => v.stats).reduce((a, x) => a + x.comments, 0), liveAt: null,
-    },
-    recent: s.videos.filter((v) => v.status === "published").sort((a, b) => b.upload!.publishAt.localeCompare(a.upload!.publishAt)).slice(0, 4).map(summary),
     animation: recentAnimation(s.videos),
     story: recentStory(s.videos),
   };
@@ -407,39 +391,6 @@ export function patchTemplate(id: string, patch: { enabled?: boolean; weight?: n
 
 export function listRuns(): Run[] {
   return db().runs.slice(0, 60);
-}
-
-export function getAnalytics(): Analytics {
-  const s = db();
-  const published = s.videos.filter((v) => v.totals);
-  const today = istDay(new Date());
-  const byDay = new Map<string, { views: number; subsGained: number; likes: number; comments: number }>();
-  for (let k = 28; k >= 1; k--) byDay.set(addDays(today, -k), { views: 0, subsGained: 0, likes: 0, comments: 0 });   // 28 full days ending yesterday
-  for (const x of published.flatMap((v) => v.stats)) {
-    const d = byDay.get(x.day);
-    if (d) { d.views += x.views; d.subsGained += x.subsGained; d.likes += x.likes; d.comments += x.comments; }
-  }
-  const names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const wd = names.map(() => ({ views: 0, n: 0 }));
-  for (const v of published) {
-    const i = (new Date(`${istDay(new Date(v.upload!.publishAt))}T00:00:00Z`).getUTCDay() + 6) % 7;
-    wd[i].views += v.totals!.views;
-    wd[i].n += 1;
-  }
-  const ranked = published.map((v) => ({ videoId: v.id, title: v.title, templateId: v.templateId, views: v.totals!.views, likes: v.totals!.likes, comments: v.totals!.comments, thumbnailUrl: v.thumbnailUrl }))
-    .sort((a, b) => b.views - a.views);
-  const views = published.reduce((a, v) => a + v.totals!.views, 0);
-  return {
-    daily: [...byDay].map(([day, d]) => ({ day, ...d, estimated: false })),
-    statsThrough: published.flatMap((v) => v.stats).map((x) => x.day).filter((d) => d < today).sort().at(-1) ?? null,
-    weekday: names.map((weekday, i) => ({ weekday, avgViews: wd[i].n ? Math.round(wd[i].views / wd[i].n) : 0, uploads: wd[i].n })),
-    top: ranked.slice(0, 5), bottom: ranked.slice(-5).reverse(), loved: mostLoved(ranked),
-    totals: {
-      views, subsGained: published.reduce((a, v) => a + v.totals!.subsGained, 0), videos: published.length,
-      likes: ranked.reduce((a, r) => a + r.likes, 0), comments: ranked.reduce((a, r) => a + r.comments, 0),
-      avgViewPct: published.length ? Math.round(published.reduce((a, v) => a + v.totals!.avgViewPct, 0) / published.length * 10) / 10 : 0,
-    },
-  };
 }
 
 // ---------------- mutations ----------------

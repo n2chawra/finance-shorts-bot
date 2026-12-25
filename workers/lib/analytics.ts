@@ -3,46 +3,39 @@
  * which breakdowns we ask YouTube Analytics for, and the pure functions that turn its rows into our
  * tables. Network calls live in stats.ts / stats-deep.ts; everything here is tested directly.
  */
-import { dayStat, type DayStat, type Row } from "./youtube.ts";
-
-export type Format = "all" | "short" | "long";
+import type { Row } from "./youtube.ts";
 
 /** One breakdown query: what to group by, what to measure, optional filter and how many rows. */
-export type Kind = { kind: string; dimensions: string; metrics: string; filter?: string; top?: number; perVideo?: boolean };
+export type Kind = { kind: string; dimensions: string; metrics: string; filter?: string; top?: number };
 
-/** Every breakdown the dashboard shows. `perVideo` ones are also fetched for each video (age and
- * gender is channel-only: YouTube hides it per video below a privacy threshold). */
+/** Every breakdown kept for a video. The channel's own (and age and gender, which YouTube gives per channel only)
+ * went with the dashboard's YouTube analytics pages (owner, 2026-12-25). */
 export const KINDS: Kind[] = [
-  { kind: "traffic", dimensions: "insightTrafficSourceType", metrics: "views,estimatedMinutesWatched", perVideo: true },
-  { kind: "search", dimensions: "insightTrafficSourceDetail", metrics: "views,estimatedMinutesWatched", filter: "insightTrafficSourceType==YT_SEARCH", top: 25, perVideo: true },
-  { kind: "suggested", dimensions: "insightTrafficSourceDetail", metrics: "views,estimatedMinutesWatched", filter: "insightTrafficSourceType==RELATED_VIDEO", top: 25, perVideo: true },
-  { kind: "external", dimensions: "insightTrafficSourceDetail", metrics: "views,estimatedMinutesWatched", filter: "insightTrafficSourceType==EXT_URL", top: 25, perVideo: true },
-  { kind: "country", dimensions: "country", metrics: "views,estimatedMinutesWatched,averageViewPercentage", top: 25, perVideo: true },
-  { kind: "ageGender", dimensions: "ageGroup,gender", metrics: "viewerPercentage" },
-  { kind: "device", dimensions: "deviceType", metrics: "views,estimatedMinutesWatched", perVideo: true },
-  { kind: "os", dimensions: "operatingSystem", metrics: "views", top: 10 },
-  { kind: "subscribed", dimensions: "subscribedStatus", metrics: "views,estimatedMinutesWatched,averageViewPercentage", perVideo: true },
-  { kind: "sharing", dimensions: "sharingService", metrics: "shares", top: 15, perVideo: true },
+  { kind: "traffic", dimensions: "insightTrafficSourceType", metrics: "views,estimatedMinutesWatched" },
+  { kind: "search", dimensions: "insightTrafficSourceDetail", metrics: "views,estimatedMinutesWatched", filter: "insightTrafficSourceType==YT_SEARCH", top: 25 },
+  { kind: "suggested", dimensions: "insightTrafficSourceDetail", metrics: "views,estimatedMinutesWatched", filter: "insightTrafficSourceType==RELATED_VIDEO", top: 25 },
+  { kind: "external", dimensions: "insightTrafficSourceDetail", metrics: "views,estimatedMinutesWatched", filter: "insightTrafficSourceType==EXT_URL", top: 25 },
+  { kind: "country", dimensions: "country", metrics: "views,estimatedMinutesWatched,averageViewPercentage", top: 25 },
+  { kind: "device", dimensions: "deviceType", metrics: "views,estimatedMinutesWatched" },
+  { kind: "subscribed", dimensions: "subscribedStatus", metrics: "views,estimatedMinutesWatched,averageViewPercentage" },
+  { kind: "sharing", dimensions: "sharingService", metrics: "shares", top: 15 },
 ];
 
-/** YouTube's creatorContentType values per our format (lowercase is what the filter accepts). */
-export const CONTENT_TYPE: Record<Exclude<Format, "all">, string> = { short: "shorts", long: "videoOnDemand" };
-
-/** The query parameters of a breakdown, for the channel (optionally one format) or one video. */
-export function queryOf(k: Kind, opts: { startDate: string; endDate: string; video?: string; format?: Format }): Record<string, string> {
-  const filters = [opts.video ? `video==${opts.video}` : "", opts.format && opts.format !== "all" ? `creatorContentType==${CONTENT_TYPE[opts.format]}` : "", k.filter ?? ""].filter(Boolean);
+/** The query parameters of one video's breakdown. */
+export function queryOf(k: Kind, opts: { startDate: string; endDate: string; video: string }): Record<string, string> {
+  const filters = [`video==${opts.video}`, ...(k.filter ? [k.filter] : [])];
   const first = k.metrics.split(",")[0]!;
   return {
     startDate: opts.startDate, endDate: opts.endDate, dimensions: k.dimensions, metrics: k.metrics,
-    ...(filters.length ? { filters: filters.join(";") } : {}),
+    filters: filters.join(";"),
     ...(k.top ? { sort: `-${first}`, maxResults: String(k.top) } : {}),
   };
 }
 
 export type BreakdownRow = { key: string; views: number; watchMinutes: number; share: number; extra: Record<string, number> | null };
 
-/** Rows of a breakdown query as our rows: the key (dimensions joined by "|"), its views (or shares,
- * or viewer %), watch minutes and its share of the total (0..1). */
+/** Rows of a breakdown query as our rows: the key (dimensions joined by "|"), its views (or shares), watch
+ * minutes and its share of the total (0..1). */
 export function breakdownRows(k: Kind, rows: Row[]): BreakdownRow[] {
   const dims = k.dimensions.split(",");
   const first = k.metrics.split(",")[0]!;
@@ -55,33 +48,12 @@ export function breakdownRows(k: Kind, rows: Row[]): BreakdownRow[] {
       return {
         key: dims.map((d) => String(r[d] ?? "")).join("|"),
         views: v, watchMinutes: Number(r.estimatedMinutesWatched ?? 0) || 0,
-        share: first === "viewerPercentage" ? v / 100 : total > 0 ? v / total : 0,
+        share: total > 0 ? v / total : 0,
         extra: avg !== undefined ? { avgViewPct: Number(avg) || 0 } : null,
       };
     })
     .filter((r) => r.key && r.views > 0)
     .sort((a, b) => b.views - a.views);
-}
-
-export type ChannelDayRow = DayStat & { format: Format };
-
-/** Channel day totals: the all-format rows as they are, the per-content-type rows mapped to our formats
- * (live streams and posts are only in "all"). */
-export function channelDays(all: Row[], split: Row[]): Omit<ChannelDayRow, never>[] {
-  const out: ChannelDayRow[] = all.map((r) => ({ ...dayStat(r), format: "all" }));
-  for (const r of split) {
-    const t = String(r.creatorContentType ?? "");
-    const format = t === "shorts" ? "short" : t === "videoOnDemand" ? "long" : null;
-    if (format) out.push({ ...dayStat(r), format });
-  }
-  return out;
-}
-
-/** The date `days` back from `end` (YYYY-MM-DD, inclusive range). */
-export function rangeStart(end: string, days: number): string {
-  const d = new Date(`${end}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - (days - 1));
-  return d.toISOString().slice(0, 10);
 }
 
 // ---- the Reporting API's reach report: thumbnail impressions and click-through ----

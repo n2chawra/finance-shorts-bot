@@ -26,7 +26,7 @@ import path from "node:path";
 import type { PrismaClient } from "@prisma/client";
 
 import { newPrisma } from "./lib/db.ts";
-import { DOCS, DOC_HASHES, SHARED_AGENTS } from "./lib/agents-sync.ts";
+import { DOCS, DOC_HASHES, RETIRED_DOCS, SHARED_AGENTS } from "./lib/agents-sync.ts";
 import { CHANNEL_ONE, layout } from "./lib/channels.ts";
 import { idsOfOtherChannels, idsToDelete, isPlatformNotice, refusal, repoDocKeysOf, repoState, repoVideoIds, settingKeysOf } from "./lib/delete-channel.ts";
 
@@ -64,7 +64,7 @@ async function purge(prisma: PrismaClient, slug: string): Promise<void> {
     console.log(`::notice::No Channel row for ${slug}: the database is already clean.`);
     return;
   }
-  const docKeys = repoDocKeysOf(slug, (await prisma.repoDoc.findMany({ select: { key: true } })).map((r) => r.key), [...Object.keys(DOCS), DOC_HASHES]);
+  const docKeys = repoDocKeysOf(slug, (await prisma.repoDoc.findMany({ select: { key: true } })).map((r) => r.key), [...Object.keys(DOCS), ...RETIRED_DOCS, DOC_HASHES]);
   const settingKeys = settingKeysOf(slug, (await prisma.setting.findMany({ select: { key: true } })).map((r) => r.key));
   const counts = await prisma.$transaction(async (tx) => {
     const where = { channelId: slug };

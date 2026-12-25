@@ -2,7 +2,7 @@
  * How the stats job spends its 10 minutes (.github/workflows/stats.yml timeout-minutes: 10). With six
  * channels at ~2.5 min each, runs were cut off after the fourth channel and, always going in the same
  * order, India Maps and Kaise Chalta Hai had no Analytics refresh from 8 Dec (auditor, 2026-12-12).
- * Stats deep goes the same way since 2026-12-22: its 20 minutes ended inside the first channel every time.
+ * Stats deep goes the same way since 2026-12-25: its 20 minutes ended inside the first channel every time.
  */
 import type { Channel, PrismaClient } from "@prisma/client";
 

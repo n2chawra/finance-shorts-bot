@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
-import { activityChannel } from "../lib/agents-sync.ts";
+import { RETIRED_DOCS, activityChannel } from "../lib/agents-sync.ts";
 import { allChannels, deletingChannels, inRepo, liveInRepo } from "../lib/channels.ts";
 import { activeChannels, tokenOf } from "../lib/channel-auth.ts";
 import { idsOfOtherChannels, idsToDelete, isPlatformNotice, refusal, releaseTag, repoDocKeysOf, repoState, repoVideoIds, safeIds, settingKeysOf } from "../lib/delete-channel.ts";
@@ -103,8 +103,8 @@ test("a channel's own RepoDoc and Setting keys, never another channel's or the p
   assert.deepEqual(repoDocKeysOf("space", docs, ["topicFeed", "docHashes"]), ["space:topicFeed"]);
   // channel #1's docs are the plain per-channel keys; the platform's plain keys stay
   assert.deepEqual(repoDocKeysOf("paisa-panchayat", docs, ["topicFeed", "docHashes"]), ["topicFeed", "docHashes"]);
-  // and its reviewer lessons (snapshotDocs writes them under the plain key "lessons")
-  assert.deepEqual(repoDocKeysOf("paisa-panchayat", [...docs, "lessons", "space:lessons"], ["topicFeed"]), ["topicFeed", "lessons"]);
+  // and its reviewer lessons (a doc no longer written, under the plain key "lessons")
+  assert.deepEqual(repoDocKeysOf("paisa-panchayat", [...docs, "lessons", "space:lessons"], ["topicFeed", ...RETIRED_DOCS]), ["topicFeed", "lessons"]);
   const settings = ["statsDeepAt", "statsDeepAt:space", "statsDeepAt:space-two", "space:statsRefreshedAt", "quotaUsage"];
   assert.deepEqual(settingKeysOf("space", settings), ["statsDeepAt:space", "space:statsRefreshedAt"]);
   assert.deepEqual(settingKeysOf("paisa-panchayat", settings), []);

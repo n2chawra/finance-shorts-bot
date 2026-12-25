@@ -34,13 +34,11 @@ const Videos = z.array(z.object({
   id: z.string(), title: z.string(), status: z.string(), totals: Totals,
   upload: z.object({ youtubeId: z.string().nullable(), state: z.string(), publishAt: z.string() }).nullable(),
 }));
-const Overview = z.object({ allTime: z.object({ views: z.number() }), last7: z.object({ views: z.number() }) });
-const Analytics = z.object({ totals: z.object({ views: z.number() }) });
 const Previous = z.object({
   videos: z.array(z.object({ id: z.string(), dashboard: z.object({ views: z.number() }).nullable() })).default([]),
   issues: z.array(z.object({ kind: z.string(), severity: z.enum(["error", "warning", "info", "owner"]), videoId: z.string().optional(), detail: z.string() })).default([]),
 });
-type Store = { listVideos: (f: object) => Promise<unknown>; getOverview: () => Promise<unknown>; getAnalytics: () => Promise<unknown> };
+type Store = { listVideos: (f: object) => Promise<unknown> };
 
 function previousAudit(out: string): z.infer<typeof Previous> {
   if (!existsSync(out)) return { videos: [], issues: [] };
@@ -73,8 +71,6 @@ async function auditChannel(prisma: PrismaClient, store: Store, ch: Channel, quo
   const label = first ? "" : `${ch.name}: `;
   const out = cpath(ROOT, "metrics", "data-audit.json");
   const videos: DashVideo[] = Videos.parse(await store.listVideos({}));
-  const overview = Overview.parse(await store.getOverview());
-  const analyticsPage = Analytics.parse(await store.getAnalytics());
 
   const linked = videos.filter((v) => v.upload?.youtubeId && ["scheduled", "published"].includes(v.upload.state));
   // a channel with nothing on YouTube yet has nothing to compare: the internal checks only, and a note in the file
@@ -90,8 +86,6 @@ async function auditChannel(prisma: PrismaClient, store: Store, ch: Channel, quo
   const issues = audit({
     now, videos, youtube, analytics,
     previous: new Map(before.videos.filter((v) => v.dashboard).map((v) => [v.id, v.dashboard!.views])),
-    overview: { allTimeViews: overview.allTime.views, last7Views: overview.last7.views },
-    analyticsTotalViews: analyticsPage.totals.views,
     statsRefreshedAt: typeof refreshed?.value === "string" ? new Date(refreshed.value) : null,
   });
   const repeated = persistent(issues, before.issues as Issue[]);

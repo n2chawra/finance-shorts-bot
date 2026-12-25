@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -159,7 +158,6 @@ export function LineChart({ data, height = 220, fmt, fmtFull = fmt, color = "var
     </div>
   );
 }
-export const AreaChart = LineChart;
 
 /** Tiny trend line for a KPI card: no axes, no labels. */
 export function Sparkline({ values, height = 36, color = "var(--series)" }: { values: number[]; height?: number; color?: string }) {
@@ -188,69 +186,6 @@ export function Sparkline({ values, height = 36, color = "var(--series)" }: { va
   );
 }
 
-/** Vertical bars for a handful of categories. The tallest bar is labelled; the rest are on hover. */
-export function BarChart({ data, height = 220, fmt, fmtFull = fmt }: { data: Point[]; height?: number; fmt: (n: number) => string; fmtFull?: (n: number) => string }) {
-  const [ref, w] = useWidth();
-  const [hover, setHover] = useState<number | null>(null);
-  const max = Math.max(...data.map((d) => d.value), 0);
-  const ticks = niceTicks(max);
-  const top = ticks[ticks.length - 1];
-  const innerW = Math.max(w - PAD.left - PAD.right, 1);
-  const band = innerW / Math.max(data.length, 1);
-  const bw = Math.min(40, band - 6);
-  const base = height - PAD.bottom;
-  const y = (v: number) => PAD.top + (base - PAD.top) * (1 - v / top);
-  const best = data.findIndex((d) => d.value === max);
-  return (
-    <div ref={ref} className="relative w-full select-none" style={{ height }}>
-      {w > 0 && (
-        <svg width={w} height={height} role="img" onPointerLeave={() => setHover(null)}>
-          <Axes w={w} h={height} ticks={ticks} y={y} fmt={fmt} />
-          {data.map((d, i) => {
-            const cx = PAD.left + band * (i + 0.5);
-            const h = Math.max(base - y(d.value), d.value > 0 ? 2 : 0);
-            const r = Math.min(4, h, bw / 2);
-            const path = `M${cx - bw / 2},${base} V${base - h + r} Q${cx - bw / 2},${base - h} ${cx - bw / 2 + r},${base - h} H${cx + bw / 2 - r} Q${cx + bw / 2},${base - h} ${cx + bw / 2},${base - h + r} V${base} Z`;
-            return (
-              <g key={d.label} onPointerEnter={() => setHover(i)} onPointerDown={() => setHover(i)}>
-                <rect x={PAD.left + band * i} y={PAD.top} width={band} height={base - PAD.top} fill={hover === i ? "var(--wash)" : "transparent"} />
-                <motion.path d={path} fill={i === best ? "var(--brand)" : "color-mix(in oklab, var(--brand) 45%, transparent)"} style={{ transformOrigin: `${cx}px ${base}px` }}
-                  initial={{ scaleY: 0 }} animate={{ scaleY: 1, opacity: hover === null || hover === i ? 1 : 0.5 }}
-                  transition={{ scaleY: { duration: 0.55, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }, opacity: { duration: 0.15 } }} />
-                {i === best && hover === null && d.value > 0 && (
-                  <text x={cx} y={base - h - 7} textAnchor="middle" fontSize={11.5} fontWeight={600} fill="var(--ink)" style={{ fontVariantNumeric: "tabular-nums" }}>{fmt(d.value)}</text>
-                )}
-                <text x={cx} y={height - 6} textAnchor="middle" fontSize={11} fill="var(--muted)">{d.label}</text>
-              </g>
-            );
-          })}
-        </svg>
-      )}
-      {hover !== null && w > 0 && <ChartTooltip x={PAD.left + band * (hover + 0.5)} y={y(data[hover].value)} width={w} label={data[hover].label} value={fmtFull(data[hover].value)} />}
-    </div>
-  );
-}
-
-/** Ranked horizontal bars: label, bar, value. Text stays in ink; the bar carries the magnitude. */
-export function BarList({ rows, fmt, scaleMax }: { rows: { key: string; label: string; value: number; sub?: string; href?: string }[]; fmt: (n: number) => string; scaleMax?: number }) {
-  const max = Math.max(scaleMax ?? 0, ...rows.map((r) => r.value), 1);   // scaleMax lets two lists share one scale
-  return (
-    <ul className="flex flex-col gap-1">
-      {rows.map((r, i) => (
-        <li key={r.key} className="relative flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-[13px]">
-          <motion.span aria-hidden className="absolute inset-y-0 left-0 rounded-md bg-series-soft"
-            initial={{ width: 0 }} animate={{ width: `${Math.max((r.value / max) * 100, 1.5)}%` }} transition={{ duration: 0.7, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }} />
-          <span className="relative min-w-0 truncate">
-            {r.href ? <Link href={r.href} className="hover:underline">{r.label}</Link> : r.label}
-            {r.sub && <span className="ml-2 text-xs text-muted">{r.sub}</span>}
-          </span>
-          <span className="relative shrink-0 font-medium tabular-nums">{fmt(r.value)}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export type TrackerTone = "good" | "warning" | "critical" | "empty";
 const TRACK: Record<TrackerTone, string> = { good: "bg-good", warning: "bg-warning", critical: "bg-critical", empty: "bg-surface-3" };
 
@@ -265,34 +200,6 @@ export function Tracker({ items, height = 32 }: { items: { key: string; tone: Tr
             initial={{ scaleY: 0.2, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }} transition={{ duration: 0.3, delay: i * 0.02 }} />
         </Tip>
       ))}
-    </div>
-  );
-}
-
-/** One bar split into parts, with a legend underneath. */
-export function CategoryBar({ parts }: { parts: { key: string; label: string; value: number; className: string; href?: string }[] }) {
-  const total = parts.reduce((a, p) => a + p.value, 0) || 1;
-  const shown = parts.filter((p) => p.value > 0);
-  return (
-    <div>
-      <div className="flex h-2.5 w-full gap-[3px] overflow-hidden rounded-full bg-surface-3">
-        {shown.map((p, i) => (
-          <motion.span key={p.key} className={`h-full first:rounded-l-full last:rounded-r-full ${p.className}`} initial={{ width: 0 }} animate={{ width: `${(p.value / total) * 100}%` }}
-            transition={{ duration: 0.7, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }} />
-        ))}
-      </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
-        {parts.map((p) => {
-          const inner = (
-            <>
-              <span aria-hidden className={`size-2.5 rounded-[3px] ${p.className}`} />
-              <span className="text-ink2">{p.label}</span>
-              <span className="font-semibold tabular-nums">{p.value}</span>
-            </>
-          );
-          return <li key={p.key}>{p.href ? <Link href={p.href} className="flex items-center gap-1.5 hover:underline">{inner}</Link> : <span className="flex items-center gap-1.5">{inner}</span>}</li>;
-        })}
-      </ul>
     </div>
   );
 }

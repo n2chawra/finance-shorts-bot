@@ -115,7 +115,7 @@ function Report({ s }: { s: Study }) {
           </li>
           <li className="flex gap-2.5 rounded-xl border border-line bg-surface-2 px-3.5 py-2.5">
             <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0 text-violet-text" />
-            <span>{r.applied.challenger ? <>Queued as a weekly test: <span className="font-medium">{r.applied.challenger.test}</span>. <Link href="/growth" className="whitespace-nowrap font-medium text-brand-text hover:underline">Growth loop <ArrowRight aria-hidden className="inline size-3.5" /></Link></> : "No look difference big enough to test."}</span>
+            <span>{r.applied.challenger ? <>Queued as a weekly test: <span className="font-medium">{r.applied.challenger.test}</span>.</> : "No look difference big enough to test."}</span>
           </li>
         </ul>
       </div>

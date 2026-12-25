@@ -76,8 +76,8 @@ owner's own experiment, judged by the same rules as any other.
   dashboard's own data code against the real database and compares it with YouTube's public counts and
   the stored Analytics. It flags counts that went down, counts behind YouTube right after a live
   refresh, counts ahead of YouTube, Analytics above the public count, duplicate or missing Analytics
-  days, publish states out of step with YouTube, published videos without a link, stale Analytics and
-  page totals that don't add up. Owner-only; agents can't change it.
+  days, publish states out of step with YouTube, published videos without a link and
+  stale Analytics. Owner-only; agents can't change it.
 - **Auditor** (`agents/auditor.md`): fixes the cause of every real mismatch with a test that fails
   without the fix, then hunts bugs in one area a night (generator, renderer, workers, dashboard data,
   dashboard UI) and ranks code-quality work in `improvement/auditor/backlog.json`. Refactors only code

@@ -18,7 +18,7 @@ test("a passing failure still counts as a refresh; only a serious one does not",
   assert.equal(statsOutcome([], ["v1"], 40), "clean");
   assert.equal(statsOutcome(["v1"], [], 40), "passing");
   assert.equal(statsOutcome(["v1"], ["v1"], 40), "serious");
-  assert.equal(statsOutcome(["channel totals"], [], 0), "passing");
+  assert.equal(statsOutcome(["v-1"], [], 0), "passing");
 });
 
 test("YouTube's passing errors are retried, others are not", () => {

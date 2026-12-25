@@ -12,16 +12,15 @@ import { currentChannel } from "./channel-scope";
 import { CHANNEL_KEYS } from "./channels";
 import { dispatchPublish } from "./dispatch";
 import { NO_PICK, canMarkStale, skipToEnd, uploadNow } from "./queue-actions";
-import { AnimationSchema, EditorNoteSchema, StoryScoreSchema, SettingsSchema, mostLoved } from "./schemas";
+import { AnimationSchema, EditorNoteSchema, StoryScoreSchema, SettingsSchema } from "./schemas";
 import { picksToClear } from "./queue-order";
 import { runEndMs } from "./run-span";
 import { feedIndex, originOf, snapshotOf } from "./origin";
-import { averageViews, fillFromLive, meanViewPct, totals, windowCount, windowStart, type DayRow } from "./totals";
+import { averageViews, totals } from "./totals";
 import { manualState, relinked } from "./youtube-link";
 import { missReason, type HandUpload } from "./hand-uploads";
-import type { Analytics, Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
+import type { Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
 
-const DAY_MS = 86_400_000;
 const IST_OFFSET = "+05:30";
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -34,7 +33,6 @@ export const DEFAULT_SETTINGS: Settings = {
   agents: { paused: false, research: true, improver: true, dashboard: true, auditor: true, scout: true, studio: true, monthly: true, reviewer: true, maxActiveExperiments: 5 },
 };
 
-const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 const dayKey = (d: Date) => d.toISOString().slice(0, 10); // VideoStat.day is a DATE (UTC midnight)
 
 // the retention curves (~2.5 KB a video) are read only by the analytics pages' own queries: every list and poll
@@ -411,16 +409,10 @@ export async function getOverview(): Promise<Overview> {
   await liveCounters(); // fresh YouTube counters first, so this response is current
   const settingsP = getSettings(); // in parallel with the queries below, not before them
   const today = istDay(new Date());
-  const sinceDay = windowStart(today, 7); // 7 days, today included
-  const since = new Date(`${sinceDay}T00:00:00Z`);
   const channelId = await currentChannel();
-  const [groups, next, failures, recent, stats, uploads7, templates, templateRunsToday, lastRun, anim, story] = await Promise.all([
+  const [groups, next, templates, templateRunsToday, lastRun, anim, story] = await Promise.all([
     prisma.video.groupBy({ by: ["status"], where: live, _count: true }),
-    prisma.video.findFirst({ where: { ...live, status: "scheduled", upload: { isNot: null } }, include: withRelations, orderBy: { upload: { publishAt: "asc" } } }),
-    prisma.video.findMany({ where: { ...live, status: "failed" }, orderBy: { createdAt: "desc" }, take: 5 }),
-    prisma.video.findMany({ where: { ...live, status: "published" }, include: withRelations, orderBy: { upload: { publishAt: "desc" } } }),
-    prisma.videoStat.aggregate({ where: { day: { gte: since }, upload: { video: live } }, _sum: { subsGained: true } }),
-    prisma.upload.count({ where: { state: "published", publishAt: { gte: new Date(Date.now() - 7 * DAY_MS) }, video: live } }),
+    prisma.video.findFirst({ where: { ...live, status: "scheduled", upload: { isNot: null } }, select: { id: true, title: true, upload: { select: { publishAt: true } } }, orderBy: { upload: { publishAt: "asc" } } }),
     prisma.template.count(),
     prisma.agentRun.count({ where: { agent: "template_builder", startedAt: { gte: new Date(`${today}T00:00:00${IST_OFFSET}`) } } }),
     prisma.agentRun.findFirst({ orderBy: { startedAt: "desc" }, select: { startedAt: true } }),
@@ -439,13 +431,6 @@ export async function getOverview(): Promise<Overview> {
   ]);
   const settings = await settingsP;
   const counts = Object.fromEntries(groups.map((g) => [g.status, g._count]));
-  // all-time views: live counters where they are ahead of Analytics, so this only ever goes up
-  const lifetime = recent.map((v) => ({ v, t: totals(v.upload?.stats ?? [], v.upload) }));
-  const allViews = lifetime.reduce((a, x) => a + (x.t?.views ?? 0), 0);
-  // the 7 days per published video, never above its all-time count (views Analytics hasn't counted yet are all recent)
-  const days = lifetime.map((x) => ({ t: x.t, stats: (x.v.upload?.stats ?? []).map((s) => ({ ...s, day: s.day.toISOString().slice(0, 10) })) }));
-  const last7 = (k: "views" | "likes" | "comments") => days.reduce((a, x) => a + windowCount(x.stats, x.t, sinceDay, k), 0);
-  const liveAts = lifetime.map((x) => x.t?.liveAt).filter((d): d is string => !!d).sort();
   const backlog = counts.queued ?? 0;
   const tw = settings.templateWork;
   const full = backlog >= settings.backlogCap;
@@ -459,16 +444,6 @@ export async function getOverview(): Promise<Overview> {
     source: "database", counts, backlog, backlogCap: settings.backlogCap, uploadsPaused: settings.uploadsPaused,
     generation: { mode, reason, templateRunsToday, maxTemplateRunsPerDay: tw.maxPerDay, templates, maxTemplates: tw.maxTemplates, lastRunAt: lastRun?.startedAt.toISOString() ?? null },
     nextUpload: next?.upload ? { videoId: next.id, title: next.title, publishAt: next.upload.publishAt.toISOString(), thumbnailUrl: `/api/media/${next.id}/thumbnail` } : null,
-    recentFailures: failures.map((v) => ({ videoId: v.id, title: v.title, reason: v.failReason ?? "Unknown", at: v.createdAt.toISOString() })),
-    last7: {
-      views: last7("views"), subsGained: stats._sum.subsGained ?? 0, uploads: uploads7,
-      likes: last7("likes"), comments: last7("comments"),
-    },
-    allTime: {
-      views: allViews, likes: lifetime.reduce((a, x) => a + (x.t?.likes ?? 0), 0), comments: lifetime.reduce((a, x) => a + (x.t?.comments ?? 0), 0),
-      liveAt: liveAts.at(-1) ?? null,
-    },
-    recent: recent.slice(0, 4).map((v) => toVideo(v)),
     animation: anim[0]?.score != null && Number(anim[0].n) > 0 ? { score: Math.round(anim[0].score * 10) / 10, count: Number(anim[0].n) } : null,
     story: story[0]?.score != null && Number(story[0].n) > 0 ? { score: Math.round(story[0].score * 10) / 10, count: Number(story[0].n), under: Number(story[0].under) } : null,
   };
@@ -522,49 +497,4 @@ export async function listRuns(): Promise<Run[]> {
       steps: ordered.map(toStep),
     };
   }).sort((a, b) => b.startedAt.localeCompare(a.startedAt)).slice(0, 150);
-}
-
-// ---------------- analytics ----------------
-
-export async function getAnalytics(): Promise<Analytics> {
-  await liveCounters(); // fresh YouTube counters first, so this response is current
-  const today = istDay(new Date());
-  const from = addDays(today, -28);
-  const [stats, published] = await Promise.all([
-    // removed videos' rows are kept in the database but not counted
-    prisma.videoStat.findMany({ where: { day: { gte: new Date(`${from}T00:00:00Z`) }, upload: { video: live } } }),
-    prisma.video.findMany({ where: { ...live, status: "published" }, include: withRelations }),
-  ]);
-  // the last 28 days, today included (its views are live-counter estimates until Analytics has it)
-  const byDay = new Map<string, DayRow>();
-  for (let k = 27; k >= 0; k--) byDay.set(addDays(today, -k), { views: 0, subsGained: 0, likes: 0, comments: 0, estimated: false });
-  for (const s of stats) {
-    const d = byDay.get(dayKey(s.day));
-    if (d) { d.views += s.views; d.subsGained += s.subsGained; d.likes += s.likes; d.comments += s.comments; }
-  }
-  // Analytics runs days behind: what the live counters have beyond it fills those days, marked estimated
-  fillFromLive(byDay, published.filter((v) => v.upload).map((v) => ({
-    publishDay: istDay(v.upload!.publishAt), live: v.upload,
-    stats: v.upload!.stats.map((st) => ({ day: dayKey(st.day), views: st.views, likes: st.likes, comments: st.comments, subsGained: st.subsGained, avgViewPct: st.avgViewPct })),
-  })));
-  const names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const wd = names.map(() => ({ views: 0, n: 0 }));
-  const ranked = published.map((v) => ({ v, t: totals(v.upload?.stats ?? [], v.upload) })).filter((x) => x.t !== null);
-  for (const { v, t } of ranked) {
-    const i = (new Date(`${istDay(v.upload!.publishAt)}T00:00:00Z`).getUTCDay() + 6) % 7;
-    wd[i].views += t!.views;
-    wd[i].n += 1;
-  }
-  const rows = ranked.map(({ v, t }) => ({ videoId: v.id, title: v.title, templateId: v.templateId, views: t!.views, likes: t!.likes, comments: t!.comments, thumbnailUrl: `/api/media/${v.id}/thumbnail` })).sort((a, b) => b.views - a.views);
-  return {
-    daily: [...byDay].map(([day, d]) => ({ day, ...d })),
-    statsThrough: stats.map((x) => dayKey(x.day)).sort().at(-1) ?? null,
-    weekday: names.map((weekday, i) => ({ weekday, avgViews: wd[i].n ? Math.round(wd[i].views / wd[i].n) : 0, uploads: wd[i].n })),
-    top: rows.slice(0, 5), bottom: rows.length > 5 ? rows.slice(-5).reverse() : [], loved: mostLoved(rows),
-    totals: {
-      views: rows.reduce((a, r) => a + r.views, 0), subsGained: ranked.reduce((a, x) => a + x.t!.subsGained, 0), videos: published.length,
-      likes: rows.reduce((a, r) => a + r.likes, 0), comments: rows.reduce((a, r) => a + r.comments, 0),
-      avgViewPct: meanViewPct(ranked.map(({ v, t }) => ({ stats: v.upload?.stats ?? [], totals: t! }))),
-    },
-  };
 }

@@ -19,12 +19,12 @@ import { refreshPublished, youtubeClientConfigured } from "./lib/uploads.ts";
 import { TOKEN_FIX, notify, resolve } from "./lib/notify.ts";
 import { dropPoints, hookHold, spokenBeats } from "./lib/retention.ts";
 import { failKey, statsOutcome } from "./lib/stats-failures.ts";
-import { analyticsStartDay, channelDays } from "./lib/analytics.ts";
-import { DAY_METRICS, TokenError, accessToken, dailyStats, report, retentionCurve, type DayStat, type Retention } from "./lib/youtube.ts";
+import { analyticsStartDay } from "./lib/analytics.ts";
+import { TokenError, accessToken, dailyStats, retentionCurve, type DayStat, type Retention } from "./lib/youtube.ts";
 import { CHANNEL_ONE, videoFile } from "./lib/channels.ts";
 import { tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
 import { eachLimit, statsChannels } from "./lib/stats-order.ts";
-import { type RetentionRow, channelDaysSql, retentionSql, videoDaysSql } from "./lib/stats-store.ts";
+import { type RetentionRow, retentionSql, videoDaysSql } from "./lib/stats-store.ts";
 
 const DAY_MS = 86_400_000;
 const KEEP_DAYS = 365;       // history fetched and kept per video
@@ -45,7 +45,7 @@ async function deleteIfStale(prisma: PrismaClient, run: Run): Promise<boolean> {
   const ofChannel = { upload: { video: { channelId: run.channelId } } };
   const { count } = await prisma.videoStat.deleteMany({ where: ofChannel });
   await prisma.upload.updateMany({ where: { video: { channelId: run.channelId } }, data: { retention: Prisma.DbNull, relRetention: Prisma.DbNull, drops: Prisma.DbNull, hookHold: null, retentionAt: null } });
-  // every other table of this channel's YouTube data goes with it
+  // every other table of this channel's YouTube data goes with it (ChannelDay is no longer written: owner, 2026-12-25)
   await prisma.channelDay.deleteMany({ where: { channelId: run.channelId } });
   await prisma.breakdown.deleteMany({ where: { channelId: run.channelId } });
   await prisma.comment.deleteMany({ where: ofChannel });
@@ -130,16 +130,6 @@ async function statsChannel(prisma: PrismaClient, run: Run, refreshToken: Channe
       WHERE v."channelId" = ${channelId} AND v."deletedAt" IS NULL AND u."youtubeId" IS NOT NULL AND u.state IN ('scheduled', 'published')`;
     let rows = 0;
     const errors: string[] = [];
-    // the channel's own day totals, all formats and per format
-    try {
-      const from = istDay(new Date(Date.now() - KEEP_DAYS * DAY_MS));
-      const all = await report(token, { startDate: from, endDate: yesterday, dimensions: "day", metrics: DAY_METRICS, sort: "day" });
-      // YouTube rejects videosAddedToPlaylists split by content type (2026-11-03), so the per-format days go without it
-      const split = await report(token, { startDate: from, endDate: yesterday, dimensions: "day,creatorContentType", metrics: DAY_METRICS.replace(",videosAddedToPlaylists", ""), sort: "day" });
-      await prisma.$executeRaw(channelDaysSql(channelId, channelDays(all, split)));
-    } catch (e) {
-      errors.push(`channel totals: ${e instanceof Error ? e.message : e}`);
-    }
     for (let i = 0; i < uploads.length; i += BATCH) {
       const read: Read[] = [];
       await eachLimit(uploads.slice(i, i + BATCH), PARALLEL, async (u) => {

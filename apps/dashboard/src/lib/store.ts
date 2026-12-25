@@ -3,28 +3,18 @@
  * (store.db.ts); without it, generated sample data held in memory (store.sample.ts), so the
  * dashboard can be run and reviewed with no database at all.
  */
-import type { Analytics, Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
+import type { Feedback, FeedbackCreate, ManualUpload, Overview, Run, Settings, Template, Video, VideoAction, VideoDetail, VideoEdit } from "./schemas";
 import type { HandUpload } from "./hand-uploads";
 import * as autoDb from "./autopilot.db";
 import * as autoSample from "./autopilot.sample";
-import type { Growth } from "./growth";
 import type { Agents, Notification, Notifications } from "./schemas";
 import * as db from "./store.db";
 import * as sample from "./store.sample";
 import * as studioDb from "./studio.db";
 import * as studioSample from "./studio.sample";
-import * as longDb from "./long.db";
-import * as longSample from "./long.sample";
-import type { Long, LongRange } from "./long-schema";
-import * as impactDb from "./impact.db";
-import * as impactSample from "./impact.sample";
-import type { Impact } from "./impact";
-import type { Fmt, Range, Studio, VideoStudio } from "./studio-schema";
+import type { VideoStudio } from "./studio-schema";
 import type { Study, StudyCreate } from "./study";
 import * as studyDb from "./study.db";
-import * as scoreDb from "./scorecard.db";
-import * as scoreSample from "./scorecard.sample";
-import type { Scorecard } from "./scorecard";
 import * as categoriesDb from "./categories.db";
 import * as categoriesSample from "./categories.sample";
 import type { Categories } from "./categories";
@@ -47,9 +37,6 @@ export const getOverview = async (): Promise<Overview> => (useDb ? db.getOvervie
 export const listTemplates = async (): Promise<Template[]> => (useDb ? db.listTemplates() : sample.listTemplates());
 export const patchTemplate = async (id: string, patch: { enabled?: boolean; weight?: number }): Promise<Template | null> => (useDb ? db.patchTemplate(id, patch) : sample.patchTemplate(id, patch));
 export const listRuns = async (): Promise<Run[]> => (useDb ? db.listRuns() : sample.listRuns());
-export const getAnalytics = async (): Promise<Analytics> => (useDb ? db.getAnalytics() : sample.getAnalytics());
-export const getLong = async (range: LongRange): Promise<Long> => (useDb ? longDb.getLong(range) : longSample.getLong(range));
-export const getStudio = async (range: Range, format: Fmt): Promise<Studio> => (useDb ? studioDb.getStudio(range, format) : studioSample.getStudio(range, format));
 export const getVideoStudio = async (id: string): Promise<VideoStudio | null> => (useDb ? studioDb.getVideoStudio(id) : studioSample.getVideoStudio(id));
 export const reorderQueue = async (ids: string[]): Promise<Video[] | null> => (useDb ? db.reorderQueue(ids) : sample.reorderQueue(ids));
 export const markUploaded = async (id: string, m: ManualUpload): Promise<{ ok: true } | { ok: false; error: string }> => (useDb ? db.markUploaded(id, m) : sample.markUploaded(id, m));
@@ -70,10 +57,7 @@ export const notificationAction = async (ids: string[], action: "seen" | "resolv
 export const getNotification = async (id: string): Promise<Notification | null> => (useDb ? autoDb.getNotification(id) : autoSample.getNotification(id));
 export const decideNotification = async (id: string, decision: "approved" | "declined"): Promise<void> => (useDb ? autoDb.decideNotification(id, decision) : autoSample.decideNotification(id, decision));
 export const getAgents = async (): Promise<Agents> => (useDb ? autoDb.getAgents() : autoSample.getAgents());
-export const getGrowth = async (): Promise<Growth> => (useDb ? autoDb.getGrowth() : autoSample.getGrowth());
-export const getImpact = async (): Promise<Impact> => (useDb ? impactDb.getImpact() : impactSample.getImpact());
 export const getCategories = async (): Promise<Categories> => (useDb ? categoriesDb.getCategories() : categoriesSample.getCategories());
-export const getScorecard = async (): Promise<Scorecard> => (useDb ? scoreDb.getScorecard() : scoreSample.getScorecard());
 
 // the Study page (owner, 2026-11-13): YouTube videos the owner links, watched by Gemini and compared with ours
 export const listStudies = async (): Promise<Study[]> => (useDb ? studyDb.listStudies() : studySample.listStudies());

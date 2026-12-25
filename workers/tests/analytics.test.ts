@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { KINDS, analyticsStartDay, breakdownRows, channelDays, parseCsv, queryOf, rangeStart, reachRows } from "../lib/analytics.ts";
+import { KINDS, analyticsStartDay, breakdownRows, parseCsv, queryOf, reachRows } from "../lib/analytics.ts";
 import { dropPoints, endHold, spokenBeats } from "../lib/retention.ts";
 import { dayStat, rowsOf } from "../lib/youtube.ts";
 
@@ -17,11 +17,11 @@ test("analytics rows become objects and our day fields", () => {
   assert.equal(d.shares, 0);   // missing metrics read as zero
 });
 
-test("breakdown queries carry the video, the format and the kind's filter", () => {
-  const q = queryOf(kind("search"), { startDate: "2026-10-01", endDate: "2026-11-01", video: "abc", format: "short" });
-  assert.equal(q.filters, "video==abc;creatorContentType==shorts;insightTrafficSourceType==YT_SEARCH");
+test("breakdown queries carry the video and the kind's filter", () => {
+  const q = queryOf(kind("search"), { startDate: "2026-10-01", endDate: "2026-11-01", video: "abc" });
+  assert.equal(q.filters, "video==abc;insightTrafficSourceType==YT_SEARCH");
   assert.equal(q.sort, "-views");
-  assert.equal(queryOf(kind("device"), { startDate: "a", endDate: "b" }).filters, undefined);
+  assert.equal(queryOf(kind("device"), { startDate: "a", endDate: "b", video: "abc" }).filters, "video==abc");
 });
 
 test("breakdown rows get shares of the total, sorted, zero rows dropped", () => {
@@ -32,15 +32,6 @@ test("breakdown rows get shares of the total, sorted, zero rows dropped", () => 
   ]);
   assert.deepEqual(rows.map((r) => [r.key, r.share]), [["IN", 0.7], ["US", 0.3]]);
   assert.deepEqual(rows[0]!.extra, { avgViewPct: 50 });
-  const age = breakdownRows(kind("ageGender"), [{ ageGroup: "age25-34", gender: "male", viewerPercentage: 31.8 }]);
-  assert.equal(age[0]!.key, "age25-34|male");
-  assert.equal(age[0]!.share, 0.318);
-});
-
-test("channel days keep all formats and map content types", () => {
-  const out = channelDays([{ day: "2026-11-01", views: 10 }], [{ day: "2026-11-01", creatorContentType: "shorts", views: 8 }, { day: "2026-11-01", creatorContentType: "videoOnDemand", views: 2 }, { day: "2026-11-01", creatorContentType: "liveStream", views: 0 }]);
-  assert.deepEqual(out.map((d) => [d.format, d.views]), [["all", 10], ["short", 8], ["long", 2]]);
-  assert.equal(rangeStart("2026-11-02", 7), "2026-10-27");
 });
 
 test("reach CSVs give impressions and a views-weighted CTR per video and day", () => {

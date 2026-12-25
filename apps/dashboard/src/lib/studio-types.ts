@@ -13,6 +13,3 @@ export type Totals = {
   likes: number; comments: number; shares: number; subsGained: number; subsLost: number;
   impressions: number | null; ctr: number | null;
 };
-
-export type Group = { value: string; n: number; avgViewPct: number | null; views48: number | null; engagedRatio: number | null; hookHold: number | null };
-export type Attribute = { attribute: string; label: string; groups: Group[] };

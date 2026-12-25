@@ -195,7 +195,7 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
      `sibling`: the same trait as one of our own hits on either platform (0a, `topic-lessons.md`), a different
      subject; `breakout`: this month's breakout on a small channel (`market.json` → `breakout`, the niche scan);
      `asked`: what viewers ask for: the search terms that found us (`channels/<channel>/metrics/analytics.json` →
-     `channel` → `short:28` → `search`, and each video's `searches`) and the comments under ours (`comments.json` on
+     each video's `searches`, newest Shorts first) and the comments under ours (`comments.json` on
      `market-data`, each video's `comments` in `analytics.json`). Use at least two sources. Where a channel has no
      search terms or comments yet, say so in the report and never invent a request. `source_ref` names the hit, the
      video or the term.

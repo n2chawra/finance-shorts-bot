@@ -1,8 +1,7 @@
 /**
  * Stats, the deep daily pass (2026-11-03): everything Studio shows beyond the daily numbers.
- *  - Breakdowns (lib/analytics.ts KINDS) for the channel over 7, 28, 90 and 365 days (all formats; and
- *    Shorts and long separately over 28 and 90), and for each video over its life (videos published in
- *    the last 90 days daily, older ones on Sundays).
+ *  - Breakdowns (lib/analytics.ts KINDS) for each video over its life (videos published in the last 90 days
+ *    daily, older ones on Sundays). The channel's own went on 2026-12-25 (owner: no YouTube analytics pages).
  *  - Thumbnail impressions and click-through from the YouTube Reporting API's reach report (needs the
  *    Reporting API switched on in the Google Cloud project; until then a notification says so).
  *  - Public comments, read with the Data API key (YT_API_KEY; skipped without it).
@@ -10,18 +9,21 @@
  */
 import { PrismaClient, type Prisma } from "@prisma/client";
 
-import { KINDS, analyticsStartDay, breakdownRows, parseCsv, queryOf, rangeStart, reachRows, type Format } from "./lib/analytics.ts";
+import { KINDS, analyticsStartDay, breakdownRows, parseCsv, queryOf, reachRows } from "./lib/analytics.ts";
 import { replaceWhere, replaceableKinds } from "./lib/breakdowns.ts";
 import { notify, resolve } from "./lib/notify.ts";
 import { istDay } from "./lib/publishing.ts";
 import { youtubeClientConfigured } from "./lib/uploads.ts";
-import { CHANNEL_ONE, isFacebookOnly } from "./lib/channels.ts";
-import { activeChannels, tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
+import { CHANNEL_ONE } from "./lib/channels.ts";
+import { tokenOf, type ChannelToken } from "./lib/channel-auth.ts";
+import { eachLimit, statsChannels } from "./lib/stats-order.ts";
 import { accessToken, comments, report } from "./lib/youtube.ts";
 import { QuotaKeeper } from "./lib/quota.ts";
 
 const DAY_MS = 86_400_000;
-const CHANNEL_RANGES: [number, Format[]][] = [[7, ["all"]], [28, ["all", "short", "long"]], [90, ["all", "short", "long"]], [365, ["all"]]];
+const PARALLEL = 3;   // videos read from YouTube Analytics at once
+/** When a channel was last finished; channel #1 keeps the plain key. */
+const doneKeyOf = (channelId: string): string => (channelId === CHANNEL_ONE ? "statsDeepAt" : `statsDeepAt:${channelId}`);
 
 /** Replaces the stored rows of `kinds` in `scope` (only the kinds that were fetched; wrk-012). */
 async function saveBreakdowns(prisma: PrismaClient, channelId: string, scope: string, rows: Prisma.BreakdownCreateManyInput[], kinds: readonly string[]): Promise<void> {
@@ -29,11 +31,10 @@ async function saveBreakdowns(prisma: PrismaClient, channelId: string, scope: st
   await prisma.$transaction([prisma.breakdown.deleteMany({ where: { channelId, ...replaceWhere(scope, kinds) } }), prisma.breakdown.createMany({ data: rows.map((row) => ({ ...row, channelId })) })]);
 }
 
-async function fetchScope(token: string, scope: string, opts: { startDate: string; endDate: string; video?: string; format?: Format }, perVideo: boolean, errors: string[]) {
+async function fetchScope(token: string, scope: string, opts: { startDate: string; endDate: string; video: string }, errors: string[]) {
   const out: Prisma.BreakdownCreateManyInput[] = [];
   const attempted: string[] = [], failed: string[] = [];
   for (const k of KINDS) {
-    if (perVideo && !k.perVideo) continue;
     attempted.push(k.kind);
     try {
       const rows = breakdownRows(k, await report(token, queryOf(k, opts)));
@@ -99,53 +100,54 @@ async function reach(prisma: PrismaClient, token: string, channelId: string, cha
   return `${list.length} reach reports, ${rows.length} video-days`;
 }
 
-/** Every channel with stats (active or paused) in turn, each with its own sign-in. */
+/** Every channel with stats (active or paused) in turn, the stalest first, each with its own sign-in; one failing
+ * channel doesn't stop the others. */
 async function main(): Promise<void> {
   if (!youtubeClientConfigured()) return;
   const prisma = new PrismaClient();
+  const failures: string[] = [];
   try {
-    for (const ch of await activeChannels(prisma, true)) {
-      if (isFacebookOnly(ch.settings)) continue;   // nothing on YouTube
+    for (const ch of await statsChannels(prisma, doneKeyOf)) {
       const refreshToken = tokenOf(ch);
       if (!refreshToken) { console.log(`::notice::${ch.id} is not connected to YouTube yet.`); continue; }
       console.log(`== ${ch.name} (${ch.id})`);
-      await deepChannel(prisma, ch.id, ch.name, refreshToken, ch.id === CHANNEL_ONE);
+      try {
+        await deepChannel(prisma, ch.id, ch.name, refreshToken);
+      } catch (e) {
+        console.error(`::error::${ch.id}: ${e instanceof Error ? e.message : e}`);
+        failures.push(ch.id);
+      }
     }
   } finally {
     await prisma.$disconnect();
   }
+  if (failures.length) throw new Error(`stats deep failed for ${failures.join(", ")}`);
 }
 
-async function deepChannel(prisma: PrismaClient, channelId: string, channelName: string, refreshToken: ChannelToken, first: boolean): Promise<void> {
+async function deepChannel(prisma: PrismaClient, channelId: string, channelName: string, refreshToken: ChannelToken): Promise<void> {
   const errors: string[] = [];
   {
     const token = await accessToken(refreshToken.refreshToken, refreshToken.client);
     const end = istDay(new Date(Date.now() - DAY_MS));
-    let channelRows = 0;
-    for (const [days, formats] of CHANNEL_RANGES) {
-      for (const format of formats) {
-        const scope = `channel:${format}:${days}`;
-        const { rows, kinds } = await fetchScope(token, scope, { startDate: rangeStart(end, days), endDate: end, format }, false, errors);
-        await saveBreakdowns(prisma, channelId, scope, rows, kinds);
-        channelRows += rows.length;
-      }
-    }
-
     const sunday = new Date().getUTCDay() === 0;
     const uploads = await prisma.upload.findMany({ where: { youtubeId: { not: null }, state: { in: ["scheduled", "published"] }, video: { deletedAt: null, channelId } }, select: { id: true, videoId: true, youtubeId: true, publishAt: true } });
     let videoRows = 0, videosDone = 0;
-    for (const u of uploads) {
+    await eachLimit(uploads, PARALLEL, async (u) => {
       const start = analyticsStartDay(u.publishAt);
-      if (start > end) continue;
+      if (start > end) return;
       const recent = Date.now() - u.publishAt.getTime() < 90 * DAY_MS;
       const scope = `video:${u.videoId}`;
-      const have = await prisma.breakdown.count({ where: { channelId, scope } });
-      if (!recent && !sunday && have) continue;
-      const { rows, kinds } = await fetchScope(token, scope, { startDate: start, endDate: end, video: u.youtubeId! }, true, errors);
-      await saveBreakdowns(prisma, channelId, scope, rows, kinds);
-      videoRows += rows.length;
-      videosDone++;
-    }
+      try {
+        const have = await prisma.breakdown.count({ where: { channelId, scope } });
+        if (!recent && !sunday && have) return;
+        const { rows, kinds } = await fetchScope(token, scope, { startDate: start, endDate: end, video: u.youtubeId! }, errors);
+        await saveBreakdowns(prisma, channelId, scope, rows, kinds);
+        videoRows += rows.length;
+        videosDone++;
+      } catch (e) {
+        errors.push(`${scope}: ${e instanceof Error ? e.message : e}`);
+      }
+    });
 
     let reachNote = "";
     try {
@@ -180,9 +182,9 @@ async function deepChannel(prisma: PrismaClient, channelId: string, channelName:
       await keeper.save();
       await prisma.setting.upsert({ where: { key: commentsKey }, update: { value: today }, create: { key: commentsKey, value: today } });
     }
-    const doneKey = first ? "statsDeepAt" : `statsDeepAt:${channelId}`;
+    const doneKey = doneKeyOf(channelId);
     await prisma.setting.upsert({ where: { key: doneKey }, update: { value: new Date().toISOString() }, create: { key: doneKey, value: new Date().toISOString() } });
-    console.log(JSON.stringify({ through: end, channelRows, videosDone, videoRows, reach: reachNote, comments: key ? commentCount : "no YT_API_KEY", errors: errors.slice(0, 20), errorCount: errors.length }, null, 2));
+    console.log(JSON.stringify({ through: end, videosDone, videoRows, reach: reachNote, comments: key ? commentCount : "no YT_API_KEY", errors: errors.slice(0, 20), errorCount: errors.length }, null, 2));
     if (errors.length > 10) process.exitCode = 1;
   }
 }

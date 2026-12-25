@@ -33,8 +33,6 @@ export type AuditInput = {
   analytics: Map<string, { day: string; views: number }[]>;
   /** videoId → dashboard views in the previous audit */
   previous: Map<string, number>;
-  overview: { allTimeViews: number; last7Views: number };
-  analyticsTotalViews: number;
   statsRefreshedAt: Date | null;
 };
 
@@ -50,7 +48,6 @@ const slack = (n: number, pct: number, min: number) => Math.max(min, Math.round(
 export function audit(input: AuditInput): Issue[] {
   const { now, youtube } = input;
   const out: Issue[] = [];
-  const published = input.videos.filter((v) => v.status === "published");
 
   for (const v of input.videos) {
     const yid = v.upload?.youtubeId ?? undefined;
@@ -124,17 +121,6 @@ export function audit(input: AuditInput): Issue[] {
 
   if (youtube && (!input.statsRefreshedAt || now.getTime() - input.statsRefreshedAt.getTime() > 48 * HOUR)) {
     out.push({ kind: "stats_stale", severity: "warning", detail: `YouTube Analytics were last refreshed ${input.statsRefreshedAt?.toISOString() ?? "never"}; the stats job runs every 3 h.` });
-  }
-
-  const sum = published.reduce((a, v) => a + (v.totals?.views ?? 0), 0);
-  if (input.overview.allTimeViews !== sum) {
-    out.push({ kind: "aggregate_mismatch", severity: "error", detail: `Overview all-time views ${input.overview.allTimeViews} ≠ ${sum}, the sum of the published videos' views.` });
-  }
-  if (input.analyticsTotalViews !== sum) {
-    out.push({ kind: "aggregate_mismatch", severity: "error", detail: `Analytics page total views ${input.analyticsTotalViews} ≠ ${sum}, the sum of the published videos' views.` });
-  }
-  if (input.overview.last7Views > input.overview.allTimeViews) {
-    out.push({ kind: "aggregate_mismatch", severity: "error", detail: `Overview 7-day views ${input.overview.last7Views} exceed all-time views ${input.overview.allTimeViews}.` });
   }
   return out;
 }

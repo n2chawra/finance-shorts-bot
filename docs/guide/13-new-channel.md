@@ -70,8 +70,6 @@ The numbers behind each line are in `CLAUDE.md` and `PLAN.md` → Log.
 **How the machine should run from day one**
 - **The weekly loop**: one champion recipe and one tested challenger at a time, judged by code
   (`improvement/evaluate.py`), with no owner review. Start it on day one, not after a month.
-- **The Growth loop page** shows this week's test, the live scoreboard, the recipe, the queue and
-  the reviewer's lessons; the Overview has a "This week's test" card.
 - **The Study page**: the owner pastes YouTube links worth learning from (Shorts or long videos),
   optionally naming one of ours to compare with. Gemini watches both into shot sheets
   (`workers/lib/sheets.ts`), code measures them, and `workers/study.ts` applies the result: techniques
@@ -94,5 +92,5 @@ The numbers behind each line are in `CLAUDE.md` and `PLAN.md` → Log.
   (`improvement/tests/*`, `improvement/merge-log.json`); they were restored on 13 Nov 2026.
 - **An agent's test must not import a dashboard file that needs a package the workers don't have**
   (the auditor's merge was blocked by a `zod` import on 13 Nov 2026): keep shared logic in files with
-  no imports (`apps/dashboard/src/lib/growth-logic.ts`).
+  no imports (`apps/dashboard/src/lib/recent.ts`).
 

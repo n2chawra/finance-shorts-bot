@@ -149,55 +149,25 @@ export const DOCS: Record<string, string> = {
   proposals: "improvement/research/proposals.json",
   mergeLog: "improvement/merge-log.json",
   dashboardBacklog: "improvement/dashboard/backlog.json",
-  templateDecisions: "improvement/template-decisions.json",
   auditorBacklog: "improvement/auditor/backlog.json",
   dataAudit: "metrics/data-audit.json",
   topicFeed: "improvement/research/topics.json",
   longTopicFeed: "improvement/longform/topics.json",
-  longBacklog: "improvement/longform/backlog.json",
-  // the long rotation and stop rule (generator/formats.py long_due / long_stop) for the Long videos tab; trimmed by trimDoc
-  longRules: "improvement/research/formats.json",
-  // the auditor's AI analysis of the numbers (2026-11-03), shown on the Analytics page
-  aiChannel: "improvement/analysis/channel.json",
+  // the auditor's verdict on each video (2026-11-03), shown on the video page
   aiVideos: "improvement/analysis/videos.json",
   // the variant system (improvement/arms.py): options, defaults, dropped ones and every verdict
   armsConfig: "config/arms.json",
   armsState: "improvement/arms-state.json",
   armsLog: "improvement/arms-log.json",
-  // what each landed change did to the Shorts (generator/impact.py, owner 2026-11-10): the Impact page
-  impact: "improvement/weekly/impact.json",
-  // the weekly loop (owner, 2026-11-12): the Growth loop page
-  cycleBacklog: "improvement/cycle/backlog.json",
-  cycleStatus: "improvement/cycle/status.json",
-  cycleRecipe: "improvement/cycle/recipe.json",
-  pictures: "improvement/analysis/pictures.json",
-  // each Shorts category's verdict, the mix and what's due next (improvement/categories.py): the Categories page
+  // each Shorts category's verdict, the mix and what's due next (improvement/categories.py)
   categories: "improvement/analysis/categories.json",
   // which kinds of topics pass 1,000 plays on Facebook and what comes next (generator/reeljudge.py): the Facebook page
   reelJudge: "metrics/reel-judge.json",
 };
 
-export type Lesson = { n: number; title: string; date: string | null; source: string | null; seen: string; fix: string };
-
-/** The reviewer's lessons (generator/prompts/lessons.md) as data: "## 1. Title (date, source)", "Seen in: …", "Fix: …". */
-export function parseLessons(md: string): Lesson[] {
-  const out: Lesson[] = [];
-  const parts = md.split(/^## /m).slice(1);
-  for (const part of parts) {
-    const [head = "", ...rest] = part.split("\n");
-    const m = /^(\d+)\.\s+(.+?)(?:\s+\(([^)]*)\))?\s*$/.exec(head.trim());
-    if (!m) continue;
-    const meta = (m[3] ?? "").split(",").map((x) => x.trim()).filter(Boolean);
-    const date = meta.find((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)) ?? null;
-    const source = meta.filter((x) => x !== date).join(", ") || null;
-    const body = rest.join("\n").trim();
-    const fixAt = body.search(/^Fix:/m);
-    const seen = (fixAt >= 0 ? body.slice(0, fixAt) : body).replace(/^Seen in:\s*/, "").replace(/\s+/g, " ").trim();
-    const fix = fixAt >= 0 ? body.slice(fixAt).replace(/^Fix:\s*/, "").replace(/\s+/g, " ").trim() : "";
-    out.push({ n: Number(m[1]), title: m[2]!.trim(), date, source, seen, fix });
-  }
-  return out;
-}
+/** What the dashboard's removed pages read (owner, 2026-12-25: YouTube analytics, Long videos, Growth loop): no longer
+ * written, but a deleted channel's old rows are still cleared by these keys. */
+export const RETIRED_DOCS = ["templateDecisions", "longBacklog", "longRules", "aiChannel", "impact", "cycleBacklog", "cycleStatus", "cycleRecipe", "pictures", "lessons"] as const;
 
 /** The topic feed with each topic's video (from history.json: the video run records topic.feed_id there). */
 function withUsage(value: unknown, root: string): unknown {
@@ -213,25 +183,10 @@ function withUsage(value: unknown, root: string): unknown {
  * reads it on every visit (Supabase egress, 2026-11-23). The repo files keep everything. */
 const KEEP_LAST: Record<string, [string, number]> = { mergeLog: ["merges", 60], armsLog: ["entries", 30] };
 export function trimDoc(key: string, value: unknown): unknown {
-  if (key === "longRules") return longRulesOf(value);
   const keep = KEEP_LAST[key];
   if (!keep || !value || typeof value !== "object") return value;
   const list = (value as Record<string, unknown>)[keep[0]];
   return Array.isArray(list) && list.length > keep[1] ? { ...(value as object), [keep[0]]: list.slice(-keep[1]) } : value;
-}
-
-/** Only the long-video parts of research/formats.json (~40 KB, almost all Shorts formats): `longRotation`, `longStop` and
- * the long formats' ids, names, retired flags and best reference views (long_rotation keeps only live ones: not retired, a
- * reference at 100K+, generator/formats.py load). */
-const bestViews = (examples: unknown): number => Math.max(0, ...(Array.isArray(examples) ? examples : [])
-  .map((e) => (e && typeof e === "object" ? (e as { views?: unknown }).views : null)).filter((x): x is number => Number.isInteger(x)));
-export function longRulesOf(value: unknown): unknown {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const v = value as Record<string, unknown>;
-  const formats = (Array.isArray(v.formats) ? v.formats : [])
-    .filter((f): f is Record<string, unknown> => Boolean(f) && typeof f === "object" && (f as Record<string, unknown>).format === "long")
-    .map((f) => ({ id: f.id, name: f.name ?? null, format: "long", retired: Boolean(f.retired), bestViews: bestViews(f.examples) }));
-  return { ...(v.longRotation !== undefined ? { longRotation: v.longRotation } : {}), ...(v.longStop !== undefined ? { longStop: v.longStop } : {}), formats };
 }
 
 /**
@@ -242,8 +197,6 @@ export function longRulesOf(value: unknown): unknown {
  */
 export async function snapshotDocs(prisma: PrismaClient, root: string): Promise<number> {
   const docs: [string, Prisma.InputJsonValue][] = [];
-  const lessonsFile = cpath(root, "generator", "prompts", "lessons.md");
-  if (existsSync(lessonsFile)) docs.push(["lessons", { lessons: parseLessons(readFileSync(lessonsFile, "utf8")) } as Prisma.InputJsonValue]);
   for (const [key, rel] of Object.entries(DOCS)) {
     const file = cpath(root, rel);
     if (!existsSync(file)) continue;
@@ -410,7 +363,7 @@ export async function exportMetrics(prisma: PrismaClient, root: string, now = ne
     decisions: decided.map((d) => ({ key: d.dedupeKey, source: d.source, title: d.title, proposal: d.proposal, decision: d.decision, decidedAt: d.decidedAt!.toISOString() })) });
   // the owner's feedback (2026-10-30): read by the video routine (state) and the agents every night
   write("feedback.json", await feedbackExport(prisma, now, root));
-  // Studio-grade numbers for the auditor's AI analysis (2026-11-03)
+  // Studio-grade numbers per video for the agents (2026-11-03)
   if (full && analytics) write("analytics.json", await analyticsExport(prisma, now));
   // the Page's image posts and Stories (generator/social.py weighs the formats by it)
   const social = full ? await socialExport(prisma, root, currentChannel(root), now) : null;
@@ -460,9 +413,9 @@ export function viewsAt48h(snaps: { hour: Date; views: number }[], publishAt: Da
   return Math.round(before.views + (after.views - before.views) * (at - t0) / (t1 - t0));
 }
 
-/** metrics/analytics.json: what the auditor's AI analysis reads (the routines have no database). Per video
+/** metrics/analytics.json: what the auditor, reviewer, research and the category verdicts read (the routines have no database). Per video
  * the wider numbers, where viewers left (matched to the script), traffic, countries, searches and, for the
- * last 14 days, comment texts (no names); per channel the 28-day breakdowns by format. Replaced daily. */
+ * last 14 days, comment texts (no names). Replaced daily. Channel totals went on 2026-12-25 (owner). */
 export async function analyticsExport(prisma: PrismaClient, now = new Date()) {
   const published = await prisma.video.findMany({
     where: { status: "published", deletedAt: null, upload: { youtubeId: { not: null } } },
@@ -470,7 +423,7 @@ export async function analyticsExport(prisma: PrismaClient, now = new Date()) {
     omit: { script: true }, // never read here (Supabase egress)
     orderBy: { createdAt: "asc" },
   });
-  const breakdowns = await prisma.breakdown.findMany({ where: { OR: [{ scope: { startsWith: "video:" } }, { scope: { in: ["channel:all:28", "channel:short:28", "channel:long:28", "channel:all:90"] } }] } });
+  const breakdowns = await prisma.breakdown.findMany({ where: { scope: { startsWith: "video:" } } });
   const top = (scope: string, kind: string, n: number) => breakdowns.filter((b) => b.scope === scope && b.kind === kind).sort((a, b) => b.views - a.views).slice(0, n)
     .map((b) => ({ key: b.key, views: Math.round(b.views * 10) / 10, share: Math.round(b.share * 1000) / 1000, ...(b.extra && typeof b.extra === "object" ? b.extra as object : {}) }));
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -493,13 +446,9 @@ export async function analyticsExport(prisma: PrismaClient, now = new Date()) {
       comments: recent ? u.comments.map((c) => ({ text: c.text.slice(0, 300), likes: c.likes })) : [],
     };
   });
-  const channel = Object.fromEntries(["all:28", "short:28", "long:28", "all:90"].map((k) => [k, Object.fromEntries(
-    ["traffic", "search", "suggested", "external", "country", "ageGender", "device", "subscribed", "sharing"].map((kind) => [kind, top(`channel:${k}`, kind, 12)]))]));
-  const days = await prisma.channelDay.findMany({ where: { day: { gte: new Date(now.getTime() - 56 * DAY_MS) } }, orderBy: { day: "asc" } });
   return {
-    note: "Studio-grade YouTube numbers for the auditor's AI analysis (agents/auditor.md step 3b). Written by the ingest workflow; replaced daily.",
+    note: "Studio-grade YouTube numbers per video, for the agents (agents/auditor.md step 3b). Written by the ingest workflow; replaced daily.",
     writtenAt: now.toISOString(), // a scheduled ingest rebuilds the file once this is a day old (ingest.ts exportsAnalytics)
-    channel, channelDays: days.map((d) => ({ day: d.day.toISOString().slice(0, 10), format: d.format, views: d.views, engagedViews: d.engagedViews, watchMinutes: Math.round(d.watchMinutes), avgViewPct: d.avgViewPct, subsGained: d.subsGained, subsLost: d.subsLost, shares: d.shares })),
     videos,
   };
 }

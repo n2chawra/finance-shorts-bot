@@ -1,22 +1,17 @@
 "use client";
 
 
-import { GrowthSchema } from "./growth";
-import { ScorecardSchema } from "./scorecard";
-import { PortfolioSchema } from "./portfolio";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
 import { getJson, send } from "./api";
 import { StudySchema } from "./study";
 import { CHANNEL_COOKIE, ChannelSchema, type ChannelCreate, type ChannelPatch } from "./channels";
-import { AgentsSchema, AnalyticsSchema, FeedbackSchema, NotificationsSchema, OverviewSchema, RunSchema, SettingsSchema, TemplateSchema, VideoDetailSchema, VideoSchema } from "./schemas";
+import { AgentsSchema, FeedbackSchema, NotificationsSchema, OverviewSchema, RunSchema, SettingsSchema, TemplateSchema, VideoDetailSchema, VideoSchema } from "./schemas";
 import { HandUploadSchema } from "./hand-uploads";
-import { ImpactSchema } from "./impact";
 import { CategoriesSchema } from "./categories";
 import { FacebookAllSchema, FacebookSchema } from "./facebook";
-import { StudioSchema, VideoStudioSchema, type Fmt, type Range } from "./studio-schema";
-import { LongSchema, type LongRange } from "./long-schema";
+import { VideoStudioSchema } from "./studio-schema";
 import type { FeedbackCreate, ManualUpload, NotificationAction, Settings, VideoAction, VideoEdit } from "./schemas";
 
 export const useOverview = () => useQuery({ queryKey: ["overview"], queryFn: () => getJson("/api/overview", OverviewSchema) });
@@ -26,14 +21,7 @@ export const useHandUploads = () => useQuery({ queryKey: ["hand-uploads"], query
 export const useTemplates = () => useQuery({ queryKey: ["templates"], queryFn: () => getJson("/api/templates", z.array(TemplateSchema)) });
 /** Each Shorts category: published, the verdict, the mix and what is pushed next (the Categories page). */
 export const useCategories = () => useQuery({ queryKey: ["categories"], queryFn: () => getJson("/api/categories", CategoriesSchema) });
-export const useImpact = () => useQuery({ queryKey: ["impact"], queryFn: () => getJson("/api/impact", ImpactSchema) });
 export const useRuns = () => useQuery({ queryKey: ["runs"], queryFn: () => getJson("/api/runs", z.array(RunSchema)) });
-export const useAnalytics = () => useQuery({ queryKey: ["analytics"], queryFn: () => getJson("/api/analytics", AnalyticsSchema) });
-/** Studio-grade analytics (refetched with the rest of the dashboard, every 30 min: Supabase egress). */
-export const useStudio = (range: Range, format: Fmt) => useQuery({ queryKey: ["studio", range, format], queryFn: () => getJson(`/api/analytics/studio?range=${range}&format=${format}`, StudioSchema),
-  placeholderData: keepPreviousData });
-/** The Long videos tab (one request per range; tabs never refetch). */
-export const useLong = (range: LongRange) => useQuery({ queryKey: ["long", range], queryFn: () => getJson(`/api/long?range=${range}`, LongSchema), placeholderData: keepPreviousData, staleTime: 5 * 60_000 });
 export const useVideoStudio = (id: string) => useQuery({ queryKey: ["video-studio", id], queryFn: () => getJson(`/api/videos/${id}/studio`, VideoStudioSchema) });
 export const useSettings = () => useQuery({ queryKey: ["settings"], queryFn: () => getJson("/api/settings", SettingsSchema) });
 export const useVideo = (id: string) => useQuery({ queryKey: ["video", id], queryFn: () => getJson(`/api/videos/${id}`, VideoDetailSchema) });
@@ -69,10 +57,6 @@ export const usePatchTemplate = () => useWrite((patch: { id: string; enabled?: b
 export const usePatchSettings = () => useWrite((patch: Partial<Settings>) => send("PATCH", "/api/settings", patch));
 
 export const useNotifications = () => useQuery({ queryKey: ["notifications"], queryFn: () => getJson("/api/notifications", NotificationsSchema) });
-/** Every channel at a glance (the All channels page); the server keeps it 5 minutes. */
-export const usePortfolio = () => useQuery({ queryKey: ["portfolio"], queryFn: () => getJson("/api/portfolio", PortfolioSchema), staleTime: 5 * 60_000 });
-export const useScorecard = () => useQuery({ queryKey: ["scorecard"], queryFn: () => getJson("/api/scorecard", ScorecardSchema) });
-export const useGrowth = () => useQuery({ queryKey: ["growth"], queryFn: () => getJson("/api/growth", GrowthSchema) });
 export const useAgents = () => useQuery({ queryKey: ["agents"], queryFn: () => getJson("/api/agents", AgentsSchema) });
 export const useNotificationAction = () => useWrite((body: { ids: string[]; action: NotificationAction }) => send("PATCH", "/api/notifications", body));
 

@@ -1,21 +1,13 @@
-import { BarChart3, Globe2, Shapes, ThumbsUp, LayoutGrid, Gauge, Bell, Bot, CalendarDays, Film, GraduationCap, LayoutDashboard, ListOrdered, type LucideIcon, MessageSquarePlus, MonitorPlay, Repeat, Settings, Tv } from "lucide-react";
+import { BarChart3, Bell, Bot, CalendarDays, Film, Globe2, GraduationCap, LayoutDashboard, ListOrdered, type LucideIcon, MessageSquarePlus, Settings, Shapes, Tv } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; key: string };
 
 /** Sidebar groups. `key` is the second key of the "g then key" shortcut. */
 export const NAV: { group: string; items: NavItem[] }[] = [
   {
-    // not scoped to the switcher's channel: every channel side by side (the page after sign-in)
+    // not scoped to the switcher's channel: every Page side by side
     group: "Every channel",
-    items: [{ href: "/portfolio", label: "All channels", icon: LayoutGrid, key: "p" }],
-  },
-  {
-    // all Pages side by side (unscoped), then the switcher's channel's Page
-    group: "Facebook",
-    items: [
-      { href: "/all-facebook", label: "All Facebook pages", icon: Globe2, key: "e" },
-      { href: "/facebook", label: "Facebook", icon: ThumbsUp, key: "b" },
-    ],
+    items: [{ href: "/all-facebook", label: "All Facebook pages", icon: Globe2, key: "e" }],
   },
   {
     group: "Pipeline",
@@ -29,17 +21,14 @@ export const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "Insights",
     items: [
-      { href: "/scorecard", label: "Scorecard", icon: Gauge, key: "w" },
       { href: "/analytics", label: "Analytics", icon: BarChart3, key: "a" },
       { href: "/categories", label: "Categories", icon: Shapes, key: "k" },
-      { href: "/long", label: "Long videos", icon: MonitorPlay, key: "m" },
       { href: "/study", label: "Study", icon: GraduationCap, key: "y" },
     ],
   },
   {
     group: "Autopilot",
     items: [
-      { href: "/growth", label: "Growth loop", icon: Repeat, key: "l" },
       { href: "/agents", label: "Agents", icon: Bot, key: "i" },
       { href: "/notifications", label: "Notifications", icon: Bell, key: "n" },
       { href: "/feedback", label: "Feedback", icon: MessageSquarePlus, key: "f" },

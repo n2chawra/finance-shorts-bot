@@ -6,11 +6,11 @@
  */
 import { Prisma } from "@prisma/client";
 
-import type { BreakdownRow, ChannelDayRow } from "./analytics.ts";
+import type { BreakdownRow } from "./analytics.ts";
 import type { Curve, Drop } from "./retention.ts";
 import type { DayStat } from "./youtube.ts";
 
-/** The day metrics VideoStat and ChannelDay share, with their Postgres types. */
+/** VideoStat's day metrics, with their Postgres types. */
 const DAY: Record<Exclude<keyof DayStat, "day">, "int" | "float8"> = {
   views: "int", engagedViews: "int", watchMinutes: "float8", avgViewSec: "float8", avgViewPct: "float8", likes: "int", dislikes: "int",
   comments: "int", shares: "int", subsGained: "int", subsLost: "int", playlistAdds: "int",
@@ -51,21 +51,6 @@ export function videoDaysSql(channelId: string, videos: readonly { videoId: stri
     SELECT ${newId}, "uploadId", day, ${cols(VIDEO_DAY)} FROM n
     ON CONFLICT ("uploadId", day) DO UPDATE SET (${cols(VIDEO_DAY)}) = ROW(${cols(VIDEO_DAY, "excluded.")})
     WHERE (${cols(VIDEO_DAY, "s.")}) IS DISTINCT FROM (${cols(VIDEO_DAY, "excluded.")})`;
-}
-
-/** A channel's day totals, all formats and per format. */
-export function channelDaysSql(channelId: string, rows: readonly ChannelDayRow[]): Prisma.Sql {
-  const names = Object.keys(DAY);
-  return Prisma.sql`
-    WITH n AS (
-      SELECT * FROM jsonb_to_recordset(${jsonRows(rows)}::jsonb) AS d(day date, format text, ${dayTypes})
-    ), gone AS (
-      DELETE FROM "ChannelDay" c WHERE c."channelId" = ${channelId}::text AND NOT EXISTS (SELECT 1 FROM n WHERE n.day = c.day AND n.format = c.format)
-    )
-    INSERT INTO "ChannelDay" AS c ("channelId", day, format, ${cols(names)})
-    SELECT ${channelId}::text, day, format, ${cols(names)} FROM n
-    ON CONFLICT ("channelId", day, format) DO UPDATE SET (${cols(names)}) = ROW(${cols(names, "excluded.")})
-    WHERE (${cols(names, "c.")}) IS DISTINCT FROM (${cols(names, "excluded.")})`;
 }
 
 export type RetentionRow = { videoId: string; retention: Curve | null; relRetention: Curve | null; drops: Drop[] | null; hookHold: number | null };

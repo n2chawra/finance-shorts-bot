@@ -1,11 +1,13 @@
-# The deep daily analytics pass: traffic sources, search terms, countries, age and gender, devices,
-# subscribers vs not, sharing (channel and per video), impressions and CTR (Reporting API) and comments.
+# The deep daily analytics pass, per video: traffic sources, search terms, countries, devices, subscribers vs not,
+# sharing, impressions and CTR (Reporting API) and comments. Channel totals went on 2026-12-25 (owner).
 # See workers/stats-deep.ts.
 name: Stats deep
 
 on:
   schedule:
-    - cron: "17 */3 * * *" # every 3 h (08:47 IST, …): Analytics publishes each day's numbers at an unpredictable hour
+    # once a day since 2026-12-25 (was every 3 h): 10:47 IST; even 10 h late it lands before Ingest's 16:23 UTC run,
+    # which writes metrics/analytics.json for the night's agents
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   stats-deep:
     runs-on: ubuntu-24.04   # pinned 2026-11-03: ubuntu-latest became 26.04, which Playwright 1.56 cannot install on
-    timeout-minutes: 20
+    timeout-minutes: 45   # one run a day has to reach every channel (20 ended inside the first one)
     defaults:
       run:
         working-directory: workers

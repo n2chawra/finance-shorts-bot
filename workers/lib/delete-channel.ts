@@ -93,15 +93,12 @@ export const releaseTag = (id: string): string => `video-${id}`;
 export const safeIds = (ids: Iterable<string>): string[] =>
   [...new Set([...ids].filter((id) => /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(id)))].sort();
 
-/** Channel #1's plain RepoDoc keys that agents-sync's DOCS doesn't list (snapshotDocs writes them separately). */
-export const CHANNEL_ONE_PLAIN_DOCS = ["lessons"] as const;
-
 /** The channel's own RepoDoc keys. Every channel's are "<slug>:<key>" (lib/scoped.ts); channel #1's are the plain
- * per-channel doc keys (agents-sync DOCS and its hash record), never the platform's plain keys (activity hashes,
+ * per-channel doc keys (agents-sync DOCS, RETIRED_DOCS and its hash record), never the platform's plain keys (activity hashes,
  * applied template decisions). */
 export function repoDocKeysOf(slug: string, keys: string[], channelDocKeys: string[]): string[] {
   if (slug === CHANNEL_ONE) {
-    const own = new Set([...channelDocKeys, ...CHANNEL_ONE_PLAIN_DOCS]);
+    const own = new Set(channelDocKeys);
     return keys.filter((k) => own.has(k));
   }
   return keys.filter((k) => k.startsWith(`${slug}:`));

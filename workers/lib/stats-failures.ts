@@ -3,7 +3,7 @@
  * error" from YouTube on one video turned the whole job red). Pure, so it is tested directly.
  */
 
-/** What failed, without the message: "v-20261023-02" or "channel totals". */
+/** What failed, without the message: "v-20261023-02". */
 export const failKey = (error: string): string => error.split(":")[0]!.trim();
 
 /** Serious: the same thing failed in the previous run too, or more than 20% of the videos failed now. */

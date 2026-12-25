@@ -1,18 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { AlertTriangle, RefreshCw, Sparkles, ThumbsDown, ThumbsUp, Minus, type LucideIcon } from "lucide-react";
-import { motion } from "motion/react";
+import { AlertTriangle, Sparkles, ThumbsDown, ThumbsUp, Minus, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 
-import { Sparkline } from "@/components/charts";
-import { type Accent, Delta, IconTile, Num, tabClass } from "@/components/ui";
+import { Delta, tabClass } from "@/components/ui";
 import { fmtCompact, fmtDate, fmtRelative } from "@/lib/format";
-import type { AiChannel, AiVideo } from "@/lib/studio-schema";
+import type { AiVideo } from "@/lib/studio-schema";
 import { onTabListKeyDown, tabIndexFor } from "@/lib/tab-keys";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 // ---------------- tabs ----------------
 
@@ -32,9 +27,6 @@ export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; on
 }
 
 // ---------------- hero ----------------
-
-/** The old chart-colour accents map onto the flat fills. */
-const FILL: Record<string, Accent> = { "var(--c1)": "sky", "var(--c3)": "mint", "var(--c7)": "grape", "var(--c6)": "lime", "var(--c2)": "tang", "var(--c4)": "sun", "var(--c5)": "pink" };
 
 /** Past this, a percentage stops meaning anything (the previous period was near zero): show the absolute change. */
 const MAX_PCT = 500;
@@ -65,37 +57,6 @@ function KpiDelta({ delta, now, prev, fmt, upIsGood = true }: { delta?: number |
   if (delta === undefined || delta === null) return null;
   if (delta > MAX_PCT) return pill(upIsGood ? "good" : "critical", `${(1 + delta / 100).toFixed(0)}×`, `+${delta.toFixed(0)}% against the previous period`);
   return <Delta value={delta} upIsGood={upIsGood} />;
-}
-
-export function HeroStat({ label, value, fmt, delta, prev, upIsGood = true, spark, sub, live, icon: Icon, accent = "var(--c1)" }: {
-  label: string; value: number | null; fmt: (n: number) => string; delta?: number | null;
-  /** the previous period's value: lets the badge show "New" or "+17.8K" instead of a silly percentage */
-  prev?: number | null;
-  upIsGood?: boolean; spark?: number[]; sub?: React.ReactNode; live?: boolean; icon?: LucideIcon; accent?: string;
-}) {
-  return (
-    <motion.div variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.32, ease: EASE }}
-      className="panel relative min-w-0 overflow-hidden bg-surface p-5">
-      {spark && spark.length > 1 && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0"><Sparkline values={spark} height={44} color={accent} /></div>
-      )}
-      <div className="relative">
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-2 text-[13px] font-medium text-ink2">
-            {live ? <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-good" /></span>
-              : Icon && <IconTile icon={Icon} accent={FILL[accent] ?? "sky"} size="sm" />}
-            {label}
-          </span>
-          {prev !== undefined ? <KpiDelta now={value} prev={prev} fmt={fmt} upIsGood={upIsGood} /> : delta !== undefined && <KpiDelta delta={delta} upIsGood={upIsGood} />}
-        </div>
-        <div className="mt-3.5 text-[30px] font-semibold leading-none tracking-[-0.03em] md:text-[32px]">
-          {value === null ? <span className="text-muted">—</span> : <Num value={value} fmt={fmt} />}
-        </div>
-        {sub && <div className="mt-2 text-[12.5px] text-muted">{sub}</div>}
-        <div className="h-10" />
-      </div>
-    </motion.div>
-  );
 }
 
 /** A small number row under the hero: label, value, change. */
@@ -173,88 +134,6 @@ function StaleBadge({ at }: { at?: string }) {
   );
 }
 
-/**
- * The analysis is written by the auditor, a nightly Claude Code routine (agents/auditor.md), not a
- * GitHub workflow, so the dashboard cannot start it on demand. The button says so instead of pretending.
- */
-export function AiRefresh({ at }: { at?: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <span className="relative inline-flex flex-col items-end">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="inline-flex items-center gap-1 rounded-full border border-ring bg-surface px-2 py-0.5 text-[11px] font-semibold text-ink hover:bg-tint-brand">
-        <RefreshCw aria-hidden className="size-3" />Refresh
-      </button>
-      {open && (
-        <span role="status" className="mt-1.5 max-w-64 rounded-lg border border-ring bg-surface p-2 text-right text-[11.5px] font-medium leading-snug text-ink2 shadow-sm">
-          Refreshes tonight at 23:00 IST with the auditor{at ? ` (last written ${fmtRelative(at)})` : ""}. It runs as a nightly routine, so it can&apos;t be started from here.
-        </span>
-      )}
-    </span>
-  );
-}
-
-/** The auditor's three moves, on their own (the overview lays them out full width under the analysis). */
-export function AiDoNext({ ai }: { ai: AiChannel | null }) {
-  if (!ai?.recommendations.length) return null;
-  return (
-    <section className="panel bg-surface p-5">
-      <div className="mb-3 flex flex-wrap items-center gap-2"><h4 className="eyebrow text-ink">Do next</h4><AiTag at={ai.writtenAt} /><StaleBadge at={ai.writtenAt} /></div>
-      <ol className="grid gap-3 md:grid-cols-3">
-        {ai.recommendations.map((r, i) => (
-          <li key={i} className="panel-sm bg-tint-brand p-3">
-            <div className="flex gap-2"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold text-white">{i + 1}</span><span className="text-[13.5px] font-semibold leading-snug">{r.do}</span></div>
-            <p className="mt-1.5 pl-8 text-xs font-medium text-muted">{r.because}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-/** The auditor's channel analysis: headline, what works, what doesn't, audience, three moves (`recs={false}` leaves the moves to AiDoNext). */
-export function AiChannelCard({ ai, onJump, compact, recs = true, className = "" }: { ai: AiChannel | null; onJump?: (tab: string) => void; compact?: boolean; recs?: boolean; className?: string }) {
-  if (!ai) {
-    return (
-      <div className={`pattern-empty border border-dashed border-ring p-5 text-sm font-medium text-ink2 ${className}`}>
-        <AiTag /> <p className="mt-2">The first AI analysis is written by the nightly auditor once the deep stats have run. It reads every number on this page and the comments, then says what to change.</p>
-      </div>
-    );
-  }
-  return (
-    <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}
-      className={`panel relative overflow-hidden bg-surface ${className}`}>
-      <div className="hero-glow border-b border-line px-5 py-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <span className="flex flex-wrap items-center gap-2"><AiTag at={ai.writtenAt} /><StaleBadge at={ai.writtenAt} /></span>
-          <AiRefresh at={ai.writtenAt} />
-        </div>
-        <h3 className="mt-2.5 text-[17px] font-semibold leading-snug tracking-[-0.01em]">{ai.headline}</h3>
-      </div>
-      <div className="relative p-5">
-        <div className={`mt-4 grid gap-5 ${compact ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-          <div><h4 className="eyebrow mb-3 inline-block bg-tint-green px-1.5 text-ink rounded-md">Working</h4><EvidenceList items={ai.working} onJump={onJump} tone="good" /></div>
-          <div><h4 className="eyebrow mb-3 inline-block bg-tint-red px-1.5 text-ink rounded-md">Not working</h4><EvidenceList items={ai.notWorking} onJump={onJump} tone="critical" /></div>
-          {!compact && <div><h4 className="eyebrow mb-3 inline-block bg-tint-blue px-1.5 text-ink rounded-md">Audience</h4><EvidenceList items={ai.audience} onJump={onJump} tone="info" /></div>}
-        </div>
-        {recs && ai.recommendations.length > 0 && (
-          <div className="mt-6 border-t border-ring pt-5">
-            <h4 className="eyebrow mb-3 text-ink">Do next</h4>
-            <ol className="grid gap-3 md:grid-cols-3">
-              {ai.recommendations.map((r, i) => (
-                <li key={i} className="panel-sm bg-tint-brand p-3">
-                  <div className="flex gap-2"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold text-white">{i + 1}</span><span className="text-[13.5px] font-semibold leading-snug">{r.do}</span></div>
-                  <p className="mt-1.5 pl-8 text-xs font-medium text-muted">{r.because}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
-    </motion.section>
-  );
-}
-
 /** One video's verdict: badge, headline, why (with numbers), what viewers said, what to change. */
 export function AiVideoCard({ ai, title, thumbnailUrl, href }: { ai: AiVideo; title?: string; thumbnailUrl?: string; href?: string }) {
   const body = (
@@ -291,16 +170,6 @@ export function Waiting({ icon: Icon, title, children }: { icon: LucideIcon; tit
 
 export function Skeleton({ className = "" }: { className?: string }) {
   return <div className={`skeleton ${className}`} />;
-}
-
-export function StudioSkeleton() {
-  return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-36" />)}</div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-16" />)}</div>
-      <Skeleton className="h-72" />
-    </div>
-  );
 }
 
 export { fmtDate };

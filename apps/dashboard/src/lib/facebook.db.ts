@@ -70,27 +70,6 @@ export async function getFacebookAll(): Promise<FacebookAll> {
   return { pages: pages.sort((a, b) => (b.growth.plays ?? -1) - (a.growth.plays ?? -1) || (b.page?.followers ?? 0) - (a.page?.followers ?? 0)) };
 }
 
-export type FacebookWeek = { plays7: number | null; plays7Prev: number | null; followers: number | null; followers7: number | null };
-
-/** Every Page's last 7 whole IST days against the 7 before, for All channels; a channel without a Page isn't in the map.
- * As in growthOf, the first day read is no whole day, so the days before are null until 14 days follow it. */
-export async function facebookWeeks(now = Date.now()): Promise<Map<string, FacebookWeek>> {
-  const today = dayBack(0, now), week = dayBack(7, now), before = dayBack(14, now), day = istDay(Prisma.sql`s.at`);
-  const rows = await prisma.$queryRaw<({ channelId: string } & FacebookWeek)[]>`
-    SELECT "channelId", p.plays7, p."plays7Prev", f.followers, f.at_end - f.at_start AS followers7
-    FROM (
-      SELECT d."channelId", (sum(d.plays) FILTER (WHERE d.day >= ${week} AND d.day < ${today}))::float8 AS plays7,
-        CASE WHEN min(d.day) < ${before} THEN coalesce(sum(d.plays) FILTER (WHERE d.day >= ${before} AND d.day < ${week}), 0)::float8 END AS "plays7Prev"
-      FROM (${gainedPlays()}) d GROUP BY d."channelId"
-    ) p FULL JOIN (
-      SELECT s."channelId", (array_agg(s.followers ORDER BY s.at DESC) FILTER (WHERE s.followers IS NOT NULL))[1] AS followers,
-        (array_agg(s.followers ORDER BY s.at DESC) FILTER (WHERE s.followers IS NOT NULL AND ${day} < ${today}))[1] AS at_end,
-        (array_agg(s.followers ORDER BY s.at DESC) FILTER (WHERE s.followers IS NOT NULL AND ${day} < ${week}))[1] AS at_start
-      FROM "FacebookPageStat" s GROUP BY s."channelId"
-    ) f USING ("channelId")`;
-  return new Map(rows.map(({ channelId, ...w }) => [channelId, w]));
-}
-
 /** One channel's image posts and Stories, newest slot first, each with its newest reading only; `from` = the first day. */
 async function socialOf(channel: string, from?: string): Promise<Omit<Social, "slots">> {
   const [rows, [ch]] = await Promise.all([

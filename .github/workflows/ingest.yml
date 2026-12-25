@@ -86,7 +86,7 @@ jobs:
       - name: Judge the variants
         working-directory: .
         run: python -m improvement.arms judge || echo "::warning::variant judging failed"
-      # the weekly loop's live scoreboard for the dashboard's Growth loop page (owner, 2026-11-12)
+      # the weekly loop's live scoreboard, for the agents and the channels' health (owner, 2026-11-12)
       - name: Weekly loop scoreboard
         working-directory: .
         # per live channel (config/channels.json, written by the ingest step above): each judged on its own Shorts

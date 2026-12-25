@@ -15,12 +15,11 @@ function video(id: string, views: number, extra: Partial<DashVideo> = {}): DashV
 }
 
 function input(videos: DashVideo[], over: Partial<AuditInput> = {}): AuditInput {
-  const sum = videos.filter((v) => v.status === "published").reduce((a, v) => a + (v.totals?.views ?? 0), 0);
   return {
     now: NOW, videos,
     youtube: new Map(videos.map((v) => [`yt-${v.id}`, { privacy: "public", views: v.totals?.views ?? 0, likes: 0, comments: 0 }])),
     analytics: new Map(videos.map((v) => [v.id, [{ day: "2026-10-18", views: 1 }, { day: "2026-10-19", views: 1 }]])),
-    previous: new Map(), overview: { allTimeViews: sum, last7Views: sum }, analyticsTotalViews: sum,
+    previous: new Map(),
     statsRefreshedAt: new Date("2026-10-20T15:00:00Z"),
     ...over,
   };
@@ -78,11 +77,6 @@ test("publish state out of step with YouTube", () => {
 test("published without a link is for the owner", () => {
   const r = audit(input([video("a", 0, { upload: null, totals: null })]));
   assert.deepEqual(r.map((x) => [x.kind, x.severity]), [["unlinked", "owner"]]);
-});
-
-test("page totals must add up", () => {
-  const i = input([video("a", 100)]);
-  assert.deepEqual(kinds({ ...i, overview: { allTimeViews: 90, last7Views: 200 }, analyticsTotalViews: 95 }), ["aggregate_mismatch", "aggregate_mismatch", "aggregate_mismatch"]);
 });
 
 test("without YouTube only the internal checks run", () => {

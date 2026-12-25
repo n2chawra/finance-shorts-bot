@@ -210,8 +210,8 @@ GitHub repo (handoff point; sessions never hold DB or YouTube credentials)
 GitHub Actions (cron)
   ├─ ingest.yml   on push/release + every 6h   new manifests → Postgres (status: queued)
   ├─ publish.yml  hourly       fills each channel's slots from its queue → YouTube (private + publishAt)
-  ├─ stats.yml    every 3h YouTube Analytics → VideoStat, ChannelDay, retention + drop points
-  ├─ stats-deep.yml daily  traffic, searches, countries, demographics, devices, impressions/CTR, comments
+  ├─ stats.yml    every 3h YouTube Analytics → VideoStat, retention + drop points
+  ├─ stats-deep.yml daily  per video only (owner, 2026-12-25): traffic, searches, countries, devices, impressions/CTR, comments
   ├─ watchdog.yml hourly   public-counter snapshot → LiveSnapshot, alerts
   ├─ study.yml, market.yml, niche-scan.yml, data-audit.yml, agent-merge.yml
   └─ delete-channel.yml    purges a channel the owner deleted
@@ -240,8 +240,8 @@ prompt names.
 
 - **auditor** (23:00): compares the dashboard's numbers with YouTube and the database
   (`data-audit.yml` → `channels/<slug>/metrics/data-audit.json`), fixes data and code bugs, one refactor
-  a night, writes the Analytics page's AI analysis into `channels/<slug>/analysis/`, runs the weekly
-  picture tally.
+  a night, writes a verdict per video (video page) into `channels/<slug>/analysis/`, runs the weekly
+  picture tally. No channel analysis since the YouTube analytics pages were removed (owner, 2026-12-25).
 - **research** (nightly, per channel): topic post-mortem, a shortlist of twelve with three kept, demand scan from `market.yml`'s `market-data` and the niche scan;
   reports, the topic feed and challengers, never code.
 - **improver** (06:17): applies weekly-loop verdicts and kept changes, fixes recurring failures, changes
@@ -359,7 +359,8 @@ assets/fonts/            Poppins (OFL)
 - `QaCheck`: id, videoId, checker (number_check | fact_review | qa_review), passed, notes (jsonb)
 - `Upload`: id, videoId (unique), youtubeId, publishAt, state (pending | uploaded | scheduled |
   published | failed), error, attempts
-- `VideoStat`, `ChannelDay`, `Breakdown`, `Comment`, `LiveSnapshot`, `Feedback`
+- `VideoStat`, `Breakdown` (per video), `Comment`, `LiveSnapshot`, `Feedback`; `ChannelDay` and `Upload.launch` are no
+  longer written (owner, 2026-12-25)
 - `AgentRun`: id, videoId?, agent, status, log (jsonb), startedAt, finishedAt, routineSessionUrl
 - `Setting`: platform-wide key/value (backlog cap, alert prefs, `templateWork`). Routines have no DB
   access, so ingest writes settings and backlog counts to `config/settings.json` and `config/channels.json`.

@@ -7,9 +7,8 @@ import { istDay } from "./format";
 import { listVideos } from "./store.sample";
 import {
   BREAKDOWNS, sliceLabel,
-  type AiVideo, type BreakdownKind, type ContentRow, type Day, type Fmt, type Range, type Slice, type Studio, type VideoStudio,
-} from "./studio-schema";
-import { averageCurve, fillDays, median, quickVerdict, sumByDay, totalsOf, whatWorks, type Curve } from "./studio-calc";
+  type AiVideo, type BreakdownKind, type ContentRow, type Day, type Slice, type VideoStudio } from "./studio-schema";
+import { averageCurve, median, quickVerdict, totalsOf, type Curve } from "./studio-calc";
 
 const DAY_MS = 86_400_000;
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
@@ -105,28 +104,6 @@ const AI_VIDEOS = (vs: SV[]): AiVideo[] => vs.slice(0, 6).map((v, i) => ({
   writtenAt: new Date(Date.now() - 20 * 3_600_000).toISOString(),
 }));
 
-const AI_CHANNEL: Studio["ai"]["channel"] = {
-  headline: "Big-money stories about famous companies get 2.4× the views of personal-budget ones, and hold 9 points better.",
-  working: [
-    { text: "\"How they make money\" Shorts: median 52% viewed (n=6) against 44% for the rest", metric: "whatWorks", tab: "works" },
-    { text: "The 19:07 slot: 1.6× the 48-hour views of 12:37 (n=9 each)", metric: "slot", tab: "works" },
-  ],
-  notWorking: [
-    { text: "Shorts lose 24% of viewers in the first 3 seconds; the Shorts feed decides on that moment", metric: "hookHold", tab: "engagement" },
-    { text: "Only 36% of views are engaged views: most people swipe before the promise lands", metric: "engagedRatio", tab: "engagement" },
-  ],
-  audience: [
-    { text: "India 19% of views, but the US watches 4 points longer per view", metric: "country", tab: "audience" },
-    { text: "Men 25–34 are 32% of viewers; women under 10% in every age group", metric: "ageGender", tab: "audience" },
-  ],
-  recommendations: [
-    { do: "Open every Short on the surprising number, said in the first 2 seconds", because: "hook hold rises from 0.76 to 0.84 on the 5 Shorts that did it" },
-    { do: "Put long videos and the 19:07 Short on US-friendly topics", because: "US viewers watch longest and the evening slot reaches them" },
-    { do: "Answer the top search term with a Short: \"how billionaires avoid tax\"", because: "it is our #2 search term with no video on it" },
-  ],
-  writtenAt: new Date(Date.now() - 20 * 3_600_000).toISOString(),
-};
-
 function rows(vs: SV[], through: string): (ContentRow & { _days: Day[] })[] {
   const raw = vs.map((v) => {
     const days = daysOf(v, through);
@@ -149,50 +126,6 @@ function rows(vs: SV[], through: string): (ContentRow & { _days: Day[] })[] {
     const vsPct = x.avgViewPct !== null ? x.avgViewPct / (med(x.format, "avgViewPct") || 1) : null;
     return { ...x, vs48, vsPct, verdict: quickVerdict(vs48, vsPct) };
   });
-}
-
-export function getStudio(range: Range, format: Fmt): Studio {
-  const all = videos();
-  const vs = all.filter((v) => format === "all" || v.format === format);
-  const through = addDays(istDay(new Date()), -1);
-  const n = Number(range);
-  const content = rows(vs, through);
-  const days = sumByDay(content.flatMap((c) => c._days));
-  const from = addDays(through, -(n - 1));
-  const daily = fillDays(days.filter((d) => d.day >= from), from, through);
-  const prev = fillDays(days.filter((d) => d.day >= addDays(from, -n) && d.day < from), addDays(from, -n), addDays(from, -1));
-  const reachFor = (ds: Day[]) => ({ impressions: Math.round(ds.reduce((a, d) => a + d.views, 0) * 2.6), clicks: Math.round(ds.reduce((a, d) => a + d.views, 0) * 2.6 * 0.052) });
-  const end = new Date(Math.floor(Date.now() / 3_600_000) * 3_600_000 + 3_600_000);
-  const top = content.slice(0, 6).map((c, i) => {
-    const r = rng(`${c.videoId}h`);
-    const hours = Array.from({ length: 48 }, (_, h) => Math.round((i === 0 ? 30 : 12 / (i + 1)) * Math.exp(-(47 - h) / (i === 0 ? 14 : 30)) * (0.6 + r() * 0.8) + (r() < 0.3 ? 1 : 0)));
-    return { videoId: c.videoId, title: c.title, thumbnailUrl: c.thumbnailUrl, views48: hours.reduce((a, b) => a + b, 0), hours };
-  }).sort((a, b) => b.views48 - a.views48);
-  const hours = Array.from({ length: 48 }, (_, i) => top.reduce((a, t) => a + t.hours[i]!, 0));
-  const total = daily.reduce((a, d) => a + d.views, 0);
-  const ai = AI_VIDEOS(vs);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const cleaned = content.map(({ _days, ...c }) => ({ ...c, verdict: ai.find((a) => a.videoId === c.videoId)?.verdict ?? c.verdict }));
-  return {
-    range, format, totals: totalsOf(daily, reachFor(daily)), previous: prev.some((x) => x.views) ? totalsOf(prev, reachFor(prev)) : null, daily,
-    breakdowns: breakdowns(total / 11105), breakdownScope: `channel:${format}:${range}`,
-    realtime: {
-      hours: hours.map((views, i) => ({ hour: new Date(end.getTime() - (48 - i) * 3_600_000).toISOString(), views })),
-      last48: hours.reduce((a, b) => a + b, 0), last1: hours.at(-1) ?? 0, totalNow: content.reduce((a, c) => a + c.views, 0), top,
-      snapshotAt: new Date(end.getTime() - 3_600_000).toISOString(),
-    },
-    content: cleaned.sort((a, b) => b.publishAt.localeCompare(a.publishAt)),
-    typicalCurve: { short: averageCurve(vs.filter((v) => v.format === "short").slice(0, 10).map(curveOf)), long: averageCurve(vs.filter((v) => v.format === "long").slice(0, 10).map(curveOf)) },
-    hookTrend: [...cleaned].sort((a, b) => a.publishAt.localeCompare(b.publishAt)).map((c) => ({ videoId: c.videoId, title: c.title, publishAt: c.publishAt, hookHold: c.hookHold, engagedRatio: c.engagedRatio, avgViewPct: c.avgViewPct })),
-    whatWorks: whatWorks(vs.map((v) => {
-      const c = cleaned.find((x) => x.videoId === v.id)!;
-      return { attrs: { story: v.story, voice: v.voice, genre: v.genre, hook: v.hook, category: v.category, slot: v.publishAt.getUTCHours() < 10 ? "12:37" : "19:07" },
-        avgViewPct: c.avgViewPct, views48: c.views48, engagedRatio: c.engagedRatio, hookHold: c.hookHold };
-    }), { story: "Story format", hook: "Hook style", voice: "Narrator voice", genre: "Music", category: "Topic", slot: "Upload slot" }),
-    ai: { channel: AI_CHANNEL, videos: ai.map((a) => ({ ...a, title: vs.find((v) => v.id === a.videoId)!.title, thumbnailUrl: vs.find((v) => v.id === a.videoId)!.thumb })) },
-    refreshed: { daily: new Date(Date.now() - 2 * 3_600_000).toISOString(), deep: new Date(Date.now() - 6 * 3_600_000).toISOString(), through },
-    missing: [],
-  };
 }
 
 export function getVideoStudio(id: string): VideoStudio | null {

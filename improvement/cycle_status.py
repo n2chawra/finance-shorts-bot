@@ -1,4 +1,4 @@
-"""The weekly loop's live scoreboard for the dashboard's Growth loop page (owner, 2026-11-12).
+"""The weekly loop's live scoreboard for the agents and the channel's health (owner, 2026-11-12).
 
 Writes improvement/cycle/status.json: the running challenger (improvement/cycle/backlog.json `running`)
 judged exactly as the improver judges it (improvement/evaluate.py), plus how many Shorts each side has

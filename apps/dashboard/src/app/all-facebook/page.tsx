@@ -14,7 +14,7 @@ import { useFacebookAll, useSwitchChannel } from "@/lib/queries";
 
 /*
  * All Facebook pages (owner, 2026-12-17; growth view 2026-12-23): one row per Page, not scoped to the switcher: is it
- * growing, and why. "Open" switches to the channel's own Facebook tab.
+ * growing, and why. "Open" switches to the channel's own Analytics.
  */
 
 const num = (v: number | null | undefined) => (v === null || v === undefined ? "—" : fmtCompact(v));
@@ -66,7 +66,7 @@ function PageRow({ p, color }: { p: FacebookOfChannel; color: string }) {
           : <span className="text-muted">—</span>}
       </td>
       <td className="px-5 py-3 text-right">
-        <button type="button" onClick={() => { switchTo(p.channel); router.push("/facebook"); }} aria-label={`Open ${p.channelName}'s Facebook tab`}
+        <button type="button" onClick={() => { switchTo(p.channel); router.push("/analytics"); }} aria-label={`Open ${p.channelName}'s Analytics`}
           className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12.5px] font-medium text-brand-text hover:bg-surface-3">
           Open<ArrowRight aria-hidden className="size-3.5" />
         </button>

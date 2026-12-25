@@ -17,12 +17,12 @@ import { CHANNEL_COOKIE } from "@/lib/channels";
 const CHANNELS: { id: string; name: string; niche: string; logo: StaticImageData }[] =
   Object.entries(CHANNEL_BRAND).map(([id, b]) => ({ id, name: b.name, niche: b.niche, logo: b.logo }));
 
-/** What sign-in opens first: "all" (every channel side by side) or one channel's own pages. Remembered on
+/** What sign-in opens first: "all" (every Facebook Page side by side) or one channel's own pages. Remembered on
  * this device (owner, 2026-11-19: "from login I set which channel I see first, so I don't switch after"). */
 const OPEN_FIRST = "open-first";
 const YEAR = 60 * 60 * 24 * 365;
 const readCookie = (name: string) => document.cookie.split("; ").find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1);
-const ALL_CHANNELS = "/portfolio";
+const ALL_PAGES = "/all-facebook";
 
 function Login() {
   const next = useSearchParams().get("next");
@@ -47,10 +47,10 @@ function Login() {
         document.cookie = `${OPEN_FIRST}=${encodeURIComponent(first)}; path=/; max-age=${YEAR}; samesite=lax`;
         if (first !== "all") document.cookie = `${CHANNEL_COOKIE}=${encodeURIComponent(first)}; path=/; max-age=${YEAR}; samesite=lax`;
         // only same-site paths, never an absolute URL from the query string; the default landing follows the pick
-        const asked = next && next.startsWith("/") && !next.startsWith("//") ? next : ALL_CHANNELS;
+        const asked = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
         // a full page load, not router.replace: the in-app data cache (60 s fresh) still held the channel open before
         // sign-in, so the dashboard showed the old channel until a manual refresh (owner, 2026-11-23)
-        window.location.replace(asked === ALL_CHANNELS && first !== "all" ? "/" : asked);
+        window.location.replace(asked === "/" && first === "all" ? ALL_PAGES : asked);
         return;
       }
       const body = await res.json().catch(() => null);
@@ -82,7 +82,7 @@ function Login() {
           {/* the live channels: pick the one sign-in opens first */}
           <p id="open-first" className="mt-7 text-center text-[12.5px] font-medium text-ink2">Open first</p>
           <div role="radiogroup" aria-labelledby="open-first" className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {[{ id: "all", name: "All channels", niche: "Side by side", logo: null as StaticImageData | null }, ...CHANNELS].map(({ id, name, niche, logo }) => {
+            {[{ id: "all", name: "All Pages", niche: "Side by side", logo: null as StaticImageData | null }, ...CHANNELS].map(({ id, name, niche, logo }) => {
               const on = first === id;
               return (
                 <button key={id} type="button" role="radio" aria-checked={on} onClick={() => setFirst(id)}

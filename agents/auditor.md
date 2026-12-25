@@ -39,8 +39,8 @@ Read each one's `health` in `config/channels.json` (red first; a reason like "di
 that channel's first job). Then do the **per-channel** parts once per channel, one at a time, with
 `export CHANNEL=<slug>` (every `generator`/`improvement` module reads it; add `--channel <slug>` to
 `python -m generator.run`), reading and writing that channel's `channels/<slug>/…` files wherever this
-page says `channels/<channel>/`: the data audit (duty 1, its `channels/<channel>/metrics/data-audit.json`), the analytics
-analysis (3b: `analysis/videos.json`, `channel.json`, `pictures.json`, the look challenger in its
+page says `channels/<channel>/`: the data audit (duty 1, its `channels/<channel>/metrics/data-audit.json`), the per-video
+analysis (3b: `analysis/videos.json`, `pictures.json`, the look challenger in its
 `cycle/backlog.json`), its notifications and its feedback acks (0b). A channel with no
 `channels/<channel>/metrics/videos.json` yet (newly launched) is skipped with a one-line note.
 **Shared, done once:** code and data bug fixes in the code (duties 1–2), the refactors (duty 3),
@@ -105,25 +105,20 @@ most valuable (each on its own, each meeting all of these) only if:
 Never refactor for taste alone, never reformat whole files, never change public data shapes
 (manifests, script JSON, API responses) without updating every user and test.
 
-## 3b. Analytics analysis (every night, ~10 minutes; owner 2026-11-03)
-The dashboard's Analytics page shows your analysis as "AI analysis". Read `channels/<channel>/metrics/analytics.json`
+## 3b. Per-video analysis (every night, ~10 minutes; owner 2026-11-03)
+The dashboard's video page shows your verdict on each video. (The channel analysis went with the Analytics page's
+YouTube view: owner, 2026-12-25; write no `analysis/channel.json`.) Read `channels/<channel>/metrics/analytics.json`
 (per video: engaged ratio, watch time, CTR, hook hold, `drops` = the steepest falls in viewers matched
-to the spoken line, traffic, countries, searches, recent comments; per channel: 28/90-day breakdowns
-and `channelDays`) and `channels/<channel>/metrics/videos.json` (48 h views, % viewed, story and style per video). Then:
+to the spoken line, traffic, countries, searches, recent comments) and
+`channels/<channel>/metrics/videos.json` (48 h views, % viewed, story and style per video). Then:
 - `channels/<channel>/analysis/videos.json` `{"videos": [...]}`: one entry for every video published 2 to
   14 days ago (keep older entries as they are, drop ones past 60 days):
-  `{"videoId", "verdict": "hit"|"okay"|"miss", "headline", "why": [{"text", "metric", "tab"}],
+  `{"videoId", "verdict": "hit"|"okay"|"miss", "headline", "why": [{"text", "metric"}],
   "viewersSaid": ["…"], "next": "…", "writtenAt": ISO}`. Verdict against the median of its format
   (48 h views and % viewed). `headline` is one sentence; `why` 2–4 items, **each quoting a number from
   the files** (the % viewed and the median, the drop and its line, the traffic share, the CTR);
   `viewersSaid` sums up the comments' themes (questions, doubts, requests; never names; empty if none);
   `next` is one concrete change for the next video.
-- `channels/<channel>/analysis/channel.json`, rewritten each Monday (or when missing):
-  `{"headline", "working": [...], "notWorking": [...], "audience": [...], "recommendations":
-  [{"do", "because"}], "writtenAt"}`, evidence items as above. `working`/`notWorking` compare groups
-  (story format, hook style, voice, slot, length) with at least 3 videos each; `audience` is countries,
-  age and gender, devices, subscribers; exactly 3 recommendations, each tied to a number.
-- `tab` is where the number is on the page: `overview`, `reach`, `engagement`, `audience`, `works`.
 - **The animation tally (the weekly loop, owner 2026-11-12), each Sunday or when missing:** viewers never
   say they dislike the look, so read it from where they leave. For every Short of the last 21 days with
   `drops` and `heldAfterHook` in `channels/<channel>/metrics/videos.json`/`analytics.json`: open its `channels/<channel>/videos/<id>/script.json`
@@ -144,7 +139,7 @@ and `channelDays`) and `channels/<channel>/metrics/videos.json` (48 h views, % v
   on a strict channel (`strict` in its `research/formats.json`; every active channel since 2026-12-21): nothing is
   tested there, so the tally and `worst` are the output.
 Rules: never invent a number or a quote; say "too few videos" rather than guess; plain words, no jargon.
-The improver and planner read these files too, so a recommendation must be something a video can do.
+The improver and planner read these files too, so a `next` must be something a video can do.
 
 ## 4. Ship (at most two branches)
 - Branch 1 `agent/auditor/$DAY`: data and bug fixes, with their tests.

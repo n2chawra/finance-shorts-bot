@@ -83,7 +83,7 @@ export function SocialCard({ s }: { s: Social }) {
     { kind: "story" as const, label: "Stories", on: s.on.stories, config: s.slots?.stories.enabled ?? true, change: (on: boolean) => set({ socialStories: on }, on ? "Stories on" : "Stories off") },
   ];
   return (
-    <Card flush title="Image posts and Stories" icon={Images} accent="grape" description="2 image posts and 3 Stories a day, next to the Reels">
+    <Card flush title="Image posts and Stories" icon={Images} accent="grape" description="One image post and one Story a day, next to the Reels">
       <div className="grid grid-cols-1 gap-3 border-b border-line px-5 py-4 sm:grid-cols-2">
         {kinds.map((k) => {
           const times = socialTimes(s, k.kind), next = nextSlot(times), t = socialTotals(s.items, k.kind);

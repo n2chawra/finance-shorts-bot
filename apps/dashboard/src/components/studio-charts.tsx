@@ -1,12 +1,7 @@
 "use client";
 
-import { geoEqualEarth, geoPath } from "d3-geo";
-import alpha2 from "i18n-iso-countries";
 import { motion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { feature } from "topojson-client";
-import type { Topology } from "topojson-specification";
-import world from "world-atlas/countries-110m.json";
 
 import { fmtCompact, fmtNum } from "@/lib/format";
 import { viewedPct } from "@/lib/labels";
@@ -94,44 +89,6 @@ export function Donut({ slices, size = 168, unit = "views", fmt = fmtCompact }: 
 // ---------------- funnel ----------------
 
 /** Tapering steps: each bar's width is its value against the first; the step-to-step rate sits between. */
-/** A funnel step with `value: null` shows `empty` (why it is missing) in place of a bar; `approx` rounds its rate to a whole "≈ N%". */
-export function Funnel({ steps }: { steps: { label: string; value: number | null; note?: string; empty?: string; approx?: boolean }[] }) {
-  const first = steps.find((s) => s.value)?.value ?? 1;
-  return (
-    <ol className="space-y-1">
-      {steps.map((s, i) => {
-        const prev = steps[i - 1]?.value;
-        const rate = s.value !== null && prev ? s.value / prev : null;
-        const shown = rate === null ? null : s.approx ? `≈ ${Math.round(rate * 100) || "<1"}%` : `${(rate * 100).toFixed(rate < 0.1 ? 1 : 0)}%`;
-        return (
-          <li key={s.label}>
-            {i > 0 && (s.note || shown) && (
-              <div className="flex items-center gap-2 py-0.5 pl-3 text-[11px] text-muted">
-                <svg aria-hidden width="10" height="12" viewBox="0 0 10 12"><path d="M5 0v9M1.5 6L5 9.5 8.5 6" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
-                {shown !== null ? <span className="tabular-nums"><b className="font-semibold text-ink2">{shown}</b> {s.note ?? ""}</span> : <span>{s.note}</span>}
-              </div>
-            )}
-            {s.value === null && s.empty ? (
-              <div className="flex min-h-11 items-center justify-between gap-3 border border-dashed border-line px-3 py-2 text-[13px]">
-                <span className="font-semibold text-ink2">{s.label}</span>
-                <span className="text-right text-[12px] text-muted">{s.empty}</span>
-              </div>
-            ) : (
-              <div className="relative h-11 overflow-hidden bg-wash">
-                <motion.div className="absolute inset-y-0 left-0" style={{ background: `linear-gradient(90deg, ${CAT[i % CAT.length]}, color-mix(in oklab, ${CAT[i % CAT.length]} 70%, transparent))` }}
-                  initial={{ width: 0 }} animate={{ width: s.value === null ? "0%" : `${Math.max((s.value / first) * 100, 1.5)}%` }} transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }} />
-                <div className="relative flex h-full items-center justify-between px-3 text-[13px]">
-                  <span className="font-semibold text-ink mix-blend-normal">{s.label}</span>
-                  <span className="font-semibold tabular-nums">{s.value === null ? "—" : fmtNum(s.value)}</span>
-                </div>
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 // ---------------- hourly bars (realtime) ----------------
 
@@ -334,87 +291,6 @@ export function RetentionChart({ curve, typical, drops, duration, previewUrl, fo
         </div>
       )}
       {active && <p className="mt-2 text-xs text-muted">Whole line: <span className="text-ink2">“{active.line}”</span></p>}
-    </div>
-  );
-}
-
-// ---------------- world map ----------------
-
-const topo = world as unknown as Topology;
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ALL = (feature(topo, topo.objects.countries as any) as unknown as GeoJSON.FeatureCollection<GeoJSON.Geometry, { name: string }>).features;
-const COUNTRIES: GeoJSON.Feature<GeoJSON.Geometry, { name: string }>[] = ALL.filter((f) => f.properties.name !== "Antarctica");
-
-/** Views by country, shaded light → dark in one hue; hover for the numbers. */
-export function WorldMap({ slices }: { slices: Slice[] }) {
-  const [ref, w] = useWidth();
-  const [hover, setHover] = useState<{ code: string; x: number; y: number } | null>(null);
-  const h = Math.min(Math.round(w * 0.47), 380);
-  const byNumeric = useMemo(() => new Map(slices.map((s) => [String(alpha2.alpha2ToNumeric(s.key) ?? "").padStart(3, "0"), s])), [slices]);
-  const max = Math.max(...slices.map((s) => s.views), 1);
-  const path = useMemo(() => (w ? geoPath(geoEqualEarth().fitSize([w, h], { type: "FeatureCollection", features: COUNTRIES })) : null), [w, h]);
-  const s = hover ? slices.find((x) => x.key === hover.code) : null;
-  return (
-    <div ref={ref} className="relative w-full" style={{ height: h || 200 }} onPointerLeave={() => setHover(null)}>
-      {path && (
-        <svg width={w} height={h} role="img" aria-label="Views by country">
-          {COUNTRIES.map((f, i) => {
-            const slice = byNumeric.get(String(f.id).padStart(3, "0"));
-            const k = slice ? Math.sqrt(slice.views / max) : 0;
-            return (
-              <motion.path key={`${f.id}${i}`} d={path(f) ?? ""} stroke="var(--surface)" strokeWidth={0.5}
-                fill={slice ? `color-mix(in oklab, var(--c1) ${Math.round(18 + k * 82)}%, var(--surface-2))` : "var(--wash-2)"}
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: slice ? 0.2 + (1 - k) * 0.4 : 0 }}
-                className={slice ? "cursor-pointer hover:brightness-110" : ""}
-                onPointerMove={(e) => slice && setHover({ code: slice.key, x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY })} />
-            );
-          })}
-        </svg>
-      )}
-      {hover && s && (
-        <Tooltip x={hover.x} y={hover.y} width={w}>
-          <div className="flex items-center gap-1.5 font-semibold text-ink"><CountryChip code={s.key} />{s.label}</div>
-          <div className="mt-0.5 tabular-nums text-ink2">{fmtNum(s.views)} views · {(s.share * 100).toFixed(1)}%</div>
-          {s.avgViewPct !== null && <div className="tabular-nums text-muted">{viewedPct(s.avgViewPct).text} viewed{s.avgViewPct > 100 ? ` (${s.avgViewPct.toFixed(0)}%, replays)` : ""}</div>}
-        </Tooltip>
-      )}
-    </div>
-  );
-}
-
-// ---------------- age × gender ----------------
-
-/** Men to the left, women to the right of a shared age axis, % of viewers. */
-export function MirrorBars({ slices }: { slices: Slice[] }) {
-  const ages = [...new Set(slices.map((s) => s.key.split("|")[0]!))].sort();
-  const pct = (age: string, g: string) => (slices.find((s) => s.key === `${age}|${g}`)?.share ?? 0) * 100;
-  const max = Math.max(...slices.map((s) => s.share * 100), 1);
-  return (
-    <div>
-      <div className="mb-2 flex justify-between text-[11px] font-semibold text-muted"><span className="flex items-center gap-1.5"><i className="size-2 rounded-[2px] bg-[var(--c1)]" />Men</span><span className="flex items-center gap-1.5">Women<i className="size-2 rounded-[2px] bg-[var(--c5)]" /></span></div>
-      <ul className="space-y-1.5">
-        {ages.map((age, i) => (
-          <li key={age} className="grid grid-cols-[1fr_56px_1fr] items-center gap-2 text-xs">
-            {(["male", "female"] as const).map((g) => {
-              const v = pct(age, g);
-              const bar = (
-                <div className={`flex items-center gap-1.5 ${g === "male" ? "flex-row-reverse" : ""}`} key={g}>
-                  <motion.div className="h-4 rounded-[4px]" style={{ background: g === "male" ? "var(--c1)" : "var(--c5)" }}
-                    initial={{ width: 0 }} animate={{ width: `${(v / max) * 82}%` }} transition={{ duration: 0.7, delay: i * 0.05, ease: EASE }} />
-                  <span className="tabular-nums text-ink2">{v.toFixed(1)}%</span>
-                </div>
-              );
-              return g === "male" ? bar : null;
-            })}
-            <span className="text-center font-semibold tabular-nums text-ink2">{age.replace("age", "").replace("-", "–")}</span>
-            <div className="flex items-center gap-1.5">
-              <motion.div className="h-4 rounded-[4px]" style={{ background: "var(--c5)" }}
-                initial={{ width: 0 }} animate={{ width: `${(pct(age, "female") / max) * 82}%` }} transition={{ duration: 0.7, delay: i * 0.05, ease: EASE }} />
-              <span className="tabular-nums text-ink2">{pct(age, "female").toFixed(1)}%</span>
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
