@@ -1,0 +1,20 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-25",
+  "startedAt": "2026-12-25T16:31:50Z",
+  "finishedAt": "2026-12-25T16:46:29Z",
+  "summary": "Bug hunt on all seven live channels, focused on today's new Facebook-only Analytics page. Fixed its Reels tab scrolling the whole page sideways, and a '−0.0 pts' badge.",
+  "decision": "acted",
+  "why": "Opening every Analytics tab showed the Reels table widening the page by 336 px on a phone and up to 975 px on a laptop, and the overview showed '−0.0 pts'. Both are bugs the owner hits on the page he now checks daily. tsc, lint, build and 145 smoke tests pass.",
+  "findings": [
+    {"title": "Analytics > Reels widened the whole page", "detail": "Fixed: the table's hidden median labels escaped its scroller; the scroller is now positioned."},
+    {"title": "'−0.0 pts' on Views by followers", "detail": "Fixed: a change that rounds to zero has no sign and grey tone."},
+    {"title": "Sweep: 182 page loads, 7 channels, desktop and phone", "detail": "No page errors, no overflow on first view, no error screens; only sample-data thumbnail 404s. Live site healthy."}
+  ],
+  "changes": [
+    {"title": "Reels table no longer widens the Analytics page", "detail": "components/facebook/reels.tsx, commit a071914.", "branch": "agent/dashboard/2026-12-25"},
+    {"title": "No minus sign on a zero change", "detail": "components/studio-parts.tsx KpiDelta, plus a smoke test over every Analytics tab, commit 4b07273.", "branch": "agent/dashboard/2026-12-25"}
+  ],
+  "nextCheck": "2026-12-26",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-25.md"}]
+}

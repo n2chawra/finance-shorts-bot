@@ -654,7 +654,9 @@
       "detail": "Mixpanel (Jan 2026) and Grafana draw events in a row aligned with the time chart, grouped by type, details on hover. Our merge log and arms log already have dates: a thin marker row under the daily views chart would show the owner which change came before a rise or fall (he asked on 11-11 why the last 3 days didn't take off), without opening the Impact page.",
       "page": "analytics",
       "found": "2026-11-11",
-      "status": "open"
+      "status": "declined",
+      "declined": "2026-12-25",
+      "why": "The YouTube analytics chart it would mark was removed on 2026-12-25 (Analytics is Facebook only now)."
     },
     {
       "id": "videos-sort-by-demand",
@@ -1106,7 +1108,9 @@
       "detail": "KPI card guides (saasui.design KPI card patterns; Tabular Editor KPI card guide, 2026) pair the number with its shape: a median alone hides whether one Short pulled it or all did. The Scorecard page already draws one coloured bar per Short; reusing that row under each Overview tile's gauge would show it at a glance on the page the owner opens twice a day.",
       "page": "overview",
       "found": "2026-12-04",
-      "status": "open"
+      "status": "declined",
+      "declined": "2026-12-25",
+      "why": "The Overview scorecard tiles were removed on 2026-12-25."
     },
     {
       "id": "agents-shared-not-for-channel",
@@ -1186,7 +1190,9 @@
       "detail": "YouTube Studio's new Research tab surfaces outlier videos (Nov 2026). A small 'outlier' chip on a Short that beat the channel median by 2x+ would tell the owner at a glance which topic to repeat, without opening Analytics.",
       "page": "overview",
       "found": "2026-12-07",
-      "status": "open"
+      "status": "declined",
+      "declined": "2026-12-25",
+      "why": "Overview no longer shows YouTube views per Short since 2026-12-25; Analytics > Reels already tints each Reel against the median and marks Broke out."
     },
     {
       "id": "phone-touch-targets",
@@ -1352,7 +1358,9 @@
       "detail": "'This week's test' shows 44.2% vs 48.6% and '74% confidence' as text. Experiment dashboards (CXL, Algolia) draw the difference as a point with its interval against zero and the decision lines; here that is -5 / 0 / +5 points with the 80% bar, so the owner sees at a glance how close the test is to kept or reverted and how many Shorts a side are still missing.",
       "page": "growth",
       "found": "2026-12-14",
-      "status": "open"
+      "status": "declined",
+      "declined": "2026-12-25",
+      "why": "The Growth loop page was removed on 2026-12-25 (weekly loop off; the page went with the YouTube analytics)."
     },
     {
       "id": "overview-milestone-toast-phone",
@@ -1361,8 +1369,10 @@
       "detail": "On a phone the 'just passed 1K views' toast lands at the top and covers the Overview heading and greeting until dismissed. Design-system guidance (SSW toast rules, Volvo, EUI) puts mobile toasts at the bottom centre, clear of the bottom navigation, one at a time. Benefit: the owner sees the greeting and status chips on first glance.",
       "page": "overview",
       "found": "2026-12-16",
-      "status": "open",
-      "link": "https://www.ssw.com.au/rules/toast-notifications"
+      "status": "declined",
+      "link": "https://www.ssw.com.au/rules/toast-notifications",
+      "declined": "2026-12-25",
+      "why": "The milestone toast (celebrate.tsx) was removed on 2026-12-25."
     },
     {
       "id": "video-story-ship-wow",
@@ -1506,6 +1516,52 @@
         "queue/page.tsx": "2026-12-24",
         "videos/[id]/page.tsx": "2026-12-24"
       }
+    },
+    {
+      "id": "analytics-reels-table-page-overflow",
+      "kind": "bug",
+      "title": "Analytics > Reels: the Every Reel table made the whole page scroll sideways",
+      "detail": "The table's cells carry sr-only 'above/below the median' labels, which are absolutely positioned. With no positioned ancestor they escaped the table's scroller and the card's clipping, so the page itself was 336 px too wide on a phone and 815-975 px on a desktop or laptop (a blank strip to the right and the whole page sliding sideways). The scroller is now relative. Smoke test covers every Analytics tab.",
+      "page": "analytics",
+      "found": "2026-12-25",
+      "status": "done",
+      "done": "2026-12-25",
+      "commit": "a071914",
+      "lastTouched": {
+        "components/facebook/reels.tsx": "2026-12-25"
+      }
+    },
+    {
+      "id": "kpi-delta-minus-zero",
+      "kind": "bug",
+      "title": "Analytics overview: 'Views by followers' showed '−0.0 pts'",
+      "detail": "KpiDelta signed and coloured the raw difference, so a change too small to show printed a minus before 0.0. A change that rounds to zero now has no sign and grey tone. Shared by every MiniStat/HeroStat badge.",
+      "page": "analytics",
+      "found": "2026-12-25",
+      "status": "done",
+      "done": "2026-12-25",
+      "commit": "4b07273",
+      "lastTouched": {
+        "components/studio-parts.tsx": "2026-12-25"
+      }
+    },
+    {
+      "id": "analytics-share-line-marker",
+      "kind": "idea",
+      "title": "Analytics: mark 26 Dec (the 'share' line starts) and show Shares / 1K before vs since",
+      "detail": "From 2026-12-26 every Short names who in the viewer's life it is about, to lift shares (about 1 per 5,000 plays now). A thin marker on the Over time chart and a small 'Shares per 1,000 plays: before / since' tile on the Reels tab would tell the owner in a glance whether it works, without sorting the table. Data is already there (reel shares, plays, postedAt).",
+      "page": "analytics",
+      "found": "2026-12-25",
+      "status": "open"
+    },
+    {
+      "id": "analytics-header-sub-truncated",
+      "kind": "idea",
+      "title": "Analytics: the header line is cut off on desktop ('every few hou…')",
+      "detail": "At 1440 px the subtitle truncates next to Open Page and the range switch, though there is room below. Let the range controls wrap under the subtitle, or shorten it, so the refresh note reads in full.",
+      "page": "analytics",
+      "found": "2026-12-25",
+      "status": "open"
     }
   ]
 }
