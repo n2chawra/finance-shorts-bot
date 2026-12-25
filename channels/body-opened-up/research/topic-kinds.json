@@ -1,0 +1,203 @@
+{
+  "note": "What a topic really is, across formats (generator/reeljudge.py; agents/reel_reviewer.md). kinds: written by the research run. assign: feed id -> kind. reviews: feed id -> the nightly reviewer's score.",
+  "kinds": [
+    {
+      "id": "everyday_reflex",
+      "name": "Why your body does that (hiccups, sneezes, goosebumps)",
+      "what": "oh, that is what is happening in me"
+    },
+    {
+      "id": "what_happens_when",
+      "name": "What happens inside when you...",
+      "what": "I have done that, and I never knew"
+    },
+    {
+      "id": "how_organ_works",
+      "name": "How a part of you works",
+      "what": "awe at my own body"
+    },
+    {
+      "id": "inside_procedure",
+      "name": "Inside a common procedure",
+      "what": "so that is what they did to me, or my dad"
+    },
+    {
+      "id": "body_defence",
+      "name": "How your body fights and repairs",
+      "what": "my body is on my side"
+    }
+  ],
+  "assign": {
+    "2026-12-24-hiccups": "everyday_reflex",
+    "2026-12-24-sneeze": "everyday_reflex",
+    "2026-12-24-goosebumps": "everyday_reflex",
+    "2026-12-24-stomach-growl": "everyday_reflex",
+    "2026-12-24-brain-freeze": "everyday_reflex",
+    "2026-12-24-knuckle-crack": "everyday_reflex",
+    "2026-12-24-breath-hold": "what_happens_when",
+    "2026-12-24-no-sleep-night": "what_happens_when",
+    "2026-12-24-spicy-food": "what_happens_when",
+    "2026-12-24-swallowed-gum": "what_happens_when",
+    "2026-12-24-caffeine": "what_happens_when",
+    "2026-12-24-wrinkled-fingers": "what_happens_when",
+    "2026-12-24-heart-day": "how_organ_works",
+    "2026-12-24-hearing": "how_organ_works",
+    "2026-12-24-stomach-acid": "how_organ_works",
+    "2026-12-24-kidneys": "how_organ_works",
+    "2026-12-24-heart-stent": "inside_procedure",
+    "2026-12-24-knee-replacement": "inside_procedure",
+    "2026-12-24-dental-implant": "inside_procedure",
+    "2026-12-24-cataract-surgery": "inside_procedure",
+    "2026-12-24-fever": "body_defence",
+    "2026-12-24-scab": "body_defence",
+    "2026-12-24-mosquito-itch": "body_defence",
+    "2026-12-24-broken-bone": "body_defence",
+    "2026-12-25-lasik": "inside_procedure"
+  },
+  "reviews": {
+    "2026-12-25-lasik": {
+      "score": 9,
+      "why": "First second: an open, awake eye and a laser cutting a flap in it. Alarming on sight, and nearly everyone knows someone who had it",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-heart-stent": {
+      "score": 9,
+      "why": "First second: folded mesh pushing up an artery, then springing open to free the blood. Life-or-death stakes, common in families",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-knee-replacement": {
+      "score": 8,
+      "why": "First second: bone ends sawn off and a metal cap driven on. Violent, clear, and many have a parent facing it",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-broken-bone": {
+      "score": 7,
+      "why": "First second: a bone snapping and blood flooding the gap. Strong start and widely lived, though the repair is slow",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-cataract-surgery": {
+      "score": 7,
+      "why": "First second: a cloudy lens broken up inside the eye. Uneasy to watch and close to anyone with older parents; near LASIK, so space them out",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-heart-day": {
+      "score": 7,
+      "why": "First second: a huge beating heart with valves slamming shut. Big constant motion and everyone has one; the claim itself is schoolbook",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-dental-implant": {
+      "score": 6,
+      "why": "First second: a metal screw turning into the jawbone makes people wince; the months of bone growth after it are quiet",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-knuckle-crack": {
+      "score": 6,
+      "why": "First second: a joint pulled apart until a bubble bursts into being. Fast and everyone has done it, but no stakes",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-sneeze": {
+      "score": 6,
+      "why": "First second: a blast of droplets out of a face. Fast and universal, though 'slower than you were told' plays the picture down",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-stomach-acid": {
+      "score": 6,
+      "why": "First second: acid pouring over a wall that should dissolve. Real danger inside you; the slime answer is slower",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-breath-hold": {
+      "score": 6,
+      "why": "First second: someone straining not to breathe, and viewers will try it. Strong pull, but acid in the brain is hard to see",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-scab": {
+      "score": 5,
+      "why": "First second: blood rushing from a cut, then threads netting it. Good opening, but a stranger rarely wonders about scabs",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-spicy-food": {
+      "score": 5,
+      "why": "First second: a mouth on fire that is not burning. Everyone relates, but the action is one tiny channel opening",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-mosquito-itch": {
+      "score": 5,
+      "why": "First second: a giant mosquito pushing into skin is a strong picture; the itch after it is mild, small stakes",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-hearing": {
+      "score": 4,
+      "why": "First second: an eardrum shaking and bristles bending. 'Never grow back' is a real loss, but it soon turns into an anatomy lesson",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-no-sleep-night": {
+      "score": 4,
+      "why": "First second: a tired person and a dimming brain. Everyone cares, but the cause is a chemical building up, with little to see",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-brain-freeze": {
+      "score": 4,
+      "why": "First second: ice cream on the palate and a stab of pain. Familiar and light; widening vessels are a mild picture",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-swallowed-gum": {
+      "score": 4,
+      "why": "First second: gum dropping into a churning stomach. A myth people know, but it is soft, slow and without danger",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-fever": {
+      "score": 3,
+      "why": "First second: a brain with a thermostat. Useful to know, but the action is molecules docking, nothing fast or huge",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-kidneys": {
+      "score": 3,
+      "why": "First second: blood seeping through a filter. Important organ, slow picture, sounds like a biology class",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-goosebumps": {
+      "score": 3,
+      "why": "First second: one hair standing up. Neat close-up, tiny and harmless, no reason to wait",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-caffeine": {
+      "score": 3,
+      "why": "First second: molecules sitting in receptors. Coffee is loved, but the picture is abstract and the fact is widely known",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-wrinkled-fingers": {
+      "score": 2,
+      "why": "First second: a pruney fingertip. Slow, small and harmless, so easy to scroll past",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-stomach-growl": {
+      "score": 2,
+      "why": "First second: an empty gut squeezing gas along. No danger, no size, and mildly unpleasant",
+      "relative_of": null,
+      "day": "2026-12-25"
+    }
+  }
+}

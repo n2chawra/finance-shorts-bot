@@ -43,7 +43,7 @@ from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, 
 from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, models, numbers, reach, shapes, story, story_review, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
-from . import channels, crosschannel, pack, planrules, promo, saturation, sendable, topicfit, turns
+from . import channels, crosschannel, pack, planrules, promo, reeljudge, saturation, sendable, topicfit, turns
 from .channels import cpath
 
 CHECKERS = ("number_check", "fact_review", "qa_review")
@@ -331,7 +331,9 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         **({"formats_due": formats.due(entries, root, fmt, open_short_stories(entries, root, fmt))}
            if formats.has_mix(root, fmt) else {}),
         # the next videos the feed can really make, and the gap to fill when it runs dry (2026-12-23, never a gap)
-        **({"next_up": next_up(entries, root, fmt)} if promos is None else {}),
+        **({"next_up": (coming := next_up(entries, root, fmt))} if promos is None else {}),
+        # the Page's Reel judge (owner, 2026-12-25; generator/reeljudge.py): what to make next there, and why
+        **({"reel_judge": rj} if fmt == "short" and promos is None and (rj := reeljudge.for_state(entries, coming["picks"], root)) else {}),
         # long formats in turn (formats.json `longRotation`): the first `due` row is the next long video's format
         **({"long_formats_due": long_due} if long_due else {}),
         **({"long_stop": long_stop} if long_stop else {}),
@@ -515,6 +517,8 @@ def next_up(entries: list[dict], root: Path = ROOT, fmt: str = "short", n: int =
     mixed = formats.has_mix(root, fmt)
     picks: list[dict] = []
     gap = None
+    judge = reeljudge.context(root) if fmt == "short" else None
+    score = reeljudge.scorer(entries, root) if judge else None
     while len(picks) < n:
         told = [(t, stories_now(t, entries, root, fmt)) for t in left]
         can = {s for _, ss in told for s in ss}
@@ -526,7 +530,11 @@ def next_up(entries: list[dict], root: Path = ROOT, fmt: str = "short", n: int =
             order = due if can & set(due) else [r["id"] for r in rows]
         else:
             order = formats.ids(root, fmt)
-        if mixed or rows:
+        if judge:   # the Reel judge's order, among topics whose format has a share and may be told
+            by = {t["id"]: ss & set(order) for t, ss in told}
+            best = reeljudge.order([t for t, _ in told if by[t["id"]]], entries, judge, score)
+            pick = next(((t, next(s for s in t["stories"] if s in by[t["id"]])) for t in best), None)
+        elif mixed or rows:
             pick = next(((t, s) for s in order for t, ss in told if s in ss), None)
         else:       # no mix and no rotation: the best topic whose format may be told
             pick = next(((t, next(s for s in t["stories"] if s in ss)) for t, ss in told if ss), None)
@@ -542,7 +550,7 @@ def next_up(entries: list[dict], root: Path = ROOT, fmt: str = "short", n: int =
         left = [t for t in left if t["id"] != topic["id"]
                 and variety.similarity(t.get("title", ""), topic.get("title", "")) <= variety.DUPLICATE_SIMILARITY]
         entries.append({"id": f"next-{len(picks)}", "format": fmt, "story": story, "created_at": history.now().isoformat(),
-                        "topic": {k: topic.get(k) for k in ("title", "category", "reach")}})
+                        "topic": {**{k: topic.get(k) for k in ("title", "category", "reach")}, "feed_id": topic["id"]}})
     return {"picks": picks, "gap": gap}
 
 
@@ -595,6 +603,8 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         problems += formats.mix_problems(plan, entries, root, fmt,
                                          open_short_stories(entries, root, fmt) if fmt == "short" else None)
         problems += formats.lane_problems(plan, root, fmt)
+        if fmt == "short":
+            problems += reeljudge.plan_problems(plan, entries, root)
         if fmt == "short" and plan.get("template") == "short_story":
             problems += shapes.check_plan(plan, entries, root)
         problems += reach.check_plan(plan, entries, history.ist_day(history.now().isoformat()), fmt,

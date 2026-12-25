@@ -1,0 +1,163 @@
+{
+  "note": "What a topic really is, across formats (generator/reeljudge.py; agents/reel_reviewer.md). kinds: written by the research run. assign: feed id -> kind. reviews: feed id -> the nightly reviewer's score.",
+  "kinds": [
+    {
+      "id": "built_vs_nature",
+      "name": "Huge structure against nature",
+      "what": "A bridge, tunnel, dam or sea wall shown fighting a river, the sea, a gorge or a mountain while it is built or stands"
+    },
+    {
+      "id": "big_machine",
+      "name": "Big machine or train at work",
+      "what": "A large machine, rig or train doing its job in a hard place: drilling, digging, snow, signals"
+    },
+    {
+      "id": "famous_building",
+      "name": "How a famous building stands",
+      "what": "A stadium, statue or tower and what holds it up"
+    },
+    {
+      "id": "heritage",
+      "name": "Old monument and its secret",
+      "what": "A temple, pillar, stepwell or observatory and how it was made or what it does"
+    },
+    {
+      "id": "defence",
+      "name": "Defence machine inside",
+      "what": "Missile, jet, submarine or carrier, from the inside"
+    },
+    {
+      "id": "film_myth",
+      "name": "What films get wrong",
+      "what": "Guns, bullets and explosions against real physics"
+    },
+    {
+      "id": "factory",
+      "name": "Factory or kitchen process",
+      "what": "How a product or food is made in bulk"
+    },
+    {
+      "id": "everyday_mechanism",
+      "name": "Everyday thing and its mechanism",
+      "what": "Something people see daily: a bike engine, a power line"
+    }
+  ],
+  "assign": {
+    "2026-12-07-narmada-well-foundation": "built_vs_nature",
+    "2026-12-18-metro-underwater-63": "built_vs_nature",
+    "2026-12-22-tehri-river-diverted": "built_vs_nature",
+    "2026-12-18-rail-arch-bridge-60": "built_vs_nature",
+    "2026-12-18-rail-cable-bridge-61": "built_vs_nature",
+    "2026-12-21-bullet-undersea-tbm": "built_vs_nature",
+    "2026-12-24-pamban-lift-span": "built_vs_nature",
+    "2026-12-09-marine-drive-tetrapods": "built_vs_nature",
+    "2026-12-05-kashmir-vande-bharat-cold": "big_machine",
+    "2026-12-07-borewell-dth-rig": "big_machine",
+    "2026-12-23-kavach-two-trains": "big_machine",
+    "2026-12-23-modi-stadium-roof": "famous_building",
+    "2026-12-18-statue-structure-71": "famous_building",
+    "2026-12-18-iron-pillar-70": "heritage",
+    "2026-12-18-samrat-yantra-73": "heritage",
+    "2026-12-18-kailasa-carved-74": "heritage",
+    "2026-12-18-konark-wheel-72": "heritage",
+    "2026-12-24-rani-ki-vav-water": "heritage",
+    "2026-12-25-kedarnath-flood-stone": "heritage",
+    "2026-12-09-brahmos-ramjet": "defence",
+    "2026-12-22-kalvari-dive": "defence",
+    "2026-12-23-tejas-fly-by-wire": "defence",
+    "2026-12-11-bullet-before-sound": "film_myth",
+    "2026-12-10-sholay-revolver-clicks": "film_myth",
+    "2026-12-18-film-car-tank-bullet": "film_myth",
+    "2026-12-09-amul-village-to-packet": "factory",
+    "2026-12-21-maruti-assembly-line": "factory",
+    "2026-12-25-golden-temple-roti-machine": "factory",
+    "2026-12-08-splendor-four-stroke": "everyday_mechanism",
+    "2026-12-12-power-line-left-loose": "everyday_mechanism"
+  },
+  "reviews": {
+    "2026-12-21-bullet-undersea-tbm": {
+      "score": 9,
+      "why": "Giant cutter chewing rock with the sea pressing above: the Kolkata Metro river tunnel (48.7K) plus the borewell's digging (4.8K); keep the machine moving in frame 0",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-pamban-lift-span": {
+      "score": 8,
+      "why": "A whole rail span rising out of the sea for a ship looks impossible in one second; closest to the Narmada bridge pillar (71K), though calmer",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-23-kavach-two-trains": {
+      "score": 8,
+      "why": "Two trains rushing at each other is danger anyone feels at once; train kin of Vande Bharat in snow (2.7K). Risk: radio tags explain it, so stay on the trains",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-25-kedarnath-flood-stone": {
+      "score": 8,
+      "why": "Boulders and flood pouring at one temple left standing: nature's force held off, as over the Kolkata Metro tunnel (48.7K), not the still Iron Pillar (202)",
+      "relative_of": "v-20261221-71",
+      "day": "2026-12-25"
+    },
+    "2026-12-18-rail-cable-bridge-61": {
+      "score": 7,
+      "why": "A train over a gorge with no pillar below is huge and scary; Narmada bridge kin (71K), but nothing bursts or sinks, and calm Tehri stuck at 200",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-09-marine-drive-tetrapods": {
+      "score": 7,
+      "why": "A monsoon wave smashing into a wall everyone knows is violent in frame 0; sea force like the Kolkata Metro tunnel (48.7K), smaller in scale",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-22-kalvari-dive": {
+      "score": 6,
+      "why": "A huge submarine sinking on purpose is easy to read and has water rushing in; better picture than BrahMos (234), but slow and in a kind that has not passed",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-18-film-car-tank-bullet": {
+      "score": 5,
+      "why": "A fireball in frame 0 stops the thumb, but Goli ki awaaz (569) and Sholay (119) both stuck, and the real answer is petrol leaking out",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-25-golden-temple-roti-machine": {
+      "score": 5,
+      "why": "A river of rotis and a place all India cares about; far more motion than the Amul packets (258), still a factory line with no danger",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-18-statue-structure-71": {
+      "score": 4,
+      "why": "Very big and famous, but it only stands there in wind; closest to the stadium roof (215 plays so far) and Iron Pillar (202)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-23-tejas-fly-by-wire": {
+      "score": 4,
+      "why": "A jet in level flight looks normal, and the answer is computers voting; most like BrahMos (234)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-21-maruti-assembly-line": {
+      "score": 3,
+      "why": "Presses and sparks help, but it is a familiar factory tour like Amul (258), with nothing impossible in frame 0",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-rani-ki-vav-water": {
+      "score": 2,
+      "why": "A still stepwell with water that falls over months; same as Jantar Mantar (226) and Iron Pillar (202)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-18-konark-wheel-72": {
+      "score": 1,
+      "why": "A shadow creeping over a stone wheel is Jantar Mantar's sundial (226) again: slow, still, no stakes",
+      "relative_of": null,
+      "day": "2026-12-25"
+    }
+  }
+}

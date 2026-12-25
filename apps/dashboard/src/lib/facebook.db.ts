@@ -11,7 +11,7 @@ import { Prisma } from "@prisma/client";
 import { shortName } from "./categories";
 import { currentChannel } from "./channel-scope";
 import { docKey } from "./channel-scopes";
-import { buildFacebook, istDayOf, SocialSlotsSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
 import { prismaAll as prisma } from "./prisma";
 
 const DAY_MS = 86_400_000;
@@ -178,21 +178,29 @@ async function storyNamesOf(channel: string): Promise<Record<string, string>> {
   return Object.fromEntries(rows.map((r) => [r.id, shortName(r.name)]));
 }
 
+/** The Reel judge's report; its list of Reels stays in the database (egress). */
+async function judgeOf(channel: string): Promise<ReelJudge | null> {
+  const [row] = await prisma.$queryRaw<{ value: unknown }[]>`
+    SELECT value - 'reels' AS value FROM "RepoDoc" WHERE key = ${docKey("reelJudge", channel)} AND jsonb_typeof(value) = 'object'`;
+  return reelJudgeOf(row?.value);
+}
+
 /** One channel's Facebook tab: every query names the channel, on the unscoped client, so any channel can be read. `lean`
- * (All Facebook pages) leaves out the retention curves and all but the last 8 days of image posts. */
+ * (All Facebook pages) leaves out the retention curves, the Reel judge and all but the last 8 days of image posts. */
 async function facebookOf(channel: string, { lean = false }: { lean?: boolean } = {}): Promise<Facebook> {
   const now = Date.now();
-  const [reels, days, page, storyNames, social] = await Promise.all([
+  const [reels, days, page, storyNames, social, judge] = await Promise.all([
     reelsOf(channel, lean),
     daysOf(channel, now),
     prisma.facebookPageStat.findFirst({ where: { channelId: channel }, orderBy: { at: "desc" }, select: { name: true, link: true, times: true, followers: true, social: true } }),
     storyNamesOf(channel),
     socialOf(channel, lean ? dayBack(7, now) : undefined),
+    lean ? null : judgeOf(channel),
   ]);
   return buildFacebook({
     hasPage: page !== null || reels.length > 0,
     // a reading Facebook gave no follower count for falls back to the day before's
     page: page && { name: page.name, link: page.link, times: page.times, followers: page.followers ?? days.followers.at(-1)?.followers ?? null },
-    days, reels, storyNames, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
+    days, reels, storyNames, judge, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
   }, now);
 }

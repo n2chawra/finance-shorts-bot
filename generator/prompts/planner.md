@@ -101,6 +101,10 @@ millions is curiosity, awe, envy and the fear of being cheated, in the shapes th
    pattern, a beat outline, title patterns and reference videos with their views. Your plan's
    `story` is the format's `id`, and `demand` names the reference video that proves people watch it:
    `{"title", "views", "url"}` (100,000 views or more). `check-plan` fails without both.
+   **A Page with a Reel judge** (`state.reel_judge`; owner, 2026-12-25): plan the first topic of `reel_judge.next`, or one of
+   the others in that list when the first can't be made well (say why in the plan). `check-plan` refuses any other feed
+   topic. The list already follows what works on this Page, the variety rules and the formats' shares, so the mix rule
+   below doesn't pick there. Never rename or reassign a topic to get it through.
    Rotate formats across the day; a format may come back after one other video.
    **Core formats first** (owner, 2026-10-30): at least 2 of every 3 Shorts use a `tier: core` format
    (`core_formats` in `state`). When `core_needed` is true this one must. The third may test any

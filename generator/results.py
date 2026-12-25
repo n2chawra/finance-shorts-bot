@@ -137,8 +137,11 @@ def channel_base(root: Path = ROOT, videos: list[dict] | None = None, fmt: str |
                  now: datetime | None = None) -> dict:
     """`base` for the active channel, with its `topics.shownOnly` rule."""
     from . import topics
-    return base(load(root) if videos is None else videos, now, fmt, strict=topics.rules(root).get("shownOnly") is True,
-                fb_only=facebook_only(root))
+    from . import reeljudge
+    judged = fmt == "short" and reeljudge.on(root)     # these Pages are judged on Facebook alone (owner, 2026-12-25)
+    b = base(load(root) if videos is None else videos, now, fmt, strict=topics.rules(root).get("shownOnly") is True,
+             fb_only=judged or facebook_only(root))
+    return {**b, "reel_judge": True} if judged else b
 
 
 def _now(b: dict) -> datetime:
@@ -198,6 +201,9 @@ def combined(video: dict, b: dict) -> float | None:
 
 def verdict(video: dict, b: dict) -> str:
     """`hit` (strong on either platform), `flop` (weak on every platform that showed it), `not shown`, or `normal`."""
+    if b.get("reel_judge"):     # fixed bars, not the Page's median (generator/reeljudge.py)
+        from . import reeljudge
+        return {"stuck": "flop", "moving": "normal", "breakout": "hit", "waiting": "too new"}.get(v := reeljudge.verdict(video)[0], v)
     rs = per_platform(video, b)
     if not rs:
         return "not shown"
@@ -273,7 +279,7 @@ def table(root: Path = ROOT, days: int = 14, now: datetime | None = None) -> dic
                      "facebook": round(rs["facebook"], 2) if "facebook" in rs else None,
                      "combined": round(c, 2) if c is not None else None,
                      "equivalentViews": equivalent_views(v, b) if c is not None else None,
-                     "verdict": verdict(v, b) if _in(v, b) else "too new"})
+                     "verdict": verdict(v, b) if b.get("reel_judge") or _in(v, b) else "too new"})
     rows.sort(key=lambda r: str(r["publishAt"]), reverse=True)
     return {"days": days, "medians": b["median"], "weights": b["weights"], "measured": b["measured"],
             "facebookCounts": b["two"],

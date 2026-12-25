@@ -130,6 +130,9 @@ Follow `generator/prompts/planner.md`. Use the id from `next_id` for the whole r
 its `length` is the Short's length band for every later step (writer, render, QA), and a plan with
 `topic.conflict` goes through the fact reviewer's neutrality check (fact_reviewer.md, item 7).
 
+**A Page with a Reel judge** (`state.reel_judge`; owner, 2026-12-25): `reel_judge.next` replaces the most-behind format:
+take its first topic (or one of the list). `next_up.picks` follows the same order.
+
 **A slot is never skipped because of the mix, a quota, a category or the feed** (owner, 2026-12-23, after Naksha Bharat
 made one Short of two). `state.next_up.picks` lists the next Shorts the feed can really make: `picks[0]` is a story and
 topic that no mix, category or repeat rule refuses. When your own choice is refused for one of those reasons, take

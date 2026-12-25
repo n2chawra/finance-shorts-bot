@@ -116,6 +116,7 @@ BIG_CHANNEL_PENALTY = -0.6                           # fewer views than the chan
 #                         while the channel has no Facebook numbers (Naksha Bharat: Longwa's 3 views)
 #   "reach": true          topic fit also learns each facet value's effect on views (YouTube and Facebook together,
 #                         generator/results.py); false turns it off; unset, the vocabularies in topicfit.REACH_VOCABS
+#   "reelJudge": true      topics are judged and ordered by the Page's own Reels (generator/reeljudge.py)
 #   "requireFacets": true  a Short's plan carries its topic's facets, so topic fit learns from every Short
 #                         (owner, 2026-12-05: "don't make it a hard rule": what works is learned, not fixed)
 #   "requireVisible": true a Short whose payoff is invisible (`facets.visible` "signal") can't be made (no channel uses it)
@@ -217,7 +218,10 @@ def context(entries: list[dict], root: Path = ROOT) -> dict:
     shorts = [e for e in entries if e.get("format", "short") == "short"]
     from . import facets as F
     feed, kind = topicfit._feed(root), F.kind_of(root)
+    from . import reeljudge
     return {"recent": recent,
+            # a Page judged by the Reel judge (generator/reeljudge.py; owner, 2026-12-25): its kinds and reviews
+            "reel": reeljudge.context(root),
             # each Short's facets, oldest first: the sweep and maxShare rules count these (made, not measured)
             "made_facets": [topicfit.facets_of_entry(e, feed, kind) for e in shorts],
             # the channel's own topic rules (channel.json `topics`)
@@ -388,6 +392,9 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
     if ctx and ctx.get("fit") and topic.get("format", "short") != "long" and topic.get("facets"):
         from . import topicfit
         parts["fit"] = topicfit.part(topic.get("facets"), ctx["fit"])[0]
+    if ctx and ctx.get("reel") and topic.get("format", "short") != "long":
+        from . import reeljudge
+        parts["reel"] = reeljudge.part(topic, ctx["reel"])
     # how many others told this story lately, against how their copies do next to ours (generator/saturation.py);
     # a proven event opportunity is exempt: there, many recent videos are the demand
     if ctx and "crowd" in ctx and not is_urgent(topic, today):

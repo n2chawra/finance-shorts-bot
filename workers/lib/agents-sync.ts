@@ -25,6 +25,8 @@ import { socialExport } from "./social-export.ts";
 
 const DAY_MS = 86_400_000;
 const AGENTS = ["research", "improver", "dashboard", "auditor", "scout", "studio", "monthly", "reviewer"] as const;
+/** Whose notifications/<name>.json are read: the agents, and the Reel judge (generator/reeljudge.py), which is code and reports no activity. */
+const NOTICE_SOURCES = [...AGENTS, "reel-judge"] as const;
 /** Agents that run once for the whole platform: their activity rows have no channel (channelId null), so they show
  * on every channel's Agents page instead of taking the column's default channel. */
 export const SHARED_AGENTS: readonly string[] = ["auditor", "improver", "dashboard", "monthly"];
@@ -112,7 +114,7 @@ export async function importActivity(prisma: PrismaClient, root: string): Promis
 /** One channel's agents' notices in. The keys are the stored ones (docKey): lib/notify.ts writes SQL, which a channel's
  * client (lib/scoped.ts) adds no prefix and no channel to. */
 export async function importAgentNotifications(prisma: PrismaClient, root: string, channel: string): Promise<void> {
-  for (const agent of AGENTS) {
+  for (const agent of NOTICE_SOURCES) {
     const file = path.join(cpath(root, "improvement", "notifications"), `${agent}.json`);
     const keep = new Set<string>();
     if (existsSync(file)) {
@@ -171,6 +173,8 @@ export const DOCS: Record<string, string> = {
   pictures: "improvement/analysis/pictures.json",
   // each Shorts category's verdict, the mix and what's due next (improvement/categories.py): the Categories page
   categories: "improvement/analysis/categories.json",
+  // which kinds of topics pass 1,000 plays on Facebook and what comes next (generator/reeljudge.py): the Facebook page
+  reelJudge: "metrics/reel-judge.json",
 };
 
 export type Lesson = { n: number; title: string; date: string | null; source: string | null; seen: string; fix: string };

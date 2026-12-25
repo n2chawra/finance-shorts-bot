@@ -53,6 +53,11 @@ card (made before 2026-12-24) is judged the same way from its title and hook. Re
 it is what this channel's viewers have already told you. If either command is missing or fails, say so in the report
 and judge from `channels/<channel>/metrics/videos.json` (`views48h`) alone tonight.
 
+**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches,
+Body Opened Up) Facebook alone decides, against fixed bars: `flop` = stuck under 1,000 plays, `normal` = 1,000 to 5,000,
+`hit` = above. Read `python -m generator.reeljudge show --channel <channel>` too: each Reel's cause and how each **kind of
+topic** does. A lesson on a stuck Reel whose cause is `opening` is about its first second, not its subject.
+
 ## 0b. The owner's feedback (every run)
 Run `python3 -m generator.feedback --agent research` and follow `agents/policy.md`, "The owner's feedback":
 fix every note in your lane tonight (notes handed to you first), hand on what belongs to another agent,
@@ -175,6 +180,14 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    Military Balance or an official source. A map experiment's topic names the physical rule and needs no
    `facts` for its results (the simulation computes them); a your-country topic names its one sourced
    dataset covering every country.
+2e. **A channel with a Reel judge** (0a) fills kinds, not formats: tonight's candidates are mostly **new subjects in its `proven`
+   kinds** (never a subject already told), then close relatives of a Reel that passed, then one or two new bets. None in a
+   `resting` kind. Keep at least 6 open topics in the proven kinds, in different categories, and spread them over at least
+   two formats where the subject honestly fits two (a format is never told twice in a row, so give such a topic both in
+   `stories`). `predicted` means flop under 1,000 plays, normal to 5,000, hit above.
+   **When the feed is written, the reviewer runs**: start one fresh subagent with `agents/reel_reviewer.md`, the channel and
+   `DAY`, and nothing about your own opinions. It writes `channels/<channel>/research/topic-kinds.json`; push only when
+   `python -m generator.reeljudge check --channel <channel>` prints `ok` (no subagent tool: do it yourself, last, by that file).
 3. **Shortlist twelve subjects, keep the best three** (owner, 2026-12-23: two or three topics a night for two Shorts
    a day meant nothing competed and nearly everything written got made; 21-37% of Shorts flopped). A format being
    short tells you where to look; the subject must be one people already want.

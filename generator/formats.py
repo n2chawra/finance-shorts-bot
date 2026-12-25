@@ -188,6 +188,8 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short",
         return []
     from .variety import story_of
     told = [story_of(e) for e in _window(entries, _settings(root).get("mixSince"))]
+    from . import reeljudge
+    judged = reeljudge.on(root)      # the Reel judge orders the topics there: a format's quota no longer holds one back
     stopped = early_stops(entries, root)
     every = load(root, fmt, plannable=False)
     group_of = {f["id"]: f.get("group") for f in every}
@@ -199,7 +201,7 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short",
     for f in load(root, fmt):
         mix, count, group = _mix(f), told.count(f["id"]), f.get("group")
         why = []
-        if mix > 0 and count >= (quota := max(1, math.ceil(mix))):
+        if not judged and mix > 0 and count >= (quota := max(1, math.ceil(mix))):
             why.append(f"told {count} of the last {MIX_WINDOW} Shorts (quota {quota})")
         if f["id"] in stopped:
             why.append(stopped[f["id"]])

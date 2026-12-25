@@ -94,12 +94,16 @@ jobs:
           for ch in $(python -c "import json;print(' '.join(k for k,v in json.load(open('config/channels.json'))['channels'].items() if v['status'] in ('active','paused')))" 2>/dev/null || python -c "import json;print(json.load(open('config/channel-layout.json'))['default'])"); do
             CHANNEL="$ch" python -m improvement.cycle_status || echo "::warning::weekly loop scoreboard failed for $ch"
           done
+      # which kinds of topics work on Facebook (owner, 2026-12-25): every channel with topics.reelJudge in its channel.json
+      - name: Judge the Reels
+        working-directory: .
+        run: python -m generator.reeljudge run --all || echo "::warning::Reel judge failed"
       - name: Sync the new agent files to the dashboard
         run: npm run sync-docs || echo "::warning::agent doc sync failed"
       - name: Commit settings and metrics for routines and agents
         working-directory: .
         run: |
-          for f in config/settings.json config/channels.json metrics improvement/arms-state.json improvement/arms-log.json improvement/cycle/status.json channels/*/metrics channels/*/changes.json channels/*/arms-state.json channels/*/arms-log.json channels/*/cycle/status.json; do [ ! -e "$f" ] || git add "$f"; done
+          for f in config/settings.json config/channels.json metrics improvement/arms-state.json improvement/arms-log.json improvement/cycle/status.json channels/*/metrics channels/*/notifications/reel-judge.json channels/*/changes.json channels/*/arms-state.json channels/*/arms-log.json channels/*/cycle/status.json; do [ ! -e "$f" ] || git add "$f"; done
           if git diff --cached --quiet; then echo "settings unchanged"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

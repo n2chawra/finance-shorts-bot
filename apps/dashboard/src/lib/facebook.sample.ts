@@ -1,6 +1,6 @@
 import { getChannel } from "./channels.sample";
 import { DEFAULT_CHANNEL } from "./channels";
-import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbReelIn, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
 
 const HOUR = 3_600_000;
 
@@ -44,6 +44,30 @@ const REELS: SampleReel[] = [
 const STORY_NAMES = { how_it_works: "How a machine works inside", famous_inside: "Famous places inside", why_shaped: "Why is it built like this?" };
 const YT_VIEWS = [820, 1430, 610, 2900, 540, 1210, 760, 980];
 
+/** The Reel judge's report, with every status and lane. */
+function sampleJudge(now: number): ReelJudge {
+  const day = (k: number) => istDayOf(now + k * 24 * HOUR);
+  return {
+    writtenAt: new Date(now - HOUR).toISOString(), judged: 28, passed: 7, week: { judged: 12, passed: 4 }, prevWeek: { judged: 13, passed: 2 },
+    kinds: [
+      { id: "landmark_inside", name: "Famous landmarks cut open", status: "proven", judged: 7, passed: 5, best: 24600, restUntil: null, why: "5 of 7 passed" },
+      { id: "brand_factory", name: "Famous brand factories", status: "testing", judged: 3, passed: 1, best: 1850, restUntil: null, why: "1 of 3 passed" },
+      { id: "defence", name: "Defence machines from inside", status: "new", judged: 0, passed: 0, best: null, restUntil: null, why: "Not tried yet" },
+      { id: "home_gadget", name: "Everyday things at home", status: "resting", judged: 8, passed: 0, best: 302, restUntil: day(12), why: "None of 8 passed" },
+    ],
+    lanes: { window: 14, target: { proven: 8, relative: 4, new: 2 }, made: { proven: 5, relative: 4, new: 3 }, due: "proven" },
+    next: [
+      { feedId: "t-1", title: "Howrah Bridge bina nut-bolt ke kaise khada hai?", kindName: "Famous landmarks cut open", lane: "proven", why: "Same kind as Pamban Bridge, 24,600 plays" },
+      { feedId: "t-2", title: "Haldiram ki bhujia kaise banti hai?", kindName: "Famous brand factories", lane: "relative", why: "Close to the Amul factory, 1,850 plays" },
+      { feedId: "t-3", title: "INS Vikrant ke andar", kindName: "Defence machines from inside", lane: "new", why: "A kind we haven't tried" },
+    ],
+    changes: [
+      { at: day(-1), kind: "home_gadget", name: "Everyday things at home", from: "testing", to: "resting", why: "None of 8 passed 1,000 plays" },
+      { at: day(-3), kind: "landmark_inside", name: "Famous landmarks cut open", from: "testing", to: "proven", why: "3 of 4 passed 1,000 plays" },
+    ],
+  };
+}
+
 /** Sample data for running the dashboard without a database: twenty Reels over 18 days. `scale` moves the breakouts only: a
  * smaller Page's Reels stall at the same test audience. */
 export async function getFacebook(scale = 1, page: { name: string; link: string | null; times: string[] } = { name: "Kaise Chalta Hai", link: "https://www.facebook.com/KaiseChaltaHaibhai3d", times: ["13:00", "19:00"] }, channel: string = DEFAULT_CHANNEL): Promise<Facebook> {
@@ -73,7 +97,7 @@ export async function getFacebook(scale = 1, page: { name: string; link: string 
     days.plays.push({ day, plays: total(end) - total(start) });
     days.followers.push({ day, followers: Math.round(12 * scale + total(end) * 0.0035) });
   }
-  return buildFacebook({ hasPage: true, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, social: await sampleSocial(channel, scale, now) }, now);
+  return buildFacebook({ hasPage: true, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, judge: sampleJudge(now), social: await sampleSocial(channel, scale, now) }, now);
 }
 
 /** The All Facebook pages tab without a database: the three Pages, at different sizes. */

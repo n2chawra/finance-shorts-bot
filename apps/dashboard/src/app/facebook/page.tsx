@@ -3,6 +3,7 @@
 import { Clock, KeyRound, ThumbsUp } from "lucide-react";
 
 import { GrowthTiles, PlaysCard, VerdictCard } from "@/components/facebook/growth";
+import { JudgeCard } from "@/components/facebook/judge";
 import { ReelsCard } from "@/components/facebook/reels";
 import { SocialCard } from "@/components/facebook/social";
 import { WorksCard } from "@/components/facebook/works";
@@ -37,6 +38,7 @@ export default function FacebookPage() {
         )}
 
         <GrowthTiles d={d} />
+        {d.judge && <JudgeCard j={d.judge} />}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.6fr_1fr]">
           <PlaysCard d={d} />
           <VerdictCard d={d} />

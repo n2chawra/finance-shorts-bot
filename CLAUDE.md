@@ -159,6 +159,15 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   The topic score, topic fit, the editor's ranking, early stop and research read this result
   (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views
   (Naksha Bharat), `topics.shownOnly` drops not-shown Shorts from that too (Naksha Bharat, Kaise Chalta Hai).
+- **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: Kaise Chalta Hai, How Tech Works,
+  Body Opened Up). These Pages are judged on Facebook alone against fixed bars (stuck under 1,000 plays, moving, breakout from
+  5,000; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
+  ones normal. Topics carry a **kind** ("huge structure against nature", `research/topic-kinds.json`): 3 stuck in a row rest a kind 30 days,
+  then one try. Of 14 Shorts 8 come from proven kinds, 4 are relatives of a Reel that passed, 2 are new bets; under 10 judged
+  Reels every kind takes turns. `state.reel_judge.next` is what to plan (check-plan enforces its top 3) and **replaces the formats' quotas there**: the owner
+  let the system move the mix on these Pages (formats with `mix` 0 stay closed, variety rules stay). Ingest runs it every 6 h into
+  `metrics/reel-judge.json` (dashboard, Facebook page); kinds change at most once a day; Sunday's summary is a notification. The nightly
+  reviewer (`agents/reel_reviewer.md`, inside the research run) scores open topics; it ranks and never drops one (blind test: good at picking winners, not losers).
 - **Research shortlists, then chooses** (owner, 2026-12-23; `agents/research.md` 0a and 2b step 3, `generator/shortlist.py`):
   each night a post-mortem of its own topics on both platforms (one line per hit and flop in `research/topic-lessons.md`),
   then twelve candidate subjects (siblings of our hits, small-channel breakouts, what viewers search for), the same

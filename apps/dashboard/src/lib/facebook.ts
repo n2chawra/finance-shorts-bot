@@ -70,6 +70,27 @@ export function socialTimes(s: Social, kind: "post" | "story"): string[] {
     : s.slots.stories.enabled && s.on.stories ? [s.slots.stories.quiz, s.slots.stories.fact, s.slots.stories.answer] : [];
 }
 
+/** The three kinds of pick a Page's Shorts are planned in. */
+export const LANES = ["proven", "relative", "new"] as const;
+export type Lane = (typeof LANES)[number];
+const perLane = z.object({ proven: z.number(), relative: z.number(), new: z.number() });
+const passed = z.object({ judged: z.number(), passed: z.number() });
+
+/** The Reel judge's report (generator/reeljudge.py writes metrics/reel-judge.json): which kinds of topics pass
+ * BREAKOUT_PLAYS, which rest, and what comes next. Its list of Reels is left out: the page doesn't show it. */
+export const ReelJudgeSchema = z.object({
+  writtenAt: z.string(), judged: z.number(), passed: z.number(),
+  week: passed, prevWeek: passed,
+  kinds: z.array(z.object({ id: z.string(), name: z.string(), status: z.enum(["proven", "testing", "new", "resting"]), judged: z.number(), passed: z.number(),
+    best: n, restUntil: z.string().nullish(), why: z.string().nullish() })),
+  lanes: z.object({ window: z.number(), target: perLane, made: perLane, due: z.enum(LANES).nullish() }),
+  next: z.array(z.object({ feedId: z.string(), title: z.string(), kindName: z.string().nullish(), lane: z.enum(LANES), why: z.string().nullish() })),
+  changes: z.array(z.object({ at: z.string(), kind: z.string(), name: z.string().nullish(), from: z.string().nullish(), to: z.string().nullish(), why: z.string().nullish() })),
+});
+export type ReelJudge = z.infer<typeof ReelJudgeSchema>;
+/** The report, or null when there is none or it can't be read: the page then leaves the card out. */
+export const reelJudgeOf = (value: unknown): ReelJudge | null => ReelJudgeSchema.safeParse(value).data ?? null;
+
 /** `out` of `of` judged Reels broke out. */
 const RateSchema = z.object({ out: z.number(), of: z.number() });
 export type Rate = z.infer<typeof RateSchema>;
@@ -126,6 +147,8 @@ export const FacebookSchema = FbSummarySchema.extend({
   /** newest first */
   reels: z.array(FbReelSchema),
   social: SocialSchema,
+  /** null on a Page without the Reel judge */
+  judge: ReelJudgeSchema.nullable(),
 });
 export type Facebook = z.infer<typeof FacebookSchema>;
 
@@ -254,7 +277,7 @@ export function finishReel(r: FbReelIn, storyNames: Record<string, string>, now:
     engagement: r.plays ? ((r.likes ?? 0) + (r.comments ?? 0) + (r.shares ?? 0)) / r.plays : null };
 }
 
-export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string> };
+export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string>; judge?: ReelJudge | null };
 
 export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
   const reels = d.reels.map((r) => finishReel(r, d.storyNames ?? {}, now)).sort((a, b) => (b.postedAt ?? "").localeCompare(a.postedAt ?? ""));
@@ -264,7 +287,7 @@ export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
     hasPage: d.hasPage, page: d.page, statsAt: read.at(-1) ?? null, insights: withPlays.length > 0,
     totals: { reels: reels.length, plays: withPlays.length ? sum(withPlays.map((r) => r.plays)) : null },
     growth, breakout7: rateOf(since(reels, 7, now)), breakout28: rateOf(since(reels, 28, now)),
-    daily, verdict: verdictOf(reels, works, growth, now), works, reels, social: d.social,
+    daily, verdict: verdictOf(reels, works, growth, now), works, reels, social: d.social, judge: d.judge ?? null,
   };
 }
 

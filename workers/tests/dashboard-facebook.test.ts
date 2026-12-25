@@ -27,7 +27,7 @@ const series = (values: number[], today = 0, followers = (i: number): number | n
 test("every query behind one channel's Facebook tab names the channel", () => {
   const src = readFileSync(path.resolve(import.meta.dirname, "../../apps/dashboard/src/lib/facebook.db.ts"), "utf8");
   let seen = 0;
-  for (const name of ["socialOf", "reelsOf", "daysOf", "storyNamesOf", "facebookOf"]) {
+  for (const name of ["socialOf", "reelsOf", "daysOf", "storyNamesOf", "judgeOf", "facebookOf"]) {
     const start = src.indexOf(`async function ${name}(channel: string`);
     assert.ok(start >= 0, `${name} takes the channel`);
     const queries = src.slice(start, src.indexOf("\n}\n", start)).split("await prisma.").flatMap((x) => x.split(/\bprisma\./)).slice(1);
@@ -38,6 +38,22 @@ test("every query behind one channel's Facebook tab names the channel", () => {
     }
   }
   assert.ok(seen >= 6, `only ${seen} queries found`);
+});
+
+test("reelJudgeOf: reads the judge's file, null when it is missing or broken", () => {
+  const file = {
+    writtenAt: "2026-12-25T06:00:00Z", phase: "explore", judged: 0, passed: 0, hitRate: null, week: { judged: 0, passed: 0 }, prevWeek: { judged: 0, passed: 0 }, reels: [],
+    kinds: [{ id: "k", name: "K", status: "new", judged: 0, passed: 0, best: null, restUntil: null, why: "" }],
+    lanes: { window: 14, target: { proven: 8, relative: 4, new: 2 }, made: { proven: 0, relative: 0, new: 0 }, due: "new" },
+    next: [{ feedId: "f", title: "T", kind: "k", kindName: "K", lane: "new", score: 1.5, why: "w" }],
+    changes: [{ at: "2026-12-25", kind: "k", name: "K", from: null, to: "new", why: "w" }], predictions: { measured: 0, right: 0 },
+  };
+  const j = fb.reelJudgeOf(file);
+  assert.deepEqual([j?.judged, j?.kinds.length, j?.next[0]?.title], [0, 1, "T"]);
+  assert.deepEqual(fb.reelJudgeOf(j), j);   // the page parses the API's answer again
+  assert.equal(fb.reelJudgeOf(undefined), null);
+  assert.equal(fb.reelJudgeOf({ ...file, kinds: "x" }), null);
+  assert.equal(fb.buildFacebook(input(), NOW).judge, null);
 });
 
 test("fillDays: every IST day to today, 0 plays where nothing was gained, null before the first reading, followers carried on", () => {

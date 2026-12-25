@@ -1,0 +1,190 @@
+{
+  "note": "What a topic really is, across formats (generator/reeljudge.py; agents/reel_reviewer.md). kinds: written by the research run. assign: feed id -> kind. reviews: feed id -> the nightly reviewer's score.",
+  "kinds": [
+    {
+      "id": "famous_vehicle",
+      "name": "Famous aircraft, train or rocket",
+      "what": "A named giant or record-breaker with a big part that visibly moves"
+    },
+    {
+      "id": "violent_machine",
+      "name": "Machine with one violent motion",
+      "what": "A chip or factory machine doing something fast and extreme you can see"
+    },
+    {
+      "id": "danger_stop",
+      "name": "Danger stopped in a blink",
+      "what": "A blade, a surge, a fall: a safety device acting in milliseconds"
+    },
+    {
+      "id": "car_internals",
+      "name": "Inside a car or bike engine",
+      "what": "Gearboxes, valves, turbos and engine layouts"
+    },
+    {
+      "id": "chip_inside",
+      "name": "Inside a chip",
+      "what": "How a chip is laid out or shares data; nothing visibly moves"
+    },
+    {
+      "id": "gadget",
+      "name": "Gadget in your hand",
+      "what": "Phone, earbud, mouse, camera"
+    },
+    {
+      "id": "old_computer",
+      "name": "Historic computer machine",
+      "what": "A first-ever computer part with an odd scale"
+    },
+    {
+      "id": "robot",
+      "name": "Robot or AI machine",
+      "what": "A robot and how it moves"
+    },
+    {
+      "id": "everyday_machine",
+      "name": "Everyday machine",
+      "what": "Escalators, dishwashers, zippers"
+    }
+  ],
+  "assign": {
+    "2026-12-16-concorde-fuel-moves-tail": "famous_vehicle",
+    "2026-11-21-paris-metro-tyres": "famous_vehicle",
+    "2026-12-21-sr71-j58-spike": "famous_vehicle",
+    "2026-12-21-chinook-rotors-mesh": "famous_vehicle",
+    "2026-12-17-harrier-puffer-jets": "famous_vehicle",
+    "2026-12-24-big-boy-hinged-frame": "famous_vehicle",
+    "2026-12-25-f14-wings-sweep-themselves": "famous_vehicle",
+    "2026-12-25-spacex-raptor-two-preburners": "famous_vehicle",
+    "2026-12-16-asml-stage-32g": "violent_machine",
+    "2026-12-24-asml-tin-hit-twice": "violent_machine",
+    "2026-12-16-tesla-giga-press-one-shot": "violent_machine",
+    "2026-12-18-sawstop-blade-drops": "danger_stop",
+    "2026-12-07-mcb-trip-1924": "danger_stop",
+    "2026-12-05-synchromesh-shift": "car_internals",
+    "2026-12-06-ducati-desmo-no-springs": "car_internals",
+    "2026-12-17-koenigsegg-one-gear": "car_internals",
+    "2026-12-24-koenigsegg-freevalve-no-cam": "car_internals",
+    "2026-12-22-bugatti-w16-four-turbos": "car_internals",
+    "2026-12-23-koenigsegg-cc850-6-and-9": "car_internals",
+    "2026-12-21-harley-45-potato": "car_internals",
+    "2026-12-22-porsche-pdk-two-clutches": "car_internals",
+    "2026-12-23-apple-m5-unified-memory": "chip_inside",
+    "2026-12-23-intel-18a-powervia-back": "chip_inside",
+    "2026-12-22-nvidia-blackwell-two-dies": "chip_inside",
+    "2026-12-09-iphone-sensor-shift": "gadget",
+    "2026-12-21-canon-1dx-mirror-16fps": "gadget",
+    "2026-12-09-apple-mouse-ball": "gadget",
+    "2026-12-04-airpods-cancel-noise": "gadget",
+    "2026-12-09-fold7-hinge-waterdrop": "gadget",
+    "2026-12-09-ibm-ramac-50-disks": "old_computer",
+    "2026-12-14-atlas-joints-spin-round": "robot",
+    "2026-12-06-wheaton-escalator-230ft": "everyday_machine",
+    "2026-12-10-dishwasher-spray-arm": "everyday_machine",
+    "2026-12-06-sundback-zipper-slider": "everyday_machine"
+  },
+  "reviews": {
+    "2026-12-25-f14-wings-sweep-themselves": {
+      "score": 9,
+      "why": "A famous jet visibly changing shape as it speeds up: the Blackbird's sliding spike (38K) again, with a bigger moving part",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-asml-tin-hit-twice": {
+      "score": 8,
+      "why": "A laser blasting a falling metal drop to plasma is the ASML mask holder's violence (5.5K) again; keep the hit in frame 0, not the drop falling",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-25-spacex-raptor-two-preburners": {
+      "score": 8,
+      "why": "Fire inside a rocket engine and a name everyone knows, closest to the Blackbird's engine (38K); loses a point if the plumbing diagram comes first",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-big-boy-hinged-frame": {
+      "score": 8,
+      "why": "A 133-foot steam engine bending in the middle is huge and odd at a glance; like the Blackbird (38K), a big part moves, unlike Paris Metro tyres (216)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-16-tesla-giga-press-one-shot": {
+      "score": 7,
+      "why": "Car-sized dies slamming shut and a glowing part pulled out: the ASML mask holder's slam (5.5K) at huge scale; a factory, so slightly less strange",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-07-mcb-trip-1924": {
+      "score": 5,
+      "why": "A snap that stops danger like SawStop (1.3K), but the switch is small and no hand is at risk in frame 0; an arc flash in the first second would lift it",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-22-bugatti-w16-four-turbos": {
+      "score": 4,
+      "why": "Two turbos dark and two spinning reads quickly, but it is an engine cutaway like the Regera (215) and Ducati (215); the famous name did not help those",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-21-harley-45-potato": {
+      "score": 4,
+      "why": "Bangs you can hear and a sound people know, better than Ducati's valve (215), but still a cut-open engine at idle",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-22-nvidia-blackwell-two-dies": {
+      "score": 3,
+      "why": "Two flat chips side by side with nothing moving; closest to Apple's M5 (351), a famous name that stuck",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-24-koenigsegg-freevalve-no-cam": {
+      "score": 3,
+      "why": "Valves snapping by themselves is motion, but only engine fans miss the camshaft; Ducati's Desmo valve (215) again",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-10-dishwasher-spray-arm": {
+      "score": 3,
+      "why": "Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-09-fold7-hinge-waterdrop": {
+      "score": 3,
+      "why": "A phone closing in a hand is an everyday sight; closest to the iPhone camera (324)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-04-airpods-cancel-noise": {
+      "score": 2,
+      "why": "Sound waves around one earbud: small and invisible in life; closest to the iPhone camera (324)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-23-intel-18a-powervia-back": {
+      "score": 2,
+      "why": "Copper wiring on the back of a chip, nothing moves and few people care; Apple's M5 (351) with a duller name",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-06-sundback-zipper-slider": {
+      "score": 2,
+      "why": "Pleasant macro but tiny and harmless; everyday like the Wheaton escalator (208)",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-22-porsche-pdk-two-clutches": {
+      "score": 2,
+      "why": "Two shafts and clutches for car fans only; the manual gearbox (207) and Regera (215) both stuck",
+      "relative_of": null,
+      "day": "2026-12-25"
+    },
+    "2026-12-23-koenigsegg-cc850-6-and-9": {
+      "score": 1,
+      "why": "A gear lever and a number on a dash: the manual gearbox (207) and Regera (215) combined, a puzzle only for hobbyists",
+      "relative_of": null,
+      "day": "2026-12-25"
+    }
+  }
+}

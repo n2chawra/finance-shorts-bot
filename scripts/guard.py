@@ -69,6 +69,8 @@ FORBID = [
     "improvement/study/*", "generator/prompts/studied.md",
     # topic saturation counts come only from workers/saturation.ts; the crowded-topic gate with them (owner, 2026-11-28)
     "improvement/research/saturation.json", "generator/saturation.py", "generator/tests/test_saturation.py",
+    # the Reel judge's rules (owner, 2026-12-25): the measuring stick; its numbers are metrics/*, written by Ingest
+    "generator/reeljudge.py", "generator/tests/test_reeljudge.py",
     "generator/settings.py", "generator/variety.py", "generator/prompts/routine.md", "generator/tests/test_variety.py",
     "apps/dashboard/prisma/*", "apps/dashboard/src/lib/auth.ts", "apps/dashboard/src/middleware.ts",
     "apps/dashboard/src/app/api/login/*", "apps/dashboard/src/lib/prisma.ts", "apps/dashboard/src/lib/live-stats.ts",
