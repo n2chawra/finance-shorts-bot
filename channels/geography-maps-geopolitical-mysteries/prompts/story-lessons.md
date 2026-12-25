@@ -55,6 +55,11 @@ Seen again in v-20261224-11 (24 Dec, story editor, 5.7 before), Poland's partiti
 Russia and Prussia took more."): rewritten with the causes (one noble could veto the parliament and neighbours paid
 nobles; Poland answered with Europe's first modern constitution; the Soviet Union kept its east) and one human wow
 (Marie Curie named polonium after a Poland that had no state).
+Seen again in v-20261225-11 (24 Dec, story editor, 6.1 before), Brazil past the 1494 line (maps_through_time):
+"Portugal got the east. Spain, the rest." · "So how did Portugal's land end up across the line?" re-said the hook, and the
+line's own causes went untold. Rewritten with them: Portugal's king pushed the line west and caught a coast Cabral hadn't
+reached yet; one crown over both left it unguarded; São Paulo's bandeirantes hunted captives and gold past it; and in
+1750 Spain signed it away on ownership by occupation.
 Think: for every step a map changes, ask what caused it, the named war, deal, person or place, and say that; the
 cause the viewer didn't expect (a war somewhere else) is usually the best line in the video.
 
@@ -77,3 +82,17 @@ payoff was the hook's answer told at 5 s. Rewritten: New South Wales rips off wi
 ("its landing is the biggest shock"), the other namesakes and the lookalikes go first, and it lands only at beat 9.
 Think: find the one piece of the story that carries the payoff, start it moving in beat 2 on the hook's picture, and
 leave it unfinished on screen until the second half while the smaller steps race past it.
+
+## 6. map_experiment: tell what the simulation reveals, not a roll call of results (24 Dec 2026)
+Seen in: v-20261211-13 (balance on the capital, stayed 50.9%): one country, one offset, per beat ("Russia's balance
+point sits {bal_offset_russia} from Moscow." · "The United States falls {dir}. Washington is {offset} off."), and
+v-20261225-12 (story editor, 6.1 before), "Which country rolls the farthest down a hill?": Italy, Australia, Chile,
+the giants, Egypt, each one closed line with its distance, any two swappable, and one line the run never did ("Egypt
+... flips once and sticks": in the simulation it turns 38° and slides 4.5 m). The run's own numbers held the story:
+8 of the 12 never roll at all and only slide, Egypt is far rounder than the giants yet slides on a square's flat side,
+and China keeps turning 12 s longer than anyone and still loses to Zimbabwe, the roundest. Rewritten as one push
+followed down the hill: most can't roll → the thinnest sledges past the biggest → because size doesn't roll → even a
+round square fails → who really rolls → the longest roller loses to the roundest.
+Think: before writing, read the simulation's per-country results (turns, stop time, distance; `renderer/physics/sim.py`
+track) and ask what they reveal that nobody expected; build the middle on that cause, each line needing the one before,
+and never narrate a motion the run doesn't show.

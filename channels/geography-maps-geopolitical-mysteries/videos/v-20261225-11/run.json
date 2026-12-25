@@ -1,0 +1,365 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:20:52.493345+00:00",
+    "finishedAt": "2026-12-24T23:20:52.493345+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:25:38.416785+00:00",
+    "finishedAt": "2026-12-24T23:25:38.416785+00:00",
+    "notes": [
+      "beat 'hook'.params.things[1] contains a typed number; use a placeholder: 'the 1494 line'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:25:42.722663+00:00",
+    "finishedAt": "2026-12-24T23:25:42.722663+00:00",
+    "notes": [
+      "beat 'drawn'.params.layers[5].stops[0].fig contains a typed number; use a placeholder: 'y1'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:25:46.917702+00:00",
+    "finishedAt": "2026-12-24T23:25:46.917702+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:29:06.807401+00:00",
+    "finishedAt": "2026-12-24T23:29:06.807401+00:00",
+    "notes": [
+      "beat 'bigger': moment at 'far' is not one of this beat's events (name the word in `events` first)",
+      "the picture shows figures the voice never says (drawn {fact2}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 0 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:29:23.589292+00:00",
+    "finishedAt": "2026-12-24T23:29:23.589292+00:00",
+    "notes": [
+      "beat 'push': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:29:38.732506+00:00",
+    "finishedAt": "2026-12-24T23:29:38.732506+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "warning: beat 'drawn' runs 5.3 s with 4.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:30:07.965579+00:00",
+    "finishedAt": "2026-12-24T23:30:07.965579+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:30:26.194163+00:00",
+    "finishedAt": "2026-12-24T23:30:26.194163+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:32:53.841954+00:00",
+    "finishedAt": "2026-12-24T23:32:53.841954+00:00",
+    "notes": [
+      "Topic verify item not met: 'The line's longitude is an approximation (the league's length was never fixed): say so on screen'. The 1494 line is drawn at an exact 46.6 W (hook, bigger, coast, loop geo.tline) and nothing on screen says it is approximate (searched every layer text: BRAZIL, SPAIN'S SIDE, CAPE VERDE, CABRAL, ONE KING, SAO PAULO, CUIABA, MADRID, KEPT). Sources agree the line was never surveyed (cartographers could not measure longitude; ~46 30' W is a modern estimate). Fix: add a small on-map tag on the line where it first drops in (hook 'allowed', and again in bigger), e.g. 'LINE APPROXIMATE' or 'ROUGHLY HERE'; no script line needs to change."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:33:32.658820+00:00",
+    "finishedAt": "2026-12-24T23:33:32.658820+00:00",
+    "notes": [
+      "Re-review: 'LINE APPROXIMATE' note now on hook (from 'allowed'), bigger, coast, loop, meeting the verify item. Facts confirmed: 1494 + 370 leagues on UNESCO page; 1750 Treaty of Madrid on Encyclopedia.com (Gale); Iberian union, bandeirantes slave hunters past the line, Mato Grosso gold 1718-36, most of Brazil west of the line, uti possidetis on LoC country study; John II 100->370 leagues and Cabral 1500 by search (World History Encyclopedia, ANU Press, EBSCO). Neutral historic treaty story, no claims needed; disclaimer ends description. Notes: 'thin sliver' is hyperbole (~23% of Brazil east of 46.6W); 1761 annulment/1777 restoration omitted as simplification."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:39:01.680782+00:00",
+    "finishedAt": "2026-12-24T23:41:13.100924+00:00",
+    "notes": [
+      "fingerprint: 8de0385008b6cc4b.124c3f2f6feb614f",
+      "1.9 s with nothing new on screen in beat 'drawn' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:43:17.603226+00:00",
+    "finishedAt": "2026-12-24T23:45:20.366206+00:00",
+    "notes": [
+      "fingerprint: 5879320754d9ebef.124c3f2f6feb614f",
+      "1.9 s with nothing new on screen in beat 'drawn' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-24T23:46:59.023899+00:00",
+    "finishedAt": "2026-12-24T23:50:53.202351+00:00",
+    "notes": [
+      "fingerprint: 9daaeb52c4792d3b.124c3f2f6feb614f",
+      "text '?' at 2.9 s runs outside the frame",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-24T23:53:06.433738+00:00",
+    "finishedAt": "2026-12-24T23:55:46.337653+00:00",
+    "notes": [
+      "fingerprint: 85c31e9c76412c46.124c3f2f6feb614f",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T00:15:05.970975+00:00",
+    "finishedAt": "2026-12-25T00:17:58.595215+00:00",
+    "notes": [
+      "fingerprint: 520fa12710d4c88b.955527047ae3ff42",
+      "text 'BRAZIL' at 2.9 s runs outside the frame",
+      "text '?' at 2.9 s runs outside the frame",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:18:23.897743+00:00",
+    "finishedAt": "2026-12-25T00:21:11.471036+00:00",
+    "notes": [
+      "fingerprint: fa0421b1e4fa26f9.955527047ae3ff42",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:24:52.906413+00:00",
+    "finishedAt": "2026-12-25T00:27:47.052851+00:00",
+    "notes": [
+      "fingerprint: 7c095327db1b0f56.db358999e249cdca",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:28:35.189962+00:00",
+    "finishedAt": "2026-12-25T00:31:46.222899+00:00",
+    "notes": [
+      "fingerprint: 08ac455d3d06d087.db9b4adbeea2ced9",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:33:07.139697+00:00",
+    "finishedAt": "2026-12-25T00:36:08.531404+00:00",
+    "notes": [
+      "fingerprint: 03f7792c112439d2.2b57dc2a6fbb3e31",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:36:57.877762+00:00",
+    "finishedAt": "2026-12-25T00:40:19.293906+00:00",
+    "notes": [
+      "fingerprint: 7c8fb57468d70237.869a6faabcb09577",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:41:20.617625+00:00",
+    "finishedAt": "2026-12-25T00:44:48.183680+00:00",
+    "notes": [
+      "fingerprint: 7b0c9b5a4729a212.869a6faabcb09577",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:48:51.953402+00:00",
+    "finishedAt": "2026-12-25T00:52:59.789242+00:00",
+    "notes": [
+      "fingerprint: e8200785ee824639.869a6faabcb09577",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-25T00:53:37.115134+00:00",
+    "finishedAt": "2026-12-25T00:53:37.115134+00:00",
+    "notes": [
+      "Reworked all 11 beats over 6 rounds (mean 4.9 to 6.7): map-reader off the action, big envoys/king/crown/ship, the treaty line itself slides west in push and border, dropping crown and treaties, walking bandeirantes, flying coins. Still basic: west, towns, madrid."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T01:00:43.598372+00:00",
+    "finishedAt": "2026-12-25T01:00:43.598372+00:00",
+    "notes": [
+      "[scene] hook 0.00s (6c): frame 0 is not the flash-forward of first_ten.flash_from 'west'. It is the hook's own calm map: Brazil grey and unnamed (BRAZIL pops in only at 0.5 s), a medium ?, nothing mid-action. Build about 1 s in Hook.tsx of the bandeirantes column already crossing the gold line deep into the pale west, close and big, with Brazil and the line named, then start the hook's shot. Do not show the 1750 result. The loop must still lead into it. (story.json frame0 describes the hook picture and contradicts flash_from; the director should follow flash_from.)",
+      "[scene] push 3.8-4.6s (20-21s in video): the CAPE VERDE pin label is cut off by the right edge ('APE VERDE', 'PE VERDE') and sits under the right-hand buttons. Move the Cape Verde pin and label inside the frame, left of the button zone.",
+      "[minor] bigger 4.3-5.3s: the NOT PORTUGAL'S fill lights the whole continent west of the line, not just Brazil's west, so 'most of Brazil' reads less clearly.",
+      "[minor] madrid 4.0s: KEPT stamp is clipped at the left edge for a moment before the camera settles; the end frame is crowded (two envoys, MADRID, SIGNED and KEPT in one small area).",
+      "[minor] coast: the strips flag 16% of the frame popping in and then sitting still; king: the crown sits still after it lands; west and towns: the doers are small on the wide map (as animation.json says)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T01:05:02.937926+00:00",
+    "finishedAt": "2026-12-25T01:08:35.384634+00:00",
+    "notes": [
+      "fingerprint: 2f3d95f4b166e080.55c0fd27fd207edb",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T01:11:22.146453+00:00",
+    "finishedAt": "2026-12-25T01:11:22.146453+00:00",
+    "notes": [
+      "[scene] hook 0.00-0.50s (re-check of round 1's frame-0 problem): the flash-forward draws EraScene with LOOKS.west but without West.tsx's own extra, so the bandeirantes are missing. Frame 0 shows an empty trail, a fort, an empty gold ring and the CAPTIVES tag, with nobody marching and nothing big happening, so the oddity is still not the biggest thing on screen. Render the west beat's own component (or its column of bandeirantes) at that frame, big and mid-stride past the gold line into the pale west.",
+      "[scene] push 3.8-4.4s (about 20 s; re-check of round 1's cut-off problem): the redrawn strip still shows the CAPE VERDE label cut by the right edge ('PE VERDE', 'E VERDE') and under the right-hand buttons. The camera ease to [-30,5] on 'cape' doesn't arrive before the beat ends. Push.tsx is unchanged since 00:33. Either move the label and pin well inside the frame at the camera's position on 'cape' (e.g. label to the west of the king), or start the camera move earlier (on 'west') so it settles by 'Cape'.",
+      "[minor] hook 0.77s: the strips flag a camera jump at the cut from the flash to the hook's shot; that is the intended cut, fine as long as the white flash covers it."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T01:13:57.586266+00:00",
+    "finishedAt": "2026-12-25T01:16:55.380641+00:00",
+    "notes": [
+      "fingerprint: 7f394d9322d3ab32.b23b98f81ca7eaab",
+      "46 s, paper/explorer (preview only)",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T01:17:56.563301+00:00",
+    "finishedAt": "2026-12-25T01:17:56.563301+00:00",
+    "notes": [
+      "Round 3: frame 0 now flashes forward to the west beat, with the bandeirantes party mid-march past the gold line, BRAZIL named and a white flash cutting to the hook at 0.7 s. The CAPE VERDE label is inside the frame. Directed map shots throughout, beat 2 keeps the hook's picture, the loop returns to the hook's shot, and code checks and audio are clean.",
+      "[minor] push 3.8-4.4s: the CAPE VERDE label now sits behind the king's body ('CA..ERDE'); the caption says it, but next time keep labels clear of characters.",
+      "[minor] hook 0.00s: the bandeirantes in the flash are small, near the left edge (about a tenth of the frame's height); bigger and more central would hit harder.",
+      "[minor] bigger 4.3s: the NOT PORTUGAL'S fill lights the whole continent west of the line rather than only Brazil's west.",
+      "[minor] madrid 4.0s: the KEPT stamp is briefly clipped at the left edge and the end frame is crowded. Coast: the ship pops in and then sits still. King: the crown sits still after landing. West and towns: the people and things acting are small on the wide map.",
+      "fingerprint: 7f394d9322d3ab32.b23b98f81ca7eaab"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T01:18:39.651314+00:00",
+    "finishedAt": "2026-12-25T01:26:04.614248+00:00",
+    "notes": [
+      "46 s, paper/explorer, peak -1.0 dB, mean -17.7 dB",
+      "note: the payoff 'border' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the first figure appears at 9.4 s; one by 9 s",
+      "note: the turn starts at 50% of the video; between 50% and 85%",
+      "warning: integrated loudness -16.1 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-25T01:28:23.878183+00:00",
+    "finishedAt": "2026-12-25T01:28:23.878183+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
