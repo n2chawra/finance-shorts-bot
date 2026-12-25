@@ -579,6 +579,13 @@ scale tools, overlays, look morph). Still open:
    `lead`/`trail` + shifts, `tender` + `tenderYaw`, `smoke`, `steam`, `f`, `headlight`, `number` (a params.fig string), `highlight` +
    `hot`), `CurvedTrack` (rails, instanced ties, ballast on an arc; floor at `TRACK.base`), `bigBoyOnTrack(s, radius, side)` (spread
    it onto `BigBoy`), `bigBoyPoint`, `bigBoyWorld`, `trackPose`, `trackPoint`, `BB`, `TRACK`. Not in `index.ts`: import the file.
+8q2. **Big Boy route and steam pipe** — `BigBoyRoute.tsx` (2026-12-25, for v-20261225-21; additive, reads `BigBoy.tsx`): `ROUTE` /
+   `Route` (straights and arcs in a row), `routePose`, `routePoint`, `bigBoyOnRoute(s, route)` (`bigBoyOnTrack` on such a line, so the
+   front engine swings as it runs from a straight into a curve or through a reverse curve), `RouteTrack` (a `CurvedTrack` per segment,
+   `glowSeg(i)`), `Follow` (holds a placed locomotive at the origin and moves the world under it: a tracking shot with fixed anchors),
+   `pipeEnds(swing, side)` and `SteamPipe` (boiler to front cylinder: a two-piece ball joint on the boiler end with `ball` glow and `open`
+   glass socket, a slip sleeve on the chest end, `flow` steam dots; or `rigid` + `crack`, a straight pipe that bends, breaks off and
+   blows red), `ShoulderGhost` (a glass ball-and-socket shoulder, `turn`, `k`), `Rod`. Not in `index.ts`. Illustrations, not to scale.
 8r2. **Raptor** — `Raptor.tsx` (2026-12-25, for v-20261225-22): rocket engines in metres, nozzle exit centre at the origin, standing
    along +y, +z toward the camera (cutaways open the +z half). `RaptorEngine` (full-flow staged combustion, ~3.2 m tall, 1.3 m bell:
    methane turbopump and fuel-rich preburner at -x, oxygen turbopump and oxygen-rich preburner at +x, each pump on its own shaft with
