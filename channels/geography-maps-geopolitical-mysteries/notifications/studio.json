@@ -4,22 +4,29 @@
       "key": "allow-cia-youtube",
       "severity": "info",
       "title": "Allow www.cia.gov and YouTube's image host for fuller checks",
-      "detail": "The fact reviewer confirmed the Factbook values by search because www.cia.gov is blocked, and the thumbnail reference sheet couldn't run because www.youtube.com and i.ytimg.com are blocked. Nothing is stopped by this now.",
+      "detail": "The thumbnail reference sheet couldn't run because www.youtube.com and i.ytimg.com are blocked, so the three covers were designed without seeing the topic's most viewed videos. www.cia.gov was blocked in the last run. Nothing is stopped by this now.",
       "fix": "1. In claude.ai/code, open the environment used by the geography routines -> Network access. 2. Allow www.cia.gov, www.youtube.com and i.ytimg.com (or full access)."
     },
     {
-      "key": "thumbs-l-20261224-11",
+      "key": "thumbs-l-20261225-11",
       "severity": "info",
-      "title": "Check the thumbnail of L-20261224-11 (too low, deleted)",
-      "detail": "Studio picked B ('Even Nepal sinks': Nepal's tower with its flag going under at the red floor line, a snowy peak behind, 8/10); QA agreed. A 'Last one dry' (the survivor's map in gold with a question mark, 7), C 'America deleted' (the US flag half under water, 7). No reference sheet could run (YouTube is blocked here).",
-      "fix": "1. On the dashboard open L-20261224-11 and use 'Pick the thumbnail' if you prefer another. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+      "title": "Check the thumbnail of L-20261225-11 (sized by land borders)",
+      "detail": "Studio picked A ('Where's Australia?': a dark Australia-shaped hole with a question mark in a bright sea, 9/10); QA agreed. B 'Canada collapses' (Canada tiny inside its real outline, 7), C 'Who's bigger?' (China against Russia, 7).",
+      "fix": "1. On the dashboard open L-20261225-11 and use 'Pick the thumbnail' if you prefer another. 2. After it is published you can A/B them in YouTube Studio's Test & Compare: thumbnail.png, thumbnail-b.png, thumbnail-c.png."
+    },
+    {
+      "key": "related-l-20261225-11",
+      "severity": "info",
+      "title": "Link the new long video from three Shorts",
+      "detail": "Long views come almost only from related videos. These published Shorts are on the same subject (borders, who has them): 'Why is the US–Canada border a ruler-straight line?' (v-20261210-11), 'Erase two borders: would Russia lose its crown?' (v-20261205-12), 'What is Australia's 5,614 km fence keeping out?' (v-20261125-11).",
+      "fix": "1. Once L-20261225-11 is public, open each of the three Shorts in YouTube Studio. 2. Related video -> pick 'The World If Every Country Was Sized By Its Land Borders'. (The API can't set it.)"
     },
     {
       "key": "related-l-20261224-11",
       "severity": "info",
-      "title": "Link the new long video from three Shorts",
-      "detail": "Long views come almost only from related videos. These published Shorts are on the same subject (heights, sea level, who survives): 'Every continent's highest peak, side by side' (v-20261210-12), 'If Earth stopped spinning, would your country survive?' (v-20261206-12), 'Why is there a hole in the Sahara below sea level?' (v-20261201-11).",
-      "fix": "1. Once L-20261224-11 is public, open each of the three Shorts in YouTube Studio. 2. Related video -> pick 'If Your Country Is Too Low, It's Deleted. Only 1 Survives'. (The API can't set it.)"
+      "title": "Link L-20261224-11 from three Shorts (from the last run)",
+      "detail": "'Every continent's highest peak, side by side' (v-20261210-12), 'If Earth stopped spinning, would your country survive?' (v-20261206-12), 'Why is there a hole in the Sahara below sea level?' (v-20261201-11).",
+      "fix": "1. Once L-20261224-11 is public, open each of the three Shorts in YouTube Studio. 2. Related video -> pick 'If Your Country Is Too Low, It's Deleted. Only 1 Survives'."
     }
   ]
 }

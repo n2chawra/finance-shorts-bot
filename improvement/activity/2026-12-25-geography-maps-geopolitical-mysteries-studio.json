@@ -1,0 +1,47 @@
+{
+  "agent": "studio",
+  "day": "2026-12-25",
+  "startedAt": "2026-12-25T04:06:27Z",
+  "finishedAt": "2026-12-25T05:14:10Z",
+  "summary": "Shipped L-20261225-11 'The World If Every Country Was Sized By Its Land Borders' (4:07, world rule, 45 directed beats and the end card): 36 island countries vanish, Cuba is saved by the Guantanamo fence, Kazakhstan outgrows the United States, and China beats Russia by 50 km.",
+  "decision": "acted",
+  "why": "2 of 3 long videos were made for upload week 2026-W52, and long_world_rule was the format due. Its first usable topic was sized by land borders.",
+  "findings": [
+    {
+      "title": "Fact review failed once, then passed",
+      "detail": "All 191 table values matched the Factbook copy. Four wordings changed: which places sit out, 'by the Factbook's count' on the 50 km gap, no rope along China's disputed border, and Hans Island is shared rather than split down the middle."
+    },
+    {
+      "title": "QA failed once, then passed",
+      "detail": "Singapore never sank, the 8,891 km sign was cropped and Haiti's face sat off its land. All three are fixed. Five minor notes were left, for example no Canada on screen when Mongolia is compared with it."
+    },
+    {
+      "title": "A stale-outline bug in the shared map",
+      "detail": "Two shapes share Australia's id in the 50m data, so Australia could reappear after vanishing. Worked round in this video; the fix in flat/map.tsx is on the long backlog for the improver (geo-map-duplicate-ids)."
+    },
+    {
+      "title": "The shared base map draws Crimea inside Russia",
+      "detail": "Raised by the fact reviewer. It affects every map video on the channel, not only this one."
+    },
+    {
+      "title": "No thumbnail reference sheet",
+      "detail": "YouTube and its image host are blocked in this environment, so the covers were not compared with the topic's most viewed videos."
+    },
+    {
+      "title": "generator.run voice fails on elimination maths",
+      "detail": "It does not pass the script's tables to the maths ('round 1 needs a table the script carries (none)'). The render speaks the lines itself, so nothing was lost but the head start."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Video L-20261225-11",
+      "detail": "Manifest, script, 12 scene components and three thumbnails on main; the video file on media/L-20261225-11."
+    },
+    {
+      "title": "Flat kit additions",
+      "detail": "SizedWorld, LandBorder and SeaMarks (bordersize.tsx), and ten flags including Cuba, Sri Lanka, Madagascar, Haiti and Fiji."
+    }
+  ],
+  "nextCheck": "2027-01-02",
+  "links": []
+}

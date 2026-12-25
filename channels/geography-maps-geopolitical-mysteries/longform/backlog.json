@@ -285,6 +285,17 @@
       "priority": "low",
       "found": "2026-12-24",
       "status": "open"
+    },
+    {
+      "id": "geo-map-duplicate-ids",
+      "kind": "idea",
+      "title": "WorldMap at 50m can leave a stale Australia on screen",
+      "detail": "Found on L-20261225-11: the 50m country data has two shapes under Australia's id, and flat/map.tsx keys its paths by c.id, so when a beat drawn at 50m is followed by one at 110m React keeps the old outline (Australia came back after it had vanished, in the wrong place). Worked round in that video by giving WorldMap a key per beat and country set. Improver: key the paths by id plus name in map.tsx. Also from the fact review: the shared base map draws Crimea inside Russia, which a channel that never draws one side's border as the map should decide on.",
+      "where": "scene",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-25",
+      "status": "open"
     }
   ]
 }
