@@ -1,0 +1,1296 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52419,
+ "story": "inside_procedure",
+ "shape": "the-passenger",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "cinematic",
+  "key": "A",
+  "bpm": 90,
+  "look": {
+   "stage": "night",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "65-75",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Did you picture it going in through the wrist?",
+ "feed_id": "2026-12-24-heart-stent",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "length of the procedure, low, minutes",
+   "value": 30,
+   "unit": "count",
+   "as_of": "2022-10-04",
+   "source": "NHS",
+   "url": "https://www.nhs.uk/tests-and-treatments/coronary-angioplasty/"
+  },
+  {
+   "label": "length of the procedure, high, hours",
+   "value": 2,
+   "unit": "count",
+   "as_of": "2022-10-04",
+   "source": "NHS",
+   "url": "https://www.nhs.uk/tests-and-treatments/coronary-angioplasty/"
+  }
+ ],
+ "maths": [],
+ "share": "So when someone in your family gets a stent, you'll know a little mesh climbed all the way to their heart.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.8,
+  "words": "Heart artery opened *awake*",
+  "tag": "Heart stent",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "9roBujK9-nA",
+    "views": 19000000,
+    "what": "a 3D animation of a stent opening inside an artery"
+   }
+  ],
+  "pattern": "the reference shows a stent opening in a generic artery; ours shows the folded mesh stopped at a yellow pinch on the glass heart"
+ },
+ "narrator": "af_heart",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Doctors open a blocked heart artery while you lie awake,",
+   "events": {
+    "heart": {
+     "word": "heart"
+    },
+    "awake": {
+     "word": "awake"
+    },
+    "doctors": {
+     "word": "Doctors"
+    },
+    "blocked": {
+     "word": "blocked"
+    },
+    "artery": {
+     "word": "artery"
+    },
+    "lie": {
+     "word": "lie"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "on the surface of the glass heart, one red artery pinched to a thread by a yellow fatty lump, a folded silver mesh stopping at the pinch"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pinch"
+     },
+     {
+      "at": "heart",
+      "size": "medium",
+      "on": "heart"
+     },
+     {
+      "at": "awake",
+      "size": "medium",
+      "on": "pinch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "doctors",
+      "what": "the folded mesh slides the last stretch up the artery to the pinch"
+     },
+     {
+      "at": "blocked",
+      "what": "the pinch glows yellow, red cells piling up in front of it"
+     },
+     {
+      "at": "heart",
+      "what": "the camera eases back: the whole glass heart beating, the thin artery on its front"
+     },
+     {
+      "at": "artery",
+      "what": "the narrowed front artery lights red from top to bottom"
+     },
+     {
+      "at": "lie",
+      "what": "the heart gives a hard beat, the starved patch below the lump flickering"
+     },
+     {
+      "at": "awake",
+      "what": "the camera settles back on the pinch, the BLOCKED label still on it, the patch below it dim"
+     }
+    ],
+    "things": [
+     "glass heart",
+     "coronary artery",
+     "fatty lump",
+     "folded stent",
+     "red cells"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "A folded mesh slides up a heart artery to a yellow pinch where red cells are piling up."
+   }
+  },
+  {
+   "id": "wrist",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "and they get in at your wrist, with a tool that leaves before you do.",
+   "events": {
+    "opening": {
+     "word": "tool"
+    },
+    "way": {
+     "word": "get"
+    },
+    "wrist": {
+     "word": "wrist"
+    },
+    "leaves": {
+     "word": "leaves"
+    },
+    "before": {
+     "word": "before"
+    },
+    "they": {
+     "word": "they"
+    }
+   },
+   "params": {
+    "component": "Wrist",
+    "place": [
+     "the glass wrist up close, the red artery under the skin, a thin tube going in, with a glowing inset of the blocked heart kept above the wrist"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "forearm"
+     },
+     {
+      "at": "wrist",
+      "size": "close",
+      "on": "wrist"
+     }
+    ],
+    "moments": [
+     {
+      "at": "they",
+      "what": "the camera dives down the glass arm to the wrist, the red artery under the skin"
+     },
+     {
+      "at": "way",
+      "what": "a WRIST ARTERY label writes on at the wrist"
+     },
+     {
+      "at": "opening",
+      "what": "the tube's tip glides into the artery, red cells streaming past it"
+     },
+     {
+      "at": "wrist",
+      "what": "a thin flexible tube slips through the skin into the red artery"
+     },
+     {
+      "at": "leaves",
+      "what": "a faint ghost of the tube slides back out of the wrist and fades: it will leave"
+     },
+     {
+      "at": "before",
+      "what": "the real tube runs on up the artery toward the elbow"
+     }
+    ],
+    "things": [
+     "glass wrist",
+     "radial artery",
+     "thin tube",
+     "red cells",
+     "inset of the blocked heart"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "A thin tube slips through the glass skin of the wrist into the red artery under it."
+   }
+  },
+  {
+   "id": "trouble",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your heart muscle feeds on blood from its own small arteries,",
+   "events": {
+    "arteries": {
+     "word": "arteries"
+    },
+    "muscle": {
+     "word": "muscle"
+    },
+    "flow": {
+     "word": "blood"
+    },
+    "own": {
+     "word": "own"
+    }
+   },
+   "params": {
+    "component": "Feed",
+    "place": [
+     "the front of the beating glass heart, its arteries branching over it like red roots"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "heart"
+     },
+     {
+      "at": "own",
+      "size": "close",
+      "on": "coronary"
+     }
+    ],
+    "moments": [
+     {
+      "at": "muscle",
+      "what": "the heart squeezes, its muscle glowing warm pink"
+     },
+     {
+      "at": "flow",
+      "what": "the bright red flow pulses into the arteries on its surface"
+     },
+     {
+      "at": "arteries",
+      "what": "the camera slides along one artery as the red flow runs down it"
+     },
+     {
+      "at": "own",
+      "what": "a label writes on along the front artery: the heart's own arteries"
+     }
+    ],
+    "things": [
+     "glass heart",
+     "coronary arteries",
+     "bright red flow"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The bright red flow pulses into the arteries on the heart's surface and flows down them into the muscle."
+   }
+  },
+  {
+   "id": "narrow",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and in one of them fatty buildup has squeezed the way to a crack,",
+   "events": {
+    "crack": {
+     "word": "crack"
+    },
+    "one": {
+     "word": "one"
+    },
+    "fatty": {
+     "word": "fatty"
+    },
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Narrow",
+    "place": [
+     "inside the artery, cut open lengthwise: its wall, the yellow fatty buildup bulging in"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "inside"
+     },
+     {
+      "at": "crack",
+      "size": "close",
+      "on": "plaque"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "the artery is cut open lengthwise, its red wall and the red flow running through"
+     },
+     {
+      "at": "fatty",
+      "what": "a yellow lump of buildup swells out of the wall"
+     },
+     {
+      "at": "squeezed",
+      "what": "the lump closes in from both sides"
+     },
+     {
+      "at": "crack",
+      "what": "only a thin crack of the red flow gets past, cells jamming at it"
+     },
+     {
+      "at": "way",
+      "what": "the red flow slows and red cells bunch up in front of the lump"
+     }
+    ],
+    "things": [
+     "artery cut open",
+     "artery wall",
+     "fatty buildup",
+     "red cells"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "A yellow fatty lump swells from the artery wall and squeezes the red flow stream down to a crack."
+   }
+  },
+  {
+   "id": "dim",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "so the muscle past it starves. How do you get there without opening the chest?",
+   "events": {
+    "starves": {
+     "word": "starves"
+    },
+    "muscle": {
+     "word": "muscle"
+    },
+    "chest": {
+     "word": "chest"
+    },
+    "how": {
+     "word": "How"
+    },
+    "without": {
+     "word": "without"
+    },
+    "there": {
+     "word": "there"
+    }
+   },
+   "params": {
+    "component": "Dim",
+    "place": [
+     "the glass heart, the patch of muscle below the narrowing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "heart"
+     },
+     {
+      "at": "starves",
+      "size": "close",
+      "on": "patch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "muscle",
+      "what": "the patch of heart muscle past the narrowing turns dull grey-blue"
+     },
+     {
+      "at": "starves",
+      "what": "it flickers weaker with each beat while the rest glows pink"
+     },
+     {
+      "at": "how",
+      "what": "a gold question mark rises over the pinch"
+     },
+     {
+      "at": "without",
+      "what": "the closed rib cage glows on over the heart"
+     },
+     {
+      "at": "chest",
+      "what": "the camera eases back: the ribs stay closed over the beating heart"
+     },
+     {
+      "at": "there",
+      "what": "a faint gold line traces from the heart up over the arch toward the arm: the way in"
+     }
+    ],
+    "things": [
+     "glass heart",
+     "dim muscle patch",
+     "narrowed artery"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The patch of heart muscle beyond the narrowing turns dull blue while the rest of the heart glows pink."
+   }
+  },
+  {
+   "id": "climb",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The tube climbs from your wrist, up your arm, past your shoulder,",
+   "events": {
+    "shoulder": {
+     "word": "shoulder"
+    },
+    "tube": {
+     "word": "tube"
+    },
+    "climbs": {
+     "word": "climbs"
+    },
+    "arm": {
+     "word": "arm"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Climb",
+    "place": [
+     "the whole glass arm and chest, the artery glowing as a red line from wrist to chest"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "body"
+     },
+     {
+      "at": "arm",
+      "size": "medium",
+      "on": "shoulder"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tube",
+      "what": "a gold dot marks the tube's tip at the wrist"
+     },
+     {
+      "at": "climbs",
+      "what": "the tip runs up the artery inside the forearm, a gold trail behind it"
+     },
+     {
+      "at": "arm",
+      "what": "it passes the elbow"
+     },
+     {
+      "at": "shoulder",
+      "what": "the camera follows it over the shoulder"
+     },
+     {
+      "at": "up",
+      "what": "the forearm label writes on as the tip passes it"
+     }
+    ],
+    "things": [
+     "glass arm",
+     "arm artery",
+     "tube tip",
+     "gold trail"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The tube's gold tip runs up the artery inside the glass arm from wrist to shoulder, a trail behind it."
+   }
+  },
+  {
+   "id": "aorta",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and down the body's main artery to where the heart's own arteries begin.",
+   "events": {
+    "spot": {
+     "word": "where"
+    },
+    "down": {
+     "word": "down"
+    },
+    "main": {
+     "word": "main"
+    },
+    "begin": {
+     "word": "begin"
+    },
+    "own": {
+     "word": "own",
+     "nth": 1
+    }
+   },
+   "params": {
+    "component": "Aorta",
+    "place": [
+     "the big arch of the aorta above the heart, the tube curving through it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "arch"
+     },
+     {
+      "at": "spot",
+      "size": "close",
+      "on": "root"
+     }
+    ],
+    "moments": [
+     {
+      "at": "down",
+      "what": "the tube tip curves over the arch of the main artery"
+     },
+     {
+      "at": "main",
+      "what": "the arch lights red, the red flow surging through it with each beat"
+     },
+     {
+      "at": "spot",
+      "what": "the tip drops to the root just above the heart"
+     },
+     {
+      "at": "begin",
+      "what": "it hooks into the small opening of one heart artery"
+     },
+     {
+      "at": "own",
+      "what": "the heart's own arteries light up red at the root"
+     }
+    ],
+    "things": [
+     "aorta arch",
+     "tube",
+     "heart",
+     "coronary opening"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The tube curves over the arch of the main artery and its tip hooks into the opening of a heart artery."
+   }
+  },
+  {
+   "id": "see",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But how do they steer? Dye shoots from the tube,",
+   "events": {
+    "dye": {
+     "word": "Dye"
+    },
+    "steer": {
+     "word": "steer"
+    },
+    "tube": {
+     "word": "tube"
+    }
+   },
+   "params": {
+    "component": "Dye",
+    "place": [
+     "the heart seen as a live X-ray: grey-blue, the tube a bright line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "xray"
+     },
+     {
+      "at": "dye",
+      "size": "medium",
+      "on": "xray"
+     }
+    ],
+    "moments": [
+     {
+      "at": "steer",
+      "what": "the picture turns to a grey-blue X-ray, only the tube a bright line"
+     },
+     {
+      "at": "dye",
+      "what": "a puff of dye shoots from the tube's tip"
+     },
+     {
+      "at": "tube",
+      "what": "the dye runs out along the arteries, drawing them white"
+     }
+    ],
+    "things": [
+     "X-ray heart",
+     "tube",
+     "dye"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "Dye shoots out of the tube's tip and runs down the heart arteries, drawing them white on the X-ray."
+   }
+  },
+  {
+   "id": "map",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and on a live X-ray every artery lights up white, except one pinch.",
+   "events": {
+    "pinch": {
+     "word": "pinch"
+    },
+    "live": {
+     "word": "live"
+    },
+    "every": {
+     "word": "every"
+    },
+    "except": {
+     "word": "except"
+    },
+    "white": {
+     "word": "white"
+    }
+   },
+   "params": {
+    "component": "Map",
+    "place": [
+     "the X-ray: the white tree of heart arteries, one gap in it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "xray"
+     },
+     {
+      "at": "except",
+      "size": "close",
+      "on": "pinchX"
+     }
+    ],
+    "moments": [
+     {
+      "at": "live",
+      "what": "a monitor frame writes on around the X-ray"
+     },
+     {
+      "at": "every",
+      "what": "the white tree of arteries fills out branch by branch"
+     },
+     {
+      "at": "except",
+      "what": "one branch stays thin"
+     },
+     {
+      "at": "pinch",
+      "what": "a ring writes on round the thin spot in the white line"
+     },
+     {
+      "at": "white",
+      "what": "an ARTERIES label writes on beside the white tree"
+     }
+    ],
+    "things": [
+     "X-ray monitor",
+     "white artery tree",
+     "the pinch"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The dye fills the arteries white on the X-ray monitor, except one branch that stays thin at a pinch."
+   }
+  },
+  {
+   "id": "wire",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Next a thin wire slides through the pinch, and the stent rides along it,",
+   "events": {
+    "stent": {
+     "word": "stent"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "rides": {
+     "word": "rides"
+    },
+    "pinch": {
+     "word": "pinch"
+    }
+   },
+   "params": {
+    "component": "Wire",
+    "place": [
+     "back inside the narrowed artery, cut open, the yellow lump ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "inside"
+     },
+     {
+      "at": "stent",
+      "size": "close",
+      "on": "stent"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wire",
+      "what": "a thin silver wire pokes out of the tube"
+     },
+     {
+      "at": "slides",
+      "what": "it threads through the crack past the lump"
+     },
+     {
+      "at": "stent",
+      "what": "a folded silver mesh tube appears behind it"
+     },
+     {
+      "at": "rides",
+      "what": "the folded mesh slides along the wire into the narrowing"
+     },
+     {
+      "at": "pinch",
+      "what": "the wire's tip comes out past the lump, a WIRE label on it"
+     }
+    ],
+    "things": [
+     "guide wire",
+     "folded stent",
+     "fatty buildup",
+     "artery wall"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "A thin wire threads through the crack, and the folded mesh slides along it into the narrowing."
+   }
+  },
+  {
+   "id": "fold",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "folded tight around a tiny balloon.",
+   "events": {
+    "balloon": {
+     "word": "balloon"
+    },
+    "folded": {
+     "word": "folded"
+    },
+    "around": {
+     "word": "around"
+    }
+   },
+   "params": {
+    "component": "Fold",
+    "place": [
+     "the folded stent seen cut away: the metal mesh crimped on a balloon"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stent"
+     },
+     {
+      "at": "folded",
+      "size": "medium",
+      "on": "stent"
+     }
+    ],
+    "moments": [
+     {
+      "at": "folded",
+      "what": "the mesh shows its zigzag struts crimped tight"
+     },
+     {
+      "at": "balloon",
+      "what": "the mesh turns see-through: the folded balloon inside it lights pale blue"
+     },
+     {
+      "at": "around",
+      "what": "the camera starts closing in on the mesh, the FOLDED MESH label writing on"
+     }
+    ],
+    "things": [
+     "folded stent",
+     "zigzag struts",
+     "folded balloon"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The mesh turns see-through to show a folded balloon inside it."
+   }
+  },
+  {
+   "id": "inflate",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Then the balloon swells, and it's the balloon, not the stent, that squashes the buildup into the wall,",
+   "events": {
+    "squashes": {
+     "word": "squashes"
+    },
+    "swells": {
+     "word": "swells"
+    },
+    "balloon": {
+     "word": "balloon",
+     "nth": 2
+    },
+    "not": {
+     "word": "not"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "buildup": {
+     "word": "buildup"
+    }
+   },
+   "params": {
+    "component": "Inflate",
+    "place": [
+     "inside the narrowing, cut open, the balloon in the middle"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "stent"
+     },
+     {
+      "at": "squashes",
+      "size": "medium",
+      "on": "inside"
+     }
+    ],
+    "moments": [
+     {
+      "at": "swells",
+      "what": "the balloon swells inside the mesh"
+     },
+     {
+      "at": "balloon",
+      "what": "it pushes out against the yellow lump"
+     },
+     {
+      "at": "not",
+      "what": "the mesh flashes gold as it is opened"
+     },
+     {
+      "at": "squashes",
+      "what": "the lump squashes flat into the wall"
+     },
+     {
+      "at": "wall",
+      "what": "the artery is round again around the open mesh"
+     },
+     {
+      "at": "buildup",
+      "what": "the yellow lump spreads thin along the wall, a SQUASHED label writing on"
+     }
+    ],
+    "things": [
+     "balloon",
+     "opening stent",
+     "fatty buildup",
+     "artery wall"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The balloon swells, opens the mesh and squashes the yellow lump flat into the artery wall."
+   }
+  },
+  {
+   "id": "stays",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "then it goes flat and slides out. So what keeps the artery open? The mesh stays, for good.",
+   "events": {
+    "mesh": {
+     "word": "mesh"
+    },
+    "good": {
+     "word": "good"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "artery": {
+     "word": "artery"
+    }
+   },
+   "params": {
+    "component": "Stays",
+    "place": [
+     "the opened artery, the open mesh pressed into its wall"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "inside"
+     },
+     {
+      "at": "mesh",
+      "size": "wide",
+      "on": "inside"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flat",
+      "what": "the balloon goes limp"
+     },
+     {
+      "at": "slides",
+      "what": "it slides back out with the wire"
+     },
+     {
+      "at": "mesh",
+      "what": "the open mesh stays, its struts pressed into the wall"
+     },
+     {
+      "at": "keeps",
+      "what": "the red flow rushes through the open artery, cells streaming"
+     },
+     {
+      "at": "good",
+      "what": "the dull patch of muscle beyond lights pink again"
+     },
+     {
+      "at": "artery",
+      "what": "a WIDE OPEN label writes on across the round, open artery"
+     }
+    ],
+    "things": [
+     "open stent",
+     "balloon",
+     "artery wall",
+     "red cells"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The balloon goes limp and slides out; the open mesh stays in the wall and the red flow rushes through again."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "The whole job can take as little as {fact1} minutes, or up to {fact2} hours, and a doctor decides who needs one.",
+   "events": {
+    "little": {
+     "word": "little"
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "awake": {
+     "word": "doctor"
+    },
+    "all": {
+     "word": "whole"
+    },
+    "take": {
+     "word": "take"
+    },
+    "decides": {
+     "word": "decides"
+    },
+    "needs": {
+     "word": "needs"
+    },
+    "up": {
+     "word": "up"
+    },
+    "minutes": {
+     "word": "minutes"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "the glass figure lying on a table, awake, beside a monitor with a clock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "patient"
+     },
+     {
+      "at": "take",
+      "size": "medium",
+      "on": "clock"
+     },
+     {
+      "at": "decides",
+      "size": "medium",
+      "on": "lab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "all",
+      "what": "the heart inside the glass figure's chest beats bright pink, the stent glinting"
+     },
+     {
+      "at": "take",
+      "what": "the clock on the monitor sweeps"
+     },
+     {
+      "at": "little",
+      "what": "it stops at the first figure"
+     },
+     {
+      "at": "up",
+      "what": "the clock hand starts sweeping on round the face"
+     },
+     {
+      "at": "hours",
+      "what": "the second figure writes on under it"
+     },
+     {
+      "at": "awake",
+      "what": "the camera settles back on the figure lying awake, its heart glowing pink in its chest"
+     },
+     {
+      "at": "decides",
+      "what": "the monitor dims and the camera turns round the figure on its table"
+     },
+     {
+      "at": "needs",
+      "what": "the stent in its heart glints gold"
+     },
+     {
+      "at": "minutes",
+      "what": "the swept part of the clock face flashes gold where the hand stopped"
+     }
+    ],
+    "things": [
+     "glass figure on a table",
+     "monitor",
+     "clock",
+     "glowing heart",
+     "stent"
+    ],
+    "fig": {
+     "low": "{fact1}",
+     "high": "{fact2}"
+    },
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "The awake glass figure looks at a monitor where a clock sweeps round to the figure."
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So when someone in your family gets a stent, you'll know a little mesh climbed all the way to their heart.",
+   "events": {
+    "know": {
+     "word": "know"
+    },
+    "family": {
+     "word": "family"
+    },
+    "stent": {
+     "word": "stent"
+    },
+    "climbed": {
+     "word": "climbed"
+    },
+    "heart": {
+     "word": "heart"
+    },
+    "someone": {
+     "word": "someone"
+    },
+    "mesh": {
+     "word": "mesh"
+    },
+    "way": {
+     "word": "way"
+    },
+    "gets": {
+     "word": "gets"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "the whole glass figure standing, its arm artery glowing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pair"
+     },
+     {
+      "at": "know",
+      "size": "medium",
+      "on": "arm"
+     }
+    ],
+    "moments": [
+     {
+      "at": "someone",
+      "what": "a second glass figure starts walking in from the right"
+     },
+     {
+      "at": "family",
+      "what": "it stops beside the first, the same height as family"
+     },
+     {
+      "at": "gets",
+      "what": "the family figure's heart lights up pink inside its glass chest"
+     },
+     {
+      "at": "stent",
+      "what": "a gold glint lights on its heart"
+     },
+     {
+      "at": "know",
+      "what": "the camera moves to the arm"
+     },
+     {
+      "at": "mesh",
+      "what": "a tiny gold mesh lights up at the first figure's wrist"
+     },
+     {
+      "at": "climbed",
+      "what": "a tiny mesh glints and climbs the arm artery"
+     },
+     {
+      "at": "way",
+      "what": "the gold mesh passes the shoulder and turns down toward the chest"
+     },
+     {
+      "at": "heart",
+      "what": "it reaches the heart and lights gold"
+     }
+    ],
+    "things": [
+     "two glass figures",
+     "arm artery",
+     "stent glint"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours",
+    "shows": "A tiny glowing mesh climbs the arm artery of a glass figure toward its heart."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "It all happens while you lie there, wide awake,",
+   "events": {
+    "awake": {
+     "word": "awake"
+    },
+    "happens": {
+     "word": "happens"
+    },
+    "lie": {
+     "word": "lie"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "the glass figure on its table, then down into its heart to the pinch"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "patient"
+     },
+     {
+      "at": "lie",
+      "size": "close",
+      "on": "chestTop",
+      "move": "dive"
+     },
+     {
+      "at": "awake",
+      "size": "close",
+      "on": "pinch",
+      "move": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "happens",
+      "what": "the figure lies back on the table"
+     },
+     {
+      "at": "lie",
+      "what": "the camera dives into its chest"
+     },
+     {
+      "at": "awake",
+      "what": "it lands on the heart artery with the yellow pinch and the folded mesh, as at the start"
+     }
+    ],
+    "things": [
+     "glass figure on a table",
+     "glass heart",
+     "folded stent"
+    ],
+    "fig": {},
+    "ref": "NHS (coronary angioplasty), NHLBI (stents), MedlinePlus (angioplasty and stent placement): a catheter is put into an artery in the wrist, arm or groin under local anaesthetic and guided to the coronary arteries; dye and X-rays show the narrowed part; a wire is passed across it; a balloon carrying a folded mesh stent is inflated, widening the artery and pressing the fatty deposit against the wall; the balloon is deflated and removed, the stent stays permanently; the patient is usually awake; it takes 30 minutes to 2 hours"
+   }
+  }
+ ]
+}
