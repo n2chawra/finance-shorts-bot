@@ -1,12 +1,12 @@
 {
-  "writtenAt": "2026-12-25T07:36:15.619567+00:00",
+  "writtenAt": "2026-12-25T14:03:00.762952+00:00",
   "phase": "steady",
-  "judged": 13,
-  "passed": 3,
-  "hitRate": 0.23,
+  "judged": 14,
+  "passed": 4,
+  "hitRate": 0.29,
   "week": {
-    "judged": 5,
-    "passed": 3
+    "judged": 6,
+    "passed": 4
   },
   "prevWeek": {
     "judged": 8,
@@ -20,13 +20,13 @@
       "kind": "gadget",
       "kindName": "Gadget in your hand",
       "postedAt": "2026-12-25T00:48:16.705Z",
-      "plays": 280,
-      "avgWatchSec": 11.1,
-      "hold3": 0.992,
-      "hold10": 0.434,
-      "endHold": 0.086,
-      "verdict": "waiting",
-      "stage": null,
+      "plays": 1104,
+      "avgWatchSec": 14.0,
+      "hold3": 0.991,
+      "hold10": 0.479,
+      "endHold": 0.087,
+      "verdict": "moving",
+      "stage": "24h",
       "cause": null,
       "predicted": null
     },
@@ -37,11 +37,11 @@
       "kind": "danger_stop",
       "kindName": "Danger stopped in a blink",
       "postedAt": "2026-12-24T03:04:18.251Z",
-      "plays": 1308,
-      "avgWatchSec": 22.7,
+      "plays": 1322,
+      "avgWatchSec": 22.5,
       "hold3": 0.996,
-      "hold10": 0.731,
-      "endHold": 0.223,
+      "hold10": 0.73,
+      "endHold": 0.222,
       "verdict": "moving",
       "stage": "24h",
       "cause": null,
@@ -88,8 +88,8 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "postedAt": "2026-12-23T00:48:34.230Z",
-      "plays": 24,
-      "avgWatchSec": 39.3,
+      "plays": 27,
+      "avgWatchSec": 35.1,
       "hold3": 0.989,
       "hold10": 0.611,
       "endHold": 0.444,
@@ -214,7 +214,7 @@
       "endHold": 0.107,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "opening",
+      "cause": "story",
       "predicted": null
     },
     {
@@ -313,9 +313,19 @@
       "status": "testing",
       "judged": 1,
       "passed": 1,
-      "best": 1308,
+      "best": 1322,
       "restUntil": null,
       "why": "1 of 1 passed 1,000 plays"
+    },
+    {
+      "id": "gadget",
+      "name": "Gadget in your hand",
+      "status": "testing",
+      "judged": 2,
+      "passed": 1,
+      "best": 1104,
+      "restUntil": null,
+      "why": "1 of 2 passed 1,000 plays"
     },
     {
       "id": "old_computer",
@@ -334,16 +344,6 @@
       "judged": 1,
       "passed": 0,
       "best": 352,
-      "restUntil": null,
-      "why": "0 of 1 passed 1,000 plays"
-    },
-    {
-      "id": "gadget",
-      "name": "Gadget in your hand",
-      "status": "testing",
-      "judged": 1,
-      "passed": 0,
-      "best": 324,
       "restUntil": null,
       "why": "0 of 1 passed 1,000 plays"
     },
@@ -399,7 +399,7 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 10.08,
+      "score": 9.85,
       "why": "1 of 3 passed 1,000 plays; reviewer 8/10: A 133-foot steam engine bending in the middle is huge and odd at a glance; like the Blackbird (38K), a big part moves, unlike Paris Metro tyres (216)"
     },
     {
@@ -408,7 +408,7 @@
       "kind": "violent_machine",
       "kindName": "Machine with one violent motion",
       "lane": "proven",
-      "score": 9.24,
+      "score": 8.99,
       "why": "1 of 1 passed 1,000 plays; reviewer 8/10: A laser blasting a falling metal drop to plasma is the ASML mask holder's violence (5.5K) again; keep the hit in frame 0, not the drop falling"
     },
     {
@@ -417,7 +417,7 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 9.35,
+      "score": 9.11,
       "why": "1 of 3 passed 1,000 plays; reviewer 9/10: A famous jet visibly changing shape as it speeds up: the Blackbird's sliding spike (38K) again, with a bigger moving part"
     },
     {
@@ -426,7 +426,7 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 8.39,
+      "score": 8.16,
       "why": "1 of 3 passed 1,000 plays; reviewer 8/10: Fire inside a rocket engine and a name everyone knows, closest to the Blackbird's engine (38K); loses a point if the plumbing diagram comes first"
     },
     {
@@ -435,7 +435,7 @@
       "kind": "violent_machine",
       "kindName": "Machine with one violent motion",
       "lane": "proven",
-      "score": 7.77,
+      "score": 7.53,
       "why": "1 of 1 passed 1,000 plays; reviewer 7/10: Car-sized dies slamming shut and a glowing part pulled out: the ASML mask holder's slam (5.5K) at huge scale; a factory, so slightly less strange"
     },
     {
@@ -444,7 +444,7 @@
       "kind": "danger_stop",
       "kindName": "Danger stopped in a blink",
       "lane": "new",
-      "score": 6.46,
+      "score": 6.2,
       "why": "1 of 1 passed 1,000 plays; reviewer 5/10: A snap that stops danger like SawStop (1.3K), but the switch is small and no hand is at risk in frame 0; an arc flash in the first second would lift it"
     }
   ],
