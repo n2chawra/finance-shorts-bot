@@ -25,6 +25,8 @@ export type Label3DProps = {
   /** text height on screen in output pixels (Shorts: 44+ to pass the layout rule) */
   px?: number;
   align?: "left" | "right" | "center";
+  /** the glow dot's size on the model, in scene units (default 0.12; a metre-scale body scene wants about 0.015) */
+  dot?: number;
 };
 
 const PAD = 28, S = 2; // canvas padding and supersampling
@@ -40,7 +42,7 @@ function measure(text: string, sub: string | undefined, fontPx: number) {
   return { w, h };
 }
 
-export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], text, sub, start = 0, end, color = TECH.cyan, px = 46, align = "left" }) => {
+export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], text, sub, start = 0, end, color = TECH.cyan, px = 46, align = "left", dot = 0.12 }) => {
   const frame = useCurrentFrame();
   const r700 = useFontReady(700), r500 = useFontReady(500);
   // measure only once both weights are in, or the plate is sized for a fallback font and clips
@@ -130,7 +132,7 @@ export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], te
   if (alpha <= 0) return null;
   return (
     <group userData={{ noClip: true }}>
-      <sprite position={at} scale={[0.12, 0.12, 0.12]} renderOrder={20} userData={{ noClip: true, noFade: true }}>
+      <sprite position={at} scale={[dot, dot, dot]} renderOrder={20} userData={{ noClip: true, noFade: true }}>
         <spriteMaterial map={glowTexture()} color={color} transparent opacity={alpha} depthTest={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </sprite>
       <Line points={[at, tip]} color={color} lineWidth={4} transparent opacity={alpha} depthTest={false} renderOrder={20} userData={{ noClip: true, noFade: true }} />
