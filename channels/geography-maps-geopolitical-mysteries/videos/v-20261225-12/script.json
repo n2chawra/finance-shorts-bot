@@ -1,0 +1,1499 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 40712,
+ "story": "map_experiment",
+ "shape": "the-race",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "atlas",
+  "key": "G",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Which country did you bet on? Comment before the end",
+ "feed_id": "2026-12-12-countries-roll-down-hill",
+ "title": "Which country rolls the farthest down a hill?",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Russia's surface area, square km",
+   "value": 17098246,
+   "unit": "km2",
+   "as_of": "2025-07-01",
+   "source": "UN Statistics Division",
+   "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "roll",
+   "kind": "physics",
+   "experiment": "roll",
+   "countries": [
+    "Chile",
+    "Russia",
+    "Canada",
+    "United States of America",
+    "China",
+    "Brazil",
+    "Australia",
+    "India",
+    "Italy",
+    "France",
+    "Egypt",
+    "Zimbabwe"
+   ],
+   "slope_deg": 30,
+   "hill": 8,
+   "seconds": 12,
+   "slowmo": 0.5
+  },
+  {
+   "name": "rd",
+   "kind": "roundness",
+   "countries": [
+    "Chile",
+    "Russia",
+    "Canada",
+    "United States of America",
+    "China",
+    "Brazil",
+    "Australia",
+    "India",
+    "Italy",
+    "France",
+    "Egypt",
+    "Zimbabwe"
+   ]
+  }
+ ],
+ "studied_skip": "no studied rule fits a physics hill race",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 1.5,
+  "words": "Who rolls *FARTHEST*?",
+  "tag": "Hill race",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "23XjUKrto-U",
+    "views": 2774711,
+    "what": "the plan's demand Short: countries rolling down a hill"
+   }
+  ],
+  "pattern": "a row of country cut-outs in their flags at the top of a green hill, a finish banner far below"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Which country rolls the farthest down one hill?",
+   "events": {
+    "country": {
+     "word": "country"
+    },
+    "rolls": {
+     "word": "rolls"
+    },
+    "farthest": {
+     "word": "farthest"
+    },
+    "down": {
+     "word": "down"
+    },
+    "hill": {
+     "word": "hill"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Hook",
+    "place": "the crest of one long grassy hill: twelve real country cut-outs in their flags standing on edge in a row at the start gate, a finish banner far down the slope",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "down",
+      "size": "close"
+     },
+     {
+      "at": "hill",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "country",
+      "what": "the row of cut-outs wobbles at the gate, Russia, the US and Italy in front, the hand sliding in"
+     },
+     {
+      "at": "rolls",
+      "what": "the camera slides along the row of flags"
+     },
+     {
+      "at": "farthest",
+      "what": "the finish banner far down the slope flashes"
+     },
+     {
+      "at": "down",
+      "what": "a big hand shoves the row and every country tips over the edge"
+     },
+     {
+      "at": "hill",
+      "what": "the camera pulls back down the slope as they start to move"
+     }
+    ],
+    "things": [
+     "hill",
+     "twelve country cut-outs",
+     "start gate",
+     "finish banner",
+     "hand"
+    ],
+    "fig": {},
+    "sim": "@roll.track",
+    "simStart": "down",
+    "race": {
+     "focus": [
+      "Russia",
+      "United States of America",
+      "Italy"
+     ],
+     "s": 290,
+     "zoom": [
+      {
+       "sec": 0,
+       "s": 340,
+       "dur": 60
+      },
+      {
+       "at": "down",
+       "s": 400
+      },
+      {
+       "at": "hill",
+       "s": 300
+      }
+     ],
+     "marks": [
+      {
+       "t": "hand",
+       "name": "Russia",
+       "at": "down"
+      },
+      {
+       "t": "qboard",
+       "y": 190
+      },
+      {
+       "t": "note",
+       "text": "SIMULATED IN CODE",
+       "y": 105
+      },
+      {
+       "t": "impact",
+       "name": "Russia",
+       "at": "down"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "follow": [
+      "Russia",
+      "United States of America",
+      "Italy"
+     ],
+     "lift": 0.5,
+     "py": 0.58,
+     "ghosts": false
+    }
+   }
+  },
+  {
+   "id": "flop",
+   "role": "promise",
+   "say": "Over the edge they go, and most can't roll: Italy's boot won't even tip over, Canada barely moves.",
+   "events": {
+    "edge": {
+     "word": "edge"
+    },
+    "most": {
+     "word": "most"
+    },
+    "tip": {
+     "word": "tip"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "moves": {
+     "word": "moves"
+    },
+    "italy": {
+     "word": "Italy's"
+    },
+    "over": {
+     "word": "Over"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Flop",
+    "place": "just below the start gate on the same hill: Italy's boot standing stuck where it was let go, Canada toppling flat beside it, the rest sliding away below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "italy",
+      "size": "close"
+     },
+     {
+      "at": "canada",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "over",
+      "what": "a GO! tag flashes as the row tips off the crest"
+     },
+     {
+      "at": "edge",
+      "what": "the whole row tips over the crest at once"
+     },
+     {
+      "at": "most",
+      "what": "most cut-outs land on a flat edge and skid instead of turning"
+     },
+     {
+      "at": "italy",
+      "what": "the camera lands on Italy's boot, stuck at the gate"
+     },
+     {
+      "at": "tip",
+      "what": "a STUCK tag stamps onto Italy"
+     },
+     {
+      "at": "canada",
+      "what": "Canada lurches a few centimetres and stops"
+     },
+     {
+      "at": "moves",
+      "what": "a STUCK tag stamps on Canada, the rest sliding away below"
+     }
+    ],
+    "things": [
+     "Italy cut-out",
+     "Canada cut-out",
+     "STUCK tag",
+     "the slope"
+    ],
+    "fig": {},
+    "sim": "@roll.track",
+    "race": {
+     "focus": [
+      "Italy",
+      "Canada",
+      "Russia"
+     ],
+     "s": 300,
+     "pan": [
+      {
+       "at": "canada",
+       "follow": [
+        "Canada"
+       ],
+       "dur": 20
+      }
+     ],
+     "marks": [
+      {
+       "t": "qboard",
+       "y": 190
+      },
+      {
+       "t": "tag",
+       "name": "Italy",
+       "text": "STUCK",
+       "at": "tip",
+       "out": "canada"
+      },
+      {
+       "t": "tag",
+       "name": "Canada",
+       "text": "STUCK",
+       "at": "moves",
+       "dy": 330
+      },
+      {
+       "t": "ring",
+       "name": "Italy",
+       "at": "italy",
+       "out": "canada"
+      },
+      {
+       "t": "tag",
+       "name": "Russia",
+       "text": "GO!",
+       "at": "over",
+       "bg": "gold",
+       "out": "most"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "follow": [
+      "Italy"
+     ],
+     "lift": 0.5,
+     "py": 0.58,
+     "zoom": [
+      {
+       "at": "italy",
+       "s": 380
+      },
+      {
+       "at": "canada",
+       "s": 330
+      }
+     ],
+     "top": [
+      "Italy"
+     ],
+     "topAt": [
+      {
+       "at": "canada",
+       "top": [
+        "Canada"
+       ]
+      }
+     ],
+     "hideUntil": {
+      "Canada": "canada"
+     },
+     "px": 0.5
+    }
+   }
+  },
+  {
+   "id": "chile",
+   "role": "build",
+   "say": "Chile, the thinnest, tips onto its side and sledges to {roll_distance_chile}, past the biggest country on Earth,",
+   "events": {
+    "chile": {
+     "word": "Chile"
+    },
+    "thinnest": {
+     "word": "thinnest"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "sledges": {
+     "word": "sledges"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "earth": {
+     "word": "Earth"
+    },
+    "past": {
+     "word": "past"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Chile",
+    "place": "lower down the hill: Chile's long thin cut-out lying flat and sliding like a sledge, grass flying from its edge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "sledges",
+      "size": "close"
+     },
+     {
+      "at": "past",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chile",
+      "what": "the camera follows Chile's long cut-out off the crest"
+     },
+     {
+      "at": "thinnest",
+      "what": "a THINNEST tag pops above it"
+     },
+     {
+      "at": "tips",
+      "what": "Chile tips over onto its long side"
+     },
+     {
+      "at": "sledges",
+      "what": "it skids flat like a sledge, grass spraying"
+     },
+     {
+      "at": "past",
+      "what": "its distance sign drops in, the camera pulls back up the slope"
+     },
+     {
+      "at": "biggest",
+      "what": "Russia, far behind it, comes into view still sliding"
+     }
+    ],
+    "things": [
+     "Chile cut-out",
+     "sledge spray",
+     "distance sign"
+    ],
+    "fig": {
+     "cl": "{roll_distance_chile}"
+    },
+    "sim": "@roll.track",
+    "race": {
+     "focus": [
+      "Chile",
+      "Russia"
+     ],
+     "follow": [
+      "Chile"
+     ],
+     "s": 260,
+     "pan": [
+      {
+       "at": "biggest",
+       "follow": [
+        "Russia"
+       ],
+       "dur": 26
+      }
+     ],
+     "marks": [
+      {
+       "t": "tag",
+       "name": "Chile",
+       "text": "THINNEST",
+       "at": "thinnest",
+       "bg": "blue",
+       "out": "biggest"
+      },
+      {
+       "t": "sign",
+       "name": "Chile",
+       "fig": "cl",
+       "at": "past"
+      },
+      {
+       "t": "tag",
+       "name": "Russia",
+       "text": "BIGGEST",
+       "at": "biggest"
+      },
+      {
+       "t": "flash",
+       "sec": 0
+      },
+      {
+       "t": "note",
+       "text": "REPLAY",
+       "sec": 0,
+       "y": 440,
+       "out": "sledges"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "lift": 0.5,
+     "py": 0.58,
+     "clock": {
+      "mode": "warp",
+      "keys": [
+       {
+        "sec": 0,
+        "f": 70
+       },
+       {
+        "at": "tips",
+        "f": 120
+       },
+       {
+        "at": "sledges",
+        "f": 180
+       },
+       {
+        "at": "past",
+        "f": 255
+       },
+       {
+        "at": "earth",
+        "f": 290
+       }
+      ]
+     },
+     "zoom": [
+      {
+       "at": "sledges",
+       "s": 220
+      },
+      {
+       "at": "past",
+       "s": 190,
+       "dur": 24
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "giants",
+   "role": "build",
+   "say": "because size doesn't roll: Russia slides just {roll_distance_russia}, the United States only {roll_distance_united_states_of_america}.",
+   "events": {
+    "size": {
+     "word": "size"
+    },
+    "roll": {
+     "word": "roll"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "states": {
+     "word": "States"
+    },
+    "only": {
+     "word": "only"
+    },
+    "united": {
+     "word": "United"
+    },
+    "because": {
+     "word": "because"
+    },
+    "just": {
+     "word": "just"
+    },
+    "tail": {
+     "end": 0.9
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Giants",
+    "place": "mid-slope where the big countries came to rest: the United States lying still with a place tag, Russia skidding to a stop below it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "russia",
+      "size": "close"
+     },
+     {
+      "at": "states",
+      "size": "close"
+     },
+     {
+      "at": "only",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "size",
+      "what": "the camera rises over Russia, the biggest cut-out on the hill"
+     },
+     {
+      "at": "roll",
+      "what": "Russia lies on its flat underside, not turning"
+     },
+     {
+      "at": "states",
+      "what": "the camera lands on the United States, lying still higher up"
+     },
+     {
+      "at": "only",
+      "what": "its shorter distance sign drops in"
+     },
+     {
+      "at": "united",
+      "what": "a GIANT tag pops over the United States up the slope"
+     },
+     {
+      "at": "because",
+      "what": "a ring draws round Russia lying flat"
+     },
+     {
+      "at": "slides",
+      "what": "a SLIDING tag pops on Russia"
+     },
+     {
+      "at": "just",
+      "what": "Russia halts and its distance sign drops in"
+     },
+     {
+      "at": "tail",
+      "what": "a ring draws round the United States as its sign lands"
+     }
+    ],
+    "things": [
+     "United States cut-out",
+     "Russia cut-out",
+     "place tag",
+     "distance sign"
+    ],
+    "fig": {
+     "ru": "{roll_distance_russia}",
+     "us": "{roll_distance_united_states_of_america}"
+    },
+    "sim": "@roll.track",
+    "race": {
+     "focus": [
+      "Russia",
+      "United States of America",
+      "Chile"
+     ],
+     "follow": [
+      "Russia"
+     ],
+     "s": 200,
+     "marks": [
+      {
+       "t": "sign",
+       "name": "Russia",
+       "fig": "ru",
+       "at": "just"
+      },
+      {
+       "t": "sign",
+       "name": "United States of America",
+       "fig": "us",
+       "at": "only"
+      },
+      {
+       "t": "tag",
+       "name": "United States of America",
+       "text": "GIANT",
+       "at": "united",
+       "bg": "blue"
+      },
+      {
+       "t": "ring",
+       "name": "Russia",
+       "at": "because"
+      },
+      {
+       "t": "tag",
+       "name": "Russia",
+       "text": "SLIDING",
+       "at": "slides",
+       "bg": "blue",
+       "out": "just"
+      },
+      {
+       "t": "ring",
+       "name": "United States of America",
+       "at": "tail"
+      },
+      {
+       "t": "arrow",
+       "name": "Russia",
+       "at": "slides",
+       "out": "just"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "lift": 0.5,
+     "py": 0.58,
+     "clock": {
+      "mode": "warp",
+      "keys": [
+       {
+        "sec": 0,
+        "f": 300
+       },
+       {
+        "at": "just",
+        "f": 377,
+        "ease": true
+       },
+       {
+        "at": "tail",
+        "f": 400
+       }
+      ]
+     },
+     "zoom": [
+      {
+       "sec": 0,
+       "s": 270,
+       "dur": 24
+      },
+      {
+       "at": "states",
+       "s": 340,
+       "dur": 20
+      }
+     ],
+     "px": 0.45,
+     "pan": [
+      {
+       "at": "states",
+       "follow": [
+        "United States of America"
+       ],
+       "dur": 20
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "egypt",
+   "role": "build",
+   "say": "Egypt is far rounder, but nearly a square, so a flat side lands and it just slides.",
+   "events": {
+    "egypt": {
+     "word": "Egypt"
+    },
+    "rounder": {
+     "word": "rounder"
+    },
+    "square": {
+     "word": "square"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "slides": {
+     "word": "slides"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Egypt",
+    "place": "lower on the slope: Egypt's square cut-out tumbling corner over corner and stopping on a flat side",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "square",
+      "size": "close"
+     },
+     {
+      "at": "slides",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "egypt",
+      "what": "the camera finds Egypt tipping off its corner"
+     },
+     {
+      "at": "rounder",
+      "what": "a roundness gauge beside it fills higher than Russia's"
+     },
+     {
+      "at": "square",
+      "what": "a dashed square outline draws round Egypt"
+     },
+     {
+      "at": "flat",
+      "what": "its flat side slaps onto the grass"
+     },
+     {
+      "at": "slides",
+      "what": "it skids down the slope without turning and stops, dust puffing"
+     }
+    ],
+    "things": [
+     "Egypt cut-out",
+     "square outline",
+     "dust"
+    ],
+    "fig": {},
+    "sim": "@roll.track",
+    "race": {
+     "focus": [
+      "Egypt",
+      "Russia"
+     ],
+     "follow": [
+      "Egypt"
+     ],
+     "s": 300,
+     "clock": {
+      "mode": "warp",
+      "keys": [
+       {
+        "sec": 0,
+        "f": 10
+       },
+       {
+        "at": "flat",
+        "f": 40
+       },
+       {
+        "at": "slides",
+        "f": 80
+       },
+       {
+        "sec": 4.6,
+        "f": 100
+       }
+      ]
+     },
+     "marks": [
+      {
+       "t": "tag",
+       "name": "Egypt",
+       "text": "ROUNDER",
+       "at": "rounder",
+       "bg": "blue"
+      },
+      {
+       "t": "square",
+       "name": "Egypt",
+       "at": "square"
+      },
+      {
+       "t": "tag",
+       "name": "Egypt",
+       "text": "FLAT SIDE",
+       "at": "flat",
+       "dy": 330
+      },
+      {
+       "t": "ring",
+       "name": "Egypt",
+       "at": "slides"
+      },
+      {
+       "t": "flash",
+       "sec": 0
+      },
+      {
+       "t": "note",
+       "text": "REPLAY · SLOW MOTION",
+       "sec": 0,
+       "y": 440,
+       "out": "slides"
+      },
+      {
+       "t": "arrow",
+       "name": "Egypt",
+       "at": "slides"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "lift": 0.5,
+     "py": 0.58,
+     "zoom": [
+      {
+       "at": "square",
+       "s": 360
+      },
+      {
+       "at": "slides",
+       "s": 300
+      }
+     ],
+     "top": [
+      "Egypt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bottom",
+   "role": "turn",
+   "say": "So who really rolls? Just {roll_bottom} reach the bottom, and the last still turning, long after the rest, is China.",
+   "events": {
+    "who": {
+     "word": "who"
+    },
+    "rolls": {
+     "word": "rolls"
+    },
+    "last": {
+     "word": "last"
+    },
+    "turning": {
+     "word": "turning"
+    },
+    "china": {
+     "word": "China"
+    },
+    "bottom": {
+     "word": "bottom"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Bottom",
+    "place": "the foot of the hill: the finish banner, a few countries already past it, China still turning slowly along the flat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bottom",
+      "size": "medium"
+     },
+     {
+      "at": "china",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "who",
+      "what": "the camera sweeps down to the finish banner"
+     },
+     {
+      "at": "bottom",
+      "what": "the banner flashes, a counter sign with the number drops in"
+     },
+     {
+      "at": "last",
+      "what": "every other cut-out on the hill is still"
+     },
+     {
+      "at": "turning",
+      "what": "the camera follows one cut-out still turning on the flat"
+     },
+     {
+      "at": "china",
+      "what": "China's tag pops as it rolls on alone"
+     },
+     {
+      "at": "rolls",
+      "what": "a ROLLING tag pops on France as it turns past the banner"
+     }
+    ],
+    "things": [
+     "finish banner",
+     "China cut-out",
+     "counter sign"
+    ],
+    "fig": {
+     "n": "{roll_bottom}"
+    },
+    "sim": "@roll.track",
+    "race": {
+     "focus": [
+      "China",
+      "France",
+      "Brazil"
+     ],
+     "follow": [
+      "China"
+     ],
+     "s": 240,
+     "clock": {
+      "mode": "warp",
+      "keys": [
+       {
+        "sec": 0,
+        "f": 100
+       },
+       {
+        "at": "bottom",
+        "f": 200
+       },
+       {
+        "at": "last",
+        "f": 260
+       },
+       {
+        "at": "turning",
+        "f": 400
+       },
+       {
+        "sec": 5.4,
+        "f": 560
+       }
+      ]
+     },
+     "marks": [
+      {
+       "t": "sign",
+       "name": "France",
+       "fig": "n",
+       "at": "bottom"
+      },
+      {
+       "t": "tag",
+       "name": "China",
+       "text": "STILL TURNING",
+       "at": "turning",
+       "bg": "blue"
+      },
+      {
+       "t": "ring",
+       "name": "China",
+       "at": "china"
+      },
+      {
+       "t": "tag",
+       "name": "France",
+       "text": "ROLLING",
+       "at": "rolls",
+       "bg": "blue",
+       "out": "bottom"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "lift": 0.5,
+     "py": 0.58,
+     "zoom": [
+      {
+       "at": "bottom",
+       "s": 200
+      },
+      {
+       "at": "china",
+       "s": 300
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "winner",
+   "role": "payoff",
+   "say": "But China doesn't win. Zimbabwe, the roundest here, at {rd_pct_zimbabwe} of a circle, rolls fastest, to {roll_distance_zimbabwe}.",
+   "events": {
+    "china": {
+     "word": "China"
+    },
+    "win": {
+     "word": "win"
+    },
+    "zimbabwe": {
+     "word": "Zimbabwe"
+    },
+    "roundest": {
+     "word": "roundest"
+    },
+    "circle": {
+     "word": "circle"
+    },
+    "fastest": {
+     "word": "fastest"
+    },
+    "to": {
+     "word": "to"
+    },
+    "doesnt": {
+     "word": "doesn't"
+    },
+    "here": {
+     "word": "here"
+    },
+    "rolls": {
+     "word": "rolls"
+    },
+    "at": {
+     "word": "at"
+    },
+    "of": {
+     "word": "of"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Winner",
+    "place": "far out on the flat past the finish: Zimbabwe's round cut-out at rest in front, a gold ring drawing round it, the scoreboard dropping in with every distance",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "zimbabwe",
+      "size": "close"
+     },
+     {
+      "at": "fastest",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "china",
+      "what": "China finally stops, short of a flag far out on the flat"
+     },
+     {
+      "at": "win",
+      "what": "the scoreboard swings down from above, its top row still a ?"
+     },
+     {
+      "at": "zimbabwe",
+      "what": "the camera rushes out to Zimbabwe at rest at the flag, its tag punches in"
+     },
+     {
+      "at": "roundest",
+      "what": "a gold circle draws round Zimbabwe's outline"
+     },
+     {
+      "at": "of",
+      "what": "a big perfect circle draws round Zimbabwe for comparison"
+     },
+     {
+      "at": "fastest",
+      "what": "a quick replay streak shows Zimbabwe spinning down past everyone"
+     },
+     {
+      "at": "to",
+      "what": "its distance fills the scoreboard's top row"
+     },
+     {
+      "at": "doesnt",
+      "what": "a NOT FIRST tag stamps on China"
+     },
+     {
+      "at": "here",
+      "what": "a ROUNDEST tag pops over Zimbabwe"
+     },
+     {
+      "at": "rolls",
+      "what": "Zimbabwe's tag punches as its distance fills in"
+     },
+     {
+      "at": "at",
+      "what": "a roundness sign with its score swings in"
+     },
+     {
+      "at": "circle",
+      "what": "an ALMOST ROUND tag stamps under Zimbabwe"
+     }
+    ],
+    "things": [
+     "Zimbabwe cut-out",
+     "scoreboard",
+     "gold circle",
+     "roundness sign"
+    ],
+    "fig": {
+     "zw": "{roll_distance_zimbabwe}",
+     "rd": "{rd_pct_zimbabwe}"
+    },
+    "sim": "@roll.track",
+    "race": {
+     "focus": [
+      "China",
+      "France",
+      "Brazil",
+      "Zimbabwe"
+     ],
+     "follow": [
+      "China"
+     ],
+     "s": 300,
+     "pan": [
+      {
+       "at": "zimbabwe",
+       "follow": [
+        "Zimbabwe"
+       ],
+       "dur": 18
+      }
+     ],
+     "marks": [
+      {
+       "t": "board",
+       "at": "win",
+       "y": 120,
+       "only": [
+        "Zimbabwe",
+        "China",
+        "France",
+        "Brazil"
+       ],
+       "figs": {
+        "zimbabwe": "zw"
+       },
+       "text": "FARTHEST",
+       "final": true,
+       "figsAt": "to"
+      },
+      {
+       "t": "ring",
+       "name": "Zimbabwe",
+       "at": "roundest",
+       "color": "gold",
+       "out": "of"
+      },
+      {
+       "t": "tag",
+       "name": "Zimbabwe",
+       "fig": "rd",
+       "at": "at",
+       "dx": 0,
+       "dy": 400,
+       "out": "circle",
+       "bg": "gold",
+       "size": 60,
+       "rot": -4
+      },
+      {
+       "t": "tag",
+       "name": "China",
+       "text": "NOT FIRST",
+       "at": "doesnt",
+       "out": "zimbabwe"
+      },
+      {
+       "t": "tag",
+       "name": "Zimbabwe",
+       "text": "ROUNDEST",
+       "at": "here",
+       "bg": "gold",
+       "out": "circle",
+       "dy": 520
+      },
+      {
+       "t": "ring",
+       "name": "Zimbabwe",
+       "at": "of",
+       "r": 200,
+       "color": "blue",
+       "out": "circle"
+      },
+      {
+       "t": "flash",
+       "at": "circle"
+      },
+      {
+       "t": "note",
+       "text": "REPLAY",
+       "at": "circle",
+       "y": 150,
+       "out": "to"
+      },
+      {
+       "t": "tag",
+       "name": "Zimbabwe",
+       "text": "WINNER",
+       "at": "to",
+       "bg": "gold",
+       "dy": 300
+      },
+      {
+       "t": "ring",
+       "name": "Zimbabwe",
+       "at": "to",
+       "color": "gold"
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "lift": 0.5,
+     "py": 0.58,
+     "clock": {
+      "mode": "warp",
+      "keys": [
+       {
+        "sec": 0,
+        "f": 560
+       },
+       {
+        "at": "win",
+        "f": 680,
+        "ease": true
+       },
+       {
+        "at": "circle",
+        "f": 719
+       },
+       {
+        "at": "circle",
+        "f": 110
+       },
+       {
+        "at": "to",
+        "f": 220
+       },
+       {
+        "sec": 6.3,
+        "f": 300,
+        "ease": true
+       }
+      ]
+     },
+     "zoom": [
+      {
+       "at": "fastest",
+       "s": 240
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "So line them all up again, and ask:",
+   "events": {
+    "line": {
+     "word": "line"
+    },
+    "again": {
+     "word": "again"
+    },
+    "ask": {
+     "word": "ask"
+    }
+   },
+   "transition": "cut",
+   "scene": "directed",
+   "speaker": "narrator",
+   "params": {
+    "component": "Loop",
+    "place": "back at the crest: the twelve cut-outs hop back up the slope into their row at the start gate",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "again",
+      "size": "medium"
+     },
+     {
+      "at": "ask",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "line",
+      "what": "the cut-outs zip back up the hill"
+     },
+     {
+      "at": "again",
+      "what": "they land in a row at the gate"
+     },
+     {
+      "at": "ask",
+      "what": "the finish banner flashes far below"
+     }
+    ],
+    "things": [
+     "start gate",
+     "twelve cut-outs",
+     "finish banner"
+    ],
+    "fig": {},
+    "sim": "@roll.track",
+    "moment": "none: the loop rewinds the experiment to its start line",
+    "race": {
+     "focus": [
+      "Russia",
+      "United States of America",
+      "Italy"
+     ],
+     "s": 280,
+     "clock": {
+      "mode": "rewind",
+      "rate": 40
+     },
+     "marks": [
+      {
+       "t": "qboard",
+       "y": 190,
+       "at": "again"
+      },
+      {
+       "t": "hand",
+       "name": "Russia",
+       "at": "ask",
+       "ready": true
+      }
+     ],
+     "tags": {
+      "united_states_of_america": "USA"
+     },
+     "follow": [
+      "Russia",
+      "United States of America",
+      "Italy"
+     ],
+     "lift": 0.5,
+     "py": 0.58,
+     "zoom": [
+      {
+       "at": "again",
+       "s": 290
+      },
+      {
+       "at": "ask",
+       "s": 360
+      }
+     ],
+     "ghosts": false
+    }
+   }
+  }
+ ],
+ "narrator": "bf_alice"
+}

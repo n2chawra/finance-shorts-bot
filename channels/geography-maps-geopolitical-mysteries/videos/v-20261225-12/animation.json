@@ -1,0 +1,23 @@
+{
+ "beats": [
+  {"id": "hook", "before": 4, "score": 6, "problems": ["frame 0 is still a pile of three overlapping cut-outs (the sim starts them all at the same gate), Russia covering most of Italy and the USA", "lower third of the frame is plain soil"],
+   "changed": "closer camera with a slow push-in from frame 0, ghost countries hidden so Russia, the USA and Italy read, a real sleeved hand that draws back and shoves on 'down' with an impact burst, SIMULATED IN CODE moved clear of the tags"},
+  {"id": "flop", "before": 5, "score": 6, "problems": ["the STUCK tags and name tags stack in one column under the question board", "Italy and Canada share the gate, so one always hides part of the other"],
+   "changed": "Italy drawn on top while the line is about it and Canada on top from 'canada', bigger close camera that pushes in on Italy and settles on Canada, no camera jump from the hook"},
+  {"id": "chile", "before": 4, "score": 7, "problems": ["Chile lying along the slope is long and thin, so its flag reads small"],
+   "changed": "the beat now replays the sim from Chile standing up: it tips over on 'tips', sledges on 'sledges' and stops before 'past', with grass spray from its speed, a flash and REPLAY tag on the cut, and a pull-back to Russia still sliding behind it"},
+  {"id": "giants", "before": 5, "score": 6, "problems": ["the USA sits near the left edge", "Russia sliding slowly is a calm picture for 'size doesn't roll'"],
+   "changed": "Russia now slides in the live sim and halts on 'just' as its 3.6 m sign drops, a SLIDING arrow runs ahead of it, camera framed so the referee no longer covers Russia and the USA stays in frame"},
+  {"id": "egypt", "before": 5, "score": 6, "problems": ["the 'rounder' claim is only a tag: there is no visible roundness comparison"],
+   "changed": "slow-motion replay from the gate so Egypt is seen tipping off its corner and slapping onto a flat side on 'square'/'flat', drawn over Russia so it is never hidden, a slide arrow on 'slides'"},
+  {"id": "bottom", "before": 4, "score": 7, "problems": ["China's late rocking at the bottom is small on a phone"],
+   "changed": "the sim plays through the four crossings of the finish banner on 'reach the bottom' (it flashes each time), fast-forwards while the others settle, then slows on China rocking alone; dust and grass kicked up from each country's speed"},
+  {"id": "winner", "before": 5, "score": 6, "problems": ["from 'Zimbabwe' to 'circle' the frame is mostly the board, rings and tags sitting still", "the replay of Zimbabwe's run lasts only about a second"],
+   "changed": "China visibly comes to rest on 'win', the board shows Zimbabwe's 10 m only on 'to', a flash-cut replay of Zimbabwe rolling down past the others on 'circle', older rings and tags leave, WINNER tag and gold ring land on 'to'"},
+  {"id": "loop", "before": 5, "score": 6, "problems": ["after the quick rewind the last second is a still frame apart from the question board"],
+   "changed": "the rewind ends on the hook's exact first frame (same camera, ghosts hidden) and the hand slides back in on 'ask' so the loop joins the hook's opening"}
+ ],
+ "rounds": 6,
+ "summary": "Every beat was a shared hill scene, but the later beats showed the sim after the countries had already stopped. Each beat now plays the part of the simulation its line is about, using warp/replay clocks on the sim's own frames (nothing moved by hand). Also: bigger, steadier cameras that carry on from beat to beat, the line's country drawn on top, a real hand with anticipation and an impact, grass and dust spray read from the sim's speed, slide arrows, and flash-cut replays. Still basic: the start gate piles every cut-out on one spot (the kit has no lanes or depth to separate countries that start together), there is a lot of plain soil under the slope, and nothing on screen shows roundness beyond tags and rings (a roundness gauge piece for physics.tsx would help).",
+ "means": [4.6, 5.6, 6.0, 6.1, 6.2, 6.25]
+}
