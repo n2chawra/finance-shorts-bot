@@ -30,7 +30,7 @@ const shared = (a: string, b: string) => mesh(topo as never, topo.objects.countr
   (nameOf(p) === a && nameOf(q) === b) || (nameOf(p) === b && nameOf(q) === a)) as never) as MultiLineString;
 /** the pieces of France inside a box: French Guiana, or the mainland with Corsica */
 const france = (x0: number, y0: number, x1: number, y1: number): Land => {
-  const f = land("France"), g = f.geometry as { coordinates: [number, number][][][] };
+  const f = land("France"), g = f.geometry as unknown as { coordinates: [number, number][][][] };
   return { ...f, geometry: { type: "MultiPolygon", coordinates: g.coordinates.filter((p) => { const [x, y] = p[0]![0]!; return x > x0 && x < x1 && y > y0 && y < y1; }) } };
 };
 const GUIANE = france(-56, 1, -50, 7), METRO = france(-6, 41, 10, 52);
