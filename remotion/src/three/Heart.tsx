@@ -216,7 +216,7 @@ export const GlassHeart: React.FC<GlassHeartProps> = ({ f = 0, beat = true, narr
         <mesh geometry={vessel("rca", RCA, 0.022, 0.011)} material={X ? veinM : vesselRed} />
         {/* the fatty lump on the LAD */}
         {nq > 0.02 && (
-          <mesh position={HEART.plaque} scale={0.032 + 0.018 * nq} material={X ? xray("#c9c27a", 0.3) : mat("glossy", "#f2c94c", { emissive: "#8a6410", emissiveIntensity: 0.4, roughness: 0.55 })}>
+          <mesh position={HEART.plaque} rotation-z={-0.08} scale={[0.026 + 0.008 * nq, 0.05 + 0.012 * nq, 0.026 + 0.008 * nq]} material={X ? xray("#c9c27a", 0.3) : mat("glossy", "#f2c94c", { emissive: "#8a6410", emissiveIntensity: 0.4, roughness: 0.55 })}>
             <sphereGeometry args={[1, 20, 14]} />
           </mesh>
         )}
@@ -428,7 +428,7 @@ export const ArteryCut: React.FC<ArteryCutProps> = ({ f, plaque = 0, flat = 0, f
   const rIn = (x: number) => 1 - bump * LUMP(x) - 0.06 * fq * LUMP(x);
   const wallIn = cached("art-wall", () => halfTube(() => 1, -4, 4));
   const wallOut = cached("art-out", () => halfTube(() => 1.22, -4, 4));
-  const lump = cached(`art-lump-${pq}-${fq}`, () => halfTube((x) => (Math.abs(x) < 2.2 ? rIn(x) : 0.999), -2.2, 2.2, 90, 36));
+  const lump = cached(`art-lump-${pq}-${fq}`, () => halfTube((x) => rIn(x) - 0.004, -1.6, 1.6, 80, 36));
   const faceTop = cached(`art-ft-${pq}-${fq}`, () => cutFace(rIn, 1.22, -4, 4, true));
   const faceBot = cached(`art-fb-${pq}-${fq}`, () => cutFace(rIn, 1.22, -4, 4, false));
   const wallM = mat("glossy", "#c02a3a", { emissive: "#6a0c1a", emissiveIntensity: q(0.35 + 0.4 * lit, 20), roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide });
@@ -451,7 +451,7 @@ export const ArteryCut: React.FC<ArteryCutProps> = ({ f, plaque = 0, flat = 0, f
       <mesh geometry={faceBot} material={pq > 0.02 ? faceM : wallM} />
       {/* the fatty lump's cut face, yellow, between the wall and the lump's surface */}
       {pq > 0.02 && [1, -1].map((s) => (
-        <mesh key={s} geometry={cached(`art-lf-${pq}-${fq}-${s}`, () => cutFace(rIn, 0.999, -2.2, 2.2, s > 0, 80))} position={[0, 0, 0.002]} material={mat("glossy", "#ffd866", { emissive: "#a67810", emissiveIntensity: 0.5, roughness: 0.6, side: THREE.DoubleSide })} />
+        <mesh key={s} geometry={cached(`art-lf-${pq}-${fq}-${s}`, () => cutFace(rIn, 0.999, -1.6, 1.6, s > 0, 80))} position={[0, 0, 0.002]} material={mat("glossy", "#ffd866", { emissive: "#a67810", emissiveIntensity: 0.5, roughness: 0.6, side: THREE.DoubleSide })} />
       ))}
       {/* blood cells streaming left to right; at a narrowing they squeeze through the gap and pile up in front of it */}
       {cells > 0.02 && Array.from({ length: cellsN }, (_, i) => {
