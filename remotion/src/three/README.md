@@ -432,6 +432,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    OpenStax Anatomy & Physiology. Illustrations, not to scale.
 9. **The cast** — `Character3D` "Byte" (poses `idle | point | pointLeft | shrug | surprised | wave |
    think`, faces, seeded blinks, `talk` ranges).
+8z5. **Heart and stent** — `Heart.tsx` (2026-12-25, for v-20261225-81, Body Opened Up): `GlassHeart` (the heart in its own units,
+   apex down-left: ventricles with the interventricular groove, atria, the aorta's arch and the left subclavian, the pulmonary trunk,
+   the coronary arteries: left main, LAD with a diagonal, circumflex, RCA; `narrow` a fatty lump on the LAD, `dim` the starved patch,
+   `xray` an X-ray silhouette, `dye` white dye down the arteries, `stent` a gold glint, `hit`), `HEART` (points, `path` the catheter's
+   way from the subclavian to the LAD), `heartPoint`, `Catheter` (a tube drawn on along points: `draw`, `tip`, `trail`, `hit`),
+   `ArteryCut` (an artery cut open lengthwise with red cells flowing, the fatty lump `plaque`/`flat`, wire, stent `ride`/`open`,
+   balloon `inflate`/`pull`, `hit`), `Stent` (zigzag-strut rings and links, `open`), `Balloon`, `StentOnLad`. After OpenStax A&P
+   figs. 19.4 and 20.5 and the NHS / NHLBI angioplasty drawings.
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
    Chalta Hai): `Studied3.tsx`: `GreenHighlight` (the video's own parts tint green and glow for 1.5 s from a word),
    `DimensionCallout` (a dimension line between two points with popping arrowheads and a bold text card from params),
