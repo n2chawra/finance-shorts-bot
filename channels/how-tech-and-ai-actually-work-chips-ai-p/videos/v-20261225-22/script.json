@@ -1,0 +1,1102 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 52890,
+  "story": "tech_icons",
+  "shape": "follow-the-flow",
+  "currency": "USD",
+  "style": {
+    "palette": "night",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 72,
+    "look": {
+      "stage": "night",
+      "header": "strip",
+      "holder": "receipt",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Which rocket engine should be cut open next?",
+  "feed_id": "2026-12-25-spacex-raptor-two-preburners",
+  "flow": 1,
+  "narrator": "am_michael",
+  "facts": [
+    {
+      "label": "Raptor 3 thrust, tonnes force",
+      "value": 280,
+      "unit": "count",
+      "as_of": "2024-09-08",
+      "source": "SlashGear",
+      "url": "https://www.slashgear.com/1658725/space-x-raptor-3-engine-details-everything-we-know",
+      "latest": true,
+      "checked": "2026-12-25"
+    },
+    {
+      "label": "Raptor 3 engine mass, kilograms",
+      "value": 1525,
+      "unit": "count",
+      "as_of": "2024-09-08",
+      "source": "SlashGear",
+      "url": "https://www.slashgear.com/1658725/space-x-raptor-3-engine-details-everything-we-know",
+      "latest": true,
+      "checked": "2026-12-25"
+    }
+  ],
+  "maths": [],
+  "share": "Next time a friend shows you Starship lifting off, you'll know each flame started as two fires inside.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 2.4,
+    "words": "It burns *twice*",
+    "tag": "SpaceX Raptor",
+    "figure": "{fact1}",
+    "who": "none",
+    "angle": "secret",
+    "unique": "renderer.thumbs refs found no market search or reference thumbnails for this topic; the plan's demand video (Professor of How, 'SpaceX Made History') is a whole-rocket render; ours is the Raptor cut open with its two small flames lit and the nozzle dark",
+    "pattern": "one engine cut open, its inside lit, two words and one highlighted verdict word"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "SpaceX's Raptor burns its fuel twice,",
+      "events": {
+        "spacexs": {
+          "word": "SpaceX's"
+        },
+        "raptor": {
+          "word": "Raptor"
+        },
+        "burns": {
+          "word": "burns"
+        },
+        "twice": {
+          "word": "twice"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close on a Raptor 3 engine hanging in a night test stand, its powerhead cut away: two small flames already burning inside its pipes while the big bell nozzle below is still dark"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "engine"
+          },
+          {
+            "at": "burns",
+            "size": "close",
+            "on": "powerhead"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spacexs",
+            "what": "the cutaway powerhead already lit from inside: two small flames flicker in their pipes, both turbopumps turning"
+          },
+          {
+            "at": "raptor",
+            "what": "the RAPTOR name tag writes on over the engine's mount at the top of the stand"
+          },
+          {
+            "at": "burns",
+            "what": "the camera pushes in as the first small flame flares bright in its pipe"
+          },
+          {
+            "at": "twice",
+            "what": "the second small flame flares on the other side: two fires lit, the nozzle still dark"
+          }
+        ],
+        "things": [
+          "Raptor engine in cutaway",
+          "two small flames in the powerhead",
+          "two turbopumps",
+          "dark bell nozzle",
+          "test stand frame",
+          "RAPTOR name tag"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "The cut-open Raptor hangs in its stand with two small flames burning inside its pipes and both pumps turning, while its big nozzle stays dark.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "nothing",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "match",
+      "say": "and the first fire pushes nothing.",
+      "events": {
+        "and": {
+          "word": "and"
+        },
+        "first": {
+          "word": "first"
+        },
+        "nothing": {
+          "word": "nothing"
+        }
+      },
+      "params": {
+        "component": "Nothing",
+        "place": [
+          "the same close shot on the cut-open Raptor in its night test stand, easing back to the whole engine"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "powerhead"
+          },
+          {
+            "at": "nothing",
+            "size": "medium",
+            "on": "engine"
+          }
+        ],
+        "moments": [
+          {
+            "at": "and",
+            "what": "both small flames flare together in their casings"
+          },
+          {
+            "at": "first",
+            "what": "both turbopumps spin up faster and the dark nozzle shivers"
+          },
+          {
+            "at": "nothing",
+            "what": "the camera eases back to the whole engine; the thrust gauge beside the bell still reads zero, 'THRUST ?' writing on over it"
+          }
+        ],
+        "things": [
+          "Raptor engine in cutaway",
+          "two turbopumps",
+          "dark bell nozzle",
+          "thrust gauge with '?'"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "Both small fires burn and spin their turbopumps faster, but the big nozzle stays dark and the thrust gauge beside it stays at zero."
+      }
+    },
+    {
+      "id": "first",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Two small fires light high in the engine, one getting nearly all the methane,",
+      "events": {
+        "two": {
+          "word": "Two"
+        },
+        "fires": {
+          "word": "fires"
+        },
+        "high": {
+          "word": "high"
+        },
+        "engine": {
+          "word": "engine"
+        },
+        "nearly": {
+          "word": "nearly"
+        },
+        "methane": {
+          "word": "methane"
+        }
+      },
+      "params": {
+        "component": "First",
+        "place": [
+          "the hook's engine, pushing straight in on the fuel-rich preburner on top of the methane turbopump"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "engine"
+          },
+          {
+            "at": "high",
+            "size": "close",
+            "on": "fuelBurner"
+          }
+        ],
+        "moments": [
+          {
+            "at": "two",
+            "what": "on the hook's shot both small flames pulse, the brightest things in frame"
+          },
+          {
+            "at": "fires",
+            "what": "the cut opens wider over both preburners, their casings dissolving, and both light amber"
+          },
+          {
+            "at": "high",
+            "what": "the camera pushes in on the methane side's preburner, the oxygen side dimmed"
+          },
+          {
+            "at": "engine",
+            "what": "the methane turbopump under the preburner spins up as its flame grows"
+          },
+          {
+            "at": "nearly",
+            "what": "the preburner's flame roars up inside its chamber"
+          },
+          {
+            "at": "methane",
+            "what": "a thick stream of blue methane dots pours up into the preburner, a thin oxygen trickle beside it"
+          }
+        ],
+        "things": [
+          "fuel-rich preburner",
+          "methane turbopump",
+          "blue methane dots",
+          "thin oxygen trickle",
+          "opening powerhead casing"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "A thick blue stream of methane and a thin trickle of oxygen flow into one small chamber on top of the engine and burn there in an orange flame.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "spin",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "so its hot, fuel-rich gas spins the methane pump's turbine, and that gas isn't done burning yet.",
+      "events": {
+        "hot": {
+          "word": "hot"
+        },
+        "gas": {
+          "word": "gas"
+        },
+        "spins": {
+          "word": "spins"
+        },
+        "turbine": {
+          "word": "turbine"
+        },
+        "done": {
+          "word": "done"
+        },
+        "burning": {
+          "word": "burning"
+        }
+      },
+      "params": {
+        "component": "Spin",
+        "place": [
+          "inside the methane turbopump, the turbine wheel under the preburner and the pump wheel on the same shaft"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "fuelBurner"
+          },
+          {
+            "at": "turbine",
+            "size": "close",
+            "on": "fuelTurbine"
+          },
+          {
+            "at": "done",
+            "size": "medium",
+            "on": "fuelPump"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hot",
+            "what": "orange hot gas leaves the preburner downward"
+          },
+          {
+            "at": "gas",
+            "what": "the gas streams as glowing dots into the turbine's blades"
+          },
+          {
+            "at": "turbine",
+            "what": "the turbine wheel spins up, blurring"
+          },
+          {
+            "at": "spins",
+            "what": "the shaft turns and the pump impeller on its other end whirls with it"
+          },
+          {
+            "at": "done",
+            "what": "the hot gas runs on into its duct and stops at the closed end, while the blue methane stream into the pump thickens"
+          }
+        ],
+        "things": [
+          "turbine wheel",
+          "shaft",
+          "pump impeller",
+          "hot gas dots",
+          "blue methane stream"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "Hot orange gas from the small fire blasts through a turbine wheel, the wheel turns a shaft, and the pump on the shaft's other end flings the blue methane onward."
+      }
+    },
+    {
+      "id": "mirror",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The other is its mirror: nearly all the oxygen, a dash of methane, spinning the oxygen pump.",
+      "events": {
+        "other": {
+          "word": "other"
+        },
+        "mirror": {
+          "word": "mirror"
+        },
+        "oxygen": {
+          "word": "oxygen",
+          "nth": 1
+        },
+        "dash": {
+          "word": "dash"
+        },
+        "methane": {
+          "word": "methane"
+        },
+        "spinning": {
+          "word": "spinning"
+        },
+        "pump": {
+          "word": "pump"
+        }
+      },
+      "params": {
+        "component": "Mirror",
+        "place": [
+          "the far side of the same powerhead: the oxygen-rich preburner on top of the oxygen turbopump, on its own shaft"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "powerhead"
+          },
+          {
+            "at": "mirror",
+            "size": "close",
+            "on": "oxBurner"
+          },
+          {
+            "at": "spinning",
+            "size": "close",
+            "on": "oxPump"
+          }
+        ],
+        "moments": [
+          {
+            "at": "other",
+            "what": "the methane side's flame dims and the oxygen side's preburner lights"
+          },
+          {
+            "at": "mirror",
+            "what": "the camera swings to the oxygen side: the same flow, in mirror colours"
+          },
+          {
+            "at": "oxygen",
+            "what": "a thick stream of white oxygen dots pours into the preburner"
+          },
+          {
+            "at": "dash",
+            "what": "a thin trickle of blue methane dots joins it"
+          },
+          {
+            "at": "methane",
+            "what": "it burns in a pale, oxygen-rich flame"
+          },
+          {
+            "at": "spinning",
+            "what": "the hot gas spins this side's turbine, a separate shaft turning the other way"
+          },
+          {
+            "at": "pump",
+            "what": "the oxygen pump lights and the pale oxygen stream into it thickens"
+          }
+        ],
+        "things": [
+          "oxygen-rich preburner",
+          "oxygen turbopump",
+          "second shaft",
+          "white oxygen dots",
+          "blue methane trickle"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "On the other side a thick white stream of oxygen and a thin trickle of methane burn in a second small chamber, and its hot gas spins a separate turbine that drives the oxygen pump."
+      }
+    },
+    {
+      "id": "why",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Why two fires? Each pump is driven by gas rich in its own liquid,",
+      "events": {
+        "why": {
+          "word": "Why"
+        },
+        "two": {
+          "word": "two"
+        },
+        "pump": {
+          "word": "pump"
+        },
+        "driven": {
+          "word": "driven"
+        },
+        "rich": {
+          "word": "rich"
+        },
+        "liquid": {
+          "word": "liquid"
+        }
+      },
+      "params": {
+        "component": "Why",
+        "place": [
+          "the cut-open powerhead in the night stand, a see-through ghost of a one-fire design beside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pair"
+          },
+          {
+            "at": "pump",
+            "size": "close",
+            "on": "oxPump"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "a see-through ghost of a one-fire design fades in beside the engine: one fuel-rich fire on one shaft driving both pumps"
+          },
+          {
+            "at": "two",
+            "what": "Raptor's two small flames flare, one orange, one pale, while the ghost's seal between its fuel-rich turbine gas and its oxygen pump glows red and shakes"
+          },
+          {
+            "at": "pump",
+            "what": "the ghost fades and the camera closes on Raptor's oxygen pump"
+          },
+          {
+            "at": "driven",
+            "what": "pale oxygen-rich gas pours into its turbine and spins it"
+          },
+          {
+            "at": "rich",
+            "what": "the turbine and the pump below it light the same pale colour"
+          },
+          {
+            "at": "liquid",
+            "what": "the pale oxygen flows through the pump past the shaft: oxygen-rich gas on one end, oxygen on the other"
+          }
+        ],
+        "things": [
+          "cut-open powerhead",
+          "two small flames",
+          "ghost one-fire turbopump",
+          "red seal",
+          "oxygen pump shaft"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "A ghost design with one fuel-rich fire driving both pumps shows a red-hot seal on the oxygen pump; it fades, and the real oxygen pump turns on oxygen-rich gas the same colour as the oxygen it pumps.",
+        "studied": "problem-solution-cadence"
+      }
+    },
+    {
+      "id": "cool",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "so no seal is needed between fuel and oxygen, and turbines run cooler, on an engine built to fly again.",
+      "events": {
+        "seal": {
+          "word": "seal"
+        },
+        "fuel": {
+          "word": "fuel"
+        },
+        "apart": {
+          "word": "oxygen"
+        },
+        "turbines": {
+          "word": "turbines"
+        },
+        "cooler": {
+          "word": "cooler"
+        },
+        "fly": {
+          "word": "fly"
+        },
+        "again": {
+          "word": "again"
+        }
+      },
+      "params": {
+        "component": "Cool",
+        "place": [
+          "close on the oxygen turbopump's shaft and turbine wheel, cut open"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "oxPump"
+          },
+          {
+            "at": "turbines",
+            "size": "medium",
+            "on": "pair"
+          }
+        ],
+        "moments": [
+          {
+            "at": "seal",
+            "what": "the ghost's red seal on the oxygen shaft shrinks away and 'NO SEAL NEEDED' writes on"
+          },
+          {
+            "at": "fuel",
+            "what": "the methane side's flow lights blue on its own shaft"
+          },
+          {
+            "at": "apart",
+            "what": "the oxygen side's flow lights pale on this shaft: the two colours never meet"
+          },
+          {
+            "at": "turbines",
+            "what": "the camera pulls back to both turbines spinning side by side, glowing hot red"
+          },
+          {
+            "at": "cooler",
+            "what": "both turbine wheels' glow drops from red to a dull orange"
+          },
+          {
+            "at": "again",
+            "what": "the actuators swing the engine back, the cooler wheels still turning"
+          },
+          {
+            "at": "fly",
+            "what": "the gimbal actuators swing the engine as if steering a flight"
+          }
+        ],
+        "things": [
+          "oxygen turbopump shaft",
+          "shrinking red seal",
+          "methane and oxygen streams",
+          "two turbine wheels",
+          "turbine glow"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "The oxygen pump's shaft runs with no seal between fuel and oxygen, fuel dots find no way across, and both turbine wheels cool from red to dull orange as they keep spinning."
+      }
+    },
+    {
+      "id": "spent",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "But where does that spent gas go?",
+      "events": {
+        "but": {
+          "word": "But"
+        },
+        "where": {
+          "word": "where"
+        },
+        "spent": {
+          "word": "spent"
+        },
+        "gas": {
+          "word": "gas"
+        },
+        "go": {
+          "word": "go"
+        }
+      },
+      "params": {
+        "component": "Spent",
+        "place": [
+          "pulled back to the whole powerhead: both turbines spinning, their hot exhaust gathering in two ducts above the main chamber"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "oxPump"
+          },
+          {
+            "at": "spent",
+            "size": "medium",
+            "on": "powerhead"
+          }
+        ],
+        "moments": [
+          {
+            "at": "but",
+            "what": "both turbines spin side by side as the camera pulls back"
+          },
+          {
+            "at": "spent",
+            "what": "the orange and pale hot gas leaves both turbines into two ducts"
+          },
+          {
+            "at": "gas",
+            "what": "the two ducts glow, packed with hot dots"
+          },
+          {
+            "at": "where",
+            "what": "a '?' lights at the ducts' ends, above the dark main chamber"
+          },
+          {
+            "at": "go",
+            "what": "the hot dots press against the ducts' closed ends"
+          }
+        ],
+        "things": [
+          "two turbines",
+          "two hot-gas ducts",
+          "'?' marker",
+          "main chamber below",
+          "dark nozzle"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "Both turbines spin, their hot gas fills two ducts above the dark main chamber, and a question mark hangs where the ducts end.",
+        "studied": "directional-particle-flow"
+      }
+    },
+    {
+      "id": "merlin",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Falcon Nine's Merlins dump theirs overboard: that dark stream beside the flame barely pushes.",
+      "events": {
+        "falcon": {
+          "word": "Falcon"
+        },
+        "merlin": {
+          "word": "Merlins"
+        },
+        "dump": {
+          "word": "dump"
+        },
+        "overboard": {
+          "word": "overboard"
+        },
+        "dark": {
+          "word": "dark"
+        },
+        "flame": {
+          "word": "flame"
+        },
+        "barely": {
+          "word": "barely"
+        }
+      },
+      "params": {
+        "component": "Merlin",
+        "place": [
+          "a Falcon Nine first stage climbing in daylight, close on one Merlin engine and its exhaust pipe beside the bell"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "falcon"
+          },
+          {
+            "at": "merlin",
+            "size": "close",
+            "on": "merlin",
+            "move": "cut"
+          },
+          {
+            "at": "flame",
+            "size": "medium",
+            "on": "merlin"
+          }
+        ],
+        "moments": [
+          {
+            "at": "falcon",
+            "what": "a Falcon Nine first stage climbs on its engines' flame, clouds falling away below"
+          },
+          {
+            "at": "merlin",
+            "what": "the camera cuts close to one Merlin under the rocket: its small turbine-exhaust pipe beside the bell lights"
+          },
+          {
+            "at": "dump",
+            "what": "dark gas shoots out of the pipe, overboard"
+          },
+          {
+            "at": "overboard",
+            "what": "the dark stream trails off behind, never reaching the main flame"
+          },
+          {
+            "at": "dark",
+            "what": "the dark stream curls out beside the bright flame"
+          },
+          {
+            "at": "flame",
+            "what": "the bright main flame and the dark side stream run side by side"
+          },
+          {
+            "at": "barely",
+            "what": "the side stream thins and drifts off, 'BARELY PUSHES' beside it"
+          }
+        ],
+        "things": [
+          "Falcon Nine first stage",
+          "Merlin engine",
+          "exhaust pipe beside the bell",
+          "dark exhaust stream",
+          "main flame"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "On a climbing Falcon Nine, a Merlin's small side pipe pours dark turbine gas overboard, and it streams away beside the bright main flame without joining it."
+      }
+    },
+    {
+      "id": "again",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "Raptor dumps none: both gases pour into the main chamber and burn a second time,",
+      "events": {
+        "raptor": {
+          "word": "Raptor"
+        },
+        "none": {
+          "word": "none"
+        },
+        "both": {
+          "word": "both"
+        },
+        "pour": {
+          "word": "pour"
+        },
+        "chamber": {
+          "word": "chamber"
+        },
+        "burn": {
+          "word": "burn"
+        },
+        "second": {
+          "word": "second"
+        }
+      },
+      "params": {
+        "component": "Again",
+        "place": [
+          "back on the Raptor's cut-open powerhead: the two ducts opening into the injector at the top of the main chamber"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "powerhead"
+          },
+          {
+            "at": "pour",
+            "size": "close",
+            "on": "injector"
+          },
+          {
+            "at": "second",
+            "size": "medium",
+            "on": "chamber"
+          }
+        ],
+        "moments": [
+          {
+            "at": "raptor",
+            "what": "cut back to the Raptor's powerhead, the '?' at the ducts' ends still lit"
+          },
+          {
+            "at": "none",
+            "what": "the '?' gives way to 'NOTHING DUMPED': no pipe leads overboard"
+          },
+          {
+            "at": "both",
+            "what": "the ends of both ducts open"
+          },
+          {
+            "at": "pour",
+            "what": "orange and pale gas pour down through the injector into the main chamber"
+          },
+          {
+            "at": "chamber",
+            "what": "the two streams swirl and meet inside the chamber"
+          },
+          {
+            "at": "burn",
+            "what": "they ignite: the main chamber blazes white"
+          },
+          {
+            "at": "second",
+            "what": "the fire drives down into the bell, which glows from the throat, and the flame grows out of the nozzle"
+          }
+        ],
+        "things": [
+          "two hot-gas ducts",
+          "injector",
+          "main chamber",
+          "bell nozzle",
+          "'NOTHING DUMPED' tag"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "The two ducts open into the top of the main chamber, the orange fuel-rich and pale oxygen-rich gas meet inside it and burn again, and the flame rushes into the nozzle.",
+        "studied": "directional-particle-flow"
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "so every drop drives a pump, and the pumps squeeze the fire harder: {fact1} tonnes of push from {fact2} kilograms of engine.",
+      "events": {
+        "every": {
+          "word": "every"
+        },
+        "drop": {
+          "word": "drop"
+        },
+        "pump": {
+          "word": "pump"
+        },
+        "squeeze": {
+          "word": "squeeze"
+        },
+        "harder": {
+          "word": "harder"
+        },
+        "tonnes": {
+          "word": "tonnes"
+        },
+        "kilograms": {
+          "word": "kilograms"
+        },
+        "push": {
+          "word": "push"
+        },
+        "engine": {
+          "word": "engine"
+        },
+        "from": {
+          "word": "from"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the night test stand again, the whole Raptor firing at full power, its flame hitting the flame trench"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "engine"
+          },
+          {
+            "at": "squeeze",
+            "size": "wide",
+            "on": "stand"
+          },
+          {
+            "at": "from",
+            "size": "medium",
+            "on": "plate"
+          }
+        ],
+        "moments": [
+          {
+            "at": "every",
+            "what": "every stream runs at once and the long blue-white flame roars down into the pit"
+          },
+          {
+            "at": "pump",
+            "what": "both turbopumps spin up faster and every stream through them thickens"
+          },
+          {
+            "at": "squeeze",
+            "what": "the stand's frame strains, the thrust gauge's '?' gives way and its needle swings up"
+          },
+          {
+            "at": "harder",
+            "what": "the flame lengthens and the pit glows"
+          },
+          {
+            "at": "tonnes",
+            "what": "the thrust gauge's readout counts up to the thrust figure"
+          },
+          {
+            "at": "push",
+            "what": "the gauge's needle slams to the top of its dial as the flame punches longer"
+          },
+          {
+            "at": "from",
+            "what": "the camera comes down to the mass plate on its post beside the bell"
+          },
+          {
+            "at": "kilograms",
+            "what": "the plate's mass figure writes on beside the roaring bell"
+          },
+          {
+            "at": "engine",
+            "what": "the whole engine shudders in its frame, the flame still roaring"
+          }
+        ],
+        "things": [
+          "Raptor firing",
+          "test stand frame",
+          "flame pit",
+          "thrust gauge",
+          "mass plate"
+        ],
+        "fig": {
+          "thrust": "{fact1}",
+          "mass": "{fact2}"
+        },
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "The whole Raptor fires at full power in its stand; the thrust gauge swings up and counts to its figure next to the plate with the engine's mass."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Next time a friend shows you Starship lifting off, you'll know each flame started as two fires inside.",
+      "events": {
+        "friend": {
+          "word": "friend"
+        },
+        "starship": {
+          "word": "Starship"
+        },
+        "lifting": {
+          "word": "lifting"
+        },
+        "flame": {
+          "word": "flame"
+        },
+        "two": {
+          "word": "two"
+        },
+        "fires": {
+          "word": "fires"
+        },
+        "inside": {
+          "word": "inside"
+        },
+        "each": {
+          "word": "each"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "Starship lifting off from its launch mount at dawn, seen from the beach, then close back on one Raptor's powerhead"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "stack"
+          },
+          {
+            "at": "each",
+            "size": "medium",
+            "on": "base"
+          },
+          {
+            "at": "two",
+            "size": "close",
+            "on": "powerhead",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "friend",
+            "what": "Starship on Super Heavy stands on its mount by the tower at dawn, its engines lighting"
+          },
+          {
+            "at": "starship",
+            "what": "the full Starship stack rises off its mount at dawn on a ring of flames"
+          },
+          {
+            "at": "lifting",
+            "what": "it climbs past the tower, the flames lighting the pad"
+          },
+          {
+            "at": "flame",
+            "what": "from under the base, the centre engines' flames brighten"
+          },
+          {
+            "at": "each",
+            "what": "the camera drops under the base: the engine rings and their single flames"
+          },
+          {
+            "at": "two",
+            "what": "cut close to one Raptor's powerhead: its casing clears to show the two small fires inside"
+          },
+          {
+            "at": "inside",
+            "what": "the main flame fades out and only the two small flames burn: the hook's first frame"
+          },
+          {
+            "at": "fires",
+            "what": "both small fires flare"
+          }
+        ],
+        "things": [
+          "Starship stack",
+          "launch mount",
+          "dawn beach",
+          "engine flames",
+          "Raptor powerhead with two small flames"
+        ],
+        "fig": {},
+        "ref": "Full-flow staged combustion as Raptor runs it: a fuel-rich preburner (nearly all the methane, a little oxygen) drives the methane turbopump's turbine, an oxygen-rich preburner (nearly all the oxygen, a little methane) drives the oxygen turbopump on its own shaft; both hot gas streams then enter the main chamber as gas and burn again NASA's release also: full flow 'eliminates the need for a complex propellant seal for the pumps' and 'enables lower turbine temperatures ... longer turbine life' (Hackaday 2019-02-13 'The impossible tech behind SpaceX's new engine'; NASA release on full-flow staged combustion: 'a fuel-rich pre-burner to drive the fuel turbopump and an oxidizer-rich pre-burner to drive the oxygen turbopump'; Smithsonian Air & Space 'Marsliner', Dec 2021: Raptor uses full-flow staged combustion). Powerhead on top: the two turbopumps either side of the main chamber's top, the preburners on them, the bell nozzle below. A gas-generator engine (Falcon Nine's Merlin) dumps its preburner exhaust overboard (Hackaday). Raptor 3: 280 tf, 1,525 kg (SlashGear, SpaceX figures).",
+        "shows": "Starship lifts off on its flames, the camera closes on one engine, its casing clears to show the two small fires inside, and the main flame fades into the opening frame."
+      }
+    }
+  ]
+}

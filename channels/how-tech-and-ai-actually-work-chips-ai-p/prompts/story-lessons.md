@@ -55,3 +55,9 @@ beat 2 ("Each one turns its own slotted wheel between a tiny light and a sensor"
 open part ("a flash alone can't tell left from right"), and the payoff is the piece nobody pictures (two sensors a
 little out of step: whichever flashes first is the direction). Ask: when beat 2 may show the mechanism, what part of
 it is still unexplained, and does the payoff land that, not the hook again?
+Also seen in v-20261225-21 (Big Boy hinge, machine_works, story editor 2026-12-25): the payoff only restated the hook ("That
+one hinge is how {fact2} pounds of locomotive gets round a bend"), and the hook's odd thing sat in line 2 ("…is so long, / it
+bends in the middle."): 6.0. Rewritten: the hook names it at word 5 with an open paradox ("bends in the middle, but its boiler
+never does"), and the payoff is the problem the hinge creates (live steam to a front engine that swings, solved by Union
+Pacific's ball joint in the pipe). Ask: once the obvious mechanism is shown, what new problem does it cause, and does the
+payoff solve that one?

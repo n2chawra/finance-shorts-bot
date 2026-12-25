@@ -1,0 +1,351 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-25T16:36:09.932159+00:00",
+    "finishedAt": "2026-12-25T16:36:09.932159+00:00",
+    "notes": [
+      "demand.views 88,000 is under 100,000: pick a reference video that shows real demand"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:36:23.580148+00:00",
+    "finishedAt": "2026-12-25T16:36:23.580148+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T16:43:01.881077+00:00",
+    "finishedAt": "2026-12-25T16:43:01.881077+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: 'Raptor 3 engine in cutaway'",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 42 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T16:43:41.459968+00:00",
+    "finishedAt": "2026-12-25T16:43:41.459968+00:00",
+    "notes": [
+      "thumbnail.unique contains a typed number; use a placeholder: \"renderer.thumbs refs found no market search or reference thumbnails for this topic; the plan's demand video (Professor of How, 'SpaceX Made History (3D)') is a whole-rocket 3D render; ours is the Raptor cut open with its two small flames lit and the nozzle dark\""
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T16:43:47.283416+00:00",
+    "finishedAt": "2026-12-25T16:43:47.283416+00:00",
+    "notes": [
+      "thumbnail.unique contains a typed number; use a placeholder: \"renderer.thumbs refs found no market search or reference thumbnails for this topic; the plan's demand video (Professor of How, 'SpaceX Made History') is a whole-rocket 3D render; ours is the Raptor cut open with its two small flames lit and the nozzle dark\""
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:43:52.021556+00:00",
+    "finishedAt": "2026-12-25T16:43:52.021556+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:44:28.463582+00:00",
+    "finishedAt": "2026-12-25T16:44:28.463582+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:44:41.067355+00:00",
+    "finishedAt": "2026-12-25T16:44:41.067355+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T16:47:35.561521+00:00",
+    "finishedAt": "2026-12-25T16:47:35.561521+00:00",
+    "notes": [
+      "beat 'hook': params.camera key at 'fire' is not one of this beat's events; beat 'hook': moment at 'fire' is not one of this beat's events (name the word in `events` first)"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:47:55.692157+00:00",
+    "finishedAt": "2026-12-25T16:47:55.692157+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:48:17.047408+00:00",
+    "finishedAt": "2026-12-25T16:48:17.047408+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:48:43.022598+00:00",
+    "finishedAt": "2026-12-25T16:48:43.022598+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:50:20.108731+00:00",
+    "finishedAt": "2026-12-25T16:50:20.108731+00:00",
+    "notes": [
+      "280 tf and 1,525 kg confirmed on the SlashGear page (8 Sep 2024: 'The new Raptor 3 has a 280tf thrust, a 350s specific impulse, and an engine mass of 1525kg') and by search (Teslarati, Wikipedia from SpaceX's Aug 2024 table); no newer Raptor figures found (Flight 12, May 2026, flew Raptor 3 on these specs); full-flow staged combustion, fuel-rich and oxygen-rich preburners on separate shafts, no interpropellant seal and cooler turbines confirmed on NASA's FFSC release and Wikipedia; Merlin 1D gas generator dumping exhaust overboard confirmed (Spaceflight101, Wikipedia); disclaimer ends the description; no advice, hype or conflict. Notes: the voice rounds 1,525 to 'about one thousand five hundred' while the plate shows 1,525 (fine); 280 tf is SpaceX's published rating, and some reports cite flights near 250 tf"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:51:01.002846+00:00",
+    "finishedAt": "2026-12-25T16:51:01.002846+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:51:21.265278+00:00",
+    "finishedAt": "2026-12-25T16:51:21.265278+00:00",
+    "notes": [
+      "Re-review after the length trim (first, mirror, why, cool, merlin, again, payoff): no new claims. Same facts: 280 tf and 1,525 kg on SlashGear (8 Sep 2024, SpaceX's Raptor 3 table); full-flow staged combustion, its two preburners, no interpropellant seal and cooler turbines per NASA's FFSC release; Merlin 1D gas-generator exhaust dumped overboard (Spaceflight101). Disclaimer ends the description. Note: cool's 'no seal keeps fuel and oxygen apart' is literally true but reads better as 'no seal is needed to keep fuel and oxygen apart'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:51:33.594790+00:00",
+    "finishedAt": "2026-12-25T16:51:33.594790+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T16:51:47.023048+00:00",
+    "finishedAt": "2026-12-25T16:51:47.023048+00:00",
+    "notes": [
+      "Beat cool reworded to 'no seal is needed between fuel and oxygen': accurate (NASA FFSC release: no interpropellant seal needed); all other lines and facts unchanged from the last pass"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T17:14:40.239269+00:00",
+    "finishedAt": "2026-12-25T17:14:40.239269+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T17:15:06.025642+00:00",
+    "finishedAt": "2026-12-25T17:15:06.025642+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T17:16:11.565867+00:00",
+    "finishedAt": "2026-12-25T17:16:11.565867+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T17:23:28.890518+00:00",
+    "finishedAt": "2026-12-25T17:23:28.890518+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T17:29:01.905775+00:00",
+    "finishedAt": "2026-12-25T17:31:22.296487+00:00",
+    "notes": [
+      "the video's own code: it does not type-check: "
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T17:40:14.791798+00:00",
+    "finishedAt": "2026-12-25T17:42:19.551580+00:00",
+    "notes": [
+      "fingerprint: a8b341f7ada748fe.48af8dbd84da3a78",
+      "1.9 s with nothing new on screen in beat 'first' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "the hook runs 5.6 s; keep it to 4 s or less"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T17:42:36.186913+00:00",
+    "finishedAt": "2026-12-25T17:42:36.186913+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T17:46:15.455108+00:00",
+    "finishedAt": "2026-12-25T17:46:15.455108+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:08:49.735787+00:00",
+    "finishedAt": "2026-12-25T18:08:49.735787+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:12:50.800402+00:00",
+    "finishedAt": "2026-12-25T18:12:50.800402+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:18:02.336253+00:00",
+    "finishedAt": "2026-12-25T18:26:50.511143+00:00",
+    "notes": [
+      "fingerprint: be3e7eb1b7dc45e0.93ee5c5bc21546b2",
+      "60 s, night/circuit (preview only)"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-25T19:59:12.443954+00:00",
+    "finishedAt": "2026-12-25T19:59:12.443954+00:00",
+    "notes": [
+      "6 rounds, 5.3 -> 6.25: stand beam out of frame, off-screen labels pulled in, payoff/why reframed, beat 2 shows the dark bell; preburner close-ups still bright cream cylinders (kit flame look)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T19:59:17.493008+00:00",
+    "finishedAt": "2026-12-25T20:07:21.147605+00:00",
+    "notes": [
+      "fingerprint: be3e7eb1b7dc45e0.1c391b9169451df9",
+      "60 s, night/circuit (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T20:15:19.047325+00:00",
+    "finishedAt": "2026-12-25T20:15:19.047325+00:00",
+    "notes": [
+      "[script] 0:01-0:02 hook beat (Hook.tsx): a '658 -> 1,525 kg of engine' plate counts up on the stand at 0.97-1.47 s while the line is 'SpaceX's Raptor burns its fuel twice' - it spends half the payoff's figure (fact2) in the first two seconds, is a count before 10 s (lessons #2) and the same plate comes back in the payoff (lessons #9); drop the mass plate from the hook so frame 0-3 s shows only the two lit preburners and the dark bell",
+      "[script] 0:39-0:40 merlin beat at 'the flame barely pushes': the BARELY PUSHES tag sits directly under the captions, so the two texts overprint into an unreadable '...HES' (visible in the 40.0 s still and motion row 90%); move the tag high in frame, on the dark stream itself",
+      "[script] 0:13 spin beat at 'methane pump's turbine': the METHANE PUMP / TURBINE label sits under the caption and is overprinted; lift it clear of the caption band",
+      "[minor] thumbnail: the two lit preburners (the whole oddity) are blurred out behind IT BURNS TWICE; only the copper chamber and dark bell read - keep the two small fires sharp",
+      "[minor] 0:44 again beat: SECOND BURN label is pale on the white-hot chamber, low contrast; 0:33 spent beat 50%: the '? where does it go' tag is clipped behind the nozzle before the pull-back",
+      "[minor] 0:13-0:30 spin, mirror, why(90%) and cool are all close-ups of one bright preburner cylinder on its shaft; different sides and labels, but on a phone they read alike (animator flagged the cream-lamp preburner look too); the Merlin's dark exhaust is drawn as grey balls",
+      "[minor] animator scores (mean 6.25, most beats 6) match the stills; no beat scored 7+ shows a big motion problem. Facts, disclaimer, loop (59.8 s returns to the dark-bell frame 0), audio and layout all fine; frame 0 names the subject and no line in beats 1-3 answers first_ten.question"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:16:19.927663+00:00",
+    "finishedAt": "2026-12-25T20:16:19.927663+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:18:49.325027+00:00",
+    "finishedAt": "2026-12-25T20:26:18.691728+00:00",
+    "notes": [
+      "fingerprint: 3e5c577385a18061.bfcc4afd0ce1adb5",
+      "60 s, night/circuit (preview only)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:37:45.105246+00:00",
+    "finishedAt": "2026-12-25T20:46:03.259770+00:00",
+    "notes": [
+      "fingerprint: 3e5c577385a18061.9ccebe4af1110b8b",
+      "60 s, night/circuit (preview only)"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:51:54.822115+00:00",
+    "finishedAt": "2026-12-25T20:51:54.822115+00:00",
+    "notes": [
+      "Round 2: hook now shows only the cut-open Raptor with two lit preburners and dark bell plus a RAPTOR/SpaceX tag on 'Raptor' (no mass plate or count); BARELY PUSHES sits in the top third clear of captions; METHANE PUMP label lifted out of the caption band; layout/craft empty, audio -1.0/-16.7 dB, 60 s",
+      "[minor] thumbnail (2.4 s frame): the two lit preburners, the whole oddity, are still blurred out behind IT BURNS TWICE; keep the two small fires sharp",
+      "[minor] 0:13 spin: METHANE PUMP label is now faint/low contrast on the bright preburner; 0:44 again: SECOND BURN pale on the white-hot chamber",
+      "[minor] 0:13-0:30 spin, mirror, why and cool are similar close-ups of one bright cream preburner cylinder; Merlin's dark exhaust drawn as grey balls",
+      "fingerprint: 3e5c577385a18061.9ccebe4af1110b8b"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:59:36.232938+00:00",
+    "finishedAt": "2026-12-25T22:09:50.387856+00:00",
+    "notes": [
+      "60 s, night/circuit, peak -1.0 dB, mean -16.7 dB"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-25T23:01:44.252279+00:00",
+    "finishedAt": "2026-12-25T23:01:44.252279+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
