@@ -82,6 +82,8 @@ async function purge(prisma: PrismaClient, slug: string): Promise<void> {
     n.breakdown = (await tx.breakdown.deleteMany({ where })).count;
     n.channelDay = (await tx.channelDay.deleteMany({ where })).count;
     n.facebookPageStat = (await tx.facebookPageStat.deleteMany({ where })).count;
+    n.facebookPageDay = (await tx.facebookPageDay.deleteMany({ where })).count;
+    n.facebookAudience = (await tx.facebookAudience.deleteMany({ where })).count;
     n.socialPost = (await tx.socialPost.deleteMany({ where })).count;   // SocialStat cascades
     n.uploads = await tx.upload.count({ where: { video: where } });
     n.video = (await tx.video.deleteMany({ where })).count;   // QaCheck, Upload (VideoStat, LiveSnapshot, Comment), AgentRun cascade

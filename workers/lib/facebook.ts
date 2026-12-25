@@ -209,6 +209,8 @@ export async function reelStatus(cfg: FbConfig, videoId: string, token: string):
 export type ReelStats = {
   plays: number | null; reach: number | null; avgWatchMs: number | null; totalWatchMs: number | null;
   likes: number | null; comments: number | null; shares: number | null; followers: number | null;
+  /** views by the Page's followers and by everyone else */
+  followerViews: number | null; otherViews: number | null;
 };
 /** Share of plays still watching, 0-1, at even steps from the first frame to the last (post_video_retention_graph). */
 export type Curve = number[];
@@ -261,7 +263,7 @@ const refusedForGood = (e: unknown) => /\(code (10|190|200)\)|permission|valid i
 /** A Reel's insights and its like and comment counts. Metrics Facebook refuses are left null; one refused for a missing
  * permission is remembered in `bad` and not asked again this run. */
 export async function reelStats(cfg: FbConfig, pageId: string, reelId: string, token: string, bad: Set<string>): Promise<ReelStats & { curve: Curve | null }> {
-  const s: ReelStats & { curve: Curve | null } = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null, curve: null };
+  const s: ReelStats & { curve: Curve | null } = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null, followerViews: null, otherViews: null, curve: null };
   const counted = "likes.summary(true).limit(0),comments.summary(true).limit(0)";
   // a hand-posted one may be stored under its post's id, which has no post_id or views: then only the counts
   const video = await graph(cfg, "GET", reelId, { fields: `${counted},post_id,views` }, token).catch(() => null);
@@ -289,10 +291,18 @@ export async function reelStats(cfg: FbConfig, pageId: string, reelId: string, t
       if (typeof v === "number") s.reach = v;
     } catch (e) { if (refusedForGood(e)) bad.add(REACH); }
   }
+  if (post && !bad.has(SPLIT)) {
+    try {
+      const views = ((await graph(cfg, "GET", `${pageId}_${post}/insights`, { metric: "post_media_view", period: "lifetime", breakdown: SPLIT }, token)).data as { values?: { value: unknown; is_from_followers?: string }[] }[] | undefined)?.[0]?.values ?? [];
+      const of = (who: string) => { const v = views.find((x) => x.is_from_followers === who)?.value; return typeof v === "number" ? v : null; };
+      s.followerViews = of("1"); s.otherViews = of("0");
+    } catch (e) { if (refusedForGood(e)) bad.add(SPLIT); }
+  }
   return s;
 }
 /** People who saw a post at least once. */
 const REACH = "post_total_media_view_unique";
+const SPLIT = "is_from_followers";
 
 /** The page's name, link and follower counts. */
 export async function pageInfo(cfg: FbConfig, page: FbPage, token: string): Promise<{ name: string; link: string | null; followers: number | null; fans: number | null }> {

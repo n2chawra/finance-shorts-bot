@@ -27,7 +27,7 @@ test("a Reel's caption opens on the searched question, then the title", async ()
 
 test("insights fill the stats, shares out of social actions", async () => {
   const { readInsights, refreshAfterMs } = await import("../lib/facebook.ts");
-  const s = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null };
+  const s = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null, followerViews: null, otherViews: null };
   readInsights([
     { name: "blue_reels_play_count", values: [{ value: 120 }] },
     { name: "post_video_avg_time_watched", values: [{ value: 8300 }] },

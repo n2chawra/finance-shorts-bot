@@ -1,6 +1,7 @@
 /**
  * Facebook stats (owner, 2026-12-14, the dashboard's Facebook tab): each posted Reel's plays, reach, watch time,
- * likes, comments, shares and follows into FacebookStat, its newest retention curve into FacebookRetention, and each Page's followers into FacebookPageStat. A new
+ * likes, comments, shares, follows and views by followers into FacebookStat, each Page's days into FacebookPageDay and its
+ * followers' countries and cities into FacebookAudience, its newest retention curve into FacebookRetention, and each Page's followers into FacebookPageStat. A new
  * Reel is read every 2 hours, then every 8, then daily, and not after 60 days (lib/facebook.ts refreshAfterMs).
  * Runs after the poster in .github/workflows/facebook.yml.
  */
@@ -9,7 +10,8 @@ import path from "node:path";
 import { Prisma, type PrismaClient } from "@prisma/client";
 
 import { newPrisma } from "./lib/db.ts";
-import { loadConfig, pageInfo, reelStats, refreshAfterSql } from "./lib/facebook.ts";
+import { readPageInsights } from "./lib/facebook-page.ts";
+import { loadConfig, pageInfo, reelStats, refreshAfterSql, type FbConfig } from "./lib/facebook.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PAGE_EVERY_MS = 3 * 3_600_000;
@@ -39,6 +41,25 @@ async function dueReels(prisma: PrismaClient, slugs: string[], now: number, forc
     ORDER BY v.id`;
 }
 
+/** The Page's daily numbers and where its followers live (lib/facebook-page.ts). */
+async function savePageInsights(prisma: PrismaClient, cfg: FbConfig, slug: string, pageId: string, token: string): Promise<void> {
+  const [last] = await prisma.$queryRaw<{ day: string | null }[]>`SELECT max(day) AS day FROM "FacebookPageDay" WHERE "channelId" = ${slug}`;
+  const { days, audience, refused } = await readPageInsights(cfg, pageId, token, last?.day ?? null);
+  if (days.length) await prisma.$executeRaw`
+    INSERT INTO "FacebookPageDay" AS d ("channelId", day, views, "followerViews", reach, "watchMin", "views30s", reactions, follows, unfollows, visits)
+    SELECT ${slug}, x.* FROM jsonb_to_recordset(${JSON.stringify(days)}::jsonb)
+      AS x(day text, views int, "followerViews" int, reach int, "watchMin" float8, "views30s" int, reactions int, follows int, unfollows int, visits int)
+    ON CONFLICT ("channelId", day) DO UPDATE SET views = coalesce(excluded.views, d.views), "followerViews" = coalesce(excluded."followerViews", d."followerViews"),
+      reach = coalesce(excluded.reach, d.reach), "watchMin" = coalesce(excluded."watchMin", d."watchMin"), "views30s" = coalesce(excluded."views30s", d."views30s"),
+      reactions = coalesce(excluded.reactions, d.reactions), follows = coalesce(excluded.follows, d.follows), unfollows = coalesce(excluded.unfollows, d.unfollows), visits = coalesce(excluded.visits, d.visits)`;
+  if (audience) {
+    const data = { ...audience, at: new Date() };
+    await prisma.facebookAudience.upsert({ where: { channelId: slug }, update: data, create: { channelId: slug, ...data }, select: { channelId: true } });
+  }
+  console.log(`page insights: ${days.length} days${days.length ? ` to ${days.at(-1)!.day}` : ""}, ${audience ? `${audience.countries.length} countries, ${audience.cities.length} cities` : "no follower countries yet"}`);
+  for (const r of refused) console.log(`::notice::${slug}: Facebook refused ${r}`);
+}
+
 async function main(): Promise<void> {
   const cfg = loadConfig(ROOT);
   const tokens = JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>;
@@ -59,6 +80,8 @@ async function main(): Promise<void> {
           await prisma.facebookPageStat.create({ data: { channelId: slug, pageId: page.pageId, name: p.name, link: p.link, times: page.times, ...(page.social ? { social: page.social } : {}), followers: p.followers, fans: p.fans }, select: { id: true } });
           console.log(`page: ${p.followers ?? "?"} followers`);
         } catch (e) { console.log(`::warning::${slug}: page info: ${e instanceof Error ? e.message : e}`); }
+        try { await savePageInsights(prisma, cfg, slug, page.pageId, token); }
+        catch (e) { console.log(`::warning::${slug}: page insights: ${e instanceof Error ? e.message : e}`); }
       }
       const due = reels.filter((r) => r.channelId === slug);
       let read = 0;

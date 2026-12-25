@@ -432,9 +432,39 @@ model FacebookStat {
   comments     Int?
   shares       Int?
   followers    Int? // followers the page gained from this Reel
+  followerViews Int? // views by the Page's followers, and by everyone else (Facebook's split of its views)
+  otherViews    Int?
 
   @@index([videoId, at])
   @@index([channelId, at])
+}
+
+/// One day of a Page as Facebook counts it (workers/facebook-stats.ts; owner, 2026-12-25): its days run on US Pacific time and
+/// come one or two days late. The first reading goes 90 days back. Null: Facebook didn't give that number.
+model FacebookPageDay {
+  channelId     String
+  day           String // YYYY-MM-DD
+  views         Int? // every view of anything on the Page
+  followerViews Int?
+  reach         Int?
+  watchMin      Float?
+  views30s      Int?
+  reactions     Int?
+  follows       Int?
+  unfollows     Int?
+  visits        Int?
+
+  @@id([channelId, day])
+}
+
+/// Where a Page's followers live, newest reading only: [{code | name, followers, prev}], `prev` from `days` days earlier.
+/// Facebook gives none under about 100 followers.
+model FacebookAudience {
+  channelId String   @id
+  countries Json
+  cities    Json
+  days      Int
+  at        DateTime @default(now())
 }
 
 /// A Reel's newest retention curve (workers/facebook-stats.ts): one row per video, not one per reading.
