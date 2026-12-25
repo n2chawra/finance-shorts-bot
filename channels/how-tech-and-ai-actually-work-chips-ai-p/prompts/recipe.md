@@ -146,6 +146,12 @@ Per format:
 - The channel's own beds and effects (`channel.json` `sound`): a dark, low ambient bed well under the
   voice, soft whooshes, ticks and swells on the moments, the music dropping before each reveal.
 
+## The line people pass on (owner, 2026-12-25)
+
+Every Short has the script's `share` line (`generator/prompts/writer.md` "A line people pass on"). On this channel the person
+it names is the friend who owns, fixes or argues about the thing: "The friend who cleaned his mouse ball every week was doing this wheel
+a favour.", "Anyone who learned to drive on a manual has felt this gear."
+
 ## Words
 
 - Plain words; a technical term the first time it's used comes with what it is ("a transistor, a switch

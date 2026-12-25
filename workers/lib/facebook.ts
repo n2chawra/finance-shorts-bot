@@ -53,13 +53,27 @@ export function dueSlots(times: string[], now: Date, catchUpMs = CATCH_UP_MS): s
   return out;
 }
 
-/** The Reel's caption: title, then the YouTube description without the Shorts tag. */
+/** A Reel's opening: the description's first line (the plain question people type into search) above the title, because
+ * the feed shows only the first line or so (owner, 2026-12-25). Without a usable first line the title stays on top. */
+export function searchFirst(title: string, body: string): string {
+  const [first = "", ...rest] = body.trim().split("\n");
+  const line = first.trim();
+  if (!line || line.length > 160 || /^(#|https?:|sources?\b)/i.test(line) || line === title.trim()) return `${title}\n\n${body}`.trim();
+  return `${line}\n\n${title}\n\n${rest.join("\n").trim()}`.trim();
+}
+
+/** A Reel's caption: `searchFirst`, without the Shorts tag. */
+export function reelCaption(meta: { title: string; description: string }): string {
+  return searchFirst(meta.title, meta.description.replace(/#Shorts\b\s?/g, "").trim()).slice(0, 2200);
+}
+
+/** A long video's caption: title, then the YouTube description without the Shorts tag. */
 export function caption(meta: { title: string; description: string }): string {
   const body = meta.description.replace(/#Shorts\b\s?/g, "").trim();
   return `${meta.title}\n\n${body}`.slice(0, 2200);
 }
 
-/** A Facebook-only channel's caption: title, description without YouTube links or "subscribe" sentences, then the
+/** A Facebook-only channel's caption (`searchFirst`): title, description without YouTube links or "subscribe" sentences, then the
  * disclaimer and hashtags, which a long description never pushes out. */
 export function pageCaption(v: { title: string; description: string; tags: string[] }, disclaimer: string): string {
   const body = v.description.replaceAll(disclaimer, "").split("\n")
@@ -67,7 +81,7 @@ export function pageCaption(v: { title: string; description: string; tags: strin
     .join("\n").replace(/\n{3,}/g, "\n\n").trim();
   const tags = [...new Set(v.tags.map((t) => t.replace(/^#/, "").replace(/\s+/g, "")))].filter((t) => t && !/^(shorts|subscribe|youtube.*)$/i.test(t));
   const tail = [disclaimer.trim(), tags.map((t) => `#${t}`).join(" ")].filter(Boolean).join("\n\n");
-  return `${`${v.title}\n\n${body}`.trim().slice(0, 2198 - tail.length).trimEnd()}\n\n${tail}`;
+  return `${searchFirst(v.title, body).slice(0, 2198 - tail.length).trimEnd()}\n\n${tail}`;
 }
 
 /** An error of the Page or its token (expired, no permission, rate limit), not of the video: trying another won't help. */

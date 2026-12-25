@@ -43,7 +43,7 @@ from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, 
 from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, models, numbers, reach, shapes, story, story_review, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
-from . import channels, crosschannel, pack, planrules, promo, saturation, topicfit, turns
+from . import channels, crosschannel, pack, planrules, promo, saturation, sendable, topicfit, turns
 from .channels import cpath
 
 CHECKERS = ("number_check", "fact_review", "qa_review")
@@ -604,6 +604,7 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         if not 20 <= len(plan["title"]) <= 90:
             problems.append("title must be 20–90 characters")
         if fmt == "short":
+            problems += sendable.plan_problems(plan, vid)     # no asking for shares or comments (owner, 2026-12-25)
             # a channel on the category mix (formats.json `mix`, owner 2026-12-08) titles by its formats' own
             # patterns: "What year was your country strongest?" names no place and is still the format
             if not formats.has_mix(root):
@@ -664,6 +665,9 @@ def run_number_check(vid: str, root: Path = ROOT) -> list[str]:
         spine += story.title_reveal_problems(script, plan.get("title"))
     # the channel's plan rules, said in the script (geography: stakes and how, not only size; owner 2026-12-15)
     spine += planrules.check_script(vid, plan, script, root)
+    # a line people pass on, never a request to share or comment (owner, 2026-12-25)
+    if sendable.applies(vid):
+        spine += sendable.script_problems(script, vid, [_read_script(e["id"], root) for e in entries[-sendable.REPEAT:]])
     if plan.get("shape") is not None and script.get("shape") != shapes.shape_id(plan["shape"]):
         spine.append(f"script.shape must be the plan's shape ({shapes.shape_id(plan['shape'])!r}): the spine is checked by it")
     # the variant system's style and length checks (generator/story.py) read script.arms

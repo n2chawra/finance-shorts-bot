@@ -171,6 +171,15 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
     shows the thing or the figure the line is about; a face only when the face is the information.
   - **A payoff worth sharing**: the last beat lands on the most surprising true figure in the story,
     the one a viewer would send a friend, never a textbook result ("$20,815 vs $29,605 at 4%").
+  - **A line people pass on** (every Short from 2026-12-26; owner, 2026-12-25: our Reels got about 1 share per 5,000
+    plays; `number-check` fails it). In one of the last four beats, one spoken line names **who in the viewer's life
+    this is about, or the moment they will use it**, so they think of that person: "Next time someone at dinner can't
+    stop hiccuping, you'll know it's a door slamming.", "Anyone who drives to Alibaug crosses this pillar.", "जिसका
+    घर बिहार में है, वो ये नंबर जानता है।" Copy it word for word into the script's `share` (4-24 words, no figure
+    in it, opening unlike the last five Shorts' lines). It is part of the story, true, and comes before the loop line or
+    is the loop line. **Never ask** for a share, tag, like or comment in any language ("send this to a friend", "tag
+    someone", "comment karo"): Meta demotes engagement bait, in the audio too, and doesn't pay for it. A real question
+    ("Which one would you pick?") is fine. This replaces any "comment" or "send this" ending in a channel's recipe.
   - **Read `channels/<channel>/prompts/lessons.md` before writing**: what the reviewer found wrong in our last
     videos, each with the fix. Don't repeat any of them.
   - **Beat 2 opens on the thing** (Shorts; owner, 2026-12-10): its first or second word is something the

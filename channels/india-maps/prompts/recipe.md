@@ -183,3 +183,9 @@ Per format:
 - The channel's own beds (`tanpura` for every-state and India-and-world, `monsoon` for history, borders and
   debates), about 25 dB under the voice; a whoosh on every camera move and paint-in, a low hit on the key date and
   the payoff, about 12 effects a minute; a short drop before the payoff.
+
+## The line people pass on (owner, 2026-12-25)
+
+Every Short has the script's `share` line (`generator/prompts/writer.md` "A line people pass on"). On this channel the person
+it names is someone from the state, city or side in the video: "जिसका दोस्त त्रिपुरा से है, वो ये रास्ता जानता है।" Affection or surprise, never
+mocking a state. In spoken Hindi, never "share karo" or "comment karo".

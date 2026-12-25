@@ -266,6 +266,11 @@ next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer 
 (from a cloud session through a `social/<day>/…` branch and `release-social.yml`) and commits `channels/<slug>/social/<day>.json`; `workers/social.ts` posts what is
 `passed`. Agents never edit these files (`scripts/guard.py`).
 
+**Reach on Facebook** (owner, 2026-12-25; our Reels got about 1 share per 5,000 plays): every Short from 2026-12-26 speaks a line that
+names who in the viewer's life it is about (`share` in the script) and never asks for a share, tag, like or comment, which Meta
+demotes (`generator/sendable.py`, checked by check-plan and number-check). A Reel's caption opens on the description's first line,
+the plain question people search, above the title (`workers/lib/facebook.ts` `searchFirst`).
+
 **Facebook-only channel** (owner, 2026-12-24; `body-opened-up`): `Channel.settings.facebookOnly` true. It launches from any setup
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.

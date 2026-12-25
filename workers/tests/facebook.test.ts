@@ -17,6 +17,14 @@ test("the caption drops the Shorts tag", () => {
   assert.equal(c, "T\n\nBody\n\n#maps");
 });
 
+test("a Reel's caption opens on the searched question, then the title", async () => {
+  const { reelCaption } = await import("../lib/facebook.ts");
+  assert.equal(reelCaption({ title: "The slammed door", description: "Why do we get hiccups?\nIt is a nerve.\n\n#Shorts #body" }),
+    "Why do we get hiccups?\n\nThe slammed door\n\nIt is a nerve.\n\n#body");
+  assert.equal(reelCaption({ title: "T", description: "Sources: WHO.\n\n#Shorts #body" }), "T\n\nSources: WHO.\n\n#body");
+  assert.equal(reelCaption({ title: "T", description: "" }), "T");
+});
+
 test("insights fill the stats, shares out of social actions", async () => {
   const { readInsights, refreshAfterMs } = await import("../lib/facebook.ts");
   const s = { plays: null, reach: null, avgWatchMs: null, totalWatchMs: null, likes: null, comments: null, shares: null, followers: null };
@@ -52,7 +60,7 @@ test("a Facebook-only channel's slot stays open for the spare run", async () => 
 test("a Facebook-only caption keeps the disclaimer and drops YouTube links and subscribe lines", async () => {
   const { pageCaption } = await import("../lib/facebook.ts");
   const c = pageCaption({ title: "T", description: `Your heart beats. Subscribe for more!\nhttps://youtu.be/abc\n\nEducational only.\n${"x".repeat(3000)}`, tags: ["Shorts", "body", "youtube shorts"] }, "Educational only.");
-  assert.match(c, /^T\n\nYour heart beats\.\n/);
+  assert.match(c, /^Your heart beats\.\n\nT\n\n/);
   assert.ok(c.endsWith("Educational only.\n\n#body") && c.length <= 2200);
   assert.ok(!/youtu|subscribe|#shorts/i.test(c));
 });

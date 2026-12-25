@@ -80,6 +80,12 @@ answered_at, beat2, at_6s, flash_from, promise, on_screen); code and QA hold the
 - Realistic daylight, soft shadows, real materials; no neon, no dark void, no floating labels or cards.
 - **No captions** and **no music**: the voice and the machine's own sounds (clanks, valves, water, air).
 
+## The line people pass on (owner, 2026-12-25)
+
+Every Short has the script's `share` line (`generator/prompts/writer.md` "A line people pass on"). On this channel the person
+it names is someone who uses, builds or lives beside the thing: "जो रोज़ इस पुल से गुज़रता है, उसे ये नहीं पता।", "जिसके गाँव में borewell है,
+वो ये आवाज़ पहचानता है।" In spoken Hindi, never "share karo" or "comment karo".
+
 ## Voice and words
 - Hindi, conversational ("दबाओ", "देखो"), short sentences; English technical words where Indians use them
   (पिस्टन, वाल्व, गियर). Narrator: Indic Parler-TTS, speaker Rohit (owner, 2026-12-09; `channel.json` `voices`);

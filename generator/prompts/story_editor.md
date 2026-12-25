@@ -64,6 +64,10 @@ else, and reply in one line.
 
 ## Part B: score the script (routine step 3a)
 
+**Keep the line people pass on**: the script's `share` is a spoken line of the last four beats that names who in the
+viewer's life this is about (`generator/prompts/writer.md` "A line people pass on"). Judge it: would a viewer really think
+of one person? If it could end any video, rewrite it. When you change that line, change `share` with it, word for word.
+
 Read `plan.json`, `angles.json` (the picked angle), `script.json`, and `python -m generator.run figures <id>
 --channel <channel>` (every line as it will be spoken, with its numbers filled in). Read it as a viewer who
 has never heard of the topic, line by line, asking after each: *do I want the next line?*

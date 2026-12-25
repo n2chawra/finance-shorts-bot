@@ -27,7 +27,7 @@ import { channelSettings } from "./lib/channel-auth.ts";
 import { disclaimerOf as packDisclaimer, facebookOnlyChannels } from "./lib/channels.ts";
 import { newPrisma } from "./lib/db.ts";
 import {
-  FB_ONLY_CATCH_UP_MS, MAX_REEL_SEC, MAX_TRIES, caption, dueSlots, fbOf, graph, isPageFault, isPosted, loadConfig, mark, markPublished, pageCaption,
+  FB_ONLY_CATCH_UP_MS, MAX_REEL_SEC, MAX_TRIES, reelCaption, dueSlots, fbOf, graph, isPageFault, isPosted, loadConfig, mark, markPublished, pageCaption,
   postReel, reelStatus, setAside,
   type FbConfig, type FbPage, type FbStyle,
 } from "./lib/facebook.ts";
@@ -80,7 +80,7 @@ async function postOne(prisma: PrismaClient, cfg: FbConfig, page: FbPage, token:
   try {
     const file = path.join(dir, "video.mp4");
     await downloadReleaseAsset(repoSlug(ROOT), `video-${v.id}`, "video.mp4", file);
-    const postId = await postReel(cfg, page, token, file, only ? pageCaption(texts, disclaimer) : caption(youtubeMeta(texts, disclaimer, "short")));
+    const postId = await postReel(cfg, page, token, file, only ? pageCaption(texts, disclaimer) : reelCaption(youtubeMeta(texts, disclaimer, "short")));
     await (only ? markPublished : mark)(prisma, v.id, { postId, slot, postedAt: new Date().toISOString(), tries });
     console.log(`${v.id}: posted to ${page.name} as Reel ${postId} (slot ${slot})`);
     // a backfill checks once so ~45 Reels fit in the job; otherwise poll up to 2 minutes

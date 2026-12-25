@@ -67,9 +67,10 @@ a bite), **the clock**, **the cross-section** (organ sliced open, running), **sl
 ## The ending
 
 - **The last line loops into the first**: the camera leaves the body and lands on the opening action as it starts again.
-- **One easy question or a reason to send it**, in the last 6 seconds, tied to this topic: "What always sets off your
-  hiccups?" or "Send this to someone who swallowed their gum." One of the two, worded differently every video. Never ask for
-  private health details, never "tag someone who has", never like-bait ("comment YES").
+- **One easy question or the line people pass on**, in the last 6 seconds, tied to this topic: "What always sets off your
+  hiccups?" or "Whoever told you gum stays seven years was wrong." One of the two, worded differently every video;
+  the script's `share` line is in every video (`generator/prompts/writer.md`). Never ask for
+  private health details, never "send this to", "tag someone" or "comment YES" (Facebook lowers posts that ask).
 - Never "subscribe", never a bell, never YouTube. "Follow for more" at most, and only in the description.
 
 ## Sound and words on screen

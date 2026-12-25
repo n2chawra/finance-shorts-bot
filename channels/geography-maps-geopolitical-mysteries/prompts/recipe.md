@@ -100,7 +100,7 @@ A series: the title is "Can countries ___? #N" (N counts the series' Shorts in h
 - **Device:** a choropleth (every country filled by a sourced value, one source for all, "Data: …"; the
   values copied into the script's `tables` from their source page, `renderer/timeline/tables.py`, never typed
   in a beat), a moving magnifier or camera pan, labels on the called-out countries.
-- **Payoff and loop:** the strangest value; the last line asks the viewer to find theirs ("Comment yours"),
+- **Payoff and loop:** the strangest value; the last line asks the viewer to find theirs ("Where is yours?"),
   back to the full map.
 
 ### Shape play (`shape_play`, 15-30 s, ~45-90 words)
@@ -307,3 +307,9 @@ Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.m
   the country's face shows its mood (pale under occupation, dizzy on a split). Tiny or far pieces in a `Magnifier`. Ends on
   today's map (`backdrop: "last"`) with a comment question in the name card. War rules above hold for every event scene.
 - **True to today**: where historians disagree, say so; the war years follow the war rules.
+
+## The line people pass on (owner, 2026-12-25)
+
+Every Short has the script's `share` line (`generator/prompts/writer.md` "A line people pass on"). On this channel the person
+it names is someone from the place, or the friend who is sure they know the map: "Anyone who learned this map in school learned it wrong.",
+"If you know someone from Chile, they have driven past this line."
