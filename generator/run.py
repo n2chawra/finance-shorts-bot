@@ -262,6 +262,10 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         # never leave a publish slot empty (12 Nov 2026: the target was 2 while 3 slots ran, the
         # spare run went idle, and the 19:07 slot had no Short): keep a full day of slots ready
         mode, why = "video", f"today's {target} videos are made, but only {backlog} Shorts are ready for {floor} daily slots"
+    elif fmt == "short" and (pack.load(root=root).get("cadence") or {}).get("videoEveryRun"):
+        # owner, 2026-12-25 (Body Opened Up): "your job is to make one video every time you run": every run makes a
+        # Short past the day's target, up to the backlog cap; the run's own limit (daily_target shipped) stops it at one
+        mode, why = "video", f"today's {target} videos are made, but this channel makes one video every run (cadence.videoEveryRun); backlog {backlog} of {settings['backlogCap']}"
     else:
         mode, why = "idle", f"today's {target} videos are made"
 
