@@ -585,7 +585,7 @@ export const Plate: React.FC<{ at: V3; text: string; sub?: string; w?: number; r
 
 /** a surveyor's height pole standing at `base` (metres): red and white bands every metre, rising to `h` metres as `k`
  * goes 0..1, a painted plate with `text` (a prop) at its top facing `ry`; `hit` makes the plate punch */
-export const HeightPole: React.FC<{ base: V3; h: number; k: number; text: string; sub?: string; ry?: number; f: number; hit?: number; plateW?: number; r?: number }> = ({ base, h, k, text, sub, ry = 0, f, hit, plateW = 7, r = 0.22 }) => {
+export const HeightPole: React.FC<{ base: V3; h: number; k: number; text: string; sub?: string; ry?: number; f: number; hit?: number; plateW?: number; r?: number; out?: number }> = ({ base, h, k, text, sub, ry = 0, f, hit, plateW = 7, r = 0.22, out }) => {
   const mats = useMemo(() => ({ red: new THREE.MeshStandardMaterial({ color: "#c8321f", roughness: 0.55 }), white: new THREE.MeshStandardMaterial({ color: "#f1ece2", roughness: 0.55 }) }), []);
   const kk = clamp01(k);
   if (kk < 0.01) return null;
@@ -599,7 +599,7 @@ export const HeightPole: React.FC<{ base: V3; h: number; k: number; text: string
         return <mesh key={i} geometry={ROD} material={i % 2 ? mats.white : mats.red} position={[0, (y0 + y1) / 2, 0]} scale={[r, y1 - y0, r]} castShadow />;
       })}
       <mesh position={[0, top + 0.25, 0]} material={mats.red}><coneGeometry args={[r * 1.3, 0.5, 10]} /></mesh>
-      {kk > 0.98 && <Plate at={[Math.sin(ry) * (r + 0.25), top - 1.4, Math.cos(ry) * (r + 0.25)]} text={text} sub={sub} w={plateW} ry={ry} f={f} hit={Math.max(hit ?? 0, 0)} punch={hit} bg="#f4d24a" />}
+      {kk > 0.98 && <Plate at={[Math.sin(ry) * (r + 0.25), top - 1.4, Math.cos(ry) * (r + 0.25)]} text={text} sub={sub} w={plateW} ry={ry} f={f} hit={Math.max(hit ?? 0, 0)} punch={hit} out={out} bg="#f4d24a" />}
     </group>
   );
 };
@@ -672,6 +672,73 @@ export const TopGlow: React.FC<{ x0: number; x1: number; z0: number; z1: number;
       {corners.map((c, i) => {
         const d = corners[(i + 1) % 4]!;
         return <Rod key={i} a={[c[0], y + 0.1, c[1]]} b={[d[0], y + 0.1, d[1]]} r={r} mat={mats.rim} shadow={false} />;
+      })}
+    </group>
+  );
+};
+
+// ---- the hilltop's dressing ---------------------------------------------------------------------------------------------
+
+/** a weathered basalt boulder: an irregular lump, flat-bottomed */
+const BOULDER = (() => {
+  const g = new THREE.IcosahedronGeometry(1, 2);
+  const p = g.attributes.position as THREE.BufferAttribute;
+  const h = (x: number) => { const v = Math.sin(x * 91.7) * 43758.5453; return v - Math.floor(v); };
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const k = 0.78 + 0.3 * h(Math.round(x * 50) * 0.37 + Math.round(y * 50) * 1.91 + Math.round(z * 50) * 0.73);
+    p.setXYZ(i, x * k * 1.15, Math.max(-0.25, y * k * 0.62), z * k);
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+const TUFT = new THREE.ConeGeometry(1, 1, 5, 1, true);
+
+/** The bare hilltop round (`x`, `z`) out to `r` metres (on `kailasaHill`, or a flat top at `y` if given): weathered
+ * basalt boulders with lighter, sun-bleached tops, cracked slabs, dry grass tufts and pebbles, so a close shot of the
+ * hill reads as rock and scrub at its true size. Seeded by `seed`; nothing moves but the grass, which stirs in the wind
+ * with `f`. `clear` keeps a ring round the centre free (where the carvers work); `trenches` keeps the cut trenches clear;
+ * `cap` the rough rock's level while the block is carved from the top down. */
+export const HillDressing: React.FC<{ x: number; z: number; r: number; n?: number; f?: number; y?: number; clear?: number; seed?: string; trenches?: boolean; cap?: number }> = ({ x, z, r, n = 40, f = 0, y, clear = 1.6, seed = "hd", trenches = false, cap = 1e9 }) => {
+  const mats = useMemo(() => ({
+    rock: new THREE.MeshStandardMaterial({ color: "#36322e", roughness: 0.97 }),
+    rockLt: new THREE.MeshStandardMaterial({ color: "#524b44", roughness: 0.97 }),
+    grass: new THREE.MeshStandardMaterial({ color: "#b59a5a", roughness: 1, side: THREE.DoubleSide }),
+    grassDk: new THREE.MeshStandardMaterial({ color: "#8a7440", roughness: 1, side: THREE.DoubleSide }),
+  }), []);
+  const items = useMemo(() => Array.from({ length: n }, (_, i) => {
+    const a = random(`${seed}a${i}`) * TAU, d = clear + Math.sqrt(random(`${seed}d${i}`)) * (r - clear);
+    const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
+    const kind = random(`${seed}k${i}`);
+    // with the trenches cut, nothing lies over them (a margin either side of each)
+    const inTrench = trenches && px > -41.5 && ((Math.abs(pz) > 17.4 && Math.abs(pz) < 23.6) || (px > 35.4 && px < 41.6 && Math.abs(pz) < 23.6));
+    return { px, pz, kind: inTrench ? -1 : kind, s: random(`${seed}s${i}`), rot: random(`${seed}r${i}`) * TAU };
+  }), [x, z, r, n, clear, seed, trenches]);
+  return (
+    <group>
+      {items.map((it, i) => {
+        if (it.kind < 0) return null;
+        const gy = y ?? Math.min(cap, kailasaHill(it.px, it.pz));
+        if (it.kind < 0.42) {
+          // boulders, a few big, most small
+          const s = 0.1 + it.s * it.s * 0.5;
+          return <mesh key={i} geometry={BOULDER} material={it.s > 0.55 ? mats.rockLt : mats.rock} position={[it.px, gy + s * 0.12, it.pz]} rotation-y={it.rot} scale={[s, s, s * (0.7 + it.s * 0.5)]} castShadow receiveShadow />;
+        }
+        if (it.kind < 0.62) {
+          // a flat cracked slab lying in the surface
+          const s = 0.35 + it.s * 0.6;
+          return <mesh key={i} geometry={BOULDER} material={mats.rock} position={[it.px, gy - 0.02, it.pz]} rotation-y={it.rot} scale={[s, 0.12, s * 0.7]} receiveShadow />;
+        }
+        // a dry grass tuft: a few blades leaning out, stirring
+        const sway = 0.12 * Math.sin(f * 0.08 + it.rot * 3);
+        const hgt = 0.25 + it.s * 0.35;
+        return (
+          <group key={i} position={[it.px, gy, it.pz]} rotation-y={it.rot}>
+            {[0, 1, 2, 3, 4].map((b) => (
+              <mesh key={b} geometry={TUFT} material={b % 2 ? mats.grass : mats.grassDk} position={[Math.cos(b * 1.3) * 0.05, hgt / 2, Math.sin(b * 1.3) * 0.05]} rotation={[Math.cos(b * 1.3) * 0.35 + sway, 0, Math.sin(b * 1.3) * 0.35]} scale={[0.02, hgt * (0.7 + 0.1 * b), 0.02]} />
+            ))}
+          </group>
+        );
       })}
     </group>
   );
