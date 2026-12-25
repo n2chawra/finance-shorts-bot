@@ -40,6 +40,11 @@ Also v-20261224-61 (every_state, petrol VAT; story 5.57 → 8.14): the hook aske
 कौन?"), and the payoff landed Telangana against Andaman with Kolkata never mentioned again; West Bengal's rate wasn't even
 in the feed. The rewrite sourced Bengal's rate from the same PPAC table (25% VAT plus 20% tax on that VAT), kept Kolkata
 padlocked through the ladder and paid off on the tax on a tax and the litre gap.
+Also v-20261225-62 (what_if_swap, "Japan chhota, phir bhi zyada bheed kiski?"; story 6.29 → 8.0): the feed had both
+populations but no areas, so the payoff claimed the crowd answer without its number ("पर लोग जापान से {pop_ratio}, और ज़मीन
+उतनी नहीं।"), and "भीड़ किसकी ज़्यादा" with two countries reads as total people, obviously India. The rewrite sourced both
+land areas (World Bank), set the bar ("ज़मीन में भारत {landc_ratio} बड़ा… लोग भी इतने ही गुना हों। हैं क्या?"), let 11.9 Japans of
+people overshoot it and landed 45% more people per km².
 Think: when the title asks "how many" or "why X and not Y", ask whether the feed carries X's own number before writing; if not, source it
 (story_editor may add facts) and spend the middle on the order and the surprise in how it got there.
 
@@ -51,5 +56,10 @@ one line), the same year-by-year list as v-20261211-62's GI tags; and its hook r
 gave each stop a one-line origin (Anand's farmers, a Bikaner bhujia shop, sandalwood stranded by the First World War
 becoming Mysore Sandal Soap, a Madurai bus service, the village Sakchi becoming Jamshedpur), asked the viewer's guess
 back at Tata ("तो टाटा सबसे पुराना?"), and ended on Dabur's name, Daktar Burman.
-Think: in a countdown, ask what the one-line story of each stop is, so the year sits on its board and the voice
-tells why it is surprising; and before racing a famous name, check which of its dates the claim really beats.
+Also v-20261225-61 (every_state, 2025 box office by language; story 6.29 → 8.0): the first draft read out totals and
+shares (Tamil ₹1,805 Cr, Telugu ₹2,377 Cr, 18%) and spent beat 3 on the counting rule ("गिनती फ़िल्म की भाषा से होती है,
+टिकट कहीं भी बिके") with no reason why two states' films beat Tamil. The rewrite sourced each language's tickets sold
+from the same Ormax report (Telugu 18.1 Cr, Tamil 16 Cr), let code work out the price per ticket (about ₹19 dearer), and
+landed the lead over Tamil beating the whole Kannada year.
+Think: in a countdown, ask what the one-line story of each stop is, so the year or total sits on its board and the voice
+tells why it is surprising (for the stop that surprises, what made it rank there, from the same source); and before racing a famous name, check which of its dates the claim really beats.
