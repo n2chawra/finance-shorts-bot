@@ -1,11 +1,11 @@
 {
-  "writtenAt": "2026-12-25T23:04:04.441213+00:00",
+  "writtenAt": "2026-12-26T06:07:25.744523+00:00",
   "phase": "explore",
-  "judged": 0,
+  "judged": 1,
   "passed": 0,
-  "hitRate": null,
+  "hitRate": 0.0,
   "week": {
-    "judged": 0,
+    "judged": 1,
     "passed": 0
   },
   "prevWeek": {
@@ -14,19 +14,36 @@
   },
   "reels": [
     {
+      "id": "v-20261225-81",
+      "title": "They open a heart artery while you're awake",
+      "feedId": "2026-12-24-heart-stent",
+      "kind": "inside_procedure",
+      "kindName": "Inside a common procedure",
+      "postedAt": "2026-12-26T02:34:44.202Z",
+      "plays": 199,
+      "avgWatchSec": 8.0,
+      "hold3": 0.951,
+      "hold10": 0.287,
+      "endHold": 0.054,
+      "verdict": "waiting",
+      "stage": null,
+      "cause": null,
+      "predicted": null
+    },
+    {
       "id": "v-20261224-81",
       "title": "Your hiccup is not a breath. It's a slammed door",
       "feedId": "2026-12-24-hiccups",
       "kind": "everyday_reflex",
       "kindName": "Why your body does that (hiccups, sneezes, goosebumps)",
       "postedAt": "2026-12-25T03:00:00.000Z",
-      "plays": 231,
+      "plays": 232,
       "avgWatchSec": 8.6,
-      "hold3": 0.921,
-      "hold10": 0.44,
+      "hold3": 0.922,
+      "hold10": 0.436,
       "endHold": 0.01,
-      "verdict": "waiting",
-      "stage": null,
+      "verdict": "stuck",
+      "stage": "24h",
       "cause": null,
       "predicted": null
     }
@@ -35,12 +52,12 @@
     {
       "id": "everyday_reflex",
       "name": "Why your body does that (hiccups, sneezes, goosebumps)",
-      "status": "new",
-      "judged": 0,
+      "status": "testing",
+      "judged": 1,
       "passed": 0,
-      "best": null,
+      "best": 232,
       "restUntil": null,
-      "why": "no judged Reel yet"
+      "why": "0 of 1 passed 1,000 plays"
     },
     {
       "id": "what_happens_when",
@@ -153,7 +170,16 @@
       "why": "no judged Reel yet; reviewer 6/10: First second: someone straining not to breathe, and viewers will try it. Strong pull, but acid in the brain is hard to see"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "at": "2026-12-26",
+      "kind": "everyday_reflex",
+      "name": "Why your body does that (hiccups, sneezes, goosebumps)",
+      "from": "new",
+      "to": "testing",
+      "why": "0 of 1 passed 1,000 plays"
+    }
+  ],
   "predictions": {
     "measured": 0,
     "right": 0
