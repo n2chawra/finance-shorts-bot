@@ -1,0 +1,4350 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 15500,
+ "story": "map_experiment",
+ "shape": "pour-and-fill",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "D",
+  "bpm": 90,
+  "look": {
+   "stage": "space",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "30-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Which ocean should we try next?",
+ "feed_id": "2026-12-26-every-country-into-the-pacific",
+ "title": "Pour every country into the Pacific. Does it overflow? 🌊",
+ "flow": 1,
+ "share": "Next time someone calls Russia huge, remember the ocean that swallowed the whole world.",
+ "facts": [
+  {
+   "label": "Area of the Pacific Ocean, square kilometres (approximately)",
+   "value": 155,
+   "unit": "count_million",
+   "as_of": "2024-06-16",
+   "source": "NOAA",
+   "url": "https://oceanservice.noaa.gov/facts/pacific.html",
+   "fixed": true
+  },
+  {
+   "label": "Land area of the whole world, square kilometres (approximately)",
+   "value": 148.94,
+   "unit": "count_million",
+   "as_of": "2025-01-01",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json/blob/master/world/xx.json",
+   "fixed": true
+  },
+  {
+   "label": "Area of Antarctica, square kilometres (approximately)",
+   "value": 14.2,
+   "unit": "count_million",
+   "as_of": "2025-01-01",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json/blob/master/antarctica/ay.json",
+   "fixed": true
+  },
+  {
+   "label": "Russia's total area, square kilometres",
+   "value": 17.098242,
+   "unit": "count_million",
+   "as_of": "2025-01-01",
+   "source": "CIA World Factbook",
+   "url": "https://github.com/factbook/factbook.json/blob/master/central-asia/rs.json",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "pac",
+   "kind": "share",
+   "total": 155000000,
+   "parts": 1,
+   "facts": {
+    "total": 1
+   }
+  },
+  {
+   "name": "land",
+   "kind": "share",
+   "total": 148940000,
+   "parts": 1,
+   "facts": {
+    "total": 2
+   }
+  },
+  {
+   "name": "ant",
+   "kind": "share",
+   "total": 14200000,
+   "parts": 1,
+   "facts": {
+    "total": 3
+   }
+  },
+  {
+   "name": "rus",
+   "kind": "share",
+   "total": 17098242,
+   "parts": 1,
+   "facts": {
+    "total": 4
+   }
+  },
+  {
+   "name": "ctry",
+   "kind": "compare",
+   "a": "@land.total",
+   "b": "@ant.total"
+  },
+  {
+   "name": "left",
+   "kind": "compare",
+   "a": "@pac.total",
+   "b": "@ctry.diff"
+  },
+  {
+   "name": "vsru",
+   "kind": "compare",
+   "a": "@left.diff",
+   "b": "@rus.total"
+  }
+ ],
+ "thumbnail": {
+  "layout": "scene",
+  "at": "giants",
+  "sec": 2.5,
+  "words": "Does it *FIT*?",
+  "tag": "Pacific",
+  "angle": "question",
+  "who": "narrator",
+  "references": [
+   {
+    "id": "fZOMi3fYMPo",
+    "views": 3500000,
+    "what": "the plan's demand Short: countries packed into the Pacific at true size"
+   }
+  ],
+  "pattern": "the Pacific crowded with dropped countries, the open blue with a huge ?"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Pour every country into the Pacific: does it overflow?",
+   "events": {
+    "pour": {
+     "word": "Pour"
+    },
+    "country": {
+     "word": "country"
+    },
+    "pacific": {
+     "word": "Pacific"
+    },
+    "overflow": {
+     "word": "overflow"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": "the Pacific from above filling the frame, empty blue under a big ?, Russia's cut-out already tipping toward the water, Canada and the US lifting behind it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "overflow",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pour",
+      "what": "the first cut-outs tip over the rim toward the water"
+     },
+     {
+      "at": "country",
+      "what": "the queue of country cut-outs stretches off the frame"
+     },
+     {
+      "at": "pacific",
+      "what": "PACIFIC OCEAN writes across the blue"
+     },
+     {
+      "at": "overflow",
+      "what": "a dashed rim line glows round the ocean's edge under a big ?"
+     }
+    ],
+    "things": [
+     "the Pacific",
+     "Russia tipping in",
+     "queue of countries",
+     "question mark",
+     "rim line"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -158,
+       10
+      ],
+      "s": 520
+     },
+     {
+      "at": "overflow",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "hold": 0.6,
+      "label": "RUSSIA",
+      "flag": true,
+      "sink": [
+       "pour",
+       0.85
+      ]
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "hold": 0.3,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "hold": 0.22,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "hold": 0.15,
+      "flag": true
+     },
+     {
+      "t": "label",
+      "ll": [
+       -158,
+       -12
+      ],
+      "text": "PACIFIC OCEAN",
+      "at": null,
+      "size": 60
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       -194,
+       -16
+      ],
+      "at": null,
+      "size": 260
+     },
+     {
+      "t": "rim",
+      "at": "overflow"
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": "pour",
+      "lvl": 0
+     },
+     {
+      "t": "drop",
+      "name": "Brazil",
+      "to": [
+       0,
+       0
+      ],
+      "at": "country",
+      "hold": 0.18,
+      "delay": 0
+     },
+     {
+      "t": "drop",
+      "name": "Australia",
+      "to": [
+       0,
+       0
+      ],
+      "at": "country",
+      "hold": 0.18,
+      "delay": 3
+     },
+     {
+      "t": "drop",
+      "name": "India",
+      "to": [
+       0,
+       0
+      ],
+      "at": "country",
+      "hold": 0.18,
+      "delay": 6
+     },
+     {
+      "t": "drop",
+      "name": "Algeria",
+      "to": [
+       0,
+       0
+      ],
+      "at": "country",
+      "hold": 0.18,
+      "delay": 9
+     }
+    ],
+    "fig": {},
+    "transition": "cut",
+    "moment": "none: the hook holds the first country over the water"
+   }
+  },
+  {
+   "id": "russia",
+   "role": "build",
+   "say": "Russia drops in first, the biggest country there is, then Canada, the US and China,",
+   "events": {
+    "russia": {
+     "word": "Russia"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "canada": {
+     "word": "Canada"
+    },
+    "us": {
+     "word": "US"
+    },
+    "china": {
+     "word": "China"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Russia",
+    "place": "the same Pacific: Russia falls onto the water at true size with a splash, then Canada, the US and China",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "biggest",
+      "size": "close"
+     },
+     {
+      "at": "canada",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "russia",
+      "what": "Russia drops onto the blue with its flag"
+     },
+     {
+      "at": "drops",
+      "what": "a splash ring spreads round it"
+     },
+     {
+      "at": "biggest",
+      "what": "a BIGGEST tag pins to Russia"
+     },
+     {
+      "at": "canada",
+      "what": "Canada drops beside it"
+     },
+     {
+      "at": "us",
+      "what": "the US drops in"
+     },
+     {
+      "at": "china",
+      "what": "China drops in"
+     }
+    ],
+    "things": [
+     "Russia on the water",
+     "Canada",
+     "USA",
+     "China",
+     "BIGGEST tag"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -158,
+       10
+      ],
+      "s": 520
+     },
+     {
+      "at": "biggest",
+      "c": [
+       -155,
+       2
+      ],
+      "s": 680
+     },
+     {
+      "at": "canada",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": "russia",
+      "from": 0.85,
+      "dur": 16,
+      "label": "RUSSIA",
+      "flag": true
+     },
+     {
+      "t": "tag",
+      "ll": [
+       -155,
+       14
+      ],
+      "text": "BIGGEST",
+      "at": "biggest"
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": "canada",
+      "from": 0.3,
+      "dur": 16,
+      "label": "CANADA",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": "us",
+      "from": 0.25,
+      "dur": 16,
+      "label": "USA",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": "china",
+      "from": 0.2,
+      "dur": 16,
+      "label": "CHINA",
+      "flag": true
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       -194,
+       -16
+      ],
+      "at": null,
+      "size": 220
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": null,
+      "lvl": 0.12
+     }
+    ],
+    "fig": {},
+    "moment": "none: DropOn is the event itself",
+    "studied": "flag-map-fill"
+   }
+  },
+  {
+   "id": "giants",
+   "role": "promise",
+   "say": "so the blue vanishes fast, and the last thing in won't even be a country.",
+   "events": {
+    "blue": {
+     "word": "blue"
+    },
+    "vanishes": {
+     "word": "vanishes"
+    },
+    "last": {
+     "word": "last"
+    },
+    "country": {
+     "word": "country"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "thing": {
+     "word": "thing"
+    },
+    "even": {
+     "word": "even"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Giants",
+    "place": "the Pacific wide, four giants in the water, the open blue shrinking, far off in the queue a white shape hidden under a ?",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "last",
+      "size": "medium"
+     },
+     {
+      "at": "country",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "blue",
+      "what": "the open blue darkens and pulls in"
+     },
+     {
+      "at": "vanishes",
+      "what": "the blue gauge on the ocean's rim drains a notch"
+     },
+     {
+      "at": "last",
+      "what": "far down the queue, a white shape waits under a ?"
+     },
+     {
+      "at": "country",
+      "what": "the white shape stays hidden, no flag on it"
+     },
+     {
+      "at": "fast",
+      "what": "the gauge on the rim drops another notch"
+     },
+     {
+      "at": "thing",
+      "what": "the queue over the water shuffles forward"
+     },
+     {
+      "at": "even",
+      "what": "the white shape under the ? wobbles"
+     }
+    ],
+    "things": [
+     "four giants",
+     "gauge",
+     "hidden white shape",
+     "question mark"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     },
+     {
+      "at": "last",
+      "c": [
+       -130,
+       -14
+      ],
+      "s": 520
+     },
+     {
+      "at": "country",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "glowsea",
+      "at": "blue"
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": "fast",
+      "lvl": 0.12
+     },
+     {
+      "t": "hidden",
+      "ll": [
+       -130,
+       -14
+      ],
+      "at": "last"
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       -130,
+       -4
+      ],
+      "at": "last",
+      "size": 200
+     },
+     {
+      "t": "glowsea",
+      "at": "vanishes",
+      "spots": [
+       [
+        -120,
+        -40
+       ],
+       [
+        160,
+        30
+       ]
+      ]
+     }
+    ],
+    "fig": {},
+    "moment": "none: the promise sets the hidden last piece"
+   }
+  },
+  {
+   "id": "africa",
+   "role": "build",
+   "say": "Brazil, Australia, India, all of Africa. Surely it's full?",
+   "events": {
+    "brazil": {
+     "word": "Brazil"
+    },
+    "australia": {
+     "word": "Australia"
+    },
+    "india": {
+     "word": "India"
+    },
+    "africa": {
+     "word": "Africa"
+    },
+    "full": {
+     "word": "full"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Africa",
+    "place": "the Pacific wide: Brazil, Australia and India drop, then a rain of African countries splashing into the gaps",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "africa",
+      "size": "wide"
+     },
+     {
+      "at": "full",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brazil",
+      "what": "Brazil drops in"
+     },
+     {
+      "at": "australia",
+      "what": "Australia drops in"
+     },
+     {
+      "at": "india",
+      "what": "India drops in"
+     },
+     {
+      "at": "africa",
+      "what": "the whole of Africa drops in, the biggest splash yet"
+     },
+     {
+      "at": "full",
+      "what": "the camera pulls wide: the blue looks almost covered"
+     }
+    ],
+    "things": [
+     "Brazil",
+     "Australia",
+     "India",
+     "African countries",
+     "gauge"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -160,
+       12
+      ],
+      "s": 480
+     },
+     {
+      "at": "africa",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     },
+     {
+      "at": "full",
+      "c": [
+       -150,
+       0
+      ],
+      "s": 380
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Brazil",
+      "to": [
+       -178.4,
+       27.2
+      ],
+      "at": "brazil",
+      "dur": 16,
+      "label": "BRAZIL",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Australia",
+      "to": [
+       -133.0,
+       -22.1
+      ],
+      "at": "australia",
+      "dur": 16,
+      "label": "AUSTRALIA",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "India",
+      "to": [
+       -134.5,
+       20.5
+      ],
+      "at": "india",
+      "dur": 16,
+      "label": "INDIA",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Algeria",
+      "to": [
+       -150.1,
+       27.8
+      ],
+      "at": "africa",
+      "delay": 0,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Dem. Rep. Congo",
+      "to": [
+       -156.0,
+       -25.2
+      ],
+      "at": "africa",
+      "delay": 2,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Sudan",
+      "to": [
+       -136.8,
+       35.7
+      ],
+      "at": "africa",
+      "delay": 4,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Libya",
+      "to": [
+       -159.3,
+       39.0
+      ],
+      "at": "africa",
+      "delay": 6,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Chad",
+      "to": [
+       162.3,
+       18.0
+      ],
+      "at": "africa",
+      "delay": 8,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Niger",
+      "to": [
+       -115.0,
+       -15.0
+      ],
+      "at": "africa",
+      "delay": 10,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Angola",
+      "to": [
+       161.6,
+       -14.9
+      ],
+      "at": "africa",
+      "delay": 12,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Mali",
+      "to": [
+       -146.6,
+       -35.0
+      ],
+      "at": "africa",
+      "delay": 14,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "South Africa",
+      "to": [
+       -107.5,
+       13.7
+      ],
+      "at": "africa",
+      "delay": 16,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Ethiopia",
+      "to": [
+       -159.2,
+       -37.9
+      ],
+      "at": "africa",
+      "delay": 18,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Mauritania",
+      "to": [
+       154.4,
+       11.1
+      ],
+      "at": "africa",
+      "delay": 20,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Egypt",
+      "to": [
+       -124.8,
+       32.1
+      ],
+      "at": "africa",
+      "delay": 22,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Tanzania",
+      "to": [
+       -107.0,
+       -8.5
+      ],
+      "at": "africa",
+      "delay": 24,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Nigeria",
+      "to": [
+       -104.2,
+       3.7
+      ],
+      "at": "africa",
+      "delay": 26,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Namibia",
+      "to": [
+       152.3,
+       1.2
+      ],
+      "at": "africa",
+      "delay": 28,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Mozambique",
+      "to": [
+       -147.3,
+       43.2
+      ],
+      "at": "africa",
+      "delay": 30,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Zambia",
+      "to": [
+       159.9,
+       26.8
+      ],
+      "at": "africa",
+      "delay": 32,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "S. Sudan",
+      "to": [
+       -113.2,
+       -23.9
+      ],
+      "at": "africa",
+      "delay": 34,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Somalia",
+      "to": [
+       156.6,
+       -7.3
+      ],
+      "at": "africa",
+      "delay": 36,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Central African Rep.",
+      "to": [
+       159.6,
+       -23.8
+      ],
+      "at": "africa",
+      "delay": 38,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Madagascar",
+      "to": [
+       -136.4,
+       -38.9
+      ],
+      "at": "africa",
+      "delay": 40,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Botswana",
+      "to": [
+       -169.3,
+       -40.6
+      ],
+      "at": "africa",
+      "delay": 42,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Kenya",
+      "to": [
+       -170.2,
+       44.5
+      ],
+      "at": "africa",
+      "delay": 44,
+      "dur": 14
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": "full",
+      "lvl": 0.5
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       -125,
+       -30
+      ],
+      "at": "full",
+      "size": 220
+     },
+     {
+      "t": "hidden",
+      "ll": [
+       -130,
+       -14
+      ],
+      "at": null
+     }
+    ],
+    "fig": {},
+    "moment": "none: DropOn is the event itself"
+   }
+  },
+  {
+   "id": "maps",
+   "scene": "directed",
+   "speaker": "narrator",
+   "say": "No. Most world maps cut the Pacific in half at their edges, so you never see it whole.",
+   "events": {
+    "no": {
+     "word": "No"
+    },
+    "maps": {
+     "word": "maps"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "half": {
+     "word": "half"
+    },
+    "edges": {
+     "word": "edges"
+    },
+    "whole": {
+     "word": "whole"
+    }
+   },
+   "role": "build",
+   "transition": "cut",
+   "params": {
+    "component": "Maps",
+    "place": "a classroom world map centred on Europe, the Pacific split into two halves at its left and right edges; the map rolls round until the whole Pacific fills the middle",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "half",
+      "size": "medium"
+     },
+     {
+      "at": "whole",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "no",
+      "what": "the camera snaps off the ocean to a flat world map"
+     },
+     {
+      "at": "maps",
+      "what": "a classroom world map unrolls"
+     },
+     {
+      "at": "cut",
+      "what": "the Pacific's two halves glow at the map's left and right edges"
+     },
+     {
+      "at": "half",
+      "what": "a scissor line runs down each edge"
+     },
+     {
+      "at": "edges",
+      "what": "the two halves slide in and join"
+     },
+     {
+      "at": "whole",
+      "what": "one whole Pacific fills the frame, bigger than every continent on the map"
+     }
+    ],
+    "things": [
+     "classroom world map",
+     "two Pacific halves",
+     "scissor lines",
+     "the whole Pacific"
+    ],
+    "cams": [],
+    "layers": [],
+    "fig": {},
+    "moment": "none: the map itself turns to show the ocean whole"
+   }
+  },
+  {
+   "id": "islands",
+   "role": "build",
+   "say": "So in goes Europe, the rest of Asia and the Americas, every last island,",
+   "events": {
+    "europe": {
+     "word": "Europe"
+    },
+    "asia": {
+     "word": "Asia"
+    },
+    "americas": {
+     "word": "Americas"
+    },
+    "island": {
+     "word": "island"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Islands",
+    "place": "the Pacific wide: Europe's countries tumble in, the rest of Asia pours in, the Americas drop, a rain of islands",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "americas",
+      "size": "medium"
+     },
+     {
+      "at": "island",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "europe",
+      "what": "Europe's countries tumble in together"
+     },
+     {
+      "at": "asia",
+      "what": "the rest of Asia pours in"
+     },
+     {
+      "at": "americas",
+      "what": "Mexico and the rest of the Americas drop in"
+     },
+     {
+      "at": "island",
+      "what": "a rain of tiny islands patters onto the water"
+     }
+    ],
+    "things": [
+     "European countries",
+     "Asian countries",
+     "the Americas",
+     "islands",
+     "gauge"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     },
+     {
+      "at": "americas",
+      "c": [
+       -130,
+       5
+      ],
+      "s": 470
+     },
+     {
+      "at": "island",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Brazil",
+      "to": [
+       -178.4,
+       27.2
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Australia",
+      "to": [
+       -133.0,
+       -22.1
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "India",
+      "to": [
+       -134.5,
+       20.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Algeria",
+      "to": [
+       -150.1,
+       27.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Dem. Rep. Congo",
+      "to": [
+       -156.0,
+       -25.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sudan",
+      "to": [
+       -136.8,
+       35.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Libya",
+      "to": [
+       -159.3,
+       39.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Chad",
+      "to": [
+       162.3,
+       18.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Niger",
+      "to": [
+       -115.0,
+       -15.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Angola",
+      "to": [
+       161.6,
+       -14.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mali",
+      "to": [
+       -146.6,
+       -35.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "South Africa",
+      "to": [
+       -107.5,
+       13.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Ethiopia",
+      "to": [
+       -159.2,
+       -37.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mauritania",
+      "to": [
+       154.4,
+       11.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Egypt",
+      "to": [
+       -124.8,
+       32.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Tanzania",
+      "to": [
+       -107.0,
+       -8.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Nigeria",
+      "to": [
+       -104.2,
+       3.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Namibia",
+      "to": [
+       152.3,
+       1.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mozambique",
+      "to": [
+       -147.3,
+       43.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Zambia",
+      "to": [
+       159.9,
+       26.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "S. Sudan",
+      "to": [
+       -113.2,
+       -23.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Somalia",
+      "to": [
+       156.6,
+       -7.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Central African Rep.",
+      "to": [
+       159.6,
+       -23.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Madagascar",
+      "to": [
+       -136.4,
+       -38.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Botswana",
+      "to": [
+       -169.3,
+       -40.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Kenya",
+      "to": [
+       -170.2,
+       44.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "France",
+      "to": [
+       -105.6,
+       -17.1
+      ],
+      "at": "europe",
+      "delay": 0,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Ukraine",
+      "to": [
+       -99.8,
+       -3.6
+      ],
+      "at": "europe",
+      "delay": 2,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Spain",
+      "to": [
+       151.3,
+       18.3
+      ],
+      "at": "europe",
+      "delay": 4,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Sweden",
+      "to": [
+       -125.3,
+       40.4
+      ],
+      "at": "europe",
+      "delay": 6,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Germany",
+      "to": [
+       -160.3,
+       23.7
+      ],
+      "at": "europe",
+      "delay": 8,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Norway",
+      "to": [
+       162.8,
+       32.4
+      ],
+      "at": "europe",
+      "delay": 10,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Finland",
+      "to": [
+       -116.3,
+       -29.4
+      ],
+      "at": "europe",
+      "delay": 12,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Poland",
+      "to": [
+       -100.6,
+       9.5
+      ],
+      "at": "europe",
+      "delay": 14,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Italy",
+      "to": [
+       -149.0,
+       -18.3
+      ],
+      "at": "europe",
+      "delay": 16,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "United Kingdom",
+      "to": [
+       -176.7,
+       11.2
+      ],
+      "at": "europe",
+      "delay": 18,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Romania",
+      "to": [
+       -160.5,
+       29.2
+      ],
+      "at": "europe",
+      "delay": 20,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Kazakhstan",
+      "to": [
+       139.7,
+       5.4
+      ],
+      "at": "asia",
+      "delay": 0,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Saudi Arabia",
+      "to": [
+       -122.1,
+       -40.8
+      ],
+      "at": "asia",
+      "delay": 2,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Indonesia",
+      "to": [
+       -150.8,
+       -43.7
+      ],
+      "at": "asia",
+      "delay": 4,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Iran",
+      "to": [
+       -95.5,
+       -13.0
+      ],
+      "at": "asia",
+      "delay": 6,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Mongolia",
+      "to": [
+       -131.5,
+       48.2
+      ],
+      "at": "asia",
+      "delay": 8,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Pakistan",
+      "to": [
+       160.2,
+       -31.7
+      ],
+      "at": "asia",
+      "delay": 10,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Turkey",
+      "to": [
+       -94.8,
+       5.6
+      ],
+      "at": "asia",
+      "delay": 12,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Myanmar",
+      "to": [
+       178.8,
+       45.2
+      ],
+      "at": "asia",
+      "delay": 14,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Afghanistan",
+      "to": [
+       -156.0,
+       49.2
+      ],
+      "at": "asia",
+      "delay": 16,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Thailand",
+      "to": [
+       150.9,
+       24.5
+      ],
+      "at": "asia",
+      "delay": 18,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Japan",
+      "to": [
+       -177.6,
+       -40.2
+      ],
+      "at": "asia",
+      "delay": 20,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Philippines",
+      "to": [
+       -175.0,
+       -6.1
+      ],
+      "at": "asia",
+      "delay": 22,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Argentina",
+      "to": [
+       160.9,
+       43.1
+      ],
+      "at": "americas",
+      "delay": 0,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Mexico",
+      "to": [
+       -100.9,
+       -26.8
+      ],
+      "at": "americas",
+      "delay": 2,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Peru",
+      "to": [
+       169.5,
+       -42.2
+      ],
+      "at": "americas",
+      "delay": 4,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Colombia",
+      "to": [
+       -93.3,
+       13.7
+      ],
+      "at": "americas",
+      "delay": 6,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Bolivia",
+      "to": [
+       151.7,
+       33.6
+      ],
+      "at": "americas",
+      "delay": 8,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Venezuela",
+      "to": [
+       -159.7,
+       -48.1
+      ],
+      "at": "americas",
+      "delay": 10,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Chile",
+      "to": [
+       -141.7,
+       -46.4
+      ],
+      "at": "americas",
+      "delay": 12,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "New Zealand",
+      "to": [
+       -136.9,
+       -7.4
+      ],
+      "at": "island",
+      "delay": 0,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Iceland",
+      "to": [
+       -136.8,
+       9.9
+      ],
+      "at": "island",
+      "delay": 3,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Cuba",
+      "to": [
+       -163.0,
+       -18.3
+      ],
+      "at": "island",
+      "delay": 6,
+      "dur": 14
+     },
+     {
+      "t": "drop",
+      "name": "Sri Lanka",
+      "to": [
+       -144.7,
+       19.5
+      ],
+      "at": "island",
+      "delay": 9,
+      "dur": 14
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": "europe",
+      "lvl": 0.8
+     },
+     {
+      "t": "hidden",
+      "ll": [
+       -130,
+       -14
+      ],
+      "at": null
+     }
+    ],
+    "fig": {},
+    "moment": "none: DropOn is the event itself"
+   }
+  },
+  {
+   "id": "left",
+   "role": "turn",
+   "say": "until the last country lands, and the blue left over is {vsru_ratio} the size of Russia.",
+   "events": {
+    "last": {
+     "word": "last"
+    },
+    "lands": {
+     "word": "lands"
+    },
+    "blue": {
+     "word": "blue"
+    },
+    "size": {
+     "word": "size"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "over": {
+     "word": "over"
+    },
+    "until": {
+     "word": "until"
+    },
+    "is": {
+     "word": "is"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Left",
+    "place": "the full Pacific packed with every country, the last tiny one landing, the open water left over glowing, a ghost Russia sliding into it, the ratio on a sign",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "blue",
+      "size": "wide"
+     },
+     {
+      "at": "russia",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "last",
+      "what": "the very last tiny country lands"
+     },
+     {
+      "at": "lands",
+      "what": "a ripple; the queue is empty"
+     },
+     {
+      "at": "blue",
+      "what": "the leftover blue lights up"
+     },
+     {
+      "at": "size",
+      "what": "a Russia outline slides onto the leftover patch with room round it"
+     },
+     {
+      "at": "russia",
+      "what": "a sign on the patch reads the leftover against Russia"
+     },
+     {
+      "at": "over",
+      "what": "the leftover patches of blue join into one glowing pool"
+     },
+     {
+      "at": "until",
+      "what": "the last queue spot over the water empties"
+     },
+     {
+      "at": "is",
+      "what": "a sign pops on the leftover pool and counts to the ratio"
+     },
+     {
+      "at": "blue",
+      "what": "a BY AREA tag lands by the leftover pool"
+     }
+    ],
+    "things": [
+     "every country in the Pacific",
+     "Fiji landing",
+     "the blue left over",
+     "ghost Russia",
+     "ratio sign"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -170,
+       -5
+      ],
+      "s": 700
+     },
+     {
+      "at": "blue",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     },
+     {
+      "at": "russia",
+      "c": [
+       -130,
+       -12
+      ],
+      "s": 430
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Brazil",
+      "to": [
+       -178.4,
+       27.2
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Australia",
+      "to": [
+       -133.0,
+       -22.1
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "India",
+      "to": [
+       -134.5,
+       20.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Algeria",
+      "to": [
+       -150.1,
+       27.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Dem. Rep. Congo",
+      "to": [
+       -156.0,
+       -25.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sudan",
+      "to": [
+       -136.8,
+       35.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Libya",
+      "to": [
+       -159.3,
+       39.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Chad",
+      "to": [
+       162.3,
+       18.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Niger",
+      "to": [
+       -115.0,
+       -15.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Angola",
+      "to": [
+       161.6,
+       -14.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mali",
+      "to": [
+       -146.6,
+       -35.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "South Africa",
+      "to": [
+       -107.5,
+       13.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Ethiopia",
+      "to": [
+       -159.2,
+       -37.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mauritania",
+      "to": [
+       154.4,
+       11.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Egypt",
+      "to": [
+       -124.8,
+       32.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Tanzania",
+      "to": [
+       -107.0,
+       -8.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Nigeria",
+      "to": [
+       -104.2,
+       3.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Namibia",
+      "to": [
+       152.3,
+       1.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mozambique",
+      "to": [
+       -147.3,
+       43.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Zambia",
+      "to": [
+       159.9,
+       26.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "S. Sudan",
+      "to": [
+       -113.2,
+       -23.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Somalia",
+      "to": [
+       156.6,
+       -7.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Central African Rep.",
+      "to": [
+       159.6,
+       -23.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Madagascar",
+      "to": [
+       -136.4,
+       -38.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Botswana",
+      "to": [
+       -169.3,
+       -40.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Kenya",
+      "to": [
+       -170.2,
+       44.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "France",
+      "to": [
+       -105.6,
+       -17.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Ukraine",
+      "to": [
+       -99.8,
+       -3.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Spain",
+      "to": [
+       151.3,
+       18.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sweden",
+      "to": [
+       -125.3,
+       40.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Germany",
+      "to": [
+       -160.3,
+       23.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Norway",
+      "to": [
+       162.8,
+       32.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Finland",
+      "to": [
+       -116.3,
+       -29.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Poland",
+      "to": [
+       -100.6,
+       9.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Italy",
+      "to": [
+       -149.0,
+       -18.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "United Kingdom",
+      "to": [
+       -176.7,
+       11.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Romania",
+      "to": [
+       -160.5,
+       29.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Kazakhstan",
+      "to": [
+       139.7,
+       5.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Saudi Arabia",
+      "to": [
+       -122.1,
+       -40.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Indonesia",
+      "to": [
+       -150.8,
+       -43.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Iran",
+      "to": [
+       -95.5,
+       -13.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mongolia",
+      "to": [
+       -131.5,
+       48.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Pakistan",
+      "to": [
+       160.2,
+       -31.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Turkey",
+      "to": [
+       -94.8,
+       5.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Myanmar",
+      "to": [
+       178.8,
+       45.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Afghanistan",
+      "to": [
+       -156.0,
+       49.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Thailand",
+      "to": [
+       150.9,
+       24.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Japan",
+      "to": [
+       -177.6,
+       -40.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Philippines",
+      "to": [
+       -175.0,
+       -6.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Argentina",
+      "to": [
+       160.9,
+       43.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mexico",
+      "to": [
+       -100.9,
+       -26.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Peru",
+      "to": [
+       169.5,
+       -42.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Colombia",
+      "to": [
+       -93.3,
+       13.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Bolivia",
+      "to": [
+       151.7,
+       33.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Venezuela",
+      "to": [
+       -159.7,
+       -48.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Chile",
+      "to": [
+       -141.7,
+       -46.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "New Zealand",
+      "to": [
+       -136.9,
+       -7.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Iceland",
+      "to": [
+       -136.8,
+       9.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Cuba",
+      "to": [
+       -163.0,
+       -18.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sri Lanka",
+      "to": [
+       -144.7,
+       19.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Fiji",
+      "to": [
+       -185,
+       -7
+      ],
+      "at": "last",
+      "from": 0.3,
+      "dur": 14,
+      "label": "FIJI"
+     },
+     {
+      "t": "glowsea",
+      "at": "blue"
+     },
+     {
+      "t": "ghost",
+      "name": "Russia",
+      "to": [
+       -130,
+       -14
+      ],
+      "at": "size"
+     },
+     {
+      "t": "sign",
+      "ll": [
+       -130,
+       8
+      ],
+      "fig": "ratio",
+      "at": "is",
+      "text": null
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": null,
+      "lvl": 0.9
+     },
+     {
+      "t": "hidden",
+      "ll": [
+       -130,
+       -14
+      ],
+      "at": null
+     },
+     {
+      "t": "ring",
+      "ll": [
+       -130,
+       -14
+      ],
+      "at": "over"
+     },
+     {
+      "t": "tag",
+      "ll": [
+       -130,
+       -34
+      ],
+      "text": "BY AREA",
+      "at": "blue"
+     }
+    ],
+    "fig": {
+     "ratio": "{vsru_ratio}"
+    },
+    "moment": "none: the turn shows what is left over"
+   }
+  },
+  {
+   "id": "antarctica",
+   "scene": "directed",
+   "speaker": "narrator",
+   "say": "So we add Antarctica, a whole frozen continent. Still not full.",
+   "events": {
+    "antarctica": {
+     "word": "Antarctica"
+    },
+    "frozen": {
+     "word": "frozen"
+    },
+    "continent": {
+     "word": "continent"
+    },
+    "still": {
+     "word": "Still"
+    },
+    "full": {
+     "word": "full"
+    }
+   },
+   "role": "payoff",
+   "transition": "match",
+   "params": {
+    "component": "Antarctica",
+    "place": "Antarctica lifted off the bottom of the world, frost on it, swinging over the Pacific and landing in the leftover blue, a thin ring of water still round it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "continent",
+      "size": "medium"
+     },
+     {
+      "at": "full",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "antarctica",
+      "what": "Antarctica lifts off the bottom of the globe"
+     },
+     {
+      "at": "frozen",
+      "what": "frost sparkles as it swings over the water"
+     },
+     {
+      "at": "continent",
+      "what": "it lands in the leftover blue"
+     },
+     {
+      "at": "still",
+      "what": "a thin ring of blue still shows round its edge"
+     },
+     {
+      "at": "full",
+      "what": "the rim gauge stops short of FULL"
+     }
+    ],
+    "things": [
+     "Antarctica",
+     "frost",
+     "leftover blue",
+     "gauge short of FULL"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     },
+     {
+      "at": "continent",
+      "c": [
+       -130,
+       -12
+      ],
+      "s": 460
+     },
+     {
+      "at": "full",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Brazil",
+      "to": [
+       -178.4,
+       27.2
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Australia",
+      "to": [
+       -133.0,
+       -22.1
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "India",
+      "to": [
+       -134.5,
+       20.5
+      ],
+      "at": null,
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Algeria",
+      "to": [
+       -150.1,
+       27.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Dem. Rep. Congo",
+      "to": [
+       -156.0,
+       -25.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sudan",
+      "to": [
+       -136.8,
+       35.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Libya",
+      "to": [
+       -159.3,
+       39.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Chad",
+      "to": [
+       162.3,
+       18.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Niger",
+      "to": [
+       -115.0,
+       -15.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Angola",
+      "to": [
+       161.6,
+       -14.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mali",
+      "to": [
+       -146.6,
+       -35.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "South Africa",
+      "to": [
+       -107.5,
+       13.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Ethiopia",
+      "to": [
+       -159.2,
+       -37.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mauritania",
+      "to": [
+       154.4,
+       11.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Egypt",
+      "to": [
+       -124.8,
+       32.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Tanzania",
+      "to": [
+       -107.0,
+       -8.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Nigeria",
+      "to": [
+       -104.2,
+       3.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Namibia",
+      "to": [
+       152.3,
+       1.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mozambique",
+      "to": [
+       -147.3,
+       43.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Zambia",
+      "to": [
+       159.9,
+       26.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "S. Sudan",
+      "to": [
+       -113.2,
+       -23.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Somalia",
+      "to": [
+       156.6,
+       -7.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Central African Rep.",
+      "to": [
+       159.6,
+       -23.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Madagascar",
+      "to": [
+       -136.4,
+       -38.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Botswana",
+      "to": [
+       -169.3,
+       -40.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Kenya",
+      "to": [
+       -170.2,
+       44.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "France",
+      "to": [
+       -105.6,
+       -17.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Ukraine",
+      "to": [
+       -99.8,
+       -3.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Spain",
+      "to": [
+       151.3,
+       18.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sweden",
+      "to": [
+       -125.3,
+       40.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Germany",
+      "to": [
+       -160.3,
+       23.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Norway",
+      "to": [
+       162.8,
+       32.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Finland",
+      "to": [
+       -116.3,
+       -29.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Poland",
+      "to": [
+       -100.6,
+       9.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Italy",
+      "to": [
+       -149.0,
+       -18.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "United Kingdom",
+      "to": [
+       -176.7,
+       11.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Romania",
+      "to": [
+       -160.5,
+       29.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Kazakhstan",
+      "to": [
+       139.7,
+       5.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Saudi Arabia",
+      "to": [
+       -122.1,
+       -40.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Indonesia",
+      "to": [
+       -150.8,
+       -43.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Iran",
+      "to": [
+       -95.5,
+       -13.0
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mongolia",
+      "to": [
+       -131.5,
+       48.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Pakistan",
+      "to": [
+       160.2,
+       -31.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Turkey",
+      "to": [
+       -94.8,
+       5.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Myanmar",
+      "to": [
+       178.8,
+       45.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Afghanistan",
+      "to": [
+       -156.0,
+       49.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Thailand",
+      "to": [
+       150.9,
+       24.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Japan",
+      "to": [
+       -177.6,
+       -40.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Philippines",
+      "to": [
+       -175.0,
+       -6.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Argentina",
+      "to": [
+       160.9,
+       43.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Mexico",
+      "to": [
+       -100.9,
+       -26.8
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Peru",
+      "to": [
+       169.5,
+       -42.2
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Colombia",
+      "to": [
+       -93.3,
+       13.7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Bolivia",
+      "to": [
+       151.7,
+       33.6
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Venezuela",
+      "to": [
+       -159.7,
+       -48.1
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Chile",
+      "to": [
+       -141.7,
+       -46.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "New Zealand",
+      "to": [
+       -136.9,
+       -7.4
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Iceland",
+      "to": [
+       -136.8,
+       9.9
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Cuba",
+      "to": [
+       -163.0,
+       -18.3
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Sri Lanka",
+      "to": [
+       -144.7,
+       19.5
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Fiji",
+      "to": [
+       -185,
+       -7
+      ],
+      "at": null
+     },
+     {
+      "t": "drop",
+      "name": "Antarctica",
+      "to": [
+       -130,
+       -14
+      ],
+      "at": "antarctica",
+      "dur": 40,
+      "fill": "ice",
+      "label": "ANTARCTICA"
+     },
+     {
+      "t": "frost",
+      "ll": [
+       -130,
+       -14
+      ],
+      "at": "frozen"
+     },
+     {
+      "t": "glowsea",
+      "at": "still",
+      "spots": [
+       [
+        -110,
+        -55
+       ],
+       [
+        -175,
+        -30
+       ],
+       [
+        -120,
+        40
+       ]
+      ]
+     },
+     {
+      "t": "gauge",
+      "ll": [
+       -186,
+       36
+      ],
+      "at": "full",
+      "lvl": 0.95
+     },
+     {
+      "t": "tag",
+      "ll": [
+       -130,
+       10
+      ],
+      "text": "NOT FULL",
+      "at": "full"
+     }
+    ],
+    "fig": {},
+    "moment": "none: DropOn is the event itself"
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "Next time someone calls Russia huge, remember the ocean that swallowed the whole world.",
+   "events": {
+    "someone": {
+     "word": "someone"
+    },
+    "russia": {
+     "word": "Russia"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "ocean": {
+     "word": "ocean"
+    },
+    "world": {
+     "word": "world"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Share",
+    "place": "the Pacific wide again: Russia lifts alone and glows, the camera pulls back, every country flies back home off the empty blue",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "huge",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "someone",
+      "what": "Russia's cut-out alone lifts and glows"
+     },
+     {
+      "at": "russia",
+      "what": "it looks huge as the camera holds close"
+     },
+     {
+      "at": "huge",
+      "what": "the camera pulls back fast"
+     },
+     {
+      "at": "ocean",
+      "what": "the ocean opens out round it"
+     },
+     {
+      "at": "world",
+      "what": "all the land drifts back into its queue over the empty blue"
+     }
+    ],
+    "things": [
+     "Russia lifted",
+     "the empty ocean",
+     "countries flying home"
+    ],
+    "cams": [
+     {
+      "at": null,
+      "c": [
+       -155,
+       2
+      ],
+      "s": 680
+     },
+     {
+      "at": "huge",
+      "c": [
+       -158,
+       2
+      ],
+      "s": 400
+     },
+     {
+      "at": "world",
+      "c": [
+       -158,
+       10
+      ],
+      "s": 520
+     }
+    ],
+    "layers": [
+     {
+      "t": "drop",
+      "name": "Canada",
+      "to": [
+       171.2,
+       1.7
+      ],
+      "at": null,
+      "up": "world",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "United States of America",
+      "to": [
+       -123.2,
+       1.7
+      ],
+      "at": null,
+      "up": "world",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "China",
+      "to": [
+       -179.1,
+       -23.5
+      ],
+      "at": null,
+      "up": "world",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Brazil",
+      "to": [
+       -178.4,
+       27.2
+      ],
+      "at": null,
+      "up": "world",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Australia",
+      "to": [
+       -133.0,
+       -22.1
+      ],
+      "at": null,
+      "up": "world",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "India",
+      "to": [
+       -134.5,
+       20.5
+      ],
+      "at": null,
+      "up": "world",
+      "flag": true
+     },
+     {
+      "t": "drop",
+      "name": "Algeria",
+      "to": [
+       -150.1,
+       27.8
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Dem. Rep. Congo",
+      "to": [
+       -156.0,
+       -25.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Sudan",
+      "to": [
+       -136.8,
+       35.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Libya",
+      "to": [
+       -159.3,
+       39.0
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Chad",
+      "to": [
+       162.3,
+       18.0
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Niger",
+      "to": [
+       -115.0,
+       -15.0
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Angola",
+      "to": [
+       161.6,
+       -14.9
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Mali",
+      "to": [
+       -146.6,
+       -35.0
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "South Africa",
+      "to": [
+       -107.5,
+       13.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Ethiopia",
+      "to": [
+       -159.2,
+       -37.9
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Mauritania",
+      "to": [
+       154.4,
+       11.1
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Egypt",
+      "to": [
+       -124.8,
+       32.1
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Tanzania",
+      "to": [
+       -107.0,
+       -8.5
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Nigeria",
+      "to": [
+       -104.2,
+       3.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Namibia",
+      "to": [
+       152.3,
+       1.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Mozambique",
+      "to": [
+       -147.3,
+       43.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Zambia",
+      "to": [
+       159.9,
+       26.8
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "S. Sudan",
+      "to": [
+       -113.2,
+       -23.9
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Somalia",
+      "to": [
+       156.6,
+       -7.3
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Central African Rep.",
+      "to": [
+       159.6,
+       -23.8
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Madagascar",
+      "to": [
+       -136.4,
+       -38.9
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Botswana",
+      "to": [
+       -169.3,
+       -40.6
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Kenya",
+      "to": [
+       -170.2,
+       44.5
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "France",
+      "to": [
+       -105.6,
+       -17.1
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Ukraine",
+      "to": [
+       -99.8,
+       -3.6
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Spain",
+      "to": [
+       151.3,
+       18.3
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Sweden",
+      "to": [
+       -125.3,
+       40.4
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Germany",
+      "to": [
+       -160.3,
+       23.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Norway",
+      "to": [
+       162.8,
+       32.4
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Finland",
+      "to": [
+       -116.3,
+       -29.4
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Poland",
+      "to": [
+       -100.6,
+       9.5
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Italy",
+      "to": [
+       -149.0,
+       -18.3
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "United Kingdom",
+      "to": [
+       -176.7,
+       11.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Romania",
+      "to": [
+       -160.5,
+       29.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Kazakhstan",
+      "to": [
+       139.7,
+       5.4
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Saudi Arabia",
+      "to": [
+       -122.1,
+       -40.8
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Indonesia",
+      "to": [
+       -150.8,
+       -43.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Iran",
+      "to": [
+       -95.5,
+       -13.0
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Mongolia",
+      "to": [
+       -131.5,
+       48.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Pakistan",
+      "to": [
+       160.2,
+       -31.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Turkey",
+      "to": [
+       -94.8,
+       5.6
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Myanmar",
+      "to": [
+       178.8,
+       45.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Afghanistan",
+      "to": [
+       -156.0,
+       49.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Thailand",
+      "to": [
+       150.9,
+       24.5
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Japan",
+      "to": [
+       -177.6,
+       -40.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Philippines",
+      "to": [
+       -175.0,
+       -6.1
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Argentina",
+      "to": [
+       160.9,
+       43.1
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Mexico",
+      "to": [
+       -100.9,
+       -26.8
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Peru",
+      "to": [
+       169.5,
+       -42.2
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Colombia",
+      "to": [
+       -93.3,
+       13.7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Bolivia",
+      "to": [
+       151.7,
+       33.6
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Venezuela",
+      "to": [
+       -159.7,
+       -48.1
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Chile",
+      "to": [
+       -141.7,
+       -46.4
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "New Zealand",
+      "to": [
+       -136.9,
+       -7.4
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Iceland",
+      "to": [
+       -136.8,
+       9.9
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Cuba",
+      "to": [
+       -163.0,
+       -18.3
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Sri Lanka",
+      "to": [
+       -144.7,
+       19.5
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Fiji",
+      "to": [
+       -185,
+       -7
+      ],
+      "at": null,
+      "up": "world"
+     },
+     {
+      "t": "drop",
+      "name": "Antarctica",
+      "to": [
+       -130,
+       -14
+      ],
+      "at": null,
+      "up": "ocean",
+      "fill": "ice"
+     },
+     {
+      "t": "drop",
+      "name": "Russia",
+      "to": [
+       -156.0,
+       2.0
+      ],
+      "at": null,
+      "up": "world",
+      "hold": 0.6,
+      "label": "RUSSIA",
+      "flag": true
+     },
+     {
+      "t": "qmark",
+      "ll": [
+       -125,
+       -30
+      ],
+      "at": "world",
+      "size": 260
+     }
+    ],
+    "fig": {},
+    "moment": "none: the loop undoes the pour back to the hook"
+   }
+  }
+ ],
+ "narrator": "bm_george"
+}

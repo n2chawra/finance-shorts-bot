@@ -1,0 +1,729 @@
+{
+  "id": "v-20261226-12",
+  "createdAt": "2026-12-26T02:27:25.701555+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "Pour every country into the Pacific: does the whole world fit?",
+    "category": "oceans",
+    "reach": "global",
+    "feed_id": "2026-12-26-every-country-into-the-pacific",
+    "map_answer": "The Pacific Ocean on the world map with every country's true-size outline lifted off and laid into it, biggest first, and the blue still left over when the last one lands",
+    "facets": {
+      "places": [
+        "Pacific Ocean",
+        "Russia",
+        "Canada"
+      ],
+      "region": "oceans",
+      "scale": "world",
+      "fame": "famous",
+      "change": "rule",
+      "stakes": "world",
+      "era": "now",
+      "anglo": true
+    }
+  },
+  "title": "Pour every country into the Pacific. Does it overflow? 🌊",
+  "description": "Can every country on Earth fit inside the Pacific Ocean?\nEvery country dropped into the Pacific Ocean at true size, biggest first, until the last one lands.\nSources: NOAA, CIA World Factbook.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#PacificOcean",
+    "#Maps",
+    "#Geography",
+    "#TrueSize"
+  ],
+  "hookStyle": "challenge",
+  "cta": "Which ocean should we try next?",
+  "seed": 15500,
+  "style": {
+    "palette": "ocean",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 90,
+    "look": {
+      "stage": "space",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "drop"
+    },
+    "voice": "bm_george",
+    "arms": {
+      "length": "30-45",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_george",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bm_george",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Pour every country into the Pacific: does it overflow?",
+        "start": 0.4,
+        "seconds": 3.69,
+        "window": 4.47,
+        "fill": 0.826
+      },
+      {
+        "scene": "russia",
+        "text": "Russia drops in first, the biggest country there is, then Canada, the US and China,",
+        "start": 4.77,
+        "seconds": 4.24,
+        "window": 4.53,
+        "fill": 0.936
+      },
+      {
+        "scene": "giants",
+        "text": "so the blue vanishes fast, and the last thing in won't even be a country.",
+        "start": 9.0,
+        "seconds": 4.23,
+        "window": 4.6,
+        "fill": 0.92
+      },
+      {
+        "scene": "africa",
+        "text": "Brazil, Australia, India, all of Africa. Surely it's full?",
+        "start": 13.9,
+        "seconds": 3.46,
+        "window": 4.1,
+        "fill": 0.844
+      },
+      {
+        "scene": "maps",
+        "text": "No. Most world maps cut the Pacific in half at their edges, so you never see it whole.",
+        "start": 18.0,
+        "seconds": 4.31,
+        "window": 4.7,
+        "fill": 0.917
+      },
+      {
+        "scene": "islands",
+        "text": "So in goes Europe, the rest of Asia and the Americas, every last island,",
+        "start": 22.5,
+        "seconds": 4.31,
+        "window": 4.47,
+        "fill": 0.964
+      },
+      {
+        "scene": "left",
+        "text": "until the last country lands, and the blue left over is 1.2× the size of Russia.",
+        "start": 26.87,
+        "seconds": 4.77,
+        "window": 4.87,
+        "fill": 0.979
+      },
+      {
+        "scene": "antarctica",
+        "text": "So we add Antarctica, a whole frozen continent. Still not full.",
+        "start": 31.83,
+        "seconds": 3.81,
+        "window": 4.27,
+        "fill": 0.892
+      },
+      {
+        "scene": "share",
+        "text": "Next time someone calls Russia huge, remember the ocean that swallowed the whole world.",
+        "start": 36.3,
+        "seconds": 4.55,
+        "window": 5.17,
+        "fill": 0.88
+      }
+    ]
+  },
+  "durationSec": 42,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -15.8,
+    "lufs": -14.5,
+    "music_under_voice_db": 31.1,
+    "sfx_under_voice_db": 23.4
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "bm_george",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Pacific 155M km2 on NOAA oceanservice page; world land 148.94M, Antarctica 14.2M, Russia 17,098,242 km2 match factbook.json mirror (world/xx, antarctica/ay, central-asia/rs) now cited; description credits NOAA + CIA World Factbook (2025) and ends with disclaimer; leftover 1.2x Russia and still-not-full after Antarctica follow; no conflict/advice/tone issues. Notes: area sum not a real packing (say 'by area'), 'biggest first' loose after India"
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: the four big problems are fixed. Antarctica now lands near the equator at about its true size, smaller than Russia, inside the leftover pool with blue round it. The pool, ghost Russia, 1.2x sign and BY AREA tag sit above the captions. NOT FULL is inside the frame. Frame 0 shows Russia, the ? and PACIFIC OCEAN. Beat 2 stays on the hook's ocean and acts on it, the loop runs back, and the length (42 s) and audio are in range.",
+        "[minor] 0:00-0:04 hook and beat 2: the sailor, moved to the left, now stands over the hook's ? from 0.23 s. The ? is hidden or only peeks out at his head until about 4 s; next time keep the ? clear of the character.",
+        "[minor] 0:35 antarctica: Antarctica's edge touches the US piece and nearby small pieces on one side, so the ring of blue isn't all the way round.",
+        "[minor] the gauge reads as a blank white post until it is half drained; giants tells 'the blue vanishes' with rings; islands, left and share are crowded (strip flags: islands crowd 17%, camera jumps in left at 2.3 s and share at 2.4 s); the US flag's canton sits on Alaska.",
+        "fingerprint: 6d2c15179dd66e8a.6ed4ac776d0adb6f"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:22:11.989073+00:00",
+      "finishedAt": "2026-12-25T23:22:11.989073+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:24:13.516005+00:00",
+      "finishedAt": "2026-12-25T23:24:13.516005+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-25T23:29:53.338082+00:00",
+      "finishedAt": "2026-12-25T23:29:53.338082+00:00",
+      "notes": [
+        "maths 'pac'.total is 155 but fact 1 is 1.55e+08 (155 count_million): use the fact's value",
+        "maths 'land'.total is 148.94 but fact 2 is 1.4894e+08 (148.94 count_million): use the fact's value",
+        "maths 'ant'.total is 14.2 but fact 3 is 1.42e+07 (14.2 count_million): use the fact's value",
+        "maths 'rus'.total is 17.098242 but fact 4 is 1.70982e+07 (17.098242 count_million): use the fact's value",
+        "the source line 'Data: NOAA National Ocean Service, How big is the Pacific Ocean? · CIA World Factbook · Jan 2025' is too wide for the frame (2363 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'NOAA National Ocean Service'), one name per publisher",
+        "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:30:02.446630+00:00",
+      "finishedAt": "2026-12-25T23:30:02.446630+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-25T23:32:21.333271+00:00",
+      "finishedAt": "2026-12-25T23:32:21.333271+00:00",
+      "notes": [
+        "beat 'hook': params.camera key at 'every' is not one of this beat's events; beat 'hook': moment at 'ocean' is not one of this beat's events (name the word in `events` first)",
+        "beat 'russia' lists then Canada, the US, China: show each on its word (an event and a moment for then Canada, the US, China): a listed word is a picture, not just a caption",
+        "the picture shows figures the voice never says (giants {fact1}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "beat roles must be one of hook, promise, level, build, tease, turn, payoff, loop, end (got None)",
+        "no `turn` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-25T23:32:39.026708+00:00",
+      "finishedAt": "2026-12-25T23:32:39.026708+00:00",
+      "notes": [
+        "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+        "beat 'russia' lists then Canada, the US, China: show each on its word (an event and a moment for then Canada, the US, China): a listed word is a picture, not just a caption",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-25T23:33:12.286128+00:00",
+      "finishedAt": "2026-12-25T23:33:12.286128+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "the picture shows figures the voice never says (left {r}): say each one where it appears, with what it means (\"he gets {x} now, and {y} waits ten years\"), or take it off the picture; viewers can't follow numbers nobody explains",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:33:22.448913+00:00",
+      "finishedAt": "2026-12-25T23:33:22.448913+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:33:53.557768+00:00",
+      "finishedAt": "2026-12-25T23:33:53.557768+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:35:18.820023+00:00",
+      "finishedAt": "2026-12-25T23:35:18.820023+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-25T23:36:09.968219+00:00",
+      "finishedAt": "2026-12-25T23:36:09.968219+00:00",
+      "notes": [
+        "facts 2, 3 and 4 (world land 148.94M km2, Antarctica 14.2M km2, Russia 17,098,242 km2) cite live cia.gov/the-world-factbook/countries/... pages, which now show only a retirement notice: cite a web.archive.org snapshot of the Factbook from before 4 Feb 2026 (or github.com/factbook/factbook.json). The values themselves are right: factbook.json world/xx.json land 148.94M, antarctica/ay.json 14.2M, central-asia/rs.json 17,098,242",
+        "description line 'Sources: NOAA, UN Statistics Division.' credits a source the video never uses and leaves out the CIA World Factbook, which supplies three of its four facts: change it to 'Sources: NOAA, CIA World Factbook (2025).'"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:37:16.820101+00:00",
+      "finishedAt": "2026-12-25T23:37:16.820101+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:37:17.786494+00:00",
+      "finishedAt": "2026-12-25T23:37:17.786494+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:37:35.543915+00:00",
+      "finishedAt": "2026-12-25T23:37:35.543915+00:00",
+      "notes": [
+        "Pacific 155M km2 on NOAA oceanservice page; world land 148.94M, Antarctica 14.2M, Russia 17,098,242 km2 match factbook.json mirror (world/xx, antarctica/ay, central-asia/rs) now cited; description credits NOAA + CIA World Factbook (2025) and ends with disclaimer; leftover 1.2x Russia and still-not-full after Antarctica follow; no conflict/advice/tone issues. Notes: area sum not a real packing (say 'by area'), 'biggest first' loose after India"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:48:51.144975+00:00",
+      "finishedAt": "2026-12-25T23:48:51.144975+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-25T23:49:28.515657+00:00",
+      "finishedAt": "2026-12-25T23:49:28.515657+00:00",
+      "notes": [
+        "beat 'antarctica'.params.layers[65].fill contains a typed number; use a placeholder: '#eef8ff'",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:49:34.495171+00:00",
+      "finishedAt": "2026-12-25T23:49:34.495171+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-25T23:52:31.053677+00:00",
+      "finishedAt": "2026-12-25T23:52:31.053677+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-26T00:03:32.241361+00:00",
+      "finishedAt": "2026-12-26T00:05:45.006737+00:00",
+      "notes": [
+        "fingerprint: fe5e31496f900286.5e7fb15ac5da57e7",
+        "2.0 s with nothing new on screen in beat 'giants' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 5.0 s; keep it to 4 s or less",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.5 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:07:40.866174+00:00",
+      "finishedAt": "2026-12-26T00:07:40.866174+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:07:41.865185+00:00",
+      "finishedAt": "2026-12-26T00:07:41.865185+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-26T00:11:50.847469+00:00",
+      "finishedAt": "2026-12-26T00:14:10.772681+00:00",
+      "notes": [
+        "fingerprint: 9d7941506e703f8a.5e7fb15ac5da57e7",
+        "the hook runs 4.5 s; keep it to 4 s or less",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.1 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:16:13.298004+00:00",
+      "finishedAt": "2026-12-26T00:16:13.298004+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-26T00:19:48.626174+00:00",
+      "finishedAt": "2026-12-26T00:23:10.907699+00:00",
+      "notes": [
+        "fingerprint: 27532a171902815d.5e7fb15ac5da57e7",
+        "text 'CANADA' at 7.6 s runs outside the frame",
+        "text 'PACIFIC' at 21.0 s is 42.3 px, below the 44 px minimum",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:24:39.267214+00:00",
+      "finishedAt": "2026-12-26T00:24:39.267214+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:28:17.908949+00:00",
+      "finishedAt": "2026-12-26T00:31:06.422994+00:00",
+      "notes": [
+        "fingerprint: 93da9d323592b4b2.b957aa540c17165f",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:32:52.664252+00:00",
+      "finishedAt": "2026-12-26T00:32:52.664252+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-26T00:45:40.436896+00:00",
+      "finishedAt": "2026-12-26T00:50:56.477512+00:00",
+      "notes": [
+        "fingerprint: 62840b2410197abe.46f8fd465e70a442",
+        "text 'INDIA' at 16.5 s runs outside the frame",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T00:52:48.100429+00:00",
+      "finishedAt": "2026-12-26T00:57:52.842678+00:00",
+      "notes": [
+        "fingerprint: 62840b2410197abe.03479a22d82f9325",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:06:32.565652+00:00",
+      "finishedAt": "2026-12-26T01:09:56.065560+00:00",
+      "notes": [
+        "fingerprint: df45d5f52a9ffc18.47a3354bf8ca6518",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:19:04.638303+00:00",
+      "finishedAt": "2026-12-26T01:22:28.330466+00:00",
+      "notes": [
+        "fingerprint: ee36271c13e66b50.efc4f9ac65ee5938",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:34:21.550233+00:00",
+      "finishedAt": "2026-12-26T01:37:20.810753+00:00",
+      "notes": [
+        "fingerprint: 5df602e6a0fb5082.1aabfec27e37a3f9",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:50:50.831424+00:00",
+      "finishedAt": "2026-12-26T01:50:50.831424+00:00",
+      "notes": [
+        "Countries packed over the whole Pacific instead of piling up; Maps map now frame-wide with a small teacher; hook queue pours in; signs/rings/calmer camera. Mean 5.1 -> 6.6 after 6 rounds; giants, maps, islands, share still basic."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:53:43.654683+00:00",
+      "finishedAt": "2026-12-26T01:56:28.146988+00:00",
+      "notes": [
+        "fingerprint: 5df602e6a0fb5082.5e143241899daada",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-26T01:57:53.136380+00:00",
+      "finishedAt": "2026-12-26T01:57:53.136380+00:00",
+      "notes": [
+        "[scene] 0:34-0:37 antarctica: Antarctica (14.2M km², smaller than Russia) lands drawn 2-3x the size of Russia and of the ghost Russia that just filled the same pool, and it spills over the countries already packed round the pool (no ring of blue round it). On a true-size fit video the payoff picture says the opposite of 'Still not full' and of the 1.2x figure. Cause: Slide rotates Antarctica's centroid to the pool at about -50 lat, so its shape runs to about -75 and Mercator swells it. Move the leftover pool, the ghost Russia and Antarctica's landing spot to a low latitude (about 0 to -25; reshuffle SPOT in Pacific.tsx so the pool is open there), so Antarctica visibly sits inside the pool, smaller than the ghost Russia, with blue left round it.",
+        "[scene] 0:30-0:31 left: the payoff comparison (the ghost Russia sliding into the leftover pool and its RUSSIA label) sits under the captions band, so on a phone you can't see the leftover-vs-Russia picture the line is about. Raise the pool/ghost (or frame the camera) so they sit clear above the captions.",
+        "[scene] 0:35-0:37 antarctica: the NOT FULL tag runs off the right edge ('NOT FUL') and sits in the right-hand button zone; move it inboard.",
+        "[scene] 0:00 hook (6c): frame 0 is Russia over unlabelled sea with no ? and no queue; first_ten.frame0 asks for the big ? over the empty blue and the queue behind Russia, and the ? only arrives at 0.73 s and PACIFIC OCEAN at 2.2 s. Put the ? and the PACIFIC OCEAN label on from frame 0.",
+        "[minor] the gauge on the rim reads as a blank white phone/post, not a water gauge (no notches, no FULL mark) until it is half drained.",
+        "[minor] 0:10 giants: 'the blue vanishes' is told by rings round the giants rather than water going; the camera jumps at 2.8 s and 4.6 s (strip flags).",
+        "[minor] 0:25-0:40 the packed frames are crowded with small plain pieces and the top of the pile covers the land round the basin; the US flag's canton sits on Alaska, so the main US reads as stripes only.",
+        "[minor] animator scores of 7 on antarctica and left can't be fully trusted: both hide a big problem above."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:58:53.739215+00:00",
+      "finishedAt": "2026-12-26T01:58:53.739215+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T01:59:01.653177+00:00",
+      "finishedAt": "2026-12-26T01:59:01.653177+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T02:06:07.724517+00:00",
+      "finishedAt": "2026-12-26T02:09:25.045140+00:00",
+      "notes": [
+        "fingerprint: e15ed6a23a323b84.ad40e1bcccc1d409",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-26T02:11:30.514724+00:00",
+      "finishedAt": "2026-12-26T02:11:30.514724+00:00",
+      "notes": [
+        "35 figures computed from inputs; 35 cross-checked against closed-form formulas.",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T02:11:31.821757+00:00",
+      "finishedAt": "2026-12-26T02:15:05.936321+00:00",
+      "notes": [
+        "fingerprint: 6d2c15179dd66e8a.6ed4ac776d0adb6f",
+        "42 s, ocean/atlas (preview only)",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-26T02:16:49.424958+00:00",
+      "finishedAt": "2026-12-26T02:16:49.424958+00:00",
+      "notes": [
+        "Round 2: the four big problems are fixed. Antarctica now lands near the equator at about its true size, smaller than Russia, inside the leftover pool with blue round it. The pool, ghost Russia, 1.2x sign and BY AREA tag sit above the captions. NOT FULL is inside the frame. Frame 0 shows Russia, the ? and PACIFIC OCEAN. Beat 2 stays on the hook's ocean and acts on it, the loop runs back, and the length (42 s) and audio are in range.",
+        "[minor] 0:00-0:04 hook and beat 2: the sailor, moved to the left, now stands over the hook's ? from 0.23 s. The ? is hidden or only peeks out at his head until about 4 s; next time keep the ? clear of the character.",
+        "[minor] 0:35 antarctica: Antarctica's edge touches the US piece and nearby small pieces on one side, so the ring of blue isn't all the way round.",
+        "[minor] the gauge reads as a blank white post until it is half drained; giants tells 'the blue vanishes' with rings; islands, left and share are crowded (strip flags: islands crowd 17%, camera jumps in left at 2.3 s and share at 2.4 s); the US flag's canton sits on Alaska.",
+        "fingerprint: 6d2c15179dd66e8a.6ed4ac776d0adb6f"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-26T02:17:02.861402+00:00",
+      "finishedAt": "2026-12-26T02:26:11.491836+00:00",
+      "notes": [
+        "42 s, ocean/atlas, peak -1.0 dB, mean -15.8 dB",
+        "note: 32 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: the payoff 'antarctica' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the promise starts at 9.0 s; by 6 s, or viewers leave before they know why to stay"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-26T02:27:25.701998+00:00",
+      "finishedAt": "2026-12-26T02:27:25.701998+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261226-12",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261226-12"
+  },
+  "animation": {
+    "score": 6.6,
+    "min": 6,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6
+  },
+  "story": {
+    "score": 8.0,
+    "scores": {
+      "hook": 8,
+      "angle": 8,
+      "insight": 8,
+      "stakes": 7,
+      "surprise": 9,
+      "curiosity": 8,
+      "specific": 8
+    },
+    "rounds": 1,
+    "verdict": "pass",
+    "wow": "After every country on Earth is poured in, the blue left over is still bigger than Russia, and even Antarctica fits with water to spare: the Pacific alone is bigger than all the land on Earth.",
+    "angle": "Every country dropped into the Pacific at true size, biggest first; the giants fill it fast and it looks like it will overflow, but the last one lands with blue to spare, and the leftover is computed as how many more Russias would still fit."
+  }
+}
