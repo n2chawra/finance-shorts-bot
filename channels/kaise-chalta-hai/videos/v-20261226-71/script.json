@@ -1,0 +1,922 @@
+{
+  "template": "short_story",
+  "seed": 52817,
+  "story": "how_it_works",
+  "currency": "INR",
+  "style": {
+    "palette": "sky",
+    "genre": "acoustic",
+    "key": "E",
+    "bpm": 100,
+    "look": {
+      "stage": "night",
+      "header": "strip",
+      "holder": "phone",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "conflict",
+  "cta": "Aapke route par Kavach laga hai ya nahi?",
+  "format": "short",
+  "shape": "the-invisible-hand",
+  "feed_id": "2026-12-23-kavach-two-trains",
+  "facts": [
+    {
+      "label": "Gap, in metres, at which Kavach automatically halted two locomotives run at each other in the head-on trial between Gullaguda and Chitgidda (South Central Railway), 4 March 2022",
+      "value": 380,
+      "unit": "count",
+      "as_of": "2022-03-04",
+      "source": "PIB",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202231424701.pdf",
+      "checked": "2026-12-25",
+      "fixed": true,
+      "added_by": "story_editor v-20261226-71"
+    }
+  ],
+  "maths": [],
+  "hook_names": "ट्रेनें",
+  "narrator": "parler:Rohit",
+  "flow": 1,
+  "share": "कवच वाली पटरी पर, पापा की ट्रेन में एक ड्राइवर और जागता है।",
+  "studied_skip": "the track-to-cab chain carries every beat; no studied rule fits better than the tag, radio and curve acting on their words",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.3,
+    "words": "ब्रेक *किसने* लगाया?",
+    "tag": "Kavach",
+    "angle": "conflict",
+    "who": "none",
+    "references": [
+      {
+        "id": "x543PY1vEWQ",
+        "views": 6530590,
+        "what": "Kavach explainer Short"
+      }
+    ],
+    "pattern": "the references are a talking head; ours shows two trains nose to nose on one line in fog"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "धुंध में, एक ही पटरी पर दो ट्रेनें आमने-सामने,",
+      "events": {
+        "पटरी": {
+          "word": "पटरी"
+        },
+        "धुंध": {
+          "word": "धुंध"
+        },
+        "आमने-सामने": {
+          "word": "आमने-सामने"
+        },
+        "दो": {
+          "word": "दो"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "flash: close on the nose of the red electric engine bursting out of thick fog on a single line, its headlight blazing, the second engine's headlight growing in the fog ahead on the same rails",
+          "a single broad-gauge line across flat winter fields before dawn, thick fog, two trains rushing at each other on it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "पटरी",
+            "size": "wide"
+          },
+          {
+            "at": "आमने-सामने",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "धुंध",
+            "what": "frame 0 flash: low beside the near engine's leading bogie, its brake blocks clamped and sparking on the wheels, the other train's headlight huge in the fog ahead on the same rails"
+          },
+          {
+            "at": "पटरी",
+            "what": "cut high and wide: one line through the fog, the two trains rushing at each other on it"
+          },
+          {
+            "at": "दो",
+            "what": "the far train's headlight swings out of the fog on the same rails"
+          },
+          {
+            "at": "आमने-सामने",
+            "what": "the camera drops behind the near engine: the two headlights face each other, the gap between them shrinking"
+          }
+        ],
+        "things": [
+          "red electric engine",
+          "second train",
+          "single broad-gauge line",
+          "fog",
+          "winter fields",
+          "headlights"
+        ],
+        "shows": "two trains run at each other on one line in fog, the gap between their headlights shrinking",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "blind",
+      "role": "promise",
+      "say": "लाल सिग्नल धुंध में छिप गया, और ड्राइवर ने ब्रेक छुआ तक नहीं।",
+      "events": {
+        "लाल": {
+          "word": "लाल"
+        },
+        "सिग्नल": {
+          "word": "सिग्नल"
+        },
+        "छिप": {
+          "word": "छिप"
+        },
+        "ड्राइवर": {
+          "word": "ड्राइवर"
+        },
+        "ब्रेक": {
+          "word": "ब्रेक"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Blind",
+        "place": "inside the near engine's cab: the driver at the desk, the brake handle untouched, the windscreen white with fog, a red signal hidden in it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "छिप",
+            "size": "wide"
+          },
+          {
+            "at": "ब्रेक",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "लाल",
+            "what": "over the driver's shoulder: the red signal ahead beside the line is only a faint red smudge in the fog, swelling as the train closes on it"
+          },
+          {
+            "at": "सिग्नल",
+            "what": "the red smudge flickers once in the white, almost gone"
+          },
+          {
+            "at": "छिप",
+            "what": "the fog closes over the red light; the far headlight grows in the glass"
+          },
+          {
+            "at": "ड्राइवर",
+            "what": "the camera swings round to the driver: both his hands rest on the desk, the speed needle still high"
+          },
+          {
+            "at": "ब्रेक",
+            "what": "close on the brake handle: it does not move"
+          }
+        ],
+        "things": [
+          "engine cab",
+          "driver",
+          "brake handle",
+          "speed needle",
+          "windscreen",
+          "red signal"
+        ],
+        "shows": "the driver never touches the brake while a red signal slides past hidden in the fog",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "stop",
+      "role": "promise",
+      "say": "फिर भी ब्रेक लगे, और वो हाथ किसी इंसान का नहीं था।",
+      "events": {
+        "फिर": {
+          "word": "फिर"
+        },
+        "ब्रेक": {
+          "word": "ब्रेक"
+        },
+        "हाथ": {
+          "word": "हाथ"
+        },
+        "इंसान": {
+          "word": "इंसान"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Stop",
+        "place": "low on the track between the two engines, both noses filling each side of the frame, the rails between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ब्रेक",
+            "size": "medium"
+          },
+          {
+            "at": "हाथ",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "फिर",
+            "what": "low on the rails: the near engine's wheels start to bite, sparks spray, the far headlight still coming"
+          },
+          {
+            "at": "ब्रेक",
+            "what": "the camera rises up the nose to the windscreen and in through it: the driver's hands still resting on the desk"
+          },
+          {
+            "at": "हाथ",
+            "what": "close by the brake stand under the desk: the driver's brake handle stays where it is, but the brake valve below it lights and air rushes out of it"
+          },
+          {
+            "at": "इंसान",
+            "what": "a big '?' forms in the fog beside the still handle; the gap between the headlights is still closing"
+          }
+        ],
+        "things": [
+          "two engines",
+          "sparks",
+          "rails",
+          "brake handle",
+          "brake valve",
+          "air rushing out",
+          "question mark"
+        ],
+        "shows": "the brake blocks bite with nobody touching the handle, the far headlight still coming; inside, the handle never moves while the brake valve under the desk lights and lets the air out: the brake is applied below the handle, through the engine's brake system",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "tags",
+      "role": "build",
+      "say": "पहला सुराग पटरी के बीच है: स्लीपर पर लगे टैग,",
+      "events": {
+        "स्लीपर": {
+          "word": "स्लीपर"
+        },
+        "पहला": {
+          "word": "पहला"
+        },
+        "टैग": {
+          "word": "टैग"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Tags",
+        "place": "down between the rails at sleeper height: concrete sleepers running away under the engine, a small RFID tag bolted on one",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "स्लीपर",
+            "size": "close"
+          },
+          {
+            "at": "टैग",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पहला",
+            "what": "the camera dives under the engine's nose onto the sleepers rushing past"
+          },
+          {
+            "at": "स्लीपर",
+            "what": "one concrete sleeper slows into view, a small tag bolted between the rails on it"
+          },
+          {
+            "at": "टैग",
+            "what": "the tag's cover turns see-through: a coil and a chip inside"
+          }
+        ],
+        "things": [
+          "concrete sleepers",
+          "rails",
+          "RFID tag",
+          "engine underframe"
+        ],
+        "shows": "the camera drops to the sleepers and finds a small tag fixed between the rails, its inside showing",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "read",
+      "role": "build",
+      "say": "जिन पर से गुज़रते ही इंजन जान लेता है, वो कहाँ है।",
+      "events": {
+        "कहाँ": {
+          "word": "कहाँ"
+        },
+        "गुज़रते": {
+          "word": "गुज़रते"
+        },
+        "इंजन": {
+          "word": "इंजन"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Read",
+        "place": "under the engine at the leading bogie: the reader antenna under the underframe passing over the tag on the sleeper",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "इंजन",
+            "size": "medium"
+          },
+          {
+            "at": "कहाँ",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "गुज़रते",
+            "what": "the engine's reader antenna slides over the tag; a ring of radio light pulses between them"
+          },
+          {
+            "at": "इंजन",
+            "what": "a bead of light runs from the antenna up the engine's side into the cab"
+          },
+          {
+            "at": "कहाँ",
+            "what": "cut inside the cab: the Kavach screen on the desk wakes, its picture coming up: the engine knows where it is on the line"
+          }
+        ],
+        "things": [
+          "reader antenna",
+          "RFID tag",
+          "bogie",
+          "cab screen",
+          "location dot"
+        ],
+        "shows": "the reader under the engine passes over the tag and lights, rings pulse between them, a bead of light runs up the nose into the cab, and the cab's Kavach screen wakes",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "station",
+      "role": "build",
+      "say": "सामने की ट्रेन? इंजन उसे देख नहीं सकता, स्टेशन का कवच देखता है:",
+      "events": {
+        "सामने": {
+          "word": "सामने"
+        },
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "स्टेशन": {
+          "word": "स्टेशन"
+        },
+        "कवच": {
+          "word": "कवच"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Station",
+        "place": "a small wayside station in the fog: the signal mast, the points on the line, and the Kavach room with its tall lattice radio tower",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "स्टेशन",
+            "size": "medium"
+          },
+          {
+            "at": "कवच",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सामने",
+            "what": "the camera rises out of the fog: the far train on the same line, hidden from the near engine by the fog wall"
+          },
+          {
+            "at": "इंजन",
+            "what": "the near engine's headlight reaches forward along the rails and dies into the white long before the far train"
+          },
+          {
+            "at": "स्टेशन",
+            "what": "the camera swings down onto the small wayside station between them, its lattice radio tower"
+          },
+          {
+            "at": "कवच",
+            "what": "inside the Kavach room the station unit's racks light up"
+          }
+        ],
+        "things": [
+          "wayside station",
+          "signal mast",
+          "points",
+          "Kavach room",
+          "lattice radio tower",
+          "station unit racks"
+        ],
+        "shows": "the near engine can't see the far train through the fog; the station between them lights up",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "radio",
+      "role": "build",
+      "say": "सिग्नल, कांटे, भरी पटरी, और रेडियो पर हद भेजता है: बस यहाँ तक।",
+      "events": {
+        "सिग्नल": {
+          "word": "सिग्नल"
+        },
+        "कांटे": {
+          "word": "कांटे"
+        },
+        "पटरी": {
+          "word": "पटरी"
+        },
+        "रेडियो": {
+          "word": "रेडियो"
+        },
+        "यहाँ": {
+          "word": "यहाँ"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Radio",
+        "place": "the lattice radio tower over the station and, out in the fog, the near train on the line",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "पटरी",
+            "size": "wide"
+          },
+          {
+            "at": "यहाँ",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सिग्नल",
+            "what": "a thread of light runs from the red signal down its post and along the line into the Kavach room"
+          },
+          {
+            "at": "कांटे",
+            "what": "the points' blades shift and a second thread runs from them to the room"
+          },
+          {
+            "at": "पटरी",
+            "what": "the stretch of line under the far train glows: occupied"
+          },
+          {
+            "at": "रेडियो",
+            "what": "rings of radio leave the tower and pulses fly through the fog to the near engine's roof antenna, which lights"
+          },
+          {
+            "at": "यहाँ",
+            "what": "a green band paints along the rails ahead of the train and stops short of the red signal"
+          }
+        ],
+        "things": [
+          "lattice radio tower",
+          "radio waves",
+          "engine roof antenna",
+          "green band on rails",
+          "red signal"
+        ],
+        "shows": "the station reads the signal, the points and the occupied track, and radios the train a green band that ends short of the red signal",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "curve",
+      "role": "build",
+      "say": "तो इंजन का कंप्यूटर हद तक ढलान खींचता है, हर मीटर की रफ़्तार,",
+      "events": {
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "कंप्यूटर": {
+          "word": "कंप्यूटर"
+        },
+        "ढलान": {
+          "word": "ढलान"
+        },
+        "रफ़्तार": {
+          "word": "रफ़्तार"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Curve",
+        "place": "beside the near engine on the line, then into its cab: the Kavach screen on the driver's desk, the fog outside",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "कंप्यूटर",
+            "size": "close"
+          },
+          {
+            "at": "रफ़्तार",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "इंजन",
+            "what": "from beside the engine, the camera pushes in through the windscreen, past the driver to the Kavach screen on the desk"
+          },
+          {
+            "at": "कंप्यूटर",
+            "what": "the screen takes the station's limit: a flat line along the top of its chart, the lamp turning yellow"
+          },
+          {
+            "at": "ढलान",
+            "what": "from the line a curve draws itself down to zero at the red signal at the limit's end: the braking curve"
+          },
+          {
+            "at": "रफ़्तार",
+            "what": "the train's speed dot rides the screen just under the curve, closing in on it"
+          }
+        ],
+        "things": [
+          "Kavach cab screen",
+          "braking curve",
+          "speed dot",
+          "driver's desk"
+        ],
+        "shows": "on the cab screen a curve draws down to zero at the limit and the train's speed dot rides just under it",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "brake",
+      "role": "turn",
+      "say": "और ड्राइवर चूका तो? ब्रेक वो ख़ुद लगाता है।",
+      "events": {
+        "ड्राइवर": {
+          "word": "ड्राइवर"
+        },
+        "चूका": {
+          "word": "चूका"
+        },
+        "ब्रेक": {
+          "word": "ब्रेक"
+        },
+        "ख़ुद": {
+          "word": "ख़ुद"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Brake",
+        "place": "the cab and the engine's wheels below, the brake handle on the desk",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "चूका",
+            "size": "close"
+          },
+          {
+            "at": "ख़ुद",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ड्राइवर",
+            "what": "the train's dot reaches the curve's limit and the screen and the desk lamps turn red"
+          },
+          {
+            "at": "चूका",
+            "what": "the camera drops to the driver's hands: they stay on the desk, the brake handle beside them untouched"
+          },
+          {
+            "at": "ब्रेक",
+            "what": "a pulse runs from the onboard Kavach unit by the back wall down its cable into the brake valve under the desk, which lights and lets air out; the handle on the desk stand stays untouched"
+          },
+          {
+            "at": "ख़ुद",
+            "what": "cut low to the wheels: brake blocks clamp, sparks spray, the train slows"
+          }
+        ],
+        "things": [
+          "Kavach screen",
+          "speed dot",
+          "driver's hand",
+          "wheels",
+          "brake blocks",
+          "onboard Kavach unit",
+          "brake valve"
+        ],
+        "shows": "the speed dot touches the curve, the screen goes red, a pulse runs from the onboard Kavach unit into the brake valve while the handle stays put, and the brake blocks clamp the wheels",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "build",
+      "say": "सामने वाली की हद भी पहले ख़त्म थी, तो दोनों रुकीं, टकराईं नहीं।",
+      "events": {
+        "सामने": {
+          "word": "सामने"
+        },
+        "हद": {
+          "word": "हद"
+        },
+        "रुकीं": {
+          "word": "रुकीं"
+        },
+        "टकराईं": {
+          "word": "टकराईं"
+        },
+        "ख़त्म": {
+          "word": "ख़त्म"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Payoff",
+        "place": "from the near engine's wheels up over the single line in thinning fog: both trains stopped short of each other, the station between them",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "सामने",
+            "size": "wide"
+          },
+          {
+            "at": "हद",
+            "size": "medium"
+          },
+          {
+            "at": "टकराईं",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सामने",
+            "what": "the camera lifts from the near engine's wheels over the line: the far train's own green band lights on the rails from the other side"
+          },
+          {
+            "at": "हद",
+            "what": "the camera comes down the line, the far train's band still running on toward the station"
+          },
+          {
+            "at": "ख़त्म",
+            "what": "its front stops dead short of its red signal: both green bands end with bare rail and the station between them"
+          },
+          {
+            "at": "रुकीं",
+            "what": "both trains grind to a halt, each at the end of its band"
+          },
+          {
+            "at": "टकराईं",
+            "what": "the fog thins: the two headlights hold steady, nose to nose, a stretch of rail between them"
+          }
+        ],
+        "things": [
+          "two stopped trains",
+          "green bands",
+          "red signals",
+          "wayside station",
+          "radio tower",
+          "fog"
+        ],
+        "shows": "each train's green band ends before the other's, and both stop short, nose to nose",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    },
+    {
+      "id": "test",
+      "role": "payoff",
+      "say": "सच में, तेलंगाना में दो इंजन दौड़ाए गए, और {fact1} मीटर दूर रुके।",
+      "events": {
+        "सच": {
+          "word": "सच"
+        },
+        "तेलंगाना": {
+          "word": "तेलंगाना"
+        },
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "दौड़ाए": {
+          "word": "दौड़ाए"
+        },
+        "रुके": {
+          "word": "रुके"
+        },
+        "दूर": {
+          "word": "दूर"
+        },
+        "और": {
+          "word": "और"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Test",
+        "place": "a real single line through dry Telangana scrub in daylight, a small station board 'Gullaguda' by the track, two bare locomotives far apart on the same rails",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "इंजन",
+            "size": "medium"
+          },
+          {
+            "at": "रुके",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सच",
+            "what": "the fog of the story wipes away to daylight on a real line, a station board by the track"
+          },
+          {
+            "at": "तेलंगाना",
+            "what": "the camera settles by the yellow station board, a bare engine standing on the line beyond it"
+          },
+          {
+            "at": "इंजन",
+            "what": "two bare locomotives start toward each other on the same rails"
+          },
+          {
+            "at": "दौड़ाए",
+            "what": "both run fast, the camera riding beside the near one, the gap between them shrinking"
+          },
+          {
+            "at": "और",
+            "what": "the camera slips forward past the near engine's nose: the far engine rushing in down the same rails"
+          },
+          {
+            "at": "दूर",
+            "what": "the brake blocks of both engines clamp by themselves, sparks flying, the gap still closing"
+          },
+          {
+            "at": "रुके",
+            "what": "both brake by themselves, sparks at their wheels, and stop; a yellow measuring tape runs along the rails across the gap between their noses and a sign over it shows the figure"
+          }
+        ],
+        "things": [
+          "two bare locomotives",
+          "single line",
+          "dry scrub",
+          "station name board",
+          "measuring tape",
+          "sign with the gap"
+        ],
+        "shows": "the real trial: two locomotives run at each other on one line and stop by themselves with a measured gap between them",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4; PIB 14 Mar 2022: on 4 March 2022 a head-on situation was created with two locomotives between Gullaguda and Chitgidda (South Central Railway); Kavach braked automatically and halted them 380 m apart",
+        "fig": {
+          "gap": "{fact1}"
+        },
+        "board": "Gullaguda"
+      }
+    },
+    {
+      "id": "share",
+      "role": "loop",
+      "say": "कवच वाली पटरी पर, पापा की ट्रेन में एक ड्राइवर और जागता है।",
+      "events": {
+        "पापा": {
+          "word": "पापा"
+        },
+        "कवच": {
+          "word": "कवच"
+        },
+        "ड्राइवर": {
+          "word": "ड्राइवर"
+        },
+        "जागता": {
+          "word": "जागता"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Share",
+        "place": "inside a sleeper coach of the near train, passengers asleep, the engine's cab beyond, then back out into the fog on the line",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पापा",
+            "size": "close"
+          },
+          {
+            "at": "ड्राइवर",
+            "size": "medium"
+          },
+          {
+            "at": "जागता",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "कवच",
+            "what": "low beside the near train's first sleeper coach: the green band lights along the rails ahead into the fog"
+          },
+          {
+            "at": "पापा",
+            "what": "the camera rises to the coach window, the side turning to glass: a father asleep under his blanket on the lower berth, blue night lamps on"
+          },
+          {
+            "at": "ड्राइवर",
+            "what": "the camera flies forward along the train into the engine's cab: the Kavach screen glowing on the desk beside the driver, the curve and the train's dot on it"
+          },
+          {
+            "at": "जागता",
+            "what": "out through the windscreen and down beside the leading bogie, the far headlight growing ahead on the same rails: back to the first frame"
+          }
+        ],
+        "things": [
+          "sleeper coach",
+          "passengers",
+          "green band",
+          "cab",
+          "Kavach screen",
+          "fog"
+        ],
+        "shows": "the green band runs ahead on the rails while a father sleeps in the coach; the camera flies through to the cab where the Kavach screen keeps watch, then out to the oncoming headlight",
+        "ref": "PIB Kavach backgrounder (6 Feb 2026): track-mounted RFID tags give the loco its precise location; the stationary (wayside) Kavach unit reads signal aspects, point positions and track occupancy, computes the Movement Authority and sends it over UHF radio to the onboard (loco) Kavach; the onboard unit shows it on the cab display, monitors speed against a braking curve and applies the brakes if the loco pilot fails to; certified SIL-4"
+      }
+    }
+  ]
+}

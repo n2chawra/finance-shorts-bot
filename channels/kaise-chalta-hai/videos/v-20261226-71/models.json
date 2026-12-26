@@ -1,0 +1,165 @@
+{
+  "models": [
+    {
+      "name": "WAP-7 electric locomotive (Indian Railways, red and white livery) with the Kavach roof antenna, the underframe RFID reader antenna and its two three-axle bogies with brake blocks",
+      "component": "ModelLoco",
+      "kit": [
+        "remotion/src/three/daylight/kavachloco.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:WAP-7",
+        "https://en.wikipedia.org/wiki/Indian_locomotive_class_WAP-7",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202626781101.pdf"
+      ],
+      "parts": [
+        "full-width cab front with two windscreens and wipers",
+        "headlight and marker lights",
+        "cowcatcher / pilot with buffers and coupler",
+        "body side grilles and louvres",
+        "two single-arm pantographs on the roof with insulators",
+        "roof equipment: main circuit breaker, roof bars",
+        "Kavach UHF radio antenna on the roof",
+        "two Co-Co bogies with three axles each, coil springs, axle boxes",
+        "brake blocks / brake rigging at each wheel",
+        "RFID reader antenna under the underframe",
+        "cab side doors with handrails and steps",
+        "fuel-less underframe: traction transformer tank, air reservoirs",
+        "red/white paint with markings, number, wear"
+      ],
+      "score": 8,
+      "problems": [
+        "Pantograph arms are bare round sticks: give the lower arm a tapered tube with the knuckle joint and damper, the upper arm the thin twin rods, and the collector head two carbon strips with curved horns",
+        "Bogie side frames are flat black plates and the brake blocks are slabs: shape the side frame with lightening holes and spring seats, add hanger links, a brake cylinder and a curved block hugging each wheel tread",
+        "Body side grilles are flat dark rectangles: they need raised frames with real louvre slats that catch light",
+        "RFID reader under the underframe is a plain light-blue slab on a bar: give it a dark housing with a ribbed face, mounting bracket and a cable"
+      ]
+    },
+    {
+      "name": "Broad-gauge track with concrete sleepers, ballast, the Kavach RFID tags fixed between the rails, a colour-light signal mast and a set of points (turnout)",
+      "component": "ModelTrack",
+      "kit": [
+        "remotion/src/three/daylight/kavachtrack.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Railway_tracks_in_India",
+        "https://commons.wikimedia.org/wiki/Category:Railway_signals_in_India",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202626781101.pdf"
+      ],
+      "parts": [
+        "two rails with head, web and foot profile",
+        "pre-stressed concrete sleepers",
+        "elastic rail clips and rubber pads",
+        "ballast bed with shoulders",
+        "RFID tag: a small flat box with a coil and chip, bolted on a sleeper between the rails (cover can turn see-through)",
+        "a pair of tags at one spot",
+        "colour-light signal mast with ladder, platform and hood",
+        "signal head with red/yellow/green lamps and a number plate",
+        "points (turnout): switch blades, stock rails, crossing (frog)",
+        "point machine beside the blades with its rodding",
+        "trackside cable trough",
+        "lineside kilometre post or board"
+      ],
+      "score": 8,
+      "problems": [
+        "Signal head is tiny and plain in the wide views: give it a hooded three-lamp head, a backplate, a number plate and a visible lamp lens",
+        "The frog (crossing) of the points is never seen in a close-up and reads as two rails merging: build the V crossing with its check rails and wing rails",
+        "Sleepers are plain grey slabs: add the rail seat with the rubber pad and the moulded shoulders the elastic clips sit in"
+      ]
+    },
+    {
+      "name": "Wayside station with the Kavach room (Stationary Kavach) and its tall lattice UHF radio tower",
+      "component": "ModelStation",
+      "kit": [
+        "remotion/src/three/daylight/kavachstation.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Railway_stations_in_India",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202626781101.pdf",
+        "https://indianrailways.gov.in/"
+      ],
+      "parts": [
+        "small station building with tiled roof, columns, verandah",
+        "low platform edge with yellow line",
+        "station name board on two legs",
+        "Kavach equipment room (relay room) with door, AC unit, cable entry",
+        "racks of station Kavach units inside (seen through the opened room)",
+        "tall four-legged lattice tower with cross bracing",
+        "ladder and rest platforms on the tower",
+        "UHF antennas at the tower top",
+        "aviation light at the top",
+        "tower foundation pads",
+        "cable from tower down into the room",
+        "boundary fence and a lamp post"
+      ],
+      "score": 8,
+      "problems": [
+        "Kavach room outside is a plain white box: add the visible door, the split-AC outdoor unit, the cable entry from the tower and some wall staining",
+        "Boundary fence is missing and the platform yellow line is hard to see: add a fence along the back and a clear yellow edge line",
+        "Station Kavach racks are plain grey drawers with dots: add front panel cards, handles, cable bundles at the back and labels"
+      ]
+    },
+    {
+      "name": "Locomotive cab interior: the driver's desk with the Kavach screen (DMI), the speed dial, the brake handle and the windscreen",
+      "component": "ModelCab",
+      "kit": [
+        "remotion/src/three/daylight/kavachcab.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Cabs_of_locomotives_of_India",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202626781101.pdf"
+      ],
+      "parts": [
+        "driver's desk with angled panel",
+        "Kavach display unit (DMI) with bezel and buttons, screen whose content is a prop",
+        "speed dial with needle (no numbers)",
+        "air brake handle (automatic brake) that can move",
+        "throttle / master controller",
+        "pressure gauges",
+        "push buttons and switches",
+        "windscreen with frame and wiper",
+        "driver's seat",
+        "a seated driver (Person) with hands on the desk",
+        "side window",
+        "cab back wall door, fire extinguisher"
+      ],
+      "score": 8,
+      "problems": [
+        "The driver is still a plain figure (smooth shirt, no collar, pockets or uniform detail) beside a detailed desk: give him a railway uniform and hands that close around the brake handle",
+        "Close-ups are unchanged and show only the desk: the new Kavach cabinet module rack and wall switch box are seen only small in the wide views"
+      ]
+    },
+    {
+      "name": "Indian Railways LHB AC sleeper coach (red/grey three-tier) with a see-through side showing the berths, a sleeping passenger, curtains and the night lights",
+      "component": "ModelCoach",
+      "kit": [
+        "remotion/src/three/daylight/kavachcoach.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:LHB_coaches",
+        "https://en.wikipedia.org/wiki/LHB_coach"
+      ],
+      "parts": [
+        "LHB stainless body with the red/grey (or blue) livery and band",
+        "sealed windows with frames",
+        "end vestibule doors and gangway bellows",
+        "FIAT bogies with disc brakes and springs",
+        "roof with AC units",
+        "under-slung equipment boxes",
+        "inside: three-tier side and bay berths with ladders",
+        "curtains on rails",
+        "reading lights and blue night lamps",
+        "a passenger asleep under a blanket on a lower berth (Person)",
+        "luggage, shoes under a berth",
+        "coach number board as a string prop"
+      ],
+      "score": 8,
+      "problems": [
+        "Gangway bellows are still never seen in any view: show the folded bellows and the tightlock coupler at an end",
+        "Bogie close-up is chunky: the side frame and axle-box arms are plain rectangular bars and the disc caliper reads only as a pale rim; shape the frame and give the caliper its body and pads",
+        "From the side the stainless body is still flat paint at sheet distance: the panel relief barely reads"
+      ]
+    }
+  ],
+  "rounds": 2,
+  "summary": "the Kavach chain on one line: the engine with its reader and roof antenna, the track with RFID tags, signal and points, the station's Kavach room and radio tower, and the cab with the Kavach screen and brake"
+}

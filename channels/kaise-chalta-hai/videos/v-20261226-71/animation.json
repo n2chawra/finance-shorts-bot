@@ -1,0 +1,126 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the wide shots stay hazy; the trains are small in them"
+   ],
+   "changed": "QA fix: frame 0 is the flash-forward close and low on A's leading bogie, blocks clamped, sparks glowing, B's headlight a glare over a third of the frame (drawn over the picture); the wide is a lower, closer long lens so both engines read"
+  },
+  {
+   "id": "blind",
+   "before": 5,
+   "score": 7,
+   "problems": [],
+   "changed": "QA fix: the far headlight glows and grows in the fogged windscreen through the whole beat (warm glare over the glass); the camera stays facing forward; a '?' hangs beside the untouched A9 handle from 'ड्राइवर'"
+  },
+  {
+   "id": "stop",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "the brake valve under the desk is not seen in this beat (Brake shows it)"
+   ],
+   "changed": "QA fix: 'फिर भी ब्रेक लगे' is close on the leading bogie, blocks clamping with sparks, then behind the driver: A9 handle untouched above, the brake valve lighting and venting below; then the resting hands, the handle and the '?'"
+  },
+  {
+   "id": "tags",
+   "before": 6,
+   "score": 7,
+   "problems": [],
+   "changed": "one slow landing over the tagged sleeper instead of two pushes; rings of light spread from the tag as its lid turns see-through"
+  },
+  {
+   "id": "read",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "the screen's 'where am I' is only the chart waking"
+   ],
+   "changed": "opens low between the rails as the nose rolls over the tag; the reader glow and its rings show through the underframe; the light bead up the nose is thicker"
+  },
+  {
+   "id": "station",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the station is pale at distance"
+   ],
+   "changed": "A now in frame with its beam pushing ahead as a run of dying glows; the camera lands on the building, room and tower with the tower's radio waves; the room's racks glow through its opened wall"
+  },
+  {
+   "id": "radio",
+   "before": 6,
+   "score": 8,
+   "problems": [],
+   "changed": "opens by A's red signal with a thread of light running down its post along the line; threads from the signal and points run into the room, the occupied stretch under B glows red, bigger radio pulses fly to A's roof, A's green limit band paints on 'यहाँ'"
+  },
+  {
+   "id": "curve",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "a screen-only beat"
+   ],
+   "changed": "the push through the windscreen (a dark frame) is now a cut into the cab on 'इंजन'; the station's limit arrives as a flash on the screen, the yellow glow comes with the curve"
+  },
+  {
+   "id": "brake",
+   "before": 5,
+   "score": 7,
+   "problems": [
+    "the glow along the floor cable is small"
+   ],
+   "changed": "'ब्रेक' cuts to behind the driver by the left wall: the untouched A9 handle above, the brake valve lighting and letting air out below; the wheels outside glow with sparks"
+  },
+  {
+   "id": "payoff",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "B is small at the top of the frame"
+   ],
+   "changed": "one long-lens view high behind A: A at the bottom eating its green band, the station in the middle, B at the top at the end of its own band; wheel sparks die as both halt; the fog thins"
+  },
+  {
+   "id": "test",
+   "before": 3,
+   "score": 7,
+   "problems": [
+    "the gap's far engine is small even in the long lens"
+   ],
+   "changed": "the camera rides beside A with B ahead, then a long lens over A's nose on B braking face-on; the yellow tape runs to B and the gap sign hangs beside it (empty-track frames gone)"
+  },
+  {
+   "id": "share",
+   "before": 6,
+   "score": 7,
+   "problems": [],
+   "changed": "three places cut on their words instead of one long flight: the green limit runs along the rail beside the sleeping father's coach, the driver beside the glowing Kavach screen, then the hook's first frame for the loop"
+  }
+ ],
+ "rounds": 17,
+ "means": [
+  4.83,
+  5.2,
+  5.55,
+  5.8,
+  5.96,
+  6.1,
+  6.2,
+  6.29,
+  6.42,
+  6.5,
+  6.6,
+  6.71,
+  6.75,
+  6.83,
+  6.92,
+  7.0,
+  7.08,
+  7.08
+ ],
+ "summary": "Reworked every beat over 15 rounds (owner's scale, no round limit): darker blue-grey fog so lamps and signals read; long lenses so both trains share one frame; glows that show through parts (reader, valve, racks); wheel-spark glows; cuts on words instead of flights through solid parts. Kit: kavachset.tsx gained FogLamp xray/solid, xray on LightBead/RadioRings and WheelGlow (additive). Still weakest: the far train is small in the wide and test shots; Curve is a screen-only beat. QA round: hook flash-forward with a huge far headlight, the headlight kept growing in Blind's windscreen with a '?' by the handle, Stop shows blocks, sparks and the venting valve on 'ब्रेक लगे'."
+}

@@ -1,0 +1,320 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:39:11.645121+00:00",
+    "finishedAt": "2026-12-25T18:39:11.645121+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:42:33.736292+00:00",
+    "finishedAt": "2026-12-25T18:42:33.736292+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T18:45:11.851171+00:00",
+    "finishedAt": "2026-12-25T18:45:11.851171+00:00",
+    "notes": [
+      "beat 'payoff': params.camera key at 'कवच' is not one of this beat's events",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 0 questions in about 35 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:45:18.599811+00:00",
+    "finishedAt": "2026-12-25T18:45:18.599811+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-25T18:46:37.875738+00:00",
+    "finishedAt": "2026-12-25T18:46:37.875738+00:00",
+    "notes": [
+      "the source line 'Data: Business Standard · PIB · PIB (Ministry of Railways backgrounder on Kavach, 14 March 2022) · Mar 2026' is too wide for the frame (2678 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'Business Standard'), one name per publisher",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:46:49.349863+00:00",
+    "finishedAt": "2026-12-25T18:46:49.349863+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:47:35.571438+00:00",
+    "finishedAt": "2026-12-25T18:47:35.571438+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T18:50:00.979118+00:00",
+    "finishedAt": "2026-12-25T18:50:00.979118+00:00",
+    "notes": [
+      "Beat 'stop' (picture, moment at 'हाथ'): 'close on the brake handle: it moves back on its own' shows a part moving that does not move in the real machine. Kavach brakes through the loco's brake interface (PIB 6 Feb 2026: 'Kavach automatically applies brakes'); the driver's brake handle stays where it is. Show the brake acting below (a valve or brake cylinder opening, brake blocks clamping) with the handle untouched.",
+      "Beat 'brake' (picture, moment at 'ब्रेक'): 'the brake handle swings back by itself' is the same false mechanism. Keep the handle still and show the onboard Kavach unit's signal going to the brake system and the brake blocks clamping the wheels. The line 'ब्रेक वो ख़ुद लगाता है' can stay."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:50:53.580731+00:00",
+    "finishedAt": "2026-12-25T18:50:53.580731+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:51:11.926329+00:00",
+    "finishedAt": "2026-12-25T18:51:11.926329+00:00",
+    "notes": [
+      "Re-review: stop/brake now keep the brake handle still and show the real path (Kavach unit -> brake valve, brake pipe venting, cylinder, blocks); 380 m confirmed on the PIB 2022 PDF (Gullaguda-Chitgidda, 4 Mar 2022), SIL-4 and the tag/station/UHF/braking-curve mechanism on the PIB 6 Feb 2026 PDF, 3,103 route km by PIB/AIR search; verify list met; disclaimer present"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T19:17:51.392833+00:00",
+    "finishedAt": "2026-12-25T19:17:51.392833+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T19:18:04.982141+00:00",
+    "finishedAt": "2026-12-25T19:18:04.982141+00:00",
+    "notes": [
+      "Re-review after trims: read, payoff and test lines still true (test's 380 m = PIB 2022, two locos run head-on Gullaguda-Chitgidda 4 Mar 2022; the picture shows them running at each other); stop/brake keep the handle still; facts, verify list and disclaimer as before"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:13:48.747380+00:00",
+    "finishedAt": "2026-12-25T20:13:48.747380+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:14:01.113611+00:00",
+    "finishedAt": "2026-12-25T20:14:01.113611+00:00",
+    "notes": [
+      "Re-review after trims to station and share: both still true (the stationary Kavach unit reads signals, points and track occupancy per PIB 6 Feb 2026; share line still limited to Kavach track, no 'everywhere'); script share field matches; earlier checks stand"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:48:28.206754+00:00",
+    "finishedAt": "2026-12-25T20:48:28.206754+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T20:48:39.683593+00:00",
+    "finishedAt": "2026-12-25T20:48:39.683593+00:00",
+    "notes": [
+      "Re-review after test trim: 'सच में, तेलंगाना में दो इंजन दौड़ाए गए, और 380 मीटर दूर रुके' still matches PIB 2022 (Gullaguda-Chitgidda head-on trial, 4 Mar 2022, halted 380 m apart); earlier checks stand"
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "failed",
+    "startedAt": "2026-12-25T21:15:33.986286+00:00",
+    "finishedAt": "2026-12-25T21:15:33.986286+00:00",
+    "notes": [
+      "WAP-7 loco 8, track 8, station 8, cab 8, LHB coach 7: coach needs disc brakes, gangway bellows, blue night lamps and body seams; ModelCab sheet is not in sheets.json (redraw it)"
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "ok",
+    "startedAt": "2026-12-25T21:37:47.974129+00:00",
+    "finishedAt": "2026-12-25T21:37:47.974129+00:00",
+    "notes": [
+      "WAP-7 loco 8, track 8, station 8, cab 8, LHB coach 8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T21:41:31.319363+00:00",
+    "finishedAt": "2026-12-25T21:47:26.295017+00:00",
+    "notes": [
+      "fingerprint: 28311bcb3e63ad04.5fcfa909f80a7db1",
+      "4 of 11 stills are mostly empty background (at 10 s, 20 s, 25 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 6 hard changes between beats (at most 4 on a one-set channel): give beats on the same set `transition: \"match\"` and keep the camera flowing"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T21:50:46.020661+00:00",
+    "finishedAt": "2026-12-25T21:50:46.020661+00:00",
+    "notes": [
+      "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T21:51:07.594633+00:00",
+    "finishedAt": "2026-12-25T21:51:07.594633+00:00",
+    "notes": [
+      "Re-review after facts pruned: only fact is PIB 380 m ({fact1} in test say and fig.gap), confirmed on the PIB 2022 PDF (Gullaguda-Chitgidda head-on trial, 4 Mar 2022); spoken lines unchanged; note: description still says 'Sources: PIB, Business Standard', drop Business Standard"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T21:52:08.349666+00:00",
+    "finishedAt": "2026-12-25T21:52:08.349666+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T22:10:24.559679+00:00",
+    "finishedAt": "2026-12-25T22:15:28.936860+00:00",
+    "notes": [
+      "fingerprint: 47b68c853e1236b5.f8e05fba1e3a2988",
+      "3 of 11 stills are mostly empty background (at 20 s, 25 s, 35 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: the first figure appears at 35.8 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-25T22:21:50.769439+00:00",
+    "finishedAt": "2026-12-25T22:29:57.527527+00:00",
+    "notes": [
+      "fingerprint: 47b68c853e1236b5.1ff63e117c406e10",
+      "45 s, sky/acoustic (preview only)",
+      "note: the first figure appears at 35.8 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-26T01:31:27.006990+00:00",
+    "finishedAt": "2026-12-26T01:31:27.006990+00:00",
+    "notes": [
+      "Reworked all 12 beats over 16 rounds: darker fog so lamps and signals read, long lenses holding both trains in one frame, glows through parts (reader, valve, racks), wheel-spark glows, cuts on words; mean 4.8 -> 7.08. Weakest: far train small in the wide and test shots; Curve is screen-only."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T01:31:55.873107+00:00",
+    "finishedAt": "2026-12-26T01:39:30.561673+00:00",
+    "notes": [
+      "fingerprint: 47b68c853e1236b5.c630a06e7dff2fa9",
+      "45 s, sky/acoustic (preview only)",
+      "note: the first figure appears at 35.8 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-26T01:43:38.791962+00:00",
+    "finishedAt": "2026-12-26T01:43:38.791962+00:00",
+    "notes": [
+      "[scene] Hook (Hook.tsx), 0:00 frame 0: not first_ten.frame0's flash-forward of the brake beat (no clamped sparking wheels, no driver's hand off the untouched handle, no huge oncoming headlight); it is A's flank with the far train only a small glow, so the oddity (two trains nose to nose on one line) is far under a third of the frame. In the 1.4-3.3 s wide both trains stay small specks at top and bottom.",
+      "[scene] Blind (Blind.tsx), 3.8-7.5 s, and up to 6 s: first_ten.on_screen fails: the oncoming headlight leaves the screen once the cut goes into the cab (no far headlight in the fogged glass at 4-5 s, the cab interior from ~5.3 s), so the shrinking gap is not visible through 6 s, and the '?' beside the untouched handle only appears at ~9.5 s in Stop. The hook's open thing leaves the screen before beat 3.",
+      "[scene] Stop (Stop.tsx), 7.5-10.5 s: the line's event (brakes bite with no hand on the handle) is only stood in for by a faint orange glow at the wheels at 0.5 s; brake blocks clamping and the valve under the desk are never seen (motion row: loco front, then hands and '?'). Show the blocks biting the wheels on 'ब्रेक लगे'.",
+      "Animator scored hook 7 and stop 7 while both carry the big problems above, so its hook/stop scores can't be trusted.",
+      "[minor] 36-40 s Test: only one locomotive is ever in frame, the 'Gullaguda' board from params.place is not seen, and a large blank white frame/wall structure sits on the left at 40 s.",
+      "[minor] Payoff 32-36 s repeats the hook's and radio's high long-lens aerial framing; B small at the top; frame change 2.68 (lowest of the video).",
+      "[minor] Strip flags: 3 separate zooms in blind, tags, read, brake, test, share; camera jumps in stop (1 s), radio (4.27 s), payoff (1 s).",
+      "[minor] 3-10 s the driver's arms float straight out stiffly over the desk; audio mean -16.8 dB (target ~-18); thumbnail's oncoming train is only a glow."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:38:03.298864+00:00",
+    "finishedAt": "2026-12-26T02:45:40.431435+00:00",
+    "notes": [
+      "fingerprint: 47b68c853e1236b5.bb94ae2dfba556c4",
+      "45 s, sky/acoustic (preview only)",
+      "note: the first figure appears at 35.8 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:48:03.774420+00:00",
+    "finishedAt": "2026-12-26T02:48:03.774420+00:00",
+    "notes": [
+      "QA fixes: hook flash-forward (bogie sparks, huge far headlight) and a closer long-lens wide; Blind keeps the growing headlight in the windscreen and a '?' by the untouched handle; Stop shows blocks clamping with sparks and the brake valve lighting and venting on 'ब्रेक लगे'. Mean 7.08."
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:48:56.468493+00:00",
+    "finishedAt": "2026-12-26T02:48:56.468493+00:00",
+    "notes": [
+      "Round 2: the three big problems are fixed. Frame 0 is the brake flash-forward (A's sparking bogie, B's glare large on the same rails) and the 1.4-3.3 s wide reads both trains on one line; Blind keeps the oncoming headlight growing in the windscreen with the '?' by the untouched handle; Stop opens on the sparking brake blocks, then the valve lighting and venting under the untouched handle, then the hands and '?'. Code checks clean.",
+      "[minor] 0:00 the oncoming train is only a glare in frame 0 (it reads as a train from 1.4 s); Blind ~5.3-6.3 s the cab cut briefly loses the headlight before it returns at the windscreen edge.",
+      "[minor] 36-40 s Test: only one locomotive in frame, no 'Gullaguda' board, a blank white frame/wall on the left at 40 s.",
+      "[minor] Payoff 32-36 s repeats the hook/radio aerial framing; B small at the top; lowest frame change of the video.",
+      "[minor] 3-10 s the driver's arms float stiffly straight out over the desk; audio mean -16.8 dB (target ~-18); thumbnail's oncoming train is only a glow.",
+      "fingerprint: 47b68c853e1236b5.bb94ae2dfba556c4"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:53:15.263064+00:00",
+    "finishedAt": "2026-12-26T03:18:01.797970+00:00",
+    "notes": [
+      "45 s, sky/acoustic, peak -1.0 dB, mean -16.8 dB",
+      "note: the first figure appears at 35.8 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-26T03:28:39.459860+00:00",
+    "finishedAt": "2026-12-26T03:28:39.459860+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
