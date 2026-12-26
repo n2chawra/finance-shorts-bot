@@ -14,6 +14,8 @@
 // - `SprayVeil`: a standing cloud of spray and mist over a point (the hidden parting point), churning.
 // - `ChipScar`: a fresh, lighter chip knocked out of a stone face with two hairline cracks, appearing on `hit`.
 // - `Pilgrim`: a `Person` with a shawl over the shoulders.
+// - `FineRain`: thin, short, faint rain streaks in a box round the camera, thinned out right in front of the lens
+//   (the valley's rain reads as bars close up); its drops keep the same size on screen at any drawing scale.
 // Pure functions of their props and the frame (no clocks, no Math.random; seeded random only); no figure is typed here.
 import { useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo, useRef } from "react";
@@ -40,10 +42,15 @@ export const KedarWorld: React.FC<{ f: number; look: V3; night?: number; s?: num
 }) => {
   const st = kedarStage(night);
   const fs = s / KV.S;
+  // the night is read by the viewer, not only felt (animator, 2026-12-26): a brighter, less blue night than the
+  // valley's own stage so the brown flood, the grey stone and the rock read on a phone; a flash lifts it, never whites out
+  const n = clamp01(night);
+  const exposure = st.exposure * (1 + 0.75 * n) * (1 + 0.7 * clamp01(flash));
+  const grade = n > 0.5 ? { base: "night" as const, warmth: -0.07, saturation: 1.18, contrast: 0.36, lift: 0.004, gain: 1.04 } : st.grade;
   return (
     <Freeze frame={f}>
-      <DayStage sun={st.sun} fog={{ near: st.fog.near * fs, far: Math.min(590, st.fog.far * fs) }} fogColor={st.fogColor} grade={st.grade}
-        shadowBox={shadowBox} shadowAt={look} quality="fast" softShadows={0} exposure={st.exposure * (1 + 1.6 * clamp01(flash))}>
+      <DayStage sun={st.sun} fog={{ near: st.fog.near * fs, far: Math.min(590, st.fog.far * fs) }} fogColor={st.fogColor} grade={grade}
+        shadowBox={shadowBox} shadowAt={look} quality="fast" softShadows={0} exposure={exposure}>
         {children}
       </DayStage>
     </Freeze>
@@ -315,7 +322,7 @@ export const SprayVeil: React.FC<{ t: number; at: V3; k: number; s?: number; col
         const x = Math.cos(a) * r * (0.7 + 0.5 * u), z = Math.sin(a) * r * (0.7 + 0.5 * u);
         const y = s * (0.15 + 0.9 * Math.sin(u * Math.PI) * (0.5 + R(`vh${i}`)));
         const sc = s * (0.5 + 0.6 * u) * (0.6 + 0.6 * R(`vs${i}`));
-        const o = k * 0.55 * Math.sin(u * Math.PI);
+        const o = k * 0.32 * Math.sin(u * Math.PI);
         return <sprite key={i} position={[x, y, z]} scale={[sc, sc * 0.8, 1]} material={sprayMat(color, o)} />;
       })}
     </group>
@@ -368,6 +375,42 @@ export const Pilgrim: React.FC<React.ComponentProps<typeof Person> & { shawl?: s
       </group>
     </group>
   );
+};
+
+// ---- fine rain ------------------------------------------------------------------------------------------------------
+
+/** thin, faint rain streaks falling in a box round the camera (the set drawn at `scale` stage units per metre), `k` 0..1
+ * how hard; drops within a few metres of the lens are left out so nothing streaks across the frame */
+export const FineRain: React.FC<{ t: number; k: number; scale: number; n?: number }> = ({ t, k, scale, n = 2400 }) => {
+  const camera = useThree((st) => st.camera);
+  const geo = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#aab8cc", transparent: true, opacity: 0.16, depthWrite: false }), []);
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const count = Math.round(n * clamp01(k));
+  // one drop's size and the box, in metres, grown with the scale so the streaks look the same on screen
+  const g = 0.25 / scale;
+  useLayoutEffect(() => {
+    const im = ref.current;
+    if (!im) return;
+    const c = camera.position.clone().divideScalar(scale);
+    const box: V3 = [36 * g, 22 * g, 36 * g];
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.08, 0, 0.03));
+    const sc = new THREE.Vector3(0.007 * g, 0.32 * g, 0.007 * g), p = new THREE.Vector3(), zero = new THREE.Vector3(0, 0, 0);
+    for (let i = 0; i < count; i++) {
+      // fixed in the world (not following the camera), wrapped into the box round it
+      const wrap = (v: number, c0: number, w: number) => c0 - w / 2 + ((((v - (c0 - w / 2)) % w) + w) % w);
+      const x = wrap(R(`fx${i}`) * 997 * g, c.x, box[0]), z = wrap(R(`fz${i}`) * 991 * g, c.z, box[2]);
+      const y = wrap(R(`fy${i}`) * 983 * g - t * 0.6 * g, c.y, box[1]);
+      p.set(x, y, z);
+      const near = p.distanceTo(c) < 4 * g;
+      m.compose(p, q, near ? zero : sc);
+      im.setMatrixAt(i, m);
+    }
+    im.count = count;
+    im.instanceMatrix.needsUpdate = true;
+  });
+  if (count < 1) return null;
+  return <instancedMesh ref={ref} args={[geo, mat, n]} frustumCulled={false} />;
 };
 
 export default {};
