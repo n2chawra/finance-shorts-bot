@@ -6,7 +6,8 @@
 //   PoolHole    the cavity in the soil the shell sits in (drawn under the shell, after the soil): dark, with
 //               groundwater in it to `water` (a y in px)
 //   PoolCut     the shell itself: concrete walls with a bevel, tile line, coping, a ladder, the water inside to `water`
-//               0..1, the valve (`valve` 0..1 open, bubbles coming in), lifted by `lift` px and tilted `tilt` degrees
+//               0..1, the valve (`valve` 0..1 open, bubbles coming in), lifted by `lift` px and tilted `tilt` degrees;
+//               `plaster` the inside colour, `children` drawn on the shell (they rise and tilt with it)
 //   Rowboat     a small rowboat on a lake, bobbing (the comparison in the floating line)
 import React from "react";
 import { Block, INK, Limb, STROKE } from "./kit";
@@ -47,8 +48,8 @@ export const PoolHole: React.FC<{ x: number; y: number; w: number; ds?: number; 
  */
 export const PoolCut: React.FC<{
   x: number; y: number; w: number; ds?: number; dd?: number; t: number; water?: number; lift?: number; tilt?: number; valve?: number; inflow?: number;
-  stuck?: boolean; ladder?: boolean; glowValve?: number;
-}> = ({ x, y, w, ds, dd, t, water = 1, lift = 0, tilt = 0, valve = 0, inflow = 0, stuck = false, ladder = true, glowValve = 0 }) => {
+  stuck?: boolean; ladder?: boolean; glowValve?: number; plaster?: string; children?: React.ReactNode;
+}> = ({ x, y, w, ds, dd, t, water = 1, lift = 0, tilt = 0, valve = 0, inflow = 0, stuck = false, ladder = true, glowValve = 0, plaster = "#e9f3f7", children }) => {
   const g = poolGeo(x, y, w, ds, dd);
   const id = `pcut-${Math.round(x)}-${Math.round(y)}`;
   const bottom = y + g.dd - g.th;
@@ -61,7 +62,7 @@ export const PoolCut: React.FC<{
       <defs><clipPath id={id}><polygon points={pts(g.inner)} /></clipPath></defs>
       {/* concrete walls and floor */}
       <polygon points={pts(g.outer)} fill="#c7c1b6" stroke={INK} strokeWidth={STROKE} strokeLinejoin="round" />
-      <polygon points={pts(g.inner)} fill="#e9f3f7" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <polygon points={pts(g.inner)} fill={plaster} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
       {/* the rebar dots in the cut concrete */}
       {g.outer.slice(0, -1).map((p, i) => {
         const q = g.outer[i + 1]!, n = Math.max(2, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 70));
@@ -102,6 +103,7 @@ export const PoolCut: React.FC<{
         <rect x={vx - 42} y={vy - 16} width={84} height={14} rx={5} fill={stuck ? "#5b4a3a" : "#e0e4ea"} stroke={INK} strokeWidth={4} />
       </g>
       {stuck ? <rect x={vx - 46} y={vy - 22} width={92} height={10} fill="#8a6a3a" opacity={0.8} /> : null}
+      {children}
     </g>
   );
 };
