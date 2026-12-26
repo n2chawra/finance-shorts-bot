@@ -1017,3 +1017,12 @@ test("no Analytics tab scrolls the whole page sideways, and a change that rounds
   await expect(page.getByText("Views by followers")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/−0(\.0+)?(?![.\d])/)).toHaveCount(0);
 });
+
+test("calendar counts read '1 share', never '1 shares'", async ({ page }) => {
+  // 2026-12-26: a Reel with one share read "1 shares"
+  await signIn(page);
+  await page.goto("/calendar");
+  await expect(page.getByTestId("next-up")).toBeVisible({ timeout: 30_000 });
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/(^|[^\d.,KM])1 (plays|likes|comments|shares|reactions)\b/);
+});

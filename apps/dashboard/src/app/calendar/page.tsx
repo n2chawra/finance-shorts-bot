@@ -93,9 +93,11 @@ function DayChip({ e }: { e: Entry }) {
   );
 }
 
+/** "1 share", "2 shares", "— shares": a measured 1 reads singular. */
+const n = (v: number | null, one: string) => `${num(v)} ${v === 1 ? one : `${one}s`}`;
 const facts = (x: CalendarItem) => x.what === "reel" || x.what === "long"
-  ? `${num(x.plays)} plays · ${num(x.likes)} likes · ${num(x.comments)} comments · ${num(x.shares)} shares`
-  : `${num(x.reach)} reached · ${num(x.likes)} reactions${x.what === "post" ? ` · ${num(x.comments)} comments · ${num(x.shares)} shares` : ""}`;
+  ? `${n(x.plays, "play")} · ${n(x.likes, "like")} · ${n(x.comments, "comment")} · ${n(x.shares, "share")}`
+  : `${num(x.reach)} reached · ${n(x.likes, "reaction")}${x.what === "post" ? ` · ${n(x.comments, "comment")} · ${n(x.shares, "share")}` : ""}`;
 
 /** What is known about an open slot's post. */
 const slotNote = (e: Entry, d: Calendar) => e.what === "post" || e.what === "story"
