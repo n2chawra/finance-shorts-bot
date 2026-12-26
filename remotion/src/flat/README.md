@@ -367,3 +367,12 @@ band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.
 | `StreetCut` | a street in section: asphalt, lane marks, curb, a manhole cover |
 | `Clarifier` | a treatment plant's round settling tank seen at an angle, its bridge arm turning, rings drifting |
 | `Bubbles`, `SoundRings`, `segDash`, `polyPath` | rising air bubbles in an area; three arcs spreading (a gurgle); a dasharray for stretches of a path; a rounded polyline |
+
+## `pool.tsx` (an in-ground pool cut open, 2026-12-26, v-20261226-92, How Your House Works)
+
+| Piece | What it draws |
+|---|---|
+| `poolGeo` | a concrete pool shell's outer and inner outline (shallow end, slope, deep end) from its lawn corner, length and depths, and the floor valve's point |
+| `PoolHole` | the cavity in the soil the shell sits in, with groundwater in it from a y (`water`) |
+| `PoolCut` | the shell cut open: concrete with rebar dots, tile band, coping, a ladder, the water inside (`water` 0..1, rippling), the one-way relief valve in the deep-end floor (`valve` 0..1 open, `inflow` bubbles, `stuck` jammed, `glowValve`), lifted `lift` px and rocked `tilt` degrees |
+| `Rowboat` | a rowboat bobbing on a strip of lake (the floating comparison) |
