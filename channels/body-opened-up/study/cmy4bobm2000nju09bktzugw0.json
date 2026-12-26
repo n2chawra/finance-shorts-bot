@@ -1,0 +1,154 @@
+{
+  "writtenAt": "2026-12-26T22:21:48.850Z",
+  "studyId": "cmy4bobm2000nju09bktzugw0",
+  "youtubeId": "G3Hezz1jiSo",
+  "title": "Why Your Knuckles Crack 😨 #biology #science #shorts",
+  "channel": "Angelo Motion",
+  "note": "Study the script (hook, story, payoff), the 3D models and kit, the animation, camera, pace, captions and sound. What should we do better?",
+  "theirs": {
+    "artStyle": "3D animation",
+    "durationSec": 17,
+    "measures": {
+      "durationSec": 17,
+      "shots": 3,
+      "secPerShot": 5.67,
+      "cutsFirst3s": 0,
+      "firstFigureSec": null,
+      "subjectNamedSec": 0.5,
+      "figureShare": 0,
+      "characterShare": 1,
+      "textShare": 1,
+      "movingShare": 1,
+      "motion": 1.9,
+      "wordsPerMin": 152,
+      "payoffAt": 0.76,
+      "hookQuestion": false,
+      "loops": true,
+      "captions": "phrase",
+      "artStyle": "3D animation",
+      "momentsPerLine": 0.8,
+      "animatedEntranceShare": 0.75,
+      "wordSyncShare": 0.6,
+      "morphShare": 0.29,
+      "momentsPerMin": 14.1
+    },
+    "hook": {
+      "firstFrame": "3D character standing on a blue grid backdrop.",
+      "firstLine": "When you crack your knuckles you're actually bursting tiny bubbles inside your joints.",
+      "question": false,
+      "subjectNamedAtSec": 0.5,
+      "figureShownAtSec": null,
+      "figureSpokenAtSec": null
+    },
+    "techniques": [
+      {
+        "id": "skin-xray-reveal",
+        "name": "Anatomical Cutaway Reveal",
+        "when": "when explaining internal biological mechanisms",
+        "how": "Fade skin opacity to zero while scaling and displaying underlying skeletal mesh.",
+        "area": "3d",
+        "seenAt": [
+          5.75
+        ]
+      },
+      {
+        "id": "seamless-audio-loop",
+        "name": "Sentence Audio Loop",
+        "when": "at the video ending sequence",
+        "how": "End sentence with 'and that's why...' leading directly into hook.",
+        "area": "ending",
+        "seenAt": [
+          16
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 5.25,
+        "picture": "3D character cracking hands, camera zooms in towards the right hand."
+      },
+      {
+        "start": 5.25,
+        "end": 15.25,
+        "picture": "X-ray layer reveals hand skeleton, joint fluid, and bubble popping."
+      },
+      {
+        "start": 15.25,
+        "end": 17,
+        "picture": "Camera zooms back out to full character standing on grid backdrop."
+      }
+    ]
+  },
+  "ours": null,
+  "gaps": [],
+  "applied": {
+    "writer": [
+      "Immediate anatomical x-ray transition maintains visual novelty.",
+      "Seamless line loop encourages re-watches.",
+      "Clear 3D simulation simplifies complex internal biology."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "Immediate anatomical x-ray transition maintains visual novelty.",
+    "Seamless line loop encourages re-watches.",
+    "Clear 3D simulation simplifies complex internal biology."
+  ],
+  "answer": [
+    "Improve character lip sync and expressive facial animation.",
+    "Enhance bubble popping visual effects for dramatic clarity.",
+    "Smooth out mesh transitions during skin-to-skeleton visual cuts.",
+    "Add 3D text labels for key anatomical terms like Synovial Fluid."
+  ],
+  "rules": [
+    {
+      "id": "skin-xray-reveal",
+      "name": "Anatomical Cutaway Reveal",
+      "area": "3d",
+      "when": "when explaining internal biological mechanisms",
+      "how": "Fade skin opacity to zero while scaling and displaying underlying skeletal mesh.",
+      "kit": {
+        "have": [
+          "CutawayReveal",
+          "CutawayLidReveal",
+          "CutawayAssembly",
+          "AccentCallout",
+          "JetFlame",
+          "transition fade"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmy4bobm2000nju09bktzugw0",
+          "youtubeId": "G3Hezz1jiSo",
+          "title": "Why Your Knuckles Crack 😨 #biology #science #shorts",
+          "at": "2026-12-26T22:21:48.831Z"
+        }
+      ]
+    },
+    {
+      "id": "seamless-audio-loop",
+      "name": "Sentence Audio Loop",
+      "area": "ending",
+      "when": "at the video ending sequence",
+      "how": "End sentence with 'and that's why...' leading directly into hook.",
+      "kit": {
+        "have": [
+          "transition match"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmy4bobm2000nju09bktzugw0",
+          "youtubeId": "G3Hezz1jiSo",
+          "title": "Why Your Knuckles Crack 😨 #biology #science #shorts",
+          "at": "2026-12-26T22:21:48.831Z"
+        }
+      ]
+    }
+  ],
+  "build": null
+}
