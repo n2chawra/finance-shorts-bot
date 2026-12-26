@@ -1,0 +1,226 @@
+{
+  "writtenAt": "2026-12-26T11:19:08.026Z",
+  "studyId": "cmy4bnu2t0005ju092o1pxm88",
+  "youtubeId": "H3ZxZvo2cQ4",
+  "title": "How Hearing Works 🤨",
+  "channel": "Zack D. Films",
+  "note": "Study the script (hook, story, payoff), the 3D models and kit, the animation, camera, pace, captions and sound. What should we do better?",
+  "theirs": {
+    "artStyle": "3D animation",
+    "durationSec": 35,
+    "measures": {
+      "durationSec": 35,
+      "shots": 9,
+      "secPerShot": 3.89,
+      "cutsFirst3s": 1,
+      "firstFigureSec": null,
+      "subjectNamedSec": 0,
+      "figureShare": 0,
+      "characterShare": 0,
+      "textShare": 1,
+      "movingShare": 0.78,
+      "motion": 2,
+      "wordsPerMin": 142,
+      "payoffAt": 0.33,
+      "hookQuestion": false,
+      "loops": false,
+      "captions": "phrase",
+      "artStyle": "3D animation",
+      "momentsPerLine": 1.43,
+      "animatedEntranceShare": 0.5,
+      "wordSyncShare": 0.86,
+      "morphShare": 0.05,
+      "momentsPerMin": 17.1
+    },
+    "hook": {
+      "firstFrame": "3D render of ear canal with purple earbud sending sound waves inward",
+      "firstLine": "When a sound enters your ear and hits the eardrum",
+      "question": false,
+      "subjectNamedAtSec": 0,
+      "figureShownAtSec": null,
+      "figureSpokenAtSec": null
+    },
+    "techniques": [
+      {
+        "id": "dashed-outline-highlight",
+        "name": "Dashed Outline Structural Highlight",
+        "when": "when naming specific anatomical components",
+        "how": "Animate a neon dashed outline stroke around target 3D sub-mesh over 0.3s.",
+        "area": "3d",
+        "seenAt": [
+          7.5
+        ]
+      },
+      {
+        "id": "macro-zoom-transition",
+        "name": "Anatomical Macro Zoom-Through",
+        "when": "moving into sub-microscopic organ structures",
+        "how": "Push camera rapidly forward through tissue layer into close-up cellular view.",
+        "area": "camera",
+        "seenAt": [
+          12,
+          23
+        ]
+      },
+      {
+        "id": "energy-spark-conversion",
+        "name": "Energy Signal Conversion Visual",
+        "when": "explaining mechanical to electrical transformation",
+        "how": "Spawn procedural electric arc lines popping along swaying hair tips upon movement.",
+        "area": "3d",
+        "seenAt": [
+          25.5
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 1.75,
+        "picture": "Purple earbud emitting purple wave rings into ear canal cross section."
+      },
+      {
+        "start": 1.75,
+        "end": 3.5,
+        "picture": "Sound waves traveling down canal hitting tan eardrum."
+      },
+      {
+        "start": 3.5,
+        "end": 7,
+        "picture": "Eardrum vibrating back and forth touching middle ear bone structure."
+      },
+      {
+        "start": 7,
+        "end": 11.75,
+        "picture": "Blue dashed outline highlights malleus hammer bone vibrating against incus."
+      },
+      {
+        "start": 11.75,
+        "end": 18,
+        "picture": "Translucent blue cochlea shell showing internal fluid and tiny hair lining."
+      },
+      {
+        "start": 18,
+        "end": 22.75,
+        "picture": "Fluid swirling inside cochlea chambers."
+      },
+      {
+        "start": 22.75,
+        "end": 28.5,
+        "picture": "Microscopic view of hair cilia swaying with electrical arc sparks emitting."
+      },
+      {
+        "start": 28.5,
+        "end": 31,
+        "picture": "Electrical pulses traveling along cochlear nerve pathway toward brainstem."
+      },
+      {
+        "start": 31,
+        "end": 35,
+        "picture": "Full brain view showing signals lighting up cortex and music notes floating off top."
+      }
+    ]
+  },
+  "ours": null,
+  "gaps": [],
+  "applied": {
+    "writer": [
+      "Seamless anatomical cross-section camera zooms guide viewers step-by-step.",
+      "Glowing highlight outlines isolate key tiny structures like ossicles.",
+      "Electrical spark FX visually explain abstract nerve impulse conversions.",
+      "Music notes floating at the end provide a satisfying narrative resolution."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "Seamless anatomical cross-section camera zooms guide viewers step-by-step.",
+    "Glowing highlight outlines isolate key tiny structures like ossicles.",
+    "Electrical spark FX visually explain abstract nerve impulse conversions.",
+    "Music notes floating at the end provide a satisfying narrative resolution."
+  ],
+  "answer": [
+    "Enhance text caption styling with keyword highlighting.",
+    "Add labels directly on 3D organs when mentioned.",
+    "Increase camera motion speed slightly for dynamic pacing.",
+    "Use color-coded sound waves to show frequency changes."
+  ],
+  "rules": [
+    {
+      "id": "dashed-outline-highlight",
+      "name": "Dashed Outline Structural Highlight",
+      "area": "3d",
+      "when": "when naming specific anatomical components",
+      "how": "Animate a neon dashed outline stroke around target 3D sub-mesh over 0.3s.",
+      "kit": {
+        "have": [
+          "TargetOutline",
+          "DashedPath",
+          "GreenHighlight",
+          "MeshFilter"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmy4bnu2t0005ju092o1pxm88",
+          "youtubeId": "H3ZxZvo2cQ4",
+          "title": "How Hearing Works 🤨",
+          "at": "2026-12-26T11:19:07.993Z"
+        }
+      ]
+    },
+    {
+      "id": "macro-zoom-transition",
+      "name": "Anatomical Macro Zoom-Through",
+      "area": "camera",
+      "when": "moving into sub-microscopic organ structures",
+      "how": "Push camera rapidly forward through tissue layer into close-up cellular view.",
+      "kit": {
+        "have": [
+          "SecurityCamera",
+          "CameraModule",
+          "CineCamera",
+          "PushArrow3D",
+          "ScaleZoom",
+          "camera push",
+          "camera zoom punch",
+          "transition zoom-through"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmy4bnu2t0005ju092o1pxm88",
+          "youtubeId": "H3ZxZvo2cQ4",
+          "title": "How Hearing Works 🤨",
+          "at": "2026-12-26T11:19:07.993Z"
+        }
+      ]
+    },
+    {
+      "id": "energy-spark-conversion",
+      "name": "Energy Signal Conversion Visual",
+      "area": "3d",
+      "when": "explaining mechanical to electrical transformation",
+      "how": "Spawn procedural electric arc lines popping along swaying hair tips upon movement.",
+      "kit": {
+        "have": [
+          "Hair",
+          "IceSignal",
+          "SignalArc",
+          "SignalMast"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmy4bnu2t0005ju092o1pxm88",
+          "youtubeId": "H3ZxZvo2cQ4",
+          "title": "How Hearing Works 🤨",
+          "at": "2026-12-26T11:19:07.993Z"
+        }
+      ]
+    }
+  ],
+  "build": null
+}

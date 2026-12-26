@@ -10,6 +10,10 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
+- **R-cutaway-mechanical-assembly** (3d, seen in 1 study): when When describing internal machine mechanisms: Make outer hull semi-transparent while highlighting internal components like screw conveyors and hydraulic jacks.. Our kit: ExplodedView, CutawayReveal, ExplodedAssembly
+- **R-hud-technical-callout** (figure, seen in 1 study): when When mentioning numeric depth, length or structural dimensions: Draw neon cyan callout lines pointing to model features with animated dimension numbers.. Build first: A figure piece in remotion/src/three/ that does "Tech Overlay Measurement Graphics": Draw neon cyan callout lines pointing to model features with animated dimension numbers.
+- **R-split-screen-diagram** (3d, seen in 1 study): when When introducing underwater or underground structures: Top half shows real aerial video; bottom half shows aligned 3D cross-section diagram moving synchronously.. Build first: A 3d piece in remotion/src/three/ that does "Split Screen Surface Cutaway": Top half shows real aerial video; bottom half shows aligned 3D cross-section diagram moving synchronously.
+- **R-vector-pressure-diagram** (3d, seen in 1 study): when When explaining opposing physical pressures or forces: Animate opposing yellow and blue 3D arrows meeting at a central focal plane with glowing core energy.. Our kit: ForceArrows
 - **R-3d-cutaway-building-assembly** (3d, seen in 1 study): when when describing new bunker structural additions: Animate 3D walls dropping in vertically while cross-section camera remains fixed.. Our kit: CutawayAssembly
 - **R-dimension-text-callout** (text, seen in 1 study): when when mentioning exact measurements: Draw dimension line graphic with text card popping alongside geometry.. Our kit: DimensionCallout
 - **R-problem-solution-camera-pan** (camera, seen in 1 study): when when introducing a new threat from surface or sky: Pan camera up to threat then back down to underground response.. Our kit: ThreatPan
@@ -25,6 +29,12 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Owner asked / Gemini answered
 
+### Kolkata Underwater Metro Tunnel Engineering Explained | 3D Animation #shorts (owner asked: Study the script (hook, story, payoff), the 3D models and kit, the animation, camera, pace, captions and sound. What should we do better?)
+- Add animated word-by-word captions to boost viewer retention on mobile screens
+- Include on-screen callouts for key technical terms like Earth Pressure Balance
+- Increase music energy slightly during dramatic breakthrough moments
+- Add sound effects for mechanical hydraulic pushes and cutterhead grinding
+
 ### How a Normal Basement Becomes the President's Bunker #usa (owner asked: How to animate , script , zooming , transition, when to build what where , how camera zooms.)
 - Script with problem-solution iterations driving each structural update.
 - Animate building elements using modular 3D pop and slide entrances.
@@ -35,10 +45,3 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - 3D elements animate instantly upon narrator mention, creating synchronized storytelling.
 - Key engineering terminology appears visually as labeled pop-up pin tags exact to speech.
 - Problem-solution beats use visual indicators like red arrows and cross-sections before resolution animations.
-
-### Why Are Railway Tracks I-Shaped Instead of Square? 🤔 (3D Animation In Hindi) #shorts (owner asked: Animation style, pace, script , story telling, colors , zooms , direction)
-- 3D CAD aesthetic with realistic material textures and blueprint floor.
-- Fast 30-second explanation with synchronized voiceover and visual highlights.
-- Problem-counterargument storytelling contrasting square vs I-beam rails.
-- Selective color-coding (red for high load/base, yellow for structural web).
-- Close-up camera punches focus attention directly on force application areas.

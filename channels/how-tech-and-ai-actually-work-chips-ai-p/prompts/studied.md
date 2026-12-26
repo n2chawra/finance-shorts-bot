@@ -11,6 +11,9 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 ## Rules (most-seen first)
 
 - **R-exploded-3d-assembly** (3d, seen in 2 studies): when When script names internal hardware components: Animate individual 3D mesh components sliding outwards along primary axial grid over 0.5s synced to voice nouns.. Our kit: ExplodedAssembly
+- **R-macro-mechanical-focus** (hook, seen in 1 study): when When demonstrating intricate mechanical hardware innovation: Start with a tight macro shot of key mechanical action to capture high visual intrigue within the first second.. Our kit: CutawayReveal
+- **R-perspective-switch-context** (transition, seen in 1 study): when Transitioning from mechanism detail to practical operation: Cut at 4.5-5 seconds from hyper-focused detail to medium top-down angle showing full user interaction.. Build first: A transition piece in remotion/src/three/ that does "Detail-to-Context Perspective Cut": Cut at 4.5-5 seconds from hyper-focused detail to medium top-down angle showing full user interaction.
+- **R-real-world-mechanical-demo** (hook, seen in 1 study): when demonstrating physical component interaction: Position close camera on gear engagement area, trigger physical action, record raw audio.. Build first: A hook piece in remotion/src/three/ that does "Live Mechanical Demonstration": Position close camera on gear engagement area, trigger physical action, record raw audio.
 - **R-mechanical-flaw-demonstration** (3d, seen in 1 study): when When describing physical limitations or hazards: Animate dramatic physics impact showing structural failure with dust SFX and text callout.. Our kit: MechanicalFailureImpact
 - **R-solution-green-highlight** (3d, seen in 1 study): when When explaining new mechanical components or fixes: Apply a semi-transparent bright green shader to 3D components for 1.5 seconds to draw visual focus.. Our kit: GreenHighlight
 - **R-callout-dimension-pop** (figure, seen in 1 study): when when precise physical dimensions are mentioned: Pop arrow lines and bold text directly onto 3D surfaces.. Our kit: DimensionCallout
@@ -27,20 +30,18 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 - **R-slow-drift-camera** (camera, seen in 1 study): when when holding narrator voiceover on technical objects: Apply subtle constant camera movement on 3D anchor point to avoid visual stillness.. Our kit: FlowLine
 - **R-hardware-data-plaque** (text, seen in 1 study): when when presenting monetary statistics or lawsuit fines: Snap a embossed metallic label onto the 3D model drive bay upon audio mention.. Our kit: DataPlaque
 - **R-physical-string-metaphor** (3d, seen in 1 study): when when describing financial exclusivity payments between companies: Animate a realistic 3D string attaching a CPU component to PC chassis with elastic bounce physics.. Our kit: StringTie
-- **R-literal-process-simulation** (3d, seen in 1 study): when when narrating functional states like boiling or voltage transmission: Animate particle emitters and surface displacement maps synced precisely to audio timestamps.. Our kit: ProcessSim
-- **R-procedural-exploded-view** (3d, seen in 1 study): when when describing internal hardware components: Animate outer components translating along axes away from origin over 1.5s with linear easing to reveal sub-assemblies.. Our kit: ExplodedView
-- **R-sub-nanometer-zoom-through** (camera, seen in 1 study): when when zooming into silicon scale from full board: Seamless camera push-in through geometric shells while cross-fading level-of-detail models.. Our kit: ScaleZoom, camera push, camera zoom punch, transition zoom-through
 
 ## Owner asked / Gemini answered
 
+### How IBM’s Revolutionary Typeball Worked (owner asked: Study the script (hook, story, payoff), the 3D models and kit, the animation, camera, pace, captions and sound. What should we do better?)
+- Add audio narration to complement the text overlay for passive viewers.
+- Include highlight callouts or slow-motion dynamic 3D graphic overlays on key mechanical parts.
+- Improve lighting and video sharpness on macro shots for stronger visual appeal.
+
+### EVER WONDERED HOW A START MOTOR WORKS? (owner asked: Study the script (hook, story, payoff), the 3D models and kit, the animation, camera, pace, captions and sound. What should we do better?)
+- Add narrated explanation detailing solenoid extension and Bendix drive action.
+- Incorporate 3D animated callouts to label key parts like pinion gear and flywheel.
+- Use animated arrows showing force direction and electrical current flow.
+
 ### Why Train Cars Don't Just Use Chains (owner asked: Script , animation)
 - Clean 3D mechanical breakdown video showcasing historical evolution of train couplings using green highlight overlays and callouts.
-
-### How a Normal Basement Becomes the President's Bunker #usa (owner asked: How to animate , script , zooming.)
-- Scripting: Use escalating cycles (Problem -> Vulnerability -> Upgrade -> New Threat).
-- Animation: Keep visual focus clear by animating objects dropping along camera path.
-- Zooming: Pan down cross-section layers synchronously with voice prompts.
-
-### Yamaha Patented An Engine That Makes Zero Power (owner asked: How moving things are animated sp that it looks eye pleasing. Not zig zag camera moves but a nice transitions)
-- Animations look pleasing by using smooth X-ray opacity transitions instead of sudden cuts.
-- Continuous camera gliding combined with color-coded component highlights guides viewer attention cleanly without disorienting movement.

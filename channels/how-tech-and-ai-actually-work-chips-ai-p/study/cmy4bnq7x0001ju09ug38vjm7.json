@@ -1,0 +1,158 @@
+{
+  "writtenAt": "2026-12-26T11:17:14.868Z",
+  "studyId": "cmy4bnq7x0001ju09ug38vjm7",
+  "youtubeId": "OGu9UeCO4Zo",
+  "title": "EVER WONDERED HOW A START MOTOR WORKS?",
+  "channel": "Daily Dose of Cars",
+  "note": "Study the script (hook, story, payoff), the 3D models and kit, the animation, camera, pace, captions and sound. What should we do better?",
+  "theirs": {
+    "artStyle": "live action",
+    "durationSec": 6,
+    "measures": {
+      "durationSec": 6,
+      "shots": 1,
+      "secPerShot": 6,
+      "cutsFirst3s": 0,
+      "firstFigureSec": null,
+      "subjectNamedSec": null,
+      "figureShare": 0,
+      "characterShare": 0,
+      "textShare": 1,
+      "movingShare": 0,
+      "motion": 3,
+      "wordsPerMin": null,
+      "payoffAt": null,
+      "hookQuestion": true,
+      "loops": true,
+      "captions": "none",
+      "artStyle": "live action",
+      "momentsPerLine": null,
+      "animatedEntranceShare": 0,
+      "wordSyncShare": null,
+      "morphShare": 0,
+      "momentsPerMin": 20
+    },
+    "hook": {
+      "firstFrame": "Close-up of a rusty engine starter motor pinion gear aligned with a flywheel.",
+      "firstLine": "",
+      "question": true,
+      "subjectNamedAtSec": null,
+      "figureShownAtSec": null,
+      "figureSpokenAtSec": null
+    },
+    "techniques": [
+      {
+        "id": "real-world-mechanical-demo",
+        "name": "Live Mechanical Demonstration",
+        "when": "demonstrating physical component interaction",
+        "how": "Position close camera on gear engagement area, trigger physical action, record raw audio.",
+        "area": "hook",
+        "seenAt": [
+          0
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "start": 0,
+        "end": 6,
+        "picture": "Starter gear extends, meshes with engine flywheel gear, and spins rapidly."
+      }
+    ]
+  },
+  "ours": {
+    "videoId": "v-20261128-21",
+    "title": "How Can a Motor This Small Start a Whole Engine?",
+    "matched": "auto",
+    "measures": {
+      "durationSec": 59.7,
+      "shots": 9,
+      "secPerShot": 6.64,
+      "wordsPerMin": 149,
+      "momentsPerLine": 7.44,
+      "animatedEntranceShare": 0.48,
+      "wordSyncShare": 1,
+      "morphShare": 0,
+      "momentsPerMin": 67.3
+    },
+    "measuredFrom": "timeline"
+  },
+  "gaps": [
+    {
+      "key": "secPerShot",
+      "label": "seconds per picture",
+      "ours": "6.6 s",
+      "twins": "6 s",
+      "direction": "less"
+    },
+    {
+      "key": "durationSec",
+      "label": "length",
+      "ours": "59.7 s",
+      "twins": "6 s",
+      "direction": "less"
+    },
+    {
+      "key": "animatedEntranceShare",
+      "label": "things animated in (drawn, grown, morphed) rather than just appearing",
+      "ours": "48%",
+      "twins": "0%",
+      "direction": "less"
+    },
+    {
+      "key": "momentsPerMin",
+      "label": "timed picture changes a minute",
+      "ours": "67.3",
+      "twins": "20",
+      "direction": "less"
+    }
+  ],
+  "applied": {
+    "writer": [
+      "Raw real-world mechanical movement creates immediate curiosity and visual clarity.",
+      "Authentic mechanical audio clicks and whines reinforce visceral engagement.",
+      "Length: theirs 6 s, ours 59.7 s.",
+      "Things animated in (drawn, grown, morphed) rather than just appearing: theirs 0%, ours 48%."
+    ],
+    "challenger": null
+  },
+  "writer": [
+    "Raw real-world mechanical movement creates immediate curiosity and visual clarity.",
+    "Authentic mechanical audio clicks and whines reinforce visceral engagement.",
+    "Length: theirs 6 s, ours 59.7 s.",
+    "Things animated in (drawn, grown, morphed) rather than just appearing: theirs 0%, ours 48%."
+  ],
+  "answer": [
+    "Add narrated explanation detailing solenoid extension and Bendix drive action.",
+    "Incorporate 3D animated callouts to label key parts like pinion gear and flywheel.",
+    "Use animated arrows showing force direction and electrical current flow."
+  ],
+  "rules": [
+    {
+      "id": "real-world-mechanical-demo",
+      "name": "Live Mechanical Demonstration",
+      "area": "hook",
+      "when": "demonstrating physical component interaction",
+      "how": "Position close camera on gear engagement area, trigger physical action, record raw audio.",
+      "kit": {
+        "have": [
+          "CameraModule",
+          "CineCamera",
+          "Gear",
+          "GearStick",
+          "GearTrain"
+        ],
+        "lack": null
+      },
+      "from": [
+        {
+          "studyId": "cmy4bnq7x0001ju09ug38vjm7",
+          "youtubeId": "OGu9UeCO4Zo",
+          "title": "EVER WONDERED HOW A START MOTOR WORKS?",
+          "at": "2026-12-26T11:17:14.844Z"
+        }
+      ]
+    }
+  ],
+  "build": null
+}

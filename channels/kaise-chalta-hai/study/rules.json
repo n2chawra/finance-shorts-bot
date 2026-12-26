@@ -1,5 +1,91 @@
 [
   {
+    "id": "cutaway-mechanical-assembly",
+    "name": "Exploded Mechanical Process View",
+    "when": "When describing internal machine mechanisms",
+    "how": "Make outer hull semi-transparent while highlighting internal components like screw conveyors and hydraulic jacks.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bns6s0003ju09h1jtx615",
+        "youtubeId": "aKcxGLEYyaI",
+        "title": "Kolkata Underwater Metro Tunnel Engineering Explained | 3D Animation #shorts",
+        "at": "2026-12-26T11:18:15.773Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "ExplodedView",
+        "CutawayReveal",
+        "ExplodedAssembly"
+      ],
+      "lack": null
+    },
+    "judged": "begmbk"
+  },
+  {
+    "id": "hud-technical-callout",
+    "name": "Tech Overlay Measurement Graphics",
+    "when": "When mentioning numeric depth, length or structural dimensions",
+    "how": "Draw neon cyan callout lines pointing to model features with animated dimension numbers.",
+    "area": "figure",
+    "from": [
+      {
+        "studyId": "cmy4bns6s0003ju09h1jtx615",
+        "youtubeId": "aKcxGLEYyaI",
+        "title": "Kolkata Underwater Metro Tunnel Engineering Explained | 3D Animation #shorts",
+        "at": "2026-12-26T11:18:15.773Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A figure piece in remotion/src/three/ that does \"Tech Overlay Measurement Graphics\": Draw neon cyan callout lines pointing to model features with animated dimension numbers."
+    },
+    "judged": "begmbk"
+  },
+  {
+    "id": "split-screen-diagram",
+    "name": "Split Screen Surface Cutaway",
+    "when": "When introducing underwater or underground structures",
+    "how": "Top half shows real aerial video; bottom half shows aligned 3D cross-section diagram moving synchronously.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bns6s0003ju09h1jtx615",
+        "youtubeId": "aKcxGLEYyaI",
+        "title": "Kolkata Underwater Metro Tunnel Engineering Explained | 3D Animation #shorts",
+        "at": "2026-12-26T11:18:15.773Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Split Screen Surface Cutaway\": Top half shows real aerial video; bottom half shows aligned 3D cross-section diagram moving synchronously."
+    },
+    "judged": "begmbk"
+  },
+  {
+    "id": "vector-pressure-diagram",
+    "name": "Force Vector Arrow Animation",
+    "when": "When explaining opposing physical pressures or forces",
+    "how": "Animate opposing yellow and blue 3D arrows meeting at a central focal plane with glowing core energy.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bns6s0003ju09h1jtx615",
+        "youtubeId": "aKcxGLEYyaI",
+        "title": "Kolkata Underwater Metro Tunnel Engineering Explained | 3D Animation #shorts",
+        "at": "2026-12-26T11:18:15.773Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "ForceArrows"
+      ],
+      "lack": null
+    },
+    "judged": "begmbk"
+  },
+  {
     "id": "3d-cutaway-building-assembly",
     "name": "3D Cutaway Architectural Assembly",
     "when": "when describing new bunker structural additions",
