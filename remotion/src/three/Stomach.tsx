@@ -83,6 +83,9 @@ export function stomachPoint(u: number, a: number, s = 1): V3 {
   return [c.x + r * cx * side.x, c.y + r * cx * side.y, c.z + r * cz];
 }
 
+/** the sore faces the middle of the tube (into the stomach) */
+const ULCER_AT = stomachPoint(0.6, Math.PI * 0.82, 0.97);
+const ULCER_Q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), curveLine.getPointAt(0.6).clone().sub(new THREE.Vector3(...ULCER_AT)).normalize());
 export const STOMACH = {
   cardia: [0.12, 0.42, 0] as V3,
   fundus: [-0.1, 0.42, 0] as V3,
@@ -107,11 +110,11 @@ function cached(key: string, make: () => THREE.BufferGeometry) {
 }
 
 /** a tube along LINE (or any curve) over an arc of angles, with bumps for the folds, squeezed by a travelling wave */
-function wallGeo(points: V3[], r: (u: number) => number, a0: number, a1: number, phase: number, folds: number, inward: boolean, seg = 80, radial = 40) {
+function wallGeo(points: V3[], r: (u: number) => number, a0: number, a1: number, phase: number, folds: number, inward: boolean, seg = 80, radial = 40, u1 = 1) {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
   const pos: number[] = [], idx: number[] = [], uv: number[] = [];
   for (let i = 0; i <= seg; i++) {
-    const u = i / seg, c = curve.getPointAt(u), n = sideAt(curve, u), b = ZV;
+    const u = (i / seg) * u1, c = curve.getPointAt(u), n = sideAt(curve, u), b = ZV;
     const squeeze = 1 - 0.07 * Math.max(0, Math.sin(TAU * (u * 1.6 - phase))) * smooth(u / 0.3);
     for (let j = 0; j <= radial; j++) {
       const a = a0 + (a1 - a0) * (j / radial);
@@ -198,6 +201,7 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
 
   // the renewal wave: a bright band of new lining sweeping from the top to the pylorus
   const band = renew >= 0 ? c01(renew) : -1;
+  const freshM = mat("glossy", STOMC.fresh, { emissive: "#ff6f8e", emissiveIntensity: 0.55, roughness: 0.3, clearcoat: 1, side: THREE.DoubleSide, transparent: true, opacity: 0.92 });
   const ulc = c01(ulcer);
   return (
     <group {...g}>
@@ -214,6 +218,8 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
       {bubbles.map((b, i) => <mesh key={i} position={b.p} material={acidM(q(0.6 * b.o * acid, 10))} userData={{ noClip: true }}><sphereGeometry args={[b.r, 10, 8]} /></mesh>)}
       {drops.map((d, i) => <mesh key={`d${i}`} position={d.p} material={acidM(0.9)} userData={{ noClip: true }}><sphereGeometry args={[Math.max(0.002, d.r), 10, 8]} /></mesh>)}
       {flash > 0.02 && <mesh position={STOMACH.splash} material={acidM(q(0.45 * flash, 10))} userData={{ noClip: true }}><sphereGeometry args={[0.03 + 0.05 * (1 - flash), 16, 12]} /></mesh>}
+      {band > 0.01 && <mesh geometry={cached(`st-new-${q(band, 30)}-${phase}`, () => wallGeo(LINE, (u) => RAD(u) * 0.975, Math.PI * 0.55, Math.PI * 1.45, phase, 0.11, true, 60, 30, Math.max(0.02, q(band, 30))))} material={freshM} renderOrder={5} />}
+      {band > 0.01 && band < 0.99 && <mesh geometry={cached(`st-front-${q(band, 30)}`, () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 24 }, (_, j) => new THREE.Vector3(...stomachPoint(q(band, 30), Math.PI * (0.56 + 0.88 * (j / 23)), 0.96)))), 48, 0.012, 8, false))} material={glow(STOMC.fresh, 0.95)} userData={{ noClip: true }} />}
       {band >= 0 && band < 1 && Array.from({ length: 9 }, (_, j) => {
         const a = Math.PI * (0.62 + 0.76 * (j / 8));
         const p = stomachPoint(band, a, 0.9);
@@ -226,9 +232,11 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
         return <mesh key={`r${j}`} position={p} material={glow(STOMC.fresh, 0.35)} userData={{ noClip: true }}><sphereGeometry args={[0.018, 10, 8]} /></mesh>;
       })}
       {ulc > 0.02 && (
-        <group position={STOMACH.ulcer}>
-          <mesh scale={[0.06 * ulc, 0.06 * ulc, 0.02]} material={mat("glossy", STOMC.ulcer, { emissive: "#4a0c16", emissiveIntensity: 0.3, roughness: 0.7 })}><sphereGeometry args={[1, 20, 14]} /></mesh>
-          <mesh material={glow("#ffb08a", q(0.4 * ulc, 10))} userData={{ noClip: true }}><torusGeometry args={[0.065 * ulc, 0.006, 8, 30]} /></mesh>
+        <group position={STOMACH.ulcer} quaternion={ULCER_Q}>
+          {/* a crater dug into the wall: a raw red bowl sunk behind the surface, a swollen pale rim round it */}
+          <mesh position={[0, 0, 0.004]} rotation-x={-Math.PI / 2} scale={[0.085 * ulc, 0.035 * ulc, 0.07 * ulc]} material={mat("glossy", STOMC.ulcer, { emissive: "#7a1020", emissiveIntensity: 0.45, roughness: 0.55, side: THREE.BackSide })}><sphereGeometry args={[1, 28, 18, 0, TAU, 0, Math.PI / 2]} /></mesh>
+          <mesh position={[0, 0, -0.008 * ulc]} scale={[0.07 * ulc, 0.056 * ulc, 1]} material={mat("glossy", "#a3182c", { emissive: "#8a1424", emissiveIntensity: 0.5, roughness: 0.4 })}><circleGeometry args={[1, 32]} /></mesh>
+          <mesh scale={[1, 0.82, 1]} material={mat("glossy", "#f6b0a8", { emissive: "#c2405a", emissiveIntensity: 0.35, roughness: 0.4 })}><torusGeometry args={[0.085 * ulc, 0.014 * ulc, 10, 36]} /></mesh>
         </group>
       )}
       {food >= 0 && food < 1 && <Morsel position={STOMACH.food} scale={0.13} eat={food} f={f} />}
@@ -412,7 +420,7 @@ export const StomachWall: React.FC<StomachWallProps> = ({
       const x = pp.getX(i), z = pp.getZ(i);
       if (pp.getY(i) < 0) { pp.setY(i, CELL_H * 0.75); continue; }
       const ds = Math.hypot(x - spot[0], z - spot[2]);
-      const wear = 1 - 0.85 * thin * c01(1 - ds / 0.35);
+      const wear = 1 - 0.97 * thin * c01(1.3 - ds / 0.34);
       const wave = (0.012 + 0.02 * hk) * Math.sin(x * 7 + TAU * ph) + 0.008 * Math.sin(z * 9 - TAU * ph);
       pp.setY(i, CELL_H + Math.max(0.01, mt * wear + wave * mucus));
     }
@@ -424,7 +432,7 @@ export const StomachWall: React.FC<StomachWallProps> = ({
   const bic: Inst[] = bicarb > 0.02 ? Array.from({ length: 140 }, (_, i) => {
     const x = (rnd("bx", i) - 0.5) * W * 0.96, z = (rnd("bz", i) - 0.5) * D * 0.9;
     const ds = Math.hypot(x - spot[0], z - spot[2]);
-    const wear = 1 - 0.85 * thin * c01(1 - ds / 0.35);
+    const wear = 1 - 0.97 * thin * c01(1.3 - ds / 0.34);
     const y = CELL_H + 0.02 + (mt * wear - 0.03) * rnd("by", i) + 0.01 * Math.sin(f * 0.05 + i);
     return { p: [x, y, z] as V3, s: [0.012 * bicarb, 0.012 * bicarb, 0.012 * bicarb] as V3, c: STOMC.bicarb };
   }).filter((b) => b.p[1] > CELL_H + 0.015) : [];
@@ -436,7 +444,7 @@ export const StomachWall: React.FC<StomachWallProps> = ({
     for (let i = 0; i < n; i++) {
       const x = (rnd("ax", i) - 0.5) * W * 0.9, z = (rnd("az", i) - 0.5) * D * 0.8;
       const ds = Math.hypot(x - spot[0], z - spot[2]);
-      const wear = 1 - 0.85 * thin * c01(1 - ds / 0.35);
+      const wear = 1 - 0.97 * thin * c01(1.3 - ds / 0.34);
       const top = CELL_H + mt * wear;
       const per = 70 + 40 * rnd("ap", i);
       const t = ((f + rnd("ao", i) * per) % per) / per; // 0 at the top, 1 deep in the mucus
