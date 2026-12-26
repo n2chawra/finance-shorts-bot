@@ -65,6 +65,11 @@ Seen again in v-20261226-11 (25 Dec, story editor, 5.7 before), the EU from 6 to
 {fact9}, Croatia in {fact10}", and a hook ("Which countries started the EU?") that beat 2 answered at once. Rewritten as
 one hunt: "Britain wasn't the first to vote its way out of the EU. Who was?", each wave with its cause (France's veto,
 dictators gone, the Wall), and Greenland, dragged in by Denmark, leaving over its fish in 1985 as the answer.
+Seen again in v-20261227-11 (26 Dec, story editor, 6.0 before), every country returning the land it bought (what_if_world):
+a refund roll call ("Mexico takes back the desert strip…" · "Denmark wants back the Caribbean islands…" · "Oman takes back
+Gwadar… Who's next?") with no reason for any sale. Rewritten with the causes (Russia too poor to defend Alaska from Britain,
+Napoleon's army wrecked by yellow fever in Haiti), the reversal that three small islands cost more than Louisiana, and a
+payoff on what the map becomes: French land from the Gulf to Canada cuts the US in two.
 Think: for every step a map changes, ask what caused it, the named war, deal, person or place, and say that; the
 cause the viewer didn't expect (a war somewhere else) is usually the best line in the video.
 
@@ -85,6 +90,10 @@ if every country got the places named after it?": beat 2 flew New South Wales st
 tears off Australia and crosses the whole planet, to Wales.") and beat 3 explained it, so "Tiny Wales wins" at the
 payoff was the hook's answer told at 5 s. Rewritten: New South Wales rips off with Sydney aboard and hangs mid-air
 ("its landing is the biggest shock"), the other namesakes and the lookalikes go first, and it lands only at beat 9.
+Seen again in v-20261227-12 (26 Dec, story editor, 6.6 before), the UAE's founding (maps_through_time): beat 4 named
+Qatar and Bahrain ("So who else was at the table? Qatar and Bahrain.") at beat 4 of 9, and the hook ("one of seven pieces
+that had to agree") left nothing open. Rewritten: "two more pieces got away" in the hook, the two hanging as ? pieces
+off the outline, names face down until Bahrain walks out at beat 5.
 Think: find the one piece of the story that carries the payoff, start it moving in beat 2 on the hook's picture, and
 leave it unfinished on screen until the second half while the smaller steps race past it.
 

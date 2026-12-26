@@ -1,0 +1,2903 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 60218,
+  "story": "maps_through_time",
+  "shape": "year-slider",
+  "currency": "USD",
+  "style": {
+    "palette": "paper",
+    "genre": "atlas",
+    "key": "C",
+    "bpm": 86,
+    "look": {
+      "stage": "desert",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "30-50",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "myth",
+  "cta": "Did you think Dubai was the capital?",
+  "feed_id": "2026-12-25-seven-emirates-become-uae",
+  "title": "Dubai isn't a country. So how did the UAE happen? 🇦🇪",
+  "flow": 1,
+  "share": "Next time a friend says they're flying to the country of Dubai, tell them",
+  "facts": [
+    {
+      "label": "Emirates that formed the federation on its founding day",
+      "value": 6,
+      "unit": "count",
+      "as_of": "1971-12-02",
+      "source": "UAE Ministry of Foreign Affairs",
+      "url": "https://www.mofa.gov.ae/en/the-uae/history",
+      "fixed": true
+    },
+    {
+      "label": "Emirates in the federation after Ras al-Khaimah acceded the following year",
+      "value": 7,
+      "unit": "count",
+      "as_of": "1972-02-10",
+      "source": "UAE Ministry of Foreign Affairs",
+      "url": "https://www.mofa.gov.ae/en/the-uae/history",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "Dubai isn't a country. It's one of seven, and two more got away.",
+      "events": {
+        "dubai": {
+          "word": "Dubai"
+        },
+        "country": {
+          "word": "country"
+        },
+        "seven": {
+          "word": "seven"
+        },
+        "two": {
+          "word": "two"
+        },
+        "away": {
+          "word": "away"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": "the Gulf coast close, Dubai lit with its name tag and a big question mark, the six other emirates around it flickering on one by one, Abu Dhabi by far the largest",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "seven",
+            "size": "medium"
+          },
+          {
+            "at": "away",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dubai",
+            "what": "Dubai's skyline pops up on its piece of coast, a ? swinging over it"
+          },
+          {
+            "at": "country",
+            "what": "a NOT A COUNTRY stamp slams on the ?"
+          },
+          {
+            "at": "seven",
+            "what": "the other six emirates light up one by one around Dubai inside a dotted outline"
+          },
+          {
+            "at": "two",
+            "what": "two more dotted pieces flash up in the Gulf to the west, hidden under ? tags"
+          },
+          {
+            "at": "away",
+            "what": "the two ? pieces drift out of the outline and stay hanging off it"
+          }
+        ],
+        "things": [
+          "Dubai skyline",
+          "question mark",
+          "seven emirates",
+          "dotted outline",
+          "two ? pieces"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              53.1,
+              24.75
+            ],
+            "s": 7600
+          },
+          {
+            "at": "seven",
+            "c": [
+              53.3,
+              24.6
+            ],
+            "s": 7800
+          },
+          {
+            "at": "away",
+            "c": [
+              52.9,
+              24.65
+            ],
+            "s": 7000
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "moment": "none: the hook holds the pieces as they are; nothing happens to the land yet",
+        "shows": "Dubai's towers on a sliver of coast under a swinging ? and a NOT A COUNTRY stamp; six more pieces paint in round it inside a dotted outline, and two dark ? pieces hang off to the west",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "abudhabi",
+      "role": "promise",
+      "say": "And Dubai isn't even the big piece: Abu Dhabi covers most of this map, and even it couldn't hold those two.",
+      "events": {
+        "dubai": {
+          "word": "Dubai"
+        },
+        "big": {
+          "word": "big"
+        },
+        "abu": {
+          "word": "Abu"
+        },
+        "map": {
+          "word": "map"
+        },
+        "hold": {
+          "word": "hold"
+        },
+        "two": {
+          "word": "two"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "AbuDhabi",
+        "place": "the same coast: Abu Dhabi's huge desert piece filling gold from the coast to the Empty Quarter, Dubai a sliver beside it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "abu",
+            "size": "wide"
+          },
+          {
+            "at": "hold",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dubai",
+            "what": "Dubai's tag punches and its towers start to sink"
+          },
+          {
+            "at": "big",
+            "what": "Dubai's sliver shrinks back, its skyline small"
+          },
+          {
+            "at": "abu",
+            "what": "Abu Dhabi's piece swells gold across the desert to the Empty Quarter"
+          },
+          {
+            "at": "map",
+            "what": "a dune buggy races across the gold to show how far it runs"
+          },
+          {
+            "at": "hold",
+            "what": "a rope from Abu Dhabi reaches west toward the two ? pieces"
+          },
+          {
+            "at": "two",
+            "what": "the rope falls short, the two ? pieces still hanging off the outline"
+          }
+        ],
+        "things": [
+          "Abu Dhabi piece",
+          "Dubai sliver",
+          "dune buggy",
+          "rope",
+          "two ? pieces"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              52.9,
+              24.55
+            ],
+            "s": 7400
+          },
+          {
+            "at": "abu",
+            "c": [
+              52.9,
+              24.1
+            ],
+            "s": 7600
+          },
+          {
+            "at": "hold",
+            "c": [
+              52.8,
+              24.45
+            ],
+            "s": 7600
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "shows": "Abu Dhabi's piece paints gold across the desert from its city, a buggy races across it, a rope thrown west toward the two ? pieces falls short into the sea",
+        "moment": "none: a piece is coloured to show its size; no land changes",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "britain",
+      "role": "build",
+      "say": "It started when Britain said it was leaving the Gulf, so Abu Dhabi's ruler set out to tie every piece together,",
+      "events": {
+        "britain": {
+          "word": "Britain"
+        },
+        "leaving": {
+          "word": "leaving"
+        },
+        "gulf": {
+          "word": "Gulf"
+        },
+        "ruler": {
+          "word": "ruler"
+        },
+        "tie": {
+          "word": "tie"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "whip",
+      "params": {
+        "component": "Britain",
+        "place": "the Gulf waters with a British ship sailing out through Hormuz, a ruler on the Abu Dhabi coast holding a rope",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "ruler",
+            "size": "close"
+          },
+          {
+            "at": "tie",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "britain",
+            "what": "a British ship with a Union flag turns in the Gulf"
+          },
+          {
+            "at": "leaving",
+            "what": "it sails out through the Strait of Hormuz"
+          },
+          {
+            "at": "gulf",
+            "what": "the camera drifts back over the coast"
+          },
+          {
+            "at": "ruler",
+            "what": "Abu Dhabi's ruler steps forward with a rope"
+          },
+          {
+            "at": "tie",
+            "what": "the rope loops toward the neighbouring pieces"
+          }
+        ],
+        "things": [
+          "British ship",
+          "Strait of Hormuz",
+          "ruler",
+          "rope"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              55.4,
+              25.4
+            ],
+            "s": 6000
+          },
+          {
+            "at": "ruler",
+            "c": [
+              54.7,
+              24.35
+            ],
+            "s": 11000,
+            "dur": 22
+          },
+          {
+            "at": "tie",
+            "c": [
+              55.1,
+              24.85
+            ],
+            "s": 8500
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "shows": "a British warship under the Union flag steams out through Hormuz; Abu Dhabi's ruler throws a rope that runs to each of the other emirates",
+        "moment": "none: a fleet leaves; no land changes",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "nine",
+      "role": "build",
+      "say": "but his table never had seven chairs. It had nine. So who sat in the other two?",
+      "events": {
+        "table": {
+          "word": "table"
+        },
+        "seven": {
+          "word": "seven"
+        },
+        "chairs": {
+          "word": "chairs"
+        },
+        "nine": {
+          "word": "nine"
+        },
+        "other": {
+          "word": "other"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Nine",
+        "place": "a wider Gulf map: a meeting table drawn on the water, nine flags around it, Qatar's peninsula and Bahrain's island lit",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "chairs",
+            "size": "close"
+          },
+          {
+            "at": "nine",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "table",
+            "what": "a meeting table drawn on the Gulf, the ruler at its head"
+          },
+          {
+            "at": "seven",
+            "what": "seven chairs fill with the emirates' flags"
+          },
+          {
+            "at": "chairs",
+            "what": "two more chairs slide in, their name cards face down"
+          },
+          {
+            "at": "nine",
+            "what": "the camera pulls wide: nine chairs, two still hidden, the two ? pieces on the map behind"
+          },
+          {
+            "at": "other",
+            "what": "the two face-down name cards wobble, a ? over each"
+          }
+        ],
+        "things": [
+          "meeting table",
+          "nine chairs",
+          "hidden name cards",
+          "two ? pieces"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              53.3,
+              25.15
+            ],
+            "s": 9000
+          },
+          {
+            "at": "seven",
+            "c": [
+              53.5,
+              25.3
+            ],
+            "s": 9600,
+            "dur": 26
+          },
+          {
+            "at": "other",
+            "c": [
+              53.45,
+              25.3
+            ],
+            "s": 10000,
+            "dur": 30
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "shows": "a table lands on the Gulf, seven coloured chairs drop round it, two grey chairs with face-down cards slide in at the western end, the two ? pieces behind",
+        "moment": "none: a meeting; no land changes",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "walk",
+      "role": "build",
+      "say": "Bahrain had the most people, so it wouldn't be one vote in nine. It walked out to be its own country,",
+      "events": {
+        "bahrain": {
+          "word": "Bahrain"
+        },
+        "people": {
+          "word": "people"
+        },
+        "vote": {
+          "word": "vote"
+        },
+        "walked": {
+          "word": "walked"
+        },
+        "own": {
+          "word": "own"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "whip",
+      "params": {
+        "component": "Walk",
+        "place": "Bahrain's island close, its chair tipping back, the island pulling away from the dotted outline",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "vote",
+            "size": "medium"
+          },
+          {
+            "at": "own",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "bahrain",
+            "what": "Bahrain's delegate stands up"
+          },
+          {
+            "at": "people",
+            "what": "a crowd of small figures fills the island"
+          },
+          {
+            "at": "vote",
+            "what": "a ballot card with one tick drops and is torn"
+          },
+          {
+            "at": "walked",
+            "what": "the delegate walks off the table"
+          },
+          {
+            "at": "own",
+            "what": "Bahrain's island breaks out of the dotted outline and its flag rises alone"
+          }
+        ],
+        "things": [
+          "Bahrain",
+          "crowd",
+          "ballot",
+          "flag"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              50.62,
+              25.85
+            ],
+            "s": 52000
+          },
+          {
+            "at": "vote",
+            "c": [
+              50.75,
+              25.88
+            ],
+            "s": 40000
+          },
+          {
+            "at": "own",
+            "c": [
+              50.8,
+              25.92
+            ],
+            "s": 34000
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "studied": "map-breakout-burst",
+        "shows": "Bahrain's card flips, the island fills with its flag and a crowd, a ballot tears, the delegate walks away and the island bursts out of the union as its tether snaps and its own flag rises",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "qatar",
+      "role": "build",
+      "say": "and once Bahrain was gone, its old rival Qatar left within weeks: the country that would one day host a World Cup.",
+      "events": {
+        "bahrain": {
+          "word": "Bahrain"
+        },
+        "rival": {
+          "word": "rival"
+        },
+        "weeks": {
+          "word": "weeks"
+        },
+        "world": {
+          "word": "World"
+        },
+        "cup": {
+          "word": "Cup"
+        },
+        "host": {
+          "word": "host"
+        },
+        "gone": {
+          "word": "gone"
+        },
+        "day": {
+          "word": "day"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Qatar",
+        "place": "the Qatar peninsula close, its chair empty, the peninsula sliding out of the outline",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "weeks",
+            "size": "close"
+          },
+          {
+            "at": "cup",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "gone",
+            "what": "Bahrain's empty chair at the table tips over"
+          },
+          {
+            "at": "rival",
+            "what": "Qatar's name card flips and its delegate rises, eyeing Bahrain's empty chair; the peninsula's ? lifts off"
+          },
+          {
+            "at": "weeks",
+            "what": "a calendar flips a few pages and the peninsula slides out of the outline"
+          },
+          {
+            "at": "day",
+            "what": "the calendar's pages race forward, years going by"
+          },
+          {
+            "at": "host",
+            "what": "a line of fans walks across the peninsula toward Lusail on its east coast"
+          },
+          {
+            "at": "world",
+            "what": "a stadium rises on the peninsula"
+          },
+          {
+            "at": "cup",
+            "what": "a gold cup sign lights over it, Qatar's flag rising alone"
+          }
+        ],
+        "things": [
+          "Qatar",
+          "calendar",
+          "stadium",
+          "cup sign",
+          "flag",
+          "fans"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              51.1,
+              25.55
+            ],
+            "s": 19000
+          },
+          {
+            "at": "weeks",
+            "c": [
+              51.3,
+              25.5
+            ],
+            "s": 24000
+          },
+          {
+            "at": "cup",
+            "c": [
+              51.25,
+              25.55
+            ],
+            "s": 20000
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "shows": "Qatar's peninsula fills with its flag, its delegate eyes Bahrain's tipped chair, a calendar tears off its pages, the tether snaps, a stadium and a gold cup rise on it",
+        "moment": "none: a country leaves talks; the peninsula itself does not change",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "six",
+      "role": "turn",
+      "say": "So on the founding day, only {fact1} emirates signed.",
+      "events": {
+        "founding": {
+          "word": "founding"
+        },
+        "only": {
+          "word": "only"
+        },
+        "signed": {
+          "word": "signed"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Six",
+        "place": "the seven emirates close, six of them filling with the new red-green-white-black flag, Ras al-Khaimah in the north left dark",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "only",
+            "size": "close"
+          },
+          {
+            "at": "signed",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "founding",
+            "what": "a treaty scroll unrolls over the coast"
+          },
+          {
+            "at": "only",
+            "what": "a count sign drops with the number"
+          },
+          {
+            "at": "signed",
+            "what": "six emirates paint in the new flag one after another; Ras al-Khaimah in the north stays dark, its chair empty"
+          }
+        ],
+        "things": [
+          "treaty scroll",
+          "count sign",
+          "new flag",
+          "Ras al-Khaimah"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              54.6,
+              24.55
+            ],
+            "s": 9600
+          },
+          {
+            "at": "only",
+            "c": [
+              54.4,
+              24.45
+            ],
+            "s": 8800
+          },
+          {
+            "at": "signed",
+            "c": [
+              54.3,
+              24.4
+            ],
+            "s": 8400
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {
+          "count": "{fact1}"
+        },
+        "studied": "animated-country-counter",
+        "shows": "a treaty scroll unrolls, the count sign punches to the number, six emirates paint in the UAE flag one by one and Ras al-Khaimah stays grey",
+        "moment": "none: a signing; no land changes",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "rak",
+      "role": "payoff",
+      "say": "Ras al-Khaimah held out into the new year, then came in last: {fact2} pieces, and next door, the two that got away.",
+      "events": {
+        "ras": {
+          "word": "Ras"
+        },
+        "held": {
+          "word": "held"
+        },
+        "last": {
+          "word": "last"
+        },
+        "pieces": {
+          "word": "pieces"
+        },
+        "away": {
+          "word": "away"
+        },
+        "year": {
+          "word": "year"
+        },
+        "door": {
+          "word": "door"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Rak",
+        "place": "Ras al-Khaimah's mountains close, its ruler walking to the table, then the whole Gulf with seven filled and Qatar and Bahrain lit apart",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "last",
+            "size": "medium"
+          },
+          {
+            "at": "away",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ras",
+            "what": "Ras al-Khaimah's mountains rise in its piece"
+          },
+          {
+            "at": "held",
+            "what": "a closed gate on its border"
+          },
+          {
+            "at": "year",
+            "what": "a calendar by the gate tears off its last page as the year turns"
+          },
+          {
+            "at": "last",
+            "what": "the gate opens and the last piece paints in the flag"
+          },
+          {
+            "at": "pieces",
+            "what": "the count sign flips up by one"
+          },
+          {
+            "at": "door",
+            "what": "next door, Qatar's and Bahrain's own flags light up in their countries"
+          },
+          {
+            "at": "away",
+            "what": "the camera pulls back, Qatar and Bahrain lit on their own beside the full country"
+          }
+        ],
+        "things": [
+          "Ras al-Khaimah",
+          "gate",
+          "count sign",
+          "Qatar",
+          "Bahrain",
+          "calendar"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              56.0,
+              25.5
+            ],
+            "s": 26000
+          },
+          {
+            "at": "last",
+            "c": [
+              55.75,
+              25.25
+            ],
+            "s": 15000,
+            "dur": 36
+          },
+          {
+            "at": "away",
+            "c": [
+              53.2,
+              24.9
+            ],
+            "s": 6800,
+            "dur": 30
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {
+          "count": "{fact2}",
+          "before": "{fact1}"
+        },
+        "shows": "mountains rise in the grey northern piece, a gate opens, its ruler walks through and it paints in the flag; the count sign punches up; the camera pulls back to Qatar and Bahrain in their own flags",
+        "moment": "none: an emirate joins; its land stays where it is",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    },
+    {
+      "id": "loop",
+      "role": "loop",
+      "say": "Next time a friend says they're flying to the country of Dubai, tell them: Dubai isn't a country.",
+      "events": {
+        "next": {
+          "word": "Next"
+        },
+        "friend": {
+          "word": "friend"
+        },
+        "flying": {
+          "word": "flying"
+        },
+        "dubai": {
+          "word": "Dubai",
+          "nth": 1
+        },
+        "tell": {
+          "word": "tell"
+        },
+        "country": {
+          "word": "country",
+          "nth": 1
+        },
+        "dubai2": {
+          "word": "Dubai",
+          "nth": 2
+        },
+        "end": {
+          "word": "country",
+          "nth": 2
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Loop",
+        "place": "a plane landing at Dubai on the coast, then the camera closing back on Dubai with its question mark",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "dubai",
+            "size": "close"
+          },
+          {
+            "at": "end",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "next",
+            "what": "a jet appears high over the Gulf, heading for Dubai"
+          },
+          {
+            "at": "friend",
+            "what": "a small traveller with a suitcase on the coast"
+          },
+          {
+            "at": "flying",
+            "what": "the jet comes down and lands at Dubai"
+          },
+          {
+            "at": "dubai",
+            "what": "the jet touches down at Dubai and the towers light"
+          },
+          {
+            "at": "tell",
+            "what": "the seven pieces flicker"
+          },
+          {
+            "at": "country",
+            "what": "the camera starts gliding back toward the hook's framing"
+          },
+          {
+            "at": "dubai2",
+            "what": "the ? swings back over Dubai and Qatar and Bahrain go dark under their ? tags"
+          },
+          {
+            "at": "end",
+            "what": "the NOT A COUNTRY stamp slams, matching the first frame"
+          }
+        ],
+        "things": [
+          "plane",
+          "traveller",
+          "Dubai skyline",
+          "question mark"
+        ],
+        "cams": [
+          {
+            "at": null,
+            "c": [
+              55.0,
+              24.95
+            ],
+            "s": 11000
+          },
+          {
+            "at": "dubai",
+            "c": [
+              54.6,
+              24.85
+            ],
+            "s": 10000
+          },
+          {
+            "at": "dubai2",
+            "c": [
+              53.1,
+              24.75
+            ],
+            "s": 7600,
+            "dur": 16
+          }
+        ],
+        "geo": {
+          "dubai": [
+            [
+              54.85,
+              24.95
+            ],
+            [
+              54.95,
+              24.82
+            ],
+            [
+              55.3,
+              24.55
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.3,
+              25.4
+            ]
+          ],
+          "sharjah": [
+            [
+              55.3,
+              25.4
+            ],
+            [
+              55.36,
+              25.27
+            ],
+            [
+              55.62,
+              25.12
+            ],
+            [
+              55.68,
+              24.72
+            ],
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.4,
+              25.5
+            ]
+          ],
+          "ajman": [
+            [
+              55.4,
+              25.5
+            ],
+            [
+              55.46,
+              25.4
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.48,
+              25.58
+            ]
+          ],
+          "uaq": [
+            [
+              55.48,
+              25.58
+            ],
+            [
+              55.52,
+              25.49
+            ],
+            [
+              55.6,
+              25.46
+            ],
+            [
+              55.62,
+              25.38
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.62,
+              25.78
+            ]
+          ],
+          "rak": [
+            [
+              55.62,
+              25.78
+            ],
+            [
+              55.72,
+              25.66
+            ],
+            [
+              55.85,
+              25.52
+            ],
+            [
+              55.85,
+              25.38
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              26.2
+            ],
+            [
+              55.9,
+              26.2
+            ]
+          ],
+          "fujairah": [
+            [
+              56.05,
+              24.85
+            ],
+            [
+              56.05,
+              25.35
+            ],
+            [
+              56.12,
+              25.5
+            ],
+            [
+              56.15,
+              25.75
+            ],
+            [
+              56.6,
+              25.7
+            ],
+            [
+              56.6,
+              24.8
+            ],
+            [
+              56.2,
+              24.8
+            ]
+          ]
+        },
+        "fig": {},
+        "shows": "a traveller on Dubai's shore, a jet landing, the towers lighting, the pieces flickering, then the hook's frame: the ? over Dubai, the stamp, the two dark ? pieces",
+        "moment": "none: the loop back to the hook's picture",
+        "ref": "Natural Earth countries; the emirates simplified from the UAE's official emirate map"
+      }
+    }
+  ],
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 1.5,
+    "words": "Not a *COUNTRY*?",
+    "tag": "UAE",
+    "angle": "question",
+    "who": "narrator",
+    "references": [
+      {
+        "id": "B-raRVAMSms",
+        "views": 151209,
+        "what": "the plan's demand Short: seven sheikhdoms building the UAE"
+      }
+    ],
+    "pattern": "Dubai's skyline on its sliver of coast with a NOT A COUNTRY stamp, six emirates lit around it"
+  },
+  "narrator": "bf_emma"
+}
