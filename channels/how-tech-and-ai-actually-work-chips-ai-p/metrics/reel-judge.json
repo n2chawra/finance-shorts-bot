@@ -1,12 +1,12 @@
 {
-  "writtenAt": "2026-12-26T20:24:45.637762+00:00",
+  "writtenAt": "2026-12-26T22:00:38.190694+00:00",
   "phase": "steady",
-  "judged": 16,
-  "passed": 6,
-  "hitRate": 0.38,
+  "judged": 17,
+  "passed": 7,
+  "hitRate": 0.41,
   "week": {
-    "judged": 8,
-    "passed": 6
+    "judged": 9,
+    "passed": 7
   },
   "prevWeek": {
     "judged": 8,
@@ -14,17 +14,34 @@
   },
   "reels": [
     {
+      "id": "v-20261225-22",
+      "title": "SpaceX's Raptor Burns Its Fuel Twice",
+      "feedId": "2026-12-25-spacex-raptor-two-preburners",
+      "kind": "famous_vehicle",
+      "kindName": "Famous aircraft, train or rocket",
+      "postedAt": "2026-12-26T15:03:32.598Z",
+      "plays": 1517,
+      "avgWatchSec": 15.2,
+      "hold3": 0.995,
+      "hold10": 0.516,
+      "endHold": 0.125,
+      "verdict": "moving",
+      "stage": "24h",
+      "cause": null,
+      "predicted": "normal"
+    },
+    {
       "id": "v-20261225-21",
       "title": "Big Boy Is So Long It Bends in the Middle",
       "feedId": "2026-12-24-big-boy-hinged-frame",
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "postedAt": "2026-12-26T00:34:02.179Z",
-      "plays": 6691,
-      "avgWatchSec": 21.9,
-      "hold3": 0.999,
-      "hold10": 0.672,
-      "endHold": 0.109,
+      "plays": 29574,
+      "avgWatchSec": 21.5,
+      "hold3": 0.954,
+      "hold10": 0.653,
+      "endHold": 0.113,
       "verdict": "breakout",
       "stage": "24h",
       "cause": null,
@@ -37,10 +54,10 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "postedAt": "2026-12-25T14:58:13.850Z",
-      "plays": 1388,
+      "plays": 1394,
       "avgWatchSec": 11.6,
-      "hold3": 0.971,
-      "hold10": 0.583,
+      "hold3": 0.969,
+      "hold10": 0.582,
       "endHold": 0.125,
       "verdict": "moving",
       "stage": "24h",
@@ -54,9 +71,9 @@
       "kind": "gadget",
       "kindName": "Gadget in your hand",
       "postedAt": "2026-12-25T00:48:16.705Z",
-      "plays": 2274,
+      "plays": 2277,
       "avgWatchSec": 13.5,
-      "hold3": 0.991,
+      "hold3": 0.99,
       "hold10": 0.484,
       "endHold": 0.095,
       "verdict": "moving",
@@ -71,11 +88,11 @@
       "kind": "danger_stop",
       "kindName": "Danger stopped in a blink",
       "postedAt": "2026-12-24T03:04:18.251Z",
-      "plays": 1351,
-      "avgWatchSec": 22.3,
+      "plays": 1365,
+      "avgWatchSec": 22.2,
       "hold3": 0.996,
-      "hold10": 0.729,
-      "endHold": 0.223,
+      "hold10": 0.725,
+      "endHold": 0.222,
       "verdict": "moving",
       "stage": "48h",
       "cause": null,
@@ -88,11 +105,11 @@
       "kind": "chip_inside",
       "kindName": "Inside a chip",
       "postedAt": "2026-12-24T00:32:28.746Z",
-      "plays": 354,
+      "plays": 355,
       "avgWatchSec": 9.9,
-      "hold3": 0.988,
-      "hold10": 0.456,
-      "endHold": 0.08,
+      "hold3": 0.994,
+      "hold10": 0.462,
+      "endHold": 0.086,
       "verdict": "stuck",
       "stage": "48h",
       "cause": "opening",
@@ -122,8 +139,8 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "postedAt": "2026-12-23T00:48:34.230Z",
-      "plays": 31,
-      "avgWatchSec": 33.1,
+      "plays": 32,
+      "avgWatchSec": 32.1,
       "hold3": 0.99,
       "hold10": 0.65,
       "endHold": 0.4,
@@ -139,10 +156,10 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "postedAt": "2026-12-22T00:18:10.059Z",
-      "plays": 48031,
-      "avgWatchSec": 22.1,
+      "plays": 49811,
+      "avgWatchSec": 22.0,
       "hold3": 1.0,
-      "hold10": 0.708,
+      "hold10": 0.707,
       "endHold": 0.166,
       "verdict": "breakout",
       "stage": "48h",
@@ -248,7 +265,7 @@
       "endHold": 0.107,
       "verdict": "stuck",
       "stage": "48h",
-      "cause": "opening",
+      "cause": "story",
       "predicted": null
     },
     {
@@ -325,11 +342,11 @@
       "id": "famous_vehicle",
       "name": "Famous aircraft, train or rocket",
       "status": "proven",
-      "judged": 5,
-      "passed": 3,
-      "best": 48031,
+      "judged": 6,
+      "passed": 4,
+      "best": 49811,
       "restUntil": null,
-      "why": "3 of 5 passed 1,000 plays"
+      "why": "4 of 6 passed 1,000 plays"
     },
     {
       "id": "violent_machine",
@@ -347,7 +364,7 @@
       "status": "testing",
       "judged": 2,
       "passed": 1,
-      "best": 2274,
+      "best": 2277,
       "restUntil": null,
       "why": "1 of 2 passed 1,000 plays"
     },
@@ -357,7 +374,7 @@
       "status": "testing",
       "judged": 1,
       "passed": 1,
-      "best": 1351,
+      "best": 1365,
       "restUntil": null,
       "why": "1 of 1 passed 1,000 plays"
     },
@@ -377,7 +394,7 @@
       "status": "testing",
       "judged": 1,
       "passed": 0,
-      "best": 354,
+      "best": 355,
       "restUntil": null,
       "why": "0 of 1 passed 1,000 plays"
     },
@@ -433,8 +450,8 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 9.53,
-      "why": "3 of 5 passed 1,000 plays; reviewer 9/10: A fighter slamming onto a deck and yanked to a stop in frame 0 is violent, huge and dangerous; the Blackbird's famous jet (39K) with the ASML slam's violence (5.5K), unlike Concorde's hidden fuel (364)"
+      "score": 9.66,
+      "why": "4 of 6 passed 1,000 plays; reviewer 9/10: A fighter slamming onto a deck and yanked to a stop in frame 0 is violent, huge and dangerous; the Blackbird's famous jet (39K) with the ASML slam's violence (5.5K), unlike Concorde's hidden fuel (364)"
     },
     {
       "feedId": "2026-12-26-ibm-selectric-golf-ball",
@@ -442,7 +459,7 @@
       "kind": "old_computer",
       "kindName": "Historic computer machine",
       "lane": "new",
-      "score": 6.83,
+      "score": 7.08,
       "why": "0 of 1 passed 1,000 plays; reviewer 5/10: A blurring spinning ball is real motion, but small and desk-sized; between the Apple ball mouse (1.1K, moving) and IBM's RAMAC (767, stuck), nostalgia only for some"
     },
     {
@@ -451,8 +468,8 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 9.46,
-      "why": "3 of 5 passed 1,000 plays; reviewer 6/10: Concorde's needle nose swinging down in frame 0 is the famous jet's one part you can see move, the fix for the Concorde fuel flop (364); but a slow hinge, not the Blackbird's spike at speed (48K), and the droop is a well-told story"
+      "score": 9.66,
+      "why": "4 of 6 passed 1,000 plays; reviewer 6/10: Concorde's needle nose swinging down in frame 0 is the famous jet's one part you can see move, the fix for the Concorde fuel flop (364); but a slow hinge, not the Blackbird's spike at speed (48K), and the droop is a well-told story"
     },
     {
       "feedId": "2026-12-07-mcb-trip-1924",
@@ -460,31 +477,31 @@
       "kind": "danger_stop",
       "kindName": "Danger stopped in a blink",
       "lane": "new",
-      "score": 5.9,
+      "score": 6.18,
       "why": "1 of 1 passed 1,000 plays; reviewer 5/10: A snap that stops danger like SawStop (1.3K), but the switch is small and no hand is at risk in frame 0; an arc flash in the first second would lift it"
     },
     {
-      "feedId": "2026-12-26-boeing-787-wing-bend",
-      "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
+      "feedId": "2026-12-27-v22-osprey-nacelles-tilt",
+      "title": "How the V-22 Osprey turns from a helicopter into a plane in mid-air: both engines tilt 97 degrees on the wingtips",
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 8.8,
-      "why": "3 of 5 passed 1,000 plays; reviewer 7/10: Airliner wings curving up like a bow look impossible, a big visible part like the Blackbird (39K); but a slow rig bend, not a blast, and wing-load tests are already well known online"
+      "score": 8.94,
+      "why": "4 of 6 passed 1,000 plays; reviewer 7/10: Both engines swinging from up to forward mid-air looks impossible, a big part changing shape like the Harrier (1.4K, moving) and the Blackbird's spike (48K); military fans know it already"
     },
     {
-      "feedId": "2026-12-23-intel-18a-powervia-back",
-      "title": "Why Intel flipped the chip: 18A's PowerVia feeds power from the back of the wafer so the signal wires on top stop fighting it",
+      "feedId": "2026-12-22-nvidia-blackwell-two-dies",
+      "title": "Why NVIDIA's Blackwell GPU is two chips laid side by side that act as one: 208 billion switches joined by a 10 TB/s seam",
       "kind": "chip_inside",
       "kindName": "Inside a chip",
       "lane": "new",
-      "score": 4.54,
-      "why": "0 of 1 passed 1,000 plays; reviewer 2/10: Copper wiring on the back of a chip, nothing moves and few people care; Apple's M5 (351) with a duller name"
+      "score": 4.7,
+      "why": "0 of 1 passed 1,000 plays; reviewer 3/10: Two flat chips side by side with nothing moving; closest to Apple's M5 (351), a famous name that stuck"
     }
   ],
   "changes": [],
   "predictions": {
-    "measured": 1,
-    "right": 0
+    "measured": 2,
+    "right": 1
   }
 }
