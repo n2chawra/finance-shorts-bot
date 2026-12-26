@@ -1,0 +1,145 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "cut-open bag still cropped at the frame edges; meat crumbling is small on a phone"
+   ],
+   "changed": "opens on the whole cut-open stomach with acid and a marbled lump of meat, pushes in on 'meat', pulls to the glowing wall on 'too'"
+  },
+  {
+   "id": "dive",
+   "before": 3.5,
+   "score": 5.5,
+   "problems": [
+    "last third is still mostly pink folds"
+   ],
+   "changed": "never the flat pink field: from the hook's wall out to the whole bag squeezing in acid on 'that', then in to the folds, held where they read"
+  },
+  {
+   "id": "glands",
+   "before": 5.5,
+   "score": 6,
+   "problems": [
+    "cells are generic capsules and balls"
+   ],
+   "changed": "medium framings (no blob close-up), PIT and GLAND labels moved into frame, gold-lit parietal cells"
+  },
+  {
+   "id": "sour",
+   "before": 4,
+   "score": 6.5,
+   "problems": [
+    "chain snap on 'protein' is small"
+   ],
+   "changed": "pH gauge rises big and centred with the figures on it, marker sinks to the red end; upright protein chain with an ENZYME label"
+  },
+  {
+   "id": "slime",
+   "before": 5,
+   "score": 5.5,
+   "problems": [
+    "drops 'freezing' above the cells is hard to see"
+   ],
+   "changed": "cells framed as a sheet (no close-up), green acid drops, SLIME label in frame"
+  },
+  {
+   "id": "mucus",
+   "before": 5.5,
+   "score": 5.5,
+   "problems": [
+    "gel whitens the whole frame; bicarbonate specks are tiny"
+   ],
+   "changed": "medium framings, MUCUS and BICARBONATE labels moved into frame"
+  },
+  {
+   "id": "cancel",
+   "before": 4.5,
+   "score": 5.5,
+   "problems": [
+    "hero drops read cream rather than green; gel whitewash"
+   ],
+   "changed": "five big acid drops plunge into the gel, turn blue and fizz out in rings; removed the stray gold grid"
+  },
+  {
+   "id": "locked",
+   "before": 5,
+   "score": 5.5,
+   "problems": [
+    "three size changes; the seal lattice reads as a grid"
+   ],
+   "changed": "gel clears fully, side view to top view as the seals light, drop bounces off the gap at medium"
+  },
+  {
+   "id": "burn",
+   "before": 4,
+   "score": 5,
+   "problems": [
+    "the mucus slab now hides most of the darkened cells in the close"
+   ],
+   "changed": "medium on the spot instead of the blob close-up; kit burn is darker and wider"
+  },
+  {
+   "id": "throw",
+   "before": 4.5,
+   "score": 6,
+   "problems": [
+    "cut to the mucus-covered close on 'throws' is abrupt"
+   ],
+   "changed": "from Burn's wide block in to the dark worn cells, which peel off and tumble up as fresh pink cells spread"
+  },
+  {
+   "id": "stem",
+   "before": 4,
+   "score": 5.5,
+   "problems": [
+    "shed cells float up as loose sticks"
+   ],
+   "changed": "whole pit in frame; peach stem cells, lit climbing cells, STEM CELLS label in frame; out to the surface shedding"
+  },
+  {
+   "id": "ulcer",
+   "before": 5,
+   "score": 5,
+   "problems": [
+    "germ and pill too big in the foreground; the sore reads as a pink ring, not a raw crater"
+   ],
+   "changed": "medium framings, gel thins over the spot, redder crater and rim; still weak"
+  },
+  {
+   "id": "payoff",
+   "before": 6,
+   "score": 6,
+   "problems": [
+    "renewal wave is a line of small dots"
+   ],
+   "changed": ""
+  },
+  {
+   "id": "share",
+   "before": 6,
+   "score": 6.5,
+   "problems": [
+    "the bite going down is barely visible"
+   ],
+   "changed": "ends at medium on the stomach (no extreme close), DAYS OLD label in frame, bigger bite"
+  },
+  {
+   "id": "loop",
+   "before": 4.5,
+   "score": 5.5,
+   "problems": [
+    "meat is big in the foreground at the start"
+   ],
+   "changed": "from the glowing wall back out to the hook's first frame (whole bag, meat, acid splashing)"
+  }
+ ],
+ "rounds": 6,
+ "means": [
+  4.73,
+  5.7
+ ],
+ "summary": "6 rounds; mean 4.73 -> 5.67, under 7.5. Kit Stomach.tsx fixed: acid drops/glands/stem cells were rendered white by an emissive-white material (now coloured), acid glow no longer blooms white, mucus is a slab, marbled smooth meat, AcidDrop piece, stronger burn, wider shedding. Still basic: cells are generic capsules, the mucus slab whitewashes the wall beats, the ulcer crater and the renewal wave are weak; the kit needs a real gastric-epithelium cell model and a less milky mucus."
+}
