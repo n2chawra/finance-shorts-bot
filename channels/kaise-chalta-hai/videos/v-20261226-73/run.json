@@ -1,0 +1,352 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:16:42.572891+00:00",
+    "finishedAt": "2026-12-26T16:16:42.572891+00:00",
+    "notes": [
+      "demand.views 80,255 is under 100,000: pick a reference video that shows real demand"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:16:47.422501+00:00",
+    "finishedAt": "2026-12-26T16:16:47.422501+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:19:41.021717+00:00",
+    "finishedAt": "2026-12-26T16:19:41.021717+00:00",
+    "notes": [
+      "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:20:25.397037+00:00",
+    "finishedAt": "2026-12-26T16:20:25.397037+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:23:33.079002+00:00",
+    "finishedAt": "2026-12-26T16:23:33.079002+00:00",
+    "notes": [
+      "beat 'hold': every params.camera key has a size: wide, medium, close, extreme",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 0 questions in about 39 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:23:49.751794+00:00",
+    "finishedAt": "2026-12-26T16:23:49.751794+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:24:05.672014+00:00",
+    "finishedAt": "2026-12-26T16:24:05.672014+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:24:28.212381+00:00",
+    "finishedAt": "2026-12-26T16:24:28.212381+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:24:57.848656+00:00",
+    "finishedAt": "2026-12-26T16:24:57.848656+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:25:05.215839+00:00",
+    "finishedAt": "2026-12-26T16:25:05.215839+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:26:54.629166+00:00",
+    "finishedAt": "2026-12-26T16:26:54.629166+00:00",
+    "notes": [
+      "payoff beat: 'भारत की पहली समंदर-तले सुरंग' is unqualified; the sources (Swarajya 20 Jul 2026, NHSRCL) say India's first undersea RAIL tunnel, and the Mumbai Coastal Road's twin tunnels under the Arabian Sea are widely reported as 'India's first undersea tunnel' (Swarajya, Construction World, Financial Express). Say 'भारत की पहली समंदर-तले रेल सुरंग' (and the same in any on-screen text).",
+      "share beat: 'मुंबई से अहमदाबाद जाने वाला हर कोई, इसी खाड़ी के नीचे से गुज़रेगा' is false as spoken: people going by road, air or ordinary train do not pass under Thane creek. Limit it to bullet train riders, e.g. 'बुलेट ट्रेन से मुंबई से अहमदाबाद जाने वाला हर कोई...' (keep the share line in script.json in step)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:27:12.760739+00:00",
+    "finishedAt": "2026-12-26T16:27:12.760739+00:00",
+    "notes": [
+      "beat 'share'.events.मुंबई: no word 'मुंबई' in this beat's spoken line"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:27:18.414855+00:00",
+    "finishedAt": "2026-12-26T16:27:18.414855+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:27:31.537367+00:00",
+    "finishedAt": "2026-12-26T16:27:31.537367+00:00",
+    "notes": [
+      "Re-review after fixes: payoff now 'India's first undersea rail tunnel' (Swarajya 20 Jul 2026 wording, NHSRCL); share now limited to bullet train riders, true since the corridor's Mumbai end (BKC) runs through the Thane creek tunnel. Facts 7 km and 13.6 m Mixshield confirmed on the Swarajya page, 21 km by Swarajya/Oneindia/NHSRCL search; Mixshield air-cushion/bentonite mechanism confirmed on Herrenknecht; no depth figure; tunnel told as still being dug; disclaimer present."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:40:22.836641+00:00",
+    "finishedAt": "2026-12-26T16:40:22.836641+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:40:38.079491+00:00",
+    "finishedAt": "2026-12-26T16:40:38.079491+00:00",
+    "notes": [
+      "Re-review of trimmed lines (wall, pump, even, share): meaning unchanged and still true. Mixshield's steel bulkhead with a slurry-filled chamber, the air cushion behind the submerged wall pressing the slurry, and the air raised to match the water pressure are all on Herrenknecht's page. Share is limited to Mumbai-Ahmedabad bullet train riders, who all pass through the Thane creek tunnel from BKC. Earlier checks stand: payoff says 'rail', 7 km and 13.6 m confirmed on Swarajya, disclaimer present."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T17:08:52.088050+00:00",
+    "finishedAt": "2026-12-26T17:08:52.088050+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T17:09:06.169207+00:00",
+    "finishedAt": "2026-12-26T17:09:06.169207+00:00",
+    "notes": [
+      "Re-review of second trim (press, even, pipe, payoff, share): meanings unchanged and true. Open face held against the sea; air in the cushion raised to match the sea's push (Herrenknecht's automatically controlled air cushion); slurry carries the cut rock out through pipes; payoff keeps 'rail tunnel' and {fact2}=7 km (Swarajya 20 Jul 2026); share limited to Mumbai-Ahmedabad bullet train riders, true via BKC. Disclaimer present."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T17:21:21.901828+00:00",
+    "finishedAt": "2026-12-26T17:21:21.901828+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T17:21:36.578372+00:00",
+    "finishedAt": "2026-12-26T17:21:36.578372+00:00",
+    "notes": [
+      "Re-review of third trim (hook, crack): meanings unchanged and true. The tunnel is still told as being dug under Thane creek, and the air bubble still holds back the creek through the slurry (Herrenknecht Mixshield air cushion). Earlier checks stand: 7 km and 13.6 m confirmed on Swarajya 20 Jul 2026, 'rail tunnel', share limited to bullet train riders, disclaimer present."
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "failed",
+    "startedAt": "2026-12-26T17:31:44.635824+00:00",
+    "finishedAt": "2026-12-26T17:31:44.635824+00:00",
+    "notes": [
+      "ModelMixshield 7: floating plate above shield; no concrete ring behind tail; erector, crusher, air cushion level not visible; flat cutterhead. ModelCreek 7: tunnel a flat strip not a round 13.1 m twin-track tube; rectangular face; box tower blocks; tunnel too shallow under creek bed"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:06:21.203772+00:00",
+    "finishedAt": "2026-12-26T18:06:21.203772+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:12:50.402669+00:00",
+    "finishedAt": "2026-12-26T18:12:50.402669+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:16:48.005589+00:00",
+    "finishedAt": "2026-12-26T18:16:48.005589+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:16:55.443795+00:00",
+    "finishedAt": "2026-12-26T18:16:55.443795+00:00",
+    "notes": [
+      "ModelMixshield 8, ModelCreek 8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T18:22:18.055021+00:00",
+    "finishedAt": "2026-12-26T18:25:43.233389+00:00",
+    "notes": [
+      "fingerprint: 25a07f5d24b7ef63.49b14d67efc9c7f0",
+      "2.1 s with nothing new on screen in beat 'share' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: four shots in a row open medium (from 'press'): vary the shot size",
+      "note: the turn starts at 44% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:32:01.999931+00:00",
+    "finishedAt": "2026-12-26T18:32:01.999931+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:37:15.810366+00:00",
+    "finishedAt": "2026-12-26T18:45:42.202691+00:00",
+    "notes": [
+      "fingerprint: 5e80865dcdf6a293.9a08b3afa16e6f3b",
+      "45 s, ocean/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'press'): vary the shot size",
+      "note: the turn starts at 44% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-26T22:08:22.462382+00:00",
+    "finishedAt": "2026-12-26T22:08:22.462382+00:00",
+    "notes": [
+      "9 rounds, mean 5.3 -> 7.05: fewer eased camera moves, the things that carry each idea made phone-sized, flood and pushes shown through the machine, named parts pinned on their words; pipe still 6.5 (the crusher doesn't read)"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T22:10:12.120773+00:00",
+    "finishedAt": "2026-12-26T22:17:53.055895+00:00",
+    "notes": [
+      "fingerprint: 0e9c0d48ffcde663.d3c2423c73764020",
+      "45 s, ocean/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'press'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the turn starts at 44% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-26T22:24:43.546857+00:00",
+    "finishedAt": "2026-12-26T22:24:43.546857+00:00",
+    "notes": [
+      "[scene] payoff (35.4-40.6 s, remotion/src/videos/v-20261226-73/Payoff.tsx): the sourced figure '7 km' is painted on the tunnel-wall board at 38.5-40 s (strip 3.07-4.07 s) but the required 'Data: Swarajya · Jul 2026' line (timeline.sources) is never drawn anywhere in the video; Payoff.tsx does not render <SourceLine p={p} /> (compare v-20261222-73 Scale.tsx overlay). Hard rule for sourced facts: add the SourceLine overlay to the payoff beat (showsSource already picks it) and re-render the stills.",
+      "[minor] 0:00 frame 0 (hook flash-forward): the cutter close is busy and the creek spurt reads as a pale spray; the '?' from first_ten.frame0 only appears at 3.6 s.",
+      "[minor] 0:15 wall: the yellow '?' sits on top of the 'स्टील की दीवार' label, still readable.",
+      "[minor] press 1.5/2.97 s, pump 2.63 s, pipe 3.03 s: code flags abrupt camera jumps; ease them or put them on a word.",
+      "[minor] 0:27-0:30 pipe: the crusher does not read as a crusher and the cut rock is small (animator 6.5).",
+      "[minor] 0:40 payoff end returns to the bubble/chamber cut-away seen in pump/even; a fresh framing would be stronger.",
+      "[minor] craft notes: four medium-opening shots in a row from press, 16 s without a close; mean audio -16.6 dB (target about -18); render 45.4 s against a 45 s max.",
+      "[minor] no NHSRCL/L&T mark on the machine or the station board (lesson 11)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T22:25:09.520700+00:00",
+    "finishedAt": "2026-12-26T22:33:07.323178+00:00",
+    "notes": [
+      "fingerprint: 0e9c0d48ffcde663.aff383b52abc2331",
+      "45 s, ocean/acoustic (preview only)",
+      "note: four shots in a row open medium (from 'press'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the turn starts at 44% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T22:34:52.373196+00:00",
+    "finishedAt": "2026-12-26T22:34:52.373196+00:00",
+    "notes": [
+      "Round 2: the big problem is fixed: 'Data: Swarajya · Jul 2026' now shows on the payoff beat (40 s), readable, top of frame, clear of the labels and captions; layout_problems empty, rest unchanged and directed, loops to frame 0.",
+      "[minor] 0:00 frame 0 cutter close is busy, the creek spurt reads as a pale spray; the '?' only appears at 3.6 s.",
+      "[minor] 0:15 wall: the yellow '?' overlaps the 'स्टील की दीवार' label, still readable.",
+      "[minor] press 1.5/2.97 s, pump 2.63 s, pipe 3.03 s: abrupt camera jumps flagged by code.",
+      "[minor] 0:27-0:30 pipe: the crusher doesn't read as a crusher; cut rock small (animator 6.5).",
+      "[minor] 0:40 payoff ends on the bubble/chamber cut-away already seen in pump/even.",
+      "[minor] four medium-opening shots in a row from press, 16 s without a close; mean audio -16.6 dB (target about -18); render 45.4 s against a 45 s max.",
+      "[minor] no NHSRCL/L&T mark on the machine or station board (lesson 11).",
+      "fingerprint: 0e9c0d48ffcde663.aff383b52abc2331"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T22:35:54.575312+00:00",
+    "finishedAt": "2026-12-26T23:18:39.275645+00:00",
+    "notes": [
+      "45 s, ocean/acoustic, peak -1.0 dB, mean -16.6 dB",
+      "note: four shots in a row open medium (from 'press'): vary the shot size",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: the turn starts at 44% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-26T23:26:35.787264+00:00",
+    "finishedAt": "2026-12-26T23:26:35.787264+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
