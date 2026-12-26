@@ -1,5 +1,131 @@
 [
   {
+    "id": "cross-section-cutaway",
+    "name": "Underground cutaway pressure view",
+    "when": "when explaining hidden physical forces underwater or underground",
+    "how": "Transition to sliced earth diagram showing soil layers and animated force vector arrows.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bo3lq000fju09vfqaenw7",
+        "youtubeId": "yjWYgiy8RsM",
+        "title": "How Engineers Build Bridge Pillars 60 Feet Underwater.",
+        "at": "2026-12-26T17:56:45.264Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "ForceArrows",
+        "CutawayAssembly",
+        "EarthCut"
+      ],
+      "lack": null
+    },
+    "judged": "19xnwcj"
+  },
+  {
+    "id": "failure-first-hook",
+    "name": "Catastrophic failure opening hook",
+    "when": "when starting an engineering or process explanation",
+    "how": "Show immediate structural collapse in first 10 seconds before introducing technical solution steps.",
+    "area": "hook",
+    "from": [
+      {
+        "studyId": "cmy4bo3lq000fju09vfqaenw7",
+        "youtubeId": "yjWYgiy8RsM",
+        "title": "How Engineers Build Bridge Pillars 60 Feet Underwater.",
+        "at": "2026-12-26T17:56:45.264Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "HeapCollapse"
+      ],
+      "lack": null
+    },
+    "judged": "19xnwcj"
+  },
+  {
+    "id": "stepwise-problem-solution",
+    "name": "Sequential engineering barrier escalation",
+    "when": "when explaining complex multi-stage construction",
+    "how": "Present single step, show failure mode, then introduce engineered countermeasure.",
+    "area": "pacing",
+    "from": [
+      {
+        "studyId": "cmy4bo3lq000fju09vfqaenw7",
+        "youtubeId": "yjWYgiy8RsM",
+        "title": "How Engineers Build Bridge Pillars 60 Feet Underwater.",
+        "at": "2026-12-26T17:56:45.264Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A pacing piece in remotion/src/three/ that does \"Sequential engineering barrier escalation\": Present single step, show failure mode, then introduce engineered countermeasure."
+    },
+    "judged": "19xnwcj"
+  },
+  {
+    "id": "cutaway-fluid-visualization",
+    "name": "3D Tank Cutaway Fluid Mechanics",
+    "when": "When explaining liquid behavior inside sealed transport",
+    "how": "Render half-transparent outer shell with opaque liquid simulation inside.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bnxy00009ju095q25vqvc",
+        "youtubeId": "8UVnETkkbWk",
+        "title": "Aadha Bhara Tanker Truck Zyada Khatarnak Kyun Hota Hai? 😱🚛",
+        "at": "2026-12-26T17:47:48.836Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"3D Tank Cutaway Fluid Mechanics\": Render half-transparent outer shell with opaque liquid simulation inside."
+    },
+    "judged": "19xnwcj"
+  },
+  {
+    "id": "hud-callout-overlay",
+    "name": "HUD Metric Callout",
+    "when": "When introducing a key figure, temperature, or warning",
+    "how": "Animate floating rounded dark cards with colored accent text attached to model lead lines.",
+    "area": "text",
+    "from": [
+      {
+        "studyId": "cmy4bnxy00009ju095q25vqvc",
+        "youtubeId": "8UVnETkkbWk",
+        "title": "Aadha Bhara Tanker Truck Zyada Khatarnak Kyun Hota Hai? 😱🚛",
+        "at": "2026-12-26T17:47:48.836Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A text piece in remotion/src/three/ that does \"HUD Metric Callout\": Animate floating rounded dark cards with colored accent text attached to model lead lines."
+    },
+    "judged": "19xnwcj"
+  },
+  {
+    "id": "model-material-morph",
+    "name": "Asset Shell Swap/Morph",
+    "when": "When shifting topics to a different material variant",
+    "how": "Use white particle glow transition to swap vehicle model texture and liquid color instantly.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bnxy00009ju095q25vqvc",
+        "youtubeId": "8UVnETkkbWk",
+        "title": "Aadha Bhara Tanker Truck Zyada Khatarnak Kyun Hota Hai? 😱🚛",
+        "at": "2026-12-26T17:47:48.836Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Asset Shell Swap/Morph\": Use white particle glow transition to swap vehicle model texture and liquid color instantly."
+    },
+    "judged": "19xnwcj"
+  },
+  {
     "id": "cutaway-mechanical-assembly",
     "name": "Exploded Mechanical Process View",
     "when": "When describing internal machine mechanisms",
@@ -14,14 +140,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "ExplodedView",
-        "CutawayReveal",
-        "ExplodedAssembly"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Exploded Mechanical Process View\": Make outer hull semi-transparent while highlighting internal components like screw conveyors and hydraulic jacks."
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "hud-technical-callout",
@@ -38,8 +160,10 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A figure piece in remotion/src/three/ that does \"Tech Overlay Measurement Graphics\": Draw neon cyan callout lines pointing to model features with animated dimension numbers."
+      "have": [
+        "HudCallout"
+      ],
+      "lack": null
     },
     "judged": "begmbk"
   },
@@ -58,8 +182,10 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Split Screen Surface Cutaway\": Top half shows real aerial video; bottom half shows aligned 3D cross-section diagram moving synchronously."
+      "have": [
+        "SplitSection"
+      ],
+      "lack": null
     },
     "judged": "begmbk"
   },
@@ -83,7 +209,7 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "3d-cutaway-building-assembly",
@@ -105,7 +231,7 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "dimension-text-callout",
@@ -167,11 +293,12 @@
     ],
     "kit": {
       "have": [
-        "ForceArrows"
+        "ForceArrows",
+        "FlowArrows"
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "synced-3d-assembly",
@@ -190,11 +317,14 @@
     "kit": {
       "have": [
         "AssemblyFlyIn",
+        "ExplodedAssembly",
+        "CutawayAssembly",
+        "ExplodedStack3D",
         "moments on a spoken word"
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "technical-term-pin",
@@ -217,7 +347,7 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "counter-example-morph",
@@ -239,7 +369,7 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "cross-section-highlight",
@@ -261,7 +391,7 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "particle-stress-visualization",
@@ -283,7 +413,7 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   },
   {
     "id": "internal-cutaway-reveal",
@@ -305,50 +435,6 @@
       ],
       "lack": null
     },
-    "judged": "begmbk"
-  },
-  {
-    "id": "mechanical-evolution-timeline",
-    "name": "Chronological Mechanical Evolution",
-    "when": "when explaining historical technical progression",
-    "how": "Animate key historical iterations in sequence, morphing components sequentially.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx4iu9it0001l309hq99z2ql",
-        "youtubeId": "iiKzLDfxqDM",
-        "title": "How the Steering Wheel Was Invented 😱 (3D Animation) #shorts",
-        "at": "2026-12-04T14:50:41.041Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "EvolutionTimeline"
-      ],
-      "lack": null
-    },
-    "judged": "begmbk"
-  },
-  {
-    "id": "problem-highlighting-animation",
-    "name": "Visual Defect Staging",
-    "when": "when explaining why old technology failed",
-    "how": "Highlight friction or fluid leaks in bright colors before introducing solutions.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx4iu9it0001l309hq99z2ql",
-        "youtubeId": "iiKzLDfxqDM",
-        "title": "How the Steering Wheel Was Invented 😱 (3D Animation) #shorts",
-        "at": "2026-12-04T14:50:41.041Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "FaultHighlight"
-      ],
-      "lack": null
-    },
-    "judged": "begmbk"
+    "judged": "19xnwcj"
   }
 ]

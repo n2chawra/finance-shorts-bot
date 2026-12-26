@@ -1,5 +1,48 @@
 [
   {
+    "id": "practical-action-hook",
+    "name": "Action Hook",
+    "when": "opening statement describing physical action",
+    "how": "Perform the action directly in frame 1 without delay.",
+    "area": "hook",
+    "from": [
+      {
+        "studyId": "cmy4bnzsc000bju096ltrfri1",
+        "youtubeId": "dRHvYD-re0U",
+        "title": "Does Gum Stay In Your Stomach For 7 Years? 😱",
+        "at": "2026-12-26T17:48:43.857Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "camera zoom punch",
+        "moments on a spoken word"
+      ],
+      "lack": null
+    },
+    "judged": "19xnwcj"
+  },
+  {
+    "id": "zoom-through-body-transition",
+    "name": "Body Zoom Transition",
+    "when": "transitioning from real person to internal anatomy",
+    "how": "Push camera rapidly into chest area while wiping into 3D camera path.",
+    "area": "transition",
+    "from": [
+      {
+        "studyId": "cmy4bnzsc000bju096ltrfri1",
+        "youtubeId": "dRHvYD-re0U",
+        "title": "Does Gum Stay In Your Stomach For 7 Years? 😱",
+        "at": "2026-12-26T17:48:43.857Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A transition piece in remotion/src/three/ that does \"Body Zoom Transition\": Push camera rapidly into chest area while wiping into 3D camera path."
+    },
+    "judged": "19xnwcj"
+  },
+  {
     "id": "dashed-outline-highlight",
     "name": "Dashed Outline Structural Highlight",
     "when": "when naming specific anatomical components",
@@ -14,8 +57,10 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Dashed Outline Structural Highlight\": Animate a neon dashed outline stroke around target 3D sub-mesh over 0.3s."
+      "have": [
+        "DashedOutline"
+      ],
+      "lack": null
     },
     "judged": "begmbk"
   },
@@ -34,8 +79,10 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Energy Signal Conversion Visual\": Spawn procedural electric arc lines popping along swaying hair tips upon movement."
+      "have": [
+        "EnergyArcs"
+      ],
+      "lack": null
     },
     "judged": "begmbk"
   },
@@ -54,8 +101,10 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A camera piece in remotion/src/three/ that does \"Anatomical Macro Zoom-Through\": Push camera rapidly forward through tissue layer into close-up cellular view."
+      "have": [
+        "MacroZoomThrough"
+      ],
+      "lack": null
     },
     "judged": "begmbk"
   }
