@@ -16,6 +16,10 @@
 // - `Pilgrim`: a `Person` with a shawl over the shoulders.
 // - `FineRain`: thin, short, faint rain streaks in a box round the camera, thinned out right in front of the lens
 //   (the valley's rain reads as bars close up); its drops keep the same size on screen at any drawing scale.
+// - `StormSky`: a dark storm sky (low cloud banks over a deep blue-black) inside the stage's sky, flaring on a `flash`.
+// - `DebrisFront`: the flood's leading edge drawn as a churning roll of brown mud and foam with rocks tumbling in its lip,
+//   along a front line given as a function (it covers the flat water's sheer edge in close shots).
+// - `Pilgrim` takes `kind` ("man": a woollen cap; "woman": a long sari skirt and the shawl drawn up over the head).
 // Pure functions of their props and the frame (no clocks, no Math.random; seeded random only); no figure is typed here.
 import { useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo, useRef } from "react";
@@ -26,6 +30,7 @@ import type { V3 } from "./stage";
 import type { PathKey } from "./jamnagar";
 import { KV, kedarStage } from "./kedarvalley";
 import { KT } from "./kedarnath";
+import { Boulder } from "./bhimshila";
 import { Person } from "./models";
 import { glowTexture } from "../core";
 
@@ -37,8 +42,8 @@ const R = (s: string) => random(`kset${s}`);
 
 /** the stage for the set: `night` 0 (morning sun) .. 1 (the night of the flood), `s` the scale the set is drawn at,
  * `flash` 0..1 a lightning flash, `look` the camera's target (stage units) for the shadow box */
-export const KedarWorld: React.FC<{ f: number; look: V3; night?: number; s?: number; flash?: number; shadowBox?: number; children: React.ReactNode }> = ({
-  f, look, night = 0, s = KV.S, flash = 0, shadowBox = 12, children,
+export const KedarWorld: React.FC<{ f: number; look: V3; night?: number; s?: number; flash?: number; shadowBox?: number; focus?: V3 | null; bokeh?: number; children: React.ReactNode }> = ({
+  f, look, night = 0, s = KV.S, flash = 0, shadowBox = 12, focus = null, bokeh = 5, children,
 }) => {
   const st = kedarStage(night);
   const fs = s / KV.S;
@@ -46,11 +51,14 @@ export const KedarWorld: React.FC<{ f: number; look: V3; night?: number; s?: num
   // valley's own stage so the brown flood, the grey stone and the rock read on a phone; a flash lifts it, never whites out
   const n = clamp01(night);
   const exposure = st.exposure * (1 + 0.75 * n) * (1 + 0.7 * clamp01(flash));
-  const grade = n > 0.5 ? { base: "night" as const, warmth: -0.07, saturation: 1.18, contrast: 0.36, lift: 0.004, gain: 1.04 } : st.grade;
+  const grade = n > 0.5 ? { base: "night" as const, warmth: -0.03, saturation: 1.22, contrast: 0.36, lift: 0.004, gain: 1.04 } : st.grade;
   return (
     <Freeze frame={f}>
       <DayStage sun={st.sun} fog={{ near: st.fog.near * fs, far: Math.min(590, st.fog.far * fs) }} fogColor={st.fogColor} grade={grade}
-        shadowBox={shadowBox} shadowAt={look} quality="fast" softShadows={0} exposure={exposure}>
+        shadowBox={shadowBox} shadowAt={look} quality="fast" softShadows={0} exposure={exposure} focus={focus} bokeh={bokeh}>
+        {/* a moon through the storm: the valley's night dims every light it finds to 0.14, so this one is set 7x */}
+        {n > 0.5 ? <directionalLight position={[30, 60, 40]} intensity={5} color="#d2d9ff" /> : null}
+        {n > 0.5 ? <StormSky flash={flash} /> : null}
         {children}
       </DayStage>
     </Freeze>
@@ -359,11 +367,15 @@ export const ChipScar: React.FC<{ at: V3; yaw?: number; f: number; hit: number; 
 // ---- a pilgrim ------------------------------------------------------------------------------------------------------
 
 /** a `Person` (feet at `feet`, facing +x turned by `yaw`, hands to `hands`) with a woollen shawl over the shoulders */
-export const Pilgrim: React.FC<React.ComponentProps<typeof Person> & { shawl?: string }> = ({ shawl = "#8a2b2b", ...p }) => {
+export const Pilgrim: React.FC<React.ComponentProps<typeof Person> & { shawl?: string; kind?: "man" | "woman"; sari?: string; cap?: string }> = ({ shawl = "#8a2b2b", kind, sari = "#b0306a", cap = "#3b4a5a", ...p }) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: shawl, roughness: 0.95, side: THREE.DoubleSide }), [shawl]);
+  const sariMat = useMemo(() => new THREE.MeshStandardMaterial({ color: sari, roughness: 0.8, side: THREE.DoubleSide }), [sari]);
+  const border = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d9a93a", roughness: 0.5, metalness: 0.3 }), []);
+  const capMat = useMemo(() => new THREE.MeshStandardMaterial({ color: cap, roughness: 1 }), [cap]);
   const lean = p.lean ?? 0.1, crouch = p.crouch ?? 0;
   const hipY = 0.93 - crouch * 0.12;
   const c: V3 = [Math.sin(lean) * 0.4, hipY + Math.cos(lean) * 0.4, 0];
+  const head: V3 = [Math.sin(lean) * 0.56 + Math.sin(lean * 0.6) * 0.16, hipY + Math.cos(lean) * 0.56 + Math.cos(lean * 0.6) * 0.16, 0];
   return (
     <group>
       <Person {...p} />
@@ -372,6 +384,22 @@ export const Pilgrim: React.FC<React.ComponentProps<typeof Person> & { shawl?: s
           <mesh material={mat} castShadow position={[0, 0.02, 0]}><cylinderGeometry args={[0.235, 0.27, 0.34, 24, 1, true, Math.PI * 0.62, Math.PI * 1.76]} /></mesh>
           <mesh material={mat} castShadow position={[0, 0.2, 0]} scale={[1, 0.32, 1]}><sphereGeometry args={[0.235, 20, 8, 0, TAU, 0, Math.PI / 2]} /></mesh>
         </group>
+        {kind === "woman" ? (
+          <>
+            {/* a sari skirt to the ankles with a gold border, and the shawl drawn up over her head */}
+            <mesh material={sariMat} castShadow position={[0, hipY * 0.5 + 0.02, 0]}><cylinderGeometry args={[0.2, 0.31, hipY - 0.02, 24, 1, true]} /></mesh>
+            <mesh material={border} position={[0, 0.07, 0]}><cylinderGeometry args={[0.312, 0.315, 0.06, 24, 1, true]} /></mesh>
+            <group position={head} rotation-z={-lean}>
+              <mesh material={mat} castShadow position={[-0.012, 0.012, 0]} scale={[1, 1.14, 1]}><sphereGeometry args={[0.132, 24, 14, Math.PI * 1.28, Math.PI * 1.44, 0, Math.PI * 0.64]} /></mesh>
+            </group>
+          </>
+        ) : kind === "man" ? (
+          <group position={head} rotation-z={-lean}>
+            {/* a woollen Himachali-style cap with a band */}
+            <mesh material={capMat} castShadow position={[-0.01, 0.1, 0]}><cylinderGeometry args={[0.112, 0.122, 0.085, 20]} /></mesh>
+            <mesh material={border} position={[-0.01, 0.07, 0]}><cylinderGeometry args={[0.124, 0.124, 0.025, 20, 1, true]} /></mesh>
+          </group>
+        ) : null}
       </group>
     </group>
   );
@@ -411,6 +439,186 @@ export const FineRain: React.FC<{ t: number; k: number; scale: number; n?: numbe
   });
   if (count < 1) return null;
   return <instancedMesh ref={ref} args={[geo, mat, n]} frustumCulled={false} />;
+};
+
+// ---- the storm sky ----------------------------------------------------------------------------------------------------
+
+const stormTex = () => canvasTex("kset-storm", 1024, 512, (g) => {
+  const grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0, "#080c14"); grd.addColorStop(0.3, "#111826"); grd.addColorStop(0.45, "#1f2836");
+  grd.addColorStop(0.5, "#2b3341"); grd.addColorStop(0.53, "#1d1b19"); grd.addColorStop(1, "#14120f");
+  g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+  // cloud banks: soft lighter blobs in rows above the horizon, darker undersides
+  for (let i = 0; i < 260; i++) {
+    const x = R(`sk${i}`) * 1024, y = 60 + Math.pow(R(`sy${i}`), 0.7) * 190, r = 18 + R(`sr${i}`) * 70;
+    const c = g.createRadialGradient(x, y, 0, x, y, r);
+    const l = 40 + Math.floor(R(`sl${i}`) * 34);
+    c.addColorStop(0, `rgba(${l},${l + 6},${l + 16},0.5)`); c.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = c; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    g.fillStyle = "rgba(4,6,10,0.18)"; g.fillRect(x - r * 0.8, y + r * 0.35, r * 1.6, r * 0.3);
+  }
+});
+/** a dark storm sky inside the stage's own sky dome (radius `r` stage units round the origin): `flash` 0..1 lights its
+ * clouds as lightning strikes */
+export const StormSky: React.FC<{ flash?: number; r?: number }> = ({ flash = 0, r = 296 }) => {
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: stormTex(), side: THREE.BackSide, fog: false, toneMapped: false }), []);
+  const k = 1 + 2.4 * clamp01(flash);
+  mat.color.setRGB(k, k, k * 1.08);
+  return <mesh scale={r} material={mat}><sphereGeometry args={[1, 48, 32]} /></mesh>;
+};
+
+// ---- the debris front ------------------------------------------------------------------------------------------------
+
+const lumpGeo = (() => {
+  let g: THREE.BufferGeometry | null = null;
+  return () => {
+    if (g) return g;
+    const sp = new THREE.SphereGeometry(1, 18, 12);
+    const p = sp.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const k = 0.85 + 0.22 * (0.5 + 0.5 * Math.sin(x * 4.1 + y * 2.7) * Math.cos(z * 3.3 - y * 1.9));
+      p.setXYZ(i, x * k, y * k * 0.78, z * k);
+    }
+    sp.computeVertexNormals();
+    g = sp;
+    return g;
+  };
+})();
+/** streaks and swirls of mud, foam and grit for the churning front (grey, so the instance colour tints it) */
+const churnTex = () => {
+  const t = canvasTex("kset-churn", 512, 512, (g) => {
+    g.fillStyle = "#b8b8b8"; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 900; i++) {
+      const x = R(`cx${i}`) * 512, y = R(`cy${i}`) * 512, l = Math.floor(120 + R(`cl${i}`) * 135);
+      g.strokeStyle = `rgba(${l},${l},${l},0.55)`; g.lineWidth = 1 + R(`cw${i}`) * 5;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (R(`cq${i}`) - 0.5) * 60, y + 18, x + (R(`ce${i}`) - 0.5) * 90, y + 30 + R(`cf${i}`) * 50); g.stroke();
+    }
+    for (let i = 0; i < 400; i++) { const l = R(`gd${i}`) > 0.5 ? 60 : 230; g.fillStyle = `rgba(${l},${l},${l},0.6)`; g.fillRect(R(`gx${i}`) * 512, R(`gy${i}`) * 512, 2 + R(`gs${i}`) * 4, 2 + R(`gt${i}`) * 4); }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+};
+const FOAM = ["#8f877b", "#9c9387", "#a49b8c", "#857c70"].map((c) => new THREE.Color(c));
+/** the flood's leading edge as a churning roll: brown mud lumps that roll forward over and down the front, foam boiling
+ * on its top, spatters thrown ahead and rocks tumbling in the lip. The front runs across x from `x0` to `x1` (metres)
+ * at z = `zAt(x)`, moving toward +z; `groundAt(x, z)` the ground under it; `h` its height (metres); `k` 0..1 how present;
+ * `rocks` how many tumble in it; `seed` */
+export const DebrisFront: React.FC<{ f: number; x0: number; x1: number; zAt: (x: number) => number; groundAt: (x: number, z: number) => number; topAt?: (x: number) => number; h?: number; k?: number; rocks?: number; seed?: string; step?: number }> = ({
+  f, x0, x1, zAt, groundAt, topAt, h = 3, k = 1, rocks = 6, seed = "df", step,
+}) => {
+  const sp = step ?? h * 0.55;
+  const n = Math.max(2, Math.ceil((x1 - x0) / sp));
+  const ROWS = 4, total = n * ROWS;
+  const mats = useMemo(() => ({
+    foam: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.9, map: churnTex(), bumpMap: churnTex(), bumpScale: 2.2 }),
+    drop: new THREE.MeshStandardMaterial({ color: "#5d4a36", roughness: 0.5 }),
+  }), []);
+  const DROPS = n * 4;
+  const NV = 16, NX = Math.max(8, Math.ceil((x1 - x0) / (h * 0.35)));
+  const lip = useMemo(() => {
+    const g = new THREE.PlaneGeometry(1, 1, NX, NV);
+    const t = churnTex().clone(); t.needsUpdate = true; t.repeat.set(Math.max(2, (x1 - x0) / (h * 3)), 1.5);
+    const mat = new THREE.MeshStandardMaterial({ color: "#4f4234", roughness: 0.42, metalness: 0, envMapIntensity: 0.5, map: t, bumpMap: t, bumpScale: 2.5, side: THREE.DoubleSide });
+    const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+    return { g, m, t };
+  }, [NX, x0, x1, h]);
+  const meshes = useMemo(() => {
+    const geo = lumpGeo();
+    const mk = (mat: THREE.Material, count: number, colors: boolean) => {
+      const im = new THREE.InstancedMesh(geo, mat, count);
+      if (colors) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3);
+      im.frustumCulled = false;
+      return im;
+    };
+    const foam = mk(mats.foam, total, true), drop = mk(mats.drop, DROPS, false);
+    return { foam, drop };
+  }, [mats, total, DROPS]);
+  // the lip: a sheet whose profile runs from the flat water on top, over a round nose and down to the ground at the
+  // front; it heaves and its streaks roll forward over the nose
+  useLayoutEffect(() => {
+    const pos = lip.g.attributes.position as THREE.BufferAttribute;
+    const kk = clamp01(k);
+    for (let j = 0; j <= NV; j++) {
+      const v = j / NV;
+      let dz: number, dy: number;
+      if (v < 0.35) { dz = -2.4 * h + (v / 0.35) * 2 * h; dy = h; }
+      else { const a = ((v - 0.35) / 0.65) * Math.PI; dz = -0.4 * h + Math.sin(a) * h * 0.55; dy = h * 0.5 + Math.cos(a) * h * 0.5; }
+      for (let i = 0; i <= NX; i++) {
+        const x = x0 + ((x1 - x0) * i) / NX;
+        const zf = zAt(x);
+        // the lip spans the ground to the water's top behind it (or `h`)
+        const g0 = groundAt(x, zf), hh = topAt ? Math.max(h * 0.5, topAt(x) - g0 + h * 0.15) : h;
+        const heave = Math.sin(x * 0.35 + f * 0.21 + v * 5) * 0.5 + Math.sin(x * 0.83 - f * 0.13 + v * 9) * 0.3;
+        const bulge = (0.75 + 0.25 * Math.sin(x * 0.17 + 1.3)) * kk;
+        const sy = hh / h;
+        const z = zf + dz * bulge * Math.min(1.6, 0.6 + 0.4 * sy) + h * 0.12 * heave * Math.sin(v * Math.PI);
+        const y = g0 + dy * sy * (v < 0.35 ? 1 : bulge) + h * 0.1 * heave * (v > 0.2 ? 1 : 0.3);
+        pos.setXYZ(j * (NX + 1) + i, x, y, z);
+      }
+    }
+    pos.needsUpdate = true; lip.g.computeVertexNormals();
+    lip.t.offset.set(f * 0.004, -f * 0.02);
+  });
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
+    const kk = clamp01(k);
+    const { foam, drop } = meshes;
+    for (let r = 0; r < ROWS; r++) {
+      for (let i = 0; i < n; i++) {
+        const id = r * n + i, key = `${seed}${id}`;
+        const x = x0 + (i + 0.5 + (R(`dx${key}`) - 0.5) * 0.7 + (r % 2) * 0.5) * sp;
+        const zf = zAt(x);
+        // each lump rolls: from the back of the roll, up over its top and down onto the front edge, then again
+        const life = 26 + R(`dl${key}`) * 18;
+        const u = ((f + R(`dp${key}`) * life) % life) / life;
+        const back = h * (0.4 + 0.55 * r);
+        const z = zf - back * (1 - u) + h * 0.15 * u;
+        const g = groundAt(x, z);
+        const y = g + h * (0.3 + 0.35 * r + 0.5 * Math.sin(Math.PI * Math.min(1, u * 1.1))) * (0.85 + 0.3 * R(`dy${key}`));
+        const s = h * (0.42 + 0.3 * Math.sin(Math.PI * u) + 0.15 * R(`ds${key}`)) * (1 - 0.18 * r) * kk;
+        e.set(u * 3 + R(`da${key}`) * 0.6, R(`db${key}`) * 0.5, 0);
+        q.setFromEuler(e); sc.set(s * 1.9, s * 0.62, s * 1.4); ps.set(x, y, z);
+        // foam boiling over the top of the lump, a little behind its crest
+        const fs = s * (0.6 + 0.35 * Math.sin(Math.PI * ((u + 0.3) % 1)));
+        ps.set(x + (R(`fx${key}`) - 0.5) * sp * 0.6, (topAt ? Math.max(groundAt(x, zf) + h * 0.5, topAt(x) + h * 0.12) : groundAt(x, zf) + h) - h * 0.08 * r + 0.12 * h * Math.sin(Math.PI * u), zf - h * (0.15 + 0.45 * r) - h * 0.3 * (1 - u));
+        e.set(f * 0.05 + R(`fa${key}`) * 6, R(`fb${key}`) * 6, 0); q.setFromEuler(e); sc.set(fs * 1.4, fs * 0.3, fs * 1.1);
+        m.compose(ps, q, sc); foam.setMatrixAt(id, m); foam.setColorAt(id, FOAM[Math.floor(R(`fc${key}`) * FOAM.length)]!);
+      }
+    }
+    // spatters of mud thrown up and ahead of the edge on arcs
+    for (let j = 0; j < DROPS; j++) {
+      const key = `${seed}d${j}`;
+      const x = x0 + R(`px${key}`) * (x1 - x0), zf = zAt(x);
+      const life = 14 + R(`pl${key}`) * 12, u = ((f + R(`pp${key}`) * life) % life) / life;
+      const vz = h * (0.6 + R(`pv${key}`) * 0.9), vy = h * (0.9 + R(`pw${key}`) * 0.8);
+      const z = zf + vz * u, y = groundAt(x, z) + h * 0.6 + vy * u - vy * 1.4 * u * u;
+      const s = h * 0.07 * (0.6 + R(`ps${key}`)) * (1 - u * 0.6) * kk;
+      ps.set(x, y, z); sc.set(s, s, s); q.identity(); m.compose(ps, q, sc); drop.setMatrixAt(j, m);
+    }
+    foam.instanceMatrix.needsUpdate = true; drop.instanceMatrix.needsUpdate = true;
+    if (foam.instanceColor) foam.instanceColor.needsUpdate = true;
+  });
+  return (
+    <group>
+      <primitive object={lip.m} />
+      <primitive object={meshes.foam} />
+      <primitive object={meshes.drop} />
+      {/* rocks tumbling end over end in the lip */}
+      {Array.from({ length: rocks }, (_, i) => {
+        const key = `${seed}r${i}`;
+        const x = x0 + (i + 0.5 + (R(`rx${key}`) - 0.5) * 0.6) * ((x1 - x0) / rocks);
+        const z = zAt(x) - h * 0.2 * R(`rz${key}`);
+        const sz = h * (0.35 + 0.45 * R(`rs${key}`));
+        const y = groundAt(x, z) + h * 0.55 + 0.25 * h * Math.abs(Math.sin(f * 0.13 + i));
+        return (
+          <group key={i} position={[x, y, z]} rotation-x={f * (0.12 + 0.06 * R(`rr${key}`)) + i} rotation-y={R(`ry${key}`) * 6} scale={clamp01(k)}>
+            <Boulder seed={key} size={sz} wet={1} mud={sz * 0.35} />
+          </group>
+        );
+      })}
+    </group>
+  );
 };
 
 export default {};

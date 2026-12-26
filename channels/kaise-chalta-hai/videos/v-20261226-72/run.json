@@ -1,0 +1,304 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:40:32.604584+00:00",
+    "finishedAt": "2026-12-25T18:40:32.604584+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: lane=famous keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:43:32.170653+00:00",
+    "finishedAt": "2026-12-25T18:43:32.170653+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: lane=famous keeps fewer viewers on this channel; anchor it to a famous place or a bigger map change if you can"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:45:05.178171+00:00",
+    "finishedAt": "2026-12-25T18:45:05.178171+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 0 questions in about 30 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:47:26.122812+00:00",
+    "finishedAt": "2026-12-25T18:47:26.122812+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 0 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: 0 questions in about 34 s of speech; at least 1 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:47:35.491975+00:00",
+    "finishedAt": "2026-12-25T18:47:35.491975+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:47:53.697672+00:00",
+    "finishedAt": "2026-12-25T18:47:53.697672+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:48:00.626130+00:00",
+    "finishedAt": "2026-12-25T18:48:00.626130+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:48:30.649595+00:00",
+    "finishedAt": "2026-12-25T18:48:30.649595+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-25T18:51:13.439345+00:00",
+    "finishedAt": "2026-12-25T18:51:13.439345+00:00",
+    "notes": [
+      "facts[1] (Year of the flash flood, 2013) has unit 'count', so it is formatted '2,013' (figures: fact2 = '2,013'): beat 'night' shows 'जून 2,013' in the captions and params.fig.year puts '2,013' on the date board. Set its unit to 'year' (renderer/engine/formatting.py: '2013', never '2,013') in script.json and the feed topic. The year itself is confirmed (Wikipedia 2013 North India floods; WSJ unreachable, widely reported 16-17 June 2013).",
+      "facts[0] (Altitude of Kedarnath, 3583 m): uttarakhandtourism.gov.in/destination/kedarnath now says 'located at an altitude of 3,580 m'. The figure is not used in any beat; drop it from facts (and the feed topic) or copy 3580 from the page."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:51:33.614709+00:00",
+    "finishedAt": "2026-12-25T18:51:33.614709+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T18:51:49.899036+00:00",
+    "finishedAt": "2026-12-25T18:51:49.899036+00:00",
+    "notes": [
+      "Re-review: fact2 now unit year, shown '2013' (night beat caption and date board), year confirmed (Wikipedia 2013 North India floods, flood of 16-17 June 2013); fact1 3580 m matches uttarakhandtourism.gov.in/destination/kedarnath ('altitude of 3,580 m'), unused on screen. Slabs confirmed on Uttarakhand Tourism; rock-as-barrier and both-sides flow on Wikipedia (citing WSJ) and multiple outlets; Bhim Shila worship in Daily Jagran/Boldsky/LatestLY; no toll, no miracle claim, disclaimer present. Notes: 'उस रात' (the deadliest surge was the morning of 17 June) and the wall-hit order before the rock are dramatisation."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-25T19:43:54.906259+00:00",
+    "finishedAt": "2026-12-25T19:43:54.906259+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-25T19:44:08.754969+00:00",
+    "finishedAt": "2026-12-25T19:44:08.754969+00:00",
+    "notes": [
+      "Re-review after trims (split, night, hits, slabs, more, rock, payoff): wording only, no claim added or changed; facts unchanged (2013 shown '2013', 3580 m matches Uttarakhand Tourism); slabs, rock-as-barrier, both-sides flow and Bhim Shila worship confirmed as before; no toll, no miracle claim, disclaimer present. Notes: 'उस रात' and the wall-hit order before the rock are dramatisation."
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "failed",
+    "startedAt": "2026-12-25T21:36:54.491923+00:00",
+    "finishedAt": "2026-12-25T21:36:54.491923+00:00",
+    "notes": [
+      "Temple 7: shikhara too tall/slender, no canopy, no front gable, opened wall is a jumble not even slabs; Valley 5: flood is opaque beige sand with no debris, no split flow, no river, blurred mountains, void edge; Shila 6: box-shaped loaf with grooves, not an irregular boulder, blurred sindoor, faceted chips"
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "failed",
+    "startedAt": "2026-12-25T22:55:59.576456+00:00",
+    "finishedAt": "2026-12-25T22:55:59.576456+00:00",
+    "notes": [
+      "Temple 8: shikhara still tall/narrow, Nandi a lump in wide views; Valley 6: houses are plain boxes with dot windows, flood reads as striped field not moving water in wide views, smeared mountain textures, beige horizon edge; Shila 7: still a flat-topped block from front/side, black holes in close-up 2, pillow boulders"
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "failed",
+    "startedAt": "2026-12-25T23:30:02.813405+00:00",
+    "finishedAt": "2026-12-25T23:30:02.813405+00:00",
+    "notes": [
+      "Temple 8 (unchanged), Shila 8; Valley 7: horizontal banding artefact on every mountain face, flood reads as a flat brown field in the wide views, town a confetti pile with the temple lost in it, plain cream box in close-up 1"
+    ]
+  },
+  {
+    "agent": "models",
+    "status": "ok",
+    "startedAt": "2026-12-25T23:42:18.214397+00:00",
+    "finishedAt": "2026-12-25T23:42:18.214397+00:00",
+    "notes": [
+      "ModelTemple 8, ModelValley 8, ModelShila 8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-25T23:52:44.887689+00:00",
+    "finishedAt": "2026-12-25T23:54:52.559013+00:00",
+    "notes": [
+      "fingerprint: 718349f669aa902f.f111b240da2f5c62",
+      "1.9 s with nothing new on screen in beat 'rock' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T00:08:12.867738+00:00",
+    "finishedAt": "2026-12-26T00:16:38.803869+00:00",
+    "notes": [
+      "fingerprint: 05e060b09709b858.664eb408de00cc9d",
+      "45 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T00:29:30.105191+00:00",
+    "finishedAt": "2026-12-26T00:38:04.181883+00:00",
+    "notes": [
+      "fingerprint: 05e060b09709b858.ef555c084f701289",
+      "45 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T00:50:12.685733+00:00",
+    "finishedAt": "2026-12-26T00:56:23.483165+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.f1f151f64a1e9bf8",
+      "3 of 10 stills are mostly empty background (at 0 s, 30 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T01:10:22.510746+00:00",
+    "finishedAt": "2026-12-26T01:15:33.856490+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.5e2e8149161b3b9d",
+      "2 of 10 stills are mostly empty background (at 30 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T01:20:51.405413+00:00",
+    "finishedAt": "2026-12-26T01:25:55.005708+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.a0e02ab59ed5db67",
+      "2 of 10 stills are mostly empty background (at 30 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T01:39:33.414187+00:00",
+    "finishedAt": "2026-12-26T01:45:50.882062+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.a970eaf209b2e07f",
+      "2 of 10 stills are mostly empty background (at 30 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T01:53:01.879871+00:00",
+    "finishedAt": "2026-12-26T02:01:48.586202+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.1140f4c038dcf9eb",
+      "45 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:12:43.036000+00:00",
+    "finishedAt": "2026-12-26T02:20:58.484160+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.495be0ffb39422e3",
+      "45 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:27:29.905482+00:00",
+    "finishedAt": "2026-12-26T02:35:57.704304+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.b4d22cf91c9c8425",
+      "45 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T02:45:42.607363+00:00",
+    "finishedAt": "2026-12-26T02:53:14.680442+00:00",
+    "notes": [
+      "fingerprint: b59287f97ed93320.7f0ad3a6b0aad138",
+      "45 s, forest/acoustic (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  }
+]
