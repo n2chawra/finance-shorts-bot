@@ -60,6 +60,11 @@ Seen again in v-20261225-11 (24 Dec, story editor, 6.1 before), Brazil past the 
 line's own causes went untold. Rewritten with them: Portugal's king pushed the line west and caught a coast Cabral hadn't
 reached yet; one crown over both left it unguarded; São Paulo's bandeirantes hunted captives and gold past it; and in
 1750 Spain signed it away on ownership by occupation.
+Seen again in v-20261226-11 (25 Dec, story editor, 5.7 before), the EU from 6 to 27 (maps_through_time): "Greece in
+{fact3}, Spain and Portugal in {fact4}." · "Austria, Finland and Sweden followed in {fact6}." · "Bulgaria and Romania in
+{fact9}, Croatia in {fact10}", and a hook ("Which countries started the EU?") that beat 2 answered at once. Rewritten as
+one hunt: "Britain wasn't the first to vote its way out of the EU. Who was?", each wave with its cause (France's veto,
+dictators gone, the Wall), and Greenland, dragged in by Denmark, leaving over its fish in 1985 as the answer.
 Think: for every step a map changes, ask what caused it, the named war, deal, person or place, and say that; the
 cause the viewer didn't expect (a war somewhere else) is usually the best line in the video.
 
@@ -93,6 +98,11 @@ the giants, Egypt, each one closed line with its distance, any two swappable, an
 and China keeps turning 12 s longer than anyone and still loses to Zimbabwe, the roundest. Rewritten as one push
 followed down the hill: most can't roll → the thinnest sledges past the biggest → because size doesn't roll → even a
 round square fails → who really rolls → the longest roller loses to the roundest.
+Seen again in v-20261226-12 (25 Dec, story editor, 6.1 before), every country poured into the Pacific: a roll call of
+continents ("Australia, India, then all of Africa and every country in Europe. Any room left?" · "By now the blue is running
+out... Will it fit?") with the same question asked twice and no reason. Rewritten as one fill: the moment it looks full
+("Surely it's full?"), the cause ("No. Most world maps cut the Pacific in half at their edges"), the computed leftover, and
+a payoff past the hook (Antarctica goes in too, still not full).
 Think: before writing, read the simulation's per-country results (turns, stop time, distance; `renderer/physics/sim.py`
 track) and ask what they reveal that nobody expected; build the middle on that cause, each line needing the one before,
 and never narrate a motion the run doesn't show.
