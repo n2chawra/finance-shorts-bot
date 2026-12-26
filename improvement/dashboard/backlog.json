@@ -1558,10 +1558,43 @@
       "id": "analytics-header-sub-truncated",
       "kind": "idea",
       "title": "Analytics: the header line is cut off on desktop ('every few hou…')",
-      "detail": "At 1440 px the subtitle truncates next to Open Page and the range switch, though there is room below. Let the range controls wrap under the subtitle, or shorten it, so the refresh note reads in full.",
+      "detail": "At 1440 px the subtitle truncates next to Open Page and the range switch, though there is room below. Let the range controls wrap under the subtitle, or shorten it, so the refresh note reads in full. Done: the subtitle is shorter ('Is the Page growing, and which Reels break out. Refreshed every few hours.') and fits at 1440 px; a desktop smoke test checks no ⓘ button appears.",
       "page": "analytics",
       "found": "2026-12-25",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-26",
+      "commit": "c66b660",
+      "lastTouched": {
+        "app/analytics/page.tsx": "2026-12-26"
+      }
+    },
+    {
+      "id": "smoke-calendar-social-404",
+      "kind": "bug",
+      "title": "Smoke: the Calendar page test failed on sample data (404s from /api/social)",
+      "detail": "Today's Calendar change shows image-post and Story pictures from /api/social/<id>, which has no GitHub Release on sample data, so the page logged two 404s and 'page /calendar loads cleanly' failed in both projects. That would have blocked every dashboard branch at Agent merge. The page test now serves a sample picture for /api/social as it does for /api/media.",
+      "page": "calendar",
+      "found": "2026-12-26",
+      "status": "done",
+      "done": "2026-12-26",
+      "commit": "c5723f9",
+      "lastTouched": {
+        "e2e/smoke.spec.ts": "2026-12-26"
+      }
+    },
+    {
+      "id": "calendar-one-shares",
+      "kind": "bug",
+      "title": "Calendar: a Reel with one share read '1 shares'",
+      "detail": "The day list's facts line always used plurals (plays, likes, comments, shares, reactions). A measured 1 now reads singular; a smoke test checks the page text.",
+      "page": "calendar",
+      "found": "2026-12-26",
+      "status": "done",
+      "done": "2026-12-26",
+      "commit": "d77b6d4",
+      "lastTouched": {
+        "app/calendar/page.tsx": "2026-12-26"
+      }
     }
   ]
 }

@@ -51,7 +51,7 @@ export default function AnalyticsPage() {
   const ranged = (tab === "overview" || tab === "audience") && w !== null;
   const link = d?.hasPage ? d.page?.link : null;
   const header = (
-    <PageHeader title="Analytics" sub="Is this channel's Page growing, and which Reels break out. Facebook's numbers refresh every few hours.">
+    <PageHeader title="Analytics" sub="Is the Page growing, and which Reels break out. Refreshed every few hours.">
       {link && <a href={link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-brand-text hover:underline">Open Page<ExternalLink aria-hidden className="size-3.5" /></a>}
       {ranged && <Segmented label="Range" value={range} onChange={setRange} options={RANGES.map((r) => ({ value: r, label: `${r} days` }))} />}
     </PageHeader>

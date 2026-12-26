@@ -1,0 +1,21 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-26",
+  "startedAt": "2026-12-26T16:31:50Z",
+  "finishedAt": "2026-12-26T16:49:36Z",
+  "summary": "Bug hunt on all five live channels. Made the smoke suite green again after today's Calendar change, fixed '1 shares' on the Calendar, and made the Analytics subtitle read in full on a desktop.",
+  "decision": "acted",
+  "why": "The Calendar page test failed on main (two 404s from /api/social on sample data), which would have blocked every dashboard merge; the other two are small bugs on pages the owner checks daily. tsc, lint, build and 150 smoke tests pass.",
+  "findings": [
+    {"title": "Smoke suite red on main after the Calendar change", "detail": "Fixed: the page test now serves a sample picture for /api/social like it does for /api/media."},
+    {"title": "Calendar said '1 shares'", "detail": "Fixed: a count of one reads singular."},
+    {"title": "Sweep: 140 page loads, 5 channels, desktop and phone", "detail": "No page errors, no overflow, no error screens. Live site healthy."}
+  ],
+  "changes": [
+    {"title": "Smoke: stub /api/social pictures", "detail": "e2e/smoke.spec.ts, commit c5723f9.", "branch": "agent/dashboard/2026-12-26"},
+    {"title": "Calendar: '1 share', not '1 shares'", "detail": "app/calendar/page.tsx plus a smoke test, commit d77b6d4.", "branch": "agent/dashboard/2026-12-26"},
+    {"title": "Analytics subtitle fits on a desktop", "detail": "app/analytics/page.tsx plus a desktop smoke test, commit c66b660.", "branch": "agent/dashboard/2026-12-26"}
+  ],
+  "nextCheck": "2026-12-27",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-26.md"}]
+}

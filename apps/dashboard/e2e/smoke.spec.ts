@@ -42,6 +42,8 @@ for (const [path, heading] of PAGES) {
     await signIn(page);
     // sample data has no rendered files behind /api/media (the Channels page's samples); serve a sample picture
     await page.route("**/api/media/**", (route) => route.fulfill({ path: "public/sample/myth_vs_fact/preview.png" }));
+    // nor GitHub Releases behind /api/social (the Calendar's image posts and Stories, 2026-12-26)
+    await page.route("**/api/social/**", (route) => route.fulfill({ path: "public/sample/myth_vs_fact/preview.png" }));
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(heading, { timeout: 30_000 });
     await page.waitForTimeout(1200);   // let entrance animations finish before the screenshot
@@ -1014,4 +1016,23 @@ test("no Analytics tab scrolls the whole page sideways, and a change that rounds
   await page.goto("/analytics#overview");
   await expect(page.getByText("Views by followers")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/−0(\.0+)?(?![.\d])/)).toHaveCount(0);
+});
+
+test("calendar counts read '1 share', never '1 shares'", async ({ page }) => {
+  // 2026-12-26: a Reel with one share read "1 shares"
+  await signIn(page);
+  await page.goto("/calendar");
+  await expect(page.getByTestId("next-up")).toBeVisible({ timeout: 30_000 });
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/(^|[^\d.,KM])1 (plays|likes|comments|shares|reactions)\b/);
+});
+
+test("analytics subtitle reads in full on a desktop", async ({ page }, info) => {
+  // 2026-12-25: "… refresh every few hou…" was cut off next to Open Page and the range switch
+  test.skip(info.project.name !== "desktop-light", "a phone keeps the ⓘ button by design");
+  await signIn(page);
+  await page.goto("/analytics");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Analytics/, { timeout: 30_000 });
+  await expect(page.getByText(/Refreshed every few hours/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show the full description" })).toHaveCount(0);
 });
