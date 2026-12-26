@@ -1,0 +1,86 @@
+{
+ "name": "How Your House Works",
+ "language": "en-us",
+ "voices": {
+  "shortsNarrator": "am_fenrir",
+  "longNarrators": [
+   "am_fenrir"
+  ],
+  "_why": "a plain, friendly US voice for US homeowners; no other channel's Shorts use it"
+ },
+ "currency": "USD",
+ "currencies": [
+  "USD"
+ ],
+ "numbers": "simple",
+ "disclaimer": "For education only. Animations are simplified illustrations, not to scale. Houses and local codes differ: for gas, electrical or structural work, call a licensed professional.",
+ "stories": "true",
+ "look": {
+  "cast": "studio",
+  "palettes": null,
+  "style": "an ordinary American house cut open like a dollhouse, flat 2D: rooms, walls, pipes, wires and the ground under it, with one thing followed through it in one bright color"
+ },
+ "uploadCategory": "27",
+ "note": "Facebook-only channel (owner, 2026-12-26), two Shorts a day. Drawn on the flat kit. Standard animator rule (7.5, at most 6 rounds). generator/pack.py reads this.",
+ "voiceSpeed": {
+  "_why": "about 180 words a minute (Kokoro speaks about 164 per unit of speed): clear for viewers over 35, never slow",
+  "short": 1.1
+ },
+ "length": {
+  "_why": "flat 2D explainers for Facebook: long enough for one full chain of cause and effect, short enough to be finished",
+  "short": [
+   45,
+   60
+  ]
+ },
+ "motion": {
+  "_why": "something always moves (water, current, air, the camera)",
+  "maxGapSec": 1.8
+ },
+ "sound": {
+  "_why": "a light bed far under the voice and small house sounds. Levels start from the other channels' measured ones; not measured on this channel yet",
+  "genres": [
+   "lofi",
+   "cinematic"
+  ],
+  "bedLevel": 0.2,
+  "duck": 0.8,
+  "sfx": [
+   "rush",
+   "whoosh",
+   "thud",
+   "pop",
+   "tick",
+   "glass",
+   "swell"
+  ],
+  "transitionSfx": "whoosh",
+  "sfxPerMinute": {
+   "short": 12
+  },
+  "preRevealDrop": {
+   "db": -20,
+   "sec": 2.0,
+   "shortSec": 0.4
+  }
+ },
+ "topics": {
+  "reelJudge": true,
+  "note": "Topic fit learns from our own Reels. Facets use the tech vocabulary: visible = the payoff moves on screen; users = who has it at home; scale = handheld for one part, room for the whole house; odd = frame 0 looks wrong or surprising.",
+  "facets": "tech",
+  "shownOnly": true,
+  "reach": true,
+  "demand": "gate",
+  "categoryWeight": 0.6,
+  "requireFacets": true,
+  "likes": true
+ },
+ "firstTenSince": "20261226",
+ "firstTenAnswerFrom": 1,
+ "firstTenNoQuestion": true,
+ "_firstTenSince": "First-ten-seconds gate from the first video. Statement hooks held better than Why/How questions on How Tech Works (75% vs 64% from 4 to 10 s), so the spoken hook is a statement; the title may still ask the question.",
+ "cadence": {
+  "videoEveryRun": true,
+  "_why": "owner, 2026-12-26: two Shorts a day, and every run makes its full number"
+ }
+}

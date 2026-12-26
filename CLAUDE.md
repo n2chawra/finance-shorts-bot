@@ -223,7 +223,7 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
 B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Owner's start times since 2026-12-26** (every Short ready by 09:00;
-the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45,
+the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, How Your House Works 23:15,
 geography 03:30. A channel's video run starts its lead before every Short slot it
 feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
 at 21:37. A new
@@ -284,7 +284,7 @@ US Pacific day (`FacebookPageDay`, 90 days back on the first reading), where its
 reading with a week-earlier count; none under about 100 followers) and each Reel's views by followers and by others (`workers/lib/facebook-page.ts`).
 Facebook refuses viewers' country, age, gender and traffic source; `facebook-probe.yml` with `audience` ticked asks again.
 
-**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`): `Channel.settings.facebookOnly` true. It launches from any setup
+**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.
 

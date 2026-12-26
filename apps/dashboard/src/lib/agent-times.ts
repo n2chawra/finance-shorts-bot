@@ -31,6 +31,7 @@ const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   "kaise-chalta-hai": { research: t("01:52", 1, 52), reviewer: t("22:07 Wed, Sat", 22, 7, [3, 6]) },
   // Facebook only: no reviewer (owner, 2026-12-24)
   "body-opened-up": { research: t("02:17", 2, 17) },
+  "how-your-house-works": { research: t("01:02", 1, 2) },
 };
 
 /** The channel's agent times: the shared agents' times plus its own; a channel not listed yet has no own routines here. */
