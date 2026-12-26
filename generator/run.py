@@ -32,7 +32,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from renderer import advice, craft, life, remotion, thumbs
@@ -191,7 +191,26 @@ def sample_long(root: Path = ROOT) -> bool:
         return False
 
 
-def state(root: Path = ROOT, fmt: str = "short") -> dict:
+RUN_HOURS = 16   # a run's marker older than this belongs to an earlier run (the longest run so far took 13 h)
+
+
+def run_started(slug: str) -> str:
+    """When this machine's video run began (ISO): written by its first `state`, read by the later ones.
+
+    Every routine run gets a fresh cloud machine, so a new run always starts from zero."""
+    f = Path(tempfile.gettempdir()) / f"video-run-{slug}.txt"
+    now = history.now()
+    try:
+        at = datetime.fromisoformat(f.read_text(encoding="utf-8").strip())
+        if timedelta(0) <= now - at < timedelta(hours=RUN_HOURS):
+            return at.isoformat()
+    except (OSError, ValueError, TypeError):
+        pass
+    f.write_text(now.isoformat(), encoding="utf-8")
+    return now.isoformat()
+
+
+def state(root: Path = ROOT, fmt: str = "short", since: str | None = None) -> dict:
     """What this run should do, plus everything the planner needs to pick a passing plan.
 
     `fmt` picks the pipeline: "short" is the nightly Shorts run, "long" is the Studio agent's
@@ -214,6 +233,10 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
     slots = (settings.get("slotDays") or settings.get("uploadTimes")) if fmt == "short" else None
     slot_today = history.slot_day(history.now().isoformat(), slots)
     made_today = sum(1 for e in entries if history.slot_day(e["created_at"], slots) == slot_today)
+    # a video run makes its full number of Shorts every time it starts, whatever the day already has (owner, 2026-12-26):
+    # `since` is the run's start, and only Shorts shipped after it count. Without it (spare and trend runs) the day counts
+    by_run = since is not None and fmt == "short"
+    made_run = sum(1 for e in entries if datetime.fromisoformat(e["created_at"]) >= datetime.fromisoformat(since)) if by_run else 0
     n_templates = len(TEMPLATES)
     room = n_templates < tw["maxTemplates"]
 
@@ -256,6 +279,9 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
             mode, why = "idle", f"this week's {per_week} long videos are made"
     elif full:
         mode, why = "idle", f"backlog {backlog} has reached the cap of {settings['backlogCap']}"
+    elif by_run:
+        mode = "video" if made_run < target else "idle"
+        why = f"this run has made {made_run} of its {target} Shorts; backlog {backlog} of {settings['backlogCap']}"
     elif made_today < target:
         mode, why = "video", f"{made_today} of {target} videos made today; backlog {backlog} of {settings['backlogCap']}"
     elif fmt == "short" and backlog < (floor := len(settings.get("uploadTimes") or []) // max(1, settings.get("shortEveryDays", 1))):
@@ -307,7 +333,8 @@ def state(root: Path = ROOT, fmt: str = "short") -> dict:
         # making a new channel's samples for its Launch review (same pipeline; ship marks the manifest)
         **({"sample": True} if sample else {}),
         "backlog_cap": long_cap if fmt == "long" else settings["backlogCap"],
-        "videos_today": made_today, "daily_target": target,
+        **({"videos_this_run": made_run} if by_run else {"videos_today": made_today}), "daily_target": target,
+        "to_make": max(1, target - (made_run if by_run else made_today)) if mode == "video" else 0,
         # Shorts planned in this run and not shipped yet: start a second one only while made + in work < target
         "in_work": [e["id"] for e in ahead],
         "videos_this_week": made_week, "weekly_target": per_week,
@@ -1609,7 +1636,9 @@ def _pop_channel(argv: list[str]) -> tuple[list[str], str | None]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="generator.run", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("state").add_argument("--format", choices=("short", "long"), default="short")
+    p = sub.add_parser("state")
+    p.add_argument("--format", choices=("short", "long"), default="short")
+    p.add_argument("--day", action="store_true", help="count the day's Shorts, not this run's (the spare and trend runs)")
     for name in ("check-plan", "number-check", "figures", "lint", "voice"):
         sub.add_parser(name).add_argument("id")
     p = sub.add_parser("record")
@@ -1689,7 +1718,7 @@ def main(argv: list[str] | None = None) -> int:
 def _run(a: argparse.Namespace) -> int:
     try:
         if a.cmd == "state":
-            print(json.dumps(state(fmt=a.format), indent=2, ensure_ascii=False))
+            print(json.dumps(state(fmt=a.format, since=None if a.day or a.format == "long" else run_started(channels.current())), indent=2, ensure_ascii=False))
             return 0
         if a.cmd == "figures":
             print(json.dumps(figures(a.id), indent=2, ensure_ascii=False))

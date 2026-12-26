@@ -10,7 +10,7 @@ Keep it lean: it shares a Pro-plan usage window with other routines.
 
 ## 0. Is this channel live? (first, before anything else)
 
-Run `python -m generator.run state --channel <channel>` with the channel this run's prompt names (no channel
+Run `python -m generator.run state --day --channel <channel>` (`--day`: count the day's Shorts) with the channel this run's prompt names (no channel
 named: `python -m generator.run state`). If the answer has a `stop` field (`"channel deleted"` or
 `"no channel"`), follow the rule at the top of `generator/prompts/routine.md`: disable this routine with
 `update_trigger` (`enabled: false`) if you have the scheduled-task tools, otherwise just end; write nothing else.

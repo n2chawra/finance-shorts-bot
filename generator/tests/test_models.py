@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from generator import animation, models, pack, run
+from generator import animation, history, models, pack, run
 
 from .test_animator import put, report, short, with_strips
 
@@ -20,7 +20,7 @@ def strict(root: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return root
 
 
-def scored(*scores: int, **over) -> dict:
+def scored(*scores: float, **over) -> dict:
     return report(beats=[{"id": b, "score": s, "problems": [], "changed": ""} for b, s in zip(("hook", "outro"), scores)], **over)
 
 
@@ -34,6 +34,32 @@ def test_no_round_limit_until_the_score_is_above_seven(strict: Path) -> None:
     (d / "animation.json").write_text(json.dumps(scored(7, 8, rounds=9)))
     run.record(NEW, "animator", True, [], strict)
     assert animation.must_beat(OLD, strict) is None                      # made before the rule: as before
+
+
+def test_from_the_cutoff_the_floor_is_enough(strict: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from datetime import datetime
+    was = pack.load
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=strict: {**(p := was(slug, root)),
+        "animation": {**p["animation"], "cutoff": "06:00", "floor": 6.5}})
+    clock = lambda t: monkeypatch.setattr(history, "now", lambda: datetime.fromisoformat(f"2026-12-27T{t}:00+05:30"))  # noqa: E731
+    d = short(strict, NEW)
+    with_strips(d)
+    (d / "animation.json").write_text(json.dumps(scored(6.5, 6.5, rounds=9)))
+    for early in ("05:59", "21:45", "00:30"):                             # the night before the cutoff: still above 7
+        clock(early)
+        with pytest.raises(ValueError, match="must be above 7"):
+            run.record(NEW, "animator", True, [], strict)
+    clock("06:00")
+    assert "must be above" in animation.below(scored(6, 6.5), 7, strict)  # under the floor it goes on
+    run.record(NEW, "animator", True, [], strict)
+    assert animation.manifest_entry(scored(6.5, 6.5), root=strict)["score"] == 6.5
+
+
+def test_halves_are_scores_and_count_in_full(strict: Path) -> None:
+    assert animation.validate(scored(7.5, 7), ["hook", "outro"]) == []
+    assert animation.mean(scored(7.5, 7)) == 7.25 and animation.below(scored(7.5, 7), 7, strict) == ""
+    for bad in (7.3, 0.5, 10.5, True):
+        assert any("hook: `score`" in p for p in animation.validate(scored(bad, 7), ["hook", "outro"]))
 
 
 def test_stuck_rounds_are_told_to_rebuild_the_models(strict: Path) -> None:
@@ -107,3 +133,4 @@ def test_other_channels_and_older_shorts_are_unchanged(root: Path) -> None:
 def test_kaise_chalta_hai_has_both_rules() -> None:
     p = pack.load("kaise-chalta-hai")
     assert p["animation"]["above"] == 7 and p["models"]["above"] == 7
+    assert (p["animation"]["cutoff"], p["animation"]["floor"]) == ("06:00", 6.5)

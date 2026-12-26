@@ -126,6 +126,34 @@ def test_video_runs_stop_at_the_daily_target(root: Path, today: None) -> None:
     assert s["mode"] == "idle" and "3 videos are made" in s["reason"]   # template work is the improver's
 
 
+def test_every_run_makes_its_full_number_whatever_the_day_has(root: Path, today: None) -> None:
+    # owner, 2026-12-26: a run never says "today's count is done"
+    for i in range(3):
+        history.append(entry(i, days_ago=0.1), root)
+    start = (NOW - timedelta(days=0.05)).isoformat()
+    s = run.state(root, since=start)
+    assert s["mode"] == "video" and s["videos_this_run"] == 0 and s["to_make"] == 3 and "videos_today" not in s
+    history.append(entry(3, days_ago=0.02), root)
+    assert run.state(root, since=start)["to_make"] == 2
+    for i in (4, 5):
+        history.append(entry(i, days_ago=0.01), root)
+    s = run.state(root, since=start)
+    assert s["mode"] == "idle" and "this run has made 3 of its 3" in s["reason"]
+    settings(root, generationPaused=True)
+    assert run.state(root, since=start)["mode"] == "paused"
+
+
+def test_a_runs_start_is_kept_until_the_next_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(run.tempfile, "gettempdir", lambda: str(tmp_path))
+    at = lambda h: monkeypatch.setattr(history, "now", lambda: NOW + timedelta(hours=h))  # noqa: E731
+    at(0)
+    first = run.run_started("a")
+    at(12)
+    assert run.run_started("a") == first and run.run_started("b") != first
+    at(24)
+    assert run.run_started("a") != first
+
+
 def test_state_lists_experiment_instructions_for_the_next_video(root: Path) -> None:
     (root / "config" / "experiments.json").write_text(json.dumps({"experiments": [
         {"id": "x", "area": "hook", "status": "running", "share": 1.0, "prompt": {"on": "Open with the number."}},

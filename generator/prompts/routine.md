@@ -19,7 +19,7 @@ run the test suite, do not explore the codebase, and do not improve things you w
 
 **Channel paths (multi-channel layout, 2026-11-17).** Each channel's own files live in `channels/<channel>/`, where `<channel>` is the channel this run is for: the `CHANNEL` your prompt names. Pass `--channel <channel>` to every `python -m generator.run` command. Shared code, `config/settings.json` and `improvement/activity/` stay where they are. Every channel has `channels/<channel>/channel.json` (its language, voices, currency, numbers mode, disclaimer, true or fiction stories, look; `python -m generator.pack show <channel>`) and `channels/<channel>/prompts/recipe.md`, its champion recipe: where CLAUDE.md describes a recipe, topics or look, each channel follows its own recipe.md and pack; the hard rules (true facts or declared fiction, figures from code, uniqueness, voice only from the offline engines: Kokoro, and Indic Parler-TTS on the Hindi channels, owner 2026-12-09) bind every channel.
 
-**The spare run with many channels** (09:07, shared). When the prompt says "spare run" and names no channel: for every channel in `config/channels.json` with `status: "active"`, run `python -m generator.run state --channel <channel>`; skip any whose answer has a `stop` field (never disable the spare run for it); take the one in `mode: "video"` with the smallest `backlog` (ties: the first in the file) and do one run for it. If none is in `mode: "video"`, report "nothing to make up" and stop. One channel a spare run.
+**The spare run with many channels** (09:07, shared). When the prompt says "spare run" and names no channel: for every channel in `config/channels.json` with `status: "active"`, run `python -m generator.run state --day --channel <channel>` (`--day` counts the day's Shorts, not this run's); skip any whose answer has a `stop` field (never disable the spare run for it); take the one in `mode: "video"` with the smallest `backlog` (ties: the first in the file) and do one run for it. If none is in `mode: "video"`, report "nothing to make up" and stop. One channel a spare run.
 
 ## 0. Prepare
 
@@ -54,11 +54,16 @@ you already ended (the rule at the top of this page). Otherwise read `mode`:
 |---|---|
 | `paused` | Nothing. Report "generation is paused" and stop. |
 | `idle` | Only the editor step (section 8), then report the `reason` and stop. |
-| `video` | Make videos in a loop (section 1a), then the editor step (section 8). `videos_today` of `daily_target` are already made. |
+| `video` | Make videos in a loop (section 1a), then the editor step (section 8). `to_make` says how many this run still makes. |
 
 ## 1a. The video loop
 
-One run makes all of the day's missing videos, so the setup above happens once a day instead of
+**Every run makes its full `daily_target` of new Shorts** (owner, 2026-12-26: "routine should make its number of videos
+when run, not say that today's count is done"). What was made earlier today, by another run or for the same upload day,
+never counts: `state` counts only what this run shipped (`videos_this_run`). Never end a run because Shorts dated today
+already exist; only `paused`, a full backlog or the limits below stop it.
+
+One run makes all of its videos in one session, so the setup above happens once a day instead of
 once per video. **Two Shorts are worked on at once** (section 1b). For each video, do sections 2 to 7 (or the
 failure path), then run `python -m generator.run state --channel <channel>` again:
 
@@ -66,9 +71,9 @@ failure path), then run `python -m generator.run state --channel <channel>` agai
   run shipped one Short and left the second slot to the spare run "to keep the run lean": "Never do this mistake
   again, make second video"): never end the loop early to save time or quota, and never leave a shortfall for the
   spare run; only the limits below end it.
-- Otherwise the day's target is met: stop the loop.
+- Otherwise this run's Shorts are made: stop the loop.
 
-Limits per run: at most **`daily_target` shipped videos** (from `state`: 3 a day) and at
+Limits per run: at most **`daily_target` shipped videos** (from `state`) and at
 most **`daily_target` + 2 attempts** (shipped + failed). Stop
 when either is reached, even if the target isn't met; a later run makes up the rest.
 
@@ -85,7 +90,7 @@ each video; `state` already excludes recently used ones.
 ## 1b. Two Shorts at once: video 1 in front, video 2 in every wait (owner, 2026-12-23)
 
 Most of a Short's time is waiting: for a reviewer, the animator, the voice, a render. On 23 Dec Kaise Chalta Hai made
-its two Shorts strictly one after another and the day took 10 h 46 min. So whenever `daily_target` − `videos_today`
+its two Shorts strictly one after another and the day took 10 h 46 min. So whenever `to_make`
 is 2 or more, the run keeps **two videos in work**, never more:
 
 1. **Video 1 is the front video.** Plan it (section 2) and get its `check-plan` to `ok`. It always has first call on
@@ -115,7 +120,7 @@ is 2 or more, the run keeps **two videos in work**, never more:
    out of video 1's commit. Never `git add` anything of one video while the other's commit is being made, and never
    leave files staged: a kit commit (3c) is added and committed in one command.
 
-One video to make (`daily_target` − `videos_today` is 1): there is no second lane, but sections 3b-0 and 4 still run
+One video to make (`to_make` is 1): there is no second lane, but sections 3b-0 and 4 still run
 their steps side by side. A trend run and the spare run follow the same rule.
 
 Video runs never build or change templates: that is the improver agent's job (`agents/improver.md`).
@@ -373,7 +378,9 @@ code) and go to QA. A fresh animator per video; never skip it to save time. Anim
 **A channel whose `channel.json` has `animation.above`** (owner, 2026-12-22: "keep on fixing until rating is not above
 7"): there is no round limit, and `record` and `ship` refuse the Short until its score is above that number. If the
 animator returns before that, send the same one back. Never mark the video failed for its animation score, never drop
-it and never ship it at or under that number. The other video's steps go on in the waits as on every channel (section
+it and never ship it at or under that number, with one exception: where `animation` has `cutoff` and `floor` (owner,
+2026-12-26), a Short at or over `floor` is done from that IST time on; at the cutoff tell a working animator to record if
+its last mean is there. The other video's steps go on in the waits as on every channel (section
 1b; owner, 2026-12-23), and this video keeps first call on you and on the machine; if the usage window ends first, it
 does not ship.
 Its helpers (animator.md, "Rework beats side by side") each rework one beat at the same time; if it reports it cannot start

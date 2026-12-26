@@ -42,6 +42,8 @@ with the sound on: at each word, is that word on screen?
 
 ## 2. Score every beat, 1 to 10
 
+Halves are allowed (7.5), nothing finer.
+
 | Score | What it looks like |
 |---|---|
 | 9–10 | As good as the best videos the owner studied: every word you hear is something you see happen, every move eased and weighted, real-world motion that looks real, one clear focus. |
@@ -117,6 +119,10 @@ Judge each beat on all of these (each comes from an owner note or a studied vide
   rounds in a row gain under 0.3, cameras and timing are no longer the problem: rebuild the model or the place in the
   weakest beats with real parts and materials (routine.md section 3b-0, including its sheet and review), then animate
   it. The score stays honest: a beat gets 7 only by the anchors above, never to end the loop.
+- **The morning cutoff** (owner, 2026-12-26, after two Shorts took 12 hours): where `animation` also has `cutoff` and
+  `floor`, look at the clock before every round (`TZ=Asia/Kolkata date +%H:%M`). From `cutoff` on, a mean (less the
+  calibration) at or over `floor` is enough: record it with its real score at once and start no new round. Under `floor`,
+  keep going until it gets there. Never score up to reach either number.
 - **Rework beats side by side** (2026-12-22: one beat after another made this the longest step). When a round has two or
   more beats and you can start subagents, first make any change to a shared file yourself (a kit piece, `props.tsx`,
   `script.json`), then start one helper per beat, all in one message. Give each helper: the video id, the channel, its

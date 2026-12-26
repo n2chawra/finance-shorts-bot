@@ -23,6 +23,9 @@ records or ships a Short from `since` on whose score is not above it, however ma
 the owner's ratings from that day on correct the score (older ones judged a scale the animator no longer uses). Its
 report also carries `means`, the mean after each round; two rounds in a row that barely move it mean the models are
 the problem, and the message says to rebuild them.
+
+The morning cutoff (owner, 2026-12-26, after two Shorts took 12 h): `"cutoff": "06:00", "floor": 6.5` in the same rule.
+From that IST time until EVENING a Short at or over `floor` is done, with its real score; under it the rework goes on.
 """
 from __future__ import annotations
 
@@ -31,7 +34,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import pack
+from . import history, pack
 from .channels import cpath
 from .settings import ROOT
 
@@ -43,6 +46,8 @@ RECENT = 5          # the offset is the mean gap of the owner's last RECENT rati
 MAX_PUSH = 1.0      # at most this much of the offset raises the rework target (owner, 2026-12-16: "don't push the
                     # scoring so much that videos don't get created"); the dashboard score still takes the full offset
 
+
+EVENING = "21:00"   # a cutoff stops counting here: the next night's run starts after it
 
 STUCK = 0.3         # two rounds in a row that gain less than this: polishing no longer helps, rebuild the models
 
@@ -60,10 +65,18 @@ def must_beat(vid: str, root: Path = ROOT) -> float | None:
     return float(r["above"]) if r and m and m.group(1) >= str(r.get("since", "")) else None
 
 
+def past_cutoff(root: Path = ROOT) -> bool:
+    """Whether the channel's morning cutoff has passed: its `floor` is enough to ship from here."""
+    r = rule(root)
+    if not r.get("cutoff") or not _num(r.get("floor")):
+        return False
+    return str(r["cutoff"]) <= history.now().astimezone(history.IST).strftime("%H:%M") < EVENING
+
+
 def below(data: dict, above: float, root: Path = ROOT) -> str:
     """Why a Short held to `above` isn't done yet (empty: it is above it)."""
     m = mean(data) - offset(root)     # unrounded: 7.04 is above 7, 7.0 is not
-    if m > above:
+    if m > above or (past_cutoff(root) and m >= float(rule(root)["floor"])):
         return ""
     out = (f"the score is {m:.2f} and must be above {above:g} (owner, 2026-12-22): keep reworking the weakest beats; there is "
            f"no limit on rounds and it can't ship below that")
@@ -115,11 +128,11 @@ def validate(data: object, beats: list[str]) -> list[str]:
         else:
             seen.add(bid)
         score = b.get("score")
-        if isinstance(score, bool) or not isinstance(score, int) or not 1 <= score <= 10:
-            out.append(f"{name}: `score` must be a whole number from 1 to 10")
+        if not _score(score):
+            out.append(f"{name}: `score` must be a number from 1 to 10, in halves at most (7 or 7.5)")
         before = b.get("before")
-        if before is not None and (isinstance(before, bool) or not isinstance(before, int) or not 1 <= before <= 10):
-            out.append(f"{name}: `before` must be the beat's first score, a whole number from 1 to 10")
+        if before is not None and not _score(before):
+            out.append(f"{name}: `before` must be the beat's first score, from 1 to 10 in halves at most")
         probs = b.get("problems")
         if not isinstance(probs, list) or not all(isinstance(p, str) for p in probs):
             out.append(f"{name}: `problems` must be a list of strings (empty when none)")
@@ -159,6 +172,11 @@ def _num(x: object) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
+def _score(x: object) -> bool:
+    """A beat's score: 1 to 10, whole or a half (owner, 2026-12-26: an honest 7.5 was refused)."""
+    return _num(x) and 1 <= x <= 10 and float(x * 2).is_integer()   # type: ignore[operator]
+
+
 def offset(root: Path = ROOT) -> float:
     """How far the animator's means ran above the owner's ratings, on average over the last RECENT (0 if under)."""
     since = str(rule(root).get("ratedSince") or "")
@@ -184,8 +202,10 @@ def calibration_note(root: Path = ROOT) -> str:
         lines.append(f"  {r.get('video', '?')} ({r.get('date', '?')}): you said {float(r['animator']):g}, "
                      f"the owner said {float(r['owner']):g}: \"{r.get('words', '')}\"")
     if rule(root):
+        r = rule(root)
+        cut = f" (from {r['cutoff']} IST {r['floor']:g} is enough)" if r.get("cutoff") and _num(r.get("floor")) else ""
         lines.append(f"  this channel: no round limit; the mean less {offset(root):g} must be above {rule(root)['above']:g}, or the Short "
-                     f"can't ship. Score as the owner would: 7 is not given for removing faults")
+                     f"can't ship{cut}. Score as the owner would: 7 is not given for removing faults")
     elif off := offset(root):
         push = min(off, MAX_PUSH)
         lines.append(f"  you over-score by about {off:g}: score as the owner would. To stop reworking, your mean must reach "
@@ -205,7 +225,7 @@ def short_of_target(data: dict, root: Path = ROOT) -> str:
 
 
 def mean(data: dict) -> float:
-    scores = [int(b["score"]) for b in data.get("beats") or [] if isinstance(b, dict) and isinstance(b.get("score"), int)]
+    scores = [float(b["score"]) for b in data.get("beats") or [] if isinstance(b, dict) and _num(b.get("score"))]
     return sum(scores) / len(scores) if scores else 0.0
 
 
@@ -236,7 +256,7 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
 def manifest_entry(data: dict, vid: str | None = None, root: Path = ROOT) -> dict:
     """{score: mean rounded to 0.1, min, beats, reworked, rounds} of a valid report (the before/after pictures of the
     biggest gains were dropped on 2026-12-17: owner)."""
-    scores = [int(b["score"]) for b in data["beats"]]
+    scores = [b["score"] for b in data["beats"]]
     off = offset(root)
     raw = round(sum(scores) / len(scores), 1)
     entry = {"score": max(round(raw - off, 1), 1.0), "min": min(scores),

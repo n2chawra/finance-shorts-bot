@@ -225,7 +225,9 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
-B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. A channel's video run starts its lead before every Short slot it
+B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Owner's start times since 2026-12-26** (every Short ready by 09:00;
+the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, Naksha Bharat 03:07,
+geography 03:30. A channel's video run starts its lead before every Short slot it
 feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
 at 21:37. A new
 channel's routines come from `cd workers && npm run routines -- --add <slug>`; the Launch review refuses
@@ -389,6 +391,9 @@ Any step can go to `failed` (with reason). `failed` videos are never uploaded.
 
 ## Generation run (what each video routine does, `generator/prompts/routine.md`)
 
+**Every run makes its full number of Shorts** (owner, 2026-12-26): `state` counts what this run shipped (`run_started`), never what the
+day already has; only a pause or a full backlog stops it. The spare and trend runs pass `--day` to count the day.
+
 **Two Shorts at once** (owner, 2026-12-23; `routine.md` 1b): a run keeps two videos in work, video 1 in front and
 video 2 in every wait (reviewers, animator, voice, renders); video 1 ships first. `state.in_work` and `check-plan` count
 a plan in work as told (`generator/run.py` `in_work`), so the second plan obeys the variety rules against the first.
@@ -433,7 +438,8 @@ one builder per model.
    **Kaise Chalta Hai has no round limit** (owner, 2026-12-22; `channel.json` `animation.above`): the animator goes on until the
    score is above 7, and `record` and `ship` refuse the Short before that. Its models come first (`channel.json` `models`,
    `generator/models.py`, `generator/prompts/model_reviewer.md`): built with real detail, drawn from six sides and scored above 7
-   by a fresh reviewer before any still renders. A day may miss a slot for it.
+   by a fresh reviewer before any still renders. **From 06:00 IST a score of 6.5 is enough** (owner, 2026-12-26: `cutoff`, `floor`),
+   shipped with its real score, so the day's Shorts are ready by 09:00.
 7. **QA review (separate agent)** on the stills: contact sheet + audio levels + lessons. Rejects overlaps, cut-off or
    tiny text, empty scenes, unreadable contrast, a repeated lesson, length outside the settings. Every fix goes
    back to step 6. **Then the full render** (`render <id>`, mp4 + motion gate): it refuses until QA has passed the
