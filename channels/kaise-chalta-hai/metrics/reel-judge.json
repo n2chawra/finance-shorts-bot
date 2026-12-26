@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-26T15:45:37.223245+00:00",
+  "writtenAt": "2026-12-26T18:31:41.381829+00:00",
   "phase": "steady",
   "judged": 16,
   "passed": 6,
@@ -298,6 +298,16 @@
       "why": "3 of 4 passed 1,000 plays"
     },
     {
+      "id": "heritage",
+      "name": "Old monument and its secret",
+      "status": "proven",
+      "judged": 3,
+      "passed": 1,
+      "best": 5219,
+      "restUntil": null,
+      "why": "1 of 3 passed 1,000 plays"
+    },
+    {
       "id": "big_machine",
       "name": "Big machine or train at work",
       "status": "proven",
@@ -306,16 +316,6 @@
       "best": 4948,
       "restUntil": null,
       "why": "2 of 2 passed 1,000 plays"
-    },
-    {
-      "id": "heritage",
-      "name": "Old monument and its secret",
-      "status": "testing",
-      "judged": 3,
-      "passed": 1,
-      "best": 5219,
-      "restUntil": null,
-      "why": "1 of 3 passed 1,000 plays"
     },
     {
       "id": "film_myth",
@@ -376,11 +376,11 @@
       "new": 2
     },
     "made": {
-      "proven": 5,
-      "relative": 1,
-      "new": 8
+      "proven": 9,
+      "relative": 0,
+      "new": 5
     },
-    "due": "proven"
+    "due": "relative"
   },
   "next": [
     {
@@ -389,7 +389,7 @@
       "kind": "built_vs_nature",
       "kindName": "Huge structure against nature",
       "lane": "proven",
-      "score": 9.5,
+      "score": 9.47,
       "why": "3 of 4 passed 1,000 plays; reviewer 9/10: Giant cutter chewing rock with the sea pressing above: the Kolkata Metro river tunnel (48.7K) plus the borewell's digging (4.8K); keep the machine moving in frame 0"
     },
     {
@@ -398,7 +398,7 @@
       "kind": "built_vs_nature",
       "kindName": "Huge structure against nature",
       "lane": "proven",
-      "score": 8.92,
+      "score": 8.89,
       "why": "3 of 4 passed 1,000 plays; reviewer 6/10: A snow cutter chewing a wall taller than a truck moves in frame 0, kin of Vande Bharat in snow (2.7K); but the payoff is an unfinished tunnel inside rock, closer to calm Tehri (200) once the snow leaves"
     },
     {
@@ -407,7 +407,7 @@
       "kind": "built_vs_nature",
       "kindName": "Huge structure against nature",
       "lane": "proven",
-      "score": 7.92,
+      "score": 7.89,
       "why": "3 of 4 passed 1,000 plays; reviewer 7/10: A train over a gorge with no pillar below is huge and scary; Narmada bridge kin (71K), but nothing bursts or sinks, and calm Tehri stuck at 200"
     },
     {
@@ -416,7 +416,7 @@
       "kind": "big_machine",
       "kindName": "Big machine or train at work",
       "lane": "proven",
-      "score": 6.84,
+      "score": 6.81,
       "why": "2 of 2 passed 1,000 plays; reviewer 9/10: A whole cargo ship charging up a beach at full speed is huge, fast and looks impossible in frame 0; the borewell's sudden burst (4.9K) and the tide as the force, as in the Kolkata Metro river (48.7K)"
     },
     {
@@ -425,20 +425,28 @@
       "kind": "film_myth",
       "kindName": "What films get wrong",
       "lane": "new",
-      "score": 5.31,
+      "score": 5.28,
       "why": "0 of 2 passed 1,000 plays; reviewer 5/10: A fireball in frame 0 stops the thumb, but Goli ki awaaz (569) and Sholay (119) both stuck, and the real answer is petrol leaking out"
     },
     {
-      "feedId": "2026-12-24-pamban-lift-span",
-      "title": "Naya Pamban pul jahaz aate hi apna 72.5 metre ka hissa seedha upar kaise utha leta hai?",
-      "kind": "built_vs_nature",
-      "kindName": "Huge structure against nature",
-      "lane": "proven",
-      "score": 6.47,
-      "why": "3 of 4 passed 1,000 plays; reviewer 8/10: A whole rail span rising out of the sea for a ship looks impossible in one second; closest to the Narmada bridge pillar (71K), though calmer"
+      "feedId": "2026-12-25-golden-temple-roti-machine",
+      "title": "Golden Temple ke langar mein roz 50,000 se zyada log khaate hain: ek machine ghante mein hazaaron rotiyan kaise bana deti hai?",
+      "kind": "factory",
+      "kindName": "Factory or kitchen process",
+      "lane": "new",
+      "score": 5.53,
+      "why": "0 of 1 passed 1,000 plays; reviewer 5/10: A river of rotis and a place all India cares about; far more motion than the Amul packets (258), still a factory line with no danger"
     }
   ],
   "changes": [
+    {
+      "at": "2026-12-27",
+      "kind": "heritage",
+      "name": "Old monument and its secret",
+      "from": "testing",
+      "to": "proven",
+      "why": "1 of 3 passed 1,000 plays"
+    },
     {
       "at": "2026-12-26",
       "kind": "famous_building",
