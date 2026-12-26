@@ -40,6 +40,11 @@ itself on history ("When its prototype ancestor first hovered in nineteen sixty,
 thrust"), so the payoff's "the puffers sit at the very ends" arrived without a reason. Rewritten: that beat says the cost
 (every puff is air the lift nozzles never get), and the payoff follows from it (so they sit at the ends, where a small puff
 turns the whole jet). Ask: does the line before the payoff give the constraint the payoff answers, or a date?
+Also seen in v-20261226-21 (ASML tin drop hit twice, tech_icons, story editor 2026-12-26): the hook asked why every drop is
+shot twice, and the payoff only gave the rhythm ("Drop, flatten, flash: {fact3} times every second."), while the reason went
+untold (6.7). Rewritten: the aim beat gives the constraint (the big laser can't be focused as small as the drop, Laser Focus
+World on Cymer), and the payoff lands what the squash buys (about {fact5} times the light from every drop). Ask: when a machine
+does a step twice, what forces the first step, and what does it buy?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
@@ -61,3 +66,7 @@ bends in the middle."): 6.0. Rewritten: the hook names it at word 5 with an open
 never does"), and the payoff is the problem the hinge creates (live steam to a front engine that swings, solved by Union
 Pacific's ball joint in the pipe). Ask: once the obvious mechanism is shown, what new problem does it cause, and does the
 payoff solve that one?
+Also seen in v-20261226-22 (F-14 swing wings, machine_works, story editor 2026-12-26): after the computer and the actuators,
+the payoff was a record ("in all of NATO, no other jet swept its wings by computer alone"): 6.9. Rewritten: two actuators could
+drift out of step and roll the jet, so a hollow crossover shaft locks both wings together (Air & Space: it failed twice in thirty
+years). Ask: is the payoff a record about the machine, or the part that solves the problem the mechanism just created?

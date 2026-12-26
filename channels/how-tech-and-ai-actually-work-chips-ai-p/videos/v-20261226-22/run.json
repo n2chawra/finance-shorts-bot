@@ -1,0 +1,270 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-26T14:35:57.087108+00:00",
+    "finishedAt": "2026-12-26T14:35:57.087108+00:00",
+    "notes": [
+      "demand.views 43,000 is under 100,000: pick a reference video that shows real demand"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:36:07.257433+00:00",
+    "finishedAt": "2026-12-26T14:36:07.257433+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T14:41:19.934764+00:00",
+    "finishedAt": "2026-12-26T14:41:19.934764+00:00",
+    "notes": [
+      "voice.x contains a typed number; use a placeholder: 'The F-14 Tomcat swept its wings back with no pilot touching a lever.'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T14:41:33.154124+00:00",
+    "finishedAt": "2026-12-26T14:41:33.154124+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: 'F-14 Tomcat'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T14:41:39.122146+00:00",
+    "finishedAt": "2026-12-26T14:41:39.122146+00:00",
+    "notes": [
+      "beat 'loop'.params.things[1] contains a typed number; use a placeholder: '3D Tomcat on screen'",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T14:41:44.124992+00:00",
+    "finishedAt": "2026-12-26T14:41:44.124992+00:00",
+    "notes": [
+      "title mentions '14', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '14', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "description mentions '14', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "hashtags mentions '14', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact2}, {fact3}, {fact4}, {fact5}…) or drop it",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:41:52.345246+00:00",
+    "finishedAt": "2026-12-26T14:41:52.345246+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:41:53.270243+00:00",
+    "finishedAt": "2026-12-26T14:41:53.270243+00:00",
+    "notes": [
+      "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-26T14:44:54.505230+00:00",
+    "finishedAt": "2026-12-26T14:44:54.505230+00:00",
+    "notes": [
+      "facts[5] (2 count, 2026-12-26) is not one of the feed topic's facts; copy them exactly",
+      "facts[6] (30 count, 2026-12-26) is not one of the feed topic's facts; copy them exactly",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:45:01.133582+00:00",
+    "finishedAt": "2026-12-26T14:45:01.133582+00:00",
+    "notes": [
+      "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:45:35.389378+00:00",
+    "finishedAt": "2026-12-26T14:45:35.389378+00:00",
+    "notes": []
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:45:43.222802+00:00",
+    "finishedAt": "2026-12-26T14:45:43.222802+00:00",
+    "notes": [
+      "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T14:46:59.478337+00:00",
+    "finishedAt": "2026-12-26T14:46:59.478337+00:00",
+    "notes": [
+      "All 7 sourced facts (20/68 deg sweep, 64/38 ft span, 8 deg/s single actuator per wing, 2 crossover-shaft failures in 30 years, both crews landed) confirmed verbatim on the Air & Space/Smithsonian 'Swing Wings' page; SCADC altitude+Mach input, hollow crossover shaft, verify list (no 75-deg oversweep, no top speed) and disclaimer OK. Note: hook/dart lines ('no pilot touching a lever', 'no one in the cockpit picks the angle') describe the automatic mode; the source says the pilot could manually override, not stated in the video, acceptable simplification."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:02:08.234594+00:00",
+    "finishedAt": "2026-12-26T16:04:01.241206+00:00",
+    "notes": [
+      "fingerprint: 17c3d2d3b65276a1.b69ebca8a4621a29",
+      "1.9 s with nothing new on screen in beat 'who' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "the hook runs 5.4 s; keep it to 4 s or less",
+      "note: four shots in a row open medium (from 'why'): vary the shot size",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the promise starts at 14.8 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the turn starts at 48% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:09:34.164218+00:00",
+    "finishedAt": "2026-12-26T16:09:34.164218+00:00",
+    "notes": [
+      "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:09:52.848224+00:00",
+    "finishedAt": "2026-12-26T16:09:52.848224+00:00",
+    "notes": [
+      "hook: 'The F-fourteen Tomcat swept its wings back with no pilot.' says the jet flew with no pilot, which is false: the F-14 always had a pilot and a radar intercept officer aboard. The Smithsonian source says the SCADC swept the wings automatically and the pilot could override it. Fix with a short true line, e.g. 'The F-fourteen Tomcat swept its own wings back.' or '...with no pilot's hand on it.' All other lines and facts were confirmed in the earlier review."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:10:56.898349+00:00",
+    "finishedAt": "2026-12-26T16:10:56.898349+00:00",
+    "notes": [
+      "7 figures computed from inputs; 7 cross-checked against closed-form formulas.",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:13:12.397540+00:00",
+    "finishedAt": "2026-12-26T16:13:12.397540+00:00",
+    "notes": [
+      "Re-review of the changed hook 'The F-fourteen Tomcat swept its own wings back.': true, the Smithsonian 'Swing Wings' page says the SCADC swept the wings automatically. All 7 sourced facts (20/68 deg, 64/38 ft, 8 deg/s single actuator, 2 shaft failures in 30 years, crews landed), the verify list and the disclaimer were confirmed earlier and are unchanged. Note: the 'dart' line ('no one in the cockpit picks the angle') describes automatic mode; the pilot could override, an acceptable simplification."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-26T16:21:20.158744+00:00",
+    "finishedAt": "2026-12-26T16:25:11.815416+00:00",
+    "notes": [
+      "fingerprint: 6d692e0c8b1c53ba.220a85766a45541d",
+      "5 of 13 stills are mostly empty background (at 0 s, 10 s, 40 s, 55 s, 57 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'why'): vary the shot size",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the promise starts at 12.9 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T16:46:47.875054+00:00",
+    "finishedAt": "2026-12-26T16:53:41.853742+00:00",
+    "notes": [
+      "fingerprint: 6d692e0c8b1c53ba.18c2bb6f6c6ffead",
+      "57 s, ember/datahall (preview only)",
+      "note: four shots in a row open medium (from 'why'): vary the shot size",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the promise starts at 12.9 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:10:53.917939+00:00",
+    "finishedAt": "2026-12-26T18:10:53.917939+00:00",
+    "notes": [
+      "Six rounds, mean 6.0: hook reframed on the whole Tomcat with a protractor showing the sweep, sea slashes and big clouds fixed, carrier timing, board figures painted on, room furnished; x-ray close-ups (drives, payoff) and the speed beat still basic."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:11:15.008838+00:00",
+    "finishedAt": "2026-12-26T18:17:24.153634+00:00",
+    "notes": [
+      "fingerprint: c21fcd2f185b41ab.f32cfe782913ea7d",
+      "57 s, ember/datahall (preview only)",
+      "note: four shots in a row open medium (from 'why'): vary the shot size",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the promise starts at 12.9 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:19:13.962034+00:00",
+    "finishedAt": "2026-12-26T18:19:13.962034+00:00",
+    "notes": [
+      "Tomcat swing-wing Short, 57 s: every beat on the jet in a real place (sea, carrier deck, dusk sky, x-rayed wing box, living room); each line's event drawn (wings sweep on a protractor 20->68, span tape 64/38, actuator pushes, uneven wings roll the jet, shaft locks both wings, board 30 years / 2 failures, jet lands); loop runs back into frame 0; disclaimer in description; layout_problems empty; animator's ~6 scores match the stills.",
+      "[minor] 0:00-0:07 first_ten.on_screen names a '?' over the still pilot's hands, but no '?' shows before 0:12 (dart) and HANDS OFF leaves at ~0:04.4; the glowing protractor filling with the sweep carries the open thing instead. Frame 0 is the 3/4 sweep, not really a flash-forward of the payoff shot.",
+      "[minor] 0:51-0:52 broke: the camera's push onto the log board crops '30 years at sea' at the left edge, then the right edge, as it passes; the '2 shaft failures' reads at 0:51 but sits just above the captions.",
+      "[minor] drives (0:35), drift (0:39) and payoff (0:44) all open on the same straight-down medium view of the x-rayed wing box; the shaft itself is a thin line, its turn not visible (animator noted it).",
+      "[minor] the sea's white oval blobs and streaks read like snow or rain on a phone, not a sea surface; narrow (0:22) has 4 zooms in one beat; camera jumps flagged in dart 5.1 s, who 3.47 s, payoff 2.97 s.",
+      "[minor] audio mean -16.5 dB, about 1.5 dB above the -18 target (peak -1.0 dB fine).",
+      "fingerprint: c21fcd2f185b41ab.f32cfe782913ea7d"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-26T18:24:46.354072+00:00",
+    "finishedAt": "2026-12-26T19:06:56.815132+00:00",
+    "notes": [
+      "57 s, ember/datahall, peak -1.0 dB, mean -16.5 dB",
+      "note: four shots in a row open medium (from 'why'): vary the shot size",
+      "note: the payoff 'payoff' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: the promise starts at 12.9 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the turn starts at 46% of the video; between 50% and 85%"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-26T19:07:19.707141+00:00",
+    "finishedAt": "2026-12-26T19:07:19.707141+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

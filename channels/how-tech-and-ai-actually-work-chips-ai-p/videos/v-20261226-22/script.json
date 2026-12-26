@@ -1,0 +1,1089 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 38215,
+  "story": "machine_works",
+  "shape": "the-liftoff",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "G",
+    "bpm": 66,
+    "look": {
+      "stage": "street",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "challenge",
+  "cta": "Would you let a computer move your wings?",
+  "feed_id": "2026-12-25-f14-wings-sweep-themselves",
+  "flow": 1,
+  "narrator": "am_michael",
+  "facts": [
+    {
+      "label": "F-14 wing sweep, smallest angle, degrees",
+      "value": 20,
+      "unit": "count",
+      "as_of": "2026-12-25",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    },
+    {
+      "label": "F-14 wing sweep, largest angle in flight, degrees",
+      "value": 68,
+      "unit": "count",
+      "as_of": "2026-12-25",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    },
+    {
+      "label": "F-14 wingspan, wings spread, feet",
+      "value": 64,
+      "unit": "count",
+      "as_of": "2026-12-25",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    },
+    {
+      "label": "F-14 wingspan, wings swept, feet",
+      "value": 38,
+      "unit": "count",
+      "as_of": "2026-12-25",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    },
+    {
+      "label": "F-14 wing sweep rate, degrees per second",
+      "value": 8,
+      "unit": "count",
+      "as_of": "2026-12-25",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    },
+    {
+      "label": "F-14 crossover shaft failures in Navy service",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2026-12-26",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    },
+    {
+      "label": "F-14 Navy operations covered by that record, years",
+      "value": 30,
+      "unit": "count",
+      "as_of": "2026-12-26",
+      "source": "Air & Space / Smithsonian",
+      "url": "https://www.smithsonianmag.com/air-space-magazine/swing-wings-9189621/",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "share": "That friend who quotes Top Gun has watched it happen without knowing who did it",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "words": "No *hands*",
+    "tag": "Tomcat",
+    "figure": "{fact2}",
+    "who": "none",
+    "angle": "secret",
+    "unique": "the Tomcat from above over the sea with its wings caught halfway through sweeping back and a glowing tape between its wingtips; the crowd's covers are air-show photos",
+    "pattern": "one jet from above mid-sweep, two words and one highlighted verdict word"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "The F-fourteen Tomcat swept its own wings back.",
+      "events": {
+        "tomcat": {
+          "word": "Tomcat"
+        },
+        "swept": {
+          "word": "swept"
+        },
+        "own": {
+          "word": "own"
+        },
+        "back": {
+          "word": "back"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close above an Tomcat flying over the open sea, its wings already sliding back from wide open"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hook0"
+          },
+          {
+            "at": "back",
+            "size": "close",
+            "on": "glove"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tomcat",
+            "what": "the wings slide faster, the protractor on the right glove grows with them and the TOMCAT tag writes on by the nose"
+          },
+          {
+            "at": "swept",
+            "what": "both wings swing further back in step, the arc lighting behind the wing"
+          },
+          {
+            "at": "own",
+            "what": "a 'HANDS OFF' tag lands on the canopy over the two still crew as the roots run deeper into the glove"
+          },
+          {
+            "at": "back",
+            "what": "the camera eases nearer the right glove as the wing keeps sliding"
+          }
+        ],
+        "things": [
+          "Tomcat",
+          "sweeping wings",
+          "wing glove",
+          "canopy with pilot",
+          "open sea"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian 'Swing Wings': the Tomcat's wings could sweep from 20 to 68 degrees; the wingspan shrinks from 64 to 38 feet; each wing driven by a single actuator at eight degrees a second; a computer used altitude and Mach number to set the angle; the only NATO aircraft with computer-controlled fully automatic sweep; the pilot could override it. Layout from Grumman drawings: fixed glove, outer panels pivoting near the glove edge, central wing box, twin tails and nacelles.",
+        "shows": "The Tomcat's wings slide back into their gloves while the crew sit still in the canopy under a HANDS OFF tag."
+      }
+    },
+    {
+      "id": "slide",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "Its wings just slide back into its body as it speeds up,",
+      "events": {
+        "wings": {
+          "word": "wings"
+        },
+        "slide": {
+          "word": "slide"
+        },
+        "body": {
+          "word": "body"
+        },
+        "speeds": {
+          "word": "speeds"
+        }
+      },
+      "params": {
+        "component": "Slide",
+        "place": [
+          "the same jet over the sea, pushing in on one wing pivot as the panel slides into the glove"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "glove"
+          },
+          {
+            "at": "wings",
+            "size": "close",
+            "on": "pivot"
+          },
+          {
+            "at": "speeds",
+            "size": "medium",
+            "on": "jet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "wings",
+            "what": "the near wing panel turns about its pivot, sliding over the glove"
+          },
+          {
+            "at": "slide",
+            "what": "the panel's root disappears into the glove's slot"
+          },
+          {
+            "at": "body",
+            "what": "the glove skin turns see-through, showing the panel inside it"
+          },
+          {
+            "at": "speeds",
+            "what": "the afterburners light and the sea streaks faster below"
+          }
+        ],
+        "things": [
+          "wing pivot",
+          "outer wing panel",
+          "wing glove",
+          "afterburner flames",
+          "sea below"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian: the wings swept back at higher speed; Grumman: the outer panel slides back over the glove's trailing edge.",
+        "shows": "The near wing panel turns about its pivot and slides into the see-through glove as the afterburners light."
+      }
+    },
+    {
+      "id": "dart",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "from {fact1} degrees, wide open, to {fact2}, a dart, and no one in the cockpit picks the angle.",
+      "events": {
+        "dart": {
+          "word": "dart"
+        },
+        "from": {
+          "word": "from"
+        },
+        "degrees": {
+          "word": "degrees"
+        },
+        "open": {
+          "word": "open"
+        },
+        "cockpit": {
+          "word": "cockpit"
+        },
+        "angle": {
+          "word": "angle"
+        }
+      },
+      "params": {
+        "component": "Dart",
+        "place": [
+          "straight above the jet over the sea, a protractor arc glowing round its left wing's pivot"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "top"
+          },
+          {
+            "at": "dart",
+            "size": "medium",
+            "on": "swept"
+          },
+          {
+            "at": "cockpit",
+            "size": "close",
+            "on": "canopy"
+          }
+        ],
+        "moments": [
+          {
+            "at": "from",
+            "what": "the wings swing out wide and the protractor's track lies round the left wing"
+          },
+          {
+            "at": "degrees",
+            "what": "the first angle's figure lands on the arc at its start"
+          },
+          {
+            "at": "open",
+            "what": "the wings settle wide, the jet a broad cross, the arc's start spoke flashing"
+          },
+          {
+            "at": "dart",
+            "what": "the wings sweep all the way back along the arc to the second angle, the jet turning into an arrowhead"
+          },
+          {
+            "at": "cockpit",
+            "what": "the camera pushes in on the canopy: the two crew sit still under a '?' as the swept jet flies on"
+          }
+        ],
+        "things": [
+          "Tomcat from above",
+          "protractor arc",
+          "angle labels",
+          "swept-back wings",
+          "canopy with a '?'"
+        ],
+        "fig": {
+          "open": "{fact1}",
+          "swept": "{fact2}"
+        },
+        "ref": "Air & Space / Smithsonian: sweep from 20 to 68 degrees.",
+        "shows": "Seen from above, the wings open wide over a glowing protractor, then sweep back along it until the jet is an arrowhead."
+      }
+    },
+    {
+      "id": "why",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Why change shape at all? Because a carrier needs two jets in one:",
+      "events": {
+        "carrier": {
+          "word": "carrier"
+        },
+        "change": {
+          "word": "change"
+        },
+        "shape": {
+          "word": "shape"
+        },
+        "jets": {
+          "word": "jets"
+        }
+      },
+      "params": {
+        "component": "Why",
+        "place": [
+          "low over the sea, then a US Navy carrier's landing deck sliding in under the jet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "why"
+          },
+          {
+            "at": "carrier",
+            "size": "wide",
+            "on": "deck"
+          }
+        ],
+        "moments": [
+          {
+            "at": "change",
+            "what": "the jet's wings start to swing forward"
+          },
+          {
+            "at": "shape",
+            "what": "the wings flick from swept to wide open"
+          },
+          {
+            "at": "carrier",
+            "what": "the carrier's deck slides into frame under the jet"
+          },
+          {
+            "at": "jets",
+            "what": "the jet splits into two over the deck, one with wings wide (LAND SLOW), one swept (FLY FAST)"
+          }
+        ],
+        "things": [
+          "aircraft carrier deck",
+          "angled landing lane",
+          "island",
+          "two Tomcats side by side, wide and swept"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian: the Navy needed one fighter that could both land slowly on a carrier and fly fast.",
+        "shows": "Over a carrier deck the jet's wings flick wide, then it splits into two jets, one wide-winged to land slow, one swept to fly fast."
+      }
+    },
+    {
+      "id": "wide",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "spread wide, {fact3} feet across, it floats in slow enough to land on a pitching deck,",
+      "events": {
+        "floats": {
+          "word": "floats"
+        },
+        "spread": {
+          "word": "spread"
+        },
+        "across": {
+          "word": "across"
+        },
+        "pitching": {
+          "word": "pitching"
+        },
+        "deck": {
+          "word": "deck"
+        },
+        "slow": {
+          "word": "slow"
+        }
+      },
+      "params": {
+        "component": "Wide",
+        "place": [
+          "behind the jet on final approach to the carrier, wings fully spread, gear and hook down"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "approach"
+          },
+          {
+            "at": "floats",
+            "size": "wide",
+            "on": "deck"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spread",
+            "what": "the wings swing out to full spread"
+          },
+          {
+            "at": "across",
+            "what": "a glowing tape stretches between the wingtips with the span figure on it"
+          },
+          {
+            "at": "floats",
+            "what": "the jet sinks gently toward the deck, gear and hook down"
+          },
+          {
+            "at": "slow",
+            "what": "the jet's nose lifts and its stabilators tilt as it slows over the lane"
+          },
+          {
+            "at": "pitching",
+            "what": "the deck tilts up and down on the swell as the jet comes in"
+          },
+          {
+            "at": "deck",
+            "what": "the hook drops toward the wires on the deck"
+          }
+        ],
+        "things": [
+          "Tomcat on approach",
+          "spread wings",
+          "span tape",
+          "landing gear and hook",
+          "carrier deck"
+        ],
+        "fig": {
+          "span": "{fact3}"
+        },
+        "ref": "Air & Space / Smithsonian: wingspan 64 feet with wings spread; spread wings give lift at low speed for carrier landings.",
+        "shows": "The jet spreads its wings to full span, a tape between the tips shows the width, and it sinks slowly onto the tilting deck.",
+        "studied": "callout-dimension-pop"
+      }
+    },
+    {
+      "id": "narrow",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "but swept back to {fact4} feet, it slices through the air near the speed of sound.",
+      "events": {
+        "slices": {
+          "word": "slices"
+        },
+        "swept": {
+          "word": "swept"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "sound": {
+          "word": "sound"
+        },
+        "air": {
+          "word": "air"
+        }
+      },
+      "params": {
+        "component": "Narrow",
+        "place": [
+          "high above the clouds, the jet at speed, a shock cone of air streaming off its nose"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "high"
+          },
+          {
+            "at": "slices",
+            "size": "close",
+            "on": "front"
+          }
+        ],
+        "moments": [
+          {
+            "at": "swept",
+            "what": "the wings sweep back and the tape between the tips shortens"
+          },
+          {
+            "at": "feet",
+            "what": "the shorter span figure lands on the tape"
+          },
+          {
+            "at": "slices",
+            "what": "the jet punches forward, the clouds below streaming faster"
+          },
+          {
+            "at": "air",
+            "what": "air lines stream tight along its body"
+          },
+          {
+            "at": "sound",
+            "what": "a pale shock cone forms round the nose"
+          }
+        ],
+        "things": [
+          "Tomcat at speed",
+          "swept wings",
+          "shorter span tape",
+          "air streamlines",
+          "shock cone"
+        ],
+        "fig": {
+          "span": "{fact4}"
+        },
+        "ref": "Air & Space / Smithsonian: swept, the span is 38 feet; swept wings cut drag at high speed near and above the speed of sound.",
+        "shows": "The wings sweep back, the tape between the tips shortens, and the narrow jet slices forward with air streaming tight round it."
+      }
+    },
+    {
+      "id": "who",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "So who picks the shape, second by second? A computer on board.",
+      "events": {
+        "computer": {
+          "word": "computer"
+        },
+        "shape": {
+          "word": "shape"
+        },
+        "board": {
+          "word": "board"
+        },
+        "picks": {
+          "word": "picks"
+        },
+        "second": {
+          "word": "second"
+        }
+      },
+      "params": {
+        "component": "Who",
+        "place": [
+          "high over the clouds at dusk, inside the Tomcat behind the cockpit, the skin see-through over a small glowing computer box"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "cockpit"
+          },
+          {
+            "at": "computer",
+            "size": "close",
+            "on": "cadc"
+          }
+        ],
+        "moments": [
+          {
+            "at": "picks",
+            "what": "the crew sit still in the canopy as the wings twitch back and forth"
+          },
+          {
+            "at": "shape",
+            "what": "the skin behind the cockpit turns see-through"
+          },
+          {
+            "at": "second",
+            "what": "the wings jerk a few degrees further back on their own, then settle"
+          },
+          {
+            "at": "computer",
+            "what": "the air data computer box behind the rear seat glows, its face lit and named"
+          },
+          {
+            "at": "board",
+            "what": "a wire glows from the box back to each wing's actuator"
+          }
+        ],
+        "things": [
+          "cockpit",
+          "see-through skin",
+          "air data computer box",
+          "wires to the wings"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian: the F-14 used a computer-controlled, fully automatic sweep; Grumman: the Central Air Data Computer drove the wing sweep programmer.",
+        "shows": "Behind the cockpit the skin turns see-through on a glowing computer box, and wires light from it to both wings."
+      }
+    },
+    {
+      "id": "reads",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "It reads the jet's height and its Mach number, its speed measured against sound's,",
+      "events": {
+        "mach": {
+          "word": "Mach"
+        },
+        "height": {
+          "word": "height"
+        },
+        "sounds": {
+          "word": "sound's"
+        },
+        "reads": {
+          "word": "reads"
+        },
+        "speed": {
+          "word": "speed"
+        }
+      },
+      "params": {
+        "component": "Reads",
+        "place": [
+          "at dusk over the clouds, the nose's air data probe with air streaming into it, two dials beside the computer box"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "nose"
+          },
+          {
+            "at": "mach",
+            "size": "medium",
+            "on": "cadc"
+          }
+        ],
+        "moments": [
+          {
+            "at": "reads",
+            "what": "air streams into the probe on the nose"
+          },
+          {
+            "at": "height",
+            "what": "an altimeter dial beside the box swings up"
+          },
+          {
+            "at": "mach",
+            "what": "a Mach dial beside it swings"
+          },
+          {
+            "at": "speed",
+            "what": "the Mach needle climbs higher as more air pours into the probe"
+          },
+          {
+            "at": "sounds",
+            "what": "both dials feed glowing lines into the computer box, its face lighting"
+          }
+        ],
+        "things": [
+          "nose probe",
+          "airflow",
+          "altimeter dial",
+          "Mach dial",
+          "computer box"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian: the computer used altitude and Mach number to determine the appropriate wing angle.",
+        "shows": "Air flows into the nose probe, an altimeter and a Mach dial swing, and both feed lines into the glowing computer."
+      }
+    },
+    {
+      "id": "drives",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "then drives one actuator in each wing, sweeping {fact5} degrees every second.",
+      "events": {
+        "actuator": {
+          "word": "actuator"
+        },
+        "sweeping": {
+          "word": "sweeping"
+        },
+        "wing": {
+          "word": "wing"
+        },
+        "drives": {
+          "word": "drives"
+        }
+      },
+      "params": {
+        "component": "Drives",
+        "place": [
+          "inside the wing glove, the see-through skin over the central wing box and one long actuator pushing the wing's root"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "box"
+          },
+          {
+            "at": "actuator",
+            "size": "close",
+            "on": "actuator"
+          },
+          {
+            "at": "sweeping",
+            "size": "medium",
+            "on": "box"
+          }
+        ],
+        "moments": [
+          {
+            "at": "drives",
+            "what": "a pulse travels down the wire from the computer to the wing box"
+          },
+          {
+            "at": "actuator",
+            "what": "the actuator glows and its ram slides out"
+          },
+          {
+            "at": "wing",
+            "what": "the wing turns about its pivot as the ram pushes"
+          },
+          {
+            "at": "sweeping",
+            "what": "a rate dial on the actuator turns with the figure"
+          }
+        ],
+        "things": [
+          "central wing box",
+          "wing actuator",
+          "pivot pin",
+          "outer wing panel",
+          "rate dial"
+        ],
+        "fig": {
+          "rate": "{fact5}"
+        },
+        "ref": "Air & Space / Smithsonian: each wing was driven by a single actuator that could sweep at eight degrees a second.",
+        "shows": "A pulse from the computer reaches the wing box, the actuator's ram slides out and the wing turns about its pivot."
+      }
+    },
+    {
+      "id": "drift",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Yet two wings on two actuators could drift out of step, and uneven wings would roll the jet,",
+      "events": {
+        "drift": {
+          "word": "drift"
+        },
+        "wings": {
+          "word": "wings"
+        },
+        "step": {
+          "word": "step"
+        },
+        "roll": {
+          "word": "roll"
+        }
+      },
+      "params": {
+        "component": "Drift",
+        "place": [
+          "straight above the jet over the sea, both wing actuators glowing through see-through skin"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "top"
+          },
+          {
+            "at": "drift",
+            "size": "medium",
+            "on": "wings"
+          },
+          {
+            "at": "roll",
+            "size": "wide",
+            "on": "jet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "wings",
+            "what": "both actuators glow, one on each side of the wing box"
+          },
+          {
+            "at": "drift",
+            "what": "the right wing sweeps on while the left wing lags behind, the two out of line"
+          },
+          {
+            "at": "step",
+            "what": "a red arc opens on the left pivot between where the left wing is and where it should be"
+          },
+          {
+            "at": "roll",
+            "what": "the jet tips over onto its right wing"
+          }
+        ],
+        "things": [
+          "Tomcat from above",
+          "two wing actuators",
+          "lagging left wing",
+          "red gap arc",
+          "tipping jet"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian: each wing was driven by a single actuator; a crossover shaft kept the wings in synchronization. Uneven sweep means uneven lift on the two sides, which rolls an aircraft.",
+        "shows": "Seen from above, the left wing lags behind the right, a red arc shows the gap, and the jet tips over onto one wing."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "so a hollow shaft runs across its body, locking both wings in step.",
+      "events": {
+        "shaft": {
+          "word": "shaft"
+        },
+        "hollow": {
+          "word": "hollow"
+        },
+        "body": {
+          "word": "body"
+        },
+        "locking": {
+          "word": "locking"
+        },
+        "step": {
+          "word": "step"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "inside the Tomcat's middle, the skin see-through over the wing box, a hollow metal shaft running across from one wing root to the other"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "box"
+          },
+          {
+            "at": "shaft",
+            "size": "close",
+            "on": "shaft"
+          },
+          {
+            "at": "locking",
+            "size": "wide",
+            "on": "jet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hollow",
+            "what": "the skin turns see-through and a hollow metal shaft glows across the wing box"
+          },
+          {
+            "at": "shaft",
+            "what": "the camera slides along the shaft from one actuator to the other"
+          },
+          {
+            "at": "body",
+            "what": "the shaft turns as both actuators push"
+          },
+          {
+            "at": "locking",
+            "what": "the lagging left wing snaps back into line with the right"
+          },
+          {
+            "at": "step",
+            "what": "the camera pulls out to both wings sweeping back exactly together"
+          }
+        ],
+        "things": [
+          "see-through fuselage",
+          "wing box",
+          "hollow crossover shaft",
+          "two actuators",
+          "both wings in step"
+        ],
+        "fig": {},
+        "ref": "Air & Space / Smithsonian: 'A hollow, crossover shaft of aluminum alloy kept the wings in synchronization.'",
+        "shows": "Through the see-through body a hollow shaft runs between the two wing actuators, and both wings sweep back exactly together.",
+        "studied": "x-ray-opacity-reveal"
+      }
+    },
+    {
+      "id": "broke",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "In {fact7} years, it broke just {fact6} times, and both crews landed.",
+      "events": {
+        "years": {
+          "word": "years"
+        },
+        "broke": {
+          "word": "broke"
+        },
+        "times": {
+          "word": "times"
+        },
+        "crews": {
+          "word": "crews"
+        },
+        "landed": {
+          "word": "landed"
+        }
+      },
+      "params": {
+        "component": "Broke",
+        "place": [
+          "a carrier deck at sea at dawn, a Tomcat landing over the stern, a service log board by the landing area"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "deck"
+          },
+          {
+            "at": "times",
+            "size": "close",
+            "on": "board"
+          },
+          {
+            "at": "landed",
+            "size": "medium",
+            "on": "jet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "years",
+            "what": "the years figure ticks up on the log board by the island"
+          },
+          {
+            "at": "broke",
+            "what": "a cracked-shaft icon appears on the board"
+          },
+          {
+            "at": "times",
+            "what": "the failures figure lands beside it, small"
+          },
+          {
+            "at": "crews",
+            "what": "two crew helmets light up on the board"
+          },
+          {
+            "at": "landed",
+            "what": "the Tomcat's hook catches the third wire and it stops on the deck"
+          }
+        ],
+        "things": [
+          "carrier deck",
+          "service log board",
+          "cracked-shaft icon",
+          "crew helmets",
+          "Tomcat catching the wire"
+        ],
+        "fig": {
+          "years": "{fact7}",
+          "failures": "{fact6}"
+        },
+        "ref": "Air & Space / Smithsonian: 'there have been only two failures of the crossover shaft in 30 years of F-14 operations in the Navy. In both cases, the aircrews landed safely.'",
+        "shows": "On a carrier deck a log board counts the years and the shaft's few failures, and a Tomcat lands safely."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "That friend who quotes Top Gun has watched it happen without knowing who did it:",
+      "events": {
+        "friend": {
+          "word": "friend"
+        },
+        "watched": {
+          "word": "watched"
+        },
+        "happen": {
+          "word": "happen"
+        },
+        "knowing": {
+          "word": "knowing"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "a living room at night, a TV showing our drawn Tomcat sweeping its wings",
+          "back over the sea, close on the jet's wing glove"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "tv"
+          },
+          {
+            "at": "watched",
+            "size": "close",
+            "on": "tv"
+          },
+          {
+            "at": "happen",
+            "size": "extreme",
+            "on": "tv",
+            "move": "dive"
+          }
+        ],
+        "moments": [
+          {
+            "at": "friend",
+            "what": "the TV lights up the dark room, a friend on the sofa seen from behind, nodding along"
+          },
+          {
+            "at": "watched",
+            "what": "the Tomcat on the TV sweeps its wings back"
+          },
+          {
+            "at": "happen",
+            "what": "the camera dives into the TV and comes out over the sea beside the wing glove"
+          },
+          {
+            "at": "knowing",
+            "what": "the wing starts sliding back into the glove, as in the first frame"
+          }
+        ],
+        "things": [
+          "living room TV",
+          "drawn Tomcat on screen",
+          "friend on the sofa",
+          "wing glove close"
+        ],
+        "fig": {},
+        "ref": "The F-14 flew in Top Gun (1986); its wings visibly swept in flight.",
+        "shows": "A TV in a dark room shows the Tomcat sweeping its wings, and the camera flies through it to the wing glove of the first frame."
+      }
+    }
+  ]
+}

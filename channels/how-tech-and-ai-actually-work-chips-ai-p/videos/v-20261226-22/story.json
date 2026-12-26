@@ -1,0 +1,147 @@
+{
+  "audience": "Curious engineers, students and aviation fans in the US, UK and Australia who have seen the F-14 swing its wings in Top Gun and air-show clips; they want the mechanism nobody shows: who decides the angle and what physically moves and holds the wings, told accurately enough that the pilots in the comments nod.",
+  "wow": "The pilot never chose the sweep: a computer reading height and Mach drove one actuator per wing, and because two separate actuators could drift out of step and roll the jet, a hollow shaft across the body locks both wings together; in thirty years it broke just twice and both crews landed.",
+  "scores": {
+    "hook": 8,
+    "angle": 8,
+    "insight": 8,
+    "stakes": 8,
+    "surprise": 8,
+    "curiosity": 8,
+    "specific": 8
+  },
+  "overall": 8.0,
+  "beats": [
+    {
+      "beat": "hook",
+      "score": 8,
+      "why": "impossible-fact statement on a famous named jet, machine in the first 3 words, wings already moving at frame 0",
+      "fix": ""
+    },
+    {
+      "beat": "slide",
+      "score": 8,
+      "why": "bigger: the wings don't just angle, they vanish into the body as it speeds up, on the hook's own picture, while who moves them stays open",
+      "fix": ""
+    },
+    {
+      "beat": "dart",
+      "score": 8,
+      "why": "the two angles felt as wide open vs a dart, and the promise 'no one in the cockpit picks the angle' sharpens the hook's question",
+      "fix": ""
+    },
+    {
+      "beat": "why",
+      "score": 8,
+      "why": "the turn to the reason: a carrier needs two jets in one",
+      "fix": ""
+    },
+    {
+      "beat": "wide",
+      "score": 8,
+      "why": "the span felt on a pitching carrier deck: why the wide shape exists",
+      "fix": ""
+    },
+    {
+      "beat": "narrow",
+      "score": 8,
+      "why": "the reversal 'but' and the speed of sound: the second jet",
+      "fix": ""
+    },
+    {
+      "beat": "who",
+      "score": 8,
+      "why": "pays the beat-3 promise in a short answer after a question",
+      "fix": ""
+    },
+    {
+      "beat": "reads",
+      "score": 7,
+      "why": "the computer's inputs, with Mach explained for non-pilots; mostly explains",
+      "fix": ""
+    },
+    {
+      "beat": "drives",
+      "score": 8,
+      "why": "from input to motion: one actuator per wing and its rate, the setup for the problem",
+      "fix": ""
+    },
+    {
+      "beat": "drift",
+      "score": 8,
+      "why": "the new problem the mechanism causes: two actuators can drift apart and roll the jet",
+      "fix": ""
+    },
+    {
+      "beat": "payoff",
+      "score": 8,
+      "why": "the hidden part nobody pictures: a hollow shaft across the body locking the wings in step",
+      "fix": ""
+    },
+    {
+      "beat": "broke",
+      "score": 8,
+      "why": "stakes and a figure to repeat: twice in thirty years, both crews safe",
+      "fix": ""
+    },
+    {
+      "beat": "loop",
+      "score": 7,
+      "why": "names one person (the friend who quotes Top Gun) and runs into the hook's line",
+      "fix": ""
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "overall": 8.0,
+      "changed": [
+        "dart",
+        "who",
+        "reads",
+        "drives",
+        "drift",
+        "payoff",
+        "broke",
+        "loop"
+      ],
+      "dropped": [
+        "override"
+      ]
+    }
+  ],
+  "flow": {
+    "score": 8,
+    "thread": "one jet's wings: sliding back, why it needs both shapes, who decides the angle, what moves each wing, and the shaft that keeps the two wings from drifting apart",
+    "shuffle": "'So who picks the shape' answers beat 3's 'no one in the cockpit picks the angle'; the drift problem only exists once 'one actuator in each wing' has been said; the shaft answers the drift, and 'it broke just two times' needs the shaft named a line earlier"
+  },
+  "first_ten": {
+    "frame0": "close above the Tomcat over the open sea, both wings already sliding back into their gloves, filling the frame, the pilot's hands still in the canopy under a 'HANDS OFF' tag",
+    "oddity": "swept its wings back with no pilot",
+    "question": "if the pilot isn't touching anything, what moves the wings?",
+    "answered_at": "who",
+    "beat2": {
+      "beat": "slide",
+      "move": "bigger",
+      "why": "on the hook's own shot the wings slide right into the body as the jet speeds up: the change is bigger than a tilt, and still nobody has moved them"
+    },
+    "at_6s": "who or what is choosing the angle, with the pilot's hands still",
+    "flash_from": "payoff",
+    "promise": {
+      "beat": "dart",
+      "words": "no one in the cockpit picks the angle"
+    },
+    "on_screen": "the pilot's still hands under a '?' on the canopy while the wings keep moving, open until the computer box lights up in beat 7"
+  },
+  "first_lines": {
+    "dart": "from {fact1} degrees, wide open, to {fact2}, a dart.",
+    "who": "So who picked the shape, second by second? A computer on board.",
+    "reads": "It read the jet's height and its Mach number, its speed measured against sound's,",
+    "drives": "then drove one actuator in each wing, sweeping {fact5} degrees every second.",
+    "payoff": "but in all of NATO, no other jet swept its wings by computer alone.",
+    "loop": "Anyone who's watched Top Gun has seen it happen:"
+  },
+  "lessons": [
+    "machine_works: once the obvious mechanism (computer, actuators) is told, the payoff is the new problem it causes and the part that solves it (two actuators could drift, a shaft locks them), not a record line such as 'the only one in NATO'"
+  ]
+}
