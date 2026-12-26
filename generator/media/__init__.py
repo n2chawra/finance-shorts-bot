@@ -1,6 +1,6 @@
 """Licensed media for the business-documentary channel: stock footage, real photos and filings.
 
-For `business-documentaries-rise-and-fall-of` only, the owner lifted the "Commons only, no downloads"
+For a channel in `STOCK_CHANNELS` only (none since 2026-12-26), the owner lifted the "Commons only, no downloads"
 rule (2026-11-19): it may use licensed stock (Pexels, Pixabay), Wikimedia Commons photos and video,
 public-domain film from the Internet Archive (Prelinger), Library of Congress photos and film, NASA
 media, and SEC EDGAR filings as document props. Commons, archive, loc, nasa and edgar need no key. Every other channel keeps Commons only
@@ -27,13 +27,11 @@ record or a licence the channel can't use.
 """
 
 # Channels allowed to fetch beyond Wikimedia Commons (owner, 2026-11-19). Commons works for every channel.
-STOCK_CHANNELS = frozenset({"business-documentaries-rise-and-fall-of"})
+STOCK_CHANNELS: frozenset[str] = frozenset()
 # Channels allowed some sources beyond Commons, but not all of them. Disaster Desk (owner, 2026-11-20:
 # "Yes, reports + photos"): official investigation report pages (generator/media/reports.py) and public-domain
 # photos and film from NASA, the Library of Congress and the Internet Archive; no stock footage, no filings.
-CHANNEL_SOURCES: dict[str, frozenset[str]] = {
-    "disasters-and-engineering-failures-expla": frozenset({"commons", "report", "nasa", "loc", "archive"}),
-}
+CHANNEL_SOURCES: dict[str, frozenset[str]] = {}
 
 
 def may_use(slug: str, source: str) -> bool:

@@ -8,12 +8,10 @@ import pytest
 
 from renderer import craft, remotion
 from renderer.timeline import build as tb
-from generator.channels import cpath
 
-REPO = Path(__file__).resolve().parents[2]
-# a shipped directed Short (the disasters channel's, 22 Nov) stands in for an approved reference
-CHANNEL = "disasters-and-engineering-failures-expla"
-VIDEO = "v-20261122-41"
+# a shipped directed Short (22 Nov) stands in for an approved reference
+CHANNEL = "geography-maps-geopolitical-mysteries"
+REFERENCE = Path(__file__).parent / "fixtures" / "directed_short.json"
 
 
 @pytest.fixture(autouse=True)
@@ -22,7 +20,7 @@ def _its_channel(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def reference() -> dict:
-    return json.loads((cpath(REPO, "videos", CHANNEL) / VIDEO / "script.json").read_text(encoding="utf-8"))
+    return json.loads(REFERENCE.read_text(encoding="utf-8"))
 
 
 def test_the_reference_script_passes_the_checks() -> None:

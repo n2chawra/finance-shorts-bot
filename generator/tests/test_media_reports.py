@@ -6,15 +6,17 @@ from generator.media import licence
 from generator.media.reports import agency, find_page
 from generator.media.store import MediaError
 
-DD = "disasters-and-engineering-failures-expla"
+DD = "reports-channel"
 
 
-def test_disasters_channel_takes_reports_and_public_domain_photos_but_no_stock():
+def test_a_reports_channel_takes_reports_and_public_domain_photos_but_no_stock(monkeypatch):
+    monkeypatch.setattr("generator.media.CHANNEL_SOURCES", {DD: frozenset({"commons", "report", "nasa", "loc", "archive"})})
+    monkeypatch.setattr("generator.media.STOCK_CHANNELS", frozenset({"stock-channel"}))
     for src in ("commons", "report", "nasa", "loc", "archive"):
         assert may_use(DD, src)
     for src in ("pexels", "pixabay", "edgar"):
         assert not may_use(DD, src)
-    assert may_use("business-documentaries-rise-and-fall-of", "pexels")
+    assert may_use("stock-channel", "pexels")
     assert not may_use("first-channel", "report") and may_use("first-channel", "commons")
 
 

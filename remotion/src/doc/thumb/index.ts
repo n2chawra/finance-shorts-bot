@@ -1,6 +1,5 @@
 /**
- * The documentary thumbnail kit (Craze & Crash, 2026-11-20; channels/business-documentaries-rise-and-fall-of/
- * style-study/2026-11-20-thumbnails.md). A long video's own remotion/src/videos/<id>/Thumb.tsx (spec layout
+ * The documentary thumbnail kit (made for Craze & Crash, 2026-11-20). A long video's own remotion/src/videos/<id>/Thumb.tsx (spec layout
  * "custom") composes these; the words always go through StackWords (studio/thumbType). README "Thumbnails".
  */
 export { CORNER, DocThumb, MARGIN, placeCut, shortFig } from "./frame";

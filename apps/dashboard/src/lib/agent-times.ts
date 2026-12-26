@@ -27,15 +27,7 @@ const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
     research: t("00:37", 0, 37), reviewer: t("22:07 Tue, Fri", 22, 7, [2, 5]),
     scout: t("10:07 Mon, Thu", 10, 7, [1, 4]), studio: t("08:50 Sun, Tue, Fri", 8, 50, [0, 2, 5]),
   },
-  "business-documentaries-rise-and-fall-of": {
-    research: t("01:02", 1, 2), reviewer: t("21:07 Wed, Sat", 21, 7, [3, 6]),
-    scout: t("10:37 Mon, Thu", 10, 37, [1, 4]), studio: t("09:35 Mon, Wed, Fri", 9, 35, [1, 3, 5]),
-  },
-  "disasters-and-engineering-failures-expla": {
-    research: t("01:27", 1, 27), reviewer: t("21:37 Wed, Sat", 21, 37, [3, 6]),
-    scout: t("11:07 Mon, Thu", 11, 7, [1, 4]), studio: t("10:20 Sun, Tue, Thu, Sat", 10, 20, [0, 2, 4, 6]),
-  },
-  // India Maps and Kaise Chalta Hai make no long videos (no scout or studio routines)
+  // Kaise Chalta Hai makes no long videos (no scout or studio routines)
   "kaise-chalta-hai": { research: t("01:52", 1, 52), reviewer: t("22:07 Wed, Sat", 22, 7, [3, 6]) },
   // Facebook only: no reviewer (owner, 2026-12-24)
   "body-opened-up": { research: t("02:17", 2, 17) },

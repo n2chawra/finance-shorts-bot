@@ -2,8 +2,7 @@
 
 Each channel sets its own long videos a week (`longPerWeek`) and upload days (`longUploadDays`) on the
 dashboard, and its Studio routine runs once per long video, the day before each upload day (owner,
-2026-11-23: How Tech Works 3 a week, out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50; Craze & Crash 3 a
-week, out Tue/Thu/Sat 21:17, Studio Mon/Wed/Fri 09:35; Disaster Desk 4 a week). **Since 2026-12-24 (owner) geography
+2026-11-23: How Tech Works 3 a week, out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50). **Since 2026-12-24 (owner) geography
 and How Tech Works make 3 a week again** (geography out Tue/Thu/Sat 04:37, Studio Mon/Wed/Fri 09:35; How Tech out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50; both made 2 a week from 2026-12-21 to 2026-12-24, and the cover, first-30-second and format rules of 2026-12-21 stay). Each run still makes
 **one**; `state --format long` says `video` while the **upload week** of the next long slot has fewer than `longPerWeek` (a video counts toward the week of the first upload day after the day it was made, so a Sunday run makes Monday's video; 2026-11-30, after Monday 30 Nov went out without one), and always when no long video is waiting at all (never a gap).
 
@@ -123,7 +122,7 @@ the viewer *see* happen?
 - **The first sentence states the stakes** (owner, 2026-11-22, on every channel): what is at stake in plain
   words, the small cause and how big it got (a toll, a sum, a scale), so someone who isn't already a fan wants
   the rest ("One changed rod on a hotel walkway killed 114 people."). Never a slow scene-setter first; keep the
-  title free of it. The channel's recipe says how strongly (no horror on Disaster Desk).
+  title free of it. The channel's recipe says how strongly.
 - **The first 30 seconds deliver** (owner, 2026-12-21; long_story README "The cover names the thing"): frame 0 shows
   the result or the machine already cut open and moving, the first line is the title's promise, no history, setup or
   "in this video" before 30 s, and by 30 s a route map of the chapters is on screen.
@@ -278,7 +277,7 @@ leaves 2.5 s with nothing new, or shows things nobody is saying.
 
 ## A channel's own thumbnail playbook (owner, 2026-11-20: "long videos are the money machine, the thumbnail has to be the best, every time")
 
-When the channel's `channel.json` has a `thumbs` block (Craze & Crash, A Billion Switches, Disaster Desk), its playbook
+When the channel's `channel.json` has a `thumbs` block (A Billion Switches), its playbook
 (`thumbs.playbook`, the channel's `style-study/2026-11-20-thumbnails.md`) **replaces the cast-based thumbnail
 advice above**, but never the 2026-12-21 cover rule (long_story README "The cover names the thing"), which wins where they
 differ: the words may answer the title's promise as a question ("ONLY CHINA SURVIVES?"), and on the 3D path the subject
@@ -290,14 +289,8 @@ is lit bright against a contrasting ground, never dark-on-dark:
   story-type table (for example a crash: A = P1, B = P2, C = P4). Still take 3+ `references` from this topic's
   own sheet; when the sheet lacks a pattern, cite the playbook's example for it and say so in `why`.
 - No cast face (`expression`) on these channels: the subject carries the emotion (a ruined product, a crash
-  line, a lit interior, a real person's licensed photo). Craze & Crash draws on the doc kit (`remotion/src/doc/`:
-  cut-outs from `python -m generator.media cutout`, plates, crash lines, stamps); A Billion Switches on the 3D
+  line, a lit interior, a real person's licensed photo). A Billion Switches draws on the 3D
   thumbnail path (`LongThumb3D`, `remotion/src/three/`, `thumbLook`).
-- **Disaster Desk** (owner, 2026-11-28; `style-study/2026-11-28-thumbnails.md`): the real vehicle or structure in
-  realistic 3D (`remotion/src/three/`, `disaster/`) or a licensed real photo (doc kit), its mark readable (the livery,
-  the logo on the hull, the building) and the event named or its human stakes shown. Never a flat drawing: our flat
-  Titan and Colgan covers got 16 and 0 views next to 3D hits with millions. Lint checks each thumbnail's kit imports
-  (`thumbs.kits`) and that each spec says its `mark`.
 - **Score each with the playbook's 10-point checklist** (section 5), writing the points in `why`
   ("1,2,3,5,6,7,8,10 = 8; missed 4: five words"), set `score`, and pick the highest. **Ship only at 8+**: below
   that, fix the weakest point and re-score once (lint fails a pick under the bar).

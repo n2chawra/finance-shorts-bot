@@ -100,8 +100,6 @@ OWNER_PACE: dict[str, dict[str, float]] = {
     # "Just increase the pace a little bit" (v-20261119-01): 0.92 -> 1.0, about 151 -> 164 words a minute;
     # "Increase the pace by 1.3x" (v-20261215-22, 16 Dec): 1.0 -> 1.3, about 164 -> 213 words a minute
     "how-tech-and-ai-actually-work-chips-ai-p": {"short": 1.3},
-    # "Increase the pace by 1.25" (L-20261121-42, 22 Nov): long 0.92 -> 1.15, about 151 -> 189 words a minute
-    "disasters-and-engineering-failures-expla": {"long": 1.15},
     # "Increase the pace by 1.25" (v-20261130-71, 30 Nov): Hindi Shorts 1.15 -> 1.44, about 188 -> 235 words a
     # minute (the soft start of 29 Nov stays, so the first word is not rushed)
     "kaise-chalta-hai": {"short": 1.44},

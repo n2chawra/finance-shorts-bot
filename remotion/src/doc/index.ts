@@ -1,4 +1,4 @@
-/** The documentary editor (business-documentaries-rise-and-fall-of, 2026-11-19). README.md has the beat format. */
+/** The documentary editor (made for Craze & Crash, 2026-11-19). README.md has the beat format. */
 export { DocScene, LAYER_KINDS, OVERLAY_KINDS } from "./DocBeat";
 export { Footage } from "./Footage";
 export { PhotoPan } from "./PhotoPan";

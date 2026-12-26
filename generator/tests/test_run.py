@@ -604,12 +604,6 @@ def test_a_channel_prompt_is_appended_to_the_shared_one(tmp_path: Path) -> None:
         channels.prompt("../secrets", "docs", tmp_path)
 
 
-def test_the_documentary_channel_has_its_director_prompt() -> None:
-    from generator import channels
-    text = channels.prompt("director", "business-documentaries-rise-and-fall-of")
-    assert "# Director" in text and '"scene": "doc"' in text and "generator.media search" in text
-
-
 def test_a_channel_with_a_voice_pool_rotates_its_shorts_narrator(root: Path) -> None:
     """Geography owner, 2026-11-20: "Use more voice type so that I can know which sound better": a channel's
     cycle/voices.json lists voices its Shorts rotate through, the one used longest ago first."""

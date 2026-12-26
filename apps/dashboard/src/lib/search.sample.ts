@@ -4,7 +4,7 @@ import { matches, type SearchResult } from "./search";
 const channels = [
   { id: "geography-maps-geopolitical-mysteries", name: "The Why Atlas", status: "active" },
   { id: "how-tech-and-ai-actually-work-chips-ai-p", name: "A Billion Switches", status: "active" },
-  { id: "business-documentaries-rise-and-fall-of", name: "Craze & Crash", status: "active" },
+  { id: "kaise-chalta-hai", name: "Kaise Chalta Hai", status: "active" },
 ];
 const name = (id: string) => channels.find((c) => c.id === id)!.name;
 const v = (id: string, title: string, status: string, channelId: string, views: number | null, format = "short") =>
@@ -16,8 +16,8 @@ const videos = [
   v("v-20261119-02", "Why Bolivia has a navy but no sea", "queued", "geography-maps-geopolitical-mysteries", null),
   v("v-20261117-02", "How a phone chip fits 15 billion switches", "published", "how-tech-and-ai-actually-work-chips-ai-p", 3480),
   v("v-20261119-03", "What actually happens when you ask an AI a question", "queued", "how-tech-and-ai-actually-work-chips-ai-p", null),
-  v("L-20261119-01", "How Nokia lost the phone it invented", "rendered", "business-documentaries-rise-and-fall-of", null, "long"),
-  v("v-20261119-04", "The Crocs comeback nobody saw coming", "queued", "business-documentaries-rise-and-fall-of", null),
+  v("L-20261119-01", "How a dam holds back a river", "rendered", "kaise-chalta-hai", null, "long"),
+  v("v-20261119-04", "How a pressure cooker whistles", "queued", "kaise-chalta-hai", null),
 ];
 
 export function sampleSearch(q: string): SearchResult {

@@ -1,6 +1,6 @@
 # The documentary editor (`remotion/src/doc/`)
 
-For the business documentaries channel (`business-documentaries-rise-and-fall-of`, 2026-11-19). It is a hybrid
+Made for the business documentaries channel (Craze & Crash, 2026-11-19, deleted 2026-12-26; the kit stays). It is a hybrid
 documentary made of licensed stock footage, real photos and company assets, and documents and headlines as
 evidence, plus our own motion graphics. Long videos are 1920×1080 and Shorts are 1080×1920. It has no AI scenes.
 Media comes from the fetcher (`generator/media/`, staged to `remotion/public/media/<slug>/`) or from the
@@ -118,8 +118,8 @@ Captions: a `doc`-scene Short gets 1-3-word Anton capitals, one yellow key word,
 
 ## Thumbnails (`doc/thumb/`)
 
-A long video's three thumbnails follow the channel's playbook
-(`channels/business-documentaries-rise-and-fall-of/style-study/2026-11-20-thumbnails.md`). Each is the video's own
+A long video's three thumbnails follow the channel's own playbook
+(`thumbs.playbook` in its `channel.json`). Each is the video's own
 `remotion/src/videos/<id>/<Component>.tsx` (spec `"layout": "custom"`, `"component"`), rendered 1280×720 by the
 `thumbnail` step (`python -m renderer.thumbs render <id>`), composed from these parts (import `../../doc/thumb`):
 
@@ -142,5 +142,3 @@ A long video's three thumbnails follow the channel's playbook
 - **Figures** only from the spec: `"figure": "{loss}"` (a tag) or `"jump": {"from": "{then}", "to": "{now}",
   "labels": ["Then", "Now"], "dir": "up"}`, filled by Python (both must be the script's figures), shortened on screen
   by `shortFig` ("$185.1M" → "$185M"). A verdict that isn't the `words` goes in `"verdict"`.
-- Demos: `remotion/src/videos/L-20261119-01/ThumbDead.tsx` (P1), `ThumbBrand.tsx` (P2), `ThumbPrice.tsx` (P4);
-  stills in `channels/business-documentaries-rise-and-fall-of/samples/thumbs/`.

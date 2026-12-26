@@ -35,9 +35,3 @@ def test_rotation_from_pack():
     pack = {"look": {"rotation": {"recipes": R, "avoidLast": 4}}}
     assert looks.rotation(pack) == (R, 4)
     assert looks.rotation({"look": {}}) == ([], 0)
-
-
-def test_disasters_pack_rotation():
-    from generator import pack
-    recipes, n = looks.rotation(pack.load("disasters-and-engineering-failures-expla"))
-    assert len(recipes) == 10 and n == 4

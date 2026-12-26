@@ -61,7 +61,7 @@ Demos (one still each, `--gl=angle`, 30–90 s on the PC with a cold bundle): `T
 
 ## The disaster kit (`disaster/`, disasters channel; 2026-11-20)
 
-For `channels/disasters-and-engineering-failures-expla/` (build spec: its
+Made for Disaster Desk, deleted 2026-12-26 (build spec: its
 `style-study/2026-11-20-references.md` §3, §8, §9). Import from `../three` like the rest.
 
 - **Looks** (`look.tsx`): `<DisasterStage look="nightGrid | blueprint | clay | chalk | storm | crossSection">`
@@ -133,8 +133,7 @@ For `channels/disasters-and-engineering-failures-expla/` (build spec: its
   rolls on it), `Smoke` (sprites on a fixed life cycle, optional fire-light `glow` at the base), `Rain`.
 
 Demo: `Disaster3DDemo` (12 s, one look per scene: jet tailplane hinge on a path over clouds, a
-girder bridge buckling, a ferry listing with bow doors open in rain, a dam filling). Stills in
-`channels/disasters-and-engineering-failures-expla/samples/3d-kit/`.
+girder bridge buckling, a ferry listing with bow doors open in rain, a dam filling).
 - **HonestyTag** (`HonestyTag.tsx`): the channel's wording (`HONESTY_TAGS`, from channel.json
   `look.honestyTags`: "3D reconstruction · not actual footage" …), Courier Prime, top left; pass it in
   the stage's `overlay`. Quiet fine print: drawn at 65% of `size`, see-through plate, `data-probe="skip"`;

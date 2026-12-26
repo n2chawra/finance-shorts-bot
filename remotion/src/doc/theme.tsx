@@ -1,5 +1,5 @@
 /**
- * The documentary editor's look (business-documentaries-rise-and-fall-of, 2026-11-19): a hybrid
+ * The documentary editor's look (made for Craze & Crash, 2026-11-19): a hybrid
  * documentary of licensed stock footage, real photos and company assets, documents and headlines as
  * evidence, and our own motion graphics. Near-black navy base, warm paper for evidence, one gold accent
  * for figures, one red for losses and the marker pen. Words in Poppins (our sans), headlines and pages in

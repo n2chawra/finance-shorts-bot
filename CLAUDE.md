@@ -19,8 +19,6 @@ from the `Channel` table; `status` setup, review, active, paused or deleting). C
 |---|---|---|
 | `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); 3 final formats (what-if worlds, map experiments simulated in code, maps through time) |
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
-| `business-documentaries-rise-and-fall-of` | Craze & Crash | hybrid documentary (`look.engine: doc`, `remotion/src/doc/`) |
-| `disasters-and-engineering-failures-expla` | Disaster Desk | investigative reconstruction (`look.kits`: three, flat, doc; `remotion/src/disaster/`) |
 
 What belongs to one channel is in its folder, not in this file:
 
@@ -43,7 +41,8 @@ What belongs to one channel is in its folder, not in this file:
 routines. **Deleting a channel** (owner, 2026-11-23): Channels page → Delete → `POST /api/channels/[id]/delete`
 sets status `deleting`; `.github/workflows/delete-channel.yml` (`workers/delete-channel.ts`) purges its
 database rows, release videos and repo folder, and the channel's routines disable themselves at their
-next run. Two earlier channels were removed this way on 2026-11-23, and Naksha Bharat (`india-maps`) on 2026-12-26.
+next run. Two earlier channels were removed this way on 2026-11-23, and Naksha Bharat (`india-maps`), Craze & Crash and Disaster Desk on
+2026-12-26; their drawing kits (`remotion/src/doc/`, `remotion/src/disaster/`, `flat/india.tsx`) stay, as active channels use parts of them.
 
 ---
 

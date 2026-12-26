@@ -13,7 +13,6 @@ import { PromoThumb } from "./promo/Thumb";
 import { ChannelAvatar as GlobalAvatar, ChannelBanner as GlobalBanner } from "./promo/Channel";
 import { MapSheet } from "./sheets/MapSheet";
 import { IndiaSheet } from "./sheets/IndiaSheet";
-import { IndiaAvatar, IndiaBanner } from "./sheets/IndiaBrand";
 import { FlagSheet } from "./sheets/FlagSheet";
 import { NatureSheet } from "./sheets/NatureSheet";
 import { WaterSheet } from "./sheets/WaterSheet";
@@ -51,13 +50,7 @@ import { calculateLongThumb3DMetadata, LONG_THUMB3D, LongThumb3D } from "./compo
 import { Thumb3DDemos } from "./three/demo/Thumb3DDemos";
 import { DocDemos } from "./doc/Demo";
 import { StageDemos } from "./doc/demos/StageDemo";
-import { TransitionsDemo } from "./doc/demos/TransitionsDemo";
-import { AnnotateDemos } from "./doc/demos/AnnotateDemo";
-import { MontageDemos } from "./doc/demos/MontageDemo";
-import { DepthDemos } from "./doc/demos/DepthDemo";
 import { DocCaptionDemo } from "./fx/chunkCaptions.demo";
-import { DocAvatar, DocBanner } from "./sheets/DocBrand";
-import { DisasterAvatar, DisasterBanner } from "./sheets/DisasterBrand";
 import { KchAvatar, KchBanner } from "./sheets/KchBrand";
 import { DisasterKitDemo } from "./disaster/Demo";
 import { HANDPUMP_SAMPLE, HandPumpSample } from "./labs/handpump/HandPumpSample";
@@ -81,8 +74,6 @@ export const Root: React.FC = () => (
     <Composition id="ActingTest" component={ActingTest} durationInFrames={300} fps={30} width={1920} height={1080} />
     <Composition id="MapSheet" component={MapSheet} durationInFrames={420} fps={30} width={1080} height={1920} />
     <Composition id="IndiaSheet" component={IndiaSheet} durationInFrames={240} fps={30} width={1080} height={1920} />
-    <Still id="IndiaAvatar" component={IndiaAvatar} width={800} height={800} />
-    <Still id="IndiaBanner" component={IndiaBanner} width={2560} height={1440} />
     <Composition id="FlagSheet" component={FlagSheet} durationInFrames={60} fps={30} width={1080} height={1920} />
     <Composition id="NatureSheet" component={NatureSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Composition id="WaterSheet" component={WaterSheet} durationInFrames={120} fps={30} width={1080} height={1920} />
@@ -113,17 +104,9 @@ export const Root: React.FC = () => (
     {/* the documentary editor (src/doc, business documentaries channel): a test reel in both formats */}
     <DocDemos />
     <StageDemos />
-    <TransitionsDemo />
-    <AnnotateDemos />
-    <MontageDemos />
-    <DepthDemos />
     <DocCaptionDemo />
     {/* the disasters channel 2D/doc kit (src/disaster): every piece in three looks */}
     <DisasterKitDemo />
-    <Still id="DocAvatar" component={DocAvatar} width={800} height={800} />
-    <Still id="DocBanner" component={DocBanner} width={2560} height={1440} />
-    <Still id="DisasterAvatar" component={DisasterAvatar} width={800} height={800} />
-    <Still id="DisasterBanner" component={DisasterBanner} width={2560} height={1440} />
     <Still id="KchAvatar" component={KchAvatar} width={800} height={800} />
     <Still id="KchBanner" component={KchBanner} width={2560} height={1440} />
     <Still id="TechAvatar" component={TechAvatar} width={800} height={800} />

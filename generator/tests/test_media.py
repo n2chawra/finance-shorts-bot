@@ -6,12 +6,13 @@ import pytest
 from generator.media import library, licence, store
 from generator.media.providers import base, edgar, pixabay
 
-DOC = "business-documentaries-rise-and-fall-of"
+DOC = "stock-channel"   # may use stock media (the `repo` fixture lists it)
 
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     monkeypatch.setenv("MEDIA_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setattr("generator.media.STOCK_CHANNELS", frozenset({DOC}))
     (tmp_path / "channels" / DOC).mkdir(parents=True)
     return tmp_path
 

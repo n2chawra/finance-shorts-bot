@@ -1,6 +1,6 @@
 # The disasters 2D/doc kit (`remotion/src/disaster/`)
 
-For Disaster Desk (`channels/disasters-and-engineering-failures-expla/`, 2026-11-20; build spec
+Made for Disaster Desk (deleted 2026-12-26; the kit stays, 2026-11-20; build spec
 `style-study/2026-11-20-references.md` §2, §3, §8, §9). The 3D pieces are in `../three/disaster/`.
 Every piece takes `look` (or reads the video's look from `DisasterLookProvider`), is a pure function of
 the frame `t`, and takes times (`at`, `breakAt`, `drawAt`…) as frames on the same clock (a beat passes

@@ -8,7 +8,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import "../../doc/fonts";
 
-/** The channel's tags, verbatim from channels/disasters-and-engineering-failures-expla/channel.json. */
+/** The channel's tags, as Disaster Desk used them. */
 export const HONESTY_TAGS = {
   reconstruction: "3D reconstruction · not actual footage",
   asReported: "as reported",

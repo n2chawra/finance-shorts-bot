@@ -6,7 +6,7 @@ import pytest
 
 from renderer.timeline import build as tb
 
-SLUG = "business-documentaries-rise-and-fall-of"
+SLUG = "doc-channel"
 
 
 def script() -> dict:

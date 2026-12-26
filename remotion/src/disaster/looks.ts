@@ -1,6 +1,6 @@
 /**
  * The disasters channel's look recipes (channel.json look.rotation; build spec
- * channels/disasters-and-engineering-failures-expla/style-study/2026-11-20-references.md §9).
+ * the deleted Disaster Desk channel, 2026-11-20).
  *
  * One recipe per video (`style.recipe`, chosen by the planner, gated by generator/looks.py
  * recipe_problems: never one of the last `avoidLast`). Every flat, doc and 3D piece reads the same

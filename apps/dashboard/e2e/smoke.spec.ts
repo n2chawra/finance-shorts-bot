@@ -750,7 +750,7 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   });
   // only the geography channel had its own times; the other five read "not for this channel" for their own research (2026-12-07)
   for (const [slug, times] of [
-    ["business-documentaries-rise-and-fall-of", [["Research", "01:02"], ["Reviewer", "21:07"]]],
+    ["kaise-chalta-hai", [["Research", "01:52"], ["Reviewer", "22:07"]]],
     ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"], ["Scout", "10:07"], ["Studio", "08:50"]]],
   ] as const) {
     current = slug;
