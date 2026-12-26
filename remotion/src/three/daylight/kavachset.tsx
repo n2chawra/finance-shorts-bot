@@ -24,7 +24,7 @@ const kick = (f: number, hit: number | undefined, len = 14) => (hit === undefine
 // ---- the stage ---------------------------------------------------------------------------------------------------------
 
 /** the dawn fog's colour (a cool grey with a little warmth from the low sun) and the clear day's haze */
-export const FOG_COLOR = "#c6ccd0";
+export const FOG_COLOR = "#74828f";
 export const HAZE_COLOR = "#dfe3e2";
 /** fog ranges: inside the cab and under the engine, along the line, high over it, the thinning payoff, a clear day */
 export const FOG = {
@@ -65,7 +65,7 @@ export const KavachWorld: React.FC<{
   return (
     <Freeze frame={f}>
       <DayStage sun={sun} fog={range} fogColor={color} shadowBox={shadowBox} shadowAt={look} quality="fast" softShadows={0}
-        exposure={exposure ?? lerp(1.12, 1.25, c)} overlay={overlay} focus={focus}
+        exposure={exposure ?? lerp(1.0, 1.25, c)} overlay={overlay} focus={focus}
         grade={{ base: "day", saturation: lerp(0.82, 1.1, c), warmth: lerp(-0.06, 0.08, c), contrast: lerp(0.22, 0.34, c) }}>
         <FogSky hide={c < 0.85} color={color} sunK={lerp(0.32, 1, c)} />
         {children}
@@ -114,9 +114,12 @@ function glowMat(key: string, color: string, tex: THREE.Texture): THREE.SpriteMa
 /** A lamp seen through fog: a soft halo `s` metres across round `at`, with a bright core and a faint horizontal flare,
  * that the fog does not swallow (a headlight hundreds of metres off still reads as a growing glow). `k` 0..1 how bright;
  * on `hit` (frame `f`) it flares up and settles. */
-export const FogLamp: React.FC<{ at: V3; k: number; s?: number; color?: string; flare?: number; id: string; f?: number; hit?: number }> = ({ at, k, s: s0 = 6, color = "#fff2d0", flare = 1, id, f = 0, hit }) => {
-  const halo = useMemo(() => new THREE.SpriteMaterial({ map: glowTex(), color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }), [color]);
-  const core = useMemo(() => new THREE.SpriteMaterial({ map: glowTex(), color: "#ffffff", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }), []);
+export const FogLamp: React.FC<{ at: V3; k: number; s?: number; color?: string; flare?: number; id: string; f?: number; hit?: number; xray?: boolean; solid?: boolean }> = ({ at, k, s: s0 = 6, color = "#fff2d0", flare = 1, id, f = 0, hit, xray = false, solid = false }) => {
+  // `xray`: the glow shows through whatever stands in front of it (a reader under the bogie, a valve under the desk)
+  // `solid`: the halo tints what is behind it (normal blending) instead of adding light: a red lamp still reads red
+  // against white fog
+  const halo = useMemo(() => new THREE.SpriteMaterial({ map: glowTex(), color, transparent: true, depthWrite: false, depthTest: !xray, blending: solid ? THREE.NormalBlending : THREE.AdditiveBlending, fog: false, toneMapped: false }), [color, xray, solid]);
+  const core = useMemo(() => new THREE.SpriteMaterial({ map: glowTex(), color: "#ffffff", transparent: true, depthWrite: false, depthTest: !xray, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }), [xray]);
   const kh = kick(f, hit, 16);
   const kk = clamp01(k * (1 + 0.5 * kh));
   const s = s0 * (1 + 0.45 * kh);
@@ -127,6 +130,21 @@ export const FogLamp: React.FC<{ at: V3; k: number; s?: number; color?: string; 
       <sprite material={halo} scale={[s, s, 1]} />
       <sprite material={core} scale={[s * 0.22, s * 0.22, 1]} />
       {flare > 0 && <sprite material={halo} scale={[s * 2.6 * flare, s * 0.09, 1]} />}
+    </group>
+  );
+};
+
+/** Brake sparks seen as light: a flickering orange glow at each wheel's rail contact (`at`, world points), `k` 0..1 how
+ * hard the blocks bite; seeded flicker, so the same frame always glows the same. Reads from far off, where the loco's
+ * own spark streaks are too thin to see. */
+export const WheelGlow: React.FC<{ at: V3[]; k: number; f: number; id: string; s?: number }> = ({ at, k, f, id, s = 1.1 }) => {
+  if (k < 0.01) return null;
+  return (
+    <group name={`wheelglow-${id}`}>
+      {at.map((p, i) => {
+        const fl = 0.55 + 0.45 * random(`${id}-${i}-${f}`);
+        return <FogLamp key={i} id={`${id}${i}`} at={p} k={k * fl} s={s * (0.8 + 0.4 * random(`${id}-s-${i}-${f}`))} color="#ffa23a" flare={0} />;
+      })}
     </group>
   );
 };
@@ -160,9 +178,10 @@ const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
 /** A bead of light running along `pts` (`k` 0..1 how far it has got) with its thread drawn behind it from the start;
  * `fade` 0..1 dims the whole thread away. `r` is the thread's radius, the bead `r * 9` across; on `hit` (frame `f`) the
  * bead flares as it sets off. */
-export const LightBead: React.FC<{ pts: V3[]; k: number; r?: number; color?: string; fade?: number; id: string; f?: number; hit?: number }> = ({ pts, k, r = 0.04, color = "#3fd2ff", fade = 0, id, f = 0, hit }) => {
-  const thread = useMemo(() => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }), [color]);
-  const bead = glowMat(`bead|${color}`, color, glowTex());
+export const LightBead: React.FC<{ pts: V3[]; k: number; r?: number; color?: string; fade?: number; id: string; f?: number; hit?: number; xray?: boolean }> = ({ pts, k, r = 0.04, color = "#3fd2ff", fade = 0, id, f = 0, hit, xray = false }) => {
+  const thread = useMemo(() => new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, depthTest: !xray, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }), [color, xray]);
+  const bead = glowMat(`bead|${color}|${xray ? "x" : ""}`, color, glowTex());
+  bead.depthTest = !xray;
   const kk = clamp01(k), op = 1 - clamp01(fade);
   if (kk < 0.005 || op < 0.01) return null;
   thread.opacity = 0.8 * op;
@@ -188,8 +207,8 @@ export const LightBead: React.FC<{ pts: V3[]; k: number; r?: number; color?: str
 
 /** Radio rings spreading from `at` in a flat plane (`tilt` from the horizontal), each growing to `R` metres and fading,
  * one every `every` frames while `k` > 0. */
-export const RadioRings: React.FC<{ at: V3; t: number; k: number; R?: number; every?: number; color?: string; tilt?: number; id: string }> = ({ at, t, k, R = 12, every = 14, color = "#7fe3ff", tilt = 0, id }) => {
-  const mats = useMemo(() => [0, 1, 2, 3].map(() => new THREE.MeshBasicMaterial({ map: ringTex(), color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false, side: THREE.DoubleSide })), [color]);
+export const RadioRings: React.FC<{ at: V3; t: number; k: number; R?: number; every?: number; color?: string; tilt?: number; id: string; xray?: boolean }> = ({ at, t, k, R = 12, every = 14, color = "#7fe3ff", tilt = 0, id, xray = false }) => {
+  const mats = useMemo(() => [0, 1, 2, 3].map(() => new THREE.MeshBasicMaterial({ map: ringTex(), color, transparent: true, depthWrite: false, depthTest: !xray, blending: THREE.AdditiveBlending, fog: false, toneMapped: false, side: THREE.DoubleSide })), [color, xray]);
   const kk = clamp01(k);
   if (kk < 0.01) return null;
   const life = every * 4;
