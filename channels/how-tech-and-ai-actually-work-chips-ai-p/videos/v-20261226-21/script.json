@@ -1,0 +1,1062 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 61473,
+  "story": "tech_icons",
+  "shape": "chain-reaction",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 70,
+    "look": {
+      "stage": "space",
+      "header": "neon",
+      "holder": "phone",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Which chip machine should be opened up next?",
+  "feed_id": "2026-12-24-asml-tin-hit-twice",
+  "flow": 1,
+  "narrator": "am_michael",
+  "facts": [
+    {
+      "label": "Tin droplet diameter, microns",
+      "value": 25,
+      "unit": "count",
+      "as_of": "2026-12-24",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+      "latest": true,
+      "checked": "2026-12-24"
+    },
+    {
+      "label": "Speed tin droplets leave the generator, metres per second",
+      "value": 70,
+      "unit": "count",
+      "as_of": "2026-12-24",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+      "latest": true,
+      "checked": "2026-12-24"
+    },
+    {
+      "label": "Times the two-pulse process repeats each second",
+      "value": 50000,
+      "unit": "count",
+      "as_of": "2026-12-24",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+      "latest": true,
+      "checked": "2026-12-24"
+    },
+    {
+      "label": "EUV light wavelength, nanometres",
+      "value": 13.5,
+      "unit": "count",
+      "as_of": "2026-12-24",
+      "source": "ASML",
+      "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+      "fixed": true
+    },
+    {
+      "label": "Factor by which the pre-pulse raises EUV conversion efficiency over a single pulse (Cymer, now ASML)",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2013-03-01",
+      "source": "Laser Focus World",
+      "url": "https://www.laserfocusworld.com/lasers-sources/article/16557052/lithography-prepulse-technology-scales-euv-source-power"
+    }
+  ],
+  "maths": [],
+  "share": "The friend with the newest iPhone carries chips printed by that light",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "flash",
+    "words": "Shot *twice*",
+    "tag": "ASML EUV",
+    "figure": "{fact3}",
+    "who": "none",
+    "angle": "secret",
+    "unique": "a single tin drop mid-explosion inside a dark chamber, the curved mirror glowing behind it; the crowd's covers are stock renders of the whole machine",
+    "pattern": "one glowing drop exploding, two words and one highlighted verdict word",
+    "sec": 1.1
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "ASML's chip machine shoots every drop of tin twice.",
+      "events": {
+        "twice": {
+          "word": "twice"
+        },
+        "asmls": {
+          "word": "ASML's"
+        },
+        "machine": {
+          "word": "machine"
+        },
+        "shoots": {
+          "word": "shoots"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close inside ASML's EUV light source vessel: a silver drop of molten tin falling past the gold collector mirror, a red laser beam already crossing its path"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "drop"
+          },
+          {
+            "at": "twice",
+            "size": "medium",
+            "on": "vessel"
+          }
+        ],
+        "moments": [
+          {
+            "at": "asmls",
+            "what": "a falling tin drop is struck by a thin red pulse that dents it, the stream of drops behind it still falling"
+          },
+          {
+            "at": "machine",
+            "what": "the ASML name plate writes on over the vessel's porthole"
+          },
+          {
+            "at": "shoots",
+            "what": "a second, thicker red beam swings into line on the same drop's path"
+          },
+          {
+            "at": "twice",
+            "what": "the camera pulls back to the vessel: two red beams on one falling drop, a '?' tag on the second"
+          }
+        ],
+        "things": [
+          "falling tin drop",
+          "red pre-pulse beam",
+          "second laser beam",
+          "gold collector mirror",
+          "vacuum vessel",
+          "ASML name plate"
+        ],
+        "fig": {},
+        "ref": "ASML 'Light and lasers': molten tin droplets of around 25 microns ejected from a generator at 70 m/s; a low-intensity laser pulse flattens each droplet into a pancake shape; a more powerful pulse vaporizes the flattened droplet to create a plasma that emits EUV light; repeated 50,000 times every second; a collector mirror gathers the light toward the scanner. Layout: droplet generator at the top of the vessel, drops falling across the vessel in front of the large concave collector, CO2 laser entering through the collector's central hole.",
+        "shows": "A falling tin drop is dented by a weak red pulse while a second, thicker beam lines up on it."
+      }
+    },
+    {
+      "id": "squash",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "The first shot doesn't burst the drop, it squashes it flat:",
+      "events": {
+        "first": {
+          "word": "first"
+        },
+        "burst": {
+          "word": "burst"
+        },
+        "squashes": {
+          "word": "squashes"
+        },
+        "flat": {
+          "word": "flat"
+        }
+      },
+      "params": {
+        "component": "Squash",
+        "place": [
+          "the same vessel, pushing in on the struck drop"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "vessel"
+          },
+          {
+            "at": "first",
+            "size": "close",
+            "on": "drop"
+          }
+        ],
+        "moments": [
+          {
+            "at": "first",
+            "what": "the weak red pulse hits the drop again in slow motion"
+          },
+          {
+            "at": "burst",
+            "what": "the drop wobbles but stays whole, a 'NOT BURST' label on it"
+          },
+          {
+            "at": "squashes",
+            "what": "the round drop spreads sideways into a thin disc"
+          },
+          {
+            "at": "flat",
+            "what": "the disc settles flat and keeps falling, edge-on to the camera then turning face-on"
+          }
+        ],
+        "things": [
+          "tin drop flattening",
+          "weak red pulse",
+          "thin tin disc",
+          "collector mirror behind"
+        ],
+        "fig": {},
+        "ref": "ASML 'Light and lasers': a low-intensity pre-pulse flattens the droplet into a pancake shape.",
+        "shows": "The weak red pulse hits the round drop, which wobbles and spreads sideways into a flat disc that keeps falling."
+      }
+    },
+    {
+      "id": "pancake",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "a pancake of molten metal, still flying at {fact2} metres a second, into a far stronger laser.",
+      "events": {
+        "flying": {
+          "word": "flying"
+        },
+        "pancake": {
+          "word": "pancake"
+        },
+        "molten": {
+          "word": "molten"
+        },
+        "metres": {
+          "word": "metres"
+        },
+        "stronger": {
+          "word": "stronger"
+        }
+      },
+      "params": {
+        "component": "Pancake",
+        "place": [
+          "the droplet generator's nozzle at the top of the vessel, a line of drops streaming out of it down toward the laser's crossing point"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "nozzle"
+          },
+          {
+            "at": "molten",
+            "size": "close",
+            "on": "tip"
+          },
+          {
+            "at": "flying",
+            "size": "wide",
+            "on": "stream"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pancake",
+            "what": "the flat disc drops away past the crossing point while the next round drops leave the nozzle"
+          },
+          {
+            "at": "molten",
+            "what": "the nozzle glows orange-hot, a drop pinching off its tip"
+          },
+          {
+            "at": "flying",
+            "what": "the camera pulls back along the stream as drops streak down it"
+          },
+          {
+            "at": "metres",
+            "what": "a speed readout on the generator's side counts up to the figure"
+          },
+          {
+            "at": "stronger",
+            "what": "further down the stream a thick red beam glows, waiting at the crossing point"
+          }
+        ],
+        "things": [
+          "droplet generator nozzle",
+          "stream of tin drops",
+          "speed readout",
+          "vessel wall",
+          "thick main laser beam waiting"
+        ],
+        "fig": {
+          "speed": "{fact2}"
+        },
+        "ref": "ASML 'Light and lasers': droplets ejected from a generator at 70 meters per second.",
+        "shows": "Drops pinch off the hot nozzle and streak down the vessel while the readout on the generator counts up to their speed."
+      }
+    },
+    {
+      "id": "lamp",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Why two lasers? This machine needs a light no lamp can make:",
+      "events": {
+        "light": {
+          "word": "light"
+        },
+        "lasers": {
+          "word": "lasers"
+        },
+        "machine": {
+          "word": "machine"
+        },
+        "lamp": {
+          "word": "lamp"
+        }
+      },
+      "params": {
+        "component": "Lamp",
+        "place": [
+          "a cleanroom: the cut-open ASML EUV scanner with its light source vessel standing beside its base, the mirror column above"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "scanner"
+          },
+          {
+            "at": "light",
+            "size": "medium",
+            "on": "column"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lasers",
+            "what": "the source vessel beside the scanner's base flashes twice"
+          },
+          {
+            "at": "machine",
+            "what": "the scanner's front cover slides up, opening the cutaway on its mirror column"
+          },
+          {
+            "at": "light",
+            "what": "the light path up the column is dark, a '?' tag hanging on it"
+          },
+          {
+            "at": "lamp",
+            "what": "an ordinary lamp bulb on a stand beside it lights and its glow stops dead at the column's glass, crossed out"
+          }
+        ],
+        "things": [
+          "ASML EUV scanner cut open",
+          "source module",
+          "mirror column",
+          "ordinary lamp bulb",
+          "'?' tag"
+        ],
+        "fig": {},
+        "ref": "ASML: EUV light is made in the source module at the base of the scanner and guided by mirrors; EUV light is absorbed by almost everything, so the optics are mirrors in vacuum.",
+        "shows": "The scanner's light path stays dark with a '?' on it, and an ordinary lamp's glow stops dead at the column."
+      }
+    },
+    {
+      "id": "euv",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "extreme ultraviolet, waves just {fact4} nanometres long, fine enough for a chip's smallest lines.",
+      "events": {
+        "waves": {
+          "word": "waves"
+        },
+        "extreme": {
+          "word": "extreme"
+        },
+        "smallest": {
+          "word": "smallest"
+        },
+        "lines": {
+          "word": "lines"
+        },
+        "ultraviolet": {
+          "word": "ultraviolet"
+        },
+        "nanometres": {
+          "word": "nanometres"
+        },
+        "fine": {
+          "word": "fine"
+        }
+      },
+      "params": {
+        "component": "Euv",
+        "place": [
+          "inside the scanner's mirror column: a violet wave of light travelling down from mirror to mirror onto a silicon wafer"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "column"
+          },
+          {
+            "at": "waves",
+            "size": "close",
+            "on": "wave"
+          },
+          {
+            "at": "smallest",
+            "size": "medium",
+            "on": "wafer"
+          }
+        ],
+        "moments": [
+          {
+            "at": "extreme",
+            "what": "the source's light feeds in from the vessel at the side to the top of the column"
+          },
+          {
+            "at": "ultraviolet",
+            "what": "a violet beam lights the column, bouncing mirror to mirror"
+          },
+          {
+            "at": "waves",
+            "what": "the beam shows its wave, a bracket over one crest-to-crest writes on with the figure"
+          },
+          {
+            "at": "nanometres",
+            "what": "the bracket's figure lands between two crests as the wave keeps travelling"
+          },
+          {
+            "at": "fine",
+            "what": "the wave runs on down the lower mirrors toward the wafer"
+          },
+          {
+            "at": "smallest",
+            "what": "the beam lands on the wafer as the camera settles on one die"
+          },
+          {
+            "at": "lines",
+            "what": "fine lines print across the die and glow"
+          }
+        ],
+        "things": [
+          "violet EUV beam",
+          "scanner mirrors",
+          "wavelength bracket",
+          "silicon wafer",
+          "printed lines on a die"
+        ],
+        "fig": {
+          "wave": "{fact4}"
+        },
+        "ref": "ASML: EUV light has a wavelength of 13.5 nanometers, used to print the finest features of chips.",
+        "shows": "A violet beam bounces down the mirrors, its wavelength is bracketed, and it prints fine lines onto a die."
+      }
+    },
+    {
+      "id": "bead",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Tin glows that light as plasma, but each drop is about {fact1} microns, thinner than a hair.",
+      "events": {
+        "drop": {
+          "word": "drop"
+        },
+        "hair": {
+          "word": "hair"
+        },
+        "glows": {
+          "word": "glows"
+        },
+        "plasma": {
+          "word": "plasma"
+        },
+        "thinner": {
+          "word": "thinner"
+        }
+      },
+      "params": {
+        "component": "Bead",
+        "studied": "callout-dimension-pop",
+        "place": [
+          "a black measuring stage: one tin drop hanging beside a human hair at true relative size, a micron scale bar under them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "compare"
+          },
+          {
+            "at": "drop",
+            "size": "close",
+            "on": "drop"
+          },
+          {
+            "at": "thinner",
+            "size": "medium",
+            "on": "compare"
+          }
+        ],
+        "moments": [
+          {
+            "at": "glows",
+            "what": "a small blob of tin plasma flares violet-white on the left"
+          },
+          {
+            "at": "plasma",
+            "what": "the plasma fades back to a single silver drop"
+          },
+          {
+            "at": "drop",
+            "what": "a dimension callout pops across the drop with the figure"
+          },
+          {
+            "at": "thinner",
+            "what": "a human hair slides in beside the drop, about three times wider than it"
+          },
+          {
+            "at": "hair",
+            "what": "the hair's label writes on as it settles beside the drop"
+          }
+        ],
+        "things": [
+          "tin drop",
+          "human hair",
+          "micron scale bar",
+          "dimension callout",
+          "plasma glow"
+        ],
+        "fig": {
+          "size": "{fact1}"
+        },
+        "ref": "ASML: droplets of around 25 microns in diameter; a human hair is several times wider (ScaleCompare's hair).",
+        "shows": "A bit of tin flares into plasma, then a single drop is measured with a callout and a hair slides in beside it, far wider."
+      }
+    },
+    {
+      "id": "aim",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "So why squash it? The laser can't focus that small, so the first shot spreads the tin into a wide target,",
+      "events": {
+        "spreads": {
+          "word": "spreads"
+        },
+        "focus": {
+          "word": "focus"
+        },
+        "first": {
+          "word": "first"
+        },
+        "target": {
+          "word": "target"
+        },
+        "laser": {
+          "word": "laser"
+        }
+      },
+      "params": {
+        "component": "Aim",
+        "place": [
+          "back in the vessel, looking up the laser's path at the falling drop from just above the collector mirror"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "target"
+          },
+          {
+            "at": "focus",
+            "size": "medium",
+            "on": "target"
+          },
+          {
+            "at": "spreads",
+            "size": "medium",
+            "on": "target",
+            "move": "orbit"
+          }
+        ],
+        "moments": [
+          {
+            "at": "laser",
+            "what": "the thick main beam's glow rises up its path toward the tiny drop"
+          },
+          {
+            "at": "focus",
+            "what": "a wide gold ring, the big laser's spot, snaps around the tiny drop, far bigger than it"
+          },
+          {
+            "at": "first",
+            "what": "the weak red pulse hits the drop"
+          },
+          {
+            "at": "spreads",
+            "what": "the drop spreads into a wide thin disc, filling the ring"
+          },
+          {
+            "at": "target",
+            "what": "the ring locks onto the disc's edge, the second beam's aiming dot on its centre"
+          }
+        ],
+        "things": [
+          "falling tin drop",
+          "red pre-pulse",
+          "target ring",
+          "wide tin disc",
+          "aiming dot"
+        ],
+        "fig": {},
+        "ref": "ASML 'Light and lasers': the pre-pulse flattens the droplet into a pancake shape before the main pulse.",
+        "shows": "The big laser's spot is a ring far wider than the drop; the weak pulse spreads the drop into a disc that fills it."
+      }
+    },
+    {
+      "id": "flash",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and the stronger pulse hits all of it and blows it into a glowing cloud.",
+      "events": {
+        "hits": {
+          "word": "hits"
+        },
+        "cloud": {
+          "word": "cloud"
+        },
+        "pulse": {
+          "word": "pulse"
+        },
+        "stronger": {
+          "word": "stronger"
+        },
+        "blows": {
+          "word": "blows"
+        }
+      },
+      "params": {
+        "component": "Flash",
+        "place": [
+          "the vessel at the laser's crossing point, the gold collector mirror filling the background"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "target"
+          },
+          {
+            "at": "hits",
+            "size": "close",
+            "on": "target"
+          },
+          {
+            "at": "cloud",
+            "size": "medium",
+            "on": "vessel"
+          }
+        ],
+        "moments": [
+          {
+            "at": "stronger",
+            "what": "the thick main beam swings onto the falling disc"
+          },
+          {
+            "at": "pulse",
+            "what": "the beam brightens and fattens as it climbs"
+          },
+          {
+            "at": "hits",
+            "what": "the beam slams into the disc"
+          },
+          {
+            "at": "blows",
+            "what": "the disc bursts into a ball of violet-white plasma"
+          },
+          {
+            "at": "cloud",
+            "what": "the glowing cloud swells and lights up the whole collector mirror"
+          }
+        ],
+        "things": [
+          "main laser pulse",
+          "flat tin disc",
+          "plasma cloud",
+          "gold collector mirror"
+        ],
+        "fig": {},
+        "ref": "ASML 'Light and lasers': a more powerful laser pulse vaporizes the flattened droplet to create a plasma that emits EUV light.",
+        "shows": "The thick main beam slams into the flat disc, which bursts into a glowing plasma cloud that lights the mirror behind it."
+      }
+    },
+    {
+      "id": "mirror",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "A curved mirror sends that glow on to the wafers: more light, more chips each hour.",
+      "events": {
+        "sends": {
+          "word": "sends"
+        },
+        "curved": {
+          "word": "curved"
+        },
+        "glow": {
+          "word": "glow"
+        },
+        "wafers": {
+          "word": "wafers"
+        },
+        "hour": {
+          "word": "hour"
+        },
+        "chips": {
+          "word": "chips"
+        },
+        "light": {
+          "word": "light"
+        }
+      },
+      "params": {
+        "component": "Mirror",
+        "studied": "color-glowing-focus",
+        "place": [
+          "the source vessel seen from high above its open front, looking down into the gold collector bowl, then from its side as the light cone narrows up to the exit",
+          "the wafer stage of the scanner seen from above: the beam's spot printing a wafer die by die, a stack of finished wafers beside it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "bowl"
+          },
+          {
+            "at": "sends",
+            "size": "wide",
+            "on": "side"
+          },
+          {
+            "at": "wafers",
+            "size": "medium",
+            "on": "waferTop",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "curved",
+            "what": "the collector mirror's curve lights gold from edge to centre"
+          },
+          {
+            "at": "sends",
+            "what": "rays from the plasma fan out to the mirror and bounce up, folding into one cone"
+          },
+          {
+            "at": "glow",
+            "what": "the cone narrows to the vessel's exit and leaves it as a beam, a 'TO THE SCANNER' label on it"
+          },
+          {
+            "at": "wafers",
+            "what": "cut to the wafer stage from above: the violet beam comes down onto the wafer, its spot on one die"
+          },
+          {
+            "at": "light",
+            "what": "the spot brightens and the die under it lights as it prints"
+          },
+          {
+            "at": "chips",
+            "what": "the spot steps die by die across the wafer, each one lighting as it is printed"
+          },
+          {
+            "at": "hour",
+            "what": "finished wafers stack up in the rack beside the stage, faster and faster"
+          }
+        ],
+        "things": [
+          "collector bowl from above",
+          "plasma point",
+          "light rays",
+          "light cone",
+          "vessel exit",
+          "wafer stage from above",
+          "printed dies",
+          "finished wafer rack"
+        ],
+        "fig": {},
+        "ref": "ASML: the EUV light is collected by a mirror (the collector) and focused to the intermediate focus where it enters the scanner.",
+        "shows": "Rays from the plasma hit the curved mirror, fold into one cone that leaves the vessel, and the beam then prints chip after chip on a wafer in the scanner."
+      }
+    },
+    {
+      "id": "next",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Before the cloud fades, the next drop is already falling.",
+      "events": {
+        "falling": {
+          "word": "falling"
+        },
+        "before": {
+          "word": "Before"
+        },
+        "fades": {
+          "word": "fades"
+        },
+        "next": {
+          "word": "next"
+        }
+      },
+      "params": {
+        "component": "Next",
+        "place": [
+          "close at the laser's crossing point, the plasma fading as a fresh silver drop falls into frame"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "drop"
+          },
+          {
+            "at": "falling",
+            "size": "close",
+            "on": "meet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "before",
+            "what": "the glowing cloud starts to fade and spread"
+          },
+          {
+            "at": "fades",
+            "what": "the last of the glow scatters into specks"
+          },
+          {
+            "at": "next",
+            "what": "a fresh silver drop falls into frame from the top"
+          },
+          {
+            "at": "falling",
+            "what": "the camera follows the new drop down to the crossing point, the red pre-pulse already coming up to meet it"
+          }
+        ],
+        "things": [
+          "fading plasma",
+          "fresh tin drop",
+          "drop stream",
+          "red pre-pulse"
+        ],
+        "fig": {},
+        "ref": "ASML: the process repeats for each droplet, 50,000 times every second.",
+        "shows": "The plasma fades to specks while the next silver drop is already falling into the beam's path."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "Drop, flatten, flash: that squash gets about {fact5} times the light from each drop, {fact3} times a second.",
+      "events": {
+        "second": {
+          "word": "second"
+        },
+        "drop": {
+          "word": "Drop"
+        },
+        "flatten": {
+          "word": "flatten"
+        },
+        "flash": {
+          "word": "flash"
+        },
+        "squash": {
+          "word": "squash"
+        },
+        "light": {
+          "word": "light"
+        },
+        "each": {
+          "word": "each"
+        },
+        "again": {
+          "word": "drop",
+          "nth": 2
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "inside the cut-open source vessel at the crossing point, then the whole vessel with its counter"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "drop"
+          },
+          {
+            "at": "squash",
+            "size": "medium",
+            "on": "compare"
+          },
+          {
+            "at": "second",
+            "size": "wide",
+            "on": "counter"
+          }
+        ],
+        "moments": [
+          {
+            "at": "drop",
+            "what": "a drop falls past the porthole"
+          },
+          {
+            "at": "flatten",
+            "what": "it flattens on the red pulse"
+          },
+          {
+            "at": "flash",
+            "what": "it bursts into a flash"
+          },
+          {
+            "at": "squash",
+            "what": "beside it a round drop hit only once gives a small dim flash, the flattened drop's flash next to it far brighter, the gain figure writing on"
+          },
+          {
+            "at": "light",
+            "what": "the bright flash swells and lights the collector"
+          },
+          {
+            "at": "each",
+            "what": "a fresh pair falls in and fires again, the per-second counter on the vessel wall above them starting to spin"
+          },
+          {
+            "at": "again",
+            "what": "the pair fires faster and faster, drop after drop"
+          },
+          {
+            "at": "second",
+            "what": "the camera pulls back to the whole vessel as the flashes blur into a flicker and the counter lands on the figure"
+          }
+        ],
+        "things": [
+          "vessel porthole",
+          "drop stream flashing",
+          "counter",
+          "PER SECOND plate"
+        ],
+        "fig": {
+          "rate": "{fact3}",
+          "gain": "{fact5}"
+        },
+        "ref": "ASML 'Light and lasers': this process is repeated 50,000 times every second. Laser Focus World (Cymer, now ASML): the CO2 laser cannot be focused to a spot as small as the droplet; the pre-pulse improves conversion efficiency by a factor of about two.",
+        "shows": "Drop, flatten and flash play once each through the porthole, then speed into a flicker as the counter spins up to the figure."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "The friend with the newest iPhone carries chips printed by that light, because",
+      "events": {
+        "chips": {
+          "word": "chips"
+        },
+        "light": {
+          "word": "light"
+        },
+        "friend": {
+          "word": "friend"
+        },
+        "iphone": {
+          "word": "iPhone"
+        },
+        "printed": {
+          "word": "printed"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "a friend's hand holding a new phone, cut open to its glowing chip",
+          "back inside the vessel, close on the next falling drop"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "phone"
+          },
+          {
+            "at": "chips",
+            "size": "close",
+            "on": "chip"
+          },
+          {
+            "at": "light",
+            "size": "close",
+            "on": "drop",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "friend",
+            "what": "a hand turns the phone toward the camera"
+          },
+          {
+            "at": "iphone",
+            "what": "the phone's back goes see-through, showing the board"
+          },
+          {
+            "at": "chips",
+            "what": "the main chip lights violet, its fine lines glowing"
+          },
+          {
+            "at": "printed",
+            "what": "a violet beam traces back from the chip into the dark"
+          },
+          {
+            "at": "light",
+            "what": "cut back inside the vessel, close on a falling tin drop, the red pulse denting it and the thick beam swinging onto it: the first frame"
+          }
+        ],
+        "things": [
+          "hand holding a phone",
+          "see-through phone back",
+          "glowing main chip",
+          "violet beam",
+          "falling tin drop"
+        ],
+        "fig": {},
+        "ref": "Apple's A17 Pro and A18 chips are made on TSMC's 3 nm process, which uses ASML EUV lithography.",
+        "shows": "A friend's phone turns see-through, its chip glows violet and a beam leads back to a falling tin drop, as in the first frame."
+      }
+    }
+  ]
+}
