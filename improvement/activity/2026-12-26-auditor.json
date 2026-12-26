@@ -1,0 +1,20 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-26",
+  "startedAt": "2026-12-26T15:33:10Z",
+  "finishedAt": "2026-12-26T15:39:08Z",
+  "summary": "Fixed main's one red workers test (a cover test pointed at a deleted long video), raised last night's blocked Reel judge bug to the owner, and wrote 13 new video analyses.",
+  "decision": "acted",
+  "why": "Data audit clean on every channel (26 Dec 08:54 UTC). Last night's branch was blocked for editing the protected generator/reeljudge.py, so that bug is now an owner notification. Workers tests failed on main after today's channel removal.",
+  "findings": [
+    {"title": "Reel judge rests a kind again after one stuck Reel, for good", "detail": "generator/reeljudge.py _status keeps restUntil after a rest and applies the one-try rule forever. Not live until How Tech's car_internals rest ends on 24 Jan 2027. Owner notification on How Tech."},
+    {"title": "Geography: three-colour Europe is a hit on both platforms", "detail": "v-20261223-11: 3,457 views vs a median of 1,028, held after the hook 41.7% vs 22.5%, 5,202 Facebook plays vs 239."},
+    {"title": "How Tech: nuclear reactor long video is a Facebook hit", "detail": "L-20261222-21: 9,751 Facebook plays at 48 h vs a long median of 256, 39 new followers; 1 YouTube view."}
+  ],
+  "changes": [
+    {"title": "Workers test: cover folder test reads a live long video", "detail": "workers/tests/cover.test.ts now reads geography L-20261209-11 (kaise-chalta-hai L-20261121-42 never existed); same assertions.", "branch": "agent/auditor/2026-12-26"},
+    {"title": "Analytics: 13 new video analyses", "detail": "Geography 4, How Tech 5, Kaise Chalta Hai 4.", "branch": "agent/auditor/2026-12-26"}
+  ],
+  "nextCheck": "2026-12-27",
+  "links": [{"label": "Report", "url": "improvement/auditor/2026-12-26.md"}]
+}

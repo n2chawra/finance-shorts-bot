@@ -1,3 +1,11 @@
 {
-  "notifications": []
+  "notifications": [
+    {
+      "key": "reeljudge-one-try-forever",
+      "severity": "warning",
+      "title": "Reel judge: a kind that rested once is rested again after a single stuck Reel, forever",
+      "detail": "generator/reeljudge.py _status keeps restUntil after a rest ends, and then uses the 'one try' rule (1 stuck Reel rests it again) on every later Reel, even after the kind has passed since. Example: a kind rested until 3 Dec, then two Reels pass and one is stuck on 7 Dec: it rests 30 more days ('stuck again after its rest') instead of needing 3 stuck in a row. Not live yet: How Tech's car_internals rests until 24 Jan 2027, so it bites from then on (and on Kaise Chalta Hai and Body Opened Up once a kind rests). The file is protected, so the auditor can't fix it (last night's fix was blocked for that).",
+      "fix": "1. In generator/reeljudge.py _status, after the one-try window, count only Reels after the first one posted since restUntil when deciding the 1-stuck rule: e.g. use the one-try rule only if no Reel since restUntil has passed (`tried = any(passed(r['verdict']) for r in since)`; threshold `1 if until and not tried else REST_AFTER`). 2. Add a test in generator/tests/test_reeljudge.py: rested until 2026-12-03, then moving, moving, stuck -> status not 'resting'. 3. Or allow the auditor to change reeljudge.py in scripts/guard.py."
+    }
+  ]
 }

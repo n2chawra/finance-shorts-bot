@@ -1455,6 +1455,30 @@
       "severity": "low",
       "found": "2026-12-23",
       "status": "open"
+    },
+    {
+      "id": "gen-016",
+      "kind": "bug",
+      "title": "Reel judge: after one rest, a single stuck Reel rests a kind again for good",
+      "detail": "_status keeps restUntil and applies the one-try rule forever, even after the kind passed since the rest. Protected file: owner notification on How Tech (reeljudge-one-try-forever).",
+      "files": [
+        "generator/reeljudge.py"
+      ],
+      "severity": "medium",
+      "found": "2026-12-26",
+      "status": "open"
+    },
+    {
+      "id": "wrk-021",
+      "kind": "bug",
+      "title": "cover test pointed at a deleted long video",
+      "detail": "workers/tests/cover.test.ts read channels/kaise-chalta-hai/videos/L-20261121-42, which never existed there (the video left with Disaster Desk); main's workers tests were red. Now reads Geography's L-20261209-11.",
+      "files": [
+        "workers/tests/cover.test.ts"
+      ],
+      "severity": "low",
+      "found": "2026-12-26",
+      "status": "fixed"
     }
   ]
 }
