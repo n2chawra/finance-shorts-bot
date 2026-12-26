@@ -1,0 +1,880 @@
+{
+  "template": "short_story",
+  "seed": 71394,
+  "story": "famous_inside",
+  "currency": "INR",
+  "style": {
+    "palette": "forest",
+    "genre": "acoustic",
+    "key": "G",
+    "bpm": 92,
+    "look": {
+      "stage": "desert",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "stamp"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "myth",
+  "cta": "Kedarnath aap gaye ho, ya jaana hai?",
+  "format": "short",
+  "shape": "the-split-stream",
+  "feed_id": "2026-12-25-kedarnath-flood-stone",
+  "facts": [
+    {
+      "label": "Altitude of Kedarnath, metres",
+      "value": 3580,
+      "unit": "count",
+      "as_of": "2026-12-25",
+      "source": "Uttarakhand Tourism",
+      "url": "https://uttarakhandtourism.gov.in/destination/kedarnath",
+      "fixed": true
+    },
+    {
+      "label": "Year of the flash flood",
+      "value": 2013,
+      "unit": "year",
+      "as_of": "2026-12-25",
+      "source": "The Wall Street Journal",
+      "url": "https://blogs.wsj.com/indiarealtime/2013/06/19/kedarnath-temple-survives-flash-floods/",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "केदारनाथ",
+  "narrator": "parler:Rohit",
+  "flow": 1,
+  "share": "मम्मी-पापा केदारनाथ जाएँ, तो मंदिर के पीछे देखें: वो चट्टान उसी बाढ़ में आई थी।",
+  "studied_skip": "the flood splitting on the rock carries the story; ForceArrows-style force and flow arrows are drawn in hits and turn without a separate kit rule",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.3,
+    "words": "बाढ़ *किसने* बाँटी?",
+    "tag": "Kedarnath",
+    "angle": "myth",
+    "who": "none",
+    "references": [
+      {
+        "id": "uVMH-ekf1jA",
+        "views": 15000000,
+        "what": "Kedarnath 2013 Bhim Shila Short"
+      }
+    ],
+    "pattern": "the references use news footage; ours shows the flood splitting around the temple from above"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "केदारनाथ की बाढ़ दो हिस्सों में बँट गई, ठीक मंदिर के पीछे,",
+      "events": {
+        "केदारनाथ": {
+          "word": "केदारनाथ"
+        },
+        "बाढ़": {
+          "word": "बाढ़"
+        },
+        "हिस्सों": {
+          "word": "हिस्सों"
+        },
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "बँट": {
+          "word": "बँट"
+        },
+        "मंदिर": {
+          "word": "मंदिर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "flash: at night behind the temple, the brown flood piling against its grey back wall, a boulder slamming into the stone, chips flying, lightning",
+          "from above at night: Kedarnath's valley under snow peaks, the brown flood pouring down and parting in two right behind the stone temple, the parting point hidden under spray and a big '?'"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "केदारनाथ",
+            "size": "wide"
+          },
+          {
+            "at": "मंदिर",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "केदारनाथ",
+            "what": "a second boulder slams into the back wall in a burst of chips; to the word's end, cut wide: the whole valley at night, the flood's front pouring down toward the town"
+          },
+          {
+            "at": "बाढ़",
+            "what": "the brown flood with tumbling boulders races down at the temple"
+          },
+          {
+            "at": "हिस्सों",
+            "what": "the flood parts into two streams behind the temple; spray boils up at the parting point and a big '?' pops over it"
+          },
+          {
+            "at": "बँट",
+            "what": "the two streams run on past both sides of the temple into the lanes"
+          },
+          {
+            "at": "मंदिर",
+            "what": "the camera starts down over the temple's roof toward its back"
+          },
+          {
+            "at": "पीछे",
+            "what": "it reaches the parting point a few steps behind the temple: the spray and the '?' swell over what splits it"
+          }
+        ],
+        "things": [
+          "Kedarnath temple",
+          "flood water",
+          "boulders",
+          "stone chips",
+          "Mandakini valley",
+          "snow peaks",
+          "lightning",
+          "'?' over the parting point"
+        ],
+        "shows": "the flood pours down the valley and parts in two right behind the stone temple, around something hidden in the spray",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "split",
+      "role": "promise",
+      "say": "दोनों धाराएँ, मंदिर को छोड़कर, आसपास के घर बहा ले गईं।",
+      "events": {
+        "धाराएँ": {
+          "word": "धाराएँ"
+        },
+        "छोड़कर": {
+          "word": "छोड़कर"
+        },
+        "घर": {
+          "word": "घर"
+        },
+        "बहा": {
+          "word": "बहा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Split",
+        "place": "the temple from above at night, the two streams racing past its sides into the lanes of houses around it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "धाराएँ",
+            "size": "medium"
+          },
+          {
+            "at": "बहा",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "धाराएँ",
+            "what": "the camera lifts over the spray and swings behind it: the two streams race past the temple's sides, the '?' still over the parting point"
+          },
+          {
+            "at": "छोड़कर",
+            "what": "it glides down beside the temple: the stone temple stands in its dry pocket between the streams, not a slab moving"
+          },
+          {
+            "at": "घर",
+            "what": "the streams hit the rows of houses on both sides; the first walls tip and break up"
+          },
+          {
+            "at": "बहा",
+            "what": "pulling back high over the town, row after row of houses is ripped away, roofs and planks swirling downstream, the temple alone in the middle"
+          }
+        ],
+        "things": [
+          "temple",
+          "two streams",
+          "houses",
+          "roofs and planks",
+          "'?' over the parting point"
+        ],
+        "shows": "both streams spare the temple and tear away the houses around it",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "promise",
+      "role": "promise",
+      "say": "पर जिसने बाढ़ को बाँटा, वो उसी बाढ़ में बहकर पहाड़ से आया था।",
+      "events": {
+        "जिसने": {
+          "word": "जिसने"
+        },
+        "बाँटा": {
+          "word": "बाँटा"
+        },
+        "बहकर": {
+          "word": "बहकर"
+        },
+        "पहाड़": {
+          "word": "पहाड़"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Came",
+        "place": "up the flooded valley above the town at night, the brown water and its rocks coming down the slope from the mountain",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "बहकर",
+            "size": "medium"
+          },
+          {
+            "at": "पहाड़",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "जिसने",
+            "what": "the camera rises up the valley away from the temple, the flood pouring toward it"
+          },
+          {
+            "at": "बाँटा",
+            "what": "looking back down the valley: the '?' still hangs over the parting point behind the far temple"
+          },
+          {
+            "at": "बहकर",
+            "what": "down close over the water: rocks of every size tumble in it, rolling end over end down the slope toward the camera"
+          },
+          {
+            "at": "पहाड़",
+            "what": "the camera tilts up the valley to the dark mountain, the glacier and the burst lake below the peaks, lightning behind them"
+          }
+        ],
+        "things": [
+          "flood water",
+          "tumbling rocks",
+          "valley floor",
+          "glacier",
+          "snow peaks",
+          "'?' over the parting point",
+          "lightning"
+        ],
+        "shows": "the flood pours down the mountain with rocks tumbling in it",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "night",
+      "role": "build",
+      "say": "जून {fact2} की उस रात, ऊपर से मलबा और पत्थर उतरे,",
+      "events": {
+        "रात": {
+          "word": "रात"
+        },
+        "मलबा": {
+          "word": "मलबा"
+        },
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "उतरे": {
+          "word": "उतरे"
+        },
+        "जून": {
+          "word": "जून"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Night",
+        "place": "the footpath further up the valley above the town, dark and raining, before the debris flow reaches it: a green path board in front",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "मलबा",
+            "size": "medium"
+          },
+          {
+            "at": "पत्थर",
+            "size": "close"
+          },
+          {
+            "at": "उतरे",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "जून",
+            "what": "a green board by the footpath swings up on its posts, its lamp catching the month and the year"
+          },
+          {
+            "at": "रात",
+            "what": "lightning lights the whole slope above: the dark valley floor, the moraine, the peaks"
+          },
+          {
+            "at": "मलबा",
+            "what": "the debris flow's brown front of mud, logs and gravel rolls down and spills over the path, swallowing the board's feet"
+          },
+          {
+            "at": "पत्थर",
+            "what": "close on a boulder bigger than a house tumbling end over end in the mud"
+          },
+          {
+            "at": "उतरे",
+            "what": "the camera turns down the valley with it: the boulders bounce on toward the lit windows of the town far below"
+          }
+        ],
+        "things": [
+          "debris flow",
+          "mud",
+          "logs",
+          "boulders",
+          "footpath",
+          "path board",
+          "lightning"
+        ],
+        "shows": "a debris flow of mud, trees and house-sized boulders rolls down the slope toward the town",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley",
+        "fig": {
+          "year": "{fact2}"
+        }
+      }
+    },
+    {
+      "id": "hits",
+      "role": "build",
+      "say": "और सीधे मंदिर की पिछली दीवार से टकराए।",
+      "events": {
+        "सीधे": {
+          "word": "सीधे"
+        },
+        "पिछली": {
+          "word": "पिछली"
+        },
+        "दीवार": {
+          "word": "दीवार"
+        },
+        "टकराए": {
+          "word": "टकराए"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hits",
+        "place": "the temple's back wall in the flood at night, boulders in the stream coming straight at it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "दीवार",
+            "size": "close"
+          },
+          {
+            "at": "टकराए",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "सीधे",
+            "what": "a boulder rides the brown water straight at the temple, seen from upstream beside its path"
+          },
+          {
+            "at": "पिछली",
+            "what": "the camera swings round behind the temple to its back wall"
+          },
+          {
+            "at": "दीवार",
+            "what": "close on the grey stone wall as the boulder arrives"
+          },
+          {
+            "at": "टकराए",
+            "what": "it slams into the wall in a spray of stone chips and dust, rebounds and sinks; a second one strikes beside it"
+          }
+        ],
+        "things": [
+          "temple back wall",
+          "boulders",
+          "stone chips",
+          "flood water"
+        ],
+        "shows": "boulders in the flood slam straight into the temple's back wall",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "slabs",
+      "role": "build",
+      "say": "दीवार टिकी, क्योंकि वो भारी, बराबर कटे पत्थरों की है, ऊँचे चबूतरे पर।",
+      "events": {
+        "टिकी": {
+          "word": "टिकी"
+        },
+        "भारी": {
+          "word": "भारी"
+        },
+        "कटे": {
+          "word": "कटे"
+        },
+        "चबूतरे": {
+          "word": "चबूतरे"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Slabs",
+        "place": "the temple's west side in the flood at night: its wall of big evenly cut grey slabs, course on course, on the raised rectangular platform",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "भारी",
+            "size": "close"
+          },
+          {
+            "at": "चबूतरे",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "टिकी",
+            "what": "after the hits the wall stands: the camera slides round the back corner to the temple's side, big grey slabs course on course, none moved, warm lines tracing the courses up the wall"
+          },
+          {
+            "at": "भारी",
+            "what": "one slab glows and a yellow arrow presses it down on the course below while red arrows of the water push at the back wall: nothing moves"
+          },
+          {
+            "at": "कटे",
+            "what": "the lines run along the joints from corner to corner, straight and even, and pulse"
+          },
+          {
+            "at": "चबूतरे",
+            "what": "low beside the temple, the raised platform under it glows warm, the shallow brown water running past its edge below the top"
+          }
+        ],
+        "things": [
+          "temple west wall",
+          "grey stone slabs",
+          "slab courses",
+          "force arrows",
+          "raised platform",
+          "flood water"
+        ],
+        "shows": "the water's arrows push on the temple's back wall and stop dead while its heavy, evenly cut slabs sit course on course on the raised platform, the water running past at the platform's edge",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "more",
+      "role": "build",
+      "say": "पर पत्थर आते जा रहे थे, तो दीवार कब तक टिकती?",
+      "events": {
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "आते": {
+          "word": "आते"
+        },
+        "दीवार": {
+          "word": "दीवार"
+        },
+        "टिकती": {
+          "word": "टिकती"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "More",
+        "place": "looking up the valley from behind the temple: the flood still bringing more and bigger rocks down at it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "आते",
+            "size": "wide"
+          },
+          {
+            "at": "टिकती",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पत्थर",
+            "what": "from beside the platform the camera turns up the valley over the temple's back: rock after rock tumbles into view in the brown water"
+          },
+          {
+            "at": "आते",
+            "what": "rising wide, they come down one behind another toward the temple's back"
+          },
+          {
+            "at": "दीवार",
+            "what": "back on the wall: the fresh pale chip the last hit knocked out, a hairline crack beside it, grit crumbling from it"
+          },
+          {
+            "at": "टिकती",
+            "what": "close on the chipped slab as the next boulder looms out of the dark water toward it"
+          }
+        ],
+        "things": [
+          "rocks",
+          "flood",
+          "temple back wall",
+          "chip mark"
+        ],
+        "shows": "the flood keeps bringing rocks down at the temple's already-hit back wall",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "rock",
+      "role": "build",
+      "say": "तभी एक विशाल चट्टान लुढ़कती आई, और मंदिर के पीछे अटक गई।",
+      "events": {
+        "तभी": {
+          "word": "तभी"
+        },
+        "चट्टान": {
+          "word": "चट्टान"
+        },
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "अटक": {
+          "word": "अटक"
+        },
+        "लुढ़कती": {
+          "word": "लुढ़कती"
+        },
+        "मंदिर": {
+          "word": "मंदिर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Rock",
+        "place": "behind the temple from above, the huge rock rolling down the flood toward it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "चट्टान",
+            "size": "medium"
+          },
+          {
+            "at": "मंदिर",
+            "size": "medium"
+          },
+          {
+            "at": "अटक",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "तभी",
+            "what": "over the temple's roof, looking up the valley: a huge grey rock heaves up out of the brown flood far up the slope"
+          },
+          {
+            "at": "चट्टान",
+            "what": "the huge rock rides the water toward the temple's back, the camera following it"
+          },
+          {
+            "at": "लुढ़कती",
+            "what": "it tumbles end over end, a sheet of brown spray thrown up as it turns"
+          },
+          {
+            "at": "मंदिर",
+            "what": "the camera swings to the temple's back wall, the rock rolling in toward it"
+          },
+          {
+            "at": "पीछे",
+            "what": "it grinds over the ground a few steps behind the back wall, under the '?'"
+          },
+          {
+            "at": "अटक",
+            "what": "it jams against the ground and stops dead in a burst of spray and mud, wedged behind the temple right where the '?' was"
+          }
+        ],
+        "things": [
+          "huge rock",
+          "flood",
+          "temple back",
+          "ground",
+          "'?'",
+          "spray"
+        ],
+        "shows": "a huge rock rolls down the flood and jams a few steps behind the temple",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "turn",
+      "role": "turn",
+      "say": "अब हर पत्थर पहले उससे टकराता, और बाढ़ दोनों तरफ़ बँटकर निकल जाती।",
+      "events": {
+        "पत्थर": {
+          "word": "पत्थर"
+        },
+        "टकराता": {
+          "word": "टकराता"
+        },
+        "दोनों": {
+          "word": "दोनों"
+        },
+        "बँटकर": {
+          "word": "बँटकर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Turn",
+        "place": "from above: the rock behind the temple and the flood splitting on it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "टकराता",
+            "size": "close"
+          },
+          {
+            "at": "दोनों",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पत्थर",
+            "what": "the next boulder rushes at the temple's back"
+          },
+          {
+            "at": "टकराता",
+            "what": "close beside the rock: the boulder crashes into the rock's back instead, stops dead in a burst of chips and spray and drops at its foot"
+          },
+          {
+            "at": "दोनों",
+            "what": "high over the rock and the temple: the flood splits on the rock into two streams, blue flow arrows running left and right past both sides of the temple: the hook's split, now with its cause"
+          },
+          {
+            "at": "बँटकर",
+            "what": "the two streams join again below the temple; another boulder hits the rock and the wall behind it takes nothing"
+          }
+        ],
+        "things": [
+          "rock",
+          "debris wave",
+          "two streams",
+          "flow arrows",
+          "temple"
+        ],
+        "shows": "every boulder now hits the rock instead of the temple, and the flood splits on it into two streams past both sides",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "बाढ़ चली गई, चट्टान नहीं गई: आज लोग उसे भीम शिला कहकर पूजते हैं।",
+      "events": {
+        "बाढ़": {
+          "word": "बाढ़"
+        },
+        "चट्टान": {
+          "word": "चट्टान"
+        },
+        "पूजते": {
+          "word": "पूजते"
+        },
+        "शिला": {
+          "word": "शिला"
+        },
+        "आज": {
+          "word": "आज"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Today",
+        "place": "behind the temple today in morning sun, the big rock on the cleared ground, pilgrims around it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "चट्टान",
+            "size": "medium"
+          },
+          {
+            "at": "शिला",
+            "size": "close"
+          },
+          {
+            "at": "पूजते",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बाढ़",
+            "what": "the night flood drains off the yard round the rock and the light turns to a clear morning: the same spot, the ground cleared and paved, the temple standing"
+          },
+          {
+            "at": "चट्टान",
+            "what": "the camera glides down to the rock behind the temple, sindoor on its face, marigold garlands on it"
+          },
+          {
+            "at": "आज",
+            "what": "pilgrims in shawls come round the temple's back corners toward the rock"
+          },
+          {
+            "at": "शिला",
+            "what": "close on the rock's face: marigolds and the lamp burning on its stone, the temple's back wall beyond"
+          },
+          {
+            "at": "पूजते",
+            "what": "pulling back: the pilgrims stand at its railing and fold their hands"
+          }
+        ],
+        "things": [
+          "Bhim Shila rock",
+          "temple back wall",
+          "pilgrims",
+          "marigolds",
+          "lamp",
+          "railing"
+        ],
+        "shows": "in morning sun the rock the flood brought still lies behind the standing temple, worshipped as Bhim Shila",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    },
+    {
+      "id": "share",
+      "role": "loop",
+      "say": "मम्मी-पापा केदारनाथ जाएँ, तो मंदिर के पीछे देखें: वो चट्टान उसी बाढ़ में आई थी।",
+      "events": {
+        "केदारनाथ": {
+          "word": "केदारनाथ"
+        },
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "चट्टान": {
+          "word": "चट्टान"
+        },
+        "बाढ़": {
+          "word": "बाढ़"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Share",
+        "place": "behind the temple in the morning at the rock, then the same spot back in the stormy night of the flood",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "चट्टान",
+            "size": "close"
+          },
+          {
+            "at": "बाढ़",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "केदारनाथ",
+            "what": "behind the temple, a middle-aged couple in shawls comes round its back corner toward the rock"
+          },
+          {
+            "at": "पीछे",
+            "what": "they stop at the rock, sindoor and marigolds on its face"
+          },
+          {
+            "at": "चट्टान",
+            "what": "close on her hand touching the rock's worn side"
+          },
+          {
+            "at": "बाढ़",
+            "what": "the camera lifts off the rock and turns to the temple's back wall as the sky darkens to the storm and the flood pours round the temple again, a boulder riding at the wall: back to the first frame"
+          }
+        ],
+        "things": [
+          "pilgrim couple",
+          "hand on the rock",
+          "temple back wall",
+          "storm",
+          "flood",
+          "boulder"
+        ],
+        "shows": "a pilgrim touches the rock, then the camera rises and the valley turns back to the night of the flood",
+        "ref": "WSJ India Real Time (19 Jun 2013): the Kedarnath temple suffered no major damage in the flash flood of 16-17 June 2013; a large rock carried in the debris lodged behind it and acted as a barrier. The rock is now called Bhim Shila and lies behind the temple (Times Now, 19 May 2025, cited on Wikipedia). Temple: grey stone slabs on a raised rectangular platform (Wikipedia, to be confirmed by the fact review). Uttarakhand Tourism: Kedarnath at 3,583 m, Mandakini valley"
+      }
+    }
+  ]
+}
