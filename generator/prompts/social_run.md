@@ -50,7 +50,7 @@ The Story is a "did you know" fact in its own 9:16 composition, on another subje
 
 ## 2. The ideas' reviewers: one a Page, all at once
 
-Write one Page's ideas, spawn its reviewer, then write the next Page's (KCH and Naksha Bharat first). Each is a **fresh
+Write one Page's ideas, spawn its reviewer, then write the next Page's (KCH first). Each is a **fresh
 subagent** with `generator/prompts/social_reviewer.md`, part A, and that Page's ideas (no arguments for them). It
 opens the sources, scores, and returns the verdicts. As each Page's verdicts arrive, go on with that Page alone
 (its day file, then section 3). Take the best post and the best fact (each at least 7 on average, no part under
@@ -101,7 +101,7 @@ reviewed again.
 
 ## 5. Check and publish, Page by Page
 
-Publish a Page as soon as every item of it is settled (passed, or given up), KCH and Naksha Bharat before the others when
+Publish a Page as soon as every item of it is settled (passed, or given up), KCH before the others when
 both are ready; **one `publish` at a time** (they share the git checkout). Don't wait for the other Pages.
 
 ```

@@ -34,11 +34,7 @@ RETIRED_PALETTES = {
 }
 
 # A look part out of one channel's rotation (same rule, read from that channel's tally): channel -> part -> value.
-RETIRED_LOOKS = {
-    "india-maps": {
-        "stage": {"desert": "auditor tally 2026-12-13: 7.4% held after the hook (4 Shorts) against 17.6% for the other 22"},
-    },
-}
+RETIRED_LOOKS: dict[str, dict[str, dict[str, str]]] = {}
 
 
 def _retired_looks() -> dict:

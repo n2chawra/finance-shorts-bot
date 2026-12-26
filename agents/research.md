@@ -131,7 +131,7 @@ Shorts. Your whole job there is the topic feed: keep at least 14 open topics for
 (while the feed is under 14, keep every shortlist candidate that passes step 3's bar, not only three; the bar itself never drops),
 each inside that format's `lanes` and `fame` when it has them (check-plan refuses any other), in its share of the
 mix (owner, 2026-12-21: geography `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4; How Tech
-`machine_works` 8, `tech_icons` 6; Naksha Bharat `size_battle` 5, `india_and_world` 5, `what_if_swap` 4; Kaise Chalta
+`machine_works` 8, `tech_icons` 6; Kaise Chalta
 Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still be added.
 
 2. **Update `channels/<channel>/research/formats.json`:** add a new example (title, views, url) to a format

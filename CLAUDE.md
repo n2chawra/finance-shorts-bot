@@ -21,7 +21,6 @@ from the `Channel` table; `status` setup, review, active, paused or deleting). C
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
 | `business-documentaries-rise-and-fall-of` | Craze & Crash | hybrid documentary (`look.engine: doc`, `remotion/src/doc/`) |
 | `disasters-and-engineering-failures-expla` | Disaster Desk | investigative reconstruction (`look.kits`: three, flat, doc; `remotion/src/disaster/`) |
-| `india-maps` | Naksha Bharat (Hindi) | India's official map with states made on screen (`remotion/src/flat/india.tsx`) |
 
 What belongs to one channel is in its folder, not in this file:
 
@@ -44,7 +43,7 @@ What belongs to one channel is in its folder, not in this file:
 routines. **Deleting a channel** (owner, 2026-11-23): Channels page → Delete → `POST /api/channels/[id]/delete`
 sets status `deleting`; `.github/workflows/delete-channel.yml` (`workers/delete-channel.ts`) purges its
 database rows, release videos and repo folder, and the channel's routines disable themselves at their
-next run. Two earlier channels were removed this way on 2026-11-23.
+next run. Two earlier channels were removed this way on 2026-11-23, and Naksha Bharat (`india-maps`) on 2026-12-26.
 
 ---
 
@@ -99,7 +98,7 @@ next run. Two earlier channels were removed this way on 2026-11-23.
 - **Voiceover only from the offline voice engines** in `renderer/engine/` (owner, 2026-12-09): Kokoro
   (`voice.py`, Apache-2.0, `scripts/setup-voice.sh`) for every channel and every cast voice, and Indic
   Parler-TTS (`parler.py`, AI4Bharat, Apache-2.0, speaker Rohit, `scripts/setup-parler.sh`) for the Hindi
-  channels (`india-maps`, `kaise-chalta-hai`; narrator `"parler:Rohit"`), its word timings from the
+  channels (`kaise-chalta-hai`; narrator `"parler:Rohit"`), its word timings from the
   vakyansh wav2vec2 Hindi aligner (`align.py`, MIT). Model files are never committed. Each channel names its narrators in
   `channel.json` (one Shorts narrator; long videos may rotate). Numbers are spoken as words and only
   from code placeholders. No recorded, cloned or online voices. Every video is voiced, with captions of
@@ -137,11 +136,10 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   per 14), a `length` ([min, max] s, over the channel's length setting), a `group` and `rules`; the planner
   takes the most-behind format from `state.formats_due` (`generator/formats.py`), with group caps over the last
   14 Shorts: war at most 3, trial at most 1. **Final mixes** (owner, 2026-12-21; every active channel strict, only
-  the owner changes them; every other format `mix` 0): (all four reset the same evening after a live YouTube demand check)
+  the owner changes them; every other format `mix` 0): (all reset the same evening after a live YouTube demand check)
   geography `maps_through_time` 5, `what_if_world` 4 ("every country" only), `map_experiment` 3, `every_continent` 1,
   `flag_lookalikes` 1 (the trial slot; war formats off); How Tech `machine_works` 8, `tech_icons` 4 (chips first),
-  `gadget_inside` 2 (mechanical parts only); Naksha Bharat `every_state` 4 (pop subjects only, `fame: ["famous"]`),
-  `what_if_swap` 3, `india_and_world` 3, `borders_strategy` 2, `size_battle` 2; Kaise Chalta Hai `how_it_works` 6,
+  `gadget_inside` 2 (mechanical parts only); Kaise Chalta Hai `how_it_works` 6,
   `famous_inside` 5 (landmarks and famous Indian brand factories), `defence_inside` 2 (inside view only), `film_vs_real` 1. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
   checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
   **A slot is never lost to the mix or the feed** (owner, 2026-12-23): the mix only holds a slot for a format whose topic
@@ -157,8 +155,8 @@ next run. Two earlier channels were removed this way on 2026-11-23.
   Reels; before that a channel is read as YouTube only). A flop is weak on every platform that showed it, a hit is strong
   on either, and a video under 150 views or plays was **not shown**: no result, and never a lesson on stayed to watch.
   The topic score, topic fit, the editor's ranking, early stop and research read this result
-  (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views
-  (Naksha Bharat), `topics.shownOnly` drops not-shown Shorts from that too (Naksha Bharat, Kaise Chalta Hai).
+  (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views,
+  `topics.shownOnly` drops not-shown Shorts from that too (Kaise Chalta Hai).
 - **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: Kaise Chalta Hai, How Tech Works,
   Body Opened Up). These Pages are judged on Facebook alone against fixed bars (stuck under 1,000 plays, moving, breakout from
   5,000; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
@@ -226,7 +224,7 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
 B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Owner's start times since 2026-12-26** (every Short ready by 09:00;
-the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, Naksha Bharat 03:07,
+the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45,
 geography 03:30. A channel's video run starts its lead before every Short slot it
 feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
 at 21:37. A new

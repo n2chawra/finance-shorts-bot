@@ -729,7 +729,7 @@ test("videos sort by most proven demand puts the biggest reference video first",
 test("agents page shows the shared agents' times on every channel, not 'not for this channel'", async ({ page, context }) => {
   await signIn(page);
   // the auditor, improver and dashboard agents work on every channel; their cards once read "not for this channel" everywhere
-  for (const slug of ["geography-maps-geopolitical-mysteries", "india-maps"]) {
+  for (const slug of ["geography-maps-geopolitical-mysteries", "kaise-chalta-hai"]) {
     await context.addCookies([{ name: "channel", value: slug, url: "http://localhost:3200" }]);
     await page.goto("/agents");
     for (const [name, time] of [["Auditor", "23:00"], ["Improver", "06:17"], ["Dashboard", "07:37"]]) {

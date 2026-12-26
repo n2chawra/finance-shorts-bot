@@ -104,9 +104,10 @@ def test_a_retired_palette_fails_a_new_plan_but_stays_drawable():
 
 
 def test_a_look_part_retired_on_one_channel_fails_only_there(monkeypatch):
-    """Improver 2026-12-20: India Maps' tally named the desert stage worst (7.4% held after the hook vs 17.6%)."""
+    """Improver 2026-12-20: a look part named worst in one channel's tally is refused on that channel only."""
     plan = {"palette": "mint", "look": {"stage": "desert", "header": "chalk", "holder": "box", "entrance": "pop"}}
-    monkeypatch.setenv("CHANNEL", "india-maps")
+    monkeypatch.setattr(looks, "RETIRED_LOOKS", {"kaise-chalta-hai": {"stage": {"desert": "worst in the tally"}}})
+    monkeypatch.setenv("CHANNEL", "kaise-chalta-hai")
     assert any("desert" in p and "retired" in p for p in looks.palette_problems(plan))
     assert "desert" in looks.for_state([])["retired_looks"]["stage"]
     assert "desert" in looks.LOOKS["stage"]  # old videos still draw

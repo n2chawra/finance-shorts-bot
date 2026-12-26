@@ -20,7 +20,6 @@ export const MIN_TEXT = 36;
 export type Brand = { name: string; accent: string; ink: string; paper: string };
 export const BRANDS = {
   "kaise-chalta-hai": { name: "Kaise Chalta Hai", accent: "#f0b429", ink: "#0f2c3b", paper: "#fff7e6" },
-  "india-maps": { name: "Naksha Bharat", accent: "#ffc43d", ink: "#12283b", paper: "#fff8ea" },
   "how-tech-and-ai-actually-work-chips-ai-p": { name: "A Billion Switches", accent: "#57d4ff", ink: "#0b0f17", paper: "#f3f7fb" },
   "geography-maps-geopolitical-mysteries": { name: "The Why Atlas", accent: "#ffd84a", ink: "#1d1a2b", paper: "#fffaf0" },
 } satisfies Record<string, Brand>;

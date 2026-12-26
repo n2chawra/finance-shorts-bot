@@ -58,7 +58,7 @@ test("the disclaimer is not added twice", () => {
 
 test("a channel's posts carry its own disclaimer and only the video's own tags", () => {
   const platform = "Illustrative only. Not financial advice.";
-  for (const slug of ["kaise-chalta-hai", "india-maps", "geography-maps-geopolitical-mysteries", "how-tech-and-ai-actually-work-chips-ai-p"]) {
+  for (const slug of ["kaise-chalta-hai", "geography-maps-geopolitical-mysteries", "how-tech-and-ai-actually-work-chips-ai-p"]) {
     const own = channelPack(slug).disclaimer;
     assert.ok(own, slug);
     const m = youtubeMeta({ title: "t", description: `A dam.\n${own}`, tags: ["Dam"] }, disclaimerOf(slug, platform));

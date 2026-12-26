@@ -13,8 +13,8 @@ so the checks below are the review.
 - Art made new for it on the channel's kit. Photo-real 3D or a finished map, not a slide with text.
 - Every fact sourced (official or reputable page, opened that day); the source in the foot. Figures copied unchanged
   from the source or computed by code from sourced inputs. Can't be sourced → another idea.
-- KCH and Naksha Bharat: words in simple Hindi, Devanagari. A Billion Switches and The Why Atlas: English.
-- Naksha Bharat and any map showing India: India's official map only (`flat/india.tsx`). No party politics, no state
+- KCH: words in simple Hindi, Devanagari. A Billion Switches and The Why Atlas: English.
+- Any map showing India: India's official map only (`flat/india.tsx`). No party politics, no state
   insulted, no religion or caste.
 - KCH: real Indian infrastructure and landmarks only (owner, 2026-12-18).
 
@@ -22,7 +22,6 @@ so the checks below are the review.
 | Page (slug, short code) | post 1 | post 2 |
 |---|---|---|
 | kaise-chalta-hai (`kch`) | `cutaway` a big Indian structure cut open | `why_built` why it is built like this |
-| india-maps (`nb`) | `rank_map` a map ranking every state | `guess_place` guess the state or district |
 | how-tech-and-ai-actually-work-chips-ai-p (`abs`) | `cutaway` an everyday machine cut open | `part_for` what is this part for? |
 | geography-maps-geopolitical-mysteries (`wa`) | `size_map` a surprising size or border map | `map_puzzle` a map puzzle |
 
