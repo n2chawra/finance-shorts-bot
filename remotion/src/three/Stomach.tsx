@@ -50,7 +50,7 @@ const tintM = new THREE.MeshBasicMaterial({ color: "#ffffff" });
 
 export const STOMC = {
   wall: "#e8838a", wallDeep: "#b9485a", inner: "#f39aa5", muscle: "#b8303c", sub: "#f1b7b0", acid: "#c8e04a", acidGlow: "#e9ff7a",
-  mucus: "#cfeaff", bicarb: "#5fb4ff", seal: "#ffc24a", stem: "#ffd2a8", fresh: "#ffb4c2", burnt: "#6b2a2e", ulcer: "#7a1f2c", meat: "#b5525a",
+  mucus: "#cfeaff", bicarb: "#5fb4ff", seal: "#ffc24a", stem: "#ffd2a8", fresh: "#ffb4c2", burnt: "#4a1a1e", ulcer: "#7a1f2c", meat: "#b5525a",
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -84,7 +84,7 @@ export function stomachPoint(u: number, a: number, s = 1): V3 {
 }
 
 /** the sore faces the middle of the tube (into the stomach) */
-const ULCER_AT = stomachPoint(0.6, Math.PI * 0.82, 0.97);
+const ULCER_AT = stomachPoint(0.6, Math.PI * 0.82, 0.85);
 const ULCER_Q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), curveLine.getPointAt(0.6).clone().sub(new THREE.Vector3(...ULCER_AT)).normalize());
 export const STOMACH = {
   cardia: [0.12, 0.42, 0] as V3,
@@ -95,7 +95,7 @@ export const STOMACH = {
   /** the inner wall where acid splashes (back wall of the body) */
   splash: stomachPoint(0.3, Math.PI * 0.95, 0.96),
   /** the sore on the inner wall (lesser curve side of the antrum) */
-  ulcer: stomachPoint(0.6, Math.PI * 0.82, 0.97),
+  ulcer: stomachPoint(0.6, Math.PI * 0.82, 0.85),
   /** the patch of wall the dive goes into */
   patch: stomachPoint(0.36, Math.PI * 1.05, 0.97),
   centre: [0.05, 0.02, 0] as V3,
@@ -234,9 +234,10 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
       {ulc > 0.02 && (
         <group position={STOMACH.ulcer} quaternion={ULCER_Q}>
           {/* a crater dug into the wall: a raw red bowl sunk behind the surface, a swollen pale rim round it */}
-          <mesh position={[0, 0, 0.004]} rotation-x={-Math.PI / 2} scale={[0.085 * ulc, 0.035 * ulc, 0.07 * ulc]} material={mat("glossy", STOMC.ulcer, { emissive: "#7a1020", emissiveIntensity: 0.45, roughness: 0.55, side: THREE.BackSide })}><sphereGeometry args={[1, 28, 18, 0, TAU, 0, Math.PI / 2]} /></mesh>
-          <mesh position={[0, 0, -0.008 * ulc]} scale={[0.07 * ulc, 0.056 * ulc, 1]} material={mat("glossy", "#a3182c", { emissive: "#8a1424", emissiveIntensity: 0.5, roughness: 0.4 })}><circleGeometry args={[1, 32]} /></mesh>
-          <mesh scale={[1, 0.82, 1]} material={mat("glossy", "#f6b0a8", { emissive: "#c2405a", emissiveIntensity: 0.35, roughness: 0.4 })}><torusGeometry args={[0.085 * ulc, 0.014 * ulc, 10, 36]} /></mesh>
+          <mesh position={[0, 0, 0.004]} rotation-x={-Math.PI / 2} scale={[0.085 * ulc, 0.035 * ulc, 0.07 * ulc]} material={mat("glossy", STOMC.ulcer, { emissive: "#7a1020", emissiveIntensity: 0.45, roughness: 0.55, side: THREE.DoubleSide })}><sphereGeometry args={[1, 28, 18, 0, TAU, 0, Math.PI / 2]} /></mesh>
+          <mesh position={[0, 0, 0.002]} scale={[0.082 * ulc, 0.067 * ulc, 1]} material={mat("glossy", "#8e1426", { emissive: "#7a1020", emissiveIntensity: 0.55, roughness: 0.45, side: THREE.DoubleSide })}><circleGeometry args={[1, 40]} /></mesh>
+          <mesh position={[0, 0, 0.004]} scale={[0.05 * ulc, 0.04 * ulc, 1]} material={mat("glossy", "#5e0a18", { emissive: "#4a0812", emissiveIntensity: 0.4, roughness: 0.6, side: THREE.DoubleSide })}><circleGeometry args={[1, 32]} /></mesh>
+          <mesh scale={[1, 0.82, 1]} material={mat("glossy", "#f6b0a8", { emissive: "#c2405a", emissiveIntensity: 0.35, roughness: 0.4 })}><torusGeometry args={[0.086 * ulc, 0.009 * ulc, 10, 40]} /></mesh>
         </group>
       )}
       {food >= 0 && food < 1 && <Morsel position={STOMACH.food} scale={0.13} eat={food} f={f} />}
@@ -373,7 +374,7 @@ export const StomachWall: React.FC<StomachWallProps> = ({
     const isNew = renew > 0 && near < front;
     const shedK = renew > 0 && near < front ? c01((front - near) / 0.22) : 0;
     const wob = 0.004 * Math.sin(f * 0.08 + c * 0.7 + r) + 0.02 * hk * (0.5 + 0.5 * Math.sin(c * 0.5 - r * 0.3));
-    const burnK = burn * c01(1.25 - ds / 0.26) * (isNew ? 0 : 1);
+    const burnK = burn * c01(1.4 - ds / 0.26) * (isNew ? 0 : 1);
     let color = lerpC(STOMC.inner, STOMC.burnt, burnK);
     if (isNew) color = lerpC(STOMC.fresh, STOMC.inner, c01((front - near) / 0.3));
     const h = CELL_H * (1 - 0.4 * burnK);
@@ -552,14 +553,14 @@ export const ProteinChain: React.FC<Group & { cut?: number; f?: number; ride?: n
 };
 
 /** A bacterium: a short spiral rod with a few tail threads, wriggling. */
-export const Germ: React.FC<Group & { f?: number; k?: number }> = ({ f = 0, k = 1, ...g }) => {
+export const Germ: React.FC<Group & { f?: number; k?: number }> = ({ f = 0, k = 1, scale = 1, ...g }) => {
   const body = cached("germ", () => {
     const pts = Array.from({ length: 30 }, (_, i) => { const t = i / 29; return new THREE.Vector3((t - 0.5) * 0.5, 0.04 * Math.sin(t * TAU * 2), 0.04 * Math.cos(t * TAU * 2)); });
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.035, 12, false);
   });
   if (k <= 0.02) return null;
   return (
-    <group {...g} scale={k} rotation-z={0.15 * Math.sin(f * 0.15)}>
+    <group {...g} scale={(typeof scale === "number" ? scale : 1) * k} rotation-z={0.15 * Math.sin(f * 0.15)}>
       <mesh geometry={body} material={mat("glossy", "#8fd16a", { roughness: 0.35, clearcoat: 0.7, emissive: "#2f5a18", emissiveIntensity: 0.3 })} />
       {[0, 1, 2].map((i) => {
         const pts = Array.from({ length: 12 }, (_, j) => new THREE.Vector3(0.25 + j * 0.03, 0.02 * Math.sin(j * 1.1 + f * 0.4 + i * 2), (i - 1) * 0.025 + 0.015 * Math.cos(j + f * 0.3)));
@@ -586,9 +587,9 @@ export const AcidDrop: React.FC<Group & { neutral?: number; ring?: number; k?: n
 };
 
 /** A plain two-colour capsule. */
-export const Pill: React.FC<Group & { k?: number }> = ({ k = 1, ...g }) =>
+export const Pill: React.FC<Group & { k?: number }> = ({ k = 1, scale = 1, ...g }) =>
   k <= 0.02 ? null : (
-    <group {...g} scale={k}>
+    <group {...g} scale={(typeof scale === "number" ? scale : 1) * k}>
       <mesh position={[0, 0.09, 0]} material={mat("glossy", "#f4f6fb", { roughness: 0.2, clearcoat: 1 })}><capsuleGeometry args={[0.07, 0.11, 8, 18]} /></mesh>
       <mesh position={[0, -0.04, 0]} material={mat("glossy", "#5b8cff", { roughness: 0.2, clearcoat: 1 })}><capsuleGeometry args={[0.072, 0.1, 8, 18]} /></mesh>
     </group>
