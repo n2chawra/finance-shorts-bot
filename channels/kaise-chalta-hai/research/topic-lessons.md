@@ -2,6 +2,9 @@
 
 One line per measured hit and flop, both platforms, newest first (research 0a; `generator/shortlist.py` checks the form).
 
+- 2026-12-27 · hit · v-20261225-72 · 2026-12-18-rail-arch-bridge-60 · had: a famous Indian structure hanging over a drop with nothing under it (359 m, no support) in frame 0, the danger of falling you can see; built_vs_nature again, 56K plays and 55 follows in 24 h (hold10 75%) (yt - · fb 56,087)
+- 2026-12-27 · hit · v-20261225-71 · 2026-12-18-kailasa-carved-74 · had: a stake in the first line (one wrong blow and it is all over) and an impossible-looking fact (a temple cut down from one rock, no stone added); heritage passes when it has a risk, unlike calm Samrat Yantra (yt - · fb 5,219)
+- 2026-12-27 · flop · v-20261224-71 · 2026-12-23-modi-stadium-roof · lacked: a force acting on the roof; a famous name and a big number held the opening (hold10 73%) but a roof without pillars just sits there, the story cause stuck it at 231 plays (yt 1,028 · fb 231)
 - 2026-12-26 · flop · v-20261223-72 · 2026-12-22-tehri-river-diverted · lacked: a force you can see fighting the structure; a calm valley and a diverted river read as a still map, so the story cause stuck it at 200 plays after a fair opening (hold10 56%) (yt 1,000 · fb 200)
 - 2026-12-26 · flop · v-20261223-71 · 2026-12-18-samrat-yantra-73 · lacked: anything moving in frame 0 and a reason to wonder; a shadow on old stone is slow, the opening lost over half by 10 s (hold10 47%); heritage 0 of 2 now (yt 1,329 · fb 227)
 - 2026-12-26 · flop · v-20261218-72 · 2026-12-10-sholay-revolver-clicks · lacked: a payoff anyone needs; a film trivia count is not a machine at work, and Facebook showed it to 93 people (yt 1,238 · fb 93)
