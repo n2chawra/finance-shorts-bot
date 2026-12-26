@@ -162,7 +162,9 @@ function multilayer(lit: number): THREE.Material {
 function tinMat(heat = 0): THREE.Material {
   const h = q(heat, 20);
   return cached(`tin|${h}`, () => finish(new THREE.MeshPhysicalMaterial({
-    color: EUV_COLORS.tin, metalness: 1, roughness: 0.07, clearcoat: 1, clearcoatRoughness: 0.03,
+    // roughness 0.3 (was 0.07): a mirror-sharp drop showed the studio's softboxes as white glyphs; a touch of
+    // roughness gives molten tin's smooth sheen and soft highlights instead (animator, v-20261226-21)
+    color: EUV_COLORS.tin, metalness: 1, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.75,
     emissive: h > 0 ? EUV_COLORS.euvHot : "#000000", emissiveIntensity: h * 3,
   }), h > 0.3 ? "none" : "chrome"));
 }

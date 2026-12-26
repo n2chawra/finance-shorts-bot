@@ -80,7 +80,9 @@ export const ReticleStage: React.FC<Group & { x?: number; lit?: number; slit?: n
 /** The mirror column between the mask and the wafer: `n` curved mirrors zig-zagging down; `lit(i)` 0..1 glows mirror i;
  * `beam` 0..1 draws the violet light bouncing down from the mask's slit to the wafer. */
 export const MIRRORS: V3[] = [[0.9, 3.4, 0], [-0.9, 2.8, 0], [0.8, 2.15, 0], [-0.7, 1.55, 0]];
-export const MirrorColumn: React.FC<Group & { lit?: (i: number) => number; beam?: number; narrow?: number }> = ({ lit = () => 0.3, beam = 0, narrow = 1, ...g }) => {
+/** `beamR` scales the beam's thickness (default 1; added for v-20261226-21: thinned to a line while a wave is drawn
+ * along it). */
+export const MirrorColumn: React.FC<Group & { lit?: (i: number) => number; beam?: number; narrow?: number; beamR?: number }> = ({ lit = () => 0.3, beam = 0, narrow = 1, beamR = 1, ...g }) => {
   const pts: V3[] = [[0, LITHO.maskY + 0.05, 0], ...MIRRORS, [0, LITHO.waferY + 0.25, 0]];
   const segs = pts.length - 1;
   const b = c01(beam) * segs;
@@ -98,7 +100,7 @@ export const MirrorColumn: React.FC<Group & { lit?: (i: number) => number; beam?
         const a = pts[i]!, z = pts[i + 1]!;
         const d: V3 = [z[0] - a[0], z[1] - a[1], z[2] - a[2]];
         const L = Math.hypot(d[0], d[1]);
-        const r = 0.09 * (1 - (0.6 * narrow * i) / segs);
+        const r = 0.09 * beamR * (1 - (0.6 * narrow * i) / segs);
         return (
           <mesh key={i} position={[a[0] + d[0] * k / 2, a[1] + d[1] * k / 2, 0]} rotation-z={Math.atan2(d[1], d[0]) - Math.PI / 2} material={glow(LITHO.euv, 0.55)}>
             <cylinderGeometry args={[r, r, L * k, 12]} />

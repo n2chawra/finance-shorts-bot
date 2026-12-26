@@ -48,6 +48,8 @@ export type EuvScannerProps = {
   hit?: number | number[];
   whit?: number | number[];
   narrow?: number;
+  /** the column beam's thickness scale (default 1) */
+  beamR?: number;
   housing?: boolean;
   column?: boolean;
 };
@@ -55,7 +57,7 @@ export type EuvScannerProps = {
 /** The scanner as one piece: housing, the mask stage at `mx`, the mirrors and their beam, the wafer stage at `wx`. */
 export const EuvScanner: React.FC<EuvScannerProps> = ({
   mx = 0, wx = 0, slit = 0, feed = 0, beam = 0, mirrors, printed = 0, chips = 0, maskLit = 0.6, shake = 0, wshake = 0, stop = 0, blur = 0, f = 0,
-  hit, whit, narrow = 1, housing = true, column = true,
+  hit, whit, narrow = 1, beamR = 1, housing = true, column = true,
 }) => {
   const segs = 5; // mask -> 4 mirrors -> wafer
   const lit = mirrors ?? ((i: number) => 0.3 + 0.7 * c01(beam * segs - i - 0.6));
@@ -71,7 +73,7 @@ export const EuvScanner: React.FC<EuvScannerProps> = ({
     <group>
       {housing && <ScannerHousing open />}
       <ReticleStage x={mx} slit={slit} lit={maskLit} shake={shake} blur={blur} f={f} hit={hit} />
-      {column && <MirrorColumn beam={beam} lit={lit} narrow={narrow} />}
+      {column && <MirrorColumn beam={beam} lit={lit} narrow={narrow} beamR={beamR} />}
       <WaferStage x={wx} printed={printed} chips={chips} shake={wshake} stop={stop} f={f} hit={whit} />
       {fd > 0.01 && L > 1e-3 && (
         <group>
