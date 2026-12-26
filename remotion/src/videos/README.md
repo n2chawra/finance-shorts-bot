@@ -19,7 +19,7 @@ dynamic to the script"):
   viewed thumbnails (`python -m renderer.thumbs refs <id>`), built from `../../studio/thumb`
   (`Glow`, `Face`, `Thing`, `Words`, `Arrow`, `Ring`, `Badge`, `Split`). It default-exports a
   `React.FC<ThumbProps>` (`{ tl, th, w, h }`, 1280×720) and is chosen by `"thumbnail": {"layout":
-  "custom", "component": "Thumb", ...}`. Reference: `L-20261119-01/Thumb.tsx`.
+  "custom", "component": "Thumb", ...}`. Reference: `L-20261225-11/Thumb.tsx`.
 - A sourced video's "Data: …" line is printed once (owner, 2026-11-03): print it in your own beat
   only when `showsSource(p)` from `../../studio/source` is true, and print the whole `tl.sources`
   line there (every source and the month), not one part of it.

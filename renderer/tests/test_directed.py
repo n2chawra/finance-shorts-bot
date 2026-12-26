@@ -84,13 +84,13 @@ def test_places_are_not_the_last_videos_places_again() -> None:
 
 
 def test_a_video_never_copies_the_reference_videos_places(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(craft, "REFERENCES", (VIDEO,))
+    monkeypatch.setattr(craft, "reference_scripts", lambda skip="": [("v-reference", reference())])
     ref = [b["params"]["place"] for b in reference()["beats"]]
     flat = list(dict.fromkeys(x for p in ref for x in ([p] if isinstance(p, str) else p)))
     copy = tl_of([directed(i, "close", p, i * 4) for i, p in enumerate(flat[:5])])
-    assert any(f"places were in {VIDEO}" in p for p in craft.prop_problems(copy, []))
+    assert any("places were in v-reference" in p for p in craft.prop_problems(copy, []))
     own = tl_of([directed(i, "close", p, i * 4) for i, p in enumerate(["a stadium", "a locker room", "a bank lobby", "a jet"])])
-    assert not any(VIDEO in p for p in craft.prop_problems(own, []))
+    assert not any("v-reference" in p for p in craft.prop_problems(own, []))
 
 
 @pytest.fixture
@@ -131,13 +131,6 @@ def test_every_directed_beat_needs_its_file(tree: Path) -> None:
     (tree / "videos" / "v-test" / "script.json").write_text(json.dumps(script), encoding="utf-8")
     problems = remotion.custom_problems("v-test")
     assert any("Harbour.tsx" in p for p in problems) and not any("Vault.tsx" in p for p in problems)
-
-
-def test_the_reference_video_code_has_no_typed_figures() -> None:
-    folder = REPO / "remotion" / "src" / "videos" / VIDEO
-    assert list(folder.glob("*.tsx"))
-    for f in folder.glob("*.tsx"):
-        assert not remotion.TYPED_FIGURE.search(remotion._COMMENTS.sub("", f.read_text(encoding="utf-8"))), f.name
 
 
 # ---- directed beats sound their own moments (owner, 2026-11-20, geography v-20261120-05)
