@@ -48,14 +48,14 @@ test("needsCover: a recent upload without our cover is retried, at most 3 times 
   assert.equal(needsCover(null, false), true);
 });
 
-test("the publisher reads covers from the video's own channel folder (Disaster Desk, 22 Nov)", async () => {
+test("the publisher reads covers from the video's own channel folder (Disaster Desk, 22 Nov; a live long video since 26 Dec)", async () => {
   const { videoFile } = await import("../lib/channels.ts");
   const path = await import("node:path");
   const { existsSync } = await import("node:fs");
   const root = path.resolve(import.meta.dirname, "../..");
-  const dir = path.dirname(videoFile(root, "kaise-chalta-hai", "L-20261121-42", "manifest.json"));
-  assert.match(dir, /channels\/kaise-chalta-hai\/videos\/L-20261121-42$/);
-  assert.ok(existsSync(path.join(dir, "thumbnail.png")), "the Hyatt long video's cover is in its folder");
+  const dir = path.dirname(videoFile(root, "geography-maps-geopolitical-mysteries", "L-20261209-11", "manifest.json"));
+  assert.match(dir, /channels\/geography-maps-geopolitical-mysteries\/videos\/L-20261209-11$/);
+  assert.ok(existsSync(path.join(dir, "thumbnail.png")), "the long video's cover is in its own channel's folder");
 });
 
 test("a channel that can't set covers yet is asked again every 6 hours, without using up tries (23 Nov)", async () => {
