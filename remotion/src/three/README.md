@@ -439,6 +439,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `ArteryCut` (an artery cut open lengthwise with red cells flowing, the fatty lump `plaque`/`flat`, wire, stent `ride`/`open`,
    balloon `inflate`/`pull`, `hit`), `Stent` (zigzag-strut rings and links, `open`), `Balloon`, `StentOnLad`. After OpenStax A&P
    figs. 19.4 and 20.5 and the NHS / NHLBI angioplasty drawings.
+8z6. **Stomach** — `Stomach.tsx` (2026-12-26, for v-20261226-81, Body Opened Up): `GlassStomach` (the J-shaped stomach in its own units,
+   about 1.5 tall at the origin, after OpenStax A&P 23.4: fundus, body, antrum, pyloric ring, food pipe and duodenum; `open` cuts the front
+   away to show the folded lining (rugae) and the cut wall, `churn` the squeezing wave, `acid` the green-gold pool and its bubbles, `splash`
+   a burst at `STOMACH.splash`, `lit`, `renew` a wave of new lining, `ulcer`, `food` a morsel of meat dissolving, `hit` frames it reacts on),
+   `StomachWall` (a block of wall in cross-section: muscle, submucosa with vessels, glands under three pits with parietal and stem cells,
+   instanced surface cells locked edge to edge, the mucus coat; `mucus`, `bicarb`, `rain`, `cancel`, `seal`, `leak`, `pour`, `thin`, `burn`,
+   `stem`, `renew`, `ulcer`, `layers`, `hit`), `Morsel`, `ProteinChain` (an enzyme rides and `cut`s it), `Germ`, `Pill`, `PhStrip`,
+   `STOMACH`/`WALL` points, `stomachPoint(u, a, s)` (a = 0 faces +z), `hitK`. Illustrations, not to scale.
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
    Chalta Hai): `Studied3.tsx`: `GreenHighlight` (the video's own parts tint green and glow for 1.5 s from a word),
    `DimensionCallout` (a dimension line between two points with popping arrowheads and a bold text card from params),
