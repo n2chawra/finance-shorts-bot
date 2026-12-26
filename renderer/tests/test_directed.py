@@ -185,6 +185,18 @@ def test_the_directors_prose_may_name_a_model_but_labels_may_not_type_a_figure()
     assert _resolve({**params, "ref": "NVIDIA GB200 NVL72 datasheet"}, {"amount": "6 km"}, {}, "b")["ref"].endswith("NVL72 datasheet")
 
 
+def test_a_studied_rule_id_with_a_digit_is_not_a_typed_figure() -> None:
+    """`params.studied` names a study rule ("exploded-3d-assembly"); it is never drawn (How Tech, 2026-12-25: beats
+    failed the number check on it). A label typing a figure still fails."""
+    from renderer.timeline.build import _resolve
+    for rid in ("exploded-3d-assembly", "3d-cutaway-building-assembly", "R-synced-3d-assembly", "x-ray-opacity-reveal"):
+        assert _resolve({"studied": rid, "fig": ["{amount}"]}, {"amount": "6 km"}, {}, "beat 'shafts'.params")["studied"] == rid
+    with pytest.raises(ValueError, match="typed number"):
+        _resolve({"studied": "exploded-3d-assembly", "label": "3 PARTS"}, {}, {}, "beat 'shafts'.params")
+    with pytest.raises(ValueError, match="typed number"):
+        _resolve({"studied": "2 parts slide out"}, {}, {}, "beat 'shafts'.params")
+
+
 def test_filler_moments_never_count_as_something_new() -> None:
     # owner, 2026-12-08 (How Tech, L-20261208-21): 299 "accent" moments met the picture gap with a glint on a word
     filler = [{"at": "w", "do": "accent", "what": "the part in view lights briefly as 'and' is said"},

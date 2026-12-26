@@ -292,6 +292,11 @@ ROUTE = re.compile(r"^[A-Z0-9]{1,3}$")
 # `ref` (owner, 2026-12-08, director rule 16): the published layout a model follows ("NVIDIA GB200 NVL72 datasheet"),
 # for the fact reviewer and QA; never drawn either.
 PROSE_KEYS = frozenset({"place", "what", "ref"})
+# `studied` (director, "Studied rules"): the id of a study rule the beat follows, for the lint and QA; never drawn. Some ids
+# hold a digit or start with one ("exploded-3d-assembly", "3d-cutaway-building-assembly"; 2026-12-25: How Tech's number
+# check failed beats on it as "a typed number"). `studied_problems` (generator/run.py) checks the id names a real rule.
+STUDIED_KEYS = frozenset({"studied"})
+STUDIED_ID = re.compile(r"^(?:R-)?[A-Za-z0-9][\w-]*$")
 
 
 def _bullets(v) -> bool:
@@ -306,7 +311,8 @@ def _verbatim(k: str, v) -> bool:
         return False
     return (k in ID_KEYS and bool(_IDENT.match(v))) or (k in MEDIA_KEYS and bool(MEDIA_PATH.match(v))) \
         or (k in DATE_KEYS and bool(ISO_DATE.match(v))) or (k in FORM_KEYS and bool(FORM_NAME.match(v))) \
-        or (k in COLOUR_KEYS and bool(COLOUR.match(v))) or k in PROSE_KEYS
+        or (k in COLOUR_KEYS and bool(COLOUR.match(v))) or k in PROSE_KEYS \
+        or (k in STUDIED_KEYS and bool(STUDIED_ID.match(v)))
 
 
 def _resolve(value, figures: dict[str, str], results: dict, where: str):

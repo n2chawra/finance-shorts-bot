@@ -450,6 +450,20 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `Studied4.tsx` `ForceArrows`: bold 3D arrows grow from their tails on a word (`forces`: from, dir, len, delay),
    pulse, and carry a bright bead tail to tip, for an invisible push (current on a pillar, water pressure, a load, wind);
    red a load, blue water, green what resists; `label` from params. Stills in `StudyPiecesSheet4`.
+8j5. **Tactile seat** (2026-12-25, How Tech's study of the plank-to-wing video, rule `tactile-foley-sync`): `Studied6.tsx`
+   `TactileSeat`: each part (`parts`: node, from, to, start, at, label) leaves on its `start` word and accelerates into its
+   seat, touching exactly on its `at` word with a squash, a small rebound, a jolt of the whole piece and a contact ring.
+   The sound is the beat's own `sfx`: a whoosh on the `start` event, a thud, tick or pop on the `at` event, so the
+   contact is heard and seen on the same frame (`seatState` in `studied6Geo.ts`). Stills in `StudyPiecesSheet9`.
+8j6. **Study pieces of 26 Dec** (How Tech, Kaise Chalta Hai, Body Opened Up): `Studied7.tsx`, timing in `studied7Geo.ts`.
+   `DetailToContextCut` (camera keys: a hyper-close detail with a slow push, a hard cut about 4.7 s in to a high,
+   near top-down view of the machine in use), `EngageDemo` (a hook: the driver slides into mesh on its words, a flash
+   on contact, both spin up; clack sfx on `at`), `HudCallout` (a neon reticle on a feature, an elbow leader and a
+   figure from params counting up in a HUD plate), `SplitSection` (DOM: surface Stage3D over a section Stage3D that
+   opens down from the split on a word; `splitPan` slides both cameras together; no real footage), `DashedOutline`
+   (a camera-facing neon dashed ring drawn in 0.3 s round a named part, dashes marching), `EnergyArcs` (flickering
+   electric arcs off moving tips, re-struck every 2 frames), `MacroZoomThrough` + `TissueVeil` (the camera rushes
+   through a tissue layer and brakes into a close view; the veil glows as it passes). Stills in `StudyPiecesSheet10`.
 
 8z3. **Harrier** — `Harrier.tsx` (2026-12-24, for v-20261224-21): `Harrier` (a Harrier jump jet in metres: lofted fuselage with seams,
    radome and pitot, intake cheeks with blow-in doors, bubble canopy with pilot, shoulder wing with anhedral, ailerons, flaps and a fence,

@@ -1,0 +1,40 @@
+{
+  "agent": "improver",
+  "day": "2026-12-26",
+  "startedAt": "2026-12-26T15:47:51Z",
+  "finishedAt": "2026-12-26T16:07:50Z",
+  "summary": "Every active channel is strict, so no weekly-loop or category work. Re-applied 25 Dec's blocked branch (its merge failed only because a social picture on main failed the type check, now fixed) and built all seven study rules the owner's 26 Dec studies added, as 3D kit pieces for How Tech, Kaise Chalta Hai and Body Opened Up.",
+  "decision": "acted",
+  "why": "Last merge blocked ('tests or build failed'): the Remotion typecheck failed on remotion/src/social/items/S-20261226-wa-4.tsx, not on the improver's files; main type-checks clean now, so the two commits were cherry-picked from 7ca1e41b. The study run of 26 Dec added 7 rules with kit.lack and no built entry (owner rule: build every one each run). No experiment running, no owner notes for the improver, no open adopt proposals.",
+  "findings": [
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "Geography, How Tech, Kaise Chalta Hai, Body Opened Up and How Your House Works (from today): formats.json strict; no Shorts experiment running."
+    },
+    {
+      "title": "Impact, week of 21 Dec",
+      "detail": "Geography 4 Shorts, median 1,049 views at 48 h, 56.7% viewed, 0.561 stayed; How Tech 5, 1,107, 59.0%, 0.653; Kaise Chalta Hai 3, 1,057, 55.8%, 0.552. Body Opened Up and How Your House Works: no data yet."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Same kinds as before, all with fix advice in the failures list: story-spine notes (21 videos Geography, 21 Kaise Chalta Hai), gaps with nothing new, camera variety, text off the frame (Geography; the 24 Dec map-label fix covers videos from 25 Dec), empty frames. How Your House Works: none."
+    },
+    {
+      "title": "Health",
+      "detail": "Geography, How Tech and Kaise Chalta Hai red on an empty or near-empty queue (video runs, not the improver's lane)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Re-applied: TactileSeat (How Tech, tactile-foley-sync) and study ids pass the number check",
+      "detail": "Cherry-picked from 25 Dec's blocked branch unchanged except index.ts (merged beside the new Heart export).",
+      "branch": "agent/improver/2026-12-26"
+    },
+    {
+      "title": "Seven study pieces in the 3D kit (Studied7.tsx, studied7Geo.ts)",
+      "detail": "How Tech: DetailToContextCut (perspective-switch-context), EngageDemo (real-world-mechanical-demo). Kaise Chalta Hai: HudCallout (hud-technical-callout), SplitSection + splitPan (split-screen-diagram; the top is a 3D daylight surface, never real footage, as the renderer stays offline). Body Opened Up: DashedOutline (dashed-outline-highlight), EnergyArcs (energy-spark-conversion), MacroZoomThrough + TissueVeil (macro-zoom-transition). Additive, figures only from params; 9 tests in remotion/test/studied7.test.ts; stills checked in StudyPiecesSheet10 (frames 14, 22, 34, 40, 50); recorded in each channel's study/built.json.",
+      "branch": "agent/improver/2026-12-26"
+    }
+  ],
+  "nextCheck": "2026-12-27"
+}
