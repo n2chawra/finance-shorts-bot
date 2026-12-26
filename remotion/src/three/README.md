@@ -367,6 +367,18 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `hot`, `bypass` share round the core in cyan, `pile` stacks them at the compressor), `ThrustBar3D` (engine slice vs inlet-and-nozzle
    slice: `fill`, `drain`, `split`, `share`), `Altimeter3D` (needle on `k`), `POD`, `BB`, `spikeTip`. From the NASA Armstrong SR-71 fact
    sheet. Illustrations, not to scale.
+8x2. **Tomcat** — `Tomcat.tsx` (2026-12-26, for v-20261226-22): `Tomcat` (an F-14-shaped swing-wing fighter in metres, 19.1 m, nose
+   toward +x, wing plane y = 0, +z the right wing, wheels on `TOMCAT.groundY` with the gear down: lofted forebody and radome, the pancake
+   body and spine, two nacelles with raked rectangular intakes and dark ducts, the glove (thick upper part, lower skin, the panel slides in
+   between), outer panels on pivots `sweep` 20..75 deg (`sweepL`/`sweepR` out of step), `roll` banks it (positive drops the right wing),
+   twin canted fins, all-moving stabilators `stab` on booms, ventral fins, petal nozzles with `burn`, bubble canopy with two seats and
+   `crew`, `gear`, `hook`; `ghost` x-rays the glove top, pancake and spine (`darkXray` for daylight) to show the central wing box `boxLit`,
+   the pivots `pivotLit`, the two sweep actuators `actLit` and the hollow crossover shaft through the box `shaftLit`/`shaftSpin`; `cadc`
+   glows the Central Air Data Computer behind the rear seat; `panelLit`), `SweepActuator` (body, threaded screw/ram and eyes along +x,
+   `ext` or `len`, `lit`, `spin`), `SweepDial`/`Protractor3D` (a flat arc on a surface round a pivot: `from`/`to` sweep angles, `k`
+   draw-on, ticks, spokes, `side`), `SpanTape` (a glowing tape between two tip points with clips and ticks, `k`), `TOMCAT`, `ACT`,
+   `tomcatPoint(name, sweep, {sweepL, sweepR, roll})` (nose, cockpit, cadc, glove, gloveL, pivotL/R, actuatorL/R, tipL/R, tail, nozzles,
+   shaft, box, hook, canopy, intakeR, stabR, centre), `tomcatSpan(sweep)`. Geometry only, no figures. Illustrations, not to scale.
 8y. **Chinook** — `Chinook.tsx` (2026-12-21, for v-20261222-21): `Chinook` (a CH-47-shaped tandem-rotor helicopter, nose toward
    +x, floor at y = 0: boxy fuselage, low forward and tall aft pylons, two engine pods, landing gear; two three-bladed rotors at
    `CHK.front`/`CHK.rear` turned by `psi` opposite ways and phased so their blades interleave in the overlap, `blur` to discs,
@@ -618,6 +630,20 @@ scale tools, overlays, look morph). Still open:
    turbopump with gas generator on top, exhaust pipe down the +x side; `dump` pours a dark sooty stream from it; `cut`, `spin`,
    `mainFire`, `ggFire`, `flow`, `highlight`), `MERLIN`, `merlinPoint`, `merlinStreamAt`; `RocketPlume` (methalox with shock
    diamonds, or kerolox), `SootStream`, `STREAM_COLORS`. Not in `index.ts`: import the file.
+8r3. **EUV source** — `EuvSource.tsx` (2026-12-26, for v-20261226-21): ASML's EUV light source, plasma point at the origin, optical
+   axis +y, +z toward the camera (the cut opens the +z half), the vessel 2.8 across. `EuvVessel` (steel shell with body, bottom dish and
+   cone, flanges with instanced bolts, viewports, tin-debris vanes, EUV sensors, a blank `plate`; the ellipsoid collector with one focus
+   on the plasma and one on the exit, iridescent multilayer coating, central hole, struts and water lines; the droplet generator on the
+   upper -x wall (nozzle, wall flange, bellows, barrel, heater bands, end cap, tin feed and cables) and the catcher opposite; the IF
+   aperture, gate valve and exit tube; the CO2 laser port and window under the collector; vacuum line and pump, hydrogen line; stand and
+   plinth on `EUV.floorY`. Props `cut`, `mirrorLit`, `cone` (light cone mirror to exit, then the beam leaving), `rays` (plasma to
+   mirror, then to the exit), `nozzleGlow`, `plate`, `base`, `f` + `hit`), `TinDrop` (`state` 0 round liquid, 1 pancake with a crinkled
+   rim (morph), 2 blazing violet-white plasma with round sparks, 3 gone; `size`, `at`, `face` tilt, `f`, `seed`, `light`), `DropStream`
+   (drops from the nozzle through the plasma point: `f`, `speed`, `spacing`, `size`, `streak`, `fade` distance past the point, `clear`
+   room for a TinDrop there, `k`), `euvDrops` (the same positions in JS), `LaserPulse` (`from`, `to`, `k` 0..1 draws on, 1..2 fades;
+   `power` 0 thin red pre-pulse, 1 thick orange-red main pulse; impact flare, `color`), `LASER_PATH`, `EUV`, `euvPoint`, `EUV_COLORS`, `EuvLiner` (bolted inner liner panels on the back half, so close shots inside the vessel are not a flat wall).
+   `EuvScanner.tsx`: `EuvScanner` (v-20261220-22's `Scanner` with a `feed` beam in from the source side and `beam` down the mirrors onto
+   the wafer), `EUV_SCANNER`, `EUV_CLEAN` (that video's cleanroom backdrop). Not in `index.ts`: import the files. Illustrations, not to scale.
 
 ## Materials and bevels
 
