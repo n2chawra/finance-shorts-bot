@@ -80,3 +80,4 @@ export * from "./Harrier";
 export * from "./BallMouse";
 export * from "./Heart";
 export * from "./Studied6";
+export * from "./Studied7";
