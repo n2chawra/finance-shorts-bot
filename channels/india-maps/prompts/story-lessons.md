@@ -26,6 +26,11 @@ fill-the-outline race that ended on "इन दोनों की ज़मी�
 the version every countryballs viewer has seen. The rewrite kept the race, then flipped it: "ज़मीन में ये आगे, पर
 लोग?" → "इतनी ज़मीन पर, लोग भारत के आधे भी नहीं, बस 48%!". Same turn as v-20261209-63 (Africa, people payoff, 52.1%
 stayed); against them v-20261210-62 (Mexico and Central America, a size race to the end, 36.4%, the month's lowest).
+Also v-20261226-61 (Argentina over India; story 6.43 → 8.0): the first draft had the people flip, but its meter "stopped at
+85%" right after Argentina's tip reached Kashmir (an overlay of a shape longer and narrower than India covers far less; 85% is
+the whole land, cut and refilled), never said why it fell short, and re-measured the same answer as "बस 1.2× बड़ा". The
+rewrite let the tail hang in the sea past Kanyakumari, named width as the reason (Bengal to Arunachal bare), cut and refilled
+to 85%, then turned the same meter to people, which jams at 3.1%.
 Think: in a size contest, once the land answer is in, ask what that land means for people (how many live on it,
 India's own count) and land that as the payoff; the area is the setup, not the wow.
 
@@ -63,3 +68,13 @@ from the same Ormax report (Telugu 18.1 Cr, Tamil 16 Cr), let code work out the 
 landed the lead over Tamil beating the whole Kannada year.
 Think: in a countdown, ask what the one-line story of each stop is, so the year or total sits on its board and the voice
 tells why it is surprising (for the stop that surprises, what made it rank there, from the same source); and before racing a famous name, check which of its dates the claim really beats.
+
+## 5. borders_strategy: tell why the strange place exists and what it does not change, not its size and dates
+Seen in: v-20261226-62 (Tin Bigha; story 6.0 → 8.14). The first draft gave the hook's whole idea in its last words
+("बांग्लादेश के लोग, अपने घर जाने के लिए भारत से गुज़रते हैं।"), then ran the strip's length, width, the enclave's km² and
+three years in a row ("{fact4} के समझौते में ये तय हुआ, पर गेट खुला {fact5} में… और {fact6} से…"), the same year-by-year list as
+lesson 4. The rewrite opened on the paradox ("बांग्लादेश से बांग्लादेश, पर रास्ता भारत की ज़मीन पर।"), told what the strip
+was traded for in 1974 (India kept South Berubari's southern half), that it is leased to Bangladesh forever, and paid off
+on the question the viewer has: a forever lease, and the land is still India's, BSF on guard.
+Think: on a border oddity, ask what deal or accident made the place, and what it changes for people and what it doesn't
+(lease vs land, road vs flag); the measure goes on its sign and the dates carry the cause, not a timeline.
