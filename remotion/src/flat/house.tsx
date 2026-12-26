@@ -154,7 +154,9 @@ export function toiletGeo(x: number, y: number, s: number) {
 export const ToiletCut: React.FC<{
   x: number; y: number; s: number; t: number; tank?: number; flap?: number; handle?: number; bowl?: number; trap?: number;
   trapFrom?: number; flow?: number; rim?: number; air?: number; glowBend?: number; water?: string;
-}> = ({ x, y, s, t, tank = 1, flap = 0, handle = 0, bowl = 0.55, trap = 0.5, trapFrom = 0, flow = 0, rim = 0, air = 0, glowBend = 0, water = WATER }) => {
+  /** the outside handle turns down when pushed, as a real front handle does (default: it turns up) */
+  handleDown?: boolean;
+}> = ({ x, y, s, t, tank = 1, flap = 0, handle = 0, bowl = 0.55, trap = 0.5, trapFrom = 0, flow = 0, rim = 0, air = 0, glowBend = 0, water = WATER, handleDown = false }) => {
   const g = toiletGeo(x, y, s);
   const P = g.P;
   const cav = "#6f7b90";
@@ -169,7 +171,7 @@ export const ToiletCut: React.FC<{
   const tankTop = 2.98, tankBot = 1.96;
   const tl = tankBot + 0.04 + (tankTop - 0.12 - tankBot) * clamp01(tank);
   const wob = Math.sin(t / 7) * s * 0.012;
-  const hAng = -28 * clamp01(handle);
+  const hAng = (handleDown ? 28 : -28) * clamp01(handle);
   return (
     <g>
       {/* the floor outlet flange */}
