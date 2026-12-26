@@ -1026,3 +1026,13 @@ test("calendar counts read '1 share', never '1 shares'", async ({ page }) => {
   const text = await page.locator("main").innerText();
   expect(text).not.toMatch(/(^|[^\d.,KM])1 (plays|likes|comments|shares|reactions)\b/);
 });
+
+test("analytics subtitle reads in full on a desktop", async ({ page }, info) => {
+  // 2026-12-25: "… refresh every few hou…" was cut off next to Open Page and the range switch
+  test.skip(info.project.name !== "desktop-light", "a phone keeps the ⓘ button by design");
+  await signIn(page);
+  await page.goto("/analytics");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Analytics/, { timeout: 30_000 });
+  await expect(page.getByText(/Refreshed every few hours/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show the full description" })).toHaveCount(0);
+});
