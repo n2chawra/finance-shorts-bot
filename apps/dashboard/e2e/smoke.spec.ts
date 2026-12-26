@@ -957,6 +957,16 @@ test("calendar lists the Page's next slots across month edges and jumps to a day
   await expect(page.locator('button[aria-pressed="true"]')).toHaveAttribute("aria-label", new RegExp(`^${day} `));
 });
 
+test("calendar names what goes out next and opens its video or picture", async ({ page }) => {
+  // owner, 2026-12-26: only posted items could be seen, not the ones waiting to go out
+  await signIn(page);
+  await page.goto("/calendar");
+  const next = page.getByTestId("next-up");
+  await expect(next.getByText("The sample Short that goes out next")).toBeVisible({ timeout: 30_000 });
+  await next.getByRole("button", { name: "The sample image post for tomorrow" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Its caption");
+});
+
 test("calendar tells an open slot from a posted one by shape, not colour alone", async ({ page }) => {
   await signIn(page);
   await page.goto("/calendar");

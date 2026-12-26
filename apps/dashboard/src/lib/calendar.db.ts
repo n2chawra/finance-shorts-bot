@@ -10,6 +10,7 @@ import { monthSpan, socialTimesOf, type Calendar, type CalendarItem } from "./ca
 import { currentChannel } from "./channel-scope";
 import { istDayOf } from "./facebook";
 import { prismaAll as prisma } from "./prisma";
+import { socialPlan } from "./social-plan";
 
 const utc = (d: Date) => Prisma.sql`(${d.toISOString()}::text::timestamptz AT TIME ZONE 'UTC')`;
 const iso = (col: Prisma.Sql) => Prisma.sql`to_char(${col}, 'YYYY-MM-DD"T"HH24:MI:SS"Z"')`;
@@ -39,7 +40,7 @@ function itemsOf(channel: string, from: Date, to: Date): Promise<CalendarItem[]>
 
 type PageRow = {
   only: boolean; paused: boolean; posts: boolean; stories: boolean; hasPage: boolean; times: string[] | null; social: unknown;
-  before: number | null; first: number | null; last: number | null; firstAt: Date | null; lastAt: Date | null; ready: { id: string; title: string | null }[]; taken: string[];
+  before: number | null; first: number | null; last: number | null; firstAt: Date | null; lastAt: Date | null; ready: Calendar["queue"]; taken: string[];
 };
 
 /** The Page's slots and followers, and the Shorts workers/facebook.ts could post now, in its order. */
@@ -52,8 +53,8 @@ async function pageOf(channel: string, from: Date, to: Date): Promise<PageRow | 
     SELECT c.only, c.paused, c.posts, c.stories, p.times, p.social,
       (c.only OR p.times IS NOT NULL OR EXISTS (SELECT 1 FROM "Video" v WHERE v."channelId" = c.id AND v."deletedAt" IS NULL AND v.style->'facebook'->>'postId' <> '')) AS "hasPage",
       b.followers AS before, f.followers AS first, l.followers AS last, f.at AS "firstAt", l.at AS "lastAt",
-      coalesce((SELECT jsonb_agg(jsonb_build_object('id', r.id, 'title', CASE WHEN c.only THEN r.title END) ORDER BY r.i) FROM (
-        SELECT v.id, v.title, row_number() OVER (ORDER BY CASE WHEN c.only THEN v."pickedAt" END ASC NULLS LAST, CASE WHEN c.only THEN v."queuePosition" END ASC NULLS LAST, v."createdAt" DESC) AS i
+      coalesce((SELECT jsonb_agg(jsonb_build_object('id', r.id, 'title', r.title, 'createdAt', ${iso(Prisma.sql`r."createdAt"`)}) ORDER BY r.i) FROM (
+        SELECT v.id, v.title, v."createdAt", row_number() OVER (ORDER BY CASE WHEN c.only THEN v."pickedAt" END ASC NULLS LAST, CASE WHEN c.only THEN v."queuePosition" END ASC NULLS LAST, v."createdAt" DESC) AS i
         FROM "Video" v
         WHERE v."channelId" = c.id AND v.format = 'short' AND v.status::text IN ('queued', 'scheduled', 'published') AND v."deletedAt" IS NULL AND v."durationSec" <= 90
           AND (c.only OR v."createdAt" >= (now() AT TIME ZONE 'UTC') - interval '2 days')
@@ -87,11 +88,11 @@ function followersOf(p: PageRow | undefined): Calendar["followers"] {
 
 export async function getCalendar(month: string): Promise<Calendar> {
   const channel = await currentChannel(), { from, to } = monthSpan(month);
-  const [items, p] = await Promise.all([itemsOf(channel, from, to), pageOf(channel, from, to)]);
+  const [items, p, made] = await Promise.all([itemsOf(channel, from, to), pageOf(channel, from, to), socialPlan(channel)]);
   return {
     month, hasPage: p?.hasPage ?? false, items, followers: followersOf(p), times: p?.times ?? [],
     ...socialTimesOf(p?.social, { posts: p?.posts ?? true, stories: p?.stories ?? true }),
     facebookOnly: p?.only ?? false, paused: p?.paused ?? false, ready: p?.ready.length ?? 0,
-    queue: (p?.ready ?? []).flatMap((v) => (v.title === null ? [] : [{ id: v.id, title: v.title }])), taken: p?.taken ?? [],
+    queue: p?.ready ?? [], ...made, taken: p?.taken ?? [],
   };
 }

@@ -41,8 +41,11 @@ export const CalendarSchema = z.object({
   paused: z.boolean(),
   /** Shorts that could go out now */
   ready: z.number(),
-  /** those Shorts in posting order; empty unless `facebookOnly`: elsewhere the newest Short at the slot goes out, so none is certain */
-  queue: z.array(z.object({ id: z.string(), title: z.string() })),
+  /** those Shorts in posting order: the queue's when `facebookOnly`, elsewhere newest first (one made before the slot goes ahead of them) */
+  queue: z.array(z.object({ id: z.string(), title: z.string(), createdAt: z.string() })),
+  /** image posts and Stories already made for the running social day and the next (lib/social-plan.ts); `slot` as in `taken` */
+  plan: z.array(z.object({ id: z.string(), what: z.enum(["post", "story"]), slot: z.string(), title: z.string(), caption: z.string() })),
+  planFailed: z.boolean(),
   /** slots of the last and next days that already have their post, "YYYY-MM-DD HH:MM" IST */
   taken: z.array(z.string()),
 });
@@ -65,25 +68,34 @@ export function socialTimesOf(slots: unknown, on: { posts: boolean; stories: boo
 /** Days ahead whose slots are drawn. */
 export const AHEAD_DAYS = 14;
 /** `gap`: no Short is ready for it yet. `due`: its time has passed and the next hourly run fills it. */
-export type Slot = { at: number; what: "reel" | "post" | "story"; gap: boolean; due: boolean; video: { id: string; title: string } | null };
+export type Slot = { at: number; what: "reel" | "post" | "story"; gap: boolean; due: boolean; post: { id: string; title: string; caption?: string } | null };
 
-/** The Page's open slots from now on, soonest first. Only a Facebook-only channel's slots name their Short. */
+/** A Short older than this no longer goes to a Page that isn't Facebook-only (workers/facebook.ts RECENT_DAYS). */
+const RECENT_MS = 2 * DAY_MS;
+
+/** The Page's open slots from now on, soonest first, each with the Short, image post or Story that would fill it as things stand. */
 export function openSlots(d: Calendar, now: number): Slot[] {
   const late = (d.facebookOnly ? 13 : 3) * HOUR_MS, taken = new Set(d.taken), out: Slot[] = [];
   const add = (what: Slot["what"], times: string[], back: number) => {
     for (let t = now - DAY_MS; t <= now + AHEAD_DAYS * DAY_MS; t += DAY_MS) for (const hm of new Set(times)) {
       const day = istDayOf(t), at = Date.parse(`${day}T${hm}:00+05:30`);
-      if (at > now - back && !taken.has(`${day} ${hm}`)) out.push({ at, what, gap: false, due: at <= now, video: null });
+      if (taken.has(`${day} ${hm}`)) continue;
+      const made = what === "reel" ? undefined : d.plan.find((p) => p.what === what && p.slot === `${day} ${hm}`);
+      // an image post's slot that passed with nothing made may have had no strong idea, so it isn't called due
+      if (at > now - (what === "reel" || made ? back : 0)) out.push({ at, what, gap: false, due: at <= now, post: made ? { id: made.id, title: made.title, caption: made.caption } : null });
     }
   };
   // a paused Facebook-only channel still gets its image posts
   if (!(d.facebookOnly && d.paused)) add("reel", d.times, late);
-  // an image post's slot that passed may have had no strong idea, so it isn't called due
-  add("post", d.postTime ? [d.postTime] : [], 0);
-  add("story", d.storyTime ? [d.storyTime] : [], 0);
+  add("post", d.postTime ? [d.postTime] : [], 3 * HOUR_MS);
+  add("story", d.storyTime ? [d.storyTime] : [], 3 * HOUR_MS);
   out.sort((a, b) => a.at - b.at);
   const reels = out.filter((s) => s.what === "reel");
-  if (d.facebookOnly) reels.forEach((s, i) => { s.video = d.queue[i] ?? null; });
+  const waiting = [...d.queue];
+  for (const s of reels) {
+    const i = waiting.findIndex((v) => d.facebookOnly || Date.parse(v.createdAt) >= Math.max(s.at, now) - RECENT_MS);
+    if (i >= 0) { const [v] = waiting.splice(i, 1); s.post = { id: v!.id, title: v!.title }; }
+  }
   // only the first empty slot is flagged: the ones after it are filled by Shorts still to be made
   const first = reels[d.facebookOnly ? d.ready : 0];
   if (first && (d.facebookOnly || !d.ready)) first.gap = true;

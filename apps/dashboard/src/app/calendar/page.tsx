@@ -5,12 +5,14 @@ import { CalendarDays, ChevronLeft, ChevronRight, Clapperboard, ExternalLink, Ey
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 
-import { Badge, Button, Card, Empty, ErrorNote, Loading, PageHeader, Stagger, Stat, Thumb, Tip, VideoLink } from "@/components/ui";
+import { Badge, Button, Card, Empty, ErrorNote, Loading, PageHeader, Stagger, Stat, Tip, VideoLink } from "@/components/ui";
 import { getJson } from "@/lib/api";
-import { AHEAD_DAYS, CalendarSchema, openSlots, type CalendarItem, type What } from "@/lib/calendar";
+import { AHEAD_DAYS, CalendarSchema, type Calendar, openSlots, type CalendarItem, type Slot, type What } from "@/lib/calendar";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtNum, istDay } from "@/lib/format";
 import { useChannels } from "@/lib/queries";
 import { describeTimes } from "@/lib/slots";
+
+import { PreviewDialog, PreviewThumb, type Shown } from "./preview";
 
 /*
  * Calendar (Facebook only since 2026-12-25): what the switched channel's Page posted on each IST day and the slots ahead.
@@ -19,13 +21,14 @@ import { describeTimes } from "@/lib/slots";
 const useCalendar = (month: string) => useQuery({ queryKey: ["calendar", month], queryFn: () => getJson(`/api/calendar?month=${month}`, CalendarSchema), placeholderData: keepPreviousData });
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-type Kind = "posted" | "failed" | "planned" | "gap";
-type Entry = { id: string; kind: Kind; what: What; at: number; item?: CalendarItem; video?: { id: string; title: string } | null; due?: boolean };
+type Kind = "posted" | "failed" | "ready" | "planned" | "gap";
+type Entry = { id: string; kind: Kind; what: What; at: number; item?: CalendarItem; post?: Slot["post"]; due?: boolean };
 
 const key = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 const KIND: Record<Kind, { dot: string; chip: string; label: string }> = {
   posted: { dot: "bg-good", chip: "bg-good-soft font-medium text-good-text", label: "Posted" },
   failed: { dot: "bg-critical", chip: "border border-critical/50 bg-surface text-critical-text", label: "Failed" },
+  ready: { dot: "border-2 border-brand", chip: "border border-brand/50 bg-brand-soft font-medium text-brand-text", label: "Ready to go out" },
   planned: { dot: "border-[1.5px] border-muted", chip: "border border-line bg-surface text-ink2", label: "Open slot" },   // hollow: told from posted by shape, not colour alone
   gap: { dot: "border border-dashed border-warning", chip: "border border-dashed border-warning/70 text-warning-text", label: "Nothing ready for this slot yet" },
 };
@@ -41,7 +44,10 @@ const SHAPE: Record<What, Record<"chip" | "day" | "list", string>> = {
 };
 const Mark = ({ what, dot, size, kind, className = "" }: { what: What; dot: string; size: "chip" | "day" | "list"; kind?: Kind; className?: string }) =>
   <span aria-hidden data-kind={kind} data-what={kind && what} className={`shrink-0 ${SHAPE[what][size]} ${dot} ${className}`} />;
-const MAX_CHIPS = 4;   // two Reels, an image post and a Story fit; more shows "+N more"
+const MAX_CHIPS = 5;   // more shows "+N more"
+const isAhead = (e: Entry) => e.kind === "ready" || e.kind === "planned" || e.kind === "gap";
+/** A full day's chips: with something still to go out the earliest are left out, so what comes next always shows. */
+const chipsOf = (list: Entry[]) => (list.some(isAhead) ? list.slice(-MAX_CHIPS) : list.slice(0, MAX_CHIPS));
 // a month figure in a half-width card on a phone: a size that holds "1,234,567" without spilling out
 const PhoneFig = ({ children }: { children: ReactNode }) => <span className="max-sm:text-[22px] [overflow-wrap:anywhere]">{children}</span>;
 const LongTag = () => <span className="ml-auto hidden shrink-0 @min-[140px]:inline rounded-[4px] bg-brand-soft px-1 py-px text-[9.5px] font-semibold uppercase tracking-wide text-brand-text">Long</span>;
@@ -56,7 +62,9 @@ const hhmm = (at: number) => new Date(at).toLocaleTimeString("en-IN", { timeZone
 
 /** What a day's entry is called in its cell's accessible name. */
 const spoken = (e: Entry) => e.kind === "gap" ? `nothing ready for the ${hhmm(e.at)} Short slot`
-  : e.item ? `${e.item.state === "pending" ? "Being posted" : KIND[e.kind].label} ${e.what === "long" ? "long video" : WHAT[e.what].name}: ${e.item.title}` : `${WHAT[e.what].name} slot at ${hhmm(e.at)}${e.video ? `: ${e.video.title}` : ""}`;
+  : e.item ? `${e.item.state === "pending" ? "Being posted" : KIND[e.kind].label} ${e.what === "long" ? "long video" : WHAT[e.what].name}: ${e.item.title}` : `${WHAT[e.what].name} slot at ${hhmm(e.at)}${e.post ? `: ${e.post.title}` : ""}`;
+/** What an entry opens: its video, or its picture. */
+const shownOf = (e: Entry): Shown | null => { const p = e.item ?? e.post; return p ? { id: p.id, what: e.what, title: p.title, caption: e.post?.caption } : null; };
 
 function DayChip({ e }: { e: Entry }) {
   const video = isVideo(e);
@@ -89,25 +97,27 @@ const facts = (x: CalendarItem) => x.what === "reel" || x.what === "long"
   ? `${num(x.plays)} plays · ${num(x.likes)} likes · ${num(x.comments)} comments · ${num(x.shares)} shares`
   : `${num(x.reach)} reached · ${num(x.likes)} reactions${x.what === "post" ? ` · ${num(x.comments)} comments · ${num(x.shares)} shares` : ""}`;
 
-/** What is known about an open slot's post: a name only where the queue decides it. */
-const slotNote = (e: Entry, ready: number) => e.what === "post" || e.what === "story" ? "Goes out if an idea passes review" : e.video ? "If the queue order holds"
-  : ready ? "The newest ready Short goes out" : "The newest Short made by then goes out";
+/** What is known about an open slot's post. */
+const slotNote = (e: Entry, d: Calendar) => e.what === "post" || e.what === "story"
+  ? e.post ? "Made and reviewed" : d.planFailed ? "Its picture couldn't be read from GitHub just now" : "Not made yet: each day's are made the afternoon before"
+  : !e.post ? "Not made yet: the newest Short made by then goes out" : d.facebookOnly ? "If the queue order holds" : "The newest one ready now; a Short made before then goes out instead";
 
-function DayRow({ e, ready }: { e: Entry; ready: number }) {
-  const video = e.what === "reel" || e.what === "long", thumb = video ? (e.item?.id ?? e.video?.id) : undefined, title = e.item?.title ?? e.video?.title;
+function DayRow({ e, d, onOpen }: { e: Entry; d: Calendar; onOpen: (s: Shown) => void }) {
+  const shown = shownOf(e), video = e.what === "reel" || e.what === "long";
   return (
     <li className="flex min-w-0 gap-3 rounded-xl border border-ring bg-surface-2 p-3">
-      {thumb && <Thumb src={`/api/media/${thumb}/thumbnail`} alt="" className={e.what === "long" ? "w-20 self-start aspect-video" : "w-12"} />}
+      {shown && <PreviewThumb key={shown.id} s={shown} onOpen={onOpen} />}
       <div className="min-w-0 flex-1 text-[13px]">
-        {thumb ? <VideoLink id={thumb} className="line-clamp-2 font-medium [overflow-wrap:anywhere]">{title}</VideoLink>
-          : <p className="line-clamp-2 font-medium [overflow-wrap:anywhere]">{title ?? `${WHAT[e.what].name} slot`}</p>}
+        {shown && video ? <VideoLink id={shown.id} className="line-clamp-2 font-medium [overflow-wrap:anywhere]">{shown.title}</VideoLink>
+          : <p className="line-clamp-2 font-medium [overflow-wrap:anywhere]">{shown?.title ?? `${WHAT[e.what].name} slot`}</p>}
         <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
-          <Badge tone={e.kind === "posted" ? "good" : e.kind === "failed" ? "critical" : "neutral"} dot>{e.item?.state === "pending" ? "Being posted" : e.due ? "Due" : KIND[e.kind].label}</Badge>
+          <Badge tone={e.kind === "posted" ? "good" : e.kind === "failed" ? "critical" : e.kind === "ready" ? "brand" : "neutral"} dot>{e.item?.state === "pending" ? "Being posted" : e.due ? "Due" : KIND[e.kind].label}</Badge>
           <span className="inline-flex items-center gap-1.5"><Mark what={e.what} dot="bg-muted" size="chip" />{WHAT[e.what].short}</span>
           <span>{fmtDateTime(new Date(e.at).toISOString())} IST</span>
         </div>
         {e.kind === "posted" && <p className="mt-1.5 text-[12.5px] text-ink2">{facts(e.item!)}</p>}
-        {!e.item && <p className="mt-1.5 text-[12.5px] text-ink2">{e.due ? "Its time has passed: the next hourly run posts it" : slotNote(e, ready)}</p>}
+        {!e.item && <p className="mt-1.5 text-[12.5px] text-ink2">{e.due ? "Its time has passed: the next hourly run posts it" : slotNote(e, d)}</p>}
+        {e.post?.caption && <p className="mt-1.5 line-clamp-3 whitespace-pre-line text-[12.5px] text-muted [overflow-wrap:anywhere]">{e.post.caption}</p>}
         {e.item?.url && <a href={e.item.url} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-[12px] text-brand-text hover:underline">Open on Facebook<ExternalLink aria-hidden className="size-3" /></a>}
       </div>
     </li>
@@ -122,6 +132,7 @@ export default function CalendarPage() {
   const today = istDay(new Date());
   const [ym, setYm] = useState(() => ({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 }));
   const [selected, setSelected] = useState(today);
+  const [shown, setShown] = useState<Shown | null>(null);
   const month = key(ym.y, ym.m, 1).slice(0, 7);
   const q = useCalendar(month);
   const d = q.data;
@@ -130,7 +141,7 @@ export default function CalendarPage() {
     const map = new Map<string, Entry[]>();
     const add = (e: Entry) => { const k = istDay(e.at); map.set(k, [...(map.get(k) ?? []), e].sort((a, b) => a.at - b.at)); };
     for (const x of d?.items ?? []) add({ id: x.id, kind: x.state === "pending" ? "planned" : x.state, what: x.what, at: Date.parse(x.at), item: x });
-    const slots = d && live ? openSlots(d, Date.now()).map((s): Entry => ({ id: `${s.what}-${s.at}`, kind: s.gap ? "gap" : "planned", what: s.what, at: s.at, video: s.video, due: s.due })) : [];
+    const slots = d && live ? openSlots(d, Date.now()).map((s): Entry => ({ id: `${s.what}-${s.at}`, kind: s.gap ? "gap" : s.post ? "ready" : "planned", what: s.what, at: s.at, post: s.post, due: s.due })) : [];
     slots.forEach(add);
     return { byDay: map, open: slots };
   }, [d, live]);
@@ -166,13 +177,14 @@ export default function CalendarPage() {
   const bestDay = monthDays.reduce<string | null>((b, k) => ((playsOf([k]) ?? 0) > (b ? playsOf([b])! : 0) ? k : b), null);
   const activeDays = monthDays.filter((k) => on(k).some((e) => e.kind === "posted")).length;
   const weeks = Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
-  const picked = on(selected);
+  const picked = [...on(selected).filter(isAhead), ...on(selected).filter((e) => !isAhead(e))];   // what still goes out first
   // the next 7 slots, across month edges: "what goes out next" without clicking ahead
   const nextUp = open.slice(0, 7);
   const dayTip = (k: string) => {
     const reels = on(k).filter((e) => e.kind === "posted" && e.what === "reel").length, long = videosOf([k]).length - reels, social = on(k).filter((e) => e.kind === "posted" && !isVideo(e)).length;
     const videos = [reels ? count(reels, "Reel") : "", long ? count(long, "long video") : ""].filter(Boolean).join(" and ");
-    if (!videos && !social) return "Nothing posted this day";
+    const next = on(k).flatMap((e) => (e.post ? [`${hhmm(e.at)} ${WHAT[e.what].name}: ${e.post.title}`] : []));
+    if (!videos && !social) return next.join(" · ") || (on(k).length ? "Open slots, nothing made for them yet" : "Nothing posted this day");
     return [videos && `${full(playsOf([k]))} plays and ${full(likesOf([k]))} likes from ${videos} posted this day`, social && `${count(social, "image post")}`.replace(/image posts?$/, social === 1 ? "image post or Story" : "image posts and Stories")].filter(Boolean).join(" · ");
   };
   const when = [d.times.length ? `Reels at ${describeTimes(d.times)}` : "", d.postTime ? `image post at ${d.postTime}` : "", d.storyTime ? `Story at ${d.storyTime}` : ""].filter(Boolean).join(" · ");
@@ -228,7 +240,7 @@ export default function CalendarPage() {
                   </span>
                   {/* days wide enough for a chip: one even chip per post or slot, in time order */}
                   <span className="@container hidden flex-col gap-1 @min-[76px]/day:flex">
-                    {list.slice(0, MAX_CHIPS).map((e) => <DayChip key={e.id} e={e} />)}
+                    {chipsOf(list).map((e) => <DayChip key={e.id} e={e} />)}
                     {list.length > MAX_CHIPS && <span className="px-1.5 text-[10.5px] font-medium text-muted">+{list.length - MAX_CHIPS} more</span>}
                   </span>
                 </button>
@@ -255,7 +267,7 @@ export default function CalendarPage() {
               </p>
             ))}
             {picked.some((e) => e.kind !== "gap") ? (
-              <ul className="flex flex-col gap-3">{picked.filter((e) => e.kind !== "gap").map((e) => <DayRow key={e.id} e={e} ready={d.ready} />)}</ul>
+              <ul className="flex flex-col gap-3">{picked.filter((e) => e.kind !== "gap").map((e) => <DayRow key={e.id} e={e} d={d} onOpen={setShown} />)}</ul>
             ) : !picked.length && <Empty icon={CalendarDays}>{loading ? "Loading this month's posts." : selected > today ? "No slot planned for this day yet." : "Nothing posted on this day."}</Empty>}
           </Card>
           <Card title="Next up" description="The Page's next open slots, whatever the month" className="max-lg:order-first">
@@ -269,7 +281,7 @@ export default function CalendarPage() {
                     <span className={`flex min-w-0 flex-1 items-center gap-2 ${e.kind === "gap" ? "text-warning-text" : ""}`}>
                       <Mark what={e.what} dot={KIND[e.kind].dot} size="list" />
                       {e.kind === "gap" ? <Link href="/queue" className="min-w-0 truncate underline-offset-2 hover:underline">Reel: nothing ready yet</Link>
-                        : e.video ? <VideoLink id={e.video.id} className="min-w-0 truncate">{e.video.title}</VideoLink>
+                        : e.post ? <button type="button" title={e.post.title} onClick={() => setShown(shownOf(e))} className="min-w-0 truncate rounded text-left hover:text-brand-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">{e.post.title}</button>
                         : <span className="min-w-0 truncate">{WHAT[e.what].name}{e.due ? " · due now" : ""}</span>}
                     </span>
                   </li>
@@ -285,6 +297,7 @@ export default function CalendarPage() {
           </Card>
         </div>
       </div>
+      <PreviewDialog s={shown} onClose={() => setShown(null)} />
     </Stagger>
   );
 }
