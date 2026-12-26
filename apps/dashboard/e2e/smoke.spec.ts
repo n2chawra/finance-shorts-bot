@@ -42,6 +42,8 @@ for (const [path, heading] of PAGES) {
     await signIn(page);
     // sample data has no rendered files behind /api/media (the Channels page's samples); serve a sample picture
     await page.route("**/api/media/**", (route) => route.fulfill({ path: "public/sample/myth_vs_fact/preview.png" }));
+    // nor GitHub Releases behind /api/social (the Calendar's image posts and Stories, 2026-12-26)
+    await page.route("**/api/social/**", (route) => route.fulfill({ path: "public/sample/myth_vs_fact/preview.png" }));
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(heading, { timeout: 30_000 });
     await page.waitForTimeout(1200);   // let entrance animations finish before the screenshot
