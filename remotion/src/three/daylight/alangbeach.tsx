@@ -264,11 +264,11 @@ const rippleBump = () => canvasTex("ab-ripple", 512, 512, (g) => {
 
 /** the sea's colour: turbid silt with swirls and fine wave streaks */
 const seaTex = () => canvasTex("ab-sea", 1024, 1024, (g) => {
-  g.fillStyle = "#8a826e"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 120; i++) blot(g, R(`sx${i}`) * 1024, R(`sy${i}`) * 1024, 40 + R(`sr${i}`) * 140, R(`sv${i}`) < 0.5 ? "rgba(70,66,56,A)" : "rgba(160,150,128,A)", 0.3);
+  g.fillStyle = "#86704f"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 120; i++) blot(g, R(`sx${i}`) * 1024, R(`sy${i}`) * 1024, 40 + R(`sr${i}`) * 140, R(`sv${i}`) < 0.5 ? "rgba(84,66,44,A)" : "rgba(168,142,104,A)", 0.3);
   for (let i = 0; i < 3000; i++) {
     const v = R(`st${i}`);
-    g.strokeStyle = v < 0.5 ? "rgba(60,58,50,0.4)" : v < 0.9 ? "rgba(175,170,155,0.45)" : "rgba(235,232,220,0.6)";
+    g.strokeStyle = v < 0.5 ? "rgba(66,52,36,0.4)" : v < 0.9 ? "rgba(182,160,124,0.45)" : "rgba(238,228,206,0.6)";
     g.lineWidth = 1 + R(`sh${i}`) * 2;
     const x = R(`su${i}`) * 1024, y = R(`sw${i}`) * 1024, l = 10 + R(`sl${i}`) * 40;
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 3, x + l, y); g.stroke();
@@ -631,7 +631,7 @@ export const BeachSea: React.FC<{ t: number; tide: number }> = ({ t, tide }) => 
     return g;
   }, []);
   const m = useMemo(() => new THREE.MeshStandardMaterial({
-    map: seaTex(), bumpMap: seaBump(), bumpScale: 1.4, roughness: 0.16, metalness: 0.05, vertexColors: true, transparent: true, opacity: 0.93,
+    map: seaTex(), bumpMap: seaBump(), bumpScale: 1.4, roughness: 0.55, metalness: 0.02, envMapIntensity: 0.4, vertexColors: true, transparent: true, opacity: 0.93,
     polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -4,
   }), []);
   const st = seaTex(), sb = seaBump();
@@ -640,7 +640,7 @@ export const BeachSea: React.FC<{ t: number; tide: number }> = ({ t, tide }) => 
   useLayoutEffect(() => {
     const ground = groundUnder(SX, SZ, "sea");
     const pos = geom.attributes.position as THREE.BufferAttribute, col = geom.attributes.color as THREE.BufferAttribute;
-    const shallow = new THREE.Color("#a08a68"), deep = new THREE.Color("#8d8878"), c = new THREE.Color();
+    const shallow = new THREE.Color("#a6865a"), deep = new THREE.Color("#7d6646"), c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i), gy = ground[i]!;
       const depth = level - gy;
