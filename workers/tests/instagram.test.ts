@@ -22,9 +22,9 @@ test("the caption drops #Shorts and keeps five hashtags, Hindi ones whole", () =
   assert.equal(igCaption({ title: "T", description: "Body\n\n#Shorts #भारत #b #c #d #e #f #g" }), "T\n\nBody\n\n#भारत #b #c #d #e");
 });
 
-test("both Hindi channels post two at 19:00", () => {
+test("Kaise Chalta Hai posts two at 19:00", () => {
   const { pages } = loadConfig(path.resolve(import.meta.dirname, "../.."));
-  for (const slug of ["kaise-chalta-hai", "india-maps"]) assert.deepEqual([pages[slug]?.instagram?.time, pages[slug]?.instagram?.perDay], ["19:00", 2]);
+  for (const slug of ["kaise-chalta-hai"]) assert.deepEqual([pages[slug]?.instagram?.time, pages[slug]?.instagram?.perDay], ["19:00", 2]);
 });
 
 /** Runs an upload against a pretend Instagram: `uploads` says whether each go is taken, `status` what a refused container holds. */

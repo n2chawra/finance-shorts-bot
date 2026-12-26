@@ -30,14 +30,14 @@ from .settings import ROOT
 from .variety import DUPLICATE_DAYS, DUPLICATE_SIMILARITY, similarity
 
 CODES = {   # in the order their slots open
-    "kaise-chalta-hai": "kch", "india-maps": "nb",
+    "kaise-chalta-hai": "kch",
     "how-tech-and-ai-actually-work-chips-ai-p": "abs", "geography-maps-geopolitical-mysteries": "wa",
 }
 FORMATS = {   # a Page's post formats, in slot order when their weights are equal
-    "kaise-chalta-hai": ("cutaway", "why_built"), "india-maps": ("rank_map", "guess_place"),
+    "kaise-chalta-hai": ("cutaway", "why_built"),
     "how-tech-and-ai-actually-work-chips-ai-p": ("cutaway", "part_for"), "geography-maps-geopolitical-mysteries": ("size_map", "map_puzzle"),
 }
-HINDI = ("kaise-chalta-hai", "india-maps")
+HINDI = ("kaise-chalta-hai",)
 QUIZ_POSTS = ("guess_place", "map_puzzle", "part_for")
 LANES = {"kaise-chalta-hai": ("infra", "famous")}   # only real Indian infrastructure and landmarks (owner, 2026-12-18)
 STORIES = {3: "quiz", 4: "fact", 5: "answer"}

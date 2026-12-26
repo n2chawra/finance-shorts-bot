@@ -13,7 +13,7 @@ import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
 import { igAccount, igCaption } from "./lib/instagram.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const cfg = loadConfig(ROOT), slug = process.env.PROBE_SLUG || "india-maps", page = cfg.pages[slug];
+const cfg = loadConfig(ROOT), slug = process.env.PROBE_SLUG || "kaise-chalta-hai", page = cfg.pages[slug];
 if (!page) throw new Error(`${slug} has no Page`);
 const token = (JSON.parse(process.env.FB_PAGE_TOKENS || "{}") as Record<string, string>)[page.pageId];
 if (!token) throw new Error("no Page token");

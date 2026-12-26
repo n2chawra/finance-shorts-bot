@@ -10,10 +10,10 @@ from PIL import Image
 
 from generator import history, social
 
-KCH, NB, ABS, WA = social.CODES
+KCH, ABS, WA = social.CODES
 DAY = "2026-12-19"
 EVE = datetime(2026, 12, 18, 14, 37, tzinfo=history.IST)   # the daily run, the afternoon before
-TIMES = {KCH: (["09:00", "16:00"], "10:00", "14:00", "21:00"), NB: (["09:30", "17:00"], "10:30", "14:00", "21:30"),
+TIMES = {KCH: (["09:00", "16:00"], "10:00", "14:00", "21:00"),
          ABS: (["18:30", "22:30"], "19:30", "08:30", "04:30"), WA: (["18:30", "03:30"], "19:30", "00:00", "07:30")}
 
 
@@ -80,20 +80,21 @@ def test_the_social_day_runs_from_nine_to_nine():
 def test_state_lists_what_is_left_and_respects_every_switch(repo):
     write_day(repo, KCH, [item(KCH, 1), item(KCH, 4, passed=False)])
     chans = json.loads((repo / "config/channels.json").read_text())
-    chans["channels"][NB]["settings"] = {"socialPosts": False}
     chans["channels"][ABS]["status"] = "paused"
     dump(repo / "config/channels.json", chans)
     dump(repo / "channels" / KCH / "research/topics.json", {"topics": [{"id": "a", "title": "T", "found": "2026-12-01", "facets": {"lane": "infra"}}, {"id": "b", "title": "U", "status": "rejected"}, {"id": "c", "title": "V", "facets": {"lane": "everyday"}}]})
     s = social.state(DAY, repo, EVE)
-    kch, nb, wa = s["pages"]
+    kch, wa = s["pages"]
     assert [i["done"] for i in kch["items"]] == [True, False] and kch["to_make"] == 1   # one post, one Story a day
     assert [t["title"] for t in kch["ideas"]["feed"]] == ["T"]
     assert [i["format"] for i in kch["items"]] == ["cutaway", "fact"]
     assert [i["id"][-1] for i in wa["items"]] == ["1", "4"]
-    assert [i["kind"] for i in nb["items"]] == ["story"]
     assert s["skipped"] == {ABS: "the channel is paused"}
     assert wa["items"][1]["slot"] == "2026-12-20 00:00"
-    assert s["to_make"] == 1 + 1 + 2 and "stop" not in s
+    assert s["to_make"] == 1 + 2 and "stop" not in s
+    chans["channels"][WA]["settings"] = {"socialPosts": False}
+    dump(repo / "config/channels.json", chans)
+    assert [i["kind"] for i in social.state(DAY, repo, EVE)["pages"][1]["items"]] == ["story"]   # posts off on the dashboard
 
 
 def test_a_run_by_hand_for_today_skips_the_slots_that_are_gone(repo):
@@ -246,11 +247,11 @@ def test_one_bad_item_never_blocks_the_others(live, tmp_path, monkeypatch):
     img, sent = tmp_path / "img", []
     monkeypatch.setattr(social, "upload", lambda tag, files, root: sent.append(len(files)) or {f.name: f.stat().st_size for f in files})
     write_day(live, KCH, [item(KCH, 1), item(KCH, 2, caption="शेयर करें"), item(KCH, 3), item(KCH, 4), item(KCH, 5)], img)
-    write_day(live, NB, [item(NB, 1)], img)
+    write_day(live, ABS, [item(ABS, 1)], img)
     (live / "stray.txt").write_text("x")
     git(live, "add", "stray.txt")   # someone else's staged work stays out of the commit
     r = social.publish(DAY, img, live)
-    ids = [social.item_id(DAY, KCH, n) for n in (1, 3, 4, 5)] + [social.item_id(DAY, NB, 1)]
+    ids = [social.item_id(DAY, KCH, n) for n in (1, 3, 4, 5)] + [social.item_id(DAY, ABS, 1)]
     assert sorted(r["published"]) == sorted(ids) and list(r["failed"]) == [social.item_id(DAY, KCH, 2)]
     main = git(live, "ls-tree", "-r", "--name-only", "origin/main").split()
     assert f"{social.ITEMS}/{ids[0]}.tsx" in main and "stray.txt" not in main and f"{social.ITEMS}/{social.item_id(DAY, KCH, 2)}.tsx" not in main
