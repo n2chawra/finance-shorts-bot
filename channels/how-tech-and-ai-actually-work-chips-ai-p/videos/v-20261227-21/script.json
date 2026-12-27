@@ -1,0 +1,1250 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38417,
+ "story": "machine_works",
+ "shape": "follow-the-flow",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "datahall",
+  "key": "E",
+  "bpm": 64,
+  "look": {
+   "stage": "city",
+   "header": "chalk",
+   "holder": "receipt",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Would you trust one wire to stop you?",
+ "feed_id": "2026-12-26-carrier-wire-stops-jet",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "arresting gear cable runout at which the aircraft should stop, feet",
+   "value": 340,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "Air & Space / Smithsonian",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/",
+   "fixed": true
+  },
+  {
+   "label": "Navy tailhook length, feet",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "Air & Space / Smithsonian",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/",
+   "fixed": true
+  },
+  {
+   "label": "arresting cable breaking strength, lowest, pounds",
+   "value": 205000,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "Air & Space / Smithsonian",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/",
+   "fixed": true
+  },
+  {
+   "label": "arresting system reset time, seconds",
+   "value": 35,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "Air & Space / Smithsonian",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/",
+   "fixed": true
+  },
+  {
+   "label": "height of the wire above the deck, highest, inches",
+   "value": 5.5,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "Air & Space / Smithsonian",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/",
+   "fixed": true
+  },
+  {
+   "label": "USS Midway arresting engine piston travel target, feet",
+   "value": 15.25,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "Air & Space / Smithsonian",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/hook-and-release-180955352/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "share": "Your friend who fishes feels the same brake on every big catch: a reel's drag.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "words": "Not *tied*",
+  "tag": "Navy",
+  "figure": "{fact1}",
+  "who": "none",
+  "angle": "secret",
+  "unique": "a fighter caught on a wire stretched into a long V across a dark carrier deck, the wire's ends pulling out of the deck",
+  "pattern": "one jet on a wire in a V, two words and one highlighted word"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "This carrier wire isn't tied down, yet it stops jets.",
+   "events": {
+    "carrier": {
+     "word": "carrier"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "tied": {
+     "word": "tied"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "jet": {
+     "word": "jets"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "close on the carrier's arresting engine below deck, its sheave banks spinning fast as cable streams round them (the flash)",
+     "low on the carrier's landing deck at sea as a Hornet slams down, its tailhook on a steel wire already bowed back into a long V"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "sheaves"
+     },
+     {
+      "at": "carrier",
+      "size": "close",
+      "on": "leg1",
+      "move": "cut"
+     },
+     {
+      "at": "stops",
+      "size": "medium",
+      "on": "leg2"
+     }
+    ],
+    "moments": [
+     {
+      "at": "carrier",
+      "what": "cut from the engine's spinning sheaves below deck to the Hornet low on the deck, its hook already on the wire, the wire bowed into a long V, its port end sliding out of its slot under a big '?'"
+     },
+     {
+      "at": "wire",
+      "what": "the caught wire lights amber as it stretches further"
+     },
+     {
+      "at": "tied",
+      "what": "a NOT TIED tag lands on the wire's end as it keeps paying out of the deck"
+     },
+     {
+      "at": "stops",
+      "what": "the camera pulls back to the whole jet, the V still growing behind it"
+     },
+     {
+      "at": "jet",
+      "what": "the jet's legs squash as it slams onto the deck"
+     },
+     {
+      "at": "stops",
+      "what": "the jet's nose dips as the wire pulls back on the hook"
+     }
+    ],
+    "things": [
+     "Hornet fighter jet",
+     "carrier landing deck",
+     "tailhook",
+     "arresting wire in a V",
+     "deck slot with a '?'",
+     "NOT TIED tag",
+     "arresting engine's spinning sheaves"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The jet's hook catches a wire across the deck and the wire stretches out with it, its ends sliding out of the deck."
+   }
+  },
+  {
+   "id": "grab",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "Its hook snags the wire, and both ends race out of the deck behind it,",
+   "events": {
+    "hook": {
+     "word": "hook"
+    },
+    "snags": {
+     "word": "snags"
+    },
+    "ends": {
+     "word": "ends"
+    },
+    "race": {
+     "word": "race"
+    },
+    "deck": {
+     "word": "deck"
+    },
+    "behind": {
+     "word": "behind"
+    }
+   },
+   "params": {
+    "component": "Grab",
+    "place": [
+     "the same deck, pushing in on the hook and swinging to the port slot as the cable races out of it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "leg2"
+     },
+     {
+      "at": "hook",
+      "size": "close",
+      "on": "leg3"
+     },
+     {
+      "at": "ends",
+      "size": "medium",
+      "on": "slot"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hook",
+      "what": "the camera pushes in on the hook dragging the middle of the wire forward, the V getting longer"
+     },
+     {
+      "at": "snags",
+      "what": "the jet's nose dips as the wire bites and the hook arm flashes"
+     },
+     {
+      "at": "ends",
+      "what": "the camera swings to the port slot: the wire's end races away from it, the purchase cable streaming out of the slot after it"
+     },
+     {
+      "at": "race",
+      "what": "the cable out of the far slot lights and streams too"
+     },
+     {
+      "at": "deck",
+      "what": "the slots fall away behind the running jet"
+     },
+     {
+      "at": "behind",
+      "what": "the '?' over the dark slot swells: where does the cable go?"
+     }
+    ],
+    "things": [
+     "tailhook",
+     "wire in a V",
+     "deck slots",
+     "purchase cable streaming out",
+     "'?' over the slot"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The hook pulls the wire's middle forward while its two ends race out of slots in the deck."
+   }
+  },
+  {
+   "id": "dive",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "down through pulleys, to a machine below that was set for this exact jet.",
+   "events": {
+    "pulleys": {
+     "word": "pulleys"
+    },
+    "machine": {
+     "word": "machine"
+    },
+    "below": {
+     "word": "below"
+    },
+    "set": {
+     "word": "set"
+    },
+    "exact": {
+     "word": "exact"
+    },
+    "jet": {
+     "word": "jet"
+    }
+   },
+   "params": {
+    "component": "Dive",
+    "place": [
+     "the port slot's patch of deck turning see-through, the cable dropping over two sheaves into the gallery under the deck",
+     "the engine room below deck round the long arresting engine"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "slot"
+     },
+     {
+      "at": "pulleys",
+      "size": "medium",
+      "on": "sheave"
+     },
+     {
+      "at": "machine",
+      "size": "wide",
+      "on": "room",
+      "move": "cut"
+     },
+     {
+      "at": "set",
+      "size": "close",
+      "on": "dial"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pulleys",
+      "what": "the deck round the slot turns see-through: the cable runs down over two spinning sheaves, dots streaming down it"
+     },
+     {
+      "at": "machine",
+      "what": "cut below deck: the cable comes down through the deckhead into a long steel engine whose sheave banks turn"
+     },
+     {
+      "at": "below",
+      "what": "the cable's glow runs along the reeving into the engine"
+     },
+     {
+      "at": "set",
+      "what": "the camera goes to the setting dial by the control valve: its needle is already locked on a mark, a SET tag lands"
+     },
+     {
+      "at": "exact",
+      "what": "the dial's mark and arc light up"
+     },
+     {
+      "at": "jet",
+      "what": "a HORNET tag with a small model of the jet swings onto the dial"
+     }
+    ],
+    "things": [
+     "see-through deck patch",
+     "deck-edge and gallery sheaves",
+     "purchase cable",
+     "arresting engine",
+     "setting dial",
+     "HORNET tag with a jet model"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The deck opens up: the cable runs down over pulleys to an engine whose dial is already set for this jet."
+   }
+  },
+  {
+   "id": "brake",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That machine lets the cable run, but fights every foot of it.",
+   "events": {
+    "lets": {
+     "word": "lets"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "run": {
+     "word": "run"
+    },
+    "fights": {
+     "word": "fights"
+    },
+    "foot": {
+     "word": "foot"
+    }
+   },
+   "params": {
+    "component": "Brake",
+    "place": [
+     "the engine room under the deck: the arresting engine's crosshead sliding along its rails as cable pays out"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "side"
+     },
+     {
+      "at": "cable",
+      "size": "medium",
+      "on": "sheaves"
+     },
+     {
+      "at": "fights",
+      "size": "close",
+      "on": "meter"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lets",
+      "what": "the engine's crosshead starts sliding along its rails toward the cylinder, letting cable out"
+     },
+     {
+      "at": "cable",
+      "what": "the cable reeved round the sheave banks glows"
+     },
+     {
+      "at": "run",
+      "what": "the sheaves spin and dots of cable run off them up toward the deck"
+     },
+     {
+      "at": "fights",
+      "what": "the pull meter by the rails climbs, an amber arc filling behind its needle"
+     },
+     {
+      "at": "foot",
+      "what": "the marks on the rail light one by one as the crosshead passes them, each one later than the last: it is slowing"
+     }
+    ],
+    "things": [
+     "arresting engine",
+     "crosshead",
+     "sheave banks",
+     "pull meter",
+     "rail marks"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The crosshead slides along its rails paying cable out, its sheaves spinning, while a meter's needle climbs and the rail marks it passes come slower and slower."
+   }
+  },
+  {
+   "id": "why",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "So why not just tie it tight?",
+   "events": {
+    "tie": {
+     "word": "tie"
+    },
+    "tight": {
+     "word": "tight"
+    }
+   },
+   "params": {
+    "component": "Why",
+    "place": [
+     "back on the empty landing deck, an illustration: the same wire bolted to the deck at both ends"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bolts"
+     },
+     {
+      "at": "tight",
+      "size": "close",
+      "on": "bolt"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tie",
+      "what": "the wire's two ends snap off their slots onto big bolts in the deck with a flash, a WHAT IF tag on it"
+     },
+     {
+      "at": "tight",
+      "what": "the wire lights and pulls straight and taut between the bolts"
+     }
+    ],
+    "things": [
+     "tied wire",
+     "deck bolts",
+     "WHAT IF tag",
+     "ILLUSTRATION tag"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable."
+   }
+  },
+  {
+   "id": "snap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Because stopping a jet dead would snap it, even a wire that holds {fact3} pounds.",
+   "events": {
+    "stopping": {
+     "word": "stopping"
+    },
+    "dead": {
+     "word": "dead"
+    },
+    "snap": {
+     "word": "snap"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "holds": {
+     "word": "holds"
+    }
+   },
+   "params": {
+    "component": "Snap",
+    "place": [
+     "the same illustration on the deck: a ghost Hornet's hook hitting the bolted wire"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wire"
+     },
+     {
+      "at": "snap",
+      "size": "close",
+      "on": "break"
+     },
+     {
+      "at": "pounds",
+      "size": "medium",
+      "on": "tag"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stopping",
+      "what": "a ghost Hornet (x-ray skin) rolls in and its hook hits the taut wire"
+     },
+     {
+      "at": "dead",
+      "what": "the wire gives no further: the jet jerks nose-down and its pilot is thrown forward in the seat"
+     },
+     {
+      "at": "snap",
+      "what": "the wire's strands fray, flash and part, the two halves whipping back toward their bolts while the jet runs on"
+     },
+     {
+      "at": "holds",
+      "what": "a strength tag lands by the broken half, its figure counting up"
+     },
+     {
+      "at": "pounds",
+      "what": "a red SNAPS stamp lands under the figure"
+     }
+    ],
+    "things": [
+     "ghost Hornet",
+     "pilot in the cockpit",
+     "bolted wire",
+     "fraying, parting strands",
+     "strength tag",
+     "SNAPS stamp"
+    ],
+    "fig": {
+     "strength": "{fact3}"
+    },
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable.",
+    "shows": "A ghost jet's hook hits a wire bolted tight and the wire's strands fray and snap."
+   }
+  },
+  {
+   "id": "ram",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Below deck on a Nimitz-class carrier, the cable drags a piston into a tube of fluid,",
+   "events": {
+    "deck": {
+     "word": "deck"
+    },
+    "nimitz-class": {
+     "word": "Nimitz-class"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "drags": {
+     "word": "drags"
+    },
+    "piston": {
+     "word": "piston"
+    },
+    "fluid": {
+     "word": "fluid"
+    }
+   },
+   "params": {
+    "component": "Ram",
+    "place": [
+     "straight onto the arresting engine's cut-open, see-through cylinder below deck, amber fluid round its ram"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cut"
+     },
+     {
+      "at": "piston",
+      "size": "medium",
+      "on": "cylinder"
+     },
+     {
+      "at": "fluid",
+      "size": "close",
+      "on": "ram"
+     }
+    ],
+    "moments": [
+     {
+      "at": "deck",
+      "what": "the cable coming down through the deckhead lights up, pulling the crosshead along beside the see-through, fluid-filled cylinder"
+     },
+     {
+      "at": "nimitz-class",
+      "what": "a NIMITZ-CLASS plate lands on the cut-open engine"
+     },
+     {
+      "at": "cable",
+      "what": "the reeving pulls taut and glows round the crosshead's sheaves"
+     },
+     {
+      "at": "drags",
+      "what": "the cable pulls the crosshead along its rails, dragging the ram"
+     },
+     {
+      "at": "piston",
+      "what": "the ram slides deeper into the cylinder, a PISTON tag on it"
+     },
+     {
+      "at": "fluid",
+      "what": "the amber fluid round the ram glows and starts jetting out through the valve, a FLUID tag on it"
+     }
+    ],
+    "things": [
+     "arresting engine cutaway",
+     "cylinder",
+     "piston",
+     "crosshead",
+     "fluid",
+     "class plate"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The engine opens: the cable drags a piston into a cylinder full of fluid."
+   }
+  },
+  {
+   "id": "squeeze",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "and the fluid squeezes out through a valve whose gap keeps closing.",
+   "events": {
+    "fluid": {
+     "word": "fluid"
+    },
+    "squeezes": {
+     "word": "squeezes"
+    },
+    "valve": {
+     "word": "valve"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "closing": {
+     "word": "closing"
+    }
+   },
+   "params": {
+    "component": "Squeeze",
+    "place": [
+     "the engine cut open at the cylinder's far end: the control valve, its orifice and the pipe to the accumulator"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cylinder"
+     },
+     {
+      "at": "valve",
+      "size": "close",
+      "on": "valve"
+     },
+     {
+      "at": "closing",
+      "size": "medium",
+      "on": "flow"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fluid",
+      "what": "amber fluid starts jetting out of the cylinder's far end through the valve"
+     },
+     {
+      "at": "squeezes",
+      "what": "the ram drives deeper into the cylinder"
+     },
+     {
+      "at": "valve",
+      "what": "the camera closes on the control valve, a CONTROL VALVE tag on it, the stream running through its orifice to the accumulator"
+     },
+     {
+      "at": "gap",
+      "what": "a glowing ring marks the orifice's opening, a GAP tag on it"
+     },
+     {
+      "at": "closing",
+      "what": "the metering pin pushes in: the opening shrinks, the ring tightens and the stream thins"
+     }
+    ],
+    "things": [
+     "ram",
+     "see-through cylinder",
+     "control valve",
+     "orifice and metering pin",
+     "fluid jet",
+     "accumulator"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The piston pushes fluid through a valve whose opening keeps shrinking."
+   }
+  },
+  {
+   "id": "travel",
+   "scene": "directed",
+   "transition": "match",
+   "role": "turn",
+   "say": "On the old carrier Midway, a piston like it was set to move just {fact6} feet,",
+   "events": {
+    "piston": {
+     "word": "piston"
+    },
+    "move": {
+     "word": "move"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "midway": {
+     "word": "Midway"
+    },
+    "just": {
+     "word": "just"
+    }
+   },
+   "params": {
+    "component": "Travel",
+    "place": [
+     "the arresting engine's crosshead rails with a tape on the floor and a dimension callout over the stroke"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "cylinder"
+     },
+     {
+      "at": "move",
+      "size": "close",
+      "on": "tape"
+     }
+    ],
+    "moments": [
+     {
+      "at": "midway",
+      "what": "a USS MIDWAY plate lands on the engine: an engine like it"
+     },
+     {
+      "at": "piston",
+      "what": "the crosshead and the ram start sliding in along the rails"
+     },
+     {
+      "at": "move",
+      "what": "a glowing tape unrolls on the floor beside the rail behind the crosshead, as long as it has travelled"
+     },
+     {
+      "at": "just",
+      "what": "a dimension callout pops over the whole stroke with the travel figure"
+     },
+     {
+      "at": "feet",
+      "what": "the crosshead stops at the callout's end, the ram all the way in"
+     }
+    ],
+    "things": [
+     "crosshead",
+     "ram",
+     "guide rails",
+     "travel tape",
+     "dimension callout",
+     "USS MIDWAY plate"
+    ],
+    "fig": {
+     "travel": "{fact6}"
+    },
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The crosshead slides in along its rails while a tape unrolls behind it, and a callout over the stroke shows how far it moved.",
+    "studied": "callout-dimension-pop"
+   }
+  },
+  {
+   "id": "spread",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "while the pulleys pay out {fact1} feet of cable above it.",
+   "events": {
+    "pulleys": {
+     "word": "pulleys"
+    },
+    "pay": {
+     "word": "pay"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "cable": {
+     "word": "cable"
+    },
+    "above": {
+     "word": "above"
+    }
+   },
+   "params": {
+    "component": "Spread",
+    "place": [
+     "close on the engine's spinning sheave banks below deck",
+     "high over the landing deck behind the wire: the jet coming to rest far down the lane with a tape painted from the wire"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "sheaves"
+     },
+     {
+      "at": "pay",
+      "size": "wide",
+      "on": "deck",
+      "move": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pulleys",
+      "what": "the crosshead's sheaves spin fast, the cable streaming round them"
+     },
+     {
+      "at": "pay",
+      "what": "cut up to high over the deck: the Hornet rolls its last metres far down the lane and a glowing tape unrolls along the deck from the wire's rest line"
+     },
+     {
+      "at": "feet",
+      "what": "the runout figure lands over the tape's end as the jet halts"
+     },
+     {
+      "at": "cable",
+      "what": "the V's long legs and the cable out of both slots glow, dots running along them"
+     },
+     {
+      "at": "above",
+      "what": "the deck round the port slot turns see-through, the cable running down from it to the engine below"
+     }
+    ],
+    "things": [
+     "sheave banks",
+     "Hornet at rest",
+     "runout tape",
+     "wire in a long V",
+     "see-through slot",
+     "carrier deck"
+    ],
+    "fig": {
+     "runout": "{fact1}"
+    },
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "From the engine up to the deck: a short piston stroke below, a long run of cable above."
+   }
+  },
+  {
+   "id": "dial",
+   "scene": "directed",
+   "transition": "cut",
+   "role": "build",
+   "say": "How hard it fights? A sailor dialled that in before it landed, from the jet's weight and speed.",
+   "events": {
+    "fights": {
+     "word": "fights"
+    },
+    "sailor": {
+     "word": "sailor"
+    },
+    "dialled": {
+     "word": "dialled"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "before": {
+     "word": "before"
+    },
+    "landed": {
+     "word": "landed"
+    }
+   },
+   "params": {
+    "component": "Dial",
+    "place": [
+     "a control station beside the arresting engine below deck: a sailor at the setting wheel, an approach screen"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "sailor"
+     },
+     {
+      "at": "dialled",
+      "size": "close",
+      "on": "wheel"
+     },
+     {
+      "at": "weight",
+      "size": "close",
+      "on": "dial"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fights",
+      "what": "rewind: the approach screen by the station lights, the jet still out over the sea, flying in"
+     },
+     {
+      "at": "sailor",
+      "what": "a sailor in a green deck jersey turns from the screen to the engine's setting wheel"
+     },
+     {
+      "at": "dialled",
+      "what": "his hands turn the wheel and the dial's needle swings round"
+     },
+     {
+      "at": "before",
+      "what": "on the screen the jet is still far out, the carrier small ahead of it"
+     },
+     {
+      "at": "landed",
+      "what": "the needle settles on the jet's mark and the dial lights"
+     },
+     {
+      "at": "weight",
+      "what": "WEIGHT and SPEED cards slide in beside the dial"
+     },
+     {
+      "at": "speed",
+      "what": "the needle locks on the mark"
+     }
+    ],
+    "things": [
+     "sailor",
+     "setting wheel",
+     "setting dial",
+     "weight card",
+     "speed card",
+     "approach screen"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "Before the jet lands, a sailor below deck turns the engine's setting for that jet's weight and speed."
+   }
+  },
+  {
+   "id": "reset",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then the piston pushes back, and in as little as {fact4} seconds the wire is tight again.",
+   "events": {
+    "piston": {
+     "word": "piston"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "tight": {
+     "word": "tight"
+    },
+    "again": {
+     "word": "again"
+    },
+    "back": {
+     "word": "back"
+    },
+    "little": {
+     "word": "little"
+    },
+    "wire": {
+     "word": "wire"
+    }
+   },
+   "params": {
+    "component": "Reset",
+    "place": [
+     "the landing deck seen from behind the wire: the jet rolling clear far down the lane, the wire pulling back, a stopwatch board by the port slot"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "wire"
+     },
+     {
+      "at": "seconds",
+      "size": "close",
+      "on": "clock"
+     },
+     {
+      "at": "wire",
+      "size": "medium",
+      "on": "rest"
+     }
+    ],
+    "moments": [
+     {
+      "at": "piston",
+      "what": "the hook lifts off the wire and the jet rolls on clear"
+     },
+     {
+      "at": "pushes",
+      "what": "the wire's long V starts sliding back toward its rest line"
+     },
+     {
+      "at": "back",
+      "what": "the purchase cable streams back into both slots"
+     },
+     {
+      "at": "little",
+      "what": "the deck stopwatch by the port slot starts running, its figure counting"
+     },
+     {
+      "at": "seconds",
+      "what": "the stopwatch reaches the reset figure"
+     },
+     {
+      "at": "wire",
+      "what": "the wire's middle reaches its rest line"
+     },
+     {
+      "at": "tight",
+      "what": "the wire snaps straight across the deck onto its supports and lights"
+     }
+    ],
+    "things": [
+     "wire retracting",
+     "deck slots",
+     "deck stopwatch board",
+     "jet rolling clear"
+    ],
+    "fig": {
+     "reset": "{fact4}"
+    },
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "The jet rolls clear and the wire's V slides back as the cable runs into the slots, until the wire lies straight again while a stopwatch counts."
+   }
+  },
+  {
+   "id": "reel",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Your friend who fishes feels the same brake on every big catch: a reel's drag.",
+   "events": {
+    "friend": {
+     "word": "friend"
+    },
+    "fishes": {
+     "word": "fishes"
+    },
+    "brake": {
+     "word": "brake"
+    },
+    "catch": {
+     "word": "catch"
+    },
+    "drag": {
+     "word": "drag"
+    }
+   },
+   "params": {
+    "component": "Reel",
+    "place": [
+     "the stern of a small fishing boat at sea: a friend holding a spinning rod out over the water, a tuna far out on the line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "reel"
+     },
+     {
+      "at": "catch",
+      "size": "wide",
+      "on": "rod"
+     },
+     {
+      "at": "drag",
+      "size": "close",
+      "on": "knob"
+     }
+    ],
+    "moments": [
+     {
+      "at": "friend",
+      "what": "the friend's rod bends hard as the line pulls out"
+     },
+     {
+      "at": "fishes",
+      "what": "the spool spins, line paying off it"
+     },
+     {
+      "at": "brake",
+      "what": "the drag knob lights: the spool still turns, slower, the rod bent against it"
+     },
+     {
+      "at": "catch",
+      "what": "a big tuna breaks the surface far out at the end of the line, spray flying"
+     },
+     {
+      "at": "drag",
+      "what": "close on the reel: the drag knob turns tighter and the spool slows"
+     }
+    ],
+    "things": [
+     "friend on a boat",
+     "fishing rod",
+     "reel spool",
+     "drag knob",
+     "line",
+     "tuna"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable. Same page, engine captions: the piston's travel target is 183 inches (15.25 feet) on the inner dial while the outer dial reads about 340 feet of runout; an airman calibrates the engine for the next recovery from the weight and speed of the next aircraft, sent by the arresting gear officer.",
+    "shows": "Line runs off a fishing reel's spool while its drag knob slows the spool, the rod bent against a fish."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "And the next jet's hook is already coming down.",
+   "events": {
+    "next": {
+     "word": "next"
+    },
+    "hook": {
+     "word": "hook"
+    },
+    "coming": {
+     "word": "coming"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "behind the next Hornet on final approach over the sea, the carrier's landing deck and its wires ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "chase"
+     },
+     {
+      "at": "hook",
+      "size": "close",
+      "on": "tail"
+     },
+     {
+      "at": "down",
+      "size": "close",
+      "on": "hook"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "what": "the next Hornet sweeps in low over the sea toward the stern, the deck and its wires ahead"
+     },
+     {
+      "at": "hook",
+      "what": "its tailhook swings down under the tail"
+     },
+     {
+      "at": "coming",
+      "what": "the deck and the wires rush up toward the hook"
+     },
+     {
+      "at": "down",
+      "what": "the hook drops onto the deck just short of the third wire, the camera landing on the first shot's framing"
+     }
+    ],
+    "things": [
+     "Hornet on approach",
+     "tailhook",
+     "carrier deck",
+     "arresting wires",
+     "sea"
+    ],
+    "fig": {},
+    "ref": "Air & Space / Smithsonian 'Hook and Release': the tailhook (about eight feet) catches one of the cross-deck pendants raised 2 to 5.5 inches off the deck; the pendant connects at each end to purchase cables that run through sheaves to arresting engines below deck, which absorb the landing's energy; the jet stops at about 340 feet of runout; breaking strength 205,000 to 215,000 pounds; reset in as little as 35 seconds. Nimitz-class Mk 7 gear: the purchase cable is reeved round a moving crosshead that drives a ram into a fluid-filled cylinder; a control valve meters the fluid out to an accumulator; the ram is pushed back to retract the cable."
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}
