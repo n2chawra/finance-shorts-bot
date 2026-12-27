@@ -493,6 +493,27 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    (a camera-facing neon dashed ring drawn in 0.3 s round a named part, dashes marching), `EnergyArcs` (flickering
    electric arcs off moving tips, re-struck every 2 frames), `MacroZoomThrough` + `TissueVeil` (the camera rushes
    through a tissue layer and brakes into a close view; the veil glows as it passes). Stills in `StudyPiecesSheet10`.
+8j7. **Study pieces of 27 Dec** (timing in `studied8Geo.ts`; technique only, figures and words from params).
+   How Tech, `Studied8.tsx`: `FailFlip` (the vehicle without its part flips or rolls over on the word, red warning, a
+   shake on landing), `ModularBuild` (a base, then one part per line dropping into place; a part with `failAt` shows the
+   build failing red first, then a green flash), `RenderInset` (DOM: a clean light studio render of a process no camera
+   can film, in on its word, full frame or as a card, with a tag), `ClearHousing` + `TopDownCam` (the case turns to clear
+   plastic while the parts stay solid, filmed from straight above), `AccentAdd` (the machine goes monochrome while the
+   new part arrives saturated red, then blends back), `ChainPulse` + `ChainOrbit` + `slowTime` (0.4x slow motion, a 45°
+   orbit and a glow running the linkages), `RadialArray` (copies leave the original 0.05 s apart and fan out on an arc).
+   Kaise Chalta Hai, `Studied9.tsx`: `MythSplit` (the assumed way crossed red, a drill that stalls; the real way ticked
+   green), `ScaleDownCuts` (camera keys: hard cuts from the whole line to ever closer dies), `FilmStripFrame` (DOM:
+   sprocket borders and a zoom punch round our own recreation of a film scene), `ChoiceGrid` (one asset shrinks into a
+   grid of states; the winner lifts and glows), `BarrierSteps` (stage by stage: step, failure, countermeasure, the
+   structure escalating), `TankSlosh` (a translucent tank with opaque liquid whose surface tips on the stop and rings
+   down; `baffles` cut it to a third). Body Opened Up, `Studied10.tsx`: `FluidPath` (self-lit particles streaming a
+   pathway in 3 s), `SketchShift` (DOM: the picture snaps to ink line art on paper in 3 frames), `XrayReveal` (skin fades
+   while the bone beneath scales up with an x-ray glow), `DayCounter` (DOM: "DAY n" from params, in full on the cut, 1.2 s
+   at 80%), `SplitCompare` (DOM: 50/50 monochrome halves and a red arrow drawing across), `VignetteBlackout` (DOM: a black
+   vignette closing in 15 frames with a defocus, snapping open on `wake`). Not built: `live-sketch-cutaway` (a live
+   creator in costume; Body Opened Up tells true stories with no reaction shots, and the renderer has no live footage).
+   Stills in `StudyPiecesSheet11`, `12` and `13`. A WebGL canvas goes blank under a rounded `overflow: hidden` clip in
+   the headless renderer: clip square and draw rounded frames on top (as `RenderInset` does).
 
 8z3. **Harrier** — `Harrier.tsx` (2026-12-24, for v-20261224-21): `Harrier` (a Harrier jump jet in metres: lofted fuselage with seams,
    radome and pitot, intake cheeks with blow-in doors, bubble canopy with pilot, shoulder wing with anhedral, ailerons, flaps and a fence,

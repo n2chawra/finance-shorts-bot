@@ -28,3 +28,4 @@
 2026-12-23 waited: no weekly-loop or category work because formats.json is strict (owner, 2026-12-21); fixed three recurring notes at their source (Hindi event word counted 0 times before a danda, sfx kind and model score routed to a fix in the failures report and checklist). Re-check 2026-12-24.
 2026-12-24 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules. Shared fix tonight: map labels keep in frame (flat kit). Re-check 2026-12-25.
 2026-12-26 acted: built study rules hud-technical-callout (HudCallout) and split-screen-diagram (SplitSection: a 3D daylight surface over the section, never real footage); weekly loop wait (strict). Re-check 2026-12-27.
+2026-12-27 acted: built every open study rule of the 26-27 Dec studies as 3D kit pieces (see study/built.json); weekly loop wait because formats.json is strict. Re-check 2026-12-28.
