@@ -736,14 +736,19 @@ export type CarrierDeckProps = {
   tied?: number;
   /** illustration: the tied wire frays (0..0.3), parts (≈0.3) and its halves whip back (to 1) */
   snap?: number;
+  /** how far back toward its bolt each snapped half ends, 0..1 of the way (default 0.72) */
+  recoil?: number;
   /** the island on its sponson (default true), the catwalks (default true) */
   island?: boolean; catwalks?: boolean;
+  /** illustration: the wires and cables drawn this many times thicker so they read from a distance (default 1) */
+  thick?: number;
 };
 
 export const CarrierDeck: React.FC<CarrierDeckProps> = ({
   f = 0, hit, catchWire = 2, pull = 0, hookAt, ends, wireLit = 0, cableLit = 0, see = 0, seeWire, seeSide = -1,
-  tied = 0, snap = 0, island = true, catwalks = true,
+  tied = 0, snap = 0, recoil = 0.72, island = true, catwalks = true, thick = 1,
 }) => {
+  const WR = DECK.wireR * Math.max(0.2, thick);
   const k = 1 + 0.01 * punch(f, hit);
   const C = DECK.colors;
   const sw = seeWire ?? (catchWire >= 0 ? catchWire : 2);
@@ -839,7 +844,7 @@ export const CarrierDeck: React.FC<CarrierDeckProps> = ({
         <mesh position={[x, DECK.wireY - DECK.sheaveR, s * DECK.endZ]} rotation-z={Math.PI / 2} material={steel("#6d737a")} {...sh}><cylinderGeometry args={[DECK.sheaveR, DECK.sheaveR, 0.16, 28]} /></mesh>
         <mesh position={[x, DECK.wireY - DECK.sheaveR, s * DECK.endZ]} rotation-z={Math.PI / 2} material={steel("#a3a9b0")}><cylinderGeometry args={[0.09, 0.09, 0.4, 12]} /></mesh>
         {/* the purchase cable stub from slot to terminal, the swaged terminal */}
-        <Rod a={slot} b={term} r={DECK.wireR * 1.05} m={lit ? purchaseM : steel(C.purchase)} seg={8} />
+        <Rod a={slot} b={term} r={WR * 1.05} m={lit ? purchaseM : steel(C.purchase)} seg={8} />
         <mesh position={term} quaternion={quat} material={steel("#9aa1a9")} {...sh}><cylinderGeometry args={[0.07, 0.06, 0.38, 12]} /></mesh>
         <mesh position={term} quaternion={quat} material={steel("#7d848c")}><torusGeometry args={[0.075, 0.018, 6, 14]} /></mesh>
       </group>
@@ -853,7 +858,7 @@ export const CarrierDeck: React.FC<CarrierDeckProps> = ({
       const tz = isTied ? DECK.endZ : DECK.termZ;
       return (
         <group key={`w${i}`}>
-          <Rod a={[x, DECK.wireY + 0.03, -tz]} b={[x, DECK.wireY + 0.03, tz]} r={DECK.wireR} m={wireM} seg={8} />
+          <Rod a={[x, DECK.wireY + 0.03, -tz]} b={[x, DECK.wireY + 0.03, tz]} r={WR} m={wireM} seg={8} />
           {([1, -1] as const).map((s) => end(x, s, [x, DECK.wireY + 0.03, s * DECK.termZ], null, `e${s}`, false))}
         </group>
       );
@@ -875,7 +880,7 @@ export const CarrierDeck: React.FC<CarrierDeckProps> = ({
     const r = c01((sn - 0.3) / 0.7);
     const eo = 1 - Math.pow(1 - r, 3);
     const halves = parted ? legs.map(({ s, S }) => {
-      const E: V3 = [Hk[0] + (S[0] - Hk[0]) * 0.72 * eo + Math.sin(r * Math.PI) * 5, Hk[1] + Math.sin(r * Math.PI) * 2.4, Hk[2] + (S[2] - Hk[2]) * 0.72 * eo];
+      const E: V3 = [Hk[0] + (S[0] - Hk[0]) * recoil * eo + Math.sin(r * Math.PI) * 5, Hk[1] + Math.sin(r * Math.PI) * 2.4, Hk[2] + (S[2] - Hk[2]) * recoil * eo];
       const pts: V3[] = Array.from({ length: 13 }, (_, j) => {
         const u = j / 12;
         const w = Math.sin(u * Math.PI * 3 - r * 12) * (1 - r) * 1.6 * u;
@@ -885,7 +890,7 @@ export const CarrierDeck: React.FC<CarrierDeckProps> = ({
     }) : [];
     return (
       <group key={`w${i}`}>
-        {!parted && legs.map(({ s, T }) => <Rod key={`p${s}`} a={T} b={Hk} r={DECK.wireR} m={caughtM} seg={8} />)}
+        {!parted && legs.map(({ s, T }) => <Rod key={`p${s}`} a={T} b={Hk} r={WR} m={caughtM} seg={8} />)}
         {legs.map(({ s, S, T, dir }) => end(x, s, isTied ? S : T, [-dir[0], -dir[1], -dir[2]], `e${s}`, true))}
         {/* fraying: broken outer strands sticking out round the hook point */}
         {sn > 0.02 && !parted && Array.from({ length: 7 }, (_, j) => {
@@ -896,7 +901,7 @@ export const CarrierDeck: React.FC<CarrierDeckProps> = ({
         {sn > 0.22 && sn < 0.45 && <mesh position={Hk} material={glow("#fff1b0", q(1 - Math.abs(sn - 0.3) / 0.15))}><sphereGeometry args={[0.35, 16, 12]} /></mesh>}
         {halves.map(({ s, pts, E }) => (
           <group key={`h${s}`}>
-            <Cable pts={pts} r={DECK.wireR} m={caughtM} />
+            <Cable pts={pts} r={WR} m={caughtM} />
             {Array.from({ length: 6 }, (_, j) => {
               const a = (j / 6) * Math.PI * 2 + rnd(`wh${s}`, j);
               const L = 0.25 + 0.5 * r;
@@ -931,7 +936,7 @@ export const CarrierDeck: React.FC<CarrierDeckProps> = ({
           <mesh position={[(H.x0 + H.x1) / 2, -gal.depth + 0.05, (H.z0 + H.z1) / 2]} rotation-x={-Math.PI / 2} material={steel("#5f656b")}><planeGeometry args={[H.x1 - H.x0 - 0.1, H.z1 - H.z0 - 0.1]} /></mesh>
           <mesh position={[H.x0 + 0.3, -1.2, (H.z0 + H.z1) / 2]} material={lamp("#fff0c8", 0.6)}><BevelGeometry args={[0.1, 0.2, 1.2]} /></mesh>
           {/* the purchase cable going down, the lower sheave on its bracket */}
-          <Cable pts={below} r={DECK.wireR * 1.6} m={caughtHere || cableLit > 0.04 ? purchaseM : steel(C.purchase)} />
+          <Cable pts={below} r={WR * 1.6} m={caughtHere || cableLit > 0.04 ? purchaseM : steel(C.purchase)} />
           <group position={[sx - DECK.sheaveR, -3.0, ss * (DECK.endZ + DECK.sheaveR)]}>
             <mesh rotation-x={Math.PI / 2} material={steel("#6d737a")} {...sh}><cylinderGeometry args={[DECK.sheaveR, DECK.sheaveR, 0.16, 28]} /></mesh>
             <mesh rotation-x={Math.PI / 2} material={steel("#a3a9b0")}><cylinderGeometry args={[0.09, 0.09, 0.5, 12]} /></mesh>
@@ -1498,6 +1503,128 @@ export const FishingReel: React.FC<FishingReelProps> = ({ f = 0, hit, bend = 0, 
       </group>
       {/* the line */}
       <Cable pts={linePts} r={lineR} m={lineM} />
+    </group>
+  );
+};
+
+// =========================================================================================================================
+// Additions (2026-12-27, v-20261227-21 director; additive: nothing above draws differently)
+// =========================================================================================================================
+
+/** More landing deck past `CarrierDeck`'s bow end (x 60 .. 60 + `len`), so a jet can run out its real distance from a
+ * wire: the same non-skid deck (the wire-free stretch of its texture repeated in 40 m pieces: lane lines, centreline,
+ * foul line, no wire marks), lane lights, the deck-edge coaming, hull sides, catwalk rails and the bow edge. Deck top
+ * on y = 0 like the deck it continues. */
+export const DeckApron: React.FC<{ len?: number; catwalks?: boolean }> = ({ len = 80, catwalks = true }) => {
+  const pieces = Math.max(1, Math.ceil(len / 40));
+  const geo = useMemo(() => {
+    const g = new THREE.PlaneGeometry(40, 2 * DECK.half, 1, 1);
+    g.rotateX(-Math.PI / 2);
+    const p = g.attributes.position as THREE.BufferAttribute;
+    const uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) {
+      // texture x 20..60 (no wire marks there)
+      uv[i * 2] = (p.getX(i) + 20 + 40 - DECK.x0) / (DECK.x1 - DECK.x0);
+      uv[i * 2 + 1] = (p.getZ(i) + DECK.half) / (2 * DECK.half);
+    }
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    return g;
+  }, []);
+  const lights = useMemo(() => {
+    const out: Xf[] = [];
+    for (let x = DECK.x1 + 4; x < DECK.x1 + len; x += 12) { out.push({ p: [x, 0.01, 0] }); out.push({ p: [x + 6, 0.01, DECK.laneHalf + 0.6] }); out.push({ p: [x + 6, 0.01, -DECK.laneHalf - 0.6] }); }
+    return out;
+  }, [len]);
+  const hullM = paintedMetal(DECK.colors.hull);
+  const edgeM = paintedMetal("#5a6066");
+  const x0 = DECK.x1, cx = DECK.x1 + len / 2;
+  return (
+    <group>
+      {Array.from({ length: pieces }, (_, i) => (
+        <mesh key={i} geometry={geo} position={[x0 + 20 + i * 40, 0, 0]} material={deckMat(1)} receiveShadow />
+      ))}
+      <Inst items={lights} m={lamp("#fff4dc", 0.5)}><cylinderGeometry args={[0.1, 0.12, 0.02, 12]} /></Inst>
+      {([1, -1] as const).map((s) => (
+        <group key={`ae${s}`}>
+          <mesh position={[cx, 0.04, s * (DECK.half - 0.05)]} material={edgeM} {...sh}><BevelGeometry args={[len, 0.1, 0.12]} /></mesh>
+          <mesh position={[cx, -3.2, s * DECK.half]} material={hullM} receiveShadow><boxGeometry args={[len, 6.3, 0.2]} /></mesh>
+          {catwalks && [0.55, 1.05].map((y) => <mesh key={y} position={[cx, DECK.catwalkY + y, s * (DECK.half + DECK.catwalkW - 0.05)]} rotation-z={Math.PI / 2} material={paintedMetal("#8d949b")}><cylinderGeometry args={[0.025, 0.025, len, 6]} /></mesh>)}
+          {catwalks && <mesh position={[cx, DECK.catwalkY - 0.08, s * (DECK.half + DECK.catwalkW / 2)]} material={steel("#5a5f64")}><boxGeometry args={[len, 0.06, DECK.catwalkW]} /></mesh>}
+        </group>
+      ))}
+      <mesh position={[x0 + pieces * 40 + 0.1, -3.2, 0]} material={hullM}><boxGeometry args={[0.2, 6.6, DECK.half * 2]} /></mesh>
+    </group>
+  );
+};
+
+/** Turning spokes on the two sheaves that carry one wire's purchase cable down under its deck-edge slot (the deck-edge
+ * sheave, axle along x, and the lower one in the gallery, axle along z), so a viewer sees them spin: `angle` radians.
+ * Put it in the deck's frame next to a `CarrierDeck` with `see` up for that wire and side. */
+export const DeckSheaveSpin: React.FC<{ wire?: number; side?: 1 | -1; angle?: number; lit?: number }> = ({ wire = 2, side = -1, angle = 0, lit = 0.6 }) => {
+  const x = wireX(wire), R = DECK.sheaveR;
+  const m = lit > 0.04 ? lamp("#ffcf3a", lit) : paintedMetal("#d2a32a");
+  const spokes = (n: number) => Array.from({ length: n }, (_, i) => (
+    <mesh key={i} rotation-z={(i / n) * Math.PI} material={m}><boxGeometry args={[R * 1.7, 0.06, 0.02]} /></mesh>
+  ));
+  return (
+    <group>
+      {/* the deck-edge sheave: axle along x; spokes on both faces */}
+      {[-0.095, 0.095].map((dx) => (
+        <group key={dx} position={[x + dx, DECK.wireY - R, side * DECK.endZ]} rotation-y={Math.PI / 2}>
+          <group rotation-z={angle}>{spokes(3)}</group>
+        </group>
+      ))}
+      {/* the gallery sheave: axle along z */}
+      {[-0.095, 0.095].map((dz) => (
+        <group key={dz} position={[x - R, -3.0, side * (DECK.endZ + R) + dz]}>
+          <group rotation-z={-angle}>{spokes(3)}</group>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/** A big game fish (a tuna shape, nose toward +x, about `len` long): a lofted body dark blue over silver, a forked tail
+ * that sweeps with `wag` (radians), dorsal and anal fins, pectoral fins, a row of finlets, an eye; `spray` 0..1 throws
+ * water drops off it as it breaks the surface. */
+export const GameFish: React.FC<{ len?: number; wag?: number; spray?: number; f?: number }> = ({ len = 1.4, wag = 0, spray = 0, f = 0 }) => {
+  const s = len / 1.4;
+  const geo = useMemo(() => loft([
+    [0.7, 0.02, 0.02, 0, 2], [0.62, 0.12, 0.16, 0.0, 2], [0.45, 0.24, 0.3, 0.01, 2.1], [0.2, 0.3, 0.38, 0.02, 2.2],
+    [-0.1, 0.28, 0.36, 0.02, 2.2], [-0.35, 0.18, 0.22, 0.01, 2], [-0.52, 0.07, 0.08, 0.0, 2], [-0.58, 0.04, 0.05, 0, 2],
+  ], 28), []);
+  const tail = useMemo(() => uprightExtrude(poly([[0, 0.02], [-0.16, 0.26], [-0.12, 0.27], [-0.06, 0.05], [-0.06, -0.05], [-0.12, -0.27], [-0.16, -0.26], [0, -0.02]]), 0.02, 0.006), []);
+  const dorsal = useMemo(() => uprightExtrude(poly([[0.12, 0], [0.02, 0.16], [-0.04, 0.15], [-0.08, 0]]), 0.015, 0.004), []);
+  const pect = useMemo(() => flatExtrude(poly([[0, 0], [-0.22, 0.1], [-0.25, 0.08], [-0.04, -0.02]]), 0.01, 0.003), []);
+  const back = mat("glossy", "#1f3b63", { roughness: 0.25, metalness: 0.35 });
+  const belly = mat("glossy", "#c9d2da", { roughness: 0.2, metalness: 0.6 });
+  const fin = mat("glossy", "#e0b62c", { roughness: 0.4 });
+  const sp = q(spray, 20);
+  return (
+    <group scale={s}>
+      <mesh geometry={geo} material={back} {...sh} />
+      <mesh geometry={geo} position={[0, -0.025, 0]} scale={[0.98, 0.86, 1.03]} material={belly} />
+      <mesh geometry={dorsal} position={[0.05, 0.17, 0]} material={back} />
+      <mesh geometry={dorsal} position={[-0.02, -0.17, 0]} scale={[0.8, -0.8, 1]} material={fin} />
+      {([1, -1] as const).map((sd) => <mesh key={sd} geometry={pect} position={[0.32, -0.04, sd * 0.12]} rotation-x={sd * 0.35} material={back} />)}
+      {Array.from({ length: 5 }, (_, i) => (
+        <group key={i}>
+          <mesh position={[-0.28 - i * 0.055, 0.1 - i * 0.014, 0]} material={fin}><coneGeometry args={[0.012, 0.04, 4]} /></mesh>
+          <mesh position={[-0.28 - i * 0.055, -0.1 + i * 0.014, 0]} rotation-z={Math.PI} material={fin}><coneGeometry args={[0.012, 0.04, 4]} /></mesh>
+        </group>
+      ))}
+      <group position={[-0.57, 0, 0]} rotation-y={wag}><mesh geometry={tail} material={back} /></group>
+      {([1, -1] as const).map((sd) => (
+        <group key={`eye${sd}`} position={[0.52, 0.04, sd * 0.085]}>
+          <mesh material={mat("glossy", "#e8e2c8")}><sphereGeometry args={[0.028, 12, 10]} /></mesh>
+          <mesh position={[0, 0, sd * 0.016]} material={mat("glossy", "#0b0c0e", { roughness: 0.05 })}><sphereGeometry args={[0.017, 12, 10]} /></mesh>
+        </group>
+      ))}
+      {sp > 0.02 && Array.from({ length: 26 }, (_, i) => {
+        const a = rnd("fsa", i) * Math.PI * 2, u = (rnd("fsu", i) + f * 0.05) % 1;
+        const r = 0.15 + 0.6 * u;
+        return <mesh key={`sp${i}`} position={[Math.cos(a) * r * 0.8, -0.1 + 0.9 * u - 1.2 * u * u, Math.sin(a) * r * 0.5]} material={glow("#e9f6ff", q(sp * (1 - u), 10))}><sphereGeometry args={[0.025 + 0.02 * rnd("fsr", i), 8, 6]} /></mesh>;
+      })}
     </group>
   );
 };
