@@ -31,6 +31,7 @@ concurrency:
 jobs:
   list:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15   # a stalled download ends here; the next hour tries again (2026-12-27)
     outputs:
       ids: ${{ steps.ids.outputs.ids }}
     env:
@@ -40,7 +41,8 @@ jobs:
       - uses: actions/checkout@v4
         if: inputs.page != '' && inputs.ids == ''
         with:
-          sparse-checkout: channels/${{ inputs.page }}/videos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /channels/${{ inputs.page }}/videos/*/manifest.json
       - uses: actions/checkout@v4
         if: inputs.page == ''
         with:
@@ -95,7 +97,21 @@ jobs:
       run:
         working-directory: workers
     steps:
+      # a download that stalls is stopped and tried once more (2026-12-27)
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          sparse-checkout: |
+            workers
+            config
+            apps/dashboard
+            channels/${{ matrix.video.page }}/videos/${{ matrix.video.id }}
+      - name: Checkout again
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v4
+        timeout-minutes: 5
         with:
           sparse-checkout: |
             workers

@@ -27,7 +27,28 @@ jobs:
       PROBE_SLUG: ${{ inputs.slug }}
       PROBE_IDS: ${{ inputs.ids }}
     steps:
+      # Everything but the pictures in the videos' folders (2.9 of the repo's 3.1 GB), which no step here reads.
+      # A download that stalls is stopped and tried once more (2026-12-27: one hung for an hour).
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/channels/*/videos/**/*.png
+            !/channels/*/videos/**/*.jpg
+      - name: Checkout again
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v4
+        timeout-minutes: 4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/channels/*/videos/**/*.png
+            !/channels/*/videos/**/*.jpg
       - uses: actions/setup-node@v4
         with:
           node-version: 22
