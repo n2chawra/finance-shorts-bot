@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-27T22:24:41.355672+00:00",
+  "writtenAt": "2026-12-27T22:46:25.089892+00:00",
   "phase": "steady",
   "judged": 18,
   "passed": 8,
@@ -454,22 +454,13 @@
       "new": 2
     },
     "made": {
-      "proven": 8,
+      "proven": 9,
       "relative": 0,
-      "new": 6
+      "new": 5
     },
     "due": "relative"
   },
   "next": [
-    {
-      "feedId": "2026-12-26-carrier-wire-stops-jet",
-      "title": "How one steel wire on a US Navy carrier stops a landing F/A-18 in about 340 feet: the hook grabs it and engines below deck pay it out",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
-      "lane": "proven",
-      "score": 9.33,
-      "why": "4 of 6 passed 1,000 plays; reviewer 9/10: A fighter slammed onto a deck and yanked to a stop in frame 0 is huge, violent and dangerous: the Blackbird (54K) and Big Boy (159K) famous-giant pull with the ASML slam (5.5K)"
-    },
     {
       "feedId": "2026-12-07-mcb-trip-1924",
       "title": "What happens inside a circuit breaker when it trips: the bending strip and the snapping magnet from Stotz's 1924 design",
@@ -514,6 +505,15 @@
       "lane": "new",
       "score": 3.89,
       "why": "1 of 2 passed 1,000 plays; reviewer 3/10: A phone closing in a hand is an everyday sight; the ball mouse (2.3K) passed on a part you see roll, this hides its curl inside like the iPhone camera (326, stuck)"
+    },
+    {
+      "feedId": "2026-12-26-boeing-787-wing-bend",
+      "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
+      "kind": "famous_vehicle",
+      "kindName": "Famous aircraft, train or rocket",
+      "lane": "proven",
+      "score": 8.54,
+      "why": "4 of 6 passed 1,000 plays; reviewer 7/10: Airliner wings bowing up 25 feet look impossible, a big visible part like the Blackbird (54K); but a slow rig bend, not a blast, and wing-load test clips are already well known"
     }
   ],
   "changes": [],
@@ -525,37 +525,37 @@
     "choice": 3,
     "open": [
       {
-        "feedId": "2026-12-26-carrier-wire-stops-jet",
-        "title": "How one steel wire on a US Navy carrier stops a landing F/A-18 in about 340 feet: the hook grabs it and engines below deck pay it out",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 9.0,
-        "why": "A fighter slammed onto a deck and yanked to a stop in frame 0 is huge, violent and dangerous: the Blackbird (54K) and Big Boy (159K) famous-giant pull with the ASML slam (5.5K)",
+        "feedId": "2026-12-07-mcb-trip-1924",
+        "title": "What happens inside a circuit breaker when it trips: the bending strip and the snapping magnet from Stotz's 1924 design",
+        "kindName": "Danger stopped in a blink",
+        "lane": "new",
+        "score": 5.0,
+        "why": "A snap that cuts danger like SawStop (1.4K, moving at 48 h), but the switch is small and no hand is at risk in frame 0; an arc flash in the first second would lift it",
         "day": "2026-12-28",
         "relativeOf": null,
         "place": 1,
-        "placeWithout": 2
-      },
-      {
-        "feedId": "2026-12-27-v22-osprey-nacelles-tilt",
-        "title": "How the V-22 Osprey turns from a helicopter into a plane in mid-air: both engines tilt 97 degrees on the wingtips",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 7.0,
-        "why": "Both engines swinging from up to forward mid-air looks impossible, a big part changing shape like the Harrier (1.4K) and Raptor (4.7K, both moving); short of the giants, and military fans know it",
-        "day": "2026-12-28",
-        "relativeOf": null,
-        "place": 2,
         "placeWithout": 1
       },
       {
-        "feedId": "2026-12-26-boeing-787-wing-bend",
-        "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 7.0,
-        "why": "Airliner wings bowing up 25 feet look impossible, a big visible part like the Blackbird (54K); but a slow rig bend, not a blast, and wing-load test clips are already well known",
+        "feedId": "2026-12-09-fold7-hinge-waterdrop",
+        "title": "How a foldable phone's hinge bends the screen into a teardrop so it doesn't snap",
+        "kindName": "Gadget in your hand",
+        "lane": "new",
+        "score": 3.0,
+        "why": "A phone closing in a hand is an everyday sight; the ball mouse (2.3K) passed on a part you see roll, this hides its curl inside like the iPhone camera (326, stuck)",
         "day": "2026-12-28",
+        "relativeOf": null,
+        "place": 2,
+        "placeWithout": 2
+      },
+      {
+        "feedId": "2026-12-10-dishwasher-spray-arm",
+        "title": "What happens inside a dishwasher: the spray arm that no motor turns, spun by its own jets of water",
+        "kindName": "Everyday machine",
+        "lane": "new",
+        "score": 3.0,
+        "why": "Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)",
+        "day": "2026-12-25",
         "relativeOf": null,
         "place": 3,
         "placeWithout": 3
@@ -569,8 +569,32 @@
         "why": "A seven-storey wheel chewing a hillside in frame 0: one giant machine with one huge part moving, Big Boy (159K, breakout) with a new giant; keep the wheel turning, never a size chart",
         "day": "2026-12-28",
         "relativeOf": null,
-        "place": 4,
-        "placeWithout": 5
+        "place": null,
+        "placeWithout": null
+      },
+      {
+        "feedId": "2026-12-27-v22-osprey-nacelles-tilt",
+        "title": "How the V-22 Osprey turns from a helicopter into a plane in mid-air: both engines tilt 97 degrees on the wingtips",
+        "kindName": "Famous aircraft, train or rocket",
+        "lane": "proven",
+        "score": 7.0,
+        "why": "Both engines swinging from up to forward mid-air looks impossible, a big part changing shape like the Harrier (1.4K) and Raptor (4.7K, both moving); short of the giants, and military fans know it",
+        "day": "2026-12-28",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
+      },
+      {
+        "feedId": "2026-12-26-boeing-787-wing-bend",
+        "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
+        "kindName": "Famous aircraft, train or rocket",
+        "lane": "proven",
+        "score": 7.0,
+        "why": "Airliner wings bowing up 25 feet look impossible, a big visible part like the Blackbird (54K); but a slow rig bend, not a blast, and wing-load test clips are already well known",
+        "day": "2026-12-28",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
       },
       {
         "feedId": "2026-12-16-tesla-giga-press-one-shot",
@@ -581,56 +605,20 @@
         "why": "Car-sized dies slamming shut and a glowing part pulled out: the ASML mask holder's slam (5.5K) at huge scale; a factory, so slightly less strange",
         "day": "2026-12-25",
         "relativeOf": null,
-        "place": 5,
-        "placeWithout": 4
+        "place": null,
+        "placeWithout": null
       },
       {
-        "feedId": "2026-12-07-mcb-trip-1924",
-        "title": "What happens inside a circuit breaker when it trips: the bending strip and the snapping magnet from Stotz's 1924 design",
-        "kindName": "Danger stopped in a blink",
-        "lane": "new",
-        "score": 5.0,
-        "why": "A snap that cuts danger like SawStop (1.4K, moving at 48 h), but the switch is small and no hand is at risk in frame 0; an arc flash in the first second would lift it",
+        "feedId": "2026-12-27-concorde-droop-nose",
+        "title": "Why Concorde bent its own nose down 12.5 degrees to land: the pointed nose that made Mach 2 possible hid the runway",
+        "kindName": "Famous aircraft, train or rocket",
+        "lane": "proven",
+        "score": 6.0,
+        "why": "The needle nose swinging down in frame 0 is a part you can see move, the fix for the Concorde fuel flop (364); but a slow hinge, not Big Boy's bend (159K) or the Blackbird's spike (54K)",
         "day": "2026-12-28",
         "relativeOf": null,
-        "place": 6,
-        "placeWithout": 6
-      },
-      {
-        "feedId": "2026-12-09-fold7-hinge-waterdrop",
-        "title": "How a foldable phone's hinge bends the screen into a teardrop so it doesn't snap",
-        "kindName": "Gadget in your hand",
-        "lane": "new",
-        "score": 3.0,
-        "why": "A phone closing in a hand is an everyday sight; the ball mouse (2.3K) passed on a part you see roll, this hides its curl inside like the iPhone camera (326, stuck)",
-        "day": "2026-12-28",
-        "relativeOf": null,
-        "place": 7,
-        "placeWithout": 7
-      },
-      {
-        "feedId": "2026-12-10-dishwasher-spray-arm",
-        "title": "What happens inside a dishwasher: the spray arm that no motor turns, spun by its own jets of water",
-        "kindName": "Everyday machine",
-        "lane": "new",
-        "score": 3.0,
-        "why": "Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)",
-        "day": "2026-12-25",
-        "relativeOf": null,
-        "place": 8,
-        "placeWithout": 8
-      },
-      {
-        "feedId": "2026-12-24-koenigsegg-freevalve-no-cam",
-        "title": "How Koenigsegg's 600 hp three-cylinder opens its valves with no camshaft: puffs of air, timed by a computer",
-        "kindName": "Inside a car or bike engine",
-        "lane": "resting",
-        "score": 3.0,
-        "why": "Valves snapping by themselves is motion, but only engine fans miss the camshaft; Ducati's Desmo valve (215) again",
-        "day": "2026-12-25",
-        "relativeOf": null,
-        "place": 9,
-        "placeWithout": 9
+        "place": null,
+        "placeWithout": null
       },
       {
         "feedId": "2026-12-22-bugatti-w16-four-turbos",
@@ -641,8 +629,8 @@
         "why": "Two turbos dark and two spinning reads quickly, but it is an engine cutaway like the Regera (215) and Ducati (215); the famous name did not help those",
         "day": "2026-12-25",
         "relativeOf": null,
-        "place": 10,
-        "placeWithout": 10
+        "place": null,
+        "placeWithout": null
       },
       {
         "feedId": "2026-12-21-harley-45-potato",
@@ -652,42 +640,6 @@
         "score": 4.0,
         "why": "Bangs you can hear and a sound people know, better than Ducati's valve (215), but still a cut-open engine at idle",
         "day": "2026-12-25",
-        "relativeOf": null,
-        "place": 11,
-        "placeWithout": 12
-      },
-      {
-        "feedId": "2026-12-23-koenigsegg-cc850-6-and-9",
-        "title": "How Koenigsegg's CC850 is a gated 6-speed manual with a clutch pedal and a 9-speed automatic in the same gearbox",
-        "kindName": "Inside a car or bike engine",
-        "lane": "resting",
-        "score": 1.0,
-        "why": "A gear lever and a number on a dash: the manual gearbox (207) and Regera (215) combined, a puzzle only for hobbyists",
-        "day": "2026-12-25",
-        "relativeOf": null,
-        "place": 12,
-        "placeWithout": 11
-      },
-      {
-        "feedId": "2026-12-22-porsche-pdk-two-clutches",
-        "title": "How Porsche's PDK changes gear with no gap in the push: odd gears on one clutch, even gears on the other, and the next gear already waiting",
-        "kindName": "Inside a car or bike engine",
-        "lane": "resting",
-        "score": 2.0,
-        "why": "Two shafts and clutches for car fans only; the manual gearbox (207) and Regera (215) both stuck",
-        "day": "2026-12-25",
-        "relativeOf": null,
-        "place": 13,
-        "placeWithout": 13
-      },
-      {
-        "feedId": "2026-12-27-concorde-droop-nose",
-        "title": "Why Concorde bent its own nose down 12.5 degrees to land: the pointed nose that made Mach 2 possible hid the runway",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 6.0,
-        "why": "The needle nose swinging down in frame 0 is a part you can see move, the fix for the Concorde fuel flop (364); but a slow hinge, not Big Boy's bend (159K) or the Blackbird's spike (54K)",
-        "day": "2026-12-28",
         "relativeOf": null,
         "place": null,
         "placeWithout": null
@@ -705,6 +657,18 @@
         "placeWithout": null
       },
       {
+        "feedId": "2026-12-24-koenigsegg-freevalve-no-cam",
+        "title": "How Koenigsegg's 600 hp three-cylinder opens its valves with no camshaft: puffs of air, timed by a computer",
+        "kindName": "Inside a car or bike engine",
+        "lane": "resting",
+        "score": 3.0,
+        "why": "Valves snapping by themselves is motion, but only engine fans miss the camshaft; Ducati's Desmo valve (215) again",
+        "day": "2026-12-25",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
+      },
+      {
         "feedId": "2026-12-23-intel-18a-powervia-back",
         "title": "Why Intel flipped the chip: 18A's PowerVia feeds power from the back of the wafer so the signal wires on top stop fighting it",
         "kindName": "Inside a chip",
@@ -712,6 +676,30 @@
         "score": 2.0,
         "why": "Copper wiring on the back of a wafer, nothing moves and few outside chips care; Apple's M5 (361, stuck at 48 h) with a duller name",
         "day": "2026-12-28",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
+      },
+      {
+        "feedId": "2026-12-22-porsche-pdk-two-clutches",
+        "title": "How Porsche's PDK changes gear with no gap in the push: odd gears on one clutch, even gears on the other, and the next gear already waiting",
+        "kindName": "Inside a car or bike engine",
+        "lane": "resting",
+        "score": 2.0,
+        "why": "Two shafts and clutches for car fans only; the manual gearbox (207) and Regera (215) both stuck",
+        "day": "2026-12-25",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
+      },
+      {
+        "feedId": "2026-12-23-koenigsegg-cc850-6-and-9",
+        "title": "How Koenigsegg's CC850 is a gated 6-speed manual with a clutch pedal and a 9-speed automatic in the same gearbox",
+        "kindName": "Inside a car or bike engine",
+        "lane": "resting",
+        "score": 1.0,
+        "why": "A gear lever and a number on a dash: the manual gearbox (207) and Regera (215) combined, a puzzle only for hobbyists",
+        "day": "2026-12-25",
         "relativeOf": null,
         "place": null,
         "placeWithout": null
@@ -788,10 +776,10 @@
         "day": "2026-12-28",
         "relativeOf": null,
         "was": null,
-        "title": "How one steel wire on a US Navy carrier stops a landing F/A-18 in about 340 feet: the hook grabs it and engines below deck pay it out",
+        "title": "One Wire Stops a Navy Hornet on the Deck",
         "kind": "famous_vehicle",
         "kindName": "Famous aircraft, train or rocket",
-        "videoId": null,
+        "videoId": "v-20261227-21",
         "postedAt": null,
         "plays": null,
         "verdict": null
