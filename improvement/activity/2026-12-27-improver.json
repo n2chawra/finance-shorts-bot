@@ -1,0 +1,54 @@
+{
+  "agent": "improver",
+  "day": "2026-12-27",
+  "startedAt": "2026-12-27T15:47:20Z",
+  "finishedAt": "2026-12-27T16:14:45Z",
+  "summary": "Every active channel is strict, so no weekly-loop or category work. Built 19 of the 20 study rules the owner's 26-27 Dec studies added, as 3D kit pieces: 7 for How Tech, 6 for Kaise Chalta Hai, 6 for Body Opened Up; wrote the Sunday weekly summaries.",
+  "decision": "acted",
+  "why": "Owner rule (2026-12-04): build every study rule with kit.lack that has no built.json entry, every run. 20 were open. Last improver merge (26 Dec) went through; no owner notes for the improver; no experiment running; formats.json strict on all five channels.",
+  "findings": [
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "Geography, How Tech, Kaise Chalta Hai, Body Opened Up and How Your House Works: formats.json strict; no Shorts experiment running, nothing to judge."
+    },
+    {
+      "title": "Impact, week of 21 Dec",
+      "detail": "Geography 6 Shorts, median 1,073 views at 48 h, 60.0% viewed, 0.570 stayed (0.498 the week before); How Tech 7, 1,101, 58.7%, 0.638 (0.599); Kaise Chalta Hai 5, 1,055, 60.1%, 0.549 (0.518). Body Opened Up 1 Short with data, How Your House Works none yet."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Same kinds as before, each already with fix advice in the failures list: story spine (Geography 23 videos, Kaise Chalta Hai 23), camera variety (How Tech 21), gaps with nothing new, things cut at the edge."
+    },
+    {
+      "title": "Not built: live-sketch-cutaway (Body Opened Up)",
+      "detail": "It cuts to a live creator in costume speaking in a silly voice. The channel tells true stories with no reaction shots, and the renderer has no live footage, so there is no honest way to draw it."
+    },
+    {
+      "title": "Health",
+      "detail": "Geography, How Tech and Kaise Chalta Hai red on a near-empty queue (video runs' lane, not the improver's)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "How Tech: seven study pieces (Studied8.tsx)",
+      "detail": "FailFlip (failure-mode-demonstration), ModularBuild (step-by-step-assembly), RenderInset (3d-explanation-cutaway), ClearHousing + TopDownCam (transparent-cutaway-demo), AccentAdd (accent-color-isolated-addition), ChainPulse + ChainOrbit + slowTime (functional-slow-motion-inspection), RadialArray (mechanical-assembly-cascading-clones).",
+      "branch": "agent/improver/2026-12-27"
+    },
+    {
+      "title": "Kaise Chalta Hai: six study pieces (Studied9.tsx)",
+      "detail": "MythSplit (misconception-comparison-split), ScaleDownCuts (process-scale-reduction-sequence), FilmStripFrame (film-strip-overlay), ChoiceGrid (probability-grid-array), BarrierSteps (stepwise-problem-solution), TankSlosh (cutaway-fluid-visualization).",
+      "branch": "agent/improver/2026-12-27"
+    },
+    {
+      "title": "Body Opened Up: six study pieces (Studied10.tsx)",
+      "detail": "FluidPath (fluid-pathway-simulation), SketchShift (doodle-diagram-shift), XrayReveal (skin-xray-reveal), DayCounter (day-marker-interval), SplitCompare (split-before-after-arrow), VignetteBlackout (vignette-blackout-drift). Additive, figures and words only from params; timing in studied8Geo.ts with 19 tests; stills checked in StudyPiecesSheet11-13; recorded in each channel's study/built.json. Found on the way: a WebGL canvas goes blank under a rounded overflow clip in the headless renderer (noted in the 3D kit README).",
+      "branch": "agent/improver/2026-12-27"
+    },
+    {
+      "title": "Sunday weekly summaries",
+      "detail": "channels/<slug>/weekly/2026-W52.md for all five channels.",
+      "branch": "agent/improver/2026-12-27"
+    }
+  ],
+  "nextCheck": "2026-12-28"
+}
