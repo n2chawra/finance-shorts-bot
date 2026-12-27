@@ -247,13 +247,21 @@ models against it; if the final script names a thing no model covers, add that m
    12 real parts (doors, vents, handrails, pipes, bolts, couplers, springs, glazing with frames); curved shapes as
    lathe, extrude or lofted geometry, never a stretched box; bevelled edges; a different material for paint, glass,
    rubber, bare and painted steel, with seams, markings and wear. Repeat small parts with instancing so it renders fast.
+   **An organ or tissue** (Body Opened Up; owner, 2026-12-27) instead: a new file in `remotion/src/three/`, shaped after an
+   anatomy source (OpenStax Anatomy & Physiology, an NIH page, a Commons anatomy plate), with at least 12 real, visible
+   parts (each layer of the cut wall, folds, valves, branching vessels, fat, fibres, openings, the tool's own parts) and
+   `tissue(kind, color)` (`three/Tissue.tsx`) on all flesh, never one smooth shiny colour. Model it healthy **and** with the
+   damage the script shows.
 4. Give each a turntable, `remotion/src/videos/<id>/Model<Name>.tsx`, default-exporting the model inside
    `ModelTurntable` (`../../three/daylight/turntable`): its `size`, and two `close`-ups on its most detailed places.
+   An organ or tissue uses `OrganTurntable` (`../../three/BodyStage`), same props, in the light its beats will have.
 5. Write `channels/<channel>/videos/<id>/models.json` (format: top of `generator/models.py`), then
    `python -m generator.run models <id> --channel <channel>` and look at the sheets yourself first.
 6. Spawn a fresh subagent with only the video id, the channel and the instruction to read
    `generator/prompts/model_reviewer.md` and follow it exactly. Fix what it names, draw the sheet again (`--only
-   Model<Name>`), and ask the **same** subagent again, until every model is above 7. There is no limit on rounds.
+   Model<Name>`), and ask the **same** subagent again, until every model is above 7. There is no limit on rounds,
+   unless the channel's `models` has `rounds` and `floor`: after that many reviews a score of `floor` is enough, so the
+   day's video still ships (the check says which applies).
    Never write a score yourself.
 
 The stills refuse to render until the models are approved, and a later change to a model's code needs its sheet and

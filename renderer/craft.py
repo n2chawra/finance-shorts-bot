@@ -177,6 +177,9 @@ def shot_problems(tl: dict) -> list[str]:
     out += _pace_problems(tl)
     if _one_set():   # a build-up channel (channel.json look.oneSet): one place, few cuts, the camera flows
         return out + _cut_problems(shots)
+    rule, fresh = _opening_rule(), re.search(r"-(\d{8})-", str(tl.get("id") or ""))
+    if rule and fmt == "short" and fresh and fresh.group(1) >= str(rule["since"]):
+        return out                       # one place that changes is the rule here (opening_problems), never "move elsewhere"
     sets = [x for b in shots for x in (places(b) if b["scene"] in ("directed", "doc") else [b["params"].get("set", "flat")] if b["scene"] == "shot" else [])]
     run = 1
     for a, b in zip(sets, sets[1:]):
@@ -801,6 +804,65 @@ def second_beat_problems(tl: dict) -> list[str]:
         # a note, not a failure: on 148 measured Shorts the cut-aways this finds (4) lost no more than the rest
         out.append(note(f"{b['id']} (beat 2) cuts away from the hook's subject: its place and things share nothing with "
                         f"{hook['id']}'s ({', '.join(sorted(theirs)[:6])}); keep the hook's thing on screen and show the next fact on it"))
+    return out
+
+
+# ---------------- one place, acting early (owner, 2026-12-27) ----------------
+# Body Opened Up's stent Short jumped heart, wrist, heart in 9 s and kept 21.5% at 10 s; its operation began at 20 s.
+# The winners we studied hold one place and one camera while something happens to it from the first seconds
+# (channels/body-opened-up/style-study/2026-12-27-stent-acid-tooth.md, how-your-house-works/style-study/
+# 2026-12-27-toilet-septic-shelter.md). On a channel with `opening` in channel.json ({"since", "sec", "actBy"}):
+# beats starting in the first `sec` seconds share one `params.stage`, the action (a moment with `"acts": true`)
+# starts by `actBy`, and some moment of the video shows the consequence (`"harm": true`).
+OPENING_SLACK = 0.5             # seconds, for the difference between the estimated and the real voice
+OPENING_JUMPS = ("whip", "zoom-through")
+
+
+def _opening_rule() -> dict:
+    try:
+        from generator import pack
+        r = pack.load().get("opening")
+    except Exception:
+        return {}
+    return r if isinstance(r, dict) and r.get("since") else {}
+
+
+def opening_problems(tl: dict, rule: dict | None = None) -> list[str]:
+    """A Short's first seconds stay in one place, the action starts early, and a consequence is shown."""
+    rule = _opening_rule() if rule is None else rule
+    made = re.search(r"-(\d{8})-", str(tl.get("id") or ""))
+    if not rule or tl.get("format", "short") != "short" or not made or made.group(1) < str(rule["since"]):
+        return []
+    fps, sec, act_by = tl.get("fps", 30), float(rule.get("sec", 10)), float(rule.get("actBy", 5))
+    beats = [b for b in tl.get("beats") or [] if b.get("scene") in PLACED]
+    first = [b for b in beats if b.get("from", 0) / fps < sec - OPENING_SLACK]
+    if not first:
+        return []
+    see = "the channel's prompts/director.md \"One place\""
+    out: list[str] = []
+    stage = {b["id"]: str((b.get("params") or {}).get("stage") or "").strip().lower() for b in first}
+    if missing := [i for i, s in stage.items() if not s]:
+        out.append(f"{', '.join(missing)}: no `params.stage`; every beat starting in the first {sec:g} s names the one place it "
+                   f"happens in (a short name such as \"artery\", the same on each; {see})")
+    if len(names := list(dict.fromkeys(s for s in stage.values() if s))) > 1:
+        out.append(f"the first {sec:g} s move between {len(names)} places ({', '.join(f'{i}: {s}' for i, s in stage.items() if s)}): "
+                   f"stay in {names[0]!r}, the hook's, and let the camera push in or swing round it; show the other place later ({see})")
+    if cuts := [b["id"] for b in first if len(places(b)) > 1]:
+        out.append(f"{', '.join(cuts)}: `params.place` lists several places; a beat in the first {sec:g} s stays in one ({see})")
+    if jumps := [f"{b['id']} ({b['transition']})" for b in first[1:] if b.get("transition") in OPENING_JUMPS]:
+        out.append(f"{', '.join(jumps)}: no jump inside the first {sec:g} s: use \"match\", the camera carrying on in the same place")
+
+    def flagged(flag: str) -> list[float]:
+        return [(b.get("from", 0) + (b.get("events") or {})[m["at"]]) / fps for b in beats for m in (b.get("params") or {}).get("moments") or []
+                if isinstance(m, dict) and m.get(flag) is True and isinstance(m.get("at"), str) and m["at"] in (b.get("events") or {})]
+    acts = flagged("acts")
+    if not acts or min(acts) > act_by + OPENING_SLACK:
+        got = f"it starts at {min(acts):.1f} s" if acts else "no moment is marked"
+        out.append(f"the main action must start by {act_by:g} s ({got}): the tool goes in, the acid eats, the water rises. Mark that "
+                   f"moment `\"acts\": true`, and bring it forward if it comes later ({see})")
+    if not flagged("harm"):
+        out.append("no moment shows the consequence: something is visibly damaged, blocked, flooded or lost (never gore). Show it "
+                   f"happening and mark that moment `\"harm\": true` ({see})")
     return out
 
 

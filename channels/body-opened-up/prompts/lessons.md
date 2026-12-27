@@ -37,3 +37,16 @@ Fix: a country on the map shows its flag (the code check fails a map video whose
 ## 9. A long video's first sentence states the stakes (general)
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: the hook was "good only for people who want to see the full video".
 Fix: the first sentence says the small cause and how big it got, in plain words (agents/studio.md); the title stays free of it.
+
+## 10. Stay in one place while something happens to it (owner, 2026-12-27)
+Seen in: v-20261225-81 (stent): heart, wrist, heart in 9 s and the operation at 20 s, 21.5% left at 10 s. v-20261224-81 (hiccup): about
+five views in 7 s, 43.6% left.
+Fix: the first 10 s in one place, the action started by 5 s (`params.stage`, `"acts": true`; renderer/craft.py opening_problems).
+
+## 11. Flesh, not plastic (owner, 2026-12-27)
+Seen in: all three first videos: smooth shiny organs and a mannequin on near-black blue, against textured, bright winners.
+Fix: `tissue` materials, layered cut faces, `BodyStage`; models approved first (generator/prompts/model_reviewer.md).
+
+## 12. Show the harm (owner, 2026-12-27)
+Seen in: v-20261226-81 (stomach): pale cells from about 10 to 50 s with nothing visibly damaged, 38.6% left at 10 s.
+Fix: the consequence happens on screen, in steps (`"harm": true`), clean and only what the source says.

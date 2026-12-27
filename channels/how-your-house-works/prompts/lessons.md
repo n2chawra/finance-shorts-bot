@@ -37,3 +37,15 @@ Fix: a country on the map shows its flag (the code check fails a map video whose
 ## 9. A long video's first sentence states the stakes (general)
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: the hook was "good only for people who want to see the full video".
 Fix: the first sentence says the small cause and how big it got, in plain words (agents/studio.md); the title stays free of it.
+
+## 10. The hook's event keeps going (owner, 2026-12-27)
+Seen in: v-20261226-92 (pool): the pool was back in the ground by 5 s, 55.3% left at 10 s. v-20261226-91 (toilet): it left the toilet from 25 s.
+Fix: one place that changes; beat 2 carries the hook's event further (`params.stage`, `"acts": true`; renderer/craft.py opening_problems).
+
+## 11. Joined up as in a real house (owner, 2026-12-27)
+Seen in: v-20261226-91: the tank floated above the bowl with nothing between them.
+Fix: every part touches what holds it; check each joint on the stills.
+
+## 12. No empty dirt (owner, 2026-12-27)
+Seen in: both first videos: the lower part of the frame was flat brown soil or bare floor.
+Fix: layers, roots, gravel, pipes and the water table there, and a level for what is at stake.

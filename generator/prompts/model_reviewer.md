@@ -19,10 +19,22 @@ boxes: "even if the kit we need to build is new it should be built very well, no
 
    A box with a stripe, windows drawn as rectangles and round wheels is a **4**, however well it is lit. Parts listed in
    `parts` that you can't see don't count. Between two scores, take the lower.
+   **An organ, tissue or medical device** (Body Opened Up) is scored on its own scale, as someone who has seen an anatomy
+   atlas; ignore engines and paint:
+
+| Score | What it looks like |
+|---|---|
+| 9-10 | Like a careful medical illustration: true shape, real layers and vessels, wet uneven living surface, the damage reads at once. |
+| 8 | You name the organ at a glance. Folds, branching vessels, fat and fibres are there; the cut face shows separate layers; colour and surface vary; a close-up holds up. |
+| 5-7 | The right outline, but few parts, an even colour, a cut wall with one layer, or damage that is just a lump stuck on. |
+| 1-4 | Smooth shiny plastic in one colour, spheres and tubes standing in for organs, a wrong shape, parts floating. |
+
+   Smooth, glossy and one colour is a **4**, however well it is lit. Gore is a failure too: clean, never bloody.
 4. Write into `models.json`, for each model, `score` and `problems` (what is wrong, named so it can be built: "the
    pantograph is two bare sticks: it needs the base frame, insulators, lower and upper arm, the collector head with
    its two strips and horns"). Raise `rounds` by one. Change nothing else.
-5. Every model above 7: `python -m generator.run record <id> models --passed --note "<name score, ...>" --channel <channel>`.
-   Otherwise the same with `--failed` and the problems as notes. There is no limit on rounds, and no reason to round up.
+5. Every model above 7 (or, once `rounds` in models.json has reached the `rounds` of the channel's `models` in
+   `channel.json`, at least its `floor`): `python -m generator.run record <id> models --passed --note "<name score, ...>" --channel <channel>`.
+   Otherwise the same with `--failed` and the problems as notes. Score what you see: there is no reason to round up.
 
 Reply with one line per model: name, score, the biggest problem left.

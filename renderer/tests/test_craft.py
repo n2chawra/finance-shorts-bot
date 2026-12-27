@@ -333,3 +333,48 @@ def test_long_video_names_its_chapters() -> None:
     assert craft.chapter_problems(tl) == []
     assert [c["start"] for c in chapters(tl)] == [0.0, 30.0, 60.0]
     assert craft.chapter_problems({**tl, "id": "L-20261211-11", "beats": []}) == []   # older videos re-render unchanged
+
+
+# ---------------- one place, acting early (owner, 2026-12-27) ----------------
+RULE = {"since": "20261227", "sec": 10, "actBy": 5}
+
+
+def _opening_tl(vid: str = "v-20261227-81", stage2: str = "artery", act_from: int = 90, harm: bool = True, **beat2) -> dict:
+    def beat(i: str, start: int, stage: str | None, **flags) -> dict:
+        return {"id": i, "scene": "directed", "from": start, "frames": 120, "transition": "match", "events": {"start": 0, "word": 10},
+                "params": {"place": f"the {i} view", **({"stage": stage} if stage else {}), "moments": [{"at": "word", "what": "it moves", **flags}]}}
+    beats = [beat("hook", 0, "artery"), beat("push", act_from, stage2, acts=True), beat("later", 330, None, **({"harm": True} if harm else {}))]
+    beats[1].update(beat2)
+    return {"id": vid, "format": "short", "fps": 30, "beats": beats}
+
+
+def test_opening_in_one_place_that_acts_early_passes() -> None:
+    assert craft.opening_problems(_opening_tl(), RULE) == []     # a beat from 11 s may be anywhere
+
+
+def test_opening_names_each_fault() -> None:
+    for tl, words in ((_opening_tl(stage2="wrist"), "move between 2 places"), (_opening_tl(stage2=""), "no `params.stage`"),
+                      (_opening_tl(act_from=200), "it starts at 7.0 s"), (_opening_tl(harm=False), "no moment shows the consequence"),
+                      (_opening_tl(transition="whip"), "no jump")):
+        out = craft.opening_problems(tl, RULE)
+        assert len(out) == 1 and words in out[0], out
+        assert craft_advice_split(out)[0] == out                 # it fails the step, never a note
+
+
+def test_opening_spares_older_long_and_other_channels(monkeypatch) -> None:
+    bad = dict(stage2="wrist", harm=False)
+    assert craft.opening_problems(_opening_tl(vid="v-20261226-81", **bad), RULE) == []
+    assert craft.opening_problems({**_opening_tl(**bad), "format": "long"}, RULE) == []
+    assert craft.opening_problems(_opening_tl(**bad), {}) == []
+
+
+def test_opening_is_on_for_the_two_new_channels_only() -> None:
+    from generator import pack
+    on = {c: bool(pack.load(c).get("opening")) for c in ("body-opened-up", "how-your-house-works", "kaise-chalta-hai")}
+    assert on == {"body-opened-up": True, "how-your-house-works": True, "kaise-chalta-hai": False}
+
+
+def test_stage_names_and_flags_pass_the_number_check() -> None:
+    from renderer.timeline import build
+    p = {"stage": "valve-2", "moments": [{"at": "word", "what": "it moves", "acts": True, "harm": True}]}
+    assert build._resolve(p, {}, {}, "x") == p

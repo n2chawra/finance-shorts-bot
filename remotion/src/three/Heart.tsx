@@ -20,6 +20,7 @@
 //                  lump (`plaque` 0..1 how far it closes the way, `flat` 0..1 squashed into the wall), the catheter's end
 //                  at the left, the wire (`wire` 0..1 threads in), the stent riding the wire (`ride` 0..1 to the lump,
 //                  `open` 0..1), the balloon in it (`inflate` 0..1, `pull` 0..1 the balloon and wire pulled back out).
+//                  `clot` 0..1 tears the lump open and grows a dark clot across the way (since 27 Dec 2026).
 //   `Stent`        the mesh tube alone (along x): rings of zigzag struts and links, `open` 0..1 from crimped to open,
 //                  `see` 0..1 makes it see-through, `glint` 0..1 gold.
 //   `Balloon`      the balloon alone (along x): folded with ridges, swelling on `inflate`, limp on `flat`.
@@ -30,6 +31,7 @@ import * as THREE from "three";
 import { rnd, type V3 } from "./core";
 import { glow, mat, xray } from "./Proc";
 import { BODYC, varTube } from "./Body";
+import { lumpGeometry, tissue } from "./Tissue";
 
 
 type Group = React.JSX.IntrinsicElements["group"];
@@ -92,6 +94,14 @@ const RCA: V3[] = Array.from({ length: 9 }, (_, i) => {
   const a = lerp(-0.25, -2.6, i / 8), r = Math.sqrt(1 - 0.7 * 0.7);
   return onSurface(Math.sin(a) * r, 0.7 - 0.25 * (i / 8) ** 2, Math.cos(a) * r);
 });
+/** small branches off the front artery, spreading to both sides over the muscle */
+const TWIGS: V3[][] = [[0.5, 1, 0.5], [0.22, -1, 0.42], [-0.05, 1, 0.45], [-0.3, -1, 0.34], [-0.5, 1, 0.3], [0.66, -1, 0.4]].map(([y0, s, len]) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const k = i / 5;
+    return onSurface(-0.02 + s! * len! * k, y0! - 0.42 * k - 0.05 * Math.sin(k * 7 + y0! * 9), undefined, 0.012);
+  }));
+/** the great cardiac vein, beside the front artery */
+const VEIN: V3[] = Array.from({ length: 11 }, (_, i) => onSurface(0.03 + 0.1 * (i / 10), lerp(0.8, -0.8, i / 10), undefined, 0.012));
 const AORTA: V3[] = [[-0.13, 0.26, 0.05], [-0.13, 0.5, 0.06], [-0.11, 0.68, 0.04], [-0.04, 0.8, -0.04], [0.06, 0.83, -0.12], [0.14, 0.74, -0.2], [0.17, 0.5, -0.24], [0.17, 0.1, -0.25], [0.16, -0.3, -0.25]];
 const LEFT_OSTIUM: V3 = [-0.07, 0.34, 0.11];
 const LEFT_MAIN: V3[] = [LEFT_OSTIUM, [-0.04, 0.33, 0.16], LAD[0]!];
@@ -124,10 +134,12 @@ export const HEART = {
 export const heartPoint = (p: V3, at: V3, s: number): V3 => [at[0] + p[0] * s, at[1] + p[1] * s, at[2] + p[2] * s];
 
 function ventricleGeometry(dim: number): THREE.BufferGeometry {
-  const g = new THREE.SphereGeometry(1, 64, 48);
+  const g = new THREE.SphereGeometry(1, 96, 72);
   const pos = g.attributes.position as THREE.BufferAttribute;
+  const lad = LAD.map((p) => new THREE.Vector3(...p));
+  const fat = new THREE.Color("#dba552");
   const col: number[] = [];
-  const pink = new THREE.Color("#e2475a"), deep = new THREE.Color("#a81e33"), dull = new THREE.Color("#4d5f8c");
+  const pink = new THREE.Color("#c4474d"), deep = new THREE.Color("#8f2430"), dull = new THREE.Color("#4a4258");
   const patch = new THREE.Vector3(...HEART.patch);
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -138,6 +150,11 @@ function ventricleGeometry(dim: number): THREE.BufferGeometry {
     const c = deep.clone().lerp(pink, 0.55 + 0.25 * band);
     const d = new THREE.Vector3(...p).distanceTo(patch);
     const k = dim * c01(1 - (d - 0.1) / 0.22);
+    // the fat a real heart carries: along the front groove beside its artery, and round the base under the atria
+    const v = new THREE.Vector3(...p);
+    const nearLad = Math.min(...lad.map((l) => l.distanceTo(v)));
+    const wavy = 0.75 + 0.25 * Math.sin(9 * x + 13 * y + 5 * z);
+    c.lerp(fat, 0.75 * wavy * Math.max(Math.exp(-((nearLad / 0.07) ** 2)) * (0.45 + 0.55 * c01((y + 1) / 1.6)), Math.exp(-(((y - 0.72) / 0.13) ** 2))));
     c.lerp(dull, k);
     col.push(c.r, c.g, c.b);
   }
@@ -165,11 +182,11 @@ export const GlassHeart: React.FC<GlassHeartProps> = ({ f = 0, beat = true, narr
   const dq = q(dim, 10), nq = q(narrow, 10);
   const vent = cached(`hv-${dq}`, () => ventricleGeometry(dq));
   const X = xr > 0.5;
-  const muscle = X ? xray("#9db3d6", q(0.5, 10)) : mat("glossy", "#ffffff", { vertexColors: true, roughness: 0.42, clearcoat: 0.6, emissive: "#5a0a18", emissiveIntensity: 0.35, transparent: true, opacity: 0.93 });
-  const atrium = X ? xray("#8aa0c4", 0.4) : mat("glossy", "#b5283c", { emissive: "#5c0a18", emissiveIntensity: 0.3, roughness: 0.4, clearcoat: 0.5, transparent: true, opacity: 0.9 });
-  const aortaM = X ? xray("#a7bbdc", 0.45) : mat("glossy", "#e0566a", { emissive: "#7a1f28", emissiveIntensity: 0.3, roughness: 0.35, clearcoat: 0.6 });
-  const pulmM = X ? xray("#8aa0c4", 0.35) : mat("glossy", "#8f5a9c", { emissive: "#3a1846", emissiveIntensity: 0.3, roughness: 0.4 });
-  const vesselRed = mat("glossy", "#ff3b4a", { emissive: "#ff2a3a", emissiveIntensity: q(0.4 + 0.8 * lit, 20), roughness: 0.3, clearcoat: 0.8 });
+  const muscle = X ? xray("#9db3d6", q(0.5, 10)) : tissue("muscle", "#ffffff", { vertexColors: true, lit: 0.5 * lit });
+  const atrium = X ? xray("#8aa0c4", 0.4) : tissue("muscle", "#a83a45", { size: 6 });
+  const aortaM = X ? xray("#a7bbdc", 0.45) : tissue("vessel", "#d98078");
+  const pulmM = X ? xray("#8aa0c4", 0.35) : tissue("vessel", "#8a6791");
+  const vesselRed = tissue("vessel", "#d6303a", { size: 0.5, lit });
   const dyeM = glow("#f4f8ff", 1);
   const veinM = X ? xray("#7d93b8", 0.25) : vesselRed;
 
@@ -197,9 +214,9 @@ export const GlassHeart: React.FC<GlassHeartProps> = ({ f = 0, beat = true, narr
       <group scale={s}>
         <mesh geometry={vent} material={muscle} castShadow={!X} renderOrder={3} userData={X ? { noClip: true } : undefined} />
         {/* the atria behind the base and the left auricle peeking round the left of the pulmonary trunk */}
-        <mesh position={[-0.36, 0.17, 0.0]} scale={[0.17, 0.18, 0.16]} material={atrium}><sphereGeometry args={[1, 32, 24]} /></mesh>
-        <mesh position={[0.02, 0.28, -0.2]} scale={[0.17, 0.12, 0.13]} material={atrium}><sphereGeometry args={[1, 32, 24]} /></mesh>
-        <mesh position={[0.15, 0.3, 0.1]} rotation-z={-0.6} scale={[0.07, 0.04, 0.05]} material={atrium}><sphereGeometry args={[1, 20, 14]} /></mesh>
+        <mesh position={[-0.36, 0.17, 0.0]} scale={[0.17, 0.18, 0.16]} material={atrium} geometry={cached("atr1", () => lumpGeometry(1, 0.06))} />
+        <mesh position={[0.02, 0.28, -0.2]} scale={[0.17, 0.12, 0.13]} material={atrium} geometry={cached("atr2", () => lumpGeometry(4, 0.06))} />
+        <mesh position={[0.15, 0.3, 0.1]} rotation-z={-0.6} scale={[0.07, 0.04, 0.05]} material={atrium} geometry={cached("atr3", () => lumpGeometry(7, 0.14))} />
         <mesh geometry={vessel("pulm", PULM, 0.065, 0.055)} material={pulmM} />
       </group>
       {/* the great vessels don't squeeze with the muscle */}
@@ -214,11 +231,12 @@ export const GlassHeart: React.FC<GlassHeartProps> = ({ f = 0, beat = true, narr
         <mesh geometry={vessel("diag", DIAG, 0.014, 0.007)} material={X ? veinM : vesselRed} />
         <mesh geometry={vessel("circ", CIRC, 0.02, 0.01)} material={X ? veinM : vesselRed} />
         <mesh geometry={vessel("rca", RCA, 0.022, 0.011)} material={X ? veinM : vesselRed} />
+        {/* the small branches spreading over the muscle and the dark vein beside the front artery */}
+        {!X && TWIGS.map((tw, i) => <mesh key={`tw${i}`} geometry={vessel(`twig${i}`, tw, 0.0085, 0.0025)} material={vesselRed} />)}
+        {!X && <mesh geometry={vessel("gcv", VEIN, 0.013, 0.006)} material={tissue("vessel", "#54406e", { size: 0.5 })} />}
         {/* the fatty lump on the LAD */}
         {nq > 0.02 && (
-          <mesh position={HEART.plaque} rotation-z={-0.08} scale={[0.026 + 0.008 * nq, 0.05 + 0.012 * nq, 0.026 + 0.008 * nq]} material={X ? xray("#c9c27a", 0.3) : mat("glossy", "#f2c94c", { emissive: "#8a6410", emissiveIntensity: 0.4, roughness: 0.55 })}>
-            <sphereGeometry args={[1, 20, 14]} />
-          </mesh>
+          <mesh position={HEART.plaque} rotation-z={-0.08} scale={[0.026 + 0.008 * nq, 0.05 + 0.012 * nq, 0.026 + 0.008 * nq]} material={X ? xray("#c9c27a", 0.3) : tissue("fat", "#e8bb4e", { size: 2 })} geometry={cached("ladlump", () => lumpGeometry(2, 0.12))} />
         )}
         {dyeTube("lm", LEFT_MAIN, 0.03, 0.028)}
         {dyeTube("lad", LAD, 0.028, 0.012, nq)}
@@ -366,12 +384,12 @@ export const Balloon: React.FC<BalloonProps> = ({ inflate = 0, flat = 0, len = 2
 // the artery cut open
 
 /** the back half of a tube along x (angles 0..π: the cut faces +z), radius r(x) */
-function halfTube(r: (x: number) => number, x0: number, x1: number, segX = 120, segA = 36): THREE.BufferGeometry {
+function halfTube(r: (x: number, a: number) => number, x0: number, x1: number, segX = 120, segA = 36): THREE.BufferGeometry {
   const pos: number[] = [], idx: number[] = [];
   for (let i = 0; i <= segX; i++) {
-    const x = lerp(x0, x1, i / segX), rr = r(x);
+    const x = lerp(x0, x1, i / segX);
     for (let j = 0; j <= segA; j++) {
-      const a = (j / segA) * Math.PI;
+      const a = (j / segA) * Math.PI, rr = r(x, a);
       pos.push(x, rr * Math.cos(a), -rr * Math.sin(a));
     }
   }
@@ -386,12 +404,12 @@ function halfTube(r: (x: number) => number, x0: number, x1: number, segX = 120, 
   return g;
 }
 /** the flat cut face between two radii along x, at the top (+y) or the bottom (-y) */
-function cutFace(rIn: (x: number) => number, rOut: number, x0: number, x1: number, top: boolean, seg = 120): THREE.BufferGeometry {
+function cutFace(rIn: (x: number) => number, rOut: number | ((x: number) => number), x0: number, x1: number, top: boolean, seg = 120): THREE.BufferGeometry {
   const pos: number[] = [], idx: number[] = [];
   const s = top ? 1 : -1;
   for (let i = 0; i <= seg; i++) {
     const x = lerp(x0, x1, i / seg);
-    pos.push(x, s * rIn(x), 0.001, x, s * rOut, 0.001);
+    pos.push(x, s * rIn(x), 0.001, x, s * (typeof rOut === "number" ? rOut : rOut(x)), 0.001);
   }
   for (let i = 0; i < seg; i++) {
     const a = i * 2;
@@ -406,13 +424,21 @@ function cutFace(rIn: (x: number) => number, rOut: number, x0: number, x1: numbe
 
 /** A red blood cell: a flattened disc with the dip in its middle. */
 const cellGeo = () => cached("rbc", () => {
-  const g = new THREE.TorusGeometry(0.075, 0.05, 12, 24);
+  // the real shape: a disc thick at its rim and thin in the middle, no hole
+  const N = 14, pr = (r: number) => 0.125 * Math.sqrt(Math.max(0, 1 - r * r)) * (0.21 + 2.0 * r * r - 1.12 * r ** 4);
+  const top = Array.from({ length: N + 1 }, (_, i) => { const r = Math.sin((i / N) * (Math.PI / 2)); return new THREE.Vector2(0.125 * r, pr(r)); });
+  const prof = [...top.map((v) => new THREE.Vector2(v.x, -v.y)), ...top.slice(0, -1).reverse()];
+  const g = new THREE.LatheGeometry(prof, 28);
+  g.rotateX(Math.PI / 2);
+  g.computeVertexNormals();
   return g;
 });
 
 export type ArteryCutProps = Group & {
   f: number; plaque?: number; flat?: number; flow?: number; wire?: number; ride?: number; open?: number; inflate?: number;
   pull?: number; stent?: boolean; see?: number; glint?: number; cells?: number; catheter?: boolean; lit?: number;
+  /** 0..1 the lump tears open: its cap splits red and a dark clot grows out of it across the way (what goes wrong) */
+  clot?: number;
   /** the frame of a spoken word: the wall flashes and swells a little */
   hit?: number;
 };
@@ -420,21 +446,21 @@ const LUMP = (x: number) => Math.exp(-((x / 0.9) ** 2));
 export const ARTERY = { len: 8, r: 1, wall: 0.22, lumpAt: 0 };
 
 /** The artery cut open (see the file head). */
-export const ArteryCut: React.FC<ArteryCutProps> = ({ f, plaque = 0, flat = 0, flow = 1, wire = 0, ride = 0, open = 0, inflate = 0, pull = 0, stent = true, see = 0, glint = 0, cells = 1, catheter = true, lit: lit0 = 0, hit, ...g }) => {
+export const ArteryCut: React.FC<ArteryCutProps> = ({ f, plaque = 0, flat = 0, flow = 1, wire = 0, ride = 0, open = 0, inflate = 0, pull = 0, stent = true, see = 0, glint = 0, cells = 1, catheter = true, lit: lit0 = 0, clot = 0, hit, ...g }) => {
   const pk = punchAt(f, hit, 10);
   const lit = Math.min(1, lit0 + 0.7 * pk);
   const pq = q(plaque, 20), fq = q(flat, 20);
   const bump = 0.85 * pq * (1 - 0.9 * fq);
   const rIn = (x: number) => 1 - bump * LUMP(x) - 0.06 * fq * LUMP(x);
   const wallIn = cached("art-wall", () => halfTube(() => 1, -4, 4));
-  const wallOut = cached("art-out", () => halfTube(() => 1.22, -4, 4));
-  const lump = cached(`art-lump-${pq}-${fq}`, () => halfTube((x) => rIn(x) - 0.004, -1.6, 1.6, 80, 36));
-  const faceTop = cached(`art-ft-${pq}-${fq}`, () => cutFace(rIn, 1.22, -4, 4, true));
-  const faceBot = cached(`art-fb-${pq}-${fq}`, () => cutFace(rIn, 1.22, -4, 4, false));
-  const wallM = mat("glossy", "#c02a3a", { emissive: "#6a0c1a", emissiveIntensity: q(0.35 + 0.4 * lit, 20), roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide });
-  const outM = mat("glossy", "#e65a6c", { transparent: true, opacity: 0.35, roughness: 0.3, side: THREE.BackSide });
-  const lumpM = mat("glossy", "#f2c94c", { emissive: "#8a6410", emissiveIntensity: 0.45, roughness: 0.6, side: THREE.DoubleSide });
-  const faceM = mat("glossy", "#f08a90", { emissive: "#7a2a30", emissiveIntensity: 0.3, roughness: 0.6, side: THREE.DoubleSide });
+  const wallOut = cached("art-out", () => halfTube(() => 1.36, -4, 4));
+  const lump = cached(`art-lump-${pq}-${fq}`, () => halfTube((x, a) => rIn(x) - 0.004 - 0.09 * pq * (1 - 0.8 * fq) * LUMP(x) * Math.sin(a) ** 2 * (Math.sin(x * 7 + a * 4) + 0.6 * Math.sin(x * 13 - a * 7)), -1.6, 1.6, 110, 48));
+  const faceTop = cached("art-ft2", () => cutFace(() => 1.03, 1.22, -4, 4, true));
+  const faceBot = cached("art-fb2", () => cutFace(() => 1.03, 1.22, -4, 4, false));
+  const wallM = tissue("vessel", "#cf5a5c", { size: 4, along: "x", lit, side: THREE.DoubleSide });
+  const outM = tissue("fat", "#dcb488", { size: 3, side: THREE.DoubleSide });
+  const lumpM = tissue("fat", "#e6b64c", { size: 1.6, side: THREE.DoubleSide });
+  const faceM = tissue("cut", "#b8464c", { size: 2, along: "x", side: THREE.DoubleSide });
   // the gap left at the lump: cells slow and bunch there
   const cellsN = 46;
   const pr = q(pull, 30);
@@ -447,12 +473,34 @@ export const ArteryCut: React.FC<ArteryCutProps> = ({ f, plaque = 0, flat = 0, f
       <mesh geometry={wallIn} material={wallM} receiveShadow />
       <mesh geometry={wallOut} material={outM} />
       {pq > 0.02 && <mesh geometry={lump} material={lumpM} castShadow />}
-      <mesh geometry={faceTop} material={pq > 0.02 ? faceM : wallM} />
-      <mesh geometry={faceBot} material={pq > 0.02 ? faceM : wallM} />
+      {/* the cut wall in its three layers: a thin pale lining, the thick red muscle, the fatty outer coat */}
+      <mesh geometry={faceTop} material={faceM} />
+      <mesh geometry={faceBot} material={faceM} />
+      {[true, false].map((tp) => (
+        <group key={String(tp)}>
+          <mesh geometry={cached(`art-lin-${tp}`, () => cutFace(() => 0.998, 1.035, -4, 4, tp))} material={tissue("cut", "#f2c3b4", { size: 1, along: "x", side: THREE.DoubleSide })} />
+          <mesh geometry={cached(`art-adv-${tp}`, () => cutFace(() => 1.215, 1.36, -4, 4, tp))} material={tissue("fat", "#e6c79c", { size: 1.4, side: THREE.DoubleSide })} />
+        </group>
+      ))}
       {/* the fatty lump's cut face, yellow, between the wall and the lump's surface */}
       {pq > 0.02 && [1, -1].map((s) => (
-        <mesh key={s} geometry={cached(`art-lf-${pq}-${fq}-${s}`, () => cutFace(rIn, 0.999, -1.6, 1.6, s > 0, 80))} position={[0, 0, 0.002]} material={mat("glossy", "#ffd866", { emissive: "#a67810", emissiveIntensity: 0.5, roughness: 0.6, side: THREE.DoubleSide })} />
+        <mesh key={s} geometry={cached(`art-lf-${pq}-${fq}-${s}`, () => cutFace(rIn, 0.999, -1.6, 1.6, s > 0, 80))} position={[0, 0, 0.002]} material={tissue("fat", "#edc765", { size: 1.4, side: THREE.DoubleSide })} />
       ))}
+      {/* the soft, darker core inside the lump, under its cap */}
+      {bump > 0.12 && [1, -1].map((s) => (
+        <mesh key={`core${s}`} geometry={cached(`art-core-${pq}-${fq}-${s}`, () => cutFace((x) => lerp(rIn(x), 1, 0.3), (x) => lerp(rIn(x), 1, 0.82), -0.95, 0.95, s > 0, 60))} position={[0, 0, 0.004]} material={tissue("fat", "#b9772c", { size: 1, side: THREE.DoubleSide })} />
+      ))}
+      {/* the tear in the cap and the clot growing out of it */}
+      {clot > 0.02 && (
+        <group>
+          <mesh position={[0.05, -rIn(0.05) + 0.02, -0.12]} scale={[0.34 * c01(clot * 3), 0.05, 0.16]} geometry={cached("art-tear", () => lumpGeometry(5, 0.12))} material={tissue("cut", "#7d0f18", { size: 1.5, lit: 0.4 })} />
+          {[[0.05, 0.3, 0.3, 3], [-0.24, 0.24, 0.42, 8], [0.32, 0.22, 0.5, 11], [0.02, 0.26, 0.72, 14], [-0.12, 0.2, 0.9, 17]].map(([cx, cr, late, sd], i) => {
+            const k = q((clot - late! * 0.6) / 0.4, 24);
+            const gap = Math.max(0.08, rIn(cx!));
+            return k > 0.02 && <mesh key={`cl${i}`} position={[cx!, lerp(-gap, gap * 0.75, late!), -0.14 - 0.05 * i]} scale={[cr! * k * 1.25, Math.min(cr!, gap * 0.75) * k, cr! * k]} geometry={cached(`art-clot${i}`, () => lumpGeometry(sd!, 0.15))} material={tissue("cut", "#6b0d16", { size: 2 })} castShadow />;
+          })}
+        </group>
+      )}
       {/* blood cells streaming left to right; at a narrowing they squeeze through the gap and pile up in front of it */}
       {cells > 0.02 && Array.from({ length: cellsN }, (_, i) => {
         const r1 = rnd("rbc", i), r2 = rnd("rbc-a", i), r3 = rnd("rbc-s", i);
@@ -467,7 +515,7 @@ export const ArteryCut: React.FC<ArteryCutProps> = ({ f, plaque = 0, flat = 0, f
         const y = rr * Math.cos(a), z = -rr * Math.sin(a) * 0.8;
         if (rr < 0.04 && near > 0.5) return null;
         return (
-          <mesh key={i} geometry={cellGeo()} position={[x, y, z]} rotation={[r2 * 3, r1 * 3, 0.5 + r3]} scale={1.15} material={mat("glossy", "#e0283c", { emissive: "#8a0d1c", emissiveIntensity: 0.4, roughness: 0.35, clearcoat: 0.6 })} />
+          <mesh key={i} geometry={cellGeo()} position={[x, y, z]} rotation={[r2 * 3, r1 * 3, 0.5 + r3]} scale={1.15} material={tissue("cell", "#c92634", { size: 0.25, lit: 0.2 })} />
         );
       })}
       {/* the catheter's end on the left */}

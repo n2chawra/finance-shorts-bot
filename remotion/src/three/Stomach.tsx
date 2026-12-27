@@ -29,6 +29,7 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { rnd, type V3 } from "./core";
 import { glow, mat } from "./Proc";
+import { tissue } from "./Tissue";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const TAU = Math.PI * 2;
@@ -172,12 +173,15 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
   const esoGeo = cached("st-eso", () => wallGeo(ESO, (u) => 0.055 + 0.03 * smooth((u - 0.6) / 0.4), 0, TAU, 0, 0, false, 30, 20));
   const duoGeo = cached("st-duo", () => wallGeo(DUO, () => 0.055, 0, TAU, 0, 0, false, 30, 20));
   const pool = cached(`st-pool-${q(acid, 10)}-${phase}`, () => wallGeo(LINE.slice(4), (u) => RAD(0.45 + 0.55 * u) * 0.86 * (0.3 + 0.7 * acid), Math.PI * 0.62, Math.PI * 1.38, phase, 0, true, 60, 24));
-  const edges = useMemo(() => (open > 0.05 ? [edgeGeo(cutA, 0.93, 1.09), edgeGeo(TAU - cutA, 0.93, 1.09)] : []), [cutA, open]);
+  const edges = useMemo(() => (open > 0.05 ? [cutA, TAU - cutA].flatMap((a) => [edgeGeo(a, 1.02, 1.09), edgeGeo(a, 0.985, 1.02), edgeGeo(a, 0.9, 0.985)]) : []), [cutA, open]);
 
-  const innerM = mat("glossy", STOMC.inner, { emissive: "#a03246", emissiveIntensity: q(0.18 + 0.5 * lit, 20), roughness: 0.38, clearcoat: 0.8, side: THREE.DoubleSide });
-  const outerM = mat("glossy", STOMC.wall, { side: THREE.DoubleSide, transparent: true, opacity: 0.85, emissive: "#8d2e3c", emissiveIntensity: q(0.12 + 0.3 * lit, 20), roughness: 0.45, clearcoat: 0.5 });
+  const innerM = tissue("lining", "#de8a8c", { size: 0.9, lit, side: THREE.DoubleSide });
+  const outerM = tissue("muscle", "#c9696c", { size: 0.9, lit: 0.6 * lit, side: THREE.DoubleSide });
   const ghostM = mat("glass", "#ffc6cc", { transparent: true, opacity: q(0.16 * (1 - open) + 0.06, 50), depthWrite: false });
-  const edgeM = mat("glossy", STOMC.muscle, { emissive: "#6a1420", emissiveIntensity: 0.25, roughness: 0.6, side: THREE.DoubleSide });
+  const edgeM = tissue("cut", "#a8343c", { size: 0.5, side: THREE.DoubleSide });
+  // the cut wall shows its layers: red muscle outside, the pale layer that carries the vessels, the pink lining inside
+  const subM = tissue("fat", "#ecc3ae", { size: 0.5, side: THREE.DoubleSide });
+  const linM = tissue("cut", "#e79a98", { size: 0.5, side: THREE.DoubleSide });
   const poolM = mat("glossy", STOMC.acid, { transparent: true, opacity: q(0.5 * acid, 20), emissive: "#7f9a12", emissiveIntensity: 0.55, roughness: 0.15, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide });
 
   // bubbles rising through the acid
@@ -209,7 +213,7 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
       <mesh geometry={backGeo} material={innerM} receiveShadow />
       <mesh geometry={outerGeo} material={outerM} castShadow />
       <mesh geometry={ghostGeo} material={ghostM} renderOrder={6} />
-      {edges.map((e, i) => <mesh key={i} geometry={e} material={edgeM} />)}
+      {edges.map((e, i) => <mesh key={i} geometry={e} material={[edgeM, subM, linM][i % 3]!} />)}
       <mesh geometry={esoGeo} material={outerM} />
       <mesh geometry={duoGeo} material={outerM} />
       {/* the pyloric ring: a band of muscle round the way out */}
@@ -234,10 +238,10 @@ export const GlassStomach: React.FC<GlassStomachProps> = ({ f = 0, open = 1, chu
       {ulc > 0.02 && (
         <group position={STOMACH.ulcer} quaternion={ULCER_Q}>
           {/* a crater dug into the wall: a raw red bowl sunk behind the surface, a swollen pale rim round it */}
-          <mesh position={[0, 0, 0.004]} rotation-x={-Math.PI / 2} scale={[0.085 * ulc, 0.035 * ulc, 0.07 * ulc]} material={mat("glossy", STOMC.ulcer, { emissive: "#7a1020", emissiveIntensity: 0.45, roughness: 0.55, side: THREE.DoubleSide })}><sphereGeometry args={[1, 28, 18, 0, TAU, 0, Math.PI / 2]} /></mesh>
-          <mesh position={[0, 0, 0.002]} scale={[0.082 * ulc, 0.067 * ulc, 1]} material={mat("glossy", "#8e1426", { emissive: "#7a1020", emissiveIntensity: 0.55, roughness: 0.45, side: THREE.DoubleSide })}><circleGeometry args={[1, 40]} /></mesh>
-          <mesh position={[0, 0, 0.004]} scale={[0.05 * ulc, 0.04 * ulc, 1]} material={mat("glossy", "#5e0a18", { emissive: "#4a0812", emissiveIntensity: 0.4, roughness: 0.6, side: THREE.DoubleSide })}><circleGeometry args={[1, 32]} /></mesh>
-          <mesh scale={[1, 0.82, 1]} material={mat("glossy", "#f6b0a8", { emissive: "#c2405a", emissiveIntensity: 0.35, roughness: 0.4 })}><torusGeometry args={[0.086 * ulc, 0.009 * ulc, 10, 40]} /></mesh>
+          <mesh position={[0, 0, 0.004]} rotation-x={-Math.PI / 2} scale={[0.085 * ulc, 0.035 * ulc, 0.07 * ulc]} material={tissue("cut", STOMC.ulcer, { size: 2, lit: 0.3, side: THREE.DoubleSide })}><sphereGeometry args={[1, 28, 18, 0, TAU, 0, Math.PI / 2]} /></mesh>
+          <mesh position={[0, 0, 0.002]} scale={[0.082 * ulc, 0.067 * ulc, 1]} material={tissue("cut", "#8e1426", { size: 2, lit: 0.4, side: THREE.DoubleSide })}><circleGeometry args={[1, 40]} /></mesh>
+          <mesh position={[0, 0, 0.004]} scale={[0.05 * ulc, 0.04 * ulc, 1]} material={tissue("cut", "#5e0a18", { size: 2, side: THREE.DoubleSide })}><circleGeometry args={[1, 32]} /></mesh>
+          <mesh scale={[1, 0.82, 1]} material={tissue("lining", "#eba79c", { size: 0.2, sore: 0.6 })}><torusGeometry args={[0.086 * ulc, 0.009 * ulc, 10, 40]} /></mesh>
         </group>
       )}
       {food >= 0 && food < 1 && <Morsel position={STOMACH.food} scale={0.13} eat={food} f={f} />}
@@ -271,7 +275,7 @@ export const Morsel: React.FC<Group & { eat?: number; f?: number }> = ({ eat = 0
     s.computeVertexNormals();
     return s;
   });
-  const meat = mat("glossy", "#ffffff", { vertexColors: true, roughness: 0.5, clearcoat: 0.45, emissive: "#4a1018", emissiveIntensity: 0.18 });
+  const meat = tissue("muscle", "#ffffff", { vertexColors: true, size: 2 });
   return (
     <group {...g}>
       <group scale={k} rotation={[0.3, f * 0.01, 0.2]}>
@@ -473,19 +477,19 @@ export const StomachWall: React.FC<StomachWallProps> = ({
     for (let r = 1; r < rows; r++) seals.push({ p: [0, CELL_H * 0.88, -D / 2 + (D / rows) * r], s: [W * 0.98, 0.02, 0.006], c: STOMC.seal });
   }
   const sealM = glow(STOMC.seal, q(0.25 + 0.7 * seal + 0.3 * sealHit, 10));
-  const cellM = mat("glossy", "#ffffff", { roughness: 0.4, clearcoat: 0.6, emissive: "#5a1824", emissiveIntensity: q(0.22 + 0.35 * hk, 20) });
+  const cellM = tissue("cell", "#ffffff", { size: 1.4 });
   const lay = c01(layers);
   return (
     <group {...g}>
       {/* deep layers: the submucosa with its vessels, then the muscle */}
       {lay > 0.02 && (
         <group>
-          <mesh position={[0, -0.75, 0]} material={mat("glossy", STOMC.sub, { roughness: 0.6, emissive: "#6b2a30", emissiveIntensity: 0.12 })}><boxGeometry args={[W, 0.3, D]} /></mesh>
-          {[-0.75, 0.15, 0.9].map((x, i) => <mesh key={i} position={[x, -0.76, 0.05]} rotation-x={Math.PI / 2} material={mat("glossy", "#c42638", { emissive: "#6a0c18", emissiveIntensity: 0.3 })}><cylinderGeometry args={[0.04, 0.04, D * 1.01, 14]} /></mesh>)}
-          <mesh position={[0, -1.12, 0]} material={mat("glossy", STOMC.muscle, { roughness: 0.55, emissive: "#4a0a12", emissiveIntensity: 0.2 })}><boxGeometry args={[W, 0.44, D]} /></mesh>
-          {Array.from({ length: 12 }, (_, i) => <mesh key={`m${i}`} position={[-W / 2 + 0.1 + i * 0.2, -1.12, D / 2 + 0.002]} material={mat("glossy", "#d14652", { roughness: 0.5 })}><boxGeometry args={[0.012, 0.4, 0.004]} /></mesh>)}
+          <mesh position={[0, -0.75, 0]} material={tissue("fat", "#e6b9a4", { size: 1.4 })}><boxGeometry args={[W, 0.3, D]} /></mesh>
+          {[-0.75, 0.15, 0.9].map((x, i) => <mesh key={i} position={[x, -0.76, 0.05]} rotation-x={Math.PI / 2} material={tissue("vessel", "#b8303c", { size: 0.6 })}><cylinderGeometry args={[0.04, 0.04, D * 1.01, 14]} /></mesh>)}
+          <mesh position={[0, -1.12, 0]} material={tissue("muscle", "#a8363e", { size: 1.4, along: "x" })}><boxGeometry args={[W, 0.44, D]} /></mesh>
+          {Array.from({ length: 12 }, (_, i) => <mesh key={`m${i}`} position={[-W / 2 + 0.1 + i * 0.2, -1.12, D / 2 + 0.002]} material={tissue("muscle", "#c4535a", { size: 1 })}><boxGeometry args={[0.012, 0.4, 0.004]} /></mesh>)}
           {/* the lamina under the glands */}
-          <mesh position={[0, -0.32, 0]} material={mat("glossy", "#f6c9c0", { transparent: true, opacity: 0.9, roughness: 0.6 })}><boxGeometry args={[W, 0.56, D]} /></mesh>
+          <mesh position={[0, -0.32, 0]} material={tissue("lining", "#ecb8ac", { size: 1.4 })}><boxGeometry args={[W, 0.56, D]} /></mesh>
         </group>
       )}
       {/* the glands: dark pit shafts and their cells, seen on the cut face */}
@@ -518,8 +522,8 @@ export const StomachWall: React.FC<StomachWallProps> = ({
       {/* the sore: a shallow crater worn into the wall, its rim inflamed */}
       {ulc > 0.02 && (
         <group position={[spot[0], CELL_H * 0.2, spot[2]]}>
-          <mesh scale={[0.25 * ulc, 0.16 * ulc, 0.25 * ulc]} material={mat("glossy", STOMC.ulcer, { emissive: "#9a1626", emissiveIntensity: 0.55, roughness: 0.75, side: THREE.DoubleSide })}><sphereGeometry args={[1, 28, 16, 0, TAU, Math.PI / 2, Math.PI / 2]} /></mesh>
-          <mesh position={[0, CELL_H * 0.25, 0]} rotation-x={Math.PI / 2} scale={[1, 1, 2.2]} material={mat("glossy", "#a8243a", { emissive: "#c0283a", emissiveIntensity: q(0.45 * ulc, 10), roughness: 0.7 })}><torusGeometry args={[0.24 * ulc, 0.03, 10, 40]} /></mesh>
+          <mesh scale={[0.25 * ulc, 0.16 * ulc, 0.25 * ulc]} material={tissue("cut", STOMC.ulcer, { size: 2, lit: 0.4, side: THREE.DoubleSide })}><sphereGeometry args={[1, 28, 16, 0, TAU, Math.PI / 2, Math.PI / 2]} /></mesh>
+          <mesh position={[0, CELL_H * 0.25, 0]} rotation-x={Math.PI / 2} scale={[1, 1, 2.2]} material={tissue("lining", "#b8404a", { size: 0.5, sore: ulc })}><torusGeometry args={[0.24 * ulc, 0.03, 10, 40]} /></mesh>
         </group>
       )}
     </group>

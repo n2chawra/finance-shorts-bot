@@ -12,7 +12,10 @@ things the video is about (the engine, the bridge, the jet), each with a turntab
 
 `python -m generator.run models <id>` draws each from VIEWS angles (models/<component>.jpg). A fresh reviewer scores
 them against the references (generator/prompts/model_reviewer.md); `record <id> models --passed` refuses until every
-one is above the bar and unchanged since its sheet was drawn, and the stills refuse to render before that."""
+one is above the bar and unchanged since its sheet was drawn, and the stills refuse to render before that.
+
+A channel that must not lose its day's video adds `"rounds": 4, "floor": 6` (Body Opened Up, 2026-12-27): once
+models.json's `rounds` reaches that many reviews, a score of `floor` is enough. Without both, rounds never end it."""
 from __future__ import annotations
 
 import hashlib
@@ -34,6 +37,15 @@ VIEWS = ("front 3/4", "side", "rear 3/4", "from above", "close-up 1", "close-up 
 def rule(root: Path = ROOT) -> dict:
     r = pack.load(root=root).get("models")
     return r if isinstance(r, dict) and r.get("since") else {}
+
+
+def tired(vid: str, root: Path = ROOT) -> float | None:
+    """The lower score that is enough once the channel's review rounds are used up (None: the bar still holds)."""
+    r = rule(root)
+    done = (load(vid, root) or {}).get("rounds")
+    if not r.get("rounds") or r.get("floor") is None or isinstance(done, bool) or not isinstance(done, int):
+        return None
+    return float(r["floor"]) if done >= r["rounds"] else None
 
 
 def needed(vid: str, root: Path = ROOT) -> bool:
@@ -111,7 +123,9 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
     out = shape_problems(vid, root)
     if out:
         return out
-    above = rule(root).get("above", ABOVE)
+    r = rule(root)
+    above, floor = r.get("above", ABOVE), tired(vid, root)
+    ends = r.get("rounds") and r.get("floor") is not None
     f = _dir(vid, root) / SHEETS / "sheets.json"
     drawn = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
     for m in entries(vid, root):
@@ -124,9 +138,11 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
             # a missing score is the usual case (drawn, not yet reviewed: 16 Kaise Chalta Hai videos, 23 Dec): say the next step
             out.append(f"{name}: no reviewer's `score` (1 to 10) in models.json: have a fresh model reviewer score its sheet "
                        f"(generator/prompts/model_reviewer.md) and write `score` and `problems` before any still renders")
-        elif s <= above:
-            out.append(f"{name} scores {s:g}: it must be above {above:g}. Build it better (the reviewer's `problems`), draw it and "
-                       f"have it reviewed again; there is no limit on rounds")
+        elif s <= above and (floor is None or s < floor):
+            bar = f"above {above:g}" if floor is None else f"at least {floor:g} (its {r['rounds']} rounds are done)"
+            limit = f"from round {r['rounds']} on, {r['floor']:g} is enough" if ends else "there is no limit on rounds"
+            out.append(f"{name} scores {s:g}: it must be {bar}. Build it better (the reviewer's `problems`), draw it and "
+                       f"have it reviewed again; {limit}")
     return out
 
 

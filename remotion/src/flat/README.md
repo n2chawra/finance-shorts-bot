@@ -361,12 +361,14 @@ band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.
 | Piece | What it draws |
 |---|---|
 | `Pipe` | a pipe along a polyline (ink casing, wall, shine), the water inside filled from `k0` to `k` of its length, white dashes flowing while `flow` > 0, `glow` lights the water |
-| `ToiletCut`, `toiletGeo` | a gravity toilet sliced in half, side view: tank with fill valve, overflow tube, chain, lever and red flapper (`flap`, `handle`), the bowl's water (`bowl`, 0.55 at rest), the S-shaped trapway behind the bowl climbing to its crest and falling to the floor outlet (`trap`/`trapFrom` fill, `flow`, `air` bubbles, `glowBend`), rim jets (`rim`); `toiletGeo` gives the crest, sump, tank, flap, handle and outlet points |
+| `ToiletCut`, `toiletGeo` | a gravity toilet sliced in half, side view, one joined thing: the tank bolted on the bowl casting's rear deck (gasket between), a channel from the tank's hole through the deck to the rim that fills while `flap` is open, tank with fill valve, overflow tube, chain, lever and red flapper (`flap`, `handle`), the bowl's water (`bowl`, 0.55 at rest), the S-shaped trapway behind the bowl climbing to its crest and falling to the floor outlet (`trap`/`trapFrom` fill, `flow`, `air` bubbles, `glowBend`), rim jets (`rim`); `toiletGeo` gives the crest, sump, tank, flap, handle and outlet points |
 | `HouseCut`, `houseGeo` | a two-story house cut open like a dollhouse: pitched roof, attic rafters, siding cut to the studs, a floor with joists (`floorOpen`), bathroom, bedroom, kitchen, living room, slab and footing; `hideToilet` leaves the bathroom's toilet and sink to the beat; `houseGeo` gives the floors, the stack's x, the drain, stack and vent polylines and `roofAt(x)` |
-| `Soil` | the ground in section: banded soil, stones, a grass edge with tufts, `wet` darkens it, `water` (a y) a water table with a wavy top and drifting glints |
+| `Soil` | the ground in section: dark topsoil with fine roots (`roots` false leaves them out), wavy clay and stony layers, specks, shaded stones, a grass edge with tufts, `wet` darkens it, `water` (a y) a water table with a wavy top and drifting glints |
+| `Underground` | what is buried in a `Soil` of the same `x`, `y`, `w`, so the lower frame is never bare dirt; each optional, depths in px below the surface: `root` {`at` 0..1, `depth`, `spread`, `k` grown}, `main` {`depth`, `k`, `flow`} a level water main, `sewer` {`depth` at the high end, `to` "right" or "left" it falls toward, `joint` 0..1, `k`, `flow`}, `gas` {`depth`}, `gravel` {`depth`, `h`} (under the sewer when there is one) |
+| `LevelGauge` | a vertical gauge standing at (`x`, `y`): level `k` 0..1 against a danger mark `limit`, red past it; `label` and `figure` from `params.fig`, `side` of the figure's plate, `size` (44) |
 | `StreetCut` | a street in section: asphalt, lane marks, curb, a manhole cover |
 | `Clarifier` | a treatment plant's round settling tank seen at an angle, its bridge arm turning, rings drifting |
-| `Bubbles`, `SoundRings`, `segDash`, `polyPath` | rising air bubbles in an area; three arcs spreading (a gurgle); a dasharray for stretches of a path; a rounded polyline |
+| `Bubbles`, `SoundRings`, `segDash`, `polyPath`, `specks` | rising air bubbles in an area; three arcs spreading (a gurgle); a dasharray for stretches of a path; a rounded polyline; a speck texture as one path |
 
 ## `pool.tsx` (an in-ground pool cut open, 2026-12-26, v-20261226-92, How Your House Works)
 
@@ -374,5 +376,5 @@ band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.
 |---|---|
 | `poolGeo` | a concrete pool shell's outer and inner outline (shallow end, slope, deep end) from its lawn corner, length and depths, and the floor valve's point |
 | `PoolHole` | the cavity in the soil the shell sits in, with groundwater in it from a y (`water`) |
-| `PoolCut` | the shell cut open: concrete with rebar dots, tile band, coping, a ladder, the water inside (`water` 0..1, rippling), the one-way relief valve in the deep-end floor (`valve` 0..1 open, `inflow` bubbles, `stuck` jammed, `glowValve`), lifted `lift` px and rocked `tilt` degrees |
+| `PoolCut` | the shell cut open: concrete with its stones and rebar dots, shaded plaster, water that darkens with depth, `crack` 0..1 a crack from the deep-end floor up the slope, tile band, coping, a ladder, the water inside (`water` 0..1, rippling), the one-way relief valve in the deep-end floor (`valve` 0..1 open, `inflow` bubbles, `stuck` jammed, `glowValve`), lifted `lift` px and rocked `tilt` degrees |
 | `Rowboat` | a rowboat bobbing on a strip of lake (the floating comparison) |

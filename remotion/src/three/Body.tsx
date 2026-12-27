@@ -1,5 +1,5 @@
 // Body (2026-12-24, for v-20261224-81, Body Opened Up's first Short: what a hiccup is): the see-inside glass body kit.
-// An anonymous translucent glass figure on deep blue (no face detail, no sexual detail) with warm red and pink organs lit
+// An anonymous translucent glass figure (`bright` on a `BodyStage`; the first videos stood on deep blue; no face detail, no sexual detail) with warm red and pink organs lit
 // from inside, built in metres, standing on y = 0 and facing +z (the viewer's side), its left on +x.
 //
 //   `GlassBody`     the figure: head, neck, a lathed torso with shoulders and hips, arms and legs, all glass (`k` fades it,
@@ -29,7 +29,9 @@
 import React from "react";
 import * as THREE from "three";
 import { rnd, type V3 } from "./core";
+import { GlassHeart } from "./Heart";
 import { glow, mat, xray } from "./Proc";
+import { skinGlass, tissue } from "./Tissue";
 
 type Group = React.JSX.IntrinsicElements["group"];
 const TAU = Math.PI * 2;
@@ -43,6 +45,8 @@ export const BODYC = {
   muscle: "#c8333d", muscleLit: "#ff6a5a", tendon: "#f2c9b8", lung: "#d9667c", lungDeep: "#a8405a",
   pink: "#f4a3b5", cord: "#efc9c0", nerve: "#ffc24a", air: "#8fd8ff", stomach: "#e8838a", heart: "#d0283a",
   gold: "#ffc24a",
+  /** the one signal colour: only on the part at risk, only while it is at risk */
+  risk: "#fff04d",
 };
 
 /** Layout points (metres; the figure 1.75 m tall facing +z). */
@@ -112,11 +116,13 @@ const TORSO_PROFILE: [number, number][] = [
   [0.16, 1.43], [0.07, 1.455], [0.0, 1.46],
 ];
 
-export type GlassBodyProps = Group & { k?: number; breath?: number; jolt?: number; f?: number; color?: string };
+export type GlassBodyProps = Group & { k?: number; breath?: number; jolt?: number; f?: number; color?: string;
+  /** on a bright backdrop (`BodyStage`): pale see-through skin instead of the added light, which a bright colour swallows */
+  bright?: boolean };
 /** The anonymous glass figure (see the file head). Smooth, faceless, no sexual detail. */
-export const GlassBody: React.FC<GlassBodyProps> = ({ k = 1, breath = 0, jolt = 0, f = 0, color = BODYC.glass, ...g }) => {
+export const GlassBody: React.FC<GlassBodyProps> = ({ k = 1, breath = 0, jolt = 0, f = 0, color = BODYC.glass, bright = false, ...g }) => {
   if (k <= 0.02) return null;
-  const shell = xray(color, q(0.32 * k, 20));
+  const shell = bright ? skinGlass("#eef7ff", k) : xray(color, q(0.32 * k, 20));
   const skin = mat("glass", color, { transparent: true, opacity: q(0.08 * k, 50), roughness: 0.08, depthWrite: false });
   const torso = cached("torso", () => {
     const lg = new THREE.LatheGeometry(TORSO_PROFILE.map(([r, y]) => new THREE.Vector2(r, y)), 48);
@@ -170,7 +176,7 @@ export type LungsProps = Group & { fill?: number; lit?: number; f?: number; jolt
 export const Lungs: React.FC<LungsProps> = ({ fill = 0, lit = 0, f = 0, jolt = 0, ...g }) => {
   const L = cached("lungL", () => lungGeometry(1)), R = cached("lungR", () => lungGeometry(-1));
   const breathe = 1 + 0.03 * Math.sin(f * 0.07) + 0.08 * fill;
-  const m = mat("glossy", BODYC.lung, { emissive: BODYC.lungDeep, emissiveIntensity: q(0.06 + 0.4 * lit, 20), transparent: true, opacity: 0.8, roughness: 0.55 });
+  const m = tissue("lining", "#d98a94", { size: 0.18, lit });
   const lobeLine = glow(BODYC.lungDeep, 0.5);
   const dy = -0.01 * jolt;
   return (
@@ -227,36 +233,21 @@ export type DiaphragmProps = Group & { kick?: number; lit?: number; f?: number; 
 export const Diaphragm: React.FC<DiaphragmProps> = ({ kick = 0, lit = 0, f = 0, beat = true, hit, ...g }) => {
   const kq = q(kick, 24);
   const geo = cached(`dia-${kq}`, () => diaphragmGeometry(kq));
-  const m = mat("glossy", "#ffffff", { vertexColors: true, roughness: 0.5, emissive: lit > 0.02 ? BODYC.gold : BODYC.muscle, emissiveIntensity: q(0.08 + 0.9 * lit, 20), side: THREE.DoubleSide, clearcoat: 0.5, transparent: true, opacity: 0.84 });
+  const m = tissue("muscle", "#ffffff", { vertexColors: true, size: 0.25, lit, glow: BODYC.gold, side: THREE.DoubleSide });
   const sq = hit !== undefined && f >= hit && f < hit + 10 ? 1 + 0.05 * (1 - (f - hit) / 10) : 1;
-  const hb = 1 + 0.06 * Math.max(0, Math.sin(f * 0.42)) ** 6;
   return (
     <group position={BODY.diaphragm} {...g}>
       <group scale={[sq, 1 / sq, sq]}>
         <mesh geometry={geo} material={m} castShadow receiveShadow />
         {/* the rim where it joins the ribs and spine, a thicker muscle band */}
-        <mesh position={[0, -0.03, 0]} rotation-x={Math.PI / 2} scale={[1, 0.667, 1]} material={mat("glossy", BODYC.muscle, { emissive: BODYC.muscle, emissiveIntensity: 0.25 })}><torusGeometry args={[0.15, 0.006, 8, 64]} /></mesh>
+        <mesh position={[0, -0.03, 0]} rotation-x={Math.PI / 2} scale={[1, 0.667, 1]} material={tissue("muscle", "#a8323a", { size: 0.25 })}><torusGeometry args={[0.15, 0.006, 8, 64]} /></mesh>
         {/* the food pipe's opening and the big vessels' openings through it */}
         <mesh position={[0.02, 0.05 * (1 - 0.72 * kick), -0.03]} rotation-x={-Math.PI / 2} material={mat("glossy", "#7a1f28")}><circleGeometry args={[0.009, 20]} /></mesh>
       </group>
       {beat && (
-        // the heart sitting on the dome: a cone-shaped muscle, its apex down and to the body's left, the two atria and the
-        // aorta's arch on top (not a ball), beating
-        <group position={[BODY.heart[0], BODY.heart[1] - BODY.diaphragm[1] - 0.03 * kick, BODY.heart[2]]} rotation={[0.25, 0.2, 0.55]} scale={hb}>
-          <mesh scale={[0.034, 0.04, 0.03]} material={mat("glossy", BODYC.heart, { emissive: "#7a0f1c", emissiveIntensity: 0.3, transparent: true, opacity: 0.85, clearcoat: 0.7, roughness: 0.35 })}>
-            <sphereGeometry args={[1, 28, 20]} />
-          </mesh>
-          <mesh position={[0, -0.042, 0.002]} rotation-z={Math.PI} material={mat("glossy", BODYC.heart, { emissive: "#7a0f1c", emissiveIntensity: 0.3, transparent: true, opacity: 0.85, roughness: 0.35 })}>
-            <coneGeometry args={[0.027, 0.04, 24, 1, true]} />
-          </mesh>
-          {[1, -1].map((s2) => (
-            <mesh key={s2} position={[s2 * 0.017, 0.032, -0.006]} scale={[0.017, 0.014, 0.016]} material={mat("glossy", "#b4283a", { emissive: "#5c0a18", emissiveIntensity: 0.25, transparent: true, opacity: 0.85 })}>
-              <sphereGeometry args={[1, 18, 12]} />
-            </mesh>
-          ))}
-          <mesh position={[0.004, 0.045, -0.004]} rotation-z={0.2} material={mat("glossy", "#e0566a", { emissive: "#7a1f28", emissiveIntensity: 0.25 })}>
-            <torusGeometry args={[0.012, 0.0045, 10, 20, Math.PI]} />
-          </mesh>
+        // the heart sitting on the dome: the kit's own heart (`Heart.tsx`), small, beating
+        <group position={[BODY.heart[0], BODY.heart[1] - BODY.diaphragm[1] - 0.03 * kick, BODY.heart[2]]}>
+          <GlassHeart scale={0.085} f={f} branch={false} />
         </group>
       )}
     </group>
@@ -328,12 +319,12 @@ export const VocalCords: React.FC<VocalCordsProps> = ({ shut = 0, flash = 0, bul
     return sg;
   });
   const cord = mat("glossy", "#f6ece6", { roughness: 0.18, clearcoat: 1, emissive: flash > 0.02 ? BODYC.gold : "#c98a86", emissiveIntensity: q(0.04 + 1.4 * flash + 0.35 * lit, 20) });
-  const edge = mat("glossy", "#e6a7a7", { roughness: 0.3, emissive: "#a24860", emissiveIntensity: 0.15 });
-  const bandM = mat("glossy", "#d9768a", { roughness: 0.42, clearcoat: 0.5, emissive: "#8f3550", emissiveIntensity: 0.25 });
-  const flesh = mat("glossy", "#c95d74", { roughness: 0.5, emissive: "#7a2440", emissiveIntensity: 0.3 });
-  const wallM = mat("glossy", BODYC.pink, { roughness: 0.45, emissive: "#a24860", emissiveIntensity: 0.3 });
+  const edge = tissue("lining", "#d99a98", { size: 2 });
+  const bandM = tissue("lining", "#cc6f78");
+  const flesh = tissue("lining", "#b9535f");
+  const wallM = tissue("lining", "#dd9395");
   const deep = mat("glossy", "#14040a", { roughness: 0.95 });
-  const ary = mat("glossy", "#efb2ad", { roughness: 0.38, clearcoat: 0.6, emissive: "#a24860", emissiveIntensity: 0.22 });
+  const ary = tissue("lining", "#e2aaa2", { size: 3 });
   const up = 0.05 * bulge;
   const sx = Math.sin(swing) * L, cz = Math.cos(swing) * L;
   const lining = cached("vlining", () => {
@@ -341,8 +332,8 @@ export const VocalCords: React.FC<VocalCordsProps> = ({ shut = 0, flash = 0, bul
     return new THREE.LatheGeometry(pr, 64);
   });
   const aeFold = cached("vaefold", () => varTube([[0.12, 0.16, 0.3], [0.32, 0.18, 0.12], [0.45, 0.16, -0.25], [0.38, 0.12, -0.8], [0.18, 0.09, -0.98]], (u) => 0.028 + 0.018 * Math.sin(Math.PI * u), 48, 14));
-  const liningM = mat("glossy", "#e9899e", { roughness: 0.45, clearcoat: 0.4, emissive: "#9a3a58", emissiveIntensity: 0.28, side: THREE.DoubleSide });
-  const epi = mat("glossy", "#f3c1bd", { roughness: 0.35, clearcoat: 0.6, emissive: "#a24860", emissiveIntensity: 0.2, side: THREE.DoubleSide });
+  const liningM = tissue("lining", "#d98088", { side: THREE.DoubleSide });
+  const epi = tissue("lining", "#e8b8ae", { size: 3, side: THREE.DoubleSide });
   return (
     <group {...g}>
       {/* the dark windpipe far below */}
@@ -398,8 +389,8 @@ export const FoodPipe: React.FC<FoodPipeProps> = ({ stomach = 0, cut = 0, balloo
     const base = 0.012 + 0.026 * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (1 - 0.35 * u);
     return base * (1 + 0.95 * sq) + 0.002;
   }, 48, 22));
-  const wall = mat("glossy", BODYC.stomach, { transparent: true, opacity: 0.78, emissive: "#8d2e3c", emissiveIntensity: q(0.08 + 0.5 * lit, 20), roughness: 0.45, clearcoat: 0.6 });
-  const pipeM = mat("glossy", "#e79aa2", { transparent: true, opacity: q(0.75 * (1 - 0.6 * cut), 20), emissive: "#8d2e3c", emissiveIntensity: 0.2, depthWrite: false });
+  const wall = tissue("muscle", "#d17f7f", { size: 0.12, lit });
+  const pipeM = tissue("vessel", "#d79590", { size: 0.12, opacity: cut > 0.02 ? 0.8 * (1 - 0.6 * cut) : 1 });
   const rugae = Array.from({ length: 7 }, (_, i) => nervePoint(STOMACH, 0.18 + i * 0.1));
   const bp = nervePoint(ESOPHAGUS, 0.04);
   const br = 0.002 + 0.011 * c01(balloon);
@@ -471,7 +462,7 @@ function gyriGeometry(): THREE.BufferGeometry[] {
 }
 export const GlassBrain: React.FC<GlassBrainProps> = ({ spot = 0, rings = 0, f = 0, ...g }) => {
   const shell = xray("#ffb6c8", 0.9);
-  const folds = mat("glossy", "#f39ab0", { transparent: true, opacity: 0.6, emissive: "#b04a68", emissiveIntensity: 0.35, depthWrite: false });
+  const folds = tissue("lining", "#dca3a4", { size: 0.12 });
   const stem = mat("glossy", "#f2b0bc", { emissive: "#b04a68", emissiveIntensity: q(0.3 + 0.4 * spot, 20), roughness: 0.35 });
   const gyri = gyriGeometry();
   return (

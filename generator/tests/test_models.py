@@ -134,3 +134,32 @@ def test_kaise_chalta_hai_has_both_rules() -> None:
     p = pack.load("kaise-chalta-hai")
     assert p["animation"]["above"] == 7 and p["models"]["above"] == 7
     assert (p["animation"]["cutoff"], p["animation"]["floor"]) == ("06:00", 6.5)
+
+
+def test_after_the_last_round_the_floor_is_enough(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    real = pack.load
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: {**real(slug, root),
+        "models": {"above": 7, "since": "20261222", "rounds": 4, "floor": 6}})
+    d = build(root)
+
+    def at(rounds: int, score: float) -> str:
+        draw(root, d, score)
+        data = json.loads((d / "models.json").read_text())
+        (d / "models.json").write_text(json.dumps({**data, "rounds": rounds}))
+        return " ".join(models.problems(NEW, root))
+    assert "above 7" in at(3, 6.5) and "from round 4 on, 6 is enough" in at(3, 6.5)
+    assert at(4, 6) == "" and at(1, 8) == ""
+    assert "at least 6" in at(5, 5.5)
+
+
+def test_without_a_floor_rounds_never_end_it(strict: Path) -> None:
+    d = build(strict)
+    draw(strict, d, 7)
+    data = json.loads((d / "models.json").read_text())
+    (d / "models.json").write_text(json.dumps({**data, "rounds": 40}))
+    assert "no limit on rounds" in " ".join(models.problems(NEW, strict))
+
+
+def test_body_opened_up_never_loses_the_day() -> None:
+    m = pack.load("body-opened-up")["models"]
+    assert (m["above"], m["rounds"], m["floor"]) == (7, 4, 6)

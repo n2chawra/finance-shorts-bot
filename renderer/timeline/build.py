@@ -262,7 +262,7 @@ def _fill(text: str, figures: dict[str, str], where: str) -> str:
 # keys whose values name things (an event, an item, a prop, a component) and are never shown: an id
 # like "y1" or "c6-worth" is not a typed number (2026-10-29: six scripts failed on one)
 ID_KEYS = frozenset({"at", "id", "target", "on", "stamp", "component", "size", "prop", "into", "strike", "lineAt", "who", "kind", "set", "layout",
-                     "bg", "color", "tint", "traveller", "pose", "expression", "spot", "where", "from", "to", "tone", "world", "open_at"})
+                     "bg", "color", "tint", "traveller", "pose", "expression", "spot", "where", "from", "to", "tone", "world", "open_at", "stage"})
 _IDENT = re.compile(r"^[A-Za-z_][\w-]*$")
 # a doc beat (remotion/src/doc, 2026-11-19): its moments are event names, never shown
 ID_KEYS = ID_KEYS | {"out", "pushAt", "markAt", "underAt", "quoteAt", "drawAt", "countAt", "fillAt", "flipAt", "tagAt", "tapeAt", "sinkAt", "leftAt", "rightAt", "winAt", "landAt", "titleAt"}

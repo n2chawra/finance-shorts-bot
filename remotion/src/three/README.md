@@ -459,6 +459,15 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    instanced surface cells locked edge to edge, the mucus coat; `mucus`, `bicarb`, `rain`, `cancel`, `seal`, `leak`, `pour`, `thin`, `burn`,
    `stem`, `renew`, `ulcer`, `layers`, `hit`), `Morsel`, `ProteinChain` (an enzyme rides and `cut`s it), `Germ`, `Pill`, `PhStrip`,
    `STOMACH`/`WALL` points, `stomachPoint(u, a, s)` (a = 0 faces +z), `hitK`. Illustrations, not to scale.
+8z7. **Tissue and the body stage** (2026-12-27, Body Opened Up: the smooth lacquered organs on near-black blue read as plastic toys):
+   `Tissue.tsx` `tissue(kind, color, { size, along, lit, opacity, side, vertexColors, sore })`, a wet, uneven, bumpy surface computed in
+   the shader (no UVs needed): kinds `muscle` (fibres, fat, fine vessels), `lining` (folds, blotches, very wet), `vessel`, `fat` (cobbled:
+   plaque), `cut` (a cut face), `cell`, `bone`. `size` is the mesh's rough size in its own units. Use it for all flesh, never
+   `mat("glossy")`. `lumpGeometry(seed, amp)` a lump that is never a ball; `skinGlass` the glass figure's skin on a bright backdrop
+   (`<GlassBody bright />`). `BodyStage.tsx` `BodyStage` (`f`, `tone` rose | teal | amber | sky, `size`, `at`): the bright soft room every
+   body video stands in; `OrganTurntable` (`size`, `at`, two `close`) the approval sheet of an organ. `BODYC.risk` is the one signal
+   colour, only on the part at risk. The heart, artery, lungs, diaphragm, throat and stomach pieces are all made of it; `ArteryCut` shows its
+   three wall layers and the soft core of the lump, and `clot` 0..1 tears the lump open and grows a clot across the way.
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
    Chalta Hai): `Studied3.tsx`: `GreenHighlight` (the video's own parts tint green and glow for 1.5 s from a word),
    `DimensionCallout` (a dimension line between two points with popping arrowheads and a bold text card from params),

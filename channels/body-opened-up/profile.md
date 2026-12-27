@@ -2,7 +2,7 @@
 
 **What it is.** A Facebook Page, and only a Facebook Page, that opens up the human body in 3D: one vertical video a day of
 about 70 seconds, in English. Each one takes something people feel, do or have had done (a hiccup, a sleepless night, a
-new knee) and shows what moves inside. The body is an anonymous glass figure on deep blue with warm red and pink organs.
+new knee) and shows what moves inside. One organ or vessel at a time, big, real-looking and cut open, on a bright soft background.
 
 **Who it's for.** Curious adults in the US first, many of them over 35, and anyone who reads English. No medical
 training. They share a video because it explains them, their child or their parent. Plain words, never talked down to.

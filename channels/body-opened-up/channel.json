@@ -19,7 +19,7 @@
   "cast": "none",
   "palettes": null,
   "engine": "three",
-  "style": "see-inside 3D body: an anonymous translucent glass figure on deep blue, warm red and pink organs lit from within, cut open and working; the camera dives through the skin to the part and back out"
+  "style": "see-inside 3D body: one real-looking organ or vessel, big and cut open in layers, wet textured tissue with folds, fat and branching vessels, on a bright soft background (rose, teal, amber or sky); one signal colour on the part at risk; a glass figure only for a moment, to say where we are"
  },
  "uploadCategory": "27",
  "note": "Facebook-only channel (owner, 2026-12-24). Standard animator rule (7.5, at most 6 rounds). generator/pack.py reads this.",
@@ -84,5 +84,18 @@
  "cadence": {
   "videoEveryRun": true,
   "_why": "owner, 2026-12-25: every video run makes one Short, even when the day's target is already met (generator/run.py state)"
+ },
+ "opening": {
+  "_why": "owner 2026-12-27: the stent Short went heart, wrist, heart in 9 s and kept 21.5% at 10 s; winners stay in one place and act by 5 s (style-study/2026-12-27-stent-acid-tooth.md). renderer/craft.py opening_problems",
+  "since": "20261227",
+  "sec": 10,
+  "actBy": 5
+ },
+ "models": {
+  "_why": "owner 2026-12-27: organs looked like smooth plastic. generator/models.py: built and approved before any beat is drawn; after 4 reviews a 6 is enough, so the daily video is never lost",
+  "above": 7,
+  "since": "20261227",
+  "rounds": 4,
+  "floor": 6
  }
 }
