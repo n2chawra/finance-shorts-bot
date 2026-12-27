@@ -503,13 +503,13 @@ export const Mountain: React.FC<{ line: Line }> = ({ line }) => {
 };
 
 /** the stage for the climb and the payoff: morning sun from the east-south-east, haze only far away */
-export const MountainWorld: React.FC<{ f: number; pose: Pose; focus?: V3 | null; children: React.ReactNode }> = ({ f, pose, focus = null, children }) => {
+export const MountainWorld: React.FC<{ f: number; pose: Pose; focus?: V3 | null; overlay?: React.ReactNode; children: React.ReactNode }> = ({ f, pose, focus = null, overlay, children }) => {
   const d = Math.hypot(pose.pos[0] - pose.look[0], pose.pos[1] - pose.look[1], pose.pos[2] - pose.look[2]);
   const near = Math.max(260, 2.1 * d);
   return (
     <Freeze frame={f}>
       <DayStage sun={MT_SUN} shadowBox={d < 20 ? 8 : Math.max(130, d * 1.15)} shadowAt={pose.look} quality="fast" softShadows={0} exposure={1.3}
-        focus={focus} bokeh={2} fog={{ near, far: near + 650 }} fogColor="#cfdbe4">
+        focus={focus} bokeh={2} fog={{ near, far: near + 650 }} fogColor="#cfdbe4" overlay={overlay}>
         <CamNow pose={pose} />
         {children}
       </DayStage>
