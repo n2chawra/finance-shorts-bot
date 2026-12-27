@@ -1,0 +1,112 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 5,
+      "score": 6.5,
+      "problems": [
+        "Alaska's slide west is still short (about 100 px): the lift and the glowing seam carry the move more than the travel does"
+      ],
+      "changed": "Alaska now lifts off its spot from frame 0 (rising, scaling, its shadow dropping away) along a glowing torn Yukon seam with sparks, wake lines stream behind it as it slides, it thuds onto Chukotka; RUSSIA label moved clear of the docked Alaska; wider opening frame shows Russia, the gap and the receipt together"
+    },
+    {
+      "id": "canada",
+      "before": 5,
+      "score": 6.5,
+      "problems": [
+        "three camera size changes in one long beat",
+        "the border guards are basic stick figures"
+      ],
+      "changed": "Alaska's receipt rolls up on 'every' (no more clash with the RUSSIA label), the closing camera eases out over Alaska and the whole US on 'Alaska' instead of the jumping pan on 'biggest', the ring round Alaska keeps to its size, guards and RUSSIA/CANADA labels step out before the pull-back, labels moved under the guards"
+    },
+    {
+      "id": "price",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "Alaska in Russia's flag reads a little like a flag card at this zoom"
+      ],
+      "changed": "the camera pulls out on 'poor' so the British warship steams up to the fort while 'too poor to defend' is said; bigger warship; BRITAIN label moved clear of it"
+    },
+    {
+      "id": "gadsden",
+      "before": 6,
+      "score": 6.5,
+      "problems": [
+        "Mexico's flag fill leaves half an eagle at the right edge"
+      ],
+      "changed": "TUCSON label, pin and ARIZONA tag leave as the strip slides south, so the $10M sign reads alone"
+    },
+    {
+      "id": "islands",
+      "before": 5,
+      "score": 6.5,
+      "problems": [
+        "the islands are still small next to the two receipts"
+      ],
+      "changed": "the $25M price is no longer hidden under the SOLD stamp, receipts smaller and higher so St Thomas shows, one calm push-in instead of three zooms, rings sized to the islands, the Danish flag runs down and the US flag runs up on 'America', receipts sway, VIRGIN ISLANDS label off the ferry"
+    },
+    {
+      "id": "gwadar",
+      "before": 6,
+      "score": 6.5,
+      "problems": [
+        "the gold enclave is small under the port pieces"
+      ],
+      "changed": "GWADAR and PAKISTAN labels moved clear of the crane, poles and flag; ship and crane a bit bigger"
+    },
+    {
+      "id": "barts",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "the flag swap is still mostly a small pole change"
+      ],
+      "changed": "camera lands twice as close on Saint Barthelemy so the island and its flag fill read; a gold ring bursts off the island as Sweden's flag fills it on \"France\""
+    },
+    {
+      "id": "queue",
+      "before": 4.5,
+      "score": 6,
+      "problems": [
+        "the flying French flag is small during the pull-back"
+      ],
+      "changed": "the pull-back to North America now pans in step with the zoom (no empty-sea frame, no camera jump), the island's poles and GONE stamp shrink away with it, the French flag is bigger on a lower arc; flying French flag larger"
+    },
+    {
+      "id": "louisiana",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "the $15M vs $25M comparison is two small receipts"
+      ],
+      "changed": "the $15M price is no longer covered by the SOLD stamp; on 'fever' the camera eases toward Haiti instead of away, and two French soldiers sway in the fever haze and slump on 'army'"
+    },
+    {
+      "id": "split",
+      "before": 6,
+      "score": 6.5,
+      "problems": [
+        "the opening second is a flag on a pole"
+      ],
+      "changed": "the US starts in its own flag so French blue visibly eats into it; the two halves now pull apart twice as far on 'two'; FRANCE label moved off the St Louis flag"
+    },
+    {
+      "id": "loop",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [],
+      "changed": "back on the map Alaska sits home, then lifts off on 'sliding' with the seam glowing and ends exactly on the hook's new frame 0 (no stamp, same lift and camera)"
+    }
+  ],
+  "rounds": 6,
+  "summary": "Hook rebuilt so Alaska visibly lifts off along a glowing torn seam and docks on Russia; fixed prices hidden under SOLD stamps (islands, Louisiana), camera jumps (canada, queue) and label overlaps (RUSSIA on the receipt, CANADA, GWADAR, BRITAIN); Haiti now shows the army falling; Saint Barthelemy landed twice as close. Still basic: small islands, stick-figure guards, short Alaska travel. Shared change: Atlas camOf gained pan 'zoom' (centre follows the zoom). Timeline params synced from script.json: re-run render --preview before QA.",
+  "means": [
+    5.4,
+    5.9,
+    6.1,
+    6.3,
+    6.4,
+    6.5
+  ]
+}
