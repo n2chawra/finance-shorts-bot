@@ -1259,3 +1259,47 @@ export const Whiffletree: React.FC<WhiffletreeProps> = ({ weights = [1, 2], code
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------------------------------------------
+// the jammed pair, drawn bold (added 2026-12-27 for v-20261227-22, additive: nothing above changed)
+
+/** Two typebars of a `TypebarMachine` (default the two `TYPEBAR.jam` bars) drawn bold over the machine's own thin ones,
+ * in the same frame (put it in the machine's group, world units): each a thick steel arm from its pivot on the basket to
+ * a type slug, swinging up with `swing` (0 rest .. 1 at the paper). With `jam` 0..1 both swing up together, cross and
+ * lock short of the paper (as `TypebarMachine` jam), the locked slugs glowing red with `lit`. `thick` scales the arms. */
+export const TypebarPair: React.FC<Group & { bars?: [number, number]; swing?: [number, number]; jam?: number; thick?: number; lit?: number; f?: number; hit?: number | number[] }> = ({
+  bars = TB_JAM, swing = [0, 0], jam = 0, thick = 3, lit = 0, f = 0, hit, ...g
+}) => {
+  const pk = 1 + 0.04 * punch(f, hit);
+  const lq = q(lit);
+  const armM = lq > 0.04 ? mat("white", "#c9cdd3", { metalness: 0.8, roughness: 0.3, emissive: "#ff4a2a", emissiveIntensity: Math.round(lq * 10) / 10 * 0.2 }) : steel("#c3c8ce");
+  const slugM = lq > 0.04 ? glow("#ff5a3c", Math.round((0.6 + 0.4 * lq) * 10) / 10) : steel("#9aa0a7");
+  return (
+    <group {...g}>
+      <group scale={S}>
+        {bars.map((i, j) => {
+          const s = c01(Math.max(swing[j] ?? 0, 0.92 * c01(jam)));
+          const b = barFrame(i, s);
+          const tw = (j === 0 ? 1 : -1) * 0.06 * c01(jam);
+          const t = b.t.clone().add(b.d.clone().multiplyScalar(tw)).normalize();
+          const basis = (len: number, h: number, th: number, at: THREE.Vector3) => {
+            const m = new THREE.Matrix4().makeBasis(b.d.clone().multiplyScalar(len), b.e.clone().multiplyScalar(h), t.clone().multiplyScalar(th));
+            m.setPosition(at);
+            const p = new THREE.Vector3(), r = new THREE.Quaternion(), sc = new THREE.Vector3();
+            m.decompose(p, r, sc);
+            return { p, r, sc };
+          };
+          const arm = basis(TB_LB - 0.5, 0.26 * thick, 0.09 * thick, b.q.clone().add(b.d.clone().multiplyScalar((TB_LB - 0.5) / 2)));
+          const slug = basis(0.6, 0.55 * Math.min(2, thick * 0.7), 0.24 * Math.min(2, thick * 0.7), b.q.clone().add(b.d.clone().multiplyScalar(TB_LB - 0.25)));
+          return (
+            <group key={i} scale={pk}>
+              <mesh position={arm.p} quaternion={arm.r} scale={arm.sc} material={armM} castShadow receiveShadow><boxGeometry args={[1, 1, 1]} /></mesh>
+              <mesh position={slug.p} quaternion={slug.r} scale={slug.sc} material={slugM} castShadow><boxGeometry args={[1, 1, 1]} /></mesh>
+              <mesh position={b.q} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), t)} material={chrome()}><cylinderGeometry args={[0.12 * thick, 0.12 * thick, 0.2 * thick, 12]} /></mesh>
+            </group>
+          );
+        })}
+      </group>
+    </group>
+  );
+};
