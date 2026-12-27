@@ -530,6 +530,22 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `Detector`, `LabMouse` (the older mouse with contact disks and brushes), `ContactDisk`, `EraserCrumbs`, `FormicaDesk`, `AppleScreen`,
    `MouseHand`, `PaperSheet`, `FreeCord`; helpers `MOUSE`, `mousePt`, `rollMouse`, `slotOpen`, `sensorOpen`, `flashCount`, `screenPt`.
 
+8z8. **Carrier arresting gear** — `Carrier.tsx` (2026-12-27, for v-20261227-21; a US Nimitz-class angled deck, unlike the ski-jump
+   `daylight/carrier.tsx`, whose `Sea`, `FarSky`, `Clouds` it re-exports). Metres. `Hornet` (an F/A-18-shaped jet, 17.1 m, nose +x,
+   wing plane y = 0, wheels on `HORNET.groundY` = -2.0: radome, canopy and seat with pilot, LEX, folding wings, canted fins, stabilators,
+   intakes, nozzles; `gear`, `hook` 0 stowed .. 1 on the deck + `hookSwing` degrees, `hookLit`, `burn`, `ghost` (engines inside), `fold`,
+   `stab`, `crew`, `wheelSpin`), `HORNET`, `hornetPoint(name, {hook, hookSwing, fold})`, `hookAngle`, `hookTip`. `CarrierDeck` (x -60..60,
+   the jet lands toward +x, z -20..20, top y = 0; four pendants at `DECK.wires` on leaf-spring supports, slots and sheaves at z ±16,
+   catwalks, island at +z: `catchWire`, `pull` / `hookAt` (the V), `ends` (terminals slide out; default follows the V), `wireLit`,
+   `cableLit`, `see` + `seeWire` + `seeSide` (the patch round one slot turns see-through: the purchase cable goes down over two sheaves
+   in a gallery), `tied` (ends bolted to the deck), `snap` (fray 0..0.3, part, whip back), `island`, `catwalks`), `DECK`, `deckPoint`,
+   `deckCablePath`. `ArrestingEngine` (x -7.5..8.2, floor y = 0, cylinder axis y = 1.3: cylinder on saddles, ram, crosshead with
+   sheave banks on guide rails, fixed banks by the gland, reeving, lead up over a fairlead, control valve with orifice and metering pin,
+   pipe, accumulator with a tick-only gauge; `stroke`, `see`, `valve` (1 open, orifice shrinks toward 0), `flow`, `spin`, `casing`
+   (omit for none, 0 closed .. 1 slid open), `cableLit`, `lead`, `floor`), `ENG`, `engPoint(name, stroke)`. `FishingReel` (origin at
+   the reel seat, rod +x, ~2.2 m: `bend`, `spool`, `drag`, `crank`, `dragLit`, `lineLit`, `lineTo`), `REEL`, `reelPoint(name, bend)`.
+   Not in `index.ts`: import the file. Illustrations, not to scale where marked.
+
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
   value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:
