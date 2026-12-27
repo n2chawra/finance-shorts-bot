@@ -1,5 +1,70 @@
 [
   {
+    "id": "macro-zoom-through-intro",
+    "name": "Macro zoom-through intro",
+    "when": "when presenting microscopic inner workings",
+    "how": "Zoom camera past outer surface directly into hollow cylinder interior over 1.5 seconds.",
+    "area": "camera",
+    "from": [
+      {
+        "studyId": "cmy4boll8000xju0907t89k9b",
+        "youtubeId": "jZLM8G-N5Xk",
+        "title": "इंजेक्शन की सुई के अंदर दवा जाती कैसे है? 😱💉 | Syringe Needle Making process [3D Animation]",
+        "at": "2026-12-27T09:12:17.949Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "MacroZoomThrough",
+        "camera zoom punch",
+        "transition zoom-through",
+        "fx zoom-through"
+      ],
+      "lack": null
+    },
+    "judged": "1e9c6i3"
+  },
+  {
+    "id": "misconception-comparison-split",
+    "name": "Side-by-side misconception split",
+    "when": "when disproving a common technical assumption",
+    "how": "Display solid cylinder next to hollow tube, highlighting drilling impossibility.",
+    "area": "character",
+    "from": [
+      {
+        "studyId": "cmy4boll8000xju0907t89k9b",
+        "youtubeId": "jZLM8G-N5Xk",
+        "title": "इंजेक्शन की सुई के अंदर दवा जाती कैसे है? 😱💉 | Syringe Needle Making process [3D Animation]",
+        "at": "2026-12-27T09:12:17.949Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A character piece in remotion/src/three/ that does \"Side-by-side misconception split\": Display solid cylinder next to hollow tube, highlighting drilling impossibility."
+    },
+    "judged": "1e9c6i3"
+  },
+  {
+    "id": "process-scale-reduction-sequence",
+    "name": "Progressive mechanical scale reduction",
+    "when": "when explaining micro-manufacturing steps",
+    "how": "Show large scale industrial machinery first, progressively cutting to closer dies.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4boll8000xju0907t89k9b",
+        "youtubeId": "jZLM8G-N5Xk",
+        "title": "इंजेक्शन की सुई के अंदर दवा जाती कैसे है? 😱💉 | Syringe Needle Making process [3D Animation]",
+        "at": "2026-12-27T09:12:17.949Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Progressive mechanical scale reduction\": Show large scale industrial machinery first, progressively cutting to closer dies."
+    },
+    "judged": "1e9c6i3"
+  },
+  {
     "id": "film-strip-overlay",
     "name": "Film Strip Framing",
     "when": "when referencing classic cinema clips",
@@ -14,17 +79,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "MacroZoomThrough",
-        "ScaleZoom",
-        "JellyStrip",
-        "Punch",
-        "camera zoom punch",
-        "transition zoom-through",
-        "fx zoom-through"
-      ],
-      "lack": null
-    }
+      "have": [],
+      "lack": "A camera piece in remotion/src/three/ that does \"Film Strip Framing\": Apply vertical sprocket border overlay around center viewport with dynamic zoom punch."
+    },
+    "judged": "1e9c6i3"
   },
   {
     "id": "probability-grid-array",
@@ -41,15 +99,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "ChipGrid",
-        "Cylinder",
-        "FloorScale",
-        "LpgCylinder",
-        "PixelGrid"
-      ],
-      "lack": null
-    }
+      "have": [],
+      "lack": "A figure piece in remotion/src/three/ that does \"Multi-State Grid Array\": Scale down cylinder asset and array into 6 identical grid items highlighting the single winning state."
+    },
+    "judged": "1e9c6i3"
   },
   {
     "id": "text-callout-line",
@@ -67,11 +120,11 @@
     ],
     "kit": {
       "have": [
-        "AccentCallout",
-        "Points"
+        "AccentCallout"
       ],
       "lack": null
-    }
+    },
+    "judged": "1e9c6i3"
   },
   {
     "id": "xray-mechanism-cutaway",
@@ -89,15 +142,12 @@
     ],
     "kit": {
       "have": [
-        "CutawayReveal",
-        "AccentCallout",
-        "Scatter",
         "XRayShell",
-        "ExplodedView",
         "transition fade"
       ],
       "lack": null
-    }
+    },
+    "judged": "1e9c6i3"
   },
   {
     "id": "cross-section-cutaway",
@@ -115,15 +165,11 @@
     ],
     "kit": {
       "have": [
-        "ForceArrows",
-        "CutawayAssembly",
-        "EarthCut",
-        "CutawayLidReveal",
-        "CutawayReveal"
+        "CutawayAssembly"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "failure-first-hook",
@@ -141,13 +187,11 @@
     ],
     "kit": {
       "have": [
-        "HeapCollapse",
-        "GhostSteps",
-        "MechanicalFailureImpact"
+        "HeapCollapse"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "stepwise-problem-solution",
@@ -164,15 +208,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "CrashBarrier",
-        "EscStep",
-        "EscStepAt",
-        "StepBlock"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A pacing piece in remotion/src/three/ that does \"Sequential engineering barrier escalation\": Present single step, show failure mode, then introduce engineered countermeasure."
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "cutaway-fluid-visualization",
@@ -189,16 +228,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "CutawayReveal",
-        "XRayShell",
-        "CutawayLidReveal",
-        "InternalFluidCutaway",
-        "JetFlame"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"3D Tank Cutaway Fluid Mechanics\": Render half-transparent outer shell with opaque liquid simulation inside."
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "hud-callout-overlay",
@@ -216,13 +249,11 @@
     ],
     "kit": {
       "have": [
-        "AccentCallout",
-        "ModelArm",
-        "ModelTurntable"
+        "HudCallout"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "model-material-morph",
@@ -240,15 +271,11 @@
     ],
     "kit": {
       "have": [
-        "CarShell",
-        "MisconceptionMorph",
-        "ProblemSolutionMorph",
-        "XRayShell",
-        "BankGlow"
+        "ProblemSolutionMorph"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "cutaway-mechanical-assembly",
@@ -267,14 +294,11 @@
     "kit": {
       "have": [
         "ExplodedView",
-        "Jacks",
-        "ExplodedStack3D",
-        "JackGlow",
-        "CutawayReveal"
+        "ExplodedAssembly"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "hud-technical-callout",
@@ -336,15 +360,11 @@
     ],
     "kit": {
       "have": [
-        "ForceArrows",
-        "LiftArrow",
-        "DropArrow",
-        "EnergyArcs",
-        "FlowArrow"
+        "ForceArrows"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "3d-cutaway-building-assembly",
@@ -362,15 +382,11 @@
     ],
     "kit": {
       "have": [
-        "CutawayAssembly",
-        "CutawayReveal",
-        "CrossMark",
-        "CutawayLidReveal",
-        "ExplodedAssembly"
+        "CutawayAssembly"
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "dimension-text-callout",
@@ -415,82 +431,5 @@
       "lack": null
     },
     "judged": "10tb7x4"
-  },
-  {
-    "id": "force-diagram-overlay",
-    "name": "Visual Vector Arrows Overlay",
-    "when": "when describing invisible forces or flow",
-    "how": "Overlay pulsing directional 3D arrows to visualize physical forces or water pressure.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmxfwgyuc0001jo09uqkm7m55",
-        "youtubeId": "utIfZT60kOQ",
-        "title": "Behati Nadi Ke Beech Bridge Ka Pillar Kaise Banta Hai?",
-        "at": "2026-12-09T09:05:38.358Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "ForceArrows",
-        "FlowArrows",
-        "StrainArrows",
-        "Water",
-        "WaterBox"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
-  },
-  {
-    "id": "synced-3d-assembly",
-    "name": "Narrator-Synced 3D Component Assembly",
-    "when": "when the line describes structural construction steps",
-    "how": "Animate 3D parts sliding/falling into place exact to spoken verb audio cues.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmxfwgyuc0001jo09uqkm7m55",
-        "youtubeId": "utIfZT60kOQ",
-        "title": "Behati Nadi Ke Beech Bridge Ka Pillar Kaise Banta Hai?",
-        "at": "2026-12-09T09:05:38.358Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "AssemblyFlyIn",
-        "ExplodedAssembly",
-        "CutawayAssembly",
-        "ExplodedStack3D",
-        "PartsRack",
-        "moments on a spoken word"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
-  },
-  {
-    "id": "technical-term-pin",
-    "name": "Callout Label Pin",
-    "when": "when the line defines a technical term",
-    "how": "Display checked label badge with pointer line at key technical term spoken moment.",
-    "area": "text",
-    "from": [
-      {
-        "studyId": "cmxfwgyuc0001jo09uqkm7m55",
-        "youtubeId": "utIfZT60kOQ",
-        "title": "Behati Nadi Ke Beech Bridge Ka Pillar Kaise Banta Hai?",
-        "at": "2026-12-09T09:05:38.358Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "TermPin",
-        "AccentCallout",
-        "moments on a spoken word"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
   }
 ]

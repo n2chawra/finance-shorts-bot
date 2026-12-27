@@ -1,5 +1,48 @@
 [
   {
+    "id": "cross-section-reveal",
+    "name": "3D Anatomical Cross Section Reveal",
+    "when": "When highlighting internal organ structures",
+    "how": "Fade or clip outer shell geometry over 0.5s to display inner cavity and fluid pathways.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bonfs000zju09w20r95t5",
+        "youtubeId": "AYw7MBP9hwo",
+        "title": "Kidneys work explained in 3D: the formation of urine",
+        "at": "2026-12-27T09:12:46.841Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "XRayShell",
+        "transition fade"
+      ],
+      "lack": null
+    },
+    "judged": "1e9c6i3"
+  },
+  {
+    "id": "fluid-pathway-simulation",
+    "name": "Particle Fluid Pathway Simulation",
+    "when": "When visualizing body fluid flow",
+    "how": "Animate self-illuminating fluid mesh moving down skeletal tracks smoothly over 3 seconds.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bonfs000zju09w20r95t5",
+        "youtubeId": "AYw7MBP9hwo",
+        "title": "Kidneys work explained in 3D: the formation of urine",
+        "at": "2026-12-27T09:12:46.841Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Particle Fluid Pathway Simulation\": Animate self-illuminating fluid mesh moving down skeletal tracks smoothly over 3 seconds."
+    },
+    "judged": "1e9c6i3"
+  },
+  {
     "id": "doodle-diagram-shift",
     "name": "Hand Drawn Sketch Contrast",
     "when": "When highlighting cell-level microscopic action",
@@ -14,15 +57,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "HandPump",
-        "GlovedHand",
-        "GripHand",
-        "Hand",
-        "MouseHand"
-      ],
-      "lack": null
-    }
+      "have": [],
+      "lack": "A character piece in remotion/src/three/ that does \"Hand Drawn Sketch Contrast\": Switch art style from full color to black and white line art with quick sound effects."
+    },
+    "judged": "1e9c6i3"
   },
   {
     "id": "live-sketch-cutaway",
@@ -39,13 +77,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "CutawayAssembly",
-        "CutawayLidReveal",
-        "CutawayReveal"
-      ],
-      "lack": null
-    }
+      "have": [],
+      "lack": "A character piece in remotion/src/three/ that does \"Live Roleplay Character Cutaway\": Cut from creator to creator wearing props (yellow glasses) speaking in exaggerated voice."
+    },
+    "judged": "1e9c6i3"
   },
   {
     "id": "seamless-audio-loop",
@@ -67,7 +102,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "skin-xray-reveal",
@@ -84,17 +119,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "CutawayReveal",
-        "CutawayLidReveal",
-        "CutawayAssembly",
-        "AccentCallout",
-        "JetFlame",
-        "transition fade"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"Anatomical Cutaway Reveal\": Fade skin opacity to zero while scaling and displaying underlying skeletal mesh."
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "day-marker-interval",
@@ -111,13 +139,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "HoldingTank",
-        "ShopCounter"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A text piece in remotion/src/three/ that does \"Chronological Day Counter Overlay\": Display bold central sans-serif text (e.g. DAY 1, DAY 2) instantly on the cut, holding for 1.2s at 80% opacity."
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "split-before-after-arrow",
@@ -134,16 +159,10 @@
       }
     ],
     "kit": {
-      "have": [
-        "DropArrow",
-        "FlowArrow",
-        "ForceArrows",
-        "LiftArrow",
-        "SplitSection"
-      ],
-      "lack": null
+      "have": [],
+      "lack": "A character piece in remotion/src/three/ that does \"Split Diagnostic Comparison\": Divide screen vertically 50/50 with contrasting monochrome historical photos and insert an animated red arrow between them."
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "vignette-blackout-drift",
@@ -163,7 +182,7 @@
       "have": [],
       "lack": "A camera piece in remotion/src/three/ that does \"Microsleep Vignette Blur\": Animate a circular black mask feathering from borders inward while slightly defocusing background plate over 15 frames."
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "practical-action-hook",
@@ -186,7 +205,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "zoom-through-body-transition",
@@ -215,7 +234,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "1e9c6i3"
   },
   {
     "id": "dashed-outline-highlight",
