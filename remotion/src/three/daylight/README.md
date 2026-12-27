@@ -13,7 +13,7 @@ It lives under `three/` so the pipeline treats a video that imports it as 3D (We
 **Shared (the look, never the content):** the light, the camera grammar and the materials.
 
 - `stage.tsx` — `DayStage` (painted sky dome, low sun from behind-left with soft shadows, ambient occlusion,
-  ACES, a light vignette, `fog`/`fogColor`, `focus` lens, `size` for an inset), `ShotCamera` + `Shot`
+  ACES, a faint `vignette`, `fog`/`fogColor`, `focus` lens, `size` for an inset), `ShotCamera` + `Shot`
   (each shot glides between two poses for its whole length: never a still camera), `shotPose`,
   `lensFocus`, `SkyDome`.
 - `materials.ts` — procedural surfaces: dirt, brick, concrete, painted iron, galvanised steel, soil

@@ -29,8 +29,9 @@ export const GRADES = {
   doc: { contrast: 0.45, saturation: 0.9, warmth: -0.12, tint: 0.03, split: 1.1, lift: 0, gain: 1 },
   /** night: cold, deep blues, warm practicals kept by the split */
   night: { contrast: 0.42, saturation: 1.08, warmth: -0.22, tint: -0.02, split: 1.4, lift: -0.008, gain: 1.03 },
-  /** daylight (DayStage): a clean sunny grade, warm highlights, sky kept blue */
-  day: { contrast: 0.32, saturation: 1.12, warmth: 0.06, tint: 0.01, split: 0.6, lift: -0.005, gain: 1.01 },
+  /** daylight (DayStage): a clean sunny grade, warm highlights, sky kept blue (firmer since 2026-12-27: the sets
+   * read grey and hazy on a phone) */
+  day: { contrast: 0.44, saturation: 1.24, warmth: 0.07, tint: 0.01, split: 0.6, lift: -0.012, gain: 1.02 },
   /** no grade */
   none: { contrast: 0, saturation: 1, warmth: 0, tint: 0, split: 0, lift: 0, gain: 1 },
 } as const satisfies Record<string, Grade>;

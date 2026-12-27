@@ -813,7 +813,10 @@ def second_beat_problems(tl: dict) -> list[str]:
 # (channels/body-opened-up/style-study/2026-12-27-stent-acid-tooth.md, how-your-house-works/style-study/
 # 2026-12-27-toilet-septic-shelter.md). On a channel with `opening` in channel.json ({"since", "sec", "actBy"}):
 # beats starting in the first `sec` seconds share one `params.stage`, the action (a moment with `"acts": true`)
-# starts by `actBy`, and some moment of the video shows the consequence (`"harm": true`).
+# starts by `actBy`, and some moment of the video shows the consequence (`"harm": true`). Two optional keys, for Kaise
+# Chalta Hai (style-study/2026-12-27-what-breaks.md): `harmBy`, the second the consequence must be on screen by, and
+# `turn` [from, to], the window a second problem (`"turn": true`) must start in. Its hits all had both; its stuck
+# explainers had none, or turned after 26 s.
 OPENING_SLACK = 0.5             # seconds, for the difference between the estimated and the real voice
 OPENING_JUMPS = ("whip", "zoom-through")
 
@@ -847,7 +850,8 @@ def opening_problems(tl: dict, rule: dict | None = None) -> list[str]:
     if len(names := list(dict.fromkeys(s for s in stage.values() if s))) > 1:
         out.append(f"the first {sec:g} s move between {len(names)} places ({', '.join(f'{i}: {s}' for i, s in stage.items() if s)}): "
                    f"stay in {names[0]!r}, the hook's, and let the camera push in or swing round it; show the other place later ({see})")
-    if cuts := [b["id"] for b in first if len(places(b)) > 1]:
+    # frame 0's flash-forward ("flash: ...") is a look ahead, not a second place
+    if cuts := [b["id"] for b in first if len([p for p in places(b) if not p.startswith("flash")]) > 1]:
         out.append(f"{', '.join(cuts)}: `params.place` lists several places; a beat in the first {sec:g} s stays in one ({see})")
     if jumps := [f"{b['id']} ({b['transition']})" for b in first[1:] if b.get("transition") in OPENING_JUMPS]:
         out.append(f"{', '.join(jumps)}: no jump inside the first {sec:g} s: use \"match\", the camera carrying on in the same place")
@@ -860,10 +864,37 @@ def opening_problems(tl: dict, rule: dict | None = None) -> list[str]:
         got = f"it starts at {min(acts):.1f} s" if acts else "no moment is marked"
         out.append(f"the main action must start by {act_by:g} s ({got}): the tool goes in, the acid eats, the water rises. Mark that "
                    f"moment `\"acts\": true`, and bring it forward if it comes later ({see})")
-    if not flagged("harm"):
+    harm, harm_by = flagged("harm"), rule.get("harmBy")
+    if harm and harm_by and min(harm) > float(harm_by) + OPENING_SLACK:
+        out.append(f"the consequence is first shown at {min(harm):.1f} s: by {float(harm_by):g} s the viewer sees what breaks, floods or "
+                   f"falls if this fails (a what-if on the same thing counts); bring that moment forward ({see})")
+    if (turn := rule.get("turn")) and not any(float(turn[0]) - OPENING_SLACK <= t <= float(turn[1]) + OPENING_SLACK for t in flagged("turn")):
+        out.append(f"no second problem between {float(turn[0]):g} and {float(turn[1]):g} s: once the first answer is in, something new goes wrong or "
+                   f"doesn't fit (\"but every ring has joints\"), said in the line and shown. Mark that moment `\"turn\": true` ({see})")
+    if not harm:
         out.append("no moment shows the consequence: something is visibly damaged, blocked, flooded or lost (never gore). Show it "
                    f"happening and mark that moment `\"harm\": true` ({see})")
     return out
+
+
+# ---------------- the question is the thing itself (owner, 2026-12-27) ----------------
+# Most of the Shorts of 22-26 Dec on Kaise Chalta Hai hung a yellow "?" over the dam, temple or stadium, on a channel whose
+# look allows no floating labels; its two best Reels (58K and 49K plays) had none. `opening.floatingMarks: false`
+# fails a Short whose beat code draws one: the open question is a gap, a crack, a part still missing.
+FLOATING_MARK = re.compile(r"<(?:QuestionMark|Query)\b|(?:fillText|strokeText)\(\s*[\"'`]\?[\"'`]|>\s*\?\s*</|\btext=(?:\{\s*)?[\"'`]\?[\"'`]")
+
+
+def floating_mark_problems(tl: dict, rule: dict | None = None, folder: Path | None = None) -> list[str]:
+    """A Short's beat code draws no floating "?" on a channel that bans it."""
+    rule = _opening_rule() if rule is None else rule
+    vid = str(tl.get("id") or "")
+    made = re.search(r"-(\d{8})-", vid)
+    if rule.get("floatingMarks") is not False or tl.get("format", "short") != "short" or not made or made.group(1) < str(rule["since"]):
+        return []
+    folder = folder or Path(__file__).resolve().parent.parent / "remotion" / "src" / "videos" / vid
+    hit = sorted(f.name for f in folder.glob("*.tsx") if FLOATING_MARK.search(f.read_text(encoding="utf-8"))) if folder.is_dir() else []
+    return [f"{', '.join(hit)}: a floating \"?\" is drawn over the scene; show the open question as the thing itself (the gap not closed, "
+            f"the crack growing, the part still missing; the channel's prompts/director.md \"The question is the thing itself\")"] if hit else []
 
 
 # ---------------- one stage behind thin wrappers (owner, 2026-12-14) ----------------

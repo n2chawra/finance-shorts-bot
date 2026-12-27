@@ -29,9 +29,9 @@ const skyTex = (() => {
     c.width = 16; c.height = 512;
     const g = c.getContext("2d")!;
     const grd = g.createLinearGradient(0, 0, 0, 512);
-    grd.addColorStop(0, "#2f6fb8");
-    grd.addColorStop(0.32, "#5f97d0");
-    grd.addColorStop(0.46, "#a9c9e6");
+    grd.addColorStop(0, "#1f63b4");
+    grd.addColorStop(0.32, "#4a8dd2");
+    grd.addColorStop(0.46, "#93c0e8");
     grd.addColorStop(0.5, "#dfe9ef");
     grd.addColorStop(0.53, "#c9b89a");
     grd.addColorStop(1, "#8a7458");
@@ -110,8 +110,10 @@ export const DayStage: React.FC<{
   chroma?: number;
   /** film grain seeded by the frame (0 = off) */
   grain?: number;
+  /** darkened corners (0 = off); light since 2026-12-27, a strong one greyed the sky on a phone */
+  vignette?: number;
 }> = ({ children, overlay, shadowBox = 6, shadowAt = [0, 0, 0], fog = { near: 25, far: 90 }, under = false, ao = 1, fogColor, focus = null, bokeh = 3, size, sun = SUN,
-  quality = "high", softShadows = 18, toneMap = "agx", exposure, grade = "day", chroma = 0.0007, grain = 0.03 }) => {
+  quality = "high", softShadows = 18, toneMap = "agx", exposure, grade = "day", chroma = 0.0007, grain = 0.03, vignette = 0.24 }) => {
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
   const frame = useCurrentFrame();
@@ -163,7 +165,7 @@ export const DayStage: React.FC<{
           {chroma > 0 ? <ChromaticAberration offset={caOffset} radialModulation modulationOffset={0.35} /> : <></>}
           <ToneMapping mode={toneMap === "aces" ? ToneMappingMode.ACES_FILMIC : ToneMappingMode.AGX} />
           <primitive object={gradeFx} />
-          <Vignette offset={0.3} darkness={0.42} />
+          <Vignette offset={0.22} darkness={vignette} />
           {grain > 0 ? <primitive object={grainFx} /> : <></>}
         </EffectComposer>
       </ThreeCanvas>

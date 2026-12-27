@@ -29,6 +29,25 @@ Learned from the niche's hits (2026-11-29), used where they fit the story, never
 show a failure before its fix when the story has one; build a machine up part by part when that is the
 clearest way in; lift a small part onto a stand when it needs a close look.
 
+## What breaks, then what still doesn't fit (owner, 2026-12-27)
+Our Reels that broke out and the niche's biggest Shorts tell one shape (`style-study/2026-12-27-what-breaks.md`); the stuck
+ones described how a thing is arranged. Every Short, whatever its format:
+
+1. **By 10 s the viewer sees what happens if this fails**, on the same thing in the same place: "पीछे के तार काट दो, तो कोई भी
+   आधा 359 मीटर नीचे जा गिरे।" (Chenab, 58K plays), "सुरंग में एक छोटा-सा छेद, और नदी यात्रियों पर भर आए।" (Kolkata Metro, 49K).
+   The obvious way tried and failing counts too: pour concrete straight into the river, and the water washes it out. A
+   what-if is said as one ("अगर…", "…दो, तो"), never as something that happened.
+2. **Between 11 and 25 s a second problem**, once the first answer is in: "पर हर रिंग में जोड़ हैं, तो पानी वहाँ से क्यों नहीं आता?" (16 s),
+   "अब टुकड़ा जाए कैसे?" (22 s), "पर पत्थर आते जा रहे थे, तो दीवार कब तक टिकती?" (23 s). The Iron Pillar, the stadium and Tehri
+   had none before 28 s. It comes out of the first answer and is a new difficulty, never the hook asked again.
+3. **Each line is a step in getting out of trouble**, not a part of a list. "अंदर छल्ला है, बाहर छल्ला है" lists parts; "छल्ला छोड़ दो, तो छत
+   अंदर गिरे" is a step.
+
+**Choosing the angle**: ask what would break, flood, fall or fail here, and for whom. "What if Tehri dam breaks?" has 25M views on
+YouTube; our "where did the river go?" on the same dam had 203 plays. A topic with nothing at stake (a scale's fine marks, a
+milk plant's steps) needs an angle where something can go wrong, or it is not picked. The danger is true and sourced, never gore,
+never a scare about a real place without a source.
+
 ## The first ten seconds (owner, 2026-12-21)
 On 25 Shorts 46% swiped away in the first second, and 38% of the rest left between 4 and 10 s, steepest at 5-6 s,
 the worst of our channels. The story editor writes `first_ten` in `story.json` (frame0, oddity, question,
@@ -53,7 +72,8 @@ answered_at, beat2, at_6s, flash_from, promise, on_screen); code and QA hold the
   ("पर असली चाल आख़िर में है", "सबसे अजीब हिस्सा अभी बाकी है"), worded fresh for each Short and never repeated
   from recent ones. The payoff must keep it.
 - **Something unfinished on screen through 6 s** (`first_ten.on_screen`): a gauge filling, a gap that has not
-  closed, a part still hidden under a "?".
+  closed, a part still missing. Never a drawn "?" (owner, 2026-12-27: it floated over the dam, the temple and the
+  stadium; code refuses it).
 - **how_it_works**: frame 0 the machine's strangest moment at full scale (the pillar going under the Narmada); beat
   2 the what-if or the part that should fail, on that machine.
 - **famous_inside**: frame 0 the famous place looking impossible (the Haji Ali path under the sea); beat 2 makes it
@@ -78,6 +98,8 @@ answered_at, beat2, at_6s, flash_from, promise, on_screen); code and QA hold the
   camera moves.**
 - Something changes on screen every 2–3 s (a part moves, opens, arrives), so a flowing shot never stands still.
 - Realistic daylight, soft shadows, real materials; no neon, no dark void, no floating labels or cards.
+- **The thing fills the frame**: it is at least half the frame's height, and the sky at most a quarter of it. The camera looks
+  slightly down, so water, ground or the cut earth fills the rest (`prompts/director.md` "A full, readable frame").
 - **No captions** and **no music**: the voice and the machine's own sounds (clanks, valves, water, air).
 
 ## The line people pass on (owner, 2026-12-25)

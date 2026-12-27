@@ -28,6 +28,16 @@ Repeated in: v-20261202-71 (ISRO rocket, 55 analytics views, small sample): line
 Also v-20261205-71 (how_it_works, sugarcane harvester, 325 views, stayed 66.5%, the channel's best): the hook is split over two lines and the question "…साफ़ कटे टुकड़े गिरते हैं। कैसे?" only lands at ~7 s (beat `trolley`, 4.1–7.7 s); 20.9% left at 5.25 s (1.03 → 0.82), the video's biggest drop. The question belongs in line 1; line 2 never ends on "कैसे?" / "क्यों?".
 Repeated after this lesson in: v-20261206-71 (why_shaped, Howrah Bridge, 1,379 views, stayed 48.9%): line 2 "नीचे नदी में एक भी खंभा नहीं, फिर इसे थामे कौन है?" (4.0–7.4 s) asks the question over the river under the deck; 15.0% left at 5.37 s (1.07 → 0.92). v-20261207-71 (how_it_works, Narmada sinking well, 1,727 views): line 2 "बुलेट ट्रेन का पुल, ऐसे खोखले कुओं पर क्यों खड़ा है?" (4.0–7.2 s) over a pale bridge flyover (5 s still), the well out of frame; 17.4% left at 5.13 s (1.07 → 0.89). Held where line 2's question sat on a close of the part changing: v-20261208-71 (escalator) "पर ये सपाट प्लेट, अपने आप सीढ़ी कैसे बन जाती है?" lost under 15% in 4–8 s.
 
+## 3b. A Short shows what breaks by 10 s and meets a second problem by 25 s; it never lists parts (Kaise Chalta Hai)
+Seen in (Facebook, 21-26 Dec): v-20261224-71 (stadium roof, 234 plays): 73% still there at 10 s, then "अंदर छल्ला, बाहर छल्ला"
+lists parts from 12 to 27 s and the average watch is 8.4 s. v-20261221-72 (Iron Pillar, 203 plays, 37% at 10 s): beat 3 leaves the pillar for a
+lab bench and a percentage. v-20261223-71 (Jantar Mantar, 231 plays, 46%): a scale's fine marks, nothing at stake. v-20261223-72 (Tehri,
+203 plays, 56%): the building steps in order, the first new problem at 30 s.
+Against: v-20261225-72 (Chenab, 58,223 plays, 75%) and v-20261221-71 (Kolkata Metro, 48,814 plays, 64%): the fall and the flood at 4 s, a
+second problem at 22 and 16 s.
+Fix: the recipe's "What breaks, then what still doesn't fit"; code checks the three marked moments. The stuck Reels had only about 200
+plays each, so their percentages are rough.
+
 ## 4. The first frame names the subject (general)
 Seen in: channel #1's first month, 55–76% swiped away when the title and first second held the subject back.
 Fix: the title and the first spoken sentence name who or what the video is about.

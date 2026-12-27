@@ -368,10 +368,35 @@ def test_opening_spares_older_long_and_other_channels(monkeypatch) -> None:
     assert craft.opening_problems(_opening_tl(**bad), {}) == []
 
 
-def test_opening_is_on_for_the_two_new_channels_only() -> None:
+def test_opening_is_on_for_three_channels() -> None:
     from generator import pack
-    on = {c: bool(pack.load(c).get("opening")) for c in ("body-opened-up", "how-your-house-works", "kaise-chalta-hai")}
-    assert on == {"body-opened-up": True, "how-your-house-works": True, "kaise-chalta-hai": False}
+    on = {c: bool(pack.load(c).get("opening")) for c in ("body-opened-up", "how-your-house-works", "kaise-chalta-hai", "geography-maps-geopolitical-mysteries")}
+    assert on == {"body-opened-up": True, "how-your-house-works": True, "kaise-chalta-hai": True, "geography-maps-geopolitical-mysteries": False}
+
+
+def test_harm_comes_early_and_a_second_problem_follows() -> None:
+    rule = {**RULE, "harmBy": 10, "turn": [11, 25]}
+    out = craft.opening_problems(_opening_tl(), rule)          # its harm is at 11.3 s and nothing turns
+    assert len(out) == 2 and "first shown at 11.3 s" in out[0] and "no second problem" in out[1]
+    tl = _opening_tl()
+    tl["beats"][1]["params"]["moments"][0]["harm"] = True
+    tl["beats"][2]["params"]["moments"][0]["turn"] = True
+    assert craft.opening_problems(tl, rule) == []
+    tl["beats"][0]["params"]["place"] = ["flash: the arch falling", "the gorge"]
+    assert craft.opening_problems(tl, rule) == []              # a flash-forward is not a second place
+    tl["beats"][0]["params"]["place"] = ["the gorge", "a lab"]
+    assert "lists several places" in craft.opening_problems(tl, rule)[0]
+
+
+def test_no_floating_question_mark(tmp_path) -> None:
+    rule = {**RULE, "floatingMarks": False}
+    (tmp_path / "Hook.tsx").write_text("const a = ok ? 1 : 2; <Gap at={[0, 1, 2]} />", encoding="utf-8")
+    assert craft.floating_mark_problems(_opening_tl(), rule, tmp_path) == []
+    for code in ("<QuestionMark at={p} k={1} />", 'g.fillText("?", 1, 2)', "<Query at={p} />"):
+        (tmp_path / "Hook.tsx").write_text(code, encoding="utf-8")
+        assert "Hook.tsx" in craft.floating_mark_problems(_opening_tl(), rule, tmp_path)[0]
+    assert craft.floating_mark_problems(_opening_tl(), RULE, tmp_path) == []
+    assert craft.floating_mark_problems(_opening_tl(vid="v-20261226-81"), rule, tmp_path) == []
 
 
 def test_stage_names_and_flags_pass_the_number_check() -> None:

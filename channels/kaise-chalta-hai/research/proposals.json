@@ -104,6 +104,26 @@
       "priority": "normal",
       "adoptedAt": "2026-12-21",
       "note": "generator/topics.py prune_file: topics no live format can tell go to research/off-mix-topics.json before the cap, and come back when their format reopens (research's own parked-topics.json is never touched)"
+    },
+    {
+      "id": "kch-nature-kit",
+      "date": "2026-12-27",
+      "area": "look",
+      "route": "adopt",
+      "priority": "high",
+      "status": "proposed",
+      "title": "Finish the daylight kit's nature pieces: river, rock, cut earth, splash, inrush, debris",
+      "change": "Owner, 2026-12-27: this one is the improver's. The draft is channels/kaise-chalta-hai/style-study/nature-draft.tsx.txt (written, never compiled, type-checked or drawn). Move it to remotion/src/three/daylight/nature.tsx, run tsc, compile its shaders, then draw one test still per piece under software GL and compare with the study: rolling water with soft foam (no streaks), calm rock (no contour stripes), quiet soil layers behind a machine, a splash and an inrush that read as water, broken chunks that fall and settle. Pure function of t, no useFrame, at most about 4 noise octaves. Then add its row to daylight/README.md, and in prompts/director.md replace 'Until daylight/nature.tsx exists' with the piece names. Delete the draft once it is in.",
+      "evidence": [
+        "channels/kaise-chalta-hai/style-study/2026-12-27-what-breaks.md",
+        "contact sheets of v-20261221-71 (cut soil like camouflage, drops as balls) and v-20261223-72 (water as scratch lines, striped rock)",
+        "the 11.0M-view bridge pillar Short stays on one convincing river for 91 s"
+      ],
+      "expectedEffect": "Big structures against nature are this channel's hits; their water, rock and soil stop looking like patterns, and failures (a flood, a collapse) can be shown physically.",
+      "confidence": "medium",
+      "effort": "M",
+      "risk": "software-GL render time: keep the shaders modest and time one still",
+      "metric": "fbHold10"
     }
   ]
 }
