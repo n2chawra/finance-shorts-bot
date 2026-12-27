@@ -565,6 +565,12 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `lever` 0..1; `see`), `TYPEBAR`, `typebarPoint(name, {carriageX})` (strike, basket, felt, keyboard, platen, carriage, paper, lever,
    jam, ribbon, top), `typebarTip(i, swing)`. Glyphs are outline shapes from three's Helvetiker font; no figure lives in the file.
    Not in `index.ts`: import the file.
+   Added 2026-12-27 (additive): `Whiffletree` (the Selectric's mechanical digital-to-analog converter, world units, x-y plane facing
+   +z: a latch per code bit at the bottom hooked onto a cycle bail, a cascade of levers each joining the last lever's summing pin to the
+   next input rod with its pin cut at weight / running weight, the output link up to a pulley that turns by the weighted sum and pays out
+   a tape; `weights` (e.g. tilt [1, 2], rotate [1, 2, 2, -5]; a negative weight subtracts: its latch sits to the right and a rocker pushes its rod up), `code` 0/1 per latch (hooked latches glow), `bail` 0..1, `lit`, `outLit`,
+   `tape`, `frame`, `hit`/`f`), `WHIFF` (layout), `whiffLayout(weights)`, `whiffSum(weights, pull)` (-1..1 of the travel, over the weights' sizes), `whiffPoint(name, weights,
+   pull)` ("pulley", "out", "latch:i", "lever:k").
 
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress

@@ -1077,3 +1077,185 @@ export const TypebarMachine: React.FC<TypebarMachineProps> = ({
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------------------------------------------
+// the whiffletree (added 2026-12-27 for v-20261227-22, additive: nothing above changed)
+
+/** The whiffletree's layout (world units, its own frame: the x-y plane facing +z, the latches at the bottom, the output
+ * pulley at the top right). `gap` between input rods, `rise` between levers, `travel` a hooked latch's drop. */
+export const WHIFF = { gap: 0.5, rise: 0.42, travel: 0.16, latchY: -0.55, pulleyR: 0.2, colors: { steel: "#b9bec5", lit: "#ffb340", latch: "#7d838b" } } as const;
+
+/** Where each lever's pieces sit for `weights` (one per input, left to right): the input rods' x, each lever's height,
+ * the summing points' x (node k = the output of lever k; node 0 = input 0), the output's x and the pulley's centre. */
+export function whiffLayout(weights: readonly number[]): { xs: number[]; ys: number[]; nodes: number[]; outX: number; pulley: V3 } {
+  const n = Math.max(2, weights.length);
+  const xs = Array.from({ length: n }, (_, i) => i * WHIFF.gap);
+  const ys = Array.from({ length: n }, (_, k) => k * WHIFF.rise);
+  const nodes = [xs[0]!];
+  let W = Math.max(1e-6, Math.abs(weights[0] ?? 1));
+  for (let k = 1; k < n; k++) {
+    const w = Math.max(1e-6, Math.abs(weights[k] ?? 1));
+    W += w;
+    nodes.push(nodes[k - 1]! + (w / W) * (xs[k]! - nodes[k - 1]!));
+  }
+  const outX = nodes[n - 1]!;
+  return { xs, ys, nodes, outX, pulley: [outX + WHIFF.pulleyR, ys[n - 1]! + 0.55, 0] };
+}
+
+/** Each input rod's drop (world units, down positive): a negative weight's latch works the other way, its rod rising
+ * as its latch is pulled (the lever then subtracts). */
+function whiffDrops(weights: readonly number[], pull: readonly number[]): number[] {
+  return weights.map((w, i) => (w < 0 ? -1 : 1) * WHIFF.travel * c01(pull[i] ?? 0));
+}
+/** The summing pins' drops down the cascade (node 0 = input 0), lever ratios by the weights' sizes. */
+function whiffNodes(weights: readonly number[], d: number[]): number[] {
+  const D: number[] = [d[0] ?? 0];
+  let W = Math.abs(weights[0] ?? 1);
+  for (let k = 1; k < weights.length; k++) { const w = Math.abs(weights[k] ?? 1); W += w; D.push(D[k - 1]! + (w / W) * ((d[k] ?? 0) - D[k - 1]!)); }
+  return D;
+}
+
+/** The whiffletree's output, -1..1 of the travel (the weighted sum over the sum of the weights' sizes; negative weights
+ * subtract): the weighted sum of the inputs' pulls (code[i] * bail, or `pull` given directly). */
+export function whiffSum(weights: readonly number[], pull: readonly number[]): number {
+  let s = 0, W = 0;
+  weights.forEach((w, i) => { s += w * c01(pull[i] ?? 0); W += Math.abs(w); });
+  return W > 0 ? s / W : 0;
+}
+
+/** Named points of a whiffletree in its own frame (add the group's position and scale): "pulley" (the output pulley's
+ * centre), "out" (the top of the output link), "latch:i" (input i's latch), "lever:k" (lever k's summing pin). */
+export function whiffPoint(name: string, weights: readonly number[], pull: readonly number[] = []): V3 {
+  const L = whiffLayout(weights);
+  const d = whiffDrops(weights, pull);
+  const D = whiffNodes(weights, d);
+  if (name === "pulley") return L.pulley;
+  if (name === "out") return [L.outX, L.ys[L.ys.length - 1]! + 0.55, 0];
+  const [kind, idx] = name.split(":");
+  const i = Math.max(0, Math.min(L.xs.length - 1, Number(idx) || 0));
+  if (kind === "latch") return [L.xs[i]! + ((weights[i] ?? 1) < 0 ? 0.28 : 0), WHIFF.latchY - Math.abs(d[i] ?? 0), 0];
+  if (kind === "lever") return [L.nodes[i]!, L.ys[i]! - D[i]!, 0];
+  return [L.outX / 2, L.ys[L.ys.length - 1]! / 2, 0];
+}
+
+export type WhiffletreeProps = Group & {
+  /** each input's weight, left to right (the lever ratios are cut so the output is their weighted sum; a negative weight
+   * subtracts: its latch works through a rocker that pushes its rod up) */
+  weights?: number[];
+  /** which latches are hooked onto the bail: 0..1 per input (a hooked latch glows) */
+  code?: number[];
+  /** 0..1 the cycle bail pulls down; the hooked latches go with it, the others stay */
+  bail?: number;
+  /** 0..1 the levers glow along the path of the pull (the output may move up as well as down) */
+  lit?: number;
+  /** 0..1 the output pulley and its tape glow */
+  outLit?: number;
+  /** how far the output tape runs off the pulley toward -x (world units) */
+  tape?: number;
+  /** draw the slotted back plate and the frame */
+  frame?: boolean;
+  hit?: number | number[];
+  f?: number;
+};
+
+/** A whiffletree linkage, the Selectric's mechanical digital-to-analog converter: a latch per code bit at the bottom,
+ * hooked onto a cycle bail that pulls down; a cascade of levers, each joining the last lever's summing pin to the next
+ * input rod, its pin cut at weight / running weight so the output is the weighted sum; the output link up to a pulley
+ * that turns by the sum and pays out a steel tape. World units, x-y plane, facing +z. */
+export const Whiffletree: React.FC<WhiffletreeProps> = ({ weights = [1, 2], code = [], bail = 0, lit = 0, outLit = 0, tape = 1.2, frame = true, hit, f = 0, ...g }) => {
+  const L = whiffLayout(weights);
+  const n = L.xs.length;
+  const pull = L.xs.map((_, i) => c01(code[i] ?? 0) * c01(bail));
+  const d = whiffDrops(weights, pull);
+  const D = whiffNodes(weights, d);
+  const pk = 1 + 0.02 * punch(f, hit);
+  const lq = q(lit), oq = q(outLit);
+  const steelM = steel(WHIFF.colors.steel);
+  const leverM = lq > 0.04 ? mat("white", "#d9b98a", { metalness: 0.7, roughness: 0.3, emissive: WHIFF.colors.lit, emissiveIntensity: Math.round(lq * 10) / 10 * 0.9 }) : steelM;
+  const pinM = chrome();
+  const hooked = (i: number) => c01(code[i] ?? 0) > 0.5;
+  const top = L.ys[n - 1]! + 0.55;
+  const outD = D[n - 1]!;
+  const P = L.pulley;
+  const turn = outD / WHIFF.pulleyR;
+  const tapeM = oq > 0.04 ? glow(WHIFF.colors.lit, Math.round((0.5 + 0.5 * oq) * 10) / 10) : steel("#c9cdd3");
+  const bailY = WHIFF.latchY - 0.16 - WHIFF.travel * c01(bail);
+  const pin = (x: number, y: number, r = 0.035) => (
+    <mesh position={[x, y, 0.03]} rotation-x={Math.PI / 2} material={pinM} castShadow><cylinderGeometry args={[r, r, 0.12, 14]} /></mesh>
+  );
+  const lever = (x0: number, y0: number, x1: number, y1: number, key: string) => {
+    const len = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0);
+    return (
+      <mesh key={key} position={[(x0 + x1) / 2, (y0 + y1) / 2, 0]} rotation-z={a} material={leverM} castShadow receiveShadow>
+        <BevelGeometry args={[len + 0.1, 0.075, 0.045]} radius={0.012} />
+      </mesh>
+    );
+  };
+  return (
+    <group {...g}>
+      <group scale={pk}>
+        {frame && (
+          <group position={[(L.xs[n - 1]! + P[0]) / 2, (WHIFF.latchY + top) / 2 - 0.05, -0.09]}>
+            <mesh material={paintedMetal("#3c4148")} receiveShadow><BevelGeometry args={[L.xs[n - 1]! + 1.1, top - WHIFF.latchY + 0.75, 0.04]} radius={0.01} /></mesh>
+            {L.xs.map((x, i) => (
+              <mesh key={i} position={[x - (L.xs[n - 1]! + P[0]) / 2, -0.05, 0.022]} material={plastic("#16171a")}><boxGeometry args={[0.07, top - WHIFF.latchY - 0.2, 0.005]} /></mesh>
+            ))}
+          </group>
+        )}
+        {/* the cycle bail under the latches */}
+        <mesh position={[(L.xs[n - 1]!) / 2 + 0.14, bailY, 0.02]} rotation-z={Math.PI / 2} material={steel("#9aa0a7")} castShadow>
+          <cylinderGeometry args={[0.035, 0.035, L.xs[n - 1]! + 0.85, 14]} />
+        </mesh>
+        {/* input rods with their latches; a hooked latch rides the bail down and glows */}
+        {L.xs.map((x, i) => {
+          const endY = (i === 0 ? L.ys[1]! : L.ys[i]!) - d[i]!;
+          const latchM = hooked(i) ? glow(WHIFF.colors.lit, 0.95) : steel(WHIFF.colors.latch);
+          const neg = (weights[i] ?? 1) < 0;
+          const drop = Math.abs(d[i]!);
+          // a negative input: the latch sits to the right and a rocker turns its pull into a push up the rod
+          const lx = neg ? x + 0.28 : x;
+          const ly = WHIFF.latchY - drop;
+          const rodBottom = neg ? WHIFF.latchY + 0.1 + drop : ly;
+          return (
+            <group key={i}>
+              <Seg a={[x, rodBottom, 0]} b={[x, endY, 0]} r={0.022} material={steelM} />
+              {neg && (
+                <group>
+                  <Seg a={[x, WHIFF.latchY + 0.1 + drop, 0.04]} b={[lx, WHIFF.latchY + 0.1 - drop, 0.04]} r={0.02} material={leverM} />
+                  {pin(x + 0.14, WHIFF.latchY + 0.1, 0.03)}
+                  <Seg a={[lx, WHIFF.latchY + 0.1 - drop, 0]} b={[lx, ly, 0]} r={0.018} material={steelM} />
+                </group>
+              )}
+              <mesh position={[lx, ly - 0.05, 0.02]} material={latchM} castShadow><BevelGeometry args={[0.13, 0.14, 0.07]} radius={0.015} /></mesh>
+              <mesh position={[lx + (hooked(i) ? 0.02 : 0.08), ly - 0.12, 0.02]} material={latchM}><BevelGeometry args={[0.1, 0.04, 0.06]} radius={0.01} /></mesh>
+            </group>
+          );
+        })}
+        {/* the cascade: lever k joins node k-1 (raised by a link from lever k-1, or input 0's rod) and input k */}
+        {Array.from({ length: n - 1 }, (_, j) => {
+          const k = j + 1;
+          const yk = L.ys[k]!;
+          const xl = L.nodes[k - 1]!, xr = L.xs[k]!;
+          const yl = yk - D[k - 1]!, yr = yk - d[k]!;
+          const link = k >= 2 ? <Seg a={[xl, L.ys[k - 1]! - D[k - 1]!, 0.05]} b={[xl, yl, 0.05]} r={0.02} material={steelM} /> : null;
+          return (
+            <group key={k}>
+              {lever(xl, yl, xr, yr, `l${k}`)}
+              {link}
+              {pin(xl, yl)}{pin(xr, yr)}
+              {pin(L.nodes[k]!, yk - D[k]!, 0.045)}
+            </group>
+          );
+        })}
+        {/* the output link up to the pulley, the pulley turning by the sum, the tape paying out toward -x */}
+        <Seg a={[L.outX, L.ys[n - 1]! - outD, 0.05]} b={[L.outX, top - 0.02, 0.05]} r={0.022} material={oq > 0.04 ? tapeM : steelM} />
+        <group position={P} rotation-z={turn}>
+          <mesh rotation-x={Math.PI / 2} material={brushedAluminium("#c4c8ce")} castShadow><cylinderGeometry args={[WHIFF.pulleyR, WHIFF.pulleyR, 0.08, 36]} /></mesh>
+          <mesh position={[0, 0, 0.045]} rotation-x={Math.PI / 2} material={pinM}><cylinderGeometry args={[0.05, 0.05, 0.03, 16]} /></mesh>
+          <mesh position={[0, WHIFF.pulleyR * 0.62, 0.045]} material={oq > 0.04 ? glow(WHIFF.colors.lit, 1) : plastic("#b8322a", true)}><boxGeometry args={[0.04, WHIFF.pulleyR * 0.7, 0.01]} /></mesh>
+        </group>
+        <mesh position={[P[0] - tape / 2, P[1] + WHIFF.pulleyR, 0]} material={tapeM}><boxGeometry args={[tape, 0.012, 0.06]} /></mesh>
+      </group>
+    </group>
+  );
+};
