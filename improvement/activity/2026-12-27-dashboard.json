@@ -1,0 +1,29 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-27",
+  "startedAt": "2026-12-27T16:31:44Z",
+  "finishedAt": "2026-12-27T16:43:14Z",
+  "summary": "Bug hunt on all five live channels: everything passed. Fixed the new Reel reviewer page's subtitle, which was cut off on a desktop.",
+  "decision": "acted",
+  "why": "tsc, lint, build and 152 smoke tests passed; 150 page loads across 5 channels clean. One visible bug on today's new page.",
+  "findings": [
+    {
+      "title": "Reel reviewer subtitle cut off at 1440 px",
+      "detail": "Fixed with a shorter line and a smoke test."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Reel reviewer subtitle reads in full",
+      "detail": "Shorter description on one line; new desktop smoke test.",
+      "branch": "agent/dashboard/2026-12-27"
+    }
+  ],
+  "nextCheck": "2026-12-28",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/dashboard/2026-12-27.md"
+    }
+  ]
+}
