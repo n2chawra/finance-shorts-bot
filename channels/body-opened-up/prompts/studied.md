@@ -10,7 +10,7 @@ The director uses a rule with `Our kit` on every beat whose line matches its `wh
 
 ## Rules (most-seen first)
 
-- **R-cross-section-reveal** (3d, seen in 1 study): when When highlighting internal organ structures: Fade or clip outer shell geometry over 0.5s to display inner cavity and fluid pathways.. Our kit: XrayReveal, XRayShell, transition fade
+- **R-cross-section-reveal** (3d, seen in 1 study): when When highlighting internal organ structures: Fade or clip outer shell geometry over 0.5s to display inner cavity and fluid pathways.. Build first: A 3d piece in remotion/src/three/ that does "3D Anatomical Cross Section Reveal": Fade or clip outer shell geometry over 0.5s to display inner cavity and fluid pathways.
 - **R-fluid-pathway-simulation** (3d, seen in 1 study): when When visualizing body fluid flow: Animate self-illuminating fluid mesh moving down skeletal tracks smoothly over 3 seconds.. Our kit: FluidPath
 - **R-doodle-diagram-shift** (character, seen in 1 study): when When highlighting cell-level microscopic action: Switch art style from full color to black and white line art with quick sound effects.. Our kit: SketchShift
 - **R-live-sketch-cutaway** (character, seen in 1 study): when When dialogue presents an internal monologue or dialogue between organs: Cut from creator to creator wearing props (yellow glasses) speaking in exaggerated voice.. Build first: A character piece in remotion/src/three/ that does "Live Roleplay Character Cutaway": Cut from creator to creator wearing props (yellow glasses) speaking in exaggerated voice.
