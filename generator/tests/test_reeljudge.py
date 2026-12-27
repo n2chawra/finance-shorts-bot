@@ -93,3 +93,17 @@ def test_a_page_with_few_reels_tries_every_kind_in_turn() -> None:
 def test_a_winning_kind_scores_above_a_losing_one() -> None:
     parts = {i: rj.part({"id": i}, {**CTX, "kf": {"assign": CTX["kf"]["assign"]}}) for i in "abc"}
     assert parts["a"] > 0 > parts["c"] > parts["b"]
+
+
+def test_the_reviewers_scores_are_kept_and_frozen_once_told() -> None:
+    def log(reviews, before=(), entries=(), rows=(), today="2026-12-27"):
+        return {x["feedId"]: x for x in rj.review_log({"reviews": reviews}, list(before), list(entries), list(rows), {"a": "A"}, today)}
+    first = log({"a": {"score": 5, "why": "w", "day": "2026-12-25"}})
+    again = log({"a": {"score": 8, "why": "w", "day": "2026-12-26"}}, first.values())
+    assert (again["a"]["score"], again["a"]["was"], again["a"]["title"]) == (8, {"score": 5, "day": "2026-12-25"}, "A")
+    made = [{"id": "v-1", "title": "T", "created_at": "2026-12-26T15:00:00+00:00", "topic": {"feed_id": "a"}}]
+    out = log({}, again.values(), made, [{"id": "v-1", "kind": "k", "verdict": "stuck", "plays": 200, "postedAt": "x"}])["a"]
+    assert (out["score"], out["videoId"], out["verdict"], out["plays"]) == (8, "v-1", "stuck", 200)     # the agent cleared it
+    late = {"a": {"score": 1, "why": "it stuck", "day": "2026-12-27"}}
+    assert log(late, [out], made)["a"]["score"] == 8 and log(late, (), made) == {}                      # never scored in hindsight
+    assert log({}, first.values(), today="2027-02-01") == {}                                          # left the feed, never made

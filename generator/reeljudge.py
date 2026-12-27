@@ -18,7 +18,7 @@ channel.json `topics.reelJudge: true` is judged here instead, on Facebook alone:
   2 new bets. Under EXPLORE judged Reels every kind is tried in turn instead.
 - **the nightly reviewer** (`agents/reel_reviewer.md`) scores each open topic 1-10 in `topic-kinds.json` `reviews`. It
   only ranks: in the blind test of 2026-12-25 its top picks passed 5 times in 8 (5 of 14 by chance), but it put 2 real
-  winners last, so it never drops a topic.
+  winners last, so it never drops a topic. `reviewer` in the written file keeps its scores against what the Reels did.
 
 The variety rules (same format, category, duplicates) still bind; a slot is never lost: when nothing else can be told,
 a resting kind is. `metrics/reel-judge.json` is written by the Ingest workflow every 6 hours, never by an agent.
@@ -343,6 +343,58 @@ def for_state(entries: list[dict], picks: list[dict], root: Path = ROOT) -> dict
             "kinds": [{k: v for k, v in x.items() if v is not None} for x in ctx["kinds"].values()]}
 
 
+def review_log(kf: dict, before: list, entries: list[dict], rows: list[dict], titles: dict[str, str], today: str) -> list[dict]:
+    """Every score the nightly reviewer gave, kept after it clears a told topic out of topic-kinds.json, so its scores can be
+    read against what the Reels did (the dashboard's Reel reviewer page). A score stops changing once its topic is a video,
+    and one given after the video was made never counts."""
+    told = {f: e for e in entries if (f := (e.get("topic") or {}).get("feed_id"))}
+    reel, names = {x["id"]: x for x in rows}, _names(kf)
+    log = {x["feedId"]: dict(x) for x in before if isinstance(x, dict) and x.get("feedId")}
+    now = {f: x for f, x in (kf.get("reviews") or {}).items() if isinstance(x, dict) and _num(x.get("score")) is not None}
+    for f, x in now.items():
+        old, day = log.get(f) or {}, str(x.get("day") or today)
+        made = _when(told[f].get("created_at")) if f in told else None
+        if old.get("videoId") or (made and made.astimezone(IST).date().isoformat() < day):
+            continue
+        was = {"score": old["score"], "day": old["day"]} if old and old["score"] != x["score"] else old.get("was")
+        log[f] = {"feedId": f, "score": x["score"], "why": str(x.get("why") or ""), "day": day,
+                  "relativeOf": x.get("relative_of"), "was": was}
+    recent = (date.fromisoformat(today) - timedelta(days=WINDOW)).isoformat()
+    out = []
+    for f, x in log.items():
+        e = told.get(f)
+        if not e and f not in now and x["day"] < recent:
+            continue        # left the feed without becoming a video
+        v = reel.get(e.get("id")) if e else None
+        kind = kind_of(f, None, kf) if f in (kf.get("assign") or {}) else (v or {}).get("kind") or x.get("kind")
+        out.append({**x, "title": (e or {}).get("title") or titles.get(f) or x.get("title") or f, "kind": kind,
+                    "kindName": names.get(kind or "", x.get("kindName")), "videoId": e.get("id") if e else None,
+                    "postedAt": (v or {}).get("postedAt"), "plays": (v or {}).get("plays"), "verdict": (v or {}).get("verdict")})
+    return sorted(out, key=lambda x: (x["day"], x["feedId"]), reverse=True)
+
+
+def review_effect(entries: list[dict], root: Path, ctx: dict) -> list[dict]:
+    """Every open topic with the reviewer's score and its place in the order to make them, with and without the reviewer.
+    No place: another rule (category, format told last) refuses it right now."""
+    from . import run, topics
+    today, tctx = datetime.now(IST).date().isoformat(), topics.context(entries, root)
+    bare = {**ctx, "kf": {**ctx["kf"], "reviews": {}}}
+    open_ = run.open_topics(entries, root)
+    can = [t for t in open_ if run.stories_now(t, entries, root)]
+
+    def places(c: dict) -> dict[str, int]:
+        ranked = order(can, entries, c, lambda t: topics.score(t, today, {**tctx, "reel": c}))
+        return {t["id"]: i for i, t in enumerate(ranked, 1)}
+    mine, without = places(ctx), places(bare)
+    out = []
+    for t in open_:
+        x, k = _review(t, ctx), _topic_kind(t, ctx)
+        out.append({"feedId": t["id"], "title": t.get("title") or t["id"], "kindName": (ctx["kinds"].get(k) or {}).get("name") or k.replace("_", " "),
+                    "lane": lane(t, ctx), "score": _num(x.get("score")), "why": x.get("why"), "day": x.get("day"),
+                    "relativeOf": x.get("relative_of"), "place": mine.get(t["id"]), "placeWithout": without.get(t["id"])})
+    return sorted(out, key=lambda x: (x["place"] is None, x["place"] or 0, -(x["score"] or 0)))
+
+
 def build(root: Path = ROOT, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(IST).date().isoformat()
@@ -360,11 +412,15 @@ def build(root: Path = ROOT, now: datetime | None = None) -> dict:
     right = {"stuck": "flop", "moving": "normal", "breakout": "hit"}
     entries = _shorts(root)
     ctx = {"kf": kf, "kinds": {k["id"]: k for k in kinds}, "judged": len(judged), "passed": ok}
+    from . import topics
+    log = review_log(kf, (before.get("reviewer") or {}).get("log") or [], entries, rows,
+                     {t["id"]: t.get("title") for t in topics.load(root, "short") if t.get("id")}, today)
     return {"writtenAt": now.isoformat(), "phase": "explore" if len(judged) < EXPLORE else "steady",
             "judged": len(judged), "passed": ok, "hitRate": round(ok / len(judged), 2) if judged else None,
             "week": week(0), "prevWeek": week(1), "reels": rows[::-1][:40], "kinds": kinds, "lanes": lanes(entries, ctx),
             "next": [], "changes": (changes + list(before.get("changes") or []))[:20],
-            "predictions": {"measured": len(said), "right": sum(r["predicted"] == right[r["verdict"]] for r in said)}}
+            "predictions": {"measured": len(said), "right": sum(r["predicted"] == right[r["verdict"]] for r in said)},
+            "reviewer": {"choice": CHOICE, "open": [], "log": log}}
 
 
 def weekly_notice(data: dict, today: str, page: str) -> dict:
@@ -391,6 +447,7 @@ def write(root: Path = ROOT, now: datetime | None = None, page: str = "This Page
     _write(path, data)                      # the dry run below reads the new statuses from the file
     ctx = context(root)
     data["next"] = upcoming(_shorts(root), root, ctx) if ctx else []
+    data["reviewer"]["open"] = review_effect(_shorts(root), root, ctx) if ctx else []
     if before.get("writtenAt") and {**data, "writtenAt": None} == {**before, "writtenAt": None}:
         data["writtenAt"] = before["writtenAt"]      # nothing new: no commit and no database write for a timestamp
     _write(path, data)

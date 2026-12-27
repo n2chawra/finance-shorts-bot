@@ -11,6 +11,7 @@ import { AgentsSchema, FeedbackSchema, NotificationsSchema, OverviewSchema, RunS
 import { HandUploadSchema } from "./hand-uploads";
 import { CategoriesSchema } from "./categories";
 import { FacebookAllSchema, FacebookSchema } from "./facebook";
+import { ReviewerAnswerSchema } from "./reviewer";
 import { VideoStudioSchema } from "./studio-schema";
 import type { FeedbackCreate, ManualUpload, NotificationAction, Settings, VideoAction, VideoEdit } from "./schemas";
 
@@ -21,6 +22,8 @@ export const useHandUploads = () => useQuery({ queryKey: ["hand-uploads"], query
 export const useTemplates = () => useQuery({ queryKey: ["templates"], queryFn: () => getJson("/api/templates", z.array(TemplateSchema)) });
 /** Each Shorts category: published, the verdict, the mix and what is pushed next (the Categories page). */
 export const useCategories = () => useQuery({ queryKey: ["categories"], queryFn: () => getJson("/api/categories", CategoriesSchema) });
+/** The nightly Reel reviewer: its scores, what they changed and what the Reels did (the Reel reviewer page). */
+export const useReviewer = () => useQuery({ queryKey: ["reviewer"], queryFn: () => getJson("/api/reviewer", ReviewerAnswerSchema) });
 export const useRuns = () => useQuery({ queryKey: ["runs"], queryFn: () => getJson("/api/runs", z.array(RunSchema)) });
 export const useVideoStudio = (id: string) => useQuery({ queryKey: ["video-studio", id], queryFn: () => getJson(`/api/videos/${id}/studio`, VideoStudioSchema) });
 export const useSettings = () => useQuery({ queryKey: ["settings"], queryFn: () => getJson("/api/settings", SettingsSchema) });

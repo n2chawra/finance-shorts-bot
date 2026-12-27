@@ -18,6 +18,9 @@ import * as studyDb from "./study.db";
 import * as categoriesDb from "./categories.db";
 import * as categoriesSample from "./categories.sample";
 import type { Categories } from "./categories";
+import * as reviewerDb from "./reviewer.db";
+import * as reviewerSample from "./reviewer.sample";
+import type { Reviewer } from "./reviewer";
 import * as facebookDb from "./facebook.db";
 import * as facebookSample from "./facebook.sample";
 import type { Facebook, FacebookAll } from "./facebook";
@@ -57,6 +60,7 @@ export const notificationAction = async (ids: string[], action: "seen" | "resolv
 export const getNotification = async (id: string): Promise<Notification | null> => (useDb ? autoDb.getNotification(id) : autoSample.getNotification(id));
 export const decideNotification = async (id: string, decision: "approved" | "declined"): Promise<void> => (useDb ? autoDb.decideNotification(id, decision) : autoSample.decideNotification(id, decision));
 export const getAgents = async (): Promise<Agents> => (useDb ? autoDb.getAgents() : autoSample.getAgents());
+export const getReviewer = async (): Promise<Reviewer | null> => (useDb ? reviewerDb.getReviewer() : reviewerSample.getReviewer());
 export const getCategories = async (): Promise<Categories> => (useDb ? categoriesDb.getCategories() : categoriesSample.getCategories());
 
 // the Study page (owner, 2026-11-13): YouTube videos the owner links, watched by Gemini and compared with ours

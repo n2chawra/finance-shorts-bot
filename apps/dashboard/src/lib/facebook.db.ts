@@ -157,10 +157,10 @@ async function storyNamesOf(channel: string): Promise<Record<string, string>> {
   return Object.fromEntries(rows.map((r) => [r.id, shortName(r.name)]));
 }
 
-/** The Reel judge's report; its list of Reels stays in the database (egress). */
+/** The Reel judge's report; its list of Reels and the reviewer's scores (lib/reviewer.db.ts) stay in the database (egress). */
 async function judgeOf(channel: string): Promise<ReelJudge | null> {
   const [row] = await prisma.$queryRaw<{ value: unknown }[]>`
-    SELECT value - 'reels' AS value FROM "RepoDoc" WHERE key = ${docKey("reelJudge", channel)} AND jsonb_typeof(value) = 'object'`;
+    SELECT value - 'reels' - 'reviewer' AS value FROM "RepoDoc" WHERE key = ${docKey("reelJudge", channel)} AND jsonb_typeof(value) = 'object'`;
   return reelJudgeOf(row?.value);
 }
 

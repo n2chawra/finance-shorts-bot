@@ -6,7 +6,7 @@ import { SMOKE_PASSWORD } from "../playwright.config";
 const PAGES: [string, RegExp][] = [
   ["/", /Overview/], ["/queue", /Queue/], ["/calendar", /Calendar/], ["/videos", /Videos/], ["/videos/v030", /.+/],
   ["/analytics", /Analytics/], ["/study", /Study/], ["/agents", /Agents/], ["/notifications", /Notifications/],
-  ["/feedback", /Feedback/], ["/settings", /Settings/], ["/channels", /Channels/], ["/categories", /Categories/],
+  ["/feedback", /Feedback/], ["/settings", /Settings/], ["/channels", /Channels/], ["/categories", /Categories/], ["/reviewer", /Reel reviewer/],
   ["/all-facebook", /All Facebook pages/],
 ];
 
