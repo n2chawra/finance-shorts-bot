@@ -546,6 +546,26 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    the reel seat, rod +x, ~2.2 m: `bend`, `spool`, `drag`, `crank`, `dragLit`, `lineLit`, `lineTo`), `REEL`, `reelPoint(name, bend)`.
    Not in `index.ts`: import the file. Illustrations, not to scale where marked.
 
+8z9. **Selectric** — `Selectric.tsx` (2026-12-27, for v-20261227-22): centimetres × `S` = 0.1, front (keyboard) +z, stands on y = 0,
+   ~39 wide. `TypeBall` (the type element alone, centred, axis +y, printing face -z; radius 1.7 cm, 88 raised mirror-image glyphs in 4
+   bands of 22, hub, black clip lever, alignment mark, seams, detent teeth; `tilt` band 0..3 continuous, `rotate` radians, `litRow`,
+   `litChar` [row, col], `strike` 0..1 toward -z, `ghost`, `cm` (draw in cm), `light`, `hit`/`f`; world units by default, scale it up
+   for close-ups), `ballChar(row, col)`, `ballSpot(ch)`, `ballAim(ch, from)` (the tilt and rotate that bring a character to the paper),
+   `BALL`. `Selectric` (painted one-piece cover with side cheeks, `see` x-ray; 44 keys with glyph legends + function keys + space bar,
+   `pressed` 0..43 / 44 space, `press`; platen with knurled knobs, ratchet, bail with rollers, paper table and paper scale; carrier on
+   rail and print shaft, `carrierX` 0..1 (default over the next character), carrying the yoke, the ball (`tilt`, `rotate`, `litRow`,
+   `litChar`, `strike`, `ballGhost`), the ribbon cartridge and ribbon through two guides in front of the ball; tilt and rotate tapes
+   along the well to the whiffletree, `tapes` glow; inside: motor, belt, cycle shaft with cams, keylevers; paper `paperRoll` lines
+   (default `lines`), `printed` glyphs on the current line, `lines` full lines above; `color`, `hit`/`f`), `SELECTRIC`,
+   `selectricPoint(name, {carrierX, key})` (world units: ball, carrier, strike, ribbon, cartridge, keyboard, key, space, platen, paper,
+   cover, top, rail, tapes, whiffletree, motor, knob), `charCarrierX(i)`, `keyIndex(ch)`. `TypebarMachine` (black enamel manual with
+   gold lines: 40 typebars in a half-circle basket on a slotted segment, fulcrum wire, felt rest, sublevers; `swing` (i) => 0..1 or an
+   array, `jam` (the bars `TYPEBAR.jam` lock just short of the paper) + `flash`; 44 round keys `pressed`/`press`; ribbon spools and
+   vibrator; sliding carriage `carriageX` 0..1 with platen, knobs, paper (`paperRoll`, `printed`, `lines`), bail, scale and the return
+   `lever` 0..1; `see`), `TYPEBAR`, `typebarPoint(name, {carriageX})` (strike, basket, felt, keyboard, platen, carriage, paper, lever,
+   jam, ribbon, top), `typebarTip(i, swing)`. Glyphs are outline shapes from three's Helvetiker font; no figure lives in the file.
+   Not in `index.ts`: import the file.
+
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
   value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:
