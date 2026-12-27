@@ -1,0 +1,1160 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 51873,
+  "story": "why_houses_do_this",
+  "shape": "the-myth",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "lofi",
+    "key": "E",
+    "bpm": 86,
+    "look": {
+      "stage": "night",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "myth",
+  "cta": "Which pipe in your house runs along an outside wall?",
+  "feed_id": "2026-12-26-frozen-pipe",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "Pounds per square inch at which a copper pipe is likely to burst, more than",
+      "value": 4000,
+      "unit": "count",
+      "as_of": "1996-09-04",
+      "source": "University of Illinois",
+      "url": "https://www.eurekalert.org/news-releases/1012932"
+    },
+    {
+      "label": "Pounds per square inch of normal water pressure, up to about",
+      "value": 50,
+      "unit": "count",
+      "as_of": "1996-09-04",
+      "source": "University of Illinois",
+      "url": "https://www.eurekalert.org/news-releases/1012932"
+    },
+    {
+      "label": "Percent more space water takes up as ice, a little over",
+      "value": 9,
+      "unit": "percent",
+      "as_of": "2026-12",
+      "source": "Penn State",
+      "url": "https://courses.ems.psu.edu/earth111/node/842",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "share": "so whoever in your house shuts every tap tight before a freeze closes that way out.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "burst",
+    "sec": 2.6,
+    "words": "Ice *didn't* split it",
+    "tag": "Frozen pipe",
+    "angle": "myth",
+    "references": [
+      {
+        "id": "AuPO5hKdo8A",
+        "views": 413964,
+        "what": "a frozen copper pipe split open, held close"
+      }
+    ],
+    "pattern": "the reference shows the split pipe itself big; ours shows the split on the clear stretch with the ice plug visible beside it"
+  },
+  "studied_skip": "the channel has no studied rules yet",
+  "narrator": "am_fenrir",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Frozen pipes usually split where there's almost no ice.",
+      "events": {
+        "frozen": {
+          "word": "frozen"
+        },
+        "pipes": {
+          "word": "pipes"
+        },
+        "split": {
+          "word": "split"
+        },
+        "ice": {
+          "word": "ice"
+        },
+        "almost": {
+          "word": "almost"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "inside an outside wall's stud bay on a winter night: a copper pipe with a white ice plug on the left and a swelling clear stretch on the right running to the closed kitchen faucet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "bulge"
+          },
+          {
+            "at": "ice",
+            "size": "medium",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "frozen",
+            "what": "frost crackles across the white ice plug in the pipe"
+          },
+          {
+            "at": "pipes",
+            "what": "the clear stretch of copper beside the plug swells outward",
+            "acts": true
+          },
+          {
+            "at": "split",
+            "what": "a thin crack opens along the swollen copper"
+          },
+          {
+            "at": "almost",
+            "what": "the camera eases back from the crack toward the far ice plug"
+          },
+          {
+            "at": "ice",
+            "what": "an ICE tag drops on the plug, far from the ringed crack"
+          }
+        ],
+        "things": [
+          "copper pipe",
+          "ice plug",
+          "swelling bulge",
+          "stud bay",
+          "frosty siding"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "shows": "A copper pipe in a cut-open wall swells and starts to crack on the clear stretch while the white ice plug sits away to the left.",
+        "stage": "pipe"
+      }
+    },
+    {
+      "id": "swell",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "That copper keeps swelling, though the water in this pipe normally pushes at only about {fact2} pounds per square inch,",
+      "events": {
+        "copper": {
+          "word": "copper"
+        },
+        "swelling": {
+          "word": "swelling"
+        },
+        "water": {
+          "word": "water"
+        },
+        "pushes": {
+          "word": "pushes"
+        },
+        "about": {
+          "word": "about"
+        },
+        "inch": {
+          "word": "inch"
+        }
+      },
+      "params": {
+        "component": "Swell",
+        "place": [
+          "inside an outside wall's stud bay on a winter night: a copper pipe with a white ice plug on the left and a swelling clear stretch on the right running to the closed kitchen faucet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "bulge"
+          },
+          {
+            "at": "about",
+            "size": "close",
+            "on": "gauge"
+          },
+          {
+            "at": "inch",
+            "size": "medium",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "copper",
+            "what": "the bulge on the copper swells further, the crack lengthening",
+            "acts": true,
+            "harm": true
+          },
+          {
+            "at": "swelling",
+            "what": "the copper skin stretches and its shine bends round the bulge"
+          },
+          {
+            "at": "water",
+            "what": "blue water inside the clear stretch is pressed toward the faucet"
+          },
+          {
+            "at": "pushes",
+            "what": "a pressure gauge screwed on the pipe swings its level up"
+          },
+          {
+            "at": "about",
+            "what": "the gauge's plate lands on the normal figure"
+          },
+          {
+            "at": "inch",
+            "what": "the level keeps creeping up past it"
+          }
+        ],
+        "things": [
+          "swelling copper",
+          "pressure gauge",
+          "trapped water",
+          "closed faucet"
+        ],
+        "fig": {
+          "normal": "{fact2}"
+        },
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "shows": "The swelling copper keeps growing while a gauge on the pipe climbs past its normal figure.",
+        "stage": "pipe"
+      }
+    },
+    {
+      "id": "spot",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "match",
+      "say": "So what breaks it? Something that was in this pipe before the frost.",
+      "events": {
+        "breaks": {
+          "word": "breaks"
+        },
+        "pipe": {
+          "word": "pipe"
+        },
+        "before": {
+          "word": "before"
+        },
+        "frost": {
+          "word": "frost"
+        },
+        "something": {
+          "word": "Something"
+        }
+      },
+      "params": {
+        "component": "Spot",
+        "place": [
+          "inside an outside wall's stud bay on a winter night: a copper pipe with a white ice plug on the left and a swelling clear stretch on the right running to the closed kitchen faucet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pipe"
+          },
+          {
+            "at": "breaks",
+            "size": "close",
+            "on": "bulge"
+          },
+          {
+            "at": "frost",
+            "size": "medium",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "breaks",
+            "what": "a big ? drops over the bulge as the crack ticks longer"
+          },
+          {
+            "at": "pipe",
+            "what": "a ring draws round the stretch of pipe between the ice plug and the bulge"
+          },
+          {
+            "at": "before",
+            "what": "a clock on the stud spins backward and the ice plug fades for a moment, the pipe calm"
+          },
+          {
+            "at": "frost",
+            "what": "frost snaps back over the plug, the ? still hanging over the bulge"
+          },
+          {
+            "at": "something",
+            "what": "an arrow from the ? dips down into the clear water inside the pipe"
+          }
+        ],
+        "things": [
+          "ice plug",
+          "ring",
+          "stud clock",
+          "question mark",
+          "bulge"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "stage": "pipe"
+      }
+    },
+    {
+      "id": "night",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "It starts on a freezing night, in a pipe on your kitchen's outside wall.",
+      "events": {
+        "starts": {
+          "word": "starts"
+        },
+        "freezing": {
+          "word": "freezing"
+        },
+        "night": {
+          "word": "night"
+        },
+        "pipe": {
+          "word": "pipe"
+        },
+        "wall": {
+          "word": "wall"
+        }
+      },
+      "params": {
+        "component": "Night",
+        "place": [
+          "a two-story house cut open like a dollhouse on a snowy night, the kitchen's supply pipe running along its outside wall"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "house"
+          },
+          {
+            "at": "pipe",
+            "size": "medium",
+            "on": "kitchen wall"
+          },
+          {
+            "at": "wall",
+            "size": "close",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "starts",
+            "what": "snow starts falling over the cut-open house"
+          },
+          {
+            "at": "freezing",
+            "what": "a thermometer on the porch post drops into the blue"
+          },
+          {
+            "at": "night",
+            "what": "the bedroom lights click off one by one"
+          },
+          {
+            "at": "pipe",
+            "what": "the kitchen pipe in the outside wall lights up blue"
+          },
+          {
+            "at": "wall",
+            "what": "the camera dives into the wall beside the pipe"
+          }
+        ],
+        "things": [
+          "cut-open house",
+          "snow",
+          "porch thermometer",
+          "kitchen pipe",
+          "outside wall"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits"
+      }
+    },
+    {
+      "id": "freeze",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The coldest stretch freezes first, and ice takes a little over {fact3} more room than water,",
+      "events": {
+        "coldest": {
+          "word": "coldest"
+        },
+        "stretch": {
+          "word": "stretch"
+        },
+        "freezes": {
+          "word": "freezes"
+        },
+        "ice": {
+          "word": "ice"
+        },
+        "room": {
+          "word": "room"
+        },
+        "water": {
+          "word": "water"
+        },
+        "little": {
+          "word": "little"
+        }
+      },
+      "params": {
+        "component": "Freeze",
+        "place": [
+          "inside the outside wall's stud bay, the copper pipe full of flowing water beside the frosty siding"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pipe"
+          },
+          {
+            "at": "ice",
+            "size": "close",
+            "on": "ice"
+          },
+          {
+            "at": "water",
+            "size": "medium",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "coldest",
+            "what": "frost creeps in from the siding side"
+          },
+          {
+            "at": "freezes",
+            "what": "white crystals form inside the water in the coldest stretch"
+          },
+          {
+            "at": "ice",
+            "what": "a ghost outline of the water's size appears around the ice"
+          },
+          {
+            "at": "room",
+            "what": "the ice grows past the ghost outline, a tag with the percent on it"
+          },
+          {
+            "at": "water",
+            "what": "the water beside it stops flowing"
+          },
+          {
+            "at": "stretch",
+            "what": "the coldest stretch of pipe by the siding turns frosty white"
+          },
+          {
+            "at": "little",
+            "what": "the ice's edge bulges out against the dashed outline"
+          }
+        ],
+        "things": [
+          "copper pipe",
+          "ice crystals",
+          "water outline",
+          "percent tag",
+          "frosty siding"
+        ],
+        "fig": {
+          "more": "{fact3}"
+        },
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "shows": "Water in the coldest stretch of the pipe turns to white ice that grows larger than the outline of the water it came from."
+      }
+    },
+    {
+      "id": "plug",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "so it grows into a solid plug that seals the pipe.",
+      "events": {
+        "grows": {
+          "word": "grows"
+        },
+        "solid": {
+          "word": "solid"
+        },
+        "plug": {
+          "word": "plug"
+        },
+        "seals": {
+          "word": "seals"
+        },
+        "pipe": {
+          "word": "pipe"
+        }
+      },
+      "params": {
+        "component": "Plug",
+        "place": [
+          "the same stretch of copper pipe in the wall, ice filling it from wall to wall"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "ice"
+          },
+          {
+            "at": "seals",
+            "size": "close",
+            "on": "ice"
+          },
+          {
+            "at": "pipe",
+            "size": "medium",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "grows",
+            "what": "the ice thickens inward from the copper wall"
+          },
+          {
+            "at": "solid",
+            "what": "the last channel of water through the ice narrows"
+          },
+          {
+            "at": "plug",
+            "what": "the channel closes, a solid white plug"
+          },
+          {
+            "at": "seals",
+            "what": "a STOP tag clamps on the plug"
+          },
+          {
+            "at": "pipe",
+            "what": "the camera pulls back along the sealed pipe"
+          }
+        ],
+        "things": [
+          "ice plug",
+          "copper pipe",
+          "STOP tag"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits"
+      }
+    },
+    {
+      "id": "trap",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Now the water between the plug and the closed faucet has nowhere to go,",
+      "events": {
+        "water": {
+          "word": "water"
+        },
+        "plug": {
+          "word": "plug"
+        },
+        "closed": {
+          "word": "closed"
+        },
+        "faucet": {
+          "word": "faucet"
+        },
+        "nowhere": {
+          "word": "nowhere"
+        }
+      },
+      "params": {
+        "component": "Trap",
+        "place": [
+          "the pipe from the ice plug to the closed kitchen faucet under the sink, in the wall and up through the cabinet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pipe"
+          },
+          {
+            "at": "faucet",
+            "size": "medium",
+            "on": "faucet"
+          },
+          {
+            "at": "nowhere",
+            "size": "close",
+            "on": "water"
+          }
+        ],
+        "moments": [
+          {
+            "at": "water",
+            "what": "the clear stretch of water lights blue"
+          },
+          {
+            "at": "plug",
+            "what": "the ice plug hits a wall on the left"
+          },
+          {
+            "at": "closed",
+            "what": "the faucet's handle snaps shut"
+          },
+          {
+            "at": "faucet",
+            "what": "a lock closes on the faucet"
+          },
+          {
+            "at": "nowhere",
+            "what": "the blue water pulses, boxed in at both ends"
+          }
+        ],
+        "things": [
+          "ice plug",
+          "trapped water",
+          "closed faucet",
+          "sink cabinet"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits"
+      }
+    },
+    {
+      "id": "squeeze",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and the plug keeps growing toward it.",
+      "events": {
+        "plug": {
+          "word": "plug"
+        },
+        "keeps": {
+          "word": "keeps"
+        },
+        "growing": {
+          "word": "growing"
+        },
+        "toward": {
+          "word": "toward"
+        }
+      },
+      "params": {
+        "component": "Squeeze",
+        "place": [
+          "the pipe in the wall, the ice plug's front moving into the trapped water"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pipe"
+          },
+          {
+            "at": "growing",
+            "size": "close",
+            "on": "ice front"
+          }
+        ],
+        "moments": [
+          {
+            "at": "plug",
+            "what": "the ice front edges forward into the water"
+          },
+          {
+            "at": "keeps",
+            "what": "arrows of push form in the water ahead of it"
+          },
+          {
+            "at": "growing",
+            "what": "the ice slides further, the blue stretch shorter"
+          },
+          {
+            "at": "toward",
+            "what": "the push arrows point at the copper by the faucet"
+          }
+        ],
+        "things": [
+          "ice front",
+          "push arrows",
+          "trapped water"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "shows": "The ice front slides along the pipe into the trapped water and push arrows press toward the faucet end."
+      }
+    },
+    {
+      "id": "turn",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "But the ice isn't what pushes that copper apart. The water ahead of it is,",
+      "events": {
+        "ice": {
+          "word": "ice"
+        },
+        "pushes": {
+          "word": "pushes"
+        },
+        "copper": {
+          "word": "copper"
+        },
+        "apart": {
+          "word": "apart"
+        },
+        "water": {
+          "word": "water"
+        },
+        "ahead": {
+          "word": "ahead"
+        }
+      },
+      "params": {
+        "component": "Turn",
+        "place": [
+          "the pipe in the wall, the copper by the faucet starting to swell"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pipe"
+          },
+          {
+            "at": "apart",
+            "size": "close",
+            "on": "bulge"
+          },
+          {
+            "at": "water",
+            "size": "medium",
+            "on": "gauge"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ice",
+            "what": "an X stamps on the ice plug"
+          },
+          {
+            "at": "pushes",
+            "what": "arrows from the ice fade out"
+          },
+          {
+            "at": "copper",
+            "what": "the copper wall near the faucet bows outward"
+          },
+          {
+            "at": "apart",
+            "what": "the bulge glows hot red"
+          },
+          {
+            "at": "ahead",
+            "what": "push arrows in the water press out on all sides",
+            "harm": true
+          },
+          {
+            "at": "water",
+            "what": "the gauge level jumps"
+          }
+        ],
+        "things": [
+          "X stamp",
+          "bulging copper",
+          "push arrows",
+          "pressure gauge"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "shows": "The ice gets an X while the trapped water's push arrows press out on the copper by the faucet and bulge it."
+      }
+    },
+    {
+      "id": "burst",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "its pressure climbing past {fact1} pounds per square inch, until the pipe splits right here, with almost no ice.",
+      "events": {
+        "climbing": {
+          "word": "climbing"
+        },
+        "past": {
+          "word": "past"
+        },
+        "pounds": {
+          "word": "pounds"
+        },
+        "splits": {
+          "word": "splits"
+        },
+        "right": {
+          "word": "right"
+        },
+        "here": {
+          "word": "here"
+        },
+        "ice": {
+          "word": "ice"
+        },
+        "inch": {
+          "word": "inch"
+        },
+        "until": {
+          "word": "until"
+        }
+      },
+      "params": {
+        "component": "Burst",
+        "place": [
+          "the bulging copper close up, the pressure gauge beside it, the split opening"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "gauge"
+          },
+          {
+            "at": "splits",
+            "size": "medium",
+            "on": "bulge"
+          },
+          {
+            "at": "ice",
+            "size": "medium",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "climbing",
+            "what": "the gauge level shoots up toward the red mark"
+          },
+          {
+            "at": "past",
+            "what": "the level crosses the danger mark and the plate turns red with the burst figure"
+          },
+          {
+            "at": "pounds",
+            "what": "the bulge swells to its biggest"
+          },
+          {
+            "at": "splits",
+            "what": "the copper tears open in a long split with a puff of spray",
+            "acts": true,
+            "harm": true
+          },
+          {
+            "at": "here",
+            "what": "a ring draws round the split"
+          },
+          {
+            "at": "ice",
+            "what": "the camera slides back to show the ice plug far away"
+          },
+          {
+            "at": "inch",
+            "what": "the copper bulge stretches thinner, its shine bending"
+          },
+          {
+            "at": "until",
+            "what": "the crack races along the top of the bulge"
+          }
+        ],
+        "things": [
+          "pressure gauge",
+          "burst copper",
+          "split",
+          "ice plug far left"
+        ],
+        "fig": {
+          "burst": "{fact1}"
+        },
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits",
+        "shows": "The gauge on the pipe climbs past its red mark and the copper splits open on the clear stretch, away from the ice plug."
+      }
+    },
+    {
+      "id": "drip",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "A dripping faucet lets that water out before the pressure builds,",
+      "events": {
+        "dripping": {
+          "word": "dripping"
+        },
+        "faucet": {
+          "word": "faucet"
+        },
+        "water": {
+          "word": "water"
+        },
+        "out": {
+          "word": "out"
+        },
+        "pressure": {
+          "word": "pressure"
+        },
+        "builds": {
+          "word": "builds"
+        }
+      },
+      "params": {
+        "component": "Drip",
+        "place": [
+          "the same copper pipe in the outside wall running up through the sink cabinet to the kitchen faucet, the faucet open a crack and dripping into the sink"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "faucet"
+          },
+          {
+            "at": "water",
+            "size": "close",
+            "on": "pipe"
+          },
+          {
+            "at": "builds",
+            "size": "wide",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dripping",
+            "what": "a drop falls from the faucet spout into the sink",
+            "acts": true
+          },
+          {
+            "at": "faucet",
+            "what": "the faucet handle sits open a crack, a thin line of drops"
+          },
+          {
+            "at": "water",
+            "what": "the blue water in the stretch ahead of the ice slides toward the faucet as the plug grows"
+          },
+          {
+            "at": "out",
+            "what": "drops leave the spout one after another"
+          },
+          {
+            "at": "pressure",
+            "what": "the gauge on the pipe stays low on its normal plate"
+          },
+          {
+            "at": "builds",
+            "what": "the camera pulls back: the copper stays round and whole beside the ice plug"
+          }
+        ],
+        "things": [
+          "dripping faucet",
+          "sink",
+          "pressure gauge",
+          "ice plug",
+          "round copper"
+        ],
+        "fig": {
+          "normal": "{fact2}"
+        },
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits Dripping faucet (University of Illinois): a faucet that leaks when water pressure rises relieves the pressure well before it reaches the critical point.",
+        "shows": "The kitchen faucet drips while the ice plug grows, the gauge stays on its normal plate and the copper stays whole."
+      }
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "so whoever in your house shuts every tap tight before a freeze closes that way out.",
+      "events": {
+        "whoever": {
+          "word": "whoever"
+        },
+        "house": {
+          "word": "house"
+        },
+        "shuts": {
+          "word": "shuts"
+        },
+        "tight": {
+          "word": "tight"
+        },
+        "freeze": {
+          "word": "freeze"
+        },
+        "out": {
+          "word": "out"
+        }
+      },
+      "params": {
+        "component": "Share",
+        "place": [
+          "the cut-open house on a freezing evening: a person at the kitchen sink twisting the faucet shut, the copper pipe in the outside wall behind the cabinet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "sink"
+          },
+          {
+            "at": "house",
+            "size": "wide",
+            "on": "house"
+          },
+          {
+            "at": "out",
+            "size": "close",
+            "on": "pipe"
+          }
+        ],
+        "moments": [
+          {
+            "at": "whoever",
+            "what": "a person at the kitchen sink reaches for the dripping faucet"
+          },
+          {
+            "at": "house",
+            "what": "the camera pulls out over the cut-open house, snow falling"
+          },
+          {
+            "at": "shuts",
+            "what": "the faucet handle twists shut, a lock snaps on it",
+            "acts": true
+          },
+          {
+            "at": "tight",
+            "what": "the last drop falls and the spout goes dry"
+          },
+          {
+            "at": "freeze",
+            "what": "frost races along the pipe in the outside wall and a white plug forms"
+          },
+          {
+            "at": "out",
+            "what": "the stretch between the plug and the faucet glows blue, boxed in at both ends"
+          }
+        ],
+        "things": [
+          "person at the sink",
+          "faucet",
+          "lock",
+          "frosty pipe",
+          "boxed-in water"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits Dripping faucet (University of Illinois): a faucet that leaks when water pressure rises relieves the pressure well before it reaches the critical point."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Which pipe in your house runs along an outside wall?",
+      "events": {
+        "pipe": {
+          "word": "pipe"
+        },
+        "house": {
+          "word": "house"
+        },
+        "runs": {
+          "word": "runs"
+        },
+        "outside": {
+          "word": "outside"
+        },
+        "wall": {
+          "word": "wall"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "inside an outside wall's stud bay on a winter night: a copper pipe with a white ice plug on the left and a swelling clear stretch on the right running to the closed kitchen faucet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "house"
+          },
+          {
+            "at": "outside",
+            "size": "medium",
+            "on": "wall"
+          },
+          {
+            "at": "wall",
+            "size": "close",
+            "on": "bulge"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pipe",
+            "what": "the pipes in the walls of a cut-open house light up"
+          },
+          {
+            "at": "house",
+            "what": "snow falls over the house"
+          },
+          {
+            "at": "runs",
+            "what": "the pipe along the outside wall glows brighter than the rest"
+          },
+          {
+            "at": "outside",
+            "what": "the camera dives to that outside wall"
+          },
+          {
+            "at": "wall",
+            "what": "the pipe in the wall starts to swell beside its ice, as the video opens"
+          }
+        ],
+        "things": [
+          "cut-open house",
+          "glowing pipes",
+          "outside wall",
+          "ice plug",
+          "swelling copper"
+        ],
+        "fig": {},
+        "ref": "University of Illinois (normal water pressure up to about 50 psi; copper pipe likely to burst at more than 4,000 psi; the burst comes from pressure in the trapped water between the ice blockage and a closed faucet, not from ice pushing on the pipe wall where it forms), Penn State (water takes a little over 9 percent more space as ice): a copper supply pipe along an outside wall, ice forms in the coldest stretch, grows into a plug, the liquid between plug and closed faucet is squeezed until the pipe bulges and splits"
+      }
+    }
+  ]
+}

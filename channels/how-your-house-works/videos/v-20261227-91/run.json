@@ -1,0 +1,215 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-27T17:48:11.938177+00:00",
+    "finishedAt": "2026-12-27T17:48:11.938177+00:00",
+    "notes": [
+      "style.palette must be one of ember, forest, mint, night, ocean, paper, plum, sky"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-27T17:48:15.626419+00:00",
+    "finishedAt": "2026-12-27T17:48:15.626419+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T17:52:12.688194+00:00",
+    "finishedAt": "2026-12-27T17:52:12.688194+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "the hook's first sentence names no famous person or company and no figure (got \"A frozen pipe usually splits open right where there's no ice at all.\"): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+      "`share` opens like one of the last 5 Shorts' lines (\"so when a\"): word it differently",
+      "note: beat 'share' opens like a line in one of the last scripts ('so when a'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T17:52:23.947886+00:00",
+    "finishedAt": "2026-12-27T17:52:23.947886+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T17:55:11.567736+00:00",
+    "finishedAt": "2026-12-27T17:55:11.567736+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 1 questions in about 58 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T17:55:20.251914+00:00",
+    "finishedAt": "2026-12-27T17:55:20.251914+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-27T17:55:55.694275+00:00",
+    "finishedAt": "2026-12-27T17:55:55.694275+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-27T17:59:45.032782+00:00",
+    "finishedAt": "2026-12-27T17:59:45.032782+00:00",
+    "notes": [
+      "Beat 'swell': 'That copper keeps swelling, though the water inside pushes at only about 50 pounds per square inch' is false. The University of Illinois release (eurekalert 1012932) gives 40-50 psi as NORMAL pressure; a pipe that is swelling is under trapped-water pressure climbing toward 4,000+ psi. Say the 50 is the normal pressure, e.g. 'That copper keeps swelling, though the water in this pipe normally pushes at only about 50 pounds per square inch,' (gauge plate labelled normal). All three facts otherwise confirmed on their pages: >4,000 psi copper burst, 40-50 psi normal, 'usually will burst in a place that has almost no ice' (UIUC, 4 Sep 1996); 'a little over 9% greater' volume (Penn State EARTH 111).",
+      "Note (fix while rewriting, not a fail on its own): the description's 'Sources: University of Illinois, Penn State (Dec 2026)' reads as if the Illinois research is from Dec 2026; it is from 1996 (e.g. 'University of Illinois (1996), Penn State')."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:00:45.295188+00:00",
+    "finishedAt": "2026-12-27T18:00:45.295188+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:00:46.455452+00:00",
+    "finishedAt": "2026-12-27T18:00:46.455452+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:01:01.073104+00:00",
+    "finishedAt": "2026-12-27T18:01:01.073104+00:00",
+    "notes": [
+      "Re-review after fix: beat 'swell' now gives 50 psi as normal pressure (UIUC release 4 Sep 1996: 'a normal 40 to 50 pounds per square inch'), consistent with the 4,000+ psi burst beat; all three facts confirmed on their pages (eurekalert 1012932; Penn State EARTH 111 'a little over 9% greater'), verify list followed, safety rules kept, disclaimer ends description. Style note: '(Sep 1996)' now sits after Penn State too, whose page is undated; 'University of Illinois (Sep 1996), Penn State' would be cleaner."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:03:05.716530+00:00",
+    "finishedAt": "2026-12-27T18:03:05.716530+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:05:34.533981+00:00",
+    "finishedAt": "2026-12-27T18:05:34.533981+00:00",
+    "notes": [
+      "Re-review of changed beats 'trap' ('...has nowhere to go') and 'turn' ('The water ahead of it is'): both still match the UIUC release (4 Sep 1996): ice growth toward the closed faucet raises pressure in the water in that part of the pipe, not ice on the walls. Moment anchors follow the new words. Earlier checks stand: all three facts confirmed, verify list followed, safety rules kept, disclaimer ends description."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:06:07.387879+00:00",
+    "finishedAt": "2026-12-27T18:06:07.387879+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-27T18:06:11.698894+00:00",
+    "finishedAt": "2026-12-27T18:08:40.366976+00:00",
+    "notes": [
+      "fingerprint: e50f083d560c7f05.15a14cb85a840d7b",
+      "1.8 s with nothing new on screen in beat 'spot' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:10:32.946435+00:00",
+    "finishedAt": "2026-12-27T18:14:19.332182+00:00",
+    "notes": [
+      "fingerprint: 69e5d39d4a9bcfc7.9afaa59726e127d4",
+      "58 s, sky/lofi (preview only)",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:56:08.178897+00:00",
+    "finishedAt": "2026-12-27T18:56:08.178897+00:00",
+    "notes": [
+      "Pipe redrawn 2.5x bigger as the hero (white ice, rime, reducing elbow, strain, leaking crack), cameras slowed to one eased move on a word, all 13 beats reworked over 6 rounds; mean 6.0, still basic: flat gauge, small faucet, night house without people"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T18:56:33.892163+00:00",
+    "finishedAt": "2026-12-27T18:59:19.187953+00:00",
+    "notes": [
+      "fingerprint: 5898dc34f6a49c6f.2962aace6ae6f24f",
+      "58 s, sky/lofi (preview only)",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-27T19:01:01.620498+00:00",
+    "finishedAt": "2026-12-27T19:01:01.620498+00:00",
+    "notes": [
+      "One kitchen pipe in a cut-open outside wall told start to finish: the bulge between ice plug and closed faucet is the biggest thing from frame 0 and keeps swelling in beat 2 under the 50 psi tag, ice plug grows and seals on its words, gauge jumps to 4,000 and the copper tears open with jets on 'splits', drip and person at the sink close it; layout, craft and audio (-1.0/-17.9 dB) clean, 58 s, disclaimer in the description, true sourced facts only.",
+      "[minor] 0:00-0:06 first_ten.frame0/on_screen ask for a big ? over the bulge and a gauge creeping past normal; the animator removed the ? (it only arrives at 0:10 in spot) and the gauge holds at 50 until the turn. The growing bulge still carries the open question.",
+      "[minor] 0:38-0:40 the gauge jumps from the blue level to full red 4,000 on 'past' instead of climbing on 'climbing'; and the gauge is a plain level tube (the kit lacks a dial gauge piece).",
+      "[minor] 0:45 the split is drawn under a red ring; the tear and jets already show it, the ring is not needed.",
+      "[minor] 0:49-0:51 share: the person's head and shoulder touch the right edge near the buttons; the house shots at 0:15 and 0:54 are small and have no people.",
+      "[minor] hook, swell, spot, turn and burst share one framing (pipe, gauge, faucet); they progress, but a different camera size or angle on one of them would help variety.",
+      "[minor] the closing question is open ('which pipe'), not a pick between two concrete choices.",
+      "fingerprint: 5898dc34f6a49c6f.2962aace6ae6f24f"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T19:01:15.971685+00:00",
+    "finishedAt": "2026-12-27T19:06:18.065729+00:00",
+    "notes": [
+      "58 s, sky/lofi, peak -1.0 dB, mean -17.9 dB",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.4 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-27T19:06:30.629670+00:00",
+    "finishedAt": "2026-12-27T19:06:30.629670+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
