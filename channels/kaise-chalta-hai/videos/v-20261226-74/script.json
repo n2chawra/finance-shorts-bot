@@ -1,0 +1,809 @@
+{
+  "template": "short_story",
+  "seed": 38461,
+  "story": "famous_inside",
+  "currency": "INR",
+  "style": {
+    "palette": "sky",
+    "genre": "acoustic",
+    "key": "A",
+    "bpm": 96,
+    "look": {
+      "stage": "field",
+      "header": "chalk",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Kya aapne kabhi itna bada jahaz paas se dekha hai?",
+  "format": "short",
+  "shape": "the-free-crane",
+  "feed_id": "2026-12-26-alang-ship-beaching",
+  "facts": [
+    {
+      "label": "Length of coast the yards stand on, in kilometres",
+      "value": 14,
+      "unit": "km",
+      "as_of": "2026-12-26",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alang_Ship_Breaking_Yard",
+      "fixed": true
+    },
+    {
+      "label": "Number of ship breaking yards",
+      "value": 183,
+      "unit": "count",
+      "as_of": "2026-12-26",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alang_Ship_Breaking_Yard",
+      "latest": true,
+      "checked": "2026-12-26"
+    },
+    {
+      "label": "Tidal range at Alang, high tide to low tide, in metres (lower end of 'of the order of 10-11 metres')",
+      "value": 10,
+      "unit": "m",
+      "as_of": "2024-02",
+      "source": "National Maritime Foundation",
+      "url": "https://maritimeindia.org/wp-content/uploads/2024/02/Rhythma-Cmde-Debesh-Lahiri-Sustainable-Ship-Recycling-in-India-GSL-CSR-Project-Mon-24.pdf",
+      "fixed": true,
+      "added_by": "story_editor v-20261226-74"
+    }
+  ],
+  "maths": [],
+  "hook_names": "अलंग",
+  "narrator": "parler:Rohit",
+  "flow": 1,
+  "share": "भावनगर वाले दोस्त से पूछिए, अलंग की रेत पर जहाज़ सूखे क्यों खड़े मिलते हैं।",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "ebb",
+    "sec": 2.5,
+    "words": "जान-बूझकर *क्यों*?",
+    "tag": "Alang",
+    "angle": "secret",
+    "who": "none",
+    "references": [
+      {
+        "id": "IiOo_2dxYLc",
+        "views": 2400000,
+        "what": "Speedy Ship Beaching Short"
+      }
+    ],
+    "pattern": "the references show the beaching clip; ours shows the tide falling away after it"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "जहाज़ डूब नहीं रहा, इसे अलंग की रेत पर दौड़ाया है।",
+      "events": {
+        "जहाज़": {
+          "word": "जहाज़"
+        },
+        "डूब": {
+          "word": "डूब"
+        },
+        "अलंग": {
+          "word": "अलंग"
+        },
+        "रेत": {
+          "word": "रेत"
+        },
+        "दौड़ाया": {
+          "word": "दौड़ाया"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "place": [
+          "flash: close on the huge rusty bow ploughing into the brown mud, a wall of mud and spray flying up",
+          "the Alang shore from the sea in afternoon haze: the ship racing in toward a beach lined with half-cut ships"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "अलंग",
+            "size": "wide"
+          },
+          {
+            "at": "दौड़ाया",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "जहाज़",
+            "what": "cut from the bow's mud spray to the whole ship racing toward the shore, its bow wave high"
+          },
+          {
+            "at": "डूब",
+            "what": "the camera skims past the hull: no tilt, no smoke, the engines pushing it on"
+          },
+          {
+            "at": "अलंग",
+            "what": "the beach ahead comes into view, a row of half-cut ships rusting on it"
+          },
+          {
+            "at": "रेत",
+            "what": "the bow reaches the shallow water, mud boiling up around it"
+          },
+          {
+            "at": "दौड़ाया",
+            "what": "the bow rides up onto the sand, the whole ship lifting"
+          }
+        ],
+        "things": [
+          "cargo ship",
+          "bow wave",
+          "Alang mud flat",
+          "half-cut ships in a row",
+          "spray and mud"
+        ],
+        "shows": "a whole cargo ship races at a beach of wrecks and rides straight up onto the sand",
+        "ref": "Wikipedia (Alang Ship Breaking Yard, citing its sources): 183 yards along 14 km of coast in Bhavnagar district; ships are beached on the mud flats at high tide and dismantled once the tide recedes; the Gulf of Khambhat has one of the highest tidal ranges in India (to be confirmed by the fact review); ships run in on their own engines (to be confirmed)"
+      }
+    },
+    {
+      "id": "climb",
+      "role": "build",
+      "say": "इंजन चलता रहता है, और इसकी नाक कीचड़ पर चढ़ती ही जाती है,",
+      "events": {
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "चलता": {
+          "word": "चलता"
+        },
+        "नाक": {
+          "word": "नाक"
+        },
+        "कीचड़": {
+          "word": "कीचड़"
+        },
+        "चढ़ती": {
+          "word": "चढ़ती"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Climb",
+        "place": "beside the ship on the Alang mud flat as its bow climbs the beach",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "नाक",
+            "size": "close"
+          },
+          {
+            "at": "चढ़ती",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "इंजन",
+            "what": "the propeller churns brown water at the stern, black smoke puffs from the funnel"
+          },
+          {
+            "at": "चलता",
+            "what": "the hull shudders and pushes on"
+          },
+          {
+            "at": "नाक",
+            "what": "close on the bow lifting as the bulbous forefoot comes out of the water"
+          },
+          {
+            "at": "कीचड़",
+            "what": "mud piles up in front of the bow like a ploughed wave"
+          },
+          {
+            "at": "चढ़ती",
+            "what": "the ship keeps sliding up the beach, the waterline falling below the bow"
+          }
+        ],
+        "things": [
+          "propeller",
+          "funnel smoke",
+          "bow",
+          "bulbous forefoot",
+          "mud wave"
+        ],
+        "shows": "engines at full push, the bow rides higher and higher up the mud",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    },
+    {
+      "id": "day",
+      "role": "promise",
+      "say": "पर इंजन सिर्फ़ आधा काम करता है। बाकी आधा?",
+      "events": {
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "सिर्फ़": {
+          "word": "सिर्फ़"
+        },
+        "आधा": {
+          "word": "आधा"
+        },
+        "काम": {
+          "word": "काम"
+        },
+        "बाकी": {
+          "word": "बाकी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Day",
+        "place": "the beach by the yard office: a tall tide gauge post in the shallows, the climbing ship behind it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "सिर्फ़",
+            "size": "close"
+          },
+          {
+            "at": "काम",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "इंजन",
+            "what": "through the window the ship stands frozen mid-climb, its funnel smoke thinning"
+          },
+          {
+            "at": "सिर्फ़",
+            "what": "a tide gauge post on the beach, its water mark low, a big ? over the empty upper half"
+          },
+          {
+            "at": "आधा",
+            "what": "the gauge post: only the lower half of its scale lit, the top half dark and unfinished"
+          },
+          {
+            "at": "काम",
+            "what": "the window's sea glints as the water outside starts to rise"
+          },
+          {
+            "at": "बाकी",
+            "what": "the long lens jumps back to the gauge: the dark upper half's painted '?' lights up yellow and the lamp below it flickers"
+          }
+        ],
+        "things": [
+          "yard office window",
+          "tide gauge post",
+          "big ? over the gauge's dark upper half",
+          "the climbing ship"
+        ],
+        "shows": "the engine has done only half the job: the gauge's upper half stays dark under a ?",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    },
+    {
+      "id": "tide",
+      "role": "build",
+      "say": "इसे दौड़ाते ही तब हैं, जब खाड़ी का पानी किनारे तक चढ़ा हो,",
+      "events": {
+        "खाड़ी": {
+          "word": "खाड़ी"
+        },
+        "दौड़ाते": {
+          "word": "दौड़ाते"
+        },
+        "चढ़ा": {
+          "word": "चढ़ा"
+        },
+        "पानी": {
+          "word": "पानी"
+        },
+        "किनारे": {
+          "word": "किनारे"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Tide",
+        "place": "the Alang mud flat from above at the highest tide of the month",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "दौड़ाते",
+            "size": "medium"
+          },
+          {
+            "at": "किनारे",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "खाड़ी",
+            "what": "the gulf's water rolls in across the brown flat"
+          },
+          {
+            "at": "दौड़ाते",
+            "what": "the waterline races up the beach, swallowing the puddles and channels"
+          },
+          {
+            "at": "चढ़ा",
+            "what": "the water climbs the hulls of the beached ships"
+          },
+          {
+            "at": "पानी",
+            "what": "foam runs between the yard plots"
+          },
+          {
+            "at": "किनारे",
+            "what": "the sea reaches the yard walls at the top of the beach"
+          }
+        ],
+        "things": [
+          "mud flat",
+          "rising tide",
+          "beached ships",
+          "yard walls",
+          "foam line"
+        ],
+        "shows": "the month's highest tide floods the whole mud flat right up to the yard walls",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    },
+    {
+      "id": "float",
+      "role": "build",
+      "say": "तो जहाज़ उसी पानी पर तैरकर, रेत पर सबसे ऊपर तक पहुँचता है।",
+      "events": {
+        "जहाज़": {
+          "word": "जहाज़"
+        },
+        "पानी": {
+          "word": "पानी"
+        },
+        "तैरकर": {
+          "word": "तैरकर"
+        },
+        "ऊपर": {
+          "word": "ऊपर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Float",
+        "place": "the flooded beach at high tide, the ship coming in over it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "तैरकर",
+            "size": "medium"
+          },
+          {
+            "at": "ऊपर",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "जहाज़",
+            "what": "the ship comes in over the flooded flat"
+          },
+          {
+            "at": "पानी",
+            "what": "the deep high-tide water carries its hull clear of the mud"
+          },
+          {
+            "at": "तैरकर",
+            "what": "it glides on, past the tide-line marks of the lower plots"
+          },
+          {
+            "at": "ऊपर",
+            "what": "its bow stops high up the beach, near the yard wall"
+          }
+        ],
+        "things": [
+          "ship",
+          "high-tide water",
+          "yard plot",
+          "yard wall"
+        ],
+        "shows": "carried on the high tide, the ship floats over the flat and stops near the top of the beach",
+        "ref": "Wikipedia (Alang Ship Breaking Yard, citing its sources): 183 yards along 14 km of coast in Bhavnagar district; ships are beached on the mud flats at high tide and dismantled once the tide recedes; the Gulf of Khambhat has one of the highest tidal ranges in India (to be confirmed by the fact review); ships run in on their own engines (to be confirmed)"
+      }
+    },
+    {
+      "id": "ebb",
+      "role": "build",
+      "say": "फिर समंदर करीब {fact3} नीचे उतरता है, जहाज़ सूखी कीचड़ पर बैठा रहता है।",
+      "events": {
+        "समंदर": {
+          "word": "समंदर"
+        },
+        "उतरता": {
+          "word": "उतरता"
+        },
+        "नीचे": {
+          "word": "नीचे"
+        },
+        "सूखी": {
+          "word": "सूखी"
+        },
+        "बैठा": {
+          "word": "बैठा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Ebb",
+        "place": "the same beach as the tide goes out, the ship left standing on the mud",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "नीचे",
+            "size": "wide"
+          },
+          {
+            "at": "बैठा",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "समंदर",
+            "what": "the water starts draining off the flat"
+          },
+          {
+            "at": "उतरता",
+            "what": "the waterline slides down the ship's hull, showing the red bottom"
+          },
+          {
+            "at": "नीचे",
+            "what": "the sea pulls back far out; a tide gauge post by the ship shows the water dropping by {fact3}"
+          },
+          {
+            "at": "सूखी",
+            "what": "the mud around the ship shines, then dries lighter"
+          },
+          {
+            "at": "बैठा",
+            "what": "the whole ship sits on the mud, upright, its keel on the ground"
+          }
+        ],
+        "things": [
+          "receding sea",
+          "ship hull",
+          "red antifouling",
+          "mud flat",
+          "tidal channels",
+          "tide gauge post with the drop marked"
+        ],
+        "shows": "the tide drains away and leaves the ship sitting upright on dry mud",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches.",
+        "fig": {
+          "range": "{fact3}"
+        },
+        "studied": "dimension-text-callout"
+      }
+    },
+    {
+      "id": "walk",
+      "role": "turn",
+      "say": "अब मज़दूर पैदल उस तक पहुँचते हैं, जहाँ कुछ घंटे पहले गहरा पानी था।",
+      "events": {
+        "मज़दूर": {
+          "word": "मज़दूर"
+        },
+        "पैदल": {
+          "word": "पैदल"
+        },
+        "घंटे": {
+          "word": "घंटे"
+        },
+        "पानी": {
+          "word": "पानी"
+        },
+        "पहुँचते": {
+          "word": "पहुँचते"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Walk",
+        "place": "the mud at the ship's side at low tide, workers walking out to it",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पैदल",
+            "size": "close"
+          },
+          {
+            "at": "पानी",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "मज़दूर",
+            "what": "a line of workers in helmets walks out across the mud with gas cylinders"
+          },
+          {
+            "at": "पैदल",
+            "what": "close on boots stepping in the mud beside the towering hull"
+          },
+          {
+            "at": "पहुँचते",
+            "what": "the leader steps out of the sun into the ship's long shadow on the mud, the gang following"
+          },
+          {
+            "at": "घंटे",
+            "what": "a clock on the yard wall spins forward a few hours"
+          },
+          {
+            "at": "पानी",
+            "what": "a ghost of the deep high-tide water flickers over the mud the workers stand on, then fades; the workers reach the hull and set down their cylinders"
+          }
+        ],
+        "things": [
+          "workers in helmets",
+          "gas cylinders",
+          "boots in mud",
+          "ship's hull"
+        ],
+        "shows": "at low tide, workers simply walk across the mud to the ship",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    },
+    {
+      "id": "cut",
+      "role": "build",
+      "say": "तो कटर इसकी प्लेटें काटते हैं, और चरखियाँ टुकड़े रेत पर खींच लेती हैं।",
+      "events": {
+        "कटर": {
+          "word": "कटर"
+        },
+        "प्लेटें": {
+          "word": "प्लेटें"
+        },
+        "चरखियाँ": {
+          "word": "चरखियाँ"
+        },
+        "टुकड़े": {
+          "word": "टुकड़े"
+        },
+        "खींच": {
+          "word": "खींच"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Cut",
+        "place": "the ship's bow being cut open on the beach, the winches at the top of the plot",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "चरखियाँ",
+            "size": "medium"
+          },
+          {
+            "at": "खींच",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "कटर",
+            "what": "gas torches flare orange on the bow plating, sparks spraying"
+          },
+          {
+            "at": "प्लेटें",
+            "what": "a big plate cut free shows the frames and decks inside the bow"
+          },
+          {
+            "at": "चरखियाँ",
+            "what": "a shore winch turns, its wire rope tightening"
+          },
+          {
+            "at": "टुकड़े",
+            "what": "a cut section of the bow breaks away"
+          },
+          {
+            "at": "खींच",
+            "what": "the rope drags the piece up the mud toward the stacks of plates"
+          }
+        ],
+        "things": [
+          "gas torches",
+          "sparks",
+          "bow plates",
+          "internal frames",
+          "shore winch",
+          "wire rope",
+          "cut piece"
+        ],
+        "shows": "torches cut the bow open and a winch drags the cut piece up the beach",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "जो ज्वार इसे अंदर लाया, वही मुफ़्त क्रेन है, जिसने इसे ज़मीन पर रख दिया।",
+      "events": {
+        "ज्वार": {
+          "word": "ज्वार"
+        },
+        "अंदर": {
+          "word": "अंदर"
+        },
+        "क्रेन": {
+          "word": "क्रेन"
+        },
+        "ज़मीन": {
+          "word": "ज़मीन"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "place": "high over the Alang shore at evening, the whole row of yards, the tide coming back in",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "क्रेन",
+            "size": "wide"
+          },
+          {
+            "at": "ज़मीन",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ज्वार",
+            "what": "the evening tide rolls back in across the flat"
+          },
+          {
+            "at": "अंदर",
+            "what": "a new ship rides in on it toward a free plot"
+          },
+          {
+            "at": "क्रेन",
+            "what": "the camera rises: ship after ship beached in a row along the shore"
+          },
+          {
+            "at": "ज़मीन",
+            "what": "the falling water slides off the new ship and its keel settles dry on the mud beside the others"
+          }
+        ],
+        "things": [
+          "evening tide",
+          "new ship arriving",
+          "row of beached ships",
+          "road sign with the coast length"
+        ],
+        "shows": "the tide brings a new ship in while the row of yards runs along the whole coast",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    },
+    {
+      "id": "share",
+      "role": "loop",
+      "say": "भावनगर वाले दोस्त से पूछिए, अलंग की रेत पर जहाज़ सूखे क्यों खड़े मिलते हैं।",
+      "events": {
+        "भावनगर": {
+          "word": "भावनगर"
+        },
+        "अलंग": {
+          "word": "अलंग"
+        },
+        "जहाज़": {
+          "word": "जहाज़"
+        },
+        "सूखे": {
+          "word": "सूखे"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Share",
+        "place": "the coastal road from Bhavnagar into Alang, a bus passing the yards and the ships beyond",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "अलंग",
+            "size": "wide"
+          },
+          {
+            "at": "सूखे",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "भावनगर",
+            "what": "a bus rolls along the road past the Bhavnagar signboard"
+          },
+          {
+            "at": "अलंग",
+            "what": "the yard gates of Alang slide by"
+          },
+          {
+            "at": "जहाज़",
+            "what": "between the gates the big ships appear on the beach"
+          },
+          {
+            "at": "सूखे",
+            "what": "the camera swings out to sea where the next ship is racing in, back into the hook"
+          }
+        ],
+        "things": [
+          "coastal road",
+          "bus",
+          "yard gates",
+          "beached ships",
+          "ship racing in"
+        ],
+        "shows": "from the road the ships stand in a row, and out at sea the next one is already coming in",
+        "ref": "Wikipedia (Alang Ship Breaking Yard): ships beached on the mud flats during high tide; as the tide recedes, labourers move onto the beach to dismantle them. Al Jazeera (15 Dec 2025): ships are driven ashore at high tide. National Maritime Foundation (Kaul and Lahiri): tidal range of the order of 10-11 m, 15-degree beach gradient; cut sections pulled by cranes and winches."
+      }
+    }
+  ]
+}

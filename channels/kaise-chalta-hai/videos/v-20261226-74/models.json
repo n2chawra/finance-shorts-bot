@@ -1,0 +1,74 @@
+{
+  "models": [
+    {
+      "name": "An old bulk carrier / cargo ship on its last voyage to Alang: long steel hull with a raked bow and bulbous bow, flat deck with hatch covers, a white accommodation block and funnel at the stern, deck cranes, anchor and hawse pipes, rust streaks and faded red antifouling below the waterline, propeller and rudder; it can be cut open at the bow to show frames, plates and decks as cutters take it apart",
+      "component": "ModelShip",
+      "kit": [
+        "remotion/src/three/daylight/alangship.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Alang",
+        "https://commons.wikimedia.org/wiki/Category:Bulk_carriers",
+        "https://en.wikipedia.org/wiki/Alang_Ship_Breaking_Yard"
+      ],
+      "parts": [
+        "raked bow with bulbous forefoot",
+        "hull plates with weld seams and rust streaks",
+        "red antifouling below the waterline and draft marks area",
+        "flat main deck with hatch covers in a row",
+        "deck cranes between the hatches",
+        "anchors in hawse pipes",
+        "forecastle with mooring bitts and windlass",
+        "accommodation block with windows and bridge wings",
+        "funnel with a band",
+        "mast and radar",
+        "propeller and rudder at the stern",
+        "handrails along the deck edge",
+        "internal frames, decks and bulkheads visible when the bow is cut open"
+      ],
+      "score": 8,
+      "problems": [
+        "the hold cutaway's side frames are a striped texture on a flat wall: model the real transverse frames (L-section ribs every ~0.8 m) with brackets at the hopper and topside tanks, and a longitudinal stiffener row on the double bottom",
+        "the cut face is a clean thin orange outline: the bow cut should be ragged, torch-cut plate edges at slightly different depths, with deck plates and frames sticking out past the shell plating",
+        "the accommodation block is a white box with a grid of flat rectangular windows: add deck setbacks per level, external stairways and railings on each deck, bridge-wing overhangs with their own windows, lifeboat davits",
+        "deck cranes are clean yellow with no wear; add rust at the pedestal base and the jib heel, and grease-dark wire on the jib",
+        "the funnel band and the mast and radar are small and plain; give the funnel a top casing with exhaust pipes and soot"
+      ]
+    },
+    {
+      "name": "Alang beach set: the wide brown mud flat of the Gulf of Khambhat shore with numbered yard plots along it, the sea's edge moving with the tide (high tide line far up the flat, low tide far out), half-cut ships beached in a row, winches and steel cables on the shore pulling cut pieces up, stacks of cut steel plates, small sheds, workers with gas cutters and the glow of cutting",
+      "component": "ModelBeach",
+      "kit": [
+        "remotion/src/three/daylight/alangbeach.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Alang",
+        "https://en.wikipedia.org/wiki/Alang_Ship_Breaking_Yard",
+        "https://en.wikipedia.org/wiki/Gulf_of_Khambhat"
+      ],
+      "parts": [
+        "gently sloping brown mud flat with wet sheen and ripple marks",
+        "sea surface whose edge moves with the tide (tide prop)",
+        "yard plot boundary walls and gates with number boards (no figures as text)",
+        "beached ships partly cut, sections missing",
+        "shore winches on concrete blocks",
+        "steel wire ropes running from winches to cut pieces",
+        "cut hull pieces lying on the flat",
+        "stacks of steel plates",
+        "tin sheds and a small crane",
+        "workers in helmets with gas cutting torches and sparks",
+        "puddles and tidal channels in the mud",
+        "distant hazy coastline"
+      ],
+      "score": 8,
+      "problems": [
+        "the browner sea is right for the silty Gulf of Khambhat, but it now has no surface: in the side view it is a flat brown-violet sheet with no ripples, and in front 3/4 and rear 3/4 it is nearly the same colour and value as the wet mud, so the water's edge (which the tide, float and ebb beats are about) is hard to read. Keep the brown, but bring back low ripples or a faint sky reflection on the water, and a lighter foam or wet line at the edge",
+        "the torch cut still has no glowing kerf: the glow is only a spot at the torch tip",
+        "the puddles and wet sheen on the flat are still white smudges with no edges or reflections (close-up 1 foreground)",
+        "the workers are still blocky figures (no gloves or goggles)"
+      ]
+    }
+  ],
+  "rounds": 4,
+  "summary": ""
+}
