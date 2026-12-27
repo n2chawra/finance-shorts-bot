@@ -1,5 +1,105 @@
 [
   {
+    "id": "film-strip-overlay",
+    "name": "Film Strip Framing",
+    "when": "when referencing classic cinema clips",
+    "how": "Apply vertical sprocket border overlay around center viewport with dynamic zoom punch.",
+    "area": "camera",
+    "from": [
+      {
+        "studyId": "cmy4bofna000rju098z64g1ly",
+        "youtubeId": "lxgxvFgoZAo",
+        "title": "Sholay mein 3 baar trigger daba, goli kyun nahi chali? #3danimation #howitworks",
+        "at": "2026-12-27T01:50:19.632Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "MacroZoomThrough",
+        "ScaleZoom",
+        "JellyStrip",
+        "Punch",
+        "camera zoom punch",
+        "transition zoom-through",
+        "fx zoom-through"
+      ],
+      "lack": null
+    }
+  },
+  {
+    "id": "probability-grid-array",
+    "name": "Multi-State Grid Array",
+    "when": "when presenting mathematical combinations",
+    "how": "Scale down cylinder asset and array into 6 identical grid items highlighting the single winning state.",
+    "area": "figure",
+    "from": [
+      {
+        "studyId": "cmy4bofna000rju098z64g1ly",
+        "youtubeId": "lxgxvFgoZAo",
+        "title": "Sholay mein 3 baar trigger daba, goli kyun nahi chali? #3danimation #howitworks",
+        "at": "2026-12-27T01:50:19.632Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "ChipGrid",
+        "Cylinder",
+        "FloorScale",
+        "LpgCylinder",
+        "PixelGrid"
+      ],
+      "lack": null
+    }
+  },
+  {
+    "id": "text-callout-line",
+    "name": "Line Callout Graphic",
+    "when": "when identifying specific hardware parts",
+    "how": "Animate thin line drawing from object point to dark rounded box with bold text.",
+    "area": "text",
+    "from": [
+      {
+        "studyId": "cmy4bofna000rju098z64g1ly",
+        "youtubeId": "lxgxvFgoZAo",
+        "title": "Sholay mein 3 baar trigger daba, goli kyun nahi chali? #3danimation #howitworks",
+        "at": "2026-12-27T01:50:19.632Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "AccentCallout",
+        "Points"
+      ],
+      "lack": null
+    }
+  },
+  {
+    "id": "xray-mechanism-cutaway",
+    "name": "X-Ray Mechanical View",
+    "when": "when explaining internal gun mechanics",
+    "how": "Fade outer mesh opacity to 20 percent white glass material while highlighting internal active parts in emissive red.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bofna000rju098z64g1ly",
+        "youtubeId": "lxgxvFgoZAo",
+        "title": "Sholay mein 3 baar trigger daba, goli kyun nahi chali? #3danimation #howitworks",
+        "at": "2026-12-27T01:50:19.632Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "CutawayReveal",
+        "AccentCallout",
+        "Scatter",
+        "XRayShell",
+        "ExplodedView",
+        "transition fade"
+      ],
+      "lack": null
+    }
+  },
+  {
     "id": "cross-section-cutaway",
     "name": "Underground cutaway pressure view",
     "when": "when explaining hidden physical forces underwater or underground",
@@ -14,8 +114,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Underground cutaway pressure view\": Transition to sliced earth diagram showing soil layers and animated force vector arrows."
+      "have": [
+        "ForceArrows",
+        "CutawayAssembly",
+        "EarthCut",
+        "CutawayLidReveal",
+        "CutawayReveal"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -34,8 +140,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A hook piece in remotion/src/three/ that does \"Catastrophic failure opening hook\": Show immediate structural collapse in first 10 seconds before introducing technical solution steps."
+      "have": [
+        "HeapCollapse",
+        "GhostSteps",
+        "MechanicalFailureImpact"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -54,8 +164,13 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A pacing piece in remotion/src/three/ that does \"Sequential engineering barrier escalation\": Present single step, show failure mode, then introduce engineered countermeasure."
+      "have": [
+        "CrashBarrier",
+        "EscStep",
+        "EscStepAt",
+        "StepBlock"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -74,8 +189,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"3D Tank Cutaway Fluid Mechanics\": Render half-transparent outer shell with opaque liquid simulation inside."
+      "have": [
+        "CutawayReveal",
+        "XRayShell",
+        "CutawayLidReveal",
+        "InternalFluidCutaway",
+        "JetFlame"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -94,8 +215,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A text piece in remotion/src/three/ that does \"HUD Metric Callout\": Animate floating rounded dark cards with colored accent text attached to model lead lines."
+      "have": [
+        "AccentCallout",
+        "ModelArm",
+        "ModelTurntable"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -114,8 +239,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Asset Shell Swap/Morph\": Use white particle glow transition to swap vehicle model texture and liquid color instantly."
+      "have": [
+        "CarShell",
+        "MisconceptionMorph",
+        "ProblemSolutionMorph",
+        "XRayShell",
+        "BankGlow"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -134,8 +265,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Exploded Mechanical Process View\": Make outer hull semi-transparent while highlighting internal components like screw conveyors and hydraulic jacks."
+      "have": [
+        "ExplodedView",
+        "Jacks",
+        "ExplodedStack3D",
+        "JackGlow",
+        "CutawayReveal"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -198,8 +335,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Force Vector Arrow Animation\": Animate opposing yellow and blue 3D arrows meeting at a central focal plane with glowing core energy."
+      "have": [
+        "ForceArrows",
+        "LiftArrow",
+        "DropArrow",
+        "EnergyArcs",
+        "FlowArrow"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -219,7 +362,11 @@
     ],
     "kit": {
       "have": [
-        "CutawayAssembly"
+        "CutawayAssembly",
+        "CutawayReveal",
+        "CrossMark",
+        "CutawayLidReveal",
+        "ExplodedAssembly"
       ],
       "lack": null
     },
@@ -284,8 +431,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Visual Vector Arrows Overlay\": Overlay pulsing directional 3D arrows to visualize physical forces or water pressure."
+      "have": [
+        "ForceArrows",
+        "FlowArrows",
+        "StrainArrows",
+        "Water",
+        "WaterBox"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -304,8 +457,15 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Narrator-Synced 3D Component Assembly\": Animate 3D parts sliding/falling into place exact to spoken verb audio cues."
+      "have": [
+        "AssemblyFlyIn",
+        "ExplodedAssembly",
+        "CutawayAssembly",
+        "ExplodedStack3D",
+        "PartsRack",
+        "moments on a spoken word"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -326,95 +486,8 @@
     "kit": {
       "have": [
         "TermPin",
+        "AccentCallout",
         "moments on a spoken word"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
-  },
-  {
-    "id": "counter-example-morph",
-    "name": "Alternative Model Comparison",
-    "when": "When addressing common misconceptions",
-    "how": "Morph primary model into alternative geometry and apply force simulation.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx4iw9q20003l309ebl372f4",
-        "youtubeId": "ift7481k4fg",
-        "title": "Why Are Railway Tracks I-Shaped Instead of Square? 🤔 (3D Animation In Hindi) #shorts",
-        "at": "2026-12-04T14:51:11.612Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "MisconceptionMorph"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
-  },
-  {
-    "id": "cross-section-highlight",
-    "name": "Color-Coded Cross Section",
-    "when": "When explaining specific mechanical parts",
-    "how": "Isolate model segment, colorize with bright solid shader while darkening surroundings.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx4iw9q20003l309ebl372f4",
-        "youtubeId": "ift7481k4fg",
-        "title": "Why Are Railway Tracks I-Shaped Instead of Square? 🤔 (3D Animation In Hindi) #shorts",
-        "at": "2026-12-04T14:51:11.612Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "SegmentSpotlight"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
-  },
-  {
-    "id": "particle-stress-visualization",
-    "name": "Pressure Particle Emitters",
-    "when": "When discussing contact forces",
-    "how": "Spawn small red sphere particles at contact point moving downwards.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmx4iw9q20003l309ebl372f4",
-        "youtubeId": "ift7481k4fg",
-        "title": "Why Are Railway Tracks I-Shaped Instead of Square? 🤔 (3D Animation In Hindi) #shorts",
-        "at": "2026-12-04T14:51:11.612Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "ContactStress"
-      ],
-      "lack": null
-    },
-    "judged": "uhb9wy"
-  },
-  {
-    "id": "internal-cutaway-reveal",
-    "name": "3D Cutaway Mechanical Reveal",
-    "when": "when explaining hidden mechanical operations",
-    "how": "Hide vehicle body parts while zooming camera into internal gear systems.",
-    "area": "camera",
-    "from": [
-      {
-        "studyId": "cmx4iu9it0001l309hq99z2ql",
-        "youtubeId": "iiKzLDfxqDM",
-        "title": "How the Steering Wheel Was Invented 😱 (3D Animation) #shorts",
-        "at": "2026-12-04T14:50:41.041Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "CutawayReveal"
       ],
       "lack": null
     },

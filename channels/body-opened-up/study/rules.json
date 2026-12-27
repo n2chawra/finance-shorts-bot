@@ -1,5 +1,53 @@
 [
   {
+    "id": "doodle-diagram-shift",
+    "name": "Hand Drawn Sketch Contrast",
+    "when": "When highlighting cell-level microscopic action",
+    "how": "Switch art style from full color to black and white line art with quick sound effects.",
+    "area": "character",
+    "from": [
+      {
+        "studyId": "cmy4bohjj000tju09qtz34lg2",
+        "youtubeId": "kNzwqM_dYNA",
+        "title": "Why Do We Get Fever 😱",
+        "at": "2026-12-27T01:51:08.645Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "HandPump",
+        "GlovedHand",
+        "GripHand",
+        "Hand",
+        "MouseHand"
+      ],
+      "lack": null
+    }
+  },
+  {
+    "id": "live-sketch-cutaway",
+    "name": "Live Roleplay Character Cutaway",
+    "when": "When dialogue presents an internal monologue or dialogue between organs",
+    "how": "Cut from creator to creator wearing props (yellow glasses) speaking in exaggerated voice.",
+    "area": "character",
+    "from": [
+      {
+        "studyId": "cmy4bohjj000tju09qtz34lg2",
+        "youtubeId": "kNzwqM_dYNA",
+        "title": "Why Do We Get Fever 😱",
+        "at": "2026-12-27T01:51:08.645Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "CutawayAssembly",
+        "CutawayLidReveal",
+        "CutawayReveal"
+      ],
+      "lack": null
+    }
+  },
+  {
     "id": "seamless-audio-loop",
     "name": "Sentence Audio Loop",
     "when": "at the video ending sequence",
@@ -36,8 +84,15 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A 3d piece in remotion/src/three/ that does \"Anatomical Cutaway Reveal\": Fade skin opacity to zero while scaling and displaying underlying skeletal mesh."
+      "have": [
+        "CutawayReveal",
+        "CutawayLidReveal",
+        "CutawayAssembly",
+        "AccentCallout",
+        "JetFlame",
+        "transition fade"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -56,8 +111,11 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A text piece in remotion/src/three/ that does \"Chronological Day Counter Overlay\": Display bold central sans-serif text (e.g. DAY 1, DAY 2) instantly on the cut, holding for 1.2s at 80% opacity."
+      "have": [
+        "HoldingTank",
+        "ShopCounter"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -76,8 +134,14 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A character piece in remotion/src/three/ that does \"Split Diagnostic Comparison\": Divide screen vertically 50/50 with contrasting monochrome historical photos and insert an animated red arrow between them."
+      "have": [
+        "DropArrow",
+        "FlowArrow",
+        "ForceArrows",
+        "LiftArrow",
+        "SplitSection"
+      ],
+      "lack": null
     },
     "judged": "uhb9wy"
   },
@@ -141,6 +205,10 @@
     "kit": {
       "have": [
         "MacroZoomThrough",
+        "SecurityCamera",
+        "CineCamera",
+        "PathBoard",
+        "CameraModule",
         "camera push",
         "camera zoom punch",
         "transition zoom-through"

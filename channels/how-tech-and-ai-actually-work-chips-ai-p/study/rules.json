@@ -28,6 +28,49 @@
     "judged": "1od6j5w"
   },
   {
+    "id": "3d-explanation-cutaway",
+    "name": "3D Render Cutaway",
+    "when": "When explaining hard-to-film underwater operations",
+    "how": "Insert clean 3D mechanical renders to clarify underwater trenching process.",
+    "area": "3d",
+    "from": [
+      {
+        "studyId": "cmy4bodo9000pju09pjdju2ze",
+        "youtubeId": "dsQQPVvpmXI",
+        "title": "“This $8 Billion Cable Makes Your Internet Work#UnderseaCable",
+        "at": "2026-12-27T01:49:33.266Z"
+      }
+    ],
+    "kit": {
+      "have": [],
+      "lack": "A 3d piece in remotion/src/three/ that does \"3D Render Cutaway\": Insert clean 3D mechanical renders to clarify underwater trenching process."
+    },
+    "judged": "rai4et"
+  },
+  {
+    "id": "relatable-hook-framing",
+    "name": "Relatable Benefit Hook",
+    "when": "When introducing complex industrial infrastructure",
+    "how": "Frame technical footage around everyday user pain points like gaming lag.",
+    "area": "hook",
+    "from": [
+      {
+        "studyId": "cmy4bodo9000pju09pjdju2ze",
+        "youtubeId": "dsQQPVvpmXI",
+        "title": "“This $8 Billion Cable Makes Your Internet Work#UnderseaCable",
+        "at": "2026-12-27T01:49:33.266Z"
+      }
+    ],
+    "kit": {
+      "have": [
+        "camera zoom punch",
+        "moments on a spoken word"
+      ],
+      "lack": null
+    },
+    "judged": "rai4et"
+  },
+  {
     "id": "transparent-cutaway-demo",
     "name": "Transparent Housing Mechanical Showcase",
     "when": "demonstrating internal mechanical operations",
@@ -45,7 +88,7 @@
       "have": [],
       "lack": "A 3d piece in remotion/src/three/ that does \"Transparent Housing Mechanical Showcase\": Position top-down camera with high contrast background, demonstrating physical interactions inside clear plastic housing."
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "accent-color-isolated-addition",
@@ -65,7 +108,7 @@
       "have": [],
       "lack": "A 3d piece in remotion/src/three/ that does \"Red Accent Component Isolation\": Render all existing hardware in monochrome chrome or matte black, then animate newly added gears, springs, or linkages in bright saturated red before blending them back into neutral metal."
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "functional-slow-motion-inspection",
@@ -85,7 +128,7 @@
       "have": [],
       "lack": "A camera piece in remotion/src/three/ that does \"Causal Chain Slow Orbit\": Slow playback speed down to 0.4x while the camera orbits 45 degrees, tracking the energy transfer from key press through lever, pull wire, universal bar, and typebar striker."
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "mechanical-assembly-cascading-clones",
@@ -105,7 +148,7 @@
       "have": [],
       "lack": "A 3d piece in remotion/src/three/ that does \"Radial Array Duplication\": Duplicate a single functional assembly along a circular spline with a staggered 0.05s pop-in delay, expanding outward into the full radial fan."
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "problem-first-mechanism-intro",
@@ -122,10 +165,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A pacing piece in remotion/src/three/ that does \"Failure Demonstration Precedes Fix\": Show the failure state in action (letters overlapping on one spot, ink drying, jammed arms) for 2 to 3 seconds before spawning the corrective mechanical part."
+      "have": [
+        "FaultHighlight"
+      ],
+      "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "macro-mechanical-focus",
@@ -142,10 +187,12 @@
       }
     ],
     "kit": {
-      "have": [],
-      "lack": "A hook piece in remotion/src/three/ that does \"Extreme Mechanical Macro Opening\": Start with a tight macro shot of key mechanical action to capture high visual intrigue within the first second."
+      "have": [
+        "EngageDemo"
+      ],
+      "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "perspective-switch-context",
@@ -233,7 +280,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "callout-dimension-pop",
@@ -280,7 +327,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "problem-solution-escalation",
@@ -302,7 +349,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "color-glowing-focus",
@@ -325,7 +372,7 @@
       ],
       "lack": null
     },
-    "judged": "uhb9wy"
+    "judged": "rai4et"
   },
   {
     "id": "smooth-glide-pan",
@@ -388,50 +435,6 @@
     "kit": {
       "have": [
         "DuctFlow"
-      ],
-      "lack": null
-    },
-    "judged": "10tb7x4"
-  },
-  {
-    "id": "internal-cutaway-reveal",
-    "name": "Component Cutaway Reveal",
-    "when": "When script explains hidden internal mechanics",
-    "how": "Hinge or slice top mesh face open over 0.4s to showcase internal liquid or particle visualizers beneath.",
-    "area": "3d",
-    "from": [
-      {
-        "studyId": "cmxd20hfr0001jo0955qktx3k",
-        "youtubeId": "cUTu6BWJpVA",
-        "title": "What's Inside the Xbox Series X?",
-        "at": "2026-12-08T19:07:58.822Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "CutawayLidReveal"
-      ],
-      "lack": null
-    },
-    "judged": "1od6j5w"
-  },
-  {
-    "id": "problem-solution-cadence",
-    "name": "Iterative Problem-Solution Progression",
-    "when": "Introducing each new mechanical component",
-    "how": "Show simple state fail, articulate problem, morph model to fix problem, text label appears.",
-    "area": "pacing",
-    "from": [
-      {
-        "studyId": "cmxcyix2r0001l8096f6ap48y",
-        "youtubeId": "RYyIJe3zfpk",
-        "title": "How a Plank Becomes an Airliner Wing #shorts",
-        "at": "2026-12-07T07:37:59.615Z"
-      }
-    ],
-    "kit": {
-      "have": [
-        "ProblemSolutionMorph"
       ],
       "lack": null
     },
