@@ -1,0 +1,1338 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 72519,
+ "story": "tech_icons",
+ "shape": "parts-then-proof",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "circuit",
+  "key": "B",
+  "bpm": 72,
+  "look": {
+   "stage": "office",
+   "header": "ribbon",
+   "holder": "blackboard",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "secret",
+ "cta": "Which old machine should we open up next?",
+ "feed_id": "2026-12-26-ibm-selectric-golf-ball",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "characters on the Selectric's spherical type element",
+   "value": 88,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "IBM History",
+   "url": "https://www.ibm.com/history/selectric",
+   "fixed": true
+  },
+  {
+   "label": "Selectric printing speed at its debut, words a minute",
+   "value": 186,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "IBM History",
+   "url": "https://www.ibm.com/history/selectric",
+   "fixed": true
+  },
+  {
+   "label": "fastest gap between Selectric character strikes, milliseconds",
+   "value": 20,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "IBM History",
+   "url": "https://www.ibm.com/history/selectric",
+   "fixed": true
+  },
+  {
+   "label": "Selectrics sold in total, millions",
+   "value": 13,
+   "unit": "count_million",
+   "as_of": "2026-12-26",
+   "source": "IBM History",
+   "url": "https://www.ibm.com/history/selectric",
+   "fixed": true
+  },
+  {
+   "label": "IBM's share of the electric typewriter market in 1978",
+   "value": 94,
+   "unit": "percent",
+   "as_of": "2026-12-26",
+   "source": "IBM History",
+   "url": "https://www.ibm.com/history/selectric",
+   "fixed": true
+  },
+  {
+   "label": "Selectrics sold in the first year",
+   "value": 80000,
+   "unit": "count",
+   "as_of": "2026-12-26",
+   "source": "IBM History",
+   "url": "https://www.ibm.com/history/selectric",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "share": "If your grandmother typed in an office, it was likely on this ball",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "words": "No *arms*",
+  "tag": "IBM",
+  "figure": "{fact1}",
+  "who": "none",
+  "angle": "secret",
+  "unique": "a metal type ball caught mid-spin inside a cut-open Selectric where a fan of arms should be",
+  "pattern": "one spinning ball in a cut-open machine, two words and one highlighted word"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "IBM's Selectric typewriter has no type arms,",
+   "events": {
+    "ibm": {
+     "word": "IBM's"
+    },
+    "selectric": {
+     "word": "Selectric"
+    },
+    "typewriter": {
+     "word": "typewriter"
+    },
+    "no": {
+     "word": "no"
+    },
+    "arms": {
+     "word": "arms"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "close inside the cut-open IBM Selectric on an office desk at night, the type ball whirling where the arms should be"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hook0"
+     },
+     {
+      "at": "selectric",
+      "size": "medium",
+      "on": "front"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ibm",
+      "what": "the ball, whirling in a blur from frame 0 with ghost typebars round it and a finger on a key, brakes to a stop"
+     },
+     {
+      "at": "selectric",
+      "what": "an IBM SELECTRIC tag writes on beside the ball"
+     },
+     {
+      "at": "typewriter",
+      "what": "the camera eases back: the ball, the keys and the empty gap between them under a '?'"
+     },
+     {
+      "at": "no",
+      "what": "a ghost fan of typebar arms flickers up round the ball where an old machine has them"
+     },
+     {
+      "at": "arms",
+      "what": "the ghost arms fade away and a NO ARMS tag lands on the empty gap"
+     }
+    ],
+    "things": [
+     "IBM Selectric",
+     "type ball",
+     "ghost typebar fan",
+     "finger on a key",
+     "ribbon",
+     "paper"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A finger presses a key and, where an old typewriter's fan of arms would rise, one metal ball whirls round and strikes a letter onto the page."
+   }
+  },
+  {
+   "id": "spin",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "just one metal ball, spinning to every letter.",
+   "events": {
+    "one": {
+     "word": "one"
+    },
+    "ball": {
+     "word": "ball"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "letter": {
+     "word": "letter"
+    }
+   },
+   "params": {
+    "component": "Spin",
+    "place": [
+     "close inside the cut-open IBM Selectric on an office desk at night, the type ball whirling where the arms should be"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "ball",
+      "size": "close",
+      "on": "ball"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "the finger presses the next key down"
+     },
+     {
+      "at": "ball",
+      "what": "the camera pushes in on the ball"
+     },
+     {
+      "at": "spinning",
+      "what": "the ball whirls round toward its letter"
+     },
+     {
+      "at": "letter",
+      "what": "it snaps into the ribbon and the letter prints on the page"
+     }
+    ],
+    "things": [
+     "IBM Selectric",
+     "type ball",
+     "ghost typebar fan",
+     "finger on a key",
+     "ribbon",
+     "paper"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A finger presses a key and, where an old typewriter's fan of arms would rise, one metal ball whirls round and strikes a letter onto the page."
+   }
+  },
+  {
+   "id": "strike",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "Press a key, and the ball tilts, turns and strikes its letter through the ribbon,",
+   "events": {
+    "press": {
+     "word": "Press"
+    },
+    "key": {
+     "word": "key"
+    },
+    "ball": {
+     "word": "ball"
+    },
+    "tilts": {
+     "word": "tilts"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "strikes": {
+     "word": "strikes"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    }
+   },
+   "params": {
+    "component": "Strike",
+    "place": [
+     "the same Selectric, close on the ball as a finger presses one key"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ball"
+     },
+     {
+      "at": "press",
+      "size": "medium",
+      "on": "keyball"
+     },
+     {
+      "at": "strikes",
+      "size": "close",
+      "on": "paper"
+     }
+    ],
+    "moments": [
+     {
+      "at": "press",
+      "what": "the finger comes down and the K key starts to sink"
+     },
+     {
+      "at": "key",
+      "what": "the key bottoms out, the camera easing back to show key and ball together"
+     },
+     {
+      "at": "tilts",
+      "what": "the ball tips forward on its yoke to the key's band, the band lighting"
+     },
+     {
+      "at": "turns",
+      "what": "the ball turns on its post until the K faces the paper, ringed in light"
+     },
+     {
+      "at": "strikes",
+      "what": "the ball snaps forward into the ribbon"
+     },
+     {
+      "at": "ribbon",
+      "what": "the ribbon lifts away and a fresh K sits on the page"
+     }
+    ],
+    "things": [
+     "type ball",
+     "tilt yoke",
+     "K key going down",
+     "finger",
+     "ribbon",
+     "paper with a fresh letter"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A key goes down; the ball tips forward, turns until the K faces the paper and strikes it through the ribbon onto the page."
+   }
+  },
+  {
+   "id": "all",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "with all {fact1} characters on one sphere, yet your key never touches it.",
+   "events": {
+    "all": {
+     "word": "all"
+    },
+    "characters": {
+     "word": "characters"
+    },
+    "sphere": {
+     "word": "sphere"
+    },
+    "key": {
+     "word": "key"
+    },
+    "never": {
+     "word": "never"
+    },
+    "touches": {
+     "word": "touches"
+    }
+   },
+   "params": {
+    "component": "All",
+    "place": [
+     "above the open Selectric under the desk lamp, the type ball lifted off its post and turning in the light"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ball"
+     },
+     {
+      "at": "characters",
+      "size": "extreme",
+      "on": "letters"
+     },
+     {
+      "at": "key",
+      "size": "medium",
+      "on": "gap"
+     }
+    ],
+    "moments": [
+     {
+      "at": "all",
+      "what": "the ball rises off its post and turns, its raised letters catching the lamp"
+     },
+     {
+      "at": "characters",
+      "what": "the camera pushes onto the letters as the four bands light one after another"
+     },
+     {
+      "at": "sphere",
+      "what": "a steel tag on the ball's clip swings in and the count of characters counts up on it"
+     },
+     {
+      "at": "key",
+      "what": "the ball settles back onto its post; the camera eases back to the keys"
+     },
+     {
+      "at": "never",
+      "what": "a key goes down and its stem stops far short of the ball, the empty gap glowing"
+     },
+     {
+      "at": "touches",
+      "what": "the '?' drops onto the gap between the key and the ball"
+     }
+    ],
+    "things": [
+     "type ball",
+     "raised letters",
+     "steel count tag",
+     "carrier post",
+     "keyboard",
+     "empty gap"
+    ],
+    "fig": {
+     "chars": "{fact1}"
+    },
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "The ball lifts and turns showing its four bands of raised letters, a tag counts them, then a key goes down and stops far short of the ball."
+   }
+  },
+  {
+   "id": "how",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Then how does the ball know your letter? The key sends a two-part code:",
+   "events": {
+    "how": {
+     "word": "how"
+    },
+    "know": {
+     "word": "know"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "key": {
+     "word": "key"
+    },
+    "sends": {
+     "word": "sends"
+    },
+    "code": {
+     "word": "code"
+    }
+   },
+   "params": {
+    "component": "How",
+    "place": [
+     "from above and behind the type ball, looking down past it onto the keyboard and the see-through deck under one key"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "behind"
+     },
+     {
+      "at": "know",
+      "size": "close",
+      "on": "key"
+     },
+     {
+      "at": "sends",
+      "size": "medium",
+      "on": "under"
+     }
+    ],
+    "moments": [
+     {
+      "at": "how",
+      "what": "the ball turns a little each way over the gap, the '?' bobbing between it and the keys"
+     },
+     {
+      "at": "know",
+      "what": "ghost letters flick round the ball's band one by one, none chosen"
+     },
+     {
+      "at": "letter",
+      "what": "one key glows amber"
+     },
+     {
+      "at": "key",
+      "what": "the key goes down into the see-through deck"
+     },
+     {
+      "at": "sends",
+      "what": "its interposer bar under the deck slides and two pulses run back along it"
+     },
+     {
+      "at": "code",
+      "what": "the bar's lugs light as a code: two cyan for tilt, four amber for rotate, some lit and some dark"
+     }
+    ],
+    "things": [
+     "keyboard",
+     "glowing key",
+     "interposer bar with lugs",
+     "code lugs lit",
+     "type ball",
+     "'?' over the gap"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A key goes down into the see-through deck and the bar under it lights a pattern of lugs: two tilt bits and four rotate bits, its code."
+   }
+  },
+  {
+   "id": "tilt",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "one part tilts it to a row,",
+   "events": {
+    "part": {
+     "word": "part"
+    },
+    "tilts": {
+     "word": "tilts"
+    },
+    "row": {
+     "word": "row"
+    }
+   },
+   "params": {
+    "component": "Tilt",
+    "place": [
+     "side-on to the ball on its tilt yoke inside the carrier, the tilt tape running in from the right"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "part",
+      "what": "a pull runs along the lower tape into the carrier, the tape glowing cyan"
+     },
+     {
+      "at": "tilts",
+      "what": "the ball and its yoke tip forward one band, then another"
+     },
+     {
+      "at": "row",
+      "what": "the band now facing the paper lights cyan"
+     }
+    ],
+    "things": [
+     "type ball",
+     "tilt yoke",
+     "tilt tape",
+     "lit band",
+     "platen"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A pull runs along the tilt tape and the ball tips forward band by band until one band of letters faces the paper."
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "the other turns it to one letter.",
+   "events": {
+    "other": {
+     "word": "other"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "letter": {
+     "word": "letter"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": [
+     "straight above the ball over the platen, the lit band turning past the print point"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "top"
+     },
+     {
+      "at": "letter",
+      "size": "close",
+      "on": "paper"
+     }
+    ],
+    "moments": [
+     {
+      "at": "other",
+      "what": "a pull runs along the upper tape into the carrier, the tape glowing amber"
+     },
+     {
+      "at": "turns",
+      "what": "the ball spins on its post, the lit band sweeping past the paper and slowing"
+     },
+     {
+      "at": "letter",
+      "what": "one letter stops facing the ribbon, ringed in light, and the ball strikes it onto the page"
+     }
+    ],
+    "things": [
+     "type ball",
+     "lit band",
+     "chosen letter",
+     "rotate tape",
+     "ribbon",
+     "paper"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A pull runs along the rotate tape and the ball spins until the one chosen letter of the lit band faces the ribbon, then strikes it."
+   }
+  },
+  {
+   "id": "whiff",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A tree of levers, the whiffletree, adds that code into one exact angle: binary maths in steel.",
+   "events": {
+    "tree": {
+     "word": "tree"
+    },
+    "levers": {
+     "word": "levers,"
+    },
+    "whiffletree": {
+     "word": "whiffletree"
+    },
+    "adds": {
+     "word": "adds"
+    },
+    "code": {
+     "word": "code"
+    },
+    "angle": {
+     "word": "angle"
+    },
+    "maths": {
+     "word": "maths"
+    },
+    "steel": {
+     "word": "steel"
+    }
+   },
+   "params": {
+    "component": "Whiff",
+    "place": [
+     "under the Selectric's keyboard, its two lever trees drawn big between the key's latches and the tapes up to the ball"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "trees"
+     },
+     {
+      "at": "whiffletree",
+      "size": "medium",
+      "on": "rotate"
+     },
+     {
+      "at": "angle",
+      "size": "close",
+      "on": "ball",
+      "move": "cut"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tree",
+      "what": "the two lever trees swing into view under the see-through machine"
+     },
+     {
+      "at": "levers",
+      "what": "the cycle bail drops and only the latches the key's code hooked go down with it, glowing"
+     },
+     {
+      "at": "whiffletree",
+      "what": "each lever tips in turn, passing its pull on to the next"
+     },
+     {
+      "at": "adds",
+      "what": "the last lever's pin sinks by the sum and the output pulley turns"
+     },
+     {
+      "at": "code",
+      "what": "the '?' over the gap is replaced by the lit latches: the code"
+     },
+     {
+      "at": "angle",
+      "what": "the tapes pull and the ball turns to the angle on a dial ring round it, the needle stopping on the mark"
+     },
+     {
+      "at": "maths",
+      "what": "the levers glow along the path the pulls took"
+     },
+     {
+      "at": "steel",
+      "what": "the camera pulls back to both trees, the tapes and the ball together, no wire or chip anywhere"
+     }
+    ],
+    "things": [
+     "cycle bail",
+     "key latches",
+     "tilt lever tree",
+     "rotate lever tree",
+     "output pulleys",
+     "tapes",
+     "type ball",
+     "angle dial ring"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide. Whiffletree layout: tilt latches T1, T2; rotate latches R1, R2, R2A, R5 (weights 1, 2, 2, 5), each lever's pin cut so the output is the weighted sum.",
+    "shows": "The bail drops; only the hooked latches go down, each lever passes its pull on, the last pin sinks by the sum and its pulley pulls the tape that turns the ball to that angle."
+   }
+  },
+  {
+   "id": "shift",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Even Shift just spins the ball half a turn, to its capitals.",
+   "events": {
+    "shift": {
+     "word": "Shift"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "half": {
+     "word": "half"
+    },
+    "turn": {
+     "word": "turn,"
+    },
+    "capitals": {
+     "word": "capitals"
+    }
+   },
+   "params": {
+    "component": "Shift",
+    "place": [
+     "over the Selectric's left hand end, the Shift key in front and the ball over the paper beyond"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "shift"
+     },
+     {
+      "at": "spins",
+      "size": "close",
+      "on": "ball"
+     },
+     {
+      "at": "capitals",
+      "size": "close",
+      "on": "paper"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shift",
+      "what": "a finger presses the Shift key and it lights"
+     },
+     {
+      "at": "spins",
+      "what": "the ball whips round on its post"
+     },
+     {
+      "at": "half",
+      "what": "a half-circle arc draws round the ball's crown as it turns"
+     },
+     {
+      "at": "turn",
+      "what": "it stops exactly half a turn later, the capital band ringed in light"
+     },
+     {
+      "at": "capitals",
+      "what": "it strikes and a capital letter lands on the page beside the small ones"
+     }
+    ],
+    "things": [
+     "Shift key",
+     "finger",
+     "type ball",
+     "half-turn arc",
+     "capital letter on the page"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "Shift goes down and the ball spins exactly half a turn, so its capitals face the page, then strikes a capital."
+   }
+  },
+  {
+   "id": "arms",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Why bother? Old typewriters swung an arm for every letter, and two fast keys jammed.",
+   "events": {
+    "why": {
+     "word": "Why"
+    },
+    "old": {
+     "word": "Old"
+    },
+    "swung": {
+     "word": "swung"
+    },
+    "arm": {
+     "word": "arm"
+    },
+    "letter": {
+     "word": "letter,"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "keys": {
+     "word": "keys"
+    },
+    "jammed": {
+     "word": "jammed"
+    }
+   },
+   "params": {
+    "component": "Arms",
+    "place": [
+     "an old black typebar typewriter on the next desk, its basket of arms cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "basket"
+     },
+     {
+      "at": "letter",
+      "size": "medium",
+      "on": "strike"
+     },
+     {
+      "at": "fast",
+      "size": "close",
+      "on": "jam"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "what": "the old black typewriter sits under the lamp, its carriage at the right"
+     },
+     {
+      "at": "old",
+      "what": "its half circle of typebars lights up in the open basket"
+     },
+     {
+      "at": "swung",
+      "what": "one bar swings up and strikes the paper, the carriage stepping"
+     },
+     {
+      "at": "arm",
+      "what": "another bar swings up from the far side of the basket"
+     },
+     {
+      "at": "letter",
+      "what": "bar after bar swings up in turn, a letter each"
+     },
+     {
+      "at": "fast",
+      "what": "two neighbouring bars swing up at once"
+     },
+     {
+      "at": "keys",
+      "what": "they meet short of the paper and lock together"
+     },
+     {
+      "at": "jammed",
+      "what": "the lock flashes red and a JAMMED tag drops onto them"
+     }
+    ],
+    "things": [
+     "typebar typewriter",
+     "basket of typebars",
+     "two jammed bars",
+     "jammed tag",
+     "sliding carriage"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "On an old typewriter bars swing up one by one to one point; two struck together meet short of the paper and lock.",
+    "studied": "problem-first-mechanism-intro"
+   }
+  },
+  {
+   "id": "once",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One ball strikes one letter at a time, so it never jams,",
+   "events": {
+    "one": {
+     "word": "One"
+    },
+    "ball": {
+     "word": "ball"
+    },
+    "strikes": {
+     "word": "strikes"
+    },
+    "letter": {
+     "word": "letter"
+    },
+    "time": {
+     "word": "time,"
+    },
+    "never": {
+     "word": "never"
+    },
+    "jams": {
+     "word": "jams,"
+    }
+   },
+   "params": {
+    "component": "Once",
+    "place": [
+     "back on the Selectric, close on the ball and the line it is typing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "paper"
+     },
+     {
+      "at": "time",
+      "size": "medium",
+      "on": "front"
+     }
+    ],
+    "moments": [
+     {
+      "at": "one",
+      "what": "the ball strikes a letter onto the page"
+     },
+     {
+      "at": "ball",
+      "what": "it turns and strikes the next, the carrier stepping one space"
+     },
+     {
+      "at": "strikes",
+      "what": "another letter lands"
+     },
+     {
+      "at": "letter",
+      "what": "and another, each strike alone at the one print point"
+     },
+     {
+      "at": "time",
+      "what": "the row of letters grows along the line"
+     },
+     {
+      "at": "never",
+      "what": "two keys go down together and the ball still prints them one after the other"
+     },
+     {
+      "at": "jams",
+      "what": "the camera eases back, the ball still typing in a steady rhythm"
+     }
+    ],
+    "things": [
+     "type ball",
+     "ribbon",
+     "row of letters",
+     "two keys pressed together"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "The ball strikes one letter at a time at the one print point, even when two keys go down together, and the line grows without a jam."
+   }
+  },
+  {
+   "id": "fast",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "even with strikes just {fact3} milliseconds apart.",
+   "events": {
+    "strikes": {
+     "word": "strikes"
+    },
+    "just": {
+     "word": "just"
+    },
+    "apart": {
+     "word": "apart."
+    }
+   },
+   "params": {
+    "component": "Fast",
+    "place": [
+     "beside the Selectric's carrier, a strike timer clipped to the cover"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ball"
+     },
+     {
+      "at": "just",
+      "size": "medium",
+      "on": "timer"
+     }
+    ],
+    "moments": [
+     {
+      "at": "strikes",
+      "what": "the ball strikes twice in a blur, two letters snapping on"
+     },
+     {
+      "at": "just",
+      "what": "the timer on the cover flicks between the two strikes"
+     },
+     {
+      "at": "apart",
+      "what": "the gap figure lands on the timer as the next pair prints"
+     }
+    ],
+    "things": [
+     "type ball in a blur",
+     "strike timer",
+     "two fresh letters"
+    ],
+    "fig": {
+     "gap": "{fact3}"
+    },
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "The ball strikes two letters in a blur and a timer clipped to the cover reads the gap between the strikes."
+   }
+  },
+  {
+   "id": "ride",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "And the paper? It never slides sideways: the ball rides past it, at {fact2} words a minute.",
+   "events": {
+    "paper": {
+     "word": "paper?"
+    },
+    "never": {
+     "word": "never"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "sideways": {
+     "word": "sideways:"
+    },
+    "ball": {
+     "word": "ball"
+    },
+    "rides": {
+     "word": "rides"
+    },
+    "past": {
+     "word": "past"
+    },
+    "words": {
+     "word": "words"
+    },
+    "minute": {
+     "word": "minute."
+    },
+    "it": {
+     "word": "it,",
+     "nth": 2
+    },
+    "at": {
+     "word": "at"
+    }
+   },
+   "params": {
+    "component": "Ride",
+    "place": [
+     "top-down over the Selectric, the carrier gliding along its rail in front of the still paper"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "line"
+     },
+     {
+      "at": "sideways",
+      "size": "medium",
+      "on": "carrier"
+     }
+    ],
+    "moments": [
+     {
+      "at": "paper",
+      "what": "the sheet stands still on the platen, a line half typed"
+     },
+     {
+      "at": "never",
+      "what": "a ghost of an old sliding carriage shoots sideways and fades out"
+     },
+     {
+      "at": "slides",
+      "what": "the paper's edge holds still against a glowing mark on the scale"
+     },
+     {
+      "at": "sideways",
+      "what": "the carrier with the ball and ribbon glides right along the rail, typing"
+     },
+     {
+      "at": "ball",
+      "what": "letters print one after another behind the moving carrier"
+     },
+     {
+      "at": "rides",
+      "what": "the camera rides close along with the carrier"
+     },
+     {
+      "at": "past",
+      "what": "a speed dial on the desk starts to climb"
+     },
+     {
+      "at": "it",
+      "what": "the carrier passes the paper's middle, the line half printed behind it"
+     },
+     {
+      "at": "at",
+      "what": "the dial's needle climbs past halfway as the line fills"
+     },
+     {
+      "at": "words",
+      "what": "the camera eases back to the whole line and the dial"
+     },
+     {
+      "at": "minute",
+      "what": "the dial's needle reaches the words-a-minute figure on its plate and the paper rolls up one line, never sideways"
+     }
+    ],
+    "things": [
+     "carrier on its rail",
+     "type ball",
+     "ribbon cartridge",
+     "still paper",
+     "ghost sliding carriage",
+     "speed dial"
+    ],
+    "fig": {
+     "wpm": "{fact2}"
+    },
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "From above, the ball and its carrier glide along the rail printing letters while the paper stays still, then the paper rolls up a line."
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "If your grandmother typed in an office, it was likely on this ball.",
+   "events": {
+    "grandmother": {
+     "word": "grandmother"
+    },
+    "typed": {
+     "word": "typed"
+    },
+    "office": {
+     "word": "office,"
+    },
+    "likely": {
+     "word": "likely"
+    },
+    "ball": {
+     "word": "ball."
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "a 1970s office typing pool: a typist's hands on a blue Selectric at the near desk, rows of desks with Selectrics behind"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "typist"
+     },
+     {
+      "at": "office",
+      "size": "wide",
+      "on": "room"
+     },
+     {
+      "at": "ball",
+      "size": "close",
+      "on": "ball"
+     }
+    ],
+    "moments": [
+     {
+      "at": "grandmother",
+      "what": "a typist's two hands type on a blue Selectric on a seventies desk, its ball striking"
+     },
+     {
+      "at": "typed",
+      "what": "her fingers go down on the keys and the line on her page grows"
+     },
+     {
+      "at": "office",
+      "what": "the camera pulls back over rows of desks, a Selectric typing on each"
+     },
+     {
+      "at": "likely",
+      "what": "the desk lamps along the rows come on one after another"
+     },
+     {
+      "at": "ball",
+      "what": "the camera pushes in on her ball gliding along its page"
+     }
+    ],
+    "things": [
+     "typist's hands",
+     "blue Selectric",
+     "seventies desk with coffee, steno pad and rotary phone",
+     "rows of desks with Selectrics",
+     "desk lamps",
+     "type ball"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A typist's hands type on a Selectric; the camera pulls back over a room of desks with a Selectric typing on each, then pushes in on her ball."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Press the next key, and the ball spins again.",
+   "events": {
+    "press": {
+     "word": "Press"
+    },
+    "next": {
+     "word": "next"
+    },
+    "key": {
+     "word": "key,"
+    },
+    "ball": {
+     "word": "ball"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "again": {
+     "word": "again."
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back close inside the cut-open Selectric, a key going down"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "key",
+      "size": "close",
+      "on": "ball"
+     }
+    ],
+    "moments": [
+     {
+      "at": "press",
+      "what": "the finger comes down toward the next key"
+     },
+     {
+      "at": "next",
+      "what": "the ball strikes the last letter and the carrier steps"
+     },
+     {
+      "at": "key",
+      "what": "the key dips under the finger"
+     },
+     {
+      "at": "ball",
+      "what": "the camera pushes in on the ball"
+     },
+     {
+      "at": "spins",
+      "what": "the ball whirls into a blur"
+     },
+     {
+      "at": "again",
+      "what": "the ghost arms flicker back round it and the '?' returns over the gap, as in the first frame"
+     }
+    ],
+    "things": [
+     "finger on a key",
+     "type ball",
+     "ghost typebar fan",
+     "'?' over the gap"
+    ],
+    "fig": {},
+    "ref": "IBM History 'The Selectric typewriter': debuted July 31, 1961 at 186 words a minute; 88 characters on the spherical type element; for each key the sphere tilts, rotates and progresses across the page; strikes as quickly as 20 milliseconds apart; more than 13 million sold. IBM Selectric service manuals and product photos: the type element on a carrier with the ribbon cartridge riding a rail along a fixed platen, the keyboard in front, tilt and rotate tapes from the cycle shaft to the carrier; each keylever's interposer selects latches that the cycle bail pulls; Wikipedia 'IBM Selectric': a two-part binary code per character (tilt and rotate), two whiffletree linkages (mechanical digital-to-analog converters) add the selected latches into one tilt and one rotate motion; Shift rotates the element half a turn; the element and ribbon move across while the platen only advances the paper. Typebar machines: a half-circle basket of typebars striking one point on a sliding carriage; two bars struck together jam at the guide.",
+    "shows": "A finger presses the next key and the ball whirls into a blur among ghost arms, the frame the video opened on."
+   }
+  }
+ ],
+ "narrator": "am_michael"
+}

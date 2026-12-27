@@ -45,6 +45,17 @@ shot twice, and the payoff only gave the rhythm ("Drop, flatten, flash: {fact3} 
 untold (6.7). Rewritten: the aim beat gives the constraint (the big laser can't be focused as small as the drop, Laser Focus
 World on Cymer), and the payoff lands what the squash buys (about {fact5} times the light from every drop). Ask: when a machine
 does a step twice, what forces the first step, and what does it buy?
+Also seen in v-20261227-21 (carrier arresting wire, machine_works, story editor 2026-12-27): the payoff stated the source's
+figure as the result ("so the stop is spread over about {fact1} feet of cable, and the wire never takes the jolt at once") without
+saying how a machine below deck can let that much cable run (6.4). Rewritten from the same Air & Space page: the piston is meant
+to move just {fact6} feet while the pulleys pay out {fact1} feet of cable, and a sailor dials the squeeze in for that jet's weight
+and speed before it lands (the promise "set for this exact jet" in beat 3). Ask: when the source gives one big figure, what other
+figure or person on the same page makes it possible, and does the payoff put the two side by side?
+Also seen in v-20261227-22 (IBM Selectric typeball, tech_icons, story editor 2026-12-27): the middle only described the motion
+("Each key sets how far it tilts, picking a row, / and how far it turns…") and never said how a key sets it (6.4). Rewritten from
+Wikipedia's Selectric page: the key never touches the ball, it sends a two-part tilt and rotate code that the whiffletree levers add
+into one exact angle ("binary maths in steel, with no chips"), and Shift spins the ball half a turn to its capitals. Ask: between
+the input and the part that moves, what turns one into the other, and does a line tell that link?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
