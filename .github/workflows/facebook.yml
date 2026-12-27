@@ -75,7 +75,32 @@ jobs:
       FB_RESET: ${{ inputs.reset || 'no' }}
       FB_IDS: ${{ inputs.ids || '' }}
     steps:
+      # Only what this job reads: about 5 MB. The whole repo is 3 GB, and on 2026-12-27 its download hung for an hour and
+      # held up every later run. A download that stalls is stopped after 3 minutes and tried once more.
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /workers/
+            /config/
+            /apps/dashboard/
+            /channels/*/channel.json
+            /channels/*/social/
+      - name: Checkout again
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /workers/
+            /config/
+            /apps/dashboard/
+            /channels/*/channel.json
+            /channels/*/social/
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -102,7 +127,7 @@ jobs:
         shell: bash
         run: npm run facebook | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Read stats
-        if: always() && !inputs.social_dry && !inputs.social_check
+        if: "!cancelled() && steps.ready.outcome == 'success' && !inputs.social_dry && !inputs.social_check"
         shell: bash
         run: npm run facebook-stats | tee -a "$GITHUB_STEP_SUMMARY"
       # image posts and Stories (docs/plans/facebook-posts.md): run whether or not the Reels steps passed, and after
