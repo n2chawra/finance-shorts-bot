@@ -1,0 +1,37 @@
+{
+  "agent": "studio",
+  "day": "2026-12-27",
+  "startedAt": "2026-12-27T03:21:11Z",
+  "finishedAt": "2026-12-27T11:36:56Z",
+  "summary": "Made and shipped L-20261227-21, 'How Lockheed's Blackbird Spy Plane Works Inside, Every Part' (7:18, 48 beats, 6 chapters), for Monday's long slot. Fact review passed first time; QA passed on round 3.",
+  "decision": "acted",
+  "why": "state --format long said video: 0 of 3 long videos for upload week 2026-W53. long_famous_machine was due, and the SR-71 topic was next_up.picks[0] (high priority, 11.97M demand video).",
+  "findings": [
+    {
+      "title": "Bloom blanked whole frames on this video's 3D stages",
+      "detail": "On swangle, a few NaN pixels went through the bloom pass and turned whole frames black (b_open, f_open, s_fins), and frames looked random. With bloom off, every frame draws. This video's kit.tsx passes bloom 0. The improver should find the NaN source (suspects: brushed anisotropic material on a mesh with no UVs, and the reflective floor with the Blackbird) and turn bloom back on."
+    },
+    {
+      "title": "Full render was killed for memory 5 times",
+      "detail": "The 3 software-GL processes ran out of memory (16 GB) on chunks 0, 1, 4, 5 and 8. They recovered in 300-frame pieces, but the render took about 5.5 hours. GL_PROCS 2 or smaller chunks for 3D long videos would save time."
+    },
+    {
+      "title": "Facts added to the feed topic",
+      "detail": "Added five NASA FS-030 figures to longform/topics.json: Mach 3.2, more than 2,200 mph, 85,000 ft, 18.5 ft high, heat soak above 600 F. The fact reviewer confirmed all of them on the sheet."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261227-21 shipped",
+      "detail": "The manifest is on main and the mp4 is on media/L-20261227-21. The pick is thumbnail A ('AIR DOES THE WORK', 8/10); B is 'A RAMJET AT CRUISE' (8) and C is 'THE CONE SLOWS AIR' (8). QA round 1 failed on 5 items: the pod wasn't open at frame 0, cover C showed only the pod, the thrust gauge was hidden, the fuel finale was cluttered, and the fin glow had the wrong shape. Round 2 failed on 2 clipped figures. Round 3 passed.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-29",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261227-21/"
+    }
+  ]
+}
