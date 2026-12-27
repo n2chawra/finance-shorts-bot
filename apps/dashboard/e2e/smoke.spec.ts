@@ -1036,3 +1036,13 @@ test("analytics subtitle reads in full on a desktop", async ({ page }, info) => 
   await expect(page.getByText(/Refreshed every few hours/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Show the full description" })).toHaveCount(0);
 });
+
+test("reel reviewer subtitle reads in full on a desktop", async ({ page }, info) => {
+  // 2026-12-27: "… the list of what…" was cut off at 1440 px behind the ⓘ button on the new page
+  test.skip(info.project.name !== "desktop-light", "a phone keeps the ⓘ button by design");
+  await signIn(page);
+  await page.goto("/reviewer");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Reel reviewer/, { timeout: 30_000 });
+  await expect(page.getByText(/It never drops one/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show the full description" })).toHaveCount(0);
+});

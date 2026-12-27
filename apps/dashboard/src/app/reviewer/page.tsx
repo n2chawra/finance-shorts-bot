@@ -141,7 +141,7 @@ function Made({ log }: { log: ScoredTopic[] }) {
 export default function ReviewerPage() {
   const q = useReviewer();
   const d = q.data;
-  const header = <PageHeader title="Reel reviewer" sub="Every night it scores each open topic from 1 to 10. A score moves a topic up or down the list of what we make next. It never removes one." />;
+  const header = <PageHeader title="Reel reviewer" sub="Scores each open topic 1 to 10 every night to order what we make next. It never drops one." />;
   if (q.isLoading) return <>{header}<Loading rows={3} /></>;
   if (q.error) return <>{header}<ErrorNote error={q.error} /></>;
   if (!d) return <>{header}<Card><Empty icon={ClipboardCheck} title="No reviewer on this channel">Its topics are picked by the fixed mix on the Categories page. Switch to another channel to see its reviewer.</Empty></Card></>;
