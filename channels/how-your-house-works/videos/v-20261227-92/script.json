@@ -1,0 +1,1061 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 72409,
+ "story": "under_the_house",
+ "shape": "the-chain",
+ "currency": "USD",
+ "style": {
+  "palette": "forest",
+  "genre": "cinematic",
+  "key": "G",
+  "bpm": 94,
+  "look": {
+   "stage": "street",
+   "header": "chalk",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "How close is the biggest tree to your house?",
+ "feed_id": "2026-12-26-roots-in-sewer",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Percent of reported sewer blockages caused by roots alone",
+   "value": 22,
+   "unit": "percent",
+   "as_of": "2004",
+   "source": "EPA Report to Congress",
+   "url": "https://www.epa.gov/sites/default/files/2015-10/documents/csossortc2004_full.pdf"
+  },
+  {
+   "label": "Times wider than the tree is tall that its roots can spread, up to",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2023-03-07",
+   "source": "NC State Extension",
+   "url": "https://union.ces.ncsu.edu/news/tree-roots-sewers/"
+  },
+  {
+   "label": "Inches of soil that hold most tree roots, down to",
+   "value": 24,
+   "unit": "count",
+   "as_of": "2025-08",
+   "source": "Colorado State University Extension",
+   "url": "https://extension.colostate.edu/resource/healthy-roots-and-healthy-trees"
+  }
+ ],
+ "maths": [],
+ "share": "So if your neighbor wants his old oak gone over a backed-up drain, his pipe leaked first.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "pack",
+  "sec": 2.5,
+  "words": "Roots *inside* your pipe",
+  "tag": "Sewer pipe",
+  "angle": "shock",
+  "references": [
+   {
+    "id": "I_Xs24lk8pU",
+    "views": 1919740,
+    "what": "a sewer pipe cut open with a thick mat of roots pulled out of it"
+   }
+  ],
+  "pattern": "the reference shows the root mass itself big; ours shows the roots packed inside the pipe under a cut-open lawn"
+ },
+ "studied_skip": "the channel has no studied rules yet",
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Tree roots are growing inside this house's toilet pipe.",
+   "events": {
+    "tree": {
+     "word": "Tree"
+    },
+    "roots": {
+     "word": "roots"
+    },
+    "growing": {
+     "word": "growing"
+    },
+    "house's": {
+     "word": "house's"
+    },
+    "toilet": {
+     "word": "toilet"
+    },
+    "pipe": {
+     "word": "pipe"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a front lawn sliced open in front of a one-story house: the old clay sewer pipe under the grass packed with hairy roots coming in through a joint, a tree on the lawn above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "joint"
+     },
+     {
+      "at": "toilet",
+      "size": "medium",
+      "on": "pipe"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tree",
+      "what": "the tree on the lawn sways, its roots lit under the grass"
+     },
+     {
+      "at": "roots",
+      "what": "hairy roots creep through the joint into the pipe",
+      "acts": true
+     },
+     {
+      "at": "growing",
+      "what": "the root bundle inside the pipe thickens"
+     },
+     {
+      "at": "toilet",
+      "what": "the camera pulls back along the pipe to the house's toilet"
+     },
+     {
+      "at": "pipe",
+      "what": "wastewater in the pipe slows against the roots"
+     },
+     {
+      "at": "house's",
+      "what": "the house's toilet lights up at the far end of the pipe"
+     }
+    ],
+    "things": [
+     "tree",
+     "clay sewer pipe",
+     "root bundle",
+     "leaking joint",
+     "house with toilet"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer",
+    "shows": "Under a cut-open lawn hairy roots creep into a clay sewer pipe through a joint and bunch up inside it.",
+    "stage": "sewer"
+   }
+  },
+  {
+   "id": "pack",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "Roots keep pushing in through one joint, until the pipe is packed solid.",
+   "events": {
+    "roots": {
+     "word": "Roots"
+    },
+    "pushing": {
+     "word": "pushing"
+    },
+    "joint": {
+     "word": "joint"
+    },
+    "packed": {
+     "word": "packed"
+    },
+    "solid": {
+     "word": "solid"
+    }
+   },
+   "params": {
+    "component": "Pack",
+    "place": [
+     "a front lawn sliced open in front of a one-story house: the old clay sewer pipe under the grass packed with hairy roots coming in through a joint, a tree on the lawn above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pipe"
+     },
+     {
+      "at": "joint",
+      "size": "close",
+      "on": "joint"
+     },
+     {
+      "at": "solid",
+      "size": "medium",
+      "on": "pipe"
+     }
+    ],
+    "moments": [
+     {
+      "at": "roots",
+      "what": "more root tips push through the joint",
+      "acts": true
+     },
+     {
+      "at": "pushing",
+      "what": "the roots inside spread along the pipe both ways"
+     },
+     {
+      "at": "joint",
+      "what": "the joint's collar strains, a trickle seeping out"
+     },
+     {
+      "at": "packed",
+      "what": "the roots fill the pipe edge to edge",
+      "harm": true
+     },
+     {
+      "at": "solid",
+      "what": "the wastewater behind them stops and a fill gauge on the pipe rises"
+     }
+    ],
+    "things": [
+     "root mass",
+     "pipe joint",
+     "stopped wastewater",
+     "fill gauge"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer",
+    "stage": "sewer"
+   }
+  },
+  {
+   "id": "crack",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "match",
+   "say": "So did the tree crack it? The way in was there years before the first root.",
+   "events": {
+    "tree": {
+     "word": "tree"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "way": {
+     "word": "way"
+    },
+    "years": {
+     "word": "years"
+    },
+    "root": {
+     "word": "root"
+    }
+   },
+   "params": {
+    "component": "Crack",
+    "place": [
+     "a front lawn sliced open in front of a one-story house: the old clay sewer pipe under the grass packed with hairy roots coming in through a joint, a tree on the lawn above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pipe"
+     },
+     {
+      "at": "way",
+      "size": "close",
+      "on": "joint"
+     },
+     {
+      "at": "years",
+      "size": "wide",
+      "on": "yard"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tree",
+      "what": "a dotted line runs from the tree down to the joint"
+     },
+     {
+      "at": "crack",
+      "what": "a jagged crack sketches over the joint, then a ? beside it"
+     },
+     {
+      "at": "way",
+      "what": "the ? slides down onto the old gap in the joint, which glows"
+     },
+     {
+      "at": "years",
+      "what": "the tree shrinks back to a sapling as the seasons roll backwards over the lawn"
+     },
+     {
+      "at": "root",
+      "what": "the roots inside the pipe fade away one by one"
+     }
+    ],
+    "things": [
+     "tree",
+     "dotted line",
+     "sketched crack",
+     "question mark",
+     "glowing gap",
+     "root-packed pipe"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer",
+    "stage": "sewer"
+   }
+  },
+  {
+   "id": "leak",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Back then, one joint of this old clay line loosens and leaks into the soil.",
+   "events": {
+    "back": {
+     "word": "Back"
+    },
+    "joint": {
+     "word": "joint"
+    },
+    "clay": {
+     "word": "clay"
+    },
+    "loosens": {
+     "word": "loosens"
+    },
+    "leaks": {
+     "word": "leaks"
+    },
+    "soil": {
+     "word": "soil"
+    }
+   },
+   "params": {
+    "component": "Leak",
+    "place": [
+     "the same front lawn years earlier, the clay sewer line clean, its lengths fitted end into bell"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "yard"
+     },
+     {
+      "at": "joint",
+      "size": "medium",
+      "on": "joint"
+     },
+     {
+      "at": "leaks",
+      "size": "close",
+      "on": "joint"
+     }
+    ],
+    "moments": [
+     {
+      "at": "back",
+      "what": "the roots inside the pipe fade away, the lawn younger and the tree small"
+     },
+     {
+      "at": "joint",
+      "what": "one bell joint along the line lights"
+     },
+     {
+      "at": "clay",
+      "what": "a CLAY tag pins on the pipe"
+     },
+     {
+      "at": "loosens",
+      "what": "the joint slips apart a finger's width"
+     },
+     {
+      "at": "leaks",
+      "what": "drops of wastewater seep out of the gap"
+     },
+     {
+      "at": "soil",
+      "what": "a dark damp patch spreads in the soil round the joint"
+     }
+    ],
+    "things": [
+     "clean clay pipe",
+     "bell joint",
+     "CLAY tag",
+     "leaking gap",
+     "damp patch"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "depth",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the roots are already close, because most live in the top {fact3} inches of soil,",
+   "events": {
+    "roots": {
+     "word": "Roots"
+    },
+    "close": {
+     "word": "close"
+    },
+    "most": {
+     "word": "most"
+    },
+    "live": {
+     "word": "live"
+    },
+    "top": {
+     "word": "top"
+    },
+    "soil": {
+     "word": "soil"
+    }
+   },
+   "params": {
+    "component": "Depth",
+    "place": [
+     "the lawn cut open beside the tree, a measuring post standing in the soil next to the sewer line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "roots"
+     },
+     {
+      "at": "top",
+      "size": "medium",
+      "on": "post"
+     },
+     {
+      "at": "soil",
+      "size": "medium",
+      "on": "pipe"
+     }
+    ],
+    "moments": [
+     {
+      "at": "roots",
+      "what": "the tree's roots spread out under the grass"
+     },
+     {
+      "at": "close",
+      "what": "root tips reach over the sewer line"
+     },
+     {
+      "at": "most",
+      "what": "the shallow band of soil full of roots tints green"
+     },
+     {
+      "at": "top",
+      "what": "a measuring post's band fills to the inches figure"
+     },
+     {
+      "at": "soil",
+      "what": "the sewer pipe glows inside that band"
+     }
+    ],
+    "things": [
+     "tree roots",
+     "root band",
+     "measuring post",
+     "sewer pipe"
+    ],
+    "fig": {
+     "inches": "{fact3}"
+    },
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "spread",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and spread up to {fact2} times wider than the tree is tall, across the whole yard.",
+   "events": {
+    "spread": {
+     "word": "spread"
+    },
+    "wider": {
+     "word": "wider"
+    },
+    "tree": {
+     "word": "tree"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "yard": {
+     "word": "yard"
+    }
+   },
+   "params": {
+    "component": "Spread",
+    "place": [
+     "the whole yard cut open from the house to the street, the tree and its roots wide under the lawn"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tree"
+     },
+     {
+      "at": "wider",
+      "size": "wide",
+      "on": "yard"
+     },
+     {
+      "at": "yard",
+      "size": "wide",
+      "on": "house"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spread",
+      "what": "the roots race out sideways under the lawn"
+     },
+     {
+      "at": "wider",
+      "what": "a ruler arrow runs across the roots' full width with the times figure"
+     },
+     {
+      "at": "tree",
+      "what": "the tree's height stands beside it as a short arrow"
+     },
+     {
+      "at": "tall",
+      "what": "the short height arrow tips over and lays itself along the wide one again and again"
+     },
+     {
+      "at": "yard",
+      "what": "the root tips reach the far side of the yard, over the sewer line by the house"
+     }
+    ],
+    "things": [
+     "tree",
+     "wide root spread",
+     "width arrow",
+     "height arrow",
+     "sewer line"
+    ],
+    "fig": {
+     "times": "{fact2}"
+    },
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "slip",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So one hair-thin root follows the damp into the gap, and thickens, prying it wider.",
+   "events": {
+    "hair-thin": {
+     "word": "hair-thin"
+    },
+    "root": {
+     "word": "root"
+    },
+    "follows": {
+     "word": "follows"
+    },
+    "damp": {
+     "word": "damp"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "thickens": {
+     "word": "thickens"
+    },
+    "prying": {
+     "word": "prying"
+    }
+   },
+   "params": {
+    "component": "Slip",
+    "place": [
+     "close on the leaking joint under the lawn, one thin root tip reaching it through the damp soil"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "joint"
+     },
+     {
+      "at": "gap",
+      "size": "close",
+      "on": "joint"
+     },
+     {
+      "at": "thickens",
+      "size": "medium",
+      "on": "pipe"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hair-thin",
+      "what": "one fine white root tip wiggles toward the joint"
+     },
+     {
+      "at": "follows",
+      "what": "its tip follows the damp trail"
+     },
+     {
+      "at": "damp",
+      "what": "the damp patch glows where the tip touches it"
+     },
+     {
+      "at": "gap",
+      "what": "the tip slides into the gap and curls inside the pipe",
+      "acts": true
+     },
+     {
+      "at": "thickens",
+      "what": "the root inside swells and branches into hairs"
+     },
+     {
+      "at": "prying",
+      "what": "the swelling root pushes the joint's gap wider, a bigger drip seeping out"
+     }
+    ],
+    "things": [
+     "thin root tip",
+     "leaking joint",
+     "damp patch",
+     "root inside the pipe"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer",
+    "shows": "A thin root tip follows the damp soil to the leaking joint, slips through the gap and thickens inside the pipe."
+   }
+  },
+  {
+   "id": "backup",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "More follow, until a flush has nowhere to go and comes back up the drain.",
+   "events": {
+    "more": {
+     "word": "More"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "flush": {
+     "word": "flush"
+    },
+    "nowhere": {
+     "word": "nowhere"
+    },
+    "back": {
+     "word": "back"
+    },
+    "drain": {
+     "word": "drain"
+    }
+   },
+   "params": {
+    "component": "Backup",
+    "place": [
+     "the one-story house cut open, its bathroom and basement floor drain above the root-filled sewer line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pipe"
+     },
+     {
+      "at": "flush",
+      "size": "medium",
+      "on": "bathroom"
+     },
+     {
+      "at": "back",
+      "size": "close",
+      "on": "floor drain"
+     }
+    ],
+    "moments": [
+     {
+      "at": "more",
+      "what": "more roots pour into the pipe"
+     },
+     {
+      "at": "follow",
+      "what": "the roots fill the pipe"
+     },
+     {
+      "at": "flush",
+      "what": "the toilet in the cut-open bathroom flushes, green-brown water running down"
+     },
+     {
+      "at": "nowhere",
+      "what": "the water hits the root mass and stops"
+     },
+     {
+      "at": "back",
+      "what": "water rises out of the basement floor drain",
+      "harm": true
+     },
+     {
+      "at": "drain",
+      "what": "the water spreads across the basement floor round the drain"
+     }
+    ],
+    "things": [
+     "root-filled pipe",
+     "flushing toilet",
+     "wastewater",
+     "floor drain",
+     "basement floor"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "But roots can't crack a pipe.",
+   "events": {
+    "roots": {
+     "word": "roots"
+    },
+    "crack": {
+     "word": "crack"
+    },
+    "pipe": {
+     "word": "pipe"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": [
+     "the leaking joint under the lawn again, the tree above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tree"
+     },
+     {
+      "at": "crack",
+      "size": "close",
+      "on": "joint"
+     },
+     {
+      "at": "pipe",
+      "size": "medium",
+      "on": "pipe"
+     }
+    ],
+    "moments": [
+     {
+      "at": "roots",
+      "what": "the root in the joint lights up, the tree above ringed"
+     },
+     {
+      "at": "crack",
+      "what": "the sketched crack over the joint gets an X stamped on it and wipes away"
+     },
+     {
+      "at": "pipe",
+      "what": "the joint's old gap glows and drips, the root threaded through it"
+     }
+    ],
+    "things": [
+     "tree",
+     "X stamp",
+     "leaking joint",
+     "root"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "count",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Yet in an EPA count of city sewer blockages, roots alone caused {fact1}.",
+   "events": {
+    "epa": {
+     "word": "EPA"
+    },
+    "count": {
+     "word": "count"
+    },
+    "city": {
+     "word": "city"
+    },
+    "sewer": {
+     "word": "sewer"
+    },
+    "blockages": {
+     "word": "blockages"
+    },
+    "roots": {
+     "word": "roots"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "caused": {
+     "word": "caused"
+    }
+   },
+   "params": {
+    "component": "Count",
+    "place": [
+     "under a city street cut open, the big sewer main with roots and blockages along it, a row of blocked pipe sections"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "street"
+     },
+     {
+      "at": "blockages",
+      "size": "wide",
+      "on": "sewer main"
+     },
+     {
+      "at": "caused",
+      "size": "medium",
+      "on": "counter"
+     }
+    ],
+    "moments": [
+     {
+      "at": "epa",
+      "what": "a counter board on a manhole post lights"
+     },
+     {
+      "at": "count",
+      "what": "blocked pipe sections drop into a row"
+     },
+     {
+      "at": "city",
+      "what": "the street above appears with its manhole"
+     },
+     {
+      "at": "sewer",
+      "what": "the sewer main runs along under it"
+     },
+     {
+      "at": "blockages",
+      "what": "each section gets its clog"
+     },
+     {
+      "at": "roots",
+      "what": "root clogs turn bright, a share of the row"
+     },
+     {
+      "at": "caused",
+      "what": "the counter rolls to the percent"
+     }
+    ],
+    "things": [
+     "city street",
+     "manhole",
+     "sewer main",
+     "row of blocked sections",
+     "root clogs",
+     "counter board"
+    ],
+    "fig": {
+     "share": "{fact1}"
+    },
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So if your neighbor wants his old oak gone over a backed-up drain, his pipe leaked first.",
+   "events": {
+    "neighbor": {
+     "word": "neighbor"
+    },
+    "oak": {
+     "word": "oak"
+    },
+    "gone": {
+     "word": "gone"
+    },
+    "drain": {
+     "word": "drain"
+    },
+    "pipe": {
+     "word": "pipe"
+    },
+    "leaked": {
+     "word": "leaked"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "the neighbor's front yard, a homeowner pointing at a big tree while a backed-up drain gurgles below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "homeowner"
+     },
+     {
+      "at": "drain",
+      "size": "medium",
+      "on": "drain"
+     },
+     {
+      "at": "leaked",
+      "size": "close",
+      "on": "joint"
+     }
+    ],
+    "moments": [
+     {
+      "at": "neighbor",
+      "what": "the neighbor walks out onto his lawn"
+     },
+     {
+      "at": "oak",
+      "what": "he points up at the big oak, which shakes its leaves"
+     },
+     {
+      "at": "gone",
+      "what": "a dotted cut line sketches across the oak's trunk"
+     },
+     {
+      "at": "drain",
+      "what": "a drain by the steps gurgles and bubbles"
+     },
+     {
+      "at": "pipe",
+      "what": "the pointing arrow swings round from the oak down to the pipe"
+     },
+     {
+      "at": "leaked",
+      "what": "the cut opens on the leaking joint under his lawn"
+     }
+    ],
+    "things": [
+     "neighbor",
+     "big oak",
+     "cut line",
+     "gurgling drain",
+     "arrow",
+     "leaking joint"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "How close is the biggest tree to your house?",
+   "events": {
+    "close": {
+     "word": "close"
+    },
+    "biggest": {
+     "word": "biggest"
+    },
+    "tree": {
+     "word": "tree"
+    },
+    "house": {
+     "word": "house"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "a front lawn sliced open in front of a one-story house: the old clay sewer pipe under the grass packed with hairy roots coming in through a joint, a tree on the lawn above"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "yard"
+     },
+     {
+      "at": "tree",
+      "size": "medium",
+      "on": "tree"
+     },
+     {
+      "at": "house",
+      "size": "close",
+      "on": "joint"
+     }
+    ],
+    "moments": [
+     {
+      "at": "close",
+      "what": "a tape line stretches from the house to the tree"
+     },
+     {
+      "at": "biggest",
+      "what": "the tree grows taller"
+     },
+     {
+      "at": "tree",
+      "what": "its roots light up under the lawn"
+     },
+     {
+      "at": "house",
+      "what": "the cut dives to the joint as the roots creep in, as the video opens"
+     }
+    ],
+    "things": [
+     "house",
+     "tape line",
+     "big tree",
+     "roots",
+     "sewer joint"
+    ],
+    "fig": {},
+    "ref": "NC State Extension (roots spread up to 3 times wider than the tree is tall; roots get into sewer lines through cracks and loose joints that leak water and nutrients, then grow and block the line), Colorado State University Extension (most tree roots are in the top 24 inches of soil), EPA Report to Congress 2004 (roots alone caused 22 percent of reported sewer blockages): a house's sewer lateral runs under the front lawn, sloping down from the house to the street sewer"
+   }
+  }
+ ]
+}
