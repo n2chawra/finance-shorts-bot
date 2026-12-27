@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-27T18:55:15.700401+00:00",
+  "writtenAt": "2026-12-27T19:08:23.136677+00:00",
   "phase": "explore",
   "judged": 1,
   "passed": 1,
@@ -90,20 +90,11 @@
     "made": {
       "proven": 0,
       "relative": 0,
-      "new": 2
+      "new": 3
     },
     "due": "proven"
   },
   "next": [
-    {
-      "feedId": "2026-12-26-frozen-pipe",
-      "title": "Why a frozen pipe bursts where there is almost no ice",
-      "kind": "why_houses_do_this",
-      "kindName": "Why your house does that",
-      "lane": "new",
-      "score": 8.08,
-      "why": "no judged Reel yet; reviewer 7/10: A copper pipe bulging and splitting is a burst on screen, and the 'not the ice' twist pays it off; seasonal now."
-    },
     {
       "feedId": "2026-12-26-roots-in-sewer",
       "title": "What tree roots do to the sewer pipe under your yard",
@@ -128,7 +119,7 @@
       "kind": "why_houses_do_this",
       "kindName": "Why your house does that",
       "lane": "new",
-      "score": 6.88,
+      "score": 6.63,
       "why": "no judged Reel yet; reviewer 3/10: Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see."
     },
     {
@@ -148,6 +139,15 @@
       "lane": "new",
       "score": 7.16,
       "why": "no judged Reel yet; reviewer 6/10: A tank towering over a whole town is a huge structure, but the push is invisible water pressure, slow on screen."
+    },
+    {
+      "feedId": "2026-12-26-night-creaks",
+      "title": "Why your house creaks and pops at night",
+      "kind": "why_houses_do_this",
+      "kindName": "Why your house does that",
+      "lane": "new",
+      "score": 6.53,
+      "why": "no judged Reel yet; reviewer 4/10: Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see."
     }
   ],
   "changes": [
@@ -168,36 +168,36 @@
     "choice": 3,
     "open": [
       {
-        "feedId": "2026-12-26-frozen-pipe",
-        "title": "Why a frozen pipe bursts where there is almost no ice",
-        "kindName": "Why your house does that",
+        "feedId": "2026-12-26-roots-in-sewer",
+        "title": "What tree roots do to the sewer pipe under your yard",
+        "kindName": "What is under the house and yard",
         "lane": "new",
-        "score": 7.0,
-        "why": "A copper pipe bulging and splitting is a burst on screen, and the 'not the ice' twist pays it off; seasonal now.",
+        "score": 8.0,
+        "why": "A root bursting through a cracked pipe and choking it is violent, gross motion in frame 0; every yard owner has a tree.",
         "day": "2026-12-27",
         "relativeOf": null,
         "place": 1,
         "placeWithout": 1
       },
       {
-        "feedId": "2026-12-26-cold-draft",
-        "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
-        "kindName": "Why your house does that",
+        "feedId": "2026-12-26-dry-basement",
+        "title": "What holds back the wet soil around your basement",
+        "kindName": "What is under the house and yard",
         "lane": "new",
-        "score": 3.0,
-        "why": "Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see.",
+        "score": 4.0,
+        "why": "A wall holding back soil is mostly static concrete and gravel; a stranger outside homeowning has little reason to stop.",
         "day": "2026-12-27",
         "relativeOf": null,
         "place": 2,
         "placeWithout": 2
       },
       {
-        "feedId": "2026-12-26-night-creaks",
-        "title": "Why your house creaks and pops at night",
-        "kindName": "Why your house does that",
+        "feedId": "2026-12-27-septic-tank",
+        "title": "Your septic tank is always full: how it splits what you flush into three layers and sends only the middle one to the yard",
+        "kindName": "What is under the house and yard",
         "lane": "new",
-        "score": 4.0,
-        "why": "Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see.",
+        "score": 5.0,
+        "why": "A cut-open lawn with a full tank of layered waste is gross enough to stop some, but the layers barely move.",
         "day": "2026-12-27",
         "relativeOf": null,
         "place": 3,
@@ -252,36 +252,24 @@
         "placeWithout": 5
       },
       {
-        "feedId": "2026-12-26-roots-in-sewer",
-        "title": "What tree roots do to the sewer pipe under your yard",
-        "kindName": "What is under the house and yard",
-        "lane": "new",
-        "score": 8.0,
-        "why": "A root bursting through a cracked pipe and choking it is violent, gross motion in frame 0; every yard owner has a tree.",
-        "day": "2026-12-27",
-        "relativeOf": null,
-        "place": null,
-        "placeWithout": null
-      },
-      {
-        "feedId": "2026-12-27-septic-tank",
-        "title": "Your septic tank is always full: how it splits what you flush into three layers and sends only the middle one to the yard",
-        "kindName": "What is under the house and yard",
-        "lane": "new",
-        "score": 5.0,
-        "why": "A cut-open lawn with a full tank of layered waste is gross enough to stop some, but the layers barely move.",
-        "day": "2026-12-27",
-        "relativeOf": null,
-        "place": null,
-        "placeWithout": null
-      },
-      {
-        "feedId": "2026-12-26-dry-basement",
-        "title": "What holds back the wet soil around your basement",
-        "kindName": "What is under the house and yard",
+        "feedId": "2026-12-26-night-creaks",
+        "title": "Why your house creaks and pops at night",
+        "kindName": "Why your house does that",
         "lane": "new",
         "score": 4.0,
-        "why": "A wall holding back soil is mostly static concrete and gravel; a stranger outside homeowning has little reason to stop.",
+        "why": "Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see.",
+        "day": "2026-12-27",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
+      },
+      {
+        "feedId": "2026-12-26-cold-draft",
+        "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
+        "kindName": "Why your house does that",
+        "lane": "new",
+        "score": 3.0,
+        "why": "Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see.",
         "day": "2026-12-27",
         "relativeOf": null,
         "place": null,
@@ -401,10 +389,10 @@
         "day": "2026-12-27",
         "relativeOf": null,
         "was": null,
-        "title": "Why a frozen pipe bursts where there is almost no ice",
+        "title": "Why does a frozen pipe burst where there's no ice?",
         "kind": "why_houses_do_this",
         "kindName": "Why your house does that",
-        "videoId": null,
+        "videoId": "v-20261227-91",
         "postedAt": null,
         "plays": null,
         "verdict": null
