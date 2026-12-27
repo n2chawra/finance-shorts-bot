@@ -1,11 +1,11 @@
 {
-  "writtenAt": "2026-12-26T22:00:38.424429+00:00",
+  "writtenAt": "2026-12-27T05:57:06.676953+00:00",
   "phase": "explore",
-  "judged": 1,
+  "judged": 2,
   "passed": 0,
   "hitRate": 0.0,
   "week": {
-    "judged": 1,
+    "judged": 2,
     "passed": 0
   },
   "prevWeek": {
@@ -14,19 +14,36 @@
   },
   "reels": [
     {
+      "id": "v-20261226-81",
+      "title": "Why doesn't your stomach digest itself?",
+      "feedId": "2026-12-24-stomach-acid",
+      "kind": "how_organ_works",
+      "kindName": "How a part of you works",
+      "postedAt": "2026-12-27T02:18:31.089Z",
+      "plays": 206,
+      "avgWatchSec": 6.5,
+      "hold3": 0.922,
+      "hold10": 0.386,
+      "endHold": 0.036,
+      "verdict": "waiting",
+      "stage": null,
+      "cause": null,
+      "predicted": null
+    },
+    {
       "id": "v-20261225-81",
       "title": "They open a heart artery while you're awake",
       "feedId": "2026-12-24-heart-stent",
       "kind": "inside_procedure",
       "kindName": "Inside a common procedure",
       "postedAt": "2026-12-26T02:34:44.202Z",
-      "plays": 521,
-      "avgWatchSec": 5.2,
-      "hold3": 0.929,
-      "hold10": 0.216,
+      "plays": 523,
+      "avgWatchSec": 5.1,
+      "hold3": 0.93,
+      "hold10": 0.215,
       "endHold": 0.027,
-      "verdict": "waiting",
-      "stage": null,
+      "verdict": "stuck",
+      "stage": "24h",
       "cause": null,
       "predicted": null
     },
@@ -37,25 +54,35 @@
       "kind": "everyday_reflex",
       "kindName": "Why your body does that (hiccups, sneezes, goosebumps)",
       "postedAt": "2026-12-25T03:00:00.000Z",
-      "plays": 233,
-      "avgWatchSec": 8.6,
+      "plays": 234,
+      "avgWatchSec": 8.5,
       "hold3": 0.922,
       "hold10": 0.436,
       "endHold": 0.01,
       "verdict": "stuck",
-      "stage": "24h",
+      "stage": "48h",
       "cause": null,
       "predicted": null
     }
   ],
   "kinds": [
     {
+      "id": "inside_procedure",
+      "name": "Inside a common procedure",
+      "status": "testing",
+      "judged": 1,
+      "passed": 0,
+      "best": 523,
+      "restUntil": null,
+      "why": "0 of 1 passed 1,000 plays"
+    },
+    {
       "id": "everyday_reflex",
       "name": "Why your body does that (hiccups, sneezes, goosebumps)",
       "status": "testing",
       "judged": 1,
       "passed": 0,
-      "best": 233,
+      "best": 234,
       "restUntil": null,
       "why": "0 of 1 passed 1,000 plays"
     },
@@ -72,16 +99,6 @@
     {
       "id": "how_organ_works",
       "name": "How a part of you works",
-      "status": "new",
-      "judged": 0,
-      "passed": 0,
-      "best": null,
-      "restUntil": null,
-      "why": "no judged Reel yet"
-    },
-    {
-      "id": "inside_procedure",
-      "name": "Inside a common procedure",
       "status": "new",
       "judged": 0,
       "passed": 0,
@@ -134,15 +151,6 @@
       "why": "no judged Reel yet; reviewer 7/10: First second: a bone snapping and blood flooding the gap. Strong start and widely lived, though the repair is slow"
     },
     {
-      "feedId": "2026-12-25-lasik",
-      "title": "LASIK: a hinged flap folds back and a laser reshapes the clear front of your eye",
-      "kind": "inside_procedure",
-      "kindName": "Inside a common procedure",
-      "lane": "new",
-      "score": 8.03,
-      "why": "no judged Reel yet; reviewer 9/10: First second: an open, awake eye and a laser cutting a flap in it. Alarming on sight, and nearly everyone knows someone who had it"
-    },
-    {
       "feedId": "2026-12-24-heart-day",
       "title": "One drop of blood through the four rooms of your heart",
       "kind": "how_organ_works",
@@ -168,9 +176,26 @@
       "lane": "new",
       "score": 7.45,
       "why": "no judged Reel yet; reviewer 5/10: First second: a giant mosquito pushing into skin is a strong picture; the itch after it is mild, small stakes"
+    },
+    {
+      "feedId": "2026-12-24-knee-replacement",
+      "title": "Inside a knee replacement: what is cut, what goes in, how long it lasts",
+      "kind": "inside_procedure",
+      "kindName": "Inside a common procedure",
+      "lane": "new",
+      "score": 7.22,
+      "why": "0 of 1 passed 1,000 plays; reviewer 8/10: First second: bone ends sawn off and a metal cap driven on. Violent, clear, and many have a parent facing it"
     }
   ],
   "changes": [
+    {
+      "at": "2026-12-27",
+      "kind": "inside_procedure",
+      "name": "Inside a common procedure",
+      "from": "new",
+      "to": "testing",
+      "why": "0 of 1 passed 1,000 plays"
+    },
     {
       "at": "2026-12-26",
       "kind": "everyday_reflex",

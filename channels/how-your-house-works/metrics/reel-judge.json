@@ -1,12 +1,12 @@
 {
-  "writtenAt": "2026-12-26T22:00:38.539260+00:00",
+  "writtenAt": "2026-12-27T05:57:06.754751+00:00",
   "phase": "explore",
-  "judged": 0,
-  "passed": 0,
-  "hitRate": null,
+  "judged": 1,
+  "passed": 1,
+  "hitRate": 1.0,
   "week": {
-    "judged": 0,
-    "passed": 0
+    "judged": 1,
+    "passed": 1
   },
   "prevWeek": {
     "judged": 0,
@@ -14,37 +14,54 @@
   },
   "reels": [
     {
+      "id": "v-20261226-91",
+      "title": "How does a toilet flush with no pump? 🚽",
+      "feedId": "2026-12-26-toilet-flush",
+      "kind": "follow_it",
+      "kindName": "Follow one thing through the house",
+      "postedAt": "2026-12-27T01:05:25.460Z",
+      "plays": 213,
+      "avgWatchSec": 14.6,
+      "hold3": 0.963,
+      "hold10": 0.63,
+      "endHold": 0.111,
+      "verdict": "waiting",
+      "stage": null,
+      "cause": null,
+      "predicted": null
+    },
+    {
       "id": "v-20261226-92",
       "title": "Why can an empty pool float out of the ground?",
       "feedId": "2026-12-26-floating-pool",
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "postedAt": "2026-12-26T19:48:13.317Z",
-      "plays": 0,
-      "avgWatchSec": 0.0,
-      "hold3": null,
-      "hold10": null,
-      "endHold": null,
-      "verdict": "waiting",
-      "stage": null,
+      "plays": 2292,
+      "avgWatchSec": 16.4,
+      "hold3": 0.972,
+      "hold10": 0.553,
+      "endHold": 0.164,
+      "verdict": "moving",
+      "stage": "24h",
       "cause": null,
       "predicted": null
     }
   ],
   "kinds": [
     {
-      "id": "follow_it",
-      "name": "Follow one thing through the house",
-      "status": "new",
-      "judged": 0,
-      "passed": 0,
-      "best": null,
-      "restUntil": null,
-      "why": "no judged Reel yet"
-    },
-    {
       "id": "under_the_house",
       "name": "What is under the house and yard",
+      "status": "testing",
+      "judged": 1,
+      "passed": 1,
+      "best": 2292,
+      "restUntil": null,
+      "why": "1 of 1 passed 1,000 plays"
+    },
+    {
+      "id": "follow_it",
+      "name": "Follow one thing through the house",
       "status": "new",
       "judged": 0,
       "passed": 0,
@@ -93,8 +110,8 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 8.16,
-      "why": "no judged Reel yet; reviewer 8/10: A root bursting through a cracked pipe and choking it is violent, gross motion in frame 0; every yard owner has a tree."
+      "score": 9.04,
+      "why": "1 of 1 passed 1,000 plays; reviewer 8/10: A root bursting through a cracked pipe and choking it is violent, gross motion in frame 0; every yard owner has a tree."
     },
     {
       "feedId": "2026-12-26-pole-to-bulb",
@@ -115,6 +132,15 @@
       "why": "no judged Reel yet; reviewer 3/10: Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see."
     },
     {
+      "feedId": "2026-12-26-dry-basement",
+      "title": "What holds back the wet soil around your basement",
+      "kind": "under_the_house",
+      "kindName": "What is under the house and yard",
+      "lane": "new",
+      "score": 7.84,
+      "why": "1 of 1 passed 1,000 plays; reviewer 4/10: A wall holding back soil is mostly static concrete and gravel; a stranger outside homeowning has little reason to stop."
+    },
+    {
       "feedId": "2026-12-27-water-tower",
       "title": "How the water in your shower is pushed there by a tank on a hill miles away, with no pump in your house",
       "kind": "follow_it",
@@ -122,18 +148,18 @@
       "lane": "new",
       "score": 7.19,
       "why": "no judged Reel yet; reviewer 6/10: A tank towering over a whole town is a huge structure, but the push is invisible water pressure, slow on screen."
-    },
-    {
-      "feedId": "2026-12-26-dry-basement",
-      "title": "What holds back the wet soil around your basement",
-      "kind": "under_the_house",
-      "kindName": "What is under the house and yard",
-      "lane": "new",
-      "score": 6.96,
-      "why": "no judged Reel yet; reviewer 4/10: A wall holding back soil is mostly static concrete and gravel; a stranger outside homeowning has little reason to stop."
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "at": "2026-12-27",
+      "kind": "under_the_house",
+      "name": "What is under the house and yard",
+      "from": "new",
+      "to": "testing",
+      "why": "1 of 1 passed 1,000 plays"
+    }
+  ],
   "predictions": {
     "measured": 0,
     "right": 0
