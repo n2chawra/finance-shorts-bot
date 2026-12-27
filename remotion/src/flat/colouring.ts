@@ -90,3 +90,45 @@ export function stuckAt(
   }
   return { colours, stuck: null, blockers: [] };
 }
+
+/** Every country on the map with a land neighbour (Natural Earth 50m names), minus `skip` (disputed areas a video
+ * leaves as plain land). A country's detached pieces are one name, so they share its colour. (2026-12-28, v-20261228-11) */
+export function landCountries(skip: string[] = []): string[] {
+  const topo = world50 as unknown as Topo;
+  const no = new Set(skip.map((s) => s.toLowerCase()));
+  const names = topo.objects.countries.geometries.map((g) => ((g.properties ?? {}) as { name?: string }).name ?? "")
+    .filter((n) => n && !no.has(n.toLowerCase()));
+  const adj = landNeighbours(names);
+  return Object.keys(adj).filter((n) => (adj[n]?.length ?? 0) > 0).sort();
+}
+
+/** A colouring of a big map (the whole world) in at most `n` colours, no two land neighbours alike: backtracking in
+ * DSatur order (the country with the most differently coloured neighbours next, ties by most neighbours, then name),
+ * which finishes fast where `colourMap`'s fixed order can't. Deterministic; `fixed` pins colours. Null when none
+ * exists. (2026-12-28, v-20261228-11) */
+export function colourMapDsatur(names: string[], n: number, fixed: Record<string, number> = {}): Record<string, number> | null {
+  const adj = landNeighbours(names);
+  const present = Object.keys(adj);
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(fixed)) if (k in adj) out[k] = v;
+  let steps = 0;
+  const go = (): boolean => {
+    let best: string | null = null, bs = -1, bd = -1;
+    for (const c of present) {
+      if (out[c] !== undefined) continue;
+      const s = new Set((adj[c] ?? []).map((o) => out[o]).filter((v) => v !== undefined)).size;
+      const d = adj[c]?.length ?? 0;
+      if (s > bs || (s === bs && d > bd) || (s === bs && d === bd && best !== null && c < best)) { best = c; bs = s; bd = d; }
+    }
+    if (best === null) return true;
+    if (++steps > 2_000_000) return false;
+    for (let col = 0; col < n; col++) {
+      if ((adj[best] ?? []).some((o) => out[o] === col)) continue;
+      out[best] = col;
+      if (go()) return true;
+      delete out[best];
+    }
+    return false;
+  };
+  return go() ? out : null;
+}
