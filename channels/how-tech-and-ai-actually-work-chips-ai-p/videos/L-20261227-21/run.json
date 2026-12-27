@@ -1,0 +1,293 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:23:48.099233+00:00",
+    "finishedAt": "2026-12-27T03:23:48.099233+00:00",
+    "notes": [
+      "style.bpm must be 70–75 for circuit"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-27T03:23:51.954030+00:00",
+    "finishedAt": "2026-12-27T03:23:51.954030+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:29:39.269641+00:00",
+    "finishedAt": "2026-12-27T03:29:39.269641+00:00",
+    "notes": [
+      "voice.x contains a typed number; use a placeholder: 'The SR-71 Blackbird cruises at Mach {fact9}, and at that speed its two huge engines make less than {fact2} of the push that keeps it flying.'",
+      "note: 11 questions in about 388 s of speech; at least 12 (one every 30 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 'promise' opens like a line in one of the last scripts (\"we'll follow one\"): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:30:15.935960+00:00",
+    "finishedAt": "2026-12-27T03:30:15.935960+00:00",
+    "notes": [
+      "beat 'hook'.params.things[0] contains a typed number; use a placeholder: 'the SR-71 in flight'",
+      "note: beat 'f_feed' opens like a line in one of the last scripts ('where does it'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:30:23.274993+00:00",
+    "finishedAt": "2026-12-27T03:30:23.274993+00:00",
+    "notes": [
+      "beat 'tease1'.params.moments[6].do contains a typed number; use a placeholder: 'conefwd2'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:30:29.377204+00:00",
+    "finishedAt": "2026-12-27T03:30:29.377204+00:00",
+    "notes": [
+      "beat 'e_open'.params.things[0] contains a typed number; use a placeholder: 'the J58 on its stand'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:30:35.217578+00:00",
+    "finishedAt": "2026-12-27T03:30:35.217578+00:00",
+    "notes": [
+      "beat 'outro'.params.assumption contains a typed number; use a placeholder: \"A simplified illustration: the plane, the engine pod, the airflow, the heat lab and the tanks are drawn far from scale and with fewer parts than the real aircraft. Figures are from NASA's SR-71 fact sheet.\""
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:30:39.940778+00:00",
+    "finishedAt": "2026-12-27T03:30:39.940778+00:00",
+    "notes": [
+      "title mentions '71', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact11}, {fact12}, {fact13}, {fact2}…) or drop it",
+      "description mentions '71', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact11}, {fact12}, {fact13}, {fact2}…) or drop it",
+      "description mentions '58', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact11}, {fact12}, {fact13}, {fact2}…) or drop it",
+      "description mentions '71', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact11}, {fact12}, {fact13}, {fact2}…) or drop it",
+      "description mentions '030', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact11}, {fact12}, {fact13}, {fact2}…) or drop it",
+      "hashtags mentions '71', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}, {fact10}, {fact11}, {fact12}, {fact13}, {fact2}…) or drop it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-27T03:30:50.372240+00:00",
+    "finishedAt": "2026-12-27T03:30:50.372240+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T03:30:51.344269+00:00",
+    "finishedAt": "2026-12-27T03:30:51.344269+00:00",
+    "notes": [
+      "16 figures computed from inputs; 16 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-27T03:59:40.304485+00:00",
+    "finishedAt": "2026-12-27T03:59:40.304485+00:00",
+    "notes": [
+      "All 13 sourced facts (32,500 lb, <20%, 107.4/55.6/18.5 ft, 140,000/80,000 lb, 800F, 600F, 1964, Mach 3.2, >2,200 mph, 85,000 ft) confirmed on the NASA Dryden FS-030 PDF (fetched); verify list met (no JP-7/leak/record claims, no Wikipedia); spike, unstart, bypass tubes, ramjet and titanium mechanics correct as simplified; screen labels use fact placeholders (no $ on fuel); disclaimer ends description; notes: t_open says NASA heated 'a Blackbird' (it was a YF-12A, a Blackbird-family plane), 'hotter than the highest oven setting' ignores self-clean, b_doors 'one way in' omits suck-in doors, 'aluminium' spelling on a US channel, chapters list only 0:00."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-27T03:58:27.432333+00:00",
+    "finishedAt": "2026-12-27T04:02:59.777340+00:00",
+    "notes": [
+      "fingerprint: 410ac43053652d98.c103c448b8f977ea",
+      "3.0 s with nothing new on screen in beat 'b_open' (at most 3.0 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: four shots in a row open medium (from 'e_ab'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-27T04:03:52.221683+00:00",
+    "finishedAt": "2026-12-27T04:10:54.606705+00:00",
+    "notes": [
+      "fingerprint: b1119b4ddad4ec39.c103c448b8f977ea",
+      "21 of 88 stills are mostly empty background (at 25 s, 35 s, 45 s, 55 s, 70 s, 90 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'e_ab'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-27T04:27:24.244908+00:00",
+    "finishedAt": "2026-12-27T04:32:55.355224+00:00",
+    "notes": [
+      "fingerprint: b1119b4ddad4ec39.1ad52184e92c0a3d",
+      "16 of 88 stills are mostly empty background (at 25 s, 45 s, 55 s, 105 s, 120 s, 130 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: four shots in a row open medium (from 'e_ab'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-27T04:39:40.304510+00:00",
+    "finishedAt": "2026-12-27T04:50:31.862429+00:00",
+    "notes": [
+      "fingerprint: 673d8eb8e5e6b074.71897df08a162a3d",
+      "thumbnail.png is flat at phone size (contrast 40.2, at least 45.0): bolder colours, darker outlines",
+      "thumbnail.png is empty at phone size (edges 0.138, 0.15-0.5): fill it with the story",
+      "thumbnail-b.png is flat at phone size (contrast 36.3, at least 45.0): bolder colours, darker outlines",
+      "thumbnail-b.png is empty at phone size (edges 0.105, 0.15-0.5): fill it with the story",
+      "note: four shots in a row open medium (from 'e_ab'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T05:03:15.891437+00:00",
+    "finishedAt": "2026-12-27T05:13:56.419715+00:00",
+    "notes": [
+      "fingerprint: a96bd2c6c42a145d.06885047e0b01e2e",
+      "438 s, night/circuit (preview only)",
+      "note: four shots in a row open medium (from 'e_ab'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-27T05:20:07.807386+00:00",
+    "finishedAt": "2026-12-27T05:20:07.807386+00:00",
+    "notes": [
+      "[script] hook 0:00 frame 0: the Blackbird flies whole with its pods closed; the cut-open pod with air going round the core only appears by ~5 s. Long-video rule 8b: frame 0 must show the machine already cut open and moving (open the near pod from frame 0).",
+      "[script] cover C (ThumbSpike, THE CONE SLOWS AIR) fails the 2026-12-21 cover rule: the title names the Blackbird but the picture is only an engine pod, unreadable as the plane at phone size (Studio scored it 5 itself). Replace C with a cover whose main picture is the whole, recognisable Blackbird.",
+      "[script] e_thrust ~3:38-3:45 (still 220 s): the thrust gauge that should land 32,500 is cut off by the left edge and hidden behind the test-stand pillar; the frame is pillars and a wall, the figure only lives in the caption. Reframe so the gauge and its needle/figure are whole and readable next to the straining engine.",
+      "[script] f_weigh end + f_three ~6:25-6:52 (stills 385, 405, 410 s): a big white fuel truck fills the lower right foreground and covers the plane's nose; the three rings float unlabelled over a small plane and the tanks/skin/pods don't visibly glow amber/red/cyan, a '?' sits on the third ring. The payoff summary doesn't read on mute: move the truck out of shot, bring the plane up big, and make each ring land on its glowing part (tanks, skin, pods).",
+      "[script] s_fins ~1:23-1:28 (still 85 s): the 'fin that turns as one piece' is drawn as flat cyan square plates floating beside the real triangular fins (Hangar.tsx boxGeometry 1.5x1.3); a model part wrong for what it shows (rule S). Make the glowing fin the fin's own shape and swing the actual fin.",
+      "[minor] t_open 5:15 (still 315 s): first half of the beat is a flat grey wall with a tiny frame and no heat lamps; the lamp rows come later.",
+      "[minor] e_burn 3:10-3:15: very close camera inside the turbine reads as a jumble of orange shapes; a wider frame would show fuel -> flame -> turbine.",
+      "[minor] k_fast/k_more 2:40: the air pile-up is a flat pink slab rather than crowding dots.",
+      "[minor] craft notes: hangar set 3 shots in a row, Engine 61 s in a row, 26 s without a close shot; audio mean -16.7 dB (target about -18).",
+      "[minor] thumbnails: I'd click A (AIR DOES THE WORK, recognisable side view, cut pod) over Studio's pick B; B passes the cover rule but its 'why' describes sunset clouds that are not in the render (plain navy) and the from-below plane reads less as a Blackbird."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-27T05:26:44.747972+00:00",
+    "finishedAt": "2026-12-27T05:28:41.911472+00:00",
+    "notes": [
+      "beat 'hook'.params.shows contains a typed number; use a placeholder: 'from frame 0 the Blackbird crosses the dusk sky with its near pod already cut open; air rushes in, the core inside dims to grey while the air streams around it to a long flame'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-27T05:31:51.935629+00:00",
+    "finishedAt": "2026-12-27T05:31:51.935629+00:00",
+    "notes": [
+      "16 figures computed from inputs; 16 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T05:31:53.531906+00:00",
+    "finishedAt": "2026-12-27T05:42:45.228095+00:00",
+    "notes": [
+      "fingerprint: bf066d7d45f4f94d.6e8742a1c8ef285c",
+      "438 s, night/circuit (preview only)",
+      "note: four shots in a row open medium (from 'e_ab'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-27T05:47:26.293123+00:00",
+    "finishedAt": "2026-12-27T05:47:26.293123+00:00",
+    "notes": [
+      "[script] e_thrust ~3:39-3:45 (still 220 s, motion 50%/90%): the gauge is now whole and in front, but the plate above it that carries the figure runs off the top edge: only 'pounds of thrust, each' shows, the 32,500 figure is cut off. Pull the camera back or lower the plate so the figure is fully on screen (round-1 item 3, not fully fixed).",
+      "[script] loop ~7:08-7:15 (stills 430, 435 s): the altimeter's figure (85,000) sits above the top edge; only 'feet up' and the top of the digits show. Frame the altimeter plate fully inside the frame (missed in round 1; cut-off figure, big).",
+      "[minor] s_fins 1:24: the cyan glow is fin-shaped now but swings beside the dark fin, which stays put; reads as a ghost fin. Fine to ship.",
+      "[minor] round-1 items 1, 2, 4, 5 fixed: frame 0 shows the pod cut open; cover C is the Blackbird with the cone ringed on orange; f_three rings land on tanks, nose skin and pod with the truck gone; t_open opens medium. I'd still click A (Studio's pick)."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T05:47:47.975531+00:00",
+    "finishedAt": "2026-12-27T05:58:44.400969+00:00",
+    "notes": [
+      "fingerprint: 9c882f050750c699.827a601b044fb061",
+      "438 s, night/circuit (preview only)",
+      "note: four shots in a row open medium (from 'e_puzzle'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-27T06:03:18.613127+00:00",
+    "finishedAt": "2026-12-27T06:03:18.613127+00:00",
+    "notes": [
+      "Round 3: e_thrust's 32,500 plate and the loop's 85,000 / Mach 3.2 plates are whole and readable; all round-1 and round-2 big problems fixed; frame 0 cut open, route map by 30 s, covers A/B/C pass the cover rule, pick A; length 438 s, layout clean.",
+      "[minor] loop 7:08-7:15: the altimeter and its 85,000 plate sit over the plane's body near the nose; readable, but a little crowded on the plane.",
+      "[minor] s_fins 1:24: the fin-shaped glow swings beside the dark fin, which stays put; reads a little like a ghost fin.",
+      "[minor] craft notes: hangar set 3 shots in a row, Engine 61 s in a row, 26 s without a close shot; e_burn 3:10 close-up is busy; audio mean -16.7 dB.",
+      "fingerprint: 9c882f050750c699.827a601b044fb061"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-27T06:04:00.429145+00:00",
+    "finishedAt": "2026-12-27T11:27:04.179415+00:00",
+    "notes": [
+      "438 s, night/circuit, peak -1.0 dB, mean -16.7 dB",
+      "note: four shots in a row open medium (from 'e_puzzle'): vary the shot size",
+      "note: 26 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: set 'a nasa hangar at edwards at night: the blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind' in 3 shots in a row: move the story somewhere else",
+      "note: Engine draws 61 s in a row (at most 60 s): cut to another component, place or device"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-27T11:30:00.257483+00:00",
+    "finishedAt": "2026-12-27T11:30:00.257483+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

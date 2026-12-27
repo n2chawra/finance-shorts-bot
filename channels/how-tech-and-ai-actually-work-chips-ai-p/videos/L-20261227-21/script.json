@@ -1,0 +1,6012 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 122721,
+ "story": "long_famous_machine",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "circuit",
+  "key": "F",
+  "bpm": 74
+ },
+ "hook_style": "shock_number",
+ "cta": "Which famous plane should we cut open next? Tell us below.",
+ "feed_id": "2026-12-24-sr71-blackbird-inside",
+ "title": "How Lockheed's Blackbird Spy Plane Works Inside, Every Part",
+ "facts": [
+  {
+   "label": "J58 engine thrust each, in pounds",
+   "value": 32500,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "Share of the Mach 3 thrust made by the engine itself, less than",
+   "value": 20,
+   "unit": "percent",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "SR-71 length, in feet",
+   "value": 107.4,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "SR-71 wingspan, in feet",
+   "value": 55.6,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "Gross take-off weight, about, in pounds",
+   "value": 140000,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "Fuel weight at take-off, in pounds",
+   "value": 80000,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "Surface temperature at sustained Mach 3, in degrees Fahrenheit",
+   "value": 800,
+   "unit": "count",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "latest": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "label": "Year of the SR-71's first flight",
+   "value": 1964,
+   "unit": "year",
+   "as_of": "2026-12-24",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Design cruise speed, Mach",
+   "value": 3.2,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Design cruise speed, more than, in miles per hour",
+   "value": 2200,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Highest cruising altitude, in feet",
+   "value": 85000,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true
+  },
+  {
+   "label": "SR-71 height, ground to top of the rudders when parked, in feet",
+   "value": 18.5,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Heat-soak temperature exceeded, in degrees Fahrenheit",
+   "value": 600,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf",
+   "fixed": true
+  }
+ ],
+ "maths": [
+  {
+   "name": "fuel",
+   "kind": "rate",
+   "part": 80000,
+   "whole": 140000,
+   "facts": {
+    "part": 6,
+    "whole": 5
+   }
+  }
+ ],
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Lockheed's Blackbird spy plane cruises at Mach {fact9}, and at that speed its two huge engines make less than {fact2} of the push that keeps it flying.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "push": {
+     "word": "push"
+    },
+    "blackbird": {
+     "word": "blackbird"
+    },
+    "cruises": {
+     "word": "cruises"
+    },
+    "mach": {
+     "word": "mach"
+    },
+    "two": {
+     "word": "two"
+    },
+    "huge": {
+     "word": "huge"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "less": {
+     "word": "less"
+    },
+    "flying": {
+     "word": "flying"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "speed",
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "push",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "air",
+      "what": "air dots stream into the near pod's open mouth and out of its nozzle"
+     },
+     {
+      "at": "blackbird",
+      "do": "fuel",
+      "what": "the fuel rings in the open pod's afterburner spray"
+     },
+     {
+      "at": "cruises",
+      "do": "speed",
+      "what": "the cloud deck far below streams past faster"
+     },
+     {
+      "at": "mach",
+      "do": "mach",
+      "what": "a Mach plate on the nose lights with its figure"
+     },
+     {
+      "at": "speed",
+      "do": "spike",
+      "what": "the cone in the pod's mouth slides back"
+     },
+     {
+      "at": "two",
+      "do": "pods",
+      "what": "both engine pods light along their outlines"
+     },
+     {
+      "at": "huge",
+      "do": "burn",
+      "what": "the afterburner flames out of both nozzles grow long"
+     },
+     {
+      "at": "engines",
+      "do": "core",
+      "what": "the engine core inside the cut pod glows amber"
+     },
+     {
+      "at": "less",
+      "do": "coredim",
+      "what": "the core dims to grey while the air keeps rushing round it"
+     },
+     {
+      "at": "push",
+      "do": "bypass",
+      "what": "cyan air races around the dim core straight to the flame"
+     },
+     {
+      "at": "flying",
+      "do": "ask",
+      "what": "a glowing question mark rises over the open pod"
+     }
+    ],
+    "things": [
+     "the Blackbird in flight",
+     "its cut-open engine pod",
+     "the air streaming through",
+     "the afterburner flame"
+    ],
+    "tag": "illustration",
+    "shows": "from the first frame the Blackbird crosses the dusk sky with its near pod already cut open; air rushes in, the core inside dims to grey while the air streams around it to a long flame",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle",
+    "fig": {
+     "mach": "{fact9}",
+     "share": "{fact2}"
+    },
+    "labels": [
+     {
+      "at": "mach",
+      "text": "MACH",
+      "on": "nose",
+      "fig": "mach"
+     },
+     {
+      "at": "less",
+      "text": "of the push from the engine",
+      "on": "pod",
+      "fig": "share"
+     }
+    ],
+    "chapter": "Intro"
+   }
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "The rest comes from the air itself: caught by a sliding cone, squeezed, then sent around the engine instead of through it. So what is really flying this plane?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "flying": {
+     "word": "flying"
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "air": {
+     "word": "air"
+    },
+    "caught": {
+     "word": "caught"
+    },
+    "sliding": {
+     "word": "sliding"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "sent": {
+     "word": "sent"
+    },
+    "around": {
+     "word": "around"
+    },
+    "instead": {
+     "word": "instead"
+    },
+    "really": {
+     "word": "really"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "itself": {
+     "word": "itself"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "squeezed",
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "flying",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rest",
+      "do": "bypass",
+      "what": "the cyan bypass stream through the pod brightens"
+     },
+     {
+      "at": "air",
+      "do": "air",
+      "what": "a fresh wave of air dots pours in from ahead"
+     },
+     {
+      "at": "caught",
+      "do": "shock",
+      "what": "a pale shock cone flares off the spike's tip"
+     },
+     {
+      "at": "sliding",
+      "do": "spike",
+      "what": "the spike slides back along its rail"
+     },
+     {
+      "at": "cone",
+      "do": "spikelit",
+      "what": "the spike glows cyan"
+     },
+     {
+      "at": "squeezed",
+      "do": "slow",
+      "what": "the dots bunch up tight just inside the lip"
+     },
+     {
+      "at": "sent",
+      "do": "doors",
+      "what": "the ring of doors behind the spike swings open"
+     },
+     {
+      "at": "around",
+      "do": "tubes",
+      "what": "the pipes along the engine light cyan"
+     },
+     {
+      "at": "instead",
+      "do": "coredim",
+      "what": "the core stays dark and grey"
+     },
+     {
+      "at": "really",
+      "do": "ask",
+      "what": "a question mark rises over the plane"
+     },
+     {
+      "at": "plane",
+      "do": "climb",
+      "what": "the Blackbird noses up a touch, the clouds dropping away"
+     },
+     {
+      "at": "itself",
+      "do": "hotair",
+      "what": "the air over the nose glows amber as it is caught"
+     }
+    ],
+    "things": [
+     "the cut-open pod",
+     "the sliding spike",
+     "the bypass doors",
+     "the dark engine core"
+    ],
+    "tag": "illustration",
+    "shows": "close on the cut pod: air hits the spike, a shock cone forms, the dots bunch and slow, doors open and the cyan air goes round the dark core to the flame",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "One breath of air will be our guide, from the nose to the tail, part by part: the spike, the engine, the bypass, the heat, and the fuel that outweighs everything else.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "one": {
+     "word": "one"
+    },
+    "breath": {
+     "word": "breath"
+    },
+    "part": {
+     "word": "part"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "bypass": {
+     "word": "bypass"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "outweighs": {
+     "word": "outweighs"
+    },
+    "guide": {
+     "word": "guide"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "place": "a NASA hangar at Edwards at night: the Blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "route"
+     },
+     {
+      "at": "nose",
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "fuel",
+      "size": "medium",
+      "on": "route"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lights",
+      "what": "the hangar lights come on row by row over the parked Blackbird"
+     },
+     {
+      "at": "one",
+      "do": "parcel",
+      "what": "a single glowing ball of air enters at the nose"
+     },
+     {
+      "at": "breath",
+      "do": "ra",
+      "what": "the route board drops in, THE SHAPE landing first"
+     },
+     {
+      "at": "nose",
+      "do": "parcelb",
+      "what": "the glowing ball travels back along the body"
+     },
+     {
+      "at": "part",
+      "do": "stops",
+      "what": "markers light along the plane, nose to tail"
+     },
+     {
+      "at": "spike",
+      "do": "rb",
+      "what": "THE SPIKE drops onto the board as the cone in each pod lights"
+     },
+     {
+      "at": "engine",
+      "do": "rc",
+      "what": "THE ENGINE drops in as the pods glow"
+     },
+     {
+      "at": "bypass",
+      "do": "rd",
+      "what": "THE BYPASS drops in"
+     },
+     {
+      "at": "heat",
+      "do": "re",
+      "what": "THE HEAT drops in and the skin warms red for a moment"
+     },
+     {
+      "at": "fuel",
+      "do": "rf",
+      "what": "THE FUEL drops in, amber"
+     },
+     {
+      "at": "outweighs",
+      "do": "tanks",
+      "what": "the tanks along the body glow amber through the skin"
+     },
+     {
+      "at": "guide",
+      "do": "ghost",
+      "what": "a bright outline traces the parked plane"
+     }
+    ],
+    "things": [
+     "the parked Blackbird",
+     "the route board",
+     "a glowing ball of air",
+     "markers along the plane"
+    ],
+    "tag": "illustration",
+    "shows": "in the hangar a route board drops its six stops one by one while a glowing ball of air travels the parked plane from nose to tail",
+    "ref": "NASA FS-030: 107.4 ft long, 55.6 ft wingspan, 18.5 ft to the top of the rudders; airframe almost entirely titanium",
+    "route": [
+     "THE SHAPE",
+     "THE SPIKE",
+     "THE ENGINE",
+     "THE BYPASS",
+     "THE HEAT",
+     "THE FUEL"
+    ]
+   }
+  },
+  {
+   "id": "s_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Lights up on the shape first. This long black dart first flew in {fact8}, and it is still the fastest and highest-flying production plane ever built.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "dart": {
+     "word": "dart"
+    },
+    "fastest": {
+     "word": "fastest"
+    },
+    "lights": {
+     "word": "lights"
+    },
+    "shape": {
+     "word": "shape"
+    },
+    "flew": {
+     "word": "flew"
+    },
+    "still": {
+     "word": "still"
+    },
+    "production": {
+     "word": "production"
+    },
+    "built": {
+     "word": "built"
+    },
+    "black": {
+     "word": "black"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "place": "a NASA hangar at Edwards at night: the Blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "plane"
+     },
+     {
+      "at": "dart",
+      "size": "close",
+      "on": "nose"
+     },
+     {
+      "at": "fastest",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lights",
+      "what": "the work lights over the plane come on one row after another"
+     },
+     {
+      "at": "lights",
+      "do": "doors",
+      "what": "the hangar doors behind slide apart on the night"
+     },
+     {
+      "at": "shape",
+      "do": "ghost",
+      "what": "a bright outline traces the plane's shape"
+     },
+     {
+      "at": "dart",
+      "do": "roll",
+      "what": "the Blackbird rolls forward a few feet on its stands"
+     },
+     {
+      "at": "flew",
+      "do": "year",
+      "what": "a plaque on the stand lights with the year"
+     },
+     {
+      "at": "still",
+      "do": "shine",
+      "what": "a sheen runs along the black skin"
+     },
+     {
+      "at": "fastest",
+      "do": "streaks",
+      "what": "speed streaks flick past the nose"
+     },
+     {
+      "at": "production",
+      "do": "rise",
+      "what": "the plane lifts a little on its stands"
+     },
+     {
+      "at": "built",
+      "do": "settle",
+      "what": "it settles back down"
+     },
+     {
+      "at": "black",
+      "do": "thin",
+      "what": "the outline runs down the long black body to the nose"
+     }
+    ],
+    "things": [
+     "the Blackbird on its stands",
+     "the hangar doors",
+     "a year plaque",
+     "the work lights"
+    ],
+    "tag": "illustration",
+    "shows": "the hangar lights come up row by row on the long black plane; the doors open behind, its outline traces bright and a year plaque lights on the stand",
+    "ref": "NASA FS-030: 107.4 ft long, 55.6 ft wingspan, 18.5 ft to the top of the rudders; airframe almost entirely titanium",
+    "fig": {
+     "yr": "{fact8}"
+    },
+    "labels": [
+     {
+      "at": "first",
+      "text": "first flight",
+      "on": "year",
+      "fig": "yr"
+     }
+    ],
+    "sign": {
+     "text": "THE SHAPE",
+     "at": "start",
+     "on": "sign"
+    },
+    "chapter": "The shape"
+   }
+  },
+  {
+   "id": "s_size",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "From nose to tail it measures {fact3} feet. Yet its wings span only {fact4} feet, about half its length, and it stands just {fact12} feet tall.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "wings": {
+     "word": "wings"
+    },
+    "stands": {
+     "word": "stands"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "tail": {
+     "word": "tail"
+    },
+    "yet": {
+     "word": "yet"
+    },
+    "span": {
+     "word": "span"
+    },
+    "half": {
+     "word": "half"
+    },
+    "tall": {
+     "word": "tall"
+    },
+    "measures": {
+     "word": "measures"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "place": "a NASA hangar at Edwards at night: the Blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "wings",
+      "size": "medium",
+      "on": "span"
+     },
+     {
+      "at": "stands",
+      "size": "close",
+      "on": "tail"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nose",
+      "do": "len",
+      "what": "a measuring line draws along the floor from nose to tail"
+     },
+     {
+      "at": "tail",
+      "do": "lenfig",
+      "what": "the length figure lands on the line's end post"
+     },
+     {
+      "at": "yet",
+      "do": "lenoff",
+      "what": "the length line dims"
+     },
+     {
+      "at": "wings",
+      "do": "span",
+      "what": "a second line draws across from wingtip to wingtip"
+     },
+     {
+      "at": "span",
+      "do": "spanfig",
+      "what": "the span figure lands on its post"
+     },
+     {
+      "at": "half",
+      "do": "halfghost",
+      "what": "a ghost of the span line swings along the body and reaches halfway"
+     },
+     {
+      "at": "stands",
+      "do": "height",
+      "what": "a third line rises from the floor to the top of a fin"
+     },
+     {
+      "at": "tall",
+      "do": "heightfig",
+      "what": "the height figure lands at its top"
+     },
+     {
+      "at": "measures",
+      "do": "ghost",
+      "what": "the plane's outline glows as it is measured"
+     }
+    ],
+    "things": [
+     "the parked Blackbird",
+     "a length line",
+     "a span line",
+     "a height line"
+    ],
+    "tag": "illustration",
+    "shows": "three measuring lines draw on: nose to tail along the floor, wingtip to wingtip, and floor to fin top, each landing its figure; a ghost of the span swings along the body to halfway",
+    "ref": "NASA FS-030: 107.4 ft long, 55.6 ft wingspan, 18.5 ft to the top of the rudders; airframe almost entirely titanium",
+    "fig": {
+     "len": "{fact3}",
+     "span": "{fact4}",
+     "h": "{fact12}"
+    },
+    "labels": [
+     {
+      "at": "tail",
+      "text": "feet long",
+      "on": "len",
+      "fig": "len"
+     },
+     {
+      "at": "span",
+      "text": "feet wingspan",
+      "on": "span",
+      "fig": "span"
+     },
+     {
+      "at": "tall",
+      "text": "feet tall",
+      "on": "height",
+      "fig": "h"
+     }
+    ],
+    "studied": "callout-dimension-pop"
+   }
+  },
+  {
+   "id": "s_drag",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why so long and so thin? At just over three times the speed of sound, every bit of width shoves air aside, and shoving air costs fuel.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "width": {
+     "word": "width"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "why": {
+     "word": "why"
+    },
+    "long": {
+     "word": "long"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "sound": {
+     "word": "sound"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "aside": {
+     "word": "aside"
+    },
+    "costs": {
+     "word": "costs"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "place": "a NASA hangar at Edwards at night: the Blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "nose"
+     },
+     {
+      "at": "width",
+      "size": "close",
+      "on": "front"
+     },
+     {
+      "at": "fuel",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises over the nose"
+     },
+     {
+      "at": "long",
+      "do": "len",
+      "what": "the length line flashes along the floor"
+     },
+     {
+      "at": "thin",
+      "do": "thin",
+      "what": "the body's outline narrows to a needle"
+     },
+     {
+      "at": "sound",
+      "do": "flow",
+      "what": "air lines stream at the plane's nose from ahead"
+     },
+     {
+      "at": "width",
+      "do": "fat",
+      "what": "a ghost of a fat round body swells over the plane"
+     },
+     {
+      "at": "shoves",
+      "do": "shove",
+      "what": "the air lines bend hard around the fat ghost and pile up red"
+     },
+     {
+      "at": "aside",
+      "do": "fatoff",
+      "what": "the fat ghost fades and the lines slip smoothly past the needle"
+     },
+     {
+      "at": "costs",
+      "do": "drip",
+      "what": "drops of fuel drip from a ghost of the fat body"
+     },
+     {
+      "at": "fuel",
+      "do": "tanks",
+      "what": "the tanks along the real body glow"
+     }
+    ],
+    "things": [
+     "the Blackbird's nose",
+     "air lines",
+     "a ghost of a fat body",
+     "fuel drops"
+    ],
+    "tag": "illustration",
+    "shows": "air lines stream at the needle nose; a fat ghost body swells over it and the lines pile up red around it, then it fades and the lines slip past the thin body",
+    "ref": "NASA FS-030: 107.4 ft long, 55.6 ft wingspan, 18.5 ft to the top of the rudders; airframe almost entirely titanium"
+   }
+  },
+  {
+   "id": "s_chines",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So the body tapers to a needle, and sharp flat edges called chines run down its sides and blend into the wing. What do those edges do?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "chines": {
+     "word": "chines"
+    },
+    "edges": {
+     "word": "edges"
+    },
+    "body": {
+     "word": "body"
+    },
+    "tapers": {
+     "word": "tapers"
+    },
+    "needle": {
+     "word": "needle"
+    },
+    "sharp": {
+     "word": "sharp"
+    },
+    "blend": {
+     "word": "blend"
+    },
+    "wing": {
+     "word": "wing"
+    },
+    "do": {
+     "word": "do"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "place": "a NASA hangar at Edwards at night: the Blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "nose"
+     },
+     {
+      "at": "chines",
+      "size": "medium",
+      "on": "chine"
+     },
+     {
+      "at": "edges",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "body",
+      "do": "ghost",
+      "what": "the fuselage outline glows"
+     },
+     {
+      "at": "tapers",
+      "do": "thin",
+      "what": "the glow runs forward and narrows to the nose tip"
+     },
+     {
+      "at": "needle",
+      "do": "noseglow",
+      "what": "the nose tip glints"
+     },
+     {
+      "at": "sharp",
+      "do": "chine",
+      "what": "a bright line draws along the chine edge"
+     },
+     {
+      "at": "chines",
+      "do": "chineb",
+      "what": "the far chine lights too"
+     },
+     {
+      "at": "blend",
+      "do": "wing",
+      "what": "the lines run on into the wing roots"
+     },
+     {
+      "at": "wing",
+      "do": "wingglow",
+      "what": "the delta wing lights along its leading edge"
+     },
+     {
+      "at": "edges",
+      "do": "ask",
+      "what": "a question mark rises over the chine"
+     },
+     {
+      "at": "do",
+      "do": "liftarrows",
+      "what": "small arrows rise from under the chines"
+     }
+    ],
+    "things": [
+     "the needle nose",
+     "the chines",
+     "the delta wing"
+    ],
+    "tag": "illustration",
+    "shows": "the outline runs along the body and narrows to the nose; bright lines trace both flat chines along the sides into the wing's leading edge",
+    "ref": "NASA FS-030: 107.4 ft long, 55.6 ft wingspan, 18.5 ft to the top of the rudders; airframe almost entirely titanium"
+   }
+  },
+  {
+   "id": "s_lift",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "They add lift along the front of the plane and help keep the nose steady at speed. Out on the wings, two engine pods each carry a cone in their mouths.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "wings": {
+     "word": "wings"
+    },
+    "mouths": {
+     "word": "mouths"
+    },
+    "add": {
+     "word": "add"
+    },
+    "front": {
+     "word": "front"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "steady": {
+     "word": "steady"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "two": {
+     "word": "two"
+    },
+    "pods": {
+     "word": "pods"
+    },
+    "cone": {
+     "word": "cone"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "nose"
+     },
+     {
+      "at": "wings",
+      "size": "medium",
+      "on": "pod"
+     },
+     {
+      "at": "mouths",
+      "size": "close",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "add",
+      "do": "liftarrows",
+      "what": "small arrows of lift rise from under the chines in flight"
+     },
+     {
+      "at": "front",
+      "do": "chines",
+      "what": "the chines light along the front of the plane"
+     },
+     {
+      "at": "lift",
+      "do": "rise",
+      "what": "the nose lifts a touch"
+     },
+     {
+      "at": "steady",
+      "do": "settle",
+      "what": "it settles level again"
+     },
+     {
+      "at": "speed",
+      "do": "streaks",
+      "what": "speed streaks run past the nose"
+     },
+     {
+      "at": "wings",
+      "do": "wingglow",
+      "what": "the wing's leading edge lights"
+     },
+     {
+      "at": "two",
+      "do": "pods",
+      "what": "both engine pods glow along their outlines"
+     },
+     {
+      "at": "pods",
+      "do": "cut",
+      "what": "the near pod's skin slides open on the engine inside"
+     },
+     {
+      "at": "cone",
+      "do": "spikelit",
+      "what": "the cone in the pod's mouth lights cyan"
+     },
+     {
+      "at": "mouths",
+      "do": "conefwd",
+      "what": "the cone slides forward to its slow-speed spot"
+     }
+    ],
+    "things": [
+     "the chines",
+     "both engine pods",
+     "the cones in their mouths"
+    ],
+    "tag": "illustration",
+    "shows": "in flight, arrows of lift rise under the chines and the nose lifts and settles; then both pods glow, the near one's skin slides open and the cone in its mouth lights and slides forward",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle",
+    "studied": "x-ray-opacity-reveal"
+   }
+  },
+  {
+   "id": "s_fins",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "On top of each pod rides a fin that turns as one piece, and almost all of the airframe is titanium and other exotic alloys. Why titanium? Hold that thought.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "titanium": {
+     "word": "titanium"
+    },
+    "thought": {
+     "word": "thought"
+    },
+    "top": {
+     "word": "top"
+    },
+    "fin": {
+     "word": "fin"
+    },
+    "piece": {
+     "word": "piece"
+    },
+    "airframe": {
+     "word": "airframe"
+    },
+    "exotic": {
+     "word": "exotic"
+    },
+    "why": {
+     "word": "why"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "rides": {
+     "word": "rides"
+    }
+   },
+   "params": {
+    "component": "Hangar",
+    "place": "a NASA hangar at Edwards at night: the Blackbird parked on low stands under rows of work lights, a measuring line on the floor, the hangar doors behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tail"
+     },
+     {
+      "at": "titanium",
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "thought",
+      "size": "close",
+      "on": "panel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "top",
+      "do": "fins",
+      "what": "both fins on the pods light"
+     },
+     {
+      "at": "fin",
+      "do": "fintilt",
+      "what": "the fins swing a few degrees together and back"
+     },
+     {
+      "at": "piece",
+      "do": "finback",
+      "what": "they come back to centre"
+     },
+     {
+      "at": "airframe",
+      "do": "ghost",
+      "what": "the whole airframe outline glows"
+     },
+     {
+      "at": "titanium",
+      "do": "titan",
+      "what": "the black skin turns titanium silver, panel by panel"
+     },
+     {
+      "at": "exotic",
+      "do": "panels",
+      "what": "panel lines glow across the silver"
+     },
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises"
+     },
+     {
+      "at": "hold",
+      "do": "blackback",
+      "what": "the skin fades back to black"
+     },
+     {
+      "at": "thought",
+      "do": "redhint",
+      "what": "one panel glows faint red, then dims"
+     },
+     {
+      "at": "rides",
+      "do": "pods",
+      "what": "both pods glow under their fins"
+     }
+    ],
+    "things": [
+     "the canted fins",
+     "the titanium skin",
+     "one hot panel"
+    ],
+    "tag": "illustration",
+    "shows": "the two fins on the pods swing together and back; the black skin turns silver titanium panel by panel, then back to black with one panel glowing red",
+    "ref": "NASA FS-030: 107.4 ft long, 55.6 ft wingspan, 18.5 ft to the top of the rudders; airframe almost entirely titanium"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "First, the strangest part is right at the front of each engine: that cone. Why would an engine need a spike sticking out of its mouth?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "mouth": {
+     "word": "mouth"
+    },
+    "strangest": {
+     "word": "strangest"
+    },
+    "front": {
+     "word": "front"
+    },
+    "need": {
+     "word": "need"
+    },
+    "why": {
+     "word": "why"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "sticking": {
+     "word": "sticking"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "cone",
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "mouth",
+      "size": "extreme",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "strangest",
+      "do": "pods",
+      "what": "the pods glow"
+     },
+     {
+      "at": "front",
+      "do": "spikelit",
+      "what": "the near cone lights cyan"
+     },
+     {
+      "at": "need",
+      "do": "core",
+      "what": "the engine core behind the cone glows amber"
+     },
+     {
+      "at": "cone",
+      "do": "conefwd",
+      "what": "the cone slides forward"
+     },
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises beside the cone"
+     },
+     {
+      "at": "spike",
+      "do": "coneback",
+      "what": "the cone slides back along its rail"
+     },
+     {
+      "at": "sticking",
+      "do": "conefwdb",
+      "what": "it slides forward again"
+     },
+     {
+      "at": "mouth",
+      "do": "air",
+      "what": "a puff of air dots flows into the mouth"
+     }
+    ],
+    "things": [
+     "the near pod",
+     "its cone",
+     "a question mark"
+    ],
+    "tag": "illustration",
+    "shows": "close on the near pod's mouth: the cone lights cyan, the skin goes see-through and the cone slides back and forth on its rail while a question mark rises",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "k_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Here is one pod on its own, cut open. The spike is a cone on a rail along the middle, and at low speed it sits far forward.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "forward": {
+     "word": "forward"
+    },
+    "pod": {
+     "word": "pod"
+    },
+    "cut": {
+     "word": "cut"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "rail": {
+     "word": "rail"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "low": {
+     "word": "low"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "spike",
+      "size": "medium",
+      "on": "spike"
+     },
+     {
+      "at": "forward",
+      "size": "close",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "air",
+      "what": "slow air dots drift in through the mouth"
+     },
+     {
+      "at": "pod",
+      "do": "open",
+      "what": "the pod's near half slides open along its length"
+     },
+     {
+      "at": "cut",
+      "do": "cutlit",
+      "what": "the cut edges glow"
+     },
+     {
+      "at": "spike",
+      "do": "spikelit",
+      "what": "the spike glows cyan"
+     },
+     {
+      "at": "cone",
+      "do": "spikefwd",
+      "what": "the spike slides to its forward spot"
+     },
+     {
+      "at": "rail",
+      "do": "rail",
+      "what": "its rail inside the centre body lights"
+     },
+     {
+      "at": "middle",
+      "do": "comp",
+      "what": "the compressor behind it lights"
+     },
+     {
+      "at": "low",
+      "do": "slowair",
+      "what": "the air dots move slowly and evenly"
+     },
+     {
+      "at": "forward",
+      "do": "tip",
+      "what": "a ring marks the spike's tip far ahead of the lip"
+     }
+    ],
+    "things": [
+     "the cut-open pod",
+     "the spike",
+     "its rail",
+     "slow air"
+    ],
+    "tag": "illustration",
+    "shows": "the pod alone on a dark stage slides open along its length; the spike lights and sits far forward on its rail while slow air drifts in",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles",
+    "sign": {
+     "text": "THE SPIKE",
+     "at": "start",
+     "on": "sign"
+    },
+    "chapter": "The spike",
+    "studied": "directional-particle-flow"
+   }
+  },
+  {
+   "id": "k_fast",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At full speed the air arrives at more than {fact10} miles an hour. No compressor can swallow air that fast. So how do you slow down the wind?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "compressor": {
+     "word": "compressor"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "full": {
+     "word": "full"
+    },
+    "air": {
+     "word": "air"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "swallow": {
+     "word": "swallow"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "arrives": {
+     "word": "arrives"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "compressor",
+      "size": "close",
+      "on": "face"
+     },
+     {
+      "at": "wind",
+      "size": "medium",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "full",
+      "do": "fast",
+      "what": "the air dots ahead of the pod race in, streaking"
+     },
+     {
+      "at": "air",
+      "do": "gauge",
+      "what": "the speed gauge beside the pod swings up"
+     },
+     {
+      "at": "hour",
+      "do": "gaugefig",
+      "what": "its figure lands on the gauge"
+     },
+     {
+      "at": "compressor",
+      "do": "comp",
+      "what": "the compressor face lights"
+     },
+     {
+      "at": "swallow",
+      "do": "pile",
+      "what": "dots slam into the blades and a red band piles up ahead of them"
+     },
+     {
+      "at": "fast",
+      "do": "shake",
+      "what": "the blades shudder"
+     },
+     {
+      "at": "slow",
+      "do": "ask",
+      "what": "a question mark rises at the mouth"
+     },
+     {
+      "at": "wind",
+      "do": "pileoff",
+      "what": "the red band fades"
+     },
+     {
+      "at": "arrives",
+      "do": "dense",
+      "what": "a thick stream of dots crowds into the mouth"
+     }
+    ],
+    "things": [
+     "racing air",
+     "the speed gauge",
+     "the compressor face",
+     "a red pile-up"
+    ],
+    "tag": "illustration",
+    "shows": "air dots race into the pod and pile up red against the compressor blades, which shudder; the speed gauge swings up to its figure",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles",
+    "fig": {
+     "mph": "{fact10}"
+    },
+    "labels": [
+     {
+      "at": "hour",
+      "text": "mph, more than",
+      "on": "gauge",
+      "fig": "mph"
+     }
+    ]
+   }
+  },
+  {
+   "id": "k_shock",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's the spike's job. Its tip makes a shock wave, a thin cone in the air where the flow suddenly slows down and squeezes together.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "shock": {
+     "word": "shock"
+    },
+    "squeezes": {
+     "word": "squeezes"
+    },
+    "spike's": {
+     "word": "spike's"
+    },
+    "job": {
+     "word": "job"
+    },
+    "tip": {
+     "word": "tip"
+    },
+    "wave": {
+     "word": "wave"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "suddenly": {
+     "word": "suddenly"
+    },
+    "together": {
+     "word": "together"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "spike"
+     },
+     {
+      "at": "shock",
+      "size": "close",
+      "on": "shock"
+     },
+     {
+      "at": "squeezes",
+      "size": "medium",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spike's",
+      "do": "spikelit",
+      "what": "the spike glows"
+     },
+     {
+      "at": "job",
+      "do": "fast",
+      "what": "fast air streams at it"
+     },
+     {
+      "at": "tip",
+      "do": "tip",
+      "what": "its tip flashes"
+     },
+     {
+      "at": "shock",
+      "do": "shock",
+      "what": "a pale cone of shock flares off the tip"
+     },
+     {
+      "at": "wave",
+      "do": "shockb",
+      "what": "the shock cone brightens and widens"
+     },
+     {
+      "at": "thin",
+      "do": "shockline",
+      "what": "a thin bright line traces the cone's edge"
+     },
+     {
+      "at": "suddenly",
+      "do": "slow",
+      "what": "the dots crossing the cone bunch up and slow"
+     },
+     {
+      "at": "squeezes",
+      "do": "squeeze",
+      "what": "the bunched dots pack tight inside the lip"
+     },
+     {
+      "at": "together",
+      "do": "hot",
+      "what": "the squeezed dots turn amber"
+     }
+    ],
+    "things": [
+     "the spike tip",
+     "the shock cone",
+     "slowing air"
+    ],
+    "tag": "illustration",
+    "shows": "fast air streams at the spike; a pale shock cone flares from its tip and the dots that pass through it slow down and squeeze tight inside the lip",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "k_slide",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "As the plane speeds up, the shock cone leans back. So the spike slides back too, keeping the edge of that cone right on the lip of the inlet.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "lip": {
+     "word": "lip"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "leans": {
+     "word": "leans"
+    },
+    "back": {
+     "word": "back"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "cone": {
+     "word": "cone"
+    },
+    "inlet": {
+     "word": "inlet"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mouth"
+     },
+     {
+      "at": "slides",
+      "size": "close",
+      "on": "spike"
+     },
+     {
+      "at": "lip",
+      "size": "close",
+      "on": "lip"
+     }
+    ],
+    "moments": [
+     {
+      "at": "speeds",
+      "do": "fast",
+      "what": "the incoming dots speed up"
+     },
+     {
+      "at": "leans",
+      "do": "shocklean",
+      "what": "the shock cone narrows and leans back"
+     },
+     {
+      "at": "back",
+      "do": "miss",
+      "what": "its edge misses the lip, air spilling around outside"
+     },
+     {
+      "at": "spike",
+      "do": "spike",
+      "what": "the spike slides back along its rail"
+     },
+     {
+      "at": "slides",
+      "do": "spikelit",
+      "what": "the spike glows as it moves"
+     },
+     {
+      "at": "edge",
+      "do": "shockline",
+      "what": "the shock cone's edge draws bright"
+     },
+     {
+      "at": "cone",
+      "do": "fit",
+      "what": "the cone's edge lands exactly on the lip"
+     },
+     {
+      "at": "lip",
+      "do": "lip",
+      "what": "the lip ring glows"
+     },
+     {
+      "at": "inlet",
+      "do": "dense",
+      "what": "air pours into the mouth in a thick stream"
+     }
+    ],
+    "things": [
+     "the spike sliding back",
+     "the shock cone",
+     "the inlet lip"
+    ],
+    "tag": "illustration",
+    "shows": "as the air speeds up the shock cone leans back and misses the lip; the spike slides back on its rail until the cone's edge sits right on the lip ring",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "k_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why keep it right on the lip? There, the inlet catches the most air and spills the least of it around the outside, where it would only add drag.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "catches": {
+     "word": "catches"
+    },
+    "drag": {
+     "word": "drag"
+    },
+    "why": {
+     "word": "why"
+    },
+    "lip": {
+     "word": "lip"
+    },
+    "inlet": {
+     "word": "inlet"
+    },
+    "most": {
+     "word": "most"
+    },
+    "spills": {
+     "word": "spills"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "would": {
+     "word": "would"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "catches",
+      "size": "close",
+      "on": "mouth"
+     },
+     {
+      "at": "drag",
+      "size": "medium",
+      "on": "pod"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises at the lip"
+     },
+     {
+      "at": "lip",
+      "do": "lip",
+      "what": "the lip ring glows"
+     },
+     {
+      "at": "inlet",
+      "do": "shock",
+      "what": "the shock cone's edge sits on the lip of the pod in flight"
+     },
+     {
+      "at": "catches",
+      "do": "dense",
+      "what": "the dots pour into the mouth in a thick stream"
+     },
+     {
+      "at": "most",
+      "do": "squeeze",
+      "what": "they pack tight inside"
+     },
+     {
+      "at": "spills",
+      "do": "miss",
+      "what": "a ghost of the shock slides forward and air spills round the outside"
+     },
+     {
+      "at": "outside",
+      "do": "spill",
+      "what": "the spilled dots curl away over the cowl"
+     },
+     {
+      "at": "drag",
+      "do": "dragred",
+      "what": "the spilled air glows red"
+     },
+     {
+      "at": "would",
+      "do": "fit",
+      "what": "the spike slides back, the shock sits on the lip again and the spill stops"
+     }
+    ],
+    "things": [
+     "the inlet lip",
+     "the shock cone",
+     "air spilling round the outside"
+    ],
+    "tag": "illustration",
+    "shows": "in flight, close on the pod's mouth: with the shock on the lip the air pours in; the spike slides forward, air spills red round the outside, then the spike slides back and the spill stops",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "k_hot",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Behind that shock the air is slower, denser and much hotter. Squeeze air hard and it heats up, the way a bike pump gets warm in your hand.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pump": {
+     "word": "pump"
+    },
+    "hand": {
+     "word": "hand"
+    },
+    "behind": {
+     "word": "behind"
+    },
+    "slower": {
+     "word": "slower"
+    },
+    "denser": {
+     "word": "denser"
+    },
+    "hotter": {
+     "word": "hotter"
+    },
+    "squeeze": {
+     "word": "squeeze"
+    },
+    "heats": {
+     "word": "heats"
+    },
+    "warm": {
+     "word": "warm"
+    },
+    "much": {
+     "word": "much"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mouth"
+     },
+     {
+      "at": "pump",
+      "size": "medium",
+      "on": "pump"
+     },
+     {
+      "at": "hand",
+      "size": "medium",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "behind",
+      "do": "slow",
+      "what": "the dots behind the shock bunch and slow"
+     },
+     {
+      "at": "slower",
+      "do": "squeeze",
+      "what": "they pack tighter"
+     },
+     {
+      "at": "denser",
+      "do": "dense",
+      "what": "more dots crowd into the duct"
+     },
+     {
+      "at": "hotter",
+      "do": "hot",
+      "what": "the packed dots turn amber"
+     },
+     {
+      "at": "squeeze",
+      "do": "pump",
+      "what": "a bike pump beside the pod pushes its handle down"
+     },
+     {
+      "at": "heats",
+      "do": "pumphot",
+      "what": "the pump's barrel glows warm orange"
+     },
+     {
+      "at": "pump",
+      "do": "pumpb",
+      "what": "the handle pumps again"
+     },
+     {
+      "at": "warm",
+      "do": "pumphotb",
+      "what": "the barrel glows brighter"
+     },
+     {
+      "at": "hand",
+      "do": "hotb",
+      "what": "the air in the pod glows deeper amber"
+     },
+     {
+      "at": "much",
+      "do": "hotb",
+      "what": "the packed air glows deeper amber"
+     }
+    ],
+    "things": [
+     "the squeezed air",
+     "a bike pump",
+     "the hot duct"
+    ],
+    "tag": "illustration",
+    "shows": "the dots behind the shock pack tight and turn amber; beside the pod a bike pump's handle pushes down and its barrel glows warm",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "k_more",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Even slowed down, there's more air arriving than the engine can take. It piles up in front of the compressor, pushing back toward the spike.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "piles": {
+     "word": "piles"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "slowed": {
+     "word": "slowed"
+    },
+    "more": {
+     "word": "more"
+    },
+    "arriving": {
+     "word": "arriving"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "compressor": {
+     "word": "compressor"
+    },
+    "pushing": {
+     "word": "pushing"
+    },
+    "even": {
+     "word": "even"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "piles",
+      "size": "close",
+      "on": "face"
+     },
+     {
+      "at": "spike",
+      "size": "medium",
+      "on": "mouth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "slowed",
+      "do": "slow",
+      "what": "the dots slow and bunch"
+     },
+     {
+      "at": "more",
+      "do": "dense",
+      "what": "more dots crowd in"
+     },
+     {
+      "at": "arriving",
+      "do": "air",
+      "what": "a fresh wave pours into the mouth"
+     },
+     {
+      "at": "engine",
+      "do": "comp",
+      "what": "the compressor face lights"
+     },
+     {
+      "at": "piles",
+      "do": "pile",
+      "what": "a red pile-up grows in front of the blades"
+     },
+     {
+      "at": "compressor",
+      "do": "shake",
+      "what": "the blades shudder"
+     },
+     {
+      "at": "pushing",
+      "do": "pushback",
+      "what": "the red band bulges forward toward the spike"
+     },
+     {
+      "at": "spike",
+      "do": "shockwobble",
+      "what": "the shock cone wobbles off the lip"
+     },
+     {
+      "at": "even",
+      "do": "fast",
+      "what": "fresh air keeps racing in"
+     }
+    ],
+    "things": [
+     "the compressor face",
+     "the red pile-up",
+     "the wobbling shock"
+    ],
+    "tag": "illustration",
+    "shows": "the dots crowd into the duct and pile up red in front of the spinning blades; the red band bulges forward and the shock cone wobbles off the lip",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "tease2",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "If that pile-up reaches the spike, the shock can be thrown out of the inlet. So where does all that extra air go? First, meet the engine.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "where": {
+     "word": "where"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "reaches": {
+     "word": "reaches"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "shock": {
+     "word": "shock"
+    },
+    "thrown": {
+     "word": "thrown"
+    },
+    "inlet": {
+     "word": "inlet"
+    },
+    "extra": {
+     "word": "extra"
+    },
+    "meet": {
+     "word": "meet"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "mouth"
+     },
+     {
+      "at": "where",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "engine",
+      "size": "medium",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "reaches",
+      "do": "pushback",
+      "what": "the red band bulges toward the spike"
+     },
+     {
+      "at": "spike",
+      "do": "spikelit",
+      "what": "the spike flashes"
+     },
+     {
+      "at": "shock",
+      "do": "shockwobble",
+      "what": "the shock cone shudders"
+     },
+     {
+      "at": "thrown",
+      "do": "unstart",
+      "what": "the shock jumps forward out of the mouth for a moment"
+     },
+     {
+      "at": "inlet",
+      "do": "restart",
+      "what": "it snaps back to the lip"
+     },
+     {
+      "at": "where",
+      "do": "ask",
+      "what": "a question mark rises over the pod"
+     },
+     {
+      "at": "extra",
+      "do": "doorlit",
+      "what": "the closed doors behind the spike glow at their seams"
+     },
+     {
+      "at": "engine",
+      "do": "core",
+      "what": "the engine core lights amber"
+     },
+     {
+      "at": "meet",
+      "do": "comp",
+      "what": "the compressor face behind lights"
+     }
+    ],
+    "things": [
+     "the shock jumping out",
+     "the closed doors",
+     "the engine core"
+    ],
+    "tag": "illustration",
+    "shows": "the red band reaches toward the spike, the shock jumps out of the mouth and snaps back; a question mark rises and the closed doors' seams glow",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "e_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "This is the J fifty-eight, built by Pratt and Whitney, here on a test stand. Each Blackbird carries two of them, one in each pod.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "built": {
+     "word": "built"
+    },
+    "pod": {
+     "word": "pod"
+    },
+    "this": {
+     "word": "this"
+    },
+    "whitney": {
+     "word": "whitney"
+    },
+    "stand": {
+     "word": "stand"
+    },
+    "each": {
+     "word": "each"
+    },
+    "two": {
+     "word": "two"
+    },
+    "carries": {
+     "word": "carries"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "whole"
+     },
+     {
+      "at": "built",
+      "size": "medium",
+      "on": "core"
+     },
+     {
+      "at": "pod",
+      "size": "medium",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "spool",
+      "what": "the compressor turns slowly on the stand"
+     },
+     {
+      "at": "this",
+      "do": "open",
+      "what": "the engine's casing slides open along its length"
+     },
+     {
+      "at": "built",
+      "do": "plate",
+      "what": "a maker's plate on the stand lights"
+     },
+     {
+      "at": "whitney",
+      "do": "platefig",
+      "what": "the plate's lettering writes on"
+     },
+     {
+      "at": "stand",
+      "do": "stand",
+      "what": "the stand's clamps tighten on the engine"
+     },
+     {
+      "at": "each",
+      "do": "twin",
+      "what": "a ghost of a second engine slides in beside it"
+     },
+     {
+      "at": "two",
+      "do": "twinlit",
+      "what": "both engines glow"
+     },
+     {
+      "at": "pod",
+      "do": "twinoff",
+      "what": "the ghost slides away"
+     },
+     {
+      "at": "carries",
+      "do": "twinlit",
+      "what": "the second engine's ghost glows"
+     }
+    ],
+    "things": [
+     "the engine on its stand",
+     "a maker's plate",
+     "a ghost second engine"
+    ],
+    "tag": "illustration",
+    "shows": "the engine sits clamped on its test stand; its casing slides open, a maker's plate lights, and a ghost of a second engine slides in beside it and away",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each",
+    "labels": [
+     {
+      "at": "whitney",
+      "text": "PRATT & WHITNEY",
+      "on": "plate"
+     }
+    ],
+    "sign": {
+     "text": "THE ENGINE",
+     "at": "start",
+     "on": "sign"
+    },
+    "chapter": "The engine"
+   }
+  },
+  {
+   "id": "e_comp",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Air comes in through the compressor, row after row of spinning blades, each row squeezing it a little harder than the one before.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "blades": {
+     "word": "blades"
+    },
+    "before": {
+     "word": "before"
+    },
+    "air": {
+     "word": "air"
+    },
+    "compressor": {
+     "word": "compressor"
+    },
+    "row": {
+     "word": "row"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "squeezing": {
+     "word": "squeezing"
+    },
+    "harder": {
+     "word": "harder"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "comp"
+     },
+     {
+      "at": "blades",
+      "size": "close",
+      "on": "comp"
+     },
+     {
+      "at": "before",
+      "size": "medium",
+      "on": "comp"
+     }
+    ],
+    "moments": [
+     {
+      "at": "air",
+      "do": "air",
+      "what": "air dots stream into the engine's front"
+     },
+     {
+      "at": "compressor",
+      "do": "comp",
+      "what": "the compressor lights"
+     },
+     {
+      "at": "row",
+      "do": "spool",
+      "what": "the blade rows spin faster"
+     },
+     {
+      "at": "spinning",
+      "do": "spin",
+      "what": "the rows whirl into a blur"
+     },
+     {
+      "at": "blades",
+      "do": "rows",
+      "what": "the rows light one after another, front to back"
+     },
+     {
+      "at": "squeezing",
+      "do": "squeeze",
+      "what": "the dots pack tighter row by row"
+     },
+     {
+      "at": "harder",
+      "do": "hot",
+      "what": "the packed dots turn amber"
+     },
+     {
+      "at": "before",
+      "do": "rowsb",
+      "what": "the last rows glow brightest"
+     }
+    ],
+    "things": [
+     "the compressor",
+     "its blade rows",
+     "the squeezed air"
+    ],
+    "tag": "illustration",
+    "shows": "air dots stream into the spinning compressor; its blade rows light front to back as the dots pack tighter and turn amber",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each"
+   }
+  },
+  {
+   "id": "e_burn",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then fuel is sprayed in and lit. The burning gas rushes back through a turbine, and the turbine is what spins the compressor in front.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "turbine": {
+     "word": "turbine"
+    },
+    "front": {
+     "word": "front"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "lit": {
+     "word": "lit"
+    },
+    "burning": {
+     "word": "burning"
+    },
+    "rushes": {
+     "word": "rushes"
+    },
+    "spins": {
+     "word": "spins"
+    },
+    "compressor": {
+     "word": "compressor"
+    },
+    "gas": {
+     "word": "gas"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "turbine",
+      "size": "close",
+      "on": "turbine"
+     },
+     {
+      "at": "front",
+      "size": "medium",
+      "on": "core"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fuel",
+      "do": "fuel",
+      "what": "fuel nozzles in the combustor spray bright mist"
+     },
+     {
+      "at": "lit",
+      "do": "ignite",
+      "what": "the combustor ring bursts into flame"
+     },
+     {
+      "at": "burning",
+      "do": "corehot",
+      "what": "the hot gas glows orange"
+     },
+     {
+      "at": "rushes",
+      "do": "gasflow",
+      "what": "glowing gas streams back"
+     },
+     {
+      "at": "turbine",
+      "do": "turbine",
+      "what": "the turbine wheels spin up and glow"
+     },
+     {
+      "at": "spins",
+      "do": "shaft",
+      "what": "a light runs forward along the shaft"
+     },
+     {
+      "at": "compressor",
+      "do": "comp",
+      "what": "the compressor at the front lights in answer"
+     },
+     {
+      "at": "front",
+      "do": "spin",
+      "what": "the whole rotor whirls"
+     },
+     {
+      "at": "gas",
+      "do": "gasflowb",
+      "what": "a second wave of hot gas streams back"
+     }
+    ],
+    "things": [
+     "the combustor",
+     "the turbine",
+     "the shaft",
+     "the compressor"
+    ],
+    "tag": "illustration",
+    "shows": "fuel sprays into the combustor and lights; the hot gas streams back through the turbine, and a light runs forward along the shaft to the compressor it turns",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each"
+   }
+  },
+  {
+   "id": "e_ab",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Behind the turbine comes the afterburner, a long pipe where more fuel is sprayed into the exhaust and burned all over again.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pipe": {
+     "word": "pipe"
+    },
+    "again": {
+     "word": "again"
+    },
+    "behind": {
+     "word": "behind"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "long": {
+     "word": "long"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "sprayed": {
+     "word": "sprayed"
+    },
+    "exhaust": {
+     "word": "exhaust"
+    },
+    "burned": {
+     "word": "burned"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "ab"
+     },
+     {
+      "at": "pipe",
+      "size": "close",
+      "on": "ab"
+     },
+     {
+      "at": "again",
+      "size": "medium",
+      "on": "ab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "behind",
+      "do": "gasflow",
+      "what": "the hot gas flows past the turbine"
+     },
+     {
+      "at": "afterburner",
+      "do": "ablit",
+      "what": "the afterburner pipe lights along its length"
+     },
+     {
+      "at": "long",
+      "do": "abline",
+      "what": "a line traces the pipe's length"
+     },
+     {
+      "at": "fuel",
+      "do": "abfuel",
+      "what": "the fuel rings in the pipe spray bright mist"
+     },
+     {
+      "at": "sprayed",
+      "do": "abfuelb",
+      "what": "the spray thickens"
+     },
+     {
+      "at": "exhaust",
+      "do": "gasflowb",
+      "what": "the exhaust carries the mist back"
+     },
+     {
+      "at": "burned",
+      "do": "burn",
+      "what": "a long flame roars out of the pipe"
+     },
+     {
+      "at": "again",
+      "do": "plume",
+      "what": "bright shock diamonds form in the plume behind the nozzle"
+     }
+    ],
+    "things": [
+     "the afterburner pipe",
+     "its fuel rings",
+     "the flame",
+     "shock diamonds"
+    ],
+    "tag": "illustration",
+    "shows": "the afterburner pipe lights; its fuel rings spray mist into the exhaust, a long flame roars out and shock diamonds form behind the nozzle",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each"
+   }
+  },
+  {
+   "id": "e_why",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why burn fuel twice? The first fire must stay cool enough for the turbine blades, so plenty of oxygen is left over, and the afterburner burns that.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "turbine": {
+     "word": "turbine"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "why": {
+     "word": "why"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "cool": {
+     "word": "cool"
+    },
+    "blades": {
+     "word": "blades"
+    },
+    "oxygen": {
+     "word": "oxygen"
+    },
+    "left": {
+     "word": "left"
+    },
+    "burns": {
+     "word": "burns"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "core"
+     },
+     {
+      "at": "turbine",
+      "size": "close",
+      "on": "turbine"
+     },
+     {
+      "at": "afterburner",
+      "size": "medium",
+      "on": "ab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises over the combustor"
+     },
+     {
+      "at": "twice",
+      "do": "ignite",
+      "what": "the combustor ring flares"
+     },
+     {
+      "at": "fire",
+      "do": "corehot",
+      "what": "the hot gas glows orange"
+     },
+     {
+      "at": "cool",
+      "do": "turbinecool",
+      "what": "the turbine blades glow a steady, safe orange"
+     },
+     {
+      "at": "blades",
+      "do": "turbine",
+      "what": "the turbine spins"
+     },
+     {
+      "at": "oxygen",
+      "do": "oxygen",
+      "what": "pale blue dots of leftover oxygen ride through with the gas"
+     },
+     {
+      "at": "left",
+      "do": "gasflow",
+      "what": "the gas and the blue dots stream back"
+     },
+     {
+      "at": "afterburner",
+      "do": "abfuel",
+      "what": "the afterburner's fuel rings spray"
+     },
+     {
+      "at": "burns",
+      "do": "burn",
+      "what": "the blue dots flash and the flame grows long"
+     }
+    ],
+    "things": [
+     "the combustor",
+     "the turbine blades",
+     "leftover oxygen",
+     "the afterburner"
+    ],
+    "tag": "illustration",
+    "shows": "a question mark rises; the combustor burns, the turbine glows a safe orange, pale blue dots of leftover oxygen ride back with the gas and flash into the afterburner's flame",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each"
+   }
+  },
+  {
+   "id": "e_thrust",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At full power each engine pushes with {fact1} pounds of thrust. On take-off, the engines do the work, like any jet with an afterburner.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "thrust": {
+     "word": "thrust"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "full": {
+     "word": "full"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "work": {
+     "word": "work"
+    },
+    "jet": {
+     "word": "jet"
+    },
+    "power": {
+     "word": "power"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "thrust",
+      "size": "medium",
+      "on": "gauge"
+     },
+     {
+      "at": "afterburner",
+      "size": "medium",
+      "on": "ab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "full",
+      "do": "burn",
+      "what": "the flame grows to full length"
+     },
+     {
+      "at": "pushes",
+      "do": "push",
+      "what": "the engine strains forward against its load cell"
+     },
+     {
+      "at": "pounds",
+      "do": "gauge",
+      "what": "the thrust gauge's needle swings up"
+     },
+     {
+      "at": "thrust",
+      "do": "gaugefig",
+      "what": "the thrust figure lands on the gauge"
+     },
+     {
+      "at": "engines",
+      "do": "runway",
+      "what": "a runway stripe streaks under the stand"
+     },
+     {
+      "at": "work",
+      "do": "comp",
+      "what": "the compressor and core glow"
+     },
+     {
+      "at": "jet",
+      "do": "core",
+      "what": "the core glows amber"
+     },
+     {
+      "at": "afterburner",
+      "do": "plume",
+      "what": "the shock diamonds pulse"
+     },
+     {
+      "at": "power",
+      "do": "spin",
+      "what": "the rotor whirls to a blur"
+     }
+    ],
+    "things": [
+     "the thrust gauge",
+     "the straining engine",
+     "the full flame"
+    ],
+    "tag": "illustration",
+    "shows": "the flame grows full and the engine strains forward against its load cell; the thrust gauge needle swings up to its figure",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each",
+    "fig": {
+     "thrust": "{fact1}"
+    },
+    "labels": [
+     {
+      "at": "thrust",
+      "text": "pounds of thrust, each",
+      "on": "gauge",
+      "fig": "thrust"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_puzzle",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So far, it's a normal jet engine. So how does this same engine end up making less than {fact2} of the push at cruise?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "same": {
+     "word": "same"
+    },
+    "cruise": {
+     "word": "cruise"
+    },
+    "far": {
+     "word": "far"
+    },
+    "normal": {
+     "word": "normal"
+    },
+    "jet": {
+     "word": "jet"
+    },
+    "how": {
+     "word": "how"
+    },
+    "making": {
+     "word": "making"
+    },
+    "less": {
+     "word": "less"
+    },
+    "engine": {
+     "word": "engine"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "same",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "cruise",
+      "size": "medium",
+      "on": "gauge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "do": "spin",
+      "what": "the rotor whirls"
+     },
+     {
+      "at": "normal",
+      "do": "core",
+      "what": "the core glows"
+     },
+     {
+      "at": "jet",
+      "do": "burn",
+      "what": "the flame holds steady"
+     },
+     {
+      "at": "how",
+      "do": "ask",
+      "what": "a question mark rises over the engine"
+     },
+     {
+      "at": "same",
+      "do": "corepulse",
+      "what": "the core pulses"
+     },
+     {
+      "at": "making",
+      "do": "gaugedrop",
+      "what": "the gauge needle sinks most of the way back"
+     },
+     {
+      "at": "less",
+      "do": "gaugelow",
+      "what": "a small amber slice stays lit on the gauge"
+     },
+     {
+      "at": "cruise",
+      "do": "coredim",
+      "what": "the core dims to grey"
+     },
+     {
+      "at": "engine",
+      "do": "spin",
+      "what": "the rotor spins"
+     }
+    ],
+    "things": [
+     "the engine",
+     "a question mark",
+     "the sinking gauge"
+    ],
+    "tag": "illustration",
+    "shows": "a question mark rises over the running engine; the gauge needle sinks back to a small amber slice and the core dims grey",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each",
+    "fig": {
+     "share": "{fact2}"
+    },
+    "labels": [
+     {
+      "at": "less",
+      "text": "of the push, at cruise",
+      "on": "gauge",
+      "fig": "share"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tease3",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So far: a sliding spike slows the air, and a big turbojet pushes the plane off the runway. Now watch the air change its road.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "turbojet": {
+     "word": "turbojet"
+    },
+    "road": {
+     "word": "road"
+    },
+    "far": {
+     "word": "far"
+    },
+    "sliding": {
+     "word": "sliding"
+    },
+    "slows": {
+     "word": "slows"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "runway": {
+     "word": "runway"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "plane": {
+     "word": "plane"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "turbojet",
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "road",
+      "size": "medium",
+      "on": "pod"
+     }
+    ],
+    "moments": [
+     {
+      "at": "far",
+      "do": "spikelit",
+      "what": "the cone in the cut pod's mouth lights"
+     },
+     {
+      "at": "sliding",
+      "do": "spike",
+      "what": "it slides back"
+     },
+     {
+      "at": "slows",
+      "do": "slow",
+      "what": "the air dots slow and bunch at the lip"
+     },
+     {
+      "at": "turbojet",
+      "do": "core",
+      "what": "the engine core inside glows amber"
+     },
+     {
+      "at": "pushes",
+      "do": "burnbig",
+      "what": "the afterburner flame stretches long"
+     },
+     {
+      "at": "runway",
+      "do": "climb",
+      "what": "the plane noses up and climbs"
+     },
+     {
+      "at": "watch",
+      "do": "tubes",
+      "what": "the pipes along the engine light cyan"
+     },
+     {
+      "at": "road",
+      "do": "bypass",
+      "what": "cyan air runs round the core"
+     },
+     {
+      "at": "plane",
+      "do": "speed",
+      "what": "the clouds stream past faster"
+     }
+    ],
+    "things": [
+     "the spike",
+     "the turbojet",
+     "the outside pipes"
+    ],
+    "tag": "illustration",
+    "shows": "back in flight, a recap: the cone in the cut pod slides back and the air slows at the lip, the core glows and the flame stretches as the plane climbs, then cyan air starts round the core",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "b_doors",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Just behind the spike, a ring of doors sits around the engine's front. At low speed they stay shut, and the air has one way in: the compressor.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "shut": {
+     "word": "shut"
+    },
+    "compressor": {
+     "word": "compressor"
+    },
+    "behind": {
+     "word": "behind"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "doors": {
+     "word": "doors"
+    },
+    "low": {
+     "word": "low"
+    },
+    "stay": {
+     "word": "stay"
+    },
+    "air": {
+     "word": "air"
+    },
+    "one": {
+     "word": "one"
+    },
+    "front": {
+     "word": "front"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "doors"
+     },
+     {
+      "at": "shut",
+      "size": "close",
+      "on": "doors"
+     },
+     {
+      "at": "compressor",
+      "size": "medium",
+      "on": "face"
+     }
+    ],
+    "moments": [
+     {
+      "at": "behind",
+      "do": "spikelit",
+      "what": "the spike glows"
+     },
+     {
+      "at": "ring",
+      "do": "doorlit",
+      "what": "the ring of doors lights at their seams"
+     },
+     {
+      "at": "doors",
+      "do": "doorscan",
+      "what": "a light runs round the ring, door by door"
+     },
+     {
+      "at": "low",
+      "do": "slowair",
+      "what": "slow air drifts in"
+     },
+     {
+      "at": "stay",
+      "do": "doorlit",
+      "what": "the doors' seams glow"
+     },
+     {
+      "at": "shut",
+      "do": "doorsclose",
+      "what": "the doors snap shut across the duct"
+     },
+     {
+      "at": "air",
+      "do": "air",
+      "what": "the dots flow in"
+     },
+     {
+      "at": "one",
+      "do": "coreonly",
+      "what": "every dot funnels into the compressor"
+     },
+     {
+      "at": "compressor",
+      "do": "comp",
+      "what": "the compressor face lights"
+     },
+     {
+      "at": "front",
+      "do": "comp",
+      "what": "the compressor face behind the doors lights"
+     }
+    ],
+    "things": [
+     "the ring of doors",
+     "the spike",
+     "the compressor face"
+    ],
+    "tag": "illustration",
+    "shows": "behind the spike a ring of doors lights door by door and snaps shut; every air dot funnels into the compressor",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each",
+    "sign": {
+     "text": "THE BYPASS",
+     "at": "start",
+     "on": "sign"
+    },
+    "chapter": "The bypass"
+   }
+  },
+  {
+   "id": "b_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "As the plane speeds up, the doors swing open. Now part of the air slips around the engine, through the gap between the engine and the pod's wall.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "around": {
+     "word": "around"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "doors": {
+     "word": "doors"
+    },
+    "open": {
+     "word": "open"
+    },
+    "part": {
+     "word": "part"
+    },
+    "slips": {
+     "word": "slips"
+    },
+    "gap": {
+     "word": "gap"
+    },
+    "engine": {
+     "word": "engine"
+    }
+   },
+   "params": {
+    "component": "Engine",
+    "place": "the Pratt and Whitney turbojet on an engine test stand, its casing cut away, a thrust load cell behind it and a gauge panel beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "doors"
+     },
+     {
+      "at": "around",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "wall",
+      "size": "close",
+      "on": "gap"
+     }
+    ],
+    "moments": [
+     {
+      "at": "speeds",
+      "do": "fast",
+      "what": "the incoming air speeds up"
+     },
+     {
+      "at": "doors",
+      "do": "doors",
+      "what": "the doors swing open along the flow"
+     },
+     {
+      "at": "open",
+      "do": "doorlit",
+      "what": "their seams glow cyan"
+     },
+     {
+      "at": "part",
+      "do": "bypass",
+      "what": "a cyan share of the dots peels off round the core"
+     },
+     {
+      "at": "slips",
+      "do": "bypassb",
+      "what": "the cyan stream thickens"
+     },
+     {
+      "at": "around",
+      "do": "fast",
+      "what": "the bypass air speeds up round the engine"
+     },
+     {
+      "at": "gap",
+      "do": "gapline",
+      "what": "the gap between engine and wall lights"
+     },
+     {
+      "at": "engine",
+      "do": "coredim",
+      "what": "the engine core dims"
+     },
+     {
+      "at": "wall",
+      "do": "wall",
+      "what": "the pod's inner wall glows faintly"
+     }
+    ],
+    "things": [
+     "the open doors",
+     "the cyan bypass air",
+     "the gap round the engine"
+    ],
+    "tag": "illustration",
+    "shows": "the doors swing open and a cyan share of the air peels off through the gap between the engine and the pod's wall while the core dims",
+    "ref": "NASA FS-030: two Pratt and Whitney J58 axial-flow turbojets with afterburners, 32,500 lb of thrust each"
+   }
+  },
+  {
+   "id": "b_tubes",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "A set of pipes along the outside of the engine takes even more of it, straight from the middle of the compressor back to the afterburner.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "compressor": {
+     "word": "compressor"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "set": {
+     "word": "set"
+    },
+    "pipes": {
+     "word": "pipes"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "more": {
+     "word": "more"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "back": {
+     "word": "back"
+    },
+    "takes": {
+     "word": "takes"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tubes"
+     },
+     {
+      "at": "compressor",
+      "size": "close",
+      "on": "face"
+     },
+     {
+      "at": "afterburner",
+      "size": "medium",
+      "on": "ab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "set",
+      "do": "tubes",
+      "what": "the pipes along the engine light cyan"
+     },
+     {
+      "at": "pipes",
+      "do": "tubesb",
+      "what": "the pipes glow brighter"
+     },
+     {
+      "at": "outside",
+      "do": "tubeflow",
+      "what": "cyan dots run along inside the pipes"
+     },
+     {
+      "at": "more",
+      "do": "bypassb",
+      "what": "more dots peel off into the bypass"
+     },
+     {
+      "at": "middle",
+      "do": "bleed",
+      "what": "dots leave the compressor halfway along into the pipes"
+     },
+     {
+      "at": "compressor",
+      "do": "comp",
+      "what": "the compressor face spins"
+     },
+     {
+      "at": "back",
+      "do": "tubeflowb",
+      "what": "the dots race back along the pipes"
+     },
+     {
+      "at": "afterburner",
+      "do": "burn",
+      "what": "the afterburner flame grows"
+     },
+     {
+      "at": "takes",
+      "do": "bypass",
+      "what": "more dots peel off into the bypass"
+     }
+    ],
+    "things": [
+     "the bypass pipes",
+     "air leaving the compressor",
+     "the afterburner"
+    ],
+    "tag": "illustration",
+    "shows": "cyan pipes along the engine light up; dots leave the compressor halfway along and race back through them to the afterburner, whose flame grows",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "b_turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "Here's the turn. At cruise, much of the air never touches the turbine at all. It rushes around the engine and straight into the afterburner.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "turbine": {
+     "word": "turbine"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "cruise": {
+     "word": "cruise"
+    },
+    "much": {
+     "word": "much"
+    },
+    "never": {
+     "word": "never"
+    },
+    "rushes": {
+     "word": "rushes"
+    },
+    "around": {
+     "word": "around"
+    },
+    "straight": {
+     "word": "straight"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "turbine",
+      "size": "close",
+      "on": "core"
+     },
+     {
+      "at": "afterburner",
+      "size": "medium",
+      "on": "ab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turn",
+      "do": "flash",
+      "what": "the whole pod flashes cyan"
+     },
+     {
+      "at": "cruise",
+      "do": "fast",
+      "what": "the air races in"
+     },
+     {
+      "at": "much",
+      "do": "bypassc",
+      "what": "most of the dots on screen turn cyan and go round the core"
+     },
+     {
+      "at": "never",
+      "do": "coredim",
+      "what": "the core dims to grey"
+     },
+     {
+      "at": "turbine",
+      "do": "turbinedark",
+      "what": "the turbine wheels go dark and slow"
+     },
+     {
+      "at": "rushes",
+      "do": "bypassrush",
+      "what": "the cyan stream rushes past the dark core"
+     },
+     {
+      "at": "around",
+      "do": "gapline",
+      "what": "the gap round the engine glows"
+     },
+     {
+      "at": "afterburner",
+      "do": "burnbig",
+      "what": "the afterburner flame roars brighter and longer"
+     },
+     {
+      "at": "straight",
+      "do": "burn",
+      "what": "the afterburner fuel rings spray into the cyan stream"
+     }
+    ],
+    "things": [
+     "the bypass air",
+     "the dark turbine",
+     "the roaring afterburner"
+    ],
+    "tag": "illustration",
+    "shows": "the pod flashes; most air dots turn cyan and rush around the darkened core and turbine straight into the afterburner, whose flame roars longer",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles"
+   }
+  },
+  {
+   "id": "b_ramjet",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "There it is mixed with fuel and burned. A tube with no turbine that burns fast air rammed into it is called a ramjet, and that's what each pod becomes.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ramjet": {
+     "word": "ramjet"
+    },
+    "becomes": {
+     "word": "becomes"
+    },
+    "mixed": {
+     "word": "mixed"
+    },
+    "burned": {
+     "word": "burned"
+    },
+    "tube": {
+     "word": "tube"
+    },
+    "turbine": {
+     "word": "turbine"
+    },
+    "rammed": {
+     "word": "rammed"
+    },
+    "each": {
+     "word": "each"
+    },
+    "called": {
+     "word": "called"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pod"
+     },
+     {
+      "at": "ramjet",
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "becomes",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "mixed",
+      "do": "fuel",
+      "what": "the fuel rings spray into the cyan stream"
+     },
+     {
+      "at": "burned",
+      "do": "burn",
+      "what": "the afterburner flame grows long"
+     },
+     {
+      "at": "tube",
+      "do": "tube",
+      "what": "the pod's outline glows as one long tube"
+     },
+     {
+      "at": "turbine",
+      "do": "coredim",
+      "what": "the core inside stays dim"
+     },
+     {
+      "at": "rammed",
+      "do": "ram",
+      "what": "air slams into the mouth in a fast wave"
+     },
+     {
+      "at": "ramjet",
+      "do": "ramlit",
+      "what": "the whole pod glows cyan from lip to nozzle"
+     },
+     {
+      "at": "each",
+      "do": "pods",
+      "what": "the far pod glows too"
+     },
+     {
+      "at": "becomes",
+      "do": "burnbig",
+      "what": "both flames stretch out behind the plane"
+     },
+     {
+      "at": "called",
+      "do": "spikelit",
+      "what": "the spike at the pod's mouth lights"
+     }
+    ],
+    "things": [
+     "the cut pod in flight",
+     "the dim core",
+     "the long flame"
+    ],
+    "tag": "illustration",
+    "shows": "back in flight: fuel sprays into the cyan bypass stream and burns; the whole pod glows as one tube from lip to nozzle while the core stays dim, and both flames stretch long",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "b_share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why the engine itself makes less than {fact2} of the thrust at cruise. The rest comes from the spike, the inlet and the nozzle working together.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rest": {
+     "word": "rest"
+    },
+    "together": {
+     "word": "together"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "less": {
+     "word": "less"
+    },
+    "thrust": {
+     "word": "thrust"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "inlet": {
+     "word": "inlet"
+    },
+    "nozzle": {
+     "word": "nozzle"
+    },
+    "working": {
+     "word": "working"
+    }
+   },
+   "params": {
+    "component": "Inlet",
+    "place": "one Blackbird engine pod alone on a dark test stage, cut open along its length, air streaming in from the left past the sliding spike",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bar"
+     },
+     {
+      "at": "rest",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "together",
+      "size": "medium",
+      "on": "bar"
+     }
+    ],
+    "moments": [
+     {
+      "at": "engine",
+      "do": "bar",
+      "what": "a thrust bar beside the pod fills"
+     },
+     {
+      "at": "itself",
+      "do": "barsplit",
+      "what": "a small amber slice splits off the front of the bar"
+     },
+     {
+      "at": "less",
+      "do": "barlit",
+      "what": "the amber slice pulses"
+     },
+     {
+      "at": "thrust",
+      "do": "coredim",
+      "what": "the core in the pod glows dim amber"
+     },
+     {
+      "at": "rest",
+      "do": "barrest",
+      "what": "the long cyan rest of the bar glows"
+     },
+     {
+      "at": "spike",
+      "do": "spikelit",
+      "what": "the spike lights cyan"
+     },
+     {
+      "at": "inlet",
+      "do": "lip",
+      "what": "the inlet lip lights"
+     },
+     {
+      "at": "nozzle",
+      "do": "nozzle",
+      "what": "the nozzle at the back lights"
+     },
+     {
+      "at": "together",
+      "do": "ramlit",
+      "what": "spike, inlet and nozzle glow together"
+     },
+     {
+      "at": "working",
+      "do": "flash",
+      "what": "the whole pod flashes cyan"
+     }
+    ],
+    "things": [
+     "the thrust bar",
+     "the engine's small slice",
+     "spike, inlet and nozzle"
+    ],
+    "tag": "illustration",
+    "shows": "a thrust bar beside the pod fills and a small amber slice splits off for the engine; the long cyan rest of the bar glows as the spike, lip and nozzle light together",
+    "ref": "NASA FS-030: a moveable conical spike at the front of each engine nacelle; at high-speed cruise inlet air bypassed the engines to the afterburners and ejector nozzles",
+    "fig": {
+     "share": "{fact2}"
+    },
+    "labels": [
+     {
+      "at": "less",
+      "text": "from the engine itself",
+      "on": "bar",
+      "fig": "share"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b_passenger",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At cruise the engine is almost a passenger, keeping air moving while the pod does the flying. That answers the first question, and it opens a new one.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "passenger": {
+     "word": "passenger"
+    },
+    "question": {
+     "word": "question"
+    },
+    "cruise": {
+     "word": "cruise"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "keeping": {
+     "word": "keeping"
+    },
+    "pod": {
+     "word": "pod"
+    },
+    "flying": {
+     "word": "flying"
+    },
+    "answers": {
+     "word": "answers"
+    },
+    "new": {
+     "word": "new"
+    },
+    "moving": {
+     "word": "moving"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "passenger",
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "question",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cruise",
+      "do": "speed",
+      "what": "the clouds stream past below"
+     },
+     {
+      "at": "engine",
+      "do": "coredim",
+      "what": "the core in the open pod glows dim"
+     },
+     {
+      "at": "passenger",
+      "do": "seat",
+      "what": "a little seat outline glows on the dim core"
+     },
+     {
+      "at": "keeping",
+      "do": "air",
+      "what": "air keeps pouring through"
+     },
+     {
+      "at": "pod",
+      "do": "ramlit",
+      "what": "the whole pod glows cyan"
+     },
+     {
+      "at": "flying",
+      "do": "climb",
+      "what": "the plane lifts a touch"
+     },
+     {
+      "at": "answers",
+      "do": "tick",
+      "what": "a green tick lands over the pod"
+     },
+     {
+      "at": "new",
+      "do": "ask",
+      "what": "a question mark rises over the skin"
+     },
+     {
+      "at": "moving",
+      "do": "bypass",
+      "what": "cyan air races round the dim core"
+     }
+    ],
+    "things": [
+     "the plane in flight",
+     "the dim core",
+     "a question mark"
+    ],
+    "tag": "illustration",
+    "shows": "in flight the core sits dim as a passenger while the cyan pod does the flying; a tick lands, then a new question mark rises over the skin",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "tease4",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "Air squeezed this hard gets hot, and so does everything it touches. So how hot does the outside of this plane get?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "touches": {
+     "word": "touches"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "squeezed": {
+     "word": "squeezed"
+    },
+    "hard": {
+     "word": "hard"
+    },
+    "hot": {
+     "word": "hot"
+    },
+    "everything": {
+     "word": "everything"
+    },
+    "how": {
+     "word": "how"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "gets": {
+     "word": "gets"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "touches",
+      "size": "close",
+      "on": "nose"
+     },
+     {
+      "at": "plane",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "squeezed",
+      "do": "hot",
+      "what": "the air in the pod turns amber"
+     },
+     {
+      "at": "hard",
+      "do": "hotair",
+      "what": "the air over the nose glows amber"
+     },
+     {
+      "at": "hot",
+      "do": "skin",
+      "what": "the nose and chines warm red"
+     },
+     {
+      "at": "everything",
+      "do": "skinb",
+      "what": "the red spreads along the body"
+     },
+     {
+      "at": "touches",
+      "do": "edges",
+      "what": "the wing's leading edges glow orange"
+     },
+     {
+      "at": "how",
+      "do": "ask",
+      "what": "a question mark rises"
+     },
+     {
+      "at": "outside",
+      "do": "skinc",
+      "what": "the whole skin glows a dull red"
+     },
+     {
+      "at": "plane",
+      "do": "heatshimmer",
+      "what": "heat shimmer rises off the body"
+     },
+     {
+      "at": "gets",
+      "do": "skinb",
+      "what": "the red creeps back along the body"
+     }
+    ],
+    "things": [
+     "the hot skin",
+     "the glowing edges",
+     "heat shimmer"
+    ],
+    "tag": "illustration",
+    "shows": "in flight the air over the plane turns amber and the skin warms red from the nose back along the body until the whole plane glows dull red with shimmer rising",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "t_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "In a lab like this, NASA heated a Blackbird under rows of lamps. Here is a piece of its skin, black, ridged and bolted into a steel frame.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "skin": {
+     "word": "skin"
+    },
+    "frame": {
+     "word": "frame"
+    },
+    "lab": {
+     "word": "lab"
+    },
+    "nasa": {
+     "word": "nasa"
+    },
+    "heated": {
+     "word": "heated"
+    },
+    "lamps": {
+     "word": "lamps"
+    },
+    "piece": {
+     "word": "piece"
+    },
+    "ridged": {
+     "word": "ridged"
+    },
+    "bolted": {
+     "word": "bolted"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": "a heat-loads laboratory: a section of black Blackbird skin in a steel frame under rows of glowing heat lamps, a temperature dial on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "skin",
+      "size": "medium",
+      "on": "panel"
+     },
+     {
+      "at": "frame",
+      "size": "close",
+      "on": "panel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lamps",
+      "what": "the rows of heat lamps over the frame flicker on one by one"
+     },
+     {
+      "at": "lab",
+      "do": "labon",
+      "what": "the lab's ceiling lights come up"
+     },
+     {
+      "at": "nasa",
+      "do": "plaque",
+      "what": "a plaque on the frame lights"
+     },
+     {
+      "at": "heated",
+      "do": "warm",
+      "what": "the panel begins to warm"
+     },
+     {
+      "at": "lamps",
+      "do": "lampsb",
+      "what": "the lamps glow brighter orange"
+     },
+     {
+      "at": "piece",
+      "do": "panelin",
+      "what": "the skin panel slides up into the frame"
+     },
+     {
+      "at": "ridged",
+      "do": "ridges",
+      "what": "light runs along the panel's ridges"
+     },
+     {
+      "at": "bolted",
+      "do": "bolts",
+      "what": "bolts pop in round the frame"
+     },
+     {
+      "at": "frame",
+      "do": "framelit",
+      "what": "the steel frame glints"
+     }
+    ],
+    "things": [
+     "the heat lamps",
+     "the skin panel",
+     "the steel frame",
+     "a NASA plaque"
+    ],
+    "tag": "illustration",
+    "shows": "in a lab the heat lamps flicker on row by row over a steel frame; a ridged black skin panel slides up into it and bolts pop in round its edge",
+    "ref": "NASA FS-030: a YF-12A tested in Dryden's High Temperature Loads Laboratory; 800 F surfaces at sustained Mach 3, heat soak above 600 F",
+    "labels": [
+     {
+      "at": "nasa",
+      "text": "HIGH TEMPERATURE LOADS LAB",
+      "on": "plaque"
+     }
+    ],
+    "sign": {
+     "text": "THE HEAT",
+     "at": "start",
+     "on": "sign"
+    },
+    "chapter": "The heat"
+   }
+  },
+  {
+   "id": "t_temp",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At sustained cruise the surface reaches about {fact7} degrees Fahrenheit. That's hotter than the highest setting on a kitchen oven.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fahrenheit": {
+     "word": "fahrenheit"
+    },
+    "oven": {
+     "word": "oven"
+    },
+    "sustained": {
+     "word": "sustained"
+    },
+    "surface": {
+     "word": "surface"
+    },
+    "reaches": {
+     "word": "reaches"
+    },
+    "degrees": {
+     "word": "degrees"
+    },
+    "hotter": {
+     "word": "hotter"
+    },
+    "highest": {
+     "word": "highest"
+    },
+    "about": {
+     "word": "about"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": "a heat-loads laboratory: a section of black Blackbird skin in a steel frame under rows of glowing heat lamps, a temperature dial on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "panel"
+     },
+     {
+      "at": "fahrenheit",
+      "size": "close",
+      "on": "dial"
+     },
+     {
+      "at": "oven",
+      "size": "medium",
+      "on": "oven"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sustained",
+      "do": "heat",
+      "what": "the panel glows from black to dark red"
+     },
+     {
+      "at": "surface",
+      "do": "heatb",
+      "what": "the red spreads across the surface"
+     },
+     {
+      "at": "reaches",
+      "do": "dial",
+      "what": "the wall dial's needle swings up"
+     },
+     {
+      "at": "degrees",
+      "do": "dialfig",
+      "what": "the temperature figure lands on the dial"
+     },
+     {
+      "at": "fahrenheit",
+      "do": "dialglow",
+      "what": "the dial's rim glows"
+     },
+     {
+      "at": "hotter",
+      "do": "oven",
+      "what": "a kitchen oven slides in beside the frame"
+     },
+     {
+      "at": "highest",
+      "do": "ovenknob",
+      "what": "the oven's knob turns all the way up"
+     },
+     {
+      "at": "oven",
+      "do": "ovenlow",
+      "what": "the oven's glow stays dimmer than the panel"
+     },
+     {
+      "at": "about",
+      "do": "heatb",
+      "what": "the red glow spreads to the panel's edges"
+     }
+    ],
+    "things": [
+     "the glowing panel",
+     "the temperature dial",
+     "a kitchen oven"
+    ],
+    "tag": "illustration",
+    "shows": "the panel glows dark red under the lamps and the dial swings to its figure; a kitchen oven slides in beside it, knob turned up, glowing dimmer than the panel",
+    "ref": "NASA FS-030: a YF-12A tested in Dryden's High Temperature Loads Laboratory; 800 F surfaces at sustained Mach 3, heat soak above 600 F",
+    "fig": {
+     "temp": "{fact7}"
+    },
+    "labels": [
+     {
+      "at": "degrees",
+      "text": "degrees F at the surface",
+      "on": "dial",
+      "fig": "temp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_soak",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And it doesn't cool off. The plane can cruise at that speed for more than an hour, so the heat soaks deep, past {fact13} degrees, into the structure.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "soaks": {
+     "word": "soaks"
+    },
+    "structure": {
+     "word": "structure"
+    },
+    "cool": {
+     "word": "cool"
+    },
+    "cruise": {
+     "word": "cruise"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "degrees": {
+     "word": "degrees"
+    },
+    "speed": {
+     "word": "speed"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": "a heat-loads laboratory: a section of black Blackbird skin in a steel frame under rows of glowing heat lamps, a temperature dial on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "panel"
+     },
+     {
+      "at": "soaks",
+      "size": "close",
+      "on": "section"
+     },
+     {
+      "at": "structure",
+      "size": "medium",
+      "on": "section"
+     }
+    ],
+    "moments": [
+     {
+      "at": "cool",
+      "do": "steady",
+      "what": "the panel's glow holds steady"
+     },
+     {
+      "at": "cruise",
+      "do": "clock",
+      "what": "a clock on the wall starts sweeping"
+     },
+     {
+      "at": "hour",
+      "do": "clockb",
+      "what": "its hand sweeps a full turn"
+     },
+     {
+      "at": "heat",
+      "do": "soak",
+      "what": "the red glow sinks into the panel's edge"
+     },
+     {
+      "at": "soaks",
+      "do": "section",
+      "what": "the panel turns to show its cut edge, layers glowing inside"
+     },
+     {
+      "at": "deep",
+      "do": "soakb",
+      "what": "the glow creeps into the frames behind the skin"
+     },
+     {
+      "at": "degrees",
+      "do": "dialb",
+      "what": "a second needle on the dial rises"
+     },
+     {
+      "at": "structure",
+      "do": "soakc",
+      "what": "the inner frames glow orange"
+     },
+     {
+      "at": "speed",
+      "do": "lampsb",
+      "what": "the lamps blaze brighter"
+     }
+    ],
+    "things": [
+     "the panel's cut edge",
+     "the wall clock",
+     "the glowing inner frames"
+    ],
+    "tag": "illustration",
+    "shows": "the panel's glow holds while a wall clock sweeps a full hour; the panel turns to its cut edge and the red sinks into the frames behind the skin",
+    "ref": "NASA FS-030: a YF-12A tested in Dryden's High Temperature Loads Laboratory; 800 F surfaces at sustained Mach 3, heat soak above 600 F",
+    "fig": {
+     "soak": "{fact13}"
+    },
+    "labels": [
+     {
+      "at": "degrees",
+      "text": "degrees F soaked in, more than",
+      "on": "dialb",
+      "fig": "soak"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_titan",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why it's titanium. Most planes are aluminium, which loses its strength well below heat like this, while titanium keeps its shape.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "aluminium": {
+     "word": "aluminium"
+    },
+    "shape": {
+     "word": "shape"
+    },
+    "titanium": {
+     "word": "titanium"
+    },
+    "most": {
+     "word": "most"
+    },
+    "loses": {
+     "word": "loses"
+    },
+    "strength": {
+     "word": "strength"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "titaniumn2": {
+     "word": "titanium",
+     "nth": 2
+    },
+    "planes": {
+     "word": "planes"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": "a heat-loads laboratory: a section of black Blackbird skin in a steel frame under rows of glowing heat lamps, a temperature dial on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "panel"
+     },
+     {
+      "at": "aluminium",
+      "size": "medium",
+      "on": "alu"
+     },
+     {
+      "at": "shape",
+      "size": "close",
+      "on": "panel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "titanium",
+      "do": "titan",
+      "what": "the panel's surface turns silver titanium under the glow"
+     },
+     {
+      "at": "most",
+      "do": "alu",
+      "what": "a pale aluminium panel slides into the frame beside it"
+     },
+     {
+      "at": "aluminium",
+      "do": "aluheat",
+      "what": "the aluminium panel glows under the lamps"
+     },
+     {
+      "at": "loses",
+      "do": "sag",
+      "what": "the aluminium panel sags in the middle"
+     },
+     {
+      "at": "strength",
+      "do": "sagb",
+      "what": "it bends further and its bolts tilt"
+     },
+     {
+      "at": "heat",
+      "do": "lampsb",
+      "what": "the lamps blaze"
+     },
+     {
+      "at": "titaniumn2",
+      "do": "titanb",
+      "what": "the titanium panel shines, straight and flat"
+     },
+     {
+      "at": "shape",
+      "do": "straight",
+      "what": "a straight edge rule lies flat against the titanium panel"
+     },
+     {
+      "at": "planes",
+      "do": "aluheat",
+      "what": "the aluminium panel glows under the lamps"
+     }
+    ],
+    "things": [
+     "the titanium panel",
+     "an aluminium panel sagging",
+     "a straight rule"
+    ],
+    "tag": "illustration",
+    "shows": "the panel turns silver titanium; beside it a pale aluminium panel glows and sags under the same lamps while a straight rule lies flat on the titanium",
+    "ref": "NASA FS-030: a YF-12A tested in Dryden's High Temperature Loads Laboratory; 800 F surfaces at sustained Mach 3, heat soak above 600 F"
+   }
+  },
+  {
+   "id": "t_grow",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Heat also makes metal grow. A structure this hot gets a little longer as it warms, so every part has to be able to move without tearing.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "longer": {
+     "word": "longer"
+    },
+    "tearing": {
+     "word": "tearing"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "grow": {
+     "word": "grow"
+    },
+    "structure": {
+     "word": "structure"
+    },
+    "warms": {
+     "word": "warms"
+    },
+    "every": {
+     "word": "every"
+    },
+    "move": {
+     "word": "move"
+    },
+    "able": {
+     "word": "able"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": "a heat-loads laboratory: a section of black Blackbird skin in a steel frame under rows of glowing heat lamps, a temperature dial on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "panel"
+     },
+     {
+      "at": "longer",
+      "size": "close",
+      "on": "ruler"
+     },
+     {
+      "at": "tearing",
+      "size": "medium",
+      "on": "panel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "heat",
+      "do": "heat",
+      "what": "the panel glows red"
+     },
+     {
+      "at": "grow",
+      "do": "grow",
+      "what": "the panel stretches sideways in its frame"
+     },
+     {
+      "at": "structure",
+      "do": "framelit",
+      "what": "the frame glints"
+     },
+     {
+      "at": "longer",
+      "do": "ruler",
+      "what": "a ruler under the panel shows its edge creeping past a mark"
+     },
+     {
+      "at": "warms",
+      "do": "growb",
+      "what": "it stretches a little more"
+     },
+     {
+      "at": "every",
+      "do": "joints",
+      "what": "the joints between panels light"
+     },
+     {
+      "at": "move",
+      "do": "slide",
+      "what": "the panels slide against each other at the joints"
+     },
+     {
+      "at": "tearing",
+      "do": "notear",
+      "what": "the joints hold, glowing green"
+     },
+     {
+      "at": "able",
+      "do": "slide",
+      "what": "the panels slide a little against each other"
+     }
+    ],
+    "things": [
+     "the stretching panel",
+     "a ruler",
+     "the sliding joints"
+    ],
+    "tag": "illustration",
+    "shows": "the hot panel stretches in its frame past a mark on a ruler; the joints between panels light and slide against each other and hold green",
+    "ref": "NASA FS-030: a YF-12A tested in Dryden's High Temperature Loads Laboratory; 800 F surfaces at sustained Mach 3, heat soak above 600 F"
+   }
+  },
+  {
+   "id": "tease5",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So the plane bakes while the engines drink. And what they drink is the heaviest thing on board. How much of this plane is just fuel?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "drink": {
+     "word": "drink"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "bakes": {
+     "word": "bakes"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "heaviest": {
+     "word": "heaviest"
+    },
+    "board": {
+     "word": "board"
+    },
+    "how": {
+     "word": "how"
+    },
+    "much": {
+     "word": "much"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": "a heat-loads laboratory: a section of black Blackbird skin in a steel frame under rows of glowing heat lamps, a temperature dial on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "panel"
+     },
+     {
+      "at": "drink",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "fuel",
+      "size": "close",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bakes",
+      "do": "heat",
+      "what": "the panel glows deep red"
+     },
+     {
+      "at": "engines",
+      "do": "lampsdim",
+      "what": "the lamps dim"
+     },
+     {
+      "at": "drink",
+      "do": "drip",
+      "what": "a drop of fuel falls past the frame"
+     },
+     {
+      "at": "heaviest",
+      "do": "dripb",
+      "what": "more drops fall, amber"
+     },
+     {
+      "at": "board",
+      "do": "puddle",
+      "what": "an amber pool spreads on the floor"
+     },
+     {
+      "at": "how",
+      "do": "ask",
+      "what": "a question mark rises"
+     },
+     {
+      "at": "much",
+      "do": "puddleb",
+      "what": "the pool spreads wider"
+     },
+     {
+      "at": "fuel",
+      "do": "glowfuel",
+      "what": "the pool glows amber"
+     }
+    ],
+    "things": [
+     "the baking panel",
+     "drops of fuel",
+     "an amber pool"
+    ],
+    "tag": "illustration",
+    "shows": "the panel bakes deep red as the lamps dim; drops of amber fuel fall past the frame and spread into a glowing pool while a question mark rises",
+    "ref": "NASA FS-030: a YF-12A tested in Dryden's High Temperature Loads Laboratory; 800 F surfaces at sustained Mach 3, heat soak above 600 F"
+   }
+  },
+  {
+   "id": "f_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Back on the ramp before take-off, the hose is connected and the tanks along the body start to fill, from the nose all the way back.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tanks": {
+     "word": "tanks"
+    },
+    "back": {
+     "word": "back"
+    },
+    "ramp": {
+     "word": "ramp"
+    },
+    "hose": {
+     "word": "hose"
+    },
+    "connected": {
+     "word": "connected"
+    },
+    "fill": {
+     "word": "fill"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "body": {
+     "word": "body"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "the ramp before dawn: the Blackbird's long body cut open on its tanks, a fuel truck's hose at its side and a big weighing beam beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "whole"
+     },
+     {
+      "at": "tanks",
+      "size": "close",
+      "on": "tanks"
+     },
+     {
+      "at": "back",
+      "size": "medium",
+      "on": "tanks"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "dawn",
+      "what": "the sky behind the ramp brightens"
+     },
+     {
+      "at": "ramp",
+      "do": "open",
+      "what": "the body's near side slides open on its tanks"
+     },
+     {
+      "at": "hose",
+      "do": "hose",
+      "what": "a fuel hose swings in and locks to the plane"
+     },
+     {
+      "at": "connected",
+      "do": "hoseflow",
+      "what": "amber light runs along the hose"
+     },
+     {
+      "at": "tanks",
+      "do": "tanks",
+      "what": "the tanks along the body light up"
+     },
+     {
+      "at": "fill",
+      "do": "fill",
+      "what": "amber fuel rises in the front tanks"
+     },
+     {
+      "at": "nose",
+      "do": "fillb",
+      "what": "the fuel rises in the tanks behind"
+     },
+     {
+      "at": "back",
+      "do": "fillc",
+      "what": "the last tanks at the back fill"
+     },
+     {
+      "at": "body",
+      "do": "tanks",
+      "what": "the tanks along the body light"
+     }
+    ],
+    "things": [
+     "the cut-open body",
+     "its fuel tanks",
+     "the fuel hose"
+    ],
+    "tag": "illustration",
+    "shows": "on the ramp at dawn the body slides open on its tanks; a hose locks on and amber fuel rises tank by tank from the nose to the back",
+    "ref": "NASA FS-030: gross take-off weight about 140,000 lb including 80,000 lb of fuel",
+    "sign": {
+     "text": "THE FUEL",
+     "at": "start",
+     "on": "sign"
+    },
+    "chapter": "The fuel"
+   }
+  },
+  {
+   "id": "f_weigh",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Fully loaded, the Blackbird weighs about {fact5} pounds. Now lift out everything that isn't fuel: the frame, the engines, the crew and the skin.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "skin": {
+     "word": "skin"
+    },
+    "fully": {
+     "word": "fully"
+    },
+    "weighs": {
+     "word": "weighs"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "frame": {
+     "word": "frame"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "crew": {
+     "word": "crew"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "the ramp before dawn: the Blackbird's long body cut open on its tanks, a fuel truck's hose at its side and a big weighing beam beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "scale"
+     },
+     {
+      "at": "lift",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "skin",
+      "size": "medium",
+      "on": "scale"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fully",
+      "do": "fillc",
+      "what": "the tanks top up"
+     },
+     {
+      "at": "weighs",
+      "do": "scale",
+      "what": "the weighing beam beside the plane tilts down under it"
+     },
+     {
+      "at": "pounds",
+      "do": "scalefig",
+      "what": "the weight figure lands on the beam's dial"
+     },
+     {
+      "at": "lift",
+      "do": "liftout",
+      "what": "the plane's frame lifts up off the fuel as a ghost"
+     },
+     {
+      "at": "frame",
+      "do": "frameup",
+      "what": "the frame rises higher"
+     },
+     {
+      "at": "engines",
+      "do": "enginesup",
+      "what": "the two engines lift out of the wings"
+     },
+     {
+      "at": "crew",
+      "do": "seats",
+      "what": "the two seats lift out of the cockpit"
+     },
+     {
+      "at": "skin",
+      "do": "skinup",
+      "what": "the black skin lifts away"
+     }
+    ],
+    "things": [
+     "the weighing beam",
+     "the plane's frame",
+     "the engines",
+     "the crew seats"
+    ],
+    "tag": "illustration",
+    "shows": "the weighing beam tilts under the loaded plane and lands its figure; then the frame, the engines, the seats and the skin lift away as ghosts, leaving only the fuel",
+    "ref": "NASA FS-030: gross take-off weight about 140,000 lb including 80,000 lb of fuel",
+    "fig": {
+     "gross": "{fact5}"
+    },
+    "labels": [
+     {
+      "at": "pounds",
+      "text": "pounds at take-off, about",
+      "on": "scale",
+      "fig": "gross"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f_share",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "What's left is {fact6} pounds of fuel, {fuel_pct} of everything on the runway. More than half of this plane, by weight, is fuel.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "runway": {
+     "word": "runway"
+    },
+    "weight": {
+     "word": "weight"
+    },
+    "left": {
+     "word": "left"
+    },
+    "pounds": {
+     "word": "pounds"
+    },
+    "everything": {
+     "word": "everything"
+    },
+    "half": {
+     "word": "half"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "more": {
+     "word": "more"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "the ramp before dawn: the Blackbird's long body cut open on its tanks, a fuel truck's hose at its side and a big weighing beam beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "fuel"
+     },
+     {
+      "at": "runway",
+      "size": "close",
+      "on": "bar"
+     },
+     {
+      "at": "weight",
+      "size": "medium",
+      "on": "fuel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "left",
+      "do": "fuelonly",
+      "what": "only the fuel's shape is left, glowing amber in the air"
+     },
+     {
+      "at": "pounds",
+      "do": "fuelfig",
+      "what": "the fuel figure lands on its tag"
+     },
+     {
+      "at": "everything",
+      "do": "bar",
+      "what": "a share bar beside it fills"
+     },
+     {
+      "at": "runway",
+      "do": "barfuel",
+      "what": "the amber fuel slice fills past the bar's middle"
+     },
+     {
+      "at": "half",
+      "do": "halfmark",
+      "what": "a half-way mark on the bar flashes, the amber past it"
+     },
+     {
+      "at": "plane",
+      "do": "fuelpulse",
+      "what": "the fuel's shape pulses"
+     },
+     {
+      "at": "weight",
+      "do": "scaleb",
+      "what": "the weighing beam dips again"
+     },
+     {
+      "at": "fuel",
+      "do": "glowall",
+      "what": "the fuel glows brighter"
+     },
+     {
+      "at": "more",
+      "do": "fuelpulse",
+      "what": "the fuel's shape pulses"
+     }
+    ],
+    "things": [
+     "the fuel alone",
+     "a share bar",
+     "the half-way mark"
+    ],
+    "tag": "illustration",
+    "shows": "only the amber shape of the fuel is left hanging in the air; a share bar fills past its half-way mark as the fuel figure and its share land",
+    "ref": "NASA FS-030: gross take-off weight about 140,000 lb including 80,000 lb of fuel",
+    "fig": {
+     "fuel": "{fact6}",
+     "pct": "{fuel_pct}"
+    },
+    "labels": [
+     {
+      "at": "pounds",
+      "text": "pounds of fuel",
+      "on": "fuel",
+      "fig": "fuel"
+     },
+     {
+      "at": "runway",
+      "text": "of the weight",
+      "on": "bar",
+      "fig": "pct"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f_feed",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "All that fuel has one place to go: those two pods. At cruise the afterburners stay lit the whole time, because that's where the push is made.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pods": {
+     "word": "pods"
+    },
+    "made": {
+     "word": "made"
+    },
+    "fuel": {
+     "word": "fuel"
+    },
+    "two": {
+     "word": "two"
+    },
+    "cruise": {
+     "word": "cruise"
+    },
+    "afterburners": {
+     "word": "afterburners"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "push": {
+     "word": "push"
+    },
+    "place": {
+     "word": "place"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "the ramp before dawn: the Blackbird's long body cut open on its tanks, a fuel truck's hose at its side and a big weighing beam beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "tanks"
+     },
+     {
+      "at": "pods",
+      "size": "close",
+      "on": "pods"
+     },
+     {
+      "at": "made",
+      "size": "medium",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fuel",
+      "do": "rebuild",
+      "what": "the plane rebuilds around its fuel"
+     },
+     {
+      "at": "pods",
+      "do": "feed",
+      "what": "amber fuel flows from the tanks out along the wings"
+     },
+     {
+      "at": "two",
+      "do": "podsglow",
+      "what": "the two pods glow"
+     },
+     {
+      "at": "cruise",
+      "do": "burn",
+      "what": "flames light at both nozzles"
+     },
+     {
+      "at": "afterburners",
+      "do": "burnbig",
+      "what": "the flames stretch long"
+     },
+     {
+      "at": "whole",
+      "do": "drain",
+      "what": "the fuel level in the tanks starts falling"
+     },
+     {
+      "at": "push",
+      "do": "push",
+      "what": "the plane surges forward a little"
+     },
+     {
+      "at": "made",
+      "do": "burnpulse",
+      "what": "the flames pulse"
+     },
+     {
+      "at": "place",
+      "do": "podsglow",
+      "what": "the two pods glow"
+     }
+    ],
+    "things": [
+     "the fuel flowing to the pods",
+     "the lit afterburners",
+     "the falling fuel level"
+    ],
+    "tag": "illustration",
+    "shows": "the plane rebuilds around its fuel; amber fuel flows out along the wings to both pods, the afterburners light and stretch long and the level in the tanks starts to fall",
+    "ref": "NASA FS-030: gross take-off weight about 140,000 lb including 80,000 lb of fuel"
+   }
+  },
+  {
+   "id": "f_three",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So what is the Blackbird, really? Three things in one: a flying fuel tank, a heat-proof titanium shell, and two ramjets wrapped around two jet engines.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flying": {
+     "word": "flying"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "what": {
+     "word": "what"
+    },
+    "blackbird": {
+     "word": "blackbird"
+    },
+    "three": {
+     "word": "three"
+    },
+    "tank": {
+     "word": "tank"
+    },
+    "titanium": {
+     "word": "titanium"
+    },
+    "shell": {
+     "word": "shell"
+    },
+    "ramjets": {
+     "word": "ramjets"
+    },
+    "wrapped": {
+     "word": "wrapped"
+    }
+   },
+   "params": {
+    "component": "Fuel",
+    "place": "the ramp before dawn: the Blackbird's long body cut open on its tanks, a fuel truck's hose at its side and a big weighing beam beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "flying",
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "engines",
+      "size": "medium",
+      "on": "pods"
+     }
+    ],
+    "moments": [
+     {
+      "at": "what",
+      "do": "ask",
+      "what": "a question mark rises over the plane"
+     },
+     {
+      "at": "blackbird",
+      "do": "turn",
+      "what": "the plane turns slowly on the ramp"
+     },
+     {
+      "at": "three",
+      "do": "three",
+      "what": "three glowing rings appear over the plane"
+     },
+     {
+      "at": "tank",
+      "do": "tanks",
+      "what": "the tanks glow amber"
+     },
+     {
+      "at": "titanium",
+      "do": "skinred",
+      "what": "the skin glows red"
+     },
+     {
+      "at": "shell",
+      "do": "titan",
+      "what": "the skin turns silver titanium"
+     },
+     {
+      "at": "ramjets",
+      "do": "podsglow",
+      "what": "the pods glow cyan from lip to nozzle"
+     },
+     {
+      "at": "wrapped",
+      "do": "core",
+      "what": "the engines inside glow amber"
+     },
+     {
+      "at": "engines",
+      "do": "burn",
+      "what": "the flames light"
+     },
+     {
+      "at": "flying",
+      "do": "tanks",
+      "what": "the tanks glow amber"
+     }
+    ],
+    "things": [
+     "the tanks",
+     "the titanium shell",
+     "the pods and engines"
+    ],
+    "tag": "illustration",
+    "shows": "the plane turns on the ramp as three rings appear: its tanks glow amber, its skin red then silver, and its pods cyan around amber engines",
+    "ref": "NASA FS-030: gross take-off weight about 140,000 lb including 80,000 lb of fuel"
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Follow that breath of air one last time. The spike slows it, the doors send it around the engine, the afterburner burns it, and the skin pays in heat.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "doors": {
+     "word": "doors"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "breath": {
+     "word": "breath"
+    },
+    "spike": {
+     "word": "spike"
+    },
+    "slows": {
+     "word": "slows"
+    },
+    "around": {
+     "word": "around"
+    },
+    "afterburner": {
+     "word": "afterburner"
+    },
+    "burns": {
+     "word": "burns"
+    },
+    "skin": {
+     "word": "skin"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "plane"
+     },
+     {
+      "at": "doors",
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "heat",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "follow",
+      "do": "parcel",
+      "what": "a glowing ball of air enters the near pod's mouth"
+     },
+     {
+      "at": "breath",
+      "do": "air",
+      "what": "air dots stream in with it"
+     },
+     {
+      "at": "spike",
+      "do": "spike",
+      "what": "the spike slides back"
+     },
+     {
+      "at": "slows",
+      "do": "slow",
+      "what": "the dots bunch and slow at the lip"
+     },
+     {
+      "at": "doors",
+      "do": "doors",
+      "what": "the doors swing open"
+     },
+     {
+      "at": "around",
+      "do": "bypass",
+      "what": "cyan air races round the dim core"
+     },
+     {
+      "at": "afterburner",
+      "do": "burnbig",
+      "what": "the flame roars long"
+     },
+     {
+      "at": "burns",
+      "do": "parcelb",
+      "what": "the glowing ball shoots out of the nozzle"
+     },
+     {
+      "at": "skin",
+      "do": "skin",
+      "what": "the nose and chines glow red"
+     },
+     {
+      "at": "heat",
+      "do": "heatshimmer",
+      "what": "heat shimmer rises off the body"
+     }
+    ],
+    "things": [
+     "the glowing breath of air",
+     "the spike and doors",
+     "the hot skin"
+    ],
+    "tag": "illustration",
+    "shows": "a glowing ball of air enters the cut pod, slows at the spike, goes round the dim core through the open doors and shoots out of the flame while the skin glows red",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "That's how, at Mach {fact9} and up to {fact11} feet, the Blackbird flies on air that mostly goes around its engines. Which famous plane should we cut open next?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "next": {
+     "word": "next"
+    },
+    "mach": {
+     "word": "mach"
+    },
+    "blackbird": {
+     "word": "blackbird"
+    },
+    "air": {
+     "word": "air"
+    },
+    "around": {
+     "word": "around"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "famous": {
+     "word": "famous"
+    },
+    "flies": {
+     "word": "flies"
+    }
+   },
+   "params": {
+    "component": "Flight",
+    "place": "high over the desert at dusk, the SR-71 Blackbird in level flight with its near engine pod cut open, a cloud deck streaming far below",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "feet",
+      "size": "medium",
+      "on": "alt"
+     },
+     {
+      "at": "next",
+      "size": "medium",
+      "on": "plane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "air",
+      "what": "air streams through the cut pod"
+     },
+     {
+      "at": "mach",
+      "do": "mach",
+      "what": "the Mach plate on the nose lights"
+     },
+     {
+      "at": "feet",
+      "do": "alt",
+      "what": "an altimeter beside the cockpit rolls up"
+     },
+     {
+      "at": "blackbird",
+      "do": "climb",
+      "what": "the plane noses up and climbs"
+     },
+     {
+      "at": "air",
+      "do": "bypass",
+      "what": "cyan air races round the core"
+     },
+     {
+      "at": "around",
+      "do": "coredim",
+      "what": "the core dims"
+     },
+     {
+      "at": "engines",
+      "do": "burn",
+      "what": "the flames stretch"
+     },
+     {
+      "at": "famous",
+      "do": "speed",
+      "what": "the clouds stream away below"
+     },
+     {
+      "at": "next",
+      "do": "pods",
+      "what": "both pods glow along their outlines, back to the first frame"
+     },
+     {
+      "at": "flies",
+      "do": "speed",
+      "what": "the clouds stream away faster below"
+     }
+    ],
+    "things": [
+     "the Blackbird in flight",
+     "the altimeter",
+     "the cut pod"
+    ],
+    "tag": "illustration",
+    "shows": "the Blackbird climbs with its pod cut open, air racing round the dim core, the Mach plate and an altimeter rolling to their figures, back to the opening frame",
+    "ref": "NASA Armstrong fact sheet FS-030: delta wing with chines, two J58 nacelles at mid-span with moveable conical spikes, all-moving vertical fins above each nacelle",
+    "fig": {
+     "mach": "{fact9}",
+     "alt": "{fact11}"
+    },
+    "labels": [
+     {
+      "at": "mach",
+      "text": "MACH",
+      "on": "nose",
+      "fig": "mach"
+     },
+     {
+      "at": "feet",
+      "text": "feet up",
+      "on": "alt",
+      "fig": "alt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which famous plane should we cut open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: the plane, the engine pod, the airflow, the heat lab and the tanks are drawn far from scale and with fewer parts than the real aircraft. Figures are from NASA's Blackbird fact sheet."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbInside",
+  "pattern_id": "P1",
+  "words": "AIR DOES THE *WORK*",
+  "things": [
+   "the whole Blackbird with its engine pod cut open",
+   "cyan air racing round the dark engine into the flame"
+  ],
+  "pattern": "INSIDE: the whole plane the title names, big, with its engine pod cut open and the air path lit, as the cutaway hits show it",
+  "mark": "a long black delta-wing spy plane with chines, two engine pods with cones in their mouths, the near pod cut open with cyan air streaming round a dark engine into an orange flame",
+  "references": [
+   {
+    "id": "gkyVZxtsubM",
+    "views": 11972707,
+    "what": "the whole Blackbird cut open as a see-through cutaway, its insides coloured, on a plain grey ground"
+   },
+   {
+    "id": "3hYSnyVLmGE",
+    "views": 10366108,
+    "what": "the plane big over a sunset cloud deck, half drawn as a blue wireframe, huge stacked white words"
+   },
+   {
+    "id": "tH3RVVHAUBw",
+    "views": 3217078,
+    "what": "the black plane from above and behind, both afterburners glowing, on a blue sky"
+   }
+  ],
+  "score": 8,
+  "why": "Cover rule: the whole Blackbird, the thing the title names, is the main picture from above on a bright blue ground with its cut-open pod lit, and AIR DOES THE WORK answers in plain words what flies it. Playbook 1,2,3,4,5,6,8,10 = 8; missed 7 (blue like B) and 9 (the nose runs close to the right edge). The pick: ties B at 8 and wins on point 5, the picture poses the title's question (an engine cut open, the air going round it); QA preferred it too."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbHero",
+   "pattern_id": "P2",
+   "words": "A *RAMJET* AT CRUISE",
+   "things": [
+    "the Blackbird with both afterburners lit",
+    "a sunset cloud deck"
+   ],
+   "pattern": "the hero plane glowing over bright sunset clouds, both afterburners lit long, one verdict word",
+   "mark": "the black spy plane seen from below and behind over bright orange clouds, two long orange flames from its pods",
+   "references": [
+    {
+     "id": "3hYSnyVLmGE",
+     "views": 10366108,
+     "what": "the plane big over a sunset cloud deck, half drawn as a blue wireframe, huge stacked white words"
+    },
+    {
+     "id": "tH3RVVHAUBw",
+     "views": 3217078,
+     "what": "the black plane from above and behind, both afterburners glowing, on a blue sky"
+    },
+    {
+     "id": "QNMWTF44pHc",
+     "views": 2419600,
+     "what": "the plane small over bright clouds, circled in a thick red ring"
+    }
+   ],
+   "score": 8,
+   "why": "Cover rule: the whole Blackbird fills about half the frame from above, lit grey with glowing cyan pods and two orange flames on a deep navy sky; A RAMJET AT CRUISE says in plain words what the plane becomes. Playbook 1,2,3,4,6,7,8,10 = 8; missed 5 (the words half-answer the question rather than pose it) and 9 (a flame reaches toward the bottom-right corner)."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbCone",
+   "pattern_id": "P6",
+   "words": "THE CONE *SLOWS* AIR",
+   "things": [
+    "the whole Blackbird seen from ahead",
+    "the cones in its engine pods, lit cyan"
+   ],
+   "pattern": "one labelled secret: the whole plane the title names, with a ring on the one part that matters, the cone in each engine's mouth, as the ringed and arrowed hits do",
+   "mark": "the long black spy plane seen from ahead and low on a warm orange ground, its two engine pods with cyan-lit cones in their mouths, one cone circled in red",
+   "references": [
+    {
+     "id": "QNMWTF44pHc",
+     "views": 2419600,
+     "what": "the plane small over bright clouds, circled in a thick red ring"
+    },
+    {
+     "id": "ZyQBPB1wnyk",
+     "views": 4690906,
+     "what": "the plane on grass with a curved red arrow pointing at one part and two huge words"
+    },
+    {
+     "id": "mHjhgeyhuKk",
+     "views": 3551436,
+     "what": "the plane's nose and inlets filling the frame, lit warm in a museum hall"
+    }
+   ],
+   "score": 8,
+   "why": "Cover rule: the whole Blackbird from ahead is the main picture on a deep orange ground, the cones in its pods lit cyan and the near one ringed; THE CONE SLOWS AIR names the part that matters in plain words. Playbook 1,2,3,4,5,6,7,8,10 = 9, held at 8 because the nose crosses the right edge (point 9); warm where A and B are blue, so it stands out in the feed.",
+   "ring": {
+    "at": [
+     0.63,
+     0.57
+    ],
+    "r": 0.1
+   }
+  }
+ ],
+ "thumbnail_pick": "a"
+}
