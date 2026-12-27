@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 import { loadConfig } from "../lib/facebook.ts";
-import { UPLOAD_GOES, dueSlot, idPrefix, igCaption, uploadReel } from "../lib/instagram.ts";
+import { UPLOAD_GOES, dueSlot, igCaption, madeSince, uploadReel } from "../lib/instagram.ts";
 
 test("19:00 is due from 18:30 until 22:00 IST", () => {
   const due = (t: string) => dueSlot("19:00", new Date(`2026-12-22T${t}:00+05:30`))?.day ?? null;
@@ -16,7 +16,12 @@ test("19:00 is due from 18:30 until 22:00 IST", () => {
   assert.equal(due("00:30"), null);
 });
 
-test("a day's Shorts are found by their id", () => assert.equal(idPrefix("2026-12-22"), "v-20261222-"));
+test("a day's Shorts are those made since 19:00 the day before, whatever their id says", () => {
+  const since = madeSince("19:00", "2026-12-27");
+  assert.equal(since.toISOString(), "2026-12-26T13:30:00.000Z");
+  assert.ok(new Date("2026-12-26T23:26:35Z") > since);   // v-20261226-73, made by the run that began at 21:45 on the 26th
+  assert.ok(new Date("2026-12-26T07:24:59Z") < since);   // v-20261226-72 went out on the 26th
+});
 
 test("the caption drops #Shorts and keeps five hashtags, Hindi ones whole", () => {
   assert.equal(igCaption({ title: "T", description: "Body\n\n#Shorts #भारत #b #c #d #e #f #g" }), "T\n\nBody\n\n#भारत #b #c #d #e");

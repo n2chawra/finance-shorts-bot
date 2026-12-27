@@ -24,8 +24,9 @@ export function dueSlot(time: string, now: Date): { day: string; at: Date } | nu
   return late >= -PREPARE_MS && late < LATE_MS ? { day, at } : null;
 }
 
-/** The ids of a day's Shorts start with this (`v-YYYYMMDD-NN`). */
-export const idPrefix = (day: string) => `v-${day.replaceAll("-", "")}-`;
+/** A day's Shorts are those made after this: the posting time of the day before. Never the date in the id: a video run
+ * that starts at 21:45 numbers the next day's Shorts with the evening it began (2026-12-27: none went out). */
+export const madeSince = (time: string, day: string): Date => new Date(istSlot(day, time).getTime() - 86_400_000);
 
 /** Instagram takes a caption of 2,200 characters; the first few hashtags are kept, without the Shorts one. */
 export function igCaption(meta: { title: string; description: string }): string {

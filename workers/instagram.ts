@@ -1,7 +1,8 @@
 /**
  * Instagram Reels (owner, 2026-12-22): at `instagram.time` IST each account in config/facebook.json gets that day's
- * Shorts (`v-YYYYMMDD-NN`), at most `perDay`: two ready, two posted; one ready, one; none, none. Only Shorts made by
- * the posting time count, so nothing goes out late in the evening because a render finished late.
+ * Shorts, at most `perDay`: two ready, two posted; one ready, one; none, none and a notification. The day's Shorts are
+ * those made since the posting time of the day before, whatever date their id carries. One finished after the posting
+ * time waits for the next day, so nothing goes out late in the evening because a render finished late.
  *
  * Started shortly before the time by the Netlify heartbeat (.github/workflows/instagram.yml): it uploads the Reels
  * unpublished, waits, and publishes them on the minute. A later run the same evening picks up what failed.
@@ -25,7 +26,7 @@ import { disclaimerOf } from "./lib/channels.ts";
 import { newPrisma } from "./lib/db.ts";
 import { loadConfig, type FbConfig, type FbPage } from "./lib/facebook.ts";
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
-import { IG_SCOPES, MAX_TRIES, containerStatus, dueSlot, idPrefix, igAccount, igCaption, publishReel, uploadReel, type IgStyle } from "./lib/instagram.ts";
+import { IG_SCOPES, MAX_TRIES, containerStatus, dueSlot, igAccount, igCaption, madeSince, publishReel, uploadReel, type IgStyle } from "./lib/instagram.ts";
 import { notify, resolve } from "./lib/notify.ts";
 import { istDay, istSlot, youtubeMeta } from "./lib/publishing.ts";
 import { loadSettings } from "./lib/settings.ts";
@@ -47,12 +48,12 @@ async function mark(prisma: PrismaClient, id: string, ig: IgStyle): Promise<void
     WHERE id = ${id}`;
 }
 
-/** The day's ready Shorts made by the posting time, oldest first, posted ones too. */
-function todays(prisma: PrismaClient, slug: string, day: string, until: Date): Promise<Row[]> {
+/** The ready Shorts made after `since` and by `until`, oldest first, posted ones too. */
+function todays(prisma: PrismaClient, slug: string, since: Date, until: Date): Promise<Row[]> {
   return prisma.$queryRaw<Row[]>`
     SELECT id, title, style->'instagram' AS ig FROM "Video"
-    WHERE "channelId" = ${slug} AND format = 'short' AND id LIKE ${`${idPrefix(day)}%`} AND status IN ('queued', 'scheduled', 'published')
-      AND "deletedAt" IS NULL AND "createdAt" <= ${until} ORDER BY id`;
+    WHERE "channelId" = ${slug} AND format = 'short' AND status IN ('queued', 'scheduled', 'published')
+      AND "deletedAt" IS NULL AND "createdAt" > ${since} AND "createdAt" <= ${until} ORDER BY id`;
 }
 
 /** IG_IDS: the named Shorts of this channel. */
@@ -112,7 +113,7 @@ async function check(prisma: PrismaClient, cfg: FbConfig, slug: string, page: Fb
   const missing = have ? IG_SCOPES.filter((s) => !have.includes(s)) : [];
   if (missing.length) { ok = false; console.log(`  MISSING permission: ${missing.join(", ")}`); }
   try { console.log(`  linked to @${(await igAccount(cfg, page, token)).username}`); } catch (e) { ok = false; console.log(`  ${msg(e)}`); }
-  const day = istDay(now), rows = await todays(prisma, slug, day, istSlot(day, page.instagram!.time));
+  const day = istDay(now), rows = await todays(prisma, slug, madeSince(page.instagram!.time, day), istSlot(day, page.instagram!.time));
   console.log(`  ${rows.length} Short(s) of ${day}, at most ${page.instagram!.perDay} go out at ${page.instagram!.time}:`);
   for (const r of rows) console.log(`    ${r.id} ${r.title}${r.ig?.postId ? " (posted)" : ""}`);
   return ok;
@@ -124,10 +125,16 @@ async function plan(prisma: PrismaClient, cfg: FbConfig, slug: string, page: FbP
     SELECT c.status::text AS status, EXISTS (SELECT 1 FROM "Notification" n WHERE n."dedupeKey" = ${`instagram:${slug}`} AND (n."resolvedAt" IS NULL OR n."dismissedAt" IS NOT NULL)) AS alert
     FROM "Channel" c WHERE c.id = ${slug}`;
   if (ch?.status !== "active") { console.log(`channel ${ch?.status ?? "missing"}, skipped`); return null; }
-  const rows = ids.length ? await named(prisma, slug, ids) : await todays(prisma, slug, slot.day, until);
+  const rows = ids.length ? await named(prisma, slug, ids) : await todays(prisma, slug, madeSince(page.instagram!.time, slot.day), until);
   const open = rows.filter((r) => !r.ig?.postId && (ids.length > 0 || (r.ig?.tries ?? 0) < MAX_TRIES));
   let room = ids.length ? open.length : page.instagram!.perDay - rows.filter((r) => r.ig?.postId).length;
   console.log(`${rows.length} Short(s) ${ids.length ? "named" : `of ${slot.day}`} ready, ${open.length} not on Instagram yet`);
+  // a day with nothing to post ended as a success and nobody heard of it (2026-12-27); the next Reel that goes out closes this
+  if (!rows.length && !ids.length && Date.now() >= slot.at.getTime()) {
+    await notify(prisma, { key: `instagram:${slug}`, channelId: slug, source: "instagram", severity: "warning", title: `Instagram: @${page.instagram!.username} had no Short to post on ${slot.day}`,
+      detail: `No Short was finished between ${page.instagram!.time} the day before and ${page.instagram!.time} on ${slot.day}, so no Reel went out.`,
+      fix: "Check that the channel's last video run made its Shorts. To post one by hand: GitHub → Actions → Instagram → Run workflow with its id in ids." });
+  }
   if (!open.length || room <= 0) return null;
   const job: Job = { slug, page, token, igId: (await igAccount(cfg, page, token)).id, ...slot, ready: [], errors: [], alert: ch.alert };
   for (const row of open) {
