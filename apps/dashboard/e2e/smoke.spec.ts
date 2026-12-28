@@ -780,6 +780,22 @@ test("The Why Atlas shows its Scout and Studio times, and its research as off, s
   await expect(card("Research")).toContainText(/not for this channel/i);
 });
 
+test("Overview says a channel's Shorts are off, not '0 / 0' with every day's target met", async ({ page }) => {
+  await signIn(page);
+  // dailyVideoTarget 0 pauses a channel's Shorts (The Why Atlas, 2026-12-28)
+  await page.route("**/api/settings", async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...(await res.json()), dailyVideoTarget: 0 } });
+  });
+  const errors = watchConsole(page);
+  await page.goto("/");
+  await expect(page.getByTestId("shorts-off")).toHaveText("Shorts off", { timeout: 30_000 });
+  await expect(page.getByText("Long videos only on this channel")).toBeVisible();
+  await expect(page.getByText(/target met \d+\/14 days/)).toHaveCount(0);
+  await expect(page.getByText("/ 0", { exact: true })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 /** The touch target of a button: its own height and width, or its 44 px hit area (::after, the hit-44 utility) if larger. */
 const hitArea = (el: Element) => {
   const s = getComputedStyle(el, "::after");

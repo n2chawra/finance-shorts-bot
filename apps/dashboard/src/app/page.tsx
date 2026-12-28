@@ -68,7 +68,8 @@ function dailyOutput(runs: Run[] | undefined, n: number, target = DEFAULT_TARGET
     const mine = (runs ?? []).filter((r) => r.kind === "video" && r.format !== "long" && istDay(r.startedAt) === day);
     const shipped = mine.filter((r) => r.status === "ok").length;
     const failed = mine.length - shipped;
-    const tone: TrackerTone = shipped >= target ? "good" : shipped > 0 ? "warning" : mine.length ? "critical" : "empty";
+    // a channel with Shorts off (target 0, The Why Atlas since 2026-12-28) never "met" a target it doesn't have
+    const tone: TrackerTone = target > 0 && shipped >= target ? "good" : shipped > 0 ? "warning" : mine.length ? "critical" : "empty";
     return { day, shipped, failed, tone, isToday: day === today };
   });
 }
@@ -89,7 +90,9 @@ export default function OverviewPage() {
   const days = dailyOutput(runs.data, 14, DAILY_TARGET);
   const today = days[days.length - 1];
   const shipped14 = days.reduce((a, d) => a + d.shipped, 0);
-  const metDays = days.filter((d) => d.shipped >= DAILY_TARGET).length;
+  const metDays = days.filter((d) => d.tone === "good").length;
+  // dailyVideoTarget 0 pauses a channel's Shorts (CLAUDE.md): say so instead of "0 / 0" and "target met 14/14"
+  const shortsOff = DAILY_TARGET === 0;
   const { day: lastDay, byAgent } = lastNight(agents.data?.activity ?? []);
   const decided = { acted: "Made a change", waited: "Waited", blocked: "Blocked", nothing: "Nothing to do" } as const;
   const decidedTone = { acted: "good", waited: "info", blocked: "critical", nothing: "neutral" } as const;
@@ -103,9 +106,12 @@ export default function OverviewPage() {
 
       {/* only what the owner asked for (2026-12-25): made today, backlog, next upload, daily output, agents */}
       <div data-testid="overview-stats" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Stat label="Made today" icon={Clapperboard} accent="sun" href="/videos" value={<><Num value={today.shipped} fmt={(n) => String(Math.round(n))} /><span className="ml-1 text-lg font-medium text-muted">/ {DAILY_TARGET}</span></>}
+        {shortsOff ? (
+          <Stat label="Made today" icon={Clapperboard} accent="sun" href="/videos" value={<span data-testid="shorts-off">Shorts off</span>}
+            sub="Long videos only on this channel" chart={<div aria-hidden className="h-1.5" />} />
+        ) : <Stat label="Made today" icon={Clapperboard} accent="sun" href="/videos" value={<><Num value={today.shipped} fmt={(n) => String(Math.round(n))} /><span className="ml-1 text-lg font-medium text-muted">/ {DAILY_TARGET}</span></>}
           sub={today.failed ? `${today.failed} failed attempt${today.failed === 1 ? "" : "s"}` : "Shorts · daily target"}
-          chart={<Meter value={today.shipped} max={DAILY_TARGET} label="Shorts made today" tone={today.shipped >= DAILY_TARGET ? "good" : "warning"} />} />
+          chart={<Meter value={today.shipped} max={DAILY_TARGET} label="Shorts made today" tone={today.shipped >= DAILY_TARGET ? "good" : "warning"} />} />}
         <Stat label="Backlog" icon={Layers} accent="grape" href="/queue" value={<><Num value={data.backlog} fmt={(n) => String(Math.round(n))} /><span className="ml-1 text-lg font-medium text-muted">/ {data.backlogCap}</span></>}
           sub={`≈ ${Math.floor(data.backlog / (settings.data?.uploadTimes.length ?? 1))} days of uploads`} chart={<Meter value={data.backlog} max={data.backlogCap} label="Backlog" tone="series" />} />
       </div>
@@ -125,8 +131,8 @@ export default function OverviewPage() {
           ) : <Empty icon={Rocket} title="Nothing scheduled">{data.backlog ? "The next publish run picks the top of the queue." : "The queue is empty."}</Empty>}
         </Card>
 
-        <Card title="Daily output" description={`Shorts shipped per day, last 14 days · target ${DAILY_TARGET}`} className="xl:col-span-5"
-          action={<span className="text-right"><span data-testid="output-total" className="block text-[15px] font-semibold tabular-nums">{shipped14} Shorts</span><span className="text-xs text-muted">target met {metDays}/14 days</span>
+        <Card title="Daily output" description={shortsOff ? "Shorts shipped per day, last 14 days · Shorts are off now" : `Shorts shipped per day, last 14 days · target ${DAILY_TARGET}`} className="xl:col-span-5"
+          action={<span className="text-right"><span data-testid="output-total" className="block text-[15px] font-semibold tabular-nums">{shipped14} Shorts</span>{!shortsOff && <span className="text-xs text-muted">target met {metDays}/14 days</span>}
             {data.animation && <span className="mt-1 block" title={`The animator's mean beat score over the last ${data.animation.count} graded Shorts`}><Badge tone={animTone(data.animation.score)}>Anim {fmtAnim(data.animation.score)} avg</Badge></span>}
             {data.story && <span data-testid="story-avg" className="mt-1 block" title={`The story editor's mean score over the last ${data.story.count} scored Shorts${data.story.under ? `; ${data.story.under} shipped under the 8 target` : ""}`}><Badge tone={storyTone(data.story.score)}>Story {fmtAnim(data.story.score)} avg{data.story.under ? ` · ${data.story.under} under` : ""}</Badge></span>}</span>}>
           {runs.isLoading ? <div className="skeleton h-10" /> : (
