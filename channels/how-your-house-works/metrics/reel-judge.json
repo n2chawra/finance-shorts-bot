@@ -1,11 +1,11 @@
 {
-  "writtenAt": "2026-12-28T21:53:37.844546+00:00",
+  "writtenAt": "2026-12-28T22:36:29.871383+00:00",
   "phase": "explore",
-  "judged": 2,
+  "judged": 3,
   "passed": 1,
-  "hitRate": 0.5,
+  "hitRate": 0.33,
   "week": {
-    "judged": 2,
+    "judged": 3,
     "passed": 1
   },
   "prevWeek": {
@@ -20,11 +20,11 @@
       "kind": "why_houses_do_this",
       "kindName": "Why your house does that",
       "postedAt": "2026-12-28T01:33:33.392Z",
-      "plays": 246,
-      "avgWatchSec": 9.5,
-      "hold3": 0.986,
-      "hold10": 0.4,
-      "endHold": 0.047,
+      "plays": 329,
+      "avgWatchSec": 9.1,
+      "hold3": 0.985,
+      "hold10": 0.387,
+      "endHold": 0.048,
       "verdict": "waiting",
       "stage": null,
       "cause": null,
@@ -37,14 +37,14 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "postedAt": "2026-12-27T20:16:17.145Z",
-      "plays": 305,
-      "avgWatchSec": 9.9,
-      "hold3": 0.961,
-      "hold10": 0.436,
-      "endHold": 0.072,
-      "verdict": "waiting",
-      "stage": null,
-      "cause": null,
+      "plays": 311,
+      "avgWatchSec": 9.8,
+      "hold3": 0.959,
+      "hold10": 0.431,
+      "endHold": 0.071,
+      "verdict": "stuck",
+      "stage": "24h",
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -54,8 +54,8 @@
       "kind": "follow_it",
       "kindName": "Follow one thing through the house",
       "postedAt": "2026-12-27T01:05:25.460Z",
-      "plays": 235,
-      "avgWatchSec": 14.9,
+      "plays": 236,
+      "avgWatchSec": 14.8,
       "hold3": 0.966,
       "hold10": 0.538,
       "endHold": 0.11,
@@ -71,13 +71,13 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "postedAt": "2026-12-26T19:48:13.317Z",
-      "plays": 5254,
-      "avgWatchSec": 15.9,
+      "plays": 5425,
+      "avgWatchSec": 16.0,
       "hold3": 0.969,
-      "hold10": 0.544,
-      "endHold": 0.157,
+      "hold10": 0.546,
+      "endHold": 0.158,
       "verdict": "breakout",
-      "stage": "24h",
+      "stage": "48h",
       "cause": null,
       "predicted": null
     }
@@ -87,11 +87,11 @@
       "id": "under_the_house",
       "name": "What is under the house and yard",
       "status": "proven",
-      "judged": 1,
+      "judged": 2,
       "passed": 1,
-      "best": 5254,
+      "best": 5425,
       "restUntil": null,
-      "why": "1 of 1 passed 1,000 plays"
+      "why": "1 of 2 passed 1,000 plays"
     },
     {
       "id": "follow_it",
@@ -99,7 +99,7 @@
       "status": "testing",
       "judged": 1,
       "passed": 0,
-      "best": 235,
+      "best": 236,
       "restUntil": null,
       "why": "0 of 1 passed 1,000 plays"
     },
@@ -135,8 +135,8 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "proven",
-      "score": 8.35,
-      "why": "1 of 1 passed 1,000 plays; reviewer 7/10: A hole in the basement floor filling as it rains, then a pump kicking on, is the pool's push from below with a new subject; the water rises slowly."
+      "score": 7.93,
+      "why": "1 of 2 passed 1,000 plays; reviewer 7/10: A hole in the basement floor filling as it rains, then a pump kicking on, is the pool's push from below with a new subject; the water rises slowly."
     },
     {
       "feedId": "2026-12-26-cold-draft",
@@ -162,8 +162,8 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "proven",
-      "score": 8.06,
-      "why": "1 of 1 passed 1,000 plays; reviewer 5/10: Proven under-the-house kind like the pool, but a concrete wall holding back soil is static; only the rain-soaked push moves."
+      "score": 7.64,
+      "why": "1 of 2 passed 1,000 plays; reviewer 5/10: Proven under-the-house kind like the pool, but a concrete wall holding back soil is static; only the rain-soaked push moves."
     },
     {
       "feedId": "2026-12-26-night-creaks",
@@ -287,7 +287,7 @@
         "day": "2026-12-29",
         "relativeOf": null,
         "place": 6,
-        "placeWithout": 7
+        "placeWithout": 8
       },
       {
         "feedId": "2026-12-26-cold-draft",
@@ -311,7 +311,7 @@
         "day": "2026-12-27",
         "relativeOf": null,
         "place": 8,
-        "placeWithout": 8
+        "placeWithout": 7
       },
       {
         "feedId": "2026-12-29-sidewalk-lines",
@@ -573,7 +573,7 @@
         "kindName": "Follow one thing through the house",
         "videoId": "v-20261226-91",
         "postedAt": "2026-12-27T01:05:25.460Z",
-        "plays": 235,
+        "plays": 236,
         "verdict": "stuck"
       },
       {
@@ -588,8 +588,8 @@
         "kindName": "What is under the house and yard",
         "videoId": "v-20261227-92",
         "postedAt": "2026-12-27T20:16:17.145Z",
-        "plays": 305,
-        "verdict": "waiting"
+        "plays": 311,
+        "verdict": "stuck"
       },
       {
         "feedId": "2026-12-26-night-creaks",
@@ -618,7 +618,7 @@
         "kindName": "Why your house does that",
         "videoId": "v-20261227-91",
         "postedAt": "2026-12-28T01:33:33.392Z",
-        "plays": 246,
+        "plays": 329,
         "verdict": "waiting"
       },
       {
@@ -633,7 +633,7 @@
         "kindName": "What is under the house and yard",
         "videoId": "v-20261226-92",
         "postedAt": "2026-12-26T19:48:13.317Z",
-        "plays": 5254,
+        "plays": 5425,
         "verdict": "breakout"
       },
       {
