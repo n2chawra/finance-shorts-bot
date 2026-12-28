@@ -1,0 +1,1352 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 40917,
+  "story": "gadget_inside",
+  "shape": "versus",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 73,
+    "look": {
+      "stage": "night",
+      "header": "neon",
+      "holder": "box",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Which switch in your house should we open up next?",
+  "feed_id": "2026-12-07-mcb-trip-1924",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "US patent number of Schachtner's automatic circuit breaker",
+      "value": 1629640,
+      "unit": "count",
+      "as_of": "1927-05-24",
+      "source": "US Patent Office",
+      "url": "https://patents.google.com/patent/US1629640A/en",
+      "fixed": true
+    },
+    {
+      "label": "Year of the German application the patent claims priority from",
+      "value": 1924,
+      "unit": "year",
+      "as_of": "1927-05-24",
+      "source": "US Patent Office",
+      "url": "https://patents.google.com/patent/US1629640A/en",
+      "fixed": true
+    },
+    {
+      "label": "Year the US patent was published",
+      "value": 1927,
+      "unit": "year",
+      "as_of": "1927-05-24",
+      "source": "US Patent Office",
+      "url": "https://patents.google.com/patent/US1629640A/en",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "share": "The roommate running the kettle and heater together has met the slow one.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "words": "*Two* ways to trip",
+    "tag": "Breaker",
+    "figure": "{fact2}",
+    "who": "none",
+    "angle": "secret",
+    "unique": "no market search yet for this topic; the demand video is a real slow-motion tripping clip. Ours: a cut-open breaker with its two-metal strip curling as the lever snaps to OFF",
+    "pattern": "one cut-open breaker glowing inside, three words and one highlighted word"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Plain circuit breakers have no chip and no battery,",
+      "events": {
+        "Circuit": {
+          "word": "Circuit"
+        },
+        "breakers": {
+          "word": "breakers"
+        },
+        "chip": {
+          "word": "chip"
+        },
+        "battery": {
+          "word": "battery"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a home breaker panel in a dark hallway at night, one breaker cut open in half under a work light"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hook0"
+          },
+          {
+            "at": "chip",
+            "size": "close",
+            "on": "board"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Circuit",
+            "what": "after the flash-forward (the strip curling, the lever snapping to OFF, the contacts flying apart with an arc), a white flash and the same breaker is back ON with its contacts closed"
+          },
+          {
+            "at": "breakers",
+            "what": "a CIRCUIT BREAKER tag writes on beside the cut-open case"
+          },
+          {
+            "at": "chip",
+            "what": "the camera pushes in on the empty lower back of the case as a dashed chip outline there flashes and is struck out, NO CHIP"
+          },
+          {
+            "at": "battery",
+            "what": "a dashed battery outline beside it is struck out, NO BATTERY, while the strip keeps a warm glow and the coil stays dark under a '?'"
+          }
+        ],
+        "things": [
+          "cut-open miniature circuit breaker",
+          "two-metal strip",
+          "toggle lever and ON/OFF flag",
+          "dashed chip outline",
+          "dashed battery outline",
+          "breaker panel row",
+          "clamp work light"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The cut-open breaker trips by itself in the first second (strip curling, lever snapping down), then sits ON again while dashed outlines of a chip and a battery inside it are struck out."
+      }
+    },
+    {
+      "id": "two",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "yet yours tells an overloaded heater from a nail through a cable.",
+      "events": {
+        "yours": {
+          "word": "yours"
+        },
+        "heater": {
+          "word": "heater"
+        },
+        "nail": {
+          "word": "nail"
+        },
+        "cable": {
+          "word": "cable"
+        }
+      },
+      "params": {
+        "component": "Two",
+        "place": [
+          "a home breaker panel in a dark hallway at night, one breaker cut open in half under a work light"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "board"
+          },
+          {
+            "at": "yours",
+            "size": "medium",
+            "on": "guards"
+          },
+          {
+            "at": "cable",
+            "size": "close",
+            "on": "contacts"
+          }
+        ],
+        "moments": [
+          {
+            "at": "yours",
+            "what": "the front case half slides right off and the camera moves into the breaker's inside"
+          },
+          {
+            "at": "heater",
+            "what": "the flat two-metal strip low on the right lights under a '?', then the copper coil high on the left lights under its own '?'"
+          },
+          {
+            "at": "nail",
+            "what": "a dashed line draws down the case between them, one danger on each side"
+          },
+          {
+            "at": "cable",
+            "what": "the camera pushes in on the closed contacts as a bead of current runs from the top terminal through the coil to them, both '?' still open"
+          }
+        ],
+        "things": [
+          "cut-open circuit breaker",
+          "two-metal strip under '?'",
+          "copper coil under '?'",
+          "silver contacts",
+          "current bead",
+          "dashed dividing line"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "Inside the open breaker the strip and the coil light one after the other under question marks, a line splits them, and current runs through the coil to the closed contacts."
+      }
+    },
+    {
+      "id": "strip",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Two guards sit inside, and nothing switches them on:",
+      "events": {
+        "guards": {
+          "word": "guards"
+        },
+        "inside": {
+          "word": "inside"
+        },
+        "nothing": {
+          "word": "nothing"
+        },
+        "switches": {
+          "word": "switches"
+        }
+      },
+      "params": {
+        "component": "Strip",
+        "place": [
+          "close inside the cut-open breaker in the hallway panel, the strip side"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "inside"
+          },
+          {
+            "at": "guards",
+            "size": "close",
+            "on": "strip"
+          },
+          {
+            "at": "switches",
+            "size": "close",
+            "on": "layers"
+          }
+        ],
+        "moments": [
+          {
+            "at": "guards",
+            "what": "close on the strip as its '?' gives way to a STRIP tag and it lights"
+          },
+          {
+            "at": "inside",
+            "what": "its two layers part a little: one copper-coloured, one grey steel"
+          },
+          {
+            "at": "nothing",
+            "what": "a ghost control wire with a switch reaches in toward the strip and is struck out (NO SWITCH), and the layers press back into one blade"
+          },
+          {
+            "at": "switches",
+            "what": "the camera turns along the strip's edge: two metals bonded into one blade"
+          }
+        ],
+        "things": [
+          "two-metal strip",
+          "copper-coloured layer",
+          "steel layer",
+          "ghost control wire struck out",
+          "trip bar",
+          "latch"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The strip's two metal layers part and press back into one blade while a ghost wire with a switch reaching for it is struck out: nothing is wired in to turn it on."
+      }
+    },
+    {
+      "id": "curl",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "a strip of two metals that curls when it's hot, and a coil.",
+      "events": {
+        "strip": {
+          "word": "strip"
+        },
+        "metals": {
+          "word": "metals"
+        },
+        "curls": {
+          "word": "curls"
+        },
+        "coil": {
+          "word": "coil"
+        }
+      },
+      "params": {
+        "component": "Curl",
+        "place": [
+          "close inside the cut-open breaker in the hallway panel, the strip side"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "strip"
+          },
+          {
+            "at": "coil",
+            "size": "medium",
+            "on": "inside"
+          }
+        ],
+        "moments": [
+          {
+            "at": "strip",
+            "what": "the strip lights under its STRIP tag"
+          },
+          {
+            "at": "metals",
+            "what": "its two layers flash apart and back together along the bond"
+          },
+          {
+            "at": "curls",
+            "what": "it warms red and bends in a slow arc toward the trip bar, a heat shimmer rising off it"
+          },
+          {
+            "at": "coil",
+            "what": "the camera eases back to the whole inside as the coil's '?' lifts away, its windings light top to bottom and a COIL tag lands"
+          }
+        ],
+        "things": [
+          "two-metal strip",
+          "heat shimmer",
+          "copper coil",
+          "COIL tag",
+          "trip bar"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The strip heats and bends in a slow arc toward the trip bar, then the coil above it lights winding by winding."
+      }
+    },
+    {
+      "id": "which",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "So which one fires for the heater?",
+      "events": {
+        "which": {
+          "word": "which"
+        },
+        "fires": {
+          "word": "fires"
+        },
+        "heater": {
+          "word": "heater"
+        }
+      },
+      "params": {
+        "component": "Which",
+        "place": [
+          "the same hallway at night, the panel on the wall under the ceiling light, a lit doorway down the hall"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "hall"
+          },
+          {
+            "at": "which",
+            "size": "medium",
+            "on": "panel"
+          },
+          {
+            "at": "heater",
+            "size": "close",
+            "on": "breaker"
+          }
+        ],
+        "moments": [
+          {
+            "at": "which",
+            "what": "the camera moves in to the panel and two tags pop over the cut breaker, STRIP ? and COIL ?"
+          },
+          {
+            "at": "fires",
+            "what": "the current splits into two glowing beads inside the breaker, one running into the coil, one down the strip"
+          },
+          {
+            "at": "heater",
+            "what": "the ceiling light and the doorway go dark at once, the lever drops to OFF and the camera pushes in on the breaker, both tags still open"
+          }
+        ],
+        "things": [
+          "hallway ceiling light",
+          "lit doorway",
+          "breaker panel",
+          "STRIP ? tag",
+          "COIL ? tag",
+          "current beads"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The current entering the breaker splits into two beads, one to the coil and one to the strip, then the hallway goes dark and the lever drops: which one did it?"
+      }
+    },
+    {
+      "id": "heater",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The strip: minute after minute, the extra current warms it,",
+      "events": {
+        "strip": {
+          "word": "strip"
+        },
+        "minute": {
+          "word": "minute"
+        },
+        "current": {
+          "word": "current"
+        },
+        "warms": {
+          "word": "warms"
+        }
+      },
+      "params": {
+        "component": "Heater",
+        "place": [
+          "a living room at night, a space heater on the floor plugged into the wall outlet, the wall cut away to show the cable running up to the panel"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "heater"
+          },
+          {
+            "at": "current",
+            "size": "wide",
+            "on": "wall"
+          },
+          {
+            "at": "warms",
+            "size": "close",
+            "on": "cable"
+          }
+        ],
+        "moments": [
+          {
+            "at": "strip",
+            "what": "the space heater's rods glow orange and its fan spins up"
+          },
+          {
+            "at": "minute",
+            "what": "the wall clock's minute hand sweeps round fast"
+          },
+          {
+            "at": "current",
+            "what": "the camera pulls back as the plaster opens: the cable runs from the outlet up inside the wall to the panel"
+          },
+          {
+            "at": "warms",
+            "what": "an orange warmth creeps along the cable toward the panel, a heat shimmer off its jacket, the camera moving in on it"
+          }
+        ],
+        "things": [
+          "space heater",
+          "power cord and plug",
+          "wall outlet",
+          "house cable in the wall",
+          "wall clock",
+          "breaker panel"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The heater runs, the clock races, and an orange warmth creeps slowly up the cable inside the wall to the panel."
+      }
+    },
+    {
+      "id": "bend",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and one metal grows more than the other, so it bends,",
+      "events": {
+        "metal": {
+          "word": "metal"
+        },
+        "grows": {
+          "word": "grows"
+        },
+        "other": {
+          "word": "other"
+        },
+        "bends": {
+          "word": "bends"
+        }
+      },
+      "params": {
+        "component": "Bend",
+        "place": [
+          "close inside the cut-open breaker in the hallway panel, the thermal side: the two-metal strip, its trip bar and the latch"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "strip"
+          },
+          {
+            "at": "bends",
+            "size": "close",
+            "on": "tip"
+          }
+        ],
+        "moments": [
+          {
+            "at": "metal",
+            "what": "the strip's two layers part a little and the copper-coloured one lights"
+          },
+          {
+            "at": "grows",
+            "what": "the copper-coloured layer stretches longer, past the steel layer's end, a GROWS MORE tag on it"
+          },
+          {
+            "at": "other",
+            "what": "the steel layer beside it stays short, GROWS LESS, the gap between their ends widening"
+          },
+          {
+            "at": "bends",
+            "what": "the layers bond back into one strip, the longer side forces it into an arc and its tip creeps over to the trip bar"
+          }
+        ],
+        "things": [
+          "two-metal strip",
+          "copper-coloured layer",
+          "steel layer",
+          "trip bar",
+          "latch"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The copper-coloured layer grows longer than the steel one; bonded together, the uneven pair can only bend, and the tip creeps to the trip bar."
+      }
+    },
+    {
+      "id": "latch",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "until it shoves a latch, and a spring flings the contacts apart.",
+      "events": {
+        "shoves": {
+          "word": "shoves"
+        },
+        "latch": {
+          "word": "latch"
+        },
+        "spring": {
+          "word": "spring"
+        },
+        "flings": {
+          "word": "flings"
+        },
+        "contacts": {
+          "word": "contacts"
+        }
+      },
+      "params": {
+        "component": "Latch",
+        "place": [
+          "close inside the cut-open breaker in the hallway panel, the thermal side to the contacts"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "tip"
+          },
+          {
+            "at": "latch",
+            "size": "medium",
+            "on": "inside"
+          },
+          {
+            "at": "contacts",
+            "size": "close",
+            "on": "contacts"
+          }
+        ],
+        "moments": [
+          {
+            "at": "shoves",
+            "what": "the strip's hot tip pushes the trip bar over"
+          },
+          {
+            "at": "latch",
+            "what": "the latch the bar holds tips over and lets go, LATCH tag"
+          },
+          {
+            "at": "spring",
+            "what": "the opening spring under the moving contact arm lights, SPRING tag"
+          },
+          {
+            "at": "flings",
+            "what": "the spring snaps short and swings the moving contact away from the fixed one, the lever starting down"
+          },
+          {
+            "at": "contacts",
+            "what": "close on the gap: an arc flashes and is driven into the steel plates, where it splits and dies, the lever down at OFF"
+          }
+        ],
+        "things": [
+          "two-metal strip",
+          "trip bar",
+          "latch",
+          "opening spring",
+          "moving contact",
+          "fixed contact",
+          "arc chute plates",
+          "lever"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The bent strip pushes the trip bar, the latch lets go, the spring flings the moving contact away, and the arc dies in the steel plates."
+      }
+    },
+    {
+      "id": "nail",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "But a nail through a cable floods it with current at once,",
+      "events": {
+        "nail": {
+          "word": "nail"
+        },
+        "cable": {
+          "word": "cable"
+        },
+        "floods": {
+          "word": "floods"
+        },
+        "once": {
+          "word": "once"
+        }
+      },
+      "params": {
+        "component": "Nail",
+        "place": [
+          "a bedroom wall at night, a hammer driving a picture nail into the plaster, the wall cut away to show the cable behind it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "side"
+          },
+          {
+            "at": "cable",
+            "size": "medium",
+            "on": "pierce",
+            "move": "cut"
+          },
+          {
+            "at": "floods",
+            "size": "medium",
+            "on": "run"
+          },
+          {
+            "at": "once",
+            "size": "wide",
+            "on": "wall"
+          }
+        ],
+        "moments": [
+          {
+            "at": "nail",
+            "what": "a hand swings a hammer in profile and drives the picture nail into the plaster"
+          },
+          {
+            "at": "cable",
+            "what": "a cut close into the opened plaster: the nail's shank has gone through the cable's jacket, between and into both wires"
+          },
+          {
+            "at": "floods",
+            "what": "sparks burst where the nail joins the two wires, the wires glow, and a bright surge races along the cable toward the panel with a glowing wake, the camera panning with it"
+          },
+          {
+            "at": "once",
+            "what": "the camera pulls back as the whole cable floods with light in one go"
+          }
+        ],
+        "things": [
+          "hand with a claw hammer",
+          "picture nail",
+          "plaster wall and studs",
+          "house cable with two wires",
+          "spark",
+          "framed picture on the headboard"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "A hammered nail goes through the cable's jacket into both wires, sparks burst between them, and the current races along the cable toward the panel."
+      }
+    },
+    {
+      "id": "slow",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and the strip is too slow: the cable would burn first.",
+      "events": {
+        "strip": {
+          "word": "strip"
+        },
+        "slow": {
+          "word": "slow"
+        },
+        "cable": {
+          "word": "cable"
+        },
+        "burn": {
+          "word": "burn"
+        }
+      },
+      "params": {
+        "component": "Slow",
+        "place": [
+          "a home breaker panel in a dark hallway at night, one breaker cut open in half under a work light, its load cable running down out of the panel"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "inside"
+          },
+          {
+            "at": "strip",
+            "size": "close",
+            "on": "strip"
+          },
+          {
+            "at": "cable",
+            "size": "medium",
+            "on": "cable"
+          }
+        ],
+        "moments": [
+          {
+            "at": "strip",
+            "what": "the surge arrives up the load cable into the breaker's copper path; the strip only stirs"
+          },
+          {
+            "at": "slow",
+            "what": "a clock pops up beside the breaker, its hand crawling, STRIP: TOO SLOW, the strip nowhere near the trip bar"
+          },
+          {
+            "at": "cable",
+            "what": "the camera moves down to the cable under the panel, in focus, as its jacket chars black and smokes while the strip above has barely bent"
+          },
+          {
+            "at": "burn",
+            "what": "small flames lick along the blackened jacket, CABLE BURNS"
+          }
+        ],
+        "things": [
+          "two-metal strip",
+          "trip bar",
+          "clock",
+          "load cable",
+          "smoke",
+          "small flames"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The short's surge reaches the breaker, but the strip barely bends while the cable under the panel chars black, smokes and starts to burn.",
+        "studied": "problem-first-mechanism-intro"
+      }
+    },
+    {
+      "id": "coil",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "So the same current makes the coil a magnet,",
+      "events": {
+        "current": {
+          "word": "current"
+        },
+        "coil": {
+          "word": "coil"
+        },
+        "magnet": {
+          "word": "magnet"
+        }
+      },
+      "params": {
+        "component": "Coil",
+        "place": [
+          "close inside the cut-open breaker in the hallway panel, the magnetic side: the copper coil, its steel plunger, the contacts and the arc plates"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "inside"
+          },
+          {
+            "at": "coil",
+            "size": "close",
+            "on": "coil"
+          },
+          {
+            "at": "magnet",
+            "size": "close",
+            "on": "plunger"
+          }
+        ],
+        "moments": [
+          {
+            "at": "current",
+            "what": "the surge's bright bead runs in from the top terminal down the copper strap to the coil"
+          },
+          {
+            "at": "coil",
+            "what": "close on the coil as its windings light one by one, top to bottom, COIL tag"
+          },
+          {
+            "at": "magnet",
+            "what": "glowing field loops bloom out round it and the steel plunger inside twitches toward the coil's middle, MAGNET tag"
+          }
+        ],
+        "things": [
+          "copper coil",
+          "steel yoke",
+          "steel plunger",
+          "field loops",
+          "copper strap",
+          "current bead"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The surge runs into the coil, its windings light one by one, field loops bloom round it and the steel plunger inside is pulled."
+      }
+    },
+    {
+      "id": "snap",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "which yanks the contacts open faster than a blink.",
+      "events": {
+        "yanks": {
+          "word": "yanks"
+        },
+        "contacts": {
+          "word": "contacts"
+        },
+        "open": {
+          "word": "open"
+        },
+        "blink": {
+          "word": "blink"
+        }
+      },
+      "params": {
+        "component": "Snap",
+        "place": [
+          "close inside the cut-open breaker in the hallway panel, the magnetic side, an eye beside the breaker"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "plunger"
+          },
+          {
+            "at": "contacts",
+            "size": "close",
+            "on": "contacts"
+          },
+          {
+            "at": "blink",
+            "size": "medium",
+            "on": "inside"
+          }
+        ],
+        "moments": [
+          {
+            "at": "yanks",
+            "what": "the magnet yanks the plunger down into the coil and its striker pin slams out of the bottom, PIN tag"
+          },
+          {
+            "at": "contacts",
+            "what": "the camera drops to the contacts as the pin hits the moving contact's arm"
+          },
+          {
+            "at": "open",
+            "what": "the contacts fly apart and an arc jumps into the steel plates, splits and dies, ARC PLATES tag"
+          },
+          {
+            "at": "blink",
+            "what": "back on the whole inside, an eye beside the breaker only now starts to blink and the lever falls to OFF"
+          }
+        ],
+        "things": [
+          "copper coil",
+          "steel plunger and striker pin",
+          "moving contact",
+          "fixed contact",
+          "arc chute plates",
+          "eye",
+          "lever"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The plunger shoots into the coil, its pin knocks the contacts apart and the arc dies in the plates before an eye beside it has even blinked."
+      }
+    },
+    {
+      "id": "wait",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Why not just the coil? It must sleep through a vacuum's surge, so heat slips past it.",
+      "events": {
+        "coil": {
+          "word": "coil"
+        },
+        "sleep": {
+          "word": "sleep"
+        },
+        "vacuum's": {
+          "word": "vacuum's"
+        },
+        "surge": {
+          "word": "surge"
+        },
+        "slips": {
+          "word": "slips"
+        }
+      },
+      "params": {
+        "component": "Wait",
+        "place": [
+          "the hallway at night, a red bagged upright vacuum on the rug plugged into the socket low on the wall, the wall opened over its cable up to the panel"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hallTall"
+          },
+          {
+            "at": "sleep",
+            "size": "medium",
+            "on": "inside",
+            "move": "cut"
+          },
+          {
+            "at": "slips",
+            "size": "close",
+            "on": "strip"
+          }
+        ],
+        "moments": [
+          {
+            "at": "coil",
+            "what": "the vacuum, switched on at the start (headlight, brush roll, VACUUM ON), sends a bright pulse up the opened wall cable from its socket toward the panel"
+          },
+          {
+            "at": "sleep",
+            "what": "a cut into the breaker: the coil sits dim, a SLEEPS tag on it"
+          },
+          {
+            "at": "vacuum's",
+            "what": "the vacuum's surge enters the breaker at the top terminal as a bright bead"
+          },
+          {
+            "at": "surge",
+            "what": "the bead runs through the coil, which flickers and its plunger twitches, but lets it pass"
+          },
+          {
+            "at": "slips",
+            "what": "close on the strip as a dull orange warmth slips past the sleeping coil and the strip starts to curl, HEAT tag"
+          }
+        ],
+        "things": [
+          "upright vacuum cleaner with floor head, cloth bag and handle",
+          "wall socket and cord",
+          "cable in the opened wall",
+          "breaker panel",
+          "cut-open breaker",
+          "coil",
+          "two-metal strip"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The vacuum's start-up surge runs up the wall into the breaker and passes the coil with only a twitch, while slow heat creeps past it to the strip, which starts to curl.",
+        "studied": "R-problem-first-mechanism-intro"
+      }
+    },
+    {
+      "id": "patent",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Heinrich Schachtner, at Stotz's company, paired them in one switch in {fact2}.",
+      "events": {
+        "Heinrich": {
+          "word": "Heinrich"
+        },
+        "Schachtner": {
+          "word": "Schachtner"
+        },
+        "Stotz's": {
+          "word": "Stotz's"
+        },
+        "paired": {
+          "word": "paired"
+        },
+        "switch": {
+          "word": "switch"
+        }
+      },
+      "params": {
+        "component": "Patent",
+        "place": [
+          "a wooden drafting table in a 1920s workshop in Germany, lamplight on a patent sheet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "table"
+          },
+          {
+            "at": "paired",
+            "size": "close",
+            "on": "sheet"
+          },
+          {
+            "at": "switch",
+            "size": "medium",
+            "on": "table"
+          }
+        ],
+        "moments": [
+          {
+            "at": "Heinrich",
+            "what": "a hand with a pen inks the outline of a switch on the sheet"
+          },
+          {
+            "at": "Schachtner",
+            "what": "a SCHACHTNER name card writes on at the sheet's corner"
+          },
+          {
+            "at": "Stotz's",
+            "what": "a rubber stamp comes down and leaves a red STOTZ mark"
+          },
+          {
+            "at": "paired",
+            "what": "close on the drawing as a coil and a bent strip ink in side by side inside the outline, one latch line joining them"
+          },
+          {
+            "at": "switch",
+            "what": "the drawn switch rises off the paper and becomes the 3D breaker, the year tag landing on the sheet"
+          }
+        ],
+        "things": [
+          "drafting table",
+          "patent sheet",
+          "pen in a hand",
+          "inked coil",
+          "inked strip",
+          "STOTZ stamp",
+          "brass lamp",
+          "year tag"
+        ],
+        "fig": {
+          "year": "{fact2}"
+        },
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "A hand inks a switch with a coil and a bent strip side by side on a patent sheet, the Stotz stamp lands, and the drawing rises off the paper as the breaker."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "So what moves them? The fault's own current: the bigger the fault, the faster the trip.",
+      "events": {
+        "moves": {
+          "word": "moves"
+        },
+        "fault's": {
+          "word": "fault's"
+        },
+        "current": {
+          "word": "current"
+        },
+        "bigger": {
+          "word": "bigger"
+        },
+        "faster": {
+          "word": "faster"
+        },
+        "trip": {
+          "word": "trip"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a home breaker panel in a dark hallway at night, one breaker cut open in half under a work light"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "inside"
+          },
+          {
+            "at": "current",
+            "size": "close",
+            "on": "strip"
+          },
+          {
+            "at": "bigger",
+            "size": "close",
+            "on": "coil"
+          },
+          {
+            "at": "faster",
+            "size": "medium",
+            "on": "inside"
+          }
+        ],
+        "moments": [
+          {
+            "at": "moves",
+            "what": "both guards light side by side, each under a '?'"
+          },
+          {
+            "at": "fault's",
+            "what": "the dashed battery outline flashes up in the empty case and is struck out"
+          },
+          {
+            "at": "current",
+            "what": "close on the strip as the fault's own current runs in, warms it and curls it"
+          },
+          {
+            "at": "bigger",
+            "what": "close on the coil as a much bigger surge lights it, field loops bloom and its plunger snaps down"
+          },
+          {
+            "at": "faster",
+            "what": "back on the whole inside, the contacts part and the lever flips to OFF by itself, the copper going dark, FASTER TRIP on the coil"
+          },
+          {
+            "at": "trip",
+            "what": "SLOWER lands on the strip side: the small overload's guard"
+          }
+        ],
+        "things": [
+          "cut-open circuit breaker",
+          "two-metal strip",
+          "copper coil",
+          "struck-out battery",
+          "contacts",
+          "lever",
+          "current beads"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The fault's own current is all that moves them: a small one curls the strip, a big one snaps the coil's plunger and the lever flips off by itself."
+      }
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The roommate running the kettle and heater together has met the slow one.",
+      "events": {
+        "kettle": {
+          "word": "kettle"
+        },
+        "heater": {
+          "word": "heater"
+        },
+        "together": {
+          "word": "together"
+        },
+        "slow": {
+          "word": "slow"
+        },
+        "running": {
+          "word": "running"
+        }
+      },
+      "params": {
+        "component": "Share",
+        "place": [
+          "a small shared kitchen at night, a kettle on the counter and a space heater under the table, the breaker panel on the wall by the door"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "kettle"
+          },
+          {
+            "at": "heater",
+            "size": "wide",
+            "on": "kitchen"
+          },
+          {
+            "at": "slow",
+            "size": "close",
+            "on": "breaker",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "running",
+            "what": "the roommate's hand presses the kettle's switch and it starts to steam"
+          },
+          {
+            "at": "kettle",
+            "what": "the kettle's light glows blue"
+          },
+          {
+            "at": "heater",
+            "what": "the space heater under the table glows orange, its fan spinning"
+          },
+          {
+            "at": "together",
+            "what": "the camera pulls back over the kitchen as both cords and the cable in the wall light up and run to the panel by the door"
+          },
+          {
+            "at": "slow",
+            "what": "close on the cut breaker in the panel as its strip curls to the trip bar, the lever drops and the kitchen lights go out, THE SLOW ONE tag"
+          }
+        ],
+        "things": [
+          "roommate's hand",
+          "electric kettle",
+          "space heater",
+          "kitchen counter and table",
+          "wall outlet and cords",
+          "breaker panel by the door"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "Kettle and heater run on one circuit, the current lights both cords to the panel, and the breaker's strip slowly curls until the lever drops and the kitchen goes dark."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Let it cool, flip it on: both guards wait again.",
+      "events": {
+        "cool": {
+          "word": "cool"
+        },
+        "flip": {
+          "word": "flip"
+        },
+        "guards": {
+          "word": "guards"
+        },
+        "again": {
+          "word": "again"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "a home breaker panel in a dark hallway at night, one breaker cut open in half under a work light"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "breaker"
+          },
+          {
+            "at": "flip",
+            "size": "close",
+            "on": "lever"
+          },
+          {
+            "at": "again",
+            "size": "medium",
+            "on": "hook0"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cool",
+            "what": "the strip fades from red to grey and settles flat"
+          },
+          {
+            "at": "flip",
+            "what": "close on the lever as a fingertip pushes it up"
+          },
+          {
+            "at": "guards",
+            "what": "it clicks to ON, the flag turns red, the hallway light comes back, and the strip and the coil each light once"
+          },
+          {
+            "at": "again",
+            "what": "the camera returns to the hook's framing of the cut breaker, the strip side warming again: the video's first frame"
+          }
+        ],
+        "things": [
+          "fingertip",
+          "toggle lever and flag",
+          "cut-open circuit breaker",
+          "two-metal strip",
+          "copper coil",
+          "hallway light"
+        ],
+        "fig": {},
+        "ref": "Thermal-magnetic DIN-rail MCB section drawings (ABB S200, Schneider iC60, Hager MCN catalogue cutaways): toggle lever and ON/OFF flag on the front nose; a latch the lever's link sets, released by a trip bar; a bimetal strip (two bonded metals) carrying the load current through a copper braid from the moving contact arm, bending onto the trip bar as it warms; a solenoid coil in series with the contacts in a steel yoke, its plunger driving a striker pin onto the moving contact in a short; fixed and moving silver contacts; an opening spring; arc runners into an arc chute of split steel plates; box terminals with screws top (line) and bottom (load); DIN rail clip. US patent 1,629,640 (Schachtner, assignor to Stotz, German priority 1924): one switch with a solenoid trip for heavy overload and a heated bimetal for prolonged slight overload, both releasing the same latch.",
+        "shows": "The strip cools flat, a fingertip pushes the lever up to ON, the hallway light returns and both guards light once: the frame the video opened on."
+      }
+    }
+  ],
+  "narrator": "am_michael"
+}
