@@ -763,9 +763,11 @@ scale tools, overlays, look morph). Still open:
 8r5. **Home wiring** — `HomeWiring.tsx` (2026-12-28, for v-20261228-21): the house around a breaker in 10 cm units. `PlasterWall` (x-y
    plane, face at z = 0, studs, a cut-away window `hole` opened by `cut`), `HouseCable` (a sheathed two-wire-plus-ground cable along points:
    `cut` opens the jacket, `warm` + `warmK` an orange warmth creeping along it, `surge` a bead at u, `flood` the whole cable lit, `smoke` and
-   `flame` along `burnAt`, `hit` swells it), `pathAt`, `Flame3D`, `Smoke3D`, `WallOutlet` (US duplex, `plug`, `lit`, `cord`), `CordTube`,
+   `flame` along `burnAt` (`smokeSize`), `char` blackens the jacket there, `trail` a glowing wake behind the surge, `wiresLit`; the
+   conductors lie side by side across the run; `hit` swells it), `pathAt`, `Flame3D`, `Smoke3D`, `WallOutlet` (US duplex, `plug`, `lit`, `cord`), `CordTube`,
    `SpaceHeater` (`on` glows its rods, `spin` the fan, `hit`), `WallClock` (no numerals; `minute`, `hour`, `second`), `Nail` (`out`,
-   `lit`, `hit`), `Hammer` (`swing`, children ride at the grip), `UprightVacuum` (`on`, `spin`, `cord`), `Kettle` (`on`, `steam`),
+   `lit`, `hit`), `Hammer` (`swing`, children ride at the grip), `UprightVacuum` (a red bagged upright: floor head with brush-roll window and headlight, rear wheels, motor housing, cloth bag,
+   fill tube, chrome handle with D-grip, switch and cord hooks; `on`, `spin`, `cord`), `Kettle` (`on`, `steam`),
    `CeilingLamp` (`on`, `power`), `Hand3D` (`point` the index finger, `grip`, `sleeve`), `Eye3D` (`blink`). Not in `index.ts`.
 
 ## Materials and bevels

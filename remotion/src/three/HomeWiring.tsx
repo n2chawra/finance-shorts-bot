@@ -79,16 +79,22 @@ export const PlasterWall: React.FC<Group & { w?: number; h?: number; hole?: [num
 /** The sheathed house cable along world points: a cream jacket round two insulated conductors (black, white) and a bare
  * ground. `cut` 0..1 opens the jacket along it to show them; `warm` 0..1 is how far (by u) an orange warmth has crept,
  * `warmK` its strength; `surge` a bright bead at u (0..1, <0 none); `flood` 0..1 lights the whole cable at once;
- * `smoke` and `flame` 0..1 at the cable's u range `burnAt`; `f` the frame; `r` its radius; `hit` frames swell it. */
-export const HouseCable: React.FC<{ pts: V3[]; r?: number; cut?: number; warm?: number; warmK?: number; surge?: number; flood?: number; smoke?: number; flame?: number; burnAt?: [number, number]; f?: number; seed?: string; hit?: number | number[] }> = ({
+ * `smoke` and `flame` 0..1 at the cable's u range `burnAt` (`smokeSize`), `char` 0..1 blackens the jacket over that range
+ * (growing from its start); `trail` (0..1, with a `surge`) leaves a glowing wake behind the bead back to u = `trail`'s
+ * start (the bead's path so far); `wiresLit` glows the two conductors; `f` the frame; `r` its radius; `hit` frames swell it.
+ * The conductors lie side by side across the cable's run (in y for a mostly horizontal cable, in x for a vertical one). */
+export const HouseCable: React.FC<{ pts: V3[]; r?: number; cut?: number; warm?: number; warmK?: number; surge?: number; flood?: number; smoke?: number; flame?: number; burnAt?: [number, number]; f?: number; seed?: string; hit?: number | number[]; char?: number; smokeSize?: number; trail?: number; wiresLit?: number }> = ({
   pts, r: r0 = 0.075, cut = 0, warm = 0, warmK = 1, surge = -1, flood = 0, smoke = 0, flame = 0, burnAt = [0.1, 0.5], f = 0, seed = "cable", hit,
+  char = 0, smokeSize = 0.18, trail = 0, wiresLit = 0,
 }) => {
   const r = Math.round(r0 * (1 + 0.25 * Math.max(0, punch(f, hit))) * 1000) / 1000;
   const curve = useMemo(() => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, "catmullrom", 0.1), [JSON.stringify(pts)]);
   const n = Math.max(24, pts.length * 14);
   const jacketGeo = useMemo(() => new THREE.TubeGeometry(curve, n, r, 14, false), [curve, n, r]);
+  const run = [pts[pts.length - 1]![0] - pts[0]![0], pts[pts.length - 1]![1] - pts[0]![1]];
+  const across: [number, number] = Math.abs(run[0]!) >= Math.abs(run[1]!) ? [0, 1] : [1, 0];
   const wireGeo = (off: number, rr: number) => {
-    const pp = pts.map((p) => new THREE.Vector3(p[0] + off, p[1], p[2] + 0.02));
+    const pp = pts.map((p) => new THREE.Vector3(p[0] + off * across[0], p[1] + off * across[1], p[2] + 0.02));
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pp, false, "catmullrom", 0.1), n, rr, 8, false);
   };
   const wires = useMemo(() => [wireGeo(-r * 0.45, r * 0.33), wireGeo(r * 0.45, r * 0.33), wireGeo(0, r * 0.18)], [JSON.stringify(pts), r]);
@@ -103,13 +109,25 @@ export const HouseCable: React.FC<{ pts: V3[]; r?: number; cut?: number; warm?: 
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sub), 40, r * 1.08, 12, false);
   }, [curve, wq, r]);
   const s = surge >= 0 && surge <= 1 ? curve.getPointAt(c01(surge)) : null;
+  const cq = q(char, 20);
+  const sub = (a: number, b: number, rr: number) => {
+    const ps: THREE.Vector3[] = [];
+    for (let i = 0; i <= 24; i++) ps.push(curve.getPointAt(c01(a + ((b - a) * i) / 24)));
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ps), 30, rr, 12, false);
+  };
+  const charGeo = useMemo(() => (cq > 0.01 ? sub(burnAt[0], burnAt[0] + (burnAt[1] - burnAt[0]) * cq, r * 1.05) : null), [curve, cq, r, burnAt[0], burnAt[1]]);
+  const tq = q(trail, 10), sq = q(Math.max(0, surge), 40);
+  const trailGeo = useMemo(() => (tq > 0 && surge >= 0 && sq > 0.01 ? sub(0, sq, r * 1.12) : null), [curve, tq > 0, sq, r]);
+  const wl = q(wiresLit, 10);
   return (
     <group>
       <mesh geometry={jacketGeo} material={jacket} {...sh} />
+      {charGeo && <mesh geometry={charGeo} material={mat("clay", "#1b1512", { roughness: 1 })} {...sh} />}
+      {trailGeo && <mesh geometry={trailGeo} material={glow("#ffd27a", Math.max(0.1, tq * 0.6))} userData={{ noClip: true }} />}
       {(cut > 0.02 || fq > 0) && (
         <group>
-          <mesh geometry={wires[0]} material={fq > 0 ? glow("#fff1c4", 0.9) : plastic("#1c1d20", true)} />
-          <mesh geometry={wires[1]} material={fq > 0 ? glow("#fff1c4", 0.9) : plastic("#f2f2ef", true)} />
+          <mesh geometry={wires[0]} material={fq > 0 ? glow("#fff1c4", 0.9) : wl > 0 ? mat("glossy", "#1c1d20", { emissive: "#ffb347", emissiveIntensity: wl * 1.4 }) : plastic("#1c1d20", true)} />
+          <mesh geometry={wires[1]} material={fq > 0 ? glow("#fff1c4", 0.9) : wl > 0 ? mat("glossy", "#f2f2ef", { emissive: "#ffb347", emissiveIntensity: wl * 1.4 }) : plastic("#f2f2ef", true)} />
           <mesh geometry={wires[2]} material={fq > 0 ? glow("#ffe2a0", 0.9) : copper()} />
         </group>
       )}
@@ -126,7 +144,7 @@ export const HouseCable: React.FC<{ pts: V3[]; r?: number; cut?: number; warm?: 
         const on = c01(flame * 9 - i);
         return (
           <group key={i} position={[p.x, p.y, p.z + r]}>
-            {smoke > 0.02 && <Smoke3D f={f + i * 7} k={smoke} seed={`${seed}${i}`} size={0.18} />}
+            {smoke > 0.02 && <Smoke3D f={f + i * 7} k={smoke} seed={`${seed}${i}`} size={smokeSize} rise={smokeSize * 8} />}
             {on > 0.05 && <Flame3D f={f + i * 5} k={on} size={0.22} />}
           </group>
         );
@@ -287,32 +305,51 @@ export const Hammer: React.FC<Group & { swing?: number; children?: React.ReactNo
   </group>
 );
 
-/** An upright vacuum cleaner (world, ~3.4 tall), standing on y = 0, facing +z: the floor head with a brush roll
- * (`spin`), a light (`on`), the motor body with a clear dust bin, the handle and its cord to `cord`. */
+/** A classic bagged upright vacuum cleaner (its own units, ~3.4 tall), standing on y = 0, facing +z: the floor head with
+ * a red hood, a clear window over the brush roll (`spin`), a headlight (`on`), a grey bumper and two rear wheels; the
+ * motor housing on the head's pivot; the tall cloth bag with its zip and red top cap, the fill tube behind it; the chrome
+ * handle with a D-grip, the power switch (lit when `on`), two cord hooks and the cord leaving the handle (`cord`, points
+ * in its own units). `on` also makes it hum (a small shake, needs `f`). */
 export const UprightVacuum: React.FC<Group & { on?: number; spin?: number; f?: number; cord?: V3[] }> = ({ on = 0, spin = 0, f = 0, cord, ...g }) => {
-  const body = plastic("#7b3fd1", true);
-  const grey = plastic("#2b2d31");
+  const red = plastic("#c8322b", true);
+  const grey = plastic("#2d3036");
+  const bag = mat("clay", "#41454d", { roughness: 0.95 });
   const oq = q(on, 10);
-  const buzz = oq > 0 ? 0.004 * Math.sin(f * 2.7) : 0;
+  const buzz = oq > 0 ? 0.006 * Math.sin(f * 2.7) : 0;
+  const lean = -0.28;
   return (
     <group {...g}>
       <group position={[buzz, 0, 0]}>
-        {/* the floor head */}
-        <mesh position={[0, 0.15, 0.25]} material={grey} {...sh}><BevelGeometry args={[1.2, 0.26, 0.8]} radius={0.08} /></mesh>
-        <mesh position={[0, 0.12, 0.62]} rotation-z={Math.PI / 2} material={plastic("#1a1b1e")}><cylinderGeometry args={[0.09, 0.09, 1.08, 16]} /></mesh>
-        <group position={[0, 0.12, 0.62]} rotation-x={spin}>{[0, 1, 2, 3].map((i) => <mesh key={i} rotation-x={(i / 4) * Math.PI} material={plastic("#c4a84a")}><boxGeometry args={[1.04, 0.2, 0.015]} /></mesh>)}</group>
-        <mesh position={[0, 0.2, 0.66]} material={glow(oq > 0 ? "#bfe8ff" : "#3a4652", oq > 0 ? 0.95 : 0.5)}><boxGeometry args={[0.5, 0.05, 0.02]} /></mesh>
-        {/* the body, the dust bin, the motor */}
-        <group position={[0, 0.3, 0]} rotation-x={-0.18}>
-          <mesh position={[0, 0.9, 0]} material={body} {...sh}><BevelGeometry args={[0.5, 1.4, 0.4]} radius={0.12} /></mesh>
-          <mesh position={[0, 1.1, 0.21]} material={mat("glass", "#cfe3f2", { transparent: true, opacity: 0.45 })}><cylinderGeometry args={[0.17, 0.17, 0.7, 20]} /></mesh>
-          <mesh position={[0, 1.2, 0.21]} material={mat("clay", "#8f8a80")}><cylinderGeometry args={[0.15, 0.15, 0.12, 16]} /></mesh>
-          <mesh position={[0, 2.3, 0]} material={brushedAluminium()} {...sh}><cylinderGeometry args={[0.045, 0.045, 1.5, 12]} /></mesh>
-          <mesh position={[0, 3.05, 0.06]} rotation-x={0.5} material={grey} {...sh}><BevelGeometry args={[0.16, 0.36, 0.1]} radius={0.04} /></mesh>
-          <mesh position={[0, 0.5, 0.21]} material={glow(oq > 0 ? "#6cff9a" : "#244a30", oq > 0 ? 1 : 0.5)}><sphereGeometry args={[0.03, 10, 8]} /></mesh>
+        {/* the floor head: bumper, hood, window over the brush roll, headlight, rear wheels */}
+        <mesh position={[0, 0.09, 0.12]} material={grey} {...sh}><BevelGeometry args={[1.28, 0.16, 0.95]} radius={0.06} /></mesh>
+        <mesh position={[0, 0.24, 0.05]} material={red} {...sh}><BevelGeometry args={[1.18, 0.2, 0.78]} radius={0.09} /></mesh>
+        <mesh position={[0, 0.3, 0.42]} rotation-x={-0.35} material={mat("glass", "#cfe3f2", { transparent: true, opacity: 0.4 })}><boxGeometry args={[0.9, 0.02, 0.22]} /></mesh>
+        <group position={[0, 0.13, 0.43]} rotation-x={spin}>
+          <mesh rotation-z={Math.PI / 2} material={plastic("#1a1b1e")}><cylinderGeometry args={[0.07, 0.07, 1.1, 16]} /></mesh>
+          {[0, 1, 2, 3].map((i) => <mesh key={i} rotation-x={(i / 4) * Math.PI} material={plastic("#d8b84a")}><boxGeometry args={[1.06, 0.17, 0.012]} /></mesh>)}
+        </group>
+        <mesh position={[0, 0.22, 0.6]} material={glow(oq > 0 ? "#e8f6ff" : "#3a4652", oq > 0 ? 1 : 0.5)}><boxGeometry args={[0.46, 0.06, 0.02]} /></mesh>
+        {oq > 0 && <spotLight position={[0, 0.22, 0.65]} angle={0.6} penumbra={0.8} intensity={4 * oq} distance={6} color="#e8f6ff" />}
+        {[-0.62, 0.62].map((x) => <mesh key={x} position={[x, 0.12, -0.3]} rotation-z={Math.PI / 2} material={rubber()} {...sh}><cylinderGeometry args={[0.12, 0.12, 0.08, 20]} /></mesh>)}
+        {/* the motor housing on the pivot */}
+        <mesh position={[0, 0.3, -0.26]} rotation-z={Math.PI / 2} material={red} {...sh}><cylinderGeometry args={[0.24, 0.24, 0.6, 28]} /></mesh>
+        <mesh position={[0.31, 0.3, -0.26]} rotation-z={Math.PI / 2} material={grey}><cylinderGeometry args={[0.16, 0.16, 0.04, 20]} /></mesh>
+        <group position={[0, 0.3, -0.26]} rotation-x={lean}>
+          {/* the cloth bag, its zip, its top cap; the fill tube behind */}
+          <mesh position={[0, 1.15, 0]} material={bag} {...sh}><cylinderGeometry args={[0.3, 0.24, 1.75, 28]} /></mesh>
+          <mesh position={[0, 1.15, 0.29]} material={mat("clay", "#22252a")}><boxGeometry args={[0.03, 1.6, 0.02]} /></mesh>
+          <mesh position={[0, 0.25, 0]} material={red} {...sh}><cylinderGeometry args={[0.26, 0.28, 0.18, 24]} /></mesh>
+          <mesh position={[0, 2.06, 0]} material={red} {...sh}><cylinderGeometry args={[0.22, 0.3, 0.16, 24]} /></mesh>
+          <mesh position={[0, 1.1, -0.32]} material={plastic("#2d3036")} {...sh}><cylinderGeometry args={[0.06, 0.06, 1.7, 12]} /></mesh>
+          {/* the handle, the D-grip, the switch, the cord hooks */}
+          <mesh position={[0, 2.55, 0]} material={chrome()} {...sh}><cylinderGeometry args={[0.045, 0.045, 0.85, 12]} /></mesh>
+          <mesh position={[0, 3.1, 0]} rotation-y={Math.PI / 2} material={grey} {...sh}><torusGeometry args={[0.18, 0.045, 10, 24, Math.PI]} /></mesh>
+          <mesh position={[0, 2.98, 0]} material={grey} {...sh}><BevelGeometry args={[0.12, 0.12, 0.12]} radius={0.03} /></mesh>
+          <mesh position={[0, 3.0, 0.07]} material={glow(oq > 0 ? "#ff5a3a" : "#4a2a24", oq > 0 ? 1 : 0.6)}><boxGeometry args={[0.05, 0.05, 0.02]} /></mesh>
+          {[1.5, 2.6].map((y) => <mesh key={y} position={[0, y, -0.34]} rotation-x={0.6} material={grey}><boxGeometry args={[0.1, 0.03, 0.12]} /></mesh>)}
         </group>
       </group>
-      {cord && <CordTube pts={cord} lit={0} />}
+      {cord && <CordTube pts={cord} lit={0} r={0.04} />}
     </group>
   );
 };
