@@ -1,0 +1,138 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 5,
+   "score": 6,
+   "problems": [
+    "the rubbery bridge still reads close to the red clot; the line's 'glue' is a slow colour change, not a big visible act"
+   ],
+   "changed": "bridge now grows pale on 'glue'/'together' while the clot fades; one calm push to close on 'glue'; RUBBER? tag moved clear of the ILLUSTRATION tag; no end snap"
+  },
+  {
+   "id": "snap",
+   "before": 6.5,
+   "score": 6.5,
+   "problems": [
+    "close shot is mostly clot mass"
+   ],
+   "changed": "dropped the clock close (3 zooms); 6-8 HOURS TO CLOT tag moved into frame, now shows on 'hours'"
+  },
+  {
+   "id": "plug",
+   "before": 5,
+   "score": 5.5,
+   "problems": [
+    "opening close on the clot is a busy red mass"
+   ],
+   "changed": "camera now starts close on the clot and pulls back on 'bridge' to show both ends; removed the out-and-back jump"
+  },
+  {
+   "id": "cartilage",
+   "before": 4.5,
+   "score": 5.5,
+   "problems": [
+    "lining cells barely visible; cartilage is not clearly bluish against the clot"
+   ],
+   "changed": "starts medium on the break instead of a still wall; clot gives way to the pale cartilage on 'cartilage' and 'bendy'; one push to close"
+  },
+  {
+   "id": "callus",
+   "before": 5.5,
+   "score": 6,
+   "problems": [
+    "the bump is clearest only in the wide end shot"
+   ],
+   "changed": "shared camera fix: no snap in the last frames"
+  },
+  {
+   "id": "crew",
+   "before": 5,
+   "score": 5,
+   "problems": [
+    "weight is a small cone at the top of the wide shot; the sag barely shows"
+   ],
+   "changed": "shared camera fix and gentler vessel close only"
+  },
+  {
+   "id": "clean",
+   "before": 5,
+   "score": 5.5,
+   "problems": [
+    "osteoclasts eat nothing visible; jagged edge wears down only slightly"
+   ],
+   "changed": "framed medium on the edge (whole edge, purple cells, OSTEOCLAST tag readable), push close on 'eat'"
+  },
+  {
+   "id": "honeycomb",
+   "before": 4.5,
+   "score": 5.5,
+   "problems": [
+    "cartilage-to-lattice change is subtle at medium"
+   ],
+   "changed": "dropped the cell-scale close (floating chips/golden column, the model reviewer's issue); medium on the callus, OSTEOBLAST tag in frame and clear of the top tag"
+  },
+  {
+   "id": "lock",
+   "before": 5,
+   "score": 6,
+   "problems": [
+    "hard shell creeping along the callus is subtle"
+   ],
+   "changed": "dropped the close on the vessel strands; medium on the break then wide on 'carved' to show the bump slim down"
+  },
+  {
+   "id": "when",
+   "before": 5,
+   "score": 6,
+   "problems": [
+    "cast is a plain see-through cylinder"
+   ],
+   "changed": "cast fades out fully before 'broken' so the bridge inside reads clearly instead of a white fog"
+  },
+  {
+   "id": "payoff",
+   "before": 3.5,
+   "score": 6,
+   "problems": [
+    "no 'guarding' cast any more; the bridge is close to the clot colour"
+   ],
+   "changed": "removed the cast that washed the whole beat out; close on the break on 'rubbery'; 48 HOURS tag moved into frame (it was off the right edge)"
+  },
+  {
+   "id": "depends",
+   "before": 4.5,
+   "score": 6,
+   "problems": [
+    "the turn to bone is a slow fade"
+   ],
+   "changed": "removed the fogging cast; 6-8 WEEKS IN A CAST and OR MORE tags moved into frame, clear of captions"
+  },
+  {
+   "id": "share",
+   "before": 5.5,
+   "score": 5.5,
+   "problems": [
+    "signatures are dotted lines; later frames slightly pale"
+   ],
+   "changed": "cast fades further on 'bridge' so the inside is clearer"
+  },
+  {
+   "id": "loop",
+   "before": 6,
+   "score": 6,
+   "problems": [],
+   "changed": "shared camera fix only"
+  }
+ ],
+ "rounds": 6,
+ "means": [
+  5.04,
+  5.4,
+  5.5,
+  5.6,
+  5.7,
+  5.79
+ ],
+ "summary": "6 rounds, mean 5.79 (from 5.04). Shared fix in props.tsx camKeys: a camera word near a beat's end no longer snaps in the last frames (dropped or started early); cell-scale anchors pulled back. Removed the see-through cast wherever it fogged the frame (payoff, depends, when, share); every figure tag (hours, weeks) now in frame. Still basic: the rubbery bridge reads too close to the red clot, the cells do little visible work, the cast fogs at any opacity. Kit lacks: a cast material that stays readable when the camera is near it, and cell-scale osteoclast/osteoblast pieces that read at medium."
+}
