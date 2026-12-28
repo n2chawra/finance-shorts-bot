@@ -15,7 +15,7 @@ const t = (label: string, hour: number, minute: number, days?: number[]): AgentT
  * everywhere. The monthly review is off unless the owner turns it on (Settings shows that).
  */
 const SHARED: Pick<Record<AgentKey, AgentTime>, "auditor" | "improver" | "dashboard" | "monthly"> = {
-  auditor: t("21:02", 21, 2), improver: t("06:17", 6, 17), dashboard: t("07:37", 7, 37), monthly: { label: "monthly" },
+  auditor: t("21:02", 21, 2), improver: t("21:15", 21, 15), dashboard: t("22:00", 22, 0), monthly: { label: "monthly" },
 };
 
 const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {

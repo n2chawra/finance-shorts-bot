@@ -222,11 +222,11 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
-B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Start times since 2026-12-28** (owner: spread over the
-5-hour windows; every Short ready by 09:00; the routines at claude.ai are the truth): Body Opened Up 15:30, How Tech 18:30, auditor
-21:02, Kaise Chalta Hai 21:45, How Your House Works 03:30, improver 06:17, dashboard 07:37. A channel's video run starts its lead before every Short slot it
+B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Owner's start times since 2026-12-26** (every Short ready by 09:00;
+the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, How Your House Works 23:15; auditor
+21:02, improver 21:15, dashboard 22:00. Never move a Shorts run into the morning or afternoon (owner, 2026-12-28). A channel's video run starts its lead before every Short slot it
 feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
-at 18:30. A new
+at 20:00. A new
 channel's routines come from `cd workers && npm run routines -- --add <slug>`; the Launch review refuses
 a channel that doesn't fit. Routines of a paused channel exit in seconds; those of a deleted channel
 disable themselves.
@@ -286,7 +286,7 @@ Facebook refuses viewers' country, age, gender and traffic source; `facebook-pro
 
 **Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, 2 Shorts a day since 2026-12-28, 07:00 and 20:00 IST, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late; 3 h on a Page with two slots, so a new video never fills last evening's slot at night)
-and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("15:30") fixes its video run, `reviewer: false` drops the reviewer.
+and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("19:00") fixes its video run, `reviewer: false` drops the reviewer.
 
 **The Why Atlas makes no Shorts** (owner, 2026-12-28): `dailyVideoTarget` 0 pauses a channel's Shorts (`generator/run.py`), its Shorts and
 research routines are off, and the watchdog and health expect none. Its long videos are one category, `long_map_history`, picked by Facebook
