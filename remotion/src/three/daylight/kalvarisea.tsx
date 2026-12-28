@@ -74,7 +74,7 @@ export const SeaWorld: React.FC<{
     <Freeze frame={f}>
       <DayStage sun={SEA_SUN} shadowBox={box} shadowAt={[pose.look[0], Math.min(Math.max(pose.look[1], -40), 4), pose.look[2]]} quality="fast" softShadows={0}
         exposure={exposure ?? (under ? lerp(1.45, 0.95, smooth(0, 220, deep)) : 1.28)} focus={focus} fog={{ near, far }} fogColor={fogColor}
-        grade={under ? UNDER : MORNING} overlay={overlay}>
+        grade={under ? UNDER : MORNING} overlay={overlay} under={under}>
         <CamNow pose={pose} />
         {under ? (
           <UnderSea eye={pose.pos} t={t} depth={deep} />
@@ -95,7 +95,7 @@ export const SeaWorld: React.FC<{
 /** the open sea: rolling swell with soft foam on the crests, a lighter green where the light comes through, foam rings
  * where it breaks on the hull (`foamAt`, world [x, z, r]); `t` seconds */
 export const SeaSurface: React.FC<{ t: number; foamAt?: [number, number, number][]; wave?: number; size?: number }> = ({ t, foamAt = [], wave = 0.42, size = 640 }) => (
-  <RiverSurface size={[size, size]} at={[0, 0, 0]} t={t} flow={[0.35, 0.18]} wave={wave} scale={11} deep="#123f5a" shallow="#2f7f8f" foam={0.16} segments={[200, 200]} foamAt={foamAt} />
+  <RiverSurface size={[size, size]} at={[0, 0, 0]} t={t} flow={[0.35, 0.18]} wave={wave} scale={11} deep="#123f5a" shallow="#2f7f8f" foam={0.16} segments={[200, 200]} foamAt={foamAt} opacity={0.84} />
 );
 
 /** the Mumbai coast far off to the east (−z): a low hazy strip of land with Malabar Hill's green, the towers of the
@@ -147,15 +147,25 @@ function tex(key: string, w: number, h: number, draw: (g: CanvasRenderingContext
 }
 
 /** the water all round: bright where the surface is, darker down to the deep below */
-const domeTex = () => tex("ks-dome", 8, 512, (g) => {
+const domeTex = () => tex("ks-dome", 512, 512, (g) => {
   const grd = g.createLinearGradient(0, 0, 0, 512);
-  grd.addColorStop(0, "#bfeef0");
-  grd.addColorStop(0.2, "#6cc2cc");
-  grd.addColorStop(0.42, "#2c8595");
+  grd.addColorStop(0, "#8fd6dc");
+  grd.addColorStop(0.2, "#4fa9b6");
+  grd.addColorStop(0.42, "#22788a");
   grd.addColorStop(0.55, "#145268");
   grd.addColorStop(0.75, "#0a2f40");
   grd.addColorStop(1, "#03121a");
-  g.fillStyle = grd; g.fillRect(0, 0, 8, 512);
+  g.fillStyle = grd; g.fillRect(0, 0, 512, 512);
+  // soft clouds of murk and lighter water drifting in it
+  for (let i = 0; i < 160; i++) {
+    const x = random(`kdm${i}x`) * 512, y = 60 + random(`kdm${i}y`) * 380, r = 14 + random(`kdm${i}r`) * 40;
+    const light = random(`kdm${i}l`) > 0.5;
+    const b = g.createRadialGradient(x, y, 0, x, y, r);
+    b.addColorStop(0, light ? "rgba(190,240,240,0.16)" : "rgba(2,20,28,0.2)");
+    b.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = b;
+    for (const dx of [-512, 0, 512]) { g.beginPath(); g.arc(x + dx, y, r, 0, TAU); g.fill(); }
+  }
 });
 /** the underside of the waves: a silver web of bright ripples (no streaks) */
 const ceilingTex = () => tex("ks-ceiling", 512, 512, (g) => {
@@ -184,38 +194,40 @@ const shaftTex = () => tex("ks-shaft", 64, 256, (g) => {
 
 /** the water around a camera under the surface at `eye` (metres): the dome of water, the rippling surface overhead,
  * light shafts swaying down from it and specks drifting, all dimming with `depth` */
+/** drifting specks in the water round an underwater camera */
+const SPECKS = 1800;
 export const UnderSea: React.FC<{ eye: V3; t: number; depth: number }> = ({ eye, t, depth }) => {
   const dim = 1 - smooth(10, 160, depth);
   const ceil = ceilingTex();
   ceil.offset.set((t * 0.012) % 1, (t * 0.007) % 1);
-  const domeMat = useMemo(() => new THREE.MeshBasicMaterial({ map: domeTex(), side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false }), []);
+  const domeMat = useMemo(() => new THREE.MeshBasicMaterial({ map: domeTex(), side: THREE.BackSide, fog: false, toneMapped: false }), []);
   domeMat.color.setScalar(lerp(0.25, 1, dim));
   const ceilMat = useMemo(() => new THREE.MeshBasicMaterial({ map: ceilingTex(), side: THREE.DoubleSide, transparent: true, depthWrite: false }), []);
   ceilMat.opacity = 0.95 * dim;
   const shaftMat = useMemo(() => new THREE.MeshBasicMaterial({ map: shaftTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, color: "#d8fbff", side: THREE.DoubleSide }), []);
   const shafts = useMemo(() => Array.from({ length: 9 }, (_, i) => {
     const r = (k: string) => random(`kshaft${i}${k}`);
-    return { a: r("a") * TAU, d: 14 + r("d") * 50, w: 3 + r("w") * 7, ph: r("p") * TAU, o: 0.05 + r("o") * 0.09 };
+    return { a: r("a") * TAU, d: 12 + r("d") * 40, w: 3 + r("w") * 7, ph: r("p") * TAU, o: 0.09 + r("o") * 0.12 };
   }), []);
   const specks = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(420 * 3), 3));
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(SPECKS * 3), 3));
     return g;
   }, []);
   useLayoutEffect(() => () => specks.dispose(), [specks]);
   const pos = specks.getAttribute("position") as THREE.BufferAttribute;
-  const B = 36;
-  for (let i = 0; i < 420; i++) {
+  const B = 26;
+  for (let i = 0; i < SPECKS; i++) {
     const r = (k: string) => random(`kspeck${i}${k}`);
     const wrap = (v: number, c: number) => c - B / 2 + ((((v - (c - B / 2)) % B) + B) % B);
     pos.setXYZ(i, wrap(r("x") * B + t * 0.12, eye[0]), wrap(r("y") * B - t * 0.05, eye[1]), wrap(r("z") * B + t * 0.06, eye[2]));
   }
   pos.needsUpdate = true;
-  const speckMat = useMemo(() => new THREE.PointsMaterial({ map: glowTexture(), size: 0.09, transparent: true, depthWrite: false, color: "#d9f4f0", opacity: 0.55, sizeAttenuation: true }), []);
+  const speckMat = useMemo(() => new THREE.PointsMaterial({ map: glowTexture(), size: 0.2, transparent: true, depthWrite: false, color: "#e3f7f2", opacity: 0.75, sizeAttenuation: true }), []);
   const shaftLen = 70;
   return (
     <group>
-      <mesh material={domeMat} position={eye} renderOrder={-10} frustumCulled={false}><sphereGeometry args={[240, 32, 24]} /></mesh>
+      <mesh material={domeMat} position={eye} renderOrder={-10} frustumCulled={false}><sphereGeometry args={[200, 32, 24]} /></mesh>
       {/* the surface overhead, seen from below */}
       <mesh material={ceilMat} position={[eye[0], -0.02, eye[2]]} rotation-x={Math.PI / 2} renderOrder={-5}><planeGeometry args={[600, 600]} /></mesh>
       <hemisphereLight args={["#9fe6ee", "#0b2733", 0.5 * dim + 0.15]} />
