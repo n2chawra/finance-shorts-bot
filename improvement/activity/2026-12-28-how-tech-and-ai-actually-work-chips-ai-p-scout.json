@@ -1,0 +1,20 @@
+{
+  "agent": "scout",
+  "day": "2026-12-28",
+  "startedAt": "2026-12-28T04:38:09Z",
+  "finishedAt": "2026-12-28T04:43:37Z",
+  "summary": "How Tech Works: closed the long feed's gap with two topics (a mechanical watch when you wind it, the Falcon 9 booster landing), so the next six long videos are covered. Tonight's focus was hooks: on Facebook the 'secret' openings on big hidden machines got 22,473 plays against 1,888 for the other eight.",
+  "decision": "acted",
+  "why": "state --format long showed a gap after 4 videos (no inside_when_you topic outside buildings, cars and trains); now next_up fills 6 with no gap. Facebook numbers in metrics/videos.json: secret hooks held 59.5% at 10 s, the others 32-51%.",
+  "findings": [
+    {"title": "Long viewers leave between 3 and 10 seconds", "detail": "The 3-second hold is 80-90% on all 12 long videos; at 10 s the four big-machine 'secret' openings keep 59.5%, the others 32-51%."},
+    {"title": "Mechanical watch demand is alive", "detail": "Animagraffs 6.4M; this month Horoworks 133K in 2 weeks.", "link": "https://www.youtube.com/watch?v=9_QsCLYs2mY"},
+    {"title": "Falcon 9 landing lane is open", "detail": "Art of Engineering 3.7M; this month's only explainer has 9 views.", "link": "https://www.youtube.com/watch?v=Wn5HxXKQOjw"}
+  ],
+  "changes": [
+    {"title": "2 long topics added", "detail": "2026-12-28-mechanical-watch-wind, 2026-12-28-falcon9-booster-landing", "branch": "agent/scout/2026-12-28/how-tech-and-ai-actually-work-chips-ai-p"},
+    {"title": "2 backlog experiments", "detail": "tech-long-hook-hidden-giant (high), tech-long-small-object-reach", "branch": "agent/scout/2026-12-28/how-tech-and-ai-actually-work-chips-ai-p"}
+  ],
+  "nextCheck": "2026-12-31",
+  "links": [{"label": "Report", "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/longform/2026-12-28.md"}]
+}
