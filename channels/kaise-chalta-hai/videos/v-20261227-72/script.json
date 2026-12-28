@@ -1,0 +1,804 @@
+{
+ "template": "short_story",
+ "seed": 71342,
+ "story": "famous_inside",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 88,
+  "look": {
+   "stage": "desert",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "Kya aapne Thanjavur ka ye mandir dekha hai?",
+ "format": "short",
+ "shape": "the-growing-ramp",
+ "feed_id": "2026-12-27-brihadeeswarar-80t-stone",
+ "facts": [
+  {
+   "label": "Height of the temple tower in metres",
+   "value": 63.4,
+   "unit": "m",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+   "fixed": true
+  },
+  {
+   "label": "Weight of the granite block at the top in tonnes",
+   "value": 80,
+   "unit": "tonnes",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+   "fixed": true
+  },
+  {
+   "label": "Year the temple was completed",
+   "value": 1010,
+   "unit": "year",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+   "fixed": true
+  },
+  {
+   "label": "Weight of the cupola-shaped top in tonnes",
+   "value": 25,
+   "unit": "tonnes",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+   "fixed": true
+  },
+  {
+   "label": "Year UNESCO listed the temple",
+   "value": 1987,
+   "unit": "year",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "बृहदीश्वर",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "जो दोस्त कहता है ये एलियंस ने बनाया, उसका जवाब यही मिट्टी है।",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "haul",
+  "sec": 1.5,
+  "words": "बिना *क्रेन* के?",
+  "tag": "Brihadeeswarar",
+  "angle": "secret",
+  "who": "none",
+  "references": [
+   {
+    "id": "s70G5q6xOyQ",
+    "views": 1900000,
+    "what": "80-Ton Stone at 200 Feet Short"
+   }
+  ],
+  "pattern": "the references say mystery over a still photo; ours shows the haul up a ramp that grew with the tower"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "बृहदीश्वर की चोटी पर {fact2} का पत्थर, बिना क्रेन।",
+   "events": {
+    "बृहदीश्वर": {
+     "word": "बृहदीश्वर"
+    },
+    "चोटी": {
+     "word": "चोटी"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "क्रेन": {
+     "word": "क्रेन"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "stage": "site",
+    "place": [
+     "flash: close on the huge granite block on its sledge high above the ground, creeping backwards, ropes stretched taut, men dragged a step (the slope under it out of frame)",
+     "the Brihadeeswarar building site at Thanjavur, a thousand years ago, hot morning sun"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "बृहदीश्वर",
+      "size": "wide"
+     },
+     {
+      "at": "पत्थर",
+      "size": "close"
+     },
+     {
+      "at": "क्रेन",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बृहदीश्वर",
+      "what": "cut from the block at the top to the tall stepped granite tower rising over the site, the camera rushing up its storeys",
+      "acts": true
+     },
+     {
+      "at": "चोटी",
+      "what": "the camera reaches the top course where the unfinished top waits"
+     },
+     {
+      "at": "पत्थर",
+      "what": "the giant granite capstone is shown resting on its sledge at the foot of the tower, men small beside it, its weight painted on a board leaning on the sledge"
+     },
+     {
+      "at": "क्रेन",
+      "what": "the camera pulls back and tilts up the tower: nothing stands beside it, no crane, no frame, only ropes coiled on the sledge"
+     }
+    ],
+    "things": [
+     "stepped granite tower",
+     "giant granite block on a sledge",
+     "men",
+     "ropes"
+    ],
+    "fig": {
+     "weight": "{fact2}"
+    },
+    "shows": "a giant granite block lies at the foot of a tall temple tower with nothing around to lift it",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "slip",
+   "role": "build",
+   "say": "ये ज़रा-सा भी फिसलता, तो नीचे खड़ा हर इंसान कुचल जाता।",
+   "events": {
+    "ज़रा-सा": {
+     "word": "ज़रा-सा"
+    },
+    "फिसलता": {
+     "word": "फिसलता"
+    },
+    "कुचल": {
+     "word": "कुचल"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Slip",
+    "stage": "site",
+    "place": "the Brihadeeswarar building site at Thanjavur, a thousand years ago, hot morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फिसलता",
+      "size": "close"
+     },
+     {
+      "at": "कुचल",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़रा-सा",
+      "what": "a what-if: the block is dragged up a steep slope beside the tower, ropes creaking"
+     },
+     {
+      "at": "फिसलता",
+      "what": "the ropes go slack and the block lurches back, rollers spinning backwards"
+     },
+     {
+      "at": "कुचल",
+      "what": "the block slides back down toward the men and huts below, dust bursting, then the what-if runs back and the slope fades",
+      "harm": true
+     }
+    ],
+    "things": [
+     "steep slope",
+     "block on rollers",
+     "ropes going slack",
+     "men and huts below",
+     "dust"
+    ],
+    "shows": "on a steep slope the block slips back down, rollers spinning, toward the people below",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)",
+    "studied": "failure-first-hook"
+   }
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "say": "पर इतिहासकार मानते हैं, उठाने वाली चीज़ बाद में गायब कर दी गई।",
+   "events": {
+    "इतिहासकार": {
+     "word": "इतिहासकार"
+    },
+    "उठाने": {
+     "word": "उठाने"
+    },
+    "गायब": {
+     "word": "गायब"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "stage": "site",
+    "place": "the Brihadeeswarar building site at Thanjavur, a thousand years ago, hot morning sun",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "गायब",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इतिहासकार",
+      "what": "the camera drifts out behind the stone waiting on its sledge, the unfinished tower beyond with its top course still open"
+     },
+     {
+      "at": "उठाने",
+      "what": "the camera rises toward the open top course where the stone must go"
+     },
+     {
+      "at": "गायब",
+      "what": "dust blows across the bare ground beside the tower, where nothing stands: whatever lifted the block is not there"
+     }
+    ],
+    "things": [
+     "unfinished tower, top course open",
+     "block on its sledge",
+     "bare ground beside the tower",
+     "dust"
+    ],
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "rise",
+   "role": "build",
+   "say": "दीवार परत दर परत उठती, तो बगल में मिट्टी की ढलान भी।",
+   "events": {
+    "दीवार": {
+     "word": "दीवार"
+    },
+    "परत": {
+     "word": "परत"
+    },
+    "उठती": {
+     "word": "उठती"
+    },
+    "ढलान": {
+     "word": "ढलान"
+    },
+    "दर": {
+     "word": "दर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Rise",
+    "stage": "ramp",
+    "place": "beside the tower as it rises, the earth ramp growing with it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ढलान",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दीवार",
+      "what": "a new course of granite blocks is set along the top of the wall"
+     },
+     {
+      "at": "परत",
+      "what": "the tower is one course higher"
+     },
+     {
+      "at": "दर",
+      "what": "another course of blocks is laid on top of the last"
+     },
+     {
+      "at": "उठती",
+      "what": "the tower stands two courses higher, the fresh tops pale"
+     },
+     {
+      "at": "ढलान",
+      "what": "men tip baskets of earth and the ramp beside it is built up to the new top; tower and ramp then rise together, course after course, in a quick time-lapse"
+     }
+    ],
+    "things": [
+     "granite courses",
+     "earth ramp",
+     "men with baskets of earth",
+     "the tower"
+    ],
+    "shows": "each new course on the tower is matched by more earth on the ramp beside it",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "haul",
+   "role": "build",
+   "say": "और उसी ढलान पर, बेलनों पर रखा पत्थर हाथी और लोग खींचते।",
+   "events": {
+    "बेलनों": {
+     "word": "बेलनों"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "हाथी": {
+     "word": "हाथी"
+    },
+    "खींचते": {
+     "word": "खींचते"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Haul",
+    "stage": "ramp",
+    "place": "on the earth ramp, the haul",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बेलनों",
+      "size": "close"
+     },
+     {
+      "at": "हाथी",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बेलनों",
+      "what": "close on wooden rollers turning under the sledge"
+     },
+     {
+      "at": "पत्थर",
+      "what": "the granite block on its sledge inches forward"
+     },
+     {
+      "at": "हाथी",
+      "what": "two elephants lean into their harness at the rope's head"
+     },
+     {
+      "at": "खींचते",
+      "what": "rows of men heave on thick ropes, the block moving up the ramp, a freed roller carried to the front"
+     }
+    ],
+    "things": [
+     "wooden rollers",
+     "sledge",
+     "granite block",
+     "elephants",
+     "men on ropes"
+    ],
+    "shows": "elephants and men pull ropes, the sledge rolls forward on logs under it, a freed roller is carried to the front",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "steep",
+   "role": "turn",
+   "say": "पर छोटी ढलान खड़ी होती, और पत्थर वापस सरकता।",
+   "events": {
+    "छोटी": {
+     "word": "छोटी"
+    },
+    "खड़ी": {
+     "word": "खड़ी"
+    },
+    "सरकता": {
+     "word": "सरकता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Steep",
+    "stage": "ramp",
+    "place": "on the earth ramp, the haul",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सरकता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छोटी",
+      "what": "the ramp shortens to a steep wedge against the tower"
+     },
+     {
+      "at": "खड़ी",
+      "what": "the elephants dig in, ropes stretch tight and creak"
+     },
+     {
+      "at": "सरकता",
+      "what": "the block creeps backwards down the steep wedge, the men dragged a step",
+      "turn": true
+     }
+    ],
+    "things": [
+     "steep short ramp",
+     "elephants straining",
+     "stretched ropes",
+     "block sliding back"
+    ],
+    "shows": "on a short steep ramp the pull is not enough and the block creeps back",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "long",
+   "role": "build",
+   "say": "माना जाता है, ढलान बहुत लंबी और हल्की बनी,",
+   "events": {
+    "ढलान": {
+     "word": "ढलान"
+    },
+    "लंबी": {
+     "word": "लंबी"
+    },
+    "हल्की": {
+     "word": "हल्की"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Long",
+    "stage": "plain",
+    "place": "high above the Thanjavur plain, the long ramp stretching away from the tower",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "लंबी",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ढलान",
+      "what": "the camera rises over the ramp against the tower"
+     },
+     {
+      "at": "लंबी",
+      "what": "the steep wedge stretches out far across the plain into a long gentle ramp"
+     },
+     {
+      "at": "हल्की",
+      "what": "the haul team walks the gentle slope easily, the block rolling steadily"
+     }
+    ],
+    "things": [
+     "long earth ramp",
+     "the plain",
+     "fields",
+     "the haul team"
+    ],
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "step",
+   "role": "build",
+   "say": "इतनी, कि हर कदम पर पत्थर ज़रा-सा ही उठता, और हाथी उसे थाम लेते।",
+   "events": {
+    "कदम": {
+     "word": "कदम"
+    },
+    "ज़रा-सा": {
+     "word": "ज़रा-सा"
+    },
+    "उठता": {
+     "word": "उठता"
+    },
+    "थाम": {
+     "word": "थाम"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Step",
+    "stage": "ramp",
+    "place": "on the earth ramp, the haul",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "उठता",
+      "size": "medium"
+     },
+     {
+      "at": "थाम",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कदम",
+      "what": "an elephant's foot presses into the packed earth"
+     },
+     {
+      "at": "ज़रा-सा",
+      "what": "the block moves one step forward and the ground under it is only a little higher"
+     },
+     {
+      "at": "उठता",
+      "what": "step by step the block climbs, the tower top coming nearer"
+     },
+     {
+      "at": "थाम",
+      "what": "the ropes go still and taut, the elephants hold the block easily on the gentle slope, no slip"
+     }
+    ],
+    "things": [
+     "elephant foot",
+     "packed earth",
+     "block",
+     "tower top"
+    ],
+    "shows": "each step forward on the gentle ramp lifts the block only a little, so the elephants can hold it",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "top",
+   "role": "build",
+   "say": "{fact1} ऊपर पत्थर बैठा, फिर मिट्टी का पहाड़? सब हटा दिया।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "बैठा": {
+     "word": "बैठा"
+    },
+    "पहाड़": {
+     "word": "पहाड़"
+    },
+    "हटा": {
+     "word": "हटा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Top",
+    "stage": "tower",
+    "place": "the top course of the tower, then the whole site",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पहाड़",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "levers tip the block off the sledge onto the top course"
+     },
+     {
+      "at": "बैठा",
+      "what": "it settles with a thud and dust, men stepping back"
+     },
+     {
+      "at": "पहाड़",
+      "what": "the camera pulls back: the whole long ramp, a hill of earth, is dug away in a time-lapse"
+     },
+     {
+      "at": "हटा",
+      "what": "the ramp is gone, the tower stands alone"
+     }
+    ],
+    "things": [
+     "levers",
+     "block on the top course",
+     "ramp being dug away",
+     "the tower alone"
+    ],
+    "fig": {
+     "height": "{fact1}"
+    },
+    "shows": "the block is levered onto the top course, then the ramp is dug away",
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "यानी मंदिर अपनी चढ़ाई के साथ उठा, चढ़ाई मिटा दी गई, और बस पत्थर गवाह है।",
+   "events": {
+    "चढ़ाई": {
+     "word": "चढ़ाई"
+    },
+    "मिटा": {
+     "word": "मिटा"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "गवाह": {
+     "word": "गवाह"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "stage": "tower",
+    "place": "the finished Brihadeeswarar tower today, evening light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "पत्थर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "चढ़ाई",
+      "what": "a ghost of the ramp flashes along the finished tower"
+     },
+     {
+      "at": "मिटा",
+      "what": "the ghost ramp crumbles away and fades, the plain bare again"
+     },
+     {
+      "at": "पत्थर",
+      "what": "close on the top stone under the cupola as time passes, light sweeping over it"
+     },
+     {
+      "at": "गवाह",
+      "what": "the stone sits unmoved while the shadows of the centuries race across it"
+     }
+    ],
+    "things": [
+     "finished tower",
+     "ghost ramp",
+     "top stone and cupola",
+     "shadows"
+    ],
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "जो दोस्त कहता है ये एलियंस ने बनाया, उसका जवाब यही मिट्टी है।",
+   "events": {
+    "दोस्त": {
+     "word": "दोस्त"
+    },
+    "एलियंस": {
+     "word": "एलियंस"
+    },
+    "जवाब": {
+     "word": "जवाब"
+    },
+    "मिट्टी": {
+     "word": "मिट्टी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Share",
+    "stage": "tower",
+    "place": "the temple courtyard at Thanjavur today",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "मिट्टी",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दोस्त",
+      "what": "two young friends in the courtyard, one pointing up at the tower, laughing"
+     },
+     {
+      "at": "एलियंस",
+      "what": "the friend who says aliens built it throws his arms wide at the tower"
+     },
+     {
+      "at": "जवाब",
+      "what": "the other friend crouches and scoops a handful of earth from the ground"
+     },
+     {
+      "at": "मिट्टी",
+      "what": "a handful of earth runs through a hand, and the camera rushes up the tower to the stone at the top, as in the first frame"
+     }
+    ],
+    "things": [
+     "two friends",
+     "courtyard",
+     "handful of earth",
+     "the tower",
+     "the top stone"
+    ],
+    "ref": "Wikipedia (Brihadisvara Temple, Thanjavur): vimana about 63.4 m high, 13 storeys, completed 1010; the top is a granite block of about 80 tonnes under a cupola of about 25 tonnes; historians believe it was raised on a long earth ramp (theory)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "models": [
+    {
+      "name": "Brihadeeswarar temple vimana: the 63 m granite pyramidal tower of 13 receding storeys (tala) on a tall square base with pilasters and niches, each storey with rows of miniature shrines (kutas and salas) along its edge, topped by the octagonal dome-shaped shikhara stone with its kalasha finial, nandis at the corners of the top; buildable course by course (a `built` 0..1 that shows the tower up to a height)",
+      "component": "ModelVimana",
+      "kit": [
+        "remotion/src/three/daylight/vimana.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+        "https://commons.wikimedia.org/wiki/Category:Brihadeeswarar_Temple,_Thanjavur"
+      ],
+      "parts": [
+        "tall square base (adhishthana) with mouldings",
+        "pilastered walls with niches and sculptures",
+        "13 receding storeys",
+        "rows of miniature shrines on each storey edge",
+        "granite block courses with joints",
+        "octagonal capstone/shikhara",
+        "copper kalasha finial",
+        "nandi pairs at the top corners",
+        "gopuram-like entrance porch",
+        "lighter weathered granite with dark streaks",
+        "courtyard paving around it",
+        "a `built` parameter cutting the tower at a course"
+      ],
+      "score": 8,
+      "problems": [
+        "granite reads cold grey-white; the real vimana is warm tan/golden-brown granite with dark rain streaks: shift the base colour warm and vary it block to block",
+        "the 13 storeys read as thin horizontal stripes from mid distance: each tala needs a deeper projecting cornice (kapota) and kutas/salas that stand clearly proud of the wall so the stepped silhouette shows",
+        "niche sculptures in close-up 2 are crude stick figures with crossed bars: give them a torso, head, arms and a pedestal (dvarapala/deity in a pilastered niche with a torana arch)",
+        "entrance porch is a small box; the real temple has the ardha-mandapa and long maha-mandapa in front of the east face (optional for this script)"
+      ]
+    },
+    {
+      "name": "The ramp and the haul: a long earth ramp of packed soil with log edging rising to the top of the tower under construction, wooden rollers under a big granite block on a sledge, thick coir ropes from the sledge to teams of men and two elephants pulling, wooden levers and wedges, a timber scaffold at the top course",
+      "component": "ModelRamp",
+      "kit": [
+        "remotion/src/three/daylight/cholaramp.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur",
+        "https://commons.wikimedia.org/wiki/Category:Elephants_in_India"
+      ],
+      "parts": [
+        "long packed-earth ramp with sloped sides",
+        "log edging and tread timbers on the ramp",
+        "huge rough granite block",
+        "wooden sledge under the block",
+        "wooden rollers that turn",
+        "thick coir ropes",
+        "elephants with tusks, ears and trunks, in harness",
+        "men pulling in loincloths and turbans",
+        "wooden levers and wedges",
+        "timber scaffold at the top",
+        "baskets of earth and men carrying them",
+        "dust and footprints on the ramp"
+      ],
+      "score": 8,
+      "problems": [
+        "minor: the elephant ears are small and sit high on the side of the head, barely visible from the front; they could be a little larger and lower, behind the eye",
+        "minor: the breast band is a thick yellow log across the chest; a flatter, wider padded strap would read better",
+        "minor: the top course of the temple still reads mostly as a flat pale slab with blocks dotted on it"
+      ]
+    }
+  ],
+  "rounds": 6,
+  "summary": ""
+}
