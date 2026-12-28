@@ -288,7 +288,7 @@ const Proprotor: React.FC<{ psi: number; blur: number; lit?: number; color?: str
       {blur > 0.05 && (
         <mesh rotation-y={Math.PI / 2} position={[0.02, 0, 0]}>
           <ringGeometry args={[0.7, R, 72]} />
-          <meshBasicMaterial color={discCol} transparent opacity={0.05 + 0.1 * q(blur)} depthWrite={false} side={2} toneMapped={false} />
+          <meshBasicMaterial color={discCol} transparent opacity={0.1 + 0.16 * q(blur)} depthWrite={false} side={2} toneMapped={false} />
         </mesh>
       )}
       {blur > 0.05 && (
@@ -649,7 +649,7 @@ const dune = (x: number, z: number) => 0.9 * Math.sin(x * 0.07 + z * 0.03) + 0.5
 
 /** Endless desert for flight shots, its surface at y = 0 of the group: sand dunes, rocks and scrub that scroll back
  * along -x as `travel` (metres flown) grows, far mesas that stay put. Move the group down to fly higher. */
-export const DesertRun: React.FC<{ travel: number; f?: number; rocks?: number; seed?: string; sand?: string }> = ({ travel, rocks = 160, seed = "run", sand = "#cf9f68" }) => {
+export const DesertRun: React.FC<{ travel: number; f?: number; rocks?: number; outcrops?: number; seed?: string; sand?: string }> = ({ travel, rocks = 320, outcrops = 14, seed = "run", sand = "#cf9f68" }) => {
   const L = 240;
   const sandM = useMemo(() => new THREE.MeshStandardMaterial({ color: sand, roughness: 0.97 }), [sand]);
   const sandG = useMemo(() => {
@@ -669,10 +669,22 @@ export const DesertRun: React.FC<{ travel: number; f?: number; rocks?: number; s
       {Array.from({ length: rocks }, (_, i) => {
         const x0 = rnd(seed, i) * L, z = (rnd(seed, i + 500) - 0.5) * 160;
         const x = ((((x0 - travel) % L) + L) % L) - L / 2;
-        const s = 0.3 + rnd(seed, i + 900) * 1.3;
+        const s = 0.4 + rnd(seed, i + 900) * 2.2;
         return i % 3 === 0
           ? <mesh key={i} position={[x, dune(x, z) + s * 0.3, z]} scale={[s * 1.3, s * 0.7, s * 1.3]} material={scrub} castShadow><icosahedronGeometry args={[0.8, 1]} /></mesh>
           : <mesh key={i} position={[x, dune(x, z) + s * 0.2, z]} scale={[s, s * 0.6, s * 0.8]} rotation-y={i} material={i % 2 ? rockM : rock2} castShadow><dodecahedronGeometry args={[0.7, 0]} /></mesh>;
+      })}
+      {/* rock outcrops and small buttes that scroll past (they give the ground scale and speed) */}
+      {Array.from({ length: outcrops }, (_, i) => {
+        const x0 = rnd(seed + "o", i) * L, z = (rnd(seed + "o", i + 50) - 0.5) * 220;
+        const x = ((((x0 - travel) % L) + L) % L) - L / 2;
+        const w = 4 + rnd(seed + "o", i + 90) * 9, h = 2 + rnd(seed + "o", i + 130) * 7;
+        return (
+          <group key={`o${i}`} position={[x, dune(x, z) - 0.3, z]} rotation-y={i * 1.7}>
+            <mesh position={[0, h / 2, 0]} material={i % 2 ? rockM : rock2} castShadow receiveShadow><cylinderGeometry args={[w * 0.4, w * 0.55, h, 7]} /></mesh>
+            <mesh position={[w * 0.5, h * 0.25, w * 0.2]} material={rock2} castShadow><dodecahedronGeometry args={[w * 0.3, 0]} /></mesh>
+          </group>
+        );
       })}
       {Array.from({ length: 10 }, (_, i) => {
         const a = -1.4 + i * 0.3 + rnd("mesaR", i) * 0.15, d = 150 + rnd("mesaR", i + 9) * 50;

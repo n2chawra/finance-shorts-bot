@@ -594,7 +594,7 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    shows each nacelle's engine and proprotor gearbox; `cutAt` (span z: the right wing, its nacelle and that half of
    the shaft left out beyond it, for a section view with an `Airfoil` cap); `wingLit`, `gear`, `flap`, `hit`/`f`), `OSP` (layout), `ospreyPoint(name, tilt)`
    (nose, cockpit, tail, centre, cabin, belly, ramp, pivotR/L, hubR/L, podR/L, exhaustR/L, wingR/L, wingRoot, wingMidR/L, shaftMid,
-   shaftR/L), `rotorDisc(side, tilt)` (hub and spin axis). `DesertRun` (endless dunes with rocks and scrub scrolling back with
+   shaftR/L), `rotorDisc(side, tilt)` (hub and spin axis). `DesertRun` (endless dunes with rocks, scrub and `outcrops` scrolling back with
    `travel`, far mesas; for flight shots, lower the group to fly higher) and `GhostHeli` (an x-ray single-rotor helicopter outline,
    `k`, `L`, `psi`). Pairs with Harrier's `DesertPad`, `SandRing`, `LiftJet`. Geometry only, no figures. Illustrations, not to scale.
 
