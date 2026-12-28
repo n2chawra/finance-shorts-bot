@@ -289,7 +289,7 @@
       "id": "tech-long-hook-misconception",
       "kind": "idea",
       "title": "Open half the long videos on the belief most viewers hold, then break it",
-      "detail": "Veritasium's opening is credited to Derek Muller's PhD finding that clear explanations alone barely move understanding, while starting from the common misconception does (secondhand summaries; his thesis is the primary source). In our lane the breakout titles carry the same turn ('...But There's a Catch'; 'why a sausage works but your glove doesn't'). Test on long videos: half open on the wrong belief said plainly in the viewer's words ('You'd think a faster chip just needs smaller switches.'), half on the object plus a contradiction (tech-long-hook-open-loop). Judge on 30-s intro retention and average view percentage after 4 a side; long views are tiny now (0-10 each), so the test waits until they pass 100.",
+      "detail": "Veritasium's opening is credited to Derek Muller's PhD finding that clear explanations alone barely move understanding, while starting from the common misconception does (secondhand summaries; his thesis is the primary source). In our lane the breakout titles carry the same turn ('...But There's a Catch'; 'why a sausage works but your glove doesn't'). Test on long videos: half open on the wrong belief said plainly in the viewer's words ('You'd think a faster chip just needs smaller switches.'), half on the object plus a contradiction (tech-long-hook-open-loop). Judge on 30-s intro retention and average view percentage after 4 a side; long views are tiny now (0-10 each), so the test waits until they pass 100. Update 2026-12-28 (scout): on Facebook, where long videos now get their plays, the four 'myth' long openings (atom, keyboard, GPS, lock) got 1,261 plays together and held 45% at 10 s; the four 'secret' ones got 22,473 at 59.5% (tech-long-hook-hidden-giant). The misconception side starts at a disadvantage: test it only as the second line after a hidden-giant first line, never as the first line.",
       "where": "script",
       "route": "experiment",
       "priority": "normal",
@@ -520,6 +520,28 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-24",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-hook-hidden-giant",
+      "kind": "craft",
+      "title": "Long hooks open on a big named machine in the place nobody sees ('Inside Vogtle Unit Four, nothing burns')",
+      "detail": "Facebook numbers for our 12 long videos (metrics/videos.json, fbPlays and fbHold10, read 2026-12-28): the four with a 'secret' opening (Vogtle reactor 10,916 plays, Starlink dish 5,492, sea cable 4,695, NVIDIA Blackwell 1,370) got 22,473 plays, held 59.5% at 10 s and averaged about 41 s watched. The other eight (myth, question, challenge, conflict: lock, keyboard, atom, GPS, EUV, ChatGPT, Starship, AI water) got 1,888 plays together, held 32-51% at 10 s (median 0.46), and most averaged 3-20 s watched. The 3-second hold is the same on both sides (0.80-0.90), so viewers leave between 3 and 10 s, on the second line. The winning openings share a shape: line 1 names a big real machine and puts the viewer inside its hidden place ('Inside Vogtle Unit Four, the newest nuclear reactor in America, nothing burns'; 'it drops to the bottom of the sea, into a cable about as wide as a garden hose'); line 2 gives one sourced figure that makes it impossible ('enough heat for N megawatts'); line 3 promises the strangest part last. Topic and hook are confounded (the four winners are also big machines), so this is an experiment, not a rule: half the next long videos use this three-line opening, half keep the current hook style. On an everyday-object topic (elevator, screen tap, watch) line 1 goes to the giant inside it (the Burj Khalifa's shaft, NASA's test chamber). Judge on Facebook plays at 48 h and fbHold10, at least 3 a side; YouTube views are too small to judge.",
+      "where": "script",
+      "route": "experiment",
+      "priority": "high",
+      "found": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "tech-long-small-object-reach",
+      "kind": "idea",
+      "title": "Small household-object long videos reach about a twentieth of the big-machine ones on Facebook",
+      "detail": "Lock (698 plays), keyboard (277), atom (264) against reactor (10,916), Starlink (5,492), sea cable (4,695). Scout keeps adding inside_when_you topics, but from tonight it prefers big hidden machines people use without seeing (a reactor, a cable, a dam, a jet engine on take-off) over small objects. Studio tells the queued small-object ones (screen tap, elevator, watch) with their giant ending first (tech-long-hook-hidden-giant). Re-read after the elevator and the watch: if both stay under 1,000 Facebook plays at 48 h, research and the owner should weigh moving inside_when_you to big machines only.",
+      "where": "template",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-28",
       "status": "open"
     }
   ]
