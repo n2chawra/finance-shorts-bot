@@ -468,6 +468,14 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    body video stands in; `OrganTurntable` (`size`, `at`, two `close`) the approval sheet of an organ. `BODYC.risk` is the one signal
    colour, only on the part at risk. The heart, artery, lungs, diaphragm, throat and stomach pieces are all made of it; `ArteryCut` shows its
    three wall layers and the soft core of the lump, and `clot` 0..1 tears the lump open and grows a clot across the way.
+8z8. **Bone** — `Bone.tsx` (2026-12-28, for v-20261228-81, Body Opened Up): `BoneCut` (a long-bone shaft cut lengthwise along x, broken
+   in the middle: periosteum, compact wall with osteons, endosteum, yellow and red marrow, spongy ends, nutrient vessels, muscle and fat
+   sleeve; healing props `gap`, `bleed`, `clot`, `callus`, `spongy`, `hard`, `remodel`, plus `lit`, `hit`, `muscle`), `BoneCells`
+   (osteoclasts `eat`, osteoblasts `build`), `BONE` points, `boneGapX`, `fracX`, `fracS`, `boneR`, `BONEC`. After OpenStax A&P 6.3 and 6.5.
+8z9. **Eye** — `Eye.tsx` (2026-12-28, for v-20261228-82, Body Opened Up): `EyeCut` (the eyeball cut through the middle, cornea toward
+   +x: cornea, iris, lens on zonules, ciliary body, sclera, choroid, retina with vessels, disc, fovea, optic nerve, recti, orbital fat,
+   vitreous gel; `strands`, `drift`, `slosh`, `light`, `shadow`, `detach`, `turn`, `lit`, `hit`, `ink`), `EYE` points, `strandPoint`,
+   `EYEC`. After OpenStax A&P 14.1 and the NEI floaters page.
 8j3. **Study pieces** (2026-12-11, studies of the bunker-basement and train-chain videos; How Tech, Disaster Desk, Kaise
    Chalta Hai): `Studied3.tsx`: `GreenHighlight` (the video's own parts tint green and glow for 1.5 s from a word),
    `DimensionCallout` (a dimension line between two points with popping arrowheads and a bold text card from params),
