@@ -734,7 +734,8 @@ test("agents page shows the shared agents' times on every channel, not 'not for 
   for (const slug of ["geography-maps-geopolitical-mysteries", "kaise-chalta-hai"]) {
     await context.addCookies([{ name: "channel", value: slug, url: "http://localhost:3200" }]);
     await page.goto("/agents");
-    for (const [name, time] of [["Auditor", "23:00"], ["Improver", "06:17"], ["Dashboard", "07:37"]]) {
+    // the owner's start times since 2026-12-28 (lib/agent-times.ts)
+    for (const [name, time] of [["Auditor", "21:02"], ["Improver", "21:15"], ["Dashboard", "22:00"]]) {
       const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
       await expect(card).toContainText(time);
       await expect(card).not.toContainText(/not for this channel/i);
