@@ -1,18 +1,11 @@
 {
   "notifications": [
     {
-      "key": "unesco-site-blocked",
-      "severity": "info",
-      "title": "whc.unesco.org can't be reached from the routine",
-      "detail": "A 'sized by World Heritage sites' long topic needs UNESCO's official per-country table. The cloud environment's network policy blocks whc.unesco.org, and secondary lists disagree on the totals, so the topic is on hold (longform/backlog.json geo-long-heritage-sized-by). This is optional and nothing is blocked today.",
-      "fix": "1. Optional: in the claude.ai/code environment used by the Scout routines, add whc.unesco.org to the allowed network domains. 2. The next Scout run will source the table and add the topic."
-    },
-    {
-      "key": "worldbank-api-blocked",
-      "severity": "info",
-      "title": "Three data sites can't be reached from the routine",
-      "detail": "api.worldbank.org, eia.gov and unctadstat.unctad.org are blocked by the cloud environment's network policy. They hold current per-country tables for new long topics (farmland, oil, merchant ships). This is optional: today's new topics use other sources and the long feed covers the next five videos.",
-      "fix": "1. Optional: in the claude.ai/code environment used by the Scout routines, add api.worldbank.org, www.eia.gov and unctadstat.unctad.org to the allowed network domains. 2. The next Scout run will use them."
+      "key": "history-sources-blocked",
+      "severity": "warning",
+      "title": "The history sites our border videos cite can't be opened from the routine",
+      "detail": "history.state.gov, archives.gov, census.gov, encyclopedia.ushmm.org, mfa.gov.tr and hcourt.gov.au are blocked by the cloud environment's network settings, and britannica.com refuses Claude's page reader whatever the settings. Long videos are now border histories only, so nearly every topic needs these pages. Today's six topics rest mainly on the CIA World Factbook copy on GitHub; the other figures were read in search results, and the fact reviewer has to confirm them the same way.",
+      "fix": "1. In claude.ai/code, open the environment used by the geography Scout and Studio routines. 2. Add history.state.gov, www.archives.gov, www.census.gov, encyclopedia.ushmm.org, www.mfa.gov.tr and www.hcourt.gov.au to the allowed network domains. 3. Nothing else: the next run uses them."
     }
   ]
 }
