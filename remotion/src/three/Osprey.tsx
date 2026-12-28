@@ -265,10 +265,12 @@ const Wheel: React.FC<{ r: number; w: number; at: V3 }> = ({ r, w, at }) => (
 
 /** One proprotor in the nacelle's frame (spin axis +x, hub at the origin): spinner, hub yoke, three twisted blades with
  * their cuffs and tip caps; `blur` fades the blades into a disc; `lit` rings the tip path. */
-const Proprotor: React.FC<{ psi: number; blur: number; lit?: number; color?: string; R: number }> = ({ psi, blur, lit = 0, color = "#38e1ff", R }) => {
+const Proprotor: React.FC<{ psi: number; blur: number; lit?: number; color?: string; R: number; dir?: 1 | -1 }> = ({ psi, blur, lit = 0, color = "#38e1ff", R, dir = 1 }) => {
   const g = useMemo(() => bladeGeo(R), [R]);
   const bo = 1 - 0.7 * q(blur);
-  const bladeM = bo < 0.98 ? mat("white", "#2a2e33", { transparent: true, opacity: Math.round(bo * 10) / 10, depthWrite: false, roughness: 0.45 }) : mat("blackPlastic", "#2a2e33", { roughness: 0.45 });
+  // spinning blades stay dark slate (they read on a bright sky and on sand alike), with a smear of two trailing ghosts
+  const bladeM = bo < 0.98 ? mat("clay", "#3a4048", { transparent: true, opacity: Math.max(0.6, Math.round(bo * 10) / 10), depthWrite: false, roughness: 0.5 }) : mat("blackPlastic", "#2a2e33", { roughness: 0.45 });
+  const ghostM = [0.32, 0.16].map((o) => mat("clay", "#3a4048", { transparent: true, opacity: Math.round(o * q(blur) * 100) / 100, depthWrite: false, roughness: 0.6 }));
   const tipM = mat("glossy", "#e9eef2", bo < 0.98 ? { transparent: true, opacity: Math.round(bo * 10) / 10, depthWrite: false } : undefined);
   const discCol = "#c8d2dc";
   return (
@@ -282,19 +284,22 @@ const Proprotor: React.FC<{ psi: number; blur: number; lit?: number; color?: str
             <mesh position={[-0.05, 0.62, 0]} material={steel("#8d949c")} {...sh}><cylinderGeometry args={[0.13, 0.16, 0.5, 14]} /></mesh>
             <mesh geometry={g} material={bladeM} castShadow />
             <mesh position={[0, R - 0.25, 0]} scale={[0.06, 0.42, 0.55]} material={tipM}><sphereGeometry args={[1, 10, 8]} /></mesh>
+            {blur > 0.3 && ghostM.map((gm, k) => (
+              <group key={`g${k}`} rotation-x={-dir * 0.11 * (k + 1)}><mesh geometry={g} material={gm} /></group>
+            ))}
           </group>
         ))}
       </group>
       {blur > 0.05 && (
         <mesh rotation-y={Math.PI / 2} position={[0.02, 0, 0]}>
           <ringGeometry args={[0.7, R, 72]} />
-          <meshBasicMaterial color={discCol} transparent opacity={0.1 + 0.16 * q(blur)} depthWrite={false} side={2} toneMapped={false} />
+          <meshBasicMaterial color={discCol} transparent opacity={0.08 + 0.12 * q(blur)} depthWrite={false} side={2} toneMapped={false} />
         </mesh>
       )}
       {blur > 0.05 && (
         <mesh rotation-y={Math.PI / 2} position={[0.03, 0, 0]}>
-          <ringGeometry args={[R - 0.3, R, 72]} />
-          <meshBasicMaterial color="#f2f5f8" transparent opacity={0.12 * q(blur) * bo + 0.06 * q(blur)} depthWrite={false} side={2} toneMapped={false} />
+          <ringGeometry args={[R - 0.12, R + 0.02, 96]} />
+          <meshBasicMaterial color="#59626d" transparent opacity={0.45 * q(blur)} depthWrite={false} side={2} toneMapped={false} />
         </mesh>
       )}
       {lit > 0.04 && (
@@ -512,7 +517,7 @@ export const Osprey: React.FC<OspreyProps> = ({
             )}
             {(podX || showShaft) && <mesh position={[0, 0, -0.35]} material={boxM}><BevelGeometry args={[0.75, 0.75, 0.6]} radius={0.1} /></mesh>}
             <group position={[OSP.hub, 0, 0]}>
-              <Proprotor psi={sd === 1 ? pR : pL} blur={sd === 1 ? blurR : blurL} lit={sd === 1 ? ringR : ringL} color={ringColor} R={OSP.R} />
+              <Proprotor psi={sd === 1 ? pR : pL} blur={sd === 1 ? blurR : blurL} lit={sd === 1 ? ringR : ringL} color={ringColor} R={OSP.R} dir={sd} />
             </group>
           </group>
         </group>
