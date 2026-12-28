@@ -743,6 +743,31 @@ scale tools, overlays, look morph). Still open:
    `EuvScanner.tsx`: `EuvScanner` (v-20261220-22's `Scanner` with a `feed` beam in from the source side and `beam` down the mirrors onto
    the wafer), `EUV_SCANNER`, `EUV_CLEAN` (that video's cleanroom backdrop). Not in `index.ts`: import the files. Illustrations, not to scale.
 
+8r4. **Breaker** — `Breaker.tsx` (2026-12-28, for v-20261228-21): a DIN-rail miniature circuit breaker (thermal-magnetic MCB) cut open,
+   after the ABB S200 / Schneider iC60 / Hager MCN section drawings and US patent 1,629,640; millimetres × `MCB.S` = 0.03, drawn side-on,
+   cut face toward +z, front (lever) +x, DIN rail -x, line terminal on top. `MCBreaker` (two moulded case halves with pockets and bosses,
+   `open` slides the front half away, `back` x-rays the back one; the lever on the nose with its red/green flag (`lever` 1 ON .. 0 OFF) and its
+   link to the latch; the latch pawl (`latch`, `latchLit`) and the trip bar (`trip`); the moving contact arm on its pivot with its silver
+   contact (`contacts` 0 closed .. 1 open, `contactLit`) and the opening spring (`spring`, `springLit`); the fixed contact on its bracket, the
+   two arc runners and the arc chute of split steel plates (`arc` 0..1: born at the gap, driven into the plates, split, gone); the solenoid:
+   bobbin, `MCB.coil.turns` windings lit one by one (`coilLit`), steel yoke, pole piece, plunger and striker pin (`plunger` 0..1,
+   `plungerLit`), field loops (`field`); the bimetal on its copper foot with the braid from the arm (`bend` 0..1 reaches and pushes the trip
+   bar, which then frees the latch unless `trip`/`latch` are given; `heat`, `stripLit`, `stripApart`, `stripGrow`); the calibration screw;
+   two box terminals with screws and wire ends; the copper path lit by `current` (gold, or orange with `hotPath`); `coilDim`/`stripDim`;
+   `rail`; `f` + `hit`), `MCB` (layout), `mcbPoint(name, state)` (lever, leverTip, flag, coil, coilTop, plunger, pin, contacts, fixed, moving,
+   arm, spring, strip, stripTip, trip, latch, chute, top, bottom, braid, rail, front, back, empty), `mcbPath(state)` (the current's path,
+   top terminal → coil → contacts → braid → strip → bottom), `alongPath`, `armTipMm`, `stripTipMm`, `mcbTip`; `BimetalStrip` alone (`bend`,
+   `heat`, `apart`, `grow`, `lit`, `edge`), `FieldLines`, `ArcFlash`, `MCBClosed` (a whole closed breaker for a row), `BreakerPanel` (a
+   home consumer unit round slot 0: steel box with its +z side cut away, DIN rail, comb busbar `lit`, `n` closed breakers toward -z with
+   `levers`, an open `door`), `panelSlot(i)`. Not in `index.ts`: import the file. Illustrations.
+8r5. **Home wiring** — `HomeWiring.tsx` (2026-12-28, for v-20261228-21): the house around a breaker in 10 cm units. `PlasterWall` (x-y
+   plane, face at z = 0, studs, a cut-away window `hole` opened by `cut`), `HouseCable` (a sheathed two-wire-plus-ground cable along points:
+   `cut` opens the jacket, `warm` + `warmK` an orange warmth creeping along it, `surge` a bead at u, `flood` the whole cable lit, `smoke` and
+   `flame` along `burnAt`, `hit` swells it), `pathAt`, `Flame3D`, `Smoke3D`, `WallOutlet` (US duplex, `plug`, `lit`, `cord`), `CordTube`,
+   `SpaceHeater` (`on` glows its rods, `spin` the fan, `hit`), `WallClock` (no numerals; `minute`, `hour`, `second`), `Nail` (`out`,
+   `lit`, `hit`), `Hammer` (`swing`, children ride at the grip), `UprightVacuum` (`on`, `spin`, `cord`), `Kettle` (`on`, `steam`),
+   `CeilingLamp` (`on`, `power`), `Hand3D` (`point` the index finger, `grip`, `sleeve`), `Eye3D` (`blink`). Not in `index.ts`.
+
 ## Materials and bevels
 
 Aim for a Blender-render look: no surface is perfectly even and no edge is razor sharp.
