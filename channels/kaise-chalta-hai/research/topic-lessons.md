@@ -2,6 +2,7 @@
 
 One line per measured hit and flop, both platforms, newest first (research 0a; `generator/shortlist.py` checks the form).
 
+- 2026-12-29 · hit · v-20261226-71 · 2026-12-23-kavach-two-trains · had: two trains rushing at each other on one track in frame 0, a crash you can see coming, and a payoff that happens on screen (the train stops itself); big_machine 4 of 4, but only 3 follows, so the stake holds viewers more than the system wins fans (yt 1,071 · fb 5,256)
 - 2026-12-28 · hit · v-20261226-72 · 2026-12-25-kedarnath-flood-stone · had: a famous Indian temple standing while a flood of boulders splits around it in frame 0, a force of nature you can see losing; all five card answers held (predicted hit, 6.4K plays in 24 h, 13 follows), heritage passes when nature attacks it (yt - · fb 6,372)
 - 2026-12-27 · hit · v-20261225-72 · 2026-12-18-rail-arch-bridge-60 · had: a famous Indian structure hanging over a drop with nothing under it (359 m, no support) in frame 0, the danger of falling you can see; built_vs_nature again, 56K plays and 55 follows in 24 h (hold10 75%) (yt - · fb 56,087)
 - 2026-12-27 · hit · v-20261225-71 · 2026-12-18-kailasa-carved-74 · had: a stake in the first line (one wrong blow and it is all over) and an impossible-looking fact (a temple cut down from one rock, no stone added); heritage passes when it has a risk, unlike calm Samrat Yantra (yt - · fb 5,219)
