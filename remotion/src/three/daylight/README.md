@@ -18,6 +18,15 @@ It lives under `three/` so the pipeline treats a video that imports it as 3D (We
   `lensFocus`, `SkyDome`.
 - `materials.ts` — procedural surfaces: dirt, brick, concrete, painted iron, galvanised steel, soil
   strata, water streaks, leaves, bark. Pass your own colours and seeds.
+- `nature.tsx` (2026-12-28) — what the big structures stand against, lit in the shader in metres of world space
+  (no UVs, never tiles): `RiverSurface` (rolling water with soft foam, `flow`, `wave`, `murk` for monsoon brown,
+  `foamAt` where it breaks on a pillar or bank; `riverMaterial` for a water shape of your own), `rockMaterial`
+  (calm rock: broad patches, thin joints, dust on top, `wetBelow` a waterline; `space: "object"` on anything that
+  moves), `earthMaterial` + `EARTH` (the cut face of the ground in calm layers: `alluvial`, `hill`, `deccan`,
+  `seabed`), `WaterBurst` (a splash on real gravity, `burstSeconds`), `Inrush` (water pouring out of a hole,
+  `inrushLanding`), `Debris` (rock, concrete or steel chunks that break off, fall and settle with dust). Use these
+  instead of `materials.ts`' water streaks and soil strata for any river, cliff, cut or failure. `t` is seconds from
+  the caller's frame. Checked in the `DaylightNatureSheet` stills; about 12 s a 4-canvas still under software GL.
 - `flow.ts` — `simulate()`: water (or any fluid) inside a cut-open machine, integrated from the
   machine's own motion: gulps as bands, tracers that move with the right physics. Reuse it for any
   pump, valve, pipe, cylinder.

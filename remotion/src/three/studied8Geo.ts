@@ -260,3 +260,14 @@ export function blackoutState(frame: number, at: number, dur = 15, wake?: number
   if (wake !== undefined && frame >= wake) k *= 1 - clamp01((frame - wake) / 4);
   return { hole: lerp(open, close, k), blur: blur * k };
 }
+
+// ---------------------------------------------------------------- Kaise Chalta Hai, 2026-12-28
+
+/** A shell swap (rule model-material-morph): on `at` a white glow flashes over the model in `dur` frames, peaking at the
+ * middle, where the old variant gives way to the new one (`to` true from then on); sparks fly out over `dur * 2`. */
+export function swapState(frame: number, at: number, dur = 8): { to: boolean; white: number; spark: number } {
+  const half = dur / 2;
+  const d = frame - at;
+  const white = d < 0 || d > dur ? 0 : 1 - Math.abs(d - half) / half;
+  return { to: d >= half, white, spark: d < 0 ? 0 : clamp01(d / (dur * 2)) };
+}

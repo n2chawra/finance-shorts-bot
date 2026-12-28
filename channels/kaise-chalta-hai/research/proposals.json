@@ -111,7 +111,7 @@
       "area": "look",
       "route": "adopt",
       "priority": "high",
-      "status": "proposed",
+      "status": "done",
       "title": "Finish the daylight kit's nature pieces: river, rock, cut earth, splash, inrush, debris",
       "change": "Owner, 2026-12-27: this one is the improver's. The draft is channels/kaise-chalta-hai/style-study/nature-draft.tsx.txt (written, never compiled, type-checked or drawn). Move it to remotion/src/three/daylight/nature.tsx, run tsc, compile its shaders, then draw one test still per piece under software GL and compare with the study: rolling water with soft foam (no streaks), calm rock (no contour stripes), quiet soil layers behind a machine, a splash and an inrush that read as water, broken chunks that fall and settle. Pure function of t, no useFrame, at most about 4 noise octaves. Then add its row to daylight/README.md, and in prompts/director.md replace 'Until daylight/nature.tsx exists' with the piece names. Delete the draft once it is in.",
       "evidence": [
@@ -123,7 +123,12 @@
       "confidence": "medium",
       "effort": "M",
       "risk": "software-GL render time: keep the shaders modest and time one still",
-      "metric": "fbHold10"
+      "metric": "fbHold10",
+      "done": {
+        "date": "2026-12-28",
+        "by": "improver",
+        "note": "remotion/src/three/daylight/nature.tsx: compiled, type-checked, drawn under software GL (DaylightNatureSheet, about 12 s a still); rock joints calmed after the first stills (they read as crazy paving); README row added. Left: the channel director.md line and deleting the draft are outside the improver lane (guard)."
+      }
     }
   ]
 }

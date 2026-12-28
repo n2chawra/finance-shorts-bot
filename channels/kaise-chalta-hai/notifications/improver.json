@@ -6,6 +6,13 @@
       "title": "Kaise Chalta Hai's recipe and channel.json still say the Shorts voice is 1.15x (it is 1.44x since 30 Nov)",
       "detail": "Research found two stale texts; the renderer already speaks at 1.44x (generator/pack.py OWNER_PACE, your 30 Nov note). Both files are outside every agent's lane, so they stay wrong until you edit them, and the writer may size lines for 1.15x.",
       "fix": "1. channels/kaise-chalta-hai/prompts/recipe.md, Voice section: change 'Speed 1.15x, soft start' to 'Speed 1.44x (owner, 30 Nov), soft start'. 2. channels/kaise-chalta-hai/channel.json: set voiceSpeed.short to 1.44 and note your 30 Nov note in its _why."
+    },
+    {
+      "key": "nature-director-line",
+      "severity": "info",
+      "title": "Kaise Chalta Hai: the nature pieces are in; two leftover edits are outside the improver's files",
+      "detail": "remotion/src/three/daylight/nature.tsx now holds RiverSurface, rockMaterial, earthMaterial (EARTH layers), WaterBurst, Inrush and Debris, checked in stills and listed in daylight/README.md. The improver may not edit channels/kaise-chalta-hai/prompts/director.md or style-study/, so the director prompt still says 'Until daylight/nature.tsx exists' and the draft file is still there.",
+      "fix": "1. In channels/kaise-chalta-hai/prompts/director.md, replace the sentence 'Until `daylight/nature.tsx` exists (the improver is finishing it), take the kit's best existing water, rock and soil and lower their contrast and pattern size.' with 'Use `daylight/nature.tsx`: RiverSurface for any river, rockMaterial for rock, earthMaterial with EARTH for a cut face, WaterBurst, Inrush and Debris for a failure.' 2. Delete channels/kaise-chalta-hai/style-study/nature-draft.tsx.txt. Or ask the next video run to do both: it may edit the channel's prompts."
     }
   ]
 }

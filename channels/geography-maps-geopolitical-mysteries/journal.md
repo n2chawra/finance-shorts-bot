@@ -40,3 +40,4 @@
 2026-12-24 acted: map names (MapLabel, Realm labels) slide inside the frame when the camera cuts them, from 25 Dec, because 'text off the frame' failed 6 Shorts in 3 days (NOVA SCOTIA, PRUSSIA, SOVIET UNION); weekly loop wait (strict). Re-check 2026-12-27.
 2026-12-26 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules; recurring notes already carry fix advice. Shared tonight: re-applied 25 Dec's blocked work (study ids pass the number check) and 3D study pieces. Re-check 2026-12-27.
 2026-12-27 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules for this channel. Re-check 2026-12-28.
+2026-12-28 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules for this channel. Re-check 2026-12-29.

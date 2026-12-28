@@ -506,7 +506,7 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    sprocket borders and a zoom punch round our own recreation of a film scene), `ChoiceGrid` (one asset shrinks into a
    grid of states; the winner lifts and glows), `BarrierSteps` (stage by stage: step, failure, countermeasure, the
    structure escalating), `TankSlosh` (a translucent tank with opaque liquid whose surface tips on the stop and rings
-   down; `baffles` cut it to a third). Body Opened Up, `Studied10.tsx`: `FluidPath` (self-lit particles streaming a
+   down; `baffles` cut it to a third). Kaise Chalta Hai, `Studied11.tsx` (2026-12-28): `ShellSwap` (a model flashes white on the word, becomes its other variant at the peak, white sparks burst off; a steel tanker to a milk tanker, water to petrol inside a `TankSlosh`). Body Opened Up, `Studied10.tsx`: `FluidPath` (self-lit particles streaming a
    pathway in 3 s), `SketchShift` (DOM: the picture snaps to ink line art on paper in 3 frames), `XrayReveal` (skin fades
    while the bone beneath scales up with an x-ray glow), `DayCounter` (DOM: "DAY n" from params, in full on the cut, 1.2 s
    at 80%), `SplitCompare` (DOM: 50/50 monochrome halves and a red arrow drawing across), `VignetteBlackout` (DOM: a black
