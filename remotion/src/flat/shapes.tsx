@@ -35,7 +35,7 @@ function mainParts(c: Feature<Geometry, { name: string }>, minShare: number): Fe
   return { ...c, geometry: kept.length === 1 ? { type: "Polygon", coordinates: kept[0]! } : { type: "MultiPolygon", coordinates: kept } };
 }
 
-export type Shape = { d: string; w: number; h: number; /** px per radian of the shape's own projection at this size */ scale: number; feature: Feature<Geometry, { name: string }> };
+export type Shape = { d: string; w: number; h: number; /** px per radian of the shape's own projection at this size */ scale: number; feature: Feature<Geometry, { name: string }>; /** any other feature drawn in the shape's own projection (a disputed area laid on its cut-out) */ draw: (f: Feature<Geometry>) => string };
 
 /**
  * A country's outline as an SVG path centred on (0, 0), its longer side `size` px, in its own equal-area projection.
@@ -51,7 +51,7 @@ export function shapeOf(name: string, size: number, islands = 0.02): Shape | nul
   const [[x0, y0], [x1, y1]] = p.bounds(c);
   const s = size / Math.max(x1 - x0, y1 - y0, 1e-6);
   proj.scale(1000 * s).translate([-((x0 + x1) / 2) * s, -((y0 + y1) / 2) * s]);
-  return { d: geoPath(proj)(c) ?? "", w: (x1 - x0) * s, h: (y1 - y0) * s, scale: 1000 * s, feature: c };
+  return { d: geoPath(proj)(c) ?? "", w: (x1 - x0) * s, h: (y1 - y0) * s, scale: 1000 * s, feature: c, draw: (f) => geoPath(proj)(f) ?? "" };
 }
 
 /** The shape drawn as paper: a soft cast shadow (`up` lifts it off the page), a white paper edge, the fill, the ink line. */

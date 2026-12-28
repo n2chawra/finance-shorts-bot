@@ -273,6 +273,15 @@ const FLAGS: Record<string, Draw> = {
   // Morocco (v-20261202-12): red with a green star
   Morocco: both(h(["#c1272d"]), ({ x, y, w, h: hh }) => star(x + w / 2, y + hh / 2, hh * 0.22, "#006233")),
   // Kuwait (v-20261201-11): green, white, red stripes, a black trapezoid at the hoist
+  Qatar: ({ x, y, w, h: hh }) => <g><rect x={x} y={y} width={w} height={hh} fill="#8a1538" /><polygon points={`${x},${y} ${x + w * 0.27},${y} ${Array.from({ length: 9 }, (_, i) => `${x + w * 0.37},${y + ((i + 0.5) * hh) / 9} ${x + w * 0.27},${y + ((i + 1) * hh) / 9}`).join(" ")} ${x},${y + hh}`} fill={W} /></g>,
+  Ghana: both(h(["#ce1126", "#fcd116", "#006b3f"]), ({ x, y, w, h: hh }) => <polygon points={Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = hh * (i % 2 ? 0.07 : 0.17); return `${x + w / 2 + Math.cos(a) * r},${y + hh / 2 + Math.sin(a) * r}`; }).join(" ")} fill={K} />),
+  Palau: disc("#4aadd6", "#ffde00", 0.05),
+  Tonga: ({ x, y, w, h: hh }) => <g><rect x={x} y={y} width={w} height={hh} fill="#c10000" /><rect x={x} y={y} width={w * 0.42} height={hh * 0.5} fill={W} /><rect x={x + w * 0.18} y={y + hh * 0.09} width={w * 0.06} height={hh * 0.32} fill="#c10000" /><rect x={x + w * 0.103} y={y + hh * 0.205} width={w * 0.214} height={hh * 0.09} fill="#c10000" /></g>,
+  Albania: ({ x, y, w, h: hh }) => {
+    // the black double-headed eagle, simplified: two heads, two feathered wings, legs and tail
+    const s = hh / 100, half = "0,-26 -5,-31 -9,-36 -17,-36 -21,-32 -14,-31 -12,-27 -8,-20 -12,-17 -20,-24 -31,-28 -27,-21 -33,-19 -27,-14 -32,-10 -25,-7 -29,-1 -21,-1 -24,6 -16,4 -12,8 -21,16 -14,16 -13,22 -6,15 -7,26 0,36";
+    return <g><rect x={x} y={y} width={w} height={hh} fill="#e41e20" />{[1, -1].map((d) => <polygon key={d} points={half} transform={`translate(${x + w / 2} ${y + hh / 2}) scale(${s * d} ${s})`} fill={K} />)}</g>;
+  },
   Kuwait: both(h(["#007a3d", W, "#ce1126"]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.25},${y + hh / 3} ${x + w * 0.25},${y + hh * 2 / 3} ${x},${y + hh}`} fill={K} />),
   Sudan: both(h(["#d21034", W, K]), ({ x, y, w, h: hh }) => <polygon points={`${x},${y} ${x + w * 0.33},${y + hh / 2} ${x},${y + hh}`} fill="#007229" />),
   Chad: v(["#002664", "#fecb00", "#c60c30"]),
