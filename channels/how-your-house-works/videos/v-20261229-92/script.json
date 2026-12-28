@@ -1,0 +1,1082 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 61523,
+ "story": "follow_it",
+ "shape": "the-passenger",
+ "currency": "USD",
+ "style": {
+  "palette": "night",
+  "genre": "cinematic",
+  "key": "E",
+  "bpm": 96,
+  "look": {
+   "stage": "night",
+   "header": "strip",
+   "holder": "box",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "secret",
+ "cta": "Which light in your house is on the most?",
+ "feed_id": "2026-12-26-pole-to-bulb",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Volts on the wires at the top of the pole, on one US utility's lines",
+   "value": 7200,
+   "unit": "count",
+   "as_of": "2026-12",
+   "source": "Midwest Energy & Communications",
+   "url": "https://www.teammidwest.com/whats-on-a-utility-pole"
+  },
+  {
+   "label": "Volts from the pole transformer to the house, the higher of the two household levels",
+   "value": 240,
+   "unit": "count",
+   "as_of": "2026-11-24",
+   "source": "Penn State Extension",
+   "url": "https://extension.psu.edu/from-power-plant-to-plug-how-electricity-reaches-your-home-and-farm"
+  },
+  {
+   "label": "Percent of the speed of light at which a signal typically travels along a wire, about",
+   "value": 70,
+   "unit": "percent",
+   "as_of": "2007-10-22",
+   "source": "University of Illinois Physics",
+   "url": "https://van.physics.illinois.edu/ask/listing/3341"
+  }
+ ],
+ "maths": [],
+ "share": "Next time your kid races to the switch to beat the dark, the push already won.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "step",
+  "sec": 2.0,
+  "words": "Inside the *pole can*",
+  "tag": "Power pole",
+  "angle": "shock",
+  "references": [
+   {
+    "id": "rzsejNlvA8Y",
+    "views": 357072,
+    "what": "power lines and a pole transformer feeding a house"
+   }
+  ],
+  "pattern": "the reference shows the grid to the house; ours cuts the pole-top can open with its coils glowing"
+ },
+ "studied_skip": "the channel has no studied rules yet",
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Not one electron in your bedroom lamp",
+   "events": {
+    "electron": {
+     "word": "electron"
+    },
+    "bedroom": {
+     "word": "bedroom"
+    },
+    "lamp": {
+     "word": "lamp"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "electron"
+     },
+     {
+      "at": "bedroom",
+      "size": "medium",
+      "on": "bedroom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "electron",
+      "what": "inside the cut-open bedroom wall cable, one yellow electron dot glows, ringed",
+      "acts": true
+     },
+     {
+      "at": "bedroom",
+      "what": "the bedroom around the wall: bed, nightstand, a hand by the switch"
+     },
+     {
+      "at": "lamp",
+      "what": "the ceiling lamp, dark, hangs over the bed"
+     }
+    ],
+    "things": [
+     "wall cable",
+     "ringed electron",
+     "ceiling lamp",
+     "broken dotted path",
+     "power pole"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "stage": "line",
+    "shows": "A ringed electron in the cut-open bedroom wire, a broken dotted path to the pole under a big ?."
+   }
+  },
+  {
+   "id": "outside",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "came from the pole outside.",
+   "events": {
+    "came": {
+     "word": "came"
+    },
+    "pole": {
+     "word": "pole"
+    },
+    "outside": {
+     "word": "outside"
+    }
+   },
+   "params": {
+    "component": "Outside",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bedroom"
+     },
+     {
+      "at": "outside",
+      "size": "wide",
+      "on": "window"
+     }
+    ],
+    "moments": [
+     {
+      "at": "came",
+      "what": "the ringed electron rocks on its spot while the hand waits at the switch"
+     },
+     {
+      "at": "pole",
+      "what": "a dotted path from the ringed dot out to the pole draws and breaks under a big ?"
+     },
+     {
+      "at": "outside",
+      "what": "the camera pulls back to the whole house and the pole outside at night"
+     }
+    ],
+    "things": [
+     "wall cable",
+     "ringed electron",
+     "ceiling lamp",
+     "broken dotted path",
+     "power pole"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "stage": "line"
+   }
+  },
+  {
+   "id": "trace",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "Flip the switch and it lights before you blink, so what got here that fast?",
+   "events": {
+    "flip": {
+     "word": "flip"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "lights": {
+     "word": "lights"
+    },
+    "blink": {
+     "word": "blink"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "what": {
+     "word": "what"
+    }
+   },
+   "params": {
+    "component": "Trace",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "bedroom"
+     },
+     {
+      "at": "what",
+      "size": "close",
+      "on": "wire"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flip",
+      "what": "the hand flips the bedroom switch, closer now",
+      "acts": true
+     },
+     {
+      "at": "lights",
+      "what": "the ceiling lamp bursts on, warm light filling the room"
+     },
+     {
+      "at": "blink",
+      "what": "a big eye on the nightstand clock blinks a beat late"
+     },
+     {
+      "at": "what",
+      "what": "a yellow pulse flashes along the wall cable past the ringed dot, which stays put"
+     },
+     {
+      "at": "fast",
+      "what": "the ? over the broken path to the pole pulses brighter"
+     }
+    ],
+    "things": [
+     "bedroom switch",
+     "ceiling lamp",
+     "wall cable",
+     "yellow pulse",
+     "ringed electron"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "stage": "line"
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "match",
+   "say": "Follow it out: on the pole, it jumps between two coils that never touch.",
+   "events": {
+    "follow": {
+     "word": "follow"
+    },
+    "pole": {
+     "word": "pole"
+    },
+    "jumps": {
+     "word": "jumps"
+    },
+    "coils": {
+     "word": "coils"
+    },
+    "touch": {
+     "word": "touch"
+    }
+   },
+   "params": {
+    "component": "Promise",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "wall"
+     },
+     {
+      "at": "pole",
+      "size": "wide",
+      "on": "house"
+     },
+     {
+      "at": "coils",
+      "size": "medium",
+      "on": "can"
+     }
+    ],
+    "moments": [
+     {
+      "at": "follow",
+      "what": "the yellow pulse runs back out along the wall cable",
+      "acts": true
+     },
+     {
+      "at": "pole",
+      "what": "the pulse climbs the pole to the transformer can"
+     },
+     {
+      "at": "jumps",
+      "what": "the can's side slices open: two coils glow, a dark gap between them"
+     },
+     {
+      "at": "touch",
+      "what": "a ? hangs in the gap between the coils"
+     }
+    ],
+    "things": [
+     "wall cable",
+     "drop wire",
+     "pole-top can",
+     "two coils",
+     "gap"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "stage": "line"
+   }
+  },
+  {
+   "id": "top",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Up top, on many lines, the wires carry about {fact1} volts, far too much for a lamp,",
+   "events": {
+    "top": {
+     "word": "top"
+    },
+    "wires": {
+     "word": "wires"
+    },
+    "volts": {
+     "word": "volts"
+    },
+    "far": {
+     "word": "far"
+    },
+    "lamp": {
+     "word": "lamp"
+    },
+    "many": {
+     "word": "many"
+    },
+    "carry": {
+     "word": "about"
+    }
+   },
+   "params": {
+    "component": "Top",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "crossarm"
+     },
+     {
+      "at": "lamp",
+      "size": "close",
+      "on": "can"
+     }
+    ],
+    "moments": [
+     {
+      "at": "top",
+      "what": "the camera rises up the pole to the crossarm"
+     },
+     {
+      "at": "many",
+      "what": "the top wires stretch away to the next poles down the street"
+     },
+     {
+      "at": "wires",
+      "what": "the top wires crackle with fast yellow current"
+     },
+     {
+      "at": "carry",
+      "what": "a surge of current runs along the top wires toward the can"
+     },
+     {
+      "at": "volts",
+      "what": "the voltage sign on the crossarm counts up"
+     },
+     {
+      "at": "far",
+      "what": "a small lamp hung by the wire flares far too bright and its bulb pops, cracked and dark",
+      "harm": true
+     },
+     {
+      "at": "lamp",
+      "what": "the current dives into the can"
+     }
+    ],
+    "things": [
+     "crossarm",
+     "top wires",
+     "voltage sign",
+     "tiny lamp",
+     "transformer can"
+    ],
+    "fig": {
+     "volts": "{fact1}"
+    },
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)"
+   }
+  },
+  {
+   "id": "step",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "so in the can, it loops a big coil and makes the iron a pulsing magnet,",
+   "events": {
+    "loops": {
+     "word": "loops"
+    },
+    "big": {
+     "word": "big"
+    },
+    "iron": {
+     "word": "iron"
+    },
+    "pulsing": {
+     "word": "pulsing"
+    },
+    "magnet": {
+     "word": "magnet"
+    },
+    "can": {
+     "word": "can"
+    },
+    "coil": {
+     "word": "coil"
+    }
+   },
+   "params": {
+    "component": "Step",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "coils"
+     },
+     {
+      "at": "magnet",
+      "size": "close",
+      "on": "iron"
+     }
+    ],
+    "moments": [
+     {
+      "at": "can",
+      "what": "inside the cut-open can, the big coil on its iron ring",
+      "acts": true
+     },
+     {
+      "at": "loops",
+      "what": "yellow current runs round and round the big coil"
+     },
+     {
+      "at": "iron",
+      "what": "the iron ring lights up blue"
+     },
+     {
+      "at": "pulsing",
+      "what": "blue magnet rings throb out from the iron, in and out"
+     },
+     {
+      "at": "magnet",
+      "what": "the throbbing rings reach the small coil across the gap"
+     },
+     {
+      "at": "coil",
+      "what": "the current fills every turn of the big coil, top to bottom"
+     }
+    ],
+    "things": [
+     "big coil",
+     "iron ring",
+     "magnet pulse",
+     "small coil"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "shows": "Current loops the big coil and the iron ring throbs as a magnet toward the small coil."
+   }
+  },
+  {
+   "id": "jump",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and that magnet shoves a small coil's own electrons, at {fact2} volts.",
+   "events": {
+    "magnet": {
+     "word": "magnet"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "small": {
+     "word": "small"
+    },
+    "electrons": {
+     "word": "electrons"
+    },
+    "volts": {
+     "word": "volts"
+    }
+   },
+   "params": {
+    "component": "Jump",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "coils"
+     },
+     {
+      "at": "volts",
+      "size": "medium",
+      "on": "can"
+     }
+    ],
+    "moments": [
+     {
+      "at": "magnet",
+      "what": "the blue pulse sweeps through the small coil",
+      "acts": true
+     },
+     {
+      "at": "shoves",
+      "what": "the small coil's own yellow dots lurch together"
+     },
+     {
+      "at": "electrons",
+      "what": "a calmer yellow stream leaves the small coil down the drop wire"
+     },
+     {
+      "at": "volts",
+      "what": "the house's voltage sign under the can lands on its figure"
+     }
+    ],
+    "things": [
+     "small coil",
+     "electron dots",
+     "voltage sign",
+     "drop wire"
+    ],
+    "fig": {
+     "volts": "{fact2}"
+    },
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "shows": "The pulsing iron pushes the small coil's own electrons; a calm stream leaves at house voltage."
+   }
+  },
+  {
+   "id": "stay",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The pole's electrons never leave the pole.",
+   "events": {
+    "electrons": {
+     "word": "electrons"
+    },
+    "never": {
+     "word": "never"
+    },
+    "pole": {
+     "word": "pole"
+    }
+   },
+   "params": {
+    "component": "Stay",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "coils"
+     },
+     {
+      "at": "pole",
+      "size": "medium",
+      "on": "pole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "electrons",
+      "what": "the top wire's yellow dots shake inside the big coil",
+      "acts": true
+     },
+     {
+      "at": "never",
+      "what": "one of them is ringed, and the gap to the small coil stays dark"
+     },
+     {
+      "at": "pole",
+      "what": "the camera pulls back to the whole pole, its can humming"
+     }
+    ],
+    "things": [
+     "big coil",
+     "ringed dot",
+     "gap",
+     "pole-top can"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)"
+   }
+  },
+  {
+   "id": "meter",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That push runs down through your meter and into the panel,",
+   "events": {
+    "push": {
+     "word": "push"
+    },
+    "meter": {
+     "word": "meter"
+    },
+    "panel": {
+     "word": "panel"
+    }
+   },
+   "params": {
+    "component": "Meter",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "meter"
+     },
+     {
+      "at": "panel",
+      "size": "medium",
+      "on": "panel"
+     }
+    ],
+    "moments": [
+     {
+      "at": "push",
+      "what": "the drop cable swings into the meter base on the siding"
+     },
+     {
+      "at": "meter",
+      "what": "the meter's dial starts turning"
+     },
+     {
+      "at": "panel",
+      "what": "the panel door swings shut on its own, breakers lit inside"
+     }
+    ],
+    "things": [
+     "service cable",
+     "electric meter",
+     "siding",
+     "breaker panel"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)"
+   }
+  },
+  {
+   "id": "split",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "which splits it into circuits, one up the wall to your bedroom.",
+   "events": {
+    "splits": {
+     "word": "splits"
+    },
+    "circuits": {
+     "word": "circuits"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "bedroom": {
+     "word": "bedroom"
+    }
+   },
+   "params": {
+    "component": "Split",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "panel"
+     },
+     {
+      "at": "wall",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "splits",
+      "what": "the current fans out from the panel's bars into several cables"
+     },
+     {
+      "at": "circuits",
+      "what": "each circuit cable lights a different room"
+     },
+     {
+      "at": "wall",
+      "what": "one yellow cable climbs through holes in the studs"
+     },
+     {
+      "at": "bedroom",
+      "what": "it reaches the bedroom switch box"
+     }
+    ],
+    "things": [
+     "panel bus bars",
+     "circuit cables",
+     "stud wall",
+     "bedroom switch box"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)"
+   }
+  },
+  {
+   "id": "turn",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "So do your own electrons race up to the lamp? No.",
+   "events": {
+    "electrons": {
+     "word": "electrons"
+    },
+    "race": {
+     "word": "race"
+    },
+    "lamp": {
+     "word": "lamp"
+    },
+    "no": {
+     "word": "No"
+    }
+   },
+   "params": {
+    "component": "Turn",
+    "place": [
+     "the bedroom of the ranch house at night, its stud wall cut open around the house cable from the switch up to the ceiling run and the lamp, the cable's sheath cut back to the copper and its electrons, the bed below, the floor joists and the ground under them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wire"
+     },
+     {
+      "at": "electrons",
+      "size": "close",
+      "on": "wire"
+     }
+    ],
+    "moments": [
+     {
+      "at": "electrons",
+      "what": "the camera dives into the cut bedroom cable, dots of electrons inside",
+      "acts": true
+     },
+     {
+      "at": "race",
+      "what": "a long arrow from the panel to the lamp draws on"
+     },
+     {
+      "at": "no",
+      "what": "the arrow is crossed out and the ringed dot from the opening stays put"
+     }
+    ],
+    "things": [
+     "house cable",
+     "electron dots",
+     "ring",
+     "crossed arrow",
+     "bedroom switch",
+     "ceiling lamp"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)"
+   }
+  },
+  {
+   "id": "rock",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "They only rock in place, while the push runs down the wire at about {fact3} of light speed.",
+   "events": {
+    "rock": {
+     "word": "rock"
+    },
+    "place": {
+     "word": "place"
+    },
+    "push": {
+     "word": "push"
+    },
+    "wire": {
+     "word": "wire"
+    },
+    "speed": {
+     "word": "speed"
+    },
+    "light": {
+     "word": "light"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "about": {
+     "word": "about"
+    }
+   },
+   "params": {
+    "component": "Rock",
+    "place": [
+     "the bedroom of the ranch house at night, its stud wall cut open around the house cable from the switch up to the ceiling run and the lamp, the cable's sheath cut back to the copper and its electrons, the bed below, the floor joists and the ground under them"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "wire"
+     },
+     {
+      "at": "push",
+      "size": "medium",
+      "on": "wire"
+     },
+     {
+      "at": "speed",
+      "size": "medium",
+      "on": "gauge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rock",
+      "what": "the electron dots shake back and forth in place",
+      "acts": true
+     },
+     {
+      "at": "place",
+      "what": "a pin marks the spot the dot never leaves"
+     },
+     {
+      "at": "push",
+      "what": "a bright wave front slides along the wire through the shaking dots"
+     },
+     {
+      "at": "runs",
+      "what": "the wave front picks up speed past the pinned dot"
+     },
+     {
+      "at": "wire",
+      "what": "the wave races out of frame up the cable to the lamp"
+     },
+     {
+      "at": "about",
+      "what": "the speed gauge on the stud swings into view beside the wire"
+     },
+     {
+      "at": "light",
+      "what": "the speed gauge's level starts to climb"
+     },
+     {
+      "at": "speed",
+      "what": "the speed gauge beside the wire sweeps up to its figure"
+     }
+    ],
+    "things": [
+     "electron dots",
+     "pinned dot",
+     "wave front",
+     "speed gauge",
+     "bedroom switch",
+     "ceiling lamp"
+    ],
+    "fig": {
+     "speed": "{fact3}"
+    },
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "shows": "The dots in the copper only shake in place while a bright wave front races along the wire past them."
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Next time your kid races to the switch to beat the dark, the push already won.",
+   "events": {
+    "kid": {
+     "word": "kid"
+    },
+    "races": {
+     "word": "races"
+    },
+    "switch": {
+     "word": "switch"
+    },
+    "dark": {
+     "word": "dark"
+    },
+    "push": {
+     "word": "push"
+    },
+    "won": {
+     "word": "won"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hall"
+     },
+     {
+      "at": "push",
+      "size": "close",
+      "on": "switch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "kid",
+      "what": "a kid in pajamas runs down the dark hall"
+     },
+     {
+      "at": "races",
+      "what": "the kid's hand reaches for the switch"
+     },
+     {
+      "at": "switch",
+      "what": "the switch flips"
+     },
+     {
+      "at": "dark",
+      "what": "the dark room fills with light"
+     },
+     {
+      "at": "push",
+      "what": "the yellow wave flashes along the wall cable"
+     },
+     {
+      "at": "won",
+      "what": "the wave arrives at the lamp a beat ahead, a tick on the speed gauge"
+     }
+    ],
+    "things": [
+     "kid",
+     "dark hallway",
+     "bedroom switch",
+     "wall cable",
+     "lamp"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "So flip it once more.",
+   "events": {
+    "flip": {
+     "word": "flip"
+    },
+    "more": {
+     "word": "more"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "a one-story ranch house sliced open at night beside a wooden power pole: the pole-top transformer can, the service drop to the meter on the wall, the breaker panel in the garage, a circuit cable up the stud wall to the bedroom switch and ceiling lamp, soil with layers and footings below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "house"
+     },
+     {
+      "at": "more",
+      "size": "medium",
+      "on": "bedroom"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flip",
+      "what": "the camera glides from the pole back into the bedroom"
+     },
+     {
+      "at": "more",
+      "what": "the hand reaches the switch as in the opening"
+     }
+    ],
+    "things": [
+     "house at night",
+     "power pole",
+     "bedroom switch",
+     "hand"
+    ],
+    "fig": {},
+    "ref": "Midwest Energy & Communications (7,200 volts on the top wires of its poles; the pole transformer steps it down), Penn State Extension (240 volts from the pole transformer to the house, through the meter to the service panel and its circuits), University of Illinois Physics (a transformer's primary coil makes a magnetic field that an iron ring carries through the secondary coil, which drives the current in the second circuit; a signal travels along a wire at about 70 percent of the speed of light while the electrons themselves drift slowly or rock back and forth in AC wiring)",
+    "stage": "line"
+   }
+  }
+ ]
+}

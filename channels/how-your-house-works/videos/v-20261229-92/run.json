@@ -1,0 +1,265 @@
+[
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:04:31.289146+00:00",
+    "finishedAt": "2026-12-28T20:04:31.289146+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: facets.legend missing"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:08:12.285293+00:00",
+    "finishedAt": "2026-12-28T20:08:12.285293+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "warning: beat 'step' runs 5.9 s with 3.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: 1 questions in about 55 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:08:20.030619+00:00",
+    "finishedAt": "2026-12-28T20:08:20.030619+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:10:44.791722+00:00",
+    "finishedAt": "2026-12-28T20:10:44.791722+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 0 questions in about 61 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:11:01.546448+00:00",
+    "finishedAt": "2026-12-28T20:11:01.546448+00:00",
+    "notes": [
+      "beat 'trace'.events.something: no word 'something' in this beat's spoken line"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:11:08.149135+00:00",
+    "finishedAt": "2026-12-28T20:11:08.149135+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:11:21.966841+00:00",
+    "finishedAt": "2026-12-28T20:11:21.966841+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:11:53.798769+00:00",
+    "finishedAt": "2026-12-28T20:11:53.798769+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:13:31.688862+00:00",
+    "finishedAt": "2026-12-28T20:13:31.688862+00:00",
+    "notes": [
+      "Beat 'top': 'Up top, the wires carry 7,200 volts' states one utility's figure as true of every pole. Source (teammidwest.com/whats-on-a-utility-pole, opened 2026-12-28) confirms 7,200 V on its own primary wires only; pole voltage differs by utility (topic verify: 'the figure is one cooperative's'; profile safety rule 6, say what differs; reject rule 1, a global story must be true in general). Fix: qualify it in the voice, e.g. 'Up top, on many lines, the wires carry about 7,200 volts' or 'on one utility's lines', keeping the on-screen sign with Data: Midwest Energy & Communications · Dec 2026. Everything else checked and fine: 240 V (Penn State Extension, updated 2026-11-24, 'typically 120/240 volts'; Midwest also says 120/240), ~70% of light speed and AC electrons barely moving (Illinois Physics Q&A 3341, opened), no instructions, calm tone, disclaimer ends the description."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:13:53.433053+00:00",
+    "finishedAt": "2026-12-28T20:13:53.433053+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:14:24.042332+00:00",
+    "finishedAt": "2026-12-28T20:14:24.042332+00:00",
+    "notes": [
+      "Re-review after the beat 'top' fix: now 'on many lines ... about 7,200 volts', qualified as one utility's figure (Midwest Energy & Communications page opened: 7,200 V primaries, 120/240 out of the transformer). 240 V confirmed on Penn State Extension (updated 2026-11-24, 120/240), ~70% of light speed and AC electrons barely moving confirmed on Illinois Physics Q&A 3341; verify items met; no instructions, calm tone, disclaimer ends the description. Notes: ref text credits Illinois for transformers (page doesn't cover them); lamp circuit is 120 V."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:31:12.593587+00:00",
+    "finishedAt": "2026-12-28T20:31:12.593587+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:34:12.692792+00:00",
+    "finishedAt": "2026-12-28T20:34:12.692792+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:36:56.085219+00:00",
+    "finishedAt": "2026-12-28T20:36:56.085219+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:39:24.207672+00:00",
+    "finishedAt": "2026-12-28T20:39:24.207672+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:41:59.559669+00:00",
+    "finishedAt": "2026-12-28T20:41:59.559669+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:44:36.994695+00:00",
+    "finishedAt": "2026-12-28T20:44:36.994695+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:47:20.529042+00:00",
+    "finishedAt": "2026-12-28T20:47:20.529042+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:49:50.840497+00:00",
+    "finishedAt": "2026-12-28T20:52:13.580394+00:00",
+    "notes": [
+      "fingerprint: 27419f812bb64f59.cc08d1bdf6559989",
+      "no moment shows the consequence: something is visibly damaged, blocked, flooded or lost (never gore). Show it happening and mark that moment `\"harm\": true` (the channel's prompts/director.md \"One place\")",
+      "note: the promise starts at 9.1 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:58:19.238402+00:00",
+    "finishedAt": "2026-12-28T21:01:25.066747+00:00",
+    "notes": [
+      "fingerprint: 2a02d17b47158df6.486def9379db0d12",
+      "54 s, night/cinematic (preview only)",
+      "note: the promise starts at 9.1 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:33:40.918844+00:00",
+    "finishedAt": "2026-12-28T21:33:40.918844+00:00",
+    "notes": [
+      "Six rounds, 5.4 to 6.4: WireCut is now a real house cable and the can a cut-open steel can (power.tsx, additive); fewer zooms and no whole-world punches; each beat's event on its word. Still basic: small wide house shots, kid without running legs."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:36:59.269627+00:00",
+    "finishedAt": "2026-12-28T21:39:40.519779+00:00",
+    "notes": [
+      "fingerprint: 2a02d17b47158df6.47f2f58d56989392",
+      "54 s, night/cinematic (preview only)",
+      "note: the promise starts at 9.1 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-28T21:41:10.046677+00:00",
+    "finishedAt": "2026-12-28T21:41:10.046677+00:00",
+    "notes": [
+      "[scene] Turn and Rock beats (38.3-47.9 s, stills 40.0s and 45.0s, motion rows turn/rock): about two thirds of every frame is flat empty brown above and below a thin horizontal copper strip for ~9.5 s of the payoff. No stud wall, drywall, switch, lamp or panel is in frame, so the place can't be named, and the line 'race up to the lamp' plays with no lamp and a wire that doesn't run up. That breaks lesson 12 (no empty dirt/bare background) and rule 11, and it is clearly emptier than v-20261226-92. Turn's planned moment (an arrow from the panel to the lamp draws on and is crossed out) isn't drawn either. Fix: keep the cable inside the cut-open stud wall from the hook (studs, drywall edge, switch box below, lamp above, the wire running vertically up to it), frame the copper close but with the lamp and switch in the shot, and make the wave front race up to the lamp, which lights at the end of Rock.",
+      "[minor] 0:00 frame 0 is the strong close of the ringed electron, but it lacks first_ten.frame0's broken dotted path to the pole under a big '?'. It also isn't a flash-forward of flash_from 'step' (story.json contradicts itself here). The dotted path with the red X only shows about 4.1-5.0 s and is gone by 5.3 s, though on_screen says it stays until Rock. The ringed electron does stay throughout.",
+      "[minor] strips flag camera jumps at outside 1.23 s, trace 1.27 s, promise 1.73/2.23 s, jump 0.73/3.9 s, stay 2.17 s: ease them or put them on words.",
+      "[minor] 0:13-0:38 wide house/pole shots (top, meter, split): the meter and breaker panel are small at phone size; 0:48-0:52 the kid's legs don't run.",
+      "[minor] animator scored turn and rock 6.5 with no problems listed despite the empty frames above; otherwise its scores match the stills. Audio -1.0/-17.8 dB, layout and craft problems empty, 54 s."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:43:54.621676+00:00",
+    "finishedAt": "2026-12-28T21:46:20.716521+00:00",
+    "notes": [
+      "fingerprint: 28233a502d3a7a40.a0b36e8f31fe7939",
+      "54 s, night/cinematic (preview only)",
+      "note: the promise starts at 9.1 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:47:15.024145+00:00",
+    "finishedAt": "2026-12-28T21:47:15.024145+00:00",
+    "notes": [
+      "Round 2: Turn and Rock (38.3-47.9 s) now play in the bedroom stud wall with the switch, lamp, bed and joists. In Turn the ghost electron races up the cable, the arrow draws on, the lamp glows, and on 'No' the ghost snaps back under the NO stamp. In Rock the dots shake beside the pin, the wave front climbs to the ceiling and the lamp lights, and the gauge on the wall lands on 70%. The big problem is fixed; layout and craft problems are empty; audio is -1.0/-17.8 dB; length is 54 s.",
+      "[minor] Turn and Rock reuse the hook's bedroom-cable framing (as do trace, share and loop), so seven beats share one composition. Each has its own event, but a closer angle on the lamp end or a lower angle on the switch would add variety.",
+      "[minor] 0:00 frame 0 has no broken dotted path under a '?' and isn't a flash-forward of 'step' (story.json contradicts itself); the red-X path shows only from about 4.1 to 5.0 s.",
+      "[minor] camera jumps flagged at outside 1.23 s, trace 1.27 s, promise 1.73/2.23 s, jump 0.73/3.9 s, stay 2.17 s, loop 0.9 s; the meter and panel are small in the wide shots; the kid's legs don't run.",
+      "fingerprint: 28233a502d3a7a40.a0b36e8f31fe7939"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:47:36.248119+00:00",
+    "finishedAt": "2026-12-28T21:51:45.206854+00:00",
+    "notes": [
+      "54 s, night/cinematic, peak -1.0 dB, mean -17.8 dB",
+      "note: the promise starts at 9.1 s; by 6 s, or viewers leave before they know why to stay"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:51:51.780209+00:00",
+    "finishedAt": "2026-12-28T21:51:51.780209+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
