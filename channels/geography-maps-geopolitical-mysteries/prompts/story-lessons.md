@@ -37,6 +37,11 @@ middle on a tour of the wall's ends ("it dives into the sea at Shanhaiguan", "st
 to Hadrian's Wall and Berlin, and paid off on a length ("Lay it on the Great Wall's border, and it covers just {walls_pct}",
 the US-Canada border against a sum of every section ever built). Rewritten around what lands on the far side: Hohhot,
 the Shanhaiguan gate opened to the Manchus, and Bayan Obo's rare earths.
+Seen again in v-20261228-12 (27 Dec, story editor, 6.9 before), every same-language country merged: the middle measured each
+block against the US ("and it's bigger than the United States") and the payoff was said three times (stack, payoff, share line all
+"India has more people"). Rewritten as a race for the biggest-country crown: each block with what it would hold (Panama, Suez, the
+Gulf shore), the land half answered by a reversal (together more than Russia and China, alone none beats Russia), and the people half
+escalated past the hook (India on less land than any of them, and China too).
 Think: in the first two lines, say the one rule the video runs on in plain words (each coast owns the sea out to a
 set distance, so one island owns a huge circle) so every later line builds on it. Keep the camera on the topic's
 own place, and bring in another country only if it makes that place's story sharper. Before the payoff, ask what the

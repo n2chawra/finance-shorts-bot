@@ -1,0 +1,447 @@
+{
+  "id": "v-20261228-11",
+  "createdAt": "2026-12-28T01:03:14.342206+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "France touches Brazil: does the real world break the four-colour rule?",
+    "category": "colouring",
+    "reach": "global",
+    "feed_id": "2026-12-26-world-map-needs-five-colours",
+    "map_answer": "the land borders of every country on the world map, with a country's detached pieces sharing its colour (France and French Guiana touching Brazil and Suriname, Russia and Kaliningrad, the US and Alaska): the four-colouring is computed in code from the Natural Earth borders, and where it gets tight is a real spot on the map",
+    "facets": {
+      "places": [
+        "France",
+        "Brazil",
+        "Russia"
+      ],
+      "region": "world",
+      "scale": "world",
+      "fame": "famous",
+      "change": "rule",
+      "stakes": "world",
+      "era": "now",
+      "anglo": false
+    },
+    "angle_note": "the feed's title said the real world needs five; colouring the Natural Earth borders in code (each country's pieces one colour) finds four still work, so the Short tells that true, computed result"
+  },
+  "title": "France touches Brazil. Do four colours still fill the world?",
+  "description": "How many colours do you need to colour a world map so no two neighbours match?\nA map experiment coloured in code from real Natural Earth borders, with France, Russia and the US keeping one colour for every piece.\nSources: University of Illinois Library.\nMaps simplified. Borders as recognised by the country each video is about.",
+  "hashtags": [
+    "#Shorts",
+    "#Geography",
+    "#Maps",
+    "#Maths",
+    "#France"
+  ],
+  "hookStyle": "myth",
+  "cta": "Would you have bet on five?",
+  "seed": 38517,
+  "style": {
+    "palette": "sky",
+    "genre": "atlas",
+    "key": "D",
+    "bpm": 92,
+    "look": {
+      "stage": "studio",
+      "header": "ribbon",
+      "holder": "box",
+      "entrance": "pop"
+    },
+    "voice": "bm_lewis",
+    "arms": {
+      "length": "30-45",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "bm_lewis",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "bm_lewis",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "France touches Brazil, and that could break a famous maths rule.",
+        "start": 0.4,
+        "seconds": 3.74,
+        "window": 4.5,
+        "fill": 0.831
+      },
+      {
+        "scene": "rule",
+        "text": "Maths proved four crayons fill any map, no two neighbours alike, if every country is one piece. France isn't.",
+        "start": 4.8,
+        "seconds": 5.85,
+        "window": 6.53,
+        "fill": 0.896
+      },
+      {
+        "scene": "cheat",
+        "text": "Its piece in South America wears France's blue, like Russia's Kaliningrad, and that's where it gets tight.",
+        "start": 11.33,
+        "seconds": 5.35,
+        "window": 5.67,
+        "fill": 0.944
+      },
+      {
+        "scene": "run",
+        "text": "So the code colours the real borders, out from France,",
+        "start": 16.8,
+        "seconds": 2.68,
+        "window": 2.83,
+        "fill": 0.947
+      },
+      {
+        "scene": "squeeze",
+        "text": "until Lithuania is boxed in: Latvia, Belarus, Poland and Kaliningrad hold three colours. Which is left?",
+        "start": 19.53,
+        "seconds": 6.37,
+        "window": 6.67,
+        "fill": 0.955
+      },
+      {
+        "scene": "brazil",
+        "text": "Just one. Across the ocean, Brazil must dodge France's blue. A fifth crayon?",
+        "start": 26.5,
+        "seconds": 4.36,
+        "window": 5.0,
+        "fill": 0.872
+      },
+      {
+        "scene": "verdict",
+        "text": "No. Every piece closes in four, never three. The rule from 1976 bends, and holds.",
+        "start": 31.5,
+        "seconds": 5.68,
+        "window": 6.37,
+        "fill": 0.892
+      },
+      {
+        "scene": "share",
+        "text": "Anyone sure France ends at the Pyrenees should see Brazil's border.",
+        "start": 37.87,
+        "seconds": 3.52,
+        "window": 4.17,
+        "fill": 0.844
+      },
+      {
+        "scene": "loop",
+        "text": "Wipe the world clean, and start at France.",
+        "start": 42.03,
+        "seconds": 2.15,
+        "window": 2.8,
+        "fill": 0.768
+      }
+    ]
+  },
+  "durationSec": 45,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -18.4,
+    "lufs": -16.7,
+    "music_under_voice_db": 26.7,
+    "sfx_under_voice_db": 19.8
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "bm_lewis",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review of the changed lines (hook, brazil, verdict, share, loop) on disk: all true. France borders Brazil; 1976 proof year confirmed on guides.library.illinois.edu/four_color_fest; 'a famous maths rule' fixes the earlier overclaim. Ran the beat code's own props (colourMapDsatur on landCountries, 160 countries, disputed areas left plain): 4-colouring with France pinned, 0 clashes; 3 colours null, so 'four, never three' holds. Disclaimer present; no conflict content."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Directed map Short on code-backed four-colouring with exclaves: French Guiana in France's blue against Brazil from frame 0 under a red ?, beat 2 stays on the hook's Atlantic with the test sign and NOT ONE PIECE glass, Baltic squeeze shows 3 colours (blue/orange/green crossed, yellow free) matching the code, Brazil takes the one free colour, world closes in four with the 1976 sign, loop lands on the hook's first frame; layout/craft empty, audio -1.0/-18.4 dB, 45.1 s (map_experiment 30-45, inside the code's 5% tolerance), disclaimer in description; as full and clear as v-20261210-11, v-20261128-12, v-20261125-12",
+        "[minor] 0:00 frame 0 shows only French Guiana (labelled FRANCE) and Brazil; first_ten.frame0's France-in-Europe, dotted Atlantic arc and cracked border arrive at 1.7-3.2 s. The oddity still reads big on frame 0",
+        "[minor] 0:00-0:06 first_ten.on_screen's fifth crayon waiting at the frame edge is not drawn until the brazil beat; the open question is held by the red ? over Brazil instead",
+        "[minor] 0:15 cheat: the small RUSSIA tag under KALININGRAD crowds the LITHUANIA label; readable",
+        "[minor] 0:40 share: the traveller is generic and only stands/points on the Pyrenees line (animator scored 6.5)",
+        "[minor] thumbnail: the squeeze frame with only Latvia painted and Poland/Belarus/Kaliningrad still blank; a frame after all three neighbours are painted would make WHICH COLOUR IS LEFT? answerable at a glance",
+        "fingerprint: 95676816b722480a.1d384b9779f6f071"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:10:12.815359+00:00",
+      "finishedAt": "2026-12-27T22:10:12.815359+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-27T22:14:13.788742+00:00",
+      "finishedAt": "2026-12-27T22:14:13.788742+00:00",
+      "notes": [
+        "title mentions '4', which is neither a script input nor a computed figure: write the figure as a placeholder ({fact1}…) or drop it",
+        "note: 1 questions in about 41 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:14:25.665552+00:00",
+      "finishedAt": "2026-12-27T22:14:25.665552+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:14:26.556571+00:00",
+      "finishedAt": "2026-12-27T22:14:26.556571+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:15:33.358852+00:00",
+      "finishedAt": "2026-12-27T22:15:33.358852+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:15:55.711254+00:00",
+      "finishedAt": "2026-12-27T22:15:55.711254+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:17:12.041044+00:00",
+      "finishedAt": "2026-12-27T22:17:12.041044+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:19:08.984339+00:00",
+      "finishedAt": "2026-12-27T22:19:08.984339+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:20:30.019546+00:00",
+      "finishedAt": "2026-12-27T22:20:30.019546+00:00",
+      "notes": [
+        "Reviewed trimmed script on disk. 1976 (Appel and Haken) confirmed on guides.library.illinois.edu/four_color_fest ('wasn't proven until 1976'). Verdict computed from Natural Earth 50m adjacency (colouring.ts landNeighbours, multi-part countries as one geometry, 241 countries): 4-colouring found with 0 conflicts, no 3-colouring exists; France borders Brazil and Suriname, Lithuania's neighbours are exactly Latvia, Belarus, Poland, Russia(Kaliningrad) forcing three colours (Poland = Latvia) and the fourth for Lithuania. Theorem's one-piece assumption said plainly; disclaimer ends the description; no conflict/disputed area. Notes: hook 'maths' most famous rule' is hyperbole (was 'one of'); colourMap's default order hangs on the whole world, so the director should pass fixed colours or a DSATUR order."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:20:59.524529+00:00",
+      "finishedAt": "2026-12-27T22:20:59.524529+00:00",
+      "notes": [
+        "1 figures computed from inputs; 1 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:21:19.988792+00:00",
+      "finishedAt": "2026-12-27T22:21:19.988792+00:00",
+      "notes": [
+        "Re-review of the changed lines (hook, brazil, verdict, share, loop) on disk: all true. France borders Brazil; 1976 proof year confirmed on guides.library.illinois.edu/four_color_fest; 'a famous maths rule' fixes the earlier overclaim. Ran the beat code's own props (colourMapDsatur on landCountries, 160 countries, disputed areas left plain): 4-colouring with France pinned, 0 clashes; 3 colours null, so 'four, never three' holds. Disclaimer present; no conflict content."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-27T22:31:08.453767+00:00",
+      "finishedAt": "2026-12-27T22:32:54.271546+00:00",
+      "notes": [
+        "fingerprint: da8850ab6638210a.83e520c91a68a87e",
+        "1.9 s with nothing new on screen in beat 'squeeze' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-27T22:33:34.596321+00:00",
+      "finishedAt": "2026-12-27T22:35:18.684041+00:00",
+      "notes": [
+        "the video's own code: it does not type-check: src/videos/v-20261228-12/Hook.tsx(41,29): error TS2345: Argument of type '[number, number, number]' is not assignable to parameter of type '[number, number]'."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-27T22:38:13.690275+00:00",
+      "finishedAt": "2026-12-27T22:40:18.833279+00:00",
+      "notes": [
+        "fingerprint: ef993a1eb9bd7854.10210b7219375e03",
+        "1.9 s with nothing new on screen in beat 'cheat' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-27T22:42:13.467877+00:00",
+      "finishedAt": "2026-12-27T22:45:34.870151+00:00",
+      "notes": [
+        "fingerprint: d49f898c9ca1b4ba.e882e41a263206cc",
+        "2 of 11 stills are mostly empty background (at 45 s, 45 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-27T22:49:20.916011+00:00",
+      "finishedAt": "2026-12-27T22:52:42.482499+00:00",
+      "notes": [
+        "fingerprint: d49f898c9ca1b4ba.7801b062098e2481",
+        "text '?' at 3.1 s runs outside the frame",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-27T22:54:39.127135+00:00",
+      "finishedAt": "2026-12-27T22:57:42.969207+00:00",
+      "notes": [
+        "fingerprint: d49f898c9ca1b4ba.5d9c465e9df05829",
+        "45 s, sky/atlas (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-28T00:10:01.683902+00:00",
+      "finishedAt": "2026-12-28T00:10:01.683902+00:00",
+      "notes": [
+        "Six rounds: cheat now shows French Guiana and Kaliningrad wearing their countries' colours, hook flight and 'touches' glow, rule's 'France isn't' with a glass and stamp, crossed-crayon logic on Brazil/verdict, calmer cameras. Still basic: French Guiana tiny on Atlantic shots, generic traveller in share. Kit: Kaliningrad region added to flat/map.tsx."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-28T00:13:35.583588+00:00",
+      "finishedAt": "2026-12-28T00:16:47.795879+00:00",
+      "notes": [
+        "fingerprint: d49f898c9ca1b4ba.eb18d6fb5234ec62",
+        "text 'RUSSIA' at 15.0 s is 35.2 px, below the 44 px minimum",
+        "the cover looks like v-20261226-11's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-28T00:24:17.732345+00:00",
+      "finishedAt": "2026-12-28T00:27:26.894880+00:00",
+      "notes": [
+        "fingerprint: 95676816b722480a.0f6ebaffd9884d50",
+        "text 'RUSSIA' at 15.0 s is 42.3 px, below the 44 px minimum",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-28T00:30:03.465006+00:00",
+      "finishedAt": "2026-12-28T00:33:44.283849+00:00",
+      "notes": [
+        "fingerprint: 95676816b722480a.1d384b9779f6f071",
+        "45 s, sky/atlas (preview only)",
+        "note: the first figure appears at 31.2 s; one by 9 s"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-28T00:38:28.169542+00:00",
+      "finishedAt": "2026-12-28T00:38:28.169542+00:00",
+      "notes": [
+        "Directed map Short on code-backed four-colouring with exclaves: French Guiana in France's blue against Brazil from frame 0 under a red ?, beat 2 stays on the hook's Atlantic with the test sign and NOT ONE PIECE glass, Baltic squeeze shows 3 colours (blue/orange/green crossed, yellow free) matching the code, Brazil takes the one free colour, world closes in four with the 1976 sign, loop lands on the hook's first frame; layout/craft empty, audio -1.0/-18.4 dB, 45.1 s (map_experiment 30-45, inside the code's 5% tolerance), disclaimer in description; as full and clear as v-20261210-11, v-20261128-12, v-20261125-12",
+        "[minor] 0:00 frame 0 shows only French Guiana (labelled FRANCE) and Brazil; first_ten.frame0's France-in-Europe, dotted Atlantic arc and cracked border arrive at 1.7-3.2 s. The oddity still reads big on frame 0",
+        "[minor] 0:00-0:06 first_ten.on_screen's fifth crayon waiting at the frame edge is not drawn until the brazil beat; the open question is held by the red ? over Brazil instead",
+        "[minor] 0:15 cheat: the small RUSSIA tag under KALININGRAD crowds the LITHUANIA label; readable",
+        "[minor] 0:40 share: the traveller is generic and only stands/points on the Pyrenees line (animator scored 6.5)",
+        "[minor] thumbnail: the squeeze frame with only Latvia painted and Poland/Belarus/Kaliningrad still blank; a frame after all three neighbours are painted would make WHICH COLOUR IS LEFT? answerable at a glance",
+        "fingerprint: 95676816b722480a.1d384b9779f6f071"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-28T00:40:13.079632+00:00",
+      "finishedAt": "2026-12-28T00:59:47.100850+00:00",
+      "notes": [
+        "45 s, sky/atlas, peak -1.0 dB, mean -18.4 dB",
+        "note: the first figure appears at 31.2 s; one by 9 s",
+        "warning: integrated loudness -16.7 LUFS is outside -16 to -13 (YouTube turns loud audio down but never quiet audio up)"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-28T01:03:14.342474+00:00",
+      "finishedAt": "2026-12-28T01:03:14.342474+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261228-11",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261228-11"
+  },
+  "animation": {
+    "score": 6.9,
+    "min": 6.5,
+    "beats": 9,
+    "reworked": 9,
+    "rounds": 6
+  }
+}
