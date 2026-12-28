@@ -65,6 +65,8 @@ export const REGIONS: Record<string, { of: string; keep: (lon: number, lat: numb
   alaska: { of: "United States of America", keep: (lon, lat) => lat > 51 && (lon < -129 || lon > 170) },
   // France's piece of South America, beside Brazil (v-20261212-11): its own flag and trace on a close shot
   "french guiana": { of: "France", keep: (lon, lat) => lon > -56 && lon < -50 && lat > 1 && lat < 7 },
+  // Russia's piece on the Baltic between Poland and Lithuania (v-20261228-11): its own trace and lift on a close shot
+  kaliningrad: { of: "Russia", keep: (lon, lat) => lon > 19 && lon < 23 && lat > 54 && lat < 55.6 },
   // Canada's pieces that joined on their own (v-20261222-11): the islands north of the mainland (Britain's 1880
   // transfer; the mainland's own polygon averages about 60°N, every Arctic island above 61.5°N), and the island of
   // Prince Edward Island (Cape Breton's polygon lies east of -61.9)
