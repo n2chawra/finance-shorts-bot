@@ -223,7 +223,7 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
 B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Owner's start times since 2026-12-26** (every Short ready by 09:00;
-the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, How Your House Works 23:15; auditor
+the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, How Your House Works 01:30 (since 2026-12-28); auditor
 21:02, improver 21:15, dashboard 22:00. Never move a Shorts run into the morning or afternoon (owner, 2026-12-28). A channel's video run starts its lead before every Short slot it
 feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
 at 20:00. A new
