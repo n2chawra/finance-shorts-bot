@@ -580,6 +580,23 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `tape`, `frame`, `hit`/`f`), `WHIFF` (layout), `whiffLayout(weights)`, `whiffSum(weights, pull)` (-1..1 of the travel, over the weights' sizes), `whiffPoint(name, weights,
    pull)` ("pulley", "out", "latch:i", "lever:k").
 
+8z10. **Osprey** — `Osprey.tsx` (2026-12-28, for v-20261228-22): `Osprey` (a Bell Boeing V-22 tiltrotor in metres, nose +x, wheels on
+   y = 0, right wing +z, from Bell/Boeing drawings: lofted 17.5 m fuselage with seams, glazed cockpit with frames and chin windows,
+   radome, refuelling probe on the right, cabin windows, crew door, ramp lines, sponsons with twin-wheel main gear and a nose gear;
+   a high wing 14 m across, 6° forward sweep, thick NACA section in spanwise slices with flaperon lines; a nacelle at each tip pivoting
+   about the span axis, `tilt` (or `tiltR`/`tiltL`) in degrees, 0 ahead, 90 up, 97 back; each with intake scoop, exhaust glowing with
+   `engR`/`engL` 0..1 (0 = the engine quit), nav light, and a three-bladed twisted, tapered proprotor 11.6 m across (`psiR`/`psiL`,
+   default from `f`, opposite ways; `blurR`/`blurL` discs; `ringR`/`ringL` tip-path rings); H-tail with twin fins and rudders.
+   Inside: `see` (dark x-ray fuselage) or `cut` (right cabin wall cut away) shows the cabin floor, 24 troop seats along both walls and
+   `riders` 0..1 of them filled, `cabinLit`; `wingSee` (a number, or a function of span z for a patch or a wipe) and/or `shaft` show the
+   interconnect cross-shaft along the aft spar (couplings, a yellow stripe so `shaftSpin` reads, hanger bearings) from the mid-wing
+   gearbox to the tilt-axis gearboxes, `shaftLit`, `shaftRun` 0..1 (a glow running from the right tip to the left), `boxLit`; `podSee`
+   shows each nacelle's engine and proprotor gearbox; `wingLit`, `gear`, `flap`, `hit`/`f`), `OSP` (layout), `ospreyPoint(name, tilt)`
+   (nose, cockpit, tail, centre, cabin, belly, ramp, pivotR/L, hubR/L, podR/L, exhaustR/L, wingR/L, wingRoot, wingMidR/L, shaftMid,
+   shaftR/L), `rotorDisc(side, tilt)` (hub and spin axis). `DesertRun` (endless dunes with rocks and scrub scrolling back with
+   `travel`, far mesas; for flight shots, lower the group to fly higher) and `GhostHeli` (an x-ray single-rotor helicopter outline,
+   `k`, `L`, `psi`). Pairs with Harrier's `DesertPad`, `SandRing`, `LiftJet`. Geometry only, no figures. Illustrations, not to scale.
+
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
   value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:

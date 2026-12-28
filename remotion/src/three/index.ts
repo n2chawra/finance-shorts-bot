@@ -88,3 +88,4 @@ export * from "./Studied11";
 export * from "./Stomach";
 export * from "./Tissue";
 export * from "./BodyStage";
+export * from "./Osprey";
