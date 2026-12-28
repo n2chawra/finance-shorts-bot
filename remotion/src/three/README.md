@@ -591,7 +591,8 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `riders` 0..1 of them filled, `cabinLit`; `wingSee` (a number, or a function of span z for a patch or a wipe) and/or `shaft` show the
    interconnect cross-shaft along the aft spar (couplings, a yellow stripe so `shaftSpin` reads, hanger bearings) from the mid-wing
    gearbox to the tilt-axis gearboxes, `shaftLit`, `shaftRun` 0..1 (a glow running from the right tip to the left), `boxLit`; `podSee`
-   shows each nacelle's engine and proprotor gearbox; `wingLit`, `gear`, `flap`, `hit`/`f`), `OSP` (layout), `ospreyPoint(name, tilt)`
+   shows each nacelle's engine and proprotor gearbox; `cutAt` (span z: the right wing, its nacelle and that half of
+   the shaft left out beyond it, for a section view with an `Airfoil` cap); `wingLit`, `gear`, `flap`, `hit`/`f`), `OSP` (layout), `ospreyPoint(name, tilt)`
    (nose, cockpit, tail, centre, cabin, belly, ramp, pivotR/L, hubR/L, podR/L, exhaustR/L, wingR/L, wingRoot, wingMidR/L, shaftMid,
    shaftR/L), `rotorDisc(side, tilt)` (hub and spin axis). `DesertRun` (endless dunes with rocks and scrub scrolling back with
    `travel`, far mesas; for flight shots, lower the group to fly higher) and `GhostHeli` (an x-ray single-rotor helicopter outline,

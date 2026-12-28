@@ -363,14 +363,18 @@ export type OspreyProps = {
   cut?: number;
   /** flaperons down 0..1 (slow flight) */
   flap?: number;
+  /** a section view: the right wing beyond span z = cutAt is left out, with its nacelle and that half of the shaft
+   * (put an Airfoil cap at the cut) */
+  cutAt?: number;
 };
 
 /** The aircraft. */
 export const Osprey: React.FC<OspreyProps> = ({
   f = 0, hit, tilt = 90, tiltR, tiltL, psiR, psiL, blurR = 0.85, blurL = 0.85, ringR = 0, ringL = 0, ringColor = "#38e1ff",
   engR = 1, engL = 1, gear = 1, see = 0, wingSee = 0, podSee = 0, wingLit = 0, shaft = false, shaftSpin, shaftLit = 0, shaftRun = 0,
-  boxLit = 0, cabinLit = 0, riders = 0, cut = 0, flap = 0,
+  boxLit = 0, cabinLit = 0, riders = 0, cut = 0, flap = 0, cutAt,
 }) => {
+  const kept = (z: number) => cutAt === undefined || z < cutAt;
   const k = 1 + 0.012 * punch(f, hit);
   const tR = tiltR ?? tilt, tL = tiltL ?? tilt;
   const pR = psiR ?? f * 0.36, pL = psiL ?? -f * 0.36;
@@ -585,12 +589,13 @@ export const Osprey: React.FC<OspreyProps> = ({
       {/* the wing on top: a fairing, the swept slices (x-ray where asked), flaperon lines */}
       <mesh position={[0.1, 3.38, 0]} scale={[3.2, 0.28, 1.1]} material={skinSolid} {...sh}><sphereGeometry args={[1, 28, 14]} /></mesh>
       {slices.map(({ g, z }, i) => {
+        if (!kept(z)) return null;
         const s = seeAt(z);
         return <mesh key={`ws${i}`} geometry={g} material={s > 0.05 ? xrayM(s) : wingSolid} {...sh} />;
       })}
       {([1, -1] as const).map((sd) => [[1.0, 3.0], [3.4, 6.1]].map(([z0, z1], i) => {
         const zm = (z0! + z1!) / 2;
-        if (seeAt(sd * zm) > 0.3) return null;
+        if (seeAt(sd * zm) > 0.3 || !kept(sd * zm)) return null;
         return (
           <group key={`fl${sd}${i}`} position={[leAt(zm) - CHORD * 0.97, OSP.wingY + 0.02, sd * zm]} rotation-y={sd * SWEEP} rotation-z={-flap * 0.5}>
             <mesh position={[-0.0, 0, 0]} material={dark}><boxGeometry args={[0.04, 0.05, z1! - z0!]} /></mesh>
@@ -600,13 +605,13 @@ export const Osprey: React.FC<OspreyProps> = ({
       {/* the cross-shaft and the mid-wing gearbox */}
       {showShaft && (
         <group>
-          {shaftRunSide(1)}
+          {cutAt === undefined && shaftRunSide(1)}
           {shaftRunSide(-1)}
           <mesh position={[OSP.shaftX(0), OSP.shaftY, 0]} material={boxM}><BevelGeometry args={[0.7, 0.42, 0.62]} radius={0.08} /></mesh>
         </group>
       )}
       {/* the two nacelles */}
-      {nacelle(1)}
+      {cutAt === undefined && nacelle(1)}
       {nacelle(-1)}
       {/* the H-tail: tailplane on top of the upswept rear, twin fins with rudders at its ends */}
       <mesh position={[OSP.tailX, OSP.tailY, 0]} material={skinSolid} {...sh}><BevelGeometry args={[1.5, 0.16, OSP.finZ * 2]} radius={0.06} /></mesh>
@@ -648,7 +653,7 @@ export const DesertRun: React.FC<{ travel: number; f?: number; rocks?: number; s
   const L = 240;
   const sandM = useMemo(() => new THREE.MeshStandardMaterial({ color: sand, roughness: 0.97 }), [sand]);
   const sandG = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(420, 420, 120, 120);
+    const geo = new THREE.PlaneGeometry(1000, 1000, 200, 200);
     const pos = geo.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) pos.setZ(i, dune(pos.getX(i), -pos.getY(i)));
     pos.needsUpdate = true;
