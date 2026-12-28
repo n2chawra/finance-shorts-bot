@@ -402,11 +402,12 @@ export const Eye3D: React.FC<Group & { r?: number; blink?: number; iris?: string
       <mesh position={[0, 0, r * 0.93]} material={mat("glossy", iris)}><circleGeometry args={[r * 0.42, 32]} /></mesh>
       <mesh position={[0, 0, r * 0.95]} material={mat("glossy", "#0b0c10")}><circleGeometry args={[r * 0.18, 24]} /></mesh>
       <mesh position={[r * 0.14, r * 0.14, r * 0.97]} material={glow("#ffffff", 0.9)}><circleGeometry args={[r * 0.06, 12]} /></mesh>
-      {/* the lids: half shells that swing shut over the ball */}
-      <group rotation-x={-Math.PI / 2 + (Math.PI / 2) * 0.15 + (Math.PI / 2) * 0.85 * b}>
+      {/* the lids: half shells that swing shut over the ball. Open, the upper one rests up and back and the lower one
+          down and back (the iris clear); shut, they meet across the front (upper axis up-front, lower down-front). */}
+      <group rotation-x={-1.34 + 2.125 * b}>
         <mesh material={lid} castShadow><sphereGeometry args={[r * 1.06, 32, 16, 0, TAU, 0, Math.PI / 2]} /></mesh>
       </group>
-      <group rotation-x={Math.PI / 2 - (Math.PI / 2) * 0.25 - (Math.PI / 2) * 0.75 * b}>
+      <group rotation-x={-2.09 - 1.83 * b}>
         <mesh material={lid} castShadow><sphereGeometry args={[r * 1.05, 32, 16, 0, TAU, 0, Math.PI / 2]} /></mesh>
       </group>
     </group>
