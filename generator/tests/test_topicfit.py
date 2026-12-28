@@ -136,3 +136,21 @@ def test_tech_signal_topic_scores_below_motion_topic(tmp_path, monkeypatch):
     notes = topicfit.plan_notes({"topic": {"facets": _tech("signal")}}, entries, tmp_path)
     assert any("visible=signal" in n for n in notes) and all(n.startswith("note:") for n in notes)
     assert topicfit.look_alikes({"title": "x", "facets": _tech("signal")}, m)[0]["id"].startswith("s")
+
+
+def test_a_legend_is_learned_both_ways_and_has_no_bonus(tmp_path, monkeypatch):
+    """Owner, 2026-12-28: American legends work now, but nothing is hard coded: the results decide, up or down."""
+    def tag(v):
+        return {**_tech("motion"), "legend": v}
+
+    def gap(us, none):
+        shorts = [(f"u{i}", tag("american"), us) for i in range(4)] + [(f"n{i}", tag("none"), none) for i in range(4)]
+        root = tmp_path / f"{us}-{none}"
+        m = topicfit.model(_tech_setup(root, monkeypatch, shorts), root, DAY)
+        return topicfit.part(tag("american"), m)[0] - topicfit.part(tag("none"), m)[0]
+    assert gap(5000, 300) > 0.5
+    assert gap(300, 5000) < -0.5
+    assert abs(gap(1000, 1000)) < 0.01
+    # no results at all: every value scores the same
+    m = topicfit.model(_tech_setup(tmp_path, monkeypatch, []), tmp_path, DAY)
+    assert len({topicfit.part(tag(v), m)[0] for v in facets.TECH["legend"]}) == 1

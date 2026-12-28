@@ -14,7 +14,7 @@ Each channel picks its vocabulary in channel.json `topics.facets` (VOCABS; no ke
 (owner, 2026-12-05: Shorts whose payoff visibly moves land at 1-1.7K views, invisible ones at 20-300):
 
     "facets": {"visible": "motion", "users": "everyone", "scale": "vehicle", "odd": true, "era": "now",
-               "anglo": false}
+               "legend": "none", "anglo": false}
 """
 from __future__ import annotations
 
@@ -55,6 +55,12 @@ TECH: dict[str, tuple[str, ...]] = {
     "users": ("everyone", "many", "few"),
     "scale": ("handheld", "room", "vehicle", "megastructure"),
     "era": ("past", "now"),
+    # whether its subject is a legend, and whose (owner, 2026-12-28: Big Boy took off because Americans have feelings
+    # about it, not because it is a train; the Paris Metro got 219 plays). A legend is a specific named thing ordinary
+    # people tell stories about, go to see, collect or are proud of (Big Boy, the Blackbird, a Harley, Hoover Dam). A
+    # product people merely own, a company name, a part or a process is "none" (an iPhone's camera, an ASML machine).
+    # Tag what the thing is, never how its video did. No value has a bonus: topic fit learns each one's effect.
+    "legend": ("american", "other", "none"),
 }
 TECH_BOOL = ("odd",     # frame 0 can show something that looks wrong (a metro on rubber tyres, a floating train)
              "anglo")   # anchored in the US, UK, Canada or Australia

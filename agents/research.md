@@ -320,7 +320,9 @@ removes it:
 - **Channel vocabularies** (owner, 2026-12-05): a channel's `channel.json` `topics.facets` names its
   vocabulary (no key: the geography one above). With `"tech"`, every new feed topic carries
   `"facets": {"visible": "motion|signal", "users": "everyone|many|few", "scale": "handheld|room|vehicle|megastructure",
-  "odd": true|false, "era": "past|now", "anglo": true|false}` (`generator/facets.py`) and an `"oddity"`: one
+  "odd": true|false, "era": "past|now", "legend": "american|other|none", "anglo": true|false}` (`generator/facets.py`:
+  `legend` is a specific named thing ordinary people tell stories about, visit, collect or are proud of, and whose it is;
+  a product people merely own, a company or a part is `none`; tag what the thing is, never how its video did) and an `"oddity"`: one
   line on what looks wrong in frame 0. Within each format's quota (2d), mostly add what `topic_fit` says is winning, but keep about 1 in 5 Shorts
   topics on a losing or untried value (a different subject, scale or a `"signal"` payoff with a strong angle)
   so the score keeps learning: what works changes, and only a Short we make can show it. With `topics.demand` `"gate"`, judge a topic by our own
