@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-28T21:35:08.467154+00:00",
+  "writtenAt": "2026-12-28T21:53:37.844546+00:00",
   "phase": "explore",
   "judged": 2,
   "passed": 1,
@@ -124,20 +124,11 @@
     "made": {
       "proven": 2,
       "relative": 0,
-      "new": 3
+      "new": 4
     },
     "due": "proven"
   },
   "next": [
-    {
-      "feedId": "2026-12-26-pole-to-bulb",
-      "title": "How power gets from the pole outside to the bulb in your bedroom",
-      "kind": "follow_it",
-      "kindName": "Follow one thing through the house",
-      "lane": "new",
-      "score": 6.02,
-      "why": "0 of 1 passed 1,000 plays; reviewer 4/10: Thousands of volts reads as danger, but it is a follow-the-path Reel like the stuck toilet and wires on a pole barely move."
-    },
     {
       "feedId": "2026-12-29-sump-pump",
       "title": "The hole in your basement floor that fills with groundwater every time it rains, and the pump that wakes up by itself",
@@ -162,17 +153,17 @@
       "kind": "follow_it",
       "kindName": "Follow one thing through the house",
       "lane": "new",
-      "score": 5.95,
+      "score": 5.7,
       "why": "0 of 1 passed 1,000 plays; reviewer 5/10: A tank towering over a town is huge, but it is follow-the-water like the stuck toilet and the push is invisible pressure."
     },
     {
-      "feedId": "2026-12-28-private-well",
-      "title": "Where the water comes from in a house with no city pipe: a well hundreds of feet down and a pump that never shows",
+      "feedId": "2026-12-26-dry-basement",
+      "title": "What holds back the wet soil around your basement",
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "proven",
-      "score": 8.27,
-      "why": "1 of 1 passed 1,000 plays; reviewer 6/10: A shaft plunging hundreds of feet under the yard is the pool's cutaway reveal, but frame 0 is a statistic and water creeps slowly."
+      "score": 8.06,
+      "why": "1 of 1 passed 1,000 plays; reviewer 5/10: Proven under-the-house kind like the pool, but a concrete wall holding back soil is static; only the rain-soaked push moves."
     },
     {
       "feedId": "2026-12-26-night-creaks",
@@ -182,6 +173,15 @@
       "lane": "new",
       "score": 6.25,
       "why": "no judged Reel yet; reviewer 4/10: Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see."
+    },
+    {
+      "feedId": "2026-12-26-air-conditioner",
+      "title": "Your air conditioner never makes cold: how it carries heat out of the house",
+      "kind": "follow_it",
+      "kindName": "Follow one thing through the house",
+      "lane": "new",
+      "score": 5.37,
+      "why": "0 of 1 passed 1,000 plays; reviewer 4/10: 'Never makes cold' surprises, but it follows refrigerant around a loop like the stuck toilet, a diagram of familiar coils."
     }
   ],
   "changes": [
@@ -218,54 +218,6 @@
     "choice": 3,
     "open": [
       {
-        "feedId": "2026-12-26-pole-to-bulb",
-        "title": "How power gets from the pole outside to the bulb in your bedroom",
-        "kindName": "Follow one thing through the house",
-        "lane": "new",
-        "score": 4.0,
-        "why": "Thousands of volts reads as danger, but it is a follow-the-path Reel like the stuck toilet and wires on a pole barely move.",
-        "day": "2026-12-29",
-        "relativeOf": null,
-        "place": 1,
-        "placeWithout": 1
-      },
-      {
-        "feedId": "2026-12-27-water-tower",
-        "title": "How the water in your shower is pushed there by a tank on a hill miles away, with no pump in your house",
-        "kindName": "Follow one thing through the house",
-        "lane": "new",
-        "score": 5.0,
-        "why": "A tank towering over a town is huge, but it is follow-the-water like the stuck toilet and the push is invisible pressure.",
-        "day": "2026-12-29",
-        "relativeOf": null,
-        "place": 2,
-        "placeWithout": 3
-      },
-      {
-        "feedId": "2026-12-26-air-conditioner",
-        "title": "Your air conditioner never makes cold: how it carries heat out of the house",
-        "kindName": "Follow one thing through the house",
-        "lane": "new",
-        "score": 4.0,
-        "why": "'Never makes cold' surprises, but it follows refrigerant around a loop like the stuck toilet, a diagram of familiar coils.",
-        "day": "2026-12-29",
-        "relativeOf": null,
-        "place": 3,
-        "placeWithout": 4
-      },
-      {
-        "feedId": "2026-12-26-water-heater",
-        "title": "What happens inside your water heater when you open the hot tap",
-        "kindName": "Follow one thing through the house",
-        "lane": "new",
-        "score": 2.0,
-        "why": "Follow-it kind like the stuck toilet: a closed familiar tank swapping water, nothing huge or fast in the first second.",
-        "day": "2026-12-29",
-        "relativeOf": null,
-        "place": 4,
-        "placeWithout": 2
-      },
-      {
         "feedId": "2026-12-29-sump-pump",
         "title": "The hole in your basement floor that fills with groundwater every time it rains, and the pump that wakes up by itself",
         "kindName": "What is under the house and yard",
@@ -274,20 +226,8 @@
         "why": "A hole in the basement floor filling as it rains, then a pump kicking on, is the pool's push from below with a new subject; the water rises slowly.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 5,
-        "placeWithout": 7
-      },
-      {
-        "feedId": "2026-12-28-private-well",
-        "title": "Where the water comes from in a house with no city pipe: a well hundreds of feet down and a pump that never shows",
-        "kindName": "What is under the house and yard",
-        "lane": "proven",
-        "score": 6.0,
-        "why": "A shaft plunging hundreds of feet under the yard is the pool's cutaway reveal, but frame 0 is a statistic and water creeps slowly.",
-        "day": "2026-12-29",
-        "relativeOf": null,
-        "place": 6,
-        "placeWithout": 6
+        "place": 1,
+        "placeWithout": 2
       },
       {
         "feedId": "2026-12-26-dry-basement",
@@ -298,8 +238,20 @@
         "why": "Proven under-the-house kind like the pool, but a concrete wall holding back soil is static; only the rain-soaked push moves.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 7,
-        "placeWithout": 5
+        "place": 2,
+        "placeWithout": 1
+      },
+      {
+        "feedId": "2026-12-28-private-well",
+        "title": "Where the water comes from in a house with no city pipe: a well hundreds of feet down and a pump that never shows",
+        "kindName": "What is under the house and yard",
+        "lane": "proven",
+        "score": 6.0,
+        "why": "A shaft plunging hundreds of feet under the yard is the pool's cutaway reveal, but frame 0 is a statistic and water creeps slowly.",
+        "day": "2026-12-29",
+        "relativeOf": null,
+        "place": 3,
+        "placeWithout": 4
       },
       {
         "feedId": "2026-12-27-septic-tank",
@@ -310,8 +262,8 @@
         "why": "Cut-open lawn over a buried tank is the pool's under-the-yard reveal, and gross enough to stop people, but the layers barely move.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 8,
-        "placeWithout": 9
+        "place": 4,
+        "placeWithout": 5
       },
       {
         "feedId": "2026-12-29-geothermal-loop",
@@ -322,8 +274,8 @@
         "why": "Snowy lawn cut open to a deep loop echoes the pool's cutaway, but warmth in the ground is invisible and the liquid moves slowly.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 9,
-        "placeWithout": 8
+        "place": 5,
+        "placeWithout": 3
       },
       {
         "feedId": "2026-12-29-clay-soil",
@@ -334,8 +286,20 @@
         "why": "The ground lifting a whole house and dropping it again is impossible-looking and huge, the same buried upward push that made the pool break out.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 10,
-        "placeWithout": 10
+        "place": 6,
+        "placeWithout": 7
+      },
+      {
+        "feedId": "2026-12-26-cold-draft",
+        "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
+        "kindName": "Why your house does that",
+        "lane": "new",
+        "score": 3.0,
+        "why": "Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see.",
+        "day": "2026-12-27",
+        "relativeOf": null,
+        "place": 7,
+        "placeWithout": 6
       },
       {
         "feedId": "2026-12-26-night-creaks",
@@ -346,8 +310,8 @@
         "why": "Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see.",
         "day": "2026-12-27",
         "relativeOf": null,
-        "place": null,
-        "placeWithout": null
+        "place": 8,
+        "placeWithout": 8
       },
       {
         "feedId": "2026-12-29-sidewalk-lines",
@@ -358,17 +322,41 @@
         "why": "Everyone walks on these lines, so like the stuck toilet it feels known; a hairline crack in a groove is tiny motion in frame 0.",
         "day": "2026-12-29",
         "relativeOf": null,
+        "place": 9,
+        "placeWithout": 9
+      },
+      {
+        "feedId": "2026-12-27-water-tower",
+        "title": "How the water in your shower is pushed there by a tank on a hill miles away, with no pump in your house",
+        "kindName": "Follow one thing through the house",
+        "lane": "new",
+        "score": 5.0,
+        "why": "A tank towering over a town is huge, but it is follow-the-water like the stuck toilet and the push is invisible pressure.",
+        "day": "2026-12-29",
+        "relativeOf": null,
         "place": null,
         "placeWithout": null
       },
       {
-        "feedId": "2026-12-26-cold-draft",
-        "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
-        "kindName": "Why your house does that",
+        "feedId": "2026-12-26-air-conditioner",
+        "title": "Your air conditioner never makes cold: how it carries heat out of the house",
+        "kindName": "Follow one thing through the house",
         "lane": "new",
-        "score": 3.0,
-        "why": "Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see.",
-        "day": "2026-12-27",
+        "score": 4.0,
+        "why": "'Never makes cold' surprises, but it follows refrigerant around a loop like the stuck toilet, a diagram of familiar coils.",
+        "day": "2026-12-29",
+        "relativeOf": null,
+        "place": null,
+        "placeWithout": null
+      },
+      {
+        "feedId": "2026-12-26-water-heater",
+        "title": "What happens inside your water heater when you open the hot tap",
+        "kindName": "Follow one thing through the house",
+        "lane": "new",
+        "score": 2.0,
+        "why": "Follow-it kind like the stuck toilet: a closed familiar tank swapping water, nothing huge or fast in the first second.",
+        "day": "2026-12-29",
         "relativeOf": null,
         "place": null,
         "placeWithout": null
@@ -514,10 +502,10 @@
           "score": 6,
           "day": "2026-12-27"
         },
-        "title": "How power gets from the pole outside to the bulb in your bedroom",
+        "title": "How does power get from the pole to your light bulb?",
         "kind": "follow_it",
         "kindName": "Follow one thing through the house",
-        "videoId": null,
+        "videoId": "v-20261229-92",
         "postedAt": null,
         "plays": null,
         "verdict": null
