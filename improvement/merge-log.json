@@ -1,25 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-11-30T07:30:14+00:00",
-      "dayIst": "2026-11-30",
-      "agent": "studio",
-      "branch": "agent/studio/2026-11-30/business-documentaries-rise-and-fall-of",
-      "result": "blocked",
-      "reasons": [
-        "channels/business-documentaries-rise-and-fall-of/research/topics.json: outside what the studio agent may change"
-      ],
-      "files": [
-        "channels/business-documentaries-rise-and-fall-of/longform/backlog.json",
-        "channels/business-documentaries-rise-and-fall-of/longform/topics.json",
-        "channels/business-documentaries-rise-and-fall-of/notifications/studio.json",
-        "channels/business-documentaries-rise-and-fall-of/research/topics.json",
-        "improvement/activity/2026-11-30-business-documentaries-rise-and-fall-of-studio.json"
-      ],
-      "commit": "",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46374108160"
-    },
-    {
       "at": "2026-11-30T16:42:14+00:00",
       "dayIst": "2026-11-30",
       "agent": "auditor",
@@ -6103,6 +6084,33 @@
       ],
       "commit": "2ad64f10857a88fd9246386821a8c668e53beefe",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/52247077159"
+    },
+    {
+      "at": "2026-12-28T15:41:24+00:00",
+      "dayIst": "2026-12-28",
+      "agent": "auditor",
+      "branch": "agent/auditor/2026-12-28",
+      "result": "blocked",
+      "reasons": [
+        "apps/dashboard/src/app/page.tsx: changes the upload schedule settings (owner only)",
+        "apps/dashboard/src/lib/backlog.ts: changes the upload schedule settings (owner only)"
+      ],
+      "files": [
+        "apps/dashboard/src/app/page.tsx",
+        "apps/dashboard/src/lib/backlog.ts",
+        "apps/dashboard/src/lib/store.db.ts",
+        "channels/body-opened-up/analysis/videos.json",
+        "channels/geography-maps-geopolitical-mysteries/analysis/videos.json",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/analysis/videos.json",
+        "channels/kaise-chalta-hai/analysis/videos.json",
+        "improvement/activity/2026-12-28-auditor.json",
+        "improvement/auditor/2026-12-28.md",
+        "improvement/auditor/backlog.json",
+        "improvement/auditor/state.json",
+        "workers/tests/dashboard-backlog.test.ts"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/52328256666"
     }
   ]
 }
