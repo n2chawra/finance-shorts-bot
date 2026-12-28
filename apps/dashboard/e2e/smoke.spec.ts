@@ -766,6 +766,20 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   }
 });
 
+test("The Why Atlas shows its Scout and Studio times, and its research as off, since it went long-only", async ({ page }) => {
+  await signIn(page);
+  await page.route("**/api/channels", async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...(await res.json()), current: "geography-maps-geopolitical-mysteries" } });
+  });
+  // its Shorts and research routines went off on 28 Dec and Scout and Studio run, but the cards said the opposite
+  await page.goto("/agents");
+  const card = (name: string) => page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+  await expect(card("Scout")).toContainText("10:37", { timeout: 30_000 });
+  await expect(card("Studio")).toContainText("09:35");
+  await expect(card("Research")).toContainText(/not for this channel/i);
+});
+
 /** The touch target of a button: its own height and width, or its 44 px hit area (::after, the hit-44 utility) if larger. */
 const hitArea = (el: Element) => {
   const s = getComputedStyle(el, "::after");
