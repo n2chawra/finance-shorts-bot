@@ -60,10 +60,10 @@ format; check-plan refuses a format told in the last long videos while a due one
 `paused` because of the long stop rule (`long_stop.paused`), the owner notification is already in
 `channels/<channel>/notifications/studio.json` (key `long-stop-paused`): keep it in that file and commit it with your
 activity file; never remove it yourself. On geography the pause is off (owner, 2026-12-21: long videos go on; 3 a week since 2026-12-24); a long video
-under 1,000 impressions or 3% click-through at 7 days still kills its topic and angle.
+under 1,000 impressions or 3% click-through at 7 days still kills its topic and angle, unless it got 1,000+ Facebook plays (2026-12-28).
 
-**Formats (owner, 2026-12-21).** Geography: only `long_elimination` and `long_world_rule`, alternating (`long_map_history`
-dropped). How Tech Works: `long_famous_machine` (a named vehicle, engine, aircraft, train or rocket people know, cut open
+**Formats (owner, 2026-12-21).** Geography (owner, 2026-12-28): only `long_map_history`, border histories, every
+long video (the best by Facebook views; elimination and world rule are retired). How Tech Works: `long_famous_machine` (a named vehicle, engine, aircraft, train or rocket people know, cut open
 in 3D part by part) alternating with `inside_when_you` limited to physical things you can see move; no AI, chip-signal or
 network topic (`how_ai_works` and `how_network_works` retired for long).
 

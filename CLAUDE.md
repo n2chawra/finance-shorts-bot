@@ -17,7 +17,7 @@ from the `Channel` table; `status` setup, review, active, paused or deleting). C
 
 | Slug | Channel | Look (`channel.json` → `look`) |
 |---|---|---|
-| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); 3 final formats (what-if worlds, map experiments simulated in code, maps through time) |
+| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); **long videos only since 2026-12-28** (owner): 3 a week, all border histories |
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
 
 What belongs to one channel is in its folder, not in this file:
@@ -136,7 +136,7 @@ next run. Two earlier channels were removed this way on 2026-11-23, and Naksha B
   takes the most-behind format from `state.formats_due` (`generator/formats.py`), with group caps over the last
   14 Shorts: war at most 3, trial at most 1. **Final mixes** (owner, 2026-12-21; every active channel strict, only
   the owner changes them; every other format `mix` 0): (all reset the same evening after a live YouTube demand check)
-  geography `maps_through_time` 5, `what_if_world` 4 ("every country" only), `map_experiment` 3, `every_continent` 1,
+  geography (its Shorts are off since 2026-12-28) `maps_through_time` 5, `what_if_world` 4 ("every country" only), `map_experiment` 3, `every_continent` 1,
   `flag_lookalikes` 1 (the trial slot; war formats off); How Tech `machine_works` 8, `tech_icons` 4 (chips first),
   `gadget_inside` 2 (mechanical parts only); Kaise Chalta Hai `how_it_works` 6,
   `famous_inside` 5 (landmarks and famous Indian brand factories), `defence_inside` 2 (inside view only), `film_vs_real` 1. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
@@ -287,6 +287,10 @@ Facebook refuses viewers' country, age, gender and traffic source; `facebook-pro
 **Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.
+
+**The Why Atlas makes no Shorts** (owner, 2026-12-28): `dailyVideoTarget` 0 pauses a channel's Shorts (`generator/run.py`), its Shorts and
+research routines are off, and the watchdog and health expect none. Its long videos are one category, `long_map_history`, picked by Facebook
+plays (3.2-5.3K each against 9-1.3K for the others); one with 1,000+ Facebook plays is never killed by the long stop rule (`minFacebookPlays`).
 
 **Long videos** (owner, 2026-12-24): a Page with `long: true` in `config/facebook.json` (The Why Atlas, A Billion Switches)
 gets each long video as soon as it is ready, whatever its YouTube status: `facebook-long.yml` every hour (`workers/facebook-long-due.ts`

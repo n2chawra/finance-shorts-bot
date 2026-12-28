@@ -163,7 +163,7 @@ style-study/2026-12-12-long-references.md`). Landscape long videos; the platform
 times", "Russia disappears"), then the question, then the promise ("15 rounds, 1 survives" / "6 eras"), all within about
 15 s. Figures only from placeholders as always; the payoffs are real results the video later computes.
 
-**Event scenes in `long_map_history`** (format dropped 2026-12-21, owner; kept for old videos). Every 30-40 s a beat with `role: event` leaves the map: a treaty room, a river
+**Event scenes in `long_map_history`** (geography's only long format since 2026-12-28, owner). Every 30-40 s a beat with `role: event` leaves the map: a treaty room, a river
 crossing, a siege, a port, with action all beat long, and its `params.hud.card.title` or banner naming the two sides as
 "A x B" (neutral names). The next beat returns to the map. True history only; the channel's war rules hold. Elimination
 and world-rule videos stay on the map (faces and the HUD give them their rhythm).

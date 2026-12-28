@@ -43,6 +43,11 @@ const FACEBOOK_PIPELINE = new Set<string>(["no-videos", "uploads-paused"]);
 /** The channel's checks to keep: a Facebook-only one's YouTube checks are closed, never raised. */
 export const checksFor = (checks: Check[], facebookOnly: boolean, key: (k: string) => string): Check[] =>
   !facebookOnly ? checks : checks.map((c) => ([...FACEBOOK_PIPELINE].some((k) => key(k) === c.key) ? c : { key: c.key, raise: null }));
+/** A channel without a Short queue to fill: Facebook-only, or its Shorts are switched off (dailyVideoTarget 0; owner,
+ * 2026-12-28, The Why Atlas). */
+export const noShortQueue = (s: { dailyVideoTarget: number }, facebookOnly: boolean): boolean => facebookOnly || s.dailyVideoTarget === 0;
+/** Hours without a new video before it is news: long-only channels make one every 2 or 3 days, Facebook-only ones one a day. */
+export const quietHoursOf = (s: { dailyVideoTarget: number }, facebookOnly: boolean): number => (s.dailyVideoTarget === 0 ? 96 : facebookOnly ? 36 : 26);
 type ChannelRun = { key: (k: string) => string; label: string; channelId?: string };
 
 async function pipelineChecks(prisma: PrismaClient, now: Date, s: Settings, run: ChannelRun, quietHours = 26): Promise<Check[]> {
@@ -203,7 +208,8 @@ async function main(): Promise<void> {
       if (ch.status !== "active") { checks.push(...PIPELINE_KEYS.map((k) => ({ key: run.key(k), raise: null }))); continue; }
       try {
         const fbOnly = isFacebookOnly(ch.settings);
-        checks.push(...checksFor(await pipelineChecks(scopedPrisma(prisma, ch.id), now, channelSettings(s, ch.settings), run, fbOnly ? 36 : 26), fbOnly, run.key));
+        const own = channelSettings(s, ch.settings);
+        checks.push(...checksFor(await pipelineChecks(scopedPrisma(prisma, ch.id), now, own, run, quietHoursOf(own, fbOnly)), noShortQueue(own, fbOnly), run.key));
         const token = fbOnly ? null : await tokenCheck(ch, run);
         if (token) checks.push(token);
       } catch (e) {

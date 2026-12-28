@@ -213,15 +213,15 @@ in play and the places change. Two videos in a row never open on the same pictur
 ## Long videos (owner, 2026-12-08)
 
 **Three long videos a week** (owner, 2026-12-24; two from 2026-12-21 to then), out Tue, Thu and Sat, **240-360 s** (4-6 min; about 185 words a
-minute: **750-1,050 words in 45-65 beats**, a beat 3-6 s), `long_elimination` and `long_world_rule` alternating
-(`state --format long` → `long_formats_due`: tell the first `due` one). `long_map_history` is dropped (owner, 2026-12-21:
-Mexico, Poland and Malaysia got 20-83 views, 2 of 3 topics killed; Mexico lost 21% at 4 s on old-history setup). Only the
-families most proven in `research/long-2026-12-08.md`. 1920×1080, the same flat kit and the same look as the Shorts:
+minute: **750-1,050 words in 45-65 beats**, a beat 3-6 s), every one a border
+history (`long_map_history`; owner, 2026-12-28: only the best category, by Facebook views). Facebook plays per long video: border histories 5,277, 4,449 and 3,173; world rule 1,346 and 210; elimination 195 and 9.
+Elimination and world-rule videos are retired. On Facebook people watch 15-27 s of these videos: the first border must move
+on screen within 10 s, before any setup. 1920×1080, the same flat kit and the same look as the Shorts:
 **close shots on the place** (a region, a border, a coast), big labels, flags and small characters on the map; a
 whole-world frame only to set up or pay off a round, never held past 4 s. Something new every 1.8 s
 (`motion.maxGapSec`), a new picture every 3-6 s, a recap-and-tease every 2 minutes or so.
 
-Rules for both long formats:
+Rules for every long video:
 - **Real data only.** Every value a round, a size or a date rests on is a sourced fact or a sourced table (the topic's
   `facts` and `tables`: World Bank, CIA World Factbook final edition, UN, Natural Earth, Britannica, official
   histories), and every deletion, size, share and difference is computed by code from it. A table's figure that goes
@@ -244,7 +244,7 @@ Rules for both long formats:
   and by 30 s the rounds or the region checklist are on screen.
 - **Payoff** near the end is the most surprising computed result or dated fact; the last line loops to the first frame.
 - **Stop rule** (formats.json `longStop`): a long video under 1,000 impressions or 3% click-through at 7 days kills its
-  topic and angle. The pause (none of the first 4 past 2,000 views at 7 days) is off since 2026-12-21 (owner: the long videos go on; three a week since 2026-12-24).
+  topic and angle, unless it got 1,000+ Facebook plays (owner, 2026-12-28). The pause (none of the first 4 past 2,000 views at 7 days) is off since 2026-12-21 (owner: the long videos go on; three a week since 2026-12-24).
 
 Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.md`; owner, 2026-12-12):
 - **Cold open, then the promise.** The first 5-8 s preview the 2-3 most extreme sourced payoffs of the video, then the
@@ -259,7 +259,7 @@ Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.m
 - **Tiny places get an inset** (`Magnifier`); **the end stays on the map**: `params.backdrop: "last"` keeps the final map dimmed
   behind the end card; a world-rule video may end on a ranked top-10 `params.board`.
 
-### Elimination on real data (`long_elimination`)
+### Elimination on real data (`long_elimination`; dropped 2026-12-28, owner: no new videos)
 - **First 5 seconds:** the whole world map with the rule on a sign ("Fewer than 2 neighbours? Deleted.") and the first
   countries already greying out on the word; the viewer's region in view by 5 s. No figure in the first 3 s.
 - **Beats:** the rules board (each round's measured quantity and its source) → round 1: threshold, countries grey out
@@ -277,7 +277,7 @@ Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.m
 - **Title:** the rule as people search it ("Fewer Neighbours Than This? Your Country Is Deleted"); our own rule every
   time, never theirs (a line, a ball, a flag, a city).
 
-### The world by one rule (`long_world_rule`)
+### The world by one rule (`long_world_rule`; dropped 2026-12-28, owner: no new videos)
 - **First 5 seconds:** the changed world map already on screen in frame 0 (countries swollen or vanished), the real map
   ghosted under it, the rule said: "This is the world if every country were as big as its coastline."
 - **Beats:** the rule and its source (what is counted) → continent by continent in close shots, the biggest swaps named
@@ -292,7 +292,7 @@ Rules for both, from the 12 Dec study (`style-study/2026-12-12-long-references.m
 - **Rule choice:** one sourced, measured value per country that nobody in the scan used this month (not McDonald's,
   TikTok, Facebook, Starbucks, YouTube, population or the same clock).
 
-### How the borders got their shape (`long_map_history`; dropped 2026-12-21, owner: no new videos, kept for old ones)
+### How the borders got their shape (`long_map_history`; the only long format since 2026-12-28, owner)
 - **First 5 seconds:** today's outline of the country, its strangest past outline laid over it, the year counter
   already moving: "Poland's borders have moved hundreds of kilometres. Here is every step."
 - **Beats:** one dated step per beat or two on a year slider (a union, a treaty, a partition, a sale), each year a

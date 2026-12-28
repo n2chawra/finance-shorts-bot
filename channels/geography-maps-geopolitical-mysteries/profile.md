@@ -67,16 +67,16 @@ place, figures on signs and labels, a camera that pushes in, pulls out and follo
 narrator (`bm_george`), about 185 words a minute; 15-65 s by format (`research/formats.json` `length`).
 
 **Long videos** (owner, 2026-12-08; `research/long-2026-12-08.md`; changed 2026-12-21). Three a week, out Tue, Thu and Sat (owner, 2026-12-24; two from 2026-12-21 to then),
-4-6 min, the two long formats in turn (`research/formats.json` `longRotation`): elimination rounds on real data and the
-world by one rule ("what if every country" / "sized by"). How a country's borders got their shape (`long_map_history`) is
-dropped (owner, 2026-12-21: 20-83 views, 2 of 3 topics killed). Only those families: the scan found most of their videos past 10K views from channels of a few thousand
-subscribers. **Scout's demand rule on this channel**: a long topic's reference may be a video of one of these two
-families in the 2026-12-08 scan (with its views, subscribers and URL in `demand`, `demand_family` naming the family)
+4-6 min, **only border histories** (`long_map_history`: how a country's borders got their shape; owner, 2026-12-28, "keep only 1
+best category, find it using facebook views"). Facebook plays per long video: border histories 5,277, 4,449 and 3,173; world rule 1,346 and 210; elimination 195 and 9. Elimination and
+world-rule videos are retired. **No Shorts are made on this channel since 2026-12-28** (`dailyVideoTarget` 0). **Scout's demand rule on this channel**: a long topic's reference may be a video of the
+country-evolution family in the 2026-12-08 scan (with its views, subscribers and URL in `demand`, `demand_family` naming the family)
 instead of a 500K+ video, as long as the family still holds: before adding a topic, Scout re-checks the family in the
 week's market data (`git show origin/market-data:geography-maps-geopolitical-mysteries/market.json`, `long`) and a
-YouTube search filtered to this month, and records it in `demand_check` ("market 2026-12-15: 7 of 9 new elimination
-videos past 10K"). When most of the family's recent videos no longer pass 10K, it adds no new topic of that family and
-says so in its report. Other channels keep Scout's 500K rule. The stop rule (`longStop`): a long video under 1,000
+YouTube search filtered to this month, and records it in `demand_check` ("market 2026-12-15: 7 of 9 new country-evolution
+videos past 10K"). When most of the family's recent videos no longer pass 10K, it says so in its report and still
+keeps the feed filled (our own Facebook plays carry this format). Other channels keep Scout's 500K rule. The stop rule (`longStop`): a long video under 1,000
 impressions or 3% click-through at 7 days kills its topic, and Scout never proposes that format's same angle again
-(`state --format long` → `long_stop.killed`). The pause (none of the first 4 past 2,000 views at 7 days) is off since
+(`state --format long` → `long_stop.killed`),
+unless it got 1,000+ Facebook plays (`minFacebookPlays`, owner 2026-12-28): this channel is judged on Facebook. The pause (none of the first 4 past 2,000 views at 7 days) is off since
 2026-12-21 (owner: the long videos go on; three a week since 2026-12-24).

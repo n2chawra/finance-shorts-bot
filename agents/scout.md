@@ -9,8 +9,13 @@ Mon/Wed/Sat; both were 2 a week from 2026-12-21): keep a week of long videos ahe
 
 **Long formats from 2026-12-21 (owner).** Fill topics for these only, each with its own 100K+ (or best-available)
 demand reference as check-plan requires:
-- **Geography**: `long_elimination` and `long_world_rule`, alternating. `long_map_history` is dropped (20–83 views, 2 of 3
-  topics killed): add no topic for it and mark any open one `"status": "rejected"`.
+- **Geography** (owner, 2026-12-28): **only `long_map_history`**, how a famous country's borders got their shape. Picked by
+  Facebook plays per long video: border histories 5,277, 4,449 and 3,173; world rule 1,346 and 210; elimination 195 and 9. Add no
+  elimination or world-rule topic. Choose well-known countries with a big, surprising change on the map (Poland's move west,
+  Mexico losing half its land, Malaysia losing Singapore are done). check-plan refuses a `category` told in the last 3 long
+  videos, so name it by region (`borders_europe`, `borders_americas`, `borders_asia`, `borders_africa`, `borders_mideast`,
+  `borders_oceania`), keep topics from at least four regions in the feed, and never repeat a title shape from the last 3.
+  Its facts need sources Studio can use (never Wikipedia).
 - **How Tech Works**: `long_famous_machine` ("How a famous machine works inside, every part": a named vehicle, engine,
   aircraft, train or rocket people know, e.g. an F1 power unit, a Koenigsegg, the Ducati Desmo, the GE9X, the
   Shinkansen or a maglev, a Falcon 9 landing, cut open in 3D part by part) alternating with `inside_when_you` limited to
@@ -95,8 +100,8 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 
 ## 1b. Rotation and the stop rule (channels whose formats file sets them; geography since 2026-12-08)
 `state --format long` may show `long_formats_due` (the long formats take turns: one of each in a week of three) and
-`long_stop` (`generator/formats.py`); since 2026-12-21 geography alternates two (`long_elimination`, `long_world_rule`)
-and its pause is off (owner: long videos go on, 3 a week since 2026-12-24), while a kill still holds. Keep at least one usable topic for **every** format in the rotation, the next
+`long_stop` (`generator/formats.py`); since 2026-12-28 geography has one long
+format (`long_map_history`, always due) and a video with 1,000+ Facebook plays is never killed; its pause is off (3 a week). Keep at least one usable topic for **every** format in the rotation, the next
 `due` one first: a due format with `open_topic: false` is tonight's first job. `next_up` dry-runs the next long videos by
 check-plan's own rules: when it has a `gap` within the week's videos, close it first (`gap.formats`, not in `gap.not_categories`). Never add a topic that repeats a
 `long_stop.killed` video's format and angle (its topic shows `blocked_by` "killed by the long stop rule"; check-plan

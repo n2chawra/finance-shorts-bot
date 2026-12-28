@@ -717,7 +717,9 @@
         }
       ],
       "_why": "long-2026-12-08.md: 34 videos in the family, 30 past 10K, 16 past 100K, median 95K, 20 channels; small channels (658-4,320 subs) break out",
-      "needsTables": true
+      "needsTables": true,
+      "retired": true,
+      "retiredWhy": "owner 2026-12-28 (\"keep only 1 best category, find it using facebook views\"): Facebook plays per long video: long_map_history 5,277, 4,449 and 3,173 (Poland, Mexico, Malaysia); long_world_rule 1,346 and 210; long_elimination 195 and 9."
     },
     {
       "id": "long_world_rule",
@@ -790,7 +792,9 @@
         }
       ],
       "_why": "long-2026-12-08.md: 'what if every country' 17 videos, 16 past 10K (median 46K, 12 channels); 'same / sized by' 14, 12 past 10K (median 65-75K, 11 channels)",
-      "needsTables": true
+      "needsTables": true,
+      "retired": true,
+      "retiredWhy": "owner 2026-12-28 (\"keep only 1 best category, find it using facebook views\"): Facebook plays per long video: long_map_history 5,277, 4,449 and 3,173 (Poland, Mexico, Malaysia); long_world_rule 1,346 and 210; long_elimination 195 and 9."
     },
     {
       "id": "long_map_history",
@@ -862,17 +866,14 @@
           "durationSec": 592
         }
       ],
-      "_why": "long-2026-12-08.md: 'Evolution of [country]' 18 videos, 16 past 10K, 12 past 100K, median 158K; mostly one channel (Map Empire, 13) and its videos run to an invented year 10000: ours stop at today, which may be weaker",
-      "retired": true,
-      "retiredWhy": "owner 2026-12-21: dropped; map-history longs got 20-83 views and 2.2-3.5% click-through, 2 of 3 topics killed by the long stop rule"
+      "_why": "long-2026-12-08.md: 'Evolution of [country]' 18 videos, 16 past 10K, 12 past 100K, median 158K; mostly one channel (Map Empire, 13) and its videos run to an invented year 10000: ours stop at today, which may be weaker. Back 2026-12-28: owner 2026-12-28 (\"keep only 1 best category, find it using facebook views\"): Facebook plays per long video: long_map_history 5,277, 4,449 and 3,173 (Poland, Mexico, Malaysia); long_world_rule 1,346 and 210; long_elimination 195 and 9."
     }
   ],
   "longRotation": {
     "formats": [
-      "long_elimination",
-      "long_world_rule"
+      "long_map_history"
     ],
-    "note": "owner 2026-12-08: 3 long videos a week, one of each format in turn: a long format told in the last 2 long videos is not due (generator/formats.py long_due); the rule steps aside when no due format has an open topic in longform/topics.json Owner 2026-12-21: 2 long videos a week (3 again from 2026-12-24, Tue/Thu/Sat), long_elimination and long_world_rule in turn; long_map_history dropped (Mexico, Poland, Malaysia 20-83 views, 2 of 3 topics killed by the stop rule)."
+    "note": "owner 2026-12-28 (\"keep only 1 best category, find it using facebook views\"): Facebook plays per long video: long_map_history 5,277, 4,449 and 3,173 (Poland, Mexico, Malaysia); long_world_rule 1,346 and 210; long_elimination 195 and 9. So long_map_history is the only long format, 3 a week; the other two are retired. It replaces the 2026-12-21 rotation."
   },
   "longStop": {
     "days": 7,
@@ -884,7 +885,9 @@
     "override": true,
     "since": "2026-12-08",
     "note": "owner 2026-12-08 (research/long-2026-12-08.md): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic (scout never proposes that format's same angle again); if none of the channel's first 4 long videos passes 2,000 views at 7 days, long videos pause and the owner gets one notification (generator/formats.py long_stop). The owner resumes with override: true.",
-    "overrideWhy": "owner 2026-12-21: long videos continue (3 a week again from 2026-12-24); a flop still kills its topic and angle, but the first-4 pause is off"
+    "overrideWhy": "owner 2026-12-21: long videos continue (3 a week again from 2026-12-24); a flop still kills its topic and angle, but the first-4 pause is off",
+    "minFacebookPlays": 1000,
+    "minFacebookPlaysWhy": "owner 2026-12-28: The Why Atlas is judged by Facebook views; a long video with 1,000+ Facebook plays is never killed for its YouTube numbers"
   },
   "strict": {
     "since": "2026-12-21",
@@ -892,5 +895,9 @@
     "why": "owner 2026-12-21: testing and judging are over. Final formats picked from our own YouTube and Facebook numbers plus the niche market scan; every other Shorts format is mix 0. Strict: no weekly-loop challenger, no early stop, no category verdicts moving the mix, no new formats (scripts/guard.py); only the owner changes the mix. Mix changed by the owner the same evening (mixNote).",
     "picks": "owner 2026-12-21 (evening, live YouTube demand check): per 14 Shorts: maps_through_time 5, what_if_world 4 ('every country' only), map_experiment 3, every_continent 1, flag_lookalikes 1 (the trial slot); every other format 0, the war group off. Replaces the morning's final mix.",
     "experiments": "off: no weekly-loop challenger, no new formats, no change to any format's mix, lanes, fame or rules (scripts/guard.py). Early stop is off for the kept formats (earlyStopOverride); only the owner changes the mix."
+  },
+  "shortsOff": {
+    "since": "2026-12-28",
+    "why": "owner 2026-12-28: Shorts stopped on The Why Atlas (dailyVideoTarget 0); the Shorts formats below stay only as a record and for a restart"
   }
 }

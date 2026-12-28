@@ -258,6 +258,12 @@ def long_rotation(root: Path = ROOT) -> list[str]:
     return [i for i in cfg.get("formats") or [] if isinstance(i, str) and i in live]
 
 
+def only_long(story: str | None, root: Path = ROOT) -> bool:
+    """Whether `story` is the one long format the channel makes (`longRotation` with a single live format; owner,
+    2026-12-28, The Why Atlas: "keep only 1 best category"): the never-twice-in-a-row rule can't hold for it."""
+    return bool(story) and long_rotation(root) == [story]
+
+
 def long_due(entries: list[dict], root: Path = ROOT, open_stories: set[str] | None = None) -> list[dict]:
     """Each rotating long format, the one told longest ago first: [{id, name, last_told, due, open_topic, why}]. A format
     told in the last len(rotation) - 1 long videos is not due. `open_stories`: the stories of the long feed's open topics
@@ -316,7 +322,9 @@ def long_stop(entries: list[dict], root: Path = ROOT, now=None) -> dict | None:
       under `minCtr` (3%) click-through kills its topic: Scout never proposes that format's same angle again
       (`killed_like`), and check-plan refuses it. Impressions and CTR are metrics/analytics.json's totals (ingest, from
       the Reporting API's reach report); a video whose reach report still hasn't arrived `reachGraceDays` after day 7
-      counts as 0 impressions (ingest leaves a video with none at null).
+      counts as 0 impressions (ingest leaves a video with none at null). With `minFacebookPlays` in `longStop` a video
+      with that many Facebook plays is never killed (owner, 2026-12-28: The Why Atlas is judged on Facebook, where its
+      border histories got 3-5K plays while YouTube showed them to nobody).
     - **Pause**: once the channel's first `first` (4) long videos made since `since` all have their 7-day views
       (metrics/videos.json `views7d`) and none reached `minViews7d` (2,000), long videos pause until the owner sets
       `override: true`."""
@@ -343,6 +351,8 @@ def long_stop(entries: list[dict], root: Path = ROOT, now=None) -> dict | None:
             continue
         if age < rule["days"]:
             continue
+        if (floor := _num(cfg.get("minFacebookPlays"))) and (_num(s.get("fbPlays")) or 0) >= floor:
+            continue    # Facebook's viewers wanted it
         imp, ctr = _num(r.get("impressions")), _num(r.get("ctr"))
         if imp is None and age >= rule["days"] + rule["reachGraceDays"]:
             imp = 0.0

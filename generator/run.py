@@ -264,6 +264,9 @@ def state(root: Path = ROOT, fmt: str = "short", since: str | None = None) -> di
             mode, why = "idle", f"all {want} {fmt} samples are made: waiting for the owner's review"
     elif settings["generationPaused"]:
         mode, why = "paused", "generation is paused in settings"
+    elif fmt == "short" and target <= 0:
+        # Shorts switched off, long videos go on (owner, 2026-12-28, The Why Atlas): no spare, trend or empty-slot run makes one
+        mode, why = "paused", "dailyVideoTarget is 0: Shorts are switched off in settings"
     elif fmt == "long":
         if per_week <= 0:
             mode, why = "paused", "longPerWeek is 0: long-form is switched off in settings"
@@ -508,8 +511,11 @@ def open_topics(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> l
     return sorted(out, key=lambda t: (not topics.is_urgent(t, today), topics.pin_of(t), -topics.score(t, today, ctx)))
 
 
-def _told_rules(story: str, entries: list[dict]) -> bool:
-    """variety's story rules refuse it now: told in the last video(s), or over the projection share."""
+def _told_rules(story: str, entries: list[dict], root: Path = ROOT, fmt: str = "short") -> bool:
+    """variety's story rules refuse it now: told in the last video(s), or over the projection share. A long format that is
+    the channel's only one is never refused for being told last (owner, 2026-12-28)."""
+    if fmt == "long" and formats.only_long(story, root):
+        return False
     return (story in [variety.story_of(e) for e in entries[-variety.STORY_WINDOW:]]
             or (story in variety.PROJECTION and bool(variety.story_problems(story, entries))))
 
@@ -526,7 +532,7 @@ def stories_now(topic: dict, entries: list[dict], root: Path = ROOT, fmt: str = 
             entries, history.ist_day(history.now().isoformat()), fmt, pack.load(root=root).get("homeCountry"))["local_allowed"]:
         return set()
     return {s for s in topic.get("stories") or []
-            if not _told_rules(s, entries) and formats.topic_open({**topic, "stories": [s]}, root, fmt)}
+            if not _told_rules(s, entries, root, fmt) and formats.topic_open({**topic, "stories": [s]}, root, fmt)}
 
 
 def open_short_stories(entries: list[dict], root: Path = ROOT, fmt: str = "short") -> set[str]:
@@ -572,7 +578,7 @@ def next_up(entries: list[dict], root: Path = ROOT, fmt: str = "short", n: int =
         if pick is None:
             if mixed and not order:      # every quota is full: any format with a share may take a new topic
                 order = [r["id"] for r in formats.due(entries, root, fmt) if r["mix"] and r["why"].startswith("told ")]
-            gap = {"after": len(picks), "formats": [s for s in order if not _told_rules(s, entries)] or order,
+            gap = {"after": len(picks), "formats": [s for s in order if not _told_rules(s, entries, root, fmt)] or order,
                    "not_categories": variety.blocked_categories(entries),
                    "why": f"after {len(picks)} more the feed has no topic that every rule lets through"}
             break
@@ -629,6 +635,8 @@ def check_plan(vid: str, root: Path = ROOT) -> list[str]:
         entries = history.of_format(history.load(root), fmt) + in_work(root, fmt, before=vid)
         enabled = enabled_templates(load_settings(root), fmt, root)
         problems = variety.check_plan(plan, entries, enabled)
+        if fmt == "long" and formats.only_long(plan.get("story"), root):   # its only long format repeats by design
+            problems = [p for p in problems if not (p.startswith("story ") and "was told in the last" in p)]
         problems += looks.palette_problems(plan.get("style"))
         problems += formats.check_plan(plan, root, fmt)
         problems += formats.mix_problems(plan, entries, root, fmt,

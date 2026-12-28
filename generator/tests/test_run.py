@@ -660,3 +660,10 @@ def test_shared_code_left_behind_lists_uncommitted_shared_code(tmp_path):
     (tmp_path / "remotion" / "src" / "videos" / "L-1").mkdir(parents=True)
     (tmp_path / "remotion" / "src" / "videos" / "L-1" / "Beat.tsx").write_text("export {}\n")
     assert R.shared_code_left_behind(tmp_path) == ["renderer/models/maths.py"]
+
+
+def test_no_shorts_a_day_pauses_shorts_even_with_empty_slots(root):
+    settings(root, dailyVideoTarget=0, uploadTimes=["00:37", "20:37"], longPerWeek=3)
+    assert run.state(root)["mode"] == "paused" and run.state(root)["to_make"] == 0
+    assert run.state(root, since="2026-12-28T00:00:00+00:00")["mode"] == "paused"
+    assert run.state(root, fmt="long")["mode"] == "video"      # long videos go on

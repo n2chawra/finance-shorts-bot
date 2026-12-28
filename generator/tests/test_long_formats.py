@@ -228,3 +228,26 @@ def test_a_table_format_topic_without_tables_is_blocked_so_the_rotation_steps_as
         assert topics.missing_tables({**bare, "tables": [shapes]}, "long", root)
     finally:
         FORMATS = saved
+
+
+# ---- one long format, judged on Facebook, no Shorts (owner, 2026-12-28, The Why Atlas) ----
+
+def test_the_only_long_format_is_always_due_and_may_follow_itself(root: Path) -> None:
+    put(root, longRotation={"formats": ["long_map_history"]})
+    es = [made(1, "long_map_history", 5), made(2, "long_map_history", 2)]
+    assert [r["due"] for r in formats.long_due(es, root)] == [True]
+    assert formats.only_long("long_map_history", root) and not formats.only_long("long_world_rule", root)
+    assert run._told_rules("long_map_history", es, root, "long") is False
+    assert run._told_rules("long_map_history", es, root, "short") is True
+    put(root, longRotation={"formats": ROT})      # several formats: never twice in a row, as before
+    assert run._told_rules("long_map_history", es, root, "long") is True
+
+
+def test_a_long_video_facebook_watched_is_never_killed(root: Path) -> None:
+    es = [made(1, "long_map_history", 12), made(2, "long_map_history", 12)]
+    metrics(root, [{"id": "L-1", "publishAt": pub(12), "fbPlays": 5277}, {"id": "L-2", "publishAt": pub(12), "fbPlays": 210}],
+            [{"id": i, "publishAt": pub(12), "impressions": 552, "ctr": 0.025} for i in ("L-1", "L-2")])
+    put(root, longStop={"since": "2026-12-01", "minFacebookPlays": 1000})
+    assert [k["video"] for k in formats.long_stop(es, root, NOW)["killed"]] == ["L-2"]
+    put(root, longStop={"since": "2026-12-01"})
+    assert len(formats.long_stop(es, root, NOW)["killed"]) == 2

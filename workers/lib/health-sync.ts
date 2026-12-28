@@ -46,6 +46,7 @@ export async function syncHealth(prisma: PrismaClient, root: string, now = new D
   for (const ch of channels) {
     const own = (ch.settings ?? {}) as Record<string, unknown>;
     const uploadTimes = (own.uploadTimes as string[] | undefined) ?? platform.uploadTimes;
+    const target = (own.dailyVideoTarget as number | undefined) ?? platform.dailyVideoTarget;
     const every = (own.shortEveryDays as number | undefined) ?? platform.shortEveryDays;
     const stats = await prisma.videoStat.findMany({ where: { day: { gte: since }, upload: { video: { channelId: ch.id, format: "short" } } }, select: { day: true, views: true, engagedViews: true } });
     const byWeek = new Map<string, Week>();
@@ -61,7 +62,7 @@ export async function syncHealth(prisma: PrismaClient, root: string, now = new D
     const h = health({
       channel: ch.id, name: ch.name, status: ch.status,
       queuedShorts: await prisma.video.count({ where: { channelId: ch.id, status: "queued", format: "short", deletedAt: null } }),
-      shortsPostedPerDay: uploadTimes.length / Math.max(1, every),
+      shortsPostedPerDay: target === 0 ? 0 : uploadTimes.length / Math.max(1, every),   // Shorts off: no buffer alarm
       weeks: [...byWeek.values()].sort((a, b) => a.week.localeCompare(b.week)),
       usageMinutes: minutes.get(ch.id) ?? 0, allUsageMinutes: all, critical,
       generationPaused: Boolean((own.generationPaused as boolean | undefined) ?? platform.generationPaused),
@@ -73,7 +74,7 @@ export async function syncHealth(prisma: PrismaClient, root: string, now = new D
     if (!h.notices.some((n) => n.key === `buffer:${ch.id}`)) await resolve(prisma, `buffer:${ch.id}`);
     // the stop rule: 1 Short a day until the owner answers (logged; never twice)
     let settings: Record<string, unknown> = { ...own };
-    if (h.dialDown && own.dailyVideoTarget !== 1 && !own.stopRuleAnsweredAt) {
+    if (h.dialDown && target > 1 && !own.stopRuleAnsweredAt) {
       logChange(root, ch.id, { what: "dailyVideoTarget", from: own.dailyVideoTarget ?? platform.dailyVideoTarget, to: 1, why: "stop rule: six weeks under 45% stayed to watch", by: "health" }, now);
       settings = { ...settings, dailyVideoTarget: 1 };
       out.push(`${ch.id}: stop rule, now 1 Short a day`);

@@ -3,8 +3,8 @@
     {
       "id": "geo-long-start",
       "kind": "idea",
-      "title": "Long videos start: 3 a week, 4-6 min, one of each long format in turn",
-      "detail": "Owner-approved 2026-12-08 (research/long-2026-12-08.md): long_elimination, long_world_rule and long_map_history (research/formats.json, format long) take turns (longRotation; state --format long shows long_formats_due). Settings: longPerWeek 3, 240-360 s, upload days Tue/Thu/Sat. Recipe: prompts/recipe.md 'Long videos'. Worked when the first week ships one of each with no gap.",
+      "title": "Long videos: 3 a week, 4-6 min, border histories only",
+      "detail": "Owner 2026-12-28: every long video is long_map_history (research/formats.json longRotation), 3 a week, 240-360 s, out Tue/Thu/Sat. Recipe: prompts/recipe.md \"How the borders got their shape\".",
       "where": "script",
       "route": "adopt",
       "priority": "high",
@@ -15,7 +15,7 @@
       "id": "geo-long-stop-rule",
       "kind": "idea",
       "title": "The long stop rule: no impressions means viewers don't want it",
-      "detail": "formats.json longStop (generator/formats.py long_stop): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic and angle (state long_stop.killed; check-plan refuses it; Scout never proposes the same format and angle again). If none of the first 4 long videos reaches 2,000 views at 7 days, state --format long says paused and writes one owner notification (notifications/studio.json, long-stop-paused). Scout reads long_stop every run and reports it under Feed health.",
+      "detail": "formats.json longStop (generator/formats.py long_stop): a long video under 1,000 impressions or 3% click-through at 7 days kills its topic and angle (state long_stop.killed; check-plan refuses it; Scout never proposes the same format and angle again). If none of the first 4 long videos reaches 2,000 views at 7 days, state --format long says paused and writes one owner notification (notifications/studio.json, long-stop-paused). Scout reads long_stop every run and reports it under Feed health. Since 2026-12-28 a long video with 1,000+ Facebook plays is never killed (longStop.minFacebookPlays).",
       "where": "script",
       "route": "adopt",
       "priority": "high",
@@ -31,7 +31,8 @@
       "route": "template",
       "priority": "normal",
       "found": "2026-12-08",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-cartogram",
@@ -42,7 +43,8 @@
       "route": "template",
       "priority": "normal",
       "found": "2026-12-08",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-map-history-true",
@@ -77,9 +79,9 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-11",
-      "status": "done",
+      "status": "open",
       "done": "2026-12-24",
-      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
+      "result": "Reopened 2026-12-28: border histories are the only long format again (owner)."
     },
     {
       "id": "geo-long-heritage-sized-by",
@@ -90,7 +92,8 @@
       "route": "owner",
       "priority": "normal",
       "found": "2026-12-11",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-name-every-area",
@@ -101,9 +104,9 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-14",
-      "status": "done",
+      "status": "open",
       "done": "2026-12-24",
-      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
+      "result": "Reopened 2026-12-28: border histories are the only long format again (owner)."
     },
     {
       "id": "geo-long-no-placeholder-shapes",
@@ -114,9 +117,9 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-12-14",
-      "status": "done",
+      "status": "open",
       "done": "2026-12-24",
-      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
+      "result": "Reopened 2026-12-28: border histories are the only long format again (owner)."
     },
     {
       "id": "geo-long-close-every-15s",
@@ -150,9 +153,9 @@
       "route": "experiment",
       "priority": "high",
       "found": "2026-12-17",
-      "status": "done",
+      "status": "open",
       "done": "2026-12-24",
-      "result": "Closed without building: the owner dropped long_map_history on 2026-12-21, so no new long video uses this."
+      "result": "Reopened 2026-12-28: border histories are the only long format again (owner)."
     },
     {
       "id": "geo-long-sized-by-phrase",
@@ -163,7 +166,8 @@
       "route": "adopt",
       "priority": "normal",
       "found": "2026-12-17",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-series-cadence",
@@ -218,7 +222,8 @@
       "route": "experiment",
       "priority": "normal",
       "found": "2026-12-21",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-elimination-waiting",
@@ -273,7 +278,8 @@
       "route": "template",
       "priority": "normal",
       "found": "2026-12-24",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-length-vs-family",
@@ -306,7 +312,8 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-28",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-running-ranking",
@@ -317,7 +324,8 @@
       "route": "experiment",
       "priority": "normal",
       "found": "2026-12-28",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-owid-tables",
@@ -339,7 +347,8 @@
       "route": "template",
       "priority": "normal",
       "found": "2026-12-28",
-      "status": "open"
+      "status": "done",
+      "result": "Closed 2026-12-28: the owner dropped elimination and world-rule long videos."
     },
     {
       "id": "geo-long-source-line-in-svg",
