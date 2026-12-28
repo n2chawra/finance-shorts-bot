@@ -34,6 +34,10 @@ export function loadConfig(root: string): FbConfig {
 export const CATCH_UP_MS = 3 * 3_600_000;
 /** A Facebook-only channel's one Reel a day may be up to this late: the spare run (09:07) makes a missing one before noon. */
 export const FB_ONLY_CATCH_UP_MS = 13 * 3_600_000;
+/** How late a slot may be filled. The 13 h are for a Page with one Reel a day: with two, last night's empty slot took the new
+ * run's first video at 01:30, the next slot the second, and every evening after that was empty again (How Your House
+ * Works, 27 and 28 Dec 2026). There the video simply waits for the next slot. */
+export const catchUpOf = (times: string[], facebookOnly: boolean): number => (facebookOnly && times.length < 2 ? FB_ONLY_CATCH_UP_MS : CATCH_UP_MS);
 /** Facebook takes Reels of 3 to 90 seconds. */
 export const MAX_REEL_SEC = 90;
 export const MAX_TRIES = 3;

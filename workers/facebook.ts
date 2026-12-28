@@ -4,7 +4,7 @@
  * (.github/workflows/facebook.yml); a slot that passed in the last 3 hours without a post is filled.
  *
  * A Facebook-only channel (settings.facebookOnly; owner, 2026-12-24) takes its slot's Short from its queue in order, however
- * old, up to 13 h late; a posted one becomes `published`. One that failed 3 times is set aside with a notification.
+ * old, up to 13 h late (3 h on a Page with two or more slots, lib/facebook.ts catchUpOf); a posted one becomes `published`. One that failed 3 times is set aside with a notification.
  *
  * Posted Reels are recorded in the video's style (`style.facebook`), so no table is needed. The page's own
  * Reels aren't checked (owner, 2026-12-14).
@@ -27,7 +27,7 @@ import { channelSettings } from "./lib/channel-auth.ts";
 import { disclaimerOf as packDisclaimer, facebookOnlyChannels } from "./lib/channels.ts";
 import { newPrisma } from "./lib/db.ts";
 import {
-  FB_ONLY_CATCH_UP_MS, MAX_REEL_SEC, MAX_TRIES, reelCaption, dueSlots, fbOf, graph, isPageFault, isPosted, loadConfig, mark, markPublished, pageCaption,
+  catchUpOf, MAX_REEL_SEC, MAX_TRIES, reelCaption, dueSlots, fbOf, graph, isPageFault, isPosted, loadConfig, mark, markPublished, pageCaption,
   postReel, reelStatus, setAside,
   type FbConfig, type FbPage, type FbStyle,
 } from "./lib/facebook.ts";
@@ -142,7 +142,7 @@ async function main(): Promise<void> {
         continue;
       }
       // the clock first: with no slot due the database isn't opened at all (egress, 2026-12-22)
-      const slots = dueSlots(page.times, now, facebookOnly.has(slug) ? FB_ONLY_CATCH_UP_MS : undefined), key = `facebook:${slug}`;
+      const slots = dueSlots(page.times, now, catchUpOf(page.times, facebookOnly.has(slug))), key = `facebook:${slug}`;
       if (!slots.length && !postNow && !ids.length) { console.log("No slot due."); continue; }
       // `taken`: a slot is taken by any Short posted in it, however old the Short (not only recentShorts); `alert`: a
       // notification that resolve() below would close, asked now so a run doesn't reconnect for it after the posting

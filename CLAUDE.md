@@ -284,8 +284,8 @@ US Pacific day (`FacebookPageDay`, 90 days back on the first reading), where its
 reading with a week-earlier count; none under about 100 followers) and each Reel's views by followers and by others (`workers/lib/facebook-page.ts`).
 Facebook refuses viewers' country, age, gender and traffic source; `facebook-probe.yml` with `audience` ticked asks again.
 
-**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
-stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
+**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, 2 Shorts a day since 2026-12-28, 07:00 and 20:00 IST, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
+stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late; 3 h on a Page with two slots, so a new video never fills last evening's slot at night)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.
 
 **The Why Atlas makes no Shorts** (owner, 2026-12-28): `dailyVideoTarget` 0 pauses a channel's Shorts (`generator/run.py`), its Shorts and
