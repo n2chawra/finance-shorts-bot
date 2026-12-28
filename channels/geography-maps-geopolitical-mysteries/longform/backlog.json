@@ -345,7 +345,7 @@
       "id": "geo-long-source-line-in-svg",
       "kind": "bug",
       "title": "SourceLine inside Stage never draws: the 'Data: ...' line was missing",
-      "detail": "Found by the fact review of L-20261228-11. flat/kit.tsx SourceLine is an HTML div; Stage draws its children inside an <svg>, so <Stage>...<SourceLine/></Stage> shows nothing and no check notices. Fixed in this video (drawn as a sibling after Stage). L-20261225-11 (World.tsx) places it the same way and carries facts, so its source line is most likely missing on the published video; L-20261224-11 has the same code but no facts. Improver: make SourceLine work inside an SVG (or make Stage lift it out), and add a check that the beat showsSource picks really shows the line (the layout probe can see its text). Worked if: a video whose source line is not visible fails its stills.",
+      "detail": "Found by the fact review of L-20261228-11. flat/kit.tsx SourceLine is an HTML div; Stage draws its children inside an <svg>, so <Stage>...<SourceLine/></Stage> shows nothing and no check notices. Fixed in this video (drawn as a sibling after Stage). L-20261225-11 (World.tsx) places it the same way and carries facts, and drawing its frames confirmed the line is missing (the video looked still unpublished on 28 Dec); L-20261224-11 has the same code but no facts. Improver: make SourceLine work inside an SVG (or make Stage lift it out), and add a check that the beat showsSource picks really shows the line (the layout probe can see its text). Worked if: a video whose source line is not visible fails its stills.",
       "where": "scene",
       "route": "adopt",
       "priority": "high",

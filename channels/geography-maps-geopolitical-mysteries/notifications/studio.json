@@ -1,6 +1,13 @@
 {
   "notifications": [
     {
+      "key": "source-line-l-20261225-11",
+      "severity": "warning",
+      "title": "L-20261225-11 has no 'Data: ...' line on screen",
+      "detail": "A code bug kept the source line from drawing in 'The World If Every Country Was Sized By Its Land Borders' (confirmed by drawing its frames). The rule asks for it wherever a sourced figure is shown. Its description does name the CIA World Factbook. The metrics show no publish time for it, so it looks still queued.",
+      "fix": "1. To let it go out as it is, do nothing: the source is in the description. 2. To hold it, open L-20261225-11 on the dashboard before its slot and move it back in the queue or mark it stale. L-20261228-11 is ready and has the line."
+    },
+    {
       "key": "allow-cia-youtube",
       "severity": "info",
       "title": "Allow YouTube's hosts for thumbnail references",
