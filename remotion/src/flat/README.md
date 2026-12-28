@@ -379,3 +379,25 @@ band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.
 | `PoolHole` | the cavity in the soil the shell sits in, with groundwater in it from a y (`water`) |
 | `PoolCut` | the shell cut open: concrete with its stones and rebar dots, shaded plaster, water that darkens with depth, `crack` 0..1 a crack from the deep-end floor up the slope, tile band, coping, a ladder, the water inside (`water` 0..1, rippling), the one-way relief valve in the deep-end floor (`valve` 0..1 open, `inflow` bubbles, `stuck` jammed, `glowValve`), lifted `lift` px and rocked `tilt` degrees |
 | `Rowboat` | a rowboat bobbing on a strip of lake (the floating comparison) |
+
+## `frame.tsx` (a wood-frame wall and house, 2026-12-29, v-20261229-91, How Your House Works)
+
+| Piece | What it draws |
+|---|---|
+| `StudWall` | one stud wall in section from the room side: bottom plate, doubled top plate, `n` studs with grain; `rack` px racks it into a parallelogram (wind), `bend` 0..1 the corner nails bending; `sheath` 0..1 plywood sheets laid from the left (seams, grain, a maker stamp), `nails` 0..1 nail heads down each covered stud, `brace` 0..1 the sheet's two taut diagonals; `drywall` 0..1 the drywall on the room side, curling off from the top as it falls; `insul` 0..1 pink batts in the bays, `wire` 0..1 a cable through holes in the studs to an outlet box; `lit` 0..1 a light sweeping the studs |
+| `FrameHouse` | a two-story house as its bare frame on slab and footing: stud walls with window and door openings (headers, sills), the second floor's joists, rafters to a ridge; `rise` 0..1 builds it from the slab up, `skin` 0..1 plywood sheathing from the bottom up, `finish` 0..1 siding and shingles, `rack` px the walls lean, `lit` a light sweep, `glow` the whole frame lit as one box |
+| `WindStreaks` | wind streaks blowing in from the left over an area, `k` strength, moving with `t` |
+| `SlantGauge` | a dial whose needle swings with `k` (-1..1), red past `limit`, its `label` on the plate |
+
+## `power.tsx` (power from the pole to the lamp, 2026-12-29, v-20261229-92, How Your House Works)
+
+| Piece | What it draws |
+|---|---|
+| `Wire`, `wirePoint`, `Pulse` | a sagging wire between two points (`glow` lights it with current moving along); a point at `p` along it; a glowing yellow pulse |
+| `PowerPole`, `poleGeo` | a wooden distribution pole: grain, crossarm, insulators, three top wires off both sides (`live`), the transformer can on its bracket with its lead from a top wire and its bushing (`hum`); `poleGeo` gives the top, the wires, the can's box, its tap and the drop wire's start |
+| `TransformerCut` | the can cut open, big: oil, the iron core as a square ring of stacked sheets, the big coil of many thin turns and the small coil of few thick ones on its two legs with a gap between (`gap` darkens it), `primary`/`secondary` current running round each, `magnet` the iron lit blue with rings throbbing out of it (`reach`) |
+| `Meter` | the electric meter on the siding: dome, dials, its turning disc (`spin`) |
+| `BreakerPanel` | a breaker panel, door open: two bus bars (`live`), rows of breakers and cables leaving the top that light as `fan` 0..1 goes up, `door` shuts it |
+| `WallSwitch` | a wall switch, toggle `on` 0..1; `cut` shows the contact inside swinging shut with a spark |
+| `CeilingLamp` | a ceiling lamp on its cord, `on` 0..1 lights the room |
+| `WireCut`, `wireDot` | a copper wire cut open lengthwise: jacket, copper, a grid of round electrons each rocking `amp` px about its own spot, `wave` 0..1 the push's bright front along it (`waveK`), `ring` one dot ringed, `pin` a pin on its spot, `lit` the copper warmed; `wireDot` gives a dot's position |
