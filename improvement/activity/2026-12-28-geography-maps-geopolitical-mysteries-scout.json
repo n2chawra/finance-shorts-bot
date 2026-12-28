@@ -1,0 +1,51 @@
+{
+  "agent": "scout",
+  "day": "2026-12-28",
+  "startedAt": "2026-12-28T05:11:19Z",
+  "finishedAt": "2026-12-28T05:16:21Z",
+  "summary": "Added two long-video topics for the geography channel (the world sized by CO2 per person, and an elimination by median age), so the next five long videos are covered instead of three. Studied how our sized-by videos show change on the map.",
+  "decision": "acted",
+  "why": "The feed ran out of world-rule topics after 3 more videos. Sized-by longs still pull views (5 of 5 new ones past 10K); elimination holds narrowly (5 of 9).",
+  "findings": [
+    {
+      "title": "Our best click-through on a long video",
+      "detail": "'What If Every Country Was Sized By Its Highest Mountain?' got 6.1% on 2,367 impressions."
+    },
+    {
+      "title": "The resized map resets between shots",
+      "detail": "In our last two sized-by longs most continent shots go back to the normal map, so the new world never builds up. Sent to Studio as a high-priority fix."
+    },
+    {
+      "title": "Elimination videos are weakening",
+      "detail": "5 of 9 new ones in the niche passed 10K views, against 5 of 7 a week ago. Still over half."
+    },
+    {
+      "title": "The coastline topic is crowded",
+      "detail": "10 copies in 7 days with a median of 13 views. It stays in the feed but ranks last."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Topic 2026-12-28-sized-by-co2-per-person",
+      "detail": "190 countries, 2025 values from the Global Carbon Budget; usable now, score 7.35.",
+      "branch": "agent/scout/2026-12-28/geography-maps-geopolitical-mysteries"
+    },
+    {
+      "title": "Topic 2026-12-28-too-young-deleted",
+      "detail": "192 countries, 2025 estimates from the Factbook; usable now, score 7.25.",
+      "branch": "agent/scout/2026-12-28/geography-maps-geopolitical-mysteries"
+    },
+    {
+      "title": "4 backlog items added, 1 updated",
+      "detail": "One fix for Studio, one experiment, two template items; the title-phrase item now has its result.",
+      "branch": "agent/scout/2026-12-28/geography-maps-geopolitical-mysteries"
+    }
+  ],
+  "nextCheck": "2026-12-31",
+  "links": [
+    {
+      "label": "Report",
+      "url": "channels/geography-maps-geopolitical-mysteries/longform/2026-12-28.md"
+    }
+  ]
+}
