@@ -158,7 +158,7 @@
       "id": "geo-long-sized-by-phrase",
       "kind": "craft",
       "title": "World-rule titles use the exact phrase 'What If Every Country Was Sized By Its ___?'",
-      "detail": "All four sized-by hits in market 2026-12-15 use this phrase word for word (Zoom On World 293K, GeoJD 137K and 27.7K, Resized World 37K on 183 subs). Our airports long used 'Countries Sized by Their Airports: The World Map Redrawn'. Studio: keep the exact phrase at the start of every long_world_rule title (the coastline and highest-mountain topics already do). Worked if the next world-rule long passes 1,000 impressions and 3% click-through at 7 days.",
+      "detail": "All four sized-by hits in market 2026-12-15 use this phrase word for word (Zoom On World 293K, GeoJD 137K and 27.7K, Resized World 37K on 183 subs). Our airports long used 'Countries Sized by Their Airports: The World Map Redrawn'. Studio: keep the exact phrase at the start of every long_world_rule title (the coastline and highest-mountain topics already do). Worked if the next world-rule long passes 1,000 impressions and 3% click-through at 7 days. UPDATE 2026-12-28: it worked. L-20261221-11, the first with the exact phrase, got 2,367 impressions and 6.1% click-through, the best click-through of our longs (airports: 590 and 4.1%). Limit found today: the 60-day duplicate rule compares topic titles, so a second feed topic with the phrase reads as a repeat of it (0.64 against a limit of 0.6). Scout gives the feed topic a different title; Studio may still use the phrase as the YouTube title where check-plan accepts it (the same title shape not within 3 longs).",
       "where": "script",
       "route": "adopt",
       "priority": "normal",
@@ -295,6 +295,50 @@
       "route": "adopt",
       "priority": "high",
       "found": "2026-12-25",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-map-keeps-its-state",
+      "kind": "craft",
+      "title": "Sized-by longs: the resized map must build up, not reset to the normal map in every shot",
+      "detail": "Seen on the contact sheets of L-20261221-11 (highest mountain) and L-20261225-11 (land borders): the resized world is shown at the start, the recaps and the end, but most continent shots go back to the ordinary map in ordinary colours with only the named country changed (L-20261221-11 at 50-75 s, 105-140 s, 190-225 s). The narration says Kazakhstan, Mongolia and India shrink, yet everything around them is normal size, so the viewer never watches the new world form. Change (Studio, long_world_rule): one map state for the whole video. A country resized in one shot stays resized in every later map shot; untouched continents stay normal until their chapter; the real outline stays as a thin ghost under each resized country. Resize one country or one named group at a time, on its spoken word, and hold the camera still while it changes (research on animated maps finds viewers often miss changes between scenes). Worked if, on the next sized-by long's contact sheet, every map frame after a chapter still shows that chapter's result, and 'held after the hook' beats L-20261221-11's 0.119.",
+      "where": "script",
+      "route": "adopt",
+      "priority": "high",
+      "found": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-running-ranking",
+      "kind": "idea",
+      "title": "A small running top three for sized-by longs",
+      "detail": "Elimination longs carry a survivor counter that changes all video; sized-by longs have only the chapter dots, so nothing on screen changes with the story between map shots. Try a small sign with the three biggest countries so far (flag, name, value from the table), reordered when a new one passes. Must stay at the long format's minimum text size and off during close shots. Judge it on one long against L-20261221-11 (held after the hook 0.119).",
+      "where": "scene",
+      "route": "experiment",
+      "priority": "normal",
+      "found": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-owid-tables",
+      "kind": "idea",
+      "title": "Let the table filler read Our World in Data's GitHub files",
+      "detail": "api.worldbank.org, eia.gov and unctadstat.unctad.org are blocked here, but raw.githubusercontent.com/owid/co2-data and /owid/energy-data can be read and are fresher than the Factbook: CO2 2025 for 190 UN members we draw (used today), electricity generation 2024 for 196 countries and territories (2025 only 90 so far), nuclear electricity 2025 for 81. CC BY, credit the original source. Add an `owid` field type to generator/factbook.py's fill command (column, year, name mapping, UN members only) so Scout stops mapping names by hand. The co2-data repository was archived on 2026-12-15 (the dataset moved to their website), so its numbers stop at the 2026 budget. Worked when a topic naming an owid column fills itself.",
+      "where": "template",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "geo-long-ships-oil-held",
+      "kind": "idea",
+      "title": "Topics held: the world sized by merchant ships, and by oil pumped",
+      "detail": "Ships by flag is a great map (Factbook 2023: Panama 8,174 and the Marshall Islands 4,180 against the United States' 3,533), and oil pumped is another (Norway above Venezuela), but both Factbook fields are 2023 counts and newer releases exist that this environment can't open (UNCTAD, EIA). Oil reserves is out: the Factbook has no value for Guyana. Railways is out: its values run from 2008 to 2021 and the UAE is missing. Add ships or oil when a current per-country table can be read.",
+      "where": "topics",
+      "route": "template",
+      "priority": "normal",
+      "found": "2026-12-28",
       "status": "open"
     }
   ]
