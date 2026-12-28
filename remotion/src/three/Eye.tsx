@@ -336,6 +336,8 @@ const M = {
   haze: mc("haze", () => fin(new THREE.MeshBasicMaterial({ color: "#c3d3dd", transparent: true, opacity: 0.035, depthWrite: false, side: DS }))),
   fluid: (o: number) => mc(`fluid|${o}`, () => fin(new THREE.MeshBasicMaterial({ color: "#b5dcee", transparent: true, opacity: o, depthWrite: false }))),
   hyaloid: (o: number) => mc(`hyal|${o}`, () => fin(new THREE.MeshPhysicalMaterial({ color: "#eef3f5", vertexColors: true, transparent: true, opacity: o, roughness: 0.22, metalness: 0, clearcoat: 1, side: DS, depthWrite: false }))),
+  /** a strand inked darker for a phone (`ink` 0..1, 0 is `strand`) */
+  strandInk: (o: number, ink: number) => mc(`stri|${o}|${ink}`, () => fin(new THREE.MeshPhysicalMaterial({ color: new THREE.Color(EYEC.strand).lerp(new THREE.Color("#2e3336"), ink), transparent: true, opacity: o, roughness: 0.38, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.2, side: DS }))),
   strand: (o: number) => mc(`str|${o}`, () => fin(new THREE.MeshPhysicalMaterial({ color: EYEC.strand, transparent: true, opacity: o, roughness: 0.38, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.2, side: DS }))),
   knot: (o: number) => mc(`knot|${o}`, () => fin(new THREE.MeshPhysicalMaterial({ color: "#7b8488", transparent: true, opacity: o, roughness: 0.42, metalness: 0, clearcoat: 0.7, side: DS }))),
   shadow: (o: number) => mc(`shd|${o}`, () => fin(new THREE.MeshBasicMaterial({ color: EYEC.shadow, vertexColors: true, transparent: true, opacity: o, depthWrite: false, side: DS }))),
@@ -481,9 +483,13 @@ export type EyeCutProps = Group & {
   /** 0..1 the retina glows (at risk) */
   lit?: number;
   hit?: number | number[];
+  /** 0..1 (default 0, unchanged) strands drawn darker and more solid, their shadows darker: readable on a phone */
+  ink?: number;
 };
 
-export const EyeCut: React.FC<EyeCutProps> = ({ f = 0, strands = 0, drift = 0, slosh = 0, light = 0, shadow = 0, detach = 0, turn = 0, lit = 0, hit, ...g }) => {
+export const EyeCut: React.FC<EyeCutProps> = ({ f = 0, strands = 0, drift = 0, slosh = 0, light = 0, shadow = 0, detach = 0, turn = 0, lit = 0, hit, ink = 0, ...g }) => {
+  const ik = q(ink, 4);
+  const sm = (o: number) => (ik > 0 ? M.strandInk(q(Math.min(1, o * (1 + 0.4 * ik)), 10), ik) : M.strand(q(o, 10)));
   const hk = hitK(f, hit);
   const litR = q(c01(lit + 0.6 * hk), 10);
   const det = q(detach, 10);
@@ -735,10 +741,10 @@ export const EyeCut: React.FC<EyeCutProps> = ({ f = 0, strands = 0, drift = 0, s
         {/* ---------- floaters, shadows, light, gel */}
         {floaters.map((fl) => fl && (
           <group key={`fl${fl.i}`}>
-            {fl.blots.map((b, k) => <mesh key={`b${k}`} position={b.p} quaternion={faceIn(b.d)} scale={b.s} geometry={softDisc()} material={M.shadow(b.o)} renderOrder={1} />)}
+            {fl.blots.map((b, k) => <mesh key={`b${k}`} position={b.p} quaternion={faceIn(b.d)} scale={b.s} geometry={softDisc()} material={M.shadow(ik > 0 ? q(Math.min(1, b.o * (1 + 0.6 * ik)), 20) : b.o)} renderOrder={1} />)}
             <group position={fl.o.c} rotation-z={fl.o.rot}>
-              <mesh geometry={fl.main} material={M.strand(q(0.72 * fl.vis, 10))} renderOrder={2} />
-              {fl.br.map((geo, k) => <mesh key={k} geometry={geo} material={M.strand(q(0.7 * fl.vis, 10))} renderOrder={2} />)}
+              <mesh geometry={fl.main} material={sm(0.72 * fl.vis)} renderOrder={2} />
+              {fl.br.map((geo, k) => <mesh key={k} geometry={geo} material={sm(0.7 * fl.vis)} renderOrder={2} />)}
               <mesh position={fl.s.knot} scale={[fl.s.knotR * 1.4, fl.s.knotR, fl.s.knotR]} geometry={fl.knotG} material={M.knot(q(0.6 * fl.vis, 10))} renderOrder={2} />
             </group>
           </group>
