@@ -1,0 +1,257 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:03:53.281650+00:00",
+    "finishedAt": "2026-12-28T20:03:53.281650+00:00",
+    "notes": [
+      "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign --video <id> --story why_houses_do_this`)",
+      "note: topic fit: facets.legend missing"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:03:57.571066+00:00",
+    "finishedAt": "2026-12-28T20:03:57.571066+00:00",
+    "notes": [
+      "Plan passes the variety rules.",
+      "note: topic fit: facets.legend missing"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:06:47.810145+00:00",
+    "finishedAt": "2026-12-28T20:06:47.810145+00:00",
+    "notes": [
+      "voice.x contains a typed number; use a placeholder: 'Yet of the new houses their owners built in 2025, {fact1} were framed in wood, and only {fact2} in concrete.'",
+      "the hook's first sentence names no famous person or company and no figure (got 'Your walls are hollow, and behind the drywall stands a skeleton of sticks.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+      "note: 1 questions in about 62 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:07:08.291998+00:00",
+    "finishedAt": "2026-12-28T20:07:08.291998+00:00",
+    "notes": [
+      "beat 'hook'.params.things[2] contains a typed number; use a placeholder: '2x4 studs'"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:07:14.639125+00:00",
+    "finishedAt": "2026-12-28T20:07:14.639125+00:00",
+    "notes": [
+      "beat 'promise': params.camera key at 'Not' is not one of this beat's events"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:07:19.535564+00:00",
+    "finishedAt": "2026-12-28T20:07:19.535564+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:09:13.597248+00:00",
+    "finishedAt": "2026-12-28T20:09:13.597248+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+      "warning: beat 'payoff' runs 6.9 s with 3.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:09:23.899795+00:00",
+    "finishedAt": "2026-12-28T20:09:23.899795+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:09:32.474170+00:00",
+    "finishedAt": "2026-12-28T20:09:32.474170+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:09:50.060825+00:00",
+    "finishedAt": "2026-12-28T20:09:50.060825+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:10:28.838054+00:00",
+    "finishedAt": "2026-12-28T20:10:28.838054+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:10:29.859627+00:00",
+    "finishedAt": "2026-12-28T20:10:29.859627+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:12:02.003235+00:00",
+    "finishedAt": "2026-12-28T20:12:02.003235+00:00",
+    "notes": [
+      "Census CHARS 2025 highlights page opened: '96% of owner-built homes had wood framing and 2% ... concrete framing' (2025 completions, latest edition) matches fact1/fact2 and the payoff's 'owners built for themselves last year'; mechanics (studs between plates carry the roof, unbraced frame racks, nailed structural sheathing braces the wall) correct; 'not settled' line and brick better vs fire and rot fair; verify items met (no unsourced reasons, no cost or code claims); no instructions or safety issues; disclaimer ends description. Notes: title asks 'why' but the video shows how a wood frame is strong rather than why builders choose it; sheathing is often OSB rather than plywood; 'American walls' is a broad generalisation."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:15:41.069193+00:00",
+    "finishedAt": "2026-12-28T20:15:41.069193+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:18:38.309004+00:00",
+    "finishedAt": "2026-12-28T20:18:38.309004+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:20:38.592485+00:00",
+    "finishedAt": "2026-12-28T20:20:38.592485+00:00",
+    "notes": [
+      "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-28T20:22:37.946729+00:00",
+    "finishedAt": "2026-12-28T20:26:08.094786+00:00",
+    "notes": [
+      "fingerprint: b11c991614a14de0.8965def277132ef0",
+      "text 'LEAN' at 5.3 s is 40.7 px, below the 44 px minimum",
+      "text 'LEAN' at 27.1 s runs outside the frame",
+      "text 'EMPTY' at 35.9 s is 34 px, below the 44 px minimum",
+      "note: the promise starts at 11.2 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the first figure appears at 41.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T20:26:47.804035+00:00",
+    "finishedAt": "2026-12-28T20:29:58.918651+00:00",
+    "notes": [
+      "fingerprint: b11c991614a14de0.486b156e8eb73bb5",
+      "57 s, paper/lofi (preview only)",
+      "note: the promise starts at 11.2 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the first figure appears at 41.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:12:58.062671+00:00",
+    "finishedAt": "2026-12-28T21:12:58.062671+00:00",
+    "notes": [
+      "Six rounds, mean 5.1 to 6.65: real cut-open house with roof and bedroom, crafted fist knock, drywall tips off, roof load down the studs, builder swings sheets on, nail gun walks the studs, storm in the window, tree bends in the gust. Still under 7.5; the kit lacks a rigged arm/hand for close actions and a perspective drywall tip."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:13:42.680462+00:00",
+    "finishedAt": "2026-12-28T21:16:32.193567+00:00",
+    "notes": [
+      "fingerprint: b11c991614a14de0.25bd9425b78ddde8",
+      "57 s, paper/lofi (preview only)",
+      "note: the promise starts at 11.2 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the first figure appears at 41.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-28T21:18:59.577090+00:00",
+    "finishedAt": "2026-12-28T21:18:59.577090+00:00",
+    "notes": [
+      "[scene] Payoff.tsx (beat payoff, 41.9-49.8 s): the 'Data: US Census Bureau · Dec 2025' source line never shows. <SourceLine p={p} /> is an HTML div placed inside <Stage>, whose children go into an <svg>, so it is not drawn (checked on rendered frames 1300, 1400, 1480). The 96% and 2% sourced facts are on screen with no source: a hard rule. Move <SourceLine p={p} /> out of the svg (e.g. wrap Stage and SourceLine in an AbsoluteFill/fragment) and check it is clear of the CONCRETE board.",
+      "[scene] Hook.tsx (beat hook, frame 0 to ~2 s): frame 0 is a plain white drywall wall with a fist, nothing odd on it. It shows neither story.json first_ten.frame0 (drywall already peeling off the biggest wall to bare wooden studs, the slant gauge tipping) nor a flash-forward of flash_from 'gust'. The studs only start to show at ~2.2 s and the gap is a thin strip until beat 2. Frame 0 must already show the wall opening onto its sticks, big.",
+      "[scene] Hook/Skeleton/Lean (0-6 s): first_ten.on_screen (the slant gauge on the bare frame in its red zone and a ? on the empty outside face) is not visible by 6 s: the gauge is a small LEAN sign on the upper floor, out of the red until ~9 s, and the ? first appears in beat promise at ~14 s.",
+      "[minor] 41.9-43.6 s payoff: the top two thirds are empty sky with three people standing on a bare street until the houses rise.",
+      "[minor] 47-49 s payoff: the CONCRETE board's post runs down through the concrete house and its white highlight box.",
+      "[minor] the animator's scores look fair against the strips (6.5-7, no big motion problem hidden); strips flag camera jumps at skeleton 1.77 s, lean 3.4 s, promise 2.47 s."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:21:54.298174+00:00",
+    "finishedAt": "2026-12-28T21:24:34.785521+00:00",
+    "notes": [
+      "fingerprint: b11c991614a14de0.c885566ea240dbb8",
+      "57 s, paper/lofi (preview only)",
+      "note: the promise starts at 11.2 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the first figure appears at 41.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:25:34.754522+00:00",
+    "finishedAt": "2026-12-28T21:25:34.754522+00:00",
+    "notes": [
+      "Re-check: source line 'Data: US Census Bureau · Dec 2025' now draws on the payoff; frame 0 opens on the torn drywall with bare studs, a ? on the gap and the gauge tipping, the ? holds through promise and the gauge reaches red in lean; layout/craft clean, 57 s, audio on target.",
+      "[minor] 2.8-3.0 s (skeleton 0.27-0.5 s): the wall flashes back to full white drywall over the studs for about a quarter second before the sheet falls.",
+      "[minor] 10 s lean: the ? sign sits on the shove arrow's head.",
+      "[minor] 57 s loop: the last frame is the plain uncut wall, while frame 0 now shows studs and a ?, so the loop back is not seamless; story.json flash_from still names gust though frame 0 is the hook's own picture.",
+      "[minor] 41.9-43.6 s payoff: top two thirds empty sky until the houses rise; 47-49 s the CONCRETE board post runs through the concrete house.",
+      "fingerprint: b11c991614a14de0.c885566ea240dbb8"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:25:50.381362+00:00",
+    "finishedAt": "2026-12-28T21:30:20.889763+00:00",
+    "notes": [
+      "57 s, paper/lofi, peak -1.0 dB, mean -17.4 dB",
+      "note: the promise starts at 11.2 s; by 6 s, or viewers leave before they know why to stay",
+      "note: the first figure appears at 41.9 s; one by 9 s"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-28T21:33:18.471314+00:00",
+    "finishedAt": "2026-12-28T21:33:18.471314+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

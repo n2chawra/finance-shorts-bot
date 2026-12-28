@@ -1,0 +1,1042 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 38117,
+ "story": "why_houses_do_this",
+ "shape": "the-dive",
+ "currency": "USD",
+ "style": {
+  "palette": "paper",
+  "genre": "lofi",
+  "key": "C",
+  "bpm": 90,
+  "look": {
+   "stage": "studio",
+   "header": "ribbon",
+   "holder": "sign",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "myth",
+ "cta": "Is your house wood behind the drywall?",
+ "feed_id": "2026-12-28-wood-houses",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Percent of owner-built single-family homes completed in 2025 that had wood framing",
+   "value": 96,
+   "unit": "percent",
+   "as_of": "2025-12-31",
+   "source": "US Census Bureau",
+   "url": "https://www.census.gov/construction/chars/highlights.html"
+  },
+  {
+   "label": "Percent of owner-built single-family homes completed in 2025 that had concrete framing",
+   "value": 2,
+   "unit": "percent",
+   "as_of": "2025-12-31",
+   "source": "US Census Bureau",
+   "url": "https://www.census.gov/construction/chars/highlights.html"
+  }
+ ],
+ "maths": [],
+ "share": "So when your brother calls your house cardboard, that hollow knock is a braced box.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "lean",
+  "sec": 2.5,
+  "words": "Your wall is *sticks*",
+  "tag": "Wood frame",
+  "angle": "shock",
+  "references": [
+   {
+    "id": "fjwQpGVCvSM",
+    "views": 13017652,
+    "what": "a house's bare wood frame with the question why Americans build with wood"
+   }
+  ],
+  "pattern": "the reference shows a bare frame house; ours shows one wall stripped to its studs and folding in the wind"
+ },
+ "studied_skip": "the channel has no studied rules yet",
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "American walls are hollow:",
+   "events": {
+    "american": {
+     "word": "American"
+    },
+    "hollow": {
+     "word": "hollow"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "hollow",
+      "size": "close",
+      "on": "drywall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "american",
+      "what": "a hand knocks on the living-room wall, sound rings spreading"
+     },
+     {
+      "at": "hollow",
+      "what": "the drywall panel starts peeling away from the wall",
+      "acts": true
+     }
+    ],
+    "things": [
+     "living-room wall",
+     "drywall sheet",
+     "wooden studs",
+     "knocking hand",
+     "house cut open"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking",
+    "stage": "wall",
+    "shows": "A hand knocks on a wall, the drywall peels off and the house's walls stand as a frame of wooden sticks."
+   }
+  },
+  {
+   "id": "skeleton",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "behind the drywall, a skeleton of sticks holds up the roof.",
+   "events": {
+    "drywall": {
+     "word": "drywall"
+    },
+    "skeleton": {
+     "word": "skeleton"
+    },
+    "sticks": {
+     "word": "sticks"
+    },
+    "roof": {
+     "word": "roof"
+    }
+   },
+   "params": {
+    "component": "Skeleton",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "drywall"
+     },
+     {
+      "at": "skeleton",
+      "size": "wide",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drywall",
+      "what": "the drywall sheet falls away, bare studs behind it"
+     },
+     {
+      "at": "skeleton",
+      "what": "the camera pulls back as the whole house's walls turn to bare wooden frame"
+     },
+     {
+      "at": "sticks",
+      "what": "each stud lights in turn along the wall"
+     },
+     {
+      "at": "roof",
+      "what": "the roof above presses down on the thin studs, a load arrow on the top plate"
+     }
+    ],
+    "things": [
+     "living-room wall",
+     "drywall sheet",
+     "wooden studs",
+     "knocking hand",
+     "house cut open"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking",
+    "stage": "wall"
+   }
+  },
+  {
+   "id": "lean",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "Shove that bare frame sideways, like wind, and it folds over like a gate.",
+   "events": {
+    "sticks": {
+     "word": "Shove"
+    },
+    "lean": {
+     "word": "sideways"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "folding": {
+     "word": "folds"
+    },
+    "gate": {
+     "word": "gate"
+    },
+    "frame": {
+     "word": "frame"
+    }
+   },
+   "params": {
+    "component": "Lean",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "folding",
+      "size": "close",
+      "on": "corner"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sticks",
+      "what": "the bare studs of the wall start tilting sideways",
+      "acts": true
+     },
+     {
+      "at": "wind",
+      "what": "wind streaks blow in from the left against the frame"
+     },
+     {
+      "at": "frame",
+      "what": "the frame racks further, the rectangle becoming a slanted parallelogram"
+     },
+     {
+      "at": "folding",
+      "what": "the top plate slides over, the nails at a corner bending",
+      "harm": true
+     },
+     {
+      "at": "gate",
+      "what": "the slant gauge on the frame swings into its red zone"
+     }
+    ],
+    "things": [
+     "bare stud frame",
+     "wind streaks",
+     "bending corner nails",
+     "slant gauge"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking",
+    "stage": "wall",
+    "shows": "Wind pushes on the bare stud wall and it folds sideways from a rectangle into a parallelogram."
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "match",
+   "say": "So how does a house of sticks ride out a storm? Not with the sticks.",
+   "events": {
+    "house": {
+     "word": "house"
+    },
+    "sticks": {
+     "word": "sticks"
+    },
+    "stand": {
+     "word": "ride"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "not": {
+     "word": "Not"
+    }
+   },
+   "params": {
+    "component": "Promise",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "corner"
+     },
+     {
+      "at": "storm",
+      "size": "wide",
+      "on": "house"
+     },
+     {
+      "at": "not",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "house",
+      "what": "the leaning wall holds at its worst slant, still swaying"
+     },
+     {
+      "at": "stand",
+      "what": "the frame creaks back halfway upright"
+     },
+     {
+      "at": "storm",
+      "what": "rain and gusts sweep across the whole cut-open house"
+     },
+     {
+      "at": "not",
+      "what": "a big cross stamps over the studs, a question mark on the empty outside face"
+     }
+    ],
+    "things": [
+     "leaning frame",
+     "storm rain",
+     "cross stamp",
+     "question mark"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking",
+    "stage": "wall"
+   }
+  },
+  {
+   "id": "skin",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Builders nail a thin skin of plywood across the outside,",
+   "events": {
+    "builders": {
+     "word": "Builders"
+    },
+    "nail": {
+     "word": "nail"
+    },
+    "skin": {
+     "word": "skin"
+    },
+    "plywood": {
+     "word": "plywood"
+    },
+    "outside": {
+     "word": "outside"
+    }
+   },
+   "params": {
+    "component": "Skin",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "plywood",
+      "size": "medium",
+      "on": "sheet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "builders",
+      "what": "a builder lifts a plywood sheet against the frame"
+     },
+     {
+      "at": "nail",
+      "what": "the nail gun fires, a nail driving in at the sheet's corner"
+     },
+     {
+      "at": "plywood",
+      "what": "the sheet swings flat onto the studs"
+     },
+     {
+      "at": "outside",
+      "what": "the sheets cover the outside of the frame edge to edge"
+     }
+    ],
+    "things": [
+     "builder",
+     "plywood sheets",
+     "nail gun",
+     "stud frame"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "nails",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "a nail every few inches down each stud, pinning every stick to one sheet.",
+   "events": {
+    "nail": {
+     "word": "nail"
+    },
+    "inches": {
+     "word": "inches"
+    },
+    "stud": {
+     "word": "stud"
+    },
+    "stick": {
+     "word": "stick"
+    },
+    "sheet": {
+     "word": "sheet"
+    },
+    "pinning": {
+     "word": "pinning"
+    }
+   },
+   "params": {
+    "component": "Nails",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "stud"
+     },
+     {
+      "at": "pinning",
+      "size": "close",
+      "on": "edge"
+     },
+     {
+      "at": "sheet",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "nail",
+      "what": "nails punch in one after another down one stud"
+     },
+     {
+      "at": "inches",
+      "what": "a tape measure unrolls beside the nail line"
+     },
+     {
+      "at": "stud",
+      "what": "the nail line races down the next stud"
+     },
+     {
+      "at": "pinning",
+      "what": "the sheet edge and stud clamp together, nail heads flashing"
+     },
+     {
+      "at": "sheet",
+      "what": "rows of nail heads cover the whole sheet"
+     }
+    ],
+    "things": [
+     "nail line",
+     "stud",
+     "sheet edge",
+     "tape measure",
+     "nail heads"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "push",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Now shove again, and the corners can't fold, because a nailed sheet won't stretch out of square.",
+   "events": {
+    "push": {
+     "word": "shove"
+    },
+    "corners": {
+     "word": "corners"
+    },
+    "fold": {
+     "word": "fold"
+    },
+    "sheet": {
+     "word": "sheet"
+    },
+    "stretch": {
+     "word": "stretch"
+    },
+    "square": {
+     "word": "square"
+    },
+    "nailed": {
+     "word": "nailed"
+    }
+   },
+   "params": {
+    "component": "Push",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "corners",
+      "size": "close",
+      "on": "corner"
+     },
+     {
+      "at": "square",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "push",
+      "what": "the wind arrows shove the sheathed wall again"
+     },
+     {
+      "at": "corners",
+      "what": "the corner of the sheet holds its right angle, a square mark on it"
+     },
+     {
+      "at": "fold",
+      "what": "a ghost outline of the old folded frame flickers and fails"
+     },
+     {
+      "at": "nailed",
+      "what": "the nail heads along the sheet's edges flash in a row"
+     },
+     {
+      "at": "stretch",
+      "what": "diagonal brace lines light across the sheet, taut"
+     },
+     {
+      "at": "square",
+      "what": "the slant gauge drops back to zero"
+     }
+    ],
+    "things": [
+     "sheathed wall",
+     "wind arrows",
+     "square mark",
+     "diagonal brace lines",
+     "slant gauge"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking",
+    "shows": "The wind arrows push the sheathed wall, diagonal lines across the sheet go taut and the wall stays square."
+   }
+  },
+  {
+   "id": "gust",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "So in a gust, the braced box only leans a hair, then springs back.",
+   "events": {
+    "stiff": {
+     "word": "braced"
+    },
+    "rigid": {
+     "word": "box"
+    },
+    "gust": {
+     "word": "gust"
+    },
+    "leans": {
+     "word": "leans"
+    },
+    "hair": {
+     "word": "hair"
+    },
+    "springs": {
+     "word": "springs"
+    }
+   },
+   "params": {
+    "component": "Gust",
+    "place": [
+     "the same two-story house seen whole as its sheathed wood frame on its slab and footing, in a storm, layered soil and a water main below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "house"
+     },
+     {
+      "at": "leans",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stiff",
+      "what": "storm clouds roll in over the sheathed house"
+     },
+     {
+      "at": "rigid",
+      "what": "the four walls light up as one closed box, brace lines across every wall"
+     },
+     {
+      "at": "gust",
+      "what": "a gust slams the house side"
+     },
+     {
+      "at": "leans",
+      "what": "the wall bends a little, the gauge nudging up"
+     },
+     {
+      "at": "springs",
+      "what": "the wall snaps back upright, the gauge back to zero"
+     }
+    ],
+    "things": [
+     "storm clouds",
+     "house",
+     "gust streaks",
+     "slant gauge"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "hollow",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's why the wall can stay hollow, its gaps free for insulation and wires.",
+   "events": {
+    "wall": {
+     "word": "wall"
+    },
+    "hollow": {
+     "word": "hollow"
+    },
+    "gaps": {
+     "word": "gaps"
+    },
+    "insulation": {
+     "word": "insulation"
+    },
+    "wires": {
+     "word": "wires"
+    },
+    "free": {
+     "word": "free"
+    }
+   },
+   "params": {
+    "component": "Hollow",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wall"
+     },
+     {
+      "at": "gaps",
+      "size": "close",
+      "on": "bay"
+     },
+     {
+      "at": "wires",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wall",
+      "what": "the last scrap of drywall drops off the room side, the bare studs showing"
+     },
+     {
+      "at": "hollow",
+      "what": "the bays between the studs stand open and empty while the sheathed wall holds"
+     },
+     {
+      "at": "gaps",
+      "what": "one empty bay glows, nothing in it carrying load"
+     },
+     {
+      "at": "free",
+      "what": "the empty bays light one after another, ready to fill"
+     },
+     {
+      "at": "insulation",
+      "what": "pink insulation batts push into each bay"
+     },
+     {
+      "at": "wires",
+      "what": "a yellow cable threads through holes in the studs to an outlet box, and the drywall slides back on"
+     }
+    ],
+    "things": [
+     "stud bays",
+     "insulation batts",
+     "electrical cable",
+     "outlet box",
+     "drywall"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "settled",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Is wood stronger, then? Not settled: brick still beats it against fire and rot.",
+   "events": {
+    "wood": {
+     "word": "wood"
+    },
+    "stronger": {
+     "word": "stronger"
+    },
+    "settled": {
+     "word": "settled"
+    },
+    "brick": {
+     "word": "brick"
+    },
+    "fire": {
+     "word": "fire"
+    },
+    "rot": {
+     "word": "rot"
+    }
+   },
+   "params": {
+    "component": "Settled",
+    "place": [
+     "a garage workbench on the slab with a balance scale, a piece of sheathed stud wall on one pan and a piece of brick wall on the other, the ground in section below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "scale"
+     },
+     {
+      "at": "brick",
+      "size": "medium",
+      "on": "scale"
+     },
+     {
+      "at": "rot",
+      "size": "close",
+      "on": "stud"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wood",
+      "what": "the wood wall section bounces onto one pan of a balance"
+     },
+     {
+      "at": "stronger",
+      "what": "a brick wall section slides onto the other pan"
+     },
+     {
+      "at": "settled",
+      "what": "the balance wobbles and stays level"
+     },
+     {
+      "at": "brick",
+      "what": "the brick side lifts with a tick"
+     },
+     {
+      "at": "fire",
+      "what": "a flame icon lands on the wood side and the brick side ticks again"
+     },
+     {
+      "at": "rot",
+      "what": "a damp patch darkens on the base of a wood stud"
+     }
+    ],
+    "things": [
+     "brick wall section",
+     "wood wall section",
+     "flame icon",
+     "damp stud",
+     "balance"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "Yet of the new houses owners built for themselves last year, {fact1} were framed in wood. Concrete? Just {fact2}.",
+   "events": {
+    "houses": {
+     "word": "houses"
+    },
+    "owners": {
+     "word": "owners"
+    },
+    "framed": {
+     "word": "framed"
+    },
+    "wood": {
+     "word": "wood"
+    },
+    "concrete": {
+     "word": "Concrete"
+    },
+    "only": {
+     "word": "Just"
+    },
+    "year": {
+     "word": "year"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "a new street of five house lots in a row, wood frames rising from their slabs and one concrete-block house at the end, a counter board over the street, layered soil and a water main below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "street"
+     },
+     {
+      "at": "framed",
+      "size": "medium",
+      "on": "board"
+     },
+     {
+      "at": "concrete",
+      "size": "close",
+      "on": "board"
+     }
+    ],
+    "moments": [
+     {
+      "at": "houses",
+      "what": "a street of new houses rises from bare slabs, frames first"
+     },
+     {
+      "at": "owners",
+      "what": "owners step up to their frames on the street"
+     },
+     {
+      "at": "year",
+      "what": "the frames on the street close in, wall after wall"
+     },
+     {
+      "at": "framed",
+      "what": "the counter board counts up the wood share"
+     },
+     {
+      "at": "wood",
+      "what": "almost every house on the street lights as wood frame"
+     },
+     {
+      "at": "concrete",
+      "what": "one grey concrete house at the end lights, the board's second line ticks"
+     }
+    ],
+    "things": [
+     "street of new houses",
+     "counter board",
+     "wood frames",
+     "concrete house"
+    ],
+    "fig": {
+     "wood": "{fact1}",
+     "concrete": "{fact2}"
+    },
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So when your brother calls your house cardboard, that hollow knock is a braced box.",
+   "events": {
+    "brother": {
+     "word": "brother"
+    },
+    "cardboard": {
+     "word": "cardboard"
+    },
+    "hollow": {
+     "word": "hollow"
+    },
+    "knock": {
+     "word": "knock"
+    },
+    "braced": {
+     "word": "braced"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "room"
+     },
+     {
+      "at": "knock",
+      "size": "close",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "brother",
+      "what": "a man in the living room knocks on the wall"
+     },
+     {
+      "at": "cardboard",
+      "what": "a CARDBOARD? tag pops over the wall"
+     },
+     {
+      "at": "hollow",
+      "what": "sound rings spread from the knock"
+     },
+     {
+      "at": "knock",
+      "what": "the wall turns see-through, the sheathed frame behind it"
+     },
+     {
+      "at": "braced",
+      "what": "the brace lines light and the tag flips away"
+     }
+    ],
+    "things": [
+     "man",
+     "living-room wall",
+     "sound rings",
+     "cardboard tag",
+     "sheathed frame"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Knock once, and listen.",
+   "events": {
+    "knock": {
+     "word": "knock"
+    },
+    "listen": {
+     "word": "listen"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "a two-story wood-frame house sliced open like a dollhouse: the living-room wall cut away to its bare 2x4 studs between a top and bottom plate on the floor joists and slab, the yard soil with layers and a footing below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "house"
+     },
+     {
+      "at": "listen",
+      "size": "medium",
+      "on": "wall"
+     }
+    ],
+    "moments": [
+     {
+      "at": "knock",
+      "what": "the camera glides into the living-room wall, a hand raised"
+     },
+     {
+      "at": "listen",
+      "what": "the hand knocks and the drywall begins to lift, as in the opening"
+     }
+    ],
+    "things": [
+     "house cut open",
+     "living-room wall",
+     "hand"
+    ],
+    "fig": {},
+    "ref": "US Census Bureau, Characteristics of New Housing (96 percent of owner-built single-family homes completed in 2025 wood framed, 2 percent concrete); light-frame construction: vertical studs nailed between a bottom plate and a top plate, structural sheathing panels nailed to the studs brace the wall against racking",
+    "stage": "wall"
+   }
+  }
+ ]
+}
