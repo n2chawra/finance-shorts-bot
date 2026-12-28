@@ -1,0 +1,42 @@
+{
+  "agent": "studio",
+  "day": "2026-12-28",
+  "startedAt": "2026-12-28T04:08:22Z",
+  "finishedAt": "2026-12-28T05:26:35Z",
+  "summary": "Made and shipped L-20261228-11, 'Delete Every Country With Fewer People Than the Bar. Who's Left?' (4:58, 43 beats, 8 chapters), for Tuesday's long slot. Fact review passed after two rewrites; QA passed on round 2.",
+  "decision": "acted",
+  "why": "state --format long said video: 0 of 3 long videos for upload week 2026-W53. long_elimination was due, and the doubling population bar was next_up.picks[0].",
+  "findings": [
+    {
+      "title": "The source line was invisible",
+      "detail": "SourceLine placed inside Stage never draws. Fixed here; L-20261225-11 has the same code and most likely went out without its 'Data: ...' line. In the longform backlog for the improver."
+    },
+    {
+      "title": "National statistics differ from the Factbook",
+      "detail": "The fact reviewer found that Nauru's 2021 census and Portugal's own figures would put them over the bar that deletes them here. The voice names the Factbook's estimate for Nauru, Albania and Portugal, and the end card says national statistics can differ. Expect comments on this."
+    },
+    {
+      "title": "Voice step fails on table maths",
+      "detail": "generator.run voice can't read an elimination script's tables; render can. In the backlog."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261228-11 shipped",
+      "detail": "New device: a seesaw with a crate of people as the bar, thirteen street-height scenes and the night board. Pick is thumbnail A ('America thrown off?', 9/10). Fact review round 1 failed on a counting claim, missing attribution, wrong years and the India-China border drawn as settled; later rounds on one end-card sentence and the missing source line. QA round 1 failed on that same line.",
+      "branch": "main"
+    },
+    {
+      "title": "Flat kit additions",
+      "detail": "Flags of Qatar, Albania, Tonga, Palau and Ghana; shapeOf can draw disputed areas on a country's cut-out.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2026-12-30",
+  "links": [
+    {
+      "label": "Video folder",
+      "url": "channels/geography-maps-geopolitical-mysteries/videos/L-20261228-11/"
+    }
+  ]
+}
