@@ -1,0 +1,47 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-28",
+  "startedAt": "2026-12-28T16:31:50Z",
+  "finishedAt": "2026-12-28T16:47:45Z",
+  "summary": "Main's smoke tests were red after today's agent-time change; fixed the test. Brought the Agents page and the Overview in line with The Why Atlas going long-only.",
+  "decision": "acted",
+  "why": "2 smoke tests failed on main (stale times). The Why Atlas's Shorts and research routines went off today and its Scout and Studio run, but the Agents page showed the opposite and the Overview read '0 / 0' with every day's target met.",
+  "findings": [
+    {
+      "title": "Smoke suite red on main",
+      "detail": "The shared agents' times test still expected 23:00 / 06:17 / 07:37."
+    },
+    {
+      "title": "The Why Atlas: Agents page and Overview didn't know it is long-only",
+      "detail": "Fixed, each with a smoke test that failed before."
+    },
+    {
+      "title": "Reviewer times may be stale on How Tech and Kaise Chalta Hai",
+      "detail": "Left open in the backlog for a check."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Smoke test reads the new shared agent times",
+      "detail": "21:02, 21:15, 22:00.",
+      "branch": "agent/dashboard/2026-12-28"
+    },
+    {
+      "title": "Agents: The Why Atlas shows Scout and Studio times",
+      "detail": "Research and reviewer read 'not for this channel'.",
+      "branch": "agent/dashboard/2026-12-28"
+    },
+    {
+      "title": "Overview: 'Shorts off' on a channel with no Shorts",
+      "detail": "Instead of '0 / 0' and 'target met 14/14 days'.",
+      "branch": "agent/dashboard/2026-12-28"
+    }
+  ],
+  "nextCheck": "2026-12-29",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/dashboard/2026-12-28.md"
+    }
+  ]
+}

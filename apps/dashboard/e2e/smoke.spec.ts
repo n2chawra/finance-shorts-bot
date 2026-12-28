@@ -734,7 +734,8 @@ test("agents page shows the shared agents' times on every channel, not 'not for 
   for (const slug of ["geography-maps-geopolitical-mysteries", "kaise-chalta-hai"]) {
     await context.addCookies([{ name: "channel", value: slug, url: "http://localhost:3200" }]);
     await page.goto("/agents");
-    for (const [name, time] of [["Auditor", "23:00"], ["Improver", "06:17"], ["Dashboard", "07:37"]]) {
+    // the owner's start times since 2026-12-28 (lib/agent-times.ts)
+    for (const [name, time] of [["Auditor", "21:02"], ["Improver", "21:15"], ["Dashboard", "22:00"]]) {
       const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
       await expect(card).toContainText(time);
       await expect(card).not.toContainText(/not for this channel/i);
@@ -763,6 +764,36 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
       await expect(card).not.toContainText(/not for this channel/i);
     }
   }
+});
+
+test("The Why Atlas shows its Scout and Studio times, and its research as off, since it went long-only", async ({ page }) => {
+  await signIn(page);
+  await page.route("**/api/channels", async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...(await res.json()), current: "geography-maps-geopolitical-mysteries" } });
+  });
+  // its Shorts and research routines went off on 28 Dec and Scout and Studio run, but the cards said the opposite
+  await page.goto("/agents");
+  const card = (name: string) => page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+  await expect(card("Scout")).toContainText("10:37", { timeout: 30_000 });
+  await expect(card("Studio")).toContainText("09:35");
+  await expect(card("Research")).toContainText(/not for this channel/i);
+});
+
+test("Overview says a channel's Shorts are off, not '0 / 0' with every day's target met", async ({ page }) => {
+  await signIn(page);
+  // dailyVideoTarget 0 pauses a channel's Shorts (The Why Atlas, 2026-12-28)
+  await page.route("**/api/settings", async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...(await res.json()), dailyVideoTarget: 0 } });
+  });
+  const errors = watchConsole(page);
+  await page.goto("/");
+  await expect(page.getByTestId("shorts-off")).toHaveText("Shorts off", { timeout: 30_000 });
+  await expect(page.getByText("Long videos only on this channel")).toBeVisible();
+  await expect(page.getByText(/target met \d+\/14 days/)).toHaveCount(0);
+  await expect(page.getByText("/ 0", { exact: true })).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
 
 /** The touch target of a button: its own height and width, or its 44 px hit area (::after, the hit-44 utility) if larger. */

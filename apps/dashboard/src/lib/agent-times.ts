@@ -1,6 +1,6 @@
 /**
  * When each agent runs for a channel (IST), as the routines at claude.ai → Code → Routines are set
- * (read 18 Nov 2026; every live channel's own routines read 7 Dec 2026). `null`: the agent doesn't run for that channel. The Agents page and the Growth
+ * (read 18 Nov 2026; every live channel's own routines read 7 Dec 2026; The Why Atlas's read 28 Dec 2026). `null`: the agent doesn't run for that channel. The Agents page and the Growth
  * loop's "next reviewer run" read it; keep it in step when a routine's time changes or a channel gets
  * its routines (the /new-channel skill's launch step).
  */
@@ -20,8 +20,8 @@ const SHARED: Pick<Record<AgentKey, AgentTime>, "auditor" | "improver" | "dashbo
 
 const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   "geography-maps-geopolitical-mysteries": {
-    // its own routines (created 18 Nov 2026); it makes no long videos (no scout or studio)
-    research: t("00:12", 0, 12), reviewer: t("21:37 Tue, Fri", 21, 37, [2, 5]),
+    // long videos only since 28 Dec 2026 (owner): its Shorts and research routines are off, Scout and Studio run
+    scout: t("10:37 Mon, Thu", 10, 37, [1, 4]), studio: t("09:35 Mon, Wed, Fri", 9, 35, [1, 3, 5]),
   },
   "how-tech-and-ai-actually-work-chips-ai-p": {
     research: t("00:37", 0, 37), reviewer: t("22:07 Tue, Fri", 22, 7, [2, 5]),

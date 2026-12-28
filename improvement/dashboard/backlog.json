@@ -144,7 +144,7 @@
       "id": "overview-backlog-days-counts-long",
       "kind": "bug",
       "title": "Overview: Backlog card's 'days of uploads' counts long videos as Shorts",
-      "detail": "The card divides every queued video (long ones too) by the daily Short slots, so 10 Shorts + 2 long videos show '≈ 4 days' while the Queue page says about 3 days of Shorts. The fix is one line, but that line names a guarded schedule setting, so the guard blocks the dashboard agent from changing it. Left for the auditor or the owner: use the Queue page's runway('short', …) on that card.",
+      "detail": "The card divides every queued video (long ones too) by the daily Short slots, so 10 Shorts + 2 long videos show '≈ 4 days' while the Queue page says about 3 days of Shorts. The fix is one line, but that line names a guarded schedule setting, so the guard blocks the dashboard agent from changing it. Left for the auditor or the owner: use the Queue page's runway('short', …) on that card. 2026-12-28: on The Why Atlas (Shorts off, long videos only) the card still divides its long backlog by Short upload slots.",
       "page": "overview",
       "found": "2026-10-22",
       "status": "open"
@@ -1606,6 +1606,72 @@
       "status": "done",
       "done": "2026-12-27",
       "lastTouched": "2026-12-27"
+    },
+    {
+      "id": "smoke-agent-times-dec28",
+      "kind": "bug",
+      "title": "Smoke test still expected the old shared agent times (23:00, 06:17, 07:37)",
+      "detail": "The owner moved the auditor, improver and dashboard to 21:02, 21:15 and 22:00 on 28 Dec; the Agents page was right, the test was stale and failed on main, which would have blocked every dashboard branch.",
+      "page": "agents",
+      "found": "2026-12-28",
+      "status": "done",
+      "done": "2026-12-28",
+      "lastTouched": {
+        "e2e/smoke.spec.ts": "2026-12-28"
+      }
+    },
+    {
+      "id": "agents-why-atlas-long-only",
+      "kind": "bug",
+      "title": "Agents: The Why Atlas showed research and reviewer times and Scout/Studio as 'not for this channel'",
+      "detail": "Since 28 Dec its Shorts and research routines are off and Scout (10:37 Mon, Thu) and Studio (09:35 Mon, Wed, Fri) run, read from the routines list. lib/agent-times.ts now matches.",
+      "page": "agents",
+      "found": "2026-12-28",
+      "status": "done",
+      "done": "2026-12-28",
+      "lastTouched": {
+        "lib/agent-times.ts": "2026-12-28"
+      }
+    },
+    {
+      "id": "overview-shorts-off",
+      "kind": "bug",
+      "title": "Overview: a channel with Shorts off read 'Made today 0 / 0' and 'target met 14/14 days'",
+      "detail": "dailyVideoTarget 0 (The Why Atlas since 28 Dec). The card now says 'Shorts off · Long videos only on this channel', the tracker no longer paints empty days green and the target-met count is hidden.",
+      "page": "overview",
+      "found": "2026-12-28",
+      "status": "done",
+      "done": "2026-12-28",
+      "lastTouched": {
+        "app/page.tsx": "2026-12-28"
+      }
+    },
+    {
+      "id": "agents-reviewer-times-stale",
+      "kind": "bug",
+      "title": "Agents: reviewer times may be stale on How Tech and Kaise Chalta Hai",
+      "detail": "The routines list (28 Dec) shows the How Tech reviewer disabled since 22 Dec, and no reviewer routine at all for Kaise Chalta Hai, yet the cards read '22:07 Tue, Fri' and '22:07 Wed, Sat'. Check that no reviewer runs inside another routine, then set them null in lib/agent-times.ts (the Kaise smoke expectation goes with it).",
+      "page": "agents",
+      "found": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "overview-long-only-next",
+      "kind": "idea",
+      "title": "Overview: on a long-only channel, show the next long video and the long backlog",
+      "detail": "The Why Atlas makes only long videos now. Per-widget empty states (Emplifi, SAP Fiori): the Short countdown and daily Shorts tracker could give way to 'Next long video' with its day and this week's 3 long videos, which is what the owner checks there.",
+      "page": "overview",
+      "found": "2026-12-28",
+      "status": "open"
+    },
+    {
+      "id": "agents-next-run-date",
+      "kind": "idea",
+      "title": "Agents: show the next run's date on cards that run on some days only",
+      "detail": "Scout, Studio and Reviewer run on set weekdays; a card reading 'No runs yet' could say 'next Wed 09:35' (Ultimate Cron's summary flags never-run jobs). Saves the owner working out whether a quiet card is fine.",
+      "page": "agents",
+      "found": "2026-12-28",
+      "status": "open"
     }
   ]
 }
