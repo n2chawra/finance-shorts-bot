@@ -1,0 +1,44 @@
+{
+  "agent": "improver",
+  "day": "2026-12-28",
+  "startedAt": "2026-12-28T15:47:47Z",
+  "finishedAt": "2026-12-28T16:08:20Z",
+  "summary": "Put Kaise Chalta Hai's daylight nature pieces into the 3D kit (river, calm rock, cut earth, splash, inrush, debris), as the owner routed to the improver on 27 Dec, and built the one open study rule (model-material-morph) as ShellSwap. Every active channel is strict, so no weekly-loop or category work.",
+  "decision": "acted",
+  "why": "Owner rule (2026-12-04): build every study rule with kit.lack and no built.json entry; one was open. Proposal kch-nature-kit is an adopt item, priority high, that the owner handed to the improver. No owner notes for the improver; last improver merge (27 Dec) went through; no experiment running; formats.json strict on all five channels.",
+  "findings": [
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "Geography, How Tech, Kaise Chalta Hai, Body Opened Up and How Your House Works: formats.json strict; no Shorts experiment running, nothing to judge."
+    },
+    {
+      "title": "Impact, week of 21 Dec",
+      "detail": "Geography 8 Shorts, median 1,071 views at 48 h, 56.2% viewed, 0.565 stayed; How Tech 9, 1,101, 63.2%, 0.634; Kaise Chalta Hai 7, 1,045, 58.3%, 0.559. Body Opened Up and How Your House Works: no 48 h data yet."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Same kinds as before, each with fix advice in the failures list: gaps with nothing new (Geography 23 videos), camera variety and QA minors (How Tech 20-21), story spine (Kaise Chalta Hai 24)."
+    },
+    {
+      "title": "Nature draft: one fix before it compiled, one after the stills",
+      "detail": "`defines` isn't in three's typings for MeshStandardMaterial (cast added). The first stills showed rock as crazy paving (dark joint outlines in a regular cell grid); joints are now larger, thinner and lighter, default cracks 0.6. River (no streaks), soil layers, splash, inrush and debris read as intended. About 12 s a 4-canvas still under software GL."
+    },
+    {
+      "title": "Left for the owner or a video run",
+      "detail": "The channel's prompts/director.md line 'Until daylight/nature.tsx exists' and deleting style-study/nature-draft.tsx.txt are outside the improver's files (guard); notification nature-director-line has the exact steps."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Kaise Chalta Hai: daylight nature pieces (daylight/nature.tsx)",
+      "detail": "RiverSurface + riverMaterial, rockMaterial, earthMaterial + EARTH (alluvial, hill, deccan, seabed), WaterBurst + burstSeconds, Inrush + inrushLanding, Debris. Additive; listed in daylight/README.md; stills in the DaylightNatureSheet composition. Proposal kch-nature-kit done.",
+      "branch": "agent/improver/2026-12-28"
+    },
+    {
+      "title": "Kaise Chalta Hai: study piece ShellSwap (Studied11.tsx)",
+      "detail": "Rule model-material-morph: the model flashes white on the word, swaps to its other variant at the peak, white sparks burst off (about 0.3 s). Timing swapState in studied8Geo.ts with tests; stills in StudyPiecesSheet14; recorded in study/built.json.",
+      "branch": "agent/improver/2026-12-28"
+    }
+  ],
+  "nextCheck": "2026-12-29"
+}
