@@ -1,0 +1,1097 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 58233,
+ "story": "machine_works",
+ "shape": "before-after",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "datahall",
+  "key": "C",
+  "bpm": 62,
+  "look": {
+   "stage": "desert",
+   "header": "sticky",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "Would you rather ride it as a helicopter or a plane?",
+ "feed_id": "2026-12-27-v22-osprey-nacelles-tilt",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Nacelle rotation from vertical to horizontal in flight, degrees",
+   "value": 97,
+   "unit": "count",
+   "as_of": "2026-04-22",
+   "source": "Bell Flight",
+   "url": "https://www.bellflight.com/post/why-the-v-22s-nacelles-are-getting-a-major-improvement--and-why-it-matters",
+   "latest": true,
+   "checked": "2026-12-27"
+  },
+  {
+   "label": "Proprotor diameter, feet",
+   "value": 38.1,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "Boeing",
+   "url": "https://www.boeing.com/defense/military-rotorcraft/v-22-osprey",
+   "fixed": true
+  },
+  {
+   "label": "Personnel carried, up to",
+   "value": 24,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "Boeing",
+   "url": "https://www.boeing.com/defense/military-rotorcraft/v-22-osprey",
+   "latest": true,
+   "checked": "2026-12-27"
+  },
+  {
+   "label": "Power of each engine, shaft horsepower",
+   "value": 6150,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "Boeing",
+   "url": "https://www.boeing.com/defense/military-rotorcraft/v-22-osprey",
+   "latest": true,
+   "checked": "2026-12-27"
+  },
+  {
+   "label": "Fleet flight hours, more than",
+   "value": 700000,
+   "unit": "count",
+   "as_of": "2026-12-27",
+   "source": "Boeing",
+   "url": "https://www.boeing.com/defense/military-rotorcraft/v-22-osprey",
+   "latest": true,
+   "checked": "2026-12-27"
+  }
+ ],
+ "maths": [],
+ "share": "The friend who calls it a helicopter with wings has never seen inside that wing.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "tips",
+  "words": "The wing *never* tilts",
+  "tag": "Osprey",
+  "figure": "{fact1}",
+  "who": "none",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "gfN9Kdo1DRM",
+    "views": 107000,
+    "what": "the plan's demand Short: the Osprey hovering with rotors up"
+   }
+  ],
+  "unique": "no market search yet for this topic; designed from the demand Short: the Osprey mid-air with one wingtip engine pivoting on its painted arc",
+  "pattern": "one aircraft caught mid-change, the moving part big, four words with one highlighted"
+ },
+ "narrator": "am_michael",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "The V-twenty-two Osprey takes off as a helicopter,",
+   "events": {
+    "v22": {
+     "word": "V-twenty-two"
+    },
+    "osprey": {
+     "word": "Osprey"
+    },
+    "takes": {
+     "word": "takes"
+    },
+    "helicopter": {
+     "word": "helicopter"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "low over a desert landing pad at dusk, the V-22 Osprey hovering in its own dust cloud, both rotors pointing at the sky"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "nacelle"
+     },
+     {
+      "at": "osprey",
+      "size": "medium",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "v22",
+      "what": "from frame 0 the right wingtip engine fills the frame, its rotor a blur pointing straight up, dust whipping below"
+     },
+     {
+      "at": "osprey",
+      "what": "the camera eases back: the whole Osprey hangs above the pad, both rotors up, an OSPREY tag writes on, and through a patch of the wing skin a dark bar spins behind a '?'"
+     },
+     {
+      "at": "takes",
+      "what": "it climbs straight up off the sand, the dust ring blowing outward"
+     },
+     {
+      "at": "helicopter",
+      "what": "it holds in the hover, rotors still pointing at the sky"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "two wingtip engines",
+     "two blurred rotors",
+     "dust cloud",
+     "landing pad",
+     "hidden spinning bar under a '?'"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "The Osprey lifts straight off a desert pad with both rotors pointing up, like a helicopter."
+   }
+  },
+  {
+   "id": "turns",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "match",
+   "say": "and turns into a plane without ever landing.",
+   "events": {
+    "turns": {
+     "word": "turns"
+    },
+    "plane": {
+     "word": "plane"
+    },
+    "without": {
+     "word": "without"
+    },
+    "landing": {
+     "word": "landing"
+    }
+   },
+   "params": {
+    "component": "Turns",
+    "place": [
+     "low over a desert landing pad at dusk, the V-22 Osprey hovering in its own dust cloud, both rotors pointing at the sky, seen on the hook's camera"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "plane",
+      "size": "wide",
+      "on": "flight"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turns",
+      "what": "both wingtip engines start to swing forward together, rotors tipping from the sky toward the nose"
+     },
+     {
+      "at": "plane",
+      "what": "it surges ahead out of the dust, engines now pointing forward like a plane's propellers"
+     },
+     {
+      "at": "without",
+      "what": "a dashed line traces its path: straight up, then level forward, never touching the ground"
+     },
+     {
+      "at": "landing",
+      "what": "the empty landing pad slides away behind it, while under the wing skin the hidden bar keeps spinning behind its '?'"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "swinging engines",
+     "flight path line",
+     "empty landing pad",
+     "hidden spinning bar under a '?'"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "Both engines swing forward together and the hovering Osprey flies off ahead like a plane, never touching down; the '?' over the bar inside the wing stays."
+   }
+  },
+  {
+   "id": "tips",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "In flight, its wing never moves, though something inside it spins.",
+   "events": {
+    "flight": {
+     "word": "flight"
+    },
+    "wing": {
+     "word": "wing"
+    },
+    "never": {
+     "word": "never"
+    },
+    "moves": {
+     "word": "moves"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "spins": {
+     "word": "spins"
+    }
+   },
+   "params": {
+    "component": "Tips",
+    "place": [
+     "above the Osprey's right wing in flight over the desert, its skin see-through over a patch that hints at a dark spinning bar inside"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "wing"
+     },
+     {
+      "at": "inside",
+      "size": "close",
+      "on": "wing_inside"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flight",
+      "what": "the desert far below starts streaming past as it cruises as a plane"
+     },
+     {
+      "at": "wing",
+      "what": "a cold line runs along the wing's leading edge from root to tip while the wing holds rock still"
+     },
+     {
+      "at": "never",
+      "what": "a lock clamps onto the wing root: it does not turn"
+     },
+     {
+      "at": "inside",
+      "what": "the camera pushes in: under the wing skin a dark bar glints behind a '?'"
+     },
+     {
+      "at": "spins",
+      "what": "the hidden bar starts to blur as it spins, still under its '?'"
+     }
+    ],
+    "things": [
+     "fixed wing",
+     "leading-edge line",
+     "lock on the wing root",
+     "hidden spinning bar under a '?'"
+    ],
+    "fig": {},
+    "shows": "The Osprey's wing holds rock still under a lock mark while, under its skin, a hidden bar starts to spin behind a '?'."
+   }
+  },
+  {
+   "id": "ahead",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Only the engines on its tips swing, through {fact1} degrees, from the sky to straight ahead.",
+   "events": {
+    "engines": {
+     "word": "engines"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "swing": {
+     "word": "swing"
+    },
+    "degrees": {
+     "word": "degrees"
+    },
+    "sky": {
+     "word": "sky"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "ahead": {
+     "word": "ahead"
+    }
+   },
+   "params": {
+    "component": "Ahead",
+    "place": [
+     "close on the Osprey's right wingtip in the air above the desert, a protractor arc painted on the pivot beside the engine"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pivot"
+     },
+     {
+      "at": "degrees",
+      "size": "medium",
+      "on": "arc"
+     },
+     {
+      "at": "ahead",
+      "size": "wide",
+      "on": "pod"
+     }
+    ],
+    "moments": [
+     {
+      "at": "engines",
+      "what": "the wingtip engine, the one thing that moves, fills the frame"
+     },
+     {
+      "at": "tips",
+      "what": "the whole engine pod, rotor and all, starts to pivot on its hinge at the wingtip"
+     },
+     {
+      "at": "swing",
+      "what": "it swings down through the painted arc, a needle riding the protractor"
+     },
+     {
+      "at": "degrees",
+      "what": "the needle stops at the end of the arc and the arc's figure counts up on the paint"
+     },
+     {
+      "at": "sky",
+      "what": "the arc's top end, pointing at the sky, glows"
+     },
+     {
+      "at": "ahead",
+      "what": "the rotor now faces the nose, spinning like a propeller"
+     }
+    ],
+    "things": [
+     "fixed wing",
+     "wingtip engine pod",
+     "pivot hinge",
+     "painted protractor arc",
+     "needle"
+    ],
+    "fig": {
+     "tilt": "{fact1}"
+    },
+    "shows": "Close on the wingtip pivot, the engine pod swings down through a painted protractor arc from pointing at the sky to pointing ahead."
+   }
+  },
+  {
+   "id": "lift",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Pointed up, those huge rotors lift up to {fact3} people straight off the ground,",
+   "events": {
+    "pointed": {
+     "word": "pointed"
+    },
+    "rotors": {
+     "word": "rotors"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "people": {
+     "word": "people"
+    },
+    "ground": {
+     "word": "ground"
+    },
+    "huge": {
+     "word": "huge"
+    }
+   },
+   "params": {
+    "component": "Lift",
+    "place": [
+     "beside the Osprey sitting on the desert pad, its cabin wall cut open, a measuring tape stretched across one rotor disc"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "whole"
+     },
+     {
+      "at": "rotors",
+      "size": "medium",
+      "on": "rotor"
+     },
+     {
+      "at": "people",
+      "size": "close",
+      "on": "cabin"
+     },
+     {
+      "at": "ground",
+      "size": "wide",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pointed",
+      "what": "both engines swing up to point at the sky"
+     },
+     {
+      "at": "huge",
+      "what": "the right rotor's tip-path ring lights round its huge disc, far wider than the cabin under it"
+     },
+     {
+      "at": "rotors",
+      "what": "the camera rises to the right rotor as both spin up into blurred discs"
+     },
+     {
+      "at": "lift",
+      "what": "air blasts straight down under both discs as arrows, the dust ring growing"
+     },
+     {
+      "at": "people",
+      "what": "close on the cut-open cabin: the seats along both walls light and fill with troops as the seat stencil counts up"
+     },
+     {
+      "at": "ground",
+      "what": "the whole aircraft rises straight up off the pad, dust ring blowing out"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "two rotor discs",
+     "lit tip-path ring",
+     "cut-open cabin with seats",
+     "troops in the seats",
+     "seat-count stencil",
+     "downwash arrows"
+    ],
+    "fig": {
+     "seats": "{fact3}"
+    },
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "Both rotors point up and blast air down, lifting the Osprey and its cabin of seats straight off the pad."
+   }
+  },
+  {
+   "id": "tilt",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "like a helicopter. Tipped forward, they pull like propellers, so it flies nearly twice as fast.",
+   "events": {
+    "helicopter": {
+     "word": "helicopter"
+    },
+    "tipped": {
+     "word": "tipped"
+    },
+    "forward": {
+     "word": "forward"
+    },
+    "pull": {
+     "word": "pull"
+    },
+    "propellers": {
+     "word": "propellers"
+    },
+    "twice": {
+     "word": "twice"
+    },
+    "fast": {
+     "word": "fast"
+    }
+   },
+   "params": {
+    "component": "Tilt",
+    "place": [
+     "in the air over the desert, the Osprey seen from three-quarter front as it starts to fly forward"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "tipped",
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "pull",
+      "size": "wide",
+      "on": "flight"
+     }
+    ],
+    "moments": [
+     {
+      "at": "helicopter",
+      "what": "it hangs in the hover, downwash arrows pointing at the ground"
+     },
+     {
+      "at": "tipped",
+      "what": "both engines tip forward together on their hinges"
+     },
+     {
+      "at": "forward",
+      "what": "the downwash arrows swing round to point backward behind the rotors"
+     },
+     {
+      "at": "pull",
+      "what": "the Osprey lunges ahead, the desert streaking below"
+     },
+     {
+      "at": "propellers",
+      "what": "air streams back off the rotors like a plane's propeller wash"
+     },
+     {
+      "at": "twice",
+      "what": "a helicopter ghost falls behind, the Osprey pulling away to nearly double its distance"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "two tipping engines",
+     "rotor discs",
+     "air arrows",
+     "desert below"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "The engines tip forward, the rotor wash swings back, and the Osprey pulls away from a ghost helicopter falling behind."
+   }
+  },
+  {
+   "id": "ask",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So halfway through the swing, what holds it up?",
+   "events": {
+    "halfway": {
+     "word": "halfway"
+    },
+    "swing": {
+     "word": "swing"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "up": {
+     "word": "up"
+    }
+   },
+   "params": {
+    "component": "Ask",
+    "place": [
+     "close beside the Osprey mid-swing in the air, its engines frozen halfway between up and ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pod"
+     },
+     {
+      "at": "holds",
+      "size": "medium",
+      "on": "whole"
+     }
+    ],
+    "moments": [
+     {
+      "at": "halfway",
+      "what": "the engines stop halfway over, rotors at a slant"
+     },
+     {
+      "at": "swing",
+      "what": "a '?' lands between the slanted rotor and the wing"
+     },
+     {
+      "at": "holds",
+      "what": "the camera eases back to the whole aircraft hanging mid-swing"
+     },
+     {
+      "at": "up",
+      "what": "a weight arrow drops from the cabin and the aircraft sags slightly"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "engines halfway over",
+     "weight arrow",
+     "'?' at the wing"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "With the engines frozen halfway over, a weight arrow pulls the Osprey down and a '?' asks what holds it."
+   }
+  },
+  {
+   "id": "wing",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "More and more, the wing: as it speeds up, air over that still wing lifts, until the rotors only pull.",
+   "events": {
+    "wing": {
+     "word": "wing"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "air": {
+     "word": "air"
+    },
+    "still": {
+     "word": "still"
+    },
+    "lifts": {
+     "word": "lifts"
+    },
+    "rotors": {
+     "word": "rotors"
+    },
+    "pull": {
+     "word": "pull"
+    }
+   },
+   "params": {
+    "component": "Wing",
+    "place": [
+     "a cut through the Osprey's right wing in flight, airflow lines streaming over its curved section, the left rotor beyond it, engines halfway over"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "section"
+     },
+     {
+      "at": "rotors",
+      "size": "wide",
+      "on": "section"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wing",
+      "what": "the cut wing section lights up as the answer while the engines still point halfway up, the left rotor's upward arrow carrying the weight"
+     },
+     {
+      "at": "speeds",
+      "what": "streaks of air rush past faster"
+     },
+     {
+      "at": "air",
+      "what": "airflow lines draw over and under the wing's cut section, dots riding them"
+     },
+     {
+      "at": "still",
+      "what": "the section holds still while the lines bend harder down behind it"
+     },
+     {
+      "at": "lifts",
+      "what": "a lift arrow grows up out of the wing as the rotor's upward arrow shrinks and the engines swing on down"
+     },
+     {
+      "at": "rotors",
+      "what": "the engines finish swinging flat as the camera eases out"
+     },
+     {
+      "at": "pull",
+      "what": "the rotor's arrow now points only forward, the wing's arrow carrying the weight"
+     }
+    ],
+    "things": [
+     "wing cross-section",
+     "airflow lines with dots",
+     "wing lift arrow",
+     "rotor lift arrows",
+     "left rotor",
+     "Osprey"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "With the engines halfway over, the rotors' upward arrows carry the weight; as speed builds, air over the still wing grows its lift arrow while the rotors' upward arrows shrink, until the engines are flat and the rotors only pull forward."
+   }
+  },
+  {
+   "id": "quit",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "But its two rotors sit far apart, at the wingtips. So if one engine quits, with a full cabin, does its rotor stop?",
+   "events": {
+    "two": {
+     "word": "two"
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "wingtips": {
+     "word": "wingtips"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "quits": {
+     "word": "quits"
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "cabin": {
+     "word": "cabin"
+    },
+    "rotor": {
+     "word": "rotor"
+    }
+   },
+   "params": {
+    "component": "Quit",
+    "place": [
+     "head-on to the Osprey cruising over the desert, the two engines at the far ends of its long wing"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "front"
+     },
+     {
+      "at": "engine",
+      "size": "medium",
+      "on": "left"
+     }
+    ],
+    "moments": [
+     {
+      "at": "two",
+      "what": "both rotor discs light up, one at each wingtip"
+     },
+     {
+      "at": "apart",
+      "what": "a span line stretches between them across the whole wing"
+     },
+     {
+      "at": "wingtips",
+      "what": "the two wingtip engines glow at the ends of the line"
+     },
+     {
+      "at": "engine",
+      "what": "the camera swings round onto the left engine and the cabin beside it"
+     },
+     {
+      "at": "quits",
+      "what": "its exhaust glow dies and a red warning ring flashes round it"
+     },
+     {
+      "at": "cabin",
+      "what": "the cabin shows through the skin, every seat filled"
+     },
+     {
+      "at": "rotor",
+      "what": "the left rotor's blur thins as it starts to slow"
+     },
+     {
+      "at": "stop",
+      "what": "a '?' lands on the slowing left rotor"
+     }
+    ],
+    "things": [
+     "Osprey head-on",
+     "two rotor discs",
+     "span line",
+     "left engine",
+     "red warning ring",
+     "troops in the cabin"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "Head-on, the two rotors sit at the far ends of the wing, and the left engine's glow dies.",
+    "studied": "problem-first-mechanism-intro"
+   }
+  },
+  {
+   "id": "shaft",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "No. That spinning part is a heavy shaft through the wing, so either engine, all {fact4} horsepower, turns both rotors.",
+   "events": {
+    "no": {
+     "word": "no"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "shaft": {
+     "word": "shaft"
+    },
+    "wing": {
+     "word": "wing"
+    },
+    "either": {
+     "word": "either"
+    },
+    "horsepower": {
+     "word": "horsepower"
+    },
+    "both": {
+     "word": "both"
+    },
+    "heavy": {
+     "word": "heavy"
+    },
+    "all": {
+     "word": "all"
+    },
+    "turns": {
+     "word": "turns"
+    }
+   },
+   "params": {
+    "component": "Shaft",
+    "place": [
+     "above the Osprey's wing in flight, cut open from tip to tip, a long spinning shaft joining the two engine gearboxes"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "plate"
+     },
+     {
+      "at": "shaft",
+      "size": "medium",
+      "on": "shaft"
+     },
+     {
+      "at": "both",
+      "size": "wide",
+      "on": "wing"
+     }
+    ],
+    "moments": [
+     {
+      "at": "no",
+      "what": "the slowing left rotor holds on and spins back up"
+     },
+     {
+      "at": "spinning",
+      "what": "the '?' over the hidden bar lifts off"
+     },
+     {
+      "at": "heavy",
+      "what": "the wing's skin starts sliding away from the right tip"
+     },
+     {
+      "at": "shaft",
+      "what": "the skin is gone tip to tip: one long shaft lies inside the wing, picked out in red while the rest goes grey, the mid-wing gearbox in the middle"
+     },
+     {
+      "at": "wing",
+      "what": "the shaft lights and a glow runs along it from the right gearbox"
+     },
+     {
+      "at": "either",
+      "what": "both nacelles turn see-through: the right engine glows, the dead left one stays dark"
+     },
+     {
+      "at": "all",
+      "what": "the right engine's maker's plate counts up its horsepower figure"
+     },
+     {
+      "at": "horsepower",
+      "what": "the gearboxes light amber as the right engine drives the shaft"
+     },
+     {
+      "at": "turns",
+      "what": "the glow reaches the left gearbox"
+     },
+     {
+      "at": "both",
+      "what": "the left rotor spins at full speed beside the right, driven through the shaft, and the Osprey flies level"
+     }
+    ],
+    "things": [
+     "engine maker's plate",
+     "wing cut open tip to tip",
+     "spinning cross-shaft",
+     "mid-wing gearbox",
+     "two tilt-axis gearboxes",
+     "dead left engine",
+     "both rotors turning"
+    ],
+    "fig": {
+     "hp": "{fact4}"
+    },
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "The wing opens to show the spinning bar is one shaft from tip to tip; with the left engine dead, the right engine turns both rotors through it.",
+    "studied": "accent-color-isolated-addition"
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The friend who calls it a helicopter with wings has never seen inside that wing.",
+   "events": {
+    "friend": {
+     "word": "friend"
+    },
+    "helicopter": {
+     "word": "helicopter"
+    },
+    "wings": {
+     "word": "wings"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "wing": {
+     "word": "wing"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "low over the desert at sunset, the Osprey cruising as a plane"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "flight"
+     },
+     {
+      "at": "inside",
+      "size": "medium",
+      "on": "pod"
+     }
+    ],
+    "moments": [
+     {
+      "at": "friend",
+      "what": "the Osprey cruises in low over the desert as a plane, engines forward"
+     },
+     {
+      "at": "helicopter",
+      "what": "a helicopter outline ghosts over it"
+     },
+     {
+      "at": "wings",
+      "what": "the ghost slides off and the fixed wing lights"
+     },
+     {
+      "at": "inside",
+      "what": "the wing's skin turns see-through again, showing the shaft spinning inside"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "helicopter ghost outline",
+     "fixed wing",
+     "cross-shaft inside the wing"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "The cruising Osprey slows, a helicopter ghost slides off it, and the wing turns see-through on the shaft spinning inside."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Swing the engines back up, and it hovers again.",
+   "events": {
+    "swing": {
+     "word": "swing"
+    },
+    "engines": {
+     "word": "engines"
+    },
+    "back": {
+     "word": "back"
+    },
+    "hovers": {
+     "word": "hovers"
+    },
+    "again": {
+     "word": "again"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "low over a desert landing pad at dusk, the V-22 Osprey hovering in its own dust cloud, both rotors pointing at the sky, the same place and camera as the first frame"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "whole"
+     },
+     {
+      "at": "again",
+      "size": "close",
+      "on": "nacelle"
+     }
+    ],
+    "moments": [
+     {
+      "at": "swing",
+      "what": "both engines swing up to point at the sky"
+     },
+     {
+      "at": "back",
+      "what": "the rotors bite and the Osprey stops in the air right over the landing pad"
+     },
+     {
+      "at": "hovers",
+      "what": "dust whips up below it as it hangs in the hover"
+     },
+     {
+      "at": "again",
+      "what": "the camera pushes onto the right wingtip engine, rotor pointing straight up: the first frame"
+     }
+    ],
+    "things": [
+     "Osprey",
+     "two wingtip engines",
+     "dust cloud",
+     "landing pad"
+    ],
+    "fig": {},
+    "ref": "Bell Flight, 22 Apr 2026: the V-22's nacelles rotate 97 degrees from vertical to horizontal during flight. Boeing V-22 page: proprotor diameter 38.1 feet (11.6 m), carries up to 24 personnel, two Rolls-Royce AE1107C engines of 6,150 shp each, more than 700,000 flight hours. Layout from Bell/Boeing photos and drawings: a fixed high wing on top of the fuselage, one engine nacelle at each wingtip that pivots as a whole with its three-bladed proprotor, the rotors turning in opposite directions, twin fins on a high tail, rear loading ramp, troop seats along both cabin walls. Cross-shaft (interconnect drive shaft) through the wing linking both proprotor gearboxes so one engine can drive both rotors: Bell/Navy material, NOT on the feed's two pages; the fact reviewer confirms it.",
+    "shows": "The engines swing back up and the Osprey hangs in the hover over the pad, the frame the video opened on."
+   }
+  }
+ ]
+}
