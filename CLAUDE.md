@@ -265,7 +265,7 @@ new format; `owner` → notifications.
 ## Facebook posts and Stories
 
 (Owner, 2026-12-18; contract in `docs/plans/facebook-posts.md`.) Each Page in `config/facebook.json` gets **one image post (a single
-picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
+picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. The Why Atlas makes neither since 2026-12-28 (owner; `enabled` false in the config). One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
 next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer (`social_reviewer.md`: facts opened, score at least 7, no part under 6; owner 2026-12-21) → art in
 `remotion/src/social/items/` → the reviewer on the finished pictures → `python -m generator.social
 <state|check|publish|weights|prune>`. A slot without a strong idea stays empty. The run works side by side
