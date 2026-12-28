@@ -57,6 +57,15 @@ test("a Facebook-only channel's slot stays open for the spare run", async () => 
   assert.deepEqual(dueSlots(["07:00"], noon, FB_ONLY_CATCH_UP_MS), ["2026-12-26 07:00"]);
 });
 
+test("a Facebook-only Page with two slots never fills last evening's slot with the night's new video", async () => {
+  const { catchUpOf } = await import("../lib/facebook.ts");
+  const night = new Date("2026-12-27T20:16:00Z");   // 01:46 IST
+  assert.deepEqual(dueSlots(["06:00", "21:30"], night, catchUpOf(["06:00", "21:30"], true)), []);
+  assert.deepEqual(dueSlots(["07:00", "20:00"], new Date("2026-12-28T18:06:00Z"), catchUpOf(["07:00", "20:00"], true)), []);   // 23:36 IST
+  assert.deepEqual(dueSlots(["07:00", "20:00"], new Date("2026-12-28T15:10:00Z"), catchUpOf(["07:00", "20:00"], true)), ["2026-12-28 20:00"]);
+  assert.equal(catchUpOf(["07:00"], true) / 3_600_000, 13);
+});
+
 test("a Facebook-only caption keeps the disclaimer and drops YouTube links and subscribe lines", async () => {
   const { pageCaption } = await import("../lib/facebook.ts");
   const c = pageCaption({ title: "T", description: `Your heart beats. Subscribe for more!\nhttps://youtu.be/abc\n\nEducational only.\n${"x".repeat(3000)}`, tags: ["Shorts", "body", "youtube shorts"] }, "Educational only.");

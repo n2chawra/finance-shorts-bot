@@ -1,6 +1,6 @@
 # Body Opened Up
 
-**What it is.** A Facebook Page, and only a Facebook Page, that opens up the human body in 3D: one vertical video a day of
+**What it is.** A Facebook Page, and only a Facebook Page, that opens up the human body in 3D: two vertical videos a day (owner, 2026-12-28; one before) of
 about 70 seconds, in English. Each one takes something people feel, do or have had done (a hiccup, a sleepless night, a
 new knee) and shows what moves inside. One organ or vessel at a time, big, real-looking and cut open, on a bright soft background.
 

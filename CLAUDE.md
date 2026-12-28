@@ -265,7 +265,7 @@ new format; `owner` → notifications.
 ## Facebook posts and Stories
 
 (Owner, 2026-12-18; contract in `docs/plans/facebook-posts.md`.) Each Page in `config/facebook.json` gets **one image post (a single
-picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
+picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. The Why Atlas makes neither since 2026-12-28 (owner; `enabled` false in the config). One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
 next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer (`social_reviewer.md`: facts opened, score at least 7, no part under 6; owner 2026-12-21) → art in
 `remotion/src/social/items/` → the reviewer on the finished pictures → `python -m generator.social
 <state|check|publish|weights|prune>`. A slot without a strong idea stays empty. The run works side by side
@@ -284,8 +284,8 @@ US Pacific day (`FacebookPageDay`, 90 days back on the first reading), where its
 reading with a week-earlier count; none under about 100 followers) and each Reel's views by followers and by others (`workers/lib/facebook-page.ts`).
 Facebook refuses viewers' country, age, gender and traffic source; `facebook-probe.yml` with `audience` ticked asks again.
 
-**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
-stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late)
+**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, 2 Shorts a day since 2026-12-28, 07:00 and 20:00 IST, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
+stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late; 3 h on a Page with two slots, so a new video never fills last evening's slot at night)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("20:30") fixes its video run, `reviewer: false` drops the reviewer.
 
 **The Why Atlas makes no Shorts** (owner, 2026-12-28): `dailyVideoTarget` 0 pauses a channel's Shorts (`generator/run.py`), its Shorts and
