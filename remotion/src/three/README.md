@@ -598,6 +598,24 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `travel`, far mesas; for flight shots, lower the group to fly higher) and `GhostHeli` (an x-ray single-rotor helicopter outline,
    `k`, `L`, `psi`). Pairs with Harrier's `DesertPad`, `SandRing`, `LiftJet`. Geometry only, no figures. Illustrations, not to scale.
 
+8z11. **Starship** — `Starship.tsx` (2026-12-29, for v-20261229-22): `Starship` (SpaceX's SN15 prototype in metres, standing along +y,
+   Raptor exits at y = 0, nose at `SN.h` ~49 m, 9 m across, belly (black hexagonal heat tiles) toward +z: stainless barrel with weld rings
+   every 1.83 m and long seams, ogive nose with tip cap, a raceway along the leeward side, a pair of forward flaps on the nose and a pair
+   of aft flaps on the tail on hinges along the hull at x = ±r with hinge fairings and actuator housings, tiles on their windward faces;
+   `fore` / `aft` fold them (0 straight out, 1 tucked back; a number or [right, left]), `wrapFlaps` wraps them (e.g. `GreenHighlight`);
+   the skirt, dark thrust dome and its inside; three sea-level Raptors in a triangle (`detail` "full" = the kit's `RaptorEngine`,
+   "simple" = a light bell), per engine `lit` (methalox `RocketPlume`, `plume` metres), `gimbal` (radians about the ship's x axis, +
+   swings the exits to the leeward side), `hot` (bell afterglow), `spark` (igniter flash); six short legs that drop out of the skirt
+   (`legs`), `scorch` on the skirt; `see` turns the hull to glass over the two tanks and their common dome with the propellant `fuel` 0..1,
+   lying on the belly (`level: "belly"`) or at the bottom). `SN` (layout), `snRadius(y)`, `snEngineAt(i)`, `snPoint(name)` (nose, tail,
+   engines, belly, foreFlap, aftFlap, tanks, cg, skirt, legs). `StarshipPose` (holds a ship at its centre of mass: `up` 0 flat, belly down,
+   nose +x; 1 upright, belly +x; `yaw`) and `snWorld(p, up, origin, yaw)` (the same pose in JS, for camera anchors and labels).
+   Also `Skydiver` (belly-down jumpsuit figure, head +x, `armIn` / `legOut` [right, left]), `Plank` (a wooden board with grain),
+   `Pickup` (a pickup truck, nose +x, `brake` lights, wheel `spin`), `TestPad` (the Boca Chica landing pad: concrete pad with its ring,
+   `glow` ring, sand, road, rippling sea, tank farm, high bay), `AltPole` (a ruled altitude pole, `mark` 0..1 slides a glowing marker;
+   the figure goes on a `Label3D` from params) and `Fireball` (flame and smoke on `k` 0..1). From SpaceX's SN15 photos and CBS News /
+   Everyday Astronaut coverage of 2021. Geometry only, no figures. Illustrations, not to scale.
+
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
   value (`k = q(k, 8)`) before both, or a parallel render reuses one frame's picture for its neighbours (2026-12-12:
@@ -769,6 +787,27 @@ scale tools, overlays, look morph). Still open:
    `lit`, `hit`), `Hammer` (`swing`, children ride at the grip), `UprightVacuum` (a red bagged upright: floor head with brush-roll window and headlight, rear wheels, motor housing, cloth bag,
    fill tube, chrome handle with D-grip, switch and cord hooks; `on`, `spin`, `cord`), `Kettle` (`on`, `steam`),
    `CeilingLamp` (`on`, `power`), `Hand3D` (`point` the index finger, `grip`, `sleeve`), `Eye3D` (`blink`). Not in `index.ts`.
+
+8r6. **Galaxy** — `Galaxy.tsx` (2026-12-29, for v-20261229-21): Lockheed's C-5 Galaxy in metres, nose +x, ground y = 0, right wing +z,
+   from the USAF C-5M fact sheet and Lockheed drawings: a 75 m fuselage of superellipse sections with the flight-deck hump and its
+   windscreen, high wing swept about 25° with anhedral, four turbofans on pylons, T-tail, aft upsweep, upper-deck windows. Inside, the
+   cargo bay (floor with roller rails, walls with ribs, ceiling lamps lit from the nose back by `bayLit`/`bayRun`), the upper deck and the
+   flight deck's seats and panel (`crew` children ride there; `deckLit`). `visor` 0..1 swings the whole nose up on its hinge over the
+   flight deck (`visorAngle`), `ramp` 0..1 folds the front ramp from upright down to the ground, `aft` swings the two clamshell doors
+   out, `aftRamp` lowers the rear ramp (`rampDown`, `rampToes`); `kneel` 0..1 shortens the four main legs (each on a six-wheel bogie,
+   two wheels in front, four behind) and the four-wheel nose leg so the body sinks `GAL.drop` while the tyres stay on the ground;
+   `gearSee` x-rays the gear pods, `gearLit` lights the legs, `tyreLine`, `chocks`; `see` x-rays the skin (ceiling and decks drop out
+   so the bay reads from above), `cut` [x0, x1] leaves the near side out over that run, `ghost` draws it all as a blueprint x-ray,
+   `sealed` + `wall` a generic rear-loading jet with a shut red front wall; `seam`, `aftSeam`, `belly` glow lines, `rampLit`,
+   `daylight` (light through the open tail), `inside`, `hit`/`f`. `GAL` (layout), `galaxyPoint(name, kneel, visor)` (nose, hinge,
+   frontDoor, floorFront, floorRear, bay, cockpit, deck, gear, pod, noseGear, wing, tail, fin, rearRamp, frontRamp, centre),
+   `galSkin`, `galWing`, and `Apron` (a desert air-base apron: slabs with joints, a taxi line at z = `line`, far hangars and ridges).
+   `Convoy.tsx` (same video): `Abrams` (an M1-shaped tank: tracks, seven road wheels a side, skirts, glacis, angular turret, gun;
+   `turret`, `gun`, `roll`, `lit`), `ArmyTruck` (cab-over three-axle truck, `bed` "cargo" | "flat" at `TRUCK.bedY`, `roll`, `reverse`,
+   `brake`), `Pickup` (with a `Bust3D` driver, `turn`, `steer`, `reverse`; hitch at `PICKUP.hitch`), `UtilityTrailer` (origin at the
+   hitch), `HeightPole` (striped pole, cyan `mark`, amber `ring`), `PerimeterFence` (chain-link, `gap` gate), `WrightFlyer` (the 1903
+   Flyer, `prop`) and `TapeRun` (a measuring tape unreeling `from` → `to` by `k`). Not in `index.ts`: import the files. Illustrations,
+   not to scale in the moving parts.
 
 ## Materials and bevels
 
