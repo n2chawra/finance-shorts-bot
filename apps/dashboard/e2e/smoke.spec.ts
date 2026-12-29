@@ -770,6 +770,17 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   }
 });
 
+test("sign-in lists every live channel with its own logo, so any of them can open first", async ({ page }) => {
+  // Kaise Chalta Hai and How Your House Works had no brand entry: missing from 'Open first', initials elsewhere (2026-12-29)
+  await page.goto("/login");
+  for (const name of ["A Billion Switches", "Kaise Chalta Hai", "How Your House Works"]) {
+    const radio = page.getByRole("radio", { name: new RegExp(name) });
+    await expect(radio).toBeVisible({ timeout: 30_000 });
+    await expect(radio.locator("img")).toHaveCount(1);
+    await expect.poll(() => radio.locator("img").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  }
+});
+
 test("agents page says when a weekday agent with no runs yet starts next", async ({ page }) => {
   await signIn(page);
   // Tue 29 Dec 2026, 22:10 IST: Scout runs Mon and Thu 10:07, Studio Sun, Tue and Fri 08:50 (How Tech, the sample's channel)
