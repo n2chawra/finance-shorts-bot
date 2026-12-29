@@ -53,8 +53,8 @@
       "key": "dui-008-guard",
       "severity": "info",
       "title": "The Overview's 'days of uploads' counts long videos as Shorts, and the guard won't let the auditor fix it",
-      "detail": "apps/dashboard/src/app/page.tsx divides every queued video (Shorts and long) by the number of daily Short slots, so the Backlog card's '≈ N days of uploads' runs high when long videos are queued. The auditor's fix (agent/auditor/2026-12-28) was blocked: scripts/guard.py refuses any changed line that names uploadTimes or backlogCap, and that line names uploadTimes. Only the label is wrong; publishing is not affected.",
-      "fix": "1. In apps/dashboard/src/app/page.tsx (Backlog stat), compute the days from the queued Shorts only (runway('short') in src/lib/posting-plan.ts) instead of data.backlog / uploadTimes.length. 2. Or let the guard's UPLOAD_SETTING rule ignore read-only uses in apps/dashboard/src/app."
+      "detail": "apps/dashboard/src/app/page.tsx divides every queued video (Shorts and long) by the number of daily Short slots, so the Backlog card's '≈ N days of uploads' runs high when long videos are queued. The auditor's fix (agent/auditor/2026-12-28) was blocked: scripts/guard.py refuses any changed line that names the upload-times setting or the backlog-cap setting, and that line names the upload-times setting. Only the label is wrong; publishing is not affected.",
+      "fix": "1. In apps/dashboard/src/app/page.tsx (Backlog stat), compute the days from the queued Shorts only (runway('short') in src/lib/posting-plan.ts) instead of data.backlog / the number of upload times. 2. Or let the guard's UPLOAD_SETTING rule ignore read-only uses in apps/dashboard/src/app."
     }
   ]
 }

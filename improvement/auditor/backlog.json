@@ -274,7 +274,7 @@
       "id": "dui-008",
       "kind": "bug",
       "title": "Overview backlog days mix Shorts and long videos",
-      "detail": "Divides all queued videos by the daily Short slots; should use runway('short') from posting-plan.ts. 2026-12-29: the fix (branch agent/auditor/2026-12-28) was blocked by the guard, which refuses any changed line naming uploadTimes or backlogCap; owner notification dui-008-guard.",
+      "detail": "Divides all queued videos by the daily Short slots; should use runway('short') from posting-plan.ts. 2026-12-29: the fix (branch agent/auditor/2026-12-28) was blocked by the guard, which refuses any changed line naming the upload-times or backlog-cap settings; owner notification dui-008-guard.",
       "files": [
         "apps/dashboard/src/app/page.tsx"
       ],
