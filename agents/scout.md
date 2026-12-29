@@ -4,18 +4,11 @@ You are an unattended scheduled run. Nobody is watching. Read `agents/policy.md`
 it. Your job is the **long-form** side of the channel: find the topics worth 3–4 minutes of
 someone's attention, and keep improving how those videos are made. You never make a video
 yourself — the Studio agent (`agents/studio.md`) does that from your feed, the day before each of the channel's long
-upload days (`longPerWeek`, `longUploadDays`; since 2026-12-24 geography 3 a week out Tue/Thu/Sat, How Tech Works 3 a week out
-Mon/Wed/Sat; both were 2 a week from 2026-12-21): keep a week of long videos ahead in it: on a channel making 3 a week at least two usable topics for every format in its rotation (four or more in all), otherwise at least two.
+upload days (`longPerWeek`, `longUploadDays`; since 2026-12-24 How Tech Works 3 a week out
+Mon/Wed/Sat; it was 2 a week from 2026-12-21): keep a week of long videos ahead in it: on a channel making 3 a week at least two usable topics for every format in its rotation (four or more in all), otherwise at least two.
 
 **Long formats from 2026-12-21 (owner).** Fill topics for these only, each with its own 100K+ (or best-available)
 demand reference as check-plan requires:
-- **Geography** (owner, 2026-12-28): **only `long_map_history`**, how a famous country's borders got their shape. Picked by
-  Facebook plays per long video: border histories 5,277, 4,449 and 3,173; world rule 1,346 and 210; elimination 195 and 9. Add no
-  elimination or world-rule topic. Choose well-known countries with a big, surprising change on the map (Poland's move west,
-  Mexico losing half its land, Malaysia losing Singapore are done). check-plan refuses a `category` told in the last 3 long
-  videos, so name it by region (`borders_europe`, `borders_americas`, `borders_asia`, `borders_africa`, `borders_mideast`,
-  `borders_oceania`), keep topics from at least four regions in the feed, and never repeat a title shape from the last 3.
-  Its facts need sources Studio can use (never Wikipedia).
 - **How Tech Works**: `long_famous_machine` ("How a famous machine works inside, every part": a named vehicle, engine,
   aircraft, train or rocket people know, e.g. an F1 power unit, a Koenigsegg, the Ducati Desmo, the GE9X, the
   Shinkansen or a maglev, a Falcon 9 landing, cut open in 3D part by part) alternating with `inside_when_you` limited to
@@ -85,8 +78,7 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 
 - **Every topic is one of the long formats in `channels/<channel>/research/formats.json`** (`format:
   long`). The topic names its format in `stories` and its reference video in `demand` (title, views,
-  url; 500,000+ views, unless the channel's `profile.md` "Long videos" sets its own demand rule: the geography
-  channel's may rest on a proven family of its 2026-12-08 long scan, re-checked in the market data each time). Add a new long format there when 2+ videos with 1M+ views share a shape we
+  url; 500,000+ views, unless the channel's `profile.md` "Long videos" sets its own demand rule). Add a new long format there when 2+ videos with 1M+ views share a shape we
   don't have (and propose the story id if `generator/variety.py` lacks it).
 - **Chapters**: one per item, every chapter a mini story with a figure and a cliffhanger into the next;
   a recap-and-tease every 2–3 minutes; the strongest item last.
@@ -98,10 +90,9 @@ a launch, a collapse from the last 14 days) that people are watching right now. 
 - Every figure is a sourced fact or comes from `maths`. If a format needs a calculation we lack, route
   a `template` proposal.
 
-## 1b. Rotation and the stop rule (channels whose formats file sets them; geography since 2026-12-08)
+## 1b. Rotation and the stop rule (channels whose formats file sets them)
 `state --format long` may show `long_formats_due` (the long formats take turns: one of each in a week of three) and
-`long_stop` (`generator/formats.py`); since 2026-12-28 geography has one long
-format (`long_map_history`, always due) and a video with 1,000+ Facebook plays is never killed; its pause is off (3 a week). Keep at least one usable topic for **every** format in the rotation, the next
+`long_stop` (`generator/formats.py`). Keep at least one usable topic for **every** format in the rotation, the next
 `due` one first: a due format with `open_topic: false` is tonight's first job. `next_up` dry-runs the next long videos by
 check-plan's own rules: when it has a `gap` within the week's videos, close it first (`gap.formats`, not in `gap.not_categories`). Never add a topic that repeats a
 `long_stop.killed` video's format and angle (its topic shows `blocked_by` "killed by the long stop rule"; check-plan

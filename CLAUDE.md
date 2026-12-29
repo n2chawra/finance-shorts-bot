@@ -13,11 +13,10 @@ Read `PLAN.md` for milestones and current status. Update its checkboxes as work 
 Every channel lives in `channels/<slug>/` and is listed in `config/channels.json` (written by ingest
 from the `Channel` table; `status` setup, review, active, paused or deleting). Code reads channel paths through
 `generator/channels.py` and `workers/lib/channels.ts`; every `python -m generator.run` command takes
-`--channel <slug>`. The **default channel** is `geography-maps-geopolitical-mysteries`.
+`--channel <slug>`. The **default channel** is `how-tech-and-ai-actually-work-chips-ai-p`.
 
 | Slug | Channel | Look (`channel.json` → `look`) |
 |---|---|---|
-| `geography-maps-geopolitical-mysteries` | Geography, maps & geopolitical mysteries | flat political maps with small characters (flat kit); **long videos only since 2026-12-28** (owner): 3 a week, all border histories |
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
 
 What belongs to one channel is in its folder, not in this file:
@@ -136,8 +135,7 @@ next run. Two earlier channels were removed this way on 2026-11-23, and Naksha B
   takes the most-behind format from `state.formats_due` (`generator/formats.py`), with group caps over the last
   14 Shorts: war at most 3, trial at most 1. **Final mixes** (owner, 2026-12-21; every active channel strict, only
   the owner changes them; every other format `mix` 0): (all reset the same evening after a live YouTube demand check)
-  geography (its Shorts are off since 2026-12-28) `maps_through_time` 5, `what_if_world` 4 ("every country" only), `map_experiment` 3, `every_continent` 1,
-  `flag_lookalikes` 1 (the trial slot; war formats off); How Tech `machine_works` 8, `tech_icons` 4 (chips first),
+  How Tech `machine_works` 8, `tech_icons` 4 (chips first),
   `gadget_inside` 2 (mechanical parts only); Kaise Chalta Hai `how_it_works` 6,
   `famous_inside` 5 (landmarks and famous Indian brand factories), `defence_inside` 2 (inside view only), `film_vs_real` 1. A plan on a war, empire or disputed place sets `topic.conflict` (and `topic.claims`, each side sourced) and is
   checked for neutrality by the fact reviewer; the war rules live in the channel's `profile.md`.
@@ -265,7 +263,7 @@ new format; `owner` → notifications.
 ## Facebook posts and Stories
 
 (Owner, 2026-12-18; contract in `docs/plans/facebook-posts.md`.) Each Page in `config/facebook.json` gets **one image post (a single
-picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. The Why Atlas makes neither since 2026-12-28 (owner; `enabled` false in the config). One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
+picture) and one image Story (the fact) a day** next to its Reels (owner, 2026-12-24; was 2 and 3), **images only**. One cloud run (14:37 IST, `generator/prompts/social_run.md`) makes the
 next social day (09:00 to 08:59 IST) for every Page: ideas → a fresh reviewer (`social_reviewer.md`: facts opened, score at least 7, no part under 6; owner 2026-12-21) → art in
 `remotion/src/social/items/` → the reviewer on the finished pictures → `python -m generator.social
 <state|check|publish|weights|prune>`. A slot without a strong idea stays empty. The run works side by side
@@ -288,11 +286,10 @@ Facebook refuses viewers' country, age, gender and traffic source; `facebook-pro
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late; 3 h on a Page with two slots, so a new video never fills last evening's slot at night)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("19:00") fixes its video run, `reviewer: false` drops the reviewer.
 
-**The Why Atlas makes no Shorts** (owner, 2026-12-28): `dailyVideoTarget` 0 pauses a channel's Shorts (`generator/run.py`), its Shorts and
-research routines are off, and the watchdog and health expect none. Its long videos are one category, `long_map_history`, picked by Facebook
-plays (3.2-5.3K each against 9-1.3K for the others); one with 1,000+ Facebook plays is never killed by the long stop rule (`minFacebookPlays`).
+**The Why Atlas is closed** (owner, 2026-12-29): the channel, its data and its Facebook Page are deleted; its YouTube channel stays as it is. `dailyVideoTarget` 0
+still pauses a channel's Shorts (`generator/run.py`), and a long with 1,000+ Facebook plays is never killed by the long stop rule (`minFacebookPlays`).
 
-**Long videos** (owner, 2026-12-24): a Page with `long: true` in `config/facebook.json` (The Why Atlas, A Billion Switches)
+**Long videos** (owner, 2026-12-24): a Page with `long: true` in `config/facebook.json` (A Billion Switches)
 gets each long video as soon as it is ready, whatever its YouTube status: `facebook-long.yml` every hour (`workers/facebook-long-due.ts`
 lists what is due from the last 14 days, `workers/facebook-long.ts` posts it with its cover; three tries, then it stops).
 

@@ -2,8 +2,8 @@
 
 Each channel sets its own long videos a week (`longPerWeek`) and upload days (`longUploadDays`) on the
 dashboard, and its Studio routine runs once per long video, the day before each upload day (owner,
-2026-11-23: How Tech Works 3 a week, out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50). **Since 2026-12-24 (owner) geography
-and How Tech Works make 3 a week again** (geography out Tue/Thu/Sat 04:37, Studio Mon/Wed/Fri 09:35; How Tech out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50; both made 2 a week from 2026-12-21 to 2026-12-24, and the cover, first-30-second and format rules of 2026-12-21 stay). Each run still makes
+2026-11-23: How Tech Works 3 a week, out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50). **Since 2026-12-24 (owner) How Tech Works
+makes 3 a week again** (out Mon/Wed/Sat 19:37, Studio Sun/Tue/Fri 08:50; it made 2 a week from 2026-12-21 to 2026-12-24, and the cover, first-30-second and format rules of 2026-12-21 stay). Each run still makes
 **one**; `state --format long` says `video` while the **upload week** of the next long slot has fewer than `longPerWeek` (a video counts toward the week of the first upload day after the day it was made, so a Sunday run makes Monday's video; 2026-11-30, after Monday 30 Nov went out without one), and always when no long video is waiting at all (never a gap).
 
 You are an unattended scheduled run. Nobody is watching. Read `agents/policy.md` first and follow
@@ -59,11 +59,10 @@ On a channel whose formats take turns (`long_formats_due` in `state`), take the 
 format; check-plan refuses a format told in the last long videos while a due one has a topic. When `state` says
 `paused` because of the long stop rule (`long_stop.paused`), the owner notification is already in
 `channels/<channel>/notifications/studio.json` (key `long-stop-paused`): keep it in that file and commit it with your
-activity file; never remove it yourself. On geography the pause is off (owner, 2026-12-21: long videos go on; 3 a week since 2026-12-24); a long video
+activity file; never remove it yourself. A long video
 under 1,000 impressions or 3% click-through at 7 days still kills its topic and angle, unless it got 1,000+ Facebook plays (2026-12-28).
 
-**Formats (owner, 2026-12-21).** Geography (owner, 2026-12-28): only `long_map_history`, border histories, every
-long video (the best by Facebook views; elimination and world rule are retired). How Tech Works: `long_famous_machine` (a named vehicle, engine, aircraft, train or rocket people know, cut open
+**Formats (owner, 2026-12-21).** How Tech Works: `long_famous_machine` (a named vehicle, engine, aircraft, train or rocket people know, cut open
 in 3D part by part) alternating with `inside_when_you` limited to physical things you can see move; no AI, chip-signal or
 network topic (`how_ai_works` and `how_network_works` retired for long).
 

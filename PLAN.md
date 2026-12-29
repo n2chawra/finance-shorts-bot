@@ -523,7 +523,8 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
   thing". Every new Short and long video is now directed 2D (M9): director step, flat kit, checks, prompts.
 - 2026-11-23: The owner deleted the first finance channel and a dive-kit channel from the platform (Delete
   channel on the Channels page → `delete-channel.yml` purges rows, release videos and the folder; their
-  routines disable themselves). The default channel is now `geography-maps-geopolitical-mysteries`;
+  routines disable themselves). The default channel became `geography-maps-geopolitical-mysteries`
+  (since 2026-12-29 `how-tech-and-ai-actually-work-chips-ai-p`);
   CLAUDE.md is the platform's brief, each channel's strategy lives in `channels/<slug>/`.
 - 2026-12-10: 3D look upgrade, owner-applied to every 3D video (no weekly-loop test): ambient occlusion,
   soft PCSS and contact shadows, a richer code-made studio light, AgX colour with a per-channel grade

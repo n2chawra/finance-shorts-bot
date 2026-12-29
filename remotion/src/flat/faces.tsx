@@ -1,6 +1,5 @@
 /**
- * Faces on places (2026-12-12, from the long-video study: channels/geography-maps-geopolitical-mysteries/style-study/
- * 2026-12-12-long-references.md). A country, a state or a realm gets a face that reacts to what happens to it: it
+ * Faces on places (2026-12-12, from a study of three long videos that hold viewers). A country, a state or a realm gets a face that reacts to what happens to it: it
  * sweats as the line closes in, cries as it goes off the map, grins when it grows. This is how a map of shapes becomes
  * something to root for. The drawing is ours (the flat cast's ink, eyes and brows from cast.tsx), never another
  * channel's.

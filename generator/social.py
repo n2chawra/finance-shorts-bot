@@ -31,11 +31,11 @@ from .variety import DUPLICATE_DAYS, DUPLICATE_SIMILARITY, similarity
 
 CODES = {   # in the order their slots open
     "kaise-chalta-hai": "kch",
-    "how-tech-and-ai-actually-work-chips-ai-p": "abs", "geography-maps-geopolitical-mysteries": "wa",
+    "how-tech-and-ai-actually-work-chips-ai-p": "abs",
 }
 FORMATS = {   # a Page's post formats, in slot order when their weights are equal
     "kaise-chalta-hai": ("cutaway", "why_built"),
-    "how-tech-and-ai-actually-work-chips-ai-p": ("cutaway", "part_for"), "geography-maps-geopolitical-mysteries": ("size_map", "map_puzzle"),
+    "how-tech-and-ai-actually-work-chips-ai-p": ("cutaway", "part_for"),
 }
 HINDI = ("kaise-chalta-hai",)
 QUIZ_POSTS = ("guess_place", "map_puzzle", "part_for")

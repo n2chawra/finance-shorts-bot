@@ -52,7 +52,7 @@ function local(file: string, type: string, range: string | null): Response {
 
 /** Channel folders to look in when the database doesn't name the video's channel (the default channel first). */
 const SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
-const DEFAULT_DIRS = ["geography-maps-geopolitical-mysteries", "how-tech-and-ai-actually-work-chips-ai-p"];
+const DEFAULT_DIRS = ["how-tech-and-ai-actually-work-chips-ai-p", "kaise-chalta-hai"];
 /** From CHANNELS, else every channel in config/channels.json (so a newly launched channel is found), else the defaults. */
 function channelDirs(): string[] {
   if (process.env.CHANNELS) return process.env.CHANNELS.split(",").map((c) => c.trim()).filter((c) => SLUG.test(c));

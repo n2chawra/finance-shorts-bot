@@ -641,16 +641,16 @@ test("video page names the channel's own YouTube category, not always Education"
   // each channel's pack names its category: How Tech Works uploads in 28 Science & Technology, the hint once said Education for all
   const tech = await (await page.request.get("/api/channels/how-tech-and-ai-actually-work-chips-ai-p/pack")).json();
   expect(tech.categoryName).toBe("Science & Technology");
-  const geo = await (await page.request.get("/api/channels/geography-maps-geopolitical-mysteries/pack")).json();
-  expect(geo.categoryName).toBe("Education");
+  const body = await (await page.request.get("/api/channels/body-opened-up/pack")).json();
+  expect(body.categoryName).toBe("Education");
   await page.goto("/videos/v030");
   await page.getByRole("tab", { name: "YouTube details" }).click();
-  await expect(page.getByTestId("upload-category")).toHaveText("Education");
+  await expect(page.getByTestId("upload-category")).toHaveText("Science & Technology");
   // the page shows whatever the selected channel's pack says
-  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: tech }));
+  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: body }));
   await page.reload();
   await page.getByRole("tab", { name: "YouTube details" }).click();
-  await expect(page.getByTestId("upload-category")).toHaveText("Science & Technology");
+  await expect(page.getByTestId("upload-category")).toHaveText("Education");
 });
 
 test("media route finds a thumbnail in every channel's folder, newly launched ones too", async ({ page }) => {
@@ -687,15 +687,15 @@ test("delete channel dialog says how many videos go before you type the name", a
 test("settings shows the channel's own disclaimer from its pack, not the unused platform one", async ({ page }) => {
   await signIn(page);
   // every live channel's pack names its disclaimer, and that is what ships; the Settings field once showed
-  // "Illustrative only. Not financial advice." for The Why Atlas and edited a value nothing read
-  const geo = await (await page.request.get("/api/channels/geography-maps-geopolitical-mysteries/pack")).json();
-  expect(geo.disclaimer).toMatch(/^Maps simplified/);
+  // "Illustrative only. Not financial advice." and edited a value nothing read
+  const tech = await (await page.request.get("/api/channels/how-tech-and-ai-actually-work-chips-ai-p/pack")).json();
+  expect(tech.disclaimer).toMatch(/^Animations are simplified/);
   await page.goto("/settings");
   await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText(/Settings/, { timeout: 30_000 });
-  await expect(page.getByTestId("pack-disclaimer")).toHaveText(geo.disclaimer);
+  await expect(page.getByTestId("pack-disclaimer")).toHaveText(tech.disclaimer);
   await expect(page.getByText("Not financial advice", { exact: false })).toHaveCount(0);
   // a channel without a pack disclaimer still edits the setting
-  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: { ...geo, disclaimer: null } }));
+  await page.route("**/api/channels/*/pack", (route) => route.fulfill({ json: { ...tech, disclaimer: null } }));
   await page.reload();
   await expect(page.getByRole("textbox", { name: /Disclaimer/ })).toHaveValue("Illustrative only. Not financial advice.");
   await expect(page.getByTestId("pack-disclaimer")).toHaveCount(0);
@@ -731,7 +731,7 @@ test("videos sort by most proven demand puts the biggest reference video first",
 test("agents page shows the shared agents' times on every channel, not 'not for this channel'", async ({ page, context }) => {
   await signIn(page);
   // the auditor, improver and dashboard agents work on every channel; their cards once read "not for this channel" everywhere
-  for (const slug of ["geography-maps-geopolitical-mysteries", "kaise-chalta-hai"]) {
+  for (const slug of ["how-tech-and-ai-actually-work-chips-ai-p", "kaise-chalta-hai"]) {
     await context.addCookies([{ name: "channel", value: slug, url: "http://localhost:3200" }]);
     await page.goto("/agents");
     // the owner's start times since 2026-12-28 (lib/agent-times.ts)
@@ -766,23 +766,9 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   }
 });
 
-test("The Why Atlas shows its Scout and Studio times, and its research as off, since it went long-only", async ({ page }) => {
-  await signIn(page);
-  await page.route("**/api/channels", async (route) => {
-    const res = await route.fetch();
-    await route.fulfill({ response: res, json: { ...(await res.json()), current: "geography-maps-geopolitical-mysteries" } });
-  });
-  // its Shorts and research routines went off on 28 Dec and Scout and Studio run, but the cards said the opposite
-  await page.goto("/agents");
-  const card = (name: string) => page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
-  await expect(card("Scout")).toContainText("10:37", { timeout: 30_000 });
-  await expect(card("Studio")).toContainText("09:35");
-  await expect(card("Research")).toContainText(/not for this channel/i);
-});
-
 test("Overview says a channel's Shorts are off, not '0 / 0' with every day's target met", async ({ page }) => {
   await signIn(page);
-  // dailyVideoTarget 0 pauses a channel's Shorts (The Why Atlas, 2026-12-28)
+  // dailyVideoTarget 0 pauses a channel's Shorts (owner, 2026-12-28)
   await page.route("**/api/settings", async (route) => {
     const res = await route.fetch();
     await route.fulfill({ response: res, json: { ...(await res.json()), dailyVideoTarget: 0 } });

@@ -3,7 +3,7 @@
  * Natural Earth's (public domain) via world-atlas; they are drawn in the house style: an ink outline,
  * flat fills, one painted shadow, labels in Poppins. Borders are shown as Natural Earth draws them (as
  * controlled); a video about a disputed border follows that country's official map or leaves the
- * region out (channels/geography-maps-geopolitical-mysteries/profile.md).
+ * region out.
  *
  *   <WorldMap>   the map: a projection framed on countries or a point, every country drawn, some coloured
  *   <MapLabel>   a place name pinned to a longitude/latitude: rises in, an underline sweeps under it; `hit`, `out`

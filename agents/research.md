@@ -130,7 +130,7 @@ active channel since 2026-12-21): no new formats, no challengers, no `experiment
 Shorts. Your whole job there is the topic feed: keep at least 14 open topics for the formats with a `mix` above 0
 (while the feed is under 14, keep every shortlist candidate that passes step 3's bar, not only three; the bar itself never drops),
 each inside that format's `lanes` and `fame` when it has them (check-plan refuses any other), in its share of the
-mix (owner, 2026-12-21: geography `what_if_world` 6, `map_experiment` 4, `maps_through_time` 4; How Tech
+mix (owner, 2026-12-21: How Tech
 `machine_works` 8, `tech_icons` 6; Kaise Chalta
 Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still be added.
 
@@ -168,8 +168,8 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    When it has a `gap`, tonight's first topics close it: a format in `gap.formats`, in a category not in
    `gap.not_categories`; run `state` again after adding them until `gap` is null. Keep each format's open topics in at
    least two honest categories where its subjects differ, so one category in the last 3 videos never locks the format.
-2d. **A channel whose formats carry `mix`** (owner, 2026-12-08: the geography channel; 2026-12-09: How Tech
-   Works too): `state.formats_due`'s deficits say **which formats tonight's candidates are for**, never
+2d. **A channel whose formats carry `mix`** (owner, 2026-12-08; How Tech
+   Works since 2026-12-09): `state.formats_due`'s deficits say **which formats tonight's candidates are for**, never
    which topics to write: the most-behind formats first, then the rest of every format in `formats.json` with a `mix`
    above 0 that is not `retired` or paused by `earlyStop`; a format with `mix` 0 gets no new Shorts topics. A format
    short of unused topics (under 3; a trial format under 1) gets more of the twelve candidates, not a lower bar. Each
@@ -310,7 +310,7 @@ removes it:
  "predicted": "normal|hit",
  "found": "<DAY>", "expires": "YYYY-MM-DD", "status": "new"}
 ```
-- **Facets** (the geography channel, owner 2026-12-04): every Shorts topic also carries `"facets"` as in
+- **Facets** (owner, 2026-12-04; a channel on the map vocabulary): every Shorts topic also carries `"facets"` as in
   `generator/facets.py` — `places` (main named places, most important first), `region`, `scale`, `fame`
   with `fame_views` (places[0]'s average monthly English Wikipedia pageviews over 12 months, from
   wikimedia.org's pageviews API), `change` (what happens on the map), `stakes`, `era`, `anglo`. The topic
@@ -318,7 +318,7 @@ removes it:
   `topic_feed.topic_fit` before searching and favour winning values; for a losing one, find the angle that
   anchors it to a famous place or a bigger map change.
 - **Channel vocabularies** (owner, 2026-12-05): a channel's `channel.json` `topics.facets` names its
-  vocabulary (no key: the geography one above). With `"tech"`, every new feed topic carries
+  vocabulary (no key: the map one above). With `"tech"`, every new feed topic carries
   `"facets": {"visible": "motion|signal", "users": "everyone|many|few", "scale": "handheld|room|vehicle|megastructure",
   "odd": true|false, "era": "past|now", "legend": "american|other|none", "anglo": true|false}` (`generator/facets.py`:
   `legend` is a specific named thing ordinary people tell stories about, visit, collect or are proud of, and whose it is;

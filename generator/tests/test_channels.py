@@ -94,7 +94,7 @@ def test_a_channel_in_setup_makes_only_its_samples(tmp_path, monkeypatch):
     (ch / "research").mkdir()
     (ch / "research" / "counts.json").write_text(json.dumps({"longPerWeek": 1}), encoding="utf-8")
     assert run.state(tmp_path, fmt="long")["mode"] == "video"
-    real = json.loads((run.ROOT / "channels" / "geography-maps-geopolitical-mysteries" / "history" / "history.json").read_text(encoding="utf-8"))
+    real = json.loads((run.ROOT / "channels" / "how-tech-and-ai-actually-work-chips-ai-p" / "history" / "history.json").read_text(encoding="utf-8"))
     entries = [e for e in real if e.get("format", "short") == "short"][-2:]   # two real Shorts' entries as the samples (owner: two are enough)
     (ch / "history" / "history.json").write_text(json.dumps(entries), encoding="utf-8")
     assert "samples are made" in run.state(tmp_path)["reason"]
@@ -124,11 +124,11 @@ def test_a_new_channels_own_rules(monkeypatch):
     assert topics.stale_facts(old, "2026-11-17") == []
     monkeypatch.setenv("CHANNEL", "first-channel")
     assert arms.own_channel() is None
-    assert "why_shaped" not in variety.known_stories()
-    monkeypatch.setenv("CHANNEL", "geography-maps-geopolitical-mysteries")
-    assert "why_shaped" in variety.known_stories() and variety.story_problems("why_shaped", []) == []
+    assert "machine_works" not in variety.known_stories()
+    monkeypatch.setenv("CHANNEL", "how-tech-and-ai-actually-work-chips-ai-p")
+    assert "machine_works" in variety.known_stories() and variety.story_problems("machine_works", []) == []
     own = arms.own_channel()
-    assert own and own["category"] == "27" and own["length"].count("-") == 1
+    assert own and own["category"] == "28" and own["length"].count("-") == 1
     assert arms.plan_problems({"arms": own}) == [] and arms.plan_problems({"arms": {**own, "length": "28-35"}})
 
 
@@ -151,7 +151,7 @@ def test_a_channel_can_keep_the_picture_moving_more_often(monkeypatch):
     from renderer import craft
     monkeypatch.setenv("CHANNEL", "first-channel")
     assert craft.visual_gap() == craft.VISUAL_GAP
-    monkeypatch.setenv("CHANNEL", "geography-maps-geopolitical-mysteries")
+    monkeypatch.setenv("CHANNEL", "how-tech-and-ai-actually-work-chips-ai-p")
     assert craft.visual_gap() == 1.8
 
 

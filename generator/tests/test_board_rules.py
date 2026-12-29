@@ -111,5 +111,5 @@ def test_a_look_part_retired_on_one_channel_fails_only_there(monkeypatch):
     assert any("desert" in p and "retired" in p for p in looks.palette_problems(plan))
     assert "desert" in looks.for_state([])["retired_looks"]["stage"]
     assert "desert" in looks.LOOKS["stage"]  # old videos still draw
-    monkeypatch.setenv("CHANNEL", "geography-maps-geopolitical-mysteries")
+    monkeypatch.setenv("CHANNEL", "how-tech-and-ai-actually-work-chips-ai-p")
     assert looks.palette_problems(plan) == []

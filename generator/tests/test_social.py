@@ -10,11 +10,11 @@ from PIL import Image
 
 from generator import history, social
 
-KCH, ABS, WA = social.CODES
+KCH, ABS = social.CODES
 DAY = "2026-12-19"
 EVE = datetime(2026, 12, 18, 14, 37, tzinfo=history.IST)   # the daily run, the afternoon before
 TIMES = {KCH: (["09:00", "16:00"], "10:00", "14:00", "21:00"),
-         ABS: (["18:30", "22:30"], "19:30", "08:30", "04:30"), WA: (["18:30", "03:30"], "19:30", "00:00", "07:30")}
+         ABS: (["18:30", "22:30"], "19:30", "08:30", "04:30")}
 
 
 def dump(f, data):
@@ -80,21 +80,22 @@ def test_the_social_day_runs_from_nine_to_nine():
 def test_state_lists_what_is_left_and_respects_every_switch(repo):
     write_day(repo, KCH, [item(KCH, 1), item(KCH, 4, passed=False)])
     chans = json.loads((repo / "config/channels.json").read_text())
-    chans["channels"][ABS]["status"] = "paused"
-    dump(repo / "config/channels.json", chans)
     dump(repo / "channels" / KCH / "research/topics.json", {"topics": [{"id": "a", "title": "T", "found": "2026-12-01", "facets": {"lane": "infra"}}, {"id": "b", "title": "U", "status": "rejected"}, {"id": "c", "title": "V", "facets": {"lane": "everyday"}}]})
     s = social.state(DAY, repo, EVE)
-    kch, wa = s["pages"]
+    kch, tech = s["pages"]
     assert [i["done"] for i in kch["items"]] == [True, False] and kch["to_make"] == 1   # one post, one Story a day
     assert [t["title"] for t in kch["ideas"]["feed"]] == ["T"]
     assert [i["format"] for i in kch["items"]] == ["cutaway", "fact"]
-    assert [i["id"][-1] for i in wa["items"]] == ["1", "4"]
-    assert s["skipped"] == {ABS: "the channel is paused"}
-    assert wa["items"][1]["slot"] == "2026-12-20 00:00"
+    assert [i["id"][-1] for i in tech["items"]] == ["1", "4"]
+    assert tech["items"][1]["slot"] == "2026-12-20 08:30"
     assert s["to_make"] == 1 + 2 and "stop" not in s
-    chans["channels"][WA]["settings"] = {"socialPosts": False}
+    chans["channels"][ABS]["settings"] = {"socialPosts": False}
     dump(repo / "config/channels.json", chans)
     assert [i["kind"] for i in social.state(DAY, repo, EVE)["pages"][1]["items"]] == ["story"]   # posts off on the dashboard
+    chans["channels"][ABS]["status"] = "paused"
+    dump(repo / "config/channels.json", chans)
+    s = social.state(DAY, repo, EVE)
+    assert s["skipped"] == {ABS: "the channel is paused"} and len(s["pages"]) == 1
 
 
 def test_a_run_by_hand_for_today_skips_the_slots_that_are_gone(repo):
@@ -105,7 +106,7 @@ def test_a_run_by_hand_for_today_skips_the_slots_that_are_gone(repo):
     assert kch["items"][0]["slot"] == "2026-12-19 16:00" and kch["to_make"] == 2
     late = social.state(DAY, repo, datetime(2026, 12, 19, 19, tzinfo=history.IST))["pages"][0]
     assert [i["late"] for i in late["items"]] == [True, True] and late["to_make"] == 0
-    assert not any(i["late"] for i in s["pages"][-1]["items"])   # The Why Atlas starts at 18:30
+    assert not any(i["late"] for i in s["pages"][-1]["items"])   # A Billion Switches starts at 18:30
     assert social.state(DAY, repo, datetime(2026, 12, 21, tzinfo=history.IST))["stop"]
 
 
@@ -137,10 +138,10 @@ def test_the_checks_name_what_is_wrong(repo, n, over, why):
 
 
 def test_a_quiz_post_keeps_its_answer_off_the_first_slide(repo):
-    one = {"images": [f"{social.item_id(DAY, WA, 2)}-1.jpg"]}
-    q = "Which country is this, with only its rivers drawn on it? #maps"
-    assert "three blank lines" in problems(repo, WA, 2, caption=q, **one)
-    assert problems(repo, WA, 2, caption=f"{q}\n\n\n\nAnswer: Laos", **one) == ""
+    one = {"images": [f"{social.item_id(DAY, ABS, 2)}-1.jpg"]}
+    q = "What is this small part inside the lock for? #engineering"
+    assert "three blank lines" in problems(repo, ABS, 2, caption=q, **one)
+    assert problems(repo, ABS, 2, caption=f"{q}\n\n\n\nAnswer: the spring", **one) == ""
 
 
 @pytest.mark.parametrize("text", ["Comment YES if you knew", "Tag a friend who", "Share this with your family", "Please share", "Like and share", "Follow us for more",

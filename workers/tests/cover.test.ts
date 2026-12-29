@@ -53,8 +53,8 @@ test("the publisher reads covers from the video's own channel folder (Disaster D
   const path = await import("node:path");
   const { existsSync } = await import("node:fs");
   const root = path.resolve(import.meta.dirname, "../..");
-  const dir = path.dirname(videoFile(root, "geography-maps-geopolitical-mysteries", "L-20261209-11", "manifest.json"));
-  assert.match(dir, /channels\/geography-maps-geopolitical-mysteries\/videos\/L-20261209-11$/);
+  const dir = path.dirname(videoFile(root, "how-tech-and-ai-actually-work-chips-ai-p", "L-20261225-21", "manifest.json"));
+  assert.match(dir, /channels\/how-tech-and-ai-actually-work-chips-ai-p\/videos\/L-20261225-21$/);
   assert.ok(existsSync(path.join(dir, "thumbnail.png")), "the long video's cover is in its own channel's folder");
 });
 

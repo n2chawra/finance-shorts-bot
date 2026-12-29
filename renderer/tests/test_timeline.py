@@ -10,7 +10,6 @@ import pytest
 from renderer.engine import voice
 from renderer.models import maths
 from renderer.timeline import build as tb
-from generator.channels import cpath
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 CARD = {"name": "card", "kind": "card_min_due", "amount": 60000, "rate_pct_month": 3.5, "min_due_pct": 5, "min_due_floor": 200}
@@ -228,12 +227,10 @@ def test_check_script_warns_only_for_shorts() -> None:
     assert tb.check_script(script(beats, format="short"))["warnings"] == []
 
 
-def test_the_shorts_reference_keeps_an_event_every_few_seconds(monkeypatch) -> None:
-    """A shipped Short (the geography channel's, 23 Nov) keeps an event every 3 s at its channel's pace."""
-    monkeypatch.setenv("CHANNEL", "geography-maps-geopolitical-mysteries")
-    s = json.loads((cpath(EXAMPLES.parent, "videos") / "v-20261123-11" / "script.json").read_text(encoding="utf-8"))
+def test_the_shorts_reference_keeps_an_event_every_few_seconds() -> None:
+    """The directed Short used as the reference keeps an event every few seconds."""
+    s = json.loads((EXAMPLES.parent / "renderer/tests/fixtures/directed_short.json").read_text(encoding="utf-8"))
     assert tb.check_script(s)["warnings"] == []
-    assert tb.TEMPOS["short"] == 1.2
 
 
 def test_a_long_scene_thumbnail_needs_no_figure() -> None:

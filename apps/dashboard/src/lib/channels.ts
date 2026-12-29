@@ -6,7 +6,7 @@ import { z } from "zod";
  * scoped to it (lib/channel-scope.ts).
  */
 
-export const DEFAULT_CHANNEL = "geography-maps-geopolitical-mysteries";
+export const DEFAULT_CHANNEL = "how-tech-and-ai-actually-work-chips-ai-p";
 export const CHANNEL_COOKIE = "channel";
 export const SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
 /** The settings a channel keeps for itself (Channel.settings); the rest are platform-wide. The same list

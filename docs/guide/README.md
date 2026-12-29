@@ -8,7 +8,7 @@ it top to bottom once, then use it as a reference when someone asks you a questi
 > and the finance examples are that channel's. Each live channel's own settings and strategy are in
 > `channels/<slug>/` (`channel.json`, `profile.md`, `prompts/recipe.md`); the current brief is `CLAUDE.md`.
 
-**Channels:** see `config/channels.json` (default `geography-maps-geopolitical-mysteries`) · **Dashboard:** https://courageous-granita-bb8b51.netlify.app
+**Channels:** see `config/channels.json` (default `how-tech-and-ai-actually-work-chips-ai-p`) · **Dashboard:** https://courageous-granita-bb8b51.netlify.app
 · **Repo:** `n2chawra/finance-shorts-bot` (private)
 
 ## Start here

@@ -295,8 +295,7 @@ every video look the same: one skyline, floating cards, a header of text. Never 
    - **It stays on the hook's thing** and shows the next fact on it, bigger, not a cut-away to backstory, an
      archive page or a country-wide count; its place or things share a word with the hook's (a note from lint).
 
-18. **Long-video techniques** (owner, 2026-12-12, from `channels/geography-maps-geopolitical-mysteries/style-study/
-   2026-12-12-long-references.md`; landscape long videos only, never a Short). Read the beat's `params.hud` the writer
+18. **Long-video techniques** (owner, 2026-12-12, from a study of three long videos that hold viewers; landscape long videos only, never a Short). Read the beat's `params.hud` the writer
    set; the platform draws the HUD, you keep its areas clear.
    - **Keep the HUD areas clear of your own text and key things.** The progress HUD (`structure.progress`, drawn on
      every landscape beat except `end`) takes the top-right corner (about x >= 1260, y <= 200 on 1920x1080); its name

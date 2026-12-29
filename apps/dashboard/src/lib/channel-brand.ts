@@ -1,7 +1,6 @@
 import type { StaticImageData } from "next/image";
 
 import billionSwitches from "@/assets/channels/a-billion-switches.png";
-import whyAtlas from "@/assets/channels/the-why-atlas.png";
 
 /** A channel's public identity: its YouTube name, a short name for tight spots, an accent colour taken
  *  from its logo (mid-tone, readable on light and dark surfaces) and the logo itself. */
@@ -19,7 +18,6 @@ export type ChannelBrand = {
  *  channel goes here once and shows everywhere. The database keeps the niche a
  *  channel was set up with ("How tech and AI actually work: chips, AI…") as its name, too long for cards. */
 export const CHANNEL_BRAND: Record<string, { name: string; short: string; niche: string; accent: string; logo: StaticImageData }> = {
-  "geography-maps-geopolitical-mysteries": { name: "The Why Atlas", short: "Why Atlas", niche: "Maps", accent: "#2f86c9", logo: whyAtlas },
   "how-tech-and-ai-actually-work-chips-ai-p": { name: "A Billion Switches", short: "Switches", niche: "Tech", accent: "#f08a1c", logo: billionSwitches },
 };
 

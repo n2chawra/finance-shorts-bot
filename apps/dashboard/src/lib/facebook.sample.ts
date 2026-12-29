@@ -109,11 +109,10 @@ export async function getFacebook(scale = 1, page: { name: string; link: string 
   return buildFacebook({ hasPage: true, history, audience, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, judge: sampleJudge(now), social: await sampleSocial(channel, scale, now) }, now);
 }
 
-/** The All Facebook pages tab without a database: the three Pages, at different sizes. */
+/** The All Facebook pages tab without a database: two Pages, at different sizes. */
 export async function getFacebookAll(): Promise<FacebookAll> {
   const pages = [
     { channel: "kaise-chalta-hai", channelName: "Kaise Chalta Hai", scale: 1, page: { name: "Kaise Chalta Hai", link: "https://www.facebook.com/KaiseChaltaHaibhai3d", times: ["13:00", "19:00"] } },
-    { channel: "geography-maps-geopolitical-mysteries", channelName: "The Why Atlas", scale: 0.6, page: { name: "The Why Atlas", link: null, times: ["23:00", "06:30"] } },
     { channel: "how-tech-and-ai-actually-work-chips-ai-p", channelName: "A Billion Switches", scale: 0.25, page: { name: "A Billion Switches", link: null, times: ["05:30", "07:30"] } },
   ];
   const rows = await Promise.all(pages.map(async (p) => summaryOf(p.channel, p.channelName, await getFacebook(p.scale, p.page, p.channel))));

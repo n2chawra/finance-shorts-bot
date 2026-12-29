@@ -38,7 +38,7 @@ channel is since 2026-12-21), its journal, weekly summary,
 `generator.impact` and notifications. **Shared, done once:** code, template and prompt changes in
 `generator/`, `renderer/`, `remotion/src` and the activity file (name the channel of each finding and
 change). A shared change must keep every channel's look: the flat kit
-(`remotion/src/flat/`) and the geography channel's maps, the 3D kit `remotion/src/three/`, the doc and
+(`remotion/src/flat/`), the 3D kit `remotion/src/three/`, the doc and
 disaster kits (`remotion/src/doc/`, `remotion/src/disaster/`); check
 stills for each channel it can reach. Budget: if all channels won't fit in one lean run, take them by
 `health` in `config/channels.json` (red, then amber, then green) and note the ones left for tomorrow.

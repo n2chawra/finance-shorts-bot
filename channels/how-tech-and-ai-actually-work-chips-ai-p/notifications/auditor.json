@@ -6,6 +6,48 @@
       "title": "Reel judge: a kind that rested once is rested again after a single stuck Reel, forever",
       "detail": "generator/reeljudge.py _status keeps restUntil after a rest ends, and then uses the 'one try' rule (1 stuck Reel rests it again) on every later Reel, even after the kind has passed since. Example: a kind rested until 3 Dec, then two Reels pass and one is stuck on 7 Dec: it rests 30 more days ('stuck again after its rest') instead of needing 3 stuck in a row. Not live yet: How Tech's car_internals rests until 24 Jan 2027, so it bites from then on (and on Kaise Chalta Hai and Body Opened Up once a kind rests). The file is protected, so the auditor can't fix it (last night's fix was blocked for that).",
       "fix": "1. In generator/reeljudge.py _status, after the one-try window, count only Reels after the first one posted since restUntil when deciding the 1-stuck rule: e.g. use the one-try rule only if no Reel since restUntil has passed (`tried = any(passed(r['verdict']) for r in since)`; threshold `1 if until and not tried else REST_AFTER`). 2. Add a test in generator/tests/test_reeljudge.py: rested until 2026-12-03, then moving, moving, stuck -> status not 'resting'. 3. Or allow the auditor to change reeljudge.py in scripts/guard.py."
+    },
+    {
+      "key": "agent-merge-cancelled",
+      "severity": "warning",
+      "title": "Agent branches are being silently dropped by the merge queue",
+      "detail": "agent-merge.yml uses one concurrency group (agent-merge, cancel-in-progress false). GitHub keeps only one waiting run per group: when a third branch is pushed while one merge runs, the run already waiting is cancelled and never retried or logged. Last night's auditor report branch agent/auditor/2026-12-02 (9 video analyses, Kaise Chalta Hai's channel review, feedback answers) was cancelled at 16:42 UTC on 1 Dec when the How Tech Works reviewer pushed; tonight's auditor carried it forward. Since 18 Nov the same happened to agent/reviewer/2026-11-20/how-tech-and-ai-actually-work-chips-ai-p and agent/research/2026-11-20/paisa-panchayat, which never reached main or the merge log.",
+      "fix": "1. In .github/workflows/agent-merge.yml, change the concurrency group to one per branch: group: agent-merge-${{ github.ref }}. 2. Make the final push to main retry: on a rejected push, git fetch origin main, merge again, rerun the guard and push (up to 3 times). 3. Optionally add a schedule trigger that re-runs the merge for any agent/** branch pushed in the last 2 days whose head isn't in improvement/merge-log.json."
+    },
+    {
+      "key": "renderer-network",
+      "severity": "warning",
+      "title": "renderer/thumbs.py downloads from YouTube, against the no-network rule",
+      "detail": "search_refs scrapes YouTube's search page and fetch_thumb downloads thumbnails from i.ytimg.com, both inside renderer/. CLAUDE.md says the renderer never uses the network, and the guard blocks any agent branch that adds such a line there. The code reached main directly, so the guard never checked it. (Moved here from Paisa Panchayat's notifications when that channel was deleted on 23 Nov; still open.)",
+      "fix": "Choose one: 1. Move search_refs, fetch_thumb and refs_sheet into generator/thumb_refs.py (routine-side, where research tools belong) and import them from there; or 2. if the renderer should keep them, say so in CLAUDE.md, so agents know the exception."
+    },
+    {
+      "key": "settings-all-or-nothing",
+      "severity": "warning",
+      "title": "One bad setting row resets every setting to its default",
+      "detail": "workers/lib/settings.ts validates the merged settings as one object and falls back to the defaults for everything when any row fails (its comment says bad rows are ignored). A row edited by hand in Supabase with a wrong type would quietly switch the uploads pause off and restore the default upload times and daily target in every worker; the dashboard's getSettings does the same. The file is protected, so the auditor can't change it. (Moved here from Paisa Panchayat's notifications when that channel was deleted; still open.)",
+      "fix": "1. In a Claude Code session: in workers/lib/settings.ts, validate each row with SettingsSchema.shape[key].safeParse(row.value), keep the default only for rows that fail and print a ::warning:: naming the key. 2. Do the same in apps/dashboard/src/lib/store.db.ts getSettings. 3. Add a test with one bad row while uploads are paused."
+    },
+    {
+      "key": "watchdog-not-hourly",
+      "severity": "info",
+      "title": "The hourly watchdog runs only every 4-11 hours",
+      "detail": "watchdog.yml is scheduled every hour, but GitHub ran it 11 times between 7 Nov 09:58 and 10 Nov 09:42 UTC (gaps of 4-11 hours). The hourly view snapshots behind the dashboard's 'realtime' chart and the 48-hour views therefore have gaps, and owner alerts can arrive hours late. (Moved here from Paisa Panchayat's notifications when that channel was deleted; still open.)",
+      "fix": "Optional. 1. Accept it, or 2. start watchdog.yml from the Netlify publish heartbeat the way Publish is started (workflows are owner-only files)."
+    },
+    {
+      "key": "data-audit-late",
+      "severity": "info",
+      "title": "The auditor runs before the day's data audit and analytics export, so it reads day-old numbers",
+      "detail": "The Auditor routine fires at 21:02 IST (15:32 UTC), though workers/lib/schedule.ts and CLAUDE.md say 23:00 IST. data-audit.yml (set for 07:53 IST) starts 6-11 h late: 12 Dec 17:03, 13 Dec 16:16, 14 Dec 17:44 UTC, 15 Dec after 15:40 UTC. On 16 Dec it landed at 13:40 UTC, two hours before the auditor, so tonight's dashboard-vs-YouTube check ran (no errors or warnings on any channel). On 17 Dec it landed at 08:41 UTC, about 7 h before the auditor: from the same day, so it was used (no errors or warnings on any channel). On 18 Dec it landed at 08:35 UTC, again about 7 h early, and was used (one warning: Kaise Chalta Hai v-20261217-71, YouTube removed 30 views). Any day it lands after 15:32 UTC the auditor reads day-old numbers again. On 20 Dec it landed at 08:31 UTC and the auditor ran at 17:05 UTC (by hand, after the usage limit cleared), about 9 h later; it was still the same day's audit, so it was used (one warning: How Tech v-20261217-21, YouTube removed 10 views). On 22 Dec it landed at 09:18 UTC and on 23 Dec at 08:58 UTC, both about 6-7 h before the auditor and from the same day, so both were used (no errors or warnings on any channel).",
+      "fix": "1. Move the 'Agent · Auditor' scheduled task to 23:00 IST (cron `CRON_TZ=Asia/Kolkata 0 23 * * *`), matching workers/lib/schedule.ts. 2. Optionally, in .github/workflows/data-audit.yml add a second schedule line such as `- cron: \"47 8 * * *\"` so one run lands before the auditor even when GitHub is late."
+    },
+    {
+      "key": "egress-notice-pause-wording",
+      "severity": "info",
+      "title": "The egress alert can say Ingest's export is paused when it isn't (the auditor can't fix this file)",
+      "detail": "workers/lib/egress.ts egressNotice reports the worse of today and yesterday. When yesterday passed the 50 MB brake and today is still low, the alert says \"Ingest's full export is paused until the next day\", but egressBrake reads only today's count, so the export actually runs. The auditor's fix (branch agent/auditor/2026-12-23, commit 3315a16) was blocked by the guard: workers/lib/egress.ts and workers/tests/egress-meter.test.ts are protected files. Only the alert's wording is wrong; the meter and the brake work.",
+      "fix": "1. In workers/lib/egress.ts egressNotice, add `const paused = total(today) >= BRAKE_MB;` after the WARN_MB check. 2. In the detail string use `${paused ? \" Ingest's full export is paused until the next day (UTC); uploads go on.\" : \"\"}` instead of `${mb >= BRAKE_MB ? ...}`. 3. Or cherry-pick the code part of commit 3315a16 (its test is in workers/tests/egress-meter.test.ts)."
     }
   ]
 }

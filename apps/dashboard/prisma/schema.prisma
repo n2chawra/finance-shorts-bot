@@ -59,7 +59,7 @@ model Topic {
   title     String
   embedding Unsupported("vector")? // filled once an embedding model is available
   createdAt DateTime               @default(now())
-  channelId String                 @default("geography-maps-geopolitical-mysteries")
+  channelId String                 @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel   Channel                @relation(fields: [channelId], references: [id])
   videos    Video[]
 
@@ -100,7 +100,7 @@ model Video {
   orderLocked   Boolean     @default(false)
   // a long video's chapters from its timeline, [{ title, startSec }] (ingest; Long videos tab, owner 2026-12-09); no longer written since 2026-12-25
   chapters      Json?
-  channelId     String      @default("geography-maps-geopolitical-mysteries")
+  channelId     String      @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel       Channel     @relation(fields: [channelId], references: [id])
   qaChecks      QaCheck[]
   feedback      Feedback[]
@@ -198,7 +198,7 @@ model ChannelDay {
   subsGained   Int      @default(0)
   subsLost     Int      @default(0)
   playlistAdds Int      @default(0)
-  channelId    String   @default("geography-maps-geopolitical-mysteries")
+  channelId    String   @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel      Channel  @relation(fields: [channelId], references: [id])
 
   @@id([channelId, day, format])
@@ -215,7 +215,7 @@ model Breakdown {
   share        Float    @default(0)
   extra        Json?
   refreshedAt  DateTime @default(now())
-  channelId    String   @default("geography-maps-geopolitical-mysteries")
+  channelId    String   @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel      Channel  @relation(fields: [channelId], references: [id])
 
   @@id([channelId, scope, kind, key])
@@ -297,7 +297,7 @@ model Notification {
   /// the owner marked it resolved: it stays closed for a week even if its check still fails
   dismissedAt DateTime?
   /// the channel it is about; null for the whole platform (quota, shared agents)
-  channelId   String?   @default("geography-maps-geopolitical-mysteries")
+  channelId   String?   @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel     Channel?  @relation(fields: [channelId], references: [id])
 
   @@index([resolvedAt])
@@ -320,7 +320,7 @@ model AgentActivity {
   finishedAt DateTime?
   createdAt  DateTime  @default(now())
   /// null for a shared agent run (auditor, dashboard, improver, monthly)
-  channelId  String?   @default("geography-maps-geopolitical-mysteries")
+  channelId  String?   @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel    Channel?  @relation(fields: [channelId], references: [id])
 
   @@index([day])
@@ -350,7 +350,7 @@ model Feedback {
   addressedAt DateTime?
   createdAt   DateTime  @default(now())
   /// null: feedback on the whole platform
-  channelId   String?   @default("geography-maps-geopolitical-mysteries")
+  channelId   String?   @default("how-tech-and-ai-actually-work-chips-ai-p")
   channel     Channel?  @relation(fields: [channelId], references: [id])
 
   @@index([status, createdAt])
@@ -375,7 +375,7 @@ model Study {
   createdAt  DateTime  @default(now())
   doneAt     DateTime?
   /// our channel the study is for (`channel` above is the studied video's channel name)
-  channelId  String    @default("geography-maps-geopolitical-mysteries")
+  channelId  String    @default("how-tech-and-ai-actually-work-chips-ai-p")
   forChannel Channel   @relation(fields: [channelId], references: [id])
 
   @@index([status, createdAt])
@@ -391,7 +391,7 @@ enum ChannelStatus {
   deleting // the owner pressed Delete channel; delete-channel.yml purges its rows, then the Channel row
 }
 
-/// One YouTube channel run by the platform. Rows without a channel take the default channel ("geography-maps-geopolitical-mysteries", config/channel-layout.json).
+/// One YouTube channel run by the platform. Rows without a channel take the default channel ("how-tech-and-ai-actually-work-chips-ai-p", config/channel-layout.json).
 model Channel {
   id               String          @id // slug: the folder name under channels/
   name             String

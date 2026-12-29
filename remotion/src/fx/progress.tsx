@@ -1,6 +1,6 @@
 /**
- * The progress HUD and name card of a long video (2026-12-12, from the long-video study:
- * channels/geography-maps-geopolitical-mysteries/style-study/2026-12-12-long-references.md). Every hit studied keeps a
+ * The progress HUD and name card of a long video (2026-12-12, from a study of three
+ * long videos that hold viewers). Every hit studied keeps a
  * scoreboard on screen from the hook to the end ("ROUND 6/15", eras that fill, a checklist ticking down), so a viewer
  * always knows how far the video still has to go, and a name card for the thing on screen. Drawn by StoryVideo over
  * every beat of a landscape video but its `end`, from the script:

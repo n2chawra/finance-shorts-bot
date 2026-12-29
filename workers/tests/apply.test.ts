@@ -6,12 +6,12 @@ import { fileURLToPath } from "node:url";
 import { buildChallenger, kitCatalog, mergeRules, studiedRulesMarkdown, toRules, type Rule } from "../lib/apply.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const GEO = "geography-maps-geopolitical-mysteries";
+const HOUSE = "how-your-house-works";
 const TECH = "how-tech-and-ai-actually-work-chips-ai-p";
 const study = (id: string) => ({ id, youtubeId: `yt-${id}`, title: `Video ${id}` });
 
-test("kitCatalog reads the geography channel's flat kit", () => {
-  const c = kitCatalog(ROOT, GEO);
+test("kitCatalog reads the house channel's flat kit", () => {
+  const c = kitCatalog(ROOT, HOUSE);
   assert.equal(c.kit, "flat");
   assert.ok(c.pieces.length > 0);
   assert.ok(c.pieces.includes("MapRoute"));
@@ -26,7 +26,7 @@ test("kitCatalog reads the tech channel's three kit", () => {
 });
 
 test("toRules maps a distinctive word to a piece and leaves the unmatchable as lack", () => {
-  const c = kitCatalog(ROOT, GEO);
+  const c = kitCatalog(ROOT, HOUSE);
   const rules = toRules(study("s1"), {
     techniques: [
       { id: "route-draw", name: "Animated route", when: "a journey is named", how: "draw the route line across the sea", area: "map", seenAt: [] },

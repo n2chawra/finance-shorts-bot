@@ -10,7 +10,7 @@ from renderer import craft, remotion
 from renderer.timeline import build as tb
 
 # a shipped directed Short (22 Nov) stands in for an approved reference
-CHANNEL = "geography-maps-geopolitical-mysteries"
+CHANNEL = "how-your-house-works"   # draws on the flat kit
 REFERENCE = Path(__file__).parent / "fixtures" / "directed_short.json"
 
 

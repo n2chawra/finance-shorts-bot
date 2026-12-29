@@ -103,10 +103,6 @@ OWNER_PACE: dict[str, dict[str, float]] = {
     # "Increase the pace by 1.25" (v-20261130-71, 30 Nov): Hindi Shorts 1.15 -> 1.44, about 188 -> 235 words a
     # minute (the soft start of 29 Nov stays, so the first word is not rushed)
     "kaise-chalta-hai": {"short": 1.44},
-    # "After the first line pace is very fast, slow it down a little" (owner, 3 Dec): the geography channel has no
-    # voiceSpeed and spoke at the platform's 1.4 (about 215-230 words a minute against its recipe's 185); 1.4 -> 1.3,
-    # about 7% slower. Its channel.json sets no pace, so this note is its pace (a later voiceSpeed there takes over)
-    "geography-maps-geopolitical-mysteries": {"short": 1.3},
 }
 
 

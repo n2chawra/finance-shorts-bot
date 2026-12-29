@@ -13,7 +13,7 @@ so the checks below are the review.
 - Art made new for it on the channel's kit. Photo-real 3D or a finished map, not a slide with text.
 - Every fact sourced (official or reputable page, opened that day); the source in the foot. Figures copied unchanged
   from the source or computed by code from sourced inputs. Can't be sourced → another idea.
-- KCH: words in simple Hindi, Devanagari. A Billion Switches and The Why Atlas: English.
+- KCH: words in simple Hindi, Devanagari. A Billion Switches: English.
 - Any map showing India: India's official map only (`flat/india.tsx`). No party politics, no state
   insulted, no religion or caste.
 - KCH: real Indian infrastructure and landmarks only (owner, 2026-12-18).
@@ -23,10 +23,9 @@ so the checks below are the review.
 |---|---|---|
 | kaise-chalta-hai (`kch`) | `cutaway` a big Indian structure cut open | `why_built` why it is built like this |
 | how-tech-and-ai-actually-work-chips-ai-p (`abs`) | `cutaway` an everyday machine cut open | `part_for` what is this part for? |
-| geography-maps-geopolitical-mysteries (`wa`) | `size_map` a surprising size or border map | `map_puzzle` a map puzzle |
 
 Stories, every Page: `quiz` (picture, question, 3 choices), `fact` ("did you know"), `answer` (that day's quiz answered).
-A quiz post (`guess_place`, `map_puzzle`, `part_for`) puts its answer in the caption after three blank lines, never on
+A quiz post (`part_for`) puts its answer in the caption after three blank lines, never on
 the picture.
 
 ## The social day
@@ -34,7 +33,7 @@ Social day D runs from 09:00 IST on D to 08:59 on D+1. `config/facebook.json` `p
 `{ "posts": { "enabled": true, "times": ["09:00","16:00"] }, "stories": { "enabled": true, "quiz": "10:00", "fact": "14:00", "answer": "21:00" } }`.
 A time before 09:00 belongs to the next calendar date. Times (IST):
 kch posts 09:00 16:00, quiz 10:00, fact 14:00, answer 21:00 · nb 09:30 17:00, 10:30, 14:00, 21:30 ·
-abs 18:30 22:30, 19:30, 08:30, 04:30 · wa 18:30 03:30, 19:30, 00:00, 07:30.
+abs 18:30 22:30, 19:30, 08:30, 04:30.
 One cloud run a day (14:37 IST) makes social day D+1 for all pages.
 
 ## Contract

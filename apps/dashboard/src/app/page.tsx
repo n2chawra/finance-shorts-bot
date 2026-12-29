@@ -68,7 +68,7 @@ function dailyOutput(runs: Run[] | undefined, n: number, target = DEFAULT_TARGET
     const mine = (runs ?? []).filter((r) => r.kind === "video" && r.format !== "long" && istDay(r.startedAt) === day);
     const shipped = mine.filter((r) => r.status === "ok").length;
     const failed = mine.length - shipped;
-    // a channel with Shorts off (target 0, The Why Atlas since 2026-12-28) never "met" a target it doesn't have
+    // a channel with Shorts off (target 0) never "met" a target it doesn't have
     const tone: TrackerTone = target > 0 && shipped >= target ? "good" : shipped > 0 ? "warning" : mine.length ? "critical" : "empty";
     return { day, shipped, failed, tone, isToday: day === today };
   });

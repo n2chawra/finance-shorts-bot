@@ -10,8 +10,8 @@ from renderer.timeline import tables as tt
 from generator.channels import cpath
 
 REPO = Path(__file__).resolve().parents[2]
-CHANNEL = "geography-maps-geopolitical-mysteries"
-VIDEO = "v-20261208-12"
+CHANNEL = "how-your-house-works"
+REFERENCE = Path(__file__).parent / "fixtures" / "directed_short.json"
 
 TABLE = {"name": "leader", "label": "Longest rule, years", "unit": "count", "as_of": "2025-01-01",
          "source": "Example Source", "url": "https://example.org/table",
@@ -60,9 +60,9 @@ def test_an_unknown_country_name_is_refused() -> None:
 
 
 def test_a_beat_pulls_the_table_and_the_source_line_names_it() -> None:
-    s = json.loads((cpath(REPO, "videos", CHANNEL) / VIDEO / "script.json").read_text(encoding="utf-8"))
+    s = json.loads(REFERENCE.read_text(encoding="utf-8"))
     s["tables"] = [TABLE]
-    s["beats"][1]["params"] = {**s["beats"][1]["params"], "data": "@table.leader"}
+    s["beats"][1]["params"] = {**s["beats"][1]["params"], "data": "@table.leader", "fig": {}}
     tb.check_script(s)
     assert tb._resolve(s["beats"][1]["params"], {}, tb._table_results(s, {}), "x")["data"]["text"]["Canada"] == "15"
     _, line = tb._facts(s)

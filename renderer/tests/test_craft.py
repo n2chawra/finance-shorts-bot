@@ -370,8 +370,8 @@ def test_opening_spares_older_long_and_other_channels(monkeypatch) -> None:
 
 def test_opening_is_on_for_three_channels() -> None:
     from generator import pack
-    on = {c: bool(pack.load(c).get("opening")) for c in ("body-opened-up", "how-your-house-works", "kaise-chalta-hai", "geography-maps-geopolitical-mysteries")}
-    assert on == {"body-opened-up": True, "how-your-house-works": True, "kaise-chalta-hai": True, "geography-maps-geopolitical-mysteries": False}
+    on = {c: bool(pack.load(c).get("opening")) for c in ("body-opened-up", "how-your-house-works", "kaise-chalta-hai", "how-tech-and-ai-actually-work-chips-ai-p")}
+    assert on == {"body-opened-up": True, "how-your-house-works": True, "kaise-chalta-hai": True, "how-tech-and-ai-actually-work-chips-ai-p": False}
 
 
 def test_harm_comes_early_and_a_second_problem_follows() -> None:

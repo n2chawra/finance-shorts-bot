@@ -2,7 +2,7 @@
 
 _2026-11-23: channel #1 (the first finance channel) and a second channel drawn on a dive kit were deleted
 from the platform (Delete channel on the Channels page). "Channel #1" below is history; the default
-channel is now `geography-maps-geopolitical-mysteries`._
+channel is now `how-tech-and-ai-actually-work-chips-ai-p`._
 
 _Updated 2026-11-17 (owner, before moving to the Max plan). Four changes:_
 - _Every channel sets its own Shorts and long-video counts, both for making and for posting._
@@ -413,7 +413,7 @@ uploads. Both were visible in public data beforehand. The setup measures them:
      notifications;
    - shared code stays where it is;
    - `generator/settings.py` gains `channel_root(slug)`, and every command takes `--channel` (default
-     channel #1; now `geography-maps-geopolitical-mysteries`);
+     channel #1; now `how-tech-and-ai-actually-work-chips-ai-p`);
    - video ids stay unique per folder.
 2. **Database (one migration):**
    - a `Channel` table;
