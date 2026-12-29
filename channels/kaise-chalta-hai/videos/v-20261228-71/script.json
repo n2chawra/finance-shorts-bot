@@ -1,0 +1,950 @@
+{
+ "template": "short_story",
+ "seed": 52817,
+ "story": "film_vs_real",
+ "currency": "INR",
+ "style": {
+  "palette": "paper",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "street",
+   "header": "chalk",
+   "holder": "receipt",
+   "entrance": "stamp"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Agli baar film mein ye scene dekhoge to kya sochoge?",
+ "format": "short",
+ "shape": "the-wrong-room",
+ "feed_id": "2026-12-18-film-car-tank-bullet",
+ "facts": [
+  {
+   "label": "Lowest share of petrol vapour in air that can burn, percent",
+   "value": 1.4,
+   "unit": "percent",
+   "as_of": "2026-12-28",
+   "source": "NIOSH",
+   "url": "https://www.cdc.gov/niosh/npg/npgd0299.html",
+   "fixed": true
+  },
+  {
+   "label": "Highest share of petrol vapour in air that can burn, percent",
+   "value": 7.6,
+   "unit": "percent",
+   "as_of": "2026-12-28",
+   "source": "NIOSH",
+   "url": "https://www.cdc.gov/niosh/npg/npgd0299.html",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "पेट्रोल टैंक",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "जो दोस्त एक्शन सीन पर ताली बजाता है, उसने ये छेद नहीं देखा।",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.2,
+  "words": "गोली लगी, *आग* नहीं?",
+  "tag": "Petrol tank",
+  "angle": "myth",
+  "who": "none",
+  "references": [
+   {
+    "id": "ZIH9hrUjvaQ",
+    "views": 649606,
+    "what": "bullet through a fan Short"
+   }
+  ],
+  "pattern": "the references show the film moment; ours shows the real tank with a hole and no fire"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "पेट्रोल टैंक में गोली लगी, फिर भी कार फटी क्यों नहीं?",
+   "events": {
+    "पेट्रोल": {
+     "word": "पेट्रोल"
+    },
+    "गोली": {
+     "word": "गोली"
+    },
+    "कार": {
+     "word": "कार"
+    },
+    "फटी": {
+     "word": "फटी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "stage": "street",
+    "place": [
+     "flash: close on the red hatchback's rear quarter, petrol already jetting from the bullet hole in its sill onto the dusty street, no fire",
+     "a dusty Indian side street at noon, the red hatchback parked by a plastered wall"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पेट्रोल",
+      "size": "medium"
+     },
+     {
+      "at": "गोली",
+      "size": "close"
+     },
+     {
+      "at": "फटी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पेट्रोल",
+      "what": "after the flash, the camera slides along the parked car to the fuel flap on its rear quarter"
+     },
+     {
+      "at": "गोली",
+      "what": "a bullet hole punches into the sill below the rear door, paint chips flying",
+      "acts": true
+     },
+     {
+      "at": "कार",
+      "what": "petrol starts dripping from the hole onto the road"
+     },
+     {
+      "at": "फटी",
+      "what": "the camera pulls back: the car stands whole, the drip growing and the wet patch spreading"
+     }
+    ],
+    "things": [
+     "red hatchback",
+     "sill bullet hole",
+     "petrol drip",
+     "wet patch",
+     "plastered wall",
+     "shops"
+    ],
+    "shows": "the bullet punches a hole in the car's sill and petrol drips out of it onto the road while the car stands whole",
+    "ref": "Maruti Suzuki Swift-class hatchback (Wikimedia Commons): steel tank under the rear seat ahead of the rear axle, filler flap on the rear quarter"
+   }
+  },
+  {
+   "id": "film",
+   "role": "build",
+   "say": "फ़िल्म में यही गोली कार को आग का गोला बना देती।",
+   "events": {
+    "फ़िल्म": {
+     "word": "फ़िल्म"
+    },
+    "गोली": {
+     "word": "गोली"
+    },
+    "आग": {
+     "word": "आग"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "FilmShot",
+    "stage": "street",
+    "place": [
+     "the same street, lit like an action film"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गोली",
+      "size": "close"
+     },
+     {
+      "at": "आग",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "फ़िल्म",
+      "what": "the light turns to the warm action-film look and the camera drops low to the tank's place behind the sill"
+     },
+     {
+      "at": "गोली",
+      "what": "a film tracer streaks across the road and strikes the sill with a flash"
+     },
+     {
+      "at": "आग",
+      "what": "what-if: the car's rear swells into an orange fireball that hangs frozen over the car",
+      "harm": true
+     }
+    ],
+    "things": [
+     "red hatchback",
+     "film tracer",
+     "film fireball"
+    ]
+   }
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "say": "असली टैंक काटकर देखो, ख़तरा गोली के बाद शुरू होता है।",
+   "events": {
+    "असली": {
+     "word": "असली"
+    },
+    "काटकर": {
+     "word": "काटकर"
+    },
+    "बाद": {
+     "word": "बाद"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "stage": "street",
+    "place": [
+     "the same street, the real car with its hole"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "काटकर",
+      "size": "close"
+     },
+     {
+      "at": "बाद",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "असली",
+      "what": "the what-if runs back: the frozen fireball shrinks into the car and is gone, the real car dripping"
+     },
+     {
+      "at": "काटकर",
+      "what": "a glowing cut line runs round the lower rear door and sill where the tank sits"
+     },
+     {
+      "at": "बाद",
+      "what": "the camera tips down to the wet patch spreading under the car"
+     }
+    ],
+    "things": [
+     "red hatchback",
+     "glowing cut line",
+     "wet patch"
+    ]
+   }
+  },
+  {
+   "id": "open",
+   "role": "build",
+   "say": "अंदर नीचे तरल पेट्रोल है,",
+   "events": {
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "तरल": {
+     "word": "तरल"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "CutOpen",
+    "stage": "under the car",
+    "place": [
+     "on the road under the car's rear: its petrol tank set down beside it and sliced open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "अंदर",
+      "size": "medium"
+     },
+     {
+      "at": "तरल",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "अंदर",
+      "what": "a section plane slides through the tank and the front half is gone"
+     },
+     {
+      "at": "तरल",
+      "what": "close on the amber liquid petrol sloshing in the bottom half"
+     }
+    ],
+    "things": [
+     "cut-open plastic petrol tank",
+     "liquid petrol",
+     "pump module",
+     "filler pipe"
+    ],
+    "studied": "cutaway-fluid-visualization",
+    "shows": "the section plane cuts the tank in half and the amber petrol sloshes inside its bottom half",
+    "ref": "HowStuffWorks 'Can you blow up a car by shooting the gas tank?': liquid below, rich vapour above, too little air; an ordinary bullet makes a hole"
+   }
+  },
+  {
+   "id": "vapour",
+   "role": "build",
+   "say": "ऊपर उसकी भाप, छत तक ठसाठस।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "भाप": {
+     "word": "भाप"
+    },
+    "ठसाठस": {
+     "word": "ठसाठस"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Vapour",
+    "stage": "inside the tank",
+    "place": [
+     "inside the cut-open tank on the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "भाप",
+      "size": "medium"
+     },
+     {
+      "at": "ठसाठस",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "the camera rises over the liquid's surface"
+     },
+     {
+      "at": "भाप",
+      "what": "a pale amber haze of vapour swirls up off the petrol"
+     },
+     {
+      "at": "ठसाठस",
+      "what": "the haze thickens and packs the whole top of the tank up to its roof"
+     }
+    ],
+    "things": [
+     "petrol vapour haze",
+     "liquid surface",
+     "tank roof"
+    ],
+    "ref": "HowStuffWorks 'Can you blow up a car by shooting the gas tank?': liquid below, rich vapour above, too little air; an ordinary bullet makes a hole"
+   }
+  },
+  {
+   "id": "need",
+   "role": "build",
+   "say": "पर भाप अकेले नहीं जलती, हवा में घुलना पड़ता है,",
+   "events": {
+    "भाप": {
+     "word": "भाप"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "घुलना": {
+     "word": "घुलना"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Triangle",
+    "stage": "inside the tank",
+    "place": [
+     "inside the cut-open tank on the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "भाप",
+      "size": "close"
+     },
+     {
+      "at": "हवा",
+      "size": "close"
+     },
+     {
+      "at": "घुलना",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भाप",
+      "what": "one wisp of vapour drifts forward out of the haze"
+     },
+     {
+      "at": "हवा",
+      "what": "a few pale-blue air specks drift in from the vent corner"
+     },
+     {
+      "at": "घुलना",
+      "what": "the vapour and the air specks swirl together in one small pocket by the vent"
+     }
+    ],
+    "things": [
+     "vapour wisp",
+     "air specks",
+     "vent corner",
+     "mix pocket"
+    ],
+    "shows": "air specks come in at the vent and swirl into the vapour in one small pocket"
+   }
+  },
+  {
+   "id": "rich",
+   "role": "build",
+   "say": "भाप {fact1} से {fact2} हो, तभी जले।",
+   "events": {
+    "भाप": {
+     "word": "भाप"
+    },
+    "से": {
+     "word": "से"
+    },
+    "हो": {
+     "word": "हो"
+    },
+    "तभी": {
+     "word": "तभी"
+    },
+    "जले": {
+     "word": "जले"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Mix",
+    "stage": "inside the tank",
+    "place": [
+     "inside the cut-open tank on the road, a gauge strip on its roof"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "से",
+      "size": "close"
+     },
+     {
+      "sec": 3.0,
+      "size": "close"
+     },
+     {
+      "at": "जले",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भाप",
+      "what": "the gauge strip on the tank roof unrolls and its red needle starts up from the foot of the scale"
+     },
+     {
+      "at": "से",
+      "what": "the needle reaches the low mark of the narrow blue burn band and the pocket by the vent starts to flicker blue"
+     },
+     {
+      "at": "हो",
+      "what": "the needle reaches the high mark at the top of the band"
+     },
+     {
+      "at": "जले",
+      "what": "the needle settles inside the band and the pocket of vapour and air by the vent glows lean-flame blue"
+     }
+    ],
+    "things": [
+     "burn range gauge strip",
+     "red needle",
+     "mix pocket",
+     "tank roof"
+    ],
+    "fig": {
+     "low": "{fact1}",
+     "high": "{fact2}"
+    },
+    "shows": "the needle climbs the gauge through the narrow band and only inside it the vapour-air pocket glows blue"
+   }
+  },
+  {
+   "id": "full",
+   "role": "turn",
+   "say": "तो बंद टैंक में? भाप कहीं ज़्यादा, हवा बहुत कम।",
+   "events": {
+    "बंद": {
+     "word": "बंद"
+    },
+    "ज़्यादा": {
+     "word": "ज़्यादा"
+    },
+    "हवा": {
+     "word": "हवा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "TooRich",
+    "stage": "inside the tank",
+    "place": [
+     "inside the cut-open tank on the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ज़्यादा",
+      "size": "close"
+     },
+     {
+      "at": "हवा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बंद",
+      "what": "the filler cap comes down and twists shut"
+     },
+     {
+      "at": "ज़्यादा",
+      "what": "the vapour thickens and darkens, the needle shoots past the band and jams red at the top",
+      "turn": true
+     },
+     {
+      "at": "हवा",
+      "what": "the few air specks are crowded out to the walls and the pocket's blue glow goes out"
+     }
+    ],
+    "things": [
+     "filler cap",
+     "thick vapour",
+     "gauge needle jammed",
+     "air specks"
+    ],
+    "shows": "the needle shoots past the band to the top while the thick vapour pushes the air specks out to the walls"
+   }
+  },
+  {
+   "id": "bullet",
+   "role": "build",
+   "say": "और आम गोली में लौ नहीं होती,",
+   "events": {
+    "गोली": {
+     "word": "गोली"
+    },
+    "लौ": {
+     "word": "लौ"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Bullet",
+    "stage": "inside the tank",
+    "place": [
+     "inside the cut-open tank, slow motion at its right wall"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गोली",
+      "size": "close"
+     },
+     {
+      "at": "लौ",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गोली",
+      "what": "an ordinary copper bullet comes in very slowly from the right and its nose meets the tank wall"
+     },
+     {
+      "at": "लौ",
+      "what": "extreme close: the bullet presses into the wall, plain cold metal, no flame, no spark"
+     }
+    ],
+    "things": [
+     "copper bullet",
+     "tank wall",
+     "thick vapour"
+    ],
+    "shows": "the cold bullet presses its nose into the tank wall with no flame or spark"
+   }
+  },
+  {
+   "id": "hole",
+   "role": "build",
+   "say": "वो बस छेद करके निकल जाती है, मिथबस्टर्स के टेस्ट में भी।",
+   "events": {
+    "छेद": {
+     "word": "छेद"
+    },
+    "निकल": {
+     "word": "निकल"
+    },
+    "टेस्ट": {
+     "word": "टेस्ट"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Hole",
+    "stage": "inside the tank",
+    "place": [
+     "inside the cut-open tank on the road, a test tank on a stand beside it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "extreme"
+     },
+     {
+      "at": "छेद",
+      "size": "close"
+     },
+     {
+      "at": "निकल",
+      "size": "medium"
+     },
+     {
+      "at": "टेस्ट",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छेद",
+      "what": "a small ragged hole punches through round the bullet and it slides on into the petrol"
+     },
+     {
+      "at": "निकल",
+      "what": "the bullet crosses the liquid and punches out of the far wall, a second hole, petrol starting to spurt from the first"
+     },
+     {
+      "at": "टेस्ट",
+      "what": "wide: a test tank on a steel stand beside it, three holes in its side dribbling petrol into a tray, no fire"
+     }
+    ],
+    "things": [
+     "bullet holes",
+     "test tank on a stand",
+     "sandbags",
+     "drip tray"
+    ],
+    "shows": "the bullet punches in one wall and out the other, leaving two holes and no fire"
+   }
+  },
+  {
+   "id": "leak",
+   "role": "build",
+   "say": "पर उसी छेद से पेट्रोल बाहर बहता है।",
+   "events": {
+    "छेद": {
+     "word": "छेद"
+    },
+    "बाहर": {
+     "word": "बाहर"
+    },
+    "बहता": {
+     "word": "बहता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Leak",
+    "stage": "under the car",
+    "place": [
+     "the street, low by the car's rear quarter"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छेद",
+      "size": "close"
+     },
+     {
+      "at": "बहता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छेद",
+      "what": "petrol spurts out of the sill hole"
+     },
+     {
+      "at": "बाहर",
+      "what": "the jet arcs out from under the car over the dust, breaking into drops"
+     },
+     {
+      "at": "बहता",
+      "what": "it runs down onto the road and the wet patch spreads across the tarmac"
+     }
+    ],
+    "things": [
+     "petrol jet",
+     "sill hole",
+     "road",
+     "wet patch"
+    ],
+    "shows": "petrol jets out of the hole in an arc and spreads as a wet patch on the road"
+   }
+  },
+  {
+   "id": "puddle",
+   "role": "build",
+   "say": "सड़क पर भाप को खुली हवा मिलती है, बस एक चिंगारी काफ़ी।",
+   "events": {
+    "सड़क": {
+     "word": "सड़क"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "चिंगारी": {
+     "word": "चिंगारी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Puddle",
+    "stage": "the street",
+    "place": [
+     "the street beside the car, a scooter a few metres off"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सड़क",
+      "size": "close"
+     },
+     {
+      "at": "चिंगारी",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सड़क",
+      "what": "the wet patch spreads across the road toward a parked scooter and its rider"
+     },
+     {
+      "at": "हवा",
+      "what": "a wavering shimmer of vapour rises off the patch into the open air, leaning toward the scooter's silencer"
+     },
+     {
+      "at": "चिंगारी",
+      "what": "a tiny spark glints at the silencer's tip at the haze's edge and the camera pulls back; no fire"
+     }
+    ],
+    "things": [
+     "petrol patch",
+     "vapour shimmer",
+     "scooter",
+     "rider"
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "फ़िल्म का गोला? वो छिपाकर लगाया धमाका है।",
+   "events": {
+    "गोला": {
+     "word": "गोला"
+    },
+    "छिपाकर": {
+     "word": "छिपाकर"
+    },
+    "धमाका": {
+     "word": "धमाका"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "stage": "film set",
+    "place": [
+     "the same street dressed as a film set, crew behind the camera"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "छिपाकर",
+      "size": "close"
+     },
+     {
+      "at": "धमाका",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गोला",
+      "what": "the clapper snaps shut by the film camera on its dolly track"
+     },
+     {
+      "at": "छिपाकर",
+      "what": "low behind the rear wheel: a small taped grey box under the car, a red wire running away"
+     },
+     {
+      "at": "धमाका",
+      "what": "the stunt fireball goes off from the box behind the car while the car stays whole"
+     }
+    ],
+    "things": [
+     "film set car",
+     "hidden charge box",
+     "cine camera on a dolly",
+     "lamps and cones"
+    ]
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "जो दोस्त एक्शन सीन पर ताली बजाता है, उसने ये छेद नहीं देखा।",
+   "events": {
+    "दोस्त": {
+     "word": "दोस्त"
+    },
+    "ताली": {
+     "word": "ताली"
+    },
+    "छेद": {
+     "word": "छेद"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Share",
+    "stage": "street",
+    "place": [
+     "back on the real street, two friends across the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ताली",
+      "size": "medium"
+     },
+     {
+      "at": "छेद",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दोस्त",
+      "what": "the camera drifts in toward two young friends standing well away across the road"
+     },
+     {
+      "at": "ताली",
+      "what": "one claps, grinning, while the petrol keeps jetting from the car behind him"
+     },
+     {
+      "at": "छेद",
+      "what": "the camera rushes to the bullet hole and lands on the hook's first frame"
+     }
+    ],
+    "things": [
+     "two friends",
+     "red hatchback",
+     "petrol jet",
+     "bullet hole"
+    ]
+   }
+  }
+ ]
+}
