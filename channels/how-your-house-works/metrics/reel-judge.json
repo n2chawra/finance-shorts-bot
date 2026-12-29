@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-29T18:44:31.398277+00:00",
+  "writtenAt": "2026-12-29T19:43:25.885364+00:00",
   "phase": "explore",
   "judged": 4,
   "passed": 1,
@@ -170,8 +170,8 @@
       "kind": "why_houses_do_this",
       "kindName": "Why your house does that",
       "lane": "new",
-      "score": 4.9,
-      "why": "0 of 1 passed 1,000 plays; reviewer 3/10: Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see."
+      "score": 4.6,
+      "why": "0 of 1 passed 1,000 plays; reviewer 2/10: Same kind as the stuck frozen pipe, and invisible slow air in frame 0 is even less to look at."
     },
     {
       "feedId": "2026-12-27-septic-tank",
@@ -183,15 +183,6 @@
       "why": "1 of 2 passed 1,000 plays; reviewer 6/10: Cut-open lawn over a buried tank is the pool's under-the-yard reveal, and gross enough to stop people, but the layers barely move."
     },
     {
-      "feedId": "2026-12-26-night-creaks",
-      "title": "Why your house creaks and pops at night",
-      "kind": "why_houses_do_this",
-      "kindName": "Why your house does that",
-      "lane": "new",
-      "score": 4.8,
-      "why": "0 of 1 passed 1,000 plays; reviewer 4/10: Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see."
-    },
-    {
       "feedId": "2026-12-26-air-conditioner",
       "title": "Your air conditioner never makes cold: how it carries heat out of the house",
       "kind": "follow_it",
@@ -199,6 +190,15 @@
       "lane": "new",
       "score": 4.63,
       "why": "0 of 1 passed 1,000 plays; reviewer 4/10: 'Never makes cold' surprises, but it follows refrigerant around a loop like the stuck toilet, a diagram of familiar coils."
+    },
+    {
+      "feedId": "2026-12-26-night-creaks",
+      "title": "Why your house creaks and pops at night",
+      "kind": "why_houses_do_this",
+      "kindName": "Why your house does that",
+      "lane": "new",
+      "score": 4.5,
+      "why": "0 of 1 passed 1,000 plays; reviewer 3/10: Why-your-house kind is 0 of 1 like the stuck frozen pipe; a still dark house with shrinking too small to see."
     }
   ],
   "changes": [
@@ -288,6 +288,18 @@
         "day": "2026-12-29",
         "relativeOf": null,
         "place": 4,
+        "placeWithout": 8
+      },
+      {
+        "feedId": "2026-12-30-termites",
+        "title": "Termites live in the soil under your yard and build mud tunnels up the foundation to reach the wood",
+        "kindName": "What is under the house and yard",
+        "lane": "proven",
+        "score": 7.0,
+        "why": "Cut-open yard like the pool with something alive climbing a mud tube up the foundation and hollowing a joist; creepy and unlike the stuck roots, it visibly moves.",
+        "day": "2026-12-30",
+        "relativeOf": null,
+        "place": 5,
         "placeWithout": 6
       },
       {
@@ -299,8 +311,20 @@
         "why": "Snowy lawn cut open to a deep loop echoes the pool's cutaway, but warmth in the ground is invisible and the liquid moves slowly.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 5,
+        "place": 6,
         "placeWithout": 4
+      },
+      {
+        "feedId": "2026-12-30-radon",
+        "title": "Your basement floor breathes in air from the ground under it, and with it a gas you can't see or smell",
+        "kindName": "What is under the house and yard",
+        "lane": "proven",
+        "score": 6.0,
+        "why": "Proven under-the-house kind like the pool, the ground pushing in through the slab, but frame 0 is a calm finished basement and the gas is a faint glow, not a burst.",
+        "day": "2026-12-30",
+        "relativeOf": null,
+        "place": 7,
+        "placeWithout": 7
       },
       {
         "feedId": "2026-12-26-dry-basement",
@@ -311,7 +335,7 @@
         "why": "Proven under-the-house kind like the pool, but a concrete wall holding back soil is static; only the rain-soaked push moves.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 6,
+        "place": 8,
         "placeWithout": 5
       },
       {
@@ -319,24 +343,24 @@
         "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
         "kindName": "Why your house does that",
         "lane": "new",
-        "score": 3.0,
-        "why": "Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see.",
-        "day": "2026-12-27",
+        "score": 2.0,
+        "why": "Same kind as the stuck frozen pipe, and invisible slow air in frame 0 is even less to look at.",
+        "day": "2026-12-30",
         "relativeOf": null,
-        "place": 7,
-        "placeWithout": 7
+        "place": 9,
+        "placeWithout": 9
       },
       {
         "feedId": "2026-12-26-night-creaks",
         "title": "Why your house creaks and pops at night",
         "kindName": "Why your house does that",
         "lane": "new",
-        "score": 4.0,
-        "why": "Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see.",
-        "day": "2026-12-27",
+        "score": 3.0,
+        "why": "Why-your-house kind is 0 of 1 like the stuck frozen pipe; a still dark house with shrinking too small to see.",
+        "day": "2026-12-30",
         "relativeOf": null,
-        "place": 8,
-        "placeWithout": 8
+        "place": 10,
+        "placeWithout": 10
       },
       {
         "feedId": "2026-12-29-sidewalk-lines",
@@ -347,8 +371,8 @@
         "why": "Everyone walks on these lines, so like the stuck toilet it feels known; a hairline crack in a groove is tiny motion in frame 0.",
         "day": "2026-12-29",
         "relativeOf": null,
-        "place": 9,
-        "placeWithout": 9
+        "place": 11,
+        "placeWithout": 11
       },
       {
         "feedId": "2026-12-27-water-tower",
@@ -388,6 +412,72 @@
       }
     ],
     "log": [
+      {
+        "feedId": "2026-12-30-termites",
+        "score": 7,
+        "why": "Cut-open yard like the pool with something alive climbing a mud tube up the foundation and hollowing a joist; creepy and unlike the stuck roots, it visibly moves.",
+        "day": "2026-12-30",
+        "relativeOf": null,
+        "was": null,
+        "title": "Termites live in the soil under your yard and build mud tunnels up the foundation to reach the wood",
+        "kind": "under_the_house",
+        "kindName": "What is under the house and yard",
+        "videoId": null,
+        "postedAt": null,
+        "plays": null,
+        "verdict": null
+      },
+      {
+        "feedId": "2026-12-30-radon",
+        "score": 6,
+        "why": "Proven under-the-house kind like the pool, the ground pushing in through the slab, but frame 0 is a calm finished basement and the gas is a faint glow, not a burst.",
+        "day": "2026-12-30",
+        "relativeOf": null,
+        "was": null,
+        "title": "Your basement floor breathes in air from the ground under it, and with it a gas you can't see or smell",
+        "kind": "under_the_house",
+        "kindName": "What is under the house and yard",
+        "videoId": null,
+        "postedAt": null,
+        "plays": null,
+        "verdict": null
+      },
+      {
+        "feedId": "2026-12-26-night-creaks",
+        "score": 3,
+        "why": "Why-your-house kind is 0 of 1 like the stuck frozen pipe; a still dark house with shrinking too small to see.",
+        "day": "2026-12-30",
+        "relativeOf": null,
+        "was": {
+          "score": 4,
+          "day": "2026-12-27"
+        },
+        "title": "Why your house creaks and pops at night",
+        "kind": "why_houses_do_this",
+        "kindName": "Why your house does that",
+        "videoId": null,
+        "postedAt": null,
+        "plays": null,
+        "verdict": null
+      },
+      {
+        "feedId": "2026-12-26-cold-draft",
+        "score": 2,
+        "why": "Same kind as the stuck frozen pipe, and invisible slow air in frame 0 is even less to look at.",
+        "day": "2026-12-30",
+        "relativeOf": null,
+        "was": {
+          "score": 3,
+          "day": "2026-12-27"
+        },
+        "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
+        "kind": "why_houses_do_this",
+        "kindName": "Why your house does that",
+        "videoId": null,
+        "postedAt": null,
+        "plays": null,
+        "verdict": null
+      },
       {
         "feedId": "2026-12-29-sump-pump",
         "score": 7,
@@ -617,21 +707,6 @@
         "verdict": "stuck"
       },
       {
-        "feedId": "2026-12-26-night-creaks",
-        "score": 4,
-        "why": "Spooky footsteps hook in words, but the picture is a still dark house; the shrinking is too small to see.",
-        "day": "2026-12-27",
-        "relativeOf": null,
-        "was": null,
-        "title": "Why your house creaks and pops at night",
-        "kind": "why_houses_do_this",
-        "kindName": "Why your house does that",
-        "videoId": null,
-        "postedAt": null,
-        "plays": null,
-        "verdict": null
-      },
-      {
         "feedId": "2026-12-26-frozen-pipe",
         "score": 7,
         "why": "A copper pipe bulging and splitting is a burst on screen, and the 'not the ice' twist pays it off; seasonal now.",
@@ -660,21 +735,6 @@
         "postedAt": "2026-12-26T19:48:13.317Z",
         "plays": 5436,
         "verdict": "breakout"
-      },
-      {
-        "feedId": "2026-12-26-cold-draft",
-        "score": 3,
-        "why": "Air leaking through gaps is invisible and slow; cold feet is relatable but frame 0 has nothing to see.",
-        "day": "2026-12-27",
-        "relativeOf": null,
-        "was": null,
-        "title": "Why your feet are cold: warm air leaving the attic pulls winter in below",
-        "kind": "why_houses_do_this",
-        "kindName": "Why your house does that",
-        "videoId": null,
-        "postedAt": null,
-        "plays": null,
-        "verdict": null
       }
     ]
   }
