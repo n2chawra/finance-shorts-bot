@@ -1,0 +1,41 @@
+{
+  "agent": "studio",
+  "day": "2026-12-29",
+  "startedAt": "2026-12-29T03:21:30Z",
+  "finishedAt": "2026-12-29T15:00:07Z",
+  "summary": "Made and shipped L-20261229-21, 'How a Mechanical Watch Works When You Wind It' (7:16, 51 beats, 7 chapters, inside_when_you), for Wednesday's long slot. Fact review passed on round 2; QA passed on round 2.",
+  "decision": "acted",
+  "why": "state --format long said video: 1 of 3 long videos for upload week 2026-W53. inside_when_you was due, and the mechanical-watch topic was next_up.picks[0] (demand: 'How a Mechanical Watch Works', 6.38M views).",
+  "findings": [
+    {
+      "title": "The hairspring's brushed material blanked whole frames",
+      "detail": "Every frame with the balance wheel large on screen was pure black. The cause was the brushed (anisotropic) preset on the 0.008-wide hairspring tube: it made a NaN pixel, and the bloom spread it over the frame. A plain metal finish fixed it with bloom left on (mainspring changed too). This is the probable cause of the Blackbird's black frames (2026-12-27) as well. The improver could make the brushed preset safe on thin tubes."
+    },
+    {
+      "title": "Full render took 9 hours on software GL",
+      "detail": "Eleven 1,200-frame chunks, 3 at a time, about 3 hours a round (05:45 to 14:46 UTC). The lock video took 4.5 hours. This video's scenes draw several whole watches at once (the lab draws up to nine). For long 3D videos, fewer models per frame or a lower stills/video detail would cut it."
+    },
+    {
+      "title": "Four facts added to the feed topic",
+      "detail": "Added to longform/topics.json: 50-hour power reserve and 3 Hz balance (Omega's Speedmaster Moonwatch Professional page); -18 °C held for four hours and 40 g shocks (Fratello's list of the eleven tests). The fact reviewer confirmed them."
+    },
+    {
+      "title": "New shared 3D kit file",
+      "detail": "remotion/src/three/WatchGeo.ts (additive): toothed wheels (gear, club-tooth escape wheel, ratchet), spiral springs and a heart cam, cached by their arguments. Video code may not import three directly, so the geometry lives in the kit."
+    }
+  ],
+  "changes": [
+    {
+      "title": "L-20261229-21 shipped",
+      "detail": "The manifest is on main and the mp4 is on media/L-20261229-21. The pick is thumbnail A ('NO BATTERY', 8/10); B is 'ONE SPRING RUNS IT' (6) and C is 'RUNS FOR DAYS' (6). The fact review failed round 1 on one line in the description ('three buttons' should be two). QA round 1 failed on a plain test lab, an end card whose text overlapped, and cover B. Round 2 passed.",
+      "branch": "main"
+    }
+  ],
+  "nextCheck": "2027-01-01",
+  "links": [
+    {
+      "label": "Script",
+      "url": "channels/how-tech-and-ai-actually-work-chips-ai-p/videos/L-20261229-21/script.json"
+    }
+  ]
+}
