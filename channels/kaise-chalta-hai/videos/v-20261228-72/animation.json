@@ -1,0 +1,135 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "the surfaced boat is still small in the tall frame"
+      ],
+      "changed": "bow-on 3/4 framing with the camera high so bold white vent plumes read against the sea from frame 0; on 'समुद्र' the camera dips under the waterline and the bow's skin opens on the tanks filling with sea streaming in through the flood holes"
+    },
+    {
+      "id": "whatif",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "the flood in the tube is a flat sheet of water"
+      ],
+      "changed": "carries on underwater from the hook's last frame, the tube stays open, deeper flood with a bigger inrush, and the flooded boat sinks nose-first whole in frame then climbs back"
+    },
+    {
+      "id": "promise",
+      "before": 5,
+      "score": 7,
+      "problems": [
+        "three size changes in the camera"
+      ],
+      "changed": "sea drawn into the bow's flood holes as bright streaks of water (not bubbles) until 'दिखती', camera pulled back so the holes read on the hull before the smooth closed skin"
+    },
+    {
+      "id": "hulls",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "the bunks frame on 'नली' is a part of the tube, not the whole"
+      ],
+      "changed": "warm light runs along the thick steel wall's cut edges on 'स्टील'; steel wall and dished bulkhead framed from further back"
+    },
+    {
+      "id": "tanks",
+      "before": 4,
+      "score": 7,
+      "problems": [],
+      "changed": "close-ups replaced by a medium of the cut bow tank beside the tube; warm light traces the thin skin's edges on 'पतली'; the tanks fill with a bright air cloud; bow-on wide with both ends glowing"
+    },
+    {
+      "id": "vents",
+      "before": 4.5,
+      "score": 7,
+      "problems": [
+        "three size changes in the camera"
+      ],
+      "changed": "bold roaring plume from the opening valve at close range, then a high wide with tall plumes fore and aft against the sea"
+    },
+    {
+      "id": "flood",
+      "before": 4.5,
+      "score": 7,
+      "problems": [],
+      "changed": "camera dives under to a medium of the whole cut bow tank: water streaks rush in at the bottom holes and the level climbs; pull back to the brimming tanks"
+    },
+    {
+      "id": "heavy",
+      "before": 4.5,
+      "score": 7,
+      "problems": [],
+      "changed": "the tonnage marks were hidden inside the sail: now big, readable and glowing on the sail's side, the sea climbs from the surfaced mark to the dived one and stops with the masts out"
+    },
+    {
+      "id": "level",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "short beat; the dark below could be deeper"
+      ],
+      "changed": "the nose dips harder with a bubble trail, the camera turns down after the whole boat into darkening water"
+    },
+    {
+      "id": "trim",
+      "before": 5,
+      "score": 7,
+      "problems": [],
+      "changed": "the trim tank visibly drains with blue trim water running aft, the sail planes tilt in close, the gauge lands whole in frame with its needle short of the red mark"
+    },
+    {
+      "id": "blow",
+      "before": 4.5,
+      "score": 7,
+      "problems": [
+        "three size changes in the camera"
+      ],
+      "changed": "close on the HP air bottles with blue air racing along them and down into the tank tops, air swelling in the tank as the sea falls, then water blasting out of the flood holes"
+    },
+    {
+      "id": "payoff",
+      "before": 5,
+      "score": 7,
+      "problems": [],
+      "changed": "sea streaks in on 'पीती', smaller bubbles out on 'उगलती', and on 'बूँद' the dry tube is traced warm and the wet bow tank blue in a wider frame"
+    },
+    {
+      "id": "share",
+      "before": 5.5,
+      "score": 6.5,
+      "problems": [
+        "the surfacing itself is small and quick"
+      ],
+      "changed": "closer surfacing with more water pouring off, and the breathing plume now in frame, ending on the hook's frame 0 (the loop)"
+    }
+  ],
+  "rounds": 20,
+  "means": [
+    4.92,
+    5.3,
+    5.6,
+    5.9,
+    5.96,
+    6.15,
+    6.23,
+    6.31,
+    6.38,
+    6.42,
+    6.46,
+    6.5,
+    6.58,
+    6.62,
+    6.65,
+    6.73,
+    6.77,
+    6.81,
+    6.85,
+    6.85
+  ],
+  "summary": "Mean 4.92 -> 6.85 over 20 rounds (shipped at the 06:00 floor, not above 7). Kit additions in three/daylight/kalvarisea.tsx: VentPlume bold, AirFill bright, AirLine (glowing flow along a path, optional colour), Inflow water streaks, DraftMarks glow up to 2.5, hullR re-exported. Still weakest: whatif (flat flood sheet), hulls, level, share; whatif/promise/vents/blow cameras still make 3 size changes."
+}

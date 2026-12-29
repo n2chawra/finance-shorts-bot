@@ -1,0 +1,964 @@
+{
+ "template": "short_story",
+ "seed": 64093,
+ "story": "defence_inside",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 92,
+  "look": {
+   "stage": "city",
+   "header": "neon",
+   "holder": "phone",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Kya aap kabhi is pandubbi mein baithna chahoge?",
+ "format": "short",
+ "shape": "the-breathing-hull",
+ "feed_id": "2026-12-22-kalvari-dive",
+ "facts": [
+  {
+   "label": "Length of INS Kalvari, metres",
+   "value": 67.5,
+   "unit": "count",
+   "as_of": "2017-12-13",
+   "source": "PIB",
+   "url": "https://en.wikipedia.org/wiki/INS_Kalvari_(S21)",
+   "fixed": true
+  },
+  {
+   "label": "Submerged displacement of INS Kalvari, tonnes",
+   "value": 1775,
+   "unit": "count",
+   "as_of": "2017-12-14",
+   "source": "Jane's Defence Weekly",
+   "url": "https://en.wikipedia.org/wiki/INS_Kalvari_(S21)",
+   "fixed": true
+  },
+  {
+   "label": "Test depth of the Scorpene design, metres",
+   "value": 350,
+   "unit": "count",
+   "as_of": "2026-12-22",
+   "source": "Naval Group",
+   "url": "https://en.wikipedia.org/wiki/Kalvari-class_submarine_(2015)",
+   "fixed": true
+  },
+  {
+   "label": "Kalvari-class submarines commissioned",
+   "value": 6,
+   "unit": "count",
+   "as_of": "2025-01-15",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kalvari-class_submarine_(2015)",
+   "latest": true
+  },
+  {
+   "label": "Surfaced displacement of INS Kalvari, tonnes",
+   "value": 1615,
+   "unit": "count",
+   "as_of": "2017-12-14",
+   "source": "Jane's Defence Weekly",
+   "url": "https://en.wikipedia.org/wiki/INS_Kalvari_(S21)",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "कलवरी",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "जो दोस्त इसे बंद डिब्बा समझता है, उसने इसे साँस लेते नहीं देखा।",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "vents",
+  "sec": 1.0,
+  "words": "ख़ुद *डूबती* क्यों है?",
+  "tag": "INS Kalvari",
+  "angle": "secret",
+  "who": "none",
+  "references": [
+   {
+    "id": "45oosogiYFs",
+    "views": 4100000,
+    "what": "How submarines launch missiles"
+   }
+  ],
+  "pattern": "the reference shows a launch; ours shows the boat breathing water in and out"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "कलवरी डूबने के लिए अपनी खाल में समुद्र भरती है।",
+   "events": {
+    "कलवरी": {
+     "word": "कलवरी"
+    },
+    "डूबने": {
+     "word": "डूबने"
+    },
+    "खाल": {
+     "word": "खाल"
+    },
+    "समुद्र": {
+     "word": "समुद्र"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "stage": "sea",
+    "place": [
+     "flash: close on Kalvari's black bow going under off Mumbai, white spray roaring from the vents on its back, sea foaming in over the nose",
+     "the Arabian Sea off Mumbai at morning, INS Kalvari floating on its waterline"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "कलवरी",
+      "size": "medium"
+     },
+     {
+      "at": "खाल",
+      "size": "close"
+     },
+     {
+      "at": "समुद्र",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कलवरी",
+      "what": "cut from the flash to the whole boat riding the swell, the coast low behind; the camera glides back along its black back"
+     },
+     {
+      "at": "डूबने",
+      "what": "the vents on its back burst open and air roars up in white spray plumes",
+      "acts": true
+     },
+     {
+      "at": "खाल",
+      "what": "close on the bow: the boat settles, sea foams in over the casing and the waterline climbs the black skin"
+     },
+     {
+      "at": "समुद्र",
+      "what": "the hull slides under, the sail last, the sea boiling white where it went"
+     }
+    ],
+    "things": [
+     "INS Kalvari (Scorpene) at the surface",
+     "vent spray plumes",
+     "foam over the casing",
+     "Mumbai coast on the horizon"
+    ],
+    "shows": "the boat floating on the swell opens its vents, air roars up as spray, the sea foams over its back and it slides under, sail last",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  },
+  {
+   "id": "whatif",
+   "role": "build",
+   "say": "पर ये पानी लोगों तक पहुँचे, तो कलवरी कभी ऊपर न आए।",
+   "events": {
+    "पानी": {
+     "word": "पानी"
+    },
+    "लोगों": {
+     "word": "लोगों"
+    },
+    "कलवरी": {
+     "word": "कलवरी"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "ये": {
+     "word": "ये"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "WhatIf",
+    "stage": "sea",
+    "place": [
+     "the same sea off Mumbai, the camera dipping under the surface to the boat just below it, cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ये",
+      "size": "close"
+     },
+     {
+      "at": "कलवरी",
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ये",
+      "what": "the camera plunges through the surface toward the floating boat's hull"
+     },
+     {
+      "at": "पानी",
+      "what": "the camera dips through the surface to the boat just under it and the near half of the hull slides away: the dry, lit crew tube inside"
+     },
+     {
+      "at": "लोगों",
+      "what": "what-if: sea bursts in through the forward bulkhead and floods the crew's tube, the sailors at the consoles waist-deep",
+      "harm": true
+     },
+     {
+      "at": "कलवरी",
+      "what": "the flooded boat tips nose-down and sinks away into the dark"
+     },
+     {
+      "at": "ऊपर",
+      "what": "the what-if runs back in plain sight: the water drains out, the boat climbs back level, the tube dry again"
+     }
+    ],
+    "things": [
+     "submarine cutaway",
+     "flooding crew tube",
+     "sailors at consoles",
+     "dark water below"
+    ],
+    "shows": "the sea pours through the bulkhead into the crew tube and the boat sinks nose-first, then it all runs back: dry tube, level boat",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'; the crew lives only inside the pressure hull"
+   }
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "say": "तो पानी जाता कहाँ? एक जगह, जो दिखती नहीं।",
+   "events": {
+    "पानी": {
+     "word": "पानी"
+    },
+    "कहाँ": {
+     "word": "कहाँ"
+    },
+    "जगह": {
+     "word": "जगह"
+    },
+    "दिखती": {
+     "word": "दिखती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "stage": "sea",
+    "place": [
+     "the same sea off Mumbai, under the surface beside the bow"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "कहाँ",
+      "size": "close"
+     },
+     {
+      "at": "दिखती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पानी",
+      "what": "the cut closes; specks of sea stream toward the slots low on the bow"
+     },
+     {
+      "at": "कहाँ",
+      "what": "the camera follows the stream in to the dark openings under the bow"
+     },
+     {
+      "at": "जगह",
+      "what": "the water slips through and is gone behind the black skin, the bow settling a little lower"
+     },
+     {
+      "at": "दिखती",
+      "what": "the camera pulls back: the bow's black tiles stay closed and smooth, nothing shows where the water went"
+     }
+    ],
+    "things": [
+     "flood openings under the bow",
+     "black anechoic tiles",
+     "water streaming in"
+    ],
+    "shows": "specks of sea stream into the slots under the bow and vanish behind the closed black skin",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  },
+  {
+   "id": "hulls",
+   "role": "build",
+   "say": "बीच में स्टील की बंद नली, जहाँ लोग रहते हैं,",
+   "events": {
+    "बीच": {
+     "word": "बीच"
+    },
+    "स्टील": {
+     "word": "स्टील"
+    },
+    "बंद": {
+     "word": "बंद"
+    },
+    "लोग": {
+     "word": "लोग"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hulls",
+    "stage": "cutaway",
+    "place": [
+     "under the surface beside the floating boat, the hull sliced open along its length"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "स्टील",
+      "size": "close"
+     },
+     {
+      "at": "लोग",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बीच",
+      "what": "the near half of the hull slides away from the middle out to both ends"
+     },
+     {
+      "at": "स्टील",
+      "what": "close on the thick round steel wall in red section and its ring frames"
+     },
+     {
+      "at": "बंद",
+      "what": "along the tube to its dished end bulkhead, closing it off from the bow"
+     },
+     {
+      "at": "लोग",
+      "what": "the lights come up inside: dry decks, bunks and sailors at the consoles"
+     }
+    ],
+    "things": [
+     "pressure hull section",
+     "ring frames",
+     "dished bulkhead",
+     "crew decks and sailors"
+    ],
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank': the pressure hull runs between two dished bulkheads"
+   }
+  },
+  {
+   "id": "tanks",
+   "role": "build",
+   "say": "सिरों पर पतली खाल के नीचे, हवा की टंकियाँ।",
+   "events": {
+    "सिरों": {
+     "word": "सिरों"
+    },
+    "पतली": {
+     "word": "पतली"
+    },
+    "टंकियाँ": {
+     "word": "टंकियाँ"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Tanks",
+    "stage": "cutaway",
+    "place": [
+     "the cutaway, the bow and stern ends outside the pressure hull"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पतली",
+      "size": "close"
+     },
+     {
+      "at": "टंकियाँ",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सिरों",
+      "what": "the camera glides past the bulkhead into the bow, beyond the steel tube"
+     },
+     {
+      "at": "पतली",
+      "what": "close on the thin light hull's red cut edge beside the thick pressure hull wall"
+     },
+     {
+      "at": "टंकियाँ",
+      "what": "the bow and stern tanks fill with a pale shimmer of air, the sea outside held off at their open bottoms"
+     }
+    ],
+    "things": [
+     "bow ballast tanks",
+     "stern ballast tanks",
+     "thin outer hull",
+     "air in the tanks"
+    ],
+    "shows": "the camera moves from the thick tube to the thin skin beyond it, and the spaces at both ends shimmer full of air",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  },
+  {
+   "id": "vents",
+   "role": "build",
+   "say": "वाल्व खुलते ही हवा फव्वारा बनती है,",
+   "events": {
+    "वाल्व": {
+     "word": "वाल्व"
+    },
+    "खुलते": {
+     "word": "खुलते"
+    },
+    "फव्वारा": {
+     "word": "फव्वारा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Vents",
+    "stage": "sea",
+    "place": [
+     "on the boat's back at the surface off Mumbai"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "वाल्व",
+      "size": "close"
+     },
+     {
+      "at": "फव्वारा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "वाल्व",
+      "what": "close on the vent grilles on the casing over the bow tank, the sea lapping just below"
+     },
+     {
+      "at": "खुलते",
+      "what": "the vent valves swing open"
+     },
+     {
+      "at": "फव्वारा",
+      "what": "air bursts out in tall white spray plumes, fore and aft"
+     }
+    ],
+    "things": [
+     "vent valves on the casing",
+     "spray plumes",
+     "sea at the waterline"
+    ],
+    "shows": "the valves on the boat's back swing open and the air in the tanks blasts out as plumes of spray",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank': main ballast vents on top of each tank"
+   }
+  },
+  {
+   "id": "flood",
+   "role": "build",
+   "say": "नीचे के छेदों से समुद्र भरता है।",
+   "events": {
+    "छेदों": {
+     "word": "छेदों"
+    },
+    "समुद्र": {
+     "word": "समुद्र"
+    },
+    "भर": {
+     "word": "भरता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Flood",
+    "stage": "sea",
+    "studied": "cutaway-fluid-visualization",
+    "place": [
+     "the same spot, the camera dropping under the waterline to the bow tank, cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छेदों",
+      "size": "close"
+     },
+     {
+      "at": "भर",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छेदों",
+      "what": "under the water, the bow tank cut open: sea rushes up in through the flood openings at its bottom"
+     },
+     {
+      "at": "समुद्र",
+      "what": "the water climbs up the bow and stern tanks as the last air blows out of the vents"
+     },
+     {
+      "at": "भर",
+      "what": "the tanks brim, the spray dies, and the heavy boat starts sinking with nothing to stop it",
+      "turn": true
+     }
+    ],
+    "things": [
+     "flood openings",
+     "sea rising in the tanks",
+     "sinking boat"
+    ],
+    "shows": "sea rushes up through the holes under the tanks, the water level climbs to the top, the air stops and the boat begins to go down",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  },
+  {
+   "id": "heavy",
+   "role": "build",
+   "say": "{fact5} टन की कलवरी, अब {fact2} टन की।",
+   "events": {
+    "कलवरी": {
+     "word": "कलवरी"
+    },
+    "अब": {
+     "word": "अब"
+    },
+    "टन": {
+     "word": "टन",
+     "nth": 1
+    },
+    "टनदूसरा": {
+     "word": "टन",
+     "nth": 2
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Heavy",
+    "stage": "sea",
+    "place": [
+     "back up at the surface, the sail going under"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "अब",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टन",
+      "what": "the tonnage mark painted at the sail's foot sits on the waterline, the sea lapping it"
+     },
+     {
+      "at": "कलवरी",
+      "what": "the boat sinks; the sea climbs up the sail's painted marks"
+     },
+     {
+      "at": "अब",
+      "what": "the camera rises up the sail with the water"
+     },
+     {
+      "at": "टनदूसरा",
+      "what": "the sea reaches the top mark, the dived weight painted there"
+     }
+    ],
+    "things": [
+     "the sail with painted tonnage marks",
+     "the sea climbing",
+     "masts"
+    ],
+    "fig": {
+     "surfaced": "{fact5}",
+     "tonnes": "{fact2}"
+    },
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'; surfaced and submerged displacement from the feed facts"
+   }
+  },
+  {
+   "id": "level",
+   "role": "turn",
+   "say": "पर अब रुकेगी कहाँ?",
+   "events": {
+    "रुकेगी": {
+     "word": "रुकेगी"
+    },
+    "कहाँ": {
+     "word": "कहाँ"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Level",
+    "stage": "deep",
+    "place": [
+     "deeper, in blue-green water under the boat"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "रुकेगी",
+      "size": "close"
+     },
+     {
+      "at": "कहाँ",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रुकेगी",
+      "what": "the boat keeps sinking past the camera, its nose dipping",
+      "turn": true
+     },
+     {
+      "at": "कहाँ",
+      "what": "the camera looks down after it: the dark below, no floor in sight"
+     }
+    ],
+    "things": [
+     "sinking submarine",
+     "dark deep water"
+    ],
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  },
+  {
+   "id": "trim",
+   "role": "build",
+   "say": "तो छोटी टंकियाँ थोड़ा पानी लेती-छोड़ती हैं, पंख इसे थाम लेते हैं।",
+   "events": {
+    "छोटी": {
+     "word": "छोटी"
+    },
+    "लेती-छोड़ती": {
+     "word": "लेती-छोड़ती"
+    },
+    "थाम": {
+     "word": "थाम"
+    },
+    "पंख": {
+     "word": "पंख"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Trim",
+    "stage": "deep",
+    "place": [
+     "the cutaway, deep, the trim tanks low in the tube and the planes outside"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छोटी",
+      "size": "close"
+     },
+     {
+      "at": "पंख",
+      "size": "wide"
+     },
+     {
+      "at": "थाम",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "छोटी",
+      "what": "close on the small trim tanks low inside the tube, water sloshing in them"
+     },
+     {
+      "at": "लेती-छोड़ती",
+      "what": "a little water is pumped out under the hull while water runs aft between the trim tanks and the nose comes up level"
+     },
+     {
+      "at": "पंख",
+      "what": "the bow planes and the cross-shaped stern planes tilt and the boat stops sinking"
+     },
+     {
+      "at": "थाम",
+      "what": "the depth gauge needle stops short of the red mark, the boat hanging still"
+     }
+    ],
+    "things": [
+     "trim tanks",
+     "compensating pump discharge",
+     "bow planes",
+     "stern planes",
+     "depth gauge"
+    ],
+    "shows": "water pumped out and moved aft levels the boat, the planes tilt, and the gauge needle stops",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'; trim and compensating tanks inside the pressure hull, bow planes and a cruciform stern"
+   }
+  },
+  {
+   "id": "blow",
+   "role": "build",
+   "say": "ऊपर आने को, बोतलों की हवा समुद्र बाहर धकेलती है।",
+   "events": {
+    "बोतलों": {
+     "word": "बोतलों"
+    },
+    "समुद्र": {
+     "word": "समुद्र"
+    },
+    "धकेलती": {
+     "word": "धकेलती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Blow",
+    "stage": "deep",
+    "place": [
+     "the cutaway, deep, the air bottles in the casing by the tanks"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बोतलों",
+      "size": "close"
+     },
+     {
+      "at": "धकेलती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बोतलों",
+      "what": "the high-pressure air bottles open and air beads race down their pipes"
+     },
+     {
+      "at": "समुद्र",
+      "what": "air bursts into the tank tops and the sea level in the tanks falls"
+     },
+     {
+      "at": "धकेलती",
+      "what": "water bursts out of the flood openings in clouds of bubbles and the boat starts to rise"
+     }
+    ],
+    "things": [
+     "air bottles",
+     "air pipes",
+     "ballast water falling",
+     "bubbles out of the openings"
+    ],
+    "shows": "air from the bottles runs into the tanks, pushes the sea down and out of the holes below, and the boat lifts",
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank': HP air blows the main ballast tanks"
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "हर गोते में कलवरी समुद्र पीती और उगलती है, अंदर एक बूँद नहीं।",
+   "events": {
+    "कलवरी": {
+     "word": "कलवरी"
+    },
+    "पीती": {
+     "word": "पीती"
+    },
+    "उगलती": {
+     "word": "उगलती"
+    },
+    "बूँद": {
+     "word": "बूँद"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "stage": "deep",
+    "place": [
+     "rising through the sea toward the light, the hull cut open"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पीती",
+      "size": "close"
+     },
+     {
+      "at": "बूँद",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कलवरी",
+      "what": "the boat rises through the blue toward the bright surface, bubbles streaming off it"
+     },
+     {
+      "at": "पीती",
+      "what": "close on the bow tank: the sea floods in"
+     },
+     {
+      "at": "उगलती",
+      "what": "and blows out again in bubbles"
+     },
+     {
+      "at": "बूँद",
+      "what": "wide: the middle steel tube lit and dry, the sailors at their consoles, while the ends are wet"
+     }
+    ],
+    "things": [
+     "rising submarine",
+     "bow tank",
+     "dry crew tube",
+     "sailors"
+    ],
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "जो दोस्त इसे बंद डिब्बा समझता है, उसने इसे साँस लेते नहीं देखा।",
+   "events": {
+    "दोस्त": {
+     "word": "दोस्त"
+    },
+    "डिब्बा": {
+     "word": "डिब्बा"
+    },
+    "साँस": {
+     "word": "साँस"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Share",
+    "stage": "sea",
+    "place": [
+     "back at the surface off Mumbai"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "डिब्बा",
+      "size": "medium"
+     },
+     {
+      "at": "साँस",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दोस्त",
+      "what": "the boat breaks the surface, sea pouring off its casing"
+     },
+     {
+      "at": "डिब्बा",
+      "what": "it settles, floating on its waterline, the coast behind"
+     },
+     {
+      "at": "साँस",
+      "what": "close on the bow: the vents open and air plumes up again, as in the first frame"
+     }
+    ],
+    "things": [
+     "surfacing submarine",
+     "water pouring off the casing",
+     "vent spray"
+    ],
+    "ref": "Kalvari-class (Scorpene) per Naval Group / Wikipedia 'Kalvari-class submarine': single hull, main ballast tanks fore and aft outside the pressure hull with vents on top and flood openings below; Wikipedia 'Ballast tank'"
+   }
+  }
+ ]
+}
