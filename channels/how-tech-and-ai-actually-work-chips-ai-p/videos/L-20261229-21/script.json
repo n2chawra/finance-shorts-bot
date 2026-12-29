@@ -1,0 +1,6526 @@
+{
+ "template": "long_story",
+ "format": "long",
+ "seed": 122921,
+ "story": "inside_when_you",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "datahall",
+  "key": "C",
+  "bpm": 64
+ },
+ "hook_style": "secret",
+ "cta": "Which machine you can hold in your hand should we open next? Tell us below.",
+ "feed_id": "2026-12-28-mechanical-watch-wind",
+ "title": "How a Mechanical Watch Works When You Wind It",
+ "facts": [
+  {
+   "label": "Year NASA flight-qualified the Omega Speedmaster",
+   "value": 1965,
+   "unit": "year",
+   "as_of": "2026-12-28",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  },
+  {
+   "label": "High-temperature test, in °C, held for 48 hours",
+   "value": 70,
+   "unit": "count",
+   "as_of": "2026-12-28",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  },
+  {
+   "label": "Hours the watch was held at 70 °C",
+   "value": 48,
+   "unit": "count",
+   "as_of": "2026-12-28",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  },
+  {
+   "label": "Low-temperature test, in °C",
+   "value": -18,
+   "unit": "count",
+   "as_of": "2026-12-28",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  },
+  {
+   "label": "24-hour humidity cycles in the test",
+   "value": 10,
+   "unit": "count",
+   "as_of": "2026-12-28",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  },
+  {
+   "label": "Acceleration the watch had to withstand, in g",
+   "value": 12,
+   "unit": "count",
+   "as_of": "2026-12-28",
+   "source": "Smithsonian National Air and Space Museum",
+   "url": "https://airandspace.si.edu/exhibition/outside-spacecraft/floating.html",
+   "fixed": true
+  },
+  {
+   "label": "Top of the temperature range it had to work in, in °F",
+   "value": 200,
+   "unit": "count",
+   "as_of": "2026-12-28",
+   "source": "Smithsonian National Air and Space Museum",
+   "url": "https://airandspace.si.edu/exhibition/outside-spacecraft/floating.html",
+   "fixed": true
+  },
+  {
+   "label": "Power reserve of Omega's hand-wound Speedmaster Moonwatch (calibre 3861), in hours",
+   "value": 50,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Omega",
+   "url": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+   "latest": true,
+   "checked": "2026-12-29"
+  },
+  {
+   "label": "Frequency of the calibre 3861's balance, in hertz (full swings back and forth each second)",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Omega",
+   "url": "https://www.omegawatches.com/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+   "latest": true,
+   "checked": "2026-12-29"
+  },
+  {
+   "label": "Hours the watch was held at -18 °C",
+   "value": 4,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  },
+  {
+   "label": "Shock test: each shock's size, in g",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Fratello",
+   "url": "https://www.fratellowatches.com/celebrating-60-years-of-the-omega-speedmaster-becoming-nasa-flight-qualified/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "A hand-wound watch like Omega's Speedmaster has no battery at all. Wind its little crown until it stops, and it keeps running for {fact8} hours on that alone.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "crown": {
+     "word": "crown"
+    },
+    "running": {
+     "word": "running"
+    },
+    "battery": {
+     "word": "battery"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "alone": {
+     "word": "alone"
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "little": {
+     "word": "little"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the chronograph opened from the back in its brass holder, its crown turning and its balance wheel swinging",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "crown",
+      "size": "close",
+      "on": "crown"
+     },
+     {
+      "at": "running",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "run",
+      "what": "the opened watch is already running, its balance wheel swinging and its wheels turning"
+     },
+     {
+      "at": "battery",
+      "do": "balance",
+      "what": "the golden balance wheel swings back and forth in the open back"
+     },
+     {
+      "at": "wind",
+      "do": "wind",
+      "what": "the crown starts to turn, winding"
+     },
+     {
+      "at": "crown",
+      "do": "crown",
+      "what": "the knurled crown spins between the case's lugs"
+     },
+     {
+      "at": "stops",
+      "do": "ratchet",
+      "what": "the steel ratchet wheel on top of the barrel steps round with each turn"
+     },
+     {
+      "at": "keeps",
+      "do": "spring",
+      "what": "the coiled mainspring inside the barrel draws tighter"
+     },
+     {
+      "at": "running",
+      "do": "centre",
+      "what": "the train of gold wheels turns, carrying the power on"
+     },
+     {
+      "at": "alone",
+      "do": "hero",
+      "what": "the finished watch on the mat tips up toward us, its hands moving"
+     },
+     {
+      "at": "watch",
+      "do": "tray",
+      "what": "the parts tray slides forward on the mat"
+     },
+     {
+      "at": "little",
+      "do": "arrow",
+      "what": "a turning arrow wraps round the crown"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "hours",
+      "text": "hours of running",
+      "on": "watch",
+      "fig": "pr"
+     }
+    ],
+    "fig": {
+     "pr": "{fact8}"
+    },
+    "things": [
+     "the opened chronograph",
+     "the crown",
+     "the mainspring barrel"
+    ],
+    "shows": "the opened chronograph already running in the first frame, the crown winding, the spring tightening and the figure for its running time on the movement"
+   }
+  },
+  {
+   "id": "hook2",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Every turn you give it goes into one coiled ribbon of steel. Then a tiny swinging wheel lets it out in equal bites: in today's Speedmaster, {fact9} full swings every second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "swinging": {
+     "word": "swinging"
+    },
+    "bites": {
+     "word": "bites"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "coiled": {
+     "word": "coiled"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "lets": {
+     "word": "lets"
+    },
+    "equal": {
+     "word": "equal"
+    },
+    "second": {
+     "word": "second"
+    },
+    "give": {
+     "word": "give"
+    },
+    "full": {
+     "word": "full"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, close on the opened movement in its holder, the barrel and balance under the loupe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "barrel"
+     },
+     {
+      "at": "swinging",
+      "size": "close",
+      "on": "balance",
+      "move": "move"
+     },
+     {
+      "at": "bites",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turn",
+      "do": "wind",
+      "what": "the crown turns again, its wheels spinning"
+     },
+     {
+      "at": "coiled",
+      "do": "spring",
+      "what": "the mainspring's coils pull in round the arbor"
+     },
+     {
+      "at": "ribbon",
+      "do": "loupe",
+      "what": "the loupe swings in over the barrel"
+     },
+     {
+      "at": "steel",
+      "do": "ratchet",
+      "what": "the ratchet wheel ticks on one more tooth"
+     },
+     {
+      "at": "tiny",
+      "do": "balance",
+      "what": "the balance wheel swings wide and back"
+     },
+     {
+      "at": "lets",
+      "do": "pallet",
+      "what": "the pallet fork rocks across under the balance"
+     },
+     {
+      "at": "equal",
+      "do": "escape",
+      "what": "the escape wheel jumps on by half a tooth"
+     },
+     {
+      "at": "bites",
+      "do": "slow",
+      "what": "the whole movement drops into slow motion, each swing clear"
+     },
+     {
+      "at": "second",
+      "do": "hairspring",
+      "what": "the hair-thin spring under the balance breathes in and out"
+     },
+     {
+      "at": "give",
+      "do": "crownWheel",
+      "what": "the crown wheel spins at the stem's end"
+     },
+     {
+      "at": "full",
+      "do": "run",
+      "what": "the movement swings back up to its own pace"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "second",
+      "text": "swings a second",
+      "on": "balance",
+      "fig": "hz"
+     }
+    ],
+    "fig": {
+     "hz": "{fact9}"
+    },
+    "things": [
+     "the mainspring",
+     "the balance wheel",
+     "the escape wheel"
+    ]
+   }
+  },
+  {
+   "id": "promise",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "cut",
+   "say": "Now take it apart, layer by layer, and follow that one wind from your fingers all the way to the hands.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "apart": {
+     "word": "apart"
+    },
+    "hands": {
+     "word": "hands"
+    },
+    "take": {
+     "word": "take"
+    },
+    "layer": {
+     "word": "layer"
+    },
+    "layern2": {
+     "word": "layer",
+     "nth": 2
+    },
+    "follow": {
+     "word": "follow"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "fingers": {
+     "word": "fingers"
+    },
+    "way": {
+     "word": "way"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the movement lifting apart layer by layer above its holder, each layer floating in the lamp light",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "apart",
+      "size": "wide",
+      "on": "side",
+      "move": "orbit"
+     },
+     {
+      "at": "hands",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "take",
+      "do": "tweezers",
+      "what": "the tweezers come down over the movement"
+     },
+     {
+      "at": "apart",
+      "do": "explode",
+      "what": "the movement lifts apart into floating layers"
+     },
+     {
+      "at": "layer",
+      "do": "barrel",
+      "what": "the barrel layer rises first, the spring inside it"
+     },
+     {
+      "at": "layern2",
+      "do": "centre",
+      "what": "the gold train of wheels rises above it"
+     },
+     {
+      "at": "follow",
+      "do": "escape",
+      "what": "the escape wheel and fork float higher"
+     },
+     {
+      "at": "wind",
+      "do": "wind",
+      "what": "the crown turns and every layer moves with it"
+     },
+     {
+      "at": "fingers",
+      "do": "crown",
+      "what": "the crown at the edge spins"
+     },
+     {
+      "at": "hands",
+      "do": "assemble",
+      "what": "the layers drop back together"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "layer",
+      "text": "CROWN",
+      "on": "crown"
+     },
+     {
+      "at": "layern2",
+      "text": "SPRING",
+      "on": "barrel"
+     },
+     {
+      "at": "follow",
+      "text": "GEARS",
+      "on": "train"
+     },
+     {
+      "at": "way",
+      "text": "ESCAPEMENT",
+      "on": "escape"
+     },
+     {
+      "at": "hands",
+      "text": "BALANCE",
+      "on": "balance"
+     }
+    ],
+    "things": [
+     "the movement in layers",
+     "the crown",
+     "the train"
+    ],
+    "studied": "exploded-3d-assembly"
+   }
+  },
+  {
+   "id": "c_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Start where your fingers go: the crown, the ridged knob on the side. Turn it, and a thin steel stem turns with it, deep into the movement.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "crown": {
+     "word": "crown"
+    },
+    "movement": {
+     "word": "movement"
+    },
+    "fingers": {
+     "word": "fingers"
+    },
+    "ridged": {
+     "word": "ridged"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "stem": {
+     "word": "stem"
+    },
+    "deep": {
+     "word": "deep"
+    },
+    "knob": {
+     "word": "knob"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, side-on to the crown and stem, the chapter sign on the pegboard behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "side"
+     },
+     {
+      "at": "crown",
+      "size": "close",
+      "on": "crown"
+     },
+     {
+      "at": "movement",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lamp",
+      "what": "the lamp head dips toward the watch"
+     },
+     {
+      "at": "fingers",
+      "do": "arrow",
+      "what": "a turning arrow wraps round the crown"
+     },
+     {
+      "at": "crown",
+      "do": "crown",
+      "what": "the crown comes forward, bright"
+     },
+     {
+      "at": "ridged",
+      "do": "nudge",
+      "what": "the crown turns half a turn, its ridges catching the light"
+     },
+     {
+      "at": "turn",
+      "do": "turn",
+      "what": "the crown turns a full turn"
+     },
+     {
+      "at": "stem",
+      "do": "crownWheel",
+      "what": "the small wheel at the stem's end spins"
+     },
+     {
+      "at": "deep",
+      "do": "ratchet",
+      "what": "the big ratchet wheel turns with it"
+     },
+     {
+      "at": "movement",
+      "do": "barrel",
+      "what": "the barrel under the ratchet comes forward"
+     },
+     {
+      "at": "knob",
+      "do": "arrow",
+      "what": "a turning arrow wraps round the knob"
+     }
+    ],
+    "tag": "illustration",
+    "sign": {
+     "text": "THE CROWN",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the crown",
+     "the stem",
+     "the crown wheel"
+    ],
+    "chapter": "The crown"
+   }
+  },
+  {
+   "id": "c_wheels",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At the far end, a small pinion turns the crown wheel, which turns a bigger toothed wheel lying flat on top, the ratchet wheel. Why two wheels? Your fingers make many quick turns, the spring gets a few strong ones.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ratchet": {
+     "word": "ratchet"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "small": {
+     "word": "small"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "bigger": {
+     "word": "bigger"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "why": {
+     "word": "why"
+    },
+    "many": {
+     "word": "many"
+    },
+    "quick": {
+     "word": "quick"
+    },
+    "strong": {
+     "word": "strong"
+    },
+    "end": {
+     "word": "end"
+    },
+    "toothed": {
+     "word": "toothed"
+    },
+    "few": {
+     "word": "few"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "inside the movement beside the barrel: the crown wheel and the ratchet wheel standing huge over the plate, the crown at the far left",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "crown"
+     },
+     {
+      "at": "ratchet",
+      "size": "medium",
+      "on": "ratchet"
+     },
+     {
+      "at": "spring",
+      "size": "close",
+      "on": "spring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "small",
+      "do": "crownWheel",
+      "what": "the small crown wheel spins quickly"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the crown turns, and the wheels turn with it"
+     },
+     {
+      "at": "bigger",
+      "do": "ratchet",
+      "what": "the big ratchet wheel steps round, slower"
+     },
+     {
+      "at": "flat",
+      "do": "close",
+      "what": "the barrel's lid settles under it"
+     },
+     {
+      "at": "ratchet",
+      "do": "windmore",
+      "what": "the crown winds on and the ratchet climbs tooth by tooth"
+     },
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises over the two wheels"
+     },
+     {
+      "at": "many",
+      "do": "crown",
+      "what": "the crown spins fast at the left"
+     },
+     {
+      "at": "quick",
+      "do": "crownWheel",
+      "what": "the crown wheel blurs round"
+     },
+     {
+      "at": "strong",
+      "do": "spring",
+      "what": "under the lid the spring draws tight"
+     },
+     {
+      "at": "end",
+      "do": "crown",
+      "what": "the crown turns at the far left"
+     },
+     {
+      "at": "toothed",
+      "do": "turn",
+      "what": "the ratchet's teeth step round with the turn"
+     },
+     {
+      "at": "few",
+      "do": "ratchet",
+      "what": "the ratchet wheel turns slowly"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "small",
+      "text": "CROWN WHEEL",
+      "on": "crown"
+     },
+     {
+      "at": "ratchet",
+      "text": "RATCHET WHEEL",
+      "on": "ratchet"
+     }
+    ],
+    "things": [
+     "the crown wheel",
+     "the ratchet wheel",
+     "the barrel"
+    ]
+   }
+  },
+  {
+   "id": "c_click",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So why doesn't it all spin straight back the moment you let go? Listen to the clicking. A tiny steel pawl, the click, drops into each tooth and holds it.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "listen": {
+     "word": "listen"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "spin": {
+     "word": "spin"
+    },
+    "back": {
+     "word": "back"
+    },
+    "go": {
+     "word": "go"
+    },
+    "clicking": {
+     "word": "clicking"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "pawl": {
+     "word": "pawl"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "moment": {
+     "word": "moment"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "close on the ratchet wheel's rim, the steel click pressed into its teeth by a curved spring",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ratchet"
+     },
+     {
+      "at": "listen",
+      "size": "close",
+      "on": "click"
+     },
+     {
+      "at": "holds",
+      "size": "extreme",
+      "on": "click"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spin",
+      "do": "nudge",
+      "what": "the crown turns once more"
+     },
+     {
+      "at": "back",
+      "do": "ask",
+      "what": "a question mark hangs over the ratchet"
+     },
+     {
+      "at": "go",
+      "do": "ratchet",
+      "what": "the ratchet wheel strains backward, then stops"
+     },
+     {
+      "at": "clicking",
+      "do": "turn",
+      "what": "the ratchet steps on a tooth with each turn"
+     },
+     {
+      "at": "tiny",
+      "do": "click",
+      "what": "the small steel click rides up a tooth"
+     },
+     {
+      "at": "pawl",
+      "do": "windmore",
+      "what": "the crown winds and the click snaps down tooth after tooth"
+     },
+     {
+      "at": "drops",
+      "do": "click",
+      "what": "the click drops into the next tooth"
+     },
+     {
+      "at": "holds",
+      "do": "ratchet",
+      "what": "the ratchet wheel stays put, held by the click"
+     },
+     {
+      "at": "moment",
+      "do": "release",
+      "what": "the click lifts for an instant and the ratchet slips back"
+     },
+     {
+      "at": "listen",
+      "do": "windmore",
+      "what": "the crown winds on, the click riding each tooth"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "pawl",
+      "text": "CLICK",
+      "on": "click"
+     }
+    ],
+    "things": [
+     "the click",
+     "the ratchet wheel",
+     "the spring"
+    ],
+    "shows": "the crown turns, the ratchet wheel steps round, and the steel click drops into each tooth so the wheel can't turn back"
+   }
+  },
+  {
+   "id": "c_release",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Lift the click away, and everything you stored would rush back out at once. Watchmakers let a spring down slowly, holding the crown, for exactly that reason.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rush": {
+     "word": "rush"
+    },
+    "watchmakers": {
+     "word": "watchmakers"
+    },
+    "lift": {
+     "word": "lift"
+    },
+    "away": {
+     "word": "away"
+    },
+    "stored": {
+     "word": "stored"
+    },
+    "slowly": {
+     "word": "slowly"
+    },
+    "holding": {
+     "word": "holding"
+    },
+    "reason": {
+     "word": "reason"
+    },
+    "everything": {
+     "word": "everything"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "the barrel from above, the click lifted off the ratchet, the spring inside unwinding in a rush",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "rush",
+      "size": "close",
+      "on": "spring"
+     },
+     {
+      "at": "watchmakers",
+      "size": "medium",
+      "on": "crown"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lift",
+      "do": "click",
+      "what": "the click lifts away from the teeth"
+     },
+     {
+      "at": "away",
+      "do": "release",
+      "what": "the click comes free and the arbor spins backward"
+     },
+     {
+      "at": "stored",
+      "do": "spring",
+      "what": "the spring's coils fling out against the drum wall"
+     },
+     {
+      "at": "rush",
+      "do": "push",
+      "what": "the coils press out on the wall"
+     },
+     {
+      "at": "watchmakers",
+      "do": "crown",
+      "what": "the crown at the left turns back slowly"
+     },
+     {
+      "at": "slowly",
+      "do": "crownWheel",
+      "what": "the crown wheel creeps backward"
+     },
+     {
+      "at": "holding",
+      "do": "close",
+      "what": "the lid comes back down over the drum"
+     },
+     {
+      "at": "reason",
+      "do": "ask",
+      "what": "a question mark rises over the barrel"
+     },
+     {
+      "at": "everything",
+      "do": "unwind",
+      "what": "the coils spread out toward the wall"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the click",
+     "the mainspring",
+     "the arbor"
+    ],
+    "shows": "the click lifts off the ratchet, the arbor spins backward and the spring's coils fling out against the drum wall"
+   }
+  },
+  {
+   "id": "tease1",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "So the ratchet turns an axle, the arbor, in the middle of a drum. And wrapped round that arbor is where all your effort goes. What is it?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "arbor": {
+     "word": "arbor"
+    },
+    "effort": {
+     "word": "effort"
+    },
+    "ratchet": {
+     "word": "ratchet"
+    },
+    "turns": {
+     "word": "turns"
+    },
+    "axle": {
+     "word": "axle"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "wrapped": {
+     "word": "wrapped"
+    },
+    "what": {
+     "word": "what"
+    },
+    "drum": {
+     "word": "drum"
+    },
+    "round": {
+     "word": "round"
+    },
+    "goes": {
+     "word": "goes"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the opened movement seen from low on the mat, the barrel big in front",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "arbor",
+      "size": "close",
+      "on": "barrel"
+     },
+     {
+      "at": "effort",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ratchet",
+      "do": "ratchet",
+      "what": "the ratchet wheel steps round on the barrel"
+     },
+     {
+      "at": "turns",
+      "do": "turn",
+      "what": "the crown turns, the ratchet following"
+     },
+     {
+      "at": "axle",
+      "do": "barrel",
+      "what": "the barrel drum comes forward under the ratchet"
+     },
+     {
+      "at": "middle",
+      "do": "loupe",
+      "what": "the loupe swings in over the drum"
+     },
+     {
+      "at": "wrapped",
+      "do": "spring",
+      "what": "the coiled spring shows through the drum's cut-away wall"
+     },
+     {
+      "at": "effort",
+      "do": "windmore",
+      "what": "the crown winds on and the coils tighten"
+     },
+     {
+      "at": "what",
+      "do": "ask",
+      "what": "a question mark rises over the barrel"
+     },
+     {
+      "at": "drum",
+      "do": "barrel",
+      "what": "the barrel drum turns slowly"
+     },
+     {
+      "at": "round",
+      "do": "wind",
+      "what": "the crown winds and the arbor turns"
+     },
+     {
+      "at": "goes",
+      "do": "spring",
+      "what": "the spring's coils tighten round the arbor"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the arbor",
+     "the barrel",
+     "the ratchet"
+    ]
+   }
+  },
+  {
+   "id": "m_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Open the drum, the barrel, and there it is: the mainspring, a long thin ribbon of springy metal, coiled up like the tape inside a tape measure.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "barrel": {
+     "word": "barrel"
+    },
+    "tape": {
+     "word": "tape"
+    },
+    "open": {
+     "word": "open"
+    },
+    "drum": {
+     "word": "drum"
+    },
+    "mainspring": {
+     "word": "mainspring"
+    },
+    "long": {
+     "word": "long"
+    },
+    "springy": {
+     "word": "springy"
+    },
+    "coiled": {
+     "word": "coiled"
+    },
+    "thin": {
+     "word": "thin"
+    },
+    "metal": {
+     "word": "metal"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "the mainspring barrel standing on its edge like a drum on the movement's plate, its lid lifting, the spring coiled inside",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "floor"
+     },
+     {
+      "at": "barrel",
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "tape",
+      "size": "close",
+      "on": "tape"
+     }
+    ],
+    "moments": [
+     {
+      "at": "open",
+      "do": "open",
+      "what": "the barrel's lid lifts off"
+     },
+     {
+      "at": "drum",
+      "do": "barrel",
+      "what": "the toothed drum turns slowly"
+     },
+     {
+      "at": "mainspring",
+      "do": "spring",
+      "what": "the coiled mainspring catches the light inside"
+     },
+     {
+      "at": "long",
+      "do": "strip",
+      "what": "a straight strip of steel beside the drum curls up into a coil"
+     },
+     {
+      "at": "springy",
+      "do": "push",
+      "what": "the coils press outward on the wall"
+     },
+     {
+      "at": "coiled",
+      "do": "spring",
+      "what": "the spring's coils settle round the arbor"
+     },
+     {
+      "at": "tape",
+      "do": "tape",
+      "what": "a yellow tape measure rolls in beside the drum, its tape sliding out"
+     },
+     {
+      "at": "thin",
+      "do": "spring",
+      "what": "the ribbon's edge catches the light as it coils"
+     },
+     {
+      "at": "metal",
+      "do": "unwind",
+      "what": "the coils ease outward"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "mainspring",
+      "text": "MAINSPRING",
+      "on": "spring"
+     }
+    ],
+    "sign": {
+     "text": "THE MAINSPRING",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the mainspring",
+     "the barrel",
+     "a tape measure"
+    ],
+    "chapter": "The mainspring"
+   }
+  },
+  {
+   "id": "m_wind",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Each wind pulls the coils tighter round the arbor, in the middle. Stop winding, and the spring pushes back out toward the wall, trying to straighten itself.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "straighten": {
+     "word": "straighten"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "tighter": {
+     "word": "tighter"
+    },
+    "arbor": {
+     "word": "arbor"
+    },
+    "pushes": {
+     "word": "pushes"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "trying": {
+     "word": "trying"
+    },
+    "middle": {
+     "word": "middle"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "looking straight into the open barrel at the coils, the crown turning at the left",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "spring"
+     },
+     {
+      "at": "stop",
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "straighten",
+      "size": "close",
+      "on": "spring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wind",
+      "do": "windfull",
+      "what": "the crown winds and the coils pull in hard round the arbor"
+     },
+     {
+      "at": "tighter",
+      "do": "spring",
+      "what": "the inner coils crowd tight"
+     },
+     {
+      "at": "arbor",
+      "do": "ratchet",
+      "what": "the ratchet wheel turns the arbor round"
+     },
+     {
+      "at": "stop",
+      "do": "crown",
+      "what": "the crown stops turning"
+     },
+     {
+      "at": "pushes",
+      "do": "push",
+      "what": "arrows push out from the coils toward the drum wall"
+     },
+     {
+      "at": "wall",
+      "do": "barrel",
+      "what": "the drum's wall takes the push"
+     },
+     {
+      "at": "trying",
+      "do": "unwind",
+      "what": "the coils slowly spread outward again"
+     },
+     {
+      "at": "straighten",
+      "do": "strip",
+      "what": "beside it a steel strip curls and strains"
+     },
+     {
+      "at": "middle",
+      "do": "wind",
+      "what": "the crown turns again and the coils draw in"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the coils",
+     "the arbor",
+     "the drum wall"
+    ],
+    "shows": "the crown winds, the arbor turns and the spring's coils pull in tight round it; winding stops and the coils push back out"
+   }
+  },
+  {
+   "id": "m_battery",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That push is the watch's whole battery. Chemicals? A charger? Wires? None of them: just a bent piece of metal that wants to unbend.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "battery": {
+     "word": "battery"
+    },
+    "unbend": {
+     "word": "unbend"
+    },
+    "push": {
+     "word": "push"
+    },
+    "chemicals": {
+     "word": "chemicals"
+    },
+    "charger": {
+     "word": "charger"
+    },
+    "wires": {
+     "word": "wires"
+    },
+    "bent": {
+     "word": "bent"
+    },
+    "metal": {
+     "word": "metal"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the whole opened movement in its holder, its barrel bright, the finished watch beside it on the mat",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "battery",
+      "size": "close",
+      "on": "barrel"
+     },
+     {
+      "at": "unbend",
+      "size": "medium",
+      "on": "hero"
+     }
+    ],
+    "moments": [
+     {
+      "at": "push",
+      "do": "spring",
+      "what": "the mainspring's coils push out inside the barrel"
+     },
+     {
+      "at": "battery",
+      "do": "barrel",
+      "what": "the barrel comes forward in the movement"
+     },
+     {
+      "at": "chemicals",
+      "do": "tray",
+      "what": "the parts tray slides forward, no cell in it"
+     },
+     {
+      "at": "charger",
+      "do": "loupe",
+      "what": "the loupe swings in over the barrel"
+     },
+     {
+      "at": "wires",
+      "do": "ratchet",
+      "what": "the ratchet wheel steps round"
+     },
+     {
+      "at": "bent",
+      "do": "wind",
+      "what": "the crown winds the spring tighter"
+     },
+     {
+      "at": "unbend",
+      "do": "hero",
+      "what": "the finished watch on the mat tips up, ticking"
+     },
+     {
+      "at": "metal",
+      "do": "spring",
+      "what": "the coils in the barrel strain outward"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the barrel",
+     "the mainspring",
+     "the finished watch"
+    ]
+   }
+  },
+  {
+   "id": "m_full",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Fully wound, Omega gives its hand-wound Speedmaster of today {fact8} hours of running, from your fingers alone, with nothing to charge.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "running": {
+     "word": "running"
+    },
+    "fingers": {
+     "word": "fingers"
+    },
+    "fully": {
+     "word": "fully"
+    },
+    "wound": {
+     "word": "wound"
+    },
+    "omega": {
+     "word": "omega"
+    },
+    "speedmaster": {
+     "word": "speedmaster"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "charge": {
+     "word": "charge"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "the barrel drum beside a far row of the train's wheels on the plate, the spring fully wound",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "running",
+      "size": "wide",
+      "on": "floor"
+     },
+     {
+      "at": "fingers",
+      "size": "medium",
+      "on": "crown"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fully",
+      "do": "windfull",
+      "what": "the crown winds to the end, the coils packed on the arbor"
+     },
+     {
+      "at": "wound",
+      "do": "spring",
+      "what": "the packed coils sit tight round the arbor"
+     },
+     {
+      "at": "omega",
+      "do": "drive",
+      "what": "the drum's teeth push the next pinion round, a pulse running across"
+     },
+     {
+      "at": "running",
+      "do": "unwind",
+      "what": "the coils slowly let out"
+     },
+     {
+      "at": "speedmaster",
+      "do": "spring",
+      "what": "the packed coils start to ease outward"
+     },
+     {
+      "at": "nothing",
+      "do": "barrel",
+      "what": "the toothed drum turns, slowly"
+     },
+     {
+      "at": "charge",
+      "do": "centre",
+      "what": "the pinion beside the drum turns with it"
+     },
+     {
+      "at": "fingers",
+      "do": "crown",
+      "what": "the crown at the left turns once more"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "omega",
+      "text": "hours, fully wound",
+      "on": "barrel",
+      "fig": "pr"
+     }
+    ],
+    "fig": {
+     "pr": "{fact8}"
+    },
+    "things": [
+     "the wound spring",
+     "the drum",
+     "the pinion"
+    ],
+    "shows": "the crown winds the spring full, then the drum slowly turns and its teeth push the next pinion round"
+   }
+  },
+  {
+   "id": "m_drum",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Here's the clever part. The spring's outer end is hooked to the drum's wall, so as it relaxes it turns the whole drum, and the drum has teeth all round its edge.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "drum": {
+     "word": "drum"
+    },
+    "teeth": {
+     "word": "teeth"
+    },
+    "clever": {
+     "word": "clever"
+    },
+    "outer": {
+     "word": "outer"
+    },
+    "hooked": {
+     "word": "hooked"
+    },
+    "relaxes": {
+     "word": "relaxes"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "part": {
+     "word": "part"
+    },
+    "end": {
+     "word": "end"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "round": {
+     "word": "round"
+    }
+   },
+   "params": {
+    "component": "Spring",
+    "place": "close on the barrel's toothed rim meeting a small steel pinion",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "spring"
+     },
+     {
+      "at": "drum",
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "teeth",
+      "size": "close",
+      "on": "rim"
+     }
+    ],
+    "moments": [
+     {
+      "at": "clever",
+      "do": "spring",
+      "what": "the spring's outer coil runs to the wall"
+     },
+     {
+      "at": "outer",
+      "do": "push",
+      "what": "the outer coil presses on the wall"
+     },
+     {
+      "at": "hooked",
+      "do": "barrel",
+      "what": "the drum takes the pull"
+     },
+     {
+      "at": "relaxes",
+      "do": "unwind",
+      "what": "the coils ease outward"
+     },
+     {
+      "at": "whole",
+      "do": "drive",
+      "what": "the drum turns and its teeth push the pinion"
+     },
+     {
+      "at": "teeth",
+      "do": "centre",
+      "what": "the steel pinion turns against the drum's teeth"
+     },
+     {
+      "at": "edge",
+      "do": "barrel",
+      "what": "the drum's rim keeps turning"
+     },
+     {
+      "at": "part",
+      "do": "open",
+      "what": "the barrel's lid lifts away"
+     },
+     {
+      "at": "end",
+      "do": "barrel",
+      "what": "the drum turns as the spring pulls"
+     },
+     {
+      "at": "wall",
+      "do": "push",
+      "what": "the outer coil presses on the drum wall"
+     },
+     {
+      "at": "round",
+      "do": "drive",
+      "what": "the drum's teeth push the pinion on"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "teeth",
+      "text": "BARREL TEETH",
+      "on": "rim"
+     }
+    ],
+    "things": [
+     "the drum's teeth",
+     "the pinion",
+     "the spring"
+    ]
+   }
+  },
+  {
+   "id": "m_why",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But a spring wants to unwind all at once. So why does one wind last for days instead of seconds?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "once": {
+     "word": "once"
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "unwind": {
+     "word": "unwind"
+    },
+    "why": {
+     "word": "why"
+    },
+    "last": {
+     "word": "last"
+    },
+    "days": {
+     "word": "days"
+    }
+   },
+   "params": {
+    "component": "Train",
+    "place": "a clock museum's display table at night, the train laid out wheel by wheel, the barrel standing at the left end",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "barrel"
+     },
+     {
+      "at": "once",
+      "size": "wide",
+      "on": "train"
+     },
+     {
+      "at": "seconds",
+      "size": "medium",
+      "on": "escape"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spring",
+      "do": "barrel",
+      "what": "the barrel at the end of the row turns"
+     },
+     {
+      "at": "unwind",
+      "do": "unleash",
+      "what": "the barrel spins free and the whole row of wheels blurs"
+     },
+     {
+      "at": "once",
+      "do": "chain",
+      "what": "a pulse races down the row of wheels"
+     },
+     {
+      "at": "why",
+      "do": "ask",
+      "what": "a question mark rises over the row"
+     },
+     {
+      "at": "last",
+      "do": "hold",
+      "what": "a steel finger drops onto the last wheel and the row halts"
+     },
+     {
+      "at": "seconds",
+      "do": "escape",
+      "what": "the small toothed wheel at the end stands still under the finger"
+     },
+     {
+      "at": "days",
+      "do": "run",
+      "what": "the row of wheels turns again, slowly"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the barrel",
+     "the train",
+     "the escape wheel"
+    ]
+   }
+  },
+  {
+   "id": "g_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Where does all that turning go? The drum's teeth drive a chain of wheels, the gear train. First the centre wheel, then the third wheel, then the fourth.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "centre": {
+     "word": "centre"
+    },
+    "fourth": {
+     "word": "fourth"
+    },
+    "teeth": {
+     "word": "teeth"
+    },
+    "drive": {
+     "word": "drive"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "third": {
+     "word": "third"
+    },
+    "wheeln2": {
+     "word": "wheel",
+     "nth": 2
+    },
+    "turning": {
+     "word": "turning"
+    },
+    "gear": {
+     "word": "gear"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Train",
+    "place": "the museum display table under a spotlight: the barrel, centre, third and fourth wheels standing in a row, each one smaller",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "train"
+     },
+     {
+      "at": "centre",
+      "size": "close",
+      "on": "centre"
+     },
+     {
+      "at": "fourth",
+      "size": "close",
+      "on": "fourth"
+     }
+    ],
+    "moments": [
+     {
+      "at": "teeth",
+      "do": "barrel",
+      "what": "the barrel turns at the left end of the row"
+     },
+     {
+      "at": "drive",
+      "do": "chain",
+      "what": "a pulse runs from the barrel into the next wheel"
+     },
+     {
+      "at": "chain",
+      "do": "run",
+      "what": "the whole row of wheels turns together"
+     },
+     {
+      "at": "centre",
+      "do": "centre",
+      "what": "the centre wheel turns, next in line"
+     },
+     {
+      "at": "third",
+      "do": "third",
+      "what": "the third wheel spins faster"
+     },
+     {
+      "at": "wheeln2",
+      "do": "pinion",
+      "what": "small pinions show at each wheel's hub"
+     },
+     {
+      "at": "fourth",
+      "do": "fourth",
+      "what": "the fourth wheel spins faster still"
+     },
+     {
+      "at": "turning",
+      "do": "barrel",
+      "what": "the barrel at the left turns"
+     },
+     {
+      "at": "gear",
+      "do": "fourth",
+      "what": "the fourth wheel spins at the far end"
+     },
+     {
+      "at": "first",
+      "do": "chain",
+      "what": "a pulse runs from the barrel to the centre wheel"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "centre",
+      "text": "CENTRE",
+      "on": "centre"
+     },
+     {
+      "at": "third",
+      "text": "THIRD",
+      "on": "third"
+     },
+     {
+      "at": "fourth",
+      "text": "FOURTH",
+      "on": "fourth"
+     }
+    ],
+    "sign": {
+     "text": "THE GEAR TRAIN",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the centre wheel",
+     "the third wheel",
+     "the fourth wheel"
+    ],
+    "shows": "the barrel turns at the left and a pulse runs into the centre, third and fourth wheels, each one spinning faster",
+    "chapter": "The gear train"
+   }
+  },
+  {
+   "id": "g_ratio",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Why does each wheel get smaller? Each big wheel drives a tiny gear on the next, called a pinion. Big turning small speeds things up, so the drum crawls while the wheels down the line spin faster and faster.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "pinion": {
+     "word": "pinion"
+    },
+    "faster": {
+     "word": "faster"
+    },
+    "big": {
+     "word": "big"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "speeds": {
+     "word": "speeds"
+    },
+    "crawls": {
+     "word": "crawls"
+    },
+    "line": {
+     "word": "line"
+    },
+    "spin": {
+     "word": "spin"
+    },
+    "fastern2": {
+     "word": "faster",
+     "nth": 2
+    },
+    "smaller": {
+     "word": "smaller"
+    },
+    "next": {
+     "word": "next"
+    },
+    "small": {
+     "word": "small"
+    },
+    "drum": {
+     "word": "drum"
+    },
+    "wheels": {
+     "word": "wheels"
+    }
+   },
+   "params": {
+    "component": "Train",
+    "place": "low on the display table between the wheels, a big wheel's teeth meeting the next wheel's small pinion",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "centre"
+     },
+     {
+      "at": "pinion",
+      "size": "close",
+      "on": "third"
+     },
+     {
+      "at": "faster",
+      "size": "wide",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "big",
+      "do": "centre",
+      "what": "the big centre wheel's teeth turn the next pinion"
+     },
+     {
+      "at": "tiny",
+      "do": "pinion",
+      "what": "the small pinion at each hub turns"
+     },
+     {
+      "at": "pinion",
+      "do": "third",
+      "what": "the third wheel's pinion turns against the centre wheel"
+     },
+     {
+      "at": "speeds",
+      "do": "fast",
+      "what": "the row of wheels speeds up together"
+     },
+     {
+      "at": "crawls",
+      "do": "barrel",
+      "what": "the barrel at the left barely creeps"
+     },
+     {
+      "at": "line",
+      "do": "chain",
+      "what": "a pulse races down the row"
+     },
+     {
+      "at": "spin",
+      "do": "fourth",
+      "what": "the fourth wheel whirls"
+     },
+     {
+      "at": "fastern2",
+      "do": "escape",
+      "what": "the little escape wheel at the end blurs"
+     },
+     {
+      "at": "smaller",
+      "do": "escape",
+      "what": "the escape wheel at the end of the row spins fastest"
+     },
+     {
+      "at": "next",
+      "do": "third",
+      "what": "the next wheel's pinion turns"
+     },
+     {
+      "at": "small",
+      "do": "pinion",
+      "what": "the small pinions spin at each hub"
+     },
+     {
+      "at": "drum",
+      "do": "slow",
+      "what": "the whole row slows"
+     },
+     {
+      "at": "wheels",
+      "do": "fast",
+      "what": "the row speeds up again"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the pinions",
+     "the centre wheel",
+     "the barrel"
+    ],
+    "shows": "the big wheels' teeth turn the small pinions next to them, the barrel crawling while the wheels further down the row spin faster"
+   }
+  },
+  {
+   "id": "g_hands",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the hands? Turn the watch over. That same chain is what turns the hands. The centre wheel carries the minute hand, once round every hour.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "hands": {
+     "word": "hands"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "same": {
+     "word": "same"
+    },
+    "centre": {
+     "word": "centre"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "chain": {
+     "word": "chain"
+    },
+    "once": {
+     "word": "once"
+    }
+   },
+   "params": {
+    "component": "Train",
+    "place": "the display table with the watch's dial raised on a stand behind the wheels, its hands driven by them",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "train"
+     },
+     {
+      "at": "hands",
+      "size": "medium",
+      "on": "dial"
+     },
+     {
+      "at": "hour",
+      "size": "close",
+      "on": "dial"
+     }
+    ],
+    "moments": [
+     {
+      "at": "turn",
+      "do": "dial",
+      "what": "the dial rises on its stand behind the wheels"
+     },
+     {
+      "at": "same",
+      "do": "chain",
+      "what": "a pulse runs along the wheels toward the dial"
+     },
+     {
+      "at": "hands",
+      "do": "hands",
+      "what": "the dial's hands sweep round"
+     },
+     {
+      "at": "centre",
+      "do": "centre",
+      "what": "the centre wheel turns in front of the dial"
+     },
+     {
+      "at": "minute",
+      "do": "fast",
+      "what": "the wheels speed up and the minute hand sweeps"
+     },
+     {
+      "at": "hour",
+      "do": "hands",
+      "what": "the minute hand runs round the dial"
+     },
+     {
+      "at": "watch",
+      "do": "fourth",
+      "what": "the fourth wheel turns"
+     },
+     {
+      "at": "chain",
+      "do": "fast",
+      "what": "the row speeds up and the hands sweep round"
+     },
+     {
+      "at": "once",
+      "do": "run",
+      "what": "the wheels settle to their own pace"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "minute",
+      "text": "MINUTE HAND",
+      "on": "dial"
+     }
+    ],
+    "things": [
+     "the dial",
+     "the minute hand",
+     "the centre wheel"
+    ],
+    "shows": "the wheels turn and the dial rises behind them, its minute hand sweeping round with the centre wheel"
+   }
+  },
+  {
+   "id": "g_seconds",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The fourth wheel turns once a minute, and it carries the little seconds hand in its own small dial. A final set of tiny gears slows the minute hand down for the hour hand.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "seconds": {
+     "word": "seconds"
+    },
+    "hour": {
+     "word": "hour"
+    },
+    "fourth": {
+     "word": "fourth"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "carries": {
+     "word": "carries"
+    },
+    "final": {
+     "word": "final"
+    },
+    "tiny": {
+     "word": "tiny"
+    },
+    "slows": {
+     "word": "slows"
+    },
+    "once": {
+     "word": "once"
+    },
+    "little": {
+     "word": "little"
+    },
+    "dial": {
+     "word": "dial"
+    },
+    "gears": {
+     "word": "gears"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the movement turning over in its holder to its black dial, the small seconds dial at nine o'clock",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "seconds",
+      "size": "close",
+      "on": "watch"
+     },
+     {
+      "at": "hour",
+      "size": "medium",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fourth",
+      "do": "fourth",
+      "what": "the fourth wheel turns in the movement"
+     },
+     {
+      "at": "minute",
+      "do": "flip",
+      "what": "the movement turns over to show its black dial"
+     },
+     {
+      "at": "carries",
+      "do": "hands",
+      "what": "the hands move on the dial"
+     },
+     {
+      "at": "seconds",
+      "do": "fast",
+      "what": "the small seconds hand sweeps round its little dial"
+     },
+     {
+      "at": "final",
+      "do": "run",
+      "what": "the watch settles back to its own pace"
+     },
+     {
+      "at": "tiny",
+      "do": "centre",
+      "what": "the gears under the dial turn"
+     },
+     {
+      "at": "slows",
+      "do": "hands",
+      "what": "the hour hand creeps on"
+     },
+     {
+      "at": "hour",
+      "do": "hero",
+      "what": "the finished watch on the mat tips up beside it"
+     },
+     {
+      "at": "once",
+      "do": "run",
+      "what": "the movement runs at its own pace"
+     },
+     {
+      "at": "little",
+      "do": "flip",
+      "what": "the movement turns over to its black dial"
+     },
+     {
+      "at": "dial",
+      "do": "hands",
+      "what": "the small seconds hand sweeps"
+     },
+     {
+      "at": "gears",
+      "do": "assemble",
+      "what": "the dial settles back into place"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the dial",
+     "the seconds hand",
+     "the hour hand"
+    ],
+    "shows": "the fourth wheel turns, the movement turns over to its dial, and the small seconds hand sweeps round its little dial"
+   }
+  },
+  {
+   "id": "g_problem",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But leave it like this, and the spring would race the whole train round and empty itself in moments. Something has to hold it back, and let it out only a little at a time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "race": {
+     "word": "race"
+    },
+    "little": {
+     "word": "little"
+    },
+    "leave": {
+     "word": "leave"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "moments": {
+     "word": "moments"
+    },
+    "something": {
+     "word": "something"
+    },
+    "hold": {
+     "word": "hold"
+    },
+    "round": {
+     "word": "round"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "back": {
+     "word": "back"
+    },
+    "time": {
+     "word": "time"
+    }
+   },
+   "params": {
+    "component": "Train",
+    "place": "the museum display table, the barrel unleashed and every wheel down the row a blur",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "train"
+     },
+     {
+      "at": "race",
+      "size": "medium",
+      "on": "side"
+     },
+     {
+      "at": "little",
+      "size": "close",
+      "on": "escape"
+     }
+    ],
+    "moments": [
+     {
+      "at": "leave",
+      "do": "barrel",
+      "what": "the barrel at the left turns"
+     },
+     {
+      "at": "spring",
+      "do": "unleash",
+      "what": "the barrel spins free and the wheels blur"
+     },
+     {
+      "at": "race",
+      "do": "chain",
+      "what": "a pulse races down the row"
+     },
+     {
+      "at": "empty",
+      "do": "fourth",
+      "what": "the fourth wheel whirls"
+     },
+     {
+      "at": "moments",
+      "do": "escape",
+      "what": "the escape wheel at the end spins wildly"
+     },
+     {
+      "at": "something",
+      "do": "ask",
+      "what": "a question mark rises over the row"
+     },
+     {
+      "at": "hold",
+      "do": "hold",
+      "what": "a steel finger drops onto the escape wheel and the whole row halts"
+     },
+     {
+      "at": "little",
+      "do": "slow",
+      "what": "the row turns again, slowly"
+     },
+     {
+      "at": "round",
+      "do": "third",
+      "what": "the third wheel blurs"
+     },
+     {
+      "at": "itself",
+      "do": "barrel",
+      "what": "the barrel spins on"
+     },
+     {
+      "at": "back",
+      "do": "escape",
+      "what": "the escape wheel stands still under the finger"
+     },
+     {
+      "at": "time",
+      "do": "escape",
+      "what": "the escape wheel steps on, slowly"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the barrel",
+     "the escape wheel",
+     "the steel finger"
+    ]
+   }
+  },
+  {
+   "id": "recap1",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So far: your fingers turn the crown, the click holds the ratchet, the spring stores the push, and the gears carry it toward the hands. Now the part that turns a push into time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "click": {
+     "word": "click"
+    },
+    "time": {
+     "word": "time"
+    },
+    "fingers": {
+     "word": "fingers"
+    },
+    "crown": {
+     "word": "crown"
+    },
+    "ratchet": {
+     "word": "ratchet"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "gears": {
+     "word": "gears"
+    },
+    "hands": {
+     "word": "hands"
+    },
+    "part": {
+     "word": "part"
+    },
+    "stores": {
+     "word": "stores"
+    },
+    "push": {
+     "word": "push"
+    },
+    "carry": {
+     "word": "carry"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the movement in its holder seen across the mat, the crown, barrel and train in one frame",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "bench"
+     },
+     {
+      "at": "click",
+      "size": "close",
+      "on": "barrel"
+     },
+     {
+      "at": "time",
+      "size": "medium",
+      "on": "escape"
+     }
+    ],
+    "moments": [
+     {
+      "at": "fingers",
+      "do": "turn",
+      "what": "the crown turns"
+     },
+     {
+      "at": "crown",
+      "do": "crown",
+      "what": "the crown turns at the edge"
+     },
+     {
+      "at": "click",
+      "do": "click",
+      "what": "the click snaps into the ratchet"
+     },
+     {
+      "at": "ratchet",
+      "do": "ratchet",
+      "what": "the ratchet steps on a tooth"
+     },
+     {
+      "at": "spring",
+      "do": "spring",
+      "what": "the spring draws tight in the barrel"
+     },
+     {
+      "at": "gears",
+      "do": "centre",
+      "what": "the gold train turns"
+     },
+     {
+      "at": "hands",
+      "do": "fourth",
+      "what": "the fourth wheel turns on toward the hands"
+     },
+     {
+      "at": "part",
+      "do": "loupe",
+      "what": "the loupe swings in over the escapement"
+     },
+     {
+      "at": "time",
+      "do": "escape",
+      "what": "the escape wheel jumps on a tooth"
+     },
+     {
+      "at": "stores",
+      "do": "barrel",
+      "what": "the barrel turns"
+     },
+     {
+      "at": "push",
+      "do": "unwind",
+      "what": "the coils ease out a little"
+     },
+     {
+      "at": "carry",
+      "do": "third",
+      "what": "the third wheel turns"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the crown",
+     "the click",
+     "the train"
+    ],
+    "shows": "the crown turns, the click drops into the ratchet, the spring tightens in the barrel and the gold train carries the turning on"
+   }
+  },
+  {
+   "id": "e_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At the end of the train sits the escape wheel, with odd hooked teeth. Resting against them is a lever shaped like an anchor, the pallet fork.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "escape": {
+     "word": "escape"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "train": {
+     "word": "train"
+    },
+    "odd": {
+     "word": "odd"
+    },
+    "hooked": {
+     "word": "hooked"
+    },
+    "resting": {
+     "word": "resting"
+    },
+    "anchor": {
+     "word": "anchor"
+    },
+    "sits": {
+     "word": "sits"
+    },
+    "lever": {
+     "word": "lever"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "a horologist's workshop at night: the escapement built big in steel and brass on a workbench, a pendulum clock on the wall",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "all"
+     },
+     {
+      "at": "escape",
+      "size": "close",
+      "on": "escape"
+     },
+     {
+      "at": "fork",
+      "size": "close",
+      "on": "pallet"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "slow",
+      "what": "the big escapement model ticks slowly"
+     },
+     {
+      "at": "train",
+      "do": "escape",
+      "what": "the escape wheel jumps on by half a tooth"
+     },
+     {
+      "at": "odd",
+      "do": "crawl",
+      "what": "the movement slows to a crawl"
+     },
+     {
+      "at": "hooked",
+      "do": "escape",
+      "what": "the hooked teeth come round, one by one"
+     },
+     {
+      "at": "resting",
+      "do": "pallet",
+      "what": "the anchor-shaped lever rocks once"
+     },
+     {
+      "at": "anchor",
+      "do": "run",
+      "what": "the model ticks at its own pace again"
+     },
+     {
+      "at": "fork",
+      "do": "pallet",
+      "what": "the pallet fork rocks across"
+     },
+     {
+      "at": "sits",
+      "do": "escape",
+      "what": "the escape wheel steps on"
+     },
+     {
+      "at": "lever",
+      "do": "pallet",
+      "what": "the lever rocks on its pivot"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "escape",
+      "text": "ESCAPE WHEEL",
+      "on": "escape"
+     },
+     {
+      "at": "fork",
+      "text": "PALLET FORK",
+      "on": "pallet"
+     }
+    ],
+    "sign": {
+     "text": "THE ESCAPEMENT",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the escape wheel",
+     "the pallet fork",
+     "the balance"
+    ],
+    "chapter": "The escapement"
+   }
+  },
+  {
+   "id": "e_jewels",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its two tips are tiny synthetic rubies, the pallets. One locks a tooth, and the wheel stops cold, even though the spring is pushing the whole time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "rubies": {
+     "word": "rubies"
+    },
+    "pushing": {
+     "word": "pushing"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "locks": {
+     "word": "locks"
+    },
+    "tooth": {
+     "word": "tooth"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "time": {
+     "word": "time"
+    },
+    "synthetic": {
+     "word": "synthetic"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "close on the pallet fork's two red jewels against the escape wheel's teeth, on the workbench model",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "pallet"
+     },
+     {
+      "at": "rubies",
+      "size": "close",
+      "on": "ruby"
+     },
+     {
+      "at": "pushing",
+      "size": "medium",
+      "on": "escape"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tips",
+      "do": "jewels",
+      "what": "the jewels at the pivots catch the light"
+     },
+     {
+      "at": "rubies",
+      "do": "pallet",
+      "what": "the two red pallets on the fork's arms catch the light"
+     },
+     {
+      "at": "locks",
+      "do": "stop",
+      "what": "a tooth lands on a ruby and the whole escapement stops"
+     },
+     {
+      "at": "tooth",
+      "do": "lock",
+      "what": "the wheel stands locked against the ruby"
+     },
+     {
+      "at": "cold",
+      "do": "ticks",
+      "what": "a ring opens at the ruby that caught the tooth"
+     },
+     {
+      "at": "spring",
+      "do": "escape",
+      "what": "the escape wheel strains on the ruby"
+     },
+     {
+      "at": "pushing",
+      "do": "restart",
+      "what": "the escapement starts again"
+     },
+     {
+      "at": "time",
+      "do": "pallet",
+      "what": "the fork rocks across"
+     },
+     {
+      "at": "synthetic",
+      "do": "jewels",
+      "what": "the pivot jewels catch the light"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "rubies",
+      "text": "RUBY PALLETS",
+      "on": "ruby"
+     }
+    ],
+    "things": [
+     "the rubies",
+     "the locked tooth",
+     "the escape wheel"
+    ]
+   }
+  },
+  {
+   "id": "e_tick",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What makes the tick? The fork rocks across, the first ruby lets go, the wheel jumps half a tooth, and the other ruby catches the next one. That catch is the tick you hear.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "jumps": {
+     "word": "jumps"
+    },
+    "tick": {
+     "word": "tick"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "first": {
+     "word": "first"
+    },
+    "half": {
+     "word": "half"
+    },
+    "catches": {
+     "word": "catches"
+    },
+    "catch": {
+     "word": "catch"
+    },
+    "rocks": {
+     "word": "rocks"
+    },
+    "lets": {
+     "word": "lets"
+    },
+    "other": {
+     "word": "other"
+    },
+    "hear": {
+     "word": "hear"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "the escapement model from above the workbench, the wheel, fork and balance in a line",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "top"
+     },
+     {
+      "at": "jumps",
+      "size": "close",
+      "on": "escape"
+     },
+     {
+      "at": "tick",
+      "size": "close",
+      "on": "ruby"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "crawl",
+      "what": "the escapement moves in slow motion"
+     },
+     {
+      "at": "fork",
+      "do": "pallet",
+      "what": "the fork rocks across"
+     },
+     {
+      "at": "first",
+      "do": "ticks",
+      "what": "a ring opens at each ruby as it catches"
+     },
+     {
+      "at": "jumps",
+      "do": "escape",
+      "what": "the escape wheel jumps half a tooth"
+     },
+     {
+      "at": "half",
+      "do": "slow",
+      "what": "the escapement picks up a little speed"
+     },
+     {
+      "at": "catches",
+      "do": "pallet",
+      "what": "the other ruby catches the next tooth"
+     },
+     {
+      "at": "catch",
+      "do": "spark",
+      "what": "a flash at the ruby where the tooth lands"
+     },
+     {
+      "at": "tick",
+      "do": "run",
+      "what": "the escapement ticks at full pace"
+     },
+     {
+      "at": "rocks",
+      "do": "pallet",
+      "what": "the fork rocks across"
+     },
+     {
+      "at": "lets",
+      "do": "escape",
+      "what": "the wheel slips free"
+     },
+     {
+      "at": "other",
+      "do": "ticks",
+      "what": "a ring opens at the other ruby"
+     },
+     {
+      "at": "hear",
+      "do": "pendulum",
+      "what": "the wall clock's pendulum swings"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the pallet fork",
+     "the escape wheel",
+     "the rubies"
+    ],
+    "studied": "functional-slow-motion-inspection"
+   }
+  },
+  {
+   "id": "e_kick",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And as each tooth slides off a ruby's sloped face, it gives the fork a tiny shove. The fork passes that shove on to the next part, and keeps it swinging.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "shove": {
+     "word": "shove"
+    },
+    "swinging": {
+     "word": "swinging"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "sloped": {
+     "word": "sloped"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "passes": {
+     "word": "passes"
+    },
+    "next": {
+     "word": "next"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "tooth": {
+     "word": "tooth"
+    },
+    "face": {
+     "word": "face"
+    },
+    "part": {
+     "word": "part"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "low beside the fork on the workbench model, the balance wheel's roller swinging past the fork's horns",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "ruby"
+     },
+     {
+      "at": "shove",
+      "size": "medium",
+      "on": "pallet"
+     },
+     {
+      "at": "swinging",
+      "size": "medium",
+      "on": "balance"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "crawl",
+      "what": "the escapement moves in slow motion"
+     },
+     {
+      "at": "slides",
+      "do": "spark",
+      "what": "a flash where a tooth slides off a ruby"
+     },
+     {
+      "at": "sloped",
+      "do": "escape",
+      "what": "the escape wheel slips on past the ruby"
+     },
+     {
+      "at": "fork",
+      "do": "pallet",
+      "what": "the fork kicks across"
+     },
+     {
+      "at": "passes",
+      "do": "slow",
+      "what": "the escapement picks up speed"
+     },
+     {
+      "at": "next",
+      "do": "balance",
+      "what": "the balance wheel swings out from the fork"
+     },
+     {
+      "at": "keeps",
+      "do": "hairspring",
+      "what": "the hairspring under the balance winds and unwinds"
+     },
+     {
+      "at": "swinging",
+      "do": "run",
+      "what": "the balance swings wide at full pace"
+     },
+     {
+      "at": "tooth",
+      "do": "escape",
+      "what": "a tooth comes round to the ruby"
+     },
+     {
+      "at": "face",
+      "do": "pallet",
+      "what": "the fork tips"
+     },
+     {
+      "at": "part",
+      "do": "balance",
+      "what": "the balance swings out"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the tooth",
+     "the ruby",
+     "the balance wheel"
+    ],
+    "shows": "a tooth slides off a ruby's slope, the fork kicks across and its far end flicks the balance, which swings out"
+   }
+  },
+  {
+   "id": "e_count",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Lock, release, shove, lock again. Every tick lets out the same small bite of the spring's power, and not a crumb more.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "tick": {
+     "word": "tick"
+    },
+    "more": {
+     "word": "more"
+    },
+    "lock": {
+     "word": "lock"
+    },
+    "release": {
+     "word": "release"
+    },
+    "shove": {
+     "word": "shove"
+    },
+    "again": {
+     "word": "again"
+    },
+    "bite": {
+     "word": "bite"
+    },
+    "power": {
+     "word": "power"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, close on the opened movement's escape wheel and fork under the loupe",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "escape"
+     },
+     {
+      "at": "tick",
+      "size": "close",
+      "on": "balance"
+     },
+     {
+      "at": "more",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "lock",
+      "do": "escape",
+      "what": "the escape wheel stands locked"
+     },
+     {
+      "at": "release",
+      "do": "pallet",
+      "what": "the fork rocks and lets it go"
+     },
+     {
+      "at": "shove",
+      "do": "balance",
+      "what": "the balance wheel swings wide"
+     },
+     {
+      "at": "again",
+      "do": "slow",
+      "what": "the movement slows so every tick shows"
+     },
+     {
+      "at": "tick",
+      "do": "escape",
+      "what": "the escape wheel steps on"
+     },
+     {
+      "at": "bite",
+      "do": "spring",
+      "what": "the spring in the barrel lets out a hair"
+     },
+     {
+      "at": "power",
+      "do": "barrel",
+      "what": "the barrel turns a tiny step"
+     },
+     {
+      "at": "more",
+      "do": "run",
+      "what": "the movement runs on at its own pace"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the escape wheel",
+     "the fork",
+     "the barrel"
+    ],
+    "shows": "the escape wheel locks, the fork rocks and lets it on a step, the balance swings, and the spring lets out a hair"
+   }
+  },
+  {
+   "id": "e_ask",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "But what tells the fork when to rock? Too fast or too slow, and the watch would gain or lose time all day long.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "long": {
+     "word": "long"
+    },
+    "tells": {
+     "word": "tells"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "rock": {
+     "word": "rock"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "gain": {
+     "word": "gain"
+    },
+    "lose": {
+     "word": "lose"
+    },
+    "when": {
+     "word": "when"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "the escapement model on the workbench, the pendulum clock on the wall behind swinging",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "pallet"
+     },
+     {
+      "at": "fast",
+      "size": "medium",
+      "on": "clock"
+     },
+     {
+      "at": "long",
+      "size": "close",
+      "on": "balance"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tells",
+      "do": "ask",
+      "what": "a question mark rises over the fork"
+     },
+     {
+      "at": "fork",
+      "do": "pallet",
+      "what": "the fork rocks across"
+     },
+     {
+      "at": "rock",
+      "do": "fast",
+      "what": "the escapement races"
+     },
+     {
+      "at": "slow",
+      "do": "crawl",
+      "what": "the escapement drags almost to a stop"
+     },
+     {
+      "at": "gain",
+      "do": "pendulum",
+      "what": "the wall clock's pendulum swings out, steady"
+     },
+     {
+      "at": "lose",
+      "do": "run",
+      "what": "the model ticks at its own pace again"
+     },
+     {
+      "at": "long",
+      "do": "balance",
+      "what": "the balance wheel swings into view at the right"
+     },
+     {
+      "at": "when",
+      "do": "slow",
+      "what": "the escapement slows"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the fork",
+     "the pendulum clock",
+     "the balance wheel"
+    ]
+   }
+  },
+  {
+   "id": "b_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's the job of the balance wheel, the golden ring swinging back and forth, and the coil of hair-thin steel underneath it, the hairspring.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "hairspring": {
+     "word": "hairspring"
+    },
+    "job": {
+     "word": "job"
+    },
+    "golden": {
+     "word": "golden"
+    },
+    "forth": {
+     "word": "forth"
+    },
+    "coil": {
+     "word": "coil"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "back": {
+     "word": "back"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "close on the big balance wheel at the right end of the workbench model, its blue hairspring under it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "balance"
+     },
+     {
+      "at": "ring",
+      "size": "close",
+      "on": "balance"
+     },
+     {
+      "at": "hairspring",
+      "size": "close",
+      "on": "hairspring"
+     }
+    ],
+    "moments": [
+     {
+      "at": "job",
+      "do": "balance",
+      "what": "the golden balance wheel swings"
+     },
+     {
+      "at": "golden",
+      "do": "slow",
+      "what": "the balance slows so its swing is clear"
+     },
+     {
+      "at": "ring",
+      "do": "balance",
+      "what": "the golden ring swings wide"
+     },
+     {
+      "at": "forth",
+      "do": "twist",
+      "what": "the balance is turned out and let go"
+     },
+     {
+      "at": "coil",
+      "do": "hairspring",
+      "what": "the blue hairspring under it winds and unwinds"
+     },
+     {
+      "at": "steel",
+      "do": "crawl",
+      "what": "the swing slows to a crawl"
+     },
+     {
+      "at": "hairspring",
+      "do": "hairspring",
+      "what": "the hairspring breathes in and out"
+     },
+     {
+      "at": "back",
+      "do": "twist",
+      "what": "the balance is turned out and let go again"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "ring",
+      "text": "BALANCE WHEEL",
+      "on": "balance"
+     },
+     {
+      "at": "hairspring",
+      "text": "HAIRSPRING",
+      "on": "hairspring"
+     }
+    ],
+    "sign": {
+     "text": "THE BALANCE WHEEL",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the balance wheel",
+     "the hairspring",
+     "the roller"
+    ],
+    "chapter": "The balance wheel"
+   }
+  },
+  {
+   "id": "b_swing",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Twist the balance one way, and the hairspring winds up and pulls it back, past the middle and out the other side, then back again, like a pendulum you can wear.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "pendulum": {
+     "word": "pendulum"
+    },
+    "twist": {
+     "word": "twist"
+    },
+    "winds": {
+     "word": "winds"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "side": {
+     "word": "side"
+    },
+    "again": {
+     "word": "again"
+    },
+    "wear": {
+     "word": "wear"
+    },
+    "way": {
+     "word": "way"
+    },
+    "out": {
+     "word": "out"
+    },
+    "then": {
+     "word": "then"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "the balance wheel and the pendulum clock in one frame, both swinging",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "balance"
+     },
+     {
+      "at": "middle",
+      "size": "close",
+      "on": "hairspring"
+     },
+     {
+      "at": "pendulum",
+      "size": "medium",
+      "on": "clock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "twist",
+      "do": "twist",
+      "what": "the balance is turned out and held"
+     },
+     {
+      "at": "winds",
+      "do": "hairspring",
+      "what": "the hairspring winds up tight"
+     },
+     {
+      "at": "pulls",
+      "do": "slow",
+      "what": "the balance swings back slowly"
+     },
+     {
+      "at": "middle",
+      "do": "balance",
+      "what": "the balance passes its middle"
+     },
+     {
+      "at": "side",
+      "do": "crawl",
+      "what": "it swings out the far side and slows"
+     },
+     {
+      "at": "again",
+      "do": "run",
+      "what": "it swings back again at full pace"
+     },
+     {
+      "at": "pendulum",
+      "do": "pendulum",
+      "what": "the wall clock's pendulum swings beside it"
+     },
+     {
+      "at": "wear",
+      "do": "balance",
+      "what": "the balance swings on in time with it"
+     },
+     {
+      "at": "way",
+      "do": "balance",
+      "what": "the balance swings to its stop"
+     },
+     {
+      "at": "out",
+      "do": "slow",
+      "what": "it swings back slowly"
+     },
+     {
+      "at": "then",
+      "do": "hairspring",
+      "what": "the hairspring opens and closes"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the balance wheel",
+     "the hairspring",
+     "the pendulum"
+    ],
+    "shows": "the balance is turned out, its hairspring winds up and pulls it back past the middle and out the other side, beside a swinging pendulum"
+   }
+  },
+  {
+   "id": "b_beat",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Here's the magic. Each swing takes the same time, whether the spring is freshly wound or nearly empty. In today's Speedmaster, with a newer kind of escapement, the balance swings back and forth {fact9} times every second.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "empty": {
+     "word": "empty"
+    },
+    "second": {
+     "word": "second"
+    },
+    "magic": {
+     "word": "magic"
+    },
+    "same": {
+     "word": "same"
+    },
+    "freshly": {
+     "word": "freshly"
+    },
+    "speedmaster": {
+     "word": "speedmaster"
+    },
+    "swings": {
+     "word": "swings"
+    },
+    "swing": {
+     "word": "swing"
+    },
+    "time": {
+     "word": "time"
+    },
+    "wound": {
+     "word": "wound"
+    },
+    "nearly": {
+     "word": "nearly"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "the workbench model from above, the balance's swing shrinking as the spring runs down",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "top"
+     },
+     {
+      "at": "empty",
+      "size": "close",
+      "on": "balance"
+     },
+     {
+      "at": "second",
+      "size": "close",
+      "on": "balance"
+     }
+    ],
+    "moments": [
+     {
+      "at": "magic",
+      "do": "balance",
+      "what": "the balance wheel swings wide"
+     },
+     {
+      "at": "same",
+      "do": "ticks",
+      "what": "a ring opens at the ruby on every tick"
+     },
+     {
+      "at": "freshly",
+      "do": "strong",
+      "what": "the swing is big and wide"
+     },
+     {
+      "at": "empty",
+      "do": "weak",
+      "what": "the swing shrinks, its ticks keeping the same beat"
+     },
+     {
+      "at": "speedmaster",
+      "do": "strong",
+      "what": "the swing grows big again"
+     },
+     {
+      "at": "swings",
+      "do": "run",
+      "what": "the balance swings at full pace"
+     },
+     {
+      "at": "second",
+      "do": "hairspring",
+      "what": "the hairspring breathes in and out"
+     },
+     {
+      "at": "swing",
+      "do": "balance",
+      "what": "the balance swings wide"
+     },
+     {
+      "at": "time",
+      "do": "ticks",
+      "what": "the ring opens at the ruby on the beat"
+     },
+     {
+      "at": "wound",
+      "do": "hairspring",
+      "what": "the hairspring breathes"
+     },
+     {
+      "at": "nearly",
+      "do": "pallet",
+      "what": "the fork rocks across in time"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "speedmaster",
+      "text": "swings a second",
+      "on": "balance",
+      "fig": "hz"
+     }
+    ],
+    "fig": {
+     "hz": "{fact9}"
+    },
+    "things": [
+     "the balance wheel",
+     "the ticks",
+     "the hairspring"
+    ]
+   }
+  },
+  {
+   "id": "b_fork",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Every time it swings through the middle, a little ruby pin on the balance flicks the fork across. That flick is the tick, then the tock.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "flicks": {
+     "word": "flicks"
+    },
+    "tock": {
+     "word": "tock"
+    },
+    "swings": {
+     "word": "swings"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "ruby": {
+     "word": "ruby"
+    },
+    "tick": {
+     "word": "tick"
+    },
+    "time": {
+     "word": "time"
+    },
+    "little": {
+     "word": "little"
+    }
+   },
+   "params": {
+    "component": "Escape",
+    "place": "close on the balance's roller and its red impulse pin meeting the fork's horns",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "roller"
+     },
+     {
+      "at": "flicks",
+      "size": "close",
+      "on": "roller"
+     },
+     {
+      "at": "tock",
+      "size": "medium",
+      "on": "all"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "crawl",
+      "what": "the balance swings in slow motion"
+     },
+     {
+      "at": "swings",
+      "do": "balance",
+      "what": "the balance swings toward the middle"
+     },
+     {
+      "at": "middle",
+      "do": "pallet",
+      "what": "the fork waits at its stop"
+     },
+     {
+      "at": "ruby",
+      "do": "jewels",
+      "what": "the red pin on the roller catches the light"
+     },
+     {
+      "at": "flicks",
+      "do": "pallet",
+      "what": "the pin flicks the fork across"
+     },
+     {
+      "at": "tick",
+      "do": "ticks",
+      "what": "a ring opens at the ruby as it catches"
+     },
+     {
+      "at": "tock",
+      "do": "run",
+      "what": "the escapement ticks at full pace"
+     },
+     {
+      "at": "time",
+      "do": "balance",
+      "what": "the balance swings"
+     },
+     {
+      "at": "little",
+      "do": "roller",
+      "what": "the roller under the balance turns"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "ruby",
+      "text": "IMPULSE PIN",
+      "on": "roller"
+     }
+    ],
+    "things": [
+     "the roller",
+     "the impulse pin",
+     "the fork"
+    ]
+   }
+  },
+  {
+   "id": "b_loop",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So the balance sets the beat, the fork hands out the spring's power to that beat, and the power keeps the balance swinging. Each one keeps the other going.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "power": {
+     "word": "power"
+    },
+    "going": {
+     "word": "going"
+    },
+    "balance": {
+     "word": "balance"
+    },
+    "beat": {
+     "word": "beat"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "hands": {
+     "word": "hands"
+    },
+    "keeps": {
+     "word": "keeps"
+    },
+    "other": {
+     "word": "other"
+    },
+    "sets": {
+     "word": "sets"
+    },
+    "swinging": {
+     "word": "swinging"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the opened movement close, its balance and fork side by side under the lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "balance"
+     },
+     {
+      "at": "power",
+      "size": "close",
+      "on": "escape"
+     },
+     {
+      "at": "going",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "balance",
+      "do": "balance",
+      "what": "the balance wheel swings in the movement"
+     },
+     {
+      "at": "beat",
+      "do": "slow",
+      "what": "the movement slows so the beat shows"
+     },
+     {
+      "at": "fork",
+      "do": "pallet",
+      "what": "the fork rocks across"
+     },
+     {
+      "at": "hands",
+      "do": "escape",
+      "what": "the escape wheel steps on"
+     },
+     {
+      "at": "power",
+      "do": "spring",
+      "what": "the spring in the barrel lets out a hair"
+     },
+     {
+      "at": "keeps",
+      "do": "balance",
+      "what": "the balance swings wide again"
+     },
+     {
+      "at": "other",
+      "do": "run",
+      "what": "the movement runs on at its own pace"
+     },
+     {
+      "at": "going",
+      "do": "loupe",
+      "what": "the loupe swings in over the balance"
+     },
+     {
+      "at": "sets",
+      "do": "hairspring",
+      "what": "the hairspring breathes"
+     },
+     {
+      "at": "swinging",
+      "do": "barrel",
+      "what": "the barrel turns a hair"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the balance",
+     "the fork",
+     "the spring"
+    ]
+   }
+  },
+  {
+   "id": "b_count",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Count those ticks and you have the time. The gear train simply does the counting, wheel by wheel, and shows it on the hands.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "counting": {
+     "word": "counting"
+    },
+    "hands": {
+     "word": "hands"
+    },
+    "count": {
+     "word": "count"
+    },
+    "ticks": {
+     "word": "ticks"
+    },
+    "time": {
+     "word": "time"
+    },
+    "train": {
+     "word": "train"
+    },
+    "wheeln2": {
+     "word": "wheel",
+     "nth": 2
+    },
+    "simply": {
+     "word": "simply"
+    }
+   },
+   "params": {
+    "component": "Train",
+    "place": "the museum display table again, the escape wheel now at the front of the row and the dial behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "escape"
+     },
+     {
+      "at": "counting",
+      "size": "wide",
+      "on": "train"
+     },
+     {
+      "at": "hands",
+      "size": "close",
+      "on": "dial"
+     }
+    ],
+    "moments": [
+     {
+      "at": "count",
+      "do": "escape",
+      "what": "the escape wheel steps on, tick by tick"
+     },
+     {
+      "at": "ticks",
+      "do": "fourth",
+      "what": "the fourth wheel turns a little with each tick"
+     },
+     {
+      "at": "time",
+      "do": "dial",
+      "what": "the dial rises behind the row"
+     },
+     {
+      "at": "train",
+      "do": "chain",
+      "what": "a pulse runs back up the row of wheels"
+     },
+     {
+      "at": "counting",
+      "do": "third",
+      "what": "the third wheel turns"
+     },
+     {
+      "at": "wheeln2",
+      "do": "centre",
+      "what": "the centre wheel turns"
+     },
+     {
+      "at": "hands",
+      "do": "hands",
+      "what": "the dial's hands move on"
+     },
+     {
+      "at": "simply",
+      "do": "run",
+      "what": "the wheels turn at their own pace"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the escape wheel",
+     "the train",
+     "the dial"
+    ]
+   }
+  },
+  {
+   "id": "b_jewels",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And why are there rubies in a watch at all? They're far harder than steel and very smooth, so the steel pivots turning in them, and the tips of the fork, wear far more slowly.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "harder": {
+     "word": "harder"
+    },
+    "slowly": {
+     "word": "slowly"
+    },
+    "rubies": {
+     "word": "rubies"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "steel": {
+     "word": "steel"
+    },
+    "smooth": {
+     "word": "smooth"
+    },
+    "pivots": {
+     "word": "pivots"
+    },
+    "turning": {
+     "word": "turning"
+    },
+    "fork": {
+     "word": "fork"
+    },
+    "tips": {
+     "word": "tips"
+    },
+    "wear": {
+     "word": "wear"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, close on the movement's red jewels under the loupe, the tweezers holding one up to the lamp",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "train"
+     },
+     {
+      "at": "harder",
+      "size": "close",
+      "on": "escape"
+     },
+     {
+      "at": "slowly",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rubies",
+      "do": "jewels",
+      "what": "the red jewels at every pivot catch the lamp light"
+     },
+     {
+      "at": "watch",
+      "do": "loupe",
+      "what": "the loupe swings in over the jewels"
+     },
+     {
+      "at": "harder",
+      "do": "tweezers",
+      "what": "the tweezers come down and hold one jewel up"
+     },
+     {
+      "at": "steel",
+      "do": "centre",
+      "what": "the gold wheels turn on their jewelled pivots"
+     },
+     {
+      "at": "smooth",
+      "do": "slow",
+      "what": "the movement slows so each pivot turns clearly"
+     },
+     {
+      "at": "pivots",
+      "do": "third",
+      "what": "a pivot spins in its jewel"
+     },
+     {
+      "at": "turning",
+      "do": "fourth",
+      "what": "the fourth wheel turns in its jewel"
+     },
+     {
+      "at": "fork",
+      "do": "pallet",
+      "what": "the fork's ruby tips rock across"
+     },
+     {
+      "at": "tips",
+      "do": "escape",
+      "what": "the escape wheel's teeth slide on the rubies"
+     },
+     {
+      "at": "wear",
+      "do": "run",
+      "what": "the movement runs on at its own pace"
+     },
+     {
+      "at": "slowly",
+      "do": "balance",
+      "what": "the balance swings on its jewelled pivot"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "rubies",
+      "text": "JEWELS",
+      "on": "train"
+     }
+    ],
+    "things": [
+     "the jewels",
+     "the tweezers",
+     "the pivots"
+    ]
+   }
+  },
+  {
+   "id": "tease5",
+   "scene": "directed",
+   "role": "tease",
+   "transition": "cut",
+   "say": "That's a watch that tells the time. But the kind NASA wanted had to time things too, at the press of a button.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "nasa": {
+     "word": "nasa"
+    },
+    "button": {
+     "word": "button"
+    },
+    "watch": {
+     "word": "watch"
+    },
+    "time": {
+     "word": "time"
+    },
+    "things": {
+     "word": "things"
+    },
+    "press": {
+     "word": "press"
+    },
+    "tells": {
+     "word": "tells"
+    },
+    "kind": {
+     "word": "kind"
+    }
+   },
+   "params": {
+    "component": "Chrono",
+    "place": "a 1960s mission-control desk at night: the chronograph on a steel holder, dial toward us, the console's lamps and scopes behind",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "desk"
+     },
+     {
+      "at": "nasa",
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "button",
+      "size": "close",
+      "on": "buttons"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "lamps",
+      "what": "the console's lamps blink in a run"
+     },
+     {
+      "at": "watch",
+      "do": "hands",
+      "what": "the watch's hands move on its dial"
+     },
+     {
+      "at": "time",
+      "do": "scope",
+      "what": "a trace sweeps across the round scopes"
+     },
+     {
+      "at": "nasa",
+      "do": "dial",
+      "what": "the watch tips up off its holder toward us"
+     },
+     {
+      "at": "things",
+      "do": "ask",
+      "what": "a question mark rises beside the watch"
+     },
+     {
+      "at": "press",
+      "do": "chronostart",
+      "what": "the top button pushes in and the long hand starts to sweep"
+     },
+     {
+      "at": "tells",
+      "do": "hands",
+      "what": "the hands tick on"
+     },
+     {
+      "at": "kind",
+      "do": "lamps",
+      "what": "the console's lamps blink"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the chronograph",
+     "the console",
+     "the buttons"
+    ],
+    "shows": "the chronograph on the desk, its hands moving, and its top button pushed in so the long hand starts to sweep"
+   }
+  },
+  {
+   "id": "ch_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "That's a chronograph: a stopwatch built in, with two buttons beside the crown and a long hand sweeping round the whole dial.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "buttons": {
+     "word": "buttons"
+    },
+    "dial": {
+     "word": "dial"
+    },
+    "chronograph": {
+     "word": "chronograph"
+    },
+    "stopwatch": {
+     "word": "stopwatch"
+    },
+    "built": {
+     "word": "built"
+    },
+    "long": {
+     "word": "long"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "sweeping": {
+     "word": "sweeping"
+    }
+   },
+   "params": {
+    "component": "Chrono",
+    "place": "the chronograph close on the mission-control desk, its two buttons beside the crown",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "buttons",
+      "size": "close",
+      "on": "buttons"
+     },
+     {
+      "at": "dial",
+      "size": "medium",
+      "on": "hand"
+     }
+    ],
+    "moments": [
+     {
+      "at": "chronograph",
+      "do": "chronostart",
+      "what": "the top button pushes in and the long hand starts"
+     },
+     {
+      "at": "stopwatch",
+      "do": "chronoHand",
+      "what": "the long hand sweeps round the dial"
+     },
+     {
+      "at": "built",
+      "do": "lamps",
+      "what": "the console's lamps blink"
+     },
+     {
+      "at": "buttons",
+      "do": "crown",
+      "what": "the crown between the buttons catches the light"
+     },
+     {
+      "at": "long",
+      "do": "chronoHand",
+      "what": "the long hand sweeps on"
+     },
+     {
+      "at": "whole",
+      "do": "scope",
+      "what": "a trace sweeps across the scopes"
+     },
+     {
+      "at": "dial",
+      "do": "hands",
+      "what": "the hour and minute hands move on"
+     },
+     {
+      "at": "sweeping",
+      "do": "chronoHand",
+      "what": "the long hand sweeps past the top"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "buttons",
+      "text": "START / STOP",
+      "on": "buttons"
+     }
+    ],
+    "sign": {
+     "text": "THE CHRONOGRAPH",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the chronograph",
+     "the two buttons",
+     "the long hand"
+    ],
+    "chapter": "The chronograph"
+   }
+  },
+  {
+   "id": "ch_column",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Press the top button, and a little wheel shaped like a castle, the column wheel, turns one step. A lever drops between its columns and couples the stopwatch to the running train.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "castle": {
+     "word": "castle"
+    },
+    "couples": {
+     "word": "couples"
+    },
+    "press": {
+     "word": "press"
+    },
+    "top": {
+     "word": "top"
+    },
+    "button": {
+     "word": "button"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "train": {
+     "word": "train"
+    },
+    "wheel": {
+     "word": "wheel"
+    },
+    "step": {
+     "word": "step"
+    },
+    "columns": {
+     "word": "columns"
+    }
+   },
+   "params": {
+    "component": "Chrono",
+    "place": "the chronograph turned round on its holder to show its works: the column wheel, the coupling lever and the heart cam over the train",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "works"
+     },
+     {
+      "at": "castle",
+      "size": "close",
+      "on": "column"
+     },
+     {
+      "at": "couples",
+      "size": "medium",
+      "on": "works"
+     }
+    ],
+    "moments": [
+     {
+      "at": "press",
+      "do": "flip",
+      "what": "the watch turns round to show its works"
+     },
+     {
+      "at": "top",
+      "do": "column",
+      "what": "the column wheel comes forward"
+     },
+     {
+      "at": "button",
+      "do": "chronostart",
+      "what": "the button pushes in and the column wheel turns a step"
+     },
+     {
+      "at": "castle",
+      "do": "column",
+      "what": "the six columns turn round"
+     },
+     {
+      "at": "lever",
+      "do": "coupling",
+      "what": "the coupling lever swings in"
+     },
+     {
+      "at": "drops",
+      "do": "coupling",
+      "what": "the lever drops between two columns"
+     },
+     {
+      "at": "couples",
+      "do": "chronoHand",
+      "what": "the stopwatch's wheel starts to turn with the train"
+     },
+     {
+      "at": "train",
+      "do": "centre",
+      "what": "the train under it keeps running"
+     },
+     {
+      "at": "wheel",
+      "do": "column",
+      "what": "the column wheel comes forward"
+     },
+     {
+      "at": "step",
+      "do": "column",
+      "what": "the column wheel turns a step"
+     },
+     {
+      "at": "columns",
+      "do": "coupling",
+      "what": "the lever settles between the columns"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "castle",
+      "text": "COLUMN WHEEL",
+      "on": "column"
+     }
+    ],
+    "things": [
+     "the column wheel",
+     "the coupling lever",
+     "the chronograph wheel"
+    ],
+    "shows": "the button pushes in, the column wheel turns a step and the lever drops between its columns, so the stopwatch wheel starts turning with the train"
+   }
+  },
+  {
+   "id": "ch_run",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "What powers it? The long hand sweeps, driven by the same spring and timed by the same swinging balance. Nothing new to power it, just more wheels on the same beat.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "balance": {
+     "word": "balance"
+    },
+    "beat": {
+     "word": "beat"
+    },
+    "powers": {
+     "word": "powers"
+    },
+    "sweeps": {
+     "word": "sweeps"
+    },
+    "driven": {
+     "word": "driven"
+    },
+    "timed": {
+     "word": "timed"
+    },
+    "same": {
+     "word": "same"
+    },
+    "swinging": {
+     "word": "swinging"
+    },
+    "nothing": {
+     "word": "nothing"
+    },
+    "wheels": {
+     "word": "wheels"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the opened movement turned to its black chronograph dial in the holder, the long hand sweeping",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "watch"
+     },
+     {
+      "at": "balance",
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "beat",
+      "size": "medium",
+      "on": "side"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "chronostart",
+      "what": "the long hand is sweeping round the black dial"
+     },
+     {
+      "at": "powers",
+      "do": "flip",
+      "what": "the movement turns over to its black dial, the long hand sweeping"
+     },
+     {
+      "at": "sweeps",
+      "do": "chronoHand",
+      "what": "the long hand sweeps round the dial"
+     },
+     {
+      "at": "driven",
+      "do": "spring",
+      "what": "the spring in the barrel lets out"
+     },
+     {
+      "at": "timed",
+      "do": "barrel",
+      "what": "the barrel turns"
+     },
+     {
+      "at": "same",
+      "do": "centre",
+      "what": "the gold train turns"
+     },
+     {
+      "at": "swinging",
+      "do": "balance",
+      "what": "the balance wheel swings"
+     },
+     {
+      "at": "balance",
+      "do": "slow",
+      "what": "the movement slows so the swing shows"
+     },
+     {
+      "at": "nothing",
+      "do": "loupe",
+      "what": "the loupe swings in over the dial"
+     },
+     {
+      "at": "wheels",
+      "do": "run",
+      "what": "the movement runs at its own pace"
+     },
+     {
+      "at": "beat",
+      "do": "hero",
+      "what": "the finished watch on the mat tips up toward us"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the stopwatch wheel",
+     "the spring",
+     "the balance"
+    ],
+    "shows": "the opened movement turns over to its black dial, where the long hand sweeps, driven by the same spring and balance"
+   }
+  },
+  {
+   "id": "ch_stop",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Press it again. The column wheel turns one more step, the lever rides up onto a column, and the hand stops exactly where it is.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "column": {
+     "word": "column"
+    },
+    "stops": {
+     "word": "stops"
+    },
+    "press": {
+     "word": "press"
+    },
+    "again": {
+     "word": "again"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "exactly": {
+     "word": "exactly"
+    },
+    "is": {
+     "word": "is"
+    },
+    "rides": {
+     "word": "rides"
+    }
+   },
+   "params": {
+    "component": "Chrono",
+    "place": "close on the chronograph's buttons and the long hand, on the mission-control desk",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "buttons"
+     },
+     {
+      "at": "column",
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "stops",
+      "size": "close",
+      "on": "hand"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "chronostart",
+      "what": "the long hand is sweeping"
+     },
+     {
+      "at": "press",
+      "do": "chronoHand",
+      "what": "the long hand sweeps on"
+     },
+     {
+      "at": "again",
+      "do": "chronostop",
+      "what": "the top button pushes in again"
+     },
+     {
+      "at": "column",
+      "do": "column",
+      "what": "the column wheel turns one more step inside"
+     },
+     {
+      "at": "lever",
+      "do": "coupling",
+      "what": "the lever rides up onto a column"
+     },
+     {
+      "at": "stops",
+      "do": "chronoHand",
+      "what": "the long hand stands still on the dial"
+     },
+     {
+      "at": "exactly",
+      "do": "scope",
+      "what": "the scope trace freezes, then sweeps on"
+     },
+     {
+      "at": "is",
+      "do": "hands",
+      "what": "the watch's own hands keep moving"
+     },
+     {
+      "at": "rides",
+      "do": "coupling",
+      "what": "the lever rides up"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the top button",
+     "the long hand",
+     "the column wheel"
+    ],
+    "shows": "the top button pushes in again, the column wheel turns a step, the lever rides up and the long hand stands still"
+   }
+  },
+  {
+   "id": "ch_heart",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the bottom button? It resets the hand. A hammer drops onto a heart-shaped cam on the hand's wheel, and wherever the hand has stopped, that heart's shape slides it back to zero.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "cam": {
+     "word": "cam"
+    },
+    "zero": {
+     "word": "zero"
+    },
+    "bottom": {
+     "word": "bottom"
+    },
+    "resets": {
+     "word": "resets"
+    },
+    "hammer": {
+     "word": "hammer"
+    },
+    "drops": {
+     "word": "drops"
+    },
+    "wherever": {
+     "word": "wherever"
+    },
+    "slides": {
+     "word": "slides"
+    },
+    "hand": {
+     "word": "hand"
+    },
+    "stopped": {
+     "word": "stopped"
+    }
+   },
+   "params": {
+    "component": "Chrono",
+    "place": "the chronograph's works seen close: the hammer over the heart-shaped cam on the stopwatch's wheel",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "works"
+     },
+     {
+      "at": "cam",
+      "size": "close",
+      "on": "heart"
+     },
+     {
+      "at": "zero",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "flip",
+      "what": "the watch turns round to show its works"
+     },
+     {
+      "at": "bottom",
+      "do": "chronostart",
+      "what": "the stopwatch's wheel is turning"
+     },
+     {
+      "at": "resets",
+      "do": "chronostop",
+      "what": "the wheel stops"
+     },
+     {
+      "at": "hammer",
+      "do": "hammer",
+      "what": "the hammer swings over the cam"
+     },
+     {
+      "at": "drops",
+      "do": "chronoreset",
+      "what": "the bottom button pushes in and the hammer drops"
+     },
+     {
+      "at": "cam",
+      "do": "heart",
+      "what": "the heart-shaped cam spins under the hammer"
+     },
+     {
+      "at": "wherever",
+      "do": "heart",
+      "what": "the cam turns to its low point"
+     },
+     {
+      "at": "slides",
+      "do": "back",
+      "what": "the watch turns back to its dial"
+     },
+     {
+      "at": "zero",
+      "do": "chronoHand",
+      "what": "the long hand stands at zero"
+     },
+     {
+      "at": "hand",
+      "do": "chronoHand",
+      "what": "the long hand sweeps"
+     },
+     {
+      "at": "stopped",
+      "do": "chronoHand",
+      "what": "the long hand stands still"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "cam",
+      "text": "HEART CAM",
+      "on": "heart"
+     }
+    ],
+    "things": [
+     "the hammer",
+     "the heart cam",
+     "the bottom button"
+    ]
+   }
+  },
+  {
+   "id": "tease6",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "A spring, some wheels, two rubies and a swinging ring. Could something that delicate survive a trip to space? NASA set out to find out.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "space": {
+     "word": "space"
+    },
+    "nasa": {
+     "word": "nasa"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "wheels": {
+     "word": "wheels"
+    },
+    "rubies": {
+     "word": "rubies"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "delicate": {
+     "word": "delicate"
+    },
+    "survive": {
+     "word": "survive"
+    },
+    "find": {
+     "word": "find"
+    },
+    "trip": {
+     "word": "trip"
+    }
+   },
+   "params": {
+    "component": "Chrono",
+    "place": "the mission-control desk at night, the chronograph on its holder, the console's scopes and lamps behind it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "watch"
+     },
+     {
+      "at": "space",
+      "size": "wide",
+      "on": "desk"
+     },
+     {
+      "at": "nasa",
+      "size": "medium",
+      "on": "watch",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spring",
+      "do": "flip",
+      "what": "the chronograph turns round to show its works"
+     },
+     {
+      "at": "wheels",
+      "do": "centre",
+      "what": "its gold train turns"
+     },
+     {
+      "at": "rubies",
+      "do": "jewels",
+      "what": "its red jewels catch the light"
+     },
+     {
+      "at": "ring",
+      "do": "balance",
+      "what": "its balance wheel swings"
+     },
+     {
+      "at": "delicate",
+      "do": "back",
+      "what": "it turns back to its dial"
+     },
+     {
+      "at": "survive",
+      "do": "lamps",
+      "what": "the console's lamps blink in a run"
+     },
+     {
+      "at": "space",
+      "do": "scope",
+      "what": "a trace sweeps across the round scopes"
+     },
+     {
+      "at": "nasa",
+      "do": "dial",
+      "what": "the watch tips up off its holder toward us"
+     },
+     {
+      "at": "find",
+      "do": "ask",
+      "what": "a question mark rises beside the watch"
+     },
+     {
+      "at": "trip",
+      "do": "chronostart",
+      "what": "the long hand starts to sweep"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the chronograph",
+     "the console",
+     "the scopes"
+    ],
+    "shows": "the chronograph turns to show its spring, wheels and balance, turns back, and its long hand starts as the console's lamps blink"
+   }
+  },
+  {
+   "id": "n_open",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Its program wanted a wrist chronograph you wind by hand: waterproof, shockproof, and not thrown by magnets. Then it put the candidates through a run of tests.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "waterproof": {
+     "word": "waterproof"
+    },
+    "tests": {
+     "word": "tests"
+    },
+    "program": {
+     "word": "program"
+    },
+    "wrist": {
+     "word": "wrist"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "shockproof": {
+     "word": "shockproof"
+    },
+    "magnets": {
+     "word": "magnets"
+    },
+    "candidates": {
+     "word": "candidates"
+    },
+    "hand": {
+     "word": "hand"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the 1965 test lab's turntable with the three candidate chronographs, the clipboard of requirements in front",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "watches"
+     },
+     {
+      "at": "waterproof",
+      "size": "medium",
+      "on": "humidity"
+     },
+     {
+      "at": "tests",
+      "size": "wide",
+      "on": "lab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "program",
+      "do": "list",
+      "what": "the clipboard of requirements slides in"
+     },
+     {
+      "at": "wrist",
+      "do": "hands",
+      "what": "the candidate watches tick on the turntable"
+     },
+     {
+      "at": "wind",
+      "do": "wind",
+      "what": "their crowns turn"
+     },
+     {
+      "at": "waterproof",
+      "do": "humid",
+      "what": "mist rolls through the humidity cabinet"
+     },
+     {
+      "at": "shockproof",
+      "do": "shock",
+      "what": "the shock rig's hammer swings"
+     },
+     {
+      "at": "magnets",
+      "do": "spin",
+      "what": "the centrifuge behind starts to spin"
+     },
+     {
+      "at": "candidates",
+      "do": "crown",
+      "what": "the crowns catch the light as they turn past"
+     },
+     {
+      "at": "tests",
+      "do": "oven",
+      "what": "the oven's window glows"
+     },
+     {
+      "at": "hand",
+      "do": "crown",
+      "what": "the crowns turn"
+     }
+    ],
+    "tag": "illustration",
+    "sign": {
+     "text": "THE NASA TESTS",
+     "at": "start",
+     "on": "sign"
+    },
+    "things": [
+     "the candidates",
+     "the clipboard",
+     "the test machines"
+    ],
+    "chapter": "The NASA tests"
+   }
+  },
+  {
+   "id": "n_heat",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "First, an oven. How hot? {fact2} degrees Celsius, for {fact3} hours straight, with the watch expected to keep running the whole time.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "oven": {
+     "word": "oven"
+    },
+    "running": {
+     "word": "running"
+    },
+    "first": {
+     "word": "first"
+    },
+    "celsius": {
+     "word": "celsius"
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "expected": {
+     "word": "expected"
+    },
+    "whole": {
+     "word": "whole"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "close on the test lab's oven, its window glowing orange, a watch running inside, its gauge climbing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "watches"
+     },
+     {
+      "at": "oven",
+      "size": "medium",
+      "on": "oven"
+     },
+     {
+      "at": "running",
+      "size": "close",
+      "on": "watches"
+     }
+    ],
+    "moments": [
+     {
+      "at": "first",
+      "do": "oven",
+      "what": "the oven's door shuts and its window glows orange"
+     },
+     {
+      "at": "oven",
+      "do": "hands",
+      "what": "the watch inside keeps ticking"
+     },
+     {
+      "at": "celsius",
+      "do": "balance",
+      "what": "the watch's balance swings inside the heat"
+     },
+     {
+      "at": "hours",
+      "do": "fast",
+      "what": "its hands race round as the hours pass"
+     },
+     {
+      "at": "straight",
+      "do": "run",
+      "what": "the hands settle to their own pace"
+     },
+     {
+      "at": "expected",
+      "do": "chronoHand",
+      "what": "the long hand sweeps on"
+     },
+     {
+      "at": "running",
+      "do": "hands",
+      "what": "the watch on the turntable ticks on"
+     },
+     {
+      "at": "whole",
+      "do": "balance",
+      "what": "the balance swings inside the heat"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "celsius",
+      "text": "°C",
+      "on": "oven",
+      "fig": "hot"
+     },
+     {
+      "at": "hours",
+      "text": "hours",
+      "on": "watches",
+      "fig": "hrs"
+     }
+    ],
+    "fig": {
+     "hot": "{fact2}",
+     "hrs": "{fact3}"
+    },
+    "things": [
+     "the oven",
+     "the gauge",
+     "the watch inside"
+    ]
+   }
+  },
+  {
+   "id": "n_cold",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then a freezer, down to {fact4} degrees for {fact10} hours. Cold thickens the oil on every pivot, and a stalled balance means a stopped watch.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "stopped": {
+     "word": "stopped"
+    },
+    "freezer": {
+     "word": "freezer"
+    },
+    "degrees": {
+     "word": "degrees"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "oil": {
+     "word": "oil"
+    },
+    "pivot": {
+     "word": "pivot"
+    },
+    "stalled": {
+     "word": "stalled"
+    },
+    "thickens": {
+     "word": "thickens"
+    },
+    "means": {
+     "word": "means"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "close on the test lab's freezer, frost creeping over its glass, its gauge falling",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "freezer"
+     },
+     {
+      "at": "hours",
+      "size": "close",
+      "on": "freezer"
+     },
+     {
+      "at": "stopped",
+      "size": "medium",
+      "on": "watches"
+     }
+    ],
+    "moments": [
+     {
+      "at": "freezer",
+      "do": "freeze",
+      "what": "frost creeps over the freezer's glass"
+     },
+     {
+      "at": "degrees",
+      "do": "slow",
+      "what": "the watch inside swings slower in the cold"
+     },
+     {
+      "at": "cold",
+      "do": "crawl",
+      "what": "its balance drags"
+     },
+     {
+      "at": "oil",
+      "do": "jewels",
+      "what": "the jewelled pivots catch the light"
+     },
+     {
+      "at": "pivot",
+      "do": "run",
+      "what": "the watch inside ticks on at its own pace"
+     },
+     {
+      "at": "stalled",
+      "do": "balance",
+      "what": "the balance wheel swings"
+     },
+     {
+      "at": "stopped",
+      "do": "hands",
+      "what": "the hands keep moving"
+     },
+     {
+      "at": "thickens",
+      "do": "freeze",
+      "what": "frost thickens on the glass"
+     },
+     {
+      "at": "means",
+      "do": "hands",
+      "what": "the hands tick on"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "freezer",
+      "text": "°C",
+      "on": "freezer",
+      "fig": "cold"
+     },
+     {
+      "at": "hours",
+      "text": "hours",
+      "on": "watches",
+      "fig": "hrs"
+     }
+    ],
+    "fig": {
+     "cold": "{fact4}",
+     "hrs": "{fact10}"
+    },
+    "things": [
+     "the freezer",
+     "the frost",
+     "the watch inside"
+    ]
+   }
+  },
+  {
+   "id": "n_wet",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then {fact5} full days of steamy air, each one a cycle of heat and damp, where any leak lets water into the movement.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "air": {
+     "word": "air"
+    },
+    "movement": {
+     "word": "movement"
+    },
+    "full": {
+     "word": "full"
+    },
+    "days": {
+     "word": "days"
+    },
+    "steamy": {
+     "word": "steamy"
+    },
+    "cycle": {
+     "word": "cycle"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "leak": {
+     "word": "leak"
+    },
+    "water": {
+     "word": "water"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the test lab's humidity cabinet full of rolling mist, drops beading on its glass",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "humidity"
+     },
+     {
+      "at": "air",
+      "size": "close",
+      "on": "humidity"
+     },
+     {
+      "at": "movement",
+      "size": "medium",
+      "on": "watches"
+     }
+    ],
+    "moments": [
+     {
+      "at": "full",
+      "do": "humid",
+      "what": "mist rolls through the cabinet"
+     },
+     {
+      "at": "days",
+      "do": "fast",
+      "what": "the watch's hands race round the days"
+     },
+     {
+      "at": "steamy",
+      "do": "hands",
+      "what": "drops bead on the cabinet's glass"
+     },
+     {
+      "at": "cycle",
+      "do": "run",
+      "what": "the hands settle to their own pace"
+     },
+     {
+      "at": "heat",
+      "do": "oven",
+      "what": "the oven beside it glows"
+     },
+     {
+      "at": "leak",
+      "do": "crown",
+      "what": "the crowns of the watches turn past"
+     },
+     {
+      "at": "water",
+      "do": "balance",
+      "what": "a balance wheel swings inside a watch"
+     },
+     {
+      "at": "movement",
+      "do": "spring",
+      "what": "the spring inside turns its barrel"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "days",
+      "text": "days, wet and hot",
+      "on": "humidity",
+      "fig": "wet"
+     }
+    ],
+    "fig": {
+     "wet": "{fact5}"
+    },
+    "things": [
+     "the humidity cabinet",
+     "the mist",
+     "the watch inside"
+    ],
+    "shows": "mist rolls through the humidity cabinet and drops bead on its glass while the watch inside keeps ticking"
+   }
+  },
+  {
+   "id": "n_shock",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Then the hammer. How hard? Shocks of {fact11} g, a sudden jolt from every side, and the balance still had to swing.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "jolt": {
+     "word": "jolt"
+    },
+    "swing": {
+     "word": "swing"
+    },
+    "hammer": {
+     "word": "hammer"
+    },
+    "shocks": {
+     "word": "shocks"
+    },
+    "sudden": {
+     "word": "sudden"
+    },
+    "side": {
+     "word": "side"
+    },
+    "balance": {
+     "word": "balance"
+    },
+    "every": {
+     "word": "every"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the test lab's shock rig: a steel hammer swinging down onto a watch clamped in a block",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "shock"
+     },
+     {
+      "at": "jolt",
+      "size": "close",
+      "on": "shock"
+     },
+     {
+      "at": "swing",
+      "size": "medium",
+      "on": "shock"
+     }
+    ],
+    "moments": [
+     {
+      "at": "hammer",
+      "do": "shock",
+      "what": "the hammer swings down and the watch jolts"
+     },
+     {
+      "at": "shocks",
+      "do": "ticks",
+      "what": "the watch ticks on under the blows"
+     },
+     {
+      "at": "sudden",
+      "do": "balance",
+      "what": "the balance swings on"
+     },
+     {
+      "at": "jolt",
+      "do": "hands",
+      "what": "the hands keep moving"
+     },
+     {
+      "at": "side",
+      "do": "spin",
+      "what": "the centrifuge behind spins up"
+     },
+     {
+      "at": "balance",
+      "do": "run",
+      "what": "the watch keeps its own pace"
+     },
+     {
+      "at": "swing",
+      "do": "hairspring",
+      "what": "its hairspring breathes in and out"
+     },
+     {
+      "at": "every",
+      "do": "shock",
+      "what": "the hammer swings and strikes again"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "shocks",
+      "text": "g shocks",
+      "on": "shock",
+      "fig": "g"
+     }
+    ],
+    "fig": {
+     "g": "{fact11}"
+    },
+    "things": [
+     "the shock rig",
+     "the hammer",
+     "the clamped watch"
+    ]
+   }
+  },
+  {
+   "id": "n_g",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And the rule book: work at up to {fact7} degrees Fahrenheit, and keep going under {fact6} g of acceleration, pressing on every part.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "fahrenheit": {
+     "word": "fahrenheit"
+    },
+    "part": {
+     "word": "part"
+    },
+    "rule": {
+     "word": "rule"
+    },
+    "degrees": {
+     "word": "degrees"
+    },
+    "work": {
+     "word": "work"
+    },
+    "going": {
+     "word": "going"
+    },
+    "acceleration": {
+     "word": "acceleration"
+    },
+    "pressing": {
+     "word": "pressing"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the centrifuge behind the test bench spinning, a watch strapped to the end of its arm",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "centrifuge"
+     },
+     {
+      "at": "fahrenheit",
+      "size": "close",
+      "on": "centrifuge"
+     },
+     {
+      "at": "part",
+      "size": "wide",
+      "on": "lab"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rule",
+      "do": "list",
+      "what": "the clipboard of requirements slides in"
+     },
+     {
+      "at": "degrees",
+      "do": "spin",
+      "what": "the centrifuge arm spins up with a watch at its tip"
+     },
+     {
+      "at": "work",
+      "do": "oven",
+      "what": "the oven's window glows"
+     },
+     {
+      "at": "fahrenheit",
+      "do": "fast",
+      "what": "the strapped watch's hands race round"
+     },
+     {
+      "at": "going",
+      "do": "run",
+      "what": "its hands settle to their own pace"
+     },
+     {
+      "at": "acceleration",
+      "do": "hands",
+      "what": "the watch at the arm's end ticks on"
+     },
+     {
+      "at": "pressing",
+      "do": "balance",
+      "what": "its balance keeps swinging"
+     },
+     {
+      "at": "part",
+      "do": "moon",
+      "what": "the Moon rises in the window"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "fahrenheit",
+      "text": "°F",
+      "on": "centrifuge",
+      "fig": "hot"
+     },
+     {
+      "at": "acceleration",
+      "text": "g",
+      "on": "window",
+      "fig": "g"
+     }
+    ],
+    "fig": {
+     "hot": "{fact7}",
+     "g": "{fact6}"
+    },
+    "things": [
+     "the centrifuge",
+     "the strapped watch",
+     "the window"
+    ]
+   }
+  },
+  {
+   "id": "n_pass",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "When the tests were done, in {fact1}, only one watch had met every requirement: the Omega Speedmaster, a hand-wound chronograph just like this one.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "one": {
+     "word": "one"
+    },
+    "chronograph": {
+     "word": "chronograph"
+    },
+    "tests": {
+     "word": "tests"
+    },
+    "done": {
+     "word": "done"
+    },
+    "met": {
+     "word": "met"
+    },
+    "requirement": {
+     "word": "requirement"
+    },
+    "speedmaster": {
+     "word": "speedmaster"
+    },
+    "like": {
+     "word": "like"
+    },
+    "watch": {
+     "word": "watch"
+    }
+   },
+   "params": {
+    "component": "Lab",
+    "place": "the test lab's turntable: one chronograph rising in a ring of green light, the other two sinking dim",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watches"
+     },
+     {
+      "at": "one",
+      "size": "close",
+      "on": "winner"
+     },
+     {
+      "at": "chronograph",
+      "size": "medium",
+      "on": "winner"
+     }
+    ],
+    "moments": [
+     {
+      "at": "tests",
+      "do": "list",
+      "what": "the clipboard slides in, its boxes filling green"
+     },
+     {
+      "at": "done",
+      "do": "fail",
+      "what": "two of the candidates sink and dim red"
+     },
+     {
+      "at": "one",
+      "do": "pass",
+      "what": "one chronograph rises in a ring of green light"
+     },
+     {
+      "at": "met",
+      "do": "hands",
+      "what": "its hands tick on"
+     },
+     {
+      "at": "requirement",
+      "do": "chronostart",
+      "what": "its long hand starts to sweep"
+     },
+     {
+      "at": "speedmaster",
+      "do": "chronoHand",
+      "what": "the long hand sweeps round the winner's dial"
+     },
+     {
+      "at": "like",
+      "do": "wind",
+      "what": "its crown turns"
+     },
+     {
+      "at": "watch",
+      "do": "pass",
+      "what": "the winner rises a little higher"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "tests",
+      "text": "tests done",
+      "on": "window",
+      "fig": "yr"
+     }
+    ],
+    "fig": {
+     "yr": "{fact1}"
+    },
+    "things": [
+     "the winning chronograph",
+     "the two others",
+     "the clipboard"
+    ]
+   }
+  },
+  {
+   "id": "n_moon",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "It was cleared for NASA's crewed flights, and Speedmasters were later worn on the Moon itself. And not one of them needed a battery.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "moon": {
+     "word": "moon"
+    },
+    "battery": {
+     "word": "battery"
+    },
+    "cleared": {
+     "word": "cleared"
+    },
+    "crewed": {
+     "word": "crewed"
+    },
+    "worn": {
+     "word": "worn"
+    },
+    "itself": {
+     "word": "itself"
+    },
+    "one": {
+     "word": "one"
+    },
+    "needed": {
+     "word": "needed"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the finished watch rising off the mat into the lamp light, the opened movement behind it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "hero"
+     },
+     {
+      "at": "moon",
+      "size": "close",
+      "on": "hero"
+     },
+     {
+      "at": "battery",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "start",
+      "do": "hero",
+      "what": "the finished watch tips up off the mat toward us"
+     },
+     {
+      "at": "cleared",
+      "do": "run",
+      "what": "its hands move on"
+     },
+     {
+      "at": "crewed",
+      "do": "lamp",
+      "what": "the lamp head dips toward it"
+     },
+     {
+      "at": "worn",
+      "do": "tray",
+      "what": "the parts tray slides forward"
+     },
+     {
+      "at": "itself",
+      "do": "balance",
+      "what": "behind it, the opened movement's balance swings"
+     },
+     {
+      "at": "one",
+      "do": "slow",
+      "what": "the movement slows so its swing shows"
+     },
+     {
+      "at": "needed",
+      "do": "spring",
+      "what": "the spring in the barrel lets out a hair"
+     },
+     {
+      "at": "battery",
+      "do": "barrel",
+      "what": "the barrel turns"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the finished watch",
+     "the opened movement",
+     "the lamp"
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "One wind of the crown, then: the click holds it, the spring stores it, the gears carry it, the escapement doles it out, and the balance keeps the beat.",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "gears": {
+     "word": "gears"
+    },
+    "beat": {
+     "word": "beat"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "crown": {
+     "word": "crown"
+    },
+    "click": {
+     "word": "click"
+    },
+    "holds": {
+     "word": "holds"
+    },
+    "spring": {
+     "word": "spring"
+    },
+    "escapement": {
+     "word": "escapement"
+    },
+    "doles": {
+     "word": "doles"
+    },
+    "balance": {
+     "word": "balance"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, the movement lifting apart once more above its holder, every layer named",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "gears",
+      "size": "wide",
+      "on": "side",
+      "move": "orbit"
+     },
+     {
+      "at": "beat",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "wind",
+      "do": "wind",
+      "what": "the crown turns"
+     },
+     {
+      "at": "crown",
+      "do": "crown",
+      "what": "the crown spins at the edge"
+     },
+     {
+      "at": "click",
+      "do": "explode",
+      "what": "the movement lifts apart into its layers"
+     },
+     {
+      "at": "holds",
+      "do": "click",
+      "what": "the click drops into the ratchet"
+     },
+     {
+      "at": "spring",
+      "do": "spring",
+      "what": "the spring in the barrel tightens"
+     },
+     {
+      "at": "gears",
+      "do": "centre",
+      "what": "the gold train turns"
+     },
+     {
+      "at": "escapement",
+      "do": "escape",
+      "what": "the escape wheel steps on"
+     },
+     {
+      "at": "doles",
+      "do": "pallet",
+      "what": "the fork rocks across"
+     },
+     {
+      "at": "balance",
+      "do": "assemble",
+      "what": "the layers drop back together"
+     },
+     {
+      "at": "beat",
+      "do": "balance",
+      "what": "the balance wheel swings"
+     }
+    ],
+    "tag": "illustration",
+    "labels": [
+     {
+      "at": "click",
+      "text": "CLICK",
+      "on": "crown"
+     },
+     {
+      "at": "spring",
+      "text": "SPRING",
+      "on": "barrel"
+     },
+     {
+      "at": "gears",
+      "text": "GEARS",
+      "on": "train"
+     },
+     {
+      "at": "escapement",
+      "text": "ESCAPEMENT",
+      "on": "escape"
+     },
+     {
+      "at": "balance",
+      "text": "BALANCE",
+      "on": "balance"
+     }
+    ],
+    "things": [
+     "the layers",
+     "the crown",
+     "the balance"
+    ],
+    "shows": "the crown turns, the movement lifts apart into its layers, each part acting in turn, and the layers drop back together"
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Next time you turn a crown between finger and thumb, picture that ribbon of steel tightening, and a tiny ring swinging {fact9} times a second, for {fact8} hours. What should we open next?",
+   "events": {
+    "start": {
+     "sec": 0
+    },
+    "crown": {
+     "word": "crown"
+    },
+    "ring": {
+     "word": "ring"
+    },
+    "open": {
+     "word": "open"
+    },
+    "next": {
+     "word": "next"
+    },
+    "turn": {
+     "word": "turn"
+    },
+    "thumb": {
+     "word": "thumb"
+    },
+    "ribbon": {
+     "word": "ribbon"
+    },
+    "tightening": {
+     "word": "tightening"
+    },
+    "swinging": {
+     "word": "swinging"
+    },
+    "finger": {
+     "word": "finger"
+    },
+    "hours": {
+     "word": "hours"
+    },
+    "second": {
+     "word": "second"
+    },
+    "picture": {
+     "word": "picture"
+    }
+   },
+   "params": {
+    "component": "Bench",
+    "place": "a watchmaker's bench at night, back to the opened watch in its brass holder, the crown turning as at the start",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "watch"
+     },
+     {
+      "at": "crown",
+      "size": "close",
+      "on": "crown"
+     },
+     {
+      "at": "ring",
+      "size": "close",
+      "on": "balance"
+     },
+     {
+      "at": "open",
+      "size": "medium",
+      "on": "watch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "next",
+      "do": "run",
+      "what": "the opened watch is running"
+     },
+     {
+      "at": "turn",
+      "do": "wind",
+      "what": "the crown starts to turn"
+     },
+     {
+      "at": "crown",
+      "do": "crown",
+      "what": "the crown spins between finger and thumb"
+     },
+     {
+      "at": "thumb",
+      "do": "ratchet",
+      "what": "the ratchet steps round"
+     },
+     {
+      "at": "ribbon",
+      "do": "spring",
+      "what": "the coiled spring tightens"
+     },
+     {
+      "at": "tightening",
+      "do": "windmore",
+      "what": "the crown winds on"
+     },
+     {
+      "at": "ring",
+      "do": "balance",
+      "what": "the balance wheel swings back and forth"
+     },
+     {
+      "at": "swinging",
+      "do": "hairspring",
+      "what": "the hairspring breathes"
+     },
+     {
+      "at": "open",
+      "do": "hero",
+      "what": "the finished watch on the mat tips up toward us"
+     },
+     {
+      "at": "finger",
+      "do": "crownWheel",
+      "what": "the crown wheel spins"
+     },
+     {
+      "at": "hours",
+      "do": "barrel",
+      "what": "the barrel turns as the spring lets out"
+     },
+     {
+      "at": "second",
+      "do": "escape",
+      "what": "the escape wheel steps on"
+     },
+     {
+      "at": "picture",
+      "do": "loupe",
+      "what": "the loupe swings in over the barrel"
+     }
+    ],
+    "tag": "illustration",
+    "things": [
+     "the opened watch",
+     "the crown",
+     "the balance wheel"
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "scene": "end",
+   "transition": "fade",
+   "params": {
+    "cta": "Which machine should we open next?",
+    "follow": "Subscribe for the next teardown",
+    "assumption": "A simplified illustration: the movement is drawn with fewer parts, sped-up and slowed-down wheels, and far from scale; no maker's marks. Facts from the Smithsonian National Air and Space Museum, Fratello and Omega."
+   }
+  }
+ ],
+ "thumbnail": {
+  "layout": "custom",
+  "engine": "3d",
+  "component": "ThumbInside",
+  "pattern_id": "P1",
+  "words": "NO *BATTERY*",
+  "things": [
+   "the hand-wound movement opened from the back, crown, ratchet, mainspring and gold wheels big"
+  ],
+  "pattern": "INSIDE: the movement opened close on its crown, spring and gold wheels, as the topic's macro hits show it",
+  "references": [
+   {
+    "id": "9_QsCLYs2mY",
+    "views": 6384588,
+    "what": "a grey 3D macro of the crown, the click and the coiled mainspring"
+   },
+   {
+    "id": "d_pV8TGKfMc",
+    "views": 3805884,
+    "what": "an opened movement on dark grey, its gears, rubies and balance, tweezers beside"
+   },
+   {
+    "id": "G1XBb7kJJWg",
+    "views": 1877556,
+    "what": "a macro of gold and steel wheels and red rubies filling the frame"
+   }
+  ],
+  "score": 8,
+  "why": "Cover rule: the movement the title names fills the frame, opened close on its gold wheels, crown and ratchet, bright on a teal ground; NO BATTERY answers how a wound watch runs in plain words; no face; title and cover one promise, no shared words. In the feed it reads beside the demand video's macro, brighter. Playbook 1,2,3,4,5,6,8,9 = 8; missed 7 (close to the demand video's look) and 10."
+ },
+ "thumbnails": [
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbStack",
+   "pattern_id": "P4",
+   "words": "ONE SPRING *RUNS* IT",
+   "things": [
+    "the mainspring barrel lifted out, open on its coiled spring, the movement floating apart behind it"
+   ],
+   "pattern": "an exploded stack: the movement's layers floating apart in order, as the topic's 3D hits show its wheels",
+   "references": [
+    {
+     "id": "3MUL65-vZHY",
+     "views": 470679,
+     "what": "the train's gold wheels floating in a row toward a coiled spring"
+    },
+    {
+     "id": "fU0Kd9itIVY",
+     "views": 435839,
+     "what": "a 3D movement opened up in layers, glowing blue"
+    },
+    {
+     "id": "9_QsCLYs2mY",
+     "views": 6384588,
+     "what": "the parts of the winding works laid out in 3D"
+    }
+   ],
+   "score": 6,
+   "why": "Cover rule: the movement lifted apart in its layers on warm orange; ONE SPRING RUNS IT answers the title; no face. The layers read small at phone size against the plate. Playbook 1,2,4,5,6,8 = 6. Not the pick."
+  },
+  {
+   "layout": "custom",
+   "engine": "3d",
+   "component": "ThumbHero",
+   "pattern_id": "P2",
+   "words": "RUNS FOR *DAYS*",
+   "things": [
+    "the finished chronograph dial up on a green bench mat",
+    "its opened movement beside it"
+   ],
+   "pattern": "the hero object on a bright bench mat with its opened movement, as the topic's bench hits show it",
+   "references": [
+    {
+     "id": "_9czt3IK-o0",
+     "views": 689917,
+     "what": "an opened movement on a bright green mat with screwdrivers and a loupe"
+    },
+    {
+     "id": "d_pV8TGKfMc",
+     "views": 3805884,
+     "what": "an opened movement with its tools on a plain ground"
+    },
+    {
+     "id": "G1XBb7kJJWg",
+     "views": 1877556,
+     "what": "the gold and steel works filling the frame"
+    }
+   ],
+   "score": 6,
+   "why": "Cover rule: the finished chronograph on a bright green mat with its opened movement beside it; RUNS FOR DAYS completes the title's promise; no face. The dial is grey and flat under the glass, so the watch reads weaker than A's inside. Playbook 1,2,3,5,6,8 = 6. Not the pick."
+  }
+ ],
+ "thumbnail_pick": "a",
+ "narrator": "af_heart"
+}
