@@ -56,6 +56,11 @@ Also seen in v-20261227-22 (IBM Selectric typeball, tech_icons, story editor 202
 Wikipedia's Selectric page: the key never touches the ball, it sends a two-part tilt and rotate code that the whiffletree levers add
 into one exact angle ("binary maths in steel, with no chips"), and Shift spins the ball half a turn to its capitals. Ask: between
 the input and the part that moves, what turns one into the other, and does a line tell that link?
+Also seen in v-20261229-21 (C-5 Galaxy kneel, machine_works, story editor 2026-12-29): the payoff restated the drive-through the
+middle had already shown ("drive in at the nose and out at the tail, never once turning round") with the payload as a bare
+measurement, and the bay was only "{fact2} feet back to the tail" (6.6). Rewritten: the bay is felt against the Wright brothers'
+first flight (NPS), and the payoff is what the two open ends buy (Air Force: crews load at the nose while they unload at the tail,
+vehicles two abreast, shorter transfer times). Ask: once the mechanism is shown, what does it let people do that they couldn't?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
