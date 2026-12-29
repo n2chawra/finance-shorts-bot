@@ -163,8 +163,8 @@ export const TownHill: React.FC<TownHillProps> = ({ t, dawn = 0, night = 0, ligh
       {Array.from({ length: 7 }, (_, i) => { const x = 540 + i * 100, y = 1010 + Math.abs(i - 3) * 22; return <g key={i}><rect x={x - 5} y={y - 10} width={10} height={36} fill="#5a3f2c" /><circle cx={x} cy={y - 30} r={34} fill={mix("#4f8a4a", "#1b3226", nightK)} stroke={INK} strokeWidth={4} /></g>; })}
       <Tower t={t} open={tankOpen} level={level} drain={drain} climb={climb} />
       {levelLine > 0 ? <g data-probe="skip" opacity={c01(levelLine)}>
-        <rect x={-400} y={wl - 4} width={(T.tower.x - T.tower.rx + 400) * c01(levelLine * 1.3)} height={8} fill="#bfe6ff" opacity={0.75} />
-        <rect x={-400} y={wl - 18} width={(T.tower.x - T.tower.rx + 400) * c01(levelLine * 1.3)} height={36} fill="#bfe6ff" opacity={0.15} />
+        <rect x={T.tower.x - T.tower.rx - (T.tower.x - T.tower.rx + 400) * c01(levelLine * 1.3)} y={wl - 30} width={(T.tower.x - T.tower.rx + 400) * c01(levelLine * 1.3)} height={60} fill="#bfe6ff" opacity={0.18} />
+        <rect x={T.tower.x - T.tower.rx - (T.tower.x - T.tower.rx + 400) * c01(levelLine * 1.3)} y={wl - 7} width={(T.tower.x - T.tower.rx + 400) * c01(levelLine * 1.3)} height={14} fill="#e6f6ff" opacity={0.9} />
       </g> : null}
       <rect x={-400} y={T.ground} width={1880} height={1200} fill={lawnC} />
       <path d={hillPath()} fill={groundC} />
@@ -259,11 +259,13 @@ export const StreetMain: React.FC<{ t: number; lift?: number; service?: number; 
       <Pipe points={[[wallX - 90, 900], [curb, 930], [mc[0] - 70, 1060]]} w={30} color={COPPER} k={service > 0 ? 1 : 0} flow={service} t={t} round={50} glow={0.8} />
       <rect x={curb - 22} y={G} width={44} height={300} fill="#5d6470" stroke={INK} strokeWidth={5} />
       <rect x={curb - 30} y={900} width={60} height={60} rx={8} fill="#c9a24a" stroke={INK} strokeWidth={5} />
-      {branch > 0 ? <g opacity={c01(branch)}>{[0, 1, 2].map((i) => <Pipe key={i} points={[[mc[0] + 60 + i * 40, mc[1] - 70 - i * 20], [mc[0] + 160 + i * 100, G + 170 - i * 40]]} w={18 - i * 3} color={COPPER} k={1} flow={1} t={t + i * 9} round={0} opacity={0.9 - i * 0.2} />)}</g> : null}
+      {branch > 0 ? <g opacity={c01(branch)}>{[0, 1, 2].map((i) => { const hx = 905 + (i - 1) * 220 + 110; return <Pipe key={i} points={[[mc[0] + 80, mc[1] - 40 - i * 26], [hx, mc[1] - 40 - i * 26], [hx, G + 6]]} w={20 - i * 2} color={COPPER} k={c01(branch * 1.4 - i * 0.2)} flow={1} t={t + i * 9} round={30} />; })}</g> : null}
       <circle cx={mc[0]} cy={mc[1]} r={110} fill="#5b6470" stroke={INK} strokeWidth={7} />
       <circle cx={mc[0]} cy={mc[1]} r={86} fill={main > 0 ? WATER : "#2b2f3b"} />
       {main > 0 ? <g data-probe="skip">{[0, 1, 2].map((i) => { const u = (t / 20 + i / 3) % 1; return <circle key={i} cx={mc[0]} cy={mc[1]} r={10 + 70 * u} fill="none" stroke="#dff0ff" strokeWidth={5} opacity={(1 - u) * main} />; })}</g> : null}
       <g transform={`translate(0 ${-220 * c01(lift)}) rotate(${-6 * c01(lift)} ${wallX} ${G})`}>
+        <rect x={wallX} y={G - 34} width={curb - wallX - 60} height={110} fill="#6b4a32" stroke={INK} strokeWidth={5} />
+        {Array.from({ length: 9 }, (_, i) => <path key={`r${i}`} d={`M${wallX + 30 + i * 46},${G + 10} q ${6 - (i % 3) * 6},30 ${-4 + (i % 2) * 8},${50 + (i % 3) * 10}`} fill="none" stroke="#d9c79a" strokeWidth={3} />)}
         <rect x={wallX} y={G - 34} width={curb - wallX - 60} height={44} fill="#5f9a46" stroke={INK} strokeWidth={5} />
         {Array.from({ length: 15 }, (_, i) => <path key={i} d={`M${wallX + 10 + i * 28},${G - 34} l6,-18 l6,18`} fill="#7cbf5a" stroke={INK} strokeWidth={2} />)}
       </g>
