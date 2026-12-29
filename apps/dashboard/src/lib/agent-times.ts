@@ -20,11 +20,12 @@ const SHARED: Pick<Record<AgentKey, AgentTime>, "auditor" | "improver" | "dashbo
 
 const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   "how-tech-and-ai-actually-work-chips-ai-p": {
-    research: t("00:37", 0, 37), reviewer: t("22:07 Tue, Fri", 22, 7, [2, 5]),
+    // no reviewer routine on any channel since 22 Dec 2026 (routines read 29 Dec): the card says so instead of an old time
+    research: t("00:37", 0, 37),
     scout: t("10:07 Mon, Thu", 10, 7, [1, 4]), studio: t("08:50 Sun, Tue, Fri", 8, 50, [0, 2, 5]),
   },
   // Kaise Chalta Hai makes no long videos (no scout or studio routines)
-  "kaise-chalta-hai": { research: t("01:52", 1, 52), reviewer: t("22:07 Wed, Sat", 22, 7, [3, 6]) },
+  "kaise-chalta-hai": { research: t("01:52", 1, 52) },
   // Facebook only: no reviewer (owner, 2026-12-24)
   "how-your-house-works": { research: t("01:02", 1, 2) },
 };
@@ -32,4 +33,24 @@ const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
 /** The channel's agent times: the shared agents' times plus its own; a channel not listed yet has no own routines here. */
 export function agentTimes(channel: string): Record<AgentKey, AgentTime> {
   return { scout: null, studio: null, research: null, reviewer: null, ...SHARED, ...TIMES[channel] };
+}
+
+const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * When an agent that runs on set weekdays starts next, in IST: "today 22:07", "tomorrow 10:07" or "Wed 08:50".
+ * Null for an agent that runs every night (its card already says the time) or has no fixed start. A card that
+ * read "No runs yet" left the owner working out whether a quiet agent was fine (2026-12-29).
+ */
+export function nextRun(time: AgentTime, now: Date = new Date()): string | null {
+  if (!time?.days?.length || time.hour == null || time.minute == null) return null;
+  const ist = new Date(now.getTime() + 330 * 60_000);   // IST wall clock in the UTC fields
+  const nowMin = ist.getUTCHours() * 60 + ist.getUTCMinutes(), at = time.hour * 60 + time.minute;
+  for (let d = 0; d <= 7; d++) {
+    const day = (ist.getUTCDay() + d) % 7;
+    if (!time.days.includes(day) || (d === 0 && at <= nowMin)) continue;
+    return `${d === 0 ? "today" : d === 1 ? "tomorrow" : WEEKDAY[day]} ${pad(time.hour)}:${pad(time.minute)}`;
+  }
+  return null;
 }

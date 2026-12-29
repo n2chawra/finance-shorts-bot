@@ -753,7 +753,7 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   });
   // only the geography channel had its own times; the other five read "not for this channel" for their own research (2026-12-07)
   for (const [slug, times] of [
-    ["kaise-chalta-hai", [["Research", "01:52"], ["Reviewer", "22:07"]]],
+    ["kaise-chalta-hai", [["Research", "01:52"]]],
     ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"], ["Scout", "10:07"], ["Studio", "08:50"]]],
   ] as const) {
     current = slug;
@@ -763,7 +763,36 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
       await expect(card).toContainText(time, { timeout: 30_000 });
       await expect(card).not.toContainText(/not for this channel/i);
     }
+    // no channel has a reviewer routine since 22 Dec (routines read 29 Dec): never an old start time on its card
+    const reviewer = page.locator(".panel").filter({ has: page.getByText("Reviewer", { exact: true }) }).first();
+    await expect(reviewer).toContainText(/not for this channel/i);
+    await expect(reviewer).not.toContainText("22:07");
   }
+});
+
+test("sign-in lists every live channel with its own logo, so any of them can open first", async ({ page }) => {
+  // Kaise Chalta Hai and How Your House Works had no brand entry: missing from 'Open first', initials elsewhere (2026-12-29)
+  await page.goto("/login");
+  for (const name of ["A Billion Switches", "Kaise Chalta Hai", "How Your House Works"]) {
+    const radio = page.getByRole("radio", { name: new RegExp(name) });
+    await expect(radio).toBeVisible({ timeout: 30_000 });
+    await expect(radio.locator("img")).toHaveCount(1);
+    await expect.poll(() => radio.locator("img").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  }
+});
+
+test("agents page says when a weekday agent with no runs yet starts next", async ({ page }) => {
+  await signIn(page);
+  // Tue 29 Dec 2026, 22:10 IST: Scout runs Mon and Thu 10:07, Studio Sun, Tue and Fri 08:50 (How Tech, the sample's channel)
+  await page.clock.setFixedTime(new Date("2026-12-29T16:40:00Z"));
+  await page.goto("/agents");
+  for (const [name, next] of [["Scout", "next Thu 10:07"], ["Studio", "next Fri 08:50"]]) {
+    const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+    await expect(card).toContainText("No runs yet", { timeout: 30_000 });
+    await expect(card).toContainText(next);
+  }
+  // an agent that runs every night shows no "next": its time is already on the card
+  await expect(page.locator(".panel").filter({ has: page.getByText("Auditor", { exact: true }) }).first()).not.toContainText("next ");
 });
 
 test("Overview says a channel's Shorts are off, not '0 / 0' with every day's target met", async ({ page }) => {

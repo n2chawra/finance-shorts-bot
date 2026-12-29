@@ -1,0 +1,47 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-29",
+  "startedAt": "2026-12-29T16:31:51Z",
+  "finishedAt": "2026-12-29T16:43:28Z",
+  "summary": "Bug hunt clean on all three live channels. The Agents page stops showing reviewer times that no routine runs, says when weekday agents start next, and Kaise Chalta Hai and How Your House Works get their own logos.",
+  "decision": "acted",
+  "why": "The routines list has no reviewer routine on any channel, yet the Agents page showed 22:07 on How Tech and Kaise. Sign-in listed only one channel after today's deletions. All checks green before and after (159 smoke tests passed).",
+  "findings": [
+    {
+      "title": "Reviewer times stale on How Tech and Kaise Chalta Hai",
+      "detail": "No reviewer routine exists; fixed."
+    },
+    {
+      "title": "Two live channels had no brand entry",
+      "detail": "Initials tiles and missing from sign-in's 'Open first'; fixed with their own avatars."
+    },
+    {
+      "title": "Sample data has one live channel",
+      "detail": "Per-channel checks without a database fall back to How Tech; backlog idea."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Agents: no reviewer time where no reviewer runs",
+      "detail": "lib/agent-times.ts; smoke test extended.",
+      "branch": "agent/dashboard/2026-12-29"
+    },
+    {
+      "title": "Agents: 'next Thu 10:07' on weekday agents with no runs yet",
+      "detail": "lib/agent-times.ts nextRun; new smoke test.",
+      "branch": "agent/dashboard/2026-12-29"
+    },
+    {
+      "title": "Logos for Kaise Chalta Hai and How Your House Works",
+      "detail": "lib/channel-brand.ts, src/assets/channels; new smoke test.",
+      "branch": "agent/dashboard/2026-12-29"
+    }
+  ],
+  "nextCheck": "2026-12-30",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/dashboard/2026-12-29.md"
+    }
+  ]
+}

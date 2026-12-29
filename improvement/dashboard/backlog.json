@@ -144,7 +144,7 @@
       "id": "overview-backlog-days-counts-long",
       "kind": "bug",
       "title": "Overview: Backlog card's 'days of uploads' counts long videos as Shorts",
-      "detail": "The card divides every queued video (long ones too) by the daily Short slots, so 10 Shorts + 2 long videos show '≈ 4 days' while the Queue page says about 3 days of Shorts. The fix is one line, but that line names a guarded schedule setting, so the guard blocks the dashboard agent from changing it. Left for the auditor or the owner: use the Queue page's runway('short', …) on that card. 2026-12-28: on The Why Atlas (Shorts off, long videos only) the card still divides its long backlog by Short upload slots.",
+      "detail": "The card divides every queued video (long ones too) by the daily Short slots, so 10 Shorts + 2 long videos show '≈ 4 days' while the Queue page says about 3 days of Shorts. The fix is one line, but that line names a guarded schedule setting, so the guard blocks the dashboard agent from changing it. Left for the auditor or the owner: use the Queue page's runway('short', …) on that card. 2026-12-28: on The Why Atlas (Shorts off, long videos only) the card still divides its long backlog by Short upload slots. 2026-12-29: The Why Atlas part is gone (channel closed); the How Tech part (long videos counted as Shorts) stands.",
       "page": "overview",
       "found": "2026-10-22",
       "status": "open"
@@ -1017,11 +1017,15 @@
     {
       "id": "brand-india-kaise-logos",
       "kind": "idea",
-      "title": "Channel brand: add India Maps and Kaise Chalta Hai names and logos",
-      "detail": "Both live channels have no CHANNEL_BRAND entry, so they show initials tiles and the long stored name. Needs each channel's YouTube name and logo file (owner or the channel's pack); then one line each in lib/channel-brand.ts.",
+      "title": "Channel brand: add Kaise Chalta Hai and How Your House Works names and logos",
+      "detail": "Both live channels have no CHANNEL_BRAND entry, so they show initials tiles and the long stored name. Needs each channel's YouTube name and logo file (owner or the channel's pack); then one line each in lib/channel-brand.ts. 2026-12-29: India Maps is deleted; Kaise Chalta Hai and How Your House Works added from their channels' branding/avatar.png (192 px).",
       "page": "channels",
       "found": "2026-11-29",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-29",
+      "lastTouched": {
+        "lib/channel-brand.ts": "2026-12-29"
+      }
     },
     {
       "id": "calendar-smoke-month-end",
@@ -1650,27 +1654,45 @@
       "id": "agents-reviewer-times-stale",
       "kind": "bug",
       "title": "Agents: reviewer times may be stale on How Tech and Kaise Chalta Hai",
-      "detail": "The routines list (28 Dec) shows the How Tech reviewer disabled since 22 Dec, and no reviewer routine at all for Kaise Chalta Hai, yet the cards read '22:07 Tue, Fri' and '22:07 Wed, Sat'. Check that no reviewer runs inside another routine, then set them null in lib/agent-times.ts (the Kaise smoke expectation goes with it).",
+      "detail": "The routines list (28 Dec) shows the How Tech reviewer disabled since 22 Dec, and no reviewer routine at all for Kaise Chalta Hai, yet the cards read '22:07 Tue, Fri' and '22:07 Wed, Sat'. Check that no reviewer runs inside another routine, then set them null in lib/agent-times.ts (the Kaise smoke expectation goes with it). 2026-12-29: confirmed in the routines list (no reviewer routine on any channel, none inside another routine); both set to null, the cards read 'not for this channel'.",
       "page": "agents",
       "found": "2026-12-28",
-      "status": "open"
+      "status": "done",
+      "done": "2026-12-29",
+      "lastTouched": {
+        "lib/agent-times.ts": "2026-12-29"
+      }
     },
     {
       "id": "overview-long-only-next",
       "kind": "idea",
       "title": "Overview: on a long-only channel, show the next long video and the long backlog",
-      "detail": "The Why Atlas makes only long videos now. Per-widget empty states (Emplifi, SAP Fiori): the Short countdown and daily Shorts tracker could give way to 'Next long video' with its day and this week's 3 long videos, which is what the owner checks there.",
+      "detail": "The Why Atlas makes only long videos now. Per-widget empty states (Emplifi, SAP Fiori): the Short countdown and daily Shorts tracker could give way to 'Next long video' with its day and this week's 3 long videos, which is what the owner checks there. 2026-12-29: declined, The Why Atlas is closed and no live channel is long-only.",
       "page": "overview",
       "found": "2026-12-28",
-      "status": "open"
+      "status": "declined"
     },
     {
       "id": "agents-next-run-date",
       "kind": "idea",
       "title": "Agents: show the next run's date on cards that run on some days only",
-      "detail": "Scout, Studio and Reviewer run on set weekdays; a card reading 'No runs yet' could say 'next Wed 09:35' (Ultimate Cron's summary flags never-run jobs). Saves the owner working out whether a quiet card is fine.",
+      "detail": "Scout, Studio and Reviewer run on set weekdays; a card reading 'No runs yet' could say 'next Wed 09:35' (Ultimate Cron's summary flags never-run jobs). Saves the owner working out whether a quiet card is fine. 2026-12-29: done ('No runs yet · next Thu 10:07'), lib/agent-times.ts nextRun.",
       "page": "agents",
       "found": "2026-12-28",
+      "status": "done",
+      "done": "2026-12-29",
+      "lastTouched": {
+        "app/agents/page.tsx": "2026-12-29",
+        "lib/agent-times.ts": "2026-12-29"
+      }
+    },
+    {
+      "id": "sample-live-channels",
+      "kind": "idea",
+      "title": "Sample data: list the three live channels so the per-channel sweep tests each one",
+      "detail": "channels.sample.ts lists only How Tech (plus two setup channels), so with no database a 'channel' cookie for Kaise Chalta Hai or How Your House Works falls back to How Tech on /api/channels: the nightly per-channel sweep shows the same pages three times. Adding the two live channels (Kaise: Hindi, no long videos; House: facebookOnly) would make the sweep and the Facebook-only paths real; several smoke tests that count channels need checking first.",
+      "page": "all",
+      "found": "2026-12-29",
       "status": "open"
     }
   ]
