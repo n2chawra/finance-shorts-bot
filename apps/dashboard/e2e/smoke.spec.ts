@@ -770,6 +770,20 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   }
 });
 
+test("agents page says when a weekday agent with no runs yet starts next", async ({ page }) => {
+  await signIn(page);
+  // Tue 29 Dec 2026, 22:10 IST: Scout runs Mon and Thu 10:07, Studio Sun, Tue and Fri 08:50 (How Tech, the sample's channel)
+  await page.clock.setFixedTime(new Date("2026-12-29T16:40:00Z"));
+  await page.goto("/agents");
+  for (const [name, next] of [["Scout", "next Thu 10:07"], ["Studio", "next Fri 08:50"]]) {
+    const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+    await expect(card).toContainText("No runs yet", { timeout: 30_000 });
+    await expect(card).toContainText(next);
+  }
+  // an agent that runs every night shows no "next": its time is already on the card
+  await expect(page.locator(".panel").filter({ has: page.getByText("Auditor", { exact: true }) }).first()).not.toContainText("next ");
+});
+
 test("Overview says a channel's Shorts are off, not '0 / 0' with every day's target met", async ({ page }) => {
   await signIn(page);
   // dailyVideoTarget 0 pauses a channel's Shorts (owner, 2026-12-28)

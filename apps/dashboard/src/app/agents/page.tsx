@@ -1,6 +1,6 @@
 "use client";
 
-import { agentTimes } from "@/lib/agent-times";
+import { agentTimes, nextRun } from "@/lib/agent-times";
 import { DEFAULT_CHANNEL } from "@/lib/channels";
 
 import { Bot, CalendarClock, Clapperboard, Clock, ExternalLink, Eye, FlaskConical, GitMerge, Lightbulb, LayoutDashboard, Newspaper, Scale, Search, ShieldAlert, ShieldCheck, Telescope, Wrench } from "lucide-react";
@@ -390,7 +390,7 @@ export default function AgentsPage() {
                 <span className="eyebrow shrink-0 !text-[9.5px]">{times[k]?.label ?? "not for this channel"}</span>
               </div>
               <p className="flex-1 px-3.5 pt-3 text-[13px] font-medium leading-snug text-ink2">{a.role}</p>
-              <div className="px-3.5 pb-3.5 pt-3">{!enabled ? <Badge tone="warning">Switched off</Badge> : latest ? <Badge tone={DECISION[latest.decision].tone} dot>{DECISION[latest.decision].label} · {fmtDayKey(latest.day)}</Badge> : <Badge>No runs yet</Badge>}</div>
+              <div className="px-3.5 pb-3.5 pt-3">{!enabled ? <Badge tone="warning">Switched off</Badge> : latest ? <Badge tone={DECISION[latest.decision].tone} dot>{DECISION[latest.decision].label} · {fmtDayKey(latest.day)}</Badge> : <Badge>No runs yet{nextRun(times[k]) ? ` · next ${nextRun(times[k])}` : ""}</Badge>}</div>
             </motion.div>
           );
         })}

@@ -34,3 +34,23 @@ const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
 export function agentTimes(channel: string): Record<AgentKey, AgentTime> {
   return { scout: null, studio: null, research: null, reviewer: null, ...SHARED, ...TIMES[channel] };
 }
+
+const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * When an agent that runs on set weekdays starts next, in IST: "today 22:07", "tomorrow 10:07" or "Wed 08:50".
+ * Null for an agent that runs every night (its card already says the time) or has no fixed start. A card that
+ * read "No runs yet" left the owner working out whether a quiet agent was fine (2026-12-29).
+ */
+export function nextRun(time: AgentTime, now: Date = new Date()): string | null {
+  if (!time?.days?.length || time.hour == null || time.minute == null) return null;
+  const ist = new Date(now.getTime() + 330 * 60_000);   // IST wall clock in the UTC fields
+  const nowMin = ist.getUTCHours() * 60 + ist.getUTCMinutes(), at = time.hour * 60 + time.minute;
+  for (let d = 0; d <= 7; d++) {
+    const day = (ist.getUTCDay() + d) % 7;
+    if (!time.days.includes(day) || (d === 0 && at <= nowMin)) continue;
+    return `${d === 0 ? "today" : d === 1 ? "tomorrow" : WEEKDAY[day]} ${pad(time.hour)}:${pad(time.minute)}`;
+  }
+  return null;
+}
