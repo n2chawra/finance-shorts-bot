@@ -24,7 +24,7 @@ import { finish } from "../materials";
 import { Person } from "./models";
 import { Scorpene, SC, keelY, topAt, hullR, type ScorpeneProps } from "./scorpene";
 
-export { camPath, CamNow, topAt };
+export { camPath, CamNow, topAt, hullR };
 export type { PathKey, V3 };
 
 const TAU = Math.PI * 2;
@@ -284,9 +284,11 @@ const ball = (x: number, y: number, z: number, r: number, sy = 1) => new THREE.M
 /**
  * Air roaring out of open vents with the spray it tears off: `at` the vent openings (metres, on the boat's back),
  * `t` seconds since they opened, `k` 0..1 how hard it blows (falls to 0 as the tank fills), `height` how high the
- * plume throws (metres). Drops fly on real gravity; mist hangs and drifts downwind.
+ * plume throws (metres). Drops fly on real gravity; mist hangs and drifts downwind. `bold` 0..1 (added 2026-12-28 by the
+ * animator: the plain plume read as a wisp from a medium shot) makes it a thick white roaring column that reads at a glance
+ * from a wide: more of the particles are mist, the mist puffs grow up to twice as big and a dense core boils at the vent.
  */
-export const VentPlume: React.FC<{ at: V3[]; t: number; k: number; height?: number; seed?: number; perVent?: number; eye?: V3 }> = ({ at, t, k, height = 7, seed = 1, perVent = 90, eye }) => {
+export const VentPlume: React.FC<{ at: V3[]; t: number; k: number; height?: number; seed?: number; perVent?: number; eye?: V3; bold?: number }> = ({ at, t, k, height = 7, seed = 1, perVent = 90, eye, bold = 0 }) => {
   if (!(t >= 0) || k <= 0.01 || at.length === 0) return null;
   const G = 9.81, v0 = Math.sqrt(2 * G * height), life = (2 * v0) / G;
   const dm: THREE.Matrix4[] = [], pm: THREE.Matrix4[] = [];
@@ -302,8 +304,8 @@ export const VentPlume: React.FC<{ at: V3[]; t: number; k: number; height?: numb
       const up = v0 * kk * (0.7 + 0.35 * r("u")), side = v0 * 0.12 * (r("s") - 0.5), side2 = v0 * 0.12 * (r("z") - 0.5);
       const x = p[0] + side * age + 0.9 * age * age, y = p[1] + up * age - 0.5 * G * age * age, z = p[2] + side2 * age;
       if (y < p[1] - 0.5) continue;
-      if (i % 3 === 0) {
-        const s = (0.35 + 1.3 * age / life) * (0.6 + 0.6 * r("m")) * (0.6 + 0.4 * kk);
+      if (i % 3 === 0 || (bold > 0 && i % 3 === 1 && r("bm") < bold)) {
+        const s = (0.35 + 1.3 * age / life) * (0.6 + 0.6 * r("m")) * (0.6 + 0.4 * kk) * (1 + bold * (0.6 + 0.6 * r("bs")));
         const m = new THREE.Matrix4();
         if (cam) m.lookAt(cam, tmpP.set(x, y, z), new THREE.Vector3(0, 1, 0));
         m.setPosition(x, y, z);
@@ -313,11 +315,23 @@ export const VentPlume: React.FC<{ at: V3[]; t: number; k: number; height?: numb
         dm.push(ball(x, y, z, 0.03 + 0.05 * r("r") ** 2));
       }
     }
+    // the boiling core right over the vent: big soft puffs that churn in place (bold only)
+    if (bold > 0) for (let i = 0; i < 14; i++) {
+      const r = (q: string) => random(`kventcore${seed}|${vi}|${i}|${q}`);
+      const ph = (t * (0.9 + 0.5 * r("w")) + r("p")) % 1;
+      const y = p[1] + 0.3 + ph * height * 0.45 * k, s = (0.7 + 1.1 * r("s")) * (0.5 + 0.8 * ph) * bold * (0.5 + 0.5 * k);
+      const m = new THREE.Matrix4();
+      const x = p[0] + 0.5 * ph * ph + 0.25 * Math.sin(t * 3 + i), z = p[2] + 0.3 * Math.cos(t * 2.6 + i * 1.7);
+      if (cam) m.lookAt(cam, tmpP.set(x, y, z), new THREE.Vector3(0, 1, 0));
+      m.setPosition(x, y, z);
+      m.scale(tmpS.set(s, s, s));
+      pm.push(m);
+    }
   });
   return (
     <group>
       <Swarm geo={ballGeo()} mat={dropMat()} mats={dm} max={at.length * perVent} />
-      <Swarm geo={quadGeo()} mat={mistMat()} mats={pm} max={at.length * perVent} order={3} />
+      <Swarm geo={quadGeo()} mat={mistMat()} mats={pm} max={at.length * (perVent + 14)} order={3} />
     </group>
   );
 };
@@ -499,7 +513,7 @@ export const DraftMarks: React.FC<{ at: V3; w: number; h: number; low: string; h
 }) => {
   const map = draftTex(low, high, lowAt, highAt, h / w);
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.7, emissive: "#ffffff", emissiveMap: map, emissiveIntensity: 0.15, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), [map]);
-  mat.emissiveIntensity = 0.12 + 0.3 * clamp01(glow);
+  mat.emissiveIntensity = 0.12 + 0.3 * Math.min(2.5, Math.max(0, glow));
   return <mesh material={mat} position={[at[0], at[1] + h / 2, at[2]]} renderOrder={2}><planeGeometry args={[w, h]} /></mesh>;
 };
 
@@ -624,11 +638,13 @@ export const TubeFlood: React.FC<{ level: number; t: number; pour?: number }> = 
 
 /** air in a tank made visible (model metres): a pale shimmer filling the tank's space from `x0` to `x1`, `k` 0..1;
  * `out` 0..1 draws it up and out through the vent at `vent` (x) */
-export const AirFill: React.FC<{ x0: number; x1: number; k: number; t: number; out?: number; vent?: number; seed?: number }> = ({ x0, x1, k, t, out = 0, vent, seed = 1 }) => {
+export const AirFill: React.FC<{ x0: number; x1: number; k: number; t: number; out?: number; vent?: number; seed?: number; bright?: number }> = ({ x0, x1, k, t, out = 0, vent, seed = 1, bright = 0 }) => {
   if (k <= 0.01) return null;
   const mats: THREE.Matrix4[] = [];
   const C = SC.axis;
-  for (let i = 0; i < 70; i++) {
+  // `bright` 0..1 (added 2026-12-28): more and bigger puffs so the air in a tank reads from a wide shot
+  const N = Math.round(70 * (1 + bright));
+  for (let i = 0; i < N; i++) {
     const r = (q: string) => random(`kair${seed}|${i}|${q}`);
     const x = lerp(x0 + 0.4, x1 - 0.4, r("x"));
     const rr = Math.max(0.2, hullR(x) - 0.5) * Math.sqrt(r("r"));
@@ -638,16 +654,44 @@ export const AirFill: React.FC<{ x0: number; x1: number; k: number; t: number; o
       const u = clamp01(out * 1.6 - r("o") * 0.6);
       p = mixV(p, [vent + (r("v") - 0.5) * 0.3, topAt(vent) + 2.5 * u, KV.ventZ], smooth(0, 1, u));
     }
-    const s = (0.25 + 0.35 * r("s")) * clamp01(k) * (1 - 0.6 * clamp01(out));
+    const s = (0.25 + 0.35 * r("s")) * clamp01(k) * (1 - 0.6 * clamp01(out)) * (1 + 0.9 * bright);
     mats.push(ball(p[0], p[1], p[2], s));
   }
-  return <Swarm geo={quadGeo()} mat={airMat()} mats={mats.map((m) => m)} max={70} order={4} />;
+  return <Swarm geo={quadGeo()} mat={bright > 0 ? airMatBright() : airMat()} mats={mats} max={N} order={4} />;
 };
+const airMatBright = () => cachedMat("ks-air-bright", () => new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, color: "#f2fdff", opacity: 0.55, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
 const airMat = () => cachedMat("ks-air", () => new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, color: "#e9fbff", opacity: 0.32, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
 
-/** specks of sea drawn in toward openings `to` (metres): each one drifts in from up to `reach` metres out and
+/** compressed air racing along a pipe made visible (added 2026-12-28 by the animator: the model's own beads were too small to
+ * read): bright glowing beads streaming along the polyline `pts` (metres, in the boat's frame when a child of Kalvari) at
+ * `speed` m/s, `k` 0..1 how hard (0 none), `t` seconds; with `pulse` the stream bunches into bursts */
+export const AirLine: React.FC<{ pts: V3[]; t: number; k: number; n?: number; size?: number; speed?: number; seed?: number; color?: string }> = ({ pts, t, k, n = 26, size = 0.22, speed = 7, seed = 1, color }) => {
+  if (k <= 0.01 || pts.length < 2) return null;
+  const seg: number[] = [0];
+  for (let i = 1; i < pts.length; i++) seg.push(seg[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1], pts[i]![2] - pts[i - 1]![2]));
+  const L = seg[seg.length - 1]!;
+  const at = (d: number): V3 => {
+    let i = 1;
+    while (i < seg.length - 1 && seg[i]! < d) i++;
+    const u = clamp01((d - seg[i - 1]!) / (seg[i]! - seg[i - 1]! || 1));
+    return mixV(pts[i - 1]!, pts[i]!, u);
+  };
+  const mats: THREE.Matrix4[] = [];
+  for (let i = 0; i < n; i++) {
+    const r = (q: string) => random(`kline${seed}|${i}|${q}`);
+    const d = (((i / n) * L + t * speed * (0.85 + 0.3 * r("v"))) % L + L) % L;
+    const p = at(d);
+    const s = size * (0.7 + 0.6 * r("s")) * (0.4 + 0.6 * clamp01(k)) * (1 - 0.5 * smooth(0.85, 1, d / L));
+    mats.push(ball(p[0], p[1], p[2], s));
+  }
+  const mat = color ? cachedMat(`ks-airline-${color}`, () => new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, depthTest: false, color, opacity: 0.9, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })) : airMatBright();
+  return <Swarm geo={quadGeo()} mat={mat} mats={mats} max={n} order={5} />;
+};
+
+const seaStreakMat = () => cachedMat("ks-seastreak", () => new THREE.MeshBasicMaterial({ color: "#a8f0f2", transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
+/** specks of sea drawn in toward openings `to` (metres; `water` draws them as bright streaks of sea, added 2026-12-28): each one drifts in from up to `reach` metres out and
  * vanishes into its hole, `t` seconds, `k` 0..1 how strongly */
-export const Inflow: React.FC<{ to: V3[]; t: number; k: number; reach?: number; seed?: number; n?: number }> = ({ to, t, k, reach = 2.4, seed = 1, n = 160 }) => {
+export const Inflow: React.FC<{ to: V3[]; t: number; k: number; reach?: number; seed?: number; n?: number; water?: boolean }> = ({ to, t, k, reach = 2.4, seed = 1, n = 160, water = false }) => {
   if (k <= 0.01 || !(t >= 0)) return null;
   const mats: THREE.Matrix4[] = [];
   for (let i = 0; i < n; i++) {
@@ -659,9 +703,15 @@ export const Inflow: React.FC<{ to: V3[]; t: number; k: number; reach?: number; 
     const from: V3 = [dst[0] + Math.cos(a) * reach, dst[1] - Math.abs(b) * reach * 0.7 - 0.3, dst[2] + Math.sin(a) * reach * (dst[2] >= 0 ? 1 : -1) * 0.8];
     const e = u * u;
     const p = mixV(from, dst, e);
-    mats.push(ball(p[0], p[1], p[2], (0.04 + 0.04 * r("s")) * k * (1 - smooth(0.8, 1, u))));
+    if (water) {
+      // a streak of sea stretched along its way in, so it reads as water being drawn in rather than air leaving
+      const d = new THREE.Vector3(dst[0] - from[0], dst[1] - from[1], dst[2] - from[2]).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      const w = (0.05 + 0.04 * r("s")) * k * (1 - smooth(0.85, 1, u));
+      mats.push(new THREE.Matrix4().compose(tmpP.set(p[0], p[1], p[2]), q, tmpS.set(w, w * (3 + 5 * u), w)));
+    } else mats.push(ball(p[0], p[1], p[2], (0.04 + 0.04 * r("s")) * k * (1 - smooth(0.8, 1, u))));
   }
-  return <Swarm geo={ballGeo()} mat={bubbleMat()} mats={mats} max={n} order={2} />;
+  return <Swarm geo={ballGeo()} mat={water ? seaStreakMat() : bubbleMat()} mats={mats} max={n} order={2} />;
 };
 
 export default {};
