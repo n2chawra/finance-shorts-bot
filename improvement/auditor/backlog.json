@@ -274,7 +274,7 @@
       "id": "dui-008",
       "kind": "bug",
       "title": "Overview backlog days mix Shorts and long videos",
-      "detail": "Divides all queued videos by the daily Short slots; should use runway('short') from posting-plan.ts.",
+      "detail": "Divides all queued videos by the daily Short slots; should use runway('short') from posting-plan.ts. 2026-12-29: the fix (branch agent/auditor/2026-12-28) was blocked by the guard, which refuses any changed line naming uploadTimes or backlogCap; owner notification dui-008-guard.",
       "files": [
         "apps/dashboard/src/app/page.tsx"
       ],
@@ -1478,6 +1478,33 @@
       ],
       "severity": "low",
       "found": "2026-12-26",
+      "status": "fixed"
+    },
+    {
+      "id": "gen-017",
+      "kind": "bug",
+      "title": "Three topic-prune tests read the live default channel's pack",
+      "detail": "test_prune_caps_open_topics_by_score, test_prune_keeps_each_mixed_formats_best_topics_past_the_cap and test_prune_file_parks_topics_no_live_format_can_tell ran with no CHANNEL, so when the default moved to How Tech (demand: gate) every topic scored the same and main's suite went red. Fixed: they use the packless fixture.",
+      "files": [
+        "generator/tests/test_topics.py"
+      ],
+      "severity": "medium",
+      "found": "2026-12-29",
+      "status": "fixed"
+    },
+    {
+      "id": "doc-004",
+      "kind": "bug",
+      "title": "Kit docs named deleted or never-committed video code",
+      "detail": "remotion/src/flat/README.md and home/README.md named remotion/src/videos/v-demo-pipe (never committed); remotion/src/videos/README.md and renderer/templates/SHOTS.md named v-20261118-01, deleted with The Why Atlas. test_prompt_paths failed. Fixed: they point at v-20261229-91 (flat kit, How Your House Works) and the lab folder.",
+      "files": [
+        "remotion/src/flat/README.md",
+        "remotion/src/flat/home/README.md",
+        "remotion/src/videos/README.md",
+        "renderer/templates/SHOTS.md"
+      ],
+      "severity": "low",
+      "found": "2026-12-29",
       "status": "fixed"
     }
   ]

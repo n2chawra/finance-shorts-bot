@@ -407,4 +407,4 @@ band (`sheets/longBand.tsx`) so a still shows whether labels clear the captions.
 The channel's look since the owner's note "like technical visualization rather than interestingly visual": the place as
 people know it, lit for its hour, a person acting in it, the cut-open as an event on a spoken word, the harm at the
 room's size, no diagram symbols. Pieces, props and the conventions a new room follows: `home/README.md`. Lab pilot:
-`remotion/src/videos/v-demo-pipe/` with `channels/_labs/house-pilot/`.
+`channels/_labs/house-pilot/` (its beat code was not committed); a shipped Short on the kit: `remotion/src/videos/v-20261229-91/`.
