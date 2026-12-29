@@ -144,7 +144,8 @@ def test_prune_drops_stale_rejected_and_expired_but_keeps_used():
     assert len(gone) == 3
 
 
-def test_prune_caps_open_topics_by_score():
+def test_prune_caps_open_topics_by_score(packless):
+    # packless (auditor 2026-12-29): demand-ranked, so no real channel's `demand: gate` (every live one) flattens the scores
     from generator import topics as tp
     many = [_t(f"t{i}", "2026-10-25", 100_000 * (i + 1)) for i in range(tp.MAX_OPEN + 5)]
     kept, gone = tp.prune(many, [], "2026-10-26")
@@ -152,7 +153,7 @@ def test_prune_caps_open_topics_by_score():
     assert "t0" not in {t["id"] for t in kept}
 
 
-def test_prune_keeps_each_mixed_formats_best_topics_past_the_cap():
+def test_prune_keeps_each_mixed_formats_best_topics_past_the_cap(packless):
     # research geo-prune-keeps-format-minimum (2026-12-11): the cap cut all of war_contested's open topics
     from generator import topics as tp
     many = [{**_t(f"t{i}", "2026-10-25", 100_000 * (i + 5)), "stories": ["why_shaped"]} for i in range(tp.MAX_OPEN + 1)]
@@ -418,7 +419,7 @@ def test_state_shows_a_wikipedia_topic_as_blocked(root: Path) -> None:
     assert topics.blocked_reason(topic("wk", facts=[wiki]), TODAY, "long", root) is None
 
 
-def test_prune_file_parks_topics_no_live_format_can_tell(tmp_path):
+def test_prune_file_parks_topics_no_live_format_can_tell(tmp_path, packless):
     # research kch-prune-count-usable (2026-12-21): on a strict channel the cap counted topics whose format had mix 0
     # and cut usable ones; now the unusable ones are parked (not counted), and come back when their format reopens
     from generator import topics as tp

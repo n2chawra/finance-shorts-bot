@@ -30,13 +30,13 @@ dynamic to the script"):
 
 Every file follows the contract below (`renderer/remotion.py` `custom_problems`). A beat whose file is
 missing or fails falls back to a build or shot with the same params. Reference:
-`v-20261118-01/` (a map Short: `Hook.tsx` and `props.tsx` on the flat kit).
+`v-20261229-91/` (a house Short: `Hook.tsx` and `props.tsx` on the flat kit).
 
 ## The hook
 
 Each video's first seconds are written for that video (owner, 2026-10-21). The hook is the richest
 frame of the video: the topic's world at its most extreme, the conflict on screen, the cast big.
-Reference: `v-20261118-01/Hook.tsx` (the map is the stage, the route draws on the first words).
+Reference: `v-20261229-91/Hook.tsx` (the cut-open house is the stage, the wall raps and peels on the first words).
 
 ## Contract
 

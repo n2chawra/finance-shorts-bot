@@ -1,0 +1,43 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-29",
+  "startedAt": "2026-12-29T15:32:57Z",
+  "finishedAt": "2026-12-29T15:44:32Z",
+  "summary": "Main's tests were red after The Why Atlas closed; fixed the 3 topic tests and the dead doc paths, and wrote the 10 video verdicts last night's blocked branch lost.",
+  "decision": "acted",
+  "why": "4 Python tests failed on main (3 depended on the live default channel, now How Tech with demand: gate; 1 found docs naming deleted video code). The data audit's one error is real growth between two readings.",
+  "findings": [
+    {
+      "title": "How Tech: v-20261227-21 behind YouTube",
+      "detail": "174 vs 233 views 2.6 minutes apart; every other video matched in the same refresh. Not a code bug."
+    },
+    {
+      "title": "Last night's branch blocked by the guard",
+      "detail": "The Overview's days-of-uploads fix needs a line naming the upload-times setting, which the guard refuses; owner notification dui-008-guard (How Tech)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Topic-prune tests no longer read the live channel",
+      "detail": "generator/tests/test_topics.py: 3 tests use the packless fixture.",
+      "branch": "agent/auditor/2026-12-29"
+    },
+    {
+      "title": "Kit docs point at existing videos",
+      "detail": "v-demo-pipe and v-20261118-01 replaced with v-20261229-91 in 4 docs.",
+      "branch": "agent/auditor/2026-12-29"
+    },
+    {
+      "title": "10 video verdicts",
+      "detail": "How Tech 4, Kaise Chalta Hai 4, How Your House Works 2 (its first).",
+      "branch": "agent/auditor/2026-12-29"
+    }
+  ],
+  "nextCheck": "2026-12-30",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-29.md"
+    }
+  ]
+}

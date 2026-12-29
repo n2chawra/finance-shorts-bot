@@ -4,7 +4,7 @@ How Your House Works since 2026-12-29 (owner: "videos are very poorly made, like
 interestingly visual"; 96-99% of viewers were still there at 3 s, 39-55% at 10 s). **The room first, then the wall
 opens.** Still flat 2D on the flat kit (`../kit.tsx`, `../cast.tsx`): ink outlines, one shadow tone, Poppins.
 
-Lab pilot: `remotion/src/videos/v-demo-pipe/` (script and stills in `channels/_labs/house-pilot/`, `make.py`).
+Lab pilot: script and stills in `channels/_labs/house-pilot/` (`make.py`; its beat code was not committed). A shipped Short on these pieces: `remotion/src/videos/v-20261229-91/`.
 
 ## The seven rules
 
