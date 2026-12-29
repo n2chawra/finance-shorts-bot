@@ -7,7 +7,7 @@
 // flight deck (`visor`); a front ramp folds down from the floor lip (`ramp`); the aft clamshell doors swing out and the
 // rear ramp lowers (`aft`, `aftRamp`). Landing gear: a four-wheel nose gear and four main legs in two pods, each on a
 // six-wheel bogie (two wheels on the front axle, four on the rear): 28 wheels. `kneel` 0..1 shortens every leg so the
-// fuselage sinks by GAL.drop while the tyres stay on the ground. `see` x-rays the skin, `gearSee` the main gear pods,
+// fuselage sinks by GAL.rise + GAL.drop while the tyres stay on the ground. `see` x-rays the skin, `gearSee` the main gear pods,
 // `cut` [x0, x1] leaves the near (+z) side of the body and bay wall out over that run, `ghost` draws the whole jet as a
 // blueprint x-ray, `sealed` gives a generic rear-loading jet (no nose seam, a shut front wall). Geometry only, no figures.
 // Illustration, not to scale in its moving parts. Not in index.ts: import the file.
@@ -40,6 +40,8 @@ export const GAL = {
   deckY: 7.3,
   /** how far the whole body sinks when knelt */
   drop: 1.55,
+  /** standing, the body rides this much above its drawn height (QA 2026-12-29: the kneel travel was too small to see) */
+  rise: 0.45,
   frontRamp: 4.0,
   rearRamp: 6.0,
   wingY: 9.95,
@@ -167,7 +169,7 @@ const NACELLE: [number, number][] = [[0.0, 1.08], [0.15, 1.3], [0.6, 1.4], [2.4,
 
 /** A named point on the jet (world, at a kneel 0..1 and a visor 0..1). */
 export function galaxyPoint(name: string, kneel = 0, visor = 0): V3 {
-  const d = -GAL.drop * kneel;
+  const d = galOffset(kneel);
   switch (name) {
     case "nose": {
       const a = visorAngle(visor), hx = GAL.hinge[0], hy = GAL.hinge[1];
@@ -195,7 +197,12 @@ export function galaxyPoint(name: string, kneel = 0, visor = 0): V3 {
 /** The visor's lift angle (radians) for 0..1. */
 export const visorAngle = (k: number) => 72 * DEG * clamp01(k);
 /** The ramps' angle down from level (radians) to reach the ground from the floor at a kneel. */
-export const rampDown = (len: number, kneel: number) => Math.asin(Math.min(0.99, (GAL.floorY - GAL.drop * kneel) / len));
+export const rampDown = (len: number, kneel: number) => Math.asin(Math.min(0.99, (GAL.floorY + galOffset(kneel)) / len));
+/** The body's height offset for a kneel 0..1: +GAL.rise standing, -GAL.drop knelt (the travel is their sum). */
+export function galOffset(kneel: number): number {
+  const k = clamp01(kneel);
+  return GAL.rise * (1 - k) - GAL.drop * k;
+}
 
 export type GalaxyProps = Group & {
   kneel?: number;
@@ -276,7 +283,7 @@ export const Galaxy: React.FC<GalaxyProps> = ({
   const fr = f ?? own;
   const hits = hit === undefined ? [] : Array.isArray(hit) ? hit : [hit];
   const punch = hits.reduce((s, h) => s + Math.max(0, 1 - Math.abs(fr - h - 3) / 6), 0);
-  const drop = GAL.drop * clamp01(kneel);
+  const drop = -galOffset(kneel);
   const cx0 = cut ? Math.round(cut[0]) : 0, cx1 = cut ? Math.round(cut[1]) : 0;
 
   const geo = useMemo(() => {
