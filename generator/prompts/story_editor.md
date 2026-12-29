@@ -206,7 +206,9 @@ words, at most two names, no spoken year or long figure in beat 2):
    into the line; never a line of its own that only promises.
 7. **Something visibly unfinished through 6 s** (`first_ten.on_screen`): many viewers watch muted, so the open
    question has to be on screen: a gauge filling, a gap not yet closed, a part hidden under a "?", a counter still
-   running. Name it so the director can build it and QA can find it in the strips.
+   running. On a channel whose `channel.json` has `lived` (How Your House Works) it is a real thing in the room, still
+   going (water spreading, frost creeping, a ceiling sagging), never a gauge, a "?" or a counter. Name it so the
+   director can build it and QA can find it in the strips.
 
 The hook's score (`scores.hook` and its beat) reflects step 0. Beat 2's score in `beats` must be **at least 8** before the report passes (code holds the report at "continue"
 until it is, while rounds are left). When beat 2 fails the test, rewrite it first, before any other beat, keeping

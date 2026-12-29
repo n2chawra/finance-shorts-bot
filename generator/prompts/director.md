@@ -338,7 +338,19 @@ adds its examples):
 - **Beat 2's move** (`first_ten.beat2.move`) is visible on the hook's picture; no cut to a wide empty place or a
   figure board.
 - **`first_ten.on_screen` stays visibly unfinished through 6 s** (the gauge still filling, the "?" still on the
-  hidden part) and resolves no earlier than beat 3.
+  hidden part) and resolves no earlier than beat 3. On a channel whose `channel.json` has `lived`, it is a real
+  thing in the room (water still spreading, frost still creeping), never a gauge or a "?".
+
+## The storyboard (channels whose channel.json has `lived`)
+
+Owner, 2026-12-29: "the room first, then the wall opens". On such a channel every beat names its `params.view`
+(`"lived"` the place as people see it, `"cut"` opened up, `"under"` below ground, `"part"` one part close), beat 1 is
+`"lived"`, the opening-up is a moment with `"reveal": true` by 5 s, the `"harm": true` moment is in a `"lived"` beat, and
+the beats from 10 s on name at least four places (`renderer/craft.py` `lived_problems`). After Step 1 and **before Step
+2**, write six panels (0 s, 3 s, 6 s, 10 s, the harm, the payoff) into `channels/<channel>/videos/<id>/storyboard.json`;
+a fresh reviewer scores them with the sound off (`generator/prompts/storyboard_reviewer.md`, routine 3b-1; mean at least
+7, no panel under 6, at most 3 rounds), then `python -m generator.run storyboard <id> --channel <channel>`. The
+channel's own `prompts/director.md` has its rules and pieces (`remotion/src/flat/home/`).
 
 ## Studied rules
 

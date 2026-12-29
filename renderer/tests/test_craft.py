@@ -403,3 +403,122 @@ def test_stage_names_and_flags_pass_the_number_check() -> None:
     from renderer.timeline import build
     p = {"stage": "valve-2", "moments": [{"at": "word", "what": "it moves", "acts": True, "harm": True}]}
     assert build._resolve(p, {}, {}, "x") == p
+
+
+# ---------------- the room first, then the wall opens (owner, 2026-12-29) ----------------
+LIVED = {"since": "20261230", "revealBy": 5, "placesAfter10": 4,
+         "noPieces": ["Query", "?", "Stamp", "FlowArrow", "LevelGauge", "SlantGauge"], "underOnly": ["Soil", "Underground"]}
+OPEN = {"since": "20261227", "sec": 10, "actBy": 5}
+
+
+def _lived_tl(vid: str = "v-20261230-91") -> dict:
+    """A Short as the rule wants it: the kitchen, the wall opening at 3.3 s, four places after 10 s, the harm in the room."""
+    def beat(i: str, start: int, view: str, place: str, stage: str | None = None, **flags) -> dict:
+        return {"id": i, "scene": "directed", "from": start, "frames": 100, "transition": "match", "events": {"start": 0, "word": 10},
+                "params": {"component": i.capitalize(), "view": view, "place": place, **({"stage": stage} if stage else {}),
+                           "moments": [{"at": "word", "what": "it moves", **flags}]}}
+    return {"id": vid, "format": "short", "fps": 30, "beats": [
+        beat("hook", 0, "lived", "the kitchen at night", "kitchen"),
+        beat("open", 90, "cut", "the kitchen wall, opened", "kitchen", reveal=True, acts=True),
+        beat("more", 200, "cut", "the kitchen wall, opened", "kitchen"),
+        beat("street", 300, "under", "the street and its main"),
+        beat("house", 400, "cut", "the whole house on a snowy night"),
+        beat("part", 500, "part", "the pipe's elbow, close"),
+        beat("harm", 600, "lived", "the kitchen, flooded", harm=True),
+        {"id": "outro", "scene": "end", "from": 700, "frames": 60, "params": {}}]}
+
+
+def _with(tl: dict, beat: str, **params) -> dict:
+    for b in tl["beats"]:
+        if b["id"] == beat:
+            b["params"].update(params)
+    return tl
+
+
+def test_lived_is_off_without_a_date_for_older_shorts_and_long_videos() -> None:
+    bad = _lived_tl()
+    for b in bad["beats"]:
+        b["params"].pop("view", None)
+    assert craft.lived_problems(bad, LIVED)                                   # on: it fails
+    for rule in ({}, {**LIVED, "since": None}, {k: v for k, v in LIVED.items() if k != "since"}):
+        assert craft.lived_problems(bad, rule) == [] and craft.lived_code_problems(bad, rule) == []
+        assert not craft.lived_on(bad, rule)
+    assert craft.lived_problems({**bad, "id": "v-20261229-91"}, LIVED) == []  # dated before the switch
+    assert craft.lived_problems({**bad, "format": "long", "id": "L-20261230-11"}, LIVED) == []
+
+
+def test_lived_is_on_only_where_the_owner_switched_it_on() -> None:
+    import json
+    from generator import pack
+    from generator.settings import ROOT
+    for slug in json.loads((ROOT / "config" / "channels.json").read_text(encoding="utf-8")).get("channels", {}):
+        assert bool((pack.load(slug).get("lived") or {}).get("since")) == (slug == "how-your-house-works"), slug
+    lived = pack.load("how-your-house-works")["lived"]
+    assert lived["since"] == "20261230" and {"Stamp", "FlowArrow", "LevelGauge"} <= set(lived["noPieces"])
+
+
+def test_lived_short_passes_and_each_rule_names_its_fault() -> None:
+    assert craft.lived_problems(_lived_tl(), LIVED) == []
+    assert craft.opening_problems(_lived_tl(), OPEN, LIVED) == []
+    cases = (
+        (_with(_lived_tl(), "more", view="inside"), "every beat names its `params.view`"),
+        (_with(_lived_tl(), "hook", view="cut"), "beat 1"),
+        (_with(_lived_tl(), "harm", view="part"), "show the harm in the lived room"),
+        (_with(_lived_tl(), "house", place="the street and its main"), "show 3 places"),
+    )
+    for tl, words in cases:
+        out = craft.lived_problems(tl, LIVED)
+        assert any(words in p for p in out), (words, out)
+        assert craft_advice_split(out)[0] == out                 # each fails the step, never a note
+    late = _lived_tl()
+    late["beats"][1]["params"]["moments"][0].pop("reveal")
+    assert "no moment is marked" in craft.lived_problems(late, LIVED)[0]
+    late["beats"][3]["params"]["moments"][0]["reveal"] = True    # at 10.3 s
+    assert "it happens at 10.3 s" in craft.lived_problems(late, LIVED)[0]
+    two = _lived_tl()
+    for b in two["beats"]:
+        if b["scene"] == "directed" and b["params"]["view"] in ("under", "part"):
+            b["params"]["view"] = "cut"
+    assert any("uses 2 views" in p for p in craft.lived_problems(two, LIVED))
+
+
+def test_opening_lets_the_reveal_change_the_view_only_when_lived_is_on() -> None:
+    tl = _lived_tl()
+    tl["beats"][1]["transition"] = "whip"
+    tl["beats"][1]["params"]["place"] = ["the kitchen", "the wall behind the sink"]
+    assert craft.opening_problems(tl, OPEN, LIVED) == []          # the reveal: two names, any transition, one stage
+    out = craft.opening_problems(tl, OPEN, {})                    # the rule off: as before
+    assert len(out) == 2 and "lists several places" in out[0] and "no jump" in out[1]
+    assert len(craft.opening_problems({**tl, "id": "v-20261229-91"}, OPEN, LIVED)) == 2   # dated before `lived.since`
+    tl["beats"][1]["params"]["stage"] = "wall"                    # the stage still holds
+    assert "move between 2 places" in craft.opening_problems(tl, OPEN, LIVED)[0]
+    tl = _lived_tl()
+    tl["beats"][2]["transition"] = "zoom-through"                 # a later beat of the same view may not jump
+    assert "no jump" in craft.opening_problems(tl, OPEN, LIVED)[0]
+
+
+def test_lived_code_bans_the_symbols_and_keeps_the_ground_under(tmp_path) -> None:
+    tl = _lived_tl()
+    ok = 'import { Stage } from "../../flat/kit";\nconst {name} = () => <Stage><Room /></Stage>;\nexport default {name};\n'
+    for b in tl["beats"][:-1]:
+        (tmp_path / f"{b['params']['component']}.tsx").write_text(ok.replace("{name}", b["params"]["component"]), encoding="utf-8")
+    (tmp_path / "props.tsx").write_text(
+        'import { Soil, Underground } from "../../flat/house";\n'
+        "export const Ground = ({ t }) => <g><Soil t={t} /><Underground t={t} /></g>;\n"
+        "export const Yard = ({ t }) => <g><Ground t={t} /></g>;\n"
+        "export const Room = () => <g>{/* <Stamp text=\"X\" /> */}</g>;   // <FlowArrow /> in a comment is no arrow\n"
+        "const props = { Ground, Yard, Room };\nexport default props;\n", encoding="utf-8")
+    (tmp_path / "Street.tsx").write_text('const Street = () => <Stage><Yard t={1} /></Stage>;\nexport default Street;\n', encoding="utf-8")
+    assert craft.lived_code_problems(tl, LIVED, tmp_path) == []   # the ground only in the "under" beat's component
+    (tmp_path / "House.tsx").write_text('const House = () => <Stage><Yard t={1} /></Stage>;\nexport default House;\n', encoding="utf-8")
+    out = craft.lived_code_problems(tl, LIVED, tmp_path)
+    assert len(out) == 1 and "House.tsx (Yard) in house: cut" in out[0] and "Street" not in out[0]
+    (tmp_path / "House.tsx").write_text(ok.replace("{name}", "House"), encoding="utf-8")
+    for code, piece in (('<Stamp x={1} text="X" />', "Stamp"), ("<FlowArrow from={a} to={b} />", "FlowArrow"), ("<LevelGauge k={1} />", "LevelGauge"),
+                        ("<SlantGauge k={1} />", "SlantGauge"), ("<Query k={1} />", "Query"), ("<Txt size={116}>?</Txt>", 'a drawn "?"')):
+        (tmp_path / "Part.tsx").write_text(f"const Part = () => <g>{code}</g>;\nexport default Part;\n", encoding="utf-8")
+        out = craft.lived_code_problems(tl, LIVED, tmp_path)
+        assert len(out) == 1 and f"Part.tsx ({piece}" in out[0], (piece, out)
+    assert craft.lived_code_problems(tl, {**LIVED, "noPieces": []}, tmp_path) == []       # the owner's list decides
+    assert craft.lived_code_problems(tl, {**LIVED, "since": None}, tmp_path) == []
+    assert craft.lived_code_problems({**tl, "id": "v-20261229-91"}, LIVED, tmp_path) == []

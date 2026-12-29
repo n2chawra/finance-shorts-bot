@@ -178,6 +178,16 @@ it until it is at least 8 (3 rounds; 7+ ships, under 7 fails). Every Short on ev
 - [ ] First week: does the score predict stayed-to-watch? Tune the rubric
 - [ ] Long videos (Studio) once it works on Shorts
 
+## M16 — Room first on How Your House Works (owner, 2026-12-29: "technical visualization rather than interestingly visual")
+Four Reels kept 96-99% at 3 s, 39-55% at 10 s, 5-16% to the end. Frame 0 becomes the room as people see it, the wall
+opens at 3-5 s, four places after 10 s, the harm at room size with a person acting, no diagram symbols, ground only underground.
+- [x] Written rules: the channel's `prompts/recipe.md`, `director.md`, `lessons.md` 10, 12-17, `profile.md`, `research/advice.md`
+- [x] `generator/prompts/storyboard_reviewer.md`, routine step 3b-1, director pointer
+- [ ] Gates: `params.view`, `"reveal": true`, places after 10 s, banned pieces (`renderer/craft.py` `lived_problems`), `generator/storyboard.py`
+- [ ] Kit: `remotion/src/flat/home/` (rooms as seen, reveals, room-size water, light, acting people)
+- [ ] Owner confirms the pilot stills, then `channel.json` `lived.since` is set
+- [ ] Judge after about 8 Reels: still watching at 10 s against 39-55%
+
 ## Later (not scheduled)
 - Edit title/description of a queued video before upload
 - Thumbnail A/B testing

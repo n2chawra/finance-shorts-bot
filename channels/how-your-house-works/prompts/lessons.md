@@ -38,14 +38,34 @@ Fix: a country on the map shows its flag (the code check fails a map video whose
 Seen in: Disaster Desk's Hyatt long video, 22 Nov: the hook was "good only for people who want to see the full video".
 Fix: the first sentence says the small cause and how big it got, in plain words (agents/studio.md); the title stays free of it.
 
-## 10. The hook's event keeps going (owner, 2026-12-27)
+## 10. The hook's event keeps going (owner, 2026-12-27; corrected 2026-12-29)
 Seen in: v-20261226-92 (pool): the pool was back in the ground by 5 s, 55.3% left at 10 s. v-20261226-91 (toilet): it left the toilet from 25 s.
-Fix: one place that changes; beat 2 carries the hook's event further (`params.stage`, `"acts": true`; renderer/craft.py opening_problems).
+Fix: beat 2 carries the hook's event further in the same place (`params.stage` on the beats of the first 10 s, `"acts": true`; renderer/craft.py opening_problems). One place is the rule for the first 10 s only: after that the video travels (lesson 14).
 
 ## 11. Joined up as in a real house (owner, 2026-12-27)
 Seen in: v-20261226-91: the tank floated above the bowl with nothing between them.
 Fix: every part touches what holds it; check each joint on the stills.
 
-## 12. No empty dirt (owner, 2026-12-27)
-Seen in: both first videos: the lower part of the frame was flat brown soil or bare floor.
-Fix: layers, roots, gravel, pipes and the water table there, and a level for what is at stake.
+## 12. Ground only when the story is underground (owner, 2026-12-27; corrected 2026-12-29)
+Seen in: both first videos: flat brown soil or bare floor under the picture. The fix then, soil layers in every frame, became a soil strip across the bottom quarter of every video: v-20261229-91 is about a bedroom wall and has the yard's soil and a footing under 10 of 13 beats.
+Fix: soil and what is buried in it are drawn only in a beat whose `params.view` is `"under"`, and full there (roots, gravel, pipes, the water table). Every other scene fills the frame down to its own floor, sidewalk or lawn.
+
+## 13. The room first, then the wall opens (owner, 2026-12-29)
+Seen in: four Reels kept 96 to 99% at 3 s and 39 to 55% at 10 s. The pool (v-20261226-92, 5.4K plays) opens on a back yard everyone knows with something impossible in it; v-20261227-91 opens inside a stud bay, v-20261227-92 under a lawn, v-20261229-92 on electrons in a wire: nobody recognises frame 0.
+Fix: frame 0 is the room, yard or street as people see it (`params.view` `"lived"`), not cut open, with the odd thing happening at human size. The opening-up is an event at 3 to 5 s on a spoken word (`"reveal": true`). QA fails a Short whose frame 0 is already cut open.
+
+## 14. A journey, not one diagram (owner, 2026-12-29)
+Seen in: v-20261227-91 (frozen pipe): the same stud bay in 10 of 13 beats, 38.7% at 10 s, 4.8% to the end. v-20261229-92: one place named in 12 of 14 beats. v-20261229-91: one cut wall in 10 of 13.
+Fix: from 10 s on at least four different places of clearly different sizes (street, house, room, part), each with its own light (hour, lamp, window). A new angle on the same cavity is not a new place. About 70% of the pictures are places people know.
+
+## 15. No diagram symbols (owner, 2026-12-29: "technical visualization rather than interestingly visual")
+Seen in: a "?" badge in 4 of 5 videos; red X stamps, floating arrows and label tags; a gauge standing in mid-air (`LevelGauge`) in v-20261227-91 and v-20261229-92.
+Fix: none of them. The thing itself shows the flow (frost creeping, copper bulging, specks in the water); a real object in the scene shows what is at stake (a thermometer dropping through the night, a clock, a water line on a wall); one short label at a time at most. QA and the animator send a beat with a symbol back.
+
+## 16. The harm at room size, with someone acting (owner, 2026-12-29)
+Seen in: v-20261227-91: the burst was a small red circle inside the wall. No video had a person doing anything: "no reaction shots" (lesson 3) had removed people altogether.
+Fix: the harm happens in the room, large, once (`"harm": true` in a `"lived"` beat): the ceiling comes down wet, water crosses the floor. A person acts in it (grabs a bucket, shuts a valve). Lesson 3 still holds: never a face reacting or a person only watching. QA fails harm shown only as a mark inside a wall.
+
+## 17. An event, not a mechanism (owner, 2026-12-29)
+Seen in: the scripts of 26 to 29 Dec explain a part from the first line (v-20261227-91 gives pounds per square inch in beat 2, before anything has happened to anyone); 5 to 16% reached the end.
+Fix: one night, one house, what happened, then why. One mechanism a video. A unit becomes a comparison computed by code ("80 times normal").

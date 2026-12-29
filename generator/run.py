@@ -10,6 +10,7 @@ records every step in videos/<id>/run.json.
     python -m generator.run voice <id>                  speaks the lines early (in the background) and checks the length
     python -m generator.run render <id> [--preview]       video.mp4, thumbnail.png, preview.png, render.json
     python -m generator.run models <id> [--only ModelA]   each model of a 3D Short from 6 sides, for the model reviewer
+    python -m generator.run storyboard <id>           check storyboard.json and record it (a "room first" channel)
     python -m generator.run strips <id> [--beats b1,b4] [--fps 4]   each beat's frame strip + motion measures (the animator)
     python -m generator.run ship <id> [--commit] [--push] [--media-branch | --release]
     python -m generator.run media <id>                    push the mp4 as branch media/<id> (retry)
@@ -40,7 +41,7 @@ from renderer.engine.formatting import CURRENCIES
 from improvement import arms
 from renderer.timeline.build import CAST_VOICES, NARRATOR_VOICES, check_script, event_gaps, repeated_event_words
 
-from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, models, numbers, reach, shapes, story, story_review, topics, variety
+from . import animation, credits, editor, experiments, failures, feedback, formats, history, images, looks, models, numbers, reach, shapes, story, story_review, storyboard, topics, variety
 from .numbers import number_check
 from .settings import ROOT, load as load_settings
 from . import channels, crosschannel, pack, planrules, promo, reeljudge, saturation, sendable, topicfit, turns
@@ -52,7 +53,8 @@ TEMPLATES = {"long_story": "long", "short_story": "short"}   # every template, w
 TREND_EXTRA_PER_DAY = 1  # extra Shorts a day for a breaking or trending topic, past the daily target
 # the story editor scores and rewrites a Short's script after the writer and the number check, before the fact
 # review (generator/prompts/story_editor.md, owner 2026-12-16)
-AGENTS = ("planner", "writer", "story_editor", *CHECKERS, "models", "animator", "render", "ship")
+# "storyboard": six panels scored before a beat is coded, on a channel with `lived.since` (generator/storyboard.py, owner 2026-12-29)
+AGENTS = ("planner", "writer", "story_editor", *CHECKERS, "storyboard", "models", "animator", "render", "ship")
 # the animator reworks a Short's weakest beats before QA (generator/prompts/animator.md); Shorts planned before it
 # existed are exempt, so their re-renders still pass QA
 ANIMATOR_SINCE = "2026-12-11"
@@ -747,6 +749,8 @@ def record(vid: str, agent: str, passed: bool, notes: list[str], root: Path = RO
             s["agent"] == "story_editor" and s["status"] == "ok" for s in _steps(vid, root)):
         raise ValueError(f"the story editor must pass before the fact review: see generator/prompts/story_editor.md "
                          f"(angles.json, story.json, then `record {vid} story_editor --passed`)")
+    if agent == "storyboard" and passed and (bad := storyboard.problems(vid, root)):
+        raise ValueError(f"the storyboard of {vid} can't pass: " + "; ".join(bad))
     if agent == "models" and passed and (bad := models.problems(vid, root)):
         raise ValueError(f"the models of {vid} can't pass: " + "; ".join(bad))
     if agent == "animator" and passed and (bad := animator_problems(vid, root)):
@@ -827,6 +831,28 @@ def story_problems(vid: str, root: Path = ROOT) -> list[str]:
                    f"record the story editor failed, then fail the video with `python -m generator.run fail {vid} "
                    f"--reason \"story score {o:.1f}\"`; its topic goes back to the feed")
     return out
+
+
+def record_storyboard(vid: str, root: Path = ROOT) -> list[str]:
+    """`storyboard <id>`: check videos/<id>/storyboard.json and record the step (generator/storyboard.py). Returns what
+    is wrong (empty: passed and recorded). A storyboard still short after its last round is recorded as failed."""
+    _read(_dir(vid, root) / "plan.json")
+    bad = storyboard.problems(vid, root)
+    try:
+        data = storyboard.load(vid, root)
+    except (OSError, ValueError):
+        data = None
+    if not bad:
+        log_step(vid, storyboard.AGENT, True, [storyboard.note(data)], root)
+    elif storyboard.failed(data):
+        log_step(vid, storyboard.AGENT, False, bad, root)
+    return bad
+
+
+def storyboard_gate(vid: str, root: Path = ROOT) -> list[str]:
+    """Why no beat of this video may be coded or drawn yet: its channel is "room first" (channel.json `lived.since`)
+    and its storyboard has not passed. Empty for every other channel and for Shorts dated before the switch."""
+    return storyboard.gate(vid, _steps(vid, root), root)
 
 
 def strips_dir(vid: str, root: Path = ROOT) -> Path:
@@ -1148,11 +1174,12 @@ def lint(vid: str, root: Path = ROOT) -> list[str]:
             tl = build_timeline(script, Path(tmp), voice="estimate")
     except (ValueError, RuntimeError) as e:
         return [str(e)]
-    problems = craft.shot_problems(tl) + craft.camera_problems(tl) + [f"{p} (on the estimated voice)" for p in craft.picture_problems(tl)] + craft.mark_problems(tl) + craft.stage_problems(tl) + craft.device_problems(tl) + craft.second_beat_problems(tl) + craft.opening_problems(tl) + craft.floating_mark_problems(tl) + craft.one_stage_problems(tl) + craft.chapter_problems(tl)
+    problems = craft.shot_problems(tl) + craft.camera_problems(tl) + [f"{p} (on the estimated voice)" for p in craft.picture_problems(tl)] + craft.mark_problems(tl) + craft.stage_problems(tl) + craft.device_problems(tl) + craft.second_beat_problems(tl) + craft.opening_problems(tl) + craft.lived_problems(tl) + craft.lived_code_problems(tl) + craft.floating_mark_problems(tl) + craft.one_stage_problems(tl) + craft.chapter_problems(tl)
 
     def _tl(e: dict) -> dict:
         f = cpath(root, "videos") / e["id"] / "timeline.json"
         return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {"beats": []}
+    problems += storyboard_gate(vid, root)   # the room first (owner, 2026-12-29): six scored panels before any beat is coded
     problems += craft.prop_problems(tl, [(e["id"], _tl(e)) for e in earlier[-craft.PROP_WINDOW:]])
     problems += story.timeline_problems(script, tl, [_read_script(e["id"], root) for e in earlier[-10:]])
     problems += images.script_problems(script, vid, root)
@@ -1250,7 +1277,7 @@ def render(vid: str, preview: bool = False, root: Path = ROOT, force: bool = Fal
         # a format's own length (formats.json `length`); a setup channel's sample may set its own
         settings = length_settings(settings, script, root)
         # the things the video is about are built well and approved before any beat is drawn (owner, 2026-12-22)
-        if bad := unapproved_models(vid, root):
+        if bad := unapproved_models(vid, root) or storyboard_gate(vid, root):
             log_step(vid, "render", False, bad, root, started)
             return bad
         earlier = [e for e in history.of_format(history.load(root), plan_format(script)) if e["id"] != vid]
@@ -1368,7 +1395,7 @@ def ship(vid: str, commit: bool = False, release: bool = False, root: Path = ROO
         blockers.append("the script or plan changed after QA passed: render the stills, QA them, then render the video again")
     if (above := animation.must_beat(vid, root)) is not None:   # never below the owner's bar (2026-12-22)
         blockers += animation.problems(vid, root) or [x for x in [animation.below(animation.load(vid, root) or {}, above, root)] if x]
-    blockers += unapproved_models(vid, root)
+    blockers += unapproved_models(vid, root) + storyboard_gate(vid, root)
     if not (d / "video.mp4").is_file():
         blockers.append("video.mp4 is missing (render without --preview)")
     if (d / "manifest.json").is_file():
@@ -1647,7 +1674,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("state")
     p.add_argument("--format", choices=("short", "long"), default="short")
     p.add_argument("--day", action="store_true", help="count the day's Shorts, not this run's (the spare and trend runs)")
-    for name in ("check-plan", "number-check", "figures", "lint", "voice"):
+    for name in ("check-plan", "number-check", "figures", "lint", "voice", "storyboard"):
         sub.add_parser(name).add_argument("id")
     p = sub.add_parser("record")
     p.add_argument("id")
@@ -1734,6 +1761,12 @@ def _run(a: argparse.Namespace) -> int:
         if a.cmd == "record":
             record(a.id, a.agent, a.passed, a.note)
             print(f"recorded {a.agent}: {'passed' if a.passed else 'failed'}")
+            return 0
+        if a.cmd == "storyboard":
+            if bad := record_storyboard(a.id):
+                print("storyboard not passed:\n- " + "\n- ".join(bad))
+                return 1
+            print(f"recorded storyboard: passed ({storyboard.note(storyboard.load(a.id))})")
             return 0
         if a.cmd == "strips":
             strips(a.id, [b.strip() for b in a.beats.split(",") if b.strip()] if a.beats else None, a.fps)

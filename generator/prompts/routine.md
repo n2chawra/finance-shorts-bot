@@ -102,6 +102,7 @@ is 2 or more, the run keeps **two videos in work**, never more:
    too, so the two can never be the same format in a row, the same category or the same look. Never plan video 2
    before video 1's `check-plan` printed `ok`.
 3. **From then on, fill every wait.** Spawn every subagent (story agent, hook judge, story editor, fact reviewer,
+   storyboard reviewer,
    model builders and reviewer, animator, QA) **in the background** and start voice, stills and renders with
    `nohup … &`. While one video waits, do the other's next step. When both wait, check the logs; don't sit idle on
    one video's subagent while the other has a step you can do.
@@ -290,6 +291,27 @@ their places or pictures). The render checks every
 file (imports, no figure typed into code, every directed beat's file present, no randomness or
 clocks, `tsc`). Ship commits the folder with the video.
 
+## 3b-1. Storyboard: six panels before any beat is coded (a channel whose `channel.json` has `lived`; owner, 2026-12-29)
+
+How Your House Works kept 96 to 99% of its viewers at 3 s and 39 to 55% at 10 s: frame 0 was already inside a wall
+and the picture stayed there. On such a channel, once the beats have their params (place, `view`, camera, moments)
+and **before any beat file is written**:
+
+1. Write `channels/<channel>/videos/<id>/storyboard.json`: six panels, `at` `"0s"`, `"3s"`, `"6s"`, `"10s"`, `"harm"`,
+   `"payoff"`, each `{"at", "shows", "view", "changed"}`: what is on screen in one sentence, the beat's `view`
+   (`lived`, `cut`, `under`, `part`), what changed since the panel before (empty on the first). The 0 s panel is `lived`.
+2. Spawn one subagent with fresh context. Give it only the video id, the channel and the instruction to read
+   `generator/prompts/storyboard_reviewer.md` and follow it. Never the script, the plan or your reasons. It answers what
+   it recognises, what changed and what it wants to see next, scores each panel 1 to 10 and writes `scores`, `answers`,
+   `mean`, `rounds` and `passed` into the file.
+3. Not passed (mean under 7, or a panel under 6): change the beats' params and the panels it named, and ask the
+   **same** subagent again. Three rounds at most.
+4. `python -m generator.run storyboard <id> --channel <channel>` checks the file and records the step. From the
+   channel's `lived.since`, lint and the render refuse a Short without it. Still short after the third round: the video
+   fails ("If the video cannot be made to pass", reason "storyboard"), its topic returns to the feed, and the run goes on.
+
+The voice and the fact review run beside this as before; in a two-video run it is one more wait to fill (1b).
+
 ## 3c. Kit gaps: grow the kit, never drop the video (owner, 2026-11-22)
 
 Owner, after a run failed all three Shorts because the channel's kit had no piece for what the topic showed: "fix it
@@ -443,7 +465,8 @@ themselves, so do not try `gh release` or the `--release` flag.
   a later run cannot recover it.
 ### If the video cannot be made to pass
 
-After the limits above are used up (three plan attempts, two rewrites, three story-editor rounds under 7, five QA
+After the limits above are used up (three plan attempts, two rewrites, three story-editor rounds under 7, three
+storyboard rounds, five QA
 rounds / re-renders), first
 undo any template repair that did not lead to a pass (`git checkout -- renderer`), then:
 

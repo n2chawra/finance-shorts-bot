@@ -26,7 +26,7 @@ from generator.channels import cpath
 from renderer import advice
 from renderer.engine.mux import find_ffmpeg
 from renderer.engine.preview import contact_sheet
-from renderer.craft import camera_problems, clause_problems, hold_problems, device_problems, frame_problems, mark_problems, one_stage_problems, floating_mark_problems, opening_problems, chapter_problems, picture_problems, second_beat_problems, shot_problems, stage_problems
+from renderer.craft import camera_problems, clause_problems, hold_problems, device_problems, frame_problems, mark_problems, one_stage_problems, floating_mark_problems, opening_problems, lived_problems, lived_code_problems, chapter_problems, picture_problems, second_beat_problems, shot_problems, stage_problems
 from renderer.gates import check_liveliness, layout_problems
 
 REMOTION = Path(__file__).resolve().parent.parent/"remotion"
@@ -626,7 +626,7 @@ def _timeline_craft(tl: dict) -> list[str]:
     """The craft gates that read only the timeline (renderer/craft.py)."""
     return (sound_problems(tl) + shot_problems(tl) + camera_problems(tl) + hold_problems(tl) + picture_problems(tl)
             + clause_problems(tl) + mark_problems(tl) + stage_problems(tl) + device_problems(tl) + second_beat_problems(tl)
-            + opening_problems(tl) + floating_mark_problems(tl) + one_stage_problems(tl) + chapter_problems(tl))
+            + opening_problems(tl) + lived_problems(tl) + lived_code_problems(tl) + floating_mark_problems(tl) + one_stage_problems(tl) + chapter_problems(tl))
 
 
 def _stopped(report: dict, why: list[str], out: Path, drawn: str) -> dict:

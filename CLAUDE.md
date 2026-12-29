@@ -285,6 +285,15 @@ Facebook refuses viewers' country, age, gender and traffic source; `facebook-pro
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late; 3 h on a Page with two slots, so a new video never fills last evening's slot at night)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("19:00") fixes its video run, `reviewer: false` drops the reviewer.
 
+**Room first** (owner, 2026-12-29: "technical visualization rather than interestingly visual"; How Your House Works kept 96-99% at 3 s, 39-55% at 10 s).
+Frame 0 is the room, yard or street as people see it with the odd thing at human size; the wall opens on a word by 5 s (`"reveal": true`); every beat names
+`params.view` (`lived`, `cut`, `under`, `part`); from 10 s at least four places, each with its own light; the harm is in a `lived` beat, large, a person acting;
+no "?", stamps, floating arrows or gauges; soil only in `under` beats; scripts tell one night in one house, then why. Before any beat is coded a fresh reviewer
+scores six panels (`generator/prompts/storyboard_reviewer.md`, `generator/storyboard.py`, `python -m generator.run storyboard <id>`; mean 7, none under 6, 3 rounds).
+Gates (`renderer/craft.py` `lived_problems`) count from `channel.json` `lived.since` (20261230: the owner approved the look from the pilot stills); pieces in `remotion/src/flat/home/`, the rest of that kit is the
+improver's (`research/proposals.json`). A journey, not a lesson: four layers in turn (real world, hidden world, movement, close-up), never a line the picture can't show;
+topics from three pillars (hidden systems, everyday machines, the network that feeds the house).
+
 **The Why Atlas is closed** (owner, 2026-12-29): the channel, its data and its Facebook Page are deleted; its YouTube channel stays as it is. `dailyVideoTarget` 0
 still pauses a channel's Shorts (`generator/run.py`), and a long with 1,000+ Facebook plays is never killed by the long stop rule (`minFacebookPlays`).
 

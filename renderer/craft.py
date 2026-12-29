@@ -179,7 +179,7 @@ def shot_problems(tl: dict) -> list[str]:
         return out + _cut_problems(shots)
     rule, fresh = _opening_rule(), re.search(r"-(\d{8})-", str(tl.get("id") or ""))
     if rule and fmt == "short" and fresh and fresh.group(1) >= str(rule["since"]):
-        return out                       # one place that changes is the rule here (opening_problems), never "move elsewhere"
+        return out                       # the opening rule owns the places here (opening_problems; lived_problems counts them after 10 s), never "move elsewhere"
     sets = [x for b in shots for x in (places(b) if b["scene"] in ("directed", "doc") else [b["params"].get("set", "flat")] if b["scene"] == "shot" else [])]
     run = 1
     for a, b in zip(sets, sets[1:]):
@@ -830,8 +830,20 @@ def _opening_rule() -> dict:
     return r if isinstance(r, dict) and r.get("since") else {}
 
 
-def opening_problems(tl: dict, rule: dict | None = None) -> list[str]:
-    """A Short's first seconds stay in one place, the action starts early, and a consequence is shown."""
+def _flagged(beats: list[dict], flag: str, fps: float) -> list[float]:
+    """The seconds at which the video's moments marked `"<flag>": true` happen."""
+    return [(b.get("from", 0) + (b.get("events") or {})[m["at"]]) / fps for b in beats for m in (b.get("params") or {}).get("moments") or []
+            if isinstance(m, dict) and m.get(flag) is True and isinstance(m.get("at"), str) and m["at"] in (b.get("events") or {})]
+
+
+def _has_flag(b: dict, flag: str) -> bool:
+    return any(isinstance(m, dict) and m.get(flag) is True for m in (b.get("params") or {}).get("moments") or [])
+
+
+def opening_problems(tl: dict, rule: dict | None = None, lived: dict | None = None) -> list[str]:
+    """A Short's first seconds stay in one place, the action starts early, and a consequence is shown.
+    `lived` (the channel's "room first" rule, see lived_problems): on a Short it covers, the beat where the wall opens
+    may name the room and what is behind it, and cut in any way; the one `params.stage` still holds."""
     rule = _opening_rule() if rule is None else rule
     made = re.search(r"-(\d{8})-", str(tl.get("id") or ""))
     if not rule or tl.get("format", "short") != "short" or not made or made.group(1) < str(rule["since"]):
@@ -850,15 +862,20 @@ def opening_problems(tl: dict, rule: dict | None = None) -> list[str]:
     if len(names := list(dict.fromkeys(s for s in stage.values() if s))) > 1:
         out.append(f"the first {sec:g} s move between {len(names)} places ({', '.join(f'{i}: {s}' for i, s in stage.items() if s)}): "
                    f"stay in {names[0]!r}, the hook's, and let the camera push in or swing round it; show the other place later ({see})")
+    # the room first (lived_problems): the reveal opens the wall of the same stage, so the beat that holds it, and a beat
+    # whose view differs from the one before, is the same place seen another way: two names and any transition are fine
+    opens: set[str] = set()
+    if lived_on(tl, lived):
+        opens = {b["id"] for a, b in zip([None, *first], first)
+                 if _has_flag(b, "reveal") or (a is not None and _view(a) in VIEWS and _view(b) in VIEWS and _view(a) != _view(b))}
     # frame 0's flash-forward ("flash: ...") is a look ahead, not a second place
-    if cuts := [b["id"] for b in first if len([p for p in places(b) if not p.startswith("flash")]) > 1]:
+    if cuts := [b["id"] for b in first if len([p for p in places(b) if not p.startswith("flash")]) > (2 if b["id"] in opens else 1)]:
         out.append(f"{', '.join(cuts)}: `params.place` lists several places; a beat in the first {sec:g} s stays in one ({see})")
-    if jumps := [f"{b['id']} ({b['transition']})" for b in first[1:] if b.get("transition") in OPENING_JUMPS]:
+    if jumps := [f"{b['id']} ({b['transition']})" for b in first[1:] if b.get("transition") in OPENING_JUMPS and b["id"] not in opens]:
         out.append(f"{', '.join(jumps)}: no jump inside the first {sec:g} s: use \"match\", the camera carrying on in the same place")
 
     def flagged(flag: str) -> list[float]:
-        return [(b.get("from", 0) + (b.get("events") or {})[m["at"]]) / fps for b in beats for m in (b.get("params") or {}).get("moments") or []
-                if isinstance(m, dict) and m.get(flag) is True and isinstance(m.get("at"), str) and m["at"] in (b.get("events") or {})]
+        return _flagged(beats, flag, fps)
     acts = flagged("acts")
     if not acts or min(acts) > act_by + OPENING_SLACK:
         got = f"it starts at {min(acts):.1f} s" if acts else "no moment is marked"
@@ -895,6 +912,147 @@ def floating_mark_problems(tl: dict, rule: dict | None = None, folder: Path | No
     hit = sorted(f.name for f in folder.glob("*.tsx") if FLOATING_MARK.search(f.read_text(encoding="utf-8"))) if folder.is_dir() else []
     return [f"{', '.join(hit)}: a floating \"?\" is drawn over the scene; show the open question as the thing itself (the gap not closed, "
             f"the crack growing, the part still missing; the channel's prompts/director.md \"The question is the thing itself\")"] if hit else []
+
+
+# ---------------- the room first, then the wall opens (owner, 2026-12-29) ----------------
+# How Your House Works kept 96-99% of its viewers at 3 s and only 39-55% at 10 s. Its pictures were technical cutaways:
+# frame 0 already inside a wall, the same cavity for 10 of 13 beats, "?" badges, X stamps, floating arrows and gauges, a
+# strip of soil under every frame, the harm a small circle. A channel turns the rule on with `lived` in channel.json
+# ({"since": "YYYYMMDD", "revealBy", "placesAfter10", "noPieces", "underOnly"}); with `since` null or absent nothing
+# here runs. On its Shorts dated from `since`:
+#   - every directed beat names its `params.view`: "lived" (the room as people live in it), "cut" (the wall, floor or
+#     machine opened), "under" (below the ground) or "part" (one part, close). Beat 1 is "lived".
+#   - a moment marked `"reveal": true` (the wall opens) happens by `revealBy` seconds;
+#   - a beat that holds a `"harm": true` moment is "lived": the damage is shown in the room, where it costs something;
+#   - the beats starting after 10 s name at least `placesAfter10` different places, and the video uses three views;
+#   - the beat code draws none of `noPieces` (the kit's symbols; "?" is a question mark drawn as text), and the ground
+#     (`underOnly`) only in a component used by "under" beats alone.
+# The storyboard gate of the same rule is generator/storyboard.py.
+VIEWS = ("lived", "cut", "under", "part")
+LIVED_VIEWS = 3                 # different views a video uses
+LIVED_AFTER = 10.0              # seconds: from here on the picture keeps moving to new places
+LIVED_UNDER = ("Soil", "Underground")
+_TSX_COMMENTS = re.compile(r"/\*.*?\*/|(?<![:\"'`])//[^\n]*", re.S)
+_TOP_DECL = re.compile(r"^(?:export\s+)?(?:default\s+)?(?:const|function)\s+([A-Z]\w*)", re.M)
+
+
+def _lived_rule() -> dict:
+    try:
+        from generator import pack
+        r = pack.load().get("lived")
+    except Exception:
+        return {}
+    return r if isinstance(r, dict) and r.get("since") else {}
+
+
+def lived_on(tl: dict, rule: dict | None = None) -> bool:
+    """Whether the channel's "room first" rule covers this video: a Short dated on or after `lived.since`."""
+    rule = _lived_rule() if rule is None else rule
+    made = re.search(r"-(\d{8})-", str(tl.get("id") or ""))
+    return bool(rule and rule.get("since")) and tl.get("format", "short") == "short" and bool(made) and made.group(1) >= str(rule["since"])
+
+
+def _view(b: dict) -> str:
+    v = (b.get("params") or {}).get("view")
+    return v.strip().lower() if isinstance(v, str) else ""
+
+
+def lived_problems(tl: dict, rule: dict | None = None) -> list[str]:
+    """A Short opens in the lived room, the wall opens early, the harm is shown in the room and the places keep changing."""
+    rule = _lived_rule() if rule is None else rule
+    if not lived_on(tl, rule):
+        return []
+    fps = tl.get("fps", 30)
+    reveal_by, need = float(rule.get("revealBy", 5)), int(rule.get("placesAfter10", 4))
+    beats = [b for b in tl.get("beats") or [] if b.get("scene") in PLACED]
+    if not beats:
+        return []
+    see = "the channel's prompts/director.md \"The views\""
+    out: list[str] = []
+    if bad := [f"{b['id']} ({_view(b) or 'none'})" for b in beats if _view(b) not in VIEWS]:
+        out.append(f"{', '.join(bad)}: every beat names its `params.view`, one of {', '.join(VIEWS)}: the room as people live in it, "
+                   f"the wall cut open, under the ground, or one part close ({see})")
+    if _view(beats[0]) in VIEWS and _view(beats[0]) != "lived":
+        out.append(f"{beats[0]['id']} (beat 1) is view \"{_view(beats[0])}\": frame 0 is the room as people live in it (`\"view\": \"lived\"`), "
+                   f"with the odd thing happening in it; the wall opens after ({see})")
+    reveal = _flagged(beats, "reveal", fps)
+    if not reveal or min(reveal) > reveal_by + OPENING_SLACK:
+        got = f"it happens at {min(reveal):.1f} s" if reveal else "no moment is marked"
+        out.append(f"the wall must open by {reveal_by:g} s ({got}): mark the moment the room is cut open `\"reveal\": true`, and bring "
+                   f"it forward if it comes later ({see})")
+    harm = [b for b in beats if _has_flag(b, "harm")]
+    if harm and not any(_view(b) == "lived" for b in harm):
+        out.append(f"{', '.join(b['id'] for b in harm)}: the consequence is shown in view "
+                   f"{', '.join(sorted({_view(b) or 'none' for b in harm}))}: show the harm in the lived room (the ceiling stained, the floor "
+                   f"flooded, the bill on the table), a beat with `\"view\": \"lived\"` ({see})")
+    later = [b for b in beats if b.get("from", 0) / fps >= LIVED_AFTER - OPENING_SLACK]
+    seen = list(dict.fromkeys(p for b in later for p in places(b) if not p.startswith("flash")))
+    if later and len(seen) < need:
+        out.append(f"the beats after {LIVED_AFTER:g} s show {len(seen)} place{'s' if len(seen) != 1 else ''} ({', '.join(seen) or 'none named'}); at "
+                   f"least {need}: leave the one cavity (the room, the wall, the yard, under the floor, one part close), each beat's "
+                   f"`params.place` naming where it is ({see})")
+    views = sorted({_view(b) for b in beats if _view(b) in VIEWS})
+    if len(views) < LIVED_VIEWS:
+        out.append(f"the video uses {len(views)} view{'s' if len(views) != 1 else ''} ({', '.join(views) or 'none'}); at least {LIVED_VIEWS} of "
+                   f"{', '.join(VIEWS)} ({see})")
+    return out
+
+
+def _tags(code: str) -> set[str]:
+    return set(_JSX_TAG.findall(code))
+
+
+def lived_code_problems(tl: dict, rule: dict | None = None, folder: Path | None = None) -> list[str]:
+    """A Short's beat code draws none of the channel's banned symbols, and the ground only under an "under" beat."""
+    rule = _lived_rule() if rule is None else rule
+    if not lived_on(tl, rule):
+        return []
+    vid = str(tl.get("id") or "")
+    folder = folder or Path(__file__).resolve().parent.parent / "remotion" / "src" / "videos" / vid
+    if not folder.is_dir():
+        return []
+    see = "the channel's prompts/director.md \"The views\""
+    code = {f: _TSX_COMMENTS.sub("", f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*.tsx"))}
+    out: list[str] = []
+    banned = [p for p in rule.get("noPieces") or [] if isinstance(p, str) and p.strip()]
+    names = {p for p in banned if p != "?"}
+    hits = []
+    for f, text in code.items():
+        used = sorted(_tags(text) & names) + (["a drawn \"?\""] if "?" in banned and FLOATING_MARK.search(text) else [])
+        if used:
+            hits.append(f"{f.name} ({', '.join(used)})")
+    if hits:
+        out.append(f"{'; '.join(hits)}: this channel draws no question badge, stamp, floating arrow or gauge (channel.json "
+                   f"`lived.noPieces`). Show it as the thing itself: the stain spreading, the water moving, the needle of a real "
+                   f"meter that is in the house ({see})")
+    # the ground: a piece of this folder that draws it, directly or through another piece, counts as the ground too
+    under = {p for p in (rule.get("underOnly") or LIVED_UNDER) if isinstance(p, str)}
+    defs: dict[str, str] = {}
+    for text in code.values():
+        cuts = [(m.start(), m.group(1)) for m in _TOP_DECL.finditer(text)]
+        for (a, name), (b, _) in zip(cuts, [*cuts[1:], (len(text), "")]):
+            defs[name] = defs.get(name, "") + text[a:b]
+    comps = {str((b.get("params") or {}).get("component") or "") for b in tl.get("beats") or []}
+    ground = set(under)
+    grew = True
+    while grew:
+        grew = False
+        for name, text in defs.items():
+            if name not in ground and name not in comps and _tags(text) & ground:
+                ground.add(name)
+                grew = True
+    wrong: dict[str, list[str]] = {}
+    for b in tl.get("beats") or []:
+        comp = str((b.get("params") or {}).get("component") or "")
+        text = next((t for f, t in code.items() if f.stem == comp), None)
+        if b.get("scene") in PLACED and text is not None and _view(b) != "under" and (used := sorted(_tags(text) & ground)):
+            wrong.setdefault(f"{comp}.tsx ({', '.join(used)})", []).append(f"{b['id']}: {_view(b) or 'no view'}")
+    if wrong:
+        listed = "; ".join(k + " in " + ", ".join(v) for k, v in wrong.items())
+        out.append(f"{listed}: the ground ({', '.join(sorted(under))}) is drawn "
+                   f"only in a beat whose view is \"under\"; a room or a cut wall ends at its floor, so draw those from a piece without "
+                   f"the soil ({see})")
+    return out
 
 
 # ---------------- one stage behind thin wrappers (owner, 2026-12-14) ----------------
