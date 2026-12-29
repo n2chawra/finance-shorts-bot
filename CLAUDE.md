@@ -154,8 +154,7 @@ next run. Two earlier channels were removed this way on 2026-11-23, and Naksha B
   The topic score, topic fit, the editor's ranking, early stop and research read this result
   (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views,
   `topics.shownOnly` drops not-shown Shorts from that too (Kaise Chalta Hai).
-- **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: Kaise Chalta Hai, How Tech Works,
-  Body Opened Up). These Pages are judged on Facebook alone against fixed bars (stuck under 1,000 plays, moving, breakout from
+- **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: Kaise Chalta Hai, How Tech Works). These Pages are judged on Facebook alone against fixed bars (stuck under 1,000 plays, moving, breakout from
   5,000; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
   ones normal. Topics carry a **kind** ("huge structure against nature", `research/topic-kinds.json`): 3 stuck in a row rest a kind 30 days,
   then one try. Of 14 Shorts 8 come from proven kinds, 4 are relatives of a Reel that passed, 2 are new bets; under 10 judged
@@ -221,7 +220,7 @@ move to a VPS with BullMQ/Redis if free tiers get in the way.
 **Routine times** follow the Pro plan's 5-hour usage windows (IST; `workers/lib/schedule.ts`): window A
 23:00–04:00 holds non-critical work (auditor 23:00, research); the main video run at 04:07 opens window
 B, followed by improver 06:17 and dashboard 07:37; the spare video run at 09:07 opens window C. **Owner's start times since 2026-12-26** (every Short ready by 09:00;
-the routines at claude.ai are the truth): Body Opened Up 19:00, How Tech 20:00, Kaise Chalta Hai 21:45, How Your House Works 01:30 (since 2026-12-28); auditor
+the routines at claude.ai are the truth): How Tech 20:00, Kaise Chalta Hai 21:45, How Your House Works 01:30 (since 2026-12-28); auditor
 21:02, improver 21:15, dashboard 22:00. Never move a Shorts run into the morning or afternoon (owner, 2026-12-28). A channel's video run starts its lead before every Short slot it
 feeds (2 h; 6 h for a 3D channel): How Tech uploads at 03:37 and 07:37 (US evening, owner 2026-12-03), so its run is
 at 20:00. A new
@@ -282,7 +281,7 @@ US Pacific day (`FacebookPageDay`, 90 days back on the first reading), where its
 reading with a week-earlier count; none under about 100 followers) and each Reel's views by followers and by others (`workers/lib/facebook-page.ts`).
 Facebook refuses viewers' country, age, gender and traffic source; `facebook-probe.yml` with `audience` ticked asks again.
 
-**Facebook-only channel** (owner, 2026-12-24; `body-opened-up`, 2 Shorts a day since 2026-12-28, 07:00 and 20:00 IST, and `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day): `Channel.settings.facebookOnly` true. It launches from any setup
+**Facebook-only channel** (owner, 2026-12-24; `how-your-house-works` since 2026-12-26: American houses cut open, flat 2D, 2 Shorts a day; Body Opened Up, the first one, was deleted 2026-12-29): `Channel.settings.facebookOnly` true. It launches from any setup
 stage without samples or YouTube, YouTube jobs skip it, `workers/facebook.ts` posts its queue at its Page's times (up to 13 h late; 3 h on a Page with two slots, so a new video never fills last evening's slot at night)
 and marks the video `published`, and its results are Facebook's alone. `videoRunTime` ("19:00") fixes its video run, `reviewer: false` drops the reviewer.
 

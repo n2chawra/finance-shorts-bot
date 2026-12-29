@@ -158,8 +158,3 @@ def test_without_a_floor_rounds_never_end_it(strict: Path) -> None:
     data = json.loads((d / "models.json").read_text())
     (d / "models.json").write_text(json.dumps({**data, "rounds": 40}))
     assert "no limit on rounds" in " ".join(models.problems(NEW, strict))
-
-
-def test_body_opened_up_never_loses_the_day() -> None:
-    m = pack.load("body-opened-up")["models"]
-    assert (m["above"], m["rounds"], m["floor"]) == (7, 4, 6)

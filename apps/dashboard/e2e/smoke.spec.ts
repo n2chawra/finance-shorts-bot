@@ -641,7 +641,7 @@ test("video page names the channel's own YouTube category, not always Education"
   // each channel's pack names its category: How Tech Works uploads in 28 Science & Technology, the hint once said Education for all
   const tech = await (await page.request.get("/api/channels/how-tech-and-ai-actually-work-chips-ai-p/pack")).json();
   expect(tech.categoryName).toBe("Science & Technology");
-  const body = await (await page.request.get("/api/channels/body-opened-up/pack")).json();
+  const body = await (await page.request.get("/api/channels/how-your-house-works/pack")).json();
   expect(body.categoryName).toBe("Education");
   await page.goto("/videos/v030");
   await page.getByRole("tab", { name: "YouTube details" }).click();

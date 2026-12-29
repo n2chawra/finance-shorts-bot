@@ -53,8 +53,7 @@ card (made before 2026-12-24) is judged the same way from its title and hook. Re
 it is what this channel's viewers have already told you. If either command is missing or fails, say so in the report
 and judge from `channels/<channel>/metrics/videos.json` (`views48h`) alone tonight.
 
-**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches,
-Body Opened Up) Facebook alone decides, against fixed bars: `flop` = stuck under 1,000 plays, `normal` = 1,000 to 5,000,
+**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches) Facebook alone decides, against fixed bars: `flop` = stuck under 1,000 plays, `normal` = 1,000 to 5,000,
 `hit` = above. Read `python -m generator.reeljudge show --channel <channel>` too: each Reel's cause and how each **kind of
 topic** does. A lesson on a stuck Reel whose cause is `opening` (viewers gone within 10 s) says what its first seconds lacked.
 
