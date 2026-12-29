@@ -114,6 +114,14 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
 
 `<Actor x={880} y={1570} s={250} pose="skid" p={skid} t={f} dir={-1} face="shock" />`
 
+### `sump.tsx`
+| Piece | What it does |
+|---|---|
+| `SumpCorner` | a basement corner as lived, night or day: block walls, a high window with rain (`rain`), water heater, shelves of boxes, wall clock (`hours`), bare bulb, the white discharge pipe up the wall with its check valve to the rim joist (`flow`), the round lid in the floor (`lid` rocks, `well` water round its rim, `hit` jolts and splashes it), `flood` water over the floor, `peel` the floor round the lid peels back on `SumpPit` (`pit` its props) |
+| `SumpPit` | the pit in section under the lid: ribbed liner with holes, the drain tile pouring in (`inflow`), the water (`level`), the pump (`pump` running, `dead`), the float on its arm (`float`) tipping the switch (`click`), the discharge pipe, `size` text on the rim, `hit` the water slaps up and the float jolts |
+| `SumpLight` | `night`, `lamp`, `window`, `open` (= the peel), `beam` (a flashlight's glow) |
+| `S` / `sumpGeo`, `sumpOpen(k)`, `sumpWaterY(level)` | the points a beat needs and the peel's hole |
+
 ### Rooms coded but never drawn in a still (check them before a video uses them)
 `bathroom.tsx` (`Bathroom`, `BathWall`, `BathroomLight`, `B`, `bathroomOpen`), `basement.tsx` (`Basement`,
 `BasementUnder`, `BasementLight`, `M`, `basementOpen`, `floodLine`, `floodAt`), `yard.tsx` (`BackYard`, `YardUnder`,
