@@ -753,7 +753,7 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
   });
   // only the geography channel had its own times; the other five read "not for this channel" for their own research (2026-12-07)
   for (const [slug, times] of [
-    ["kaise-chalta-hai", [["Research", "01:52"], ["Reviewer", "22:07"]]],
+    ["kaise-chalta-hai", [["Research", "01:52"]]],
     ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"], ["Scout", "10:07"], ["Studio", "08:50"]]],
   ] as const) {
     current = slug;
@@ -763,6 +763,10 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
       await expect(card).toContainText(time, { timeout: 30_000 });
       await expect(card).not.toContainText(/not for this channel/i);
     }
+    // no channel has a reviewer routine since 22 Dec (routines read 29 Dec): never an old start time on its card
+    const reviewer = page.locator(".panel").filter({ has: page.getByText("Reviewer", { exact: true }) }).first();
+    await expect(reviewer).toContainText(/not for this channel/i);
+    await expect(reviewer).not.toContainText("22:07");
   }
 });
 
