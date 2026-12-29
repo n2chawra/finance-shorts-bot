@@ -170,6 +170,22 @@ const sheenTex = () => canvasTexture("ts-sheen", 512, 512, (g) => {
   }
 });
 
+/** the petrol patch's face: warm amber with darker soaked streaks and only a faint rainbow film at its heart */
+const amberSheenTex = () => canvasTexture("ts-sheen-amber", 512, 512, (g) => {
+  const gr = g.createRadialGradient(256, 256, 20, 256, 256, 256);
+  gr.addColorStop(0, "#c98a32"); gr.addColorStop(0.7, "#a86a20"); gr.addColorStop(1, "#7a4a16");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  const cols = ["rgba(255,214,120,0.35)", "rgba(120,70,20,0.35)", "rgba(255,190,90,0.3)", "rgba(150,110,170,0.12)"];
+  g.lineWidth = 8;
+  for (let i = 0; i < 34; i++) {
+    g.strokeStyle = cols[i % cols.length]!;
+    g.beginPath();
+    const cx = 256 + (r("sa", i) - 0.5) * 260, cy = 256 + (r("sa2", i) - 0.5) * 260, rad = 18 + r("sa3", i) * 130;
+    g.ellipse(cx, cy, rad, rad * (0.5 + r("sa4", i) * 0.5), r("sa5", i) * 3, 0, TAU * (0.4 + r("sa6", i) * 0.6));
+    g.stroke();
+  }
+});
+
 // ---- the street -----------------------------------------------------------------------------------------------------------
 
 /** a concrete electric pole with a crossarm, insulators and a few sagging wires along the street */
@@ -481,18 +497,18 @@ export const Glow: React.FC<{ at: V3; s: number | [number, number]; color: strin
   if (o <= 0.005) return null;
   const [w, h] = typeof s === "number" ? [s, s] : s;
   return (
-    <sprite position={at} scale={[w, h, 1]}>
+    <sprite position={at} scale={[w, h, 1]} renderOrder={6}>
       <spriteMaterial map={glowTexture()} color={color} transparent depthWrite={false} opacity={Math.min(1, o)} blending={normal ? THREE.NormalBlending : THREE.AdditiveBlending} toneMapped={false} />
     </sprite>
   );
 };
 /** a soft, non-glowing haze sprite (dust, smoke, vapour) */
-export const Soft: React.FC<{ at: V3; s: number | [number, number]; color: string; o: number; rot?: number }> = ({ at, s, color, o, rot = 0 }) => {
+export const Soft: React.FC<{ at: V3; s: number | [number, number]; color: string; o: number; rot?: number; order?: number; over?: boolean }> = ({ at, s, color, o, rot = 0, order = 0, over = false }) => {
   if (o <= 0.004) return null;
   const [w, h] = typeof s === "number" ? [s, s] : s;
   return (
-    <sprite position={at} scale={[w, h, 1]}>
-      <spriteMaterial map={glowTexture()} color={color} transparent depthWrite={false} opacity={Math.min(1, o)} rotation={rot} />
+    <sprite position={at} scale={[w, h, 1]} renderOrder={order}>
+      <spriteMaterial map={glowTexture()} color={color} transparent depthWrite={false} depthTest={!over} opacity={Math.min(1, o)} rotation={rot} />
     </sprite>
   );
 };
@@ -509,17 +525,18 @@ export const DustMotes: React.FC<{ at: V3; r: number; t: number; n?: number; see
 );
 
 /** a tiny spark: a white-hot point and a few bright bits flying out from `hit` (frames) for `len` frames */
-export const Spark: React.FC<{ at: V3; f: number; hit: number; len?: number; s?: number; seed?: string }> = ({ at, f, hit, len = 10, s = 1, seed = "sp" }) => {
+export const Spark: React.FC<{ at: V3; f: number; hit: number; len?: number; s?: number; seed?: string; solid?: boolean }> = ({ at, f, hit, len = 10, s = 1, seed = "sp", solid = false }) => {
   if (f < hit || f > hit + len) return null;
   const u = (f - hit) / len;
+  // `solid`: drawn in plain orange over a pale background (additive light vanishes on cream or white)
   return (
     <group>
-      <Glow at={at} s={0.06 * s * (1 - u)} color="#fff6d0" o={1 - u} />
+      <Glow at={at} s={0.06 * s * (1 - u)} color={solid ? "#ff7a12" : "#fff6d0"} o={1 - u} normal={solid} />
       <Glow at={at} s={0.16 * s * (1 - u)} color="#ffb04a" o={0.7 * (1 - u)} />
       {Array.from({ length: 7 }, (_, i) => {
         const a = random(`${seed}a${i}`) * TAU, e = random(`${seed}e${i}`) * 0.8;
         const d = 0.08 * s * u * (0.6 + random(`${seed}d${i}`));
-        return <Glow key={i} at={[at[0] + Math.cos(a) * d, at[1] + Math.sin(e) * d - 0.04 * u * u, at[2] + Math.sin(a) * d]} s={0.012 * s} color="#ffd27a" o={1 - u} />;
+        return <Glow key={i} at={[at[0] + Math.cos(a) * d, at[1] + Math.sin(e) * d - 0.04 * u * u, at[2] + Math.sin(a) * d]} s={0.012 * s * (solid ? 1.6 : 1)} color={solid ? "#e8560c" : "#ffd27a"} o={1 - u} normal={solid} />;
       })}
     </group>
   );
@@ -646,7 +663,9 @@ export const Puddle: React.FC<{ at: V3; r: number; t: number; seed?: string; str
     return new THREE.ShapeGeometry(sh, 2);
   }, [seed, stretch[0], stretch[1]]);
   const sheen = useMemo(() => {
-    const m = new THREE.MeshPhysicalMaterial({ map: sheenTex(), color: "#ffffff", roughness: 0.04, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.88, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    // amber petrol on dust (2026-12-28: a mirror-clear coat reflected the noon sky and read as blue water): an amber body
+    // that glows a little from inside, a soft satin coat and almost no environment reflection
+    const m = new THREE.MeshPhysicalMaterial({ map: amberSheenTex(), color: "#f0b54a", emissive: "#7a4608", emissiveIntensity: 0.55, roughness: 0.32, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.08, transparent: true, opacity: 0.86, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     return m;
   }, []);
   if (rad < 0.005) return null;
@@ -655,14 +674,14 @@ export const Puddle: React.FC<{ at: V3; r: number; t: number; seed?: string; str
     <group position={[at[0], (at[1] ?? 0) + 0.003, at[2]]} rotation-x={-Math.PI / 2}>
       <mesh geometry={geo} scale={[rad, rad, 1]} material={sheen} renderOrder={2} />
       {/* a darker wet rim where it soaks into the dust */}
-      <mesh geometry={geo} scale={[rad * 1.07, rad * 1.07, 1]} position={[0, 0, -0.001]} material={mat("ts-wetrim", () => new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0.22, depthWrite: false }))} renderOrder={1} />
+      <mesh geometry={geo} scale={[rad * 1.07, rad * 1.07, 1]} position={[0, 0, -0.001]} material={mat("ts-wetrim", () => new THREE.MeshBasicMaterial({ color: "#3a2208", transparent: true, opacity: 0.3, depthWrite: false }))} renderOrder={1} />
     </group>
   );
 };
 
 /** vapour rising off a puddle into the open air: faint wavering haze columns that drift with the breeze (`t` frames, `k`
  * 0..1 how much, `r` the puddle's radius); `reach` leans the haze toward a point (the vapour finding the air) */
-export const Shimmer: React.FC<{ at: V3; r: number; t: number; k: number; reach?: V3 | null; seed?: string; n?: number }> = ({ at, r: rad, t, k, reach = null, seed = "sm", n = 26 }) => {
+export const Shimmer: React.FC<{ at: V3; r: number; t: number; k: number; reach?: V3 | null; seed?: string; n?: number; o?: number; tint?: string }> = ({ at, r: rad, t, k, reach = null, seed = "sm", n = 26, o: o0 = 0.16, tint }) => {
   if (k < 0.02) return null;
   return (
     <group>
@@ -673,7 +692,7 @@ export const Shimmer: React.FC<{ at: V3; r: number; t: number; k: number; reach?
         if (reach) p = mixV(p, [reach[0], reach[1] * u, reach[2]], 0.6 * u);
         p = [p[0] + Math.sin(t * 0.08 + i * 1.7) * 0.03, p[1], p[2] + Math.cos(t * 0.07 + i) * 0.02];
         const s = (0.12 + 0.25 * u) * (0.6 + rad);
-        return <Soft key={i} at={p} s={[s * 0.6, s]} color={i % 3 ? "#d8d2e6" : "#cfd8c8"} o={0.16 * k * Math.sin(Math.PI * u)} rot={Math.sin(t * 0.05 + i) * 0.3} />;
+        return <Soft key={i} at={p} s={[s * 0.6, s]} color={tint ?? (i % 3 ? "#d8d2e6" : "#cfd8c8")} o={o0 * k * Math.sin(Math.PI * u)} rot={Math.sin(t * 0.05 + i) * 0.3} />;
       })}
     </group>
   );
@@ -687,7 +706,7 @@ const inBox = (b: Box, u: V3): V3 => [lerp(b[0][0], b[1][0], u[0]), lerp(b[0][1]
 
 /** the rich petrol vapour filling `box`: soft swirling haze puffs (pale amber-grey), `k` 0..1 how dense, `rise` 0..1 how far
  * up from the bottom it has risen (it swirls up off the liquid), `t` frames */
-export const Vapour: React.FC<{ box: Box; k: number; rise?: number; t: number; n?: number; seed?: string; tint?: string; f?: number; hit?: number }> = ({ box, k: k0, rise = 1, t, n = 40, seed = "vp", tint = "#e8d6a8", f = 0, hit = -99 }) => {
+export const Vapour: React.FC<{ box: Box; k: number; rise?: number; t: number; n?: number; seed?: string; tint?: string; f?: number; hit?: number; o?: number; puff?: boolean }> = ({ box, k: k0, rise = 1, t, n = 40, seed = "vp", tint = "#e8d6a8", f = 0, hit = -99, o: o0 = 0.2, puff = false }) => {
   // `hit` (a frame, read against `f`): the haze swells and thickens for a moment on its word
   const k = k0 * (1 + 0.5 * kick(f, hit, 16));
   if (k < 0.01) return null;
@@ -700,7 +719,9 @@ export const Vapour: React.FC<{ box: Box; k: number; rise?: number; t: number; n
         const uz = random(`${seed}z${i}`);
         const p = inBox(box, [Math.abs(ux), uy, uz]);
         const s = size * (0.5 + random(`${seed}s${i}`) * 0.7);
-        return <Soft key={i} at={p} s={[s * 1.3, s * 0.8]} color={i % 4 ? tint : "#d9c48e"} o={0.2 * k * (0.6 + 0.4 * Math.sin(t * 0.05 + i))} rot={t * 0.004 * (i % 2 ? 1 : -1) + i} />;
+        // `puff`: firm billowing puffs (the soft glow sprites stayed too faint on the pale cut face)
+        if (puff) return <Puff key={i} at={p} s={s * 1.1} color={i % 4 ? tint : "#b89848"} o={o0 * k * (0.5 + 0.3 * Math.sin(t * 0.05 + i))} rot={t * 0.004 * (i % 2 ? 1 : -1) + i} />;
+        return <Soft key={i} at={p} s={[s * 1.3, s * 0.8]} color={i % 4 ? tint : "#d9c48e"} o={o0 * k * (0.6 + 0.4 * Math.sin(t * 0.05 + i))} rot={t * 0.004 * (i % 2 ? 1 : -1) + i} order={5} />;
       })}
     </group>
   );
@@ -708,12 +729,15 @@ export const Vapour: React.FC<{ box: Box; k: number; rise?: number; t: number; n
 
 /** the few specks of air inside the tank: small pale-blue beads drifting in `box`; `n` how many, `k` 0..1 shown, `squeeze`
  * 0..1 pushes them out to the walls (thick vapour leaves them no room), `toward` gathers them into a pocket at a point */
-export const AirSpecks: React.FC<{ box: Box; n: number; k: number; t: number; squeeze?: number; toward?: V3 | null; gather?: number; seed?: string; s?: number }> = ({
-  box, n, k, t, squeeze = 0, toward = null, gather = 0, seed = "as", s = 1,
+export const AirSpecks: React.FC<{ box: Box; n: number; k: number; t: number; squeeze?: number; toward?: V3 | null; gather?: number; seed?: string; s?: number; front?: boolean }> = ({
+  box, n, k, t, squeeze = 0, toward = null, gather = 0, seed = "as", s = 1, front = false,
 }) => {
   if (k < 0.01) return null;
   const c: V3 = mixV(box[0], box[1], 0.5);
-  const m = mat("ts-air", () => new THREE.MeshStandardMaterial({ color: "#bfe3ff", emissive: "#7cc4ff", emissiveIntensity: 0.9, roughness: 0.3, transparent: true, opacity: 0.95 }));
+  // `front`: drawn over the cut tank's section (seen through the cut, never hidden by its haze or caps)
+  const m = front
+    ? mat("ts-air-front", () => new THREE.MeshStandardMaterial({ color: "#bfe3ff", emissive: "#5fb2ff", emissiveIntensity: 1.3, roughness: 0.3, transparent: true, opacity: 0.95, depthTest: false }))
+    : mat("ts-air", () => new THREE.MeshStandardMaterial({ color: "#bfe3ff", emissive: "#7cc4ff", emissiveIntensity: 0.9, roughness: 0.3, transparent: true, opacity: 0.95 }));
   return (
     <group>
       {Array.from({ length: n }, (_, i) => {
@@ -734,7 +758,7 @@ export const AirSpecks: React.FC<{ box: Box; n: number; k: number; t: number; sq
           p = mixV(p, [toward[0] + Math.cos(a + t * 0.08) * d, toward[1] + Math.sin(a * 2 + t * 0.06) * d * 0.6, toward[2] + Math.sin(a + t * 0.08) * d], smooth(0, 1, gather));
         }
         const sz = 0.0045 * s * (0.7 + 0.6 * random(`${seed}s${i}`)) * clamp01(k * 1.5);
-        return <mesh key={i} position={p} scale={sz} material={m}><sphereGeometry args={[1, 10, 8]} /></mesh>;
+        return <mesh key={i} position={p} scale={sz} material={m} renderOrder={6}><sphereGeometry args={[1, 10, 8]} /></mesh>;
       })}
     </group>
   );
@@ -742,7 +766,7 @@ export const AirSpecks: React.FC<{ box: Box; n: number; k: number; t: number; sq
 
 /** a pocket where vapour and air swirl together at `at` (radius `r`): amber and blue wisps circling each other; `k` 0..1
  * shown, `lit` 0..1 the mix glows with the pale blue of a lean flame front (only where the mix is right) */
-export const MixPocket: React.FC<{ at: V3; r: number; k: number; lit?: number; t: number; seed?: string }> = ({ at, r: rad, k, lit = 0, t, seed = "mp" }) => {
+export const MixPocket: React.FC<{ at: V3; r: number; k: number; lit?: number; t: number; seed?: string; front?: boolean }> = ({ at, r: rad, k, lit = 0, t, seed = "mp", front = false }) => {
   if (k < 0.01) return null;
   return (
     <group>
@@ -750,10 +774,16 @@ export const MixPocket: React.FC<{ at: V3; r: number; k: number; lit?: number; t
         const a = (i / 14) * TAU + t * 0.07 * (i % 2 ? 1 : -1.3);
         const d = rad * (0.3 + 0.6 * random(`${seed}d${i}`));
         const p: V3 = [at[0] + Math.cos(a) * d, at[1] + Math.sin(a * 2) * d * 0.35, at[2] + Math.sin(a) * d * 0.6];
-        return <Soft key={i} at={p} s={rad * 0.7} color={i % 2 ? "#e6cf96" : "#bfe0ff"} o={0.32 * k} rot={a} />;
+        return <Soft key={i} at={p} s={rad * 0.7} color={i % 2 ? "#e6cf96" : "#bfe0ff"} o={(front ? 0.55 : 0.32) * k} rot={a} order={6} over={front} />;
       })}
       {lit > 0.01 && (
         <group>
+          {/* (2026-12-28: a solid blue body under the additive glow: additive blue alone vanished on the cream haze) */}
+          <Glow at={at} s={rad * 2.2 * (0.85 + 0.15 * Math.sin(t * 0.6))} color="#2a63d8" o={0.75 * lit} normal />
+          {/* the lean blue flame's body as a soft shell (a sprite alone did not read on the cream haze) */}
+          <mesh position={at} scale={[rad * 1.15, rad * 0.8, rad * 0.5]} renderOrder={7} material={mat("ts-blueflame", () => new THREE.MeshBasicMaterial({ color: "#1d55f0", transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }))}>
+            <sphereGeometry args={[1, 20, 14]} />
+          </mesh>
           <Glow at={at} s={rad * 2.4 * (0.8 + 0.2 * Math.sin(t * 0.6))} color="#4f8dff" o={0.85 * lit} />
           <Glow at={at} s={rad * 1.2} color="#b8d4ff" o={0.7 * lit} />
           <pointLight position={at} intensity={0.25 * lit} distance={rad * 6} decay={2} color="#6aa0ff" />
@@ -816,7 +846,7 @@ export const BurnGauge: React.FC<{ at: V3; h: number; ry?: number; low: string; 
   return (
     <group position={at} rotation-y={ry} scale={s}>
       <mesh position={[0, -h / 2 + (h * kk) / 2, -0.002]} material={std("ts-gback", "#2a2c2f", 0.5, 0.4)}><boxGeometry args={[w * 1.05, h * kk * 1.02, 0.004]} /></mesh>
-      <group position={[0, -h / 2 + (h * kk) / 2, 0]} scale={[1, kk, 1]}>
+      <group position={[0, -h / 2 + (h * kk) / 2, 0.0015]} scale={[1, kk, 1]}>
         <mesh material={face}><planeGeometry args={[w, h]} /></mesh>
       </group>
       {kk > 0.95 && (
@@ -912,6 +942,22 @@ export const Tracer: React.FC<{ a: V3; b: V3; k: number }> = ({ a, b, k }) => {
 
 /** the film's fireball at `at`: a churning ball of flame that grows as `k` goes 0..1 (white-yellow core, orange body, dark
  * smoke rolling up round it), lighting the street; `k` may run back down (the what-if rewinding), `s` its size in metres */
+/** a billowing flame puff (a firm body of overlapping round lobes with a soft rim), for the fireball's lobes and smoke */
+const puffTex = () => canvasTexture("ts-puff", 256, 256, (g) => {
+  for (let i = 0; i < 18; i++) {
+    const a = r("pf", i) * TAU, d = 30 + r("pf2", i) * 50, rr = 34 + r("pf3", i) * 30;
+    const x = 128 + Math.cos(a) * d * (i < 6 ? 0.3 : 1), y = 128 + Math.sin(a) * d * (i < 6 ? 0.3 : 1);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rr);
+    gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.65, "rgba(255,255,255,0.75)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill();
+  }
+});
+const Puff: React.FC<{ at: V3; s: number; color: string; o: number; rot?: number }> = ({ at, s, color, o, rot = 0 }) => (o <= 0.005 ? null : (
+  <sprite position={at} scale={[s, s, 1]} renderOrder={6}>
+    <spriteMaterial map={puffTex()} color={color} transparent depthWrite={false} opacity={Math.min(1, o)} rotation={rot} toneMapped={false} />
+  </sprite>
+));
+
 export const Fireball: React.FC<{ at: V3; k: number; t: number; s?: number; seed?: string; f?: number; hit?: number }> = ({ at, k, t, s = 2.4, seed = "fb", f = 0, hit = -99 }) => {
   const kk = clamp01(k);
   if (kk < 0.01) return null;
@@ -924,17 +970,21 @@ export const Fireball: React.FC<{ at: V3; k: number; t: number; s?: number; seed
         const a = random(`${seed}sa${i}`) * TAU, e = 0.2 + random(`${seed}se${i}`) * 1.1;
         const d = R * (0.7 + 0.5 * random(`${seed}sd${i}`));
         const p: V3 = [at[0] + Math.cos(a) * Math.cos(e) * d, at[1] + Math.sin(e) * d + R * 0.5 * kk, at[2] + Math.sin(a) * Math.cos(e) * d * 0.7];
-        return <Soft key={`s${i}`} at={p} s={R * (0.9 + 0.5 * random(`${seed}ss${i}`))} color={i % 3 ? "#3b3430" : "#56483d"} o={0.55 * smooth(0.25, 0.8, kk)} rot={t * 0.01 + i} />;
+        return <Puff key={`s${i}`} at={p} s={R * (0.8 + 0.4 * random(`${seed}ss${i}`))} color={i % 3 ? "#3b3430" : "#56483d"} o={0.8 * smooth(0.25, 0.8, kk)} rot={t * 0.01 + i} />;
       })}
       {/* the flame body: orange lobes churning */}
       {Array.from({ length: 22 }, (_, i) => {
         const a = random(`${seed}a${i}`) * TAU + t * 0.03 * (i % 2 ? 1 : -1), e = (random(`${seed}e${i}`) - 0.3) * 1.4;
         const d = R * 0.55 * (0.3 + 0.7 * random(`${seed}d${i}`));
         const p: V3 = [at[0] + Math.cos(a) * Math.cos(e) * d, at[1] + Math.sin(e) * d * 0.8 + R * 0.25, at[2] + Math.sin(a) * Math.cos(e) * d * 0.7];
-        return <Glow key={i} at={p} s={R * (0.7 + 0.4 * random(`${seed}z${i}`)) * (0.9 + 0.1 * Math.sin(t * 0.5 + i))} color={i % 3 ? "#ff7a1e" : "#ff9d2e"} o={0.75} normal={i % 4 === 0} />;
+        const sz = R * (0.55 + 0.35 * random(`${seed}z${i}`)) * (0.9 + 0.1 * Math.sin(t * 0.5 + i));
+        return i % 2 === 0
+          ? <Puff key={i} at={p} s={sz} color={i % 3 ? "#e8501a" : "#ff7b1f"} o={0.95} rot={t * 0.02 * (i % 4 ? 1 : -1) + i} />
+          : <Glow key={i} at={p} s={sz * 0.9} color={i % 3 ? "#ff8a24" : "#ffb23a"} o={0.5} />;
       })}
-      <Glow at={[at[0], at[1] + R * 0.2, at[2]]} s={R * 1.1} color="#fff1a8" o={0.95} />
-      <Glow at={[at[0], at[1] + R * 0.2, at[2]]} s={R * 2.6} color="#ff8a2a" o={0.45} />
+      {/* 2026-12-28: a smaller, dimmer core so the ball reads as orange fire, not a white glare */}
+      <Glow at={[at[0], at[1] + R * 0.2, at[2]]} s={R * 0.75} color="#ffd27a" o={0.7} />
+      <Glow at={[at[0], at[1] + R * 0.2, at[2]]} s={R * 2.2} color="#ff7a22" o={0.3} />
       <pointLight position={[at[0], at[1] + R * 0.4, at[2] + 0.6]} intensity={60 * kk} distance={R * 8} decay={1.6} color="#ff9a3a" />
     </group>
   );
@@ -1000,7 +1050,8 @@ export const SHOT_OUT: V3 = tankW([-0.3, TANK.hole[1] + 0.004, TANK.hole[2] + 0.
 
 /** the film's what-if fireball over the car's rear (round the tank's place under the rear seat): where, how big, and the
  * churn frame it freezes on (so the beat that runs it back starts from the same picture) */
-export const FILM_BALL = { at: [-0.85, 0.55, 0.35] as V3, s: 2.7, frozen: 100 };
+// (2026-12-28: raised and moved out past the rear quarter: inside the body the car hid it and only a glare showed)
+export const FILM_BALL = { at: [-1.25, 1.0, 0.55] as V3, s: 1.9, frozen: 100 };
 
 /** the red hatchback where it is parked, with its hole (`hole` 0..1 as hatchback.tsx reads it) and the frame */
 export const ParkedCar: React.FC<{ f: number; hole?: number; cut?: number }> = ({ f, hole = 0, cut = 0 }) => <Hatchback hole={hole} cut={cut} frame={f} />;
@@ -1039,6 +1090,14 @@ export const SUN_NOON: V3 = [-18, 62, 30];
 /** the hook's first frame (and the loop's last): close on the rear quarter from behind and to the side, the sill hole in
  * the middle, the jet arcing out over the dusty street */
 export const FLASH = { pos: [-1.85, 0.95, 2.05] as V3, look: [-0.85, 0.34, 0.92] as V3, fov: 42 };
+/** the hook's frame 0 and the loop's last frame (2026-12-28: FLASH was so close the frame was a red panel): pulled back,
+ * three-quarter from behind (the stream crosses the view instead of coming at it), the car's rear half taller than half the frame, the rear wheel, the sill hole with its
+ * stream and the amber puddle all in frame */
+export const HOOK0 = { pos: [-3.4, 1.15, 2.25] as V3, look: [-0.95, 0.42, 0.95] as V3, fov: 42 };
+/** HOOK0 a step closer: where frame 0 creeps to */
+export const HOOK0_IN = { pos: [-3.15, 1.09, 2.12] as V3, look: [-0.94, 0.41, 0.95] as V3, fov: 42 };
+/** the stream's width in the hook's first frame and the loop's last (thick enough to read at HOOK0) */
+export const HOOK0_JET_W = 0.022;
 const NOON = { base: "day" as const, contrast: 0.33, warmth: 0.12, saturation: 1.06 };
 
 /** this video's daylight: the camera at `pose` (from camPath), children in metres, haze only far away (fog from at least
