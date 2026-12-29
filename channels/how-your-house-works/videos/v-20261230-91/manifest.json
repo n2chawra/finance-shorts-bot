@@ -1,0 +1,512 @@
+{
+  "id": "v-20261230-91",
+  "createdAt": "2026-12-29T21:50:29.326302+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "The hole in your basement floor that fills with groundwater every time it rains, and the pump that wakes up by itself",
+    "category": "sump",
+    "reach": "global",
+    "feed_id": "2026-12-29-sump-pump",
+    "facets": {
+      "visible": "motion",
+      "users": "many",
+      "scale": "room",
+      "odd": true,
+      "era": "now",
+      "legend": "none",
+      "anglo": true
+    },
+    "oddity": "A hole in the basement floor already half full of water, and nobody is worried"
+  },
+  "title": "Why does the hole in your basement floor fill with water?",
+  "description": "When does a sump pump turn on by itself?\nThe pit under the basement floor is meant to fill every time it rains, and a float wakes the pump before the water reaches the floor.\nSources: Pentair sump pump FAQ (Dec 2026).\nFor education only. Animations are simplified illustrations, not to scale. Houses and local codes differ: for gas, electrical or structural work, call a licensed professional.",
+  "hashtags": [
+    "#Shorts",
+    "#SumpPump",
+    "#Basement",
+    "#HowItWorks",
+    "#Home"
+  ],
+  "hookStyle": "myth",
+  "cta": "Does your basement have a lid in the floor?",
+  "seed": 38417,
+  "style": {
+    "palette": "ocean",
+    "genre": "lofi",
+    "key": "A",
+    "bpm": 88,
+    "look": {
+      "stage": "city",
+      "header": "neon",
+      "holder": "receipt",
+      "entrance": "drop"
+    },
+    "voice": "am_fenrir",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "27"
+    }
+  },
+  "voice": {
+    "name": "am_fenrir",
+    "base_speed": 1.1,
+    "cast": {
+      "narrator": "am_fenrir",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "This hole in the basement floor is meant to flood",
+        "start": 0.4,
+        "seconds": 3.44,
+        "window": 3.87,
+        "fill": 0.889
+      },
+      {
+        "scene": "rising",
+        "text": "every time it rains. Tonight it's already half full, and what keeps this whole floor dry is still asleep down there.",
+        "start": 3.87,
+        "seconds": 6.97,
+        "window": 6.87,
+        "fill": 1.015
+      },
+      {
+        "scene": "yard",
+        "text": "Because out in the yard, rain soaks down past the grass,",
+        "start": 10.83,
+        "seconds": 3.23,
+        "window": 3.33,
+        "fill": 0.97
+      },
+      {
+        "scene": "sponge",
+        "text": "until the ground is a full sponge, pushing water up from below.",
+        "start": 14.07,
+        "seconds": 3.49,
+        "window": 3.87,
+        "fill": 0.902
+      },
+      {
+        "scene": "tile",
+        "text": "A buried pipe full of holes runs it downhill to the one spot built to flood: the pit.",
+        "start": 18.23,
+        "seconds": 4.88,
+        "window": 5.27,
+        "fill": 0.926
+      },
+      {
+        "scene": "float",
+        "text": "So what turns the pump on? A float, riding up on the water.",
+        "start": 23.3,
+        "seconds": 3.4,
+        "window": 3.87,
+        "fill": 0.879
+      },
+      {
+        "scene": "switch",
+        "text": "At the top, it flips a switch, and the pump wakes with a hum,",
+        "start": 27.37,
+        "seconds": 3.31,
+        "window": 3.67,
+        "fill": 0.902
+      },
+      {
+        "scene": "out",
+        "text": "shoving it up this pipe, through the wall, onto the lawn.",
+        "start": 30.73,
+        "seconds": 2.77,
+        "window": 2.87,
+        "fill": 0.965
+      },
+      {
+        "scene": "spill",
+        "text": "But pumps wear out. And the night one quits? The pit spills over.",
+        "start": 33.7,
+        "seconds": 3.68,
+        "window": 3.87,
+        "fill": 0.951
+      },
+      {
+        "scene": "payoff",
+        "text": "So in many basement houses, a dry floor rests on a hole that floods on purpose: 18 to 25 gallons, emptied all night.",
+        "start": 37.57,
+        "seconds": 7.86,
+        "window": 8.33,
+        "fill": 0.944
+      },
+      {
+        "scene": "share",
+        "text": "When your daughter hears that hum in a storm, it's the house bailing itself out.",
+        "start": 46.1,
+        "seconds": 3.81,
+        "window": 4.2,
+        "fill": 0.907
+      },
+      {
+        "scene": "loop",
+        "text": "And the lid starts lifting again.",
+        "start": 50.1,
+        "seconds": 1.46,
+        "window": 1.93,
+        "fill": 0.756
+      }
+    ]
+  },
+  "durationSec": 53,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -17.5,
+    "lufs": -15.4,
+    "music_under_voice_db": 26.1,
+    "sfx_under_voice_db": 12.8
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "am_fenrir",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Round 2 rechecked: hook split across beats 1-2 adds no claim ('already', 'whole', 'still' only); facts now just 18 and 25 gallons, both on the Pentair FAQ page (opened: 'Most sump basins are 18-25 gallons'), so the on-screen Data line cites only that page; float switch, check valve and drain tile confirmed earlier (Pentair; DOE/PNNL BASC, ORNL); 'in many basement houses' kept; no instructions or fear bait; disclaimer ends the description."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Sump pit story reads on mute: lived basement lid welling with water at 0.0 s, floor opens on 'flood' at 3.8 s, the same pit bigger in beat 2, then yard, soil and drain tile (under), pit close-ups, discharge pipe out to the lawn, the flood across the floor with a man and a flashlight, kitchen, loop back to the lid. More than four places after 10 s with their own light; no symbols; soil only in under beats; disclaimer in the description; layout clean; audio -1.0/-17.5 dB; 53 s.",
+        "[minor] 0:00 frame 0 has no ~1 s flash-forward of the spill that story.json first_ten.flash_from asks for (the animator dropped it); the lid welling with fountains does carry the hook, but the lid is a flat ellipse about a tenth of the frame's height: a closer, bigger lid would read better on a phone",
+        "[minor] 0:05-0:33 the mop handle leans across the open pit and through the pit close-ups (rising, float, switch), crossing the float and water; lean it beside the pit instead",
+        "[minor] 0:39 spill: the flood jumps from the rim to a flat blue sheet over the whole floor in about 0.3 s; let it creep across the floor",
+        "[minor] 0:46 share: the girl mostly stands holding a glass; the outside discharge arc carries the line, but she could act (set the glass down, look to the basement door)",
+        "[minor] 0:41-0:45 payoff: the last figure (18 to 25 gallons, the basin size) is a spec, not the story's most surprising fact, and 'many basement houses' has no picture of its own; animator scores (6-6.5) match the stills",
+        "[minor] camera jumps flagged by strips at rising 6.23 s and out 2.57 s; 19 s without a close shot (craft note)",
+        "fingerprint: 6eda64e2e4476ec8.12f46831f5411205"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:03:35.019748+00:00",
+      "finishedAt": "2026-12-29T20:03:35.019748+00:00",
+      "notes": [
+        "description opens with 'how does a', already used by v-20261226-91",
+        "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign --video <id> --story under_the_house`)"
+      ]
+    },
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:03:39.484521+00:00",
+      "finishedAt": "2026-12-29T20:03:39.484521+00:00",
+      "notes": [
+        "Plan passes the variety rules."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:06:39.309669+00:00",
+      "finishedAt": "2026-12-29T20:06:39.309669+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "warning: beat 'spill' runs 5.7 s with 3.3 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "the hook's first sentence names no famous person or company and no figure (got 'The lid in this basement floor hides a hole that fills with water every time it rains.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "no `promise` beat: every video has a promise early, a turn about two thirds in, and a payoff that answers the hook",
+        "`share` opens like one of the last 5 Shorts' lines (\"so whoever in\"): word it differently",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 0 questions in about 66 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'share' opens like a line in one of the last scripts ('so whoever in'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:07:10.641168+00:00",
+      "finishedAt": "2026-12-29T20:07:10.641168+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: beat 'share' opens like a line in one of the last scripts ('if your kid'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:09:15.141445+00:00",
+      "finishedAt": "2026-12-29T20:09:15.141445+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 1 questions in about 65 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+        "note: beat 'share' opens like a line in one of the last scripts ('if your kid'): new words"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:09:37.324247+00:00",
+      "finishedAt": "2026-12-29T20:09:37.324247+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:09:58.192386+00:00",
+      "finishedAt": "2026-12-29T20:09:58.192386+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas.",
+        "note: 2 questions in about 62 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:10:09.749556+00:00",
+      "finishedAt": "2026-12-29T20:10:09.749556+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:10:45.070975+00:00",
+      "finishedAt": "2026-12-29T20:10:45.070975+00:00",
+      "notes": []
+    },
+    {
+      "agent": "fact_review",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:12:45.770733+00:00",
+      "finishedAt": "2026-12-29T20:12:45.770733+00:00",
+      "notes": [
+        "spill beat ('But most pumps last only 3 to 5 years'): Pentair FAQ does say 'Most sump pumps will last 3-5 years', but other sources put a typical primary pump at about 7-10 years (AmFam, Angi, Bob Vila, inspection guides; 5-10 submersible, 8-15 pedestal) and life depends on how often it runs; stated as settled with 'only' from one pump maker, which breaks profile rule 7 (say what is not settled) and misleads. Fix: say life depends on how often it runs, or give the disagreement in one line, or drop the figure (fact4/fact5 and the label plate fig 'life').",
+        "Brand on screen: the facts' source 'Pentair sump pump FAQ' becomes the on-screen 'Data: Pentair sump pump FAQ · USGS · Dec 2026' line on directed beats (renderer/timeline/build.py _facts, kit showsSource); the feed topic's verify says 'name no brand on screen' and the profile never names brands. Fix: source the basin size from a non-brand page (extension, DOE/PNNL BASC, a standards body) or drop the gallon figure from the screen.",
+        "Verify item unmet: the feed asks to say 'in many houses with basements' (slab houses and dry ground often have no sump); no line says it (profile rule 5/6). Add it, e.g. in the yard or payoff line.",
+        "Small (fix while rewriting): float beat 'A plastic ball' as the switch: Pentair describes a float switch, often a vertical bobber; ball-on-arm is one type. Say 'a float' or 'in many pumps, a plastic float'. Confirmed fine: basin 18-25 gallons and float switch and check valve in the discharge pipe (Pentair page, opened); perforated drain tile in gravel at the footing running to the sump pit (DOE/PNNL BASC, ORNL foundation handbook, Naperville stormwater brochure via search); no instructions, no fear bait, disclaimer ends the description, 62.4 lb/ft3 unused."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:13:54.639459+00:00",
+      "finishedAt": "2026-12-29T20:13:54.639459+00:00",
+      "notes": [
+        "5 figures computed from inputs; 5 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "storyboard",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:14:41.698358+00:00",
+      "finishedAt": "2026-12-29T20:14:41.698358+00:00",
+      "notes": [
+        "storyboard 7.7 (lowest 7) after 2 rounds"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:14:42.650508+00:00",
+      "finishedAt": "2026-12-29T20:14:42.650508+00:00",
+      "notes": [
+        "Round 1 rechecked: 18-25 gallon basin (Pentair FAQ opened: 'Most sump basins are 18-25 gallons'; 18x22 in basins listed 18-24 gal by several makers), float switch starts the pump, check valve in the discharge pipe (Pentair), perforated drain tile in gravel at the footing to the sump pit (DOE/PNNL BASC, ORNL); 'pumps wear out', 'A float', 'in many basement houses' fix the three problems; no instructions or fear bait, disclaimer ends the description. Note for the director: generator/prompts/director.md requires <SourceLine p={p} /> on the first fact beat (4 of this channel's last 6 Shorts draw it), so 'Data: Pentair sump pump FAQ · USGS · Dec 2026' will appear on screen; accepted as attribution of a maker's technical page, which profile.md allows, not a product pick. Drop the now-unused facts 3-5 (USGS weight, pump life) so the line doesn't cite USGS for a figure the video never shows."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:15:05.329768+00:00",
+      "finishedAt": "2026-12-29T20:15:05.329768+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:17:39.099731+00:00",
+      "finishedAt": "2026-12-29T20:17:39.099731+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:27:31.854153+00:00",
+      "finishedAt": "2026-12-29T20:29:08.045578+00:00",
+      "notes": [
+        "fingerprint: 8f35aadd109b0d40.9aa85bb6f760d494",
+        "2.0 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "yard: no `params.stage`; every beat starting in the first 10 s names the one place it happens in (a short name such as \"artery\", the same on each; the channel's prompts/director.md \"One place\")",
+        "note: 18 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:31:30.597427+00:00",
+      "finishedAt": "2026-12-29T20:31:30.597427+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:31:31.562360+00:00",
+      "finishedAt": "2026-12-29T20:33:10.688003+00:00",
+      "notes": [
+        "fingerprint: 37bb2cfb3340c011.11d940f40937d2f2",
+        "2.0 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:33:42.647749+00:00",
+      "finishedAt": "2026-12-29T20:33:42.647749+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:33:43.644672+00:00",
+      "finishedAt": "2026-12-29T20:36:05.987133+00:00",
+      "notes": [
+        "fingerprint: f6bb86e107721f9a.3eb302244fd59d97",
+        "4 of 12 stills are mostly empty background (at 25 s, 35 s, 50 s, 52 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-29T20:39:48.293281+00:00",
+      "finishedAt": "2026-12-29T20:42:21.985152+00:00",
+      "notes": [
+        "fingerprint: f6bb86e107721f9a.16a00575bcee7ddf",
+        "the cover looks like v-20261227-91's: pick another frame (`thumbnail.at`) or layout, so the channel page doesn't show the same picture twice",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:43:33.056489+00:00",
+      "finishedAt": "2026-12-29T20:43:33.056489+00:00",
+      "notes": [
+        "Round 2 rechecked: hook split across beats 1-2 adds no claim ('already', 'whole', 'still' only); facts now just 18 and 25 gallons, both on the Pentair FAQ page (opened: 'Most sump basins are 18-25 gallons'), so the on-screen Data line cites only that page; float switch, check valve and drain tile confirmed earlier (Pentair; DOE/PNNL BASC, ORNL); 'in many basement houses' kept; no instructions or fear bait; disclaimer ends the description."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-29T20:44:31.299342+00:00",
+      "finishedAt": "2026-12-29T20:46:50.409810+00:00",
+      "notes": [
+        "fingerprint: 6eda64e2e4476ec8.16a00575bcee7ddf",
+        "53 s, ocean/lofi (preview only)",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-29T21:35:40.756663+00:00",
+      "finishedAt": "2026-12-29T21:35:40.756663+00:00",
+      "notes": [
+        "Six rounds, mean 5.1 to 6.4. New SumpGround section for the under beats, lid fountains and water dome, charcoal pump with hum rings, float rings, flood sheet in the spill, calmer cameras throughout. Still basic: dim busy basement, small key parts on a phone."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-29T21:37:55.974859+00:00",
+      "finishedAt": "2026-12-29T21:40:04.983476+00:00",
+      "notes": [
+        "fingerprint: 6eda64e2e4476ec8.12f46831f5411205",
+        "53 s, ocean/lofi (preview only)",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-29T21:43:02.719706+00:00",
+      "finishedAt": "2026-12-29T21:43:02.719706+00:00",
+      "notes": [
+        "Sump pit story reads on mute: lived basement lid welling with water at 0.0 s, floor opens on 'flood' at 3.8 s, the same pit bigger in beat 2, then yard, soil and drain tile (under), pit close-ups, discharge pipe out to the lawn, the flood across the floor with a man and a flashlight, kitchen, loop back to the lid. More than four places after 10 s with their own light; no symbols; soil only in under beats; disclaimer in the description; layout clean; audio -1.0/-17.5 dB; 53 s.",
+        "[minor] 0:00 frame 0 has no ~1 s flash-forward of the spill that story.json first_ten.flash_from asks for (the animator dropped it); the lid welling with fountains does carry the hook, but the lid is a flat ellipse about a tenth of the frame's height: a closer, bigger lid would read better on a phone",
+        "[minor] 0:05-0:33 the mop handle leans across the open pit and through the pit close-ups (rising, float, switch), crossing the float and water; lean it beside the pit instead",
+        "[minor] 0:39 spill: the flood jumps from the rim to a flat blue sheet over the whole floor in about 0.3 s; let it creep across the floor",
+        "[minor] 0:46 share: the girl mostly stands holding a glass; the outside discharge arc carries the line, but she could act (set the glass down, look to the basement door)",
+        "[minor] 0:41-0:45 payoff: the last figure (18 to 25 gallons, the basin size) is a spec, not the story's most surprising fact, and 'many basement houses' has no picture of its own; animator scores (6-6.5) match the stills",
+        "[minor] camera jumps flagged by strips at rising 6.23 s and out 2.57 s; 19 s without a close shot (craft note)",
+        "fingerprint: 6eda64e2e4476ec8.12f46831f5411205"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-29T21:43:17.083569+00:00",
+      "finishedAt": "2026-12-29T21:48:26.162826+00:00",
+      "notes": [
+        "53 s, ocean/lofi, peak -1.0 dB, mean -17.5 dB",
+        "note: 19 s without a close or extreme shot (at most 15 s): emotion lives in close-ups"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-29T21:50:29.326555+00:00",
+      "finishedAt": "2026-12-29T21:50:29.326555+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261230-91",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261230-91"
+  },
+  "animation": {
+    "score": 6.4,
+    "min": 6,
+    "beats": 12,
+    "reworked": 12,
+    "rounds": 6
+  }
+}

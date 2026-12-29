@@ -1,0 +1,89 @@
+{
+ "panels": [
+  {
+   "at": "0s",
+   "view": "lived",
+   "shows": "A dark unfinished basement at night, rain streaming down its small high window, and in the middle of the concrete floor a round lid rocking as water wells up around its rim.",
+   "changed": ""
+  },
+  {
+   "at": "3s",
+   "view": "cut",
+   "shows": "The concrete floor around the lid curls back like a peeled sheet and shows the ribbed plastic pit hidden under it, water pouring in from a pipe in its side.",
+   "changed": "the floor opened and we see the pit under the lid, filling"
+  },
+  {
+   "at": "6s",
+   "view": "cut",
+   "shows": "Pulled back: the whole dark basement at night, stairs, water heater, boxes on shelves, rain streaming on the window, and in the floor the open pit already half full, its water still climbing toward the edge of the floor.",
+   "changed": "the water is twice as high and we now see the whole basement it is about to reach"
+  },
+  {
+   "at": "10s",
+   "view": "lived",
+   "shows": "The back yard of the same house at night in a downpour: the porch light on, the downspout gushing onto the lawn, puddles sinking into the grass by the wall.",
+   "changed": "we are outside, where the water comes from"
+  },
+  {
+   "at": "harm",
+   "view": "lived",
+   "shows": "Back in the basement by flashlight: the dead pump, water brimming over the pit's rim and spreading across the whole floor to the boxes, a man in a robe wading in to lift a box out of it.",
+   "changed": "the pit has overflowed and the floor is under water"
+  },
+  {
+   "at": "payoff",
+   "view": "lived",
+   "shows": "The whole basement in the storm, lit by its bulb and dry: a man carries a laundry basket down the stairs while the lid in the floor rattles and water rushes up the white pipe on the wall and out, the clock's hands racing through the night.",
+   "changed": "the pump is working and the whole basement stays dry with someone using it"
+  }
+ ],
+ "rounds": 2,
+ "scores": [
+  8,
+  7,
+  7,
+  8,
+  8,
+  8
+ ],
+ "answers": [
+  {
+   "at": "0s",
+   "recognise": "a basement at night",
+   "changed": "",
+   "next": "what is pushing water up through the floor"
+  },
+  {
+   "at": "3s",
+   "recognise": "a hole under floor",
+   "changed": "the floor peeled back like a sheet and a hidden pit is filling",
+   "next": "how high the water will get"
+  },
+  {
+   "at": "6s",
+   "recognise": "a basement filling up",
+   "changed": "pulled back to the whole basement; the pit is twice as full and nearly at the floor",
+   "next": "whether it reaches the boxes"
+  },
+  {
+   "at": "10s",
+   "recognise": "a back yard downpour",
+   "changed": "we are outside in the rain, somewhere else",
+   "next": "how that yard water gets into the basement"
+  },
+  {
+   "at": "harm",
+   "recognise": "a flooded basement",
+   "changed": "the pit overflowed and the whole floor is under water",
+   "next": "room-sized: yes; person acting: yes, a man wading in to lift a box"
+  },
+  {
+   "at": "payoff",
+   "recognise": "a dry basement, storm",
+   "changed": "the whole basement stays dry while water rushes up the pipe and out",
+   "next": "room-sized: yes; person acting: yes, a man carrying laundry down the stairs"
+  }
+ ],
+ "mean": 7.67,
+ "passed": true
+}
