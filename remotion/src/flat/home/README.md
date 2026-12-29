@@ -140,3 +140,12 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
   `t` (`rng(seed)`, never `Math.random`).
 - No "?", arrows, floating labels or gauges; text only on a real object. A figure comes from `params.fig`.
 - A person is an `Actor` doing one clear thing per shot, whole in the frame, not over another prop's silhouette.
+
+### `tower.tsx`
+| Piece | What it does |
+|---|---|
+| `TownHill` | the town from above its roofs at dawn, day or night: two rows of houses, "our" two-story house, the hill with a water tower on four steel legs, the pump house by the river; `lights`, `outGo`, `tankOpen`, `level`, `drain`, `xray` (the buried main seen through the ground), `flow`, `levelLine`, `shower`, `steam`, `pumps`, `climb` |
+| `TankCut` | the tank on its riser, close, opened up: the shell, the water at `level`, the riser with a maker's plate (`plate` from params.fig), `cube`, `press`, `open` |
+| `TankPlate` | the riser's maker's plate on its own |
+| `StreetMain` | the ground cut along the service line, front lawn to street: basement wall, lawn, curb-stop box, the street with a car, the service pipe into the main (an `under` view) |
+| `T`, `townMain` | the points a beat needs and the main's path |
