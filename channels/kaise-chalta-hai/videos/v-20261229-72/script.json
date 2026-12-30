@@ -1,0 +1,917 @@
+{
+  "template": "short_story",
+  "seed": 38214,
+  "story": "how_it_works",
+  "currency": "INR",
+  "style": {
+    "palette": "forest",
+    "genre": "acoustic",
+    "key": "A",
+    "bpm": 92,
+    "look": {
+      "stage": "field",
+      "header": "ribbon",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "question",
+  "cta": "Is pul se train mein kabhi guzre ho?",
+  "format": "short",
+  "shape": "the-push-from-behind",
+  "feed_id": "2026-12-28-dudhsagar-ghat-bankers",
+  "facts": [
+    {
+      "label": "Height of Dudhsagar Falls in metres",
+      "value": 310,
+      "unit": "m",
+      "as_of": "2026-12-28",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dudhsagar_Falls",
+      "fixed": true
+    },
+    {
+      "label": "The X in the ghat's ruling gradient of 1 in X",
+      "value": 37,
+      "unit": "count",
+      "as_of": "2026-12-28",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Braganza_Ghats",
+      "fixed": true
+    },
+    {
+      "label": "Length of the Braganza ghat section in km",
+      "value": 26,
+      "unit": "km",
+      "as_of": "2026-12-28",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Braganza_Ghats",
+      "fixed": true
+    },
+    {
+      "label": "Banker locomotives that push an uphill train from the rear",
+      "value": 3,
+      "unit": "count",
+      "as_of": "2026-12-28",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Braganza_Ghats",
+      "fixed": true
+    },
+    {
+      "label": "Locomotives that lead a loaded downhill train for braking",
+      "value": 5,
+      "unit": "count",
+      "as_of": "2026-12-28",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Braganza_Ghats",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "दूधसागर",
+  "narrator": "parler:Rohit",
+  "flow": 1,
+  "share": "जो दोस्त हर मानसून दूधसागर की रील बनाता है, उसने पीछे के इंजन नहीं गिने।",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.2,
+    "words": "इतनी *धीरे* क्यों?",
+    "tag": "Dudhsagar",
+    "angle": "question",
+    "who": "none",
+    "references": [
+      {
+        "id": "Snit7I4-JdQ",
+        "views": 12261008,
+        "what": "Dudhsagar in full flow"
+      }
+    ],
+    "pattern": "the references show the falls; ours shows why the train crawls in front of them"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "दूधसागर के सामने, ट्रेन इतनी धीरे क्यों रेंगती है?",
+      "events": {
+        "दूधसागर": {
+          "word": "दूधसागर"
+        },
+        "ट्रेन": {
+          "word": "ट्रेन"
+        },
+        "धीरे": {
+          "word": "धीरे"
+        },
+        "रेंगती": {
+          "word": "रेंगती"
+        },
+        "सामने": {
+          "word": "सामने"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "stage": "falls",
+        "place": [
+          "flash: close on wagons crawling across the stone arches, the white falls pouring right behind them, spray over the roofs",
+          "the Braganza Ghat line on the stone viaduct in front of Dudhsagar Falls in monsoon flow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "सामने",
+            "size": "wide"
+          },
+          {
+            "at": "धीरे",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "दूधसागर",
+            "what": "after the flash the camera pulls up and back to show the whole falls and the bridge across its foot"
+          },
+          {
+            "at": "ट्रेन",
+            "what": "the train noses onto the bridge, moving at walking pace",
+            "acts": true
+          },
+          {
+            "at": "धीरे",
+            "what": "the camera tracks beside the wagons; a walking tourist on the ledge keeps up with them"
+          },
+          {
+            "at": "रेंगती",
+            "what": "the leading engine labours, exhaust thick, the end of the train still out of sight"
+          }
+        ],
+        "things": [
+          "Dudhsagar Falls",
+          "stone viaduct",
+          "goods train",
+          "leading engine",
+          "tourist on the ledge",
+          "spray"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent"
+      }
+    },
+    {
+      "id": "oneengine",
+      "role": "build",
+      "say": "आगे अकेला इंजन खींचे, तो पहिए पटरी पर फिसलते रह जाएँ।",
+      "events": {
+        "अकेला": {
+          "word": "अकेला"
+        },
+        "पहिए": {
+          "word": "पहिए"
+        },
+        "रह": {
+          "word": "रह"
+        },
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "फिसलते": {
+          "word": "फिसलते"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "OneEngine",
+        "stage": "falls",
+        "place": [
+          "the Braganza Ghat line on the stone viaduct in front of Dudhsagar Falls in monsoon flow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "इंजन",
+            "size": "close"
+          },
+          {
+            "at": "फिसलते",
+            "size": "close"
+          },
+          {
+            "at": "रह",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "अकेला",
+            "what": "what-if: only the leading engine pulls on the wet rail in front of the falls"
+          },
+          {
+            "at": "पहिए",
+            "what": "close on its wheels: they spin on the rail, sparks and spray, the engine doesn't move",
+            "harm": true
+          },
+          {
+            "at": "फिसलते",
+            "what": "the whole train eases backward down the slope a little"
+          },
+          {
+            "at": "रह",
+            "what": "the what-if runs back: the train is moving forward again"
+          }
+        ],
+        "things": [
+          "leading engine",
+          "spinning wheels",
+          "wet rails",
+          "sparks",
+          "train sliding back"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent",
+        "shows": "the lone engine's wheels spin on the wet rail with sparks while the train behind it slides back down the slope",
+        "studied": "failure-first-hook"
+      }
+    },
+    {
+      "id": "promise",
+      "role": "promise",
+      "say": "तो मदद पीछे छिपी है, पर लौटते वक़्त ढलान दुश्मन बनती है।",
+      "events": {
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "छिपी": {
+          "word": "छिपी"
+        },
+        "लौटते": {
+          "word": "लौटते"
+        },
+        "ढलान": {
+          "word": "ढलान"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Promise",
+        "stage": "falls",
+        "place": [
+          "the Braganza Ghat line on the stone viaduct in front of Dudhsagar Falls in monsoon flow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पीछे",
+            "size": "wide"
+          },
+          {
+            "at": "लौटते",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पीछे",
+            "what": "the camera runs along the train to its far end, where engines are pushing it, exhaust rising"
+          },
+          {
+            "at": "छिपी",
+            "what": "the couplers between the last wagon and the engines bunch up as they push",
+            "acts": true
+          },
+          {
+            "at": "लौटते",
+            "what": "on the far line beyond the falls a goods train coming down creeps out of the tunnel, wheels hissing"
+          },
+          {
+            "at": "ढलान",
+            "what": "the ore train noses out onto the slope down toward the bridge, its brake blocks glowing as they bite"
+          }
+        ],
+        "things": [
+          "banker engines",
+          "last wagon",
+          "couplers",
+          "tunnel mouth",
+          "descending train"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent"
+      }
+    },
+    {
+      "id": "grade",
+      "role": "build",
+      "say": "{fact3} का ये घाट, कहीं-कहीं इतना खड़ा है,",
+      "events": {
+        "घाट": {
+          "word": "घाट"
+        },
+        "खड़ा": {
+          "word": "खड़ा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Grade",
+        "stage": "ghat",
+        "place": [
+          "the ghat track climbing through wet forest along the cliff"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "घाट",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "घाट",
+            "what": "the camera looks along the track rising through the forest, a gradient post by the line"
+          },
+          {
+            "at": "खड़ा",
+            "what": "the leading engine leans into the steepest pitch behind the post, its exhaust thickening as it labours"
+          }
+        ],
+        "things": [
+          "ghat track",
+          "gradient post",
+          "forest",
+          "rising rail",
+          "climbing wagons"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent",
+        "fig": {
+          "len": "{fact3}"
+        }
+      }
+    },
+    {
+      "id": "rise",
+      "role": "build",
+      "say": "कि हर {fact2} मीटर आगे, पटरी एक मीटर चढ़ती है,",
+      "events": {
+        "आगे": {
+          "word": "आगे"
+        },
+        "पटरी": {
+          "word": "पटरी"
+        },
+        "चढ़ती": {
+          "word": "चढ़ती"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Rise",
+        "stage": "ghat",
+        "place": [
+          "the ghat track climbing through wet forest along the cliff"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पटरी",
+            "size": "close"
+          },
+          {
+            "at": "चढ़ती",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "आगे",
+            "what": "a measuring line runs along the rail and a rise marker lifts a metre above it at its end"
+          },
+          {
+            "at": "पटरी",
+            "what": "close on the rail: the staff at the cord's end shows the rail head a metre higher"
+          },
+          {
+            "at": "चढ़ती",
+            "what": "the train climbs past the post, every wagon tilted up the slope"
+          }
+        ],
+        "things": [
+          "ghat track",
+          "gradient post",
+          "forest",
+          "rising rail",
+          "climbing wagons"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent",
+        "fig": {
+          "g": "{fact2}"
+        }
+      }
+    },
+    {
+      "id": "bankers",
+      "role": "build",
+      "say": "तो पीछे {fact4} इंजन जुड़कर, पूरी ट्रेन ऊपर धकेलते हैं।",
+      "events": {
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "धकेलते": {
+          "word": "धकेलते"
+        },
+        "जुड़कर": {
+          "word": "जुड़कर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Bankers",
+        "stage": "rear",
+        "place": [
+          "the rear of the climbing train, banker engines coupled behind the last wagon"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "जुड़कर",
+            "size": "close"
+          },
+          {
+            "at": "धकेलते",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पीछे",
+            "what": "behind the last wagon three engines stand coupled one after another"
+          },
+          {
+            "at": "जुड़कर",
+            "what": "close: the coupler of the first banker locks into the wagon's coupler"
+          },
+          {
+            "at": "धकेलते",
+            "what": "all three engines throttle up, exhaust bursting, and the long train moves up the slope",
+            "acts": true
+          }
+        ],
+        "things": [
+          "three banker engines",
+          "last wagon",
+          "couplers locking",
+          "exhaust",
+          "slope"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent",
+        "shows": "three engines coupled behind the last wagon push together and the whole train starts moving uphill",
+        "fig": {
+          "n": "{fact4}"
+        }
+      }
+    },
+    {
+      "id": "down",
+      "role": "turn",
+      "say": "पर उतरते वक़्त भरी मालगाड़ी ख़ुद भागती है, तो रोके कौन?",
+      "events": {
+        "उतरते": {
+          "word": "उतरते"
+        },
+        "मालगाड़ी": {
+          "word": "मालगाड़ी"
+        },
+        "भागती": {
+          "word": "भागती"
+        },
+        "रोके": {
+          "word": "रोके"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Down",
+        "stage": "down",
+        "place": [
+          "the ghat line coming down toward the falls, a loaded goods train on the slope"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "मालगाड़ी",
+            "size": "medium"
+          },
+          {
+            "at": "भागती",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "उतरते",
+            "what": "cut to the slope from below: a goods train loaded with ore comes over the top, heading down"
+          },
+          {
+            "at": "मालगाड़ी",
+            "what": "the camera rides beside the heaped ore wagons as they tilt downhill"
+          },
+          {
+            "at": "भागती",
+            "what": "the wagons press forward against each other, couplers squeezing, the train gathering speed",
+            "turn": true
+          },
+          {
+            "at": "रोके",
+            "what": "the wagons surge on again, ore dust shaking up off the heaps as they rush past the camera"
+          }
+        ],
+        "things": [
+          "loaded ore wagons",
+          "downhill slope",
+          "couplers squeezing",
+          "forest"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent"
+      }
+    },
+    {
+      "id": "runaway",
+      "role": "build",
+      "say": "ब्रेक ज़रा कमज़ोर हों, तो वो झरने के सामने बेकाबू हो जाए।",
+      "events": {
+        "ब्रेक": {
+          "word": "ब्रेक"
+        },
+        "कमज़ोर": {
+          "word": "कमज़ोर"
+        },
+        "बेकाबू": {
+          "word": "बेकाबू"
+        },
+        "झरने": {
+          "word": "झरने"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Runaway",
+        "stage": "down",
+        "place": [
+          "the ghat line coming down toward the falls, a loaded goods train on the slope"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ब्रेक",
+            "size": "close"
+          },
+          {
+            "at": "बेकाबू",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ब्रेक",
+            "what": "close on a brake shoe against the wheel, glowing as it holds"
+          },
+          {
+            "at": "कमज़ोर",
+            "what": "what-if: the shoe lifts away and the wheel spins free"
+          },
+          {
+            "at": "झरने",
+            "what": "the runaway pulls away from the camera, the freed wheels a blur as the heavy train gathers speed down the ghat"
+          },
+          {
+            "at": "बेकाबू",
+            "what": "the train speeds down toward the bridge in front of the falls, then the what-if runs back to the slow train",
+            "harm": true
+          }
+        ],
+        "things": [
+          "brake shoe",
+          "wheel",
+          "speeding train",
+          "falls ahead"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent"
+      }
+    },
+    {
+      "id": "test",
+      "role": "build",
+      "say": "इसलिए उतरने से पहले, हर ट्रेन रुककर ब्रेक जाँचती है,",
+      "events": {
+        "उतरने": {
+          "word": "उतरने"
+        },
+        "रुककर": {
+          "word": "रुककर"
+        },
+        "जाँचती": {
+          "word": "जाँचती"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Test",
+        "stage": "halt",
+        "place": [
+          "the small ghat halt where every train stops for a brake test"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "रुककर",
+            "size": "medium"
+          },
+          {
+            "at": "जाँचती",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "उतरने",
+            "what": "the train rolls into the small ghat halt and stops at the platform"
+          },
+          {
+            "at": "रुककर",
+            "what": "a railwayman with a flag walks along the wagons"
+          },
+          {
+            "at": "जाँचती",
+            "what": "he checks a brake cylinder; the brake gauge needle in the cab holds steady"
+          }
+        ],
+        "things": [
+          "ghat halt platform",
+          "railwayman with flag",
+          "brake cylinder",
+          "cab gauge"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent"
+      }
+    },
+    {
+      "id": "five",
+      "role": "build",
+      "say": "फिर आगे {fact5} इंजन: खींचने नहीं, रोकने।",
+      "events": {
+        "आगे": {
+          "word": "आगे"
+        },
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "खींचने": {
+          "word": "खींचने"
+        },
+        "रोकने": {
+          "word": "रोकने"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Five",
+        "stage": "down",
+        "place": [
+          "the ghat line coming down toward the falls, a loaded goods train on the slope"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "इंजन",
+            "size": "medium"
+          },
+          {
+            "at": "रोकने",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "आगे",
+            "what": "the camera pulls back to the front: five engines lead the loaded train"
+          },
+          {
+            "at": "खींचने",
+            "what": "their throttles stay shut, no exhaust"
+          },
+          {
+            "at": "रोकने",
+            "what": "their brakes bite, sparks at the shoes, the whole train held to a crawl",
+            "acts": true
+          }
+        ],
+        "things": [
+          "five leading engines",
+          "brakes biting",
+          "ore train held back"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent",
+        "shows": "five engines at the front brake together and the heavy train behind them slows to a crawl",
+        "fig": {
+          "n": "{fact5}"
+        }
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "झरना {fact1} गिरता है, और सामने ट्रेन ख़ुद को थामे रेंगती है।",
+      "events": {
+        "झरना": {
+          "word": "झरना"
+        },
+        "सामने": {
+          "word": "सामने"
+        },
+        "रेंगती": {
+          "word": "रेंगती"
+        },
+        "गिरता": {
+          "word": "गिरता"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "stage": "falls",
+        "place": [
+          "the Braganza Ghat line on the stone viaduct in front of Dudhsagar Falls in monsoon flow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "झरना",
+            "size": "wide"
+          },
+          {
+            "at": "रेंगती",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "झरना",
+            "what": "the camera rises up the face of the falls from its foot to the top, a height marker on the cliff",
+            "fig": "h"
+          },
+          {
+            "at": "गिरता",
+            "what": "the white water pours off the lip and crashes down each tier, spray billowing up at the foot over the arches"
+          },
+          {
+            "at": "सामने",
+            "what": "it tilts down to the bridge where the train crawls across"
+          },
+          {
+            "at": "रेंगती",
+            "what": "the train crawls across the arches, brake shoes glowing faintly, the water falling free behind it"
+          }
+        ],
+        "things": [
+          "Dudhsagar Falls",
+          "height marker",
+          "bridge",
+          "glowing brake shoes"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent",
+        "fig": {
+          "h": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "share",
+      "role": "loop",
+      "say": "जो दोस्त हर मानसून दूधसागर की रील बनाता है, उसने पीछे के इंजन नहीं गिने।",
+      "events": {
+        "दूधसागर": {
+          "word": "दूधसागर"
+        },
+        "पीछे": {
+          "word": "पीछे"
+        },
+        "इंजन": {
+          "word": "इंजन"
+        },
+        "रील": {
+          "word": "रील"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Share",
+        "stage": "falls",
+        "place": [
+          "the Braganza Ghat line on the stone viaduct in front of Dudhsagar Falls in monsoon flow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पीछे",
+            "size": "medium"
+          },
+          {
+            "at": "इंजन",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "दूधसागर",
+            "what": "a passenger at a coach window looks out at the falls, spray on the glass"
+          },
+          {
+            "at": "रील",
+            "what": "the passenger raises the phone higher and swings it round to keep the falls in the shot as the coach rolls on"
+          },
+          {
+            "at": "पीछे",
+            "what": "the camera slides back along the train to the banker engines"
+          },
+          {
+            "at": "इंजन",
+            "what": "close on the wagons crawling across the arches with the falls behind, the hook's frame"
+          }
+        ],
+        "things": [
+          "passenger at the window",
+          "bridge",
+          "banker engines",
+          "falls"
+        ],
+        "ref": "Wikipedia, Braganza Ghats: the line passes in front of the falls; bankers at the rear uphill, extra engines leading loaded trains downhill, brake tests before the descent"
+      }
+    }
+  ]
+}
