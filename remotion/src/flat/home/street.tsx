@@ -22,10 +22,12 @@
  *                 ruler down in the groove, rulerText (params.fig), glow? 0..1 the crack lit }
  *   WalkPlan      { t, joints?, glow? 0..1 hidden cracks under the lines lit, tape? 0..1 a tape measure unrolled
  *                 from one line to the next, tapeText (params.fig), night? 0..1 streetlights on, shiver? 0..1
- *                 hairlines flicker at random along a walk with no lines, pick? 0..1 one hairline runs }
+ *                 hairlines flicker at random along a walk with no lines, pick? 0..1 one hairline runs, pickW? its
+ *                 stroke (default 7), split? 0..1 it opens into a dark gap }
  *                 the same street from straight above: roofs, lawns, the walk and its cut lines, the street.
  *   StreetLight   { night?, dawn?, dusk?, lamp? 0..1 the streetlight, open? the peel (stays lit), holes? }
- *   walkOpen(k)   the peeled region as a closed path, for a `Grade` hole.
+ *   walkOpen(k)   the peeled region as a closed path, for a `Grade` hole; walkOpenAt(rect, k) for a FrontWalk peelRect.
+ *   (FrontWalk peelRect? overrides W.peel; SlabSection crackW? / crackColor? the crack's stroke)
  */
 import React from "react";
 import { Glow, INK, Limb, rng, shade } from "../kit";
@@ -59,6 +61,8 @@ export const jointAt = (i: number, u: number): [number, number] => {
   return [jx(W.joints[i] ?? 580, y), y];
 };
 export const walkOpen = (k: number): string => peelOpen(W.peel, k, "right");
+/** the peeled region of a FrontWalk drawn with its own `peelRect`, for StreetLight's holes */
+export const walkOpenAt = (r: Rect, k: number): string => peelOpen(r, k, "right");
 
 /** a zigzag from a to b, `n` kinks of `amp` px, cut at `k` 0..1 */
 function zig(a: [number, number], b: [number, number], k: number, seed: string, n = 9, amp = 14): string {
@@ -117,7 +121,7 @@ export const MixerTruck: React.FC<{ x: number; y: number; s?: number; t: number;
 };
 
 /** the slab cut through, side on: grey stone with stones in it, a groove at the middle of its top */
-export const SlabSection: React.FC<{ x: number; y: number; w: number; h: number; t: number; groove?: number; crack?: number; gap?: number; strain?: number; base?: boolean; ruler?: number; rulerText?: string; glow?: number; seed?: string }> = ({ x, y, w, h, t, groove = 0.25, crack = 0, gap = 0, strain = 0, base = true, ruler = 0, rulerText = "", glow = 0, seed = "slab" }) => {
+export const SlabSection: React.FC<{ x: number; y: number; w: number; h: number; t: number; groove?: number; crack?: number; gap?: number; strain?: number; base?: boolean; ruler?: number; rulerText?: string; glow?: number; seed?: string; crackW?: number; crackColor?: string }> = ({ x, y, w, h, t, groove = 0.25, crack = 0, gap = 0, strain = 0, base = true, ruler = 0, rulerText = "", glow = 0, seed = "slab", crackW = 6, crackColor }) => {
   const R = rng(seed);
   const mid = x + w / 2, gd = h * groove, gw = Math.max(18, h * 0.08);
   const stones = Array.from({ length: Math.round((w * h) / 2600) }, () => ({ x: x + R() * w, y: y + 10 + R() * (h - 20), r: 6 + R() * 16, c: R() }));
@@ -154,7 +158,7 @@ export const SlabSection: React.FC<{ x: number; y: number; w: number; h: number;
       {crack > 0.01 ? (
         <g>
           {glow > 0.01 ? <Glow x={mid} y={(cy0 + cy1) / 2} r={80} ry={(cy1 - cy0) / 2 + 60} color="#ffd36b" o={0.55 * glow} /> : null}
-          <path d={zig([mid, cy0], [mid, y + h], crack, `${seed}-c`, 7, 7)} fill="none" stroke={glow > 0.5 ? "#ffcf4a" : INK} strokeWidth={6 + gap * 0.4} strokeLinejoin="round" />
+          <path d={zig([mid, cy0], [mid, y + h], crack, `${seed}-c`, 7, 7)} fill="none" stroke={crackColor ?? (glow > 0.5 ? "#ffcf4a" : INK)} strokeWidth={crackW + gap * 0.4} strokeLinejoin="round" />
         </g>
       ) : null}
       {ruler > 0.01 ? (
@@ -177,11 +181,16 @@ export const SlabSection: React.FC<{ x: number; y: number; w: number; h: number;
 type FrontWalkProps = {
   t: number; house?: "ranch" | "garage"; wet?: number; joints?: number; jointCrack?: [number, number][]; stray?: number; lift?: number;
   forms?: number; truck?: React.ComponentProps<typeof MixerTruck>; peel?: number; section?: Partial<React.ComponentProps<typeof SlabSection>>; glowCracks?: number;
+  /** the peeled region (default W.peel): a bigger one draws the cut slab bigger for a close shot; light it with
+   * StreetLight holes={[walkOpenAt(rect, peel)]} */
+  peelRect?: Rect;
+  /** where the driveway's stray crack starts and ends (default the driveway's back left to its front right) */
+  strayFrom?: [number, number]; strayTo?: [number, number];
   /** drawn on the walk inside the scene (before a peel), e.g. people, a crack of the beat's own */
   over?: React.ReactNode;
 };
 
-export const FrontWalk: React.FC<FrontWalkProps> = ({ t, house = "ranch", wet = 0, joints = 1, jointCrack = [], stray = 0, lift = 0, forms = 0, truck, peel = 0, section, glowCracks = 0, over }) => {
+export const FrontWalk: React.FC<FrontWalkProps> = ({ t, house = "ranch", wet = 0, joints = 1, jointCrack = [], stray = 0, lift = 0, forms = 0, truck, peel = 0, section, glowCracks = 0, over, peelRect, strayFrom = [640, 900], strayTo = [1010, 1160] }) => {
   const R = rng(`walk-${house}`);
   const top = W.walk.top, bot = W.walk.bot;
   const conc = mix(CONC, WETC, clamp01(wet));
@@ -257,8 +266,8 @@ export const FrontWalk: React.FC<FrontWalkProps> = ({ t, house = "ranch", wet = 
       {/* the jagged crack wandering across the driveway, its far side lifting a lip */}
       {garage && stray > 0.01 ? (
         <g>
-          <path d={zig([640, 900], [1010, 1160], stray, "stray", 11, 26)} fill="none" stroke={INK} strokeWidth={8 + 6 * lift} strokeLinejoin="round" />
-          {lift > 0.01 ? <path d={zig([640, 900], [1010, 1160], stray, "stray", 11, 26)} fill="none" stroke="#f2efe6" strokeWidth={4} transform={`translate(0 ${-10 * lift})`} strokeLinejoin="round" /> : null}
+          <path d={zig(strayFrom, strayTo, stray, "stray", 11, 26)} fill="none" stroke={INK} strokeWidth={8 + 6 * lift} strokeLinejoin="round" />
+          {lift > 0.01 ? <path d={zig(strayFrom, strayTo, stray, "stray", 11, 26)} fill="none" stroke="#f2efe6" strokeWidth={4} transform={`translate(0 ${-10 * lift})`} strokeLinejoin="round" /> : null}
         </g>
       ) : null}
       {/* wooden forms along both edges of the fresh walk */}
@@ -285,7 +294,7 @@ export const FrontWalk: React.FC<FrontWalkProps> = ({ t, house = "ranch", wet = 
     </g>
   );
   if (peel <= 0.001) return scene;
-  const r = W.peel, cid = `fw-peel-${house}`;
+  const r = peelRect ?? W.peel, cid = `fw-peel-${house}`;
   return (
     <g>
       {scene}
@@ -300,7 +309,7 @@ export const FrontWalk: React.FC<FrontWalkProps> = ({ t, house = "ranch", wet = 
   );
 };
 
-export const WalkPlan: React.FC<{ t: number; joints?: number; glow?: number; tape?: number; tapeText?: string; night?: number; shiver?: number; pick?: number }> = ({ t, joints = 1, glow = 0, tape = 0, tapeText = "", night = 0, shiver = 0, pick = 0 }) => {
+export const WalkPlan: React.FC<{ t: number; joints?: number; glow?: number; tape?: number; tapeText?: string; night?: number; shiver?: number; pick?: number; pickW?: number; split?: number }> = ({ t, joints = 1, glow = 0, tape = 0, tapeText = "", night = 0, shiver = 0, pick = 0, pickW = 7, split = 0 }) => {
   const R = rng("plan");
   const wy0 = 900, wy1 = 1060, step = 300;
   const lines = Array.from({ length: 9 }, (_, i) => -260 + i * step);
@@ -325,7 +334,13 @@ export const WalkPlan: React.FC<{ t: number; joints?: number; glow?: number; tap
       <rect x={-300} y={wy0} width={1680} height={wy1 - wy0} fill={CONC} stroke={INK} strokeWidth={6} />
       {joints > 0.01 ? lines.map((x) => <line key={x} x1={x} y1={wy0} x2={x} y2={wy1} stroke={shade(CONC, -0.45)} strokeWidth={12} opacity={joints} />) : null}
       {shiver > 0.01 ? hair.map((h, i) => <path key={i} d={zig([h.x, wy0 + 10], [h.x + h.d, wy1 - 10], 0.3 + 0.7 * Math.abs(Math.sin(t / 4 + h.ph)), `hp${i}`, 5, 10)} fill="none" stroke={INK} strokeWidth={4} opacity={shiver * (0.3 + 0.7 * Math.abs(Math.sin(t / 3 + h.ph)))} />) : null}
-      {pick > 0.01 ? <path d={zig([470, wy0], [500, wy1], pick, "pick", 8, 16)} fill="none" stroke={INK} strokeWidth={7} /> : null}
+      {pick > 0.01 ? (
+        <g>
+          {split > 0.01 ? <path d={zig([470, wy0], [500, wy1], 1, "pick", 8, 16)} fill="none" stroke="#2a2723" strokeWidth={pickW + 10 * split} strokeLinejoin="round" /> : null}
+          <path d={zig([470, wy0], [500, wy1], pick, "pick", 8, 16)} fill="none" stroke={INK} strokeWidth={pickW} strokeLinejoin="round" strokeLinecap="round" />
+          {pickW > 8 ? <path d={zig([470, wy0], [500, wy1], pick, "pick", 8, 16)} fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.5} transform="translate(4 3)" strokeLinejoin="round" /> : null}
+        </g>
+      ) : null}
       {glow > 0.01 ? lines.map((x, i) => { const g = clamp01(glow * lines.length - i); return g > 0.01 ? <g key={x} opacity={g}><Glow x={x} y={(wy0 + wy1) / 2} r={46} ry={110} color="#ffd36b" o={0.7} /><path d={zig([x, wy0 + 4], [x, wy1 - 4], 1, `pg${i}`, 5, 3)} fill="none" stroke="#ffcf4a" strokeWidth={6} /></g> : null; }) : null}
       {/* the verge, curb and street */}
       <rect x={-300} y={wy1} width={1680} height={70} fill={shade(LAWN, -0.04)} />
