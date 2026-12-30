@@ -441,11 +441,9 @@ one builder per model.
    against the owner's animation notes, reworks the weakest (4 a round; kit pieces too) until the mean score is at least 7.5 (at most 6 rounds; owner 2026-12-12), writes
    `animation.json` and records `animator`. QA can't pass a Short without it; the score goes in the manifest and
    on the dashboard. Animation alone never fails a video.
-   **Kaise Chalta Hai has no round limit** (owner, 2026-12-22; `channel.json` `animation.above`): the animator goes on until the
-   score is above 7, and `record` and `ship` refuse the Short before that. Its models come first (`channel.json` `models`,
-   `generator/models.py`, `generator/prompts/model_reviewer.md`): built with real detail, drawn from six sides and scored above 7
-   by a fresh reviewer before any still renders. **From 06:00 IST a score of 6.5 is enough** (owner, 2026-12-26: `cutoff`, `floor`),
-   shipped with its real score, so the day's Shorts are ready by 09:00.
+   **Kaise Chalta Hai follows the same rule** (owner, 2026-12-30; its no-round-limit rule of 22 Dec used too many credits).
+   Its models still come first (`channel.json` `models`, `generator/models.py`, `generator/prompts/model_reviewer.md`): built
+   with real detail, drawn from six sides and scored above 7 by a fresh reviewer before any still renders.
 7. **QA review (separate agent)** on the stills: contact sheet + audio levels + lessons. Rejects overlaps, cut-off or
    tiny text, empty scenes, unreadable contrast, a repeated lesson, length outside the settings. Every fix goes
    back to step 6. **Then the full render** (`render <id>`, mp4 + motion gate): it refuses until QA has passed the

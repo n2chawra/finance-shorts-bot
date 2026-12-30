@@ -130,10 +130,16 @@ def test_other_channels_and_older_shorts_are_unchanged(root: Path) -> None:
     assert not models.needed(NEW, root) and animation.must_beat(NEW, root) is None
 
 
-def test_kaise_chalta_hai_has_both_rules() -> None:
+def test_kaise_chalta_hai_uses_the_shared_animator_rule(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Owner, 2026-12-30: 7.5 or six rounds, as every channel; the old 5/10 must not raise its target."""
     p = pack.load("kaise-chalta-hai")
-    assert p["animation"]["above"] == 7 and p["models"]["above"] == 7
-    assert (p["animation"]["cutoff"], p["animation"]["floor"]) == ("06:00", 6.5)
+    assert "above" not in p["animation"] and p["models"]["above"] == 7
+    monkeypatch.setattr(pack, "load", lambda slug=None, root=root: p)
+    monkeypatch.setattr(animation, "calibration", lambda root=root: [{"date": "2026-12-16", "owner": 5, "animator": 7.3}])
+    assert animation.must_beat(NEW, root) is None and animation.offset(root) == 0
+    assert animation.short_of_target(scored(7, 7, rounds=5), root)
+    assert not animation.short_of_target(scored(7, 7, rounds=6), root)
+    assert not animation.short_of_target(scored(7.5, 7.5, rounds=1), root)
 
 
 def test_after_the_last_round_the_floor_is_enough(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:

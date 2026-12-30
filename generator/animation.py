@@ -17,7 +17,7 @@ to the animator's mean for them. The animator's recent over-scoring (`offset`: t
 ratings, never below 0) is taken off its mean before the TARGET check and in the manifest, so its 7.5 means the
 owner's 7.5. `strips` prints the calibration so the animator sees it before it scores.
 
-No round limit (owner, 2026-12-22, Kaise Chalta Hai: "animator agent keep on fixing until rating is not above 7"): a
+No round limit (no channel uses it since 2026-12-30: too many credits; owner, 2026-12-22, Kaise Chalta Hai: "animator agent keep on fixing until rating is not above 7"): a
 channel whose channel.json has `animation: {"above": 7, "since": "YYYYMMDD", "ratedSince": "YYYY-MM-DD"}` never
 records or ships a Short from `since` on whose score is not above it, however many rounds it takes. `ratedSince`: only
 the owner's ratings from that day on correct the score (older ones judged a scale the animator no longer uses). Its
@@ -179,7 +179,8 @@ def _score(x: object) -> bool:
 
 def offset(root: Path = ROOT) -> float:
     """How far the animator's means ran above the owner's ratings, on average over the last RECENT (0 if under)."""
-    since = str(rule(root).get("ratedSince") or "")
+    r = pack.load(root=root).get("animation")     # ratedSince counts with or without the no-round-limit rule
+    since = str((r if isinstance(r, dict) else {}).get("ratedSince") or "")
     rows = [r for r in calibration(root) if str(r.get("date") or "") >= since][-RECENT:]
     if not rows:
         return 0.0
