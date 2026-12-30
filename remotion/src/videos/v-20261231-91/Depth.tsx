@@ -16,6 +16,7 @@ const Depth: React.FC<SceneProps> = (p) => {
   const notch = m.lerp([qu - 2, qu + 14], [0.02, 0.25]);
   const c = cam(m, [{ f: 0, z: 1.0, cx: 420, cy: 960 }, { f: le, z: 1.0, cx: 540, cy: 960 }, { f: inch - 8, z: 1.14, cx: 600, cy: 860 }, { f: wk, z: 1.08, cx: 560, cy: 1000 }], 26);
   return (
+    <>
     <Stage p={p} bg="#e8e4dc">
       <View zoom={c.zoom} cx={c.cx} cy={c.cy}>
         {/* the walk's top seen beyond, then the slab's cut face, four inches drawn big */}
@@ -30,8 +31,9 @@ const Depth: React.FC<SceneProps> = (p) => {
         {/* "walk": a second ruler runs down the whole face, groove to bottom */}
         <rect x={400} y={760} width={22} height={480 * m.lerp([wk, wk + 16], [0, 1])} rx={4} fill="#f2c94c" stroke="#1d1a2b" strokeWidth={4} />
       </View>
-      <SourceLine p={p} />
     </Stage>
+    <SourceLine p={p} />
+    </>
   );
 };
 export default Depth;
