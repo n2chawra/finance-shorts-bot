@@ -1,0 +1,614 @@
+{
+  "id": "v-20261230-22",
+  "createdAt": "2026-12-30T19:32:50.612317+00:00",
+  "status": "qa_passed",
+  "format": "short",
+  "template": "short_story",
+  "topic": {
+    "title": "How a sewing machine ties two threads it never wraps: the spinning hook under the needle carries the loop all the way round the bobbin",
+    "category": "sewing",
+    "reach": "global",
+    "feed_id": "2026-12-29-singer-lockstitch-hook",
+    "facets": {
+      "visible": "motion",
+      "users": "many",
+      "scale": "handheld",
+      "odd": true,
+      "era": "past",
+      "legend": "american",
+      "anglo": true
+    },
+    "oddity": "A thread loop wrapping itself round a spool locked inside a metal cage"
+  },
+  "title": "Your Sewing Machine Ties an Impossible Knot",
+  "description": "Sewing machine stitch explained: how do the top and bobbin threads lock?\nInside a sewing machine in 3D: the needle drops a loop, a spinning hook carries it all the way round the bobbin, and the two threads lock in the cloth.\nSources: TIME.\nAnimations are simplified illustrations, not exact to scale.",
+  "hashtags": [
+    "#Shorts",
+    "#SewingMachine",
+    "#Singer",
+    "#HowItWorks",
+    "#Engineering"
+  ],
+  "hookStyle": "myth",
+  "cta": "Did you ever wonder where the bottom thread came from?",
+  "seed": 58233,
+  "style": {
+    "palette": "ocean",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 72,
+    "look": {
+      "stage": "kitchen",
+      "header": "strip",
+      "holder": "blackboard",
+      "entrance": "slide"
+    },
+    "voice": "am_michael",
+    "arms": {
+      "length": "45-60",
+      "title": "figure_or_name",
+      "style": "shot",
+      "category": "28"
+    }
+  },
+  "voice": {
+    "name": "am_michael",
+    "base_speed": 1.3,
+    "cast": {
+      "narrator": "am_michael",
+      "rohan": "am_puck",
+      "priya": "hf_alpha",
+      "sharma": "am_fenrir",
+      "sikka": "af_bella"
+    },
+    "lines": [
+      {
+        "scene": "hook",
+        "text": "Singer's machine sews round a spool its needle never touches.",
+        "start": 0.4,
+        "seconds": 4.06,
+        "window": 4.47,
+        "fill": 0.908
+      },
+      {
+        "scene": "drop",
+        "text": "Under the plate, a spinning hook catches the loop of top thread the needle drops,",
+        "start": 4.77,
+        "seconds": 4.01,
+        "window": 4.4,
+        "fill": 0.911
+      },
+      {
+        "scene": "snag",
+        "text": "and drags it all the way round the spool's metal case, even though something is gripping that case the whole time.",
+        "start": 8.87,
+        "seconds": 5.52,
+        "window": 5.77,
+        "fill": 0.957
+      },
+      {
+        "scene": "case",
+        "text": "That grip can't let go, or the case would spin along, so the loop has to slip past it.",
+        "start": 14.93,
+        "seconds": 4.66,
+        "window": 4.83,
+        "fill": 0.965
+      },
+      {
+        "scene": "ask",
+        "text": "So how do you grip a thing that a thread goes all the way round?",
+        "start": 19.57,
+        "seconds": 3.19,
+        "window": 3.37,
+        "fill": 0.947
+      },
+      {
+        "scene": "carry",
+        "text": "The hook stretches the loop wider and wider, swinging it round the case,",
+        "start": 23.13,
+        "seconds": 3.59,
+        "window": 3.97,
+        "fill": 0.904
+      },
+      {
+        "scene": "circle",
+        "text": "until it meets the only thing holding the case still: one small finger, poking into a notch.",
+        "start": 26.8,
+        "seconds": 5.17,
+        "window": 5.5,
+        "fill": 0.94
+      },
+      {
+        "scene": "slip",
+        "text": "That finger sits loose in its notch, so the thread slips through the gap on either side.",
+        "start": 32.6,
+        "seconds": 4.22,
+        "window": 4.43,
+        "fill": 0.953
+      },
+      {
+        "scene": "yank",
+        "text": "Then what locks it? The arm on top yanks the loop back up, pulling both threads together in the middle of the cloth.",
+        "start": 36.83,
+        "seconds": 5.97,
+        "window": 6.37,
+        "fill": 0.937
+      },
+      {
+        "scene": "singer",
+        "text": "Isaac Singer sold machines tying this knot for $125, when the average American earned $500 a year,",
+        "start": 43.4,
+        "seconds": 7.36,
+        "window": 7.7,
+        "fill": 0.956
+      },
+      {
+        "scene": "share",
+        "text": "and whoever taught you to fill a bobbin never told you the top thread goes round it.",
+        "start": 50.8,
+        "seconds": 3.69,
+        "window": 3.77,
+        "fill": 0.979
+      },
+      {
+        "scene": "loop",
+        "text": "Because every time the needle comes down,",
+        "start": 54.67,
+        "seconds": 2.17,
+        "window": 2.37,
+        "fill": 0.916
+      }
+    ]
+  },
+  "durationSec": 58,
+  "audio": {
+    "peak_db": -1.0,
+    "mean_db": -16.8,
+    "lufs": -15.2,
+    "music_under_voice_db": 25.9,
+    "sfx_under_voice_db": 13.4
+  },
+  "experiments": {},
+  "heard": {
+    "hookVoice": "am_michael",
+    "narratorShare": 100
+  },
+  "checks": [
+    {
+      "checker": "number_check",
+      "passed": true,
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "checker": "fact_review",
+      "passed": true,
+      "notes": [
+        "Re-review after hook change: 'Singer's sewing machine stitches round a spool its needle never touches.' is true of a rotary-hook Singer and of the 1851 shuttle machine alike (top thread passes round the bobbin, needle never reaches it); no invention claim. TIME $125/$500 confirmed on time.com/3985665; mechanism on Google Patents US4691650A, US4669401A, US1400141A; disclaimer present."
+      ]
+    },
+    {
+      "checker": "qa_review",
+      "passed": true,
+      "notes": [
+        "Round 2: both big problems fixed. Share now shows the bobbin filling with white thread on the winder, close, with the red loop drawing round it on 'top thread goes round' (no hand). Drop's 'SPINNING HOOK' label sits above the hook's point, clear of the captions. Singer tag reads $125 from the flip, with $500 on the ledger.",
+        "[minor] carry (25-28 s): 'wider and wider' is still a thin loop, and the end pull-out leaves the case small.",
+        "[minor] case and ask (15 s, 20 s): same view of the case two lines in a row.",
+        "[minor] hook: three zooms, a washed-out flash at 0.5 s, a blurred frame at 2.5 s; the grip shows at frame 0, not in shadow.",
+        "[minor] the loop ends on the wide machine while frame 0 is the close under the plate (a jump cut; the words run back fine).",
+        "[minor] share: the red loop is a dashed ellipse floating round the bobbin, not the thread itself.",
+        "fingerprint: 66fa29aa556f7acf.e8fc313265d9eab3"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "agent": "planner",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:35:59.704732+00:00",
+      "finishedAt": "2026-12-30T14:35:59.704732+00:00",
+      "notes": [
+        "Plan passes the variety rules.",
+        "note: topic fit: users=many keeps fewer viewers on this channel; make the payoff a thing the viewer sees move, or one they have used if you can"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-30T14:40:29.483801+00:00",
+      "finishedAt": "2026-12-30T14:40:29.483801+00:00",
+      "notes": [
+        "beat 'singer'.params.things[0] contains a typed number; use a placeholder: '1850s machine on a stand'",
+        "the hook's first sentence names no famous person or company and no figure (got 'A sewing machine ties every stitch around a spool of thread it never touches.'): the subject, or the price the viewer pays, is said first, as in \"Costco sells you a hot dog for {price}. So how does it make any money?\"",
+        "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+        "note: 1 questions in about 49 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-30T14:40:38.883206+00:00",
+      "finishedAt": "2026-12-30T14:40:38.883206+00:00",
+      "notes": [
+        "thumbnail.words: four words at most, it is read at a glance"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:40:43.723569+00:00",
+      "finishedAt": "2026-12-30T14:40:43.723569+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-30T14:42:41.060677+00:00",
+      "finishedAt": "2026-12-30T14:42:41.060677+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "the payoff comes after the turn",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: 1 questions in about 55 s of speech; at least 2 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:42:48.974515+00:00",
+      "finishedAt": "2026-12-30T14:42:48.974515+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-30T14:43:28.174633+00:00",
+      "finishedAt": "2026-12-30T14:43:28.174633+00:00",
+      "notes": [
+        "beat 'snag'.events.back: no word 'spool' in this beat's spoken line",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:43:29.528989+00:00",
+      "finishedAt": "2026-12-30T14:43:29.528989+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:43:34.607761+00:00",
+      "finishedAt": "2026-12-30T14:43:34.607761+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "warning: beat 'snag' runs 5.8 s with 3.5 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "story_editor",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:43:36.480028+00:00",
+      "finishedAt": "2026-12-30T14:43:36.480028+00:00",
+      "notes": []
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:43:41.945145+00:00",
+      "finishedAt": "2026-12-30T14:43:41.945145+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:44:08.099059+00:00",
+      "finishedAt": "2026-12-30T14:44:08.099059+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:44:57.584344+00:00",
+      "finishedAt": "2026-12-30T14:44:57.584344+00:00",
+      "notes": [
+        "TIME page opened (time.com/3985665): 'Singer sewing machines were selling for $125' 'at a time when the average American income totaled $500' - both facts confirmed unchanged. Mechanism (rotary hook point catches the needle loop, carries it all the way round a loosely held bobbin case, case held by a positioning finger in a notch with thread gaps on both sides, take-up lever pulls the interlock into the cloth) confirmed on Google Patents US4691650A, US4669401A, US1400141A. Verify list: no claim Singer invented the lockstitch; rotary hook shown on a present-day machine, 1851 line says only that his machines tied this knot (Smithsonian: lock stitch). Disclaimer ends the description; no advice, tone fine. Notes: TIME gives no year for $125/$500 (shop drawn as 1850s, plausible); description credits US Patent Office though no patent figure is shown."
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T14:45:14.493487+00:00",
+      "finishedAt": "2026-12-30T14:45:14.493487+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T15:37:49.187506+00:00",
+      "finishedAt": "2026-12-30T15:37:49.187506+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T15:38:21.419215+00:00",
+      "finishedAt": "2026-12-30T15:38:21.419215+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T15:44:16.158716+00:00",
+      "finishedAt": "2026-12-30T15:44:16.158716+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "fact_review",
+      "status": "ok",
+      "startedAt": "2026-12-30T15:44:26.007753+00:00",
+      "finishedAt": "2026-12-30T15:44:26.007753+00:00",
+      "notes": [
+        "Re-review after hook change: 'Singer's sewing machine stitches round a spool its needle never touches.' is true of a rotary-hook Singer and of the 1851 shuttle machine alike (top thread passes round the bobbin, needle never reaches it); no invention claim. TIME $125/$500 confirmed on time.com/3985665; mechanism on Google Patents US4691650A, US4669401A, US1400141A; disclaimer present."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-30T15:45:37.314357+00:00",
+      "finishedAt": "2026-12-30T15:47:15.011546+00:00",
+      "notes": [
+        "fingerprint: 1c5a727b9388d1e0.84181dd6afc6a83f",
+        "2.0 s with nothing new on screen in beat 'singer' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+        "the hook runs 4.8 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T15:49:12.786683+00:00",
+      "finishedAt": "2026-12-30T15:49:12.786683+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-30T15:54:32.156048+00:00",
+      "finishedAt": "2026-12-30T15:56:21.408932+00:00",
+      "notes": [
+        "fingerprint: 972b09326d067ed2.2f85c5528a600f69",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "failed",
+      "startedAt": "2026-12-30T15:58:41.029535+00:00",
+      "finishedAt": "2026-12-30T15:58:41.029535+00:00",
+      "notes": [
+        "beat 'singer': moment 'a first gold coin drops onto the counter' has no `at` (keys sec, what), so it is not one of this beat's events; set `at` to one of: isaac, singer, sold, knot, average, year, when, earned, for",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T15:58:51.945638+00:00",
+      "finishedAt": "2026-12-30T15:58:51.945638+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-30T16:00:56.105296+00:00",
+      "finishedAt": "2026-12-30T16:02:33.456530+00:00",
+      "notes": [
+        "fingerprint: 4f08c1cfcc99fbd5.a61d841c0f237e61",
+        "the hook runs 4.6 s; keep it to 4 s or less",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "number_check",
+      "status": "ok",
+      "startedAt": "2026-12-30T16:03:00.821132+00:00",
+      "finishedAt": "2026-12-30T16:03:00.821132+00:00",
+      "notes": [
+        "2 figures computed from inputs; 2 cross-checked against closed-form formulas.",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "failed",
+      "startedAt": "2026-12-30T16:04:37.278945+00:00",
+      "finishedAt": "2026-12-30T16:08:17.988272+00:00",
+      "notes": [
+        "fingerprint: d195a4f5936f7b3c.a61d841c0f237e61",
+        "4 of 13 stills are mostly empty background (at 15 s, 20 s, 50 s, 55 s): fill the frame (a set, the cast big, money as a thing)",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-30T16:21:06.556242+00:00",
+      "finishedAt": "2026-12-30T16:28:16.242124+00:00",
+      "notes": [
+        "fingerprint: 8e0a9c5a11e15a4e.4be5aed4e4d0527e",
+        "58 s, ocean/circuit (preview only)",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-30T16:29:39.387743+00:00",
+      "finishedAt": "2026-12-30T16:36:46.259421+00:00",
+      "notes": [
+        "fingerprint: 8e0a9c5a11e15a4e.e69e106e670f53f9",
+        "58 s, ocean/circuit (preview only)",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "animator",
+      "status": "ok",
+      "startedAt": "2026-12-30T17:20:56.796271+00:00",
+      "finishedAt": "2026-12-30T17:20:56.796271+00:00",
+      "notes": [
+        "Mean 5.6 -> 6.3 over 6 rounds: fixed Share (hand filled the frame), Slip clipping and light slivers, Ask black frame, Singer $125 tag size, camera jumps in Drop/Snag/Yank. Still basic: kit Hand3D is a mitten; Carry's loop does not visibly widen."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-30T17:21:27.148825+00:00",
+      "finishedAt": "2026-12-30T17:27:54.820276+00:00",
+      "notes": [
+        "fingerprint: 8e0a9c5a11e15a4e.5f369737158d6861",
+        "58 s, ocean/circuit (preview only)",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "failed",
+      "startedAt": "2026-12-30T17:30:00.331871+00:00",
+      "finishedAt": "2026-12-30T17:30:00.331871+00:00",
+      "notes": [
+        "[scene] share (about 51-55 s, motion.png share row 50% and 90%): the kit hand is a giant mitten with splayed capsule fingers, palm to camera, filling the lower half of the frame and covering the winder; it does nothing to fill the bobbin (rule 12/S). Drop the hand, or keep it small at the frame edge on the winder's thread, and let the bobbin visibly fill on the spinning winder with the red loop drawing round it. The animator already flagged this beat at 5.5.",
+        "[scene] drop (about 6 s, strips/drop.png 1.47-1.93 s): the 'SPINNING HOOK' label lands directly behind the caption 'a spinning hook catches', so the label is unreadable and its leader line points into the caption, not at the hook (rule 1, text on text, inside the 5-6 s window lesson 1 guards). Put the label up beside the hook's point, above the caption band.",
+        "[minor] 45 s singer: the price tag is caught mid-count at $107 in the contact sheet; it settles on $125, but a tag that rolls up reads like a wrong price for a moment. Show $125 from the flip.",
+        "[minor] carry (25-28 s): 'wider and wider' is still not visible, the loop stays a thin line and the closing pull-out leaves the case small; the animator noted it too (5.5).",
+        "[minor] case and ask (15 s, 20 s) are the same view of the case two lines in a row; only the red ring and amber grip change.",
+        "[minor] hook: three zooms in 4.5 s, a washed-out flash at 0.5 s and a motion-blurred frame at 2.5 s; frame 0 shows the grip in plain view although first_ten.on_screen keeps it in shadow until 'circle'.",
+        "[minor] loop ends on the wide machine while frame 0 is the close under the plate, so the picture loop is a jump cut, though the words run back fine.",
+        "Animator scores (mean 6.3) fit the stills; none it scored 7+ shows a big problem. Otherwise frame 0 and line 1 name Singer, line 2 stays on the hook's cut-away, disclaimer is in the description, $125 and $500 come from fixed facts, length 58 s is inside 45-60, audio -1.0 / -16.8 dB, layout_problems empty."
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-30T17:40:07.967844+00:00",
+      "finishedAt": "2026-12-30T17:47:33.783698+00:00",
+      "notes": [
+        "fingerprint: 66fa29aa556f7acf.e8fc313265d9eab3",
+        "58 s, ocean/circuit (preview only)",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "qa_review",
+      "status": "ok",
+      "startedAt": "2026-12-30T17:58:40.197008+00:00",
+      "finishedAt": "2026-12-30T17:58:40.197008+00:00",
+      "notes": [
+        "Round 2: both big problems fixed. Share now shows the bobbin filling with white thread on the winder, close, with the red loop drawing round it on 'top thread goes round' (no hand). Drop's 'SPINNING HOOK' label sits above the hook's point, clear of the captions. Singer tag reads $125 from the flip, with $500 on the ledger.",
+        "[minor] carry (25-28 s): 'wider and wider' is still a thin loop, and the end pull-out leaves the case small.",
+        "[minor] case and ask (15 s, 20 s): same view of the case two lines in a row.",
+        "[minor] hook: three zooms, a washed-out flash at 0.5 s, a blurred frame at 2.5 s; the grip shows at frame 0, not in shadow.",
+        "[minor] the loop ends on the wide machine while frame 0 is the close under the plate (a jump cut; the words run back fine).",
+        "[minor] share: the red loop is a dashed ellipse floating round the bobbin, not the thread itself.",
+        "fingerprint: 66fa29aa556f7acf.e8fc313265d9eab3"
+      ]
+    },
+    {
+      "agent": "render",
+      "status": "ok",
+      "startedAt": "2026-12-30T18:30:24.861883+00:00",
+      "finishedAt": "2026-12-30T19:29:32.077753+00:00",
+      "notes": [
+        "58 s, ocean/circuit, peak -1.0 dB, mean -16.8 dB",
+        "note: four shots in a row open medium (from 'drop'): vary the shot size",
+        "note: beat 'singer' holds one shot size for 6.7 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+        "note: the payoff 'slip' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+        "note: the turn starts at 47% of the video; between 50% and 85%"
+      ]
+    },
+    {
+      "agent": "ship",
+      "status": "ok",
+      "startedAt": "2026-12-30T19:32:50.612599+00:00",
+      "finishedAt": "2026-12-30T19:32:50.612599+00:00",
+      "notes": [
+        "Manifest written; release asset not uploaded (dry run)."
+      ]
+    }
+  ],
+  "files": {
+    "thumbnail": "thumbnail.png",
+    "preview": "preview.png",
+    "script": "script.json"
+  },
+  "release": {
+    "tag": "video-v-20261230-22",
+    "asset": "video.mp4",
+    "uploaded": false,
+    "mediaBranch": "media/v-20261230-22"
+  },
+  "animation": {
+    "score": 6.2,
+    "min": 5.5,
+    "beats": 12,
+    "reworked": 9,
+    "rounds": 6
+  }
+}
