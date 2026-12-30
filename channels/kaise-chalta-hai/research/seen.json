@@ -1,442 +1,466 @@
 {
-  "seen": [
-    {
-      "key": "claude-code-2026-11-fast-vertex",
-      "date": "2026-11-30",
-      "what": "Claude Code changelog Nov 6-10: fast mode on Vertex, Chrome tool org policy, CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND",
-      "use": "none for this pipeline"
-    },
-    {
-      "key": "opus-4-8-fast-mode-ends-2026-11-30",
-      "date": "2026-11-30",
-      "what": "third-party roundup: fast mode on Opus 4.8 ends 2026-11-30 (not confirmed on the official changelog)",
-      "use": "none: routines don't use fast mode"
-    },
-    {
-      "key": "niche-data-kaise-2026-11-29",
-      "date": "2026-11-30",
-      "what": "niche-data branch kaise-chalta-hai.json: 115 Shorts of Engineer Explain in hindi, no comments",
-      "use": "demand references for tonight's topics"
-    },
-    {
-      "key": "claude-code-2.1.330-332",
-      "date": "2026-12-01",
-      "what": "Claude Code 2.1.330-2.1.332: recurring scheduled tasks can run up to 30 days (was 7); silent cloud turns/subagents retried once; MCP-sourced skills beta; '/schedule' now says 'cloud scheduled task'",
-      "use": "30-day limit: routines created before 2.1.330 still end at 7 days, worth knowing if a routine stops firing; retry of silent cloud turns makes video runs a little more robust. No change needed."
-    },
-    {
-      "key": "kch-whoosh-match-bug",
-      "date": "2026-12-01",
-      "what": "auto whoosh on every 'match' transition contradicts the channel's recipe",
-      "use": "proposals.json kch-whoosh-on-match (adopt)"
-    },
-    {
-      "key": "claude-code-2.1.333",
-      "date": "2026-12-02",
-      "what": "Claude Code 2.1.333: /code-review follows REVIEW.md; stop one agent of a running workflow; many mod (plugin) APIs",
-      "use": "none for this pipeline"
-    },
-    {
-      "key": "market-data-kaise-2026-12-01",
-      "date": "2026-12-02",
-      "what": "market-data now has kaise-chalta-hai (scan 2026-12-01, 30 Shorts, 18 long, breakouts): construction and giant-machine Shorts lead the breakouts",
-      "use": "demand references for tonight's 4 big-build topics; owner notification about the missing scan resolved"
-    },
-    {
-      "key": "claude-code-2.1.334",
-      "date": "2026-12-03",
-      "what": "Claude Code 2.1.334: /model search, auto-compact window in /config, folder-level REVIEW.md for /code-review, worktree and compaction fixes",
-      "use": "none for this pipeline"
-    },
-    {
-      "key": "lt-mahsr-girder-55m",
-      "date": "2026-12-03",
-      "what": "L&T Group Short of the bullet-train girder launch: 55.0M views on 112K subs",
-      "use": "demand for 2026-12-03-bullet-train-girder; how_it_works example; evidence for kch-title-statement and kch-scale-first-frame"
-    },
-    {
-      "key": "kch-old-topics-no-subject",
-      "date": "2026-12-03",
-      "what": "6 launch topics had no subject, so saturation counted nonsense queries",
-      "use": "subjects added in topics.json"
-    },
-    {
-      "key": "claude-code-2.1.336",
-      "date": "2026-12-04",
-      "what": "Claude Code 2.1.336: admin-console org settings, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS for cloud sessions, retry watchdog for subagent waits, fix for background sessions repeating work after restart, fix for lost messages in cloud sessions",
-      "use": "none needed; the cloud-session fixes make routines slightly more robust"
-    },
-    {
-      "key": "giant-digger-highway-1.3m",
-      "date": "2026-12-04",
-      "what": "zero_effort_lab Short 'How Does a Giant Digger Cross a Highway?' 1.3M views in 2 days on 7.28K subs",
-      "use": "demand for 2026-12-04-bagger-288-crossing; how_it_works example"
-    },
-    {
-      "key": "eeh-pump-jack-796k",
-      "date": "2026-12-04",
-      "what": "Engineer Explain in hindi: oil pump jack 796K in 6 days, elevator now 2.95M, tower crane 2.43M, rubber tyres 5.54M",
-      "use": "demand for 2026-12-04-pump-jack-digboi; title-statement evidence"
-    },
-    {
-      "key": "tower-crane-climb-dead-pile",
-      "date": "2026-12-04",
-      "what": "12+ 'tower crane climbs itself' Shorts this week, best 8K",
-      "use": "not added"
-    },
-    {
-      "key": "ship-anchor-dead-pile",
-      "date": "2026-12-04",
-      "what": "20+ anchor Shorts, most under 5K; one 434K and one 58K",
-      "use": "not added; needs a less-told turn"
-    },
-    {
-      "key": "kashmir-vande-bharat-2.33m",
-      "date": "2026-12-05",
-      "what": "System Ke Peeche '-20°C bhi nahi rok paya' 2.33M on 3.84K subs; ~8 copies this week, 341K to under 1K",
-      "use": "demand for 2026-12-05-kashmir-vande-bharat-cold; title evidence"
-    },
-    {
-      "key": "sugarcane-harvester-1.01m",
-      "date": "2026-12-05",
-      "what": "Farm Tech India cane machine 1.01M on 19.4K subs; ICAR Lucknow cutter-planter demo 763K; long video on a harvester's first UP sale 1.42M",
-      "use": "demand for 2026-12-05-sugarcane-harvester"
-    },
-    {
-      "key": "bridge-gap-407k",
-      "date": "2026-12-05",
-      "what": "ANY FACT HUB 'pul 6 inch chhota kyun banaya?' (expansion joints) 407K on 627 subs; copies this week 27K, 25K, 1.8K and under",
-      "use": "not added yet: no Indian bridge with a sourced joint figure found tonight"
-    },
-    {
-      "key": "claude-code-2.1.337",
-      "date": "2026-12-05",
-      "what": "Claude Code 2.1.337: run skills in background in cloud sessions, fix for workflows reported lost after a restart, fix for cloud sessions at a usage limit sending refused requests per notification, fix for Hindi session names split at zero-width joiners",
-      "use": "none needed"
-    },
-    {
-      "key": "yt-inauthentic-2026-07",
-      "date": "2026-12-05",
-      "what": "YouTube's July 2026 inauthentic-content wording (three categories, AI personas giving advice); YouTube says the rules did not change; nothing new found for December",
-      "use": "no change: we build every machine ourselves, true sourced facts, a disclaimer"
-    },
-    {
-      "key": "teardown-system-ke-peeche",
-      "date": "2026-12-06",
-      "what": "System Ke Peeche (@SystemKePeecheHQ, 3.84K subs): Roman-Hindi India-engineering pride Shorts win (2.9M, 163K, 111K, 76K); its finance/AI/news Shorts get 176-1.7K",
-      "use": "Matsya and Pushpak topics; Roman-Hindi title evidence"
-    },
-    {
-      "key": "teardown-zero-effort-lab",
-      "date": "2026-12-06",
-      "what": "Zero Effort Lab (7.45K subs): 'how does the giant get out/down' Shorts 3M, 2.3M, 1.9M, 812K; heists, gadgets and history 4-40K",
-      "use": "shape the-way-out; title-statement counter-evidence"
-    },
-    {
-      "key": "crane-down-3m",
-      "date": "2026-12-06",
-      "what": "'How do they get cranes down from skyscrapers' 3M (Zero Effort Lab); about 10 copies this week at 1.1K-19K",
-      "use": "not added: no sourced Indian tower or crane figure tonight (Palais Royale's height differs between CTBUH 297.5 m and Wikipedia 320 m)"
-    },
-    {
-      "key": "matsya-6000-isro-sphere",
-      "date": "2026-12-06",
-      "what": "ISRO page: sphere 2260 mm, 80 mm Ti6Al4V, 600 bar, 3 crew, 6 km (parliament replies say 2.1 m, 720 bar)",
-      "use": "topic 2026-12-06-matsya-sphere"
-    },
-    {
-      "key": "pushpak-lex03-air",
-      "date": "2026-12-06",
-      "what": "AIR 23 Jun 2024: released at 4.5 km by Chinook, 320 km/h approach, about 100 km/h after brake parachute",
-      "use": "topic 2026-12-06-pushpak-rlv-landing"
-    },
-    {
-      "key": "claude-code-2.1.337-still-latest",
-      "date": "2026-12-06",
-      "what": "CHANGELOG top is still 2.1.337",
-      "use": "nothing new"
-    },
-    {
-      "key": "claude-code-2.1.337-recheck-2026-12-07",
-      "date": "2026-12-07",
-      "what": "Claude Code CHANGELOG still at 2.1.337 (skills can run in the background in cloud sessions; Hindi session-name fix)",
-      "use": "none for this pipeline"
-    },
-    {
-      "key": "claude-code-2.1.337-recheck-2026-12-08",
-      "date": "2026-12-08",
-      "what": "CHANGELOG still tops out at 2.1.337 (skills can run in the background in cloud sessions; Hindi session-name fix)",
-      "use": "none for this pipeline"
-    },
-    {
-      "key": "market-kaise-2026-12-04-recheck",
-      "date": "2026-12-08",
-      "what": "market.json still the 4 Dec scan; used the Machine Ki Duniya 4-stroke (149K, 142x) and Earth in Shell stepwell (291K, 16x) references; 'How 33 Miners Were Pulled Up' is 186K on a 214K-sub channel (0.9x), not a valid reference",
-      "use": "2 topics"
-    },
-    {
-      "key": "claude-code-2.1.339",
-      "date": "2026-12-09",
-      "what": "Claude Code 2.1.339: Haiku 5.5 in /model on Bedrock/Vertex/Foundry, fixes for scheduled tasks skipping or repeating runs, Edit line-ending fix, Remote Control asks before turning on",
-      "use": "the scheduled-task fix may steady our routines; nothing to change"
-    },
-    {
-      "key": "market-scan-kaise-2026-12-08",
-      "date": "2026-12-09",
-      "what": "market.json of 8 Dec: 5.59M Hindi river-pillar Short (2,380 subs), 3.29M Kashmir Vande Bharat cold (5,050 subs), 2.54M giant digger, 1.04M TBM fate, 1.24M bridge expansion gap, 308K Hindi tower crane, 137K sea-wave blocks",
-      "use": "demand refreshed on 3 feed topics; tetrapod topic added"
-    },
-    {
-      "key": "claude-code-2.1.340",
-      "date": "2026-12-10",
-      "what": "Claude Code 2.1.340: lockedEffortLevel managed setting, fixes for lost messages after interruptions and git hangs, accept-edits asks before mv, expired Team/Enterprise logins stop instead of falling back",
-      "use": "nothing to change for Pro-plan routines"
-    },
-    {
-      "key": "pib-ceir-2026-04-29",
-      "date": "2026-12-10",
-      "what": "PIB 30 Apr 2026: 50,48,516 handsets blocked, 31,47,254 traced, 10,25,928 recovered via CEIR (as on 29.04.2026)",
-      "use": "IMEI topic facts refreshed (were Dec 2025)"
-    },
-    {
-      "key": "mpew-itms-first-year",
-      "date": "2026-12-10",
-      "what": "PTI 10 Aug 2025: Mumbai-Pune Expressway ITMS 27.76 lakh e-challans worth Rs 470 crore in its first year, 40 gantries",
-      "use": "e-challan camera topic"
-    },
-    {
-      "key": "sholay-revolver-scene",
-      "date": "2026-12-10",
-      "what": "Sholay (15 Aug 1975, over five years at Minerva): Gabbar's three clicks; Alloy3D's Roman-Hindi Short on it 4.0M on 6.8K subs",
-      "use": "film_vs_real topic; title evidence for kch-title-roman-hindi"
-    },
-    {
-      "key": "niche-shelves-2026-12-11",
-      "date": "2026-12-11",
-      "what": "Shelves of Alloy3D, 3D Eye, Engineer Explain, Abdul Ahad Ali, Mr Decode (222 Shorts): film/defence 1.4-4.7M vs danger 14-45K on Alloy3D; body tier ~200K",
-      "use": "4 topics (IV cannula, BP machine, bullet before sound, Siachen); 9 example view counts refreshed"
-    },
-    {
-      "key": "claude-code-2.1.341",
-      "date": "2026-12-11",
-      "what": "Claude Code 2.1.341: scheduled tasks no longer run in several sessions at once; cloud sessions' unanswered messages fixed; Hindi text cut at window edge fixed",
-      "use": "none needed"
-    },
-    {
-      "key": "claude-code-2.1.346",
-      "date": "2026-12-12",
-      "what": "Claude Code 2.1.346: commands with a timeout over 10 minutes no longer stopped early in cloud sessions; cloud sessions no longer re-run an old message after Stop; subagents no longer end early after starting a Monitor",
-      "use": "long render commands in video runs (timeout > 10 min) are less likely to be cut off; no change needed"
-    },
-    {
-      "key": "yt-inauthentic-2026-07-clarification",
-      "date": "2026-12-12",
-      "what": "No new Shorts policy change found for December 2026; the latest is YouTube's July 2026 clarification of 'inauthentic content' (generic/template videos with little variation, off-putting content, AI personas on sensitive topics such as health)",
-      "use": "our variety rules cover the first; the body lane must stay device explanation with no medical advice (already in profile.md)"
-    },
-    {
-      "key": "market-kaise-2026-12-11",
-      "date": "2026-12-12",
-      "what": "market-data kaise-chalta-hai scan of 11 Dec: 30 Shorts, breakouts incl. lineman/loose wires 1.43M, railway tunnel 1.38M, tetrapods 321K, fuel tanker bottom loading 295K, 9mm cartridge 208K",
-      "use": "power-line topic added; tetrapod reference refreshed"
-    },
-    {
-      "key": "claude-code-2.1.345",
-      "date": "2026-12-14",
-      "what": "Claude Code 2.1.345: resume failed or stopped workflows from /workflows; /release-notes renamed /changelog; npm install on Node 18/20 fixed",
-      "use": "none for this channel's routines"
-    },
-    {
-      "key": "claude-code-2.1.347",
-      "date": "2026-12-15",
-      "what": "Claude Code 2.1.347: prompt to allow an action auto mode blocked, rm-home guard, Artifact search, SessionStart hook duplicate-line fix, subagent .md report-file fix, /compact no longer tells Claude to carry on silently",
-      "use": "none needed for this channel's routines"
-    },
-    {
-      "key": "parler-comma-pauses",
-      "date": "2026-12-15",
-      "what": "Indic Parler-TTS demo notes: punctuation shapes prosody, commas add pauses; speaking rate is set in the caption",
-      "use": "explains our 0.25-0.35 s mid-line pauses; added to kch-tight-gaps"
-    },
-    {
-      "key": "claude-code-2.1.348",
-      "date": "2026-12-16",
-      "what": "Claude Code 2.1.348: UserPromptSubmit hook attachments, fullscreen selection shortcuts, CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP, HTTP MCP tools survive network loss, fewer auto-mode false positives",
-      "use": "none needed for this channel's routines"
-    },
-    {
-      "key": "market-2026-12-15-kch",
-      "date": "2026-12-16",
-      "what": "market scan 15 Dec: 30 Shorts breakouts; tanker surge 9.5M (Aevora 3D), fish hook 2.2M, rainwater 1.5M, lintel 723K, fan bullet 650K, lock pick 608K, biogas 403K",
-      "use": "tanker and biogas added to the feed; the rest declined (see report)"
-    },
-    {
-      "key": "claude-code-2.1.349-350",
-      "date": "2026-12-17",
-      "what": "Claude Code 2.1.349: opt-in MCP event subscriptions (beta), built-in Claude Platform docs plugin, sign-in prompt when a connector needs auth mid-call, CLAUDE_CODE_WEB_SEARCH_MODEL; 2.1.350: bug fixes",
-      "use": "none needed; CLAUDE_CODE_WEB_SEARCH_MODEL could put research web searches on a cheaper model, but the routines use the plan's default and it is an environment setting only the owner sets"
-    },
-    {
-      "key": "titles-emoji-2026-12-17-kch",
-      "date": "2026-12-17",
-      "what": "title study of the 15 Dec scan: 22 of the top 30 breakouts carry emojis; our last 13 titles have none",
-      "use": "challenger kch-title-emoji queued after kch-title-roman-hindi"
-    },
-    {
-      "key": "claude-code-2.1.351-352",
-      "date": "2026-12-18",
-      "what": "Claude Code 2.1.352: /code-review --stack, per-parameter MCP deny/ask rules, pluginRedirects, OTEL_LOG_TOOL_NAMES, fast mode on Google Cloud; fixes for cloud sessions losing their conversation on resume and for workflow agents restarting after a usage-limit reset",
-      "use": "none needed; the resume fix helps cloud routines that pause, nothing to change in our prompts"
-    },
-    {
-      "key": "demand-2026-12-18-kch",
-      "date": "2026-12-18",
-      "what": "Friday demand pass on the 15 Dec scan (still the newest): impact wrench 565K (123x), lintel 723K (160x), fan-bullet film myth 650K (57x) taken as references; tower crane 126K (2,700x, infra cap), alligator canal, crate car, lock pick (defeating a lock, out of profile) declined",
-      "use": "3 topics added: puncture impact wrench, window lintel triangle, film car-tank bullet myth"
-    },
-    {
-      "key": "claude-code-2.1.353",
-      "date": "2026-12-21",
-      "what": "Claude Code 2.1.353: MCP-server skills GA, Opus 4.1 retirement warnings, fixes for subagents in an empty folder and claude -p empty after a fallback switch",
-      "use": "none needed"
-    },
-    {
-      "key": "demand-2026-12-21-kch",
-      "date": "2026-12-21",
-      "what": "Strict feed pass on the 17 Dec scan: undersea tunnel breakout (80K, 172x) taken for the bullet train Thane creek tunnel; Kavach re-told as danger_mechanism with 3,103 route km (Mar 2026); driverless Delhi Metro (no readable demand), Sriharikota deluge (no figure), lift-cable myth (off strict rules) declined",
-      "use": "2 topics added, cooker rejected, prune-cap proposal"
-    },
-    {
-      "key": "claude-code-2.1.354",
-      "date": "2026-12-22",
-      "what": "Claude Code 2.1.354: Opus 5.6 and Sonnet 5.6 (1M context) become the default models; saved 5.5 picks move to 5.6; effort starts at medium on 5.6",
-      "use": "owner info notification: check routine model and effort"
-    },
-    {
-      "key": "demand-2026-12-22-kch",
-      "date": "2026-12-22",
-      "what": "Strict feed pass after the owner's evening mix (defence_inside 2): Tehri river diversion (153K breakout at 994x) and INS Kalvari dive (4.1M submarine Short) added; 16 off-mix topics parked by prune",
-      "use": "2 topics added"
-    },
-    {
-      "key": "claude-code-2.1.355-356",
-      "date": "2026-12-23",
-      "what": "Claude Code 2.1.355 and 2.1.356: bug fixes and reliability only",
-      "use": "none"
-    },
-    {
-      "key": "market-kch-2026-12-21",
-      "date": "2026-12-23",
-      "what": "market.json 21 Dec: 30 breakouts; tower crane 7.3M, Wankhede roof 3.1M, underwater welding 635K (Hindi)",
-      "use": "Wankhede -> Narendra Modi Stadium roof topic; crane and welding wait for a named Indian subject with sources"
-    },
-    {
-      "key": "kch-shortlist-2026-12-24",
-      "date": "2026-12-24",
-      "what": "YouTube proof: Pamban lift burst 22-23 Dec (10.3K on 70 subs, 1K on 23, 535 on 26); Rani ki Vav 781,666 on 22.5K subs (21 Dec); Taj minarets copies 301/89 views; tank stabiliser 1,305 on 19; Sea Link 2,751 on 553",
-      "use": "Pamban and Rani ki Vav kept as famous_inside; the rest lost (see shortlist/2026-12-24.json)"
-    },
-    {
-      "key": "kch-shortlist-2026-12-25",
-      "date": "2026-12-25",
-      "what": "YouTube proof: Kedarnath 2013 Shorts 15M on 15.9K (4 yrs), 716K on 27.6K, 394K on 4.4K (4 months), 237K and 138K this month; Golden Temple roti machine 98M on 149K (1 yr), 265K on 2K (5 days); Gol Gumbaz breakouts only 2-4 years old; railway ballast burst of 15+ copies in 3 days at 1-3K; Gadar hand pump no explainer demand; Vizhinjam under 10K",
-      "use": "Kedarnath and Golden Temple roti machine kept as famous_inside; the rest lost (shortlist/2026-12-25.json)"
-    },
-    {
-      "key": "market-kch-2026-12-21-recheck",
-      "date": "2026-12-25",
-      "what": "market-data branch still the 21 Dec scan (next refresh due); comments.json empty, no Shorts search terms yet",
-      "use": "no 'asked' candidates possible"
-    },
-    {
-      "key": "kch-shortlist-2026-12-26",
-      "date": "2026-12-26",
-      "what": "YouTube proof: Alang explained 96K on 10K subs (13 h), beaching 2.4M on 194K; Zojila tunnel 28K on 164 (2 wks), BRO pass clearing 290K on 8.75K; Atal Setu 3.4K on 313, 1.6K on 371; rocket water deluge burst (NASA copies 0.5-4.7K this week), no ISRO figure",
-      "use": "3 topics kept: Alang, Zojila, Atal Setu"
-    },
-    {
-      "key": "claude-code-2.1.357-358",
-      "date": "2026-12-26",
-      "what": "Claude Code 2.1.357-2.1.358: bug fixes; Windows auto-mode rm check",
-      "use": "none for this pipeline"
-    },
-    {
-      "key": "yt-policy-2026-12-26",
-      "date": "2026-12-26",
-      "what": "No Shorts policy change found since the July 2026 inauthentic-content clarification (AI with human direction stays monetizable)",
-      "use": "none: variety rules already cover repetitive content"
-    },
-    {
-      "key": "yt-brihadeeswarar-stone-2026-12",
-      "date": "2026-12-27",
-      "what": "Brihadeeswarar 80-ton stone Shorts: 1.9M (3 months), 142K (2 days)",
-      "use": "topic 2026-12-27-brihadeeswarar-80t-stone"
-    },
-    {
-      "key": "yt-darjeeling-backwards-2026-12",
-      "date": "2026-12-27",
-      "what": "'Why the Darjeeling Toy Train Climbs Backwards' 186K in 2 weeks",
-      "use": "topic 2026-12-27-darjeeling-toy-train-reverse"
-    },
-    {
-      "key": "yt-bandra-worli-curve-2026-12",
-      "date": "2026-12-27",
-      "what": "'Why Is the Bandra-Worli Sea Link Curved?' 106K in 13 days",
-      "use": "held: twin of open Atal Setu; candidate once Atal Setu is made"
-    },
-    {
-      "key": "yt-dudhsagar-falls-2026-07",
-      "date": "2026-12-28",
-      "what": "'Dudhsagar waterfall in full flow' 12.26M on 160K subs (Jul 2026); a 90-sub train clip 149K in 3 weeks",
-      "use": "topic 2026-12-28-dudhsagar-ghat-bankers"
-    },
-    {
-      "key": "yt-root-bridge-grow-2026-12",
-      "date": "2026-12-28",
-      "what": "'How Meghalaya Grows Bridges From Tree Roots' 339K in 6 days on 554 subs",
-      "use": "topic 2026-12-28-meghalaya-root-bridge"
-    },
-    {
-      "key": "yt-silkyara-pipe-2026-12",
-      "date": "2026-12-28",
-      "what": "'The Pipe That Saved 41 Tunnel Workers' 23K in 10 days on 118 subs; The Better India 'Tunnel Man returns' 611K",
-      "use": "topic 2026-12-28-silkyara-rescue-pipe"
-    },
-    {
-      "key": "yt-stambheshwar-burst-2026-12",
-      "date": "2026-12-28",
-      "what": "15+ Shorts this month on the disappearing Stambheshwar temple, best 19.6K on 9.2K subs (1 day)",
-      "use": "held: Haji Ali twin; candidate for a heritage slot"
-    },
-    {
-      "key": "yt-mehrangarh-2026-12",
-      "date": "2026-12-30",
-      "what": "'Ek chhoti se pahadi kese bana ek kila meherangarh' 26M on 44.9K subs and Maina Explains 13M on 27.8K, both a month old; copies 7.5K on 19 subs",
-      "use": "topic 2026-12-30-mehrangarh-cliff-fort"
-    },
-    {
-      "key": "yt-magh-mela-pontoon-2026-12",
-      "date": "2026-12-30",
-      "what": "Hello Prayagraj 98K on 29K subs (3 days), Vikas Vishal Vlogs 41K on 37.3K; PIB: 30 bridges on 3,308 pontoons for the 2025 Kumbh; Aaj Tak: 9 bridges for Magh Mela 2027",
-      "use": "topic 2026-12-30-magh-mela-pontoon-bridge"
-    },
-    {
-      "key": "yt-shore-temple-2026-12",
-      "date": "2026-12-30",
-      "what": "Shore Temple Shorts 358K on 152K (7 months), 2.6M on 12K (about a year)",
-      "use": "held: no sourced figures yet; Kedarnath twin"
-    },
-    {
-      "key": "yt-ramappa-pile-2026-12",
-      "date": "2026-12-30",
-      "what": "25+ Ramappa floating-brick Shorts, best this year 12K",
-      "use": "dropped: dead pile"
-    },
-    {
-      "key": "yt-train-fog-burst-2026-12",
-      "date": "2026-12-30",
-      "what": "10+ 'kohre mein train kaise chalti hai' Shorts this month, all under 1.5K",
-      "use": "dropped: burst with no views"
-    }
-  ]
+ "seen": [
+  {
+   "key": "claude-code-2026-11-fast-vertex",
+   "date": "2026-11-30",
+   "what": "Claude Code changelog Nov 6-10: fast mode on Vertex, Chrome tool org policy, CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND",
+   "use": "none for this pipeline"
+  },
+  {
+   "key": "opus-4-8-fast-mode-ends-2026-11-30",
+   "date": "2026-11-30",
+   "what": "third-party roundup: fast mode on Opus 4.8 ends 2026-11-30 (not confirmed on the official changelog)",
+   "use": "none: routines don't use fast mode"
+  },
+  {
+   "key": "niche-data-kaise-2026-11-29",
+   "date": "2026-11-30",
+   "what": "niche-data branch kaise-chalta-hai.json: 115 Shorts of Engineer Explain in hindi, no comments",
+   "use": "demand references for tonight's topics"
+  },
+  {
+   "key": "claude-code-2.1.330-332",
+   "date": "2026-12-01",
+   "what": "Claude Code 2.1.330-2.1.332: recurring scheduled tasks can run up to 30 days (was 7); silent cloud turns/subagents retried once; MCP-sourced skills beta; '/schedule' now says 'cloud scheduled task'",
+   "use": "30-day limit: routines created before 2.1.330 still end at 7 days, worth knowing if a routine stops firing; retry of silent cloud turns makes video runs a little more robust. No change needed."
+  },
+  {
+   "key": "kch-whoosh-match-bug",
+   "date": "2026-12-01",
+   "what": "auto whoosh on every 'match' transition contradicts the channel's recipe",
+   "use": "proposals.json kch-whoosh-on-match (adopt)"
+  },
+  {
+   "key": "claude-code-2.1.333",
+   "date": "2026-12-02",
+   "what": "Claude Code 2.1.333: /code-review follows REVIEW.md; stop one agent of a running workflow; many mod (plugin) APIs",
+   "use": "none for this pipeline"
+  },
+  {
+   "key": "market-data-kaise-2026-12-01",
+   "date": "2026-12-02",
+   "what": "market-data now has kaise-chalta-hai (scan 2026-12-01, 30 Shorts, 18 long, breakouts): construction and giant-machine Shorts lead the breakouts",
+   "use": "demand references for tonight's 4 big-build topics; owner notification about the missing scan resolved"
+  },
+  {
+   "key": "claude-code-2.1.334",
+   "date": "2026-12-03",
+   "what": "Claude Code 2.1.334: /model search, auto-compact window in /config, folder-level REVIEW.md for /code-review, worktree and compaction fixes",
+   "use": "none for this pipeline"
+  },
+  {
+   "key": "lt-mahsr-girder-55m",
+   "date": "2026-12-03",
+   "what": "L&T Group Short of the bullet-train girder launch: 55.0M views on 112K subs",
+   "use": "demand for 2026-12-03-bullet-train-girder; how_it_works example; evidence for kch-title-statement and kch-scale-first-frame"
+  },
+  {
+   "key": "kch-old-topics-no-subject",
+   "date": "2026-12-03",
+   "what": "6 launch topics had no subject, so saturation counted nonsense queries",
+   "use": "subjects added in topics.json"
+  },
+  {
+   "key": "claude-code-2.1.336",
+   "date": "2026-12-04",
+   "what": "Claude Code 2.1.336: admin-console org settings, BASH_DEFAULT_BACKGROUND_TIMEOUT_MS for cloud sessions, retry watchdog for subagent waits, fix for background sessions repeating work after restart, fix for lost messages in cloud sessions",
+   "use": "none needed; the cloud-session fixes make routines slightly more robust"
+  },
+  {
+   "key": "giant-digger-highway-1.3m",
+   "date": "2026-12-04",
+   "what": "zero_effort_lab Short 'How Does a Giant Digger Cross a Highway?' 1.3M views in 2 days on 7.28K subs",
+   "use": "demand for 2026-12-04-bagger-288-crossing; how_it_works example"
+  },
+  {
+   "key": "eeh-pump-jack-796k",
+   "date": "2026-12-04",
+   "what": "Engineer Explain in hindi: oil pump jack 796K in 6 days, elevator now 2.95M, tower crane 2.43M, rubber tyres 5.54M",
+   "use": "demand for 2026-12-04-pump-jack-digboi; title-statement evidence"
+  },
+  {
+   "key": "tower-crane-climb-dead-pile",
+   "date": "2026-12-04",
+   "what": "12+ 'tower crane climbs itself' Shorts this week, best 8K",
+   "use": "not added"
+  },
+  {
+   "key": "ship-anchor-dead-pile",
+   "date": "2026-12-04",
+   "what": "20+ anchor Shorts, most under 5K; one 434K and one 58K",
+   "use": "not added; needs a less-told turn"
+  },
+  {
+   "key": "kashmir-vande-bharat-2.33m",
+   "date": "2026-12-05",
+   "what": "System Ke Peeche '-20°C bhi nahi rok paya' 2.33M on 3.84K subs; ~8 copies this week, 341K to under 1K",
+   "use": "demand for 2026-12-05-kashmir-vande-bharat-cold; title evidence"
+  },
+  {
+   "key": "sugarcane-harvester-1.01m",
+   "date": "2026-12-05",
+   "what": "Farm Tech India cane machine 1.01M on 19.4K subs; ICAR Lucknow cutter-planter demo 763K; long video on a harvester's first UP sale 1.42M",
+   "use": "demand for 2026-12-05-sugarcane-harvester"
+  },
+  {
+   "key": "bridge-gap-407k",
+   "date": "2026-12-05",
+   "what": "ANY FACT HUB 'pul 6 inch chhota kyun banaya?' (expansion joints) 407K on 627 subs; copies this week 27K, 25K, 1.8K and under",
+   "use": "not added yet: no Indian bridge with a sourced joint figure found tonight"
+  },
+  {
+   "key": "claude-code-2.1.337",
+   "date": "2026-12-05",
+   "what": "Claude Code 2.1.337: run skills in background in cloud sessions, fix for workflows reported lost after a restart, fix for cloud sessions at a usage limit sending refused requests per notification, fix for Hindi session names split at zero-width joiners",
+   "use": "none needed"
+  },
+  {
+   "key": "yt-inauthentic-2026-07",
+   "date": "2026-12-05",
+   "what": "YouTube's July 2026 inauthentic-content wording (three categories, AI personas giving advice); YouTube says the rules did not change; nothing new found for December",
+   "use": "no change: we build every machine ourselves, true sourced facts, a disclaimer"
+  },
+  {
+   "key": "teardown-system-ke-peeche",
+   "date": "2026-12-06",
+   "what": "System Ke Peeche (@SystemKePeecheHQ, 3.84K subs): Roman-Hindi India-engineering pride Shorts win (2.9M, 163K, 111K, 76K); its finance/AI/news Shorts get 176-1.7K",
+   "use": "Matsya and Pushpak topics; Roman-Hindi title evidence"
+  },
+  {
+   "key": "teardown-zero-effort-lab",
+   "date": "2026-12-06",
+   "what": "Zero Effort Lab (7.45K subs): 'how does the giant get out/down' Shorts 3M, 2.3M, 1.9M, 812K; heists, gadgets and history 4-40K",
+   "use": "shape the-way-out; title-statement counter-evidence"
+  },
+  {
+   "key": "crane-down-3m",
+   "date": "2026-12-06",
+   "what": "'How do they get cranes down from skyscrapers' 3M (Zero Effort Lab); about 10 copies this week at 1.1K-19K",
+   "use": "not added: no sourced Indian tower or crane figure tonight (Palais Royale's height differs between CTBUH 297.5 m and Wikipedia 320 m)"
+  },
+  {
+   "key": "matsya-6000-isro-sphere",
+   "date": "2026-12-06",
+   "what": "ISRO page: sphere 2260 mm, 80 mm Ti6Al4V, 600 bar, 3 crew, 6 km (parliament replies say 2.1 m, 720 bar)",
+   "use": "topic 2026-12-06-matsya-sphere"
+  },
+  {
+   "key": "pushpak-lex03-air",
+   "date": "2026-12-06",
+   "what": "AIR 23 Jun 2024: released at 4.5 km by Chinook, 320 km/h approach, about 100 km/h after brake parachute",
+   "use": "topic 2026-12-06-pushpak-rlv-landing"
+  },
+  {
+   "key": "claude-code-2.1.337-still-latest",
+   "date": "2026-12-06",
+   "what": "CHANGELOG top is still 2.1.337",
+   "use": "nothing new"
+  },
+  {
+   "key": "claude-code-2.1.337-recheck-2026-12-07",
+   "date": "2026-12-07",
+   "what": "Claude Code CHANGELOG still at 2.1.337 (skills can run in the background in cloud sessions; Hindi session-name fix)",
+   "use": "none for this pipeline"
+  },
+  {
+   "key": "claude-code-2.1.337-recheck-2026-12-08",
+   "date": "2026-12-08",
+   "what": "CHANGELOG still tops out at 2.1.337 (skills can run in the background in cloud sessions; Hindi session-name fix)",
+   "use": "none for this pipeline"
+  },
+  {
+   "key": "market-kaise-2026-12-04-recheck",
+   "date": "2026-12-08",
+   "what": "market.json still the 4 Dec scan; used the Machine Ki Duniya 4-stroke (149K, 142x) and Earth in Shell stepwell (291K, 16x) references; 'How 33 Miners Were Pulled Up' is 186K on a 214K-sub channel (0.9x), not a valid reference",
+   "use": "2 topics"
+  },
+  {
+   "key": "claude-code-2.1.339",
+   "date": "2026-12-09",
+   "what": "Claude Code 2.1.339: Haiku 5.5 in /model on Bedrock/Vertex/Foundry, fixes for scheduled tasks skipping or repeating runs, Edit line-ending fix, Remote Control asks before turning on",
+   "use": "the scheduled-task fix may steady our routines; nothing to change"
+  },
+  {
+   "key": "market-scan-kaise-2026-12-08",
+   "date": "2026-12-09",
+   "what": "market.json of 8 Dec: 5.59M Hindi river-pillar Short (2,380 subs), 3.29M Kashmir Vande Bharat cold (5,050 subs), 2.54M giant digger, 1.04M TBM fate, 1.24M bridge expansion gap, 308K Hindi tower crane, 137K sea-wave blocks",
+   "use": "demand refreshed on 3 feed topics; tetrapod topic added"
+  },
+  {
+   "key": "claude-code-2.1.340",
+   "date": "2026-12-10",
+   "what": "Claude Code 2.1.340: lockedEffortLevel managed setting, fixes for lost messages after interruptions and git hangs, accept-edits asks before mv, expired Team/Enterprise logins stop instead of falling back",
+   "use": "nothing to change for Pro-plan routines"
+  },
+  {
+   "key": "pib-ceir-2026-04-29",
+   "date": "2026-12-10",
+   "what": "PIB 30 Apr 2026: 50,48,516 handsets blocked, 31,47,254 traced, 10,25,928 recovered via CEIR (as on 29.04.2026)",
+   "use": "IMEI topic facts refreshed (were Dec 2025)"
+  },
+  {
+   "key": "mpew-itms-first-year",
+   "date": "2026-12-10",
+   "what": "PTI 10 Aug 2025: Mumbai-Pune Expressway ITMS 27.76 lakh e-challans worth Rs 470 crore in its first year, 40 gantries",
+   "use": "e-challan camera topic"
+  },
+  {
+   "key": "sholay-revolver-scene",
+   "date": "2026-12-10",
+   "what": "Sholay (15 Aug 1975, over five years at Minerva): Gabbar's three clicks; Alloy3D's Roman-Hindi Short on it 4.0M on 6.8K subs",
+   "use": "film_vs_real topic; title evidence for kch-title-roman-hindi"
+  },
+  {
+   "key": "niche-shelves-2026-12-11",
+   "date": "2026-12-11",
+   "what": "Shelves of Alloy3D, 3D Eye, Engineer Explain, Abdul Ahad Ali, Mr Decode (222 Shorts): film/defence 1.4-4.7M vs danger 14-45K on Alloy3D; body tier ~200K",
+   "use": "4 topics (IV cannula, BP machine, bullet before sound, Siachen); 9 example view counts refreshed"
+  },
+  {
+   "key": "claude-code-2.1.341",
+   "date": "2026-12-11",
+   "what": "Claude Code 2.1.341: scheduled tasks no longer run in several sessions at once; cloud sessions' unanswered messages fixed; Hindi text cut at window edge fixed",
+   "use": "none needed"
+  },
+  {
+   "key": "claude-code-2.1.346",
+   "date": "2026-12-12",
+   "what": "Claude Code 2.1.346: commands with a timeout over 10 minutes no longer stopped early in cloud sessions; cloud sessions no longer re-run an old message after Stop; subagents no longer end early after starting a Monitor",
+   "use": "long render commands in video runs (timeout > 10 min) are less likely to be cut off; no change needed"
+  },
+  {
+   "key": "yt-inauthentic-2026-07-clarification",
+   "date": "2026-12-12",
+   "what": "No new Shorts policy change found for December 2026; the latest is YouTube's July 2026 clarification of 'inauthentic content' (generic/template videos with little variation, off-putting content, AI personas on sensitive topics such as health)",
+   "use": "our variety rules cover the first; the body lane must stay device explanation with no medical advice (already in profile.md)"
+  },
+  {
+   "key": "market-kaise-2026-12-11",
+   "date": "2026-12-12",
+   "what": "market-data kaise-chalta-hai scan of 11 Dec: 30 Shorts, breakouts incl. lineman/loose wires 1.43M, railway tunnel 1.38M, tetrapods 321K, fuel tanker bottom loading 295K, 9mm cartridge 208K",
+   "use": "power-line topic added; tetrapod reference refreshed"
+  },
+  {
+   "key": "claude-code-2.1.345",
+   "date": "2026-12-14",
+   "what": "Claude Code 2.1.345: resume failed or stopped workflows from /workflows; /release-notes renamed /changelog; npm install on Node 18/20 fixed",
+   "use": "none for this channel's routines"
+  },
+  {
+   "key": "claude-code-2.1.347",
+   "date": "2026-12-15",
+   "what": "Claude Code 2.1.347: prompt to allow an action auto mode blocked, rm-home guard, Artifact search, SessionStart hook duplicate-line fix, subagent .md report-file fix, /compact no longer tells Claude to carry on silently",
+   "use": "none needed for this channel's routines"
+  },
+  {
+   "key": "parler-comma-pauses",
+   "date": "2026-12-15",
+   "what": "Indic Parler-TTS demo notes: punctuation shapes prosody, commas add pauses; speaking rate is set in the caption",
+   "use": "explains our 0.25-0.35 s mid-line pauses; added to kch-tight-gaps"
+  },
+  {
+   "key": "claude-code-2.1.348",
+   "date": "2026-12-16",
+   "what": "Claude Code 2.1.348: UserPromptSubmit hook attachments, fullscreen selection shortcuts, CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP, HTTP MCP tools survive network loss, fewer auto-mode false positives",
+   "use": "none needed for this channel's routines"
+  },
+  {
+   "key": "market-2026-12-15-kch",
+   "date": "2026-12-16",
+   "what": "market scan 15 Dec: 30 Shorts breakouts; tanker surge 9.5M (Aevora 3D), fish hook 2.2M, rainwater 1.5M, lintel 723K, fan bullet 650K, lock pick 608K, biogas 403K",
+   "use": "tanker and biogas added to the feed; the rest declined (see report)"
+  },
+  {
+   "key": "claude-code-2.1.349-350",
+   "date": "2026-12-17",
+   "what": "Claude Code 2.1.349: opt-in MCP event subscriptions (beta), built-in Claude Platform docs plugin, sign-in prompt when a connector needs auth mid-call, CLAUDE_CODE_WEB_SEARCH_MODEL; 2.1.350: bug fixes",
+   "use": "none needed; CLAUDE_CODE_WEB_SEARCH_MODEL could put research web searches on a cheaper model, but the routines use the plan's default and it is an environment setting only the owner sets"
+  },
+  {
+   "key": "titles-emoji-2026-12-17-kch",
+   "date": "2026-12-17",
+   "what": "title study of the 15 Dec scan: 22 of the top 30 breakouts carry emojis; our last 13 titles have none",
+   "use": "challenger kch-title-emoji queued after kch-title-roman-hindi"
+  },
+  {
+   "key": "claude-code-2.1.351-352",
+   "date": "2026-12-18",
+   "what": "Claude Code 2.1.352: /code-review --stack, per-parameter MCP deny/ask rules, pluginRedirects, OTEL_LOG_TOOL_NAMES, fast mode on Google Cloud; fixes for cloud sessions losing their conversation on resume and for workflow agents restarting after a usage-limit reset",
+   "use": "none needed; the resume fix helps cloud routines that pause, nothing to change in our prompts"
+  },
+  {
+   "key": "demand-2026-12-18-kch",
+   "date": "2026-12-18",
+   "what": "Friday demand pass on the 15 Dec scan (still the newest): impact wrench 565K (123x), lintel 723K (160x), fan-bullet film myth 650K (57x) taken as references; tower crane 126K (2,700x, infra cap), alligator canal, crate car, lock pick (defeating a lock, out of profile) declined",
+   "use": "3 topics added: puncture impact wrench, window lintel triangle, film car-tank bullet myth"
+  },
+  {
+   "key": "claude-code-2.1.353",
+   "date": "2026-12-21",
+   "what": "Claude Code 2.1.353: MCP-server skills GA, Opus 4.1 retirement warnings, fixes for subagents in an empty folder and claude -p empty after a fallback switch",
+   "use": "none needed"
+  },
+  {
+   "key": "demand-2026-12-21-kch",
+   "date": "2026-12-21",
+   "what": "Strict feed pass on the 17 Dec scan: undersea tunnel breakout (80K, 172x) taken for the bullet train Thane creek tunnel; Kavach re-told as danger_mechanism with 3,103 route km (Mar 2026); driverless Delhi Metro (no readable demand), Sriharikota deluge (no figure), lift-cable myth (off strict rules) declined",
+   "use": "2 topics added, cooker rejected, prune-cap proposal"
+  },
+  {
+   "key": "claude-code-2.1.354",
+   "date": "2026-12-22",
+   "what": "Claude Code 2.1.354: Opus 5.6 and Sonnet 5.6 (1M context) become the default models; saved 5.5 picks move to 5.6; effort starts at medium on 5.6",
+   "use": "owner info notification: check routine model and effort"
+  },
+  {
+   "key": "demand-2026-12-22-kch",
+   "date": "2026-12-22",
+   "what": "Strict feed pass after the owner's evening mix (defence_inside 2): Tehri river diversion (153K breakout at 994x) and INS Kalvari dive (4.1M submarine Short) added; 16 off-mix topics parked by prune",
+   "use": "2 topics added"
+  },
+  {
+   "key": "claude-code-2.1.355-356",
+   "date": "2026-12-23",
+   "what": "Claude Code 2.1.355 and 2.1.356: bug fixes and reliability only",
+   "use": "none"
+  },
+  {
+   "key": "market-kch-2026-12-21",
+   "date": "2026-12-23",
+   "what": "market.json 21 Dec: 30 breakouts; tower crane 7.3M, Wankhede roof 3.1M, underwater welding 635K (Hindi)",
+   "use": "Wankhede -> Narendra Modi Stadium roof topic; crane and welding wait for a named Indian subject with sources"
+  },
+  {
+   "key": "kch-shortlist-2026-12-24",
+   "date": "2026-12-24",
+   "what": "YouTube proof: Pamban lift burst 22-23 Dec (10.3K on 70 subs, 1K on 23, 535 on 26); Rani ki Vav 781,666 on 22.5K subs (21 Dec); Taj minarets copies 301/89 views; tank stabiliser 1,305 on 19; Sea Link 2,751 on 553",
+   "use": "Pamban and Rani ki Vav kept as famous_inside; the rest lost (see shortlist/2026-12-24.json)"
+  },
+  {
+   "key": "kch-shortlist-2026-12-25",
+   "date": "2026-12-25",
+   "what": "YouTube proof: Kedarnath 2013 Shorts 15M on 15.9K (4 yrs), 716K on 27.6K, 394K on 4.4K (4 months), 237K and 138K this month; Golden Temple roti machine 98M on 149K (1 yr), 265K on 2K (5 days); Gol Gumbaz breakouts only 2-4 years old; railway ballast burst of 15+ copies in 3 days at 1-3K; Gadar hand pump no explainer demand; Vizhinjam under 10K",
+   "use": "Kedarnath and Golden Temple roti machine kept as famous_inside; the rest lost (shortlist/2026-12-25.json)"
+  },
+  {
+   "key": "market-kch-2026-12-21-recheck",
+   "date": "2026-12-25",
+   "what": "market-data branch still the 21 Dec scan (next refresh due); comments.json empty, no Shorts search terms yet",
+   "use": "no 'asked' candidates possible"
+  },
+  {
+   "key": "kch-shortlist-2026-12-26",
+   "date": "2026-12-26",
+   "what": "YouTube proof: Alang explained 96K on 10K subs (13 h), beaching 2.4M on 194K; Zojila tunnel 28K on 164 (2 wks), BRO pass clearing 290K on 8.75K; Atal Setu 3.4K on 313, 1.6K on 371; rocket water deluge burst (NASA copies 0.5-4.7K this week), no ISRO figure",
+   "use": "3 topics kept: Alang, Zojila, Atal Setu"
+  },
+  {
+   "key": "claude-code-2.1.357-358",
+   "date": "2026-12-26",
+   "what": "Claude Code 2.1.357-2.1.358: bug fixes; Windows auto-mode rm check",
+   "use": "none for this pipeline"
+  },
+  {
+   "key": "yt-policy-2026-12-26",
+   "date": "2026-12-26",
+   "what": "No Shorts policy change found since the July 2026 inauthentic-content clarification (AI with human direction stays monetizable)",
+   "use": "none: variety rules already cover repetitive content"
+  },
+  {
+   "key": "yt-brihadeeswarar-stone-2026-12",
+   "date": "2026-12-27",
+   "what": "Brihadeeswarar 80-ton stone Shorts: 1.9M (3 months), 142K (2 days)",
+   "use": "topic 2026-12-27-brihadeeswarar-80t-stone"
+  },
+  {
+   "key": "yt-darjeeling-backwards-2026-12",
+   "date": "2026-12-27",
+   "what": "'Why the Darjeeling Toy Train Climbs Backwards' 186K in 2 weeks",
+   "use": "topic 2026-12-27-darjeeling-toy-train-reverse"
+  },
+  {
+   "key": "yt-bandra-worli-curve-2026-12",
+   "date": "2026-12-27",
+   "what": "'Why Is the Bandra-Worli Sea Link Curved?' 106K in 13 days",
+   "use": "held: twin of open Atal Setu; candidate once Atal Setu is made"
+  },
+  {
+   "key": "yt-dudhsagar-falls-2026-07",
+   "date": "2026-12-28",
+   "what": "'Dudhsagar waterfall in full flow' 12.26M on 160K subs (Jul 2026); a 90-sub train clip 149K in 3 weeks",
+   "use": "topic 2026-12-28-dudhsagar-ghat-bankers"
+  },
+  {
+   "key": "yt-root-bridge-grow-2026-12",
+   "date": "2026-12-28",
+   "what": "'How Meghalaya Grows Bridges From Tree Roots' 339K in 6 days on 554 subs",
+   "use": "topic 2026-12-28-meghalaya-root-bridge"
+  },
+  {
+   "key": "yt-silkyara-pipe-2026-12",
+   "date": "2026-12-28",
+   "what": "'The Pipe That Saved 41 Tunnel Workers' 23K in 10 days on 118 subs; The Better India 'Tunnel Man returns' 611K",
+   "use": "topic 2026-12-28-silkyara-rescue-pipe"
+  },
+  {
+   "key": "yt-stambheshwar-burst-2026-12",
+   "date": "2026-12-28",
+   "what": "15+ Shorts this month on the disappearing Stambheshwar temple, best 19.6K on 9.2K subs (1 day)",
+   "use": "held: Haji Ali twin; candidate for a heritage slot"
+  },
+  {
+   "key": "yt-mehrangarh-2026-12",
+   "date": "2026-12-30",
+   "what": "'Ek chhoti se pahadi kese bana ek kila meherangarh' 26M on 44.9K subs and Maina Explains 13M on 27.8K, both a month old; copies 7.5K on 19 subs",
+   "use": "topic 2026-12-30-mehrangarh-cliff-fort"
+  },
+  {
+   "key": "yt-magh-mela-pontoon-2026-12",
+   "date": "2026-12-30",
+   "what": "Hello Prayagraj 98K on 29K subs (3 days), Vikas Vishal Vlogs 41K on 37.3K; PIB: 30 bridges on 3,308 pontoons for the 2025 Kumbh; Aaj Tak: 9 bridges for Magh Mela 2027",
+   "use": "topic 2026-12-30-magh-mela-pontoon-bridge"
+  },
+  {
+   "key": "yt-shore-temple-2026-12",
+   "date": "2026-12-30",
+   "what": "Shore Temple Shorts 358K on 152K (7 months), 2.6M on 12K (about a year)",
+   "use": "held: no sourced figures yet; Kedarnath twin"
+  },
+  {
+   "key": "yt-ramappa-pile-2026-12",
+   "date": "2026-12-30",
+   "what": "25+ Ramappa floating-brick Shorts, best this year 12K",
+   "use": "dropped: dead pile"
+  },
+  {
+   "key": "yt-train-fog-burst-2026-12",
+   "date": "2026-12-30",
+   "what": "10+ 'kohre mein train kaise chalti hai' Shorts this month, all under 1.5K",
+   "use": "dropped: burst with no views"
+  },
+  {
+   "key": "yt-tower-crane-down-2026-12",
+   "date": "2026-12-31",
+   "what": "Hindi 'crane neeche kaise utarti hai' Shorts: 9.8M on 18K (13 days), 367K on 152, 268K on 1.13K, 254K",
+   "use": "topic 2026-12-31-statue-tower-crane-down"
+  },
+  {
+   "key": "yt-parle-g-factory-2026-12",
+   "date": "2026-12-31",
+   "what": "Parle-G factory Shorts: 764K on 9.22K, 201K on 2.35K, 41K on 40 (all 1 month)",
+   "use": "topic 2026-12-31-parle-g-factory"
+  },
+  {
+   "key": "yt-kallanai-pile-2026-12",
+   "date": "2026-12-31",
+   "what": "Kallanai Shorts this month: 612, 967, 613, 576, 140 views",
+   "use": "dropped: dead pile"
+  },
+  {
+   "key": "yt-dsrv-2026-12",
+   "date": "2026-12-31",
+   "what": "Navy DSRV rescue Shorts: best 4.9K, rest under 1K",
+   "use": "dropped: no demand"
+  }
+ ]
 }
