@@ -83,6 +83,6 @@ test("a token or limit error is the Page's, not the video's", async () => {
 test("a Reel that is out publishes the video and leaves the queue", async () => {
   const { markPublished } = await import("../lib/facebook.ts");
   let sql = "";
-  await markPublished({ $executeRaw: async (s: TemplateStringsArray) => { sql = s.join("?"); return 1; } } as never, "v-1", { postId: "p" });
+  await markPublished({ $executeRaw: async (s: TemplateStringsArray) => { sql = s.join("?"); return 1; }, $transaction: async (all: Promise<unknown>[]) => Promise.all(all) } as never, "v-1", { postId: "p" });
   assert.match(sql, /status = 'published', "queuePosition" = NULL/);
 });

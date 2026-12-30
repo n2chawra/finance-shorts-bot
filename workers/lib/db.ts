@@ -10,12 +10,29 @@
 import path from "node:path";
 
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "@prisma/client";
+import { type Prisma, PrismaClient } from "@prisma/client";
 
 import { addEgress, byteMeter } from "../../apps/dashboard/src/lib/egress.ts";
 
 /** The script that is running, e.g. "publish". */
 export const jobName = (argv = process.argv): string => path.basename(argv[1] ?? "script").replace(/\.\w+$/, "");
+
+/**
+ * Records something that is already public (a Reel, an upload). A `set default_transaction_read_only=on` sent through the
+ * transaction pooler stays on the shared connection for whoever gets it next (2026-12-30: a Reel went out and couldn't be
+ * written down, so the next run would have posted it again). This opens its own transaction read-write, and tries again.
+ */
+export async function writeDown(prisma: PrismaClient, write: () => Prisma.PrismaPromise<unknown>, waitMs = 2000): Promise<void> {
+  for (let i = 1; ; i++) {
+    try {
+      await prisma.$transaction([prisma.$executeRaw`SET TRANSACTION READ WRITE`, write()]);
+      return;
+    } catch (e) {
+      if (i === 5) throw e;
+      await new Promise((r) => setTimeout(r, waitMs * i));
+    }
+  }
+}
 
 export function newPrisma(job = jobName()): PrismaClient {
   const url = process.env.DATABASE_URL;

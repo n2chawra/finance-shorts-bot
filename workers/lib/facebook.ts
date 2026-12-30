@@ -9,6 +9,7 @@ import path from "node:path";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
+import { writeDown } from "./db.ts";
 import { istDay, istSlot } from "./publishing.ts";
 
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
@@ -98,19 +99,19 @@ export const isPosted = (style: unknown) => Boolean(fbOf(style).postId);
 /** Writes a post, or a failed try, into `style.facebook` over what was there; an older error goes. Done in the
  * database: the video's row (up to 20 KB) doesn't come back, and the rest of its style stays as it is by then. */
 export async function mark(prisma: PrismaClient, id: string, fb: FbStyle): Promise<void> {
-  await prisma.$executeRaw`
+  await writeDown(prisma, () => prisma.$executeRaw`
     UPDATE "Video" SET style = jsonb_set(style, '{facebook}',
       (CASE WHEN jsonb_typeof(style->'facebook') = 'object' THEN (style->'facebook') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(fb)}::jsonb)
-    WHERE id = ${id}`;
+    WHERE id = ${id}`);
 }
 
 /** A Facebook-only channel's Reel is out: recorded like `mark`, and the video is published and leaves the queue (no publish
  * job does that for it; 30 posted ones left `queued` would stop generation at the backlog cap). */
 export async function markPublished(prisma: PrismaClient, id: string, fb: FbStyle): Promise<void> {
-  await prisma.$executeRaw`
+  await writeDown(prisma, () => prisma.$executeRaw`
     UPDATE "Video" SET status = 'published', "queuePosition" = NULL, "pickedAt" = NULL, "failReason" = NULL, style = jsonb_set(style, '{facebook}',
       (CASE WHEN jsonb_typeof(style->'facebook') = 'object' THEN (style->'facebook') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(fb)}::jsonb)
-    WHERE id = ${id}`;
+    WHERE id = ${id}`);
 }
 
 /** A Facebook-only channel's video that can't go out leaves the queue as `rejected` (ingest would queue a `failed` one again). */

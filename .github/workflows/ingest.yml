@@ -130,5 +130,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Sync settings, backlog and metrics from the database"
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
+          # main moves often: a push that lost the race is rebased and tried again (2026-12-30)
+          for try in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((try * 3))
+          done
+          echo "::error::couldn't push to main after 5 tries"; exit 1

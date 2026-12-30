@@ -320,6 +320,7 @@ async function uploadOne(prisma: PrismaClient, run: Run, token: string, disclaim
     if (parent?.youtubeId) meta.description = withPromoLink(meta.description, parent.youtubeId);
     const youtubeId = await uploadVideo(token, file, { ...meta, publishAt: slot, categoryId: run.category, language: run.language });
     await prisma.$transaction([
+      prisma.$executeRaw`SET TRANSACTION READ WRITE`,   // it is on YouTube now: see writeDown (lib/db.ts)
       prisma.upload.upsert({
         where: { videoId: video.id },
         update: { youtubeId, publishAt: slot, state: "scheduled", attempts, error: null },

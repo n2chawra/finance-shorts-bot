@@ -23,7 +23,7 @@ import type { PrismaClient } from "@prisma/client";
 
 import { channelSettings } from "./lib/channel-auth.ts";
 import { disclaimerOf } from "./lib/channels.ts";
-import { newPrisma } from "./lib/db.ts";
+import { newPrisma, writeDown } from "./lib/db.ts";
 import { loadConfig, type FbConfig, type FbPage } from "./lib/facebook.ts";
 import { downloadReleaseAsset, repoSlug } from "./lib/github.ts";
 import { IG_SCOPES, MAX_TRIES, containerStatus, dueSlot, igAccount, igCaption, madeSince, publishReel, uploadReel, type IgStyle } from "./lib/instagram.ts";
@@ -42,10 +42,10 @@ type Job = { slug: string; page: FbPage; token: string; igId: string; day: strin
 
 /** Writes into `style.instagram` over what was there; an older error goes. */
 async function mark(prisma: PrismaClient, id: string, ig: IgStyle): Promise<void> {
-  await prisma.$executeRaw`
+  await writeDown(prisma, () => prisma.$executeRaw`
     UPDATE "Video" SET style = jsonb_set(style, '{instagram}',
       (CASE WHEN jsonb_typeof(style->'instagram') = 'object' THEN (style->'instagram') - 'error' ELSE '{}'::jsonb END) || ${JSON.stringify(ig)}::jsonb)
-    WHERE id = ${id}`;
+    WHERE id = ${id}`);
 }
 
 /** The ready Shorts made after `since` and by `until`, oldest first, posted ones too. */
