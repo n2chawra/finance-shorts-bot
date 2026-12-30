@@ -1,0 +1,1 @@
+2026-12-30 acted: added the flight sky SkyStage (three/sky/SkyStage.tsx; golden, highAltitude, dusk, overcast, clouds streaming past) for every Reel in the air (proposal planes-sky-stage); weekly loop wait (strict, no videos yet). 17 planes kit adopt items left for the next runs. Re-check 2026-12-31.

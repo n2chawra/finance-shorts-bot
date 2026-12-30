@@ -522,6 +522,16 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    creator in costume; Body Opened Up tells true stories with no reaction shots, and the renderer has no live footage).
    Stills in `StudyPiecesSheet11`, `12` and `13`. A WebGL canvas goes blank under a rounded `overflow: hidden` clip in
    the headless renderer: clip square and draw rounded frames on top (as `RenderInset` does).
+8j8. **Study piece of 30 Dec** (How Tech, `Studied12.tsx`, timing in `studied12Geo.ts`, rule `problem-first-mechanism-intro`):
+   `FailThenFix` (the machine runs in its failure, pulsing red and jittering with a red tag, for at least 2.5 s from the
+   word naming the problem; then the corrective part grows in on its word with a green flash and its tag, and an optional
+   `working` model replaces the broken one). Stills in `StudyPiecesSheet15`.
+8j9. **Flight sky** (2026-12-30, Why Planes Do That, proposal `planes-sky-stage`): `sky/SkyStage.tsx` `SkyStage` inside a
+   `DayStage` (pass `fogColor={SKY[preset].fog}`, `sun={SKY[preset].sun}`, a far fog such as `{ near: 150, far: 900 }`):
+   presets `golden`, `highAltitude`, `dusk`, `overcast`; a dome that goes with the camera (sky to the horizon, the sun
+   disc and haze, sea with glints or fields far below sliding back), and cloud layers (disaster `CloudDeck`, scaled)
+   below, level with and above the aircraft at `at`, streaming back at the aircraft's `travel` (default 0.6 a frame
+   along +x). Hides DayStage's brown-ground dome as `FarSky` does. Stills in `SkyStageSheet`.
 
 8z3. **Harrier** — `Harrier.tsx` (2026-12-24, for v-20261224-21): `Harrier` (a Harrier jump jet in metres: lofted fuselage with seams,
    radome and pitot, intake cheeks with blow-in doors, bubble canopy with pilot, shoulder wing with anhedral, ailerons, flaps and a fence,

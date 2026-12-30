@@ -30,3 +30,4 @@
 2026-12-26 acted: built study rules hud-technical-callout (HudCallout) and split-screen-diagram (SplitSection: a 3D daylight surface over the section, never real footage); weekly loop wait (strict). Re-check 2026-12-27.
 2026-12-27 acted: built every open study rule of the 26-27 Dec studies as 3D kit pieces (see study/built.json); weekly loop wait because formats.json is strict. Re-check 2026-12-28.
 2026-12-28 acted: put the daylight nature pieces in (remotion/src/three/daylight/nature.tsx: river, calm rock, cut earth, splash, inrush, debris; proposal kch-nature-kit, owner 2026-12-27) and built study rule model-material-morph as ShellSwap; weekly loop wait because formats.json is strict. Re-check 2026-12-29.
+2026-12-30 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules for this channel. Re-check 2026-12-31.

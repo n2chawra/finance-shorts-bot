@@ -85,6 +85,8 @@ export * from "./Studied8";
 export * from "./Studied9";
 export * from "./Studied10";
 export * from "./Studied11";
+export * from "./Studied12";
+export * from "./sky/SkyStage";
 export * from "./Stomach";
 export * from "./Tissue";
 export * from "./BodyStage";
