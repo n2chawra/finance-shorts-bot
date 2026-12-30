@@ -1,0 +1,56 @@
+{
+  "agent": "improver",
+  "day": "2026-12-30",
+  "startedAt": "2026-12-30T15:47:23Z",
+  "finishedAt": "2026-12-30T16:14:30Z",
+  "summary": "Built How Tech's one open study rule (failure shown before the fix) as FailThenFix, checked the How Your House Works rooms coded yesterday in stills (all hold up), and added a flight sky with four presets for Why Planes Do That. Every active channel is strict, so no weekly-loop or category work.",
+  "decision": "acted",
+  "why": "Owner rule (2026-12-04): build every study rule with kit.lack and no built.json entry; one was open on How Tech. Two high-priority adopt items the owner routed to the improver (house-kit-prove-rooms, planes-sky-stage). No owner notes for the improver; formats.json strict on all four channels; no experiment running.",
+  "findings": [
+    {
+      "title": "Last night's branch was blocked and is gone",
+      "detail": "agent/improver/2026-12-29 was blocked by conflicts with main (generator/tests/test_topics.py, flat/README.md, flat/home/README.md, videos/README.md, SHOTS.md) and no longer exists on GitHub, so its work could not be rebased; tonight's branch is cut from today's main."
+    },
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "How Tech, Kaise Chalta Hai, How Your House Works and Why Planes Do That: formats.json strict; no Shorts experiment running, nothing to judge."
+    },
+    {
+      "title": "Impact, week of 21 Dec",
+      "detail": "How Tech 12 Shorts, median 1,098 views at 48 h, 66.1% viewed, 0.631 stayed; Kaise Chalta Hai 11, 1,089, 60.9%, 0.556. How Your House Works (4 Reels with 48 h data, Facebook only) and Why Planes Do That (no videos yet): no YouTube weekly numbers."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Same kinds as before, each with fix advice in the failures list: QA minors and camera variety (How Tech 21 and 18 videos), story spine (Kaise Chalta Hai 24), how-your-house-works one-place and opening-phrase repeats (7 and 6). Why Planes Do That: none yet."
+    },
+    {
+      "title": "Rooms proven",
+      "detail": "Bathroom, Basement and BackYard by day, by night and opened (peel 0.6), CeilingStain, Steam, Drops, FloorWater, Breath, Thermometer, WallSlide, XrayLens and all nine Actor poses plus ActorBeam drawn in HomeRoomsSheet: joined parts, frame filled, the opened views show what is behind the wall, under the slab and under the lawn. Nothing needed fixing."
+    },
+    {
+      "title": "Left for later runs",
+      "detail": "8 house-kit adopt items (street, more rooms, machines, network, flows, actors, close sets, bends) and 17 planes kit items (glass skin, visible air, crew, jet sounds, helicopters and more) stay open, highest priority first."
+    }
+  ],
+  "changes": [
+    {
+      "title": "FailThenFix (How Tech, study rule problem-first-mechanism-intro)",
+      "detail": "remotion/src/three/Studied12.tsx + studied12Geo.ts: the broken machine pulses red and jitters with a red tag for at least 2.5 s from the problem's word; the corrective part grows in on its word with a green flash and its tag; an optional working model replaces the broken one. Tests in remotion/test/studied12.test.ts, stills in StudyPiecesSheet15, built.json updated.",
+      "branch": "agent/improver/2026-12-30",
+      "experiment": "2026-12-30-study-fail-then-fix"
+    },
+    {
+      "title": "Home kit rooms marked drawn (How Your House Works)",
+      "detail": "HomeRoomsSheet (11 stills) added; flat/home/README.md no longer lists the bathroom, basement, yard and CeilingStain as never drawn.",
+      "branch": "agent/improver/2026-12-30",
+      "experiment": "2026-12-30-house-rooms-proven"
+    },
+    {
+      "title": "SkyStage flight sky (Why Planes Do That)",
+      "detail": "remotion/src/three/sky/SkyStage.tsx: SkyStage and SKY presets golden, highAltitude, dusk, overcast; a camera-following dome (sky, sun disc and haze, sea with glints or fields below sliding back), cloud layers below, level with and above the aircraft streaming back at its speed; hides DayStage's brown-ground dome. Stills with the Tomcat in SkyStageSheet; DayStage unchanged.",
+      "branch": "agent/improver/2026-12-30",
+      "experiment": "2026-12-30-planes-sky-stage"
+    }
+  ],
+  "nextCheck": "2026-12-31"
+}

@@ -93,7 +93,7 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
 | `FloorWater` | a smaller puddle spreading from a point: `rx`, `ry`, `k` |
 | `FrostCreep` | ferns of frost growing over a box from its cold side: `k`, `from`, `clip` |
 | `Breath`, `Steam`, `Drops` | a breath in cold air; steam or smoke; drops falling with a ring where they land |
-| `CeilingStain` | a ceiling stain that blooms, sags and drips, then gives way (`k` 0 → 1). Coded, never drawn in a still yet |
+| `CeilingStain` | a ceiling stain that blooms, sags and drips, then gives way (`k` 0 → 1) |
 
 `<FloodFloor y0={K.floor + 2} k={spread} t={f} src={[640, 1440]} reflect={{ x: 500, w: 360 }} />`
 `<Jet x={560} y={1140} angle={62} reach={250} drop={70} w={40} k={1} t={f} />`
@@ -122,7 +122,7 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
 | `SumpLight` | `night`, `lamp`, `window`, `open` (= the peel), `beam` (a flashlight's glow) |
 | `S` / `sumpGeo`, `sumpOpen(k)`, `sumpWaterY(level)` | the points a beat needs and the peel's hole |
 
-### Rooms coded but never drawn in a still (check them before a video uses them)
+### Bathroom, basement and back yard (drawn by day, by night and opened on 2026-12-30: `HomeRoomsSheet`)
 `bathroom.tsx` (`Bathroom`, `BathWall`, `BathroomLight`, `B`, `bathroomOpen`), `basement.tsx` (`Basement`,
 `BasementUnder`, `BasementLight`, `M`, `basementOpen`, `floodLine`, `floodAt`), `yard.tsx` (`BackYard`, `YardUnder`,
 `YardLight`, `Y`, `yardOpen`). Each file's top comment lists its props.

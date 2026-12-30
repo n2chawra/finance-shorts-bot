@@ -1,202 +1,204 @@
 {
- "proposals": [
-  {
-   "id": "house-kit-prove-rooms",
-   "title": "Prove the rooms coded without a still",
-   "change": "`remotion/src/flat/home/` `Bathroom`, `Basement`, `BackYard` (with their `…Under`/`Wall`, `…Light` and open paths) and `CeilingStain`, `WallSlide`, `XrayLens`, `PipeBore`, `FloorWater`, `Breath`, `Steam`, `Drops`, `Thermometer`, `ActorBeam` and `Actor`'s stand, walk, crouch, reach, carry and bail poses were coded on 2026-12-29 and never drawn. Render one still of each by day, by night and opened (`WallPeel` k 0.6), fix what is wrong against the README's 'A new room follows these' (joined parts, fills the frame, no symbols, key things above y 1400), then remove them from the README's 'never drawn' list.",
-   "effort": "S",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-street",
-   "title": "Street and house outside, day, night, snow, rain",
-   "change": "Add to `flat/home/`: `Street` (an ordinary American street as people see it: two or three different houses, sidewalk, hydrant, pole and wires, a parked car) and `HouseFront` (ranch, two-story, split-level) with `StreetLight` (day, dusk, night, snow, rain), plus `StreetUnder` (water main, sewer, gas line, the house's service lines joining them) opened by a new `GroundLift` reveal in `reveal.tsx` (the lawn or road lifts like a lid). Follow the README conventions; one still each, lived and opened.",
-   "effort": "M",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-rooms-2",
-   "title": "Utility room, garage, attic, bedroom, living room, laundry",
-   "change": "Add the remaining rooms as lived, each with its `…Light` and one opening region: utility room (water heater, furnace, breaker panel, main shutoff), garage (door, opener, car), attic (rafters, insulation, vents, the hatch), bedroom, living room (fireplace, thermostat on the wall, a vent), laundry (washer, dryer, its vent). One still each.",
-   "effort": "L",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-machines",
-   "title": "Everyday machines that open up",
-   "change": "The channel's second pillar. Pieces drawn closed as people know them, opening with `WallPeel`/`XrayLens` on a correct, joined-up inside: refrigerator, dishwasher, washing machine, tank water heater, garage door and opener, toilet (reuse `ToiletCut`'s joints), thermostat. State as 0..1 props (door, fill, spin, flame). Never a brand or logo. One still each, closed and opened.",
-   "effort": "L",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-network",
-   "title": "The network that feeds the house",
-   "change": "The third pillar, each a place worth looking at, not a flowchart: reservoir, water treatment tank (cloudy water clearing), water tower, the main under the street, sewer and treatment end, pole-top transformer and service drop, gas meter and line. `under` pieces for the ones below ground. One still each.",
-   "effort": "L",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-flows",
-   "title": "Flows without arrows: current, air, heat, gas",
-   "change": "`flat/home/effects.tsx` has water, frost, steam and breath. Add the other things a video follows, shown by the thing itself and never by an arrow: current (a glow running along a wire, lamps flickering or dimming, a breaker snapping), warm and cold air (drifting haze, curtains and dust moving, breath), heat (a glow that spreads through a material), a gas flame, smoke gathering under a ceiling. Each takes a path and `k`, coloured by the recipe (current yellow, warm air orange).",
-   "effort": "M",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-actors",
-   "title": "More things people do",
-   "change": "`acting.tsx` `Actor` has stand, walk, run, skid, kneel, crouch, reach, carry, bail. Add: flips a switch, opens a tap, looks up at a ceiling, climbs a ladder, holds a flashlight into an opening, shivers under a blanket, a child and an older adult body, a dog. Whole in frame, one clear action a shot.",
-   "effort": "M",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-close-sets",
-   "title": "Close sets: inside a wall bay, inside a cabinet",
-   "change": "Add to `flat/home/`: a large stud bay around `CopperRun` (studs, insulation, sheathing, the cold side marked by frost and light, never a label) for freeze, squeeze and split beats, and the inside of a sink cabinet seen close (trap, supply lines, shutoff valves, the things people keep there). `DialGauge`'s figure is under 44 px at room size: draw it larger in these sets. One still each.",
-   "effort": "M",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  },
-  {
-   "id": "house-kit-char-bends",
-   "title": "The cast's people can bend",
-   "change": "`remotion/src/flat/cast.tsx` `Char` cannot bend its legs or lean its body, so `flat/home/acting.tsx` `Actor` clips it to head and torso and draws its own limbs (kurta and dress outfits are cut at the hip). Give `Char` optional knee, hip and lean props whose defaults draw exactly as today, then let `Actor` use them.",
-   "effort": "M",
-   "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
-   "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
-   "date": "2026-12-29",
-   "area": "look",
-   "evidence": [
-    "channels/how-your-house-works/metrics/reel-judge.json",
-    "channels/how-your-house-works/prompts/lessons.md",
-    "remotion/src/flat/home/README.md",
-    "channels/_labs/house-pilot/early/"
-   ],
-   "confidence": "owner",
-   "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
-   "route": "adopt",
-   "priority": "high",
-   "status": "new",
-   "from": "owner 2026-12-29"
-  }
- ]
+  "proposals": [
+    {
+      "id": "house-kit-prove-rooms",
+      "title": "Prove the rooms coded without a still",
+      "change": "`remotion/src/flat/home/` `Bathroom`, `Basement`, `BackYard` (with their `…Under`/`Wall`, `…Light` and open paths) and `CeilingStain`, `WallSlide`, `XrayLens`, `PipeBore`, `FloorWater`, `Breath`, `Steam`, `Drops`, `Thermometer`, `ActorBeam` and `Actor`'s stand, walk, crouch, reach, carry and bail poses were coded on 2026-12-29 and never drawn. Render one still of each by day, by night and opened (`WallPeel` k 0.6), fix what is wrong against the README's 'A new room follows these' (joined parts, fills the frame, no symbols, key things above y 1400), then remove them from the README's 'never drawn' list.",
+      "effort": "S",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "adopted",
+      "from": "owner 2026-12-29",
+      "done": "2026-12-30",
+      "note": "Drew Bathroom, Basement and BackYard by day, by night and opened, the effects, reveals and every Actor pose in HomeRoomsSheet: all hold up (joined, frame filled, opened views show the wall, slab and lawn underneath); nothing needed fixing; README no longer lists them as never drawn."
+    },
+    {
+      "id": "house-kit-street",
+      "title": "Street and house outside, day, night, snow, rain",
+      "change": "Add to `flat/home/`: `Street` (an ordinary American street as people see it: two or three different houses, sidewalk, hydrant, pole and wires, a parked car) and `HouseFront` (ranch, two-story, split-level) with `StreetLight` (day, dusk, night, snow, rain), plus `StreetUnder` (water main, sewer, gas line, the house's service lines joining them) opened by a new `GroundLift` reveal in `reveal.tsx` (the lawn or road lifts like a lid). Follow the README conventions; one still each, lived and opened.",
+      "effort": "M",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-rooms-2",
+      "title": "Utility room, garage, attic, bedroom, living room, laundry",
+      "change": "Add the remaining rooms as lived, each with its `…Light` and one opening region: utility room (water heater, furnace, breaker panel, main shutoff), garage (door, opener, car), attic (rafters, insulation, vents, the hatch), bedroom, living room (fireplace, thermostat on the wall, a vent), laundry (washer, dryer, its vent). One still each.",
+      "effort": "L",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-machines",
+      "title": "Everyday machines that open up",
+      "change": "The channel's second pillar. Pieces drawn closed as people know them, opening with `WallPeel`/`XrayLens` on a correct, joined-up inside: refrigerator, dishwasher, washing machine, tank water heater, garage door and opener, toilet (reuse `ToiletCut`'s joints), thermostat. State as 0..1 props (door, fill, spin, flame). Never a brand or logo. One still each, closed and opened.",
+      "effort": "L",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-network",
+      "title": "The network that feeds the house",
+      "change": "The third pillar, each a place worth looking at, not a flowchart: reservoir, water treatment tank (cloudy water clearing), water tower, the main under the street, sewer and treatment end, pole-top transformer and service drop, gas meter and line. `under` pieces for the ones below ground. One still each.",
+      "effort": "L",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-flows",
+      "title": "Flows without arrows: current, air, heat, gas",
+      "change": "`flat/home/effects.tsx` has water, frost, steam and breath. Add the other things a video follows, shown by the thing itself and never by an arrow: current (a glow running along a wire, lamps flickering or dimming, a breaker snapping), warm and cold air (drifting haze, curtains and dust moving, breath), heat (a glow that spreads through a material), a gas flame, smoke gathering under a ceiling. Each takes a path and `k`, coloured by the recipe (current yellow, warm air orange).",
+      "effort": "M",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-actors",
+      "title": "More things people do",
+      "change": "`acting.tsx` `Actor` has stand, walk, run, skid, kneel, crouch, reach, carry, bail. Add: flips a switch, opens a tap, looks up at a ceiling, climbs a ladder, holds a flashlight into an opening, shivers under a blanket, a child and an older adult body, a dog. Whole in frame, one clear action a shot.",
+      "effort": "M",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-close-sets",
+      "title": "Close sets: inside a wall bay, inside a cabinet",
+      "change": "Add to `flat/home/`: a large stud bay around `CopperRun` (studs, insulation, sheathing, the cold side marked by frost and light, never a label) for freeze, squeeze and split beats, and the inside of a sink cabinet seen close (trap, supply lines, shutoff valves, the things people keep there). `DialGauge`'s figure is under 44 px at room size: draw it larger in these sets. One still each.",
+      "effort": "M",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    },
+    {
+      "id": "house-kit-char-bends",
+      "title": "The cast's people can bend",
+      "change": "`remotion/src/flat/cast.tsx` `Char` cannot bend its legs or lean its body, so `flat/home/acting.tsx` `Actor` clips it to head and torso and draws its own limbs (kurta and dress outfits are cut at the hip). Give `Char` optional knee, hip and lean props whose defaults draw exactly as today, then let `Actor` use them.",
+      "effort": "M",
+      "expectedEffect": "Stayed to 10 s from about 45% toward 60% on this Page (the gate needs these pieces; no test side)",
+      "why": "Owner, 2026-12-29: room first, then the wall opens (channel.json `lived`, on from 20261230). 4 Reels kept 96-99% at 3 s but 39-55% at 10 s on technical cutaways. The video run's director draws missing pieces itself, so every piece built here saves a run time and keeps the look the same.",
+      "date": "2026-12-29",
+      "area": "look",
+      "evidence": [
+        "channels/how-your-house-works/metrics/reel-judge.json",
+        "channels/how-your-house-works/prompts/lessons.md",
+        "remotion/src/flat/home/README.md",
+        "channels/_labs/house-pilot/early/"
+      ],
+      "confidence": "owner",
+      "risk": "Additive pieces only; a published video's beat file must still type-check and draw the same.",
+      "route": "adopt",
+      "priority": "high",
+      "status": "new",
+      "from": "owner 2026-12-29"
+    }
+  ]
 }
