@@ -139,11 +139,34 @@ export const SeatShop: React.FC<{ lit?: number }> = ({ lit = 1 }) => {
   const wall = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#d9dcdc", roughness: 0.8 })), []);
   const on = useMemo(() => new THREE.MeshBasicMaterial({ color: "#fff6e0", toneMapped: false }), []);
   const off = useMemo(() => new THREE.MeshBasicMaterial({ color: "#6d6a64" }), []);
+  const dado = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#8d959c", roughness: 0.6, metalness: 0.2 })), []);
+  const stripe = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#2f6fb0", roughness: 0.5 })), []);
+  const seam = useMemo(() => new THREE.MeshBasicMaterial({ color: "#a9aeb0" }), []);
+  const rack = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#e0742a", roughness: 0.5, metalness: 0.4 })), []);
+  const boxA = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#5a6b4a", roughness: 0.8 })), []);
+  const boxB = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#b49a6a", roughness: 0.85 })), []);
+  const sign = useMemo(() => new THREE.MeshBasicMaterial({ color: "#3ddc84", toneMapped: false }), []);
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={floor}><planeGeometry args={[80, 80]} /></mesh>
       {[-3.2, 3.2].map((z) => <mesh key={z} rotation-x={-Math.PI / 2} position={[0, 0.01, z]} material={yellow}><planeGeometry args={[80, 0.14]} /></mesh>)}
       <mesh position={[0, 6, -9]} receiveShadow material={wall}><planeGeometry args={[80, 12]} /></mesh>
+      {/* the wall: grey dado panels with seams, a blue stripe, racks of parts boxes and lit green signs */}
+      <mesh position={[0, 1.2, -8.95]} receiveShadow material={dado}><planeGeometry args={[80, 2.4]} /></mesh>
+      <mesh position={[0, 2.5, -8.94]} material={stripe}><planeGeometry args={[80, 0.18]} /></mesh>
+      {Array.from({ length: 27 }, (_, i) => <mesh key={`s${i}`} position={[-39 + i * 3, 6, -8.93]} material={seam}><planeGeometry args={[0.05, 12]} /></mesh>)}
+      {Array.from({ length: 7 }, (_, i) => (
+        <group key={`r${i}`} position={[-30 + i * 9, 0, -8.4]}>
+          {[-1.4, 1.4].map((x) => <mesh key={x} position={[x, 2.2, 0]} castShadow material={rack}><boxGeometry args={[0.08, 4.4, 0.08]} /></mesh>)}
+          {[0.6, 1.8, 3.0, 4.2].map((y, j) => (
+            <group key={y}>
+              <mesh position={[0, y, 0]} castShadow receiveShadow material={rack}><boxGeometry args={[2.9, 0.06, 0.9]} /></mesh>
+              {Array.from({ length: 4 }, (_, k) => <mesh key={k} position={[-1.05 + k * 0.7, y + 0.25, 0.05]} castShadow material={random(`bx${i}${j}${k}`) > 0.5 ? boxA : boxB}><boxGeometry args={[0.55, 0.44, 0.6]} /></mesh>)}
+            </group>
+          ))}
+        </group>
+      ))}
+      {Array.from({ length: 4 }, (_, i) => <mesh key={`g${i}`} position={[-27 + i * 18, 5.6, -8.9]} material={sign}><boxGeometry args={[2.2, 0.7, 0.08]} /></mesh>)}
       {Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[-21 + i * 6, 7.6, 0]} material={lit * 8 > i ? on : off}><boxGeometry args={[3.6, 0.08, 0.4]} /></mesh>)}
     </group>
   );
