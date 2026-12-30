@@ -28,8 +28,9 @@ const mats = new Map<string, THREE.Material>();
 const cached = <M extends THREE.Material>(k: string, make: () => M): M => { const h = mats.get(k); if (h) return h as M; const m = make(); mats.set(k, m); return m; };
 const PM = {
   cutLine: () => cached("lpCut", () => new THREE.MeshBasicMaterial({ color: "#4a3418", transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 })),
-  cutRound: () => cached("lpRound", () => { const m = (LM.dough() as THREE.MeshStandardMaterial).clone(); m.color.set("#e6bb7c"); m.transparent = true; m.opacity = 0.85; m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -4; return m; }),
-  sheet: () => cached("lpSheet", () => { const m = (LM.dough() as THREE.MeshStandardMaterial).clone(); m.color.set("#fff6e2"); return m; }),
+  cutRound: () => cached("lpRound", () => { const m = (LM.dough() as THREE.MeshStandardMaterial).clone(); m.color.set("#efd09a"); m.transparent = true; m.opacity = 0.72; m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -4; return m; }),
+  heap: () => cached("lpHeap", () => { const m = (LM.roti() as THREE.MeshStandardMaterial).clone(); m.emissive.set("#6a4212"); m.emissiveIntensity = 0.22; return m; }),
+  sheet: () => cached("lpSheet", () => { const m = (LM.dough() as THREE.MeshStandardMaterial).clone(); m.color.set("#efcf94"); return m; }),
 };
 
 // ---- the open hall --------------------------------------------------------------------------------------------------
@@ -117,7 +118,7 @@ const puffed = () => {
 };
 
 /** a fresh heap of puffed, golden rotis on top of a tub's heap (`at` the tub's centre on the floor, `y` the heap's top) */
-export const RotiHeap: React.FC<{ at?: V3; y: number; n?: number; seed?: string; r?: number }> = ({ at = RL.tub, y, n = 24, seed = "rh", r = 0.33 }) => {
+export const RotiHeap: React.FC<{ at?: V3; y: number; n?: number; seed?: string; r?: number }> = ({ at = RL.tub, y, n = 40, seed = "rh", r = 0.36 }) => {
   const xs = useMemo(() => Array.from({ length: n }, (_, i) => {
     const a = i * 2.39996, d = r * Math.sqrt((i + 0.5) / n);
     const lift = (r - d) * 0.12 + 0.008 * random(`${seed}h${i}`) + i * 0.0008;
@@ -126,7 +127,20 @@ export const RotiHeap: React.FC<{ at?: V3; y: number; n?: number; seed?: string;
       [RL.rotiR * 1.02, 0.012 + 0.012 * random(`${seed}p${i}`), RL.rotiR * 1.02]);
   }), [n, seed, r, y, at[0], at[2]]); // eslint-disable-line react-hooks/exhaustive-deps
   const cols = useMemo(() => xs.map((_, i) => new THREE.Color().setRGB(1, 0.96 + 0.04 * random(`${seed}c${i}`), 0.9 + 0.08 * random(`${seed}c${i}`))), [xs, seed]);
-  return <Inst g={puffed()} m={LM.roti()} xs={xs} cols={cols} shadow={false} />;
+  // no shadows on the heap: the conveyor's and the sevadar's hard shadows read as grey-green patches on the rotis
+  return <HeapInst xs={xs} cols={cols} />;
+};
+const HeapInst: React.FC<{ xs: THREE.Matrix4[]; cols: THREE.Color[] }> = ({ xs, cols }) => {
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => {
+    const im = ref.current;
+    if (!im) return;
+    xs.forEach((x, i) => { im.setMatrixAt(i, x); im.setColorAt(i, cols[i]!); });
+    im.count = xs.length;
+    im.instanceMatrix.needsUpdate = true;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  }, [xs, cols]);
+  return <instancedMesh key={xs.length} ref={ref} args={[puffed(), PM.heap(), Math.max(1, xs.length)]} castShadow={false} receiveShadow={false} frustumCulled={false} />;
 };
 
 /** the cut rounds on the belt after the cutter drum (x from `x0` to `x1`), on RotiLine's own rotis (its clock `t`,
@@ -159,26 +173,57 @@ export const CutRounds: React.FC<{ t: number; speed?: number; seed?: number; x0?
   );
 };
 
-/** the dough at the sheeting rollers: a lump on the belt before the first nip, drawn in (`k` 0..1) and squeezed flat,
- * and a fresh sheet sliding out of the second pair along the belt (`out` 0..1 how far, to the cutter) */
+/** the dough at the sheeting rollers: a lump on the belt before the first nip, drawn in (`k` 0..1) and squeezed into a
+ * thick band between the two pairs of rollers, then a thin fresh sheet sliding out of the second pair along the belt
+ * (`out` 0..1 how far, to the cutter); a warmer dough than the floured sheet under it, so the new dough reads moving */
 export const SheetFeed: React.FC<{ k: number; out: number }> = ({ k, out }) => {
   const [xa, xb] = RL.rollersX;
   const y0 = RL.tiers[0];
   const u = clamp01(k);
-  const len = 0.05 + (RL.cutterX - 0.1 - xb) * clamp01(out);
+  const thick = (xb - xa) * clamp01(u * 1.3 - 0.15);
+  const len = 0.04 + (RL.cutterX - 0.12 - xb) * clamp01(out);
   return (
     <group>
-      {u < 0.98 && (
-        <mesh position={[lerp(xa - 0.32, xa - 0.04, u), y0 + lerp(0.07, 0.02, u), 0]} scale={[lerp(0.12, 0.2, u), lerp(0.07, 0.016, u), lerp(0.16, 0.42, u)]} material={LM.dough()} castShadow>
+      {u < 0.9 && (
+        <mesh position={[lerp(xa - 0.25, xa - 0.06, u), y0 + lerp(0.06, 0.03, u), 0]} scale={[lerp(0.11, 0.07, u), lerp(0.06, 0.03, u), lerp(0.15, 0.34, u)]} material={PM.sheet()} castShadow>
           <sphereGeometry args={[1, 28, 18]} />
         </mesh>
       )}
+      {thick > 0.01 && (
+        <mesh position={[xa + thick / 2, y0 + 0.016, 0]} material={PM.sheet()} castShadow receiveShadow><BevelGeometry args={[thick, 0.018, 0.86]} radius={0.006} /></mesh>
+      )}
       {out > 0 && (
-        <group position={[xb + 0.04 + len / 2, y0 + 0.0095, 0]}>
-          <mesh material={PM.sheet()} castShadow receiveShadow><BevelGeometry args={[len, 0.006, 0.9]} radius={0.0028} /></mesh>
-          <mesh position={[len / 2, 0, 0]} rotation-x={Math.PI / 2} material={PM.sheet()} castShadow><cylinderGeometry args={[0.004, 0.004, 0.9, 10]} /></mesh>
+        <group position={[xb + 0.03 + len / 2, y0 + 0.011, 0]}>
+          <mesh material={PM.sheet()} castShadow receiveShadow><BevelGeometry args={[len, 0.007, 0.92]} radius={0.003} /></mesh>
+          <mesh position={[len / 2, 0, 0]} rotation-x={Math.PI / 2} material={PM.sheet()} castShadow><cylinderGeometry args={[0.0045, 0.0045, 0.92, 10]} /></mesh>
         </group>
       )}
+    </group>
+  );
+};
+
+/** a row of blue gas flames licking up at the front edge of an oven tier (x from `x0` to `x1`, at height `y`, depth
+ * `z`), flickering with `t` seconds and flaring with `k` 0..1 */
+export const FlameRow: React.FC<{ x0: number; x1: number; y: number; z: number; t: number; k?: number; n?: number }> = ({ x0, x1, y, z, t, k = 0, n = 36 }) => {
+  // a soft teardrop tongue (rounder at its root, drawn to a tip), not a hard cone
+  const cone = useMemo(() => { const g = new THREE.SphereGeometry(1, 14, 10); const p = g.attributes.position!; for (let i = 0; i < p.count; i++) { const yy = p.getY(i); const u = (yy + 1) / 2; const w = Math.sin(Math.PI * Math.pow(u, 0.55)) * (1 - 0.6 * u); p.setXYZ(i, p.getX(i) * w, u, p.getZ(i) * w); } g.computeVertexNormals(); return g; }, []);
+  const outer = cached("lpFlameO", () => new THREE.MeshBasicMaterial({ color: "#3f7dff", transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  const inner = cached("lpFlameI", () => new THREE.MeshBasicMaterial({ color: "#a8d2ff", transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  const d = useMemo(() => {
+    const o: THREE.Matrix4[] = [], i: THREE.Matrix4[] = [];
+    for (let a = 0; a < n; a++) {
+      const x = lerp(x0, x1, (a + 0.5) / n);
+      const fl = 0.75 + 0.2 * Math.sin(t * 19 + a * 2.1) + 0.1 * Math.sin(t * 31 + a);
+      const h = (0.026 + 0.03 * clamp01(k)) * fl, w = 0.009 + 0.003 * clamp01(k);
+      o.push(mtx([x, y, z], [0.15 * Math.sin(t * 7 + a), 0, 0.12 * Math.sin(t * 5 + a * 1.7)], [w, h, w]));
+      i.push(mtx([x, y, z], [0, 0, 0], [w * 0.5, h * 0.55, w * 0.5]));
+    }
+    return { o, i };
+  }, [x0, x1, y, z, t, k, n]);
+  return (
+    <group>
+      <Inst g={cone} m={outer} xs={d.o} shadow={false} />
+      <Inst g={cone} m={inner} xs={d.i} shadow={false} />
     </group>
   );
 };
