@@ -1,12 +1,12 @@
 {
-  "writtenAt": "2026-12-30T06:41:44.817653+00:00",
+  "writtenAt": "2026-12-30T08:17:26.357464+00:00",
   "phase": "steady",
   "judged": 23,
-  "passed": 13,
-  "hitRate": 0.57,
+  "passed": 9,
+  "hitRate": 0.39,
   "week": {
     "judged": 12,
-    "passed": 11
+    "passed": 7
   },
   "prevWeek": {
     "judged": 11,
@@ -110,9 +110,9 @@
       "hold3": 1.0,
       "hold10": 0.469,
       "endHold": 0.093,
-      "verdict": "moving",
+      "verdict": "stuck",
       "stage": "48h",
-      "cause": null,
+      "cause": "opening",
       "predicted": "hit"
     },
     {
@@ -161,9 +161,9 @@
       "hold3": 0.971,
       "hold10": 0.589,
       "endHold": 0.135,
-      "verdict": "moving",
+      "verdict": "stuck",
       "stage": "48h",
-      "cause": null,
+      "cause": "story",
       "predicted": null
     },
     {
@@ -178,9 +178,9 @@
       "hold3": 0.991,
       "hold10": 0.488,
       "endHold": 0.099,
-      "verdict": "moving",
+      "verdict": "stuck",
       "stage": "48h",
-      "cause": null,
+      "cause": "opening",
       "predicted": null
     },
     {
@@ -195,9 +195,9 @@
       "hold3": 0.996,
       "hold10": 0.724,
       "endHold": 0.22,
-      "verdict": "moving",
+      "verdict": "stuck",
       "stage": "48h",
-      "cause": null,
+      "cause": "story",
       "predicted": null
     },
     {
@@ -445,20 +445,20 @@
       "name": "Famous aircraft, train or rocket",
       "status": "proven",
       "judged": 10,
-      "passed": 8,
+      "passed": 7,
       "best": 768941,
       "restUntil": null,
-      "why": "8 of 10 passed 1,000 plays"
+      "why": "7 of 10 passed 3,000 plays"
     },
     {
       "id": "violent_machine",
       "name": "Machine with one violent motion",
       "status": "proven",
       "judged": 2,
-      "passed": 2,
+      "passed": 1,
       "best": 5494,
       "restUntil": null,
-      "why": "2 of 2 passed 1,000 plays"
+      "why": "1 of 2 passed 3,000 plays"
     },
     {
       "id": "old_computer",
@@ -468,27 +468,27 @@
       "passed": 1,
       "best": 3738,
       "restUntil": null,
-      "why": "1 of 2 passed 1,000 plays"
+      "why": "1 of 2 passed 3,000 plays"
     },
     {
       "id": "gadget",
       "name": "Gadget in your hand",
       "status": "testing",
       "judged": 2,
-      "passed": 1,
+      "passed": 0,
       "best": 2351,
       "restUntil": null,
-      "why": "1 of 2 passed 1,000 plays"
+      "why": "0 of 2 passed 3,000 plays"
     },
     {
       "id": "danger_stop",
       "name": "Danger stopped in a blink",
       "status": "testing",
       "judged": 1,
-      "passed": 1,
+      "passed": 0,
       "best": 1446,
       "restUntil": null,
-      "why": "1 of 1 passed 1,000 plays"
+      "why": "0 of 1 passed 3,000 plays"
     },
     {
       "id": "chip_inside",
@@ -498,7 +498,7 @@
       "passed": 0,
       "best": 388,
       "restUntil": null,
-      "why": "0 of 1 passed 1,000 plays"
+      "why": "0 of 1 passed 3,000 plays"
     },
     {
       "id": "everyday_machine",
@@ -508,7 +508,7 @@
       "passed": 0,
       "best": 225,
       "restUntil": null,
-      "why": "0 of 1 passed 1,000 plays"
+      "why": "0 of 1 passed 3,000 plays"
     },
     {
       "id": "robot",
@@ -518,7 +518,7 @@
       "passed": 0,
       "best": 210,
       "restUntil": null,
-      "why": "0 of 1 passed 1,000 plays"
+      "why": "0 of 1 passed 3,000 plays"
     },
     {
       "id": "car_internals",
@@ -552,8 +552,8 @@
       "kind": "danger_stop",
       "kindName": "Danger stopped in a blink",
       "lane": "relative",
-      "score": 8.22,
-      "why": "1 of 1 passed 1,000 plays; reviewer 9/10: A canopy shattering and a seat rocketing out of a jet in frame 0: violent, dangerous, bursting out, the SawStop pattern (1.4K, passed) of a device saving a life in a blink, at fighter-jet scale; anyone cares, no hobby needed"
+      "score": 6.76,
+      "why": "0 of 1 passed 3,000 plays; reviewer 9/10: A canopy shattering and a seat rocketing out of a jet in frame 0: violent, dangerous, bursting out, the SawStop pattern (1.4K, passed) of a device saving a life in a blink, at fighter-jet scale; anyone cares, no hobby needed"
     },
     {
       "feedId": "2026-12-29-singer-lockstitch-hook",
@@ -562,7 +562,7 @@
       "kindName": "Everyday machine",
       "lane": "new",
       "score": 5.08,
-      "why": "0 of 1 passed 1,000 plays; reviewer 5/10: A home machine cut open on its spinning hook is real motion, like the ball mouse (2.3K, moving), but small and desk-sized; the everyday kind stuck on the Wheaton escalator (222), and the Singer name alone will not carry it"
+      "why": "0 of 1 passed 3,000 plays; reviewer 5/10: A home machine cut open on its spinning hook is real motion, like the ball mouse (2.3K, moving), but small and desk-sized; the everyday kind stuck on the Wheaton escalator (222), and the Singer name alone will not carry it"
     },
     {
       "feedId": "2026-12-30-westinghouse-air-brake",
@@ -570,8 +570,8 @@
       "kind": "danger_stop",
       "kindName": "Danger stopped in a blink",
       "lane": "relative",
-      "score": 8.02,
-      "why": "1 of 1 passed 1,000 plays; reviewer 6/10: A hose ripping and every brake down a freight train slamming on is a safety device acting in a blink, the SawStop pattern (1,442, passed); but the train is nameless, the brake shoes are small and Westinghouse means little to a stranger"
+      "score": 6.56,
+      "why": "0 of 1 passed 3,000 plays; reviewer 6/10: A hose ripping and every brake down a freight train slamming on is a safety device acting in a blink, the SawStop pattern (1,442, passed); but the train is nameless, the brake shoes are small and Westinghouse means little to a stranger"
     },
     {
       "feedId": "2026-12-23-intel-18a-powervia-back",
@@ -580,7 +580,7 @@
       "kindName": "Inside a chip",
       "lane": "new",
       "score": 3.16,
-      "why": "0 of 1 passed 1,000 plays; reviewer 2/10: Copper wiring on the back of a wafer, nothing moves and few outside chips care; Apple's M5 (361, stuck at 48 h) with a duller name"
+      "why": "0 of 1 passed 3,000 plays; reviewer 2/10: Copper wiring on the back of a wafer, nothing moves and few outside chips care; Apple's M5 (361, stuck at 48 h) with a duller name"
     },
     {
       "feedId": "2026-12-30-ford-emals-catapult",
@@ -588,8 +588,8 @@
       "kind": "famous_vehicle",
       "kindName": "Famous aircraft, train or rocket",
       "lane": "proven",
-      "score": 10.25,
-      "why": "8 of 10 passed 1,000 plays; reviewer 8/10: A Super Hornet flung from standstill off a supercarrier in two seconds: huge and fast, the other end of the deck from our carrier wire Reel (4,871, moving) with the F-14 (3.6K) jet appeal; open on the jet already racing, not a still deck or coils diagram"
+      "score": 10.64,
+      "why": "7 of 10 passed 3,000 plays; reviewer 8/10: A Super Hornet flung from standstill off a supercarrier in two seconds: huge and fast, the other end of the deck from our carrier wire Reel (4,871, moving) with the F-14 (3.6K) jet appeal; open on the jet already racing, not a still deck or coils diagram"
     },
     {
       "feedId": "2026-12-10-dishwasher-spray-arm",
@@ -598,7 +598,7 @@
       "kindName": "Everyday machine",
       "lane": "new",
       "score": 2.03,
-      "why": "0 of 1 passed 1,000 plays; reviewer 3/10: Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)"
+      "why": "0 of 1 passed 3,000 plays; reviewer 3/10: Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)"
     }
   ],
   "changes": [],
@@ -1176,7 +1176,7 @@
         "videoId": "v-20261226-21",
         "postedAt": "2026-12-27T01:04:05.269Z",
         "plays": 1237,
-        "verdict": "moving"
+        "verdict": "stuck"
       },
       {
         "feedId": "2026-12-23-koenigsegg-cc850-6-and-9",
