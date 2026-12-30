@@ -1690,9 +1690,48 @@
       "id": "sample-live-channels",
       "kind": "idea",
       "title": "Sample data: list the three live channels so the per-channel sweep tests each one",
-      "detail": "channels.sample.ts lists only How Tech (plus two setup channels), so with no database a 'channel' cookie for Kaise Chalta Hai or How Your House Works falls back to How Tech on /api/channels: the nightly per-channel sweep shows the same pages three times. Adding the two live channels (Kaise: Hindi, no long videos; House: facebookOnly) would make the sweep and the Facebook-only paths real; several smoke tests that count channels need checking first.",
+      "detail": "channels.sample.ts lists only How Tech (plus two setup channels), so with no database a 'channel' cookie for Kaise Chalta Hai or How Your House Works falls back to How Tech on /api/channels: the nightly per-channel sweep shows the same pages three times. Adding the two live channels (Kaise: Hindi, no long videos; House: facebookOnly) would make the sweep and the Facebook-only paths real; several smoke tests that count channels need checking first. 2026-12-30: done; all four live channels in the sample list (Why Planes Do That too), new smoke test, failed before.",
       "page": "all",
       "found": "2026-12-29",
+      "status": "done",
+      "done": "2026-12-30",
+      "lastTouched": {
+        "lib/channels.sample.ts": "2026-12-30"
+      }
+    },
+    {
+      "id": "smoke-agents-stale-30dec",
+      "kind": "bug",
+      "title": "Smoke tests: Agents page tests still expected How Tech's Scout and Studio times",
+      "detail": "The owner stopped A Billion Switches' long videos on 30 Dec; the page correctly reads 'not for this channel' but two smoke tests (4 runs) failed on main and would have blocked every dashboard branch. Tests now follow the routines read 30 Dec; the weekday 'next run' rule is checked on lib/agent-times.ts nextRun directly, since no live channel has a weekday agent.",
+      "page": "agents",
+      "found": "2026-12-30",
+      "status": "done",
+      "done": "2026-12-30",
+      "lastTouched": {
+        "e2e/smoke.spec.ts": "2026-12-30"
+      }
+    },
+    {
+      "id": "queue-meta-stray-dot",
+      "kind": "bug",
+      "title": "Queue: on a phone the details under 'Shorts' started with a stray '·'",
+      "detail": "The details wrap under the section name on a phone and began with the separator dot on a line of their own. The dot now shows from the sm width up. New smoke test.",
+      "page": "queue",
+      "found": "2026-12-30",
+      "status": "done",
+      "done": "2026-12-30",
+      "lastTouched": {
+        "app/queue/page.tsx": "2026-12-30"
+      }
+    },
+    {
+      "id": "switcher-channel-status",
+      "kind": "idea",
+      "title": "Channel switcher: each row says made today / target and any missed slot",
+      "detail": "With four live channels (three of them Facebook-only Pages), the owner switches channel to find which one needs a look. A short state next to each name in the switcher (e.g. '2/2', or 'missed 07:07' in amber) answers that without switching; account-switcher guidance favours seeing every option's state at once (UX Power Tools; Slack's docked switcher).",
+      "page": "all",
+      "found": "2026-12-30",
       "status": "open"
     }
   ]

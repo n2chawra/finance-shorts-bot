@@ -1,6 +1,7 @@
 import { type Page, expect, test } from "@playwright/test";
 
 import { SMOKE_PASSWORD } from "../playwright.config";
+import { nextRun } from "../src/lib/agent-times";
 
 /** Every page loads on sample data without console errors, plus the flows the owner uses daily. */
 const PAGES: [string, RegExp][] = [
@@ -752,9 +753,12 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
     await route.fulfill({ response: res, json: { ...(await res.json()), current } });
   });
   // only the geography channel had its own times; the other five read "not for this channel" for their own research (2026-12-07)
+  // How Tech's Scout and Studio stopped 30 Dec (no long videos); Why Planes Do That's research at 02:17 (routines read 30 Dec)
   for (const [slug, times] of [
     ["kaise-chalta-hai", [["Research", "01:52"]]],
-    ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"], ["Scout", "10:07"], ["Studio", "08:50"]]],
+    ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"]]],
+    ["how-your-house-works", [["Research", "01:02"]]],
+    ["why-planes-do-that", [["Research", "02:17"]]],
   ] as const) {
     current = slug;
     await page.goto("/agents");
@@ -767,13 +771,19 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
     const reviewer = page.locator(".panel").filter({ has: page.getByText("Reviewer", { exact: true }) }).first();
     await expect(reviewer).toContainText(/not for this channel/i);
     await expect(reviewer).not.toContainText("22:07");
+    // no channel makes long videos since 30 Dec: never an old Scout or Studio time
+    for (const name of ["Scout", "Studio"]) {
+      const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
+      await expect(card).toContainText(/not for this channel/i);
+      await expect(card).not.toContainText(/10:07|08:50/);
+    }
   }
 });
 
 test("sign-in lists every live channel with its own logo, so any of them can open first", async ({ page }) => {
   // Kaise Chalta Hai and How Your House Works had no brand entry: missing from 'Open first', initials elsewhere (2026-12-29)
   await page.goto("/login");
-  for (const name of ["A Billion Switches", "Kaise Chalta Hai", "How Your House Works"]) {
+  for (const name of ["A Billion Switches", "Kaise Chalta Hai", "How Your House Works", "Why Planes Do That"]) {
     const radio = page.getByRole("radio", { name: new RegExp(name) });
     await expect(radio).toBeVisible({ timeout: 30_000 });
     await expect(radio.locator("img")).toHaveCount(1);
@@ -782,17 +792,22 @@ test("sign-in lists every live channel with its own logo, so any of them can ope
 });
 
 test("agents page says when a weekday agent with no runs yet starts next", async ({ page }) => {
+  // no live channel has a weekday agent since 30 Dec (Scout and Studio off), so the rule is checked on the helper itself:
+  // Tue 29 Dec 2026, 22:10 IST, with the old Scout (Mon, Thu 10:07) and Studio (Sun, Tue, Fri 08:50) times
+  const now = new Date("2026-12-29T16:40:00Z");
+  expect(nextRun({ label: "10:07 Mon, Thu", hour: 10, minute: 7, days: [1, 4] }, now)).toBe("Thu 10:07");
+  expect(nextRun({ label: "08:50 Sun, Tue, Fri", hour: 8, minute: 50, days: [0, 2, 5] }, now)).toBe("Fri 08:50");
+  expect(nextRun({ label: "22:30 Tue", hour: 22, minute: 30, days: [2] }, now)).toBe("today 22:30");
+  expect(nextRun({ label: "22:00 Tue", hour: 22, minute: 0, days: [2] }, now)).toBe("Tue 22:00");
+  expect(nextRun({ label: "09:00 Wed", hour: 9, minute: 0, days: [3] }, now)).toBe("tomorrow 09:00");
+  expect(nextRun({ label: "21:02", hour: 21, minute: 2 }, now)).toBeNull();
   await signIn(page);
-  // Tue 29 Dec 2026, 22:10 IST: Scout runs Mon and Thu 10:07, Studio Sun, Tue and Fri 08:50 (How Tech, the sample's channel)
-  await page.clock.setFixedTime(new Date("2026-12-29T16:40:00Z"));
+  await page.clock.setFixedTime(now);
   await page.goto("/agents");
-  for (const [name, next] of [["Scout", "next Thu 10:07"], ["Studio", "next Fri 08:50"]]) {
-    const card = page.locator(".panel").filter({ has: page.getByText(name, { exact: true }) }).first();
-    await expect(card).toContainText("No runs yet", { timeout: 30_000 });
-    await expect(card).toContainText(next);
-  }
   // an agent that runs every night shows no "next": its time is already on the card
-  await expect(page.locator(".panel").filter({ has: page.getByText("Auditor", { exact: true }) }).first()).not.toContainText("next ");
+  const auditor = page.locator(".panel").filter({ has: page.getByText("Auditor", { exact: true }) }).first();
+  await expect(auditor).toContainText("21:02", { timeout: 30_000 });
+  await expect(auditor).not.toContainText("next ");
 });
 
 test("Overview says a channel's Shorts are off, not '0 / 0' with every day's target met", async ({ page }) => {
@@ -1091,4 +1106,27 @@ test("reel reviewer subtitle reads in full on a desktop", async ({ page }, info)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Reel reviewer/, { timeout: 30_000 });
   await expect(page.getByText(/It never drops one/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Show the full description" })).toHaveCount(0);
+});
+
+test("with no database every live channel is a real channel: its cookie selects it, never a fall-back to How Tech", async ({ page, baseURL }) => {
+  // the sample data listed only How Tech, so the nightly per-channel sweep showed the same pages four times (2026-12-30)
+  await signIn(page);
+  for (const [slug, name] of [["kaise-chalta-hai", "Kaise Chalta Hai"], ["how-your-house-works", "How Your House Works"], ["why-planes-do-that", "Why Planes Do That"]]) {
+    await page.context().addCookies([{ name: "channel", value: slug, url: baseURL! }]);
+    const res = await page.request.get("/api/channels");
+    const body = await res.json();
+    expect(body.current).toBe(slug);
+    expect(body.channels.find((c: { id: string }) => c.id === slug)?.name).toBe(name);
+  }
+});
+
+test("queue: on a phone the details under 'Shorts' start with the count, not a stray dot", async ({ page }, testInfo) => {
+  // the details wrap under the name on a phone and began with "·" on a line of their own (2026-12-30)
+  await signIn(page);
+  await page.goto("/queue");
+  const meta = page.locator("[data-queue-meta]").first();
+  await expect(meta).toContainText("ready", { timeout: 30_000 });
+  const text = (await meta.innerText()).trim();
+  if (testInfo.project.name === "phone-dark") expect(text).toMatch(/^\d+ ready/);
+  else expect(text).toMatch(/^· \d+ ready/);
 });

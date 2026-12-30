@@ -1,0 +1,43 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-30",
+  "startedAt": "2026-12-30T16:32:00Z",
+  "finishedAt": "2026-12-30T17:00:40Z",
+  "summary": "Fixed the stale Agents smoke tests that had main red, made the sample data list all four live channels so per-channel checks are real, and removed a stray dot on the phone Queue.",
+  "decision": "acted",
+  "why": "Main's smoke tests failed 4 times after the owner stopped How Tech's long videos today (page right, tests stale), which would block every dashboard branch; the sample-data and Queue fixes each come with a smoke test that failed before.",
+  "findings": [
+    {
+      "title": "Smoke tests red on main",
+      "detail": "Agents page tests expected How Tech's Scout 10:07 and Studio 08:50; both routines are off since 30 Dec."
+    },
+    {
+      "title": "Per-channel sweep clean",
+      "detail": "15 pages x 4 live channels x desktop light and phone dark: no page errors, no overflow. Live /api/health answered (database 3.1 s)."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Smoke tests follow the routines of 30 Dec",
+      "detail": "e2e/smoke.spec.ts: no Scout or Studio, Why Planes research 02:17; nextRun checked directly.",
+      "branch": "agent/dashboard/2026-12-30"
+    },
+    {
+      "title": "Sample data lists every live channel",
+      "detail": "lib/channels.sample.ts; new smoke test.",
+      "branch": "agent/dashboard/2026-12-30"
+    },
+    {
+      "title": "Queue on a phone: no stray dot under Shorts",
+      "detail": "app/queue/page.tsx; new smoke test.",
+      "branch": "agent/dashboard/2026-12-30"
+    }
+  ],
+  "nextCheck": "2026-12-31",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/dashboard/2026-12-30.md"
+    }
+  ]
+}

@@ -120,7 +120,7 @@ function Section({ format, items, plan, settings, paused, busy, live = true, hel
         <h2 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[16px] font-semibold tracking-[-0.01em]">
           <IconTile icon={Icon} accent={format === "short" ? "pink" : "sky"} />
           {format === "short" ? "Shorts" : "Long videos"}
-          <span className="text-[13px] font-normal tracking-normal text-muted">· {r.n} ready · {held ? "channel paused: nothing uploads until you resume it on Channels" : !live ? "uploads start at Launch" : none ? "none: this channel makes no long videos (0 a week)" : `${fbOnly ? "its Facebook Page posts" : "posts"} ${when}`}</span></h2>
+          <span data-queue-meta className="text-[13px] font-normal tracking-normal text-muted"><span aria-hidden className="hidden sm:inline">· </span>{r.n} ready · {held ? "channel paused: nothing uploads until you resume it on Channels" : !live ? "uploads start at Launch" : none ? "none: this channel makes no long videos (0 a week)" : `${fbOnly ? "its Facebook Page posts" : "posts"} ${when}`}</span></h2>
         {r.days !== null && <Badge tone={r.n ? "good" : "critical"} dot>{r.n ? `Enough for about ${r.days} day${r.days === 1 ? "" : "s"}` : "Nothing ready"}</Badge>}
       </div>
 
