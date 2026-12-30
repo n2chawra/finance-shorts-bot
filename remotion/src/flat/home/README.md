@@ -149,3 +149,12 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
 | `TankPlate` | the riser's maker's plate on its own |
 | `StreetMain` | the ground cut along the service line, front lawn to street: basement wall, lawn, curb-stop box, the street with a car, the service pipe into the main (an `under` view) |
 | `T`, `townMain` | the points a beat needs and the main's path |
+
+### `street.tsx` (2026-12-31, v-20261231-91: why sidewalks have lines)
+| Piece | What it does |
+|---|---|
+| `FrontWalk` | the front of a ranch house (or, `house: "garage"`, the house next door with its garage and a driveway crossing the walk) with the lawn, the sidewalk and its cut lines in a low three-quarter look, the verge, curb, street and streetlight: `wet`, `joints`, `jointCrack` (a crack along a line), `stray`/`lift` (a jagged crack across the driveway), `forms`, `truck`, `peel` (the verge and the walk's edge peel down at a line on `SlabSection`), `glowCracks`, `over` (people and a beat's own crack, drawn under the peel) |
+| `SlabSection` | the slab cut through, side on: stone with aggregate, a groove of `groove` × depth, `crack` down from it, `gap` the halves pulling apart, `strain`, `ruler` + `rulerText` (params.fig), `glow`, `base` (a gravel base, `under` beats only) |
+| `MixerTruck` | a mixer truck: the drum turning, the chute swung out, concrete pouring |
+| `WalkPlan` | the street from straight above: roofs, lawns, the walk and its lines, the street; `shiver`/`pick` hairlines on a walk with no lines, `glow` hidden cracks lit line after line, `tape` + `tapeText` a tape measure from one line to the next |
+| `StreetLight`, `W` / `walkGeo`, `jointAt`, `walkOpen` | the hour (night with the streetlight's pool, dawn, dusk), the points a beat needs, a point on cut line i, the peel's hole |
