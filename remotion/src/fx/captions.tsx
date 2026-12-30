@@ -45,8 +45,8 @@ export function captionGroups(tokens: Token[]): Token[][] {
     const prev = cur[cur.length - 1];
     // a board video shows whole sentences, two lines at most (The Curious Plot's subtitle box)
     const sentence = !!tok.board && !!prev?.board;
-    const brk = prev && (prev.who !== tok.who || (sentence ? (cur.length >= 11 || chars(cur) + tok.t.length > 52 || /[.!?]$/.test(prev.t))
-      : (cur.length >= MAX_WORDS || chars(cur) + tok.t.length > MAX_CHARS || tok.s - prev.e > BREAK_GAP || /[.!?,:;]$/.test(prev.t))));
+    const brk = prev && (prev.who !== tok.who || (sentence ? (cur.length >= 11 || chars(cur) + tok.t.length > 52 || /[.!?।]$/.test(prev.t))
+      : (cur.length >= MAX_WORDS || chars(cur) + tok.t.length > MAX_CHARS || tok.s - prev.e > BREAK_GAP || /[.!?,:;।]$/.test(prev.t))));
     if (brk) { groups.push(cur); cur = []; }
     cur.push(tok);
   }

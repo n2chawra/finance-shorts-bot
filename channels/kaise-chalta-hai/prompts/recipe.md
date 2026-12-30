@@ -100,7 +100,9 @@ answered_at, beat2, at_6s, flash_from, promise, on_screen); code and QA hold the
 - Realistic daylight, soft shadows, real materials; no neon, no dark void, no floating labels or cards.
 - **The thing fills the frame**: it is at least half the frame's height, and the sky at most a quarter of it. The camera looks
   slightly down, so water, ground or the cut earth fills the rest (`prompts/director.md` "A full, readable frame").
-- **No captions** and **no music**: the voice and the machine's own sounds (clanks, valves, water, air).
+- **Captions on** (owner, 2026-12-30), drawn by the renderer: every Hindi word as it is spoken, low in the frame. Keep the
+  thing the line is about, and every label, above the bottom 560 px. **No music**: the voice and the machine's own sounds
+  (clanks, valves, water, air).
 
 ## The line people pass on (owner, 2026-12-25)
 
