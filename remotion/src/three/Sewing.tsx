@@ -17,7 +17,8 @@
 //                    the cloth has moved toward -z (stitches appear behind the needle every SEW.stitch); `glow?` 0..1 the
 //                    red top thread glows along its whole path; optional `hook` (hook angle, rad), `loop` (as HookAssembly;
 //                    omit = no loop), `feed` (FeedDogs phase), `turn` (hand-wheel / arm-shaft angle, rad; else from
-//                    `needle`), `wind?` { fill, spin } runs the bobbin winder with a thread from the spool, `hookSee?` 0..1.
+//                    `needle`), `wind?` { fill, spin } runs the bobbin winder with a thread from the spool, `hookSee?` 0..1,
+//                    `hookProps?` extra HookAssembly props for the hook under the plate (finger, rock, stop, bobbinGlow…).
 //                    `stitchPose(s)` gives all of these consistent for s stitches sewn.
 //   `HookAssembly`   the rotary hook, bobbin case, bobbin and positioning finger alone (own frame: origin at the case
 //                    centre, axis along x, the open face and the needle toward -x, the needle line x = HOOK.needleX,
@@ -29,7 +30,7 @@
 //                    (the gap opens on one side); `spinCase?` rad, the case spins with the hook (what if the finger let
 //                    go): the white thread winds round it; `bobbinGlow?` 0..1; `bobbin?` bobbin angle; `needle?` 0..1
 //                    draws the needle (and places the small loop at its eye); `see?` 0..1 hook and case as x-ray shells;
-//                    `plate?` a piece of needle plate above.
+//                    `plate?` a piece of needle plate above; `fingerLift?` m the finger lifts out of its notch (a what-if).
 //   `FeedDogs`       three rows of teeth (own frame: origin at the needle hole on the plate top). `phase` 0..1: rise,
 //                    push toward -z, drop, return. `feedPose(phase)`.
 //   `NeedlePlate`    the chrome needle plate alone (same frame as FeedDogs), with its needle hole and feed-dog slots.
@@ -39,7 +40,7 @@
 //                    below the cloth .. 1 pulled into the middle.
 //   `BobbinWinder`   the bobbin winder (own frame: base bottom at y = 0, spindle along x at y = WINDER.spindleY,
 //                    bobbin at x = WINDER.bobbinX, rubber tire at x = WINDER.tireX). `fill` 0..1 white thread on the
-//                    bobbin, `spin` rad, `from?` where the thread comes from (local), `thread?`.
+//                    bobbin, `spin` rad, `from?` where the thread comes from (local), `thread?`, `bare?` no bobbin on it.
 //   `OldMachine`     an 1850s-style black machine (straight overhanging arm, upright pillar, gold scroll) on a cast-iron
 //                    treadle stand with a wooden top, flywheel, pitman and belt (floor y = 0, table top 0.755, needle
 //                    at x = -0.13). `f` frame: the treadle rocks, the flywheel and belt turn, the needle bobs.
@@ -565,11 +566,13 @@ export type HookAssemblyProps = GroupProps & {
   bobbin?: number; needle?: number; showNeedle?: boolean; see?: number; plate?: boolean;
   /** how far the hook shaft runs toward +x (m) */
   shaft?: number;
+  /** metres the positioning finger lifts straight out of its notch (0 = seated; a what-if "if it let go") */
+  fingerLift?: number;
 };
 
 export const HookAssembly: React.FC<HookAssemblyProps> = ({
   angle = 0, loop, stop = 0, bobbinGlow = 0, finger = 0.5, rock = 0, spinCase = 0, bobbin = 0, needle, showNeedle, see = 0, plate = false,
-  shaft = 0.05, ...g
+  shaft = 0.05, fingerLift = 0, ...g
 }) => {
   const caseRot = Math.max(-1, Math.min(1, rock)) * ROCK + spinCase;
   const crq = Math.round(caseRot * 400) / 400;
@@ -663,7 +666,7 @@ export const HookAssembly: React.FC<HookAssemblyProps> = ({
       {s > 0 && <mesh position={[0, 0, 0]} rotation={[0, 0, -Math.PI / 2]} material={xray("#ffd9a0", 0.3 + 0.5 * s)} userData={{ noClip: true }}><cylinderGeometry args={[HOOK.caseR, HOOK.caseR, 0.011, 40, 1, true]} /></mesh>}
 
       {/* the positioning finger: fixed to the machine, its tip loose in the notch with a gap each side and under it */}
-      <group rotation={[PHI_F, 0, 0]}>
+      <group rotation={[PHI_F, 0, 0]}><group position={[0, Math.round(fingerLift * 20000) / 20000, 0]}>
         <BBox args={[0.0012, 0.0016, HOOK.fingerW]} position={[-0.005, HOOK.fingerTipR + 0.0008, 0]} material={fM} radius={0.0002} />
         <BBox args={[0.001, 0.0068, 0.0022]} position={[-0.0056, 0.0142, 0]} material={fM} radius={0.0002} />
         <BBox args={[0.003, 0.003, 0.006]} position={[-0.0072, 0.0176, 0]} material={darkSteel()} radius={0.0004} />
@@ -671,7 +674,7 @@ export const HookAssembly: React.FC<HookAssemblyProps> = ({
         <BBox args={[0.0002, 0.0016, 0.0004]} position={[-0.0093, 0.0176, 0.0012]} material={hole()} />
         {stop > 0.02 && <mesh position={[-0.0052, 0.0125, 0]} material={xray("#ffb340", q(stop) * 1.8)} userData={{ noClip: true }}><boxGeometry args={[0.0024, 0.0075, 0.0034]} /></mesh>}
         <Lamp at={[-0.014, 0.014, 0.004]} k={finger} power={0.0009} dist={0.04} />
-      </group>
+      </group></group>
 
       {/* threads */}
       {loopGeo && <mesh geometry={loopGeo} material={redM} castShadow receiveShadow />}
@@ -788,8 +791,8 @@ export const FeedDogs: React.FC<GroupProps & { phase?: number; glow?: number }> 
 
 export const WINDER = { spindleY: 0.017, bobbinX: -0.013, tireX: 0.047, tireR: 0.0105, coreR: 0.0032, fullR: 0.0086, width: 0.0075 } as const;
 
-export const BobbinWinder: React.FC<GroupProps & { fill?: number; spin?: number; from?: V3; thread?: boolean }> = ({
-  fill = 0, spin = 0, from = [-0.05, 0.02, 0.004], thread = true, ...g
+export const BobbinWinder: React.FC<GroupProps & { fill?: number; spin?: number; from?: V3; thread?: boolean; bare?: boolean }> = ({
+  fill = 0, spin = 0, from = [-0.05, 0.02, 0.004], thread = true, bare = false, ...g
 }) => {
   const W = WINDER, fq = Math.round(c01(fill) * 100) / 100;
   const rw = lerp(W.coreR + 0.0002, W.fullR, fq);
@@ -806,10 +809,10 @@ export const BobbinWinder: React.FC<GroupProps & { fill?: number; spin?: number;
       {/* spindle, bobbin, tire: they turn together */}
       <group position={[0, W.spindleY, 0]} rotation={[spin, 0, 0]}>
         <XCyl x={0.014} len={0.07} r={0.0016} material={bright()} />
-        {[W.bobbinX - W.width / 2 - 0.0003, W.bobbinX + W.width / 2 + 0.0003].map((x) => <XCyl key={x} x={x} len={0.0005} r={0.0095} material={bright()} />)}
-        {[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[W.bobbinX - W.width / 2 - 0.00062, 0.0068 * Math.cos((i / 5) * TAU), 0.0068 * Math.sin((i / 5) * TAU)]} rotation={[0, 0, -Math.PI / 2]} material={hole()}><cylinderGeometry args={[0.0009, 0.0009, 0.0002, 12]} /></mesh>)}
-        <XCyl x={W.bobbinX} len={W.width} r={W.coreR} material={bright()} />
-        {fq > 0 && <XCyl x={W.bobbinX} len={W.width - 0.0002} r={rw} material={wound} seg={40} />}
+        {!bare && [W.bobbinX - W.width / 2 - 0.0003, W.bobbinX + W.width / 2 + 0.0003].map((x) => <XCyl key={x} x={x} len={0.0005} r={0.0095} material={bright()} />)}
+        {!bare && [0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[W.bobbinX - W.width / 2 - 0.00062, 0.0068 * Math.cos((i / 5) * TAU), 0.0068 * Math.sin((i / 5) * TAU)]} rotation={[0, 0, -Math.PI / 2]} material={hole()}><cylinderGeometry args={[0.0009, 0.0009, 0.0002, 12]} /></mesh>)}
+        {!bare && <XCyl x={W.bobbinX} len={W.width} r={W.coreR} material={bright()} />}
+        {!bare && fq > 0 && <XCyl x={W.bobbinX} len={W.width - 0.0002} r={rw} material={wound} seg={40} />}
         <XCyl x={W.tireX} len={0.005} r={0.0075} material={silver()} />
         <mesh position={[W.tireX, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={rubber("#1d1e21")} castShadow><torusGeometry args={[0.0083, 0.0024, 12, 40]} /></mesh>
         <mesh position={[W.tireX - 0.003, 0.0045, 0]} rotation={[0, 0, -Math.PI / 2]} material={darkSteel()}><cylinderGeometry args={[0.0009, 0.0009, 0.001, 10]} /></mesh>
@@ -826,7 +829,7 @@ export const BobbinWinder: React.FC<GroupProps & { fill?: number; spin?: number;
       <BBox args={[0.012, 0.0025, 0.004]} position={[-0.024, 0.0025, 0.006]} material={enamel()} radius={0.0008} />
       <Seg a={[-0.029, 0.003, 0.006]} b={[-0.029, 0.016, 0.006]} r={0.0007} material={bright()} />
       {[0.0105, 0.0125].map((y) => <mesh key={y} position={[-0.029, y, 0.006]} material={silver()}><cylinderGeometry args={[0.0032, 0.0032, 0.0006, 24]} /></mesh>)}
-      {thread && fq > 0 && <Tube k={`wt${fromQ}|${Math.round(lay * 2e4)}|${Math.round(rw * 2e4)}`} pts={() => [from, [-0.029, 0.0115, 0.0085], [-0.026, 0.0118, 0.006], [lay - 0.004, W.spindleY + rw + 0.002, 0.0004], [lay, W.spindleY + rw + 0.0002, 0]]} r={0.0003} material={threadMat(WHITE)} seg={60} />}
+      {thread && !bare && fq > 0 && <Tube k={`wt${fromQ}|${Math.round(lay * 2e4)}|${Math.round(rw * 2e4)}`} pts={() => [from, [-0.029, 0.0115, 0.0085], [-0.026, 0.0118, 0.006], [lay - 0.004, W.spindleY + rw + 0.002, 0.0004], [lay, W.spindleY + rw + 0.0002, 0]]} r={0.0003} material={threadMat(WHITE)} seg={60} />}
     </group>
   );
 };
@@ -859,11 +862,13 @@ const armGeo = () => geo("arm", () => {
 export type SewingMachineProps = GroupProps & {
   needle?: number; lever?: number; cut?: number; cloth?: number; glow?: number;
   hook?: number; loop?: number; feed?: number; turn?: number; hookSee?: number;
-  wind?: { fill: number; spin: number };
+  wind?: { fill: number; spin: number; bare?: boolean };
+  /** extra props for the HookAssembly under the plate (finger light, rock, bobbinGlow, stop, …); they win */
+  hookProps?: Partial<HookAssemblyProps>;
 };
 
 export const SewingMachine: React.FC<SewingMachineProps> = ({
-  needle = 0, lever = 0.5, cut = 0, cloth = 0, glow = 0, hook, loop, feed = 0, turn, hookSee = 0, wind, ...g
+  needle = 0, lever = 0.5, cut = 0, cloth = 0, glow = 0, hook, loop, feed = 0, turn, hookSee = 0, wind, hookProps, ...g
 }) => {
   const n = c01(needle);
   const tip = needleTipY(n);
@@ -1027,10 +1032,10 @@ export const SewingMachine: React.FC<SewingMachineProps> = ({
       <Seg a={[0.04, HOOK_AT[1] - 0.006, 0.006]} b={[0.04, 0.03, 0.016]} r={0.002} material={darkSteel()} />
       {/* the hook under the plate: hook saddle bracket + the assembly */}
       <BBox args={[0.016, 0.012, 0.03]} position={[HOOK_AT[0] + 0.05, HOOK_AT[1] - 0.004, 0]} material={iron()} radius={0.002} />
-      <HookAssembly position={HOOK_AT} angle={hookA} loop={loop} needle={n} showNeedle={false} see={hookSee} shaft={0.06} />
+      <HookAssembly position={HOOK_AT} angle={hookA} loop={loop} needle={n} showNeedle={false} see={hookSee} shaft={0.06} {...hookProps} />
 
       {/* the bobbin winder on top, its tire on the hand wheel */}
-      <BobbinWinder position={WINDER_AT} fill={wind?.fill ?? 0} spin={wind?.spin ?? 0} thread={!!wind}
+      <BobbinWinder position={WINDER_AT} fill={wind?.fill ?? 0} spin={wind?.spin ?? 0} thread={!!wind} bare={wind?.bare}
         from={[SPOOL_AT[0] - WINDER_AT[0] + 0.011, SPOOL_AT[1] + 0.02 - WINDER_AT[1], 0.003]} />
     </group>
   );
