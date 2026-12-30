@@ -160,7 +160,7 @@ function roundelTex(): THREE.CanvasTexture {
 /** a light single-engine delta fighter; `canopy` 0..1 lifts the canopy up and back, past 1 it tumbles away; `cut`
  * 0..1 turns the fuselage skin to a see-through ghost so the seat shows (`ghost` its opacity, 0.28 by default; lower
  * it for a clear look inside); `burner` glows the nozzle */
-export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number; cord?: number; shatter?: number; ghost?: number; f: number; children?: React.ReactNode }> = ({ canopy = 0, cut = 0, burner = 0, cord = 0, shatter = 0, ghost: ghostOpacity = 0.28, f, children }) => {
+export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number; cord?: number; shatter?: number; ghost?: number; f: number; children?: React.ReactNode; /** no national markings (a generic jet, not a named air force's) */ plain?: boolean }> = ({ canopy = 0, cut = 0, burner = 0, cord = 0, shatter = 0, ghost: ghostOpacity = 0.28, f, children, plain = false }) => {
   const body = useMemo(() => {
     const pts: THREE.Vector2[] = [];
     const prof = (u: number) => {
@@ -202,11 +202,11 @@ export const Fighter: React.FC<{ canopy?: number; cut?: number; burner?: number;
       {/* the radome nose cone */}
       <mesh position={[JET.len / 2 + 0.15, 1.35, 0]} rotation-z={-Math.PI / 2} castShadow material={mat("radome", "#7c848b", 0.5, 0.2)}><coneGeometry args={[0.07, 0.4, 16]} /></mesh>
       {/* roundels on the wings, fin flash */}
-      {[2.6, -2.6].map((z) => <mesh key={z} position={[-3.2, 1.15, z]} rotation-x={-Math.PI / 2}><circleGeometry args={[0.6, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>)}
-      <mesh position={[-4.4, 3.6, 0.07]}><circleGeometry args={[0.38, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>
+      {!plain && [2.6, -2.6].map((z) => <mesh key={z} position={[-3.2, 1.15, z]} rotation-x={-Math.PI / 2}><circleGeometry args={[0.6, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>)}
+      {!plain && <mesh position={[-4.4, 3.6, 0.07]}><circleGeometry args={[0.38, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>}
       {/* roundels on both sides of the fuselage behind the cockpit, and the tricolour fin flash */}
-      {[1, -1].map((s) => <mesh key={`fr${s}`} position={[0.6, 1.45, s * 0.87]} rotation-y={s > 0 ? 0 : Math.PI}><circleGeometry args={[0.36, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>)}
-      {["#ff8a1a", "#ffffff", "#138808"].map((c, i) => [1, -1].map((s) => <mesh key={`ff${i}${s}`} position={[-3.3 - i * 0.28, 2.55, s * 0.07]} rotation-y={s > 0 ? 0 : Math.PI}><planeGeometry args={[0.26, 0.7]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>))}
+      {!plain && [1, -1].map((s) => <mesh key={`fr${s}`} position={[0.6, 1.45, s * 0.87]} rotation-y={s > 0 ? 0 : Math.PI}><circleGeometry args={[0.36, 24]} /><meshStandardMaterial map={rt} roughness={0.6} /></mesh>)}
+      {!plain && ["#ff8a1a", "#ffffff", "#138808"].map((c, i) => [1, -1].map((s) => <mesh key={`ff${i}${s}`} position={[-3.3 - i * 0.28, 2.55, s * 0.07]} rotation-y={s > 0 ? 0 : Math.PI}><planeGeometry args={[0.26, 0.7]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>))}
       {/* the canopy: a bubble on a frame, hinged at the back */}
       <group position={[JET.cockpit - 1.2 - away * 1.6, JET.canopyY - 0.6 + up * 0.9 + away * (3 - away * 1.2), 0]} rotation-z={up * 0.5 + away * 2.6}>
         {shatter <= 0.001 && <mesh position={[1.2, 0.6, 0]} scale={[2.0, 0.6, 0.62]} castShadow>
