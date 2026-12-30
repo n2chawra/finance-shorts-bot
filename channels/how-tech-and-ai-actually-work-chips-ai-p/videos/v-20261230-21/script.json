@@ -1,0 +1,1105 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 40517,
+  "story": "machine_works",
+  "shape": "one-pull",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "datahall",
+    "key": "A",
+    "bpm": 62,
+    "look": {
+      "stage": "field",
+      "header": "neon",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Would you trust a rocket under your seat?",
+  "feed_id": "2026-12-29-martin-baker-ejection",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "Lives saved by Martin-Baker seats (over)",
+      "value": 7700,
+      "unit": "count",
+      "as_of": "2026-12-29",
+      "source": "Martin-Baker",
+      "url": "https://martin-baker.com/about/"
+    },
+    {
+      "label": "Martin-Baker seats currently in service (over)",
+      "value": 16500,
+      "unit": "count",
+      "as_of": "2026-12-29",
+      "source": "Martin-Baker",
+      "url": "https://martin-baker.com/about/"
+    },
+    {
+      "label": "Years Martin-Baker has made ejection seats (over)",
+      "value": 80,
+      "unit": "count",
+      "as_of": "2026-12-29",
+      "source": "Martin-Baker",
+      "url": "https://martin-baker.com/about/"
+    }
+  ],
+  "maths": [],
+  "share": "Know someone who swears he'd stay with a burning jet? After one pull, he's just a passenger.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "rocket",
+    "words": "Seat is a *rocket*",
+    "tag": "Martin-Baker",
+    "figure": "{fact1}",
+    "who": "none",
+    "angle": "secret",
+    "references": [
+      {
+        "id": "X5agzErUkYc",
+        "views": 43332,
+        "what": "the feed's demand Short: a fighter ejection seat leaving the cockpit"
+      }
+    ],
+    "unique": "designed from the feed's demand Short: the seat caught mid-climb on its rocket flame over a grey sea, the jet small below",
+    "pattern": "the hero part acting big, four words with one highlighted"
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "This Martin-Baker seat leaves the jet with no help from the pilot,",
+      "events": {
+        "martin-baker": {
+          "word": "Martin-Baker"
+        },
+        "seat": {
+          "word": "seat"
+        },
+        "leaves": {
+          "word": "leaves"
+        },
+        "jet": {
+          "word": "jet"
+        },
+        "help": {
+          "word": "help"
+        },
+        "pilot": {
+          "word": "pilot"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "low beside the jet over the sea, the seat already rising out of the cockpit on its flame (the one-second flash-forward)",
+          "low beside a grey single-seat fighter flying fast over a grey sea under low cloud, the near side of the cockpit cut away"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "seatup"
+          },
+          {
+            "at": "martin-baker",
+            "size": "medium",
+            "on": "jet",
+            "move": "cut"
+          },
+          {
+            "at": "seat",
+            "size": "close",
+            "on": "seat"
+          },
+          {
+            "at": "pilot",
+            "size": "medium",
+            "on": "jet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "martin-baker",
+            "what": "cut from the flash of the seat climbing out on a flame to the whole jet racing low over the sea, its wake of spray behind it, a MARTIN-BAKER label writing on beside the cut-open cockpit"
+          },
+          {
+            "at": "seat",
+            "what": "the camera pushes in on the seat inside the cut-away cockpit, the pilot strapped in it"
+          },
+          {
+            "at": "leaves",
+            "what": "the canopy above the pilot shudders and a dashed path draws straight up out of the cockpit"
+          },
+          {
+            "at": "help",
+            "what": "the pilot's hands come off the stick and drop toward the yellow-and-black handle between his knees"
+          },
+          {
+            "at": "pilot",
+            "what": "the camera eases back to the whole jet, the pilot's hands closing on the handle"
+          }
+        ],
+        "things": [
+          "single-seat fighter",
+          "cut-away cockpit",
+          "ejection seat",
+          "pilot",
+          "yellow-and-black handle",
+          "grey sea",
+          "low cloud"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "A fighter races low over the sea; inside its cut-open cockpit the pilot's hands drop to a yellow handle under him."
+      }
+    },
+    {
+      "id": "gun",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "after one pull. A gun behind the seat fires it up its rails, yet the seat isn't first out.",
+      "events": {
+        "pull": {
+          "word": "pull"
+        },
+        "gun": {
+          "word": "gun"
+        },
+        "rails": {
+          "word": "rails"
+        },
+        "first": {
+          "word": "first"
+        },
+        "one": {
+          "word": "one"
+        },
+        "fires": {
+          "word": "fires"
+        }
+      },
+      "params": {
+        "component": "Gun",
+        "place": [
+          "the same cut-away cockpit over the sea, close on the seat and the gun tube behind it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "gun",
+            "size": "close",
+            "on": "gun"
+          },
+          {
+            "at": "rails",
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "first",
+            "size": "medium",
+            "on": "canopy"
+          }
+        ],
+        "moments": [
+          {
+            "at": "one",
+            "what": "the camera pushes straight in on the seat as the pilot's hands close on the yellow handle"
+          },
+          {
+            "at": "pull",
+            "what": "the pilot yanks the yellow handle up between his knees"
+          },
+          {
+            "at": "gun",
+            "what": "close on the tube behind the seat: it flashes and its inner barrel punches out"
+          },
+          {
+            "at": "fires",
+            "what": "a flash at the tube's base: its inner barrel punches out and the seat starts up"
+          },
+          {
+            "at": "rails",
+            "what": "the seat, pilot and all, slams up its two rails with a burst of smoke"
+          },
+          {
+            "at": "first",
+            "what": "above the rising seat the canopy frame is already empty, the glass gone, a '?' over it"
+          }
+        ],
+        "things": [
+          "ejection gun tube",
+          "guide rails",
+          "seat and pilot",
+          "smoke burst",
+          "empty canopy frame"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The pilot pulls the handle, the tube behind the seat fires, and the seat rides its rails up under a canopy frame whose glass is already gone."
+      }
+    },
+    {
+      "id": "tail",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "A gun alone would leave it in the tail's path,",
+      "events": {
+        "gun": {
+          "word": "gun"
+        },
+        "alone": {
+          "word": "alone"
+        },
+        "tail's": {
+          "word": "tail's"
+        },
+        "path": {
+          "word": "path"
+        }
+      },
+      "params": {
+        "component": "Tail",
+        "place": [
+          "behind and above the speeding jet, the seat hanging just over the cockpit and the tall fin rushing toward it"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "jet"
+          },
+          {
+            "at": "alone",
+            "size": "medium",
+            "on": "fin"
+          },
+          {
+            "at": "path",
+            "size": "medium",
+            "on": "fin"
+          }
+        ],
+        "moments": [
+          {
+            "at": "gun",
+            "what": "the seat slows at the top of its throw, hanging just above the cockpit"
+          },
+          {
+            "at": "alone",
+            "what": "the camera swings round behind the jet: the tall fin is racing toward the hanging seat"
+          },
+          {
+            "at": "path",
+            "what": "a red dashed line draws from the seat straight into the fin, the gap closing"
+          }
+        ],
+        "things": [
+          "slowing seat",
+          "tall tail fin",
+          "speeding jet",
+          "red dashed path",
+          "sea below"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The seat slows above the cockpit while the jet's fin races toward it along a red dashed line."
+      }
+    },
+    {
+      "id": "rocket",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "so once it's clear, a rocket under the seat lights and carries it up and over.",
+      "events": {
+        "clear": {
+          "word": "clear"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "lights": {
+          "word": "lights"
+        },
+        "carries": {
+          "word": "carries"
+        },
+        "over": {
+          "word": "over"
+        }
+      },
+      "params": {
+        "component": "Rocket",
+        "place": [
+          "beside the climbing seat above the jet, the sea and the jet's spine below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "rocket",
+            "size": "close",
+            "on": "pack"
+          },
+          {
+            "at": "carries",
+            "size": "wide",
+            "on": "climb"
+          }
+        ],
+        "moments": [
+          {
+            "at": "clear",
+            "what": "the seat's rails slide out of the cockpit and the seat swings free of the jet"
+          },
+          {
+            "at": "rocket",
+            "what": "close under the seat pan: the rocket pack's nozzles glow orange"
+          },
+          {
+            "at": "lights",
+            "what": "a long flame and white smoke roar out under the seat and it leaps upward"
+          },
+          {
+            "at": "carries",
+            "what": "the camera pulls back as the seat arcs up, the jet shrinking below"
+          },
+          {
+            "at": "over",
+            "what": "the jet's fin passes far under the seat's smoke trail, the red path gone green"
+          }
+        ],
+        "things": [
+          "rocket pack",
+          "rocket flame",
+          "smoke trail",
+          "seat and pilot",
+          "jet below",
+          "fin"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "A flame lights under the seat pan and carries the seat up in an arc high over the jet's fin.",
+        "studied": "solution-green-highlight"
+      }
+    },
+    {
+      "id": "drogue",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Why not the parachute now? A tumbling seat would tangle it, so a drogue steadies it first.",
+      "events": {
+        "parachute": {
+          "word": "parachute"
+        },
+        "tumbling": {
+          "word": "tumbling"
+        },
+        "tangle": {
+          "word": "tangle"
+        },
+        "drogue": {
+          "word": "drogue"
+        },
+        "steadies": {
+          "word": "steadies"
+        }
+      },
+      "params": {
+        "component": "Drogue",
+        "place": [
+          "high above the sea under low cloud, the seat at the top of its climb, the jet gone"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "drogue",
+            "size": "close",
+            "on": "drogue"
+          },
+          {
+            "at": "steadies",
+            "size": "medium",
+            "on": "seat"
+          }
+        ],
+        "moments": [
+          {
+            "at": "parachute",
+            "what": "a folded parachute pack shows on the seat's head box, still shut"
+          },
+          {
+            "at": "tumbling",
+            "what": "the seat rolls end over end at the top of its arc, the sea and cloud spinning behind it"
+          },
+          {
+            "at": "tangle",
+            "what": "a ghost of a chute flaps open and twists round the rolling seat, then fades"
+          },
+          {
+            "at": "drogue",
+            "what": "a small striped drogue chute snaps out of the head box on its line"
+          },
+          {
+            "at": "steadies",
+            "what": "the drogue fills and the seat stops rolling, hanging upright under it"
+          }
+        ],
+        "things": [
+          "seat tumbling",
+          "drogue chute",
+          "parachute pack on the head box",
+          "sea",
+          "low cloud"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The seat tumbles until a small drogue chute pops out of its head box and pulls it upright."
+      }
+    },
+    {
+      "id": "release",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Up high, the pilot rides it down, still strapped in, until the air thickens.",
+      "events": {
+        "high": {
+          "word": "high"
+        },
+        "pilot": {
+          "word": "pilot"
+        },
+        "strapped": {
+          "word": "strapped"
+        },
+        "thickens": {
+          "word": "thickens"
+        }
+      },
+      "params": {
+        "component": "Release",
+        "place": [
+          "high above the sea, the seat hanging under its small drogue, falling through layers of cloud"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "strapped",
+            "size": "close",
+            "on": "pilot"
+          },
+          {
+            "at": "thickens",
+            "size": "wide",
+            "on": "fall"
+          }
+        ],
+        "moments": [
+          {
+            "at": "high",
+            "what": "the seat under its drogue drops past a thin cloud layer, the sea far below"
+          },
+          {
+            "at": "pilot",
+            "what": "the pilot sits upright in the seat, still in it, hands on the handle"
+          },
+          {
+            "at": "strapped",
+            "what": "close on the harness straps across his chest, buckles locked"
+          },
+          {
+            "at": "thickens",
+            "what": "the camera pulls back as a thick cloud deck rushes up past the falling seat, the air going hazy"
+          }
+        ],
+        "things": [
+          "seat under drogue",
+          "pilot strapped in",
+          "harness buckles",
+          "cloud layers",
+          "sea far below"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The seat falls under its small drogue through layers of cloud with the pilot still strapped in."
+      }
+    },
+    {
+      "id": "letgo",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Then it lets go: the big chute opens, the empty seat tumbles away.",
+      "events": {
+        "lets": {
+          "word": "lets"
+        },
+        "big": {
+          "word": "big"
+        },
+        "empty": {
+          "word": "empty"
+        },
+        "tumbles": {
+          "word": "tumbles"
+        }
+      },
+      "params": {
+        "component": "LetGo",
+        "place": [
+          "the same sky, lower, the sea now close enough to see its swell"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "big",
+            "size": "wide",
+            "on": "main"
+          },
+          {
+            "at": "tumbles",
+            "size": "wide",
+            "on": "main"
+          }
+        ],
+        "moments": [
+          {
+            "at": "lets",
+            "what": "the harness clips spring open and the pilot slides out of the seat"
+          },
+          {
+            "at": "big",
+            "what": "the drogue pulls a big orange-and-white main chute out of the head box and it blooms open"
+          },
+          {
+            "at": "empty",
+            "what": "the pilot swings under the open chute, the empty seat beside him"
+          },
+          {
+            "at": "tumbles",
+            "what": "the empty seat tumbles away toward the sea, getting small"
+          }
+        ],
+        "things": [
+          "harness clips",
+          "main chute",
+          "pilot hanging",
+          "empty seat tumbling",
+          "sea swell"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The harness lets go, a big chute blooms over the pilot, and the empty seat tumbles away to the sea."
+      }
+    },
+    {
+      "id": "runway",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Low down? Even on a parked jet, the rocket climbs high enough for the chute to open.",
+      "events": {
+        "low": {
+          "word": "Low"
+        },
+        "parked": {
+          "word": "parked"
+        },
+        "rocket": {
+          "word": "rocket"
+        },
+        "open": {
+          "word": "open"
+        },
+        "high": {
+          "word": "high"
+        }
+      },
+      "params": {
+        "component": "Runway",
+        "place": [
+          "a green airfield on a grey morning, the jet parked on the runway, a windsock by the hangar"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "jet"
+          },
+          {
+            "at": "parked",
+            "size": "medium",
+            "on": "jet"
+          },
+          {
+            "at": "rocket",
+            "size": "wide",
+            "on": "climb"
+          },
+          {
+            "at": "high",
+            "size": "wide",
+            "on": "climb"
+          },
+          {
+            "at": "open",
+            "size": "wide",
+            "on": "chute"
+          }
+        ],
+        "moments": [
+          {
+            "at": "low",
+            "what": "cut to the jet standing still on a green airfield, wheels chocked, the windsock swinging"
+          },
+          {
+            "at": "parked",
+            "what": "the canopy shatters and the seat shoots up its rails out of the parked jet"
+          },
+          {
+            "at": "rocket",
+            "what": "the rocket lights under the seat and it climbs high over the jet and the hangar"
+          },
+          {
+            "at": "high",
+            "what": "the climbing seat passes the hangar's roof, still rising on its flame"
+          },
+          {
+            "at": "open",
+            "what": "the chute blooms high above the runway and the pilot swings under it"
+          }
+        ],
+        "things": [
+          "parked jet",
+          "runway",
+          "windsock",
+          "hangar",
+          "wheel chocks",
+          "seat climbing",
+          "chute"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "From a jet standing still on the runway, the seat's rocket carries it high enough for the chute to bloom."
+      }
+    },
+    {
+      "id": "rewind",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "So rewind to that pull. Before the gun is allowed to fire,",
+      "events": {
+        "rewind": {
+          "word": "rewind"
+        },
+        "pull": {
+          "word": "pull"
+        },
+        "gun": {
+          "word": "gun"
+        },
+        "fire": {
+          "word": "fire"
+        }
+      },
+      "params": {
+        "component": "Rewind",
+        "place": [
+          "back inside the cut-away cockpit over the sea, a split second after the pull, the closed canopy just over the helmet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "jet"
+          },
+          {
+            "at": "pull",
+            "size": "medium",
+            "on": "pilot"
+          },
+          {
+            "at": "gun",
+            "size": "close",
+            "on": "helmet"
+          }
+        ],
+        "moments": [
+          {
+            "at": "rewind",
+            "what": "everything runs backwards fast: the chute folds, the seat drops back down its rails into the cockpit, the canopy glass closes over it"
+          },
+          {
+            "at": "pull",
+            "what": "the pilot's hands are on the yellow handle, just pulled"
+          },
+          {
+            "at": "gun",
+            "what": "the gun tube behind the seat glows, held, waiting"
+          },
+          {
+            "at": "fire",
+            "what": "close between the helmet and the closed canopy: only a hand's width of air"
+          }
+        ],
+        "things": [
+          "pilot's helmet",
+          "closed canopy",
+          "gun tube glowing",
+          "cockpit",
+          "yellow handle"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The seat drops back down its rails into the cockpit, the shards fly back into the glass, and the closed canopy sits a hand's width over the pilot's helmet."
+      }
+    },
+    {
+      "id": "canopy",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "the canopy has to go: blown off, or shattered by an explosive cord inside the glass.",
+      "events": {
+        "canopy": {
+          "word": "canopy"
+        },
+        "blown": {
+          "word": "blown"
+        },
+        "shattered": {
+          "word": "shattered"
+        },
+        "cord": {
+          "word": "cord"
+        }
+      },
+      "params": {
+        "component": "Canopy",
+        "place": [
+          "above the cockpit looking down on the canopy, the sea rushing past beside the jet"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "canopy"
+          },
+          {
+            "at": "blown",
+            "size": "wide",
+            "on": "jet"
+          },
+          {
+            "at": "shattered",
+            "size": "medium",
+            "on": "canopy",
+            "move": "cut"
+          },
+          {
+            "at": "cord",
+            "size": "close",
+            "on": "cord"
+          }
+        ],
+        "moments": [
+          {
+            "at": "canopy",
+            "what": "the canopy frame shudders on its rails"
+          },
+          {
+            "at": "blown",
+            "what": "the whole canopy lifts off and tumbles away behind the jet"
+          },
+          {
+            "at": "shattered",
+            "what": "cut back to the canopy closed again, a thin zigzag cord inside the clear glass"
+          },
+          {
+            "at": "cord",
+            "what": "the cord lights bright along its length and the glass bursts into shards that blow clear, the frame staying on the jet"
+          }
+        ],
+        "things": [
+          "canopy lifting off",
+          "detonating cord in the canopy",
+          "shards blowing clear",
+          "cockpit frame"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "One canopy lifts off and tumbles away; on another a cord inside the clear roof lights and the roof shatters."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "None of it waits on the pilot, and over {fact1} people are alive because of that one pull.",
+      "events": {
+        "waits": {
+          "word": "waits"
+        },
+        "pilot": {
+          "word": "pilot"
+        },
+        "alive": {
+          "word": "alive"
+        },
+        "pull": {
+          "word": "pull"
+        },
+        "over": {
+          "word": "over"
+        },
+        "people": {
+          "word": "people"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a long seat workshop: rows of finished ejection seats on stands under bright lamps, a tally board on the wall"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "handle"
+          },
+          {
+            "at": "pilot",
+            "size": "medium",
+            "on": "rows"
+          },
+          {
+            "at": "alive",
+            "size": "medium",
+            "on": "board"
+          },
+          {
+            "at": "pull",
+            "size": "close",
+            "on": "handle"
+          }
+        ],
+        "moments": [
+          {
+            "at": "waits",
+            "what": "a finished seat on its stand runs its sequence in miniature lights: canopy, gun, rocket, chute, each lighting in turn on its own"
+          },
+          {
+            "at": "pilot",
+            "what": "the camera slides down a long row of finished seats on stands, lamps coming on above them"
+          },
+          {
+            "at": "over",
+            "what": "the tally board's figure starts rolling up"
+          },
+          {
+            "at": "people",
+            "what": "another finished seat rolls past behind the row on its trolley, toward the door"
+          },
+          {
+            "at": "alive",
+            "what": "the tally board on the wall clicks over to the lives figure"
+          },
+          {
+            "at": "pull",
+            "what": "close on a yellow-and-black handle on the nearest seat"
+          }
+        ],
+        "things": [
+          "finished seats on stands",
+          "tally board",
+          "workshop lamps",
+          "yellow-and-black handle",
+          "seat on a trolley"
+        ],
+        "fig": {
+          "lives": "{fact1}"
+        },
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "In the seat workshop an empty seat's handle lifts and its stages light in turn on their own, the camera moves down the row, and a board counts up the lives saved."
+      }
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Know someone who swears he'd stay with a burning jet? After one pull, he's just a passenger.",
+      "events": {
+        "burning": {
+          "word": "burning"
+        },
+        "pull": {
+          "word": "pull"
+        },
+        "passenger": {
+          "word": "passenger"
+        },
+        "swears": {
+          "word": "swears"
+        }
+      },
+      "params": {
+        "component": "Share",
+        "place": [
+          "under the main chute high over the sea, the pilot drifting down, the burning jet far off going into the water"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "pilot"
+          },
+          {
+            "at": "burning",
+            "size": "wide",
+            "on": "jet"
+          },
+          {
+            "at": "passenger",
+            "size": "medium",
+            "on": "pilot"
+          }
+        ],
+        "moments": [
+          {
+            "at": "swears",
+            "what": "the pilot swings round under his chute toward the smoke on the horizon"
+          },
+          {
+            "at": "burning",
+            "what": "far off, the empty jet trails smoke and fire down toward the sea"
+          },
+          {
+            "at": "pull",
+            "what": "the yellow handle swings from its cable on the pilot's harness"
+          },
+          {
+            "at": "passenger",
+            "what": "close on the pilot hanging under the chute, arms at his sides, carried down"
+          }
+        ],
+        "things": [
+          "pilot under chute",
+          "burning jet far off",
+          "sea",
+          "handle on its cable"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "The pilot drops slowly under the chute while the empty jet sinks toward the sea in flames far off, the handle swinging on its cable."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "Because the moment that handle moves,",
+      "events": {
+        "because": {
+          "word": "because"
+        },
+        "moment": {
+          "word": "moment"
+        },
+        "handle": {
+          "word": "handle"
+        },
+        "moves": {
+          "word": "moves"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back low beside a new jet racing over the sea, the cut-away cockpit and the pilot's hands near the handle"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "jet"
+          },
+          {
+            "at": "handle",
+            "size": "medium",
+            "on": "seat"
+          },
+          {
+            "at": "moves",
+            "size": "medium",
+            "on": "seat"
+          }
+        ],
+        "moments": [
+          {
+            "at": "because",
+            "what": "a new jet streaks in low over the sea from the left"
+          },
+          {
+            "at": "handle",
+            "what": "the camera pushes in on the cut-away cockpit, the yellow handle between the pilot's knees"
+          },
+          {
+            "at": "moves",
+            "what": "the pilot's hands close on the handle and the canopy shudders, matching the first frame"
+          }
+        ],
+        "things": [
+          "new jet",
+          "cut-away cockpit",
+          "yellow handle",
+          "pilot",
+          "sea"
+        ],
+        "fig": {},
+        "ref": "Martin-Baker (martin-baker.com): ejection seats for over 80 years; over 7,700 lives saved; over 16,500 seats in service. Sequence of a modern Martin-Baker seat (to be confirmed by the fact reviewer): the firing handle between the knees starts it; the canopy is jettisoned or shattered by a detonating cord in the acrylic; a telescopic ejection gun behind the seat fires it up its guide rails; as the seat leaves the cockpit an under-seat rocket pack fires and carries it clear of the fin; a drogue chute steadies and slows the seat; then the harness lets go, the main parachute opens and the seat falls away. Drawn on the kit's single-engine delta fighter (daylight/ejection.tsx), a generic jet, not a named type.",
+        "shows": "A new jet races over the sea and the pilot's hands close on the yellow handle, back to the first frame."
+      }
+    }
+  ]
+}

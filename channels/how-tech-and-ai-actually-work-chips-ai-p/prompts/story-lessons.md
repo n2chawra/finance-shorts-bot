@@ -86,3 +86,9 @@ Also seen in v-20261226-22 (F-14 swing wings, machine_works, story editor 2026-1
 the payoff was a record ("in all of NATO, no other jet swept its wings by computer alone"): 6.9. Rewritten: two actuators could
 drift out of step and roll the jet, so a hollow crossover shaft locks both wings together (Air & Space: it failed twice in thirty
 years). Ask: is the payoff a record about the machine, or the part that solves the problem the mechanism just created?
+Also seen in v-20261230-21 (Martin-Baker ejection seat, machine_works, story editor 2026-12-30): the payoff was two records ("saved
+over {fact1} lives, and over {fact2} of these seats are in service") and the stage after the drogue was a bare list ("Then the seat
+lets go ..., the big chute opens, and the empty seat falls away"): about 7.0. Rewritten: up high the pilot rides the seat down still
+strapped in until the air thickens (the barostatic delay), "only then" it lets go, low down there is no time to wait (zero-zero), and
+the payoff ties the lives to the angle ("None of it waits on the pilot"). Ask: what problem does each stage answer, and does the payoff
+say what the mechanism means for the person, not how many were sold?
