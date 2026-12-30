@@ -1,0 +1,920 @@
+{
+  "template": "short_story",
+  "seed": 61729,
+  "story": "famous_inside",
+  "currency": "INR",
+  "style": {
+    "palette": "ember",
+    "genre": "acoustic",
+    "key": "G",
+    "bpm": 100,
+    "look": {
+      "stage": "kitchen",
+      "header": "sticky",
+      "holder": "box",
+      "entrance": "drop"
+    }
+  },
+  "arms": {
+    "length": "35-45",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "shock_number",
+  "cta": "Langar mein kabhi khaya hai?",
+  "format": "short",
+  "shape": "the-river-of-rotis",
+  "feed_id": "2026-12-25-golden-temple-roti-machine",
+  "facts": [
+    {
+      "label": "Chapattis per hour made together by the two new machines",
+      "value": 12000,
+      "unit": "count",
+      "as_of": "2017-09-23",
+      "source": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/archive/punjab/new-chapatti-making-machines-for-golden-temple-471480",
+      "latest": true
+    },
+    {
+      "label": "Devotees eating langar on an average day, low end",
+      "value": 50000,
+      "unit": "count",
+      "as_of": "2017-09-23",
+      "source": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/archive/punjab/new-chapatti-making-machines-for-golden-temple-471480",
+      "latest": true
+    },
+    {
+      "label": "Devotees eating langar on an average day, high end",
+      "value": 60000,
+      "unit": "count",
+      "as_of": "2017-09-23",
+      "source": "The Tribune",
+      "url": "https://www.tribuneindia.com/news/archive/punjab/new-chapatti-making-machines-for-golden-temple-471480",
+      "latest": true
+    },
+    {
+      "label": "People each dining hall seats at a time",
+      "value": 5000,
+      "unit": "count",
+      "as_of": "2019-10-15",
+      "source": "SBS Food",
+      "url": "https://www.sbs.com.au/food/article/the-24-7-kitchen-that-feeds-100-000-people-every-day/cyv65mxgd",
+      "latest": true
+    }
+  ],
+  "maths": [],
+  "hook_names": "स्वर्ण मंदिर",
+  "narrator": "parler:Rohit",
+  "flow": 1,
+  "share": "माँ के तवे वाली भाप, यहाँ दिन भर चलती है।",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "sec": 0.2,
+    "words": "रोटी कभी *ख़त्म* नहीं?",
+    "tag": "Golden Temple langar",
+    "angle": "question",
+    "who": "none",
+    "references": [
+      {
+        "id": "MyB4zNJh0uo",
+        "views": 98000000,
+        "what": "automatic roti machine at the Golden Temple"
+      }
+    ],
+    "pattern": "the references film the conveyor from outside; ours opens the machine and shows the puff"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "say": "स्वर्ण मंदिर में रोटी कभी ख़त्म क्यों नहीं होती?",
+      "events": {
+        "स्वर्ण": {
+          "word": "स्वर्ण"
+        },
+        "मंदिर": {
+          "word": "मंदिर"
+        },
+        "रोटी": {
+          "word": "रोटी"
+        },
+        "ख़त्म": {
+          "word": "ख़त्म"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hook",
+        "stage": "langar",
+        "place": [
+          "flash: close on a roti ballooning up round on the hot plate inside the cut-open oven, then the conveyor mouth pouring puffed rotis into a steel tub",
+          "the langar kitchen beside the Golden Temple, the roti line running, the dining hall door open to seated rows"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "मंदिर",
+            "size": "medium",
+            "move": "cut"
+          },
+          {
+            "at": "रोटी",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "स्वर्ण",
+            "what": "after the flash, the camera rises from the tub to the whole roti line running in the kitchen"
+          },
+          {
+            "at": "मंदिर",
+            "what": "the hall door beyond opens on rows of seated people, plates in front of them",
+            "acts": true
+          },
+          {
+            "at": "रोटी",
+            "what": "a puffed roti drops off the belt into the tub"
+          },
+          {
+            "at": "ख़त्म",
+            "what": "the tub stays full while hands keep lifting stacks out of it"
+          }
+        ],
+        "things": [
+          "roti machine line",
+          "conveyor",
+          "steel tub of rotis",
+          "sevadar hands",
+          "hall door",
+          "seated rows"
+        ],
+        "ref": "automatic chapati lines (sheeter rollers, rotary cutter, multi-pass gas oven): the generic industrial process; The Tribune 2017 on the Golden Temple's LPG-run chapati machines"
+      }
+    },
+    {
+      "id": "byhand",
+      "role": "build",
+      "say": "हाथ से भी बेलते हैं, पर अकेले हाथ इतनी पंगतें न भर पाएँ।",
+      "events": {
+        "हाथ": {
+          "word": "हाथ"
+        },
+        "अकेले": {
+          "word": "अकेले"
+        },
+        "पंगतें": {
+          "word": "पंगतें"
+        },
+        "भर": {
+          "word": "भर"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "ByHand",
+        "stage": "langar",
+        "place": [
+          "the langar kitchen beside the Golden Temple, the roti line running, the dining hall door open to seated rows"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "हाथ",
+            "size": "close"
+          },
+          {
+            "at": "अकेले",
+            "size": "medium",
+            "move": "cut"
+          },
+          {
+            "at": "पंगतें",
+            "size": "wide",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "हाथ",
+            "what": "beside the roti line three sevadars roll rotis by hand with belan on a board, one at a time"
+          },
+          {
+            "at": "अकेले",
+            "what": "what-if: the machine stops; only the hand rollers are left and the tub drains to its steel bottom"
+          },
+          {
+            "at": "पंगतें",
+            "what": "through the door the long rows of plates stand empty, people waiting",
+            "harm": true
+          },
+          {
+            "at": "भर",
+            "what": "the what-if runs back: the belt starts again and rotis fall into the tub"
+          }
+        ],
+        "things": [
+          "sevadars rolling by hand",
+          "belan and board",
+          "empty steel tub",
+          "row of empty plates",
+          "stopped belt"
+        ]
+      }
+    },
+    {
+      "id": "promise",
+      "role": "promise",
+      "say": "तो रोटी मशीन बनाती है, पर फुलाती है आटे में छिपी एक चीज़।",
+      "events": {
+        "मशीन": {
+          "word": "मशीन"
+        },
+        "फुलाती": {
+          "word": "फुलाती"
+        },
+        "छिपी": {
+          "word": "छिपी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Promise",
+        "stage": "langar",
+        "place": [
+          "the langar kitchen beside the Golden Temple, the roti line running, the dining hall door open to seated rows"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "मशीन",
+            "size": "medium"
+          },
+          {
+            "at": "छिपी",
+            "size": "close",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "मशीन",
+            "what": "the camera glides along the running line from the dough end to the oven, belts moving"
+          },
+          {
+            "at": "फुलाती",
+            "what": "the oven's side panel slides off, showing flames under the moving plates"
+          },
+          {
+            "at": "छिपी",
+            "what": "close on the oven's exit: a roti starts to swell, still not fully puffed as the beat ends"
+          }
+        ],
+        "things": [
+          "roti machine line",
+          "dough hopper",
+          "oven side panel",
+          "flames",
+          "roti starting to swell"
+        ],
+        "ref": "automatic chapati lines (sheeter rollers, rotary cutter, multi-pass gas oven): the generic industrial process; The Tribune 2017 on the Golden Temple's LPG-run chapati machines"
+      }
+    },
+    {
+      "id": "sheet",
+      "role": "build",
+      "say": "ऐसी मशीनों में आटा दो बेलनों में दबकर चादर बनता है,",
+      "events": {
+        "आटा": {
+          "word": "आटा"
+        },
+        "बेलनों": {
+          "word": "बेलनों"
+        },
+        "चादर": {
+          "word": "चादर"
+        },
+        "मशीनों": {
+          "word": "मशीनों"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Sheet",
+        "stage": "machine",
+        "place": [
+          "the roti machine cut open in the langar kitchen"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "बेलनों",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "आटा",
+            "what": "a lump of dough drops from the hopper onto the belt"
+          },
+          {
+            "at": "बेलनों",
+            "what": "the two steel rollers turn and squeeze the dough flat between them",
+            "acts": true
+          },
+          {
+            "at": "चादर",
+            "what": "a long even dough sheet rolls out the far side along the belt"
+          }
+        ],
+        "things": [
+          "dough hopper",
+          "two sheeting rollers",
+          "dough sheet",
+          "rubber belt"
+        ],
+        "shows": "a dough lump drops between two turning rollers and comes out the other side as a long flat sheet on the belt",
+        "ref": "automatic chapati lines (sheeter rollers, rotary cutter, multi-pass gas oven): the generic industrial process; The Tribune 2017 on the Golden Temple's LPG-run chapati machines"
+      }
+    },
+    {
+      "id": "cut",
+      "role": "build",
+      "say": "और साँचा रोटियाँ काटकर, बचा आटा लौटा देता है।",
+      "events": {
+        "साँचा": {
+          "word": "साँचा"
+        },
+        "काटकर": {
+          "word": "काटकर"
+        },
+        "लौटा": {
+          "word": "लौटा"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Cutter",
+        "stage": "machine",
+        "place": [
+          "the roti machine cut open in the langar kitchen"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "साँचा",
+            "size": "close"
+          },
+          {
+            "at": "काटकर",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "साँचा",
+            "what": "the rotary cutter drum with round blades rolls down on the sheet"
+          },
+          {
+            "at": "काटकर",
+            "what": "round raw rotis ride on along the belt"
+          },
+          {
+            "at": "लौटा",
+            "what": "the lacy scrap sheet peels up and rides back to the hopper"
+          }
+        ],
+        "things": [
+          "rotary round cutter",
+          "dough sheet",
+          "raw round rotis",
+          "scrap dough returning"
+        ],
+        "shows": "the cutter drum rolls over the sheet, round rotis stay on the belt and the leftover lattice lifts away back to the hopper",
+        "ref": "automatic chapati lines (sheeter rollers, rotary cutter, multi-pass gas oven): the generic industrial process; The Tribune 2017 on the Golden Temple's LPG-run chapati machines"
+      }
+    },
+    {
+      "id": "hall",
+      "role": "turn",
+      "say": "पर बाहर हॉल में, एक साथ {fact4} लोग बैठे हैं,",
+      "events": {
+        "बाहर": {
+          "word": "बाहर"
+        },
+        "हॉल": {
+          "word": "हॉल"
+        },
+        "बैठे": {
+          "word": "बैठे"
+        },
+        "साथ": {
+          "word": "साथ"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Hall",
+        "stage": "hall",
+        "place": [
+          "the langar dining hall, rows of people seated on the floor in pangat"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "हॉल",
+            "size": "medium"
+          },
+          {
+            "at": "साथ",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "बाहर",
+            "what": "cut to the dining hall: long rows of people sit on mats, steel plates in front"
+          },
+          {
+            "at": "हॉल",
+            "what": "sevadars walk the rows with buckets and baskets, one basket nearly empty",
+            "turn": true
+          },
+          {
+            "at": "साथ",
+            "what": "all along the row the diners eat together: a sevadar tips his ladle and dal pours into a thali"
+          },
+          {
+            "at": "बैठे",
+            "what": "the camera pulls back down the hall: the rows go on past the pillars, a board on the pillar shows the seats",
+            "fig": "seated"
+          }
+        ],
+        "things": [
+          "dining hall",
+          "rows on floor mats",
+          "steel plates",
+          "sevadars with baskets",
+          "pillar board"
+        ],
+        "fig": {
+          "seated": "{fact4}"
+        }
+      }
+    },
+    {
+      "id": "next",
+      "role": "build",
+      "say": "और एक पंगत उठी नहीं, कि अगली बैठ गई: तो मशीन रुके कब?",
+      "events": {
+        "उठी": {
+          "word": "उठी"
+        },
+        "अगली": {
+          "word": "अगली"
+        },
+        "रुके": {
+          "word": "रुके"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "NextRow",
+        "stage": "hall",
+        "place": [
+          "the langar dining hall, rows of people seated on the floor in pangat"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "उठी",
+            "size": "medium"
+          },
+          {
+            "at": "अगली",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "उठी",
+            "what": "one row stands up and walks out with their plates"
+          },
+          {
+            "at": "अगली",
+            "what": "the next people sit down at once and fresh plates are set in front of them"
+          },
+          {
+            "at": "रुके",
+            "what": "cut back through the door: the roti line still running, belts never stopping"
+          }
+        ],
+        "things": [
+          "standing row",
+          "new row sitting",
+          "fresh plates",
+          "sevadars"
+        ]
+      }
+    },
+    {
+      "id": "flame",
+      "role": "build",
+      "say": "इसलिए रोटी भी रुकती नहीं, लौ पर चलते-चलते सिकती है,",
+      "events": {
+        "रुकती": {
+          "word": "रुकती"
+        },
+        "लौ": {
+          "word": "लौ"
+        },
+        "सिकती": {
+          "word": "सिकती"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Flame",
+        "stage": "oven",
+        "place": [
+          "the oven tiers inside the roti machine, gas flames below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "लौ",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "रुकती",
+            "what": "inside the oven the raw rotis slide on the hot steel plates without stopping"
+          },
+          {
+            "at": "लौ",
+            "what": "the rows of blue gas flames under the plates flare"
+          },
+          {
+            "at": "सिकती",
+            "what": "brown spots appear on the underside as each roti moves along",
+            "acts": true
+          }
+        ],
+        "things": [
+          "hot plate conveyor",
+          "gas burner rows",
+          "raw rotis",
+          "brown spots"
+        ],
+        "shows": "rotis travel on hot plates over blue flames and brown spots form under them as they move",
+        "ref": "automatic chapati lines (sheeter rollers, rotary cutter, multi-pass gas oven): the generic industrial process; The Tribune 2017 on the Golden Temple's LPG-run chapati machines"
+      }
+    },
+    {
+      "id": "flip",
+      "role": "build",
+      "say": "पलटती है, दूसरी तरफ़ सिकती है,",
+      "events": {
+        "पलटती": {
+          "word": "पलटती"
+        },
+        "दूसरी": {
+          "word": "दूसरी"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Flip",
+        "stage": "oven",
+        "place": [
+          "the oven tiers inside the roti machine, gas flames below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पलटती",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पलटती",
+            "what": "at the end of the top tier each roti tips over onto the tier below, upside down"
+          },
+          {
+            "at": "दूसरी",
+            "what": "the other side browns as it runs back over the flames"
+          }
+        ],
+        "things": [
+          "upper tier",
+          "lower tier",
+          "flipping roti",
+          "flames"
+        ],
+        "shows": "each roti falls off the end of one tier and lands flipped on the tier below, its second side browning",
+        "ref": "automatic chapati lines (sheeter rollers, rotary cutter, multi-pass gas oven): the generic industrial process; The Tribune 2017 on the Golden Temple's LPG-run chapati machines"
+      }
+    },
+    {
+      "id": "puff",
+      "role": "build",
+      "say": "और आटे का छिपा पानी भाप बनकर, उसे फुला देता है।",
+      "events": {
+        "पानी": {
+          "word": "पानी"
+        },
+        "भाप": {
+          "word": "भाप"
+        },
+        "फुला": {
+          "word": "फुला"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "match",
+      "params": {
+        "component": "Puff",
+        "stage": "oven",
+        "place": [
+          "the oven tiers inside the roti machine, gas flames below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "पानी",
+            "size": "close"
+          },
+          {
+            "at": "फुला",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "पानी",
+            "what": "the roti is cut open in section: tiny water drops in the dough between its two layers"
+          },
+          {
+            "at": "भाप",
+            "what": "the drops turn to steam, wisps pushing the layers apart"
+          },
+          {
+            "at": "फुला",
+            "what": "the whole roti balloons up round on the hot plate",
+            "acts": true
+          }
+        ],
+        "things": [
+          "roti in section",
+          "water drops",
+          "steam",
+          "puffed roti"
+        ],
+        "shows": "inside the roti's section water drops turn to steam and push its two layers apart until it balloons"
+      }
+    },
+    {
+      "id": "rate",
+      "role": "build",
+      "say": "तो ऐसी दो मशीनें, घंटे में {fact1} रोटियाँ उतार देती हैं,",
+      "events": {
+        "मशीनें": {
+          "word": "मशीनें"
+        },
+        "घंटे": {
+          "word": "घंटे"
+        },
+        "उतार": {
+          "word": "उतार"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Rate",
+        "stage": "langar",
+        "place": [
+          "the langar kitchen beside the Golden Temple, the roti line running, the dining hall door open to seated rows"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "मशीनें",
+            "size": "medium",
+            "move": "cut"
+          },
+          {
+            "at": "उतार",
+            "size": "medium",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "मशीनें",
+            "what": "back in the kitchen two roti lines run side by side, rotis pouring off both"
+          },
+          {
+            "at": "घंटे",
+            "what": "the counter on the machine's control panel ticks up",
+            "fig": "rate"
+          },
+          {
+            "at": "उतार",
+            "what": "puffed rotis cascade off both belts into the tubs"
+          }
+        ],
+        "things": [
+          "two roti lines",
+          "control panel counter",
+          "tubs filling"
+        ],
+        "fig": {
+          "rate": "{fact1}"
+        }
+      }
+    },
+    {
+      "id": "payoff",
+      "role": "payoff",
+      "say": "और रोज़ {fact2} से {fact3} लोगों में, एक थाली खाली नहीं रहती।",
+      "events": {
+        "रोज़": {
+          "word": "रोज़"
+        },
+        "लोगों": {
+          "word": "लोगों"
+        },
+        "थाली": {
+          "word": "थाली"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Payoff",
+        "stage": "hall",
+        "place": [
+          "the langar dining hall, rows of people seated on the floor in pangat"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "लोगों",
+            "size": "medium",
+            "move": "cut"
+          },
+          {
+            "at": "थाली",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "रोज़",
+            "what": "the hall from high up: row after row eating, the board by the door shows the day's range",
+            "fig": "day"
+          },
+          {
+            "at": "लोगों",
+            "what": "a sevadar walks down a row dropping rotis onto every plate"
+          },
+          {
+            "at": "थाली",
+            "what": "close: a puffed roti lands on a steel plate held out by a child, the row's plates all full"
+          }
+        ],
+        "things": [
+          "dining hall from above",
+          "door board",
+          "sevadar serving",
+          "child's steel plate"
+        ],
+        "fig": {
+          "low": "{fact2}",
+          "high": "{fact3}"
+        }
+      }
+    },
+    {
+      "id": "share",
+      "role": "loop",
+      "say": "माँ के तवे वाली भाप, यहाँ दिन भर चलती है।",
+      "events": {
+        "माँ": {
+          "word": "माँ"
+        },
+        "यहाँ": {
+          "word": "यहाँ"
+        },
+        "भाप": {
+          "word": "भाप"
+        }
+      },
+      "scene": "directed",
+      "speaker": "narrator",
+      "transition": "cut",
+      "params": {
+        "component": "Share",
+        "stage": "langar",
+        "place": [
+          "the langar kitchen beside the Golden Temple, the roti line running, the dining hall door open to seated rows"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "यहाँ",
+            "size": "medium",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "माँ",
+            "what": "the camera follows a basket of rotis back from the hall into the kitchen"
+          },
+          {
+            "at": "यहाँ",
+            "what": "the basket is refilled at the tub under the conveyor"
+          },
+          {
+            "at": "भाप",
+            "what": "close on the conveyor mouth: a roti swells and drops into the tub, the hook's frame"
+          }
+        ],
+        "things": [
+          "basket of rotis",
+          "steel tub",
+          "conveyor mouth",
+          "puffed roti"
+        ]
+      }
+    }
+  ],
+  "studied_skip": "the rules with kit pieces draw floating callout cards, force arrows, x-ray glass shells or split screens, which this channel's picture rules forbid; the line is opened up instead (oven doors lifted, a roti cut in half)"
+}
