@@ -1119,3 +1119,14 @@ test("with no database every live channel is a real channel: its cookie selects 
     expect(body.channels.find((c: { id: string }) => c.id === slug)?.name).toBe(name);
   }
 });
+
+test("queue: on a phone the details under 'Shorts' start with the count, not a stray dot", async ({ page }, testInfo) => {
+  // the details wrap under the name on a phone and began with "·" on a line of their own (2026-12-30)
+  await signIn(page);
+  await page.goto("/queue");
+  const meta = page.locator("[data-queue-meta]").first();
+  await expect(meta).toContainText("ready", { timeout: 30_000 });
+  const text = (await meta.innerText()).trim();
+  if (testInfo.project.name === "phone-dark") expect(text).toMatch(/^\d+ ready/);
+  else expect(text).toMatch(/^· \d+ ready/);
+});
