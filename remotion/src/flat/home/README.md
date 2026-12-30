@@ -158,3 +158,15 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
 | `MixerTruck` | a mixer truck: the drum turning, the chute swung out, concrete pouring |
 | `WalkPlan` | the street from straight above: roofs, lawns, the walk and its lines, the street; `shiver`/`pick` hairlines on a walk with no lines, `glow` hidden cracks lit line after line, `tape` + `tapeText` a tape measure from one line to the next |
 | `StreetLight`, `W` / `walkGeo`, `jointAt`, `walkOpen` | the hour (night with the streetlight's pool, dawn, dusk), the points a beat needs, a point on cut line i, the peel's hole |
+
+### `septic.tsx`
+| Piece | What it does |
+|---|---|
+| `SepticRise` | a buried concrete septic tank seen in a lawn (`lived`): top slab, two risers with green lids, its front face as it rises; `lift` px, `tilt`, `sod` (1 buried, only the lids show; the sod mats tear off its top), `lid` the near lid tipping, `well` water welling, `open` (to ~1.6) the sod in front rolling back like a rug on the wet pit (the reveal), `sheet` water running off it, `pipe` { from, k, snap } the house's sewer pipe torn out of a trench and snapped |
+| `SepticLid` | one riser lid in a lawn: `tilt`, `well`, `rock` |
+| `SepticSection` | the ground cut open under the lawn (`under`): soil, the water table (`table`), the dug hole's backfill (`fill` packed or loose, `slump`), gravel bed, the tank in section with baffle, inlet and outlet tees and two risers; `level` contents, `sway`, `lift` (water squeezes under it, `squeeze`), `tilt`, `shiver`, `press` groundwater drifting in on it, `waves`, `snap` the inlet torn off |
+| `septicGeo(x, y, w)` | the section's points (top, bottom, risers, inlet, outlet, baffle) |
+| `PumpTruck` | a vacuum pump truck facing left: `roll` px driven (wheels turn), `bounce` a stop on its springs, `hose` { to, k, suck } |
+| `PicnicTable`, `GallonJug`, `BathScale` | yard and porch things: a table dragged (`k`), a gallon jug (`slosh`), an analogue bathroom scale (`k` its dial, `text` the reading from params.fig, `press`) |
+
+`<SepticRise x={250} y={1290} w={500} t={f} lift={lift} sod={sod} open={peel} well={1} />` over `BackYard`; `<SepticSection x={540} y={700} w={760} t={f} box={…} table={115} level={0} lift={lift} squeeze={1} />`
