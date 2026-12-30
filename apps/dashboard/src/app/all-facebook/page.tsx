@@ -1,15 +1,17 @@
 "use client";
 
-import { ArrowRight, ExternalLink, Globe2, KeyRound, MessageSquareText, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, ExternalLink, Globe2, KeyRound, MessageSquareText, Users } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-import { MultiLineChart, Sparkline } from "@/components/charts";
+import { Sparkline } from "@/components/charts";
 import { GrowthBadge, playsChange, rate, signed } from "@/components/facebook/growth";
+import { isOpen } from "@/components/facebook/range";
+import { type PageViews, ViewsSoFar } from "@/components/facebook/views";
 import { Card, Delta, Empty, ErrorNote, Loading, PageHeader, Stagger, VideoLink } from "@/components/ui";
 import { channelBrand, channelColors } from "@/lib/channel-brand";
-import { BREAKOUT_PLAYS, type FacebookOfChannel } from "@/lib/facebook";
-import { fmtCompact, fmtDayKey, fmtNum, fmtRelative } from "@/lib/format";
+import { BREAKOUT_PLAYS, type FacebookOfChannel, viewsTotal } from "@/lib/facebook";
+import { fmtCompact, fmtNum, fmtRelative } from "@/lib/format";
 import { useFacebookAll, useSwitchChannel } from "@/lib/queries";
 
 /*
@@ -32,8 +34,8 @@ function PageRow({ p, color }: { p: FacebookOfChannel; color: string }) {
   const router = useRouter();
   const switchTo = useSwitchChannel();
   const g = p.growth, early = g.days === 0;
-  // today isn't over, so it would always look like a drop
-  const line = p.daily.slice(0, -1).flatMap((d) => (d.plays === null ? [] : [d.plays]));
+  // a day that isn't over would always look like a drop
+  const line = p.views.days.filter((d) => !isOpen(d.day)).slice(-28).map((d) => d.views);
   return (
     <tr data-testid={`fb-page-${p.channel}`} className="align-middle">
       {/* on a phone the Page stays in view while followers and plays scroll (2026-12-24) */}
@@ -54,6 +56,7 @@ function PageRow({ p, color }: { p: FacebookOfChannel; color: string }) {
         <span className="font-semibold">{num(p.page?.followers)}</span>
         <Sub>{g.followers === null ? "—" : `${signed(g.followers)} in ${g.days} days`}</Sub>
       </td>
+      <td className="px-3 py-3 text-right font-semibold tabular-nums">{num(viewsTotal(p.views))}</td>
       <td className="px-3 py-3 text-right tabular-nums">
         <span className="inline-flex items-center gap-1.5 font-semibold"><Delta value={playsChange(g)} />{num(g.plays)}</span>
         <Sub>{early ? "Too early" : `last ${g.days} days${g.playsPrev === null ? "" : `, ${fmtCompact(g.playsPrev)} before`}`}</Sub>
@@ -62,7 +65,7 @@ function PageRow({ p, color }: { p: FacebookOfChannel; color: string }) {
       <td className="whitespace-nowrap px-3 py-3 text-right font-semibold tabular-nums">{rate(p.breakout7)}</td>
       <td className="px-3 py-3">
         {line.length > 1
-          ? <div role="img" aria-label={`Plays per day over ${line.length} days, ${fmtNum(line.at(-1) ?? 0)} yesterday`} className="w-28"><Sparkline values={line} height={26} color={color} /></div>
+          ? <div role="img" aria-label={`Page views per day over ${line.length} days, ${fmtNum(line.at(-1) ?? 0)} on the last whole day`} className="w-28"><Sparkline values={line} height={26} color={color} /></div>
           : <span className="text-muted">—</span>}
       </td>
       <td className="px-5 py-3 text-right">
@@ -80,44 +83,23 @@ function PagesTable({ pages, colors }: { pages: FacebookOfChannel[]; colors: Map
     <Card flush title="Is each Page growing" icon={Users} accent="sky"
       description={`Whole days only, against the same number of days before. Broke out means a Short of the last 7 days passed ${fmtNum(BREAKOUT_PLAYS)} plays.`}>
       <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[980px] text-[13px]">
+        <table className="w-full min-w-[1080px] text-[13px]">
           <thead className="border-b border-line text-left text-[11.5px] text-muted">
             <tr>
               <th scope="col" className="px-5 py-2.5 font-medium max-md:sticky max-md:left-0 max-md:z-[1] max-md:bg-surface max-md:shadow-[inset_-1px_0_0_var(--color-line)]">Page</th>
               <th scope="col" className="px-3 py-2.5 font-medium">Status</th>
               <th scope="col" className="px-3 py-2.5 text-right font-medium">Followers</th>
-              <th scope="col" className="px-3 py-2.5 text-right font-medium">Plays gained</th>
+              <th scope="col" className="px-3 py-2.5 text-right font-medium">Page views so far</th>
+              <th scope="col" className="px-3 py-2.5 text-right font-medium">Reel plays gained</th>
               <th scope="col" className="px-3 py-2.5 text-right font-medium">Followers per 1,000 plays</th>
               <th scope="col" className="px-3 py-2.5 text-right font-medium">Broke out, 7 days</th>
-              <th scope="col" className="px-3 py-2.5 font-medium">Plays per day</th>
+              <th scope="col" className="px-3 py-2.5 font-medium">Page views per day</th>
               <th scope="col" className="px-5 py-2.5"><span className="sr-only">Open</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">{pages.map((p) => <PageRow key={p.channel} p={p} color={colors.get(p.channel)!} />)}</tbody>
         </table>
       </div>
-    </Card>
-  );
-}
-
-/** Plays gained per day, one line per Page. */
-function DailyPlays({ pages, colors }: { pages: FacebookOfChannel[]; colors: Map<string, string> }) {
-  const read = pages.filter((p) => p.daily.some((d) => d.plays !== null));
-  const days = [...new Set(read.flatMap((p) => p.daily.flatMap((d) => (d.plays === null ? [] : [d.day]))))].sort();
-  const series = read.map((p) => {
-    const by = new Map(p.daily.map((d) => [d.day, d.plays]));
-    return { key: p.channel, label: nameOf(p), color: colors.get(p.channel)!, values: days.map((d) => by.get(d) ?? null) };
-  });
-  return (
-    <Card title="Plays gained per day" icon={TrendingUp} accent="lime" description="Each Page's new plays that day. The last day is today and isn't over, so its line ends low.">
-      {days.length < 2 ? <p className="text-[13px] text-muted">The lines start after two days of readings with plays.</p> : (
-        <>
-          <MultiLineChart height={220} labels={days.map((d, i) => (i === days.length - 1 ? "Today so far" : fmtDayKey(d)))} series={series} fmt={fmtCompact} fmtFull={(v) => `${fmtNum(v)} plays`} />
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-ink2">
-            {series.map((s) => <span key={s.key} className="flex items-center gap-1.5"><span aria-hidden className="h-0.5 w-4 rounded-full" style={{ background: s.color }} />{s.label}</span>)}
-          </div>
-        </>
-      )}
     </Card>
   );
 }
@@ -170,6 +152,7 @@ export default function AllFacebookPage() {
   if (!pages.length) return <>{header}<Card><Empty icon={Globe2} title="No Facebook Pages yet">Add a Page in config/facebook.json and its Reels show here after the first post.</Empty></Card></>;
 
   const colors = channelColors(pages.map((p) => p.channel));
+  const views: PageViews[] = pages.map((p) => ({ key: p.channel, label: nameOf(p), color: colors.get(p.channel)!, views: p.views }));
   const noPlays = pages.filter((p) => p.totals.plays === null);
 
   return (
@@ -183,7 +166,7 @@ export default function AllFacebookPage() {
           </div>
         )}
         <PagesTable pages={pages} colors={colors} />
-        <DailyPlays pages={pages} colors={colors} />
+        <ViewsSoFar daily pages={views} />
         <Verdicts pages={pages} colors={colors} />
       </div>
     </Stagger>

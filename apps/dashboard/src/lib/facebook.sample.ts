@@ -103,10 +103,15 @@ export async function getFacebook(scale = 1, page: { name: string; link: string 
     return { day: dayAt(71 - k), views, followerViews: Math.round(views * 0.006), reach: Math.round(views * 0.82), watchMin: Math.round(views * 0.22), views30s: Math.round(views * 0.23),
       reactions: Math.round(views * 0.007), follows: Math.round(views * 0.0016), unfollows: k % 6 === 0 ? 1 : 0, visits: Math.round(views * 0.004) };
   });
+  const months = [...new Set(history.map((d) => d.day.slice(0, 7)))].map((month) => {
+    const of = history.filter((d) => d.day.startsWith(month));
+    return { month, views: of.reduce((a, d) => a + d.views!, 0), from: of[0]!.day };
+  });
+  const views = { days: history.map((d) => ({ day: d.day, views: d.views! })), months };
   const audience: FbAudience = { at: new Date(now - HOUR).toISOString(), days: 7,
     countries: ([["IN", 208, 151], ["PK", 42, 39], ["BD", 5, 5], ["SA", 3, 1], ["NP", 1, 1], ["AE", 1, 0], ["US", 1, 1]] as const).map(([code, followers, prev]) => ({ code, followers, prev })),
     cities: ([["Delhi, India", 14, 9], ["Lahore, Pakistan", 9, 9], ["Patna, Bihar, India", 8, 4], ["Mumbai, Maharashtra, India", 7, 5], ["Lucknow, Uttar Pradesh, India", 5, null], ["Dubai, United Arab Emirates", 1, null]] as const).map(([name, followers, prev]) => ({ name, followers, prev })) };
-  return buildFacebook({ hasPage: true, history, audience, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, judge: sampleJudge(now), social: await sampleSocial(channel, scale, now) }, now);
+  return buildFacebook({ hasPage: true, history, views, audience, page: { ...page, followers: days.followers.at(-1)?.followers ?? null }, days, reels, storyNames: STORY_NAMES, judge: sampleJudge(now), social: await sampleSocial(channel, scale, now) }, now);
 }
 
 /** The All Facebook pages tab without a database: two Pages, at different sizes. */

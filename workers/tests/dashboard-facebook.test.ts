@@ -146,3 +146,14 @@ test("summaryOf: the week's best video and image posts", () => {
   assert.doesNotThrow(() => fb.FacebookAllSchema.parse({ pages: [s] }));
   assert.doesNotThrow(() => fb.FacebookSchema.parse(f));
 });
+
+// All Facebook pages drew Reel plays per IST day while Analytics drew Facebook's Page views per US day (owner, 2026-12-30)
+test("views so far: the running total ends at the sum of the months, whatever days are kept", () => {
+  const v: fb.FbViews = { days: [{ day: "2026-12-02", views: 30 }, { day: "2026-12-04", views: 20 }], months: [{ month: "2026-11", views: 100, from: "2026-11-20" }, { month: "2026-12", views: 55, from: "2026-12-01" }] };
+  assert.equal(fb.viewsTotal(v), 155);
+  assert.deepEqual(fb.runningTotal(v, ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"]), [null, 135, 135, 155, 155]);
+  assert.equal(fb.viewsTotal(fb.NO_VIEWS), null);
+  assert.deepEqual(fb.runningTotal(fb.NO_VIEWS, ["2026-12-01"]), [null]);
+  const f = fb.buildFacebook(input({ views: v }), NOW);
+  assert.deepEqual(fb.summaryOf("c", "C", f, NOW).views, f.views);
+});

@@ -52,7 +52,7 @@ export function PlaysCard({ d }: { d: Facebook }) {
   const today = d.daily.at(-1)?.day;
   const days = d.daily.flatMap((x) => (x.plays === null ? [] : [{ day: x.day, plays: x.plays, followers: x.followers }]));
   return (
-    <Card title="Reel plays per day" icon={TrendingUp} accent="lime" description="Plays gained by all videos on the Page, IST days. Today is shaded: it isn't over yet.">
+    <Card title="Reel plays per day" icon={TrendingUp} accent="lime" description="Plays gained by all videos on the Page, India-time days, counted from each Reel's own numbers. Page views on Overview are Facebook's count, on its US days, so the two differ. Today is shaded: it isn't over yet.">
       {days.length > 1
         ? <LineChart height={180} data={days.map((x) => ({ label: fmtDayKey(x.day), value: x.plays, estimated: x.day === today }))} fmt={fmtCompact} fmtFull={(v) => `${fmtNum(v)} plays`}
             ariaLabel={`Facebook plays gained per day, ${fmtDayKey(days[0].day)} to today. Today isn't over yet.`}

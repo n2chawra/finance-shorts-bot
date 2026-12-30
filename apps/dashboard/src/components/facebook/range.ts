@@ -48,3 +48,5 @@ export const netFollows: Get = (d) => (d.follows === null ? null : d.follows - (
 const pacific = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
 /** The day in Facebook's own calendar (US Pacific) that a moment falls on. */
 export const pacificDay = (iso: string) => pacific.format(new Date(iso));
+/** The day is still running in that calendar, so its numbers are still growing. */
+export const isOpen = (day: string) => day >= pacific.format(new Date());

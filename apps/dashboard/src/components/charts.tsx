@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { Tip } from "./ui";
 
-export type Point = { label: string; value: number; estimated?: boolean };
+export type Point = { label: string; value: number; estimated?: boolean; /** not over yet: shaded like an estimate, but a real count */ open?: boolean };
 
 function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -84,7 +84,7 @@ export function LineChart({ data, height = 220, fmt, fmtFull = fmt, color = "var
   const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(innerW / 64))));
   const gradId = `area${useId().replace(/:/g, "")}`;
   const line = data.map((d, i) => `${i ? "L" : "M"}${x(i)},${y(d.value)}`).join(" ");
-  const est = data.findIndex((d) => d.estimated);
+  const est = data.findIndex((d) => d.estimated || d.open);
   const onMove = (e: React.PointerEvent) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const i = Math.round(((e.clientX - rect.left - PAD.left) / innerW) * (data.length - 1));

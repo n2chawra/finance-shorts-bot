@@ -90,7 +90,7 @@ function Dates({ w }: { w: Window }) {
   return (
     <p className="mb-4 text-[12px] text-muted">
       Page numbers for {fmtDayKey(w.now[0]?.day ?? w.from)} to {fmtDayKey(w.to)}{w.now.length < w.days && ` (${w.now.length} of ${w.days} days so far)`}.
-      Facebook&apos;s days run on US Pacific time and arrive one or two days late.{w.prev.length < w.days && " No comparison: the days before aren't all there."}
+      Facebook&apos;s days run on US Pacific time; the newest ones can still grow as it finishes counting.{w.prev.length < w.days && " No comparison: the days before aren't all there."}
     </p>
   );
 }

@@ -7,7 +7,8 @@ import { LineChart } from "@/components/charts";
 import { GainLossBars } from "@/components/facebook/gain-loss";
 import { GrowthTiles, signed, VerdictCard } from "@/components/facebook/growth";
 import { JudgeCard } from "@/components/facebook/judge";
-import { followerShare, netFollows, pacificDay, totalOf, type Window } from "@/components/facebook/range";
+import { followerShare, isOpen, netFollows, pacificDay, totalOf, type Window } from "@/components/facebook/range";
+import { ViewsSoFar } from "@/components/facebook/views";
 import { HeroStat, MiniStat } from "@/components/studio-parts";
 import { Card, Empty, Segmented, VideoLink } from "@/components/ui";
 import type { Facebook, FbPageDay, FbReel } from "@/lib/facebook";
@@ -56,8 +57,8 @@ function OverTime({ w, reels }: { w: Window; reels: FbReel[] }) {
         : metric === "followers"
           ? <GainLossBars height={260} ariaLabel={label} data={points.map((p) => ({ day: p.day, up: Math.max(0, p.value), down: Math.max(0, -p.value) }))}
               detail={(i) => <><div className="mt-0.5 font-semibold tabular-nums text-ink">{m.full(points[i]!.value)}</div><Posted reels={posted.get(points[i]!.day)} /></>} />
-          : <LineChart height={260} ariaLabel={label} data={points.map((p) => ({ label: fmtDayKey(p.day), value: p.value }))} fmt={m.fmt} fmtFull={m.full} color={m.color}
-              detail={(i) => (points[i] ? <Posted reels={posted.get(points[i].day)} /> : null)} />}
+          : <LineChart height={260} ariaLabel={label} data={points.map((p) => ({ label: fmtDayKey(p.day), value: p.value, open: isOpen(p.day) }))} fmt={m.fmt} fmtFull={m.full} color={m.color}
+              detail={(i) => (points[i] ? <>{isOpen(points[i].day) && <div className="mt-0.5 text-muted">Day not over yet</div>}<Posted reels={posted.get(points[i].day)} /></> : null)} />}
     </Card>
   );
 }
@@ -128,6 +129,7 @@ function PageNumbers({ d, w }: { d: Facebook; w: Window }) {
           hint="Share of Page views by people who already follow it" />
       </div>
       <OverTime w={w} reels={d.reels} />
+      <ViewsSoFar key={d.page?.name} pages={[{ key: "page", label: d.page?.name ?? "This Page", color: "var(--c1)", views: d.views }]} />
     </>
   );
 }

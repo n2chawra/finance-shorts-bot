@@ -140,6 +140,31 @@ export const FbAudienceSchema = z.object({
 });
 export type FbAudience = z.infer<typeof FbAudienceSchema>;
 
+/** The Page's views as Facebook counts them (FacebookPageDay), the one number behind every "views" chart, so All Facebook pages
+ * and Analytics always agree. `days`: the newest 90 at most, oldest first. `months`: every month ever read, `from` its first day. */
+export const FbViewsSchema = z.object({
+  days: z.array(z.object({ day: z.string(), views: z.number() })),
+  months: z.array(z.object({ month: z.string(), views: z.number(), from: z.string() })),
+});
+export type FbViews = z.infer<typeof FbViewsSchema>;
+export const NO_VIEWS: FbViews = { days: [], months: [] };
+
+/** Every view so far; null before the first reading. */
+export const viewsTotal = (v: FbViews): number | null => (v.months.length ? sum(v.months.map((m) => m.views)) : null);
+
+/** The total at the end of each of `days`: views from before the first day kept are in it, a day Facebook hasn't given yet
+ * keeps the total before it, and days before the Page's first are null. */
+export function runningTotal(v: FbViews, days: string[]): (number | null)[] {
+  const first = v.days[0]?.day;
+  if (!first) return days.map(() => null);
+  const before = viewsTotal(v)! - sum(v.days.map((d) => d.views));
+  let i = 0, total = before;
+  return days.map((day) => {
+    while (i < v.days.length && v.days[i]!.day <= day) total += v.days[i++]!.views;
+    return day < first ? null : total;
+  });
+}
+
 const PageSchema = z.object({ name: z.string(), link: z.string().nullable(), times: z.array(z.string()), followers: n });
 
 /** One Page in short: the row on All Facebook pages. */
@@ -152,6 +177,7 @@ export const FbSummarySchema = z.object({
   breakout7: RateSchema, breakout28: RateSchema,
   /** at most 28 days, oldest first */
   daily: z.array(DaySchema),
+  views: FbViewsSchema,
   verdict: VerdictSchema,
 });
 export type FbSummary = z.infer<typeof FbSummarySchema>;
@@ -298,7 +324,7 @@ export function finishReel(r: FbReelIn, storyNames: Record<string, string>, now:
     engagement: r.plays ? ((r.likes ?? 0) + (r.comments ?? 0) + (r.shares ?? 0)) / r.plays : null };
 }
 
-export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string>; judge?: ReelJudge | null; history?: FbPageDay[]; audience?: FbAudience | null };
+export type FbIn = { hasPage: boolean; page: FbPageIn | null; days: FbDaysIn; reels: FbReelIn[]; social: Social; storyNames?: Record<string, string>; judge?: ReelJudge | null; history?: FbPageDay[]; views?: FbViews; audience?: FbAudience | null };
 
 export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
   const reels = d.reels.map((r) => finishReel(r, d.storyNames ?? {}, now)).sort((a, b) => (b.postedAt ?? "").localeCompare(a.postedAt ?? ""));
@@ -309,7 +335,7 @@ export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
     totals: { reels: reels.length, plays: withPlays.length ? sum(withPlays.map((r) => r.plays)) : null },
     growth, breakout7: rateOf(since(reels, 7, now)), breakout28: rateOf(since(reels, 28, now)),
     daily, verdict: verdictOf(reels, works, growth, now), works, reels, social: d.social, judge: d.judge ?? null,
-    history: d.history ?? [], audience: d.audience ?? null,
+    history: d.history ?? [], views: d.views ?? NO_VIEWS, audience: d.audience ?? null,
   };
 }
 
@@ -317,7 +343,7 @@ export function buildFacebook(d: FbIn, now = Date.now()): Facebook {
 export function summaryOf(channel: string, channelName: string, f: Facebook, now = Date.now()): FacebookOfChannel {
   const best = since(f.reels, 7, now).filter((r) => r.plays !== null).sort((a, b) => b.plays! - a.plays!)[0];
   const from = istDayOf(now - 6 * DAY_MS), week = f.social.items.filter((x) => x.slot.slice(0, 10) >= from), t = socialTotals(week);
-  return { channel, channelName, page: f.page, statsAt: f.statsAt, totals: f.totals, growth: f.growth, breakout7: f.breakout7, breakout28: f.breakout28, daily: f.daily, verdict: f.verdict,
+  return { channel, channelName, page: f.page, statsAt: f.statsAt, totals: f.totals, growth: f.growth, breakout7: f.breakout7, breakout28: f.breakout28, daily: f.daily, views: f.views, verdict: f.verdict,
     best7: best ? { id: best.id, title: best.title, url: best.url, plays: best.plays, postedAt: best.postedAt } : null,
     social7: { posted: t.count, failed: week.filter((x) => x.state === "failed").length, reach: t.reach } };
 }

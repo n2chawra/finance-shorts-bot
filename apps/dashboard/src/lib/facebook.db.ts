@@ -11,7 +11,7 @@ import { Prisma } from "@prisma/client";
 import { shortName } from "./categories";
 import { currentChannel } from "./channel-scope";
 import { docKey } from "./channel-scopes";
-import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, FbAudienceSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, FbAudienceSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type FbViews, NO_VIEWS, type ReelJudge, type Social, type SocialItem } from "./facebook";
 import { prismaAll as prisma } from "./prisma";
 
 const DAY_MS = 86_400_000;
@@ -64,10 +64,33 @@ export async function getFacebookAll(): Promise<FacebookAll> {
     WHERE c.status::text <> 'deleting' AND (EXISTS (SELECT 1 FROM "FacebookPageStat" s WHERE s."channelId" = c.id)
       OR EXISTS (SELECT 1 FROM "Video" v WHERE v."channelId" = c.id AND ${ON_PAGE}))
     ORDER BY c.id`;
-  const pages: FacebookOfChannel[] = [];
+  const views = await viewsOf(), pages: FacebookOfChannel[] = [];
   for (let i = 0; i < channels.length; i += PAGES_AT_ONCE)
-    pages.push(...await Promise.all(channels.slice(i, i + PAGES_AT_ONCE).map(async (c) => summaryOf(c.id, c.name, await facebookOf(c.id, { lean: true })))));
+    pages.push(...await Promise.all(channels.slice(i, i + PAGES_AT_ONCE).map(async (c) => summaryOf(c.id, c.name, await facebookOf(c.id, { lean: true, views: views.get(c.id) ?? NO_VIEWS })))));
   return { pages: pages.sort((a, b) => (b.growth.plays ?? -1) - (a.growth.plays ?? -1) || (b.page?.followers ?? 0) - (a.page?.followers ?? 0)) };
+}
+
+/** Days of views kept one by one; older ones come only inside their month's sum. */
+const VIEW_DAYS = 90;
+
+/** Each Page's views per day and per month (lib/facebook.ts FbViews), of every Page in one query or of one. */
+async function viewsOf(channel?: string): Promise<Map<string, FbViews>> {
+  const mine = channel === undefined ? Prisma.empty : Prisma.sql`AND d."channelId" = ${channel}`;
+  const rows = await prisma.$queryRaw<{ id: string; key: string; views: number; since: string }[]>`
+    SELECT d."channelId" AS id, d.day AS key, d.views::float8 AS views, d.day AS since FROM "FacebookPageDay" d
+    WHERE d.views IS NOT NULL AND d.day > ${dayBack(VIEW_DAYS, Date.now())} ${mine}
+    UNION ALL
+    SELECT d."channelId", left(d.day, 7), sum(d.views)::float8, min(d.day) FROM "FacebookPageDay" d
+    WHERE d.views IS NOT NULL ${mine} GROUP BY 1, 2
+    ORDER BY key`;
+  const out = new Map<string, FbViews>();
+  for (const r of rows) {
+    const v = out.get(r.id) ?? { days: [], months: [] };
+    if (r.key.length === 7) v.months.push({ month: r.key, views: r.views, from: r.since });
+    else v.days.push({ day: r.key, views: r.views });
+    out.set(r.id, v);
+  }
+  return out;
 }
 
 /** One channel's image posts and Stories, newest slot first, each with its newest reading only; `from` = the first day. */
@@ -169,9 +192,9 @@ const HISTORY_DAYS = 180;
 
 /** One channel's Facebook tab: every query names the channel, on the unscoped client, so any channel can be read. `lean`
  * (All Facebook pages) leaves out the retention curves, the Reel judge and all but the last 8 days of image posts. */
-async function facebookOf(channel: string, { lean = false }: { lean?: boolean } = {}): Promise<Facebook> {
+async function facebookOf(channel: string, { lean = false, views }: { lean?: boolean; views?: FbViews } = {}): Promise<Facebook> {
   const now = Date.now();
-  const [reels, days, page, storyNames, social, judge, history, audience] = await Promise.all([
+  const [reels, days, page, storyNames, social, judge, history, audience, ownViews] = await Promise.all([
     reelsOf(channel, lean),
     daysOf(channel, now),
     prisma.facebookPageStat.findFirst({ where: { channelId: channel }, orderBy: { at: "desc" }, select: { name: true, link: true, times: true, followers: true, social: true } }),
@@ -180,11 +203,12 @@ async function facebookOf(channel: string, { lean = false }: { lean?: boolean } 
     lean ? null : judgeOf(channel),
     lean ? [] : prisma.facebookPageDay.findMany({ where: { channelId: channel, day: { gte: dayBack(HISTORY_DAYS + 2, now) } }, orderBy: { day: "asc" }, omit: { channelId: true } }),
     lean ? null : prisma.facebookAudience.findUnique({ where: { channelId: channel }, omit: { channelId: true } }),
+    views ?? viewsOf(channel).then((m) => m.get(channel) ?? NO_VIEWS),
   ]);
   return buildFacebook({
     hasPage: page !== null || reels.length > 0,
     // a reading Facebook gave no follower count for falls back to the day before's
     page: page && { name: page.name, link: page.link, times: page.times, followers: page.followers ?? days.followers.at(-1)?.followers ?? null },
-    days, reels, storyNames, judge, history, audience: FbAudienceSchema.safeParse(audience && { ...audience, at: audience.at.toISOString() }).data ?? null, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
+    days, reels, storyNames, judge, history, views: ownViews, audience: FbAudienceSchema.safeParse(audience && { ...audience, at: audience.at.toISOString() }).data ?? null, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
   }, now);
 }
