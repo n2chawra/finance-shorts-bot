@@ -898,14 +898,14 @@
       "id": "dui-q04",
       "kind": "quality",
       "title": "Percent and points formatting written twice",
-      "detail": "growth/page.tsx and page.tsx each define pct and '+x.x pts' with different decimals.",
+      "detail": "growth/page.tsx and page.tsx each define pct and '+x.x pts' with different decimals. Closed 2026-12-30: the growth page no longer exists, so the duplicate is gone.",
       "files": [
         "apps/dashboard/src/app/growth/page.tsx",
         "apps/dashboard/src/app/page.tsx"
       ],
       "severity": "low",
       "found": "2026-11-13",
-      "status": "open"
+      "status": "closed"
     },
     {
       "id": "ren-006",
@@ -1385,7 +1385,7 @@
       "id": "wrk-019",
       "kind": "bug",
       "title": "A Facebook Reel can be posted twice when the database write after a successful post fails",
-      "detail": "workers/facebook.ts postOne marks the video with its postId inside the same try as postReel; if that prisma update (or the 'finish' phase after the upload) throws, the catch records a failed try without postId and the next run posts the same Short again. Low: needs a DB or Graph error at exactly that moment. Fix idea: mark postId in its own try and log loudly instead of counting it as a failed try. Upload logic is owner-only, so recorded only.",
+      "detail": "workers/facebook.ts postOne marks the video with its postId inside the same try as postReel; if that prisma update (or the 'finish' phase after the upload) throws, the catch records a failed try without postId and the next run posts the same Short again. Low: needs a DB or Graph error at exactly that moment. Fix idea: mark postId in its own try and log loudly instead of counting it as a failed try. Upload logic is owner-only, so recorded only. 2026-12-30: mark/markPublished now go through writeDown (workers/lib/db.ts), which retries the write 5 times, so the window is smaller; the try/catch shape in postOne is unchanged.",
       "files": [
         "workers/facebook.ts"
       ],

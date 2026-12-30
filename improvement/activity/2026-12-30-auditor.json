@@ -1,0 +1,37 @@
+{
+  "agent": "auditor",
+  "day": "2026-12-30",
+  "startedAt": "2026-12-30T15:33:06Z",
+  "finishedAt": "2026-12-30T15:37:15Z",
+  "summary": "Data audits clean on both YouTube channels and every check green; wrote 7 video verdicts across How Tech, Kaise Chalta Hai and How Your House Works.",
+  "decision": "nothing",
+  "why": "The 30 Dec data audit had 0 errors and 0 warnings; Python 1,220, workers 333 and dashboard checks all pass; the renderer and workers review found no new bugs.",
+  "findings": [
+    {
+      "title": "Kaise Chalta Hai: the 80-tonne temple stone is the channel's biggest Short",
+      "detail": "48,571 YouTube views and 69,532 Facebook plays (median 2,766)."
+    },
+    {
+      "title": "How Your House Works: two more Reels stuck",
+      "detail": "Frozen pipe 339 and tree roots 317 Facebook plays at 48 h, under the 3,000 bar; both fall to about 40% by 10 s."
+    },
+    {
+      "title": "How Tech: Selectric barely shown on YouTube",
+      "detail": "166 YouTube views against a 1,019 median, but 3,738 Facebook plays."
+    }
+  ],
+  "changes": [
+    {
+      "title": "7 video verdicts",
+      "detail": "analysis/videos.json on How Tech (3), Kaise Chalta Hai (2), How Your House Works (2).",
+      "branch": "agent/auditor/2026-12-30"
+    }
+  ],
+  "nextCheck": "2026-12-31",
+  "links": [
+    {
+      "label": "Report",
+      "url": "improvement/auditor/2026-12-30.md"
+    }
+  ]
+}
