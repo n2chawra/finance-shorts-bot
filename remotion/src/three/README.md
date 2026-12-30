@@ -620,6 +620,26 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    lying on the belly (`level: "belly"`) or at the bottom). `SN` (layout), `snRadius(y)`, `snEngineAt(i)`, `snPoint(name)` (nose, tail,
    engines, belly, foreFlap, aftFlap, tanks, cg, skirt, legs). `StarshipPose` (holds a ship at its centre of mass: `up` 0 flat, belly down,
    nose +x; 1 upright, belly +x; `yaw`) and `snWorld(p, up, origin, yaw)` (the same pose in JS, for camera anchors and labels).
+8z12. **Sewing machine** — `Sewing.tsx` (2026-12-30, for v-20261230-22): metres, y up, operator +z, hand wheel +x, needle at
+   `SEW.needleX` -0.12, z = 0, cloth feeds toward -z. `SewingMachine` (a black Singer-style home lockstitch machine on y = 0: bevelled
+   bed 0.40 × 0.065 × 0.18 with gold pinstripes, one extruded pillar-arm-head casting with the gold "SINGER" decal and a pillar scroll,
+   chrome face plate, hand wheel with knurled stop-motion knob, spool pin and red spool, thread guides, tension discs and check
+   spring, take-up lever, the red thread's whole path to the needle eye, needle bar with clamp and needle (eye, taper, tip), presser
+   bar and two-toed foot, chrome needle plate with seam guides and feed-dog slots, slide plate, blue woven cloth with red stitches on
+   top and white under; inside: arm shaft and bushings, crank and link to the needle bar, timing belt and pulleys (2:1) to the hook
+   shaft, feed eccentric and rock shaft, the hook assembly, the feed dogs, a bobbin winder on top). Props `needle` 0 top .. 1 bottom,
+   `lever` 0 down .. 1 up, `cut` 0..1 (a knife plane hides the near skin, grey cut faces), `cloth` metres moved, `glow`, `hook`,
+   `loop`, `feed`, `turn`, `hookSee`, `wind`. `stitchPose(s)` returns them all consistent for s stitches (the hook turns twice
+   per stitch). `HookAssembly` (own frame, case centre at the origin, axis +x, 27 mm across: silver rotary hook with race, lip,
+   throat, sharp point, gib screws, hub and shaft; a bobbin case that never turns, with a notch in its rim, latch, stud and tension
+   spring; a steel bobbin wound with white thread; the positioning finger loose in the notch with a gap each side; the red loop as
+   a tube along a computed curve: `loop` 0 by the needle, 0.15 caught, carried round, ~0.84 through the gap under the finger,
+   0.9 slipped off round the case, 1 tight; `angle` (`hookAngleFor(loop)` matches), `stop`, `finger` light, `rock`, `spinCase`
+   (the white thread winds round), `bobbinGlow`, `bobbin`, `needle`, `see`, `plate`). `FeedDogs` (`phase`: rise, push, drop,
+   return; `feedPose`), `NeedlePlate`, `StitchSection` (two cloth layers cut along the seam, weave on the cut face, red and white
+   interlocked; `k` 0 below .. 1 in the middle), `BobbinWinder` (`fill`, `spin`), `OldMachine` (an 1850s-style machine on a
+   cast-iron treadle stand with flywheel, pitman and belt; `f`). Layout `SEW`, `HOOK`, `FEED`, `WINDER`, `sewPoint(name)`,
+   `needleTipY`, `leverEye`, `loopPoints`. The stage cameras' near plane is 0.05 m: wrap close-ups in `<group scale={8..10}>`.
    Also `Skydiver` (belly-down jumpsuit figure, head +x, `armIn` / `legOut` [right, left]), `Plank` (a wooden board with grain),
    `Pickup` (a pickup truck, nose +x, `brake` lights, wheel `spin`), `TestPad` (the Boca Chica landing pad: concrete pad with its ring,
    `glow` ring, sand, road, rippling sea, tank farm, high bay), `AltPole` (a ruled altitude pole, `mark` 0..1 slides a glowing marker;
