@@ -481,3 +481,88 @@ export const BathScale: React.FC<{ x: number; y: number; w?: number; k: number; 
 };
 
 export const septicColours = { CONC, LID, MUD, PVC, SOD, mixMud: (k: number) => mix(SOD, MUD, k) };
+
+// ------------------------------------------------------------------ flung clods and gushing water (2026-12-31, v-20261231-92)
+
+/**
+ * Clods of sod and mud thrown up from round (x, y) on arcs, falling back under gravity and bouncing once: `p` 0..1 the
+ * throw's progress (0 before it, done at 1), `n` clods, `spread` px sideways, `height` px of the arc's top, `s` size.
+ */
+export const Clods: React.FC<{ x: number; y: number; p: number; n?: number; spread?: number; height?: number; s?: number; lawn?: string; seed?: string }> = ({ x, y, p, n = 9, spread = 280, height = 220, s = 1, lawn = SOD, seed = "cl" }) => {
+  if (p <= 0) return null;
+  const R = rng(seed);
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => {
+        const dir = (i % 2 ? 1 : -1) * (0.35 + 0.65 * R());
+        const hh = height * (0.55 + 0.45 * R()), sz = (16 + 18 * R()) * s, spin = (R() - 0.5) * 540, delay = R() * 0.18;
+        const jit = 18 * R(), flip = R() > 0.5;
+        const u = clamp01((p - delay) / (1 - delay));
+        if (u <= 0) return null;
+        // the arc lands at u = 0.8, then a small bounce to 1
+        const a = Math.min(1, u / 0.8), b = clamp01((u - 0.8) / 0.2);
+        const cx = x + dir * spread * (a + 0.12 * b);
+        const cy = y - hh * 4 * a * (1 - a) - hh * 0.12 * 4 * b * (1 - b) + jit;
+        return (
+          <g key={i} transform={`rotate(${spin * a} ${cx} ${cy})`}>
+            {u >= 0.8 ? <ellipse cx={cx} cy={cy + sz * 0.5} rx={sz * 1.1} ry={sz * 0.25} fill={INK} opacity={0.2} /> : null}
+            <rect x={cx - sz} y={cy - sz * 0.4} width={sz * 2} height={sz * 0.8} rx={sz * 0.3} fill={flip ? MUD : lawn} stroke={INK} strokeWidth={4} />
+            <rect x={cx - sz} y={cy - sz * 0.4} width={sz * 2} height={sz * 0.26} rx={sz * 0.2} fill={flip ? lawn : shade(lawn, 0.12)} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/**
+ * Water gushing out of (x, y): `k` 0..1 how hard, jets on falling arcs that spread `spread` px to each side and land
+ * `drop` px lower, foam where they land; `color` the water (muddy by default).
+ */
+export const Gush: React.FC<{ x: number; y: number; k: number; t: number; spread?: number; drop?: number; up?: number; color?: string; jets?: number }> = ({ x, y, k, t, spread = 120, drop = 40, up = 60, color = "#7f8f7a", jets = 6 }) => {
+  const q = clamp01(k);
+  if (q <= 0.01) return null;
+  return (
+    <g data-probe="skip">
+      {Array.from({ length: jets }, (_, i) => {
+        const sd = (i / (jets - 1)) * 2 - 1, wob = Math.sin(t / 3 + i * 1.7) * 6;
+        const ex = x + sd * spread * q + wob, ey = y + drop, mx = x + sd * spread * 0.45 * q, my = y - up * q * (1 - 0.5 * Math.abs(sd));
+        const d = `M${x + sd * 8},${y} Q${mx},${my} ${ex},${ey}`;
+        return (
+          <g key={i}>
+            <path d={d} fill="none" stroke={INK} strokeWidth={14 * q + 4} strokeLinecap="round" opacity={0.5} />
+            <path d={d} fill="none" stroke={color} strokeWidth={12 * q} strokeLinecap="round" />
+            <path d={d} fill="none" stroke="#e6f6ff" strokeWidth={3} strokeLinecap="round" strokeDasharray="10 18" strokeDashoffset={-t * 6} opacity={0.8} />
+            <ellipse cx={ex} cy={ey + 4} rx={18 * q + 6 * Math.sin(t / 2 + i)} ry={6 * q} fill="#e6f6ff" opacity={0.7} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/**
+ * Tyre ruts pressed into a wet lawn by a truck: two dark grooves from `from` to `to`, drawn on as `k` goes 0 → 1, water
+ * glinting in them.
+ */
+export const Ruts: React.FC<{ from: [number, number]; to: [number, number]; k: number; t: number; gap?: number; width?: number }> = ({ from, to, k, t, gap = 120, width = 40 }) => {
+  const q = clamp01(k);
+  if (q <= 0.01) return null;
+  const [fx, fy] = from, [tx, ty] = to;
+  const ex = fx + (tx - fx) * q, ey = fy + (ty - fy) * q;
+  const len = Math.hypot(tx - fx, ty - fy) || 1, nx = -(ty - fy) / len, ny = (tx - fx) / len;
+  return (
+    <g>
+      {[-1, 1].map((s) => {
+        const ox = nx * gap * 0.5 * s, oy = ny * gap * 0.5 * s;
+        return (
+          <g key={s}>
+            <line x1={fx + ox} y1={fy + oy} x2={ex + ox} y2={ey + oy} stroke={INK} strokeWidth={width + 8} strokeLinecap="round" opacity={0.8} />
+            <line x1={fx + ox} y1={fy + oy} x2={ex + ox} y2={ey + oy} stroke={MUD} strokeWidth={width} strokeLinecap="round" />
+            <line x1={fx + ox} y1={fy + oy} x2={ex + ox} y2={ey + oy} stroke="#7f98a6" strokeWidth={width * 0.4} strokeLinecap="round" strokeDasharray="30 40" strokeDashoffset={-t * 0.6} opacity={0.85} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
