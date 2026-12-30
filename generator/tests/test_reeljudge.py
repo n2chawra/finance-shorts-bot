@@ -12,7 +12,7 @@ def video(plays, hours, **more) -> dict:
 
 def reel(v: str, day: int = 1, stage: str = "48h", kind: str = "k", cause=None) -> dict:
     return {"kind": kind, "verdict": v, "stage": stage, "cause": cause, "postedAt": f"2026-12-{day:02d}T08:00:00Z",
-            "plays": {"stuck": 200, "moving": 2000, "breakout": 9000}.get(v, 0)}
+            "plays": {"stuck": 200, "moving": 3500, "breakout": 9000}.get(v, 0)}
 
 
 def status(rows, before=None, today="2026-12-20") -> dict:
@@ -24,10 +24,12 @@ def test_verdicts_use_fixed_bars_not_the_median() -> None:
     assert rj.verdict(video(208, 30)) == ("stuck", "24h")
     assert rj.verdict(video(208, 10)) == ("waiting", None)
     assert rj.verdict(video(4841, 10)) == ("moving", "24h")          # it can only go up
+    assert rj.verdict(video(2999, 60)) == ("stuck", "48h")           # owner, 2026-12-30: the bar is 3,000, was 1,000
+    assert rj.verdict(video(3000, 60)) == ("moving", "48h")
     assert rj.verdict(video(5000, 60))[0] == "breakout"
     assert rj.verdict(video(22, 60))[0] == "not shown"
     assert rj.verdict(video(22, 30))[0] == "waiting"
-    assert rj.verdict(video(1500, 200, fbPlays48h=300))[0] == "moving"   # a late riser
+    assert rj.verdict(video(3500, 200, fbPlays48h=300))[0] == "moving"   # a late riser
     assert rj.verdict(video(None, 60))[0] == "waiting"
 
 

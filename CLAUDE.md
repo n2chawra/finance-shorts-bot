@@ -154,8 +154,8 @@ next run. Two earlier channels were removed this way on 2026-11-23, and Naksha B
   The topic score, topic fit, the editor's ranking, early stop and research read this result
   (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views,
   `topics.shownOnly` drops not-shown Shorts from that too (Kaise Chalta Hai).
-- **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: Kaise Chalta Hai, How Tech Works). These Pages are judged on Facebook alone against fixed bars (stuck under 1,000 plays, moving, breakout from
-  5,000; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
+- **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: Kaise Chalta Hai, How Tech Works). These Pages are judged on Facebook alone against fixed bars (stuck under 3,000 plays, moving, breakout from
+  5,000; the pass bar was 1,000 until 2026-12-30, when 21 of the last 24 Reels cleared it; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
   ones normal. Topics carry a **kind** ("huge structure against nature", `research/topic-kinds.json`): 3 stuck in a row rest a kind 30 days,
   then one try. Of 14 Shorts 8 come from proven kinds, 4 are relatives of a Reel that passed, 2 are new bets; under 10 judged
   Reels every kind takes turns. `state.reel_judge.next` is what to plan (check-plan enforces its top 3) and **replaces the formats' quotas there**: the owner

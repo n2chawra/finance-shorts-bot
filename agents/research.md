@@ -53,7 +53,7 @@ card (made before 2026-12-24) is judged the same way from its title and hook. Re
 it is what this channel's viewers have already told you. If either command is missing or fails, say so in the report
 and judge from `channels/<channel>/metrics/videos.json` (`views48h`) alone tonight.
 
-**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches) Facebook alone decides, against fixed bars: `flop` = stuck under 1,000 plays, `normal` = 1,000 to 5,000,
+**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches) Facebook alone decides, against fixed bars: `flop` = stuck under 3,000 plays (1,000 until 2026-12-30), `normal` = 3,000 to 5,000,
 `hit` = above. Read `python -m generator.reeljudge show --channel <channel>` too: each Reel's cause and how each **kind of
 topic** does. A lesson on a stuck Reel whose cause is `opening` (viewers gone within 10 s) says what its first seconds lacked.
 
@@ -183,7 +183,7 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
    kinds** (never a subject already told), then close relatives of a Reel that passed, then one or two new bets. None in a
    `resting` kind. Keep at least 6 open topics in the proven kinds, in different categories, and spread them over at least
    two formats where the subject honestly fits two (a format is never told twice in a row, so give such a topic both in
-   `stories`). `predicted` means flop under 1,000 plays, normal to 5,000, hit above.
+   `stories`). `predicted` means flop under 3,000 plays, normal to 5,000, hit above.
    **When the feed is written, the reviewer runs**: start one fresh subagent with `agents/reel_reviewer.md`, the channel and
    `DAY`, and nothing about your own opinions. It writes `channels/<channel>/research/topic-kinds.json`; push only when
    `python -m generator.reeljudge check --channel <channel>` prints `ok` (no subagent tool: do it yourself, last, by that file).

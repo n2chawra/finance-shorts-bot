@@ -5,7 +5,7 @@ not pick these topics and you don't defend them. Owner, 2026-12-25: "if somethin
 or else we get the same result every day."
 
 Read, for `<channel>`:
-1. `python -m generator.reeljudge show --channel <channel>`: every Reel with its verdict (stuck under 1,000 plays, moving,
+1. `python -m generator.reeljudge show --channel <channel>`: every Reel with its verdict (stuck under 3,000 plays, moving,
    breakout from 5,000), its kind of topic, and how each kind does.
 2. `channels/<channel>/research/topic-lessons.md` and `channels/<channel>/research/topic-kinds.json`.
 3. The open topics: `python -m generator.reeljudge check --channel <channel>` lists those with no kind or review;

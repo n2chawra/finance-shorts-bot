@@ -43,7 +43,9 @@ from .settings import ROOT
 FILE = "metrics/reel-judge.json"
 KINDS = Path("improvement") / "research" / "topic-kinds.json"
 NOTICE = "improvement/notifications/reel-judge.json"
-PASS, BREAKOUT, MIN_SHOWN = 1_000, 5_000, 100
+# PASS was 1,000 until 2026-12-30: by then 21 of the last 24 Reels cleared it, so it no longer told a good topic from an
+# average one. 3,000 passed 15 of them. Not 5,000: that rests the kind that made Big Boy (769K plays).
+PASS, BREAKOUT, MIN_SHOWN = 3_000, 5_000, 100
 FIRST_H, FINAL_H = 24, 48
 REST_AFTER, REST_DAYS = 3, 30
 OPENING_SHARE = 0.8        # left at 10 s, against the median of our Reels that passed
