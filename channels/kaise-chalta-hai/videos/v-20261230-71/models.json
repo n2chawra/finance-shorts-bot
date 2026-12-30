@@ -1,0 +1,100 @@
+{
+  "models": [
+    {
+      "name": "BRO snow cutter: a heavy rotary snow blower on a yellow 4x4 truck chassis (two-stage cutter drum with augers in front, impeller and a chute throwing snow high to the side), clearing a road between snow walls taller than the truck",
+      "component": "ModelSnowCutter",
+      "kit": [
+        "remotion/src/three/daylight/snowcutter.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Rotary_snowplows",
+        "https://commons.wikimedia.org/wiki/Category:Zoji_La"
+      ],
+      "parts": [
+        "truck cab with glazing and wipers",
+        "bonnet and grille",
+        "chassis frame",
+        "four big tyres with chains",
+        "front cutter housing",
+        "spiral auger drums",
+        "impeller fan",
+        "rotating discharge chute with deflector",
+        "hydraulic lift arms",
+        "warning beacons",
+        "mirrors and steps",
+        "exhaust stack",
+        "snow packed on body",
+        "the snow wall face it cuts"
+      ],
+      "score": 8,
+      "problems": [
+        "Passes. Left to improve: the grille is still a fairly flat plate (slatted depth, headlamps in housings, bumper); the snow wall being cut has no fresh cut face with drum grooves."
+      ]
+    },
+    {
+      "name": "Zojila mountain cut open: the pass road on top winding between snow walls under steep avalanche slopes with a snow slab, and far below inside the rock the main road tunnel (horseshoe section, two-lane road, lights, ventilation fans) with the separate escape tunnel running beside it, joined by a cross passage, and a portal with its concrete face",
+      "component": "ModelZojilaMountain",
+      "kit": [
+        "remotion/src/three/daylight/zojila.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Zoji_La",
+        "https://commons.wikimedia.org/wiki/Category:Road_tunnels_in_India",
+        "https://newsonair.gov.in/zoji-la-tunnel-achieves-final-breakthrough-bringing-all-weather-kashmir-ladakh-connectivity-closer/"
+      ],
+      "parts": [
+        "mountain ridge with rock texture",
+        "snow cover and cornices",
+        "avalanche chute with sliding slab",
+        "pass road with hairpins",
+        "snow walls along the road",
+        "cut rock face showing strata",
+        "main tunnel horseshoe lining",
+        "two-lane road with markings",
+        "tunnel lights",
+        "jet ventilation fans",
+        "escape tunnel tube",
+        "cross passage with door",
+        "portal concrete face and canopy",
+        "small trucks for scale"
+      ],
+      "score": 8,
+      "problems": [
+        "Passes. Left to improve: the debris heap and the half-buried truck on the pass road are small in the whole views (a dark lump over the saddle). The slide beat's camera has to close in on them, or the heap should be bigger.",
+        "Front 3/4: the cut-face tunnel outline is still small at the foot of the block.",
+        "Close-up 2: the main tube lining has no joints, kerbs or drainage."
+      ]
+    },
+    {
+      "name": "Tunnel face work in hard rock (drill and blast, NATM): a three-boom drilling jumbo at the face, then the fresh tunnel held by rock bolts, steel mesh and sprayed concrete from a shotcrete arm",
+      "component": "ModelDrillJumbo",
+      "kit": [
+        "remotion/src/three/daylight/jumbo.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Drilling_jumbos",
+        "https://en.wikipedia.org/wiki/New_Austrian_tunnelling_method"
+      ],
+      "parts": [
+        "jumbo carrier with wheels",
+        "operator canopy",
+        "three hydraulic booms",
+        "feed beams with drills",
+        "drill rods and bits",
+        "hose reels and cables",
+        "rock face with drilled holes",
+        "rock bolts with plates",
+        "steel mesh",
+        "shotcrete layer",
+        "shotcrete spray arm and nozzle",
+        "lights on the rig",
+        "rock dust and water mist"
+      ],
+      "score": 8,
+      "problems": [
+        "Passes. Left to improve: the carrier is still a rigid flat frame (a real jumbo is articulated, with bigger tyres); a few mist balls remain near the face."
+      ]
+    }
+  ],
+  "rounds": 6
+}

@@ -1,0 +1,120 @@
+{
+ "beats": [
+  {
+   "id": "hook",
+   "before": 4,
+   "score": 6.5,
+   "problems": [
+    "the avalanche is the model's grey low-poly chunks under a powder cloud, not a true snow wave",
+    "the pull back from the drum skims the cutter's cab roof"
+   ],
+   "changed": "frame 0 now the rear 3/4 of the face bursting at the jumbo; pass shots along the road at 10-20 degrees (front of the drum, then one long pull to the cutter with the slope behind) instead of top-down; a powder cloud rolls down the chute on 'दब'"
+  },
+  {
+   "id": "slide",
+   "before": 3,
+   "score": 6.5,
+   "problems": [
+    "the heap over the truck is a smooth snowball shape"
+   ],
+   "changed": "one camera along the road from below: the truck rolls up and stops, the slab pours down onto it, a snow heap swallows it and only its amber beacon glows through on 'गुम' (was giant boulders and an orange ball filling the frame)"
+  },
+  {
+   "id": "promise",
+   "before": 4.5,
+   "score": 6.5,
+   "problems": [
+    "the cutter never backs off; only its drum slows"
+   ],
+   "changed": "starts on the cutter with the fresh deposit behind it, close on the drum on 'ऊपर', pulls back along the road then cranes to the whole mountain opening on 'पत्थर' (no more flying through the cab)"
+  },
+  {
+   "id": "drill",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "the jumbo stays at the face during the blast (the model has no way to move it back)",
+    "booms and feed rails crowd the first second"
+   ],
+   "changed": "rear 3/4 of the rods at the face, close on the bits as the holes open on 'छेदों', back out as the face bursts on 'तोड़ा' (was a blank rock wall for 1.4 s)"
+  },
+  {
+   "id": "hold",
+   "before": 4,
+   "score": 6,
+   "problems": [
+    "the bare roof by the face already shows a few of the model's bolt plates",
+    "cluttered with booms and mesh"
+   ],
+   "changed": "rear 3/4 of the rig, close on the bare roof with grit trickling on 'ढीली', back to the rig as a big slab drops from the roof on 'गिरे'; it is gone again at the end"
+  },
+  {
+   "id": "bolts",
+   "before": 5,
+   "score": 5.5,
+   "problems": [
+    "the model's existing bolt plates make the new bolts hard to tell apart",
+    "roof close-ups read as rock and wire, not as a tunnel"
+   ],
+   "changed": "steel bolts with domed plates now spin up into the bare roof one by one on 'छड़ें' (was only a camera move over bolts already there), then the shotcrete spray and a wide on 'परत'"
+  },
+  {
+   "id": "tube",
+   "before": 3,
+   "score": 6.5,
+   "problems": [
+    "the move down passes a long stretch of striped rock face"
+   ],
+   "changed": "wide on the cut mountain, eased dive down to the tube (no more jumping cameras or ending on the bare lining); the blue sign in the tube carries 13.15 km with a truck driving under it"
+  },
+  {
+   "id": "dry",
+   "before": 3.5,
+   "score": 6.5,
+   "problems": [
+    "only 1.5 s: each half is short"
+   ],
+   "changed": "on the pass a new avalanche pours onto the road behind a truck, then cut on 'पहुँच' to deep in the rock where a truck drives on the dry, lit road (was rock texture and a tube seen from above)"
+  },
+  {
+   "id": "fire",
+   "before": 2.5,
+   "score": 6,
+   "problems": [
+    "the flames are cones, the smoke dark spheres",
+    "people walk rather than flee"
+   ],
+   "changed": "camera stays at medium outside the cut, never in the smoke; smoke kept inside the tube and smaller; the cab's fire bigger with a glow; people stopped behind the truck turn and run on 'भागें' (was an orange blur filling the frame)"
+  },
+  {
+   "id": "escape",
+   "before": 5.5,
+   "score": 6.5,
+   "problems": [
+    "the people are small in the wide"
+   ],
+   "changed": "the door with people beside it, pull back to both tubes in the cut, then in on the passage as the three walk through it one after another into the escape tube while the smoke thins"
+  },
+  {
+   "id": "payoff",
+   "before": 4,
+   "score": 7,
+   "problems": [
+    "the truck under the minutes sign moves fast"
+   ],
+   "changed": "the hairpins from the front with a truck climbing and the pass sign showing 3 rising on 'सफ़र'; cut inside to a truck passing under the 15 sign (was a snowy blur, three zooms and a fan in front of the sign)"
+  },
+  {
+   "id": "share",
+   "before": 3.5,
+   "score": 6,
+   "problems": [
+    "the queue's trucks are drawn large next to the bike",
+    "the move from the rider to the road ahead is quick"
+   ],
+   "changed": "along the road: the queue at the lowered barrier, over the rider's shoulder to the barrier, then up to the road ahead as the slope pours onto it again (was white frames with the camera inside the snow wall)"
+  }
+ ],
+ "rounds": 6,
+ "summary": "Six rounds: every beat's camera rebuilt on a new glide helper (eased moves, distance changed in log space) with framings along the pass road at 10-20 degrees instead of top-down; the slide now buries the truck under a snow heap with its beacon glowing; a powder cloud makes the avalanche read as snow; bolts now drive into the roof; fire, tube and payoff camera fixes. Mean 3.9 -> 6.3, under 7.5 after round 6. Still weak: the avalanche model's grey low-poly chunks, the drill jumbo can't back off for the blast (DrillJumbo needs a carrier offset), and the face beats are crowded by booms and the model's own bolts. Kit pieces the channel lacks: a real snow-avalanche flow and a movable jumbo carrier."
+}

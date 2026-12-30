@@ -1,0 +1,974 @@
+{
+ "template": "short_story",
+ "seed": 38417,
+ "story": "how_it_works",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "myth",
+ "cta": "Zojila kabhi gaye ho?",
+ "format": "short",
+ "shape": "under-the-avalanche",
+ "feed_id": "2026-12-26-zojila-tunnel-snow",
+ "facts": [
+  {
+   "label": "Length of the main tunnel in kilometres",
+   "value": 13.15,
+   "unit": "km",
+   "as_of": "2026-06-09",
+   "source": "All India Radio News",
+   "url": "https://newsonair.gov.in/zoji-la-tunnel-achieves-final-breakthrough-bringing-all-weather-kashmir-ladakh-connectivity-closer/",
+   "fixed": true
+  },
+  {
+   "label": "Altitude of the tunnel in feet",
+   "value": 11578,
+   "unit": "ft",
+   "as_of": "2026-06-09",
+   "source": "All India Radio News",
+   "url": "https://newsonair.gov.in/zoji-la-tunnel-achieves-final-breakthrough-bringing-all-weather-kashmir-ladakh-connectivity-closer/",
+   "fixed": true
+  },
+  {
+   "label": "Hours the crossing takes over the pass today (more than)",
+   "value": 3,
+   "unit": "count",
+   "as_of": "2026-06-09",
+   "source": "All India Radio News",
+   "url": "https://newsonair.gov.in/zoji-la-tunnel-achieves-final-breakthrough-bringing-all-weather-kashmir-ladakh-connectivity-closer/",
+   "latest": true
+  },
+  {
+   "label": "Minutes the crossing will take through the tunnel",
+   "value": 15,
+   "unit": "count",
+   "as_of": "2026-06-09",
+   "source": "All India Radio News",
+   "url": "https://newsonair.gov.in/zoji-la-tunnel-achieves-final-breakthrough-bringing-all-weather-kashmir-ladakh-connectivity-closer/",
+   "latest": true
+  },
+  {
+   "label": "Year the tunnel is due to be commissioned",
+   "value": 2028,
+   "unit": "year",
+   "as_of": "2026-06-09",
+   "source": "All India Radio News",
+   "url": "https://newsonair.gov.in/zoji-la-tunnel-achieves-final-breakthrough-bringing-all-weather-kashmir-ladakh-connectivity-closer/",
+   "latest": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "ज़ोजिला",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "लद्दाख का सपना देखने वाले बाइकर दोस्त को, तब तक बर्फ़ पिघलने का इंतज़ार है।",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.2,
+  "words": "सड़क फिर *दब* गई",
+  "tag": "Zojila",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "3KlO2NBCTuk",
+    "views": 290000,
+    "what": "BRO clearing snow on the Zojila pass"
+   }
+  ],
+  "pattern": "the references film the snow clearing; ours cuts the mountain open to the tunnel under the avalanche slopes"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "ज़ोजिला की सड़क, साफ़ करते ही फिर दब जाती है।",
+   "events": {
+    "ज़ोजिला": {
+     "word": "ज़ोजिला"
+    },
+    "सड़क": {
+     "word": "सड़क"
+    },
+    "साफ़": {
+     "word": "साफ़"
+    },
+    "फिर": {
+     "word": "फिर"
+    },
+    "दब": {
+     "word": "दब"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "stage": "pass",
+    "place": [
+     "flash (from beat 'drill'): close on a grey rock face deep in the mountain at the instant of a controlled blast, rubble and dust bursting toward the camera, then cut to the pass",
+     "the Zojila pass in winter: the road cut between snow walls under steep avalanche slopes, a BRO snow cutter at work"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "सड़क",
+      "size": "medium",
+      "move": "pull"
+     },
+     {
+      "at": "दब",
+      "size": "wide",
+      "move": "crane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ज़ोजिला",
+      "what": "after the flash, the snow cutter's drum chews into a snow wall taller than the truck, snow arcing from its chute",
+      "acts": true
+     },
+     {
+      "at": "साफ़",
+      "what": "behind the cutter the cleared black road shines between the walls"
+     },
+     {
+      "at": "फिर",
+      "what": "high on the slope above, the snow cracks loose and starts to slide"
+     },
+     {
+      "at": "दब",
+      "what": "snow pours off the slope above and the cleared stretch is white again"
+     }
+    ],
+    "things": [
+     "BRO snow cutter",
+     "snow wall taller than a truck",
+     "cleared road",
+     "avalanche slope",
+     "snow plume from the chute"
+    ]
+   }
+  },
+  {
+   "id": "slide",
+   "role": "build",
+   "say": "उस पल नीचे कोई ट्रक हो, तो वो भी बर्फ़ में गुम।",
+   "events": {
+    "ट्रक": {
+     "word": "ट्रक"
+    },
+    "पल": {
+     "word": "पल"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "बर्फ़": {
+     "word": "बर्फ़"
+    },
+    "गुम": {
+     "word": "गुम"
+    },
+    "वो": {
+     "word": "वो"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Slide",
+    "stage": "pass",
+    "place": [
+     "the Zojila pass in winter: the road cut between snow walls under steep avalanche slopes, a BRO snow cutter at work"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "ट्रक",
+      "size": "medium",
+      "move": "push"
+     },
+     {
+      "at": "गुम",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पल",
+      "what": "the truck's amber beacon turns on its roof as it rolls under the slope"
+     },
+     {
+      "at": "ट्रक",
+      "what": "what-if: a loaded truck crawls along the cleared stretch under the slope"
+     },
+     {
+      "at": "नीचे",
+      "what": "the snow slab breaks off above it and slides down the chute",
+      "harm": true
+     },
+     {
+      "at": "गुम",
+      "what": "the truck disappears under the white, only its beacon glowing through; then the what-if runs back and the road is clear"
+     },
+     {
+      "at": "वो",
+      "what": "the front of the sliding snow reaches the road wall right over the truck"
+     }
+    ],
+    "things": [
+     "loaded truck",
+     "avalanche chute",
+     "sliding snow slab",
+     "buried beacon"
+    ]
+   }
+  },
+  {
+   "id": "promise",
+   "role": "promise",
+   "say": "इसलिए अब ये लड़ाई ऊपर नहीं, पत्थर में लड़ी जा रही है,",
+   "events": {
+    "इसलिए": {
+     "word": "इसलिए"
+    },
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "पत्थर": {
+     "word": "पत्थर"
+    },
+    "लड़ी": {
+     "word": "लड़ी"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Promise",
+    "stage": "pass",
+    "place": [
+     "the Zojila pass in winter: the road cut between snow walls under steep avalanche slopes, a BRO snow cutter at work"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ऊपर",
+      "size": "close"
+     },
+     {
+      "at": "पत्थर",
+      "size": "wide",
+      "move": "crane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "इसलिए",
+      "what": "the snow cutter backs off as the slope keeps shedding snow"
+     },
+     {
+      "at": "ऊपर",
+      "what": "its drum stops; a new snow slab settles on the road"
+     },
+     {
+      "at": "पत्थर",
+      "what": "the camera sinks through the snow into the grey rock below, the mountain opening as a cut face"
+     },
+     {
+      "at": "लड़ी",
+      "what": "deep in the rock a work light flickers on at a raw tunnel face, the tube not yet shown"
+     }
+    ],
+    "things": [
+     "snow cutter",
+     "snow slab",
+     "mountain cut face"
+    ]
+   }
+  },
+  {
+   "id": "drill",
+   "role": "build",
+   "say": "जो इतना सख़्त है, कि छेदों में बारूद भरकर तोड़ा जाता है।",
+   "events": {
+    "सख़्त": {
+     "word": "सख़्त"
+    },
+    "छेदों": {
+     "word": "छेदों"
+    },
+    "बारूद": {
+     "word": "बारूद"
+    },
+    "तोड़ा": {
+     "word": "तोड़ा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Drill",
+    "stage": "face",
+    "place": [
+     "the tunnel face deep inside the rock, a drilling jumbo under work lights"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छेदों",
+      "size": "extreme",
+      "move": "push"
+     },
+     {
+      "at": "तोड़ा",
+      "size": "wide",
+      "move": "pull"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सख़्त",
+      "what": "the grey rock face fills the frame, a drill rod skidding on it in sparks"
+     },
+     {
+      "at": "छेदों",
+      "what": "the three-boom drilling jumbo's rods spin into the face, holes opening in a pattern, water and dust spraying"
+     },
+     {
+      "at": "बारूद",
+      "what": "the holes are charged, the jumbo backs away, the face waits"
+     },
+     {
+      "at": "तोड़ा",
+      "what": "a controlled blast: the face breaks into rubble and dust rolls toward the camera"
+     }
+    ],
+    "things": [
+     "rock face",
+     "drilling jumbo",
+     "drill rods",
+     "charged holes",
+     "blast dust",
+     "rubble"
+    ],
+    "shows": "holes are drilled in a pattern, charged, and a controlled blast breaks the face"
+   }
+  },
+  {
+   "id": "hold",
+   "role": "turn",
+   "say": "पर हर धमाके के बाद छत ढीली है, तो वो मशीन पर गिरे क्यों नहीं?",
+   "events": {
+    "धमाके": {
+     "word": "धमाके"
+    },
+    "छत": {
+     "word": "छत"
+    },
+    "ढीली": {
+     "word": "ढीली"
+    },
+    "गिरे": {
+     "word": "गिरे"
+    },
+    "मशीन": {
+     "word": "मशीन"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Hold",
+    "stage": "face",
+    "place": [
+     "the tunnel face deep inside the rock, a drilling jumbo under work lights"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "ढीली",
+      "size": "close",
+      "move": "push"
+     },
+     {
+      "at": "मशीन",
+      "size": "wide",
+      "move": "pull"
+     }
+    ],
+    "moments": [
+     {
+      "at": "धमाके",
+      "what": "the dust settles; the jumbo rolls back under the fresh bare roof"
+     },
+     {
+      "at": "ढीली",
+      "what": "cracks run across the raw rock roof above the rig"
+     },
+     {
+      "at": "गिरे",
+      "what": "what-if: a slab of the roof loosens and drops",
+      "turn": true,
+      "harm": true
+     },
+     {
+      "at": "मशीन",
+      "what": "the slab lands on the jumbo's cab; then the what-if runs back and the slab is in the roof again"
+     }
+    ],
+    "things": [
+     "cracked rock roof",
+     "falling slab",
+     "drilling jumbo"
+    ],
+    "shows": "after each blast the bare roof is loose and could fall on the rig",
+    "studied": "stepwise-problem-solution"
+   }
+  },
+  {
+   "id": "bolts",
+   "role": "build",
+   "say": "इसलिए तुरंत लोहे की छड़ें ठुकती हैं, ऊपर कंक्रीट की परत।",
+   "events": {
+    "तुरंत": {
+     "word": "तुरंत"
+    },
+    "छड़ें": {
+     "word": "छड़ें"
+    },
+    "कंक्रीट": {
+     "word": "कंक्रीट"
+    },
+    "परत": {
+     "word": "परत"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Bolts",
+    "stage": "face",
+    "place": [
+     "the tunnel face deep inside the rock, a drilling jumbo under work lights"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "छड़ें",
+      "size": "medium",
+      "move": "pull"
+     },
+     {
+      "at": "परत",
+      "size": "wide",
+      "move": "crane"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तुरंत",
+      "what": "the cracked roof slab hangs over the rig"
+     },
+     {
+      "at": "छड़ें",
+      "what": "steel rock bolts drive into the roof one by one with their plates, a steel mesh over them"
+     },
+     {
+      "at": "कंक्रीट",
+      "what": "the shotcrete arm sprays grey concrete over the mesh"
+     },
+     {
+      "at": "परत",
+      "what": "the roof is a smooth grey shell and the jumbo rolls forward again"
+     }
+    ],
+    "things": [
+     "rock bolts",
+     "steel mesh",
+     "shotcrete arm",
+     "sprayed concrete"
+    ],
+    "shows": "loose roof rock is pinned by steel bolts and covered in sprayed concrete"
+   }
+  },
+  {
+   "id": "tube",
+   "role": "build",
+   "say": "ऐसे ढलानों से बहुत नीचे, {fact1} की सुरंग खुद चुकी है,",
+   "events": {
+    "ढलानों": {
+     "word": "ढलानों"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "सुरंग": {
+     "word": "सुरंग"
+    },
+    "खुद": {
+     "word": "खुद"
+    },
+    "ऐसे": {
+     "word": "ऐसे"
+    },
+    "की": {
+     "word": "की"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Tube",
+    "stage": "inside",
+    "place": [
+     "inside the mountain far below the pass: the tunnel being finished in the rock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नीचे",
+      "size": "medium",
+      "move": "push"
+     },
+     {
+      "at": "सुरंग",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऐसे",
+      "what": "the blast dust of the last beat clears off the cut face"
+     },
+     {
+      "at": "ढलानों",
+      "what": "the cut mountain: snow slopes on top, the pass road a thin line, and deep below a lit tube"
+     },
+     {
+      "at": "नीचे",
+      "what": "the rock strata slide past as the camera dives toward the tube"
+     },
+     {
+      "at": "सुरंग",
+      "what": "the tunnel's lights run on one after another along its whole length, through the mountain"
+     },
+     {
+      "at": "खुद",
+      "what": "trucks' lights start moving along the finished tube"
+     },
+     {
+      "at": "की",
+      "what": "the tunnel's sign at the portal drops in with the length"
+     },
+     {
+      "sec": 2.5,
+      "what": "the camera reaches the dark tube and its first lamps warm up near the portal"
+     }
+    ],
+    "things": [
+     "mountain cross-section",
+     "main tunnel",
+     "tunnel lights",
+     "pass road far above"
+    ],
+    "fig": {
+     "length": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "dry",
+   "role": "build",
+   "say": "जहाँ बर्फ़ पहुँच ही नहीं सकती।",
+   "events": {
+    "बर्फ़": {
+     "word": "बर्फ़"
+    },
+    "पहुँच": {
+     "word": "पहुँच"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Dry",
+    "stage": "inside",
+    "place": [
+     "inside the mountain far below the pass: the tunnel being finished in the rock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "बर्फ़",
+      "size": "wide",
+      "move": "crane"
+     },
+     {
+      "at": "पहुँच",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बर्फ़",
+      "what": "above, a new avalanche runs down the slope over the mountain"
+     },
+     {
+      "at": "पहुँच",
+      "what": "inside the tube a truck drives on a dry road, untouched, while the snow stops at the rock far above"
+     }
+    ],
+    "things": [
+     "avalanche far above",
+     "dry tunnel road",
+     "truck in the tunnel"
+    ]
+   }
+  },
+  {
+   "id": "fire",
+   "role": "build",
+   "say": "पर पहाड़ के इतने अंदर कोई ट्रक जल उठे, तो लोग भागें कहाँ?",
+   "events": {
+    "पहाड़": {
+     "word": "पहाड़"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "जल": {
+     "word": "जल"
+    },
+    "भागें": {
+     "word": "भागें"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Fire",
+    "stage": "inside",
+    "place": [
+     "inside the mountain far below the pass: the tunnel being finished in the rock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "अंदर",
+      "size": "medium",
+      "move": "push"
+     },
+     {
+      "at": "जल",
+      "size": "close",
+      "move": "push"
+     },
+     {
+      "at": "भागें",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहाड़",
+      "what": "the whole mountain cut open, the tube a thin line deep inside it"
+     },
+     {
+      "at": "अंदर",
+      "what": "the camera pushes in toward the tube, where a loaded truck rolls to a stop with its engine smoking"
+     },
+     {
+      "at": "जल",
+      "what": "what-if: inside the tube a stopped truck's engine catches fire, smoke rolling along the crown",
+      "harm": true
+     },
+     {
+      "at": "भागें",
+      "what": "people leave their cars, the smoke ahead and behind them in the long tube"
+     }
+    ],
+    "things": [
+     "mountain cross-section",
+     "truck on fire",
+     "smoke in the tunnel",
+     "people out of their cars"
+    ]
+   }
+  },
+  {
+   "id": "escape",
+   "role": "build",
+   "say": "इसलिए बगल में दूसरी सुरंग है, सिर्फ़ बचकर निकलने को।",
+   "events": {
+    "बगल": {
+     "word": "बगल"
+    },
+    "दूसरी": {
+     "word": "दूसरी"
+    },
+    "बचकर": {
+     "word": "बचकर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Escape",
+    "stage": "inside",
+    "place": [
+     "inside the mountain far below the pass: the tunnel being finished in the rock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "दूसरी",
+      "size": "wide",
+      "move": "pull"
+     },
+     {
+      "at": "बचकर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "बगल",
+      "what": "a door in the tunnel wall swings open onto a cross passage"
+     },
+     {
+      "at": "दूसरी",
+      "what": "the camera pulls back through the rock: a second, smaller tube runs right beside the main one all the way"
+     },
+     {
+      "at": "बचकर",
+      "what": "the people walk through the passage into the clean air of the escape tube; then the smoke clears and the what-if is gone"
+     }
+    ],
+    "things": [
+     "cross passage door",
+     "escape tunnel",
+     "people walking to safety",
+     "main tunnel"
+    ],
+    "shows": "a door in the main tunnel leads through a cross passage to a parallel escape tube"
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "ऊपर {fact3} घंटे से ज़्यादा का सफ़र, अंदर बस {fact4} मिनट का होगा।",
+   "events": {
+    "ऊपर": {
+     "word": "ऊपर"
+    },
+    "सफ़र": {
+     "word": "सफ़र"
+    },
+    "अंदर": {
+     "word": "अंदर"
+    },
+    "बस": {
+     "word": "बस"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "stage": "pass",
+    "place": [
+     "the Zojila pass in winter: the road cut between snow walls under steep avalanche slopes, a BRO snow cutter at work",
+     "inside the mountain far below the pass: the tunnel being finished in the rock"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "सफ़र",
+      "size": "medium"
+     },
+     {
+      "at": "अंदर",
+      "size": "medium",
+      "move": "cut"
+     },
+     {
+      "at": "बस",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ऊपर",
+      "what": "trucks crawl in a line up the hairpins between the snow walls on the pass"
+     },
+     {
+      "at": "सफ़र",
+      "what": "a roadside sign by the pass road carries the hours"
+     },
+     {
+      "at": "अंदर",
+      "what": "cut inside: a truck runs straight through the lit tunnel"
+     },
+     {
+      "at": "बस",
+      "what": "a tunnel sign over the lane carries the minutes as the truck passes under it"
+     }
+    ],
+    "things": [
+     "trucks on hairpins",
+     "snow walls",
+     "roadside sign",
+     "lit tunnel",
+     "tunnel sign"
+    ],
+    "fig": {
+     "hours": "{fact3}",
+     "minutes": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "लद्दाख का सपना देखने वाले बाइकर दोस्त को, तब तक बर्फ़ पिघलने का इंतज़ार है।",
+   "events": {
+    "लद्दाख": {
+     "word": "लद्दाख"
+    },
+    "बाइकर": {
+     "word": "बाइकर"
+    },
+    "तब": {
+     "word": "तब"
+    },
+    "बर्फ़": {
+     "word": "बर्फ़"
+    },
+    "पिघलने": {
+     "word": "पिघलने"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Share",
+    "stage": "pass",
+    "place": [
+     "the Zojila pass in winter: the road cut between snow walls under steep avalanche slopes, a BRO snow cutter at work"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "बाइकर",
+      "size": "medium"
+     },
+     {
+      "at": "तब",
+      "size": "medium",
+      "move": "crane"
+     },
+     {
+      "at": "बर्फ़",
+      "size": "close",
+      "move": "push"
+     }
+    ],
+    "moments": [
+     {
+      "at": "लद्दाख",
+      "what": "a line of trucks and a loaded motorbike wait at a barrier before the pass, snow falling"
+     },
+     {
+      "at": "बाइकर",
+      "what": "the biker stamps his feet by his bike, the barrier still down"
+     },
+     {
+      "at": "तब",
+      "what": "the camera rises to the snow cutter working on the pass again"
+     },
+     {
+      "at": "बर्फ़",
+      "what": "snow slides onto the cleared road, as in the first frame"
+     },
+     {
+      "at": "पिघलने",
+      "what": "the snow wall drips in the low sun but stays standing"
+     }
+    ],
+    "things": [
+     "trucks waiting at a barrier",
+     "biker with a loaded motorbike",
+     "snow cutter",
+     "sliding snow"
+    ]
+   }
+  }
+ ]
+}
