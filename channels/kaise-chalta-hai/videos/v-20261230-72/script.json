@@ -1,0 +1,846 @@
+{
+ "template": "short_story",
+ "seed": 52093,
+ "story": "famous_inside",
+ "currency": "INR",
+ "style": {
+  "palette": "ember",
+  "genre": "acoustic",
+  "key": "A",
+  "bpm": 104,
+  "look": {
+   "stage": "street",
+   "header": "sticky",
+   "holder": "blackboard",
+   "entrance": "draw"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "Rath Yatra dekhi hai kabhi?",
+ "format": "short",
+ "shape": "the-runaway",
+ "feed_id": "2026-12-29-puri-rath-brake",
+ "facts": [
+  {
+   "label": "Wheels on Jagannath's chariot Nandighosha",
+   "value": 16,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)",
+   "fixed": true
+  },
+  {
+   "label": "Wheels on Balabhadra's chariot Taladhwaja",
+   "value": 14,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)",
+   "fixed": true
+  },
+  {
+   "label": "Wheels on Subhadra's chariot Darpadalana",
+   "value": 12,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)",
+   "fixed": true
+  },
+  {
+   "label": "Wooden pieces in Nandighosha",
+   "value": 832,
+   "unit": "count",
+   "as_of": "2026-12-29",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ratha_Yatra_(Puri)",
+   "fixed": true
+  },
+  {
+   "label": "Weight of each chariot, over this many tonnes",
+   "value": 40,
+   "unit": "tonnes",
+   "as_of": "2026-12-29",
+   "source": "The Better India",
+   "url": "https://thebetterindia.com/457280/puri-rath-yatra-safe-brake-engineer-ashwini-kumar-mishra/amp",
+   "fixed": true
+  },
+  {
+   "label": "Feet a chariot used to roll on with hundreds holding it back, at most",
+   "value": 10,
+   "unit": "ft",
+   "as_of": "2026-12-29",
+   "source": "The Better India",
+   "url": "https://thebetterindia.com/457280/puri-rath-yatra-safe-brake-engineer-ashwini-kumar-mishra/amp",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "जगन्नाथ",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "पुरी जाने वाले आपके किसी अपने और इन पहियों के बीच, यही लट्ठा रहता है,",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.2,
+  "words": "ब्रेक *कहाँ* है?",
+  "tag": "Jagannath Rath",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "cx1K3mHN6OU",
+    "views": 68000000,
+    "what": "Jagannath rath braking system"
+   }
+  ],
+  "pattern": "the references show festival footage of the log; ours rebuilds the rolling chariot and the log meeting the road"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "जगन्नाथ के रथ के पहियों में, ब्रेक ही नहीं।",
+   "events": {
+    "जगन्नाथ": {
+     "word": "जगन्नाथ"
+    },
+    "रथ": {
+     "word": "रथ"
+    },
+    "पहियों": {
+     "word": "पहियों"
+    },
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "नहीं": {
+     "word": "नहीं"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "stage": "danda",
+    "place": [
+     "flash: low and close at the huge wooden wheels rolling forward, the crowd's bare feet just ahead on the sand",
+     "Puri's Bada Danda on Rath Yatra day: Jagannath's chariot Nandighosha on the sandy Grand Road, pullers on the ropes, the crowd ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "रथ",
+      "size": "wide",
+      "move": "crane"
+     },
+     {
+      "at": "पहियों",
+      "size": "close",
+      "move": "push"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जगन्नाथ",
+      "what": "after the flash the camera rises: the red-and-yellow chariot towers over the crowd, rolling down the Bada Danda",
+      "acts": true
+     },
+     {
+      "at": "पहियों",
+      "what": "the camera drops to the huge wooden wheels turning in the sand"
+     },
+     {
+      "at": "ब्रेक",
+      "what": "the bare axle and wheel hub, nothing on them that could grip"
+     },
+     {
+      "at": "नहीं",
+      "what": "the bare hub turns past the camera, nothing on it, and the wheel rolls on toward the feet ahead"
+     }
+    ],
+    "things": [
+     "Nandighosha chariot",
+     "wooden wheels",
+     "crowd",
+     "pullers on ropes"
+    ]
+   }
+  },
+  {
+   "id": "slip",
+   "role": "build",
+   "say": "सैकड़ों लोग पीछे से रस्सी खींचते, फिर भी ये सरकता जाता,",
+   "events": {
+    "सैकड़ों": {
+     "word": "सैकड़ों"
+    },
+    "रस्सी": {
+     "word": "रस्सी"
+    },
+    "खींचते": {
+     "word": "खींचते"
+    },
+    "सरकता": {
+     "word": "सरकता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Slip",
+    "stage": "danda",
+    "place": [
+     "Puri's Bada Danda on Rath Yatra day: Jagannath's chariot Nandighosha on the sandy Grand Road, pullers on the ropes, the crowd ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "खींचते",
+      "size": "medium",
+      "move": "push"
+     },
+     {
+      "at": "सरकता",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सैकड़ों",
+      "what": "hundreds of pullers on the back ropes, same road, same chariot"
+     },
+     {
+      "at": "खींचते",
+      "what": "they lean back hard, the ropes go taut"
+     },
+     {
+      "at": "सरकता",
+      "what": "their heels slide through the sand as the chariot keeps rolling and drags them along",
+      "harm": true
+     }
+    ],
+    "things": [
+     "pullers on back ropes",
+     "taut ropes",
+     "heels sliding in sand",
+     "chariot still rolling"
+    ]
+   }
+  },
+  {
+   "id": "crowd",
+   "role": "promise",
+   "say": "भीड़ की ओर {fact6} तक, जब तक एक रिटायर्ड इंजीनियर से रहा न गया।",
+   "events": {
+    "भीड़": {
+     "word": "भीड़"
+    },
+    "इंजीनियर": {
+     "word": "इंजीनियर"
+    },
+    "रहा": {
+     "word": "रहा"
+    },
+    "तक": {
+     "word": "तक"
+    },
+    "जब": {
+     "word": "जब"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Crowd",
+    "stage": "danda",
+    "place": [
+     "Puri's Bada Danda on Rath Yatra day: Jagannath's chariot Nandighosha on the sandy Grand Road, pullers on the ropes, the crowd ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "भीड़",
+      "size": "wide",
+      "move": "pull"
+     },
+     {
+      "at": "इंजीनियर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भीड़",
+      "what": "ahead, the packed crowd and the barricade line, the front wheel rolling across a mark in the sand, the gap almost gone"
+     },
+     {
+      "at": "तक",
+      "what": "a board in the front row drops in with how far it rolled on"
+     },
+     {
+      "at": "जब",
+      "what": "the front wheel grinds to a crawl right at the mark, the pullers' feet a step away"
+     },
+     {
+      "at": "इंजीनियर",
+      "what": "at the roadside one older man in spectacles watches the wheel, a notebook in his hand (a cartoon figure, no likeness)"
+     },
+     {
+      "at": "रहा",
+      "what": "he looks from the wheel to the rope and starts sketching; the gap to the crowd stays open on screen"
+     }
+    ],
+    "things": [
+     "front wheels",
+     "crowd and barricade",
+     "gap closing",
+     "engineer with notebook"
+    ],
+    "fig": {
+     "slide": "{fact6}"
+    }
+   }
+  },
+  {
+   "id": "crack",
+   "role": "turn",
+   "say": "पहली मुश्किल: पहिया लकड़ी का है, उसे कसकर जकड़ो, तो वो बचे कैसे?",
+   "events": {
+    "पहिया": {
+     "word": "पहिया"
+    },
+    "जकड़ो": {
+     "word": "जकड़ो"
+    },
+    "बचे": {
+     "word": "बचे"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Crack",
+    "stage": "under",
+    "place": [
+     "close under the front of the chariot, at the wheels and the brake log just above the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जकड़ो",
+      "size": "close",
+      "move": "push"
+     },
+     {
+      "at": "बचे",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पहिया",
+      "what": "a wooden wheel turns close, its iron-shod rim grinding over the sand"
+     },
+     {
+      "at": "जकड़ो",
+      "what": "what-if: a clamp bites the rim hard",
+      "turn": true
+     },
+     {
+      "at": "बचे",
+      "what": "a crack runs through the spokes and splinters jump; then the what-if runs back and the wheel is whole"
+     }
+    ],
+    "things": [
+     "wooden wheel",
+     "iron rim",
+     "clamp",
+     "crack in the spokes"
+    ],
+    "studied": "stepwise-problem-solution"
+   }
+  },
+  {
+   "id": "road",
+   "role": "build",
+   "say": "तो ब्रेक लगे कहाँ? पहिये पर नहीं, सड़क पर।",
+   "events": {
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "पहिये": {
+     "word": "पहिये"
+    },
+    "सड़क": {
+     "word": "सड़क"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Road",
+    "stage": "under",
+    "place": [
+     "close under the front of the chariot, at the wheels and the brake log just above the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "पहिये",
+      "size": "medium",
+      "move": "pull"
+     },
+     {
+      "at": "सड़क",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ब्रेक",
+      "what": "the clamp is gone; the camera pulls back from the wheel"
+     },
+     {
+      "at": "सड़क",
+      "what": "the road in front of the wheels, the hanging log above it now in full view"
+     }
+    ],
+    "things": [
+     "wheel",
+     "road in front",
+     "brake log on chains"
+    ]
+   }
+  },
+  {
+   "id": "log",
+   "role": "build",
+   "say": "साल की लकड़ी का एक मोटा लट्ठा, पहियों के ठीक आगे, चेन से उतरता है,",
+   "events": {
+    "साल": {
+     "word": "साल"
+    },
+    "लट्ठा": {
+     "word": "लट्ठा"
+    },
+    "आगे": {
+     "word": "आगे"
+    },
+    "चेन": {
+     "word": "चेन"
+    },
+    "उतरता": {
+     "word": "उतरता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Log",
+    "stage": "under",
+    "place": [
+     "close under the front of the chariot, at the wheels and the brake log just above the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "लट्ठा",
+      "size": "close"
+     },
+     {
+      "at": "चेन",
+      "size": "medium",
+      "move": "orbit"
+     }
+    ],
+    "moments": [
+     {
+      "at": "साल",
+      "what": "the heavy sal log hangs across the front of the wheels"
+     },
+     {
+      "at": "चेन",
+      "what": "the chains run over their pulleys as men on the platform let them out"
+     },
+     {
+      "at": "उतरता",
+      "what": "the log comes down toward the sand in front of the front wheels"
+     }
+    ],
+    "things": [
+     "sal-wood log",
+     "chains and pulleys",
+     "men letting out the chain",
+     "front wheels"
+    ],
+    "shows": "the chains run over the pulleys and lower the log to the road in front of the wheels"
+   }
+  },
+  {
+   "id": "grip",
+   "role": "build",
+   "say": "जिसकी रबर ख़ास ढंग से कटी है, कि सड़क को जकड़ ले,",
+   "events": {
+    "रबर": {
+     "word": "रबर"
+    },
+    "कटी": {
+     "word": "कटी"
+    },
+    "सड़क": {
+     "word": "सड़क"
+    },
+    "जकड़": {
+     "word": "जकड़"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Grip",
+    "stage": "under",
+    "place": [
+     "close under the front of the chariot, at the wheels and the brake log just above the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "कटी",
+      "size": "extreme",
+      "move": "push"
+     },
+     {
+      "at": "जकड़",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रबर",
+      "what": "the black rubber strips under the log come into view"
+     },
+     {
+      "at": "कटी",
+      "what": "the cut pattern in the rubber, its grooves filling with sand"
+     },
+     {
+      "at": "जकड़",
+      "what": "the rubber meets the road, squashes and grips, sand spraying from under it"
+     }
+    ],
+    "things": [
+     "rubber strips",
+     "cut pattern",
+     "road surface",
+     "sand spray"
+    ],
+    "shows": "the rubber's cut pattern bites the road as the log comes down"
+   }
+  },
+  {
+   "id": "stop",
+   "role": "build",
+   "say": "{fact5} से भारी रथ रुक जाता है, और पहिया साबुत।",
+   "events": {
+    "रुक": {
+     "word": "रुक"
+    },
+    "पहिया": {
+     "word": "पहिया"
+    },
+    "साबुत": {
+     "word": "साबुत"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Stop",
+    "stage": "under",
+    "place": [
+     "close under the front of the chariot, at the wheels and the brake log just above the road"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पहिया",
+      "size": "close",
+      "move": "push"
+     },
+     {
+      "at": "साबुत",
+      "size": "extreme"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रुक",
+      "what": "the chariot shudders and slows; the rubber squashes, soaking the shock; a painted board on the chariot's side carries its weight"
+     },
+     {
+      "at": "पहिया",
+      "what": "the front wheel stops just behind the log"
+     },
+     {
+      "at": "साबुत",
+      "what": "the camera searches the spokes and rim: not one crack; the wheel from the crack beat, whole"
+     }
+    ],
+    "things": [
+     "chariot stopping",
+     "rubber squashing",
+     "front wheel",
+     "whole spokes"
+    ],
+    "shows": "the rubber soaks the shock and the wooden wheel stops whole behind the log",
+    "fig": {
+     "weight": "{fact5}"
+    }
+   }
+  },
+  {
+   "id": "rebuild",
+   "role": "build",
+   "say": "पर ये रथ हर साल नई लकड़ी के {fact4} टुकड़ों से फिर बनता है,",
+   "events": {
+    "रथ": {
+     "word": "रथ"
+    },
+    "लकड़ी": {
+     "word": "लकड़ी"
+    },
+    "टुकड़ों": {
+     "word": "टुकड़ों"
+    },
+    "बनता": {
+     "word": "बनता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Rebuild",
+    "stage": "yard",
+    "place": [
+     "the chariot-building yard by the road: fresh timber, carpenters, the half-built chariot"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "लकड़ी",
+      "size": "wide"
+     },
+     {
+      "at": "टुकड़ों",
+      "size": "medium",
+      "move": "push"
+     }
+    ],
+    "moments": [
+     {
+      "at": "रथ",
+      "what": "the chariot stands opened, then its pieces lift apart into a cloud of timber"
+     },
+     {
+      "at": "लकड़ी",
+      "what": "fresh logs and planks stack up in the yard"
+     },
+     {
+      "at": "टुकड़ों",
+      "what": "a carpenter's tally board on a post carries the count as the pieces fall back into a new chariot, its front still bare: no log yet"
+     }
+    ],
+    "things": [
+     "timber pieces",
+     "carpenters",
+     "tally board",
+     "new chariot"
+    ],
+    "fig": {
+     "pieces": "{fact4}"
+    }
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "तो सालों से वही इंजीनियर ये ब्रेक लगाता आया है, बिना एक रुपया लिए।",
+   "events": {
+    "सालों": {
+     "word": "सालों"
+    },
+    "इंजीनियर": {
+     "word": "इंजीनियर"
+    },
+    "ब्रेक": {
+     "word": "ब्रेक"
+    },
+    "रुपया": {
+     "word": "रुपया"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Payoff",
+    "stage": "yard",
+    "place": [
+     "the chariot-building yard by the road: the new chariot, the engineer's small team at its front"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "इंजीनियर",
+      "size": "medium",
+      "move": "push"
+     },
+     {
+      "at": "रुपया",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "सालों",
+      "what": "wide on the new chariot in the yard; the engineer's old notebook of brake sketches lies open on a timber stack, its pages turning (no figure)"
+     },
+     {
+      "at": "इंजीनियर",
+      "what": "the older engineer from beat 3 and a few helpers lift the sal log and hook its chains to the new chariot's front"
+     },
+     {
+      "at": "ब्रेक",
+      "what": "the log swings into place over the road, chains clinking"
+     },
+     {
+      "at": "रुपया",
+      "what": "an envelope held out to him; he pushes it back with a smile and turns to the chains (cartoon figure, no likeness)"
+     }
+    ],
+    "things": [
+     "new chariot",
+     "engineer and team",
+     "brake log and chains",
+     "calendar tag",
+     "envelope pushed back"
+    ]
+   }
+  },
+  {
+   "id": "share",
+   "role": "loop",
+   "say": "पुरी जाने वाले आपके किसी अपने और इन पहियों के बीच, यही लट्ठा रहता है,",
+   "events": {
+    "पुरी": {
+     "word": "पुरी"
+    },
+    "अपने": {
+     "word": "अपने"
+    },
+    "पहियों": {
+     "word": "पहियों"
+    },
+    "लट्ठा": {
+     "word": "लट्ठा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Share",
+    "stage": "danda",
+    "place": [
+     "Puri's Bada Danda on Rath Yatra day: Jagannath's chariot Nandighosha on the sandy Grand Road, pullers on the ropes, the crowd ahead"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "अपने",
+      "size": "medium"
+     },
+     {
+      "at": "लट्ठा",
+      "size": "close",
+      "move": "push"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पुरी",
+      "what": "the Bada Danda again, pullers haul and the chariot starts rolling"
+     },
+     {
+      "at": "अपने",
+      "what": "in the crowd ahead a family stands at the barricade"
+     },
+     {
+      "at": "पहियों",
+      "what": "between them and the wheels, the log swings on its chains above the road"
+     },
+     {
+      "at": "लट्ठा",
+      "what": "the camera pushes to the wheels rolling forward, as in the first frame"
+     }
+    ],
+    "things": [
+     "pullers on rope",
+     "brake log on chains",
+     "wheels rolling"
+    ]
+   }
+  }
+ ]
+}
