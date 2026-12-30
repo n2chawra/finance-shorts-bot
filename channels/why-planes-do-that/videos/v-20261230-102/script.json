@@ -1,0 +1,1053 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 44817,
+ "story": "saved_in_time",
+ "shape": "the-save",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "atlas",
+  "key": "G",
+  "bpm": 92,
+  "look": {
+   "stage": "field",
+   "header": "ribbon",
+   "holder": "box",
+   "entrance": "drop"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "conflict",
+ "cta": "Would you have pushed the lever?",
+ "feed_id": "2026-12-30-helicopter-engine-quits-autorotation",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Slowest rate of descent with no engine, feet per minute, about",
+   "value": 1350,
+   "unit": "count",
+   "as_of": "2026-12-30",
+   "source": "Pilot Institute",
+   "url": "https://pilotinstitute.com/helicopter-engine-failure/",
+   "fixed": true
+  },
+  {
+   "label": "Height at which the pilot begins the flare, feet above ground, about",
+   "value": 40,
+   "unit": "count",
+   "as_of": "2026-12-30",
+   "source": "Pilot Institute",
+   "url": "https://pilotinstitute.com/helicopter-engine-failure/",
+   "fixed": true
+  },
+  {
+   "label": "Height at which the pilot levels off and raises the collective, feet, about",
+   "value": 8,
+   "unit": "count",
+   "as_of": "2026-12-30",
+   "source": "Pilot Institute",
+   "url": "https://pilotinstitute.com/helicopter-engine-failure/",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "share": "So whoever in your family won't ride a helicopter can know its pilot trained for this exact landing.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "words": "Engine *dead*",
+  "tag": "Robinson",
+  "figure": "{fact1}",
+  "who": "none",
+  "angle": "secret",
+  "references": [
+   {
+    "id": "05_WFvh9ISk",
+    "views": 1825230,
+    "what": "a helicopter low over a field mid-autorotation with a big caption"
+   }
+  ],
+  "pattern": "one helicopter large over open ground with two big words; ours takes the golden-hour drop with the rotor still turning"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "This Robinson's engine just quit, and falling will land it.",
+   "events": {
+    "robinson": {
+     "word": "Robinson's"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "quit": {
+     "word": "quit"
+    },
+    "land": {
+     "word": "land"
+    },
+    "falling": {
+     "word": "falling"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "beside a red and white R44 over farm fields at golden hour, dropping, rotor still turning"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "heli"
+     },
+     {
+      "at": "quit",
+      "size": "close",
+      "on": "exhaust"
+     },
+     {
+      "at": "land",
+      "size": "wide",
+      "on": "field"
+     }
+    ],
+    "moments": [
+     {
+      "at": "robinson",
+      "what": "the ROBINSON tag writes on by the bubble as the helicopter sinks past the camera"
+     },
+     {
+      "at": "engine",
+      "what": "the exhaust puff behind the cabin thins and stops"
+     },
+     {
+      "at": "quit",
+      "what": "the helicopter lurches and starts to drop, the rotor still spinning"
+     },
+     {
+      "at": "land",
+      "what": "the camera falls back wide: the field far below, the helicopter sinking toward it"
+     },
+     {
+      "at": "falling",
+      "what": "the helicopter drops past the camera, skids first"
+     }
+    ],
+    "things": [
+     "the Robinson helicopter",
+     "spinning rotor",
+     "exhaust thinning",
+     "farm fields at golden hour"
+    ],
+    "fig": {},
+    "shows": "The helicopter's exhaust stops and it starts to drop toward the fields while its rotor keeps spinning.",
+    "ref": "Robinson R44: two-blade main rotor, bubble cabin, tail boom with two-blade tail rotor, skids."
+   }
+  },
+  {
+   "id": "lever",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "match",
+   "say": "Its pilot shoves the lever by the seat right down, into the fall, saving one pull for the last few feet.",
+   "events": {
+    "pilot": {
+     "word": "pilot"
+    },
+    "shoves": {
+     "word": "shoves"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "down": {
+     "word": "down"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "pull": {
+     "word": "pull"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "saving": {
+     "word": "saving"
+    }
+   },
+   "params": {
+    "component": "Lever",
+    "place": [
+     "the same helicopter, pushing in through the bubble on the pilot's left hand on the collective lever"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "front"
+     },
+     {
+      "at": "lever",
+      "size": "close",
+      "on": "collective"
+     },
+     {
+      "at": "fall",
+      "size": "medium",
+      "on": "rotor"
+     },
+     {
+      "at": "feet",
+      "size": "wide",
+      "on": "field"
+     }
+    ],
+    "moments": [
+     {
+      "at": "pilot",
+      "what": "the pilot's left hand grips the collective lever by the seat"
+     },
+     {
+      "at": "shoves",
+      "what": "the hand drives the collective lever down"
+     },
+     {
+      "at": "down",
+      "what": "the lever hits its bottom stop"
+     },
+     {
+      "at": "fall",
+      "what": "above the cabin the rotor blades twist flatter as the helicopter sinks faster"
+     },
+     {
+      "at": "feet",
+      "what": "the camera tips down past the skids to the field far below"
+     },
+     {
+      "at": "saving",
+      "what": "the lever stays pinned at its stop while the field rushes up below"
+     },
+     {
+      "at": "pull",
+      "what": "the pilot's left hand eases its grip on the lever, ready to lift it later"
+     }
+    ],
+    "things": [
+     "pilot in the bubble",
+     "collective lever",
+     "rotor blades twisting flat"
+    ],
+    "fig": {},
+    "ref": "Pilot Institute and FAA: lower the collective at once to keep rotor speed.",
+    "shows": "The pilot's left hand shoves the lever down to its stop, and above the cabin the blades twist flat while the helicopter sinks faster."
+   }
+  },
+  {
+   "id": "clutch",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "The blades go flat, and inside, a clutch frees the rotor from the dead engine.",
+   "events": {
+    "blades": {
+     "word": "blades"
+    },
+    "flat": {
+     "word": "flat"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "clutch": {
+     "word": "clutch"
+    },
+    "frees": {
+     "word": "frees"
+    },
+    "dead": {
+     "word": "dead"
+    }
+   },
+   "params": {
+    "component": "Clutch",
+    "place": [
+     "the same helicopter in the same air, its cabin skin turning to glass over the engine and the drive"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "rear"
+     },
+     {
+      "at": "inside",
+      "size": "close",
+      "on": "drive"
+     },
+     {
+      "at": "frees",
+      "size": "close",
+      "on": "clutch"
+     }
+    ],
+    "moments": [
+     {
+      "at": "flat",
+      "what": "the blades settle flat as they keep spinning"
+     },
+     {
+      "at": "inside",
+      "what": "the skin behind the cabin clears like glass, the engine and the drive shaft inside",
+      "reveal": true
+     },
+     {
+      "at": "clutch",
+      "what": "the clutch between engine and rotor lights orange"
+     },
+     {
+      "at": "frees",
+      "what": "the clutch lets go: the shaft above keeps spinning while the engine below stops dead"
+     },
+     {
+      "at": "dead",
+      "what": "the engine's cooling fan slows to a stop"
+     }
+    ],
+    "things": [
+     "glass skin",
+     "engine",
+     "clutch lit orange",
+     "drive shaft to the rotor"
+    ],
+    "fig": {},
+    "shows": "Through the clear skin the clutch lets go, so the shaft to the rotor keeps turning while the stopped engine does not.",
+    "ref": "FAA Helicopter Flying Handbook: a freewheeling unit disengages the engine from the rotor when engine speed drops."
+   }
+  },
+  {
+   "id": "stone",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "With no engine, a rotor should stop and drop it like a stone. So why is it still spinning?",
+   "events": {
+    "rotor": {
+     "word": "rotor"
+    },
+    "stop": {
+     "word": "stop"
+    },
+    "drop": {
+     "word": "drop"
+    },
+    "stone": {
+     "word": "stone"
+    },
+    "spinning": {
+     "word": "spinning"
+    },
+    "why": {
+     "word": "why"
+    }
+   },
+   "params": {
+    "component": "Stone",
+    "place": [
+     "an illustration on the same helicopter: the rotor slowing, then rewinding before it falls"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "under"
+     },
+     {
+      "at": "stop",
+      "size": "close",
+      "on": "rotor"
+     },
+     {
+      "at": "stone",
+      "size": "wide",
+      "on": "field"
+     }
+    ],
+    "moments": [
+     {
+      "at": "rotor",
+      "what": "an ILLUSTRATION tag appears as the blades begin to slow"
+     },
+     {
+      "at": "stop",
+      "what": "the blades crawl almost to a halt, drooping"
+     },
+     {
+      "at": "drop",
+      "what": "the helicopter tips and starts to fall faster"
+     },
+     {
+      "at": "stone",
+      "what": "the picture freezes and rewinds"
+     },
+     {
+      "at": "spinning",
+      "what": "back in real time, the blades still spinning at full speed over the sinking cabin"
+     },
+     {
+      "at": "why",
+      "what": "the rewind stops and the picture plays on"
+     }
+    ],
+    "things": [
+     "slowing rotor",
+     "illustration tag",
+     "falling helicopter",
+     "rewind"
+    ],
+    "fig": {}
+   }
+  },
+  {
+   "id": "pinwheel",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Because it's falling, air rushes up through the blades, not down, turning them like a pinwheel.",
+   "events": {
+    "falling": {
+     "word": "falling"
+    },
+    "air": {
+     "word": "air"
+    },
+    "up": {
+     "word": "up"
+    },
+    "down": {
+     "word": "down"
+    },
+    "pinwheel": {
+     "word": "pinwheel"
+    },
+    "turning": {
+     "word": "turning"
+    },
+    "blades": {
+     "word": "blades"
+    }
+   },
+   "params": {
+    "component": "Pinwheel",
+    "place": [
+     "close beside the rotor disc in the evening air, smoke-like streaks of air coming up from below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "disc"
+     },
+     {
+      "at": "up",
+      "size": "close",
+      "on": "blade"
+     },
+     {
+      "at": "pinwheel",
+      "size": "medium",
+      "on": "heli"
+     }
+    ],
+    "moments": [
+     {
+      "at": "falling",
+      "what": "the ground streaks up beneath the falling helicopter"
+     },
+     {
+      "at": "air",
+      "what": "pale streaks of air rise from below toward the rotor"
+     },
+     {
+      "at": "up",
+      "what": "the streaks pour up through the disc between the blades"
+     },
+     {
+      "at": "turning",
+      "what": "the blades speed back up, pushed round by the rising air"
+     },
+     {
+      "at": "pinwheel",
+      "what": "the rotor spins at full speed again over the falling cabin"
+     },
+     {
+      "at": "blades",
+      "what": "the rising streaks pass between the blades and push on them"
+     }
+    ],
+    "things": [
+     "rising air streaks",
+     "rotor disc",
+     "blades speeding up"
+    ],
+    "fig": {},
+    "shows": "Streaks of air rise up through the rotor from below and push the blades round faster, like wind turning a pinwheel.",
+    "ref": "FAA P-8740-71: in an autorotation the upward flow of relative wind lets the main rotor turn at its normal speed. Pilot Institute (R44 handbook): about 1,350 ft/min, flare at about 40 ft, level and raise collective at about 8 ft."
+   }
+  },
+  {
+   "id": "glide",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So the R-forty-four glides down at about {fact1} feet a minute, far too fast to land.",
+   "events": {
+    "glides": {
+     "word": "glides"
+    },
+    "feet": {
+     "word": "feet"
+    },
+    "minute": {
+     "word": "minute"
+    },
+    "fast": {
+     "word": "fast"
+    },
+    "land": {
+     "word": "land"
+    },
+    "about": {
+     "word": "about"
+    }
+   },
+   "params": {
+    "component": "Glide",
+    "place": [
+     "chase view alongside, the helicopter gliding down a steep line toward a mown field, a descent dial in the cabin"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "glide"
+     },
+     {
+      "at": "minute",
+      "size": "close",
+      "on": "dial"
+     },
+     {
+      "at": "land",
+      "size": "wide",
+      "on": "glide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "glides",
+      "what": "the helicopter tilts nose down into a steady glide toward a mown field, rotor spinning"
+     },
+     {
+      "at": "feet",
+      "what": "the descent needle on the cabin dial swings down to the figure"
+     },
+     {
+      "at": "fast",
+      "what": "the field rushes up below, the skids still dropping fast"
+     },
+     {
+      "at": "land",
+      "what": "the mown field and its farm road fill the frame below"
+     },
+     {
+      "at": "about",
+      "what": "the descent needle starts to swing"
+     }
+    ],
+    "things": [
+     "the gliding helicopter",
+     "descent dial",
+     "mown field",
+     "farm road"
+    ],
+    "fig": {
+     "rate": "{fact1}"
+    },
+    "ref": "FAA P-8740-71: in an autorotation the upward flow of relative wind lets the main rotor turn at its normal speed. Pilot Institute (R44 handbook): about 1,350 ft/min, flare at about 40 ft, level and raise collective at about 8 ft."
+   }
+  },
+  {
+   "id": "spent",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "cut",
+   "say": "But only that spin can slow it, and only once: too early, and it's gone in mid-air.",
+   "events": {
+    "spin": {
+     "word": "spin"
+    },
+    "slow": {
+     "word": "slow"
+    },
+    "once": {
+     "word": "once"
+    },
+    "early": {
+     "word": "early"
+    },
+    "gone": {
+     "word": "gone"
+    }
+   },
+   "params": {
+    "component": "Spent",
+    "place": [
+     "the rotor head close up over the cabin, the spinning blades lit orange as the one store of energy"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "top"
+     },
+     {
+      "at": "once",
+      "size": "medium",
+      "on": "cabin"
+     },
+     {
+      "at": "gone",
+      "size": "medium",
+      "on": "heli"
+     }
+    ],
+    "moments": [
+     {
+      "at": "spin",
+      "what": "the spinning blades light orange"
+     },
+     {
+      "at": "slow",
+      "what": "a ring of orange light runs round the disc"
+     },
+     {
+      "at": "once",
+      "what": "the pilot's hand tightens on the lever"
+     },
+     {
+      "at": "early",
+      "what": "an illustration: the ring drains and the blades droop high over the field"
+     },
+     {
+      "at": "gone",
+      "what": "the picture snaps back: the ring full, the helicopter still gliding"
+     }
+    ],
+    "things": [
+     "rotor hub",
+     "orange energy ring",
+     "pilot's hand"
+    ],
+    "fig": {},
+    "shows": "The spinning rotor carries a full orange ring; in the what-if the ring drains and the blades droop, then it snaps back full."
+   }
+  },
+  {
+   "id": "flare",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "At about {fact2} feet, the pilot pulls the nose up, and the fall winds the rotor faster still,",
+   "events": {
+    "feet": {
+     "word": "feet"
+    },
+    "pulls": {
+     "word": "pulls"
+    },
+    "nose": {
+     "word": "nose"
+    },
+    "fall": {
+     "word": "fall"
+    },
+    "winds": {
+     "word": "winds"
+    },
+    "faster": {
+     "word": "faster"
+    }
+   },
+   "params": {
+    "component": "Flare",
+    "place": [
+     "low over the field edge, a fence post marking the height, the helicopter rearing nose-up"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "low"
+     },
+     {
+      "at": "nose",
+      "size": "medium",
+      "on": "side"
+     },
+     {
+      "at": "faster",
+      "size": "close",
+      "on": "rotor"
+     }
+    ],
+    "moments": [
+     {
+      "at": "feet",
+      "what": "a tall height pole at the field edge shows the figure as the helicopter passes it"
+     },
+     {
+      "at": "pulls",
+      "what": "the cyclic stick tips back in the pilot's right hand"
+     },
+     {
+      "at": "nose",
+      "what": "the helicopter rears nose-up, slowing over the grass"
+     },
+     {
+      "at": "winds",
+      "what": "air rushes up through the tilted disc"
+     },
+     {
+      "at": "faster",
+      "what": "the blades blur faster, the orange ring brightening"
+     }
+    ],
+    "things": [
+     "height pole",
+     "nose-up flare",
+     "cyclic stick",
+     "blades blurring faster"
+    ],
+    "fig": {
+     "flare": "{fact2}"
+    },
+    "ref": "FAA P-8740-71: in an autorotation the upward flow of relative wind lets the main rotor turn at its normal speed. Pilot Institute (R44 handbook): about 1,350 ft/min, flare at about 40 ft, level and raise collective at about 8 ft.",
+    "shows": "The pilot pulls the stick back, the nose rears up, air rushes up through the tilted disc and the blades blur faster as the ring brightens."
+   }
+  },
+  {
+   "id": "cushion",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "then at about {fact3} feet, lower than a basketball hoop, the lever comes up and spends it all on one cushion of air.",
+   "events": {
+    "feet": {
+     "word": "feet"
+    },
+    "hoop": {
+     "word": "hoop"
+    },
+    "lever": {
+     "word": "lever"
+    },
+    "spends": {
+     "word": "spends"
+    },
+    "cushion": {
+     "word": "cushion"
+    }
+   },
+   "params": {
+    "component": "Cushion",
+    "place": [
+     "just above the grass, the helicopter level, the grass flattening in a ring under the rotor"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "heli"
+     },
+     {
+      "at": "lever",
+      "size": "close",
+      "on": "collective"
+     },
+     {
+      "at": "cushion",
+      "size": "wide",
+      "on": "grass"
+     }
+    ],
+    "moments": [
+     {
+      "at": "feet",
+      "what": "the lower mark on the height pole shows the figure"
+     },
+     {
+      "at": "hoop",
+      "what": "the helicopter rocks level just over the grass"
+     },
+     {
+      "at": "lever",
+      "what": "the pilot's left hand lifts the collective lever"
+     },
+     {
+      "at": "spends",
+      "what": "the blades bite, the orange ring draining fast"
+     },
+     {
+      "at": "cushion",
+      "what": "air blasts down, the grass flattens in a ring and the helicopter hangs, slowing its fall"
+     }
+    ],
+    "things": [
+     "level helicopter",
+     "collective lifting",
+     "grass flattened in a ring",
+     "draining energy ring"
+    ],
+    "fig": {
+     "level": "{fact3}"
+    },
+    "shows": "The pilot lifts the lever, the blades bite and the air they push down flattens a ring of grass as the helicopter slows its fall.",
+    "ref": "FAA P-8740-71: in an autorotation the upward flow of relative wind lets the main rotor turn at its normal speed. Pilot Institute (R44 handbook): about 1,350 ft/min, flare at about 40 ft, level and raise collective at about 8 ft."
+   }
+  },
+  {
+   "id": "safe",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "The skids touch the grass, and two people step out under slowing blades.",
+   "events": {
+    "skids": {
+     "word": "skids"
+    },
+    "grass": {
+     "word": "grass"
+    },
+    "people": {
+     "word": "people"
+    },
+    "step": {
+     "word": "step"
+    },
+    "slowing": {
+     "word": "slowing"
+    }
+   },
+   "params": {
+    "component": "Safe",
+    "place": [
+     "on the field, the helicopter down, two people walking away under the slowing blades"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "skids"
+     },
+     {
+      "at": "people",
+      "size": "wide",
+      "on": "heli"
+     },
+     {
+      "at": "slowing",
+      "size": "wide",
+      "on": "heli"
+     }
+    ],
+    "moments": [
+     {
+      "at": "skids",
+      "what": "the skids settle onto the grass, a little slide and stop"
+     },
+     {
+      "at": "people",
+      "what": "the doors open and the pilot and a passenger climb down"
+     },
+     {
+      "at": "step",
+      "what": "both walk clear, ducking"
+     },
+     {
+      "at": "slowing",
+      "what": "the blades slow and droop over them, the evening light low"
+     },
+     {
+      "at": "grass",
+      "what": "the grass flattens round the skids as the weight settles"
+     }
+    ],
+    "things": [
+     "skids on grass",
+     "pilot and passenger walking away",
+     "drooping blades"
+    ],
+    "fig": {}
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So whoever in your family won't ride a helicopter can know its pilot trained for this exact landing.",
+   "events": {
+    "family": {
+     "word": "family"
+    },
+    "helicopter": {
+     "word": "helicopter"
+    },
+    "pilot": {
+     "word": "pilot"
+    },
+    "trained": {
+     "word": "trained"
+    },
+    "landing": {
+     "word": "landing"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "a back yard at dusk, seen from the porch over a family standing on the lawn, a helicopter crossing above the tree line"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "yard"
+     },
+     {
+      "at": "helicopter",
+      "size": "medium",
+      "on": "sky"
+     },
+     {
+      "at": "landing",
+      "size": "wide",
+      "on": "sky"
+     }
+    ],
+    "moments": [
+     {
+      "at": "family",
+      "what": "a family on a porch looks up"
+     },
+     {
+      "at": "helicopter",
+      "what": "the helicopter crosses the evening sky above the trees"
+     },
+     {
+      "at": "pilot",
+      "what": "one of them points it out to another"
+     },
+     {
+      "at": "trained",
+      "what": "its rotor flattens for a moment as it glides down to practice"
+     },
+     {
+      "at": "landing",
+      "what": "it flies on toward the low sun"
+     }
+    ],
+    "things": [
+     "back yard and porch",
+     "family looking up",
+     "helicopter overhead"
+    ],
+    "fig": {},
+    "ref": "FAA: autorotation is part of helicopter pilot training."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "Then, high over the fields, the engine coughs, and quits.",
+   "events": {
+    "high": {
+     "word": "high"
+    },
+    "fields": {
+     "word": "fields"
+    },
+    "engine": {
+     "word": "engine"
+    },
+    "coughs": {
+     "word": "coughs"
+    },
+    "quits": {
+     "word": "quits"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "back beside the R44 over the farm fields at golden hour, flying level"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "heli"
+     },
+     {
+      "at": "engine",
+      "size": "medium",
+      "on": "heli"
+     },
+     {
+      "at": "quits",
+      "size": "medium",
+      "on": "heli"
+     }
+    ],
+    "moments": [
+     {
+      "at": "high",
+      "what": "the helicopter cruises over the fields, rotor turning steadily"
+     },
+     {
+      "at": "engine",
+      "what": "a puff of exhaust behind the cabin"
+     },
+     {
+      "at": "coughs",
+      "what": "the cabin shudders and the puff breaks up"
+     },
+     {
+      "at": "quits",
+      "what": "the exhaust thins away: the hook's frame"
+     }
+    ],
+    "things": [
+     "the helicopter in level flight",
+     "exhaust puff",
+     "farm fields"
+    ],
+    "fig": {}
+   }
+  }
+ ],
+ "narrator": "am_puck"
+}
