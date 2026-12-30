@@ -3,7 +3,8 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { cue, glowTexture, TECH, type V3 } from "./core";
+import { useKitTheme } from "../design/channelTheme";
+import { cue, glowTexture, type V3 } from "./core";
 
 export type SignalPathProps = {
   points: V3[];
@@ -28,8 +29,10 @@ export type SignalPathProps = {
 const SEG = 160, RAD = 8;
 
 export const SignalPath: React.FC<SignalPathProps> = ({
-  points, color = TECH.cyan, radius = 0.025, start = 0, draw = 20, pulses = 3, speed = 0.6, size = 0.16, reverse = false, straight = false, end,
+  points, color: ownColor, radius = 0.025, start = 0, draw = 20, pulses = 3, speed = 0.6, size = 0.16, reverse = false, straight = false, end,
 }) => {
+  const { accent } = useKitTheme();
+  const color = ownColor ?? accent;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const curve = useMemo(() => {

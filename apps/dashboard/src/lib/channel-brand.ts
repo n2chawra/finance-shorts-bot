@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import billionSwitches from "@/assets/channels/a-billion-switches.png";
 import houseWorks from "@/assets/channels/how-your-house-works.png";
 import kaiseChaltaHai from "@/assets/channels/kaise-chalta-hai.png";
+import whyPlanes from "@/assets/channels/why-planes-do-that.png";
 
 /** A channel's public identity: its YouTube name, a short name for tight spots, an accent colour taken
  *  from its logo (mid-tone, readable on light and dark surfaces) and the logo itself. */
@@ -24,6 +25,7 @@ export const CHANNEL_BRAND: Record<string, { name: string; short: string; niche:
   // the channels' own avatars (channels/<slug>/branding/avatar.png, 192 px): they showed initials tiles (2026-12-29)
   "kaise-chalta-hai": { name: "Kaise Chalta Hai", short: "Kaise Chalta Hai", niche: "Machines (Hindi)", accent: "#c99a22", logo: kaiseChaltaHai },
   "how-your-house-works": { name: "How Your House Works", short: "House Works", niche: "Homes (Facebook)", accent: "#d0563f", logo: houseWorks },
+  "why-planes-do-that": { name: "Why Planes Do That", short: "Planes", niche: "Aircraft (Facebook)", accent: "#2f86c9", logo: whyPlanes },
 };
 
 /** Accent for a channel with no brand entry: a neutral slate that reads on both themes. */

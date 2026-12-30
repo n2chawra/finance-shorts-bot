@@ -30,6 +30,7 @@ import { CaseScene, FrameworkScene, JourneyScene, StatsScene, TypeScene } from "
 import { StoryHud } from "../studio/hud";
 import { ProgressHud } from "../fx/progress";
 import { Grain } from "../design/texture";
+import { KitThemeContext, themeForLogo } from "../design/channelTheme";
 import { Sikka } from "../cast/Sikka";
 import { DocScene } from "../doc/DocBeat";
 
@@ -133,7 +134,9 @@ export const StoryVideo: React.FC<StoryProps> = ({ timeline, probe, atFrame }) =
   const backdrop = i > 0 && cur.scene === "end" && cur.params.backdrop === "last" ? beats[i - 1]! : null;
   const overlap = !backdrop && i > 0 && cur.transition !== "cut" && local < transitionFrames(cur.transition);
   const groups = useMemo(() => captionGroups(captionTokens(timeline)), [timeline]);
+  const theme = useMemo(() => themeForLogo(timeline.logo), [timeline.logo]);
   return (
+    <KitThemeContext.Provider value={theme}>
     <AbsoluteFill style={{ background: timeline.palette.bg }}>
       {/* decoration (a ghost prop, a thing half off the frame) never shows lettering: it can't be read */}
       <style>{".decor text{display:none}"}</style>
@@ -162,5 +165,6 @@ export const StoryVideo: React.FC<StoryProps> = ({ timeline, probe, atFrame }) =
       {/* keyed: a page that seeks through many frames holds each one until it is measured */}
       {probe && <LayoutProbe key={frame} frame={frame} />}
     </AbsoluteFill>
+    </KitThemeContext.Provider>
   );
 };

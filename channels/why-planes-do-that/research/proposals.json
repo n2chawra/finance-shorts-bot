@@ -1,0 +1,359 @@
+{
+ "proposals": [
+  {
+   "id": "planes-sky-stage",
+   "title": "Golden-hour sky stage with horizon and cloud layers",
+   "change": "Add `remotion/src/three/sky/SkyStage.tsx` on `DayStage`: a sky dome with real colour below the horizon (DayStage's is brown ground, wrong for flight), sun disc and haze, two or three cloud layers at different depths that stream back with `travel`, and a sea or land far below. Presets `golden`, `highAltitude`, `dusk`, `overcast`. The dome follows the camera as `FarSky` does. Reuse `disaster/Atmos3D.tsx` `CloudDeck` and `daylight/carrier.tsx` `Sea`, `FarSky`, `Clouds` where they hold up; make DayStage's dome a prop that defaults to today's. One still per preset with `Tomcat` in it.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. Every video needs this. The kit has three cloud decks, a sea and a far sky in separate files, and no shared flight sky.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "channels/why-planes-do-that/style-study/2026-12-30-look.md",
+    "remotion/src/three/daylight/stage.tsx",
+    "remotion/src/three/daylight/carrier.tsx"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-glass-skin",
+   "title": "One glass skin for any aircraft",
+   "change": "Add `GlassSkin`: wraps any aircraft, clears chosen meshes from a point outward on `k` 0..1 in about half a second, and keeps panel lines, paint edges and the silhouette. Use normal blending with a pale blue-white tint: the kit's `xray()` is additive and washes out on a bright sky, and `darkXray` reads as the dark studio. Try it on `Tomcat`, `Osprey` and `Harrier`, whose own see-through props stay as they are.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. The skin turning to glass in the sky is this Page's signature shot, and each aircraft now does it differently.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "channels/why-planes-do-that/prompts/director.md",
+    "remotion/src/three/Proc.tsx"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-visible-air",
+   "title": "Wake, vapour, contrails and airflow ribbons",
+   "change": "Add `three/sky/Air.tsx`: `VaporCone` (the condensation cone round a jet near the speed of sound), `WingVapor` (off the upper wing and leading-edge extensions in a hard turn), `TipVortices`, `Contrail` (starts a gap behind the engine, spreads and fades), `Downwash` (a rotor or wing pushing air, smoke or spray down) and `FlowRibbons` (soft ribbons hugging a surface). Already there, don't rebuild: `Aero.tsx` `streamlines`, `brahmos.tsx` `MachCone` (pressed air at a missile's nose) and `AirStreaks`, Harrier's `LiftJet` and `SandRing`. Directions must be right: down behind a wing or rotor, aft of a jet. Sources: NASA Glenn's Beginner's Guide to Aeronautics, FAA Pilot's Handbook of Aeronautical Knowledge.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. The recipe shows air by vapour and spray, never by arrows; the kit has no contrail, wingtip vortex or condensation cone.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "channels/why-planes-do-that/prompts/director.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-crew",
+   "title": "Pilots and deck crew at human scale",
+   "change": "Add `three/Crew.tsx`: `FlightCrew` (helmet, visor up or down, mask, flight suit, gloves; `turn`, `look`, `stick`, `throttle`, `pull`, `climb`, `walk`) and `DeckCrew` (cranial helmet, goggles, float vest in the real jersey colours; `signal`, `crouch`, `point`, `run`, `brace`), 1.8 m tall, sitting in the kit's cockpits. Start from `ejection.tsx` `Pilot` (a seated figure with two poses and Indian Air Force markings) and `Face3D.tsx` for heads. No faces reacting. Source: public US Navy pages on flight deck jersey colours.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. A person acts in beat 1 or 2 of every video, and gives the aircraft its size.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "channels/why-planes-do-that/prompts/director.md",
+    "remotion/src/three/daylight/ejection.tsx"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-jet-sounds",
+   "title": "Jet, rotor and wind sounds",
+   "change": "Synthesize in `renderer/engine/audio.py` and list in `renderer/timeline/build.py` `SFX`: `jetpass` (a jet going by, with the pitch drop), `burner` (afterburner lighting), `rotor` (blade slap at a set rate), `wind` (steady air), `cable` (a wire singing as it runs out). At most 2 s each. Then add them to this channel's `sound.sfx`, and check a built video keeps effects at least 10 dB under the voice.",
+   "effort": "S",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. `rush` was made as water rushing in and stands in for jets and wind today.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "renderer/engine/audio.py",
+    "renderer/timeline/build.py",
+    "channels/why-planes-do-that/channel.json"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-attack-helicopters",
+   "title": "Black Hawk and Apache",
+   "change": "Two single-rotor military helicopters: UH-60 Black Hawk (canted tail rotor, stabilator, sliding doors, wheels) and AH-64 Apache (tandem cockpit, stub wings, tail wheel). Rotor head from `Swash.tsx`; `psi`, `blur`, `collective`, `cone`, `flap`. The kit has `Chinook`, an S-76-style `Helicopter` and an outline `GhostHeli`, none of them these. Sources: US Army and Boeing AH-64 pages, Sikorsky and US Army UH-60 pages, National Museum of the US Air Force HH-60 page. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "L",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. Two of the helicopters US viewers know best are missing.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-prop-planes",
+   "title": "C-130 Hercules and P-51 Mustang",
+   "change": "C-130 (high wing, four turboprops with props whose blade `pitch` turns through feather to reverse, rear `ramp`, `gear` in side sponsons, optional ski and rocket-assist bottles) and P-51D (bubble canopy, belly scoop, four-blade prop, tail wheel). Share one `Propeller` with `spin`, `pitch`, `blur`. Sources: USAF C-130 fact sheet, National Museum of the US Air Force C-130 and P-51D pages, Smithsonian Air and Space Museum P-51D page. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "L",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. The kit has no propeller aircraft beyond the Osprey and the Wright Flyer.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-a10",
+   "title": "A-10 Thunderbolt II",
+   "change": "Straight low wing, two engines high on the rear fuselage, twin fins at the tail tips, main wheels that stay partly out when retracted (`gear`), split ailerons (`decel`), cockpit tub under the glass skin. The gun is only shape and position: this Page shows no weapon at work. Sources: USAF A-10C fact sheet, National Museum of the US Air Force A-10A page. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. A legend for US viewers with several odd visible features; not in the kit.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-stealth",
+   "title": "B-2 Spirit and F-117 Nighthawk",
+   "change": "B-2 (a flying wing with no tail, sawtooth trailing edge, buried engines, `splitRudder` at the tips, `elevon`) and F-117 (flat facets, V tail, grilled intakes, `chute` on landing). Dark aircraft: check they read against bright cloud with a rim of sun. Nothing inside beyond what the sources show. Sources: USAF B-2 fact sheet, National Museum of the US Air Force B-2 and F-117A pages. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "L",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. Shapes that look as if they shouldn't fly; not in the kit.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-big-airliners",
+   "title": "747 and A380 seen close",
+   "change": "The generic `Jet` (`perWing` 2) works far away only. Build a 747 (upper-deck hump, four engines, 16 main wheels on four legs, triple-slotted flaps) and an A380 (full double deck), with `flap`, `spoiler`, `aileron`, `wingFlex`, `gear`, `reverse`, `steer`, and a wing seen from a window seat. No airline livery. Sources: Boeing and Airbus airport planning documents, Smithsonian and Museum of Flight 747 pages. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "L",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. Nervous flyers and window-seat viewers are part of the audience; wing flex, spoilers and tilted wheels need a close model.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "remotion/src/three/disaster/Vehicles.tsx"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-cockpit",
+   "title": "Cockpit seen from the pilot's seat",
+   "change": "A `Cockpit` with a view out over the nose into the sky stage: glareshield, panel, windscreen frame, seat and our crew's hands. Variants `fighter` (side or centre stick, head-up display glass), `airliner` (two seats, yokes or side sticks, centre throttles) and `helicopter` (cyclic, collective, pedals). Controls move by props so stick, surface and roll can be matched. `Harrier.tsx` `HarrierCockpit` is one aircraft's panel; reuse its parts. No typed figures on the dials. Sources: museum cockpit pages, FAA handbooks.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. 'Ride in the cockpit' is one of the recipe's devices.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "channels/why-planes-do-that/prompts/director.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-hangar",
+   "title": "Hangar open to daylight",
+   "change": "A bright `HangarBay`: steel trusses, tall doors open to the apron with sun falling across a pale floor, work stands, tool carts, ladder, tow tractor and floor paint; sized by props from a P-51 to a C-5. `brahmos.tsx` `Hangar` is a missile test bay, and the Blackbird long video's hangar is a dark one. Pairs with Galaxy's `Apron`.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. The hangar is the only place parts may slide apart on this Page, and it must be daylight.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md",
+    "channels/why-planes-do-that/style-study/2026-12-30-look.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-f22",
+   "title": "F-22 Raptor (the jet)",
+   "change": "Diamond wing, canted fins, two engines with flat nozzles that tilt together or apart (`vector`), `gear`, weapon bays shut. Name it `F22`: `Raptor.tsx` is SpaceX's engine. Sources: USAF F-22 fact sheet, National Museum of the US Air Force F-22A page. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. Its slow tumbles look impossible, and the cause moves.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-u2",
+   "title": "U-2 and its chase car",
+   "change": "Very long thin wings that flex (`wingFlex`), bicycle gear, drop-away wingtip wheels (`pogo`), a pilot in a pressure suit, and a chase car on the runway. Reuse MaxGear's `Runway`. Sources: USAF U-2 fact sheet, NASA Armstrong ER-2 pages, Smithsonian U-2C page. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. A plane that lands on two wheels in a line with a car behind it is a ready frame 0.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-water-bomber",
+   "title": "Seaplane and water bomber",
+   "change": "A CL-415-style amphibian: boat hull with a step, high wing, two turboprops, wingtip floats, `scoop` probes, tank `fill`, `drop` doors and falling water, plus a lake surface it skims with spray. Reuse `Propeller` and `daylight/nature.tsx` water. Sources: De Havilland Canada CL-415 page, Canadian museum pages on the CL-215. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Owner, 2026-12-30: this Page must look unlike How Tech Works on the same 3D kit, and missing pieces go to the improver. It fills itself while still moving, and all of that is visible.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-ww2-warbirds",
+   "title": "F4U Corsair and B-25 Mitchell",
+   "change": "A Corsair with the bent wing, big propeller, folding outer wings and landing gear (`gear`, `fold`), plus a `straight` wing option for the what-if; a B-25 with twin tails, two engines and flaps. Reuse `Propeller`. Sources: Smithsonian National Air and Space Museum and National Naval Aviation Museum pages. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Two sourced topics wait on them (corsair-bent-wings, doolittle-b25-off-a-ship).",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "high",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-odd-cargo",
+   "title": "S-64 Skycrane and Super Guppy",
+   "change": "A Skycrane with its bare spine, six-blade rotor, rear-facing pilot seat and a load that lifts from under it (reuse `Swash` and the shared rotor pieces; `SkyCrane.tsx` is NASA's Mars lander, not this); a Super Guppy whose whole nose section swings open (`open`). Sources: Erickson S-64 pages and NASA's Super Guppy page. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Two sourced topics wait on them (skycrane-helicopter-missing-body, super-guppy-face-swings-open).",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  },
+  {
+   "id": "planes-odd-jets",
+   "title": "F-16, F-106, X-29 and XF-85 Goblin",
+   "change": "One small-jet base with swappable wings, tails and canopies: F-16, F-106 delta, X-29 with forward-swept wings and canards, and the egg-shaped Goblin with its folding wings and hook. Start from the delta fighter in `daylight/ejection.tsx`. No show-team or unit markings. Sources: NASA Armstrong's X-29 fact sheet and the National Museum of the US Air Force pages. In metres, nose +x, right wing +z, state as 0..1 props, a named-point helper like `ospreyPoint`, and the new glass skin. Check side, top and front stills against the source, then add a README entry. Draw our own geometry from the public sources named; never copy a model, a drawing's artwork or a photo.",
+   "effort": "M",
+   "expectedEffect": "No measured effect yet (new Page): a daylight picture that isn't empty, and run time saved because the director finds the piece ready",
+   "why": "Four sourced topics wait on them.",
+   "date": "2026-12-30",
+   "area": "look",
+   "evidence": [
+    "remotion/src/three/README.md"
+   ],
+   "confidence": "owner",
+   "risk": "Additive pieces only; existing videos must type-check and draw the same.",
+   "route": "adopt",
+   "priority": "normal",
+   "status": "new",
+   "from": "owner 2026-12-30"
+  }
+ ]
+}

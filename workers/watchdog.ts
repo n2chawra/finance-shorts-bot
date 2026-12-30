@@ -200,6 +200,7 @@ async function main(): Promise<void> {
   try {
     const s = await loadSettings(prisma);
     const checks: Check[] = [];
+    let longs = false;   // whether any active channel still makes long videos (none since 2026-12-30: Scout and Studio are off)
     // each active channel's pipeline and sign-in, with its own settings (a paused channel makes and uploads nothing)
     for (const ch of await activeChannels(prisma, true)) {
       const first = ch.id === CHANNEL_ONE;   // channel #1 kept the plain keys (lib/channel-scopes.ts PLAIN_KEY_CHANNEL)
@@ -209,6 +210,7 @@ async function main(): Promise<void> {
       try {
         const fbOnly = isFacebookOnly(ch.settings);
         const own = channelSettings(s, ch.settings);
+        longs ||= own.longPerWeek > 0;
         checks.push(...checksFor(await pipelineChecks(scopedPrisma(prisma, ch.id), now, own, run, quietHoursOf(own, fbOnly)), noShortQueue(own, fbOnly), run.key));
         const token = fbOnly ? null : await tokenCheck(ch, run);
         if (token) checks.push(token);
@@ -218,7 +220,7 @@ async function main(): Promise<void> {
     }
     checks.push(agentsPausedCheck(s), await siteCheck(),
       ...agentChecks(now, { research: s.agents.research, improver: s.agents.improver, dashboard: s.agents.dashboard,
-                            auditor: s.agents.auditor, scout: s.agents.scout, studio: s.agents.studio }, s.agents.paused));
+                            auditor: s.agents.auditor, scout: s.agents.scout && longs, studio: s.agents.studio && longs }, s.agents.paused));
     const sched = await scheduleCheck(prisma, now);
     if (sched) checks.push(sched);
     checks.push(await egressCheck(prisma, now));

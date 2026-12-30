@@ -21,13 +21,14 @@ const SHARED: Pick<Record<AgentKey, AgentTime>, "auditor" | "improver" | "dashbo
 const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   "how-tech-and-ai-actually-work-chips-ai-p": {
     // no reviewer routine on any channel since 22 Dec 2026 (routines read 29 Dec): the card says so instead of an old time
+    // no scout or studio since 30 Dec 2026: the owner stopped its long videos to save credits
     research: t("00:37", 0, 37),
-    scout: t("10:07 Mon, Thu", 10, 7, [1, 4]), studio: t("08:50 Sun, Tue, Fri", 8, 50, [0, 2, 5]),
   },
   // Kaise Chalta Hai makes no long videos (no scout or studio routines)
   "kaise-chalta-hai": { research: t("01:52", 1, 52) },
   // Facebook only: no reviewer (owner, 2026-12-24)
   "how-your-house-works": { research: t("01:02", 1, 2) },
+  "why-planes-do-that": { research: t("02:17", 2, 17) },
 };
 
 /** The channel's agent times: the shared agents' times plus its own; a channel not listed yet has no own routines here. */

@@ -4,6 +4,7 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { useKitTheme } from "../design/channelTheme";
 import { clamp01, cue, lerp3, TECH, type V3 } from "./core";
 import { glow, mat } from "./Proc";
 import { SignalPath } from "./SignalPath";
@@ -35,8 +36,10 @@ export type OperationProps = {
 /** Input → the part that acts → output, in one frame. The input travels into the machine and shrinks into it,
  * the machine acts (`act` rises 0→1 and falls back), and the output springs out on the far side and stays. */
 export const Operation3D: React.FC<OperationProps> = ({
-  input, output, machine, from, at, to, inAt, actAt, outAt, actFor = 18, ghost = true, track = true, color = TECH.cyan,
+  input, output, machine, from, at, to, inAt, actAt, outAt, actFor = 18, ghost = true, track = true, color: ownColor,
 }) => {
+  const { accent } = useKitTheme();
+  const color = ownColor ?? accent;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const travel = cue(frame, inAt, Math.max(1, actAt - inAt));

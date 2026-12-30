@@ -10,6 +10,7 @@ import { ToneMappingMode } from "postprocessing";
 import React, { useLayoutEffect, useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { KitThemeContext, useKitTheme } from "../../design/channelTheme";
 import { GradeEffect, GrainEffect, resolveGrade, type GradeSpec } from "../grade";
 import { pcssRadius } from "../pcss";
 
@@ -117,6 +118,7 @@ export const DayStage: React.FC<{
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
   const frame = useCurrentFrame();
+  const theme = useKitTheme();   // carried into the canvas for the labels (design/channelTheme.ts)
   const fast = quality === "fast";
   // AgX is flatter and darker than ACES (three's ACES scales by 1/0.6): more light in, the grade lifts contrast
   const exp = exposure ?? (toneMap === "aces" ? 1 : 1.35);
@@ -158,7 +160,7 @@ export const DayStage: React.FC<{
           <Lightformer form="rect" intensity={0.5} color="#b89870" position={[0, -4, 0]} rotation-x={-Math.PI / 2} scale={[20, 20, 1]} />
           {under && <Lightformer form="rect" intensity={1} color="#dde8f5" position={[0, 2, 10]} scale={[16, 10, 1]} />}
         </Environment>
-        {children}
+        <KitThemeContext.Provider value={theme}>{children}</KitThemeContext.Provider>
         <EffectComposer multisampling={4} frameBufferType={THREE.HalfFloatType}>
           {ao > 0 ? <N8AO aoRadius={0.6} distanceFalloff={0.8} intensity={2.4 * ao} quality={fast ? "medium" : "high"} halfRes={fast} color="#1a120a" /> : <></>}
           {focus ? <DepthOfField target={focus} focalLength={0.02} bokehScale={bokeh} height={720} /> : <></>}

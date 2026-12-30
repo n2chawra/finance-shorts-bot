@@ -4,7 +4,8 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { cue, glowTexture, norm3, TECH, type V3 } from "./core";
+import { useKitTheme } from "../design/channelTheme";
+import { cue, glowTexture, norm3, type V3 } from "./core";
 import { glow } from "./Proc";
 
 // ---------------------------------------------------------------------- Pointer3D
@@ -20,7 +21,9 @@ export type Pointer3DProps = {
   color?: string;
 };
 
-export const Pointer3D: React.FC<Pointer3DProps> = ({ at, from = [0, 1, 0], size = 0.5, start = 0, end, color = TECH.amber }) => {
+export const Pointer3D: React.FC<Pointer3DProps> = ({ at, from = [0, 1, 0], size = 0.5, start = 0, end, color: ownColor }) => {
+  const { highlight } = useKitTheme();
+  const color = ownColor ?? highlight;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const inn = cue(frame, start, 12, Easing.out(Easing.back(2)));
@@ -58,7 +61,9 @@ export type HighlightProps = {
 };
 
 /** Makes everything inside glow (emissive) in `color` between start and end, pulsing gently. */
-export const Highlight: React.FC<HighlightProps> = ({ children, start, end, color = TECH.amber, strength = 1.4 }) => {
+export const Highlight: React.FC<HighlightProps> = ({ children, start, end, color: ownColor, strength = 1.4 }) => {
+  const { highlight } = useKitTheme();
+  const color = ownColor ?? highlight;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ref = useRef<THREE.Group>(null);
@@ -106,7 +111,9 @@ export type ScanDomeProps = {
   rings?: boolean;
 };
 
-export const ScanDome: React.FC<ScanDomeProps> = ({ at, radius, start, end, color = TECH.cyan, speed = 0.6, rings = true }) => {
+export const ScanDome: React.FC<ScanDomeProps> = ({ at, radius, start, end, color: ownColor, speed = 0.6, rings = true }) => {
+  const { accent } = useKitTheme();
+  const color = ownColor ?? accent;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const grow = cue(frame, start, 18, Easing.out(Easing.cubic));

@@ -12,6 +12,7 @@
 import { Line } from "@react-three/drei";
 import type { ThreeElements } from "@react-three/fiber";
 import React, { useMemo } from "react";
+import { useKitTheme } from "../design/channelTheme";
 import * as THREE from "three";
 import type { V3 } from "./core";
 import { mat } from "./Proc";
@@ -147,7 +148,9 @@ export function lineU(line: V2[], x: number): number {
 /** A polyline that draws on with `k` (0..1); `dashed` + `flow` make dashes travel along it. */
 export const GlowLine: React.FC<{
   points: V3[]; color?: string; width?: number; k?: number; opacity?: number; dashed?: boolean; dash?: number; gap?: number; flow?: number;
-}> = ({ points, color = "#38e1ff", width = 3, k = 1, opacity = 1, dashed = false, dash = 0.25, gap = 0.18, flow = 0 }) => {
+}> = ({ points, color: ownColor, width = 3, k = 1, opacity = 1, dashed = false, dash = 0.25, gap = 0.18, flow = 0 }) => {
+  const { accent } = useKitTheme();
+  const color = ownColor ?? accent;
   const n = Math.max(2, Math.round(points.length * Math.min(1, Math.max(0, k))));
   const pts = points.slice(0, n);
   if (k <= 0.001 || opacity <= 0.001 || pts.length < 2) return null;

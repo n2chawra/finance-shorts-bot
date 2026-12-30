@@ -12,6 +12,7 @@
 import React from "react";
 import type { Timeline } from "../contract/timeline";
 import { FONT } from "../design/fonts";
+import { useKitTheme } from "../design/channelTheme";
 import { LONG_CAPTION_TOP } from "./captionZone";
 import { ChunkCaptions, chunkTokens, type ChunkToken } from "./chunkCaptions";
 
@@ -82,6 +83,7 @@ export const hookLit = (id: string): boolean => {
 const docChunks = new WeakMap<Token[][], ChunkToken[][]>();
 
 export const Captions: React.FC<{ tl: Timeline; frame: number; groups: Token[][]; scene: string }> = ({ tl, frame, groups, scene }) => {
+  const own = useKitTheme().captions;   // a channel's own caption face and colours (design/channelTheme.ts)
   const t = frame / tl.fps;
   // the group on screen: from its first word until the next group starts (or shortly after its last word)
   let i = groups.findIndex((g, k) => t >= g[0]!.s && t < Math.min(groups[k + 1]?.[0]!.s ?? Infinity, g[g.length - 1]!.e + 0.45));
@@ -113,19 +115,19 @@ export const Captions: React.FC<{ tl: Timeline; frame: number; groups: Token[][]
   if (scene === "directed" || scene === "doc") {
     // directed shots (owner, 2026-11-13, the Netflix remake): big white words with an ink edge, no box,
     // figures in yellow, the words still to come dimmed; the picture behind stays visible around them
-    const big = v ? 76 : 52;
+    const big = own ? (v ? own.size : Math.round(own.size * 0.68)) : v ? 76 : 52;
     const lit = v && i === 0 && hookLit(tl.id);
     return (
       <div style={{ position: "absolute", left, ...(v ? { bottom: SHORT_UI_BOTTOM } : { top }), width, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: big, lineHeight: 1.15, textAlign: "center", maxWidth: width, letterSpacing: -0.5,
+        <div style={{ fontFamily: own?.family ?? FONT, fontWeight: own?.weight ?? 800, fontSize: big, lineHeight: own?.lineHeight ?? 1.15, textAlign: "center", maxWidth: width, letterSpacing: own?.letterSpacing ?? -0.5,
           transform: `scale(${0.8 + 0.2 * (1 - (1 - k) ** 3)})`, transformOrigin: "50% 100%", color: "#fff",
-          WebkitTextStroke: `${v ? 3 : 2}px #1d1a2b`, paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(29,26,43,0.85), 0 10px 24px rgba(0,0,0,0.35)",
+          WebkitTextStroke: `${own ? (v ? 8 : 5) : v ? 3 : 2}px ${own?.edge ?? "#1d1a2b"}`, paintOrder: "stroke fill", textShadow: own?.shadow ?? "0 6px 0 rgba(29,26,43,0.85), 0 10px 24px rgba(0,0,0,0.35)",
           // a doc beat often puts a bright page (a filing) under the words: a dark band keeps them readable (QA, 2026-11-19)
           ...(scene === "doc" ? { background: "rgba(10,10,12,0.72)", padding: "4px 22px 8px", borderRadius: 12 } : {}) }}>
           {g.map((w, j) => {
             const fig = figures.has(w.t.replace(/[.,!?;:]+$/, ""));
             const said = lit || t >= w.s - 0.05;
-            return <span key={j} style={{ color: fig ? "#ffd23f" : "#ffffff", opacity: said || fig ? 1 : 0.4 }}>{w.t}{j < g.length - 1 ? " " : ""}</span>;
+            return <span key={j} style={{ color: fig ? own?.figure ?? "#ffd23f" : "#ffffff", opacity: said || fig ? 1 : 0.4 }}>{w.t}{j < g.length - 1 ? " " : ""}</span>;
           })}
         </div>
       </div>

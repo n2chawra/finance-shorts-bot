@@ -13,6 +13,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import * as THREE from "three";
+import { useKitTheme } from "../design/channelTheme";
 import { FONT } from "../design/fonts";
 import { countText } from "../flat/kit";
 import { clampShift, cue, TECH, useFontReady, type V3 } from "./core";
@@ -87,16 +88,21 @@ export type FigLabel3DProps = {
 };
 
 export const FigLabel3D: React.FC<FigLabel3DProps> = ({
-  fig, caption, at, start = 0, count = 18, end, face = "camera", px = 120, height = 0.5, color = TECH.amber, plate = true,
+  fig, caption, at, start = 0, count = 18, end, face = "camera", px = 120, height = 0.5, color: ownColor, plate = true,
 }) => {
+  const theme = useKitTheme();
+  const color = ownColor ?? theme.highlight;
+  // a themed plate keeps its figure in the plate's ink; the beat's colour paints the bar (design/channelTheme.ts)
+  const figInk = plate ? theme.label.figure ?? color : color;
+  const capInk = plate ? theme.label.ink : TECH.white;
   const frame = useCurrentFrame();
   const k = count > 0 ? cue(frame, start, count, Easing.out(Easing.cubic)) : frame >= start ? 1 : 0;
   const shown = countText(fig, k);
   const big = 120, small = 46;
-  const lines: Line_[] = [{ text: shown, px: big, weight: 800, color }];
-  const finalLines: Line_[] = [{ text: fig, px: big, weight: 800, color }];
-  if (caption) { lines.push({ text: caption, px: small, weight: 600, color: TECH.white }); finalLines.push({ text: caption, px: small, weight: 600, color: TECH.white }); }
-  const { tex, aspect, h: plateH } = usePlate(lines, finalLines, 26, plate ? "rgba(8,11,22,0.78)" : null, null);
+  const lines: Line_[] = [{ text: shown, px: big, weight: 800, color: figInk }];
+  const finalLines: Line_[] = [{ text: fig, px: big, weight: 800, color: figInk }];
+  if (caption) { lines.push({ text: caption, px: small, weight: 600, color: capInk }); finalLines.push({ text: caption, px: small, weight: 600, color: capInk }); }
+  const { tex, aspect, h: plateH } = usePlate(lines, finalLines, 26, plate ? theme.label.figurePlate : null, plate && theme.label.figureBar ? color : null);
   const pop = cue(frame, start, 8, Easing.out(Easing.back(1.6)));
   const out = end === undefined ? 0 : cue(frame, end - 8, 8);
   const alpha = Math.min(1, pop * 1.4) * (1 - out);
@@ -175,7 +181,7 @@ export const Bracket3D: React.FC<Bracket3DProps> = ({ from, to, side = [0, 1, 0]
       {p > 0.98 && <Line points={pts(b)} color={color} lineWidth={3} transparent opacity={op} depthTest={false} renderOrder={20} />}
       {fig && (
         <FigLabel3D fig={fig} caption={caption} at={[mid.x - sideV.x * 2.5, mid.y - sideV.y * 2.5, mid.z - sideV.z * 2.5]} start={start + 8} count={14} end={end}
-          px={px} color={TECH.amber} />
+          px={px} />
       )}
     </group>
   );
@@ -210,6 +216,7 @@ export const LowerThird: React.FC<{ fig: string; label: string; source?: string;
 
 /** The Shorts figure pill: top centre, below the safe zone's top. */
 export const TopPill: React.FC<{ text: string; fig?: string; at: number; hold?: number }> = ({ text, fig, at, hold = 90 }) => {
+  const theme = useKitTheme();
   const frame = useCurrentFrame();
   const k = rise(frame, at, 10);
   const out = rise(frame, at + hold, 10);
@@ -217,9 +224,9 @@ export const TopPill: React.FC<{ text: string; fig?: string; at: number; hold?: 
   if (o <= 0) return null;
   return (
     <AbsoluteFill style={{ pointerEvents: "none", alignItems: "center" }}>
-      <div style={{ marginTop: 200, opacity: o, transform: `scale(${0.85 + 0.15 * k})`, padding: "18px 38px", borderRadius: 999, background: "rgba(8,11,22,0.82)",
-        border: `3px solid ${TECH.amber}`, fontFamily: FONT, fontSize: 52, fontWeight: 700, color: TECH.white, whiteSpace: "nowrap" }}>
-        {text}{fig ? <span style={{ color: TECH.amber, marginLeft: 16 }}>{countText(fig, rise(frame, at, 16))}</span> : null}
+      <div style={{ marginTop: 200, opacity: o, transform: `scale(${0.85 + 0.15 * k})`, padding: "18px 38px", borderRadius: 999, background: theme.label.pill,
+        border: `3px solid ${theme.highlight}`, fontFamily: FONT, fontSize: 52, fontWeight: 700, color: theme.label.ink, whiteSpace: "nowrap" }}>
+        {text}{fig ? <span style={{ color: theme.label.figure ?? theme.highlight, marginLeft: 16 }}>{countText(fig, rise(frame, at, 16))}</span> : null}
       </div>
     </AbsoluteFill>
   );

@@ -33,3 +33,14 @@ def test_old_videos_and_the_channels_own_history_dont_count(tmp_path):
 def test_one_channel_has_nothing_to_compare(tmp_path):
     history(tmp_path, "first-channel", [{"id": "v-1", "created_at": "2026-11-19T04:00:00+05:30", "title": "x"}])
     assert crosschannel.recent_elsewhere(tmp_path, "first-channel", NOW) == []
+
+
+def test_an_independent_channel_is_compared_with_nobody_both_ways(tmp_path):
+    entry = {"id": "v-20261118-01", "created_at": "2026-11-18T04:00:00+05:30", "title": "Why the Blackbird leaked fuel on the runway"}
+    history(tmp_path, "tech", [entry])
+    history(tmp_path, "planes", [entry])
+    plan = {"title": "Why the Blackbird leaked fuel on the runway"}
+    assert crosschannel.problems(plan, tmp_path, "planes", NOW) and crosschannel.problems(plan, tmp_path, "tech", NOW)
+    (tmp_path / "channels" / "planes" / "channel.json").write_text(json.dumps({"independent": True}), encoding="utf-8")
+    assert crosschannel.problems(plan, tmp_path, "planes", NOW) == []
+    assert crosschannel.problems(plan, tmp_path, "tech", NOW) == []

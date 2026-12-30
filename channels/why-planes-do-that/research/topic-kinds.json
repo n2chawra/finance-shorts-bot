@@ -1,0 +1,82 @@
+{
+ "note": "What a topic really is, across formats (generator/reeljudge.py; agents/reel_reviewer.md). kinds: written by the research run. assign: feed id -> kind. reviews: feed id -> the nightly reviewer's score.",
+ "kinds": [
+  {
+   "id": "fighter_move",
+   "name": "A fighter jet's strange move",
+   "what": "A famous jet whose whole shape or path changes in the air"
+  },
+  {
+   "id": "spy_plane",
+   "name": "Spy plane oddity",
+   "what": "A legendary secret aircraft doing something that looks like a fault"
+  },
+  {
+   "id": "carrier_ops",
+   "name": "Landing on a ship",
+   "what": "A jet, a moving deck and no room to be wrong"
+  },
+  {
+   "id": "escape_rescue",
+   "name": "Someone gets out alive",
+   "what": "A pilot or crew in danger and the thing that saves them"
+  },
+  {
+   "id": "legend_ww2",
+   "name": "World War II legend",
+   "what": "A warbird people's grandfathers knew, and its odd shape or feat"
+  },
+  {
+   "id": "experimental",
+   "name": "The plane that shouldn't exist",
+   "what": "A test aircraft that looks wrong and flew"
+  },
+  {
+   "id": "helicopter",
+   "name": "Helicopter trick",
+   "what": "Rotors doing something that looks impossible"
+  },
+  {
+   "id": "airliner_secret",
+   "name": "The airliner you've flown on",
+   "what": "A passenger jet's odd part or its worst day, seen from outside"
+  },
+  {
+   "id": "giant_lifter",
+   "name": "The giant that carries the impossible",
+   "what": "A huge cargo aircraft that opens, kneels or carries another craft"
+  },
+  {
+   "id": "water_bomber",
+   "name": "Fire and rescue flying",
+   "what": "An aircraft that works low over fire or water"
+  }
+ ],
+ "assign": {
+  "2026-12-30-sr71-leaks-fuel": "spy_plane",
+  "2026-12-30-u2-chase-car-landing": "spy_plane",
+  "2026-12-30-f14-wings-sweep": "fighter_move",
+  "2026-12-30-f22-stops-in-the-sky": "fighter_move",
+  "2026-12-30-carrier-landing-full-power": "carrier_ops",
+  "2026-12-30-c130-lands-on-carrier": "carrier_ops",
+  "2026-12-30-thunderbird-ejection-seat": "escape_rescue",
+  "2026-12-30-fulton-skyhook": "escape_rescue",
+  "2026-12-30-cornfield-bomber-landed-itself": "escape_rescue",
+  "2026-12-30-corsair-bent-wings": "legend_ww2",
+  "2026-12-30-doolittle-b25-off-a-ship": "legend_ww2",
+  "2026-12-30-x29-backwards-wings": "experimental",
+  "2026-12-30-xf85-goblin": "experimental",
+  "2026-12-30-helicopter-engine-quits-autorotation": "helicopter",
+  "2026-12-30-chinook-two-rotors-overlap": "helicopter",
+  "2026-12-30-skycrane-helicopter-missing-body": "helicopter",
+  "2026-12-30-super-scooper-drinks-lake-12-seconds": "water_bomber",
+  "2026-12-30-c5-galaxy-kneels-opens-nose": "giant_lifter",
+  "2026-12-30-747-carries-space-shuttle": "giant_lifter",
+  "2026-12-30-super-guppy-face-swings-open": "giant_lifter",
+  "2026-12-30-gimli-glider-767-flew-sideways": "airliner_secret",
+  "2026-12-30-747-brakes-glow-rejected-takeoff": "airliner_secret",
+  "2026-12-30-787-wings-bend-25-feet": "airliner_secret",
+  "2026-12-30-concorde-nose-drops": "airliner_secret"
+ },
+ "reviews": {}
+}

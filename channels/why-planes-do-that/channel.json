@@ -1,0 +1,97 @@
+{
+ "name": "Why Planes Do That",
+ "language": "en-us",
+ "voices": {
+  "shortsNarrator": "am_puck",
+  "longNarrators": [
+   "am_puck"
+  ],
+  "_why": "a warm, quick US voice; no active channel's Shorts use it (How Tech Works am_michael, How Your House Works am_fenrir)"
+ },
+ "currency": "USD",
+ "currencies": [
+  "USD"
+ ],
+ "numbers": "simple",
+ "disclaimer": "Animations are simplified illustrations, not exact to scale.",
+ "stories": "true",
+ "look": {
+  "cast": "none",
+  "palettes": null,
+  "engine": "three",
+  "kits": [
+   "three"
+  ],
+  "kit": "remotion/src/three/daylight/README.md",
+  "style": "3D aircraft in real outdoor light: golden hour, bright high-altitude sky, open sea, a flight deck at dusk, a hangar open to daylight; sky blue, white and navy #0c2f55 with one warm orange accent #ff7a1a; the skin turns to glass in the sky or the hangar to show the one cause; never a dark studio, a mirror or grid floor, or cyan and amber glow",
+  "reference": "channels/why-planes-do-that/style-study/2026-12-30-look.md",
+  "_theme": "caption face and colours, label and figure plates, accent and the 3D stage's defaults: remotion/src/design/channelTheme.ts THEMES, found from the corner logo's path"
+ },
+ "uploadCategory": "28",
+ "note": "Facebook-only channel (owner, 2026-12-30), two Shorts a day. Shares the 3D kit with How Tech Works and nothing on screen or in sound. Standard animator rule (7.5, at most 6 rounds). generator/pack.py reads this.",
+ "independent": true,
+ "_independent": "owner, 2026-12-30: run like someone else's Page; topics are compared with no other channel's, both ways (generator/crosschannel.py)",
+ "voiceSpeed": {
+  "_why": "How Tech Works' learned pace: the owner asked for 1.3x there on 2026-12-16, about 213 words a minute",
+  "short": 1.3
+ },
+ "length": {
+  "_why": "owner 2026-12-30: 45 to 60 s, as How Tech Works and How Your House Works",
+  "short": [
+   45,
+   60
+  ]
+ },
+ "motion": {
+  "_why": "copied from How Tech Works: viewers leave on still frames",
+  "maxGapSec": 1.8
+ },
+ "sound": {
+  "_why": "bright, airy, major-key beds (explorer: mallets and a soft shaker; atlas: plucked strings and a mallet answer), against How Tech Works' dark circuit and datahall. bedLevel 0.32 and duck 0.93 are the levels these two beds were measured at on the earlier maps channel: 26.7-31.1 dB under the voice. Not measured with this narrator yet. cinematic is left out: the owner called it dull (2026-10-31) and How Your House Works uses it. Effects: rush for jets and wind, subboom for an engine or a deck hit, creak and rivet for metal, chime for things that appear; no pop or glass, which are How Tech Works'. 10 a minute, not 12: rush is loud (How Your House Works, which has it, sits 10.8-12.8 dB under the voice; the render refuses under 10)",
+  "genres": [
+   "explorer",
+   "atlas"
+  ],
+  "bedLevel": 0.32,
+  "duck": 0.93,
+  "sfx": [
+   "whoosh",
+   "rush",
+   "swell",
+   "subboom",
+   "thud",
+   "rivet",
+   "creak",
+   "chime",
+   "tick"
+  ],
+  "transitionSfx": "whoosh",
+  "sfxPerMinute": {
+   "short": 10
+  },
+  "preRevealDrop": {
+   "db": -20,
+   "sec": 2.0,
+   "shortSec": 0.4
+  }
+ },
+ "topics": {
+  "reelJudge": true,
+  "note": "Topic fit learns from this Page's own Reels only. Facets use the tech vocabulary: visible = the payoff moves on screen; users = who has flown on it or seen it fly; scale = vehicle for one aircraft, megastructure for a carrier; odd = frame 0 looks wrong; legend = the aircraft people tell stories about.",
+  "facets": "tech",
+  "shownOnly": true,
+  "reach": true,
+  "demand": "gate",
+  "categoryWeight": 0.6,
+  "requireFacets": true,
+  "likes": true
+ },
+ "firstTenSince": "20261230",
+ "firstTenAnswerFrom": 1,
+ "firstTenNoQuestion": true,
+ "_firstTenSince": "First-ten-seconds gate from the first video, set as on How Tech Works and How Your House Works: statement hooks held 75% from 4 to 10 s against 64% for Why/How questions.",
+ "cadence": {
+  "videoEveryRun": true,
+  "_why": "owner 2026-12-30: two Shorts a day, and every run makes its full number"
+ }
+}

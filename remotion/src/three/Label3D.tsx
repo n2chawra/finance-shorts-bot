@@ -6,8 +6,9 @@ import { useFrame, useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
+import { useKitTheme } from "../design/channelTheme";
 import { FONT } from "../design/fonts";
-import { add3, clampShift, cue, glowTexture, lerp3, TECH, useFontReady, type V3 } from "./core";
+import { add3, clampShift, cue, glowTexture, lerp3, useFontReady, type V3 } from "./core";
 
 export type Label3DProps = {
   /** the point on the model */
@@ -42,7 +43,9 @@ function measure(text: string, sub: string | undefined, fontPx: number) {
   return { w, h };
 }
 
-export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], text, sub, start = 0, end, color = TECH.cyan, px = 46, align = "left", dot = 0.12 }) => {
+export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], text, sub, start = 0, end, color: ownColor, px = 46, align = "left", dot = 0.12 }) => {
+  const theme = useKitTheme();
+  const color = ownColor ?? theme.accent;
   const frame = useCurrentFrame();
   const r700 = useFontReady(700), r500 = useFontReady(500);
   // measure only once both weights are in, or the plate is sized for a fallback font and clips
@@ -74,7 +77,7 @@ export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], te
     g.clearRect(0, 0, canvas.width, canvas.height);
     const boxW = pText > 0 ? canvas.width * (0.3 + 0.7 * Math.min(1, pText * 2.5)) : 0;
     if (boxW > 0) {
-      g.fillStyle = "rgba(8,11,22,0.86)";
+      g.fillStyle = theme.label.plate;
       g.beginPath();
       g.roundRect(0, 0, boxW, canvas.height, 22);
       g.fill();
@@ -82,16 +85,16 @@ export const Label3D: React.FC<Label3DProps> = ({ at, offset = [0.6, 0.6, 0], te
       g.fillRect(0, 14, 10, canvas.height - 28);
     }
     g.textBaseline = "top";
-    g.fillStyle = TECH.white;
+    g.fillStyle = theme.label.ink;
     g.font = `700 ${fontPx}px ${FONT}`;
     g.fillText(text.slice(0, Math.min(shown, text.length)), PAD + 14, PAD * 0.75);
     if (sub && shown > text.length) {
-      g.fillStyle = color;
+      g.fillStyle = theme.label.sub ?? color;
       g.font = `500 ${fontPx * 0.62}px ${FONT}`;
       g.fillText(sub.slice(0, shown - text.length), PAD + 14, PAD * 0.75 + fontPx * 1.2);
     }
     tex.needsUpdate = true;
-  }, [ready, shown, pText, canvas, tex, color, text, sub, fontPx]);
+  }, [ready, shown, pText, canvas, tex, color, text, sub, fontPx, theme]);
 
   // keep a fixed size on screen: world height = px / H × visible height at this distance
   const holder = useRef<THREE.Group>(null);

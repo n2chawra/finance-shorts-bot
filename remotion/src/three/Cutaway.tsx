@@ -5,7 +5,8 @@ import { useFrame } from "@react-three/fiber";
 import React, { useMemo, useRef } from "react";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
-import { cue, norm3, TECH, type V3 } from "./core";
+import { useKitTheme } from "../design/channelTheme";
+import { cue, norm3, type V3 } from "./core";
 
 export type CutawayProps = {
   children: React.ReactNode;
@@ -45,7 +46,9 @@ function patch(m: THREE.Material, plane: THREE.Plane, cap: THREE.Color): void {
   m.needsUpdate = true;
 }
 
-export const Cutaway: React.FC<CutawayProps> = ({ children, normal = [-1, 0, 0], from, to, start, dur = 30, cap = "#ff9a3c", sheet = 0, sheetColor = TECH.cyan }) => {
+export const Cutaway: React.FC<CutawayProps> = ({ children, normal = [-1, 0, 0], from, to, start, dur = 30, cap = "#ff9a3c", sheet = 0, sheetColor: ownSheet }) => {
+  const { accent } = useKitTheme();
+  const sheetColor = ownSheet ?? accent;
   const frame = useCurrentFrame();
   const d = from + (to - from) * cue(frame, start, dur);
   const n = norm3(normal);

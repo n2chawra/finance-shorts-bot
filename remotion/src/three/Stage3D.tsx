@@ -9,6 +9,7 @@ import { ThreeCanvas } from "@remotion/three";
 import React, { useLayoutEffect, useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { KitThemeContext, useKitTheme } from "../design/channelTheme";
 import { TECH, type V3 } from "./core";
 import type { GradeSpec } from "./grade";
 import { pcssRadius } from "./pcss";
@@ -124,21 +125,24 @@ const Exposure: React.FC<{ value: number; mode: "agx" | "aces" }> = ({ value, mo
 export const Stage3D: React.FC<Stage3DProps> = (props) => {
   const thumb = props.look === "thumb";
   const T = thumb ? THUMB_LOOK : null;
+  const theme = useKitTheme();
+  // a channel with its own stage (design/channelTheme.ts) never falls back to the dark studio: sky, warm rim, no mirror
+  const own = thumb ? null : theme.stage;
   const {
-    children, width, height, backdrop = T ? T.backdrop : "dark", camera, light = 1, keyFrom = T ? [-3.2, 4.2, 4.2] : [4, 7, 5],
-    rim = T ? T.rim : TECH.cyan, floor = T ? T.floor : true, shadowBox = 6, post = true, bloom = T ? T.bloom : 0.8, dof = T ? T.dof : LOOK_DEFAULTS.dof,
+    children, width, height, backdrop = T ? T.backdrop : own ? own.sky : "dark", camera, light = 1, keyFrom = T ? [-3.2, 4.2, 4.2] : [4, 7, 5],
+    rim = T ? T.rim : own ? own.rim : TECH.cyan, floor = T ? T.floor : !own, shadowBox = 6, post = true, bloom = T ? T.bloom : 0.8, dof = T ? T.dof : LOOK_DEFAULTS.dof,
     blur = T ? T.blur : 1, vignette = T ? T.vignette : 0.45, fog, overlay, threshold = T ? T.threshold : 0.85, warm = THUMB_LOOK.warm,
     quality = "high", ao = LOOK_DEFAULTS.ao, softShadows = 25, contactShadows = 0.55, envResolution = 512, toneMap = "agx",
-    exposure = EXPOSURE[toneMap], grade, chroma = LOOK_DEFAULTS.chroma, grain = LOOK_DEFAULTS.grain, shafts,
+    exposure = EXPOSURE[toneMap], grade = own?.grade, chroma = LOOK_DEFAULTS.chroma, grain = LOOK_DEFAULTS.grain, shafts,
   } = props;
   const fast = quality === "fast";
   const cfg = useVideoConfig();
   const stageFrame = useCurrentFrame();
   const w = width ?? cfg.width;
   const h = height ?? cfg.height;
-  const bd = typeof backdrop === "string" ? BACKDROPS[backdrop] : { glow: "rgba(255,255,255,0.08)", ...backdrop };
+  const bd = typeof backdrop === "string" ? (own && backdrop !== "light" ? own[backdrop] : BACKDROPS[backdrop]) : { glow: "rgba(255,255,255,0.08)", ...backdrop };
   const fl = floor === false ? null
-    : { y: 0, size: 80, opacity: backdrop === "light" ? 0.22 : 0.45, reflect: floor === "reflect", grid: floor === "reflect", color: "#0b0e14",
+    : { y: 0, size: 80, opacity: backdrop === "light" ? 0.22 : 0.45, reflect: !own && floor === "reflect", grid: !own && floor === "reflect", color: own ? own.floor : "#0b0e14",
       ...(typeof floor === "object" ? floor : {}) };
   const contact = fl && !fast && contactShadows > 0 ? contactShadows : 0;
   // the contact pass darkens the ground right under each object; the key's shadow map then only has to
@@ -158,6 +162,7 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
           gl.toneMappingExposure = exposure;
         }}
       >
+        <KitThemeContext.Provider value={theme}>
         <StageStoreProvider store={store} frame={stageFrame}>
           <Exposure value={exposure} mode={toneMap} />
           <SceneSetup bg={bg} fog={fog} bgColor={bd.bottom} />
@@ -221,6 +226,7 @@ export const Stage3D: React.FC<Stage3DProps> = (props) => {
           {post && <Post store={store} bloom={bloom} threshold={threshold} dof={dof} blur={blur} vignette={vignette} quality={quality} ao={ao}
             toneMap={toneMap} grade={grade} chroma={chroma} grain={grain} shafts={shafts} />}
         </StageStoreProvider>
+        </KitThemeContext.Provider>
       </ThreeCanvas>
       {!post && vignette > 0 && (
         <AbsoluteFill style={{ pointerEvents: "none", background: `radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,${vignette}) 100%)` }} />
