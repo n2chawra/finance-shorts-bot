@@ -247,8 +247,10 @@ const Seg: React.FC<{ a: V3; b: V3; r: number; m: THREE.Material }> = ({ a, b, r
 
 /** a seated pilot (hips at the origin, facing +x): olive flight suit, white helmet with a dark visor, oxygen mask,
  * gloves; `pull` 0..1 brings both hands down to the handle between the knees and pulls it up; `hang` 0..1 straightens
- * the legs (hanging under a chute) and lifts the arms to the risers */
-export const Pilot: React.FC<{ pull?: number; hang?: number }> = ({ pull = 0, hang = 0 }) => {
+ * the legs (hanging under a chute) and lifts the arms to the risers; `detail` (off by default) adds the kit a real
+ * fast-jet pilot wears over the suit: a survival vest with pockets, a neck, an oxygen hose from the mask to the
+ * chest, thigh pockets and knee boards, the helmet's visor guard and a dark G-suit */
+export const Pilot: React.FC<{ pull?: number; hang?: number; detail?: boolean }> = ({ pull = 0, hang = 0, detail = false }) => {
   const suit = mat("suit", "#5f6a45", 0.9);
   const glove = mat("glove", "#2a2622", 0.7);
   const helmet = mat("helmet", "#eef0ee", 0.35, 0.05);
@@ -286,12 +288,34 @@ export const Pilot: React.FC<{ pull?: number; hang?: number }> = ({ pull = 0, ha
       ))}
       {/* harness straps */}
       <mesh position={[0.08, 0.35, 0]} rotation-z={0.15} material={mat("strap", "#2f3a52", 0.8)}><boxGeometry args={[0.03, 0.55, 0.42]} /></mesh>
+      {detail && (
+        <group>
+          {/* survival vest over the chest, two pockets and a light on it */}
+          <RoundedBox args={[0.2, 0.36, 0.44]} radius={0.05} position={[0.03, 0.42, 0]} rotation-z={0.12} castShadow material={mat("vest", "#3e4632", 0.85)} />
+          {[0.11, -0.11].map((z) => <RoundedBox key={z} args={[0.05, 0.11, 0.12]} radius={0.02} position={[0.14, 0.36, z]} rotation-z={0.12} material={mat("vpock", "#353c2b", 0.85)} />)}
+          <mesh position={[0.15, 0.52, 0.14]} material={mat("vlight", "#c9a43a", 0.5)}><boxGeometry args={[0.03, 0.04, 0.05]} /></mesh>
+          {/* the neck under the helmet */}
+          <Seg a={[-0.1, 0.66, 0]} b={[-0.09, 0.8, 0]} r={0.075} m={suit} />
+          {/* oxygen hose from the mask down to the chest connector */}
+          <Seg a={[0.16, 0.8, 0.02]} b={[0.17, 0.62, 0.08]} r={0.022} m={mat("hose", "#2b2d2f", 0.6)} />
+          <Seg a={[0.17, 0.62, 0.08]} b={[0.12, 0.48, 0.16]} r={0.022} m={mat("hose", "#2b2d2f", 0.6)} />
+          {/* G-suit over the legs, thigh pockets, a knee board on the right thigh */}
+          {[1, -1].map((s) => (
+            <group key={`g${s}`}>
+              <Seg a={[0.06, 0.02, s * 0.12]} b={[knee[0] * 0.8, knee[1] * 0.8, s * 0.13]} r={0.1} m={mat("gsuit", "#4b5338", 0.9)} />
+              <RoundedBox args={[0.14, 0.08, 0.06]} radius={0.02} position={[knee[0] * 0.5, knee[1] * 0.5 + 0.08, s * 0.2]} material={mat("tpock", "#3d442e", 0.85)} />
+            </group>
+          ))}
+          <mesh position={[knee[0] * 0.55, knee[1] * 0.55 + 0.1, 0.13]} rotation-z={Math.atan2(knee[1], knee[0])} material={mat("kboard", "#d8d4c6", 0.7)}><boxGeometry args={[0.16, 0.01, 0.11]} /></mesh>
+        </group>
+      )}
       {/* head */}
       <group position={[-0.08, 0.92, 0]}>
         <mesh castShadow material={helmet}><sphereGeometry args={[0.16, 24, 18]} /></mesh>
         <mesh position={[0.005, -0.005, 0]} material={visor}><sphereGeometry args={[0.165, 24, 14, Math.PI / 2, Math.PI, 0.78, 0.82]} /></mesh>
         <mesh position={[0.04, 0.09, 0]} rotation-z={-0.35} material={mat("vcover", "#d9dcd6", 0.4)}><boxGeometry args={[0.1, 0.03, 0.26]} /></mesh>
         <mesh position={[0.14, -0.1, 0]} rotation-z={-1.2} material={mat("mask", "#4a5048", 0.7)}><coneGeometry args={[0.06, 0.12, 12]} /></mesh>
+        {detail && <mesh position={[-0.02, 0.12, 0]} rotation-z={-0.2} material={mat("hstripe", "#c9a43a", 0.5)}><boxGeometry args={[0.2, 0.025, 0.05]} /></mesh>}
       </group>
     </group>
   );
@@ -300,8 +324,9 @@ export const Pilot: React.FC<{ pull?: number; hang?: number }> = ({ pull = 0, ha
 /** the ejection seat in its own frame (the pan's front edge at +x, the pan at y = 0): pan, back, head box, two
  * guide rollers, a yellow-and-black firing handle at the pan's front (`pull` lifts it), the catapult gun tube behind
  * (`gun` flashes its base), a rocket pack under the pan (`rocket` 0..1 burns its nozzles downward), and an optional
- * pilot (`pilot`) */
-export const EjectSeat: React.FC<{ pull?: number; gun?: number; rocket?: number; pilot?: boolean; hang?: number; f: number }> = ({ pull = 0, gun = 0, rocket = 0, pilot = true, hang = 0, f }) => {
+ * pilot (`pilot`); `detail` (off by default) adds a real seat's parts: side beams up the back, the bucket's side walls,
+ * the drogue gun on the head box, a yellow-and-black head-box band and the leg-restraint lines at the pan's front */
+export const EjectSeat: React.FC<{ pull?: number; gun?: number; rocket?: number; pilot?: boolean; hang?: number; f: number; detail?: boolean }> = ({ pull = 0, gun = 0, rocket = 0, pilot = true, hang = 0, f, detail = false }) => {
   const frame = mat("sframe", "#3a3f3a", 0.5, 0.5);
   const cush = mat("scush", "#2b3329", 0.9);
   const yb = useMemo(() => canvasTex("ej-yb", 64, 64, (g) => {
@@ -334,7 +359,20 @@ export const EjectSeat: React.FC<{ pull?: number; gun?: number; rocket?: number;
         </group>
       ))}
       {rocket > 0.02 && <pointLight position={[0, -0.5, 0.3]} intensity={20 * rocket} distance={6} color="#ffb060" />}
-      {pilot && <group position={[0, 0.18, 0]}><Pilot pull={pull} hang={hang} /></group>}
+      {detail && (
+        <group>
+          {/* the two side beams up the back, carrying the rollers */}
+          {[0.3, -0.3].map((z) => <mesh key={`sb${z}`} position={[-0.31, 0.68, z]} castShadow material={mat("sbeam", "#2c302c", 0.45, 0.6)}><boxGeometry args={[0.09, 1.36, 0.035]} /></mesh>)}
+          {/* the bucket's side walls */}
+          {[0.3, -0.3].map((z) => <RoundedBox key={`sw${z}`} args={[0.58, 0.2, 0.03]} radius={0.01} position={[0.06, 0.1, z]} castShadow material={frame} />)}
+          {/* the drogue gun on the head box's side, and a yellow-and-black band round the head box */}
+          <mesh position={[-0.3, 1.28, 0.28]} castShadow material={mat("dgun", "#7a7f84", 0.35, 0.8)}><cylinderGeometry args={[0.035, 0.035, 0.36, 12]} /></mesh>
+          <mesh position={[-0.26, 1.42, 0]}><boxGeometry args={[0.27, 0.05, 0.51]} /><meshStandardMaterial map={yb} roughness={0.5} /></mesh>
+          {/* leg-restraint lines from the pan's front */}
+          {[0.12, -0.12].map((z) => <mesh key={`lr${z}`} position={[0.4, -0.04, z]} rotation-z={0.5} material={mat("lline", "#c9c4b4", 0.8)}><cylinderGeometry args={[0.008, 0.008, 0.16, 6]} /></mesh>)}
+        </group>
+      )}
+      {pilot && <group position={[0, 0.18, 0]}><Pilot pull={pull} hang={hang} detail={detail} /></group>}
     </group>
   );
 };
