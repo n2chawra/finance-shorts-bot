@@ -827,7 +827,7 @@ export const SoilBurst: React.FC<{ at: V3; t: number; n?: number; size?: number;
 export type Bite = { a0: number; a1: number; depth: number };
 
 /** The terraced face's profile [radius, height] from the bench outward (metres). */
-export const FACE_PROFILE: [number, number][] = [[83, -0.5], [85.5, 1], [88, 24], [118, 24.6], [122, 47], [152, 47.5], [157, 68], [230, 69]];
+export const FACE_PROFILE: [number, number][] = [[83, -0.5], [85.5, 1], [88, 24], [118, 24.6], [122, 47], [152, 47.5], [157, 68], [230, 69], [700, 74]];
 
 function terraceGeometry(a0: number, a1: number, profile: [number, number][], bite: Bite | null, seg = 140, sub = 5, taper = 0): THREE.BufferGeometry {
   // subdivide the profile
@@ -968,7 +968,7 @@ export const PitFloor: React.FC<Group & { size?: number }> = ({ size = 1400, ...
     pg.computeVertexNormals();
     return pg;
   }, [size]);
-  const back: [number, number][] = useMemo(() => [[150, -0.5], [156, 22], [190, 22.5], [196, 46], [230, 46.5], [236, 70], [300, 71]], []);
+  const back: [number, number][] = useMemo(() => [[150, -0.5], [156, 22], [190, 22.5], [196, 46], [230, 46.5], [236, 70], [300, 71], [700, 74]], []);
   return (
     <group {...g}>
       <mesh geometry={geo} material={mat("clay", "#ffffff", { vertexColors: true, roughness: 1 })} receiveShadow />
