@@ -406,8 +406,9 @@ export const WellGlow: React.FC<{ i: number; k: number; f: number; hit?: number;
   );
 };
 
-/** mud kicked up round `at` (stage units) for 30 frames from `hit` */
-export const MudPuff: React.FC<{ at: V3; f: number; hit: number; s?: number }> = ({ at, f, hit, s = 1 }) => {
+/** mud kicked up round `at` (stage units) for 30 frames from `hit`; `color` the cloud (a lighter silt reads against the
+ * cut face), `opacity` its start, `order` its renderOrder (over the bed's water walls from 6) */
+export const MudPuff: React.FC<{ at: V3; f: number; hit: number; s?: number; color?: string; opacity?: number; order?: number }> = ({ at, f, hit, s = 1, color = "#7a6a55", opacity = 0.6, order = 0 }) => {
   const u = (f - hit) / 30;
   if (u < 0 || u > 1) return null;
   const tex = glowTexture();
@@ -417,8 +418,8 @@ export const MudPuff: React.FC<{ at: V3; f: number; hit: number; s?: number }> =
         const a = (i / 7) * TAU + 0.4;
         const d = s * (0.3 + 1.6 * Math.sqrt(u));
         return (
-          <sprite key={i} position={[Math.cos(a) * d, s * (0.15 + 0.6 * u) * (0.6 + 0.4 * Math.sin(i * 2.1)), Math.sin(a) * d * 0.6 + 0.3]} scale={[s * (0.8 + 1.4 * u), s * (0.6 + 1.0 * u), 1]}>
-            <spriteMaterial map={tex} color="#7a6a55" transparent opacity={0.6 * (1 - u)} depthWrite={false} />
+          <sprite key={i} position={[Math.cos(a) * d, s * (0.15 + 0.6 * u) * (0.6 + 0.4 * Math.sin(i * 2.1)), Math.sin(a) * d * 0.6 + 0.3]} scale={[s * (0.8 + 1.4 * u), s * (0.6 + 1.0 * u), 1]} renderOrder={order}>
+            <spriteMaterial map={tex} color={color} transparent opacity={opacity * (1 - u)} depthWrite={false} />
           </sprite>
         );
       })}
