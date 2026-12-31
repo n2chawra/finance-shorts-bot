@@ -1,17 +1,17 @@
 {
-  "writtenAt": "2026-12-31T18:57:09.446655+00:00",
+  "writtenAt": "2026-12-31T19:57:09.979964+00:00",
   "phase": "explore",
   "bars": {
     "pass": 3000,
     "tookOff": 20000
   },
-  "judged": 0,
+  "judged": 1,
   "passed": 0,
   "tookOff": 0,
-  "typical": 0,
-  "hitRate": null,
+  "typical": 300,
+  "hitRate": 0.0,
   "week": {
-    "judged": 0,
+    "judged": 1,
     "passed": 0,
     "tookOff": 0
   },
@@ -22,17 +22,34 @@
   },
   "reels": [
     {
+      "id": "v-20261231-101",
+      "title": "Too low for a parachute, this Thunderbirds pilot ejected",
+      "feedId": "2026-12-30-thunderbird-ejection-seat",
+      "kind": "escape_rescue",
+      "kindName": "Someone gets out alive",
+      "postedAt": "2026-12-31T17:46:39.207Z",
+      "plays": 0,
+      "avgWatchSec": 0.0,
+      "hold3": null,
+      "hold10": null,
+      "endHold": null,
+      "verdict": "waiting",
+      "stage": null,
+      "cause": null,
+      "predicted": "hit"
+    },
+    {
       "id": "v-20261230-102",
       "title": "A helicopter with a dead engine lands on falling air",
       "feedId": "2026-12-30-helicopter-engine-quits-autorotation",
       "kind": "helicopter",
       "kindName": "Helicopter trick",
       "postedAt": "2026-12-31T01:46:36.297Z",
-      "plays": 128,
-      "avgWatchSec": 10.1,
-      "hold3": 0.976,
-      "hold10": 0.612,
-      "endHold": 0.043,
+      "plays": 211,
+      "avgWatchSec": 12.3,
+      "hold3": 0.975,
+      "hold10": 0.596,
+      "endHold": 0.085,
       "verdict": "waiting",
       "stage": null,
       "cause": null,
@@ -45,33 +62,33 @@
       "kind": "spy_plane",
       "kindName": "Spy plane oddity",
       "postedAt": "2026-12-30T18:31:48.425Z",
-      "plays": 275,
-      "avgWatchSec": 9.3,
-      "hold3": 0.948,
-      "hold10": 0.514,
-      "endHold": 0.056,
-      "verdict": "waiting",
-      "stage": null,
+      "plays": 300,
+      "avgWatchSec": 10.1,
+      "hold3": 0.951,
+      "hold10": 0.537,
+      "endHold": 0.05,
+      "verdict": "stuck",
+      "stage": "24h",
       "cause": null,
       "predicted": "hit"
     }
   ],
   "kinds": [
     {
-      "id": "fighter_move",
-      "name": "A fighter jet's strange move",
-      "status": "new",
-      "judged": 0,
-      "passed": 0,
-      "tookOff": 0,
-      "typical": 0,
-      "best": null,
-      "restUntil": null,
-      "why": "no judged Reel yet"
-    },
-    {
       "id": "spy_plane",
       "name": "Spy plane oddity",
+      "status": "testing",
+      "judged": 1,
+      "passed": 0,
+      "tookOff": 0,
+      "typical": 300,
+      "best": 300,
+      "restUntil": null,
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 300"
+    },
+    {
+      "id": "fighter_move",
+      "name": "A fighter jet's strange move",
       "status": "new",
       "judged": 0,
       "passed": 0,
@@ -254,9 +271,18 @@
       "why": "no judged Reel yet; reviewer 8/10: Impossible-looking first second: an empty cockpit gliding in, its pilot hanging behind under a parachute."
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "at": "2027-01-01",
+      "kind": "spy_plane",
+      "name": "Spy plane oddity",
+      "from": "new",
+      "to": "testing",
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 300"
+    }
+  ],
   "predictions": {
-    "measured": 0,
+    "measured": 1,
     "right": 0
   },
   "reviewer": {
@@ -392,19 +418,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 11,
-        "placeWithout": 20
-      },
-      {
-        "feedId": "2026-12-30-u2-chase-car-landing",
-        "title": "A sports car races down the runway behind the U-2 because its pilot needs help to land",
-        "kindName": "Spy plane oddity",
-        "lane": "new",
-        "score": 7.0,
-        "why": "A sports car racing under a landing spy plane is fast and strange to anyone; same kind as the waiting SR-71 Reel.",
-        "day": "2026-12-31",
-        "relativeOf": null,
-        "place": 12,
-        "placeWithout": 15
+        "placeWithout": 19
       },
       {
         "feedId": "2026-12-30-fulton-skyhook",
@@ -415,8 +429,8 @@
         "why": "A plane flying straight at a man on the ice to snatch him: human and impossible, though frame 0 is the wait before the hit.",
         "day": "2026-12-31",
         "relativeOf": null,
-        "place": 13,
-        "placeWithout": 16
+        "place": 12,
+        "placeWithout": 15
       },
       {
         "feedId": "2026-12-30-747-brakes-glow-rejected-takeoff",
@@ -427,8 +441,8 @@
         "why": "Glowing wheels and rolling smoke with fire trucks told to wait: striking, ties to every passenger's takeoff.",
         "day": "2026-12-31",
         "relativeOf": null,
-        "place": 14,
-        "placeWithout": 17
+        "place": 13,
+        "placeWithout": 16
       },
       {
         "feedId": "2026-12-30-chinook-two-rotors-overlap",
@@ -439,7 +453,7 @@
         "why": "Overlapping rotors from above are a near-miss puzzle, but the motion repeats and reads as a mechanism.",
         "day": "2026-12-31",
         "relativeOf": null,
-        "place": 15,
+        "place": 14,
         "placeWithout": 14
       },
       {
@@ -451,8 +465,20 @@
         "why": "A helicopter turning into a plane and folding into a box is a clear transformation, but frame 0 is an ordinary lift-off.",
         "day": "2026-12-31",
         "relativeOf": null,
+        "place": 15,
+        "placeWithout": 18
+      },
+      {
+        "feedId": "2026-12-30-u2-chase-car-landing",
+        "title": "A sports car races down the runway behind the U-2 because its pilot needs help to land",
+        "kindName": "Spy plane oddity",
+        "lane": "new",
+        "score": 7.0,
+        "why": "A sports car racing under a landing spy plane is fast and strange to anyone; same kind as the waiting SR-71 Reel.",
+        "day": "2026-12-31",
+        "relativeOf": null,
         "place": 16,
-        "placeWithout": 19
+        "placeWithout": 22
       },
       {
         "feedId": "2026-12-30-787-wings-bend-25-feet",
@@ -464,7 +490,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 17,
-        "placeWithout": 21
+        "placeWithout": 20
       },
       {
         "feedId": "2026-12-30-skycrane-helicopter-missing-body",
@@ -476,7 +502,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 18,
-        "placeWithout": 18
+        "placeWithout": 17
       },
       {
         "feedId": "2026-12-30-corsair-bent-wings",
@@ -524,7 +550,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 22,
-        "placeWithout": 22
+        "placeWithout": 21
       }
     ],
     "log": [
@@ -614,9 +640,9 @@
         "kind": "escape_rescue",
         "kindName": "Someone gets out alive",
         "videoId": "v-20261231-101",
-        "postedAt": null,
-        "plays": null,
-        "verdict": null
+        "postedAt": "2026-12-31T17:46:39.207Z",
+        "plays": 0,
+        "verdict": "waiting"
       },
       {
         "feedId": "2026-12-30-super-scooper-drinks-lake-12-seconds",
@@ -675,7 +701,7 @@
         "kindName": "Helicopter trick",
         "videoId": "v-20261230-102",
         "postedAt": "2026-12-31T01:46:36.297Z",
-        "plays": 128,
+        "plays": 211,
         "verdict": "waiting"
       },
       {
