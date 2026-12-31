@@ -1,0 +1,977 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 40517,
+  "story": "under_the_house",
+  "shape": "the-clock",
+  "currency": "USD",
+  "style": {
+    "palette": "sky",
+    "genre": "lofi",
+    "key": "F",
+    "bpm": 86,
+    "look": {
+      "stage": "street",
+      "header": "neon",
+      "holder": "sign",
+      "entrance": "pop"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "27"
+  },
+  "hook_style": "secret",
+  "cta": "Has a fence post in your yard started leaning up?",
+  "feed_id": "2027-01-01-frost-heave",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "Inches of lift per vertical foot of frozen soil that expansion of freezing water alone would give, about",
+      "value": 0.5,
+      "unit": "count",
+      "as_of": "2011-07-20",
+      "source": "North Dakota Geological Survey",
+      "url": "https://www.dmr.nd.gov/ndgs/documents/newsletter/2011Summer/FrostHeave.pdf",
+      "fixed": true
+    },
+    {
+      "label": "Inches frost heave lifted parts of a Bismarck street, about",
+      "value": 18,
+      "unit": "count",
+      "as_of": "2011-07-20",
+      "source": "North Dakota Geological Survey",
+      "url": "https://www.dmr.nd.gov/ndgs/documents/newsletter/2011Summer/FrostHeave.pdf"
+    },
+    {
+      "label": "Inches the ground froze in the Bismarck area in the winter of 2010-2011, about",
+      "value": 40,
+      "unit": "count",
+      "as_of": "2011-07-20",
+      "source": "North Dakota Geological Survey",
+      "url": "https://www.dmr.nd.gov/ndgs/documents/newsletter/2011Summer/FrostHeave.pdf"
+    }
+  ],
+  "maths": [],
+  "share": "Your dad pounds that post back down each spring, but dirt filled its hole, and the ice is back.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "harm",
+    "sec": 2.0,
+    "words": "Lifted by *ice*",
+    "tag": "Frost heave",
+    "angle": "shock",
+    "references": [
+      {
+        "id": "efNFIUba0TM",
+        "views": 1235,
+        "what": "a fence post heaved out of the ground in winter"
+      }
+    ],
+    "pattern": "the reference shows a post already raised; ours opens the yard on the ice sheets growing under the step"
+  },
+  "studied_skip": "the channel has no studied rules yet",
+  "narrator": "am_fenrir",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "Ice lifted this porch step off the walk,",
+      "events": {
+        "lifted": {
+          "word": "lifted"
+        },
+        "walk": {
+          "word": "walk"
+        },
+        "ice": {
+          "word": "Ice"
+        },
+        "step": {
+          "word": "step"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "a snowy front porch of a small northern ranch house on a January morning"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "lifted",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ice",
+            "what": "the bottom porch step creaks up off the shoveled walk, a dark gap opening under it, frost glittering on the gap's edge",
+            "acts": true
+          },
+          {
+            "at": "lifted",
+            "what": "a boy's sled slides down the walk and thumps into the step's raised edge, snow puffing off it"
+          },
+          {
+            "at": "step",
+            "what": "the step jolts up again off the walk, frost dust puffing out of the dark gap under it"
+          },
+          {
+            "at": "walk",
+            "what": "the camera pulls back to the whole porch: the step stands proud of the walk, the porch post tilted"
+          }
+        ],
+        "things": [
+          "porch steps",
+          "shoveled front walk",
+          "boy with sled",
+          "snowbanks",
+          "porch light",
+          "window thermometer"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it.",
+        "stage": "porch"
+      }
+    },
+    {
+      "id": "swell",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "yet frozen water barely swells.",
+      "events": {
+        "frozen": {
+          "word": "frozen"
+        },
+        "swells": {
+          "word": "swells"
+        }
+      },
+      "params": {
+        "component": "Swell",
+        "place": [
+          "a snowy front porch of a small northern ranch house on a January morning"
+        ],
+        "view": "lived",
+        "stage": "porch",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "swells",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "frozen",
+            "what": "the snowy lawn in front of the steps cracks along a line and starts to lift like a lid, the steps still rising above it",
+            "reveal": true
+          },
+          {
+            "at": "swells",
+            "what": "a frozen puddle on the walk bulges only a hair while the step beside it stands a hand above the walk"
+          }
+        ],
+        "things": [
+          "porch steps",
+          "snowy lawn lifting",
+          "frozen puddle",
+          "boy with sled"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "under",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "Under the snow, the cold sinks in night after night, and the step keeps climbing,",
+      "events": {
+        "under": {
+          "word": "Under"
+        },
+        "sinks": {
+          "word": "sinks"
+        },
+        "night": {
+          "word": "night"
+        },
+        "climbing": {
+          "word": "climbing"
+        },
+        "step": {
+          "word": "step"
+        }
+      },
+      "params": {
+        "component": "Under",
+        "place": [
+          "a snowy front porch of a small northern ranch house on a January morning"
+        ],
+        "view": "under",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "night",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "under",
+            "what": "the snowy lawn beside the steps lifts the rest of the way like a lid and shows the ground under the porch, the steps still in frame above"
+          },
+          {
+            "at": "sinks",
+            "what": "a pale frozen layer creeps down through the brown dirt from the surface"
+          },
+          {
+            "at": "night",
+            "what": "the porch light flicks on and off as nights pass, the frozen layer reaching past the bottom of the step's footing block"
+          },
+          {
+            "at": "step",
+            "what": "the frozen layer reaches the bottom of the steps' pad and white frost spreads under it"
+          },
+          {
+            "at": "climbing",
+            "what": "the steps above jolt up another notch on the rising ground"
+          }
+        ],
+        "things": [
+          "porch steps",
+          "footing block",
+          "frozen top soil",
+          "wet soil below",
+          "porch light"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it.",
+        "stage": "porch"
+      }
+    },
+    {
+      "id": "myth",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "match",
+      "say": "far past the {fact1} inches per foot freezing alone gives, on water that isn't in the frozen dirt yet.",
+      "events": {
+        "past": {
+          "word": "past"
+        },
+        "freezing": {
+          "word": "freezing"
+        },
+        "foot": {
+          "word": "foot"
+        },
+        "water": {
+          "word": "water"
+        },
+        "dirt": {
+          "word": "dirt"
+        },
+        "per": {
+          "word": "per"
+        },
+        "frozen": {
+          "word": "frozen"
+        },
+        "inches": {
+          "word": "inches"
+        }
+      },
+      "params": {
+        "component": "Myth",
+        "place": [
+          "a snowy front porch of a small northern ranch house on a January morning"
+        ],
+        "view": "under",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "foot",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "past",
+            "what": "in the opened ground a thick white band of ice has grown under the steps' concrete pad and shoves it up, the walk's slab beside it tipping up too"
+          },
+          {
+            "at": "freezing",
+            "what": "the frozen dirt around the band gains only a thin bright sliver at its top, a small yardstick beside it showing the figure"
+          },
+          {
+            "at": "inches",
+            "what": "the yardstick slides in beside the frozen dirt, its plate dropping into place"
+          },
+          {
+            "at": "per",
+            "what": "the white band under the pad thickens, the pad tipping up at its front"
+          },
+          {
+            "at": "foot",
+            "what": "the camera tilts down the yardstick to the band, far thicker than the sliver"
+          },
+          {
+            "at": "water",
+            "what": "blue water specks glint in the wet dirt under the freezing line, drifting up toward the band"
+          },
+          {
+            "at": "frozen",
+            "what": "the band under the pad glints as more water freezes onto its underside"
+          },
+          {
+            "at": "dirt",
+            "what": "the pad jolts up again on the band, frost dust falling from its edge"
+          }
+        ],
+        "things": [
+          "frozen dirt block",
+          "yardstick",
+          "porch step",
+          "gap"
+        ],
+        "fig": {
+          "rise": "{fact1}"
+        },
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it.",
+        "stage": "porch"
+      }
+    },
+    {
+      "id": "more",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "So what's pushing it this much?",
+      "events": {
+        "pushing": {
+          "word": "pushing"
+        },
+        "much": {
+          "word": "much"
+        }
+      },
+      "params": {
+        "component": "More",
+        "place": [
+          "the front walk at the porch steps, grey dawn"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "much",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pushing",
+            "what": "a woman in a parka sets a level on the step; its bubble slides off to one side"
+          },
+          {
+            "at": "much",
+            "what": "she lays her mitten in the gap under the step and it fits with room to spare"
+          }
+        ],
+        "things": [
+          "porch steps",
+          "woman in parka",
+          "level",
+          "mitten",
+          "shoveled walk"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "sheets",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Thin sheets of ice are growing under it, flat as window glass,",
+      "events": {
+        "sheets": {
+          "word": "sheets"
+        },
+        "growing": {
+          "word": "growing"
+        },
+        "window": {
+          "word": "window"
+        }
+      },
+      "params": {
+        "component": "Sheets",
+        "place": [
+          "a slab of frozen dirt under the step, close, lit cold blue"
+        ],
+        "view": "part",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close"
+          },
+          {
+            "at": "window",
+            "size": "extreme"
+          }
+        ],
+        "moments": [
+          {
+            "at": "sheets",
+            "what": "thin flat lenses of clear ice slide out sideways through the grey dirt, layer above layer"
+          },
+          {
+            "at": "growing",
+            "what": "each lens thickens, the dirt above it lifting"
+          },
+          {
+            "at": "window",
+            "what": "the camera pushes into one lens: clear as window glass, dirt grains above and below"
+          }
+        ],
+        "things": [
+          "ice lenses",
+          "grey silty dirt",
+          "dirt grains",
+          "step's footing block above"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "drink",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "and each one drinks water up from the wet ground below.",
+      "events": {
+        "drinks": {
+          "word": "drinks"
+        },
+        "water": {
+          "word": "water"
+        },
+        "ground": {
+          "word": "ground"
+        }
+      },
+      "params": {
+        "component": "Drink",
+        "place": [
+          "the ground under the front yard, frozen above and wet below"
+        ],
+        "view": "under",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ground",
+            "size": "wide"
+          }
+        ],
+        "moments": [
+          {
+            "at": "drinks",
+            "what": "bright blue water threads up through the wet dark soil into the bottom of a lens"
+          },
+          {
+            "at": "water",
+            "what": "the blue freezes white onto the lens, which thickens"
+          },
+          {
+            "at": "ground",
+            "what": "wide: many lenses stacked under the yard drinking, the lawn bulging above"
+          }
+        ],
+        "things": [
+          "ice lenses",
+          "blue water threads",
+          "wet dark soil",
+          "frozen layer",
+          "lawn surface"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "harm",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "So the step rides higher every night, until the mailman's boot catches its edge.",
+      "events": {
+        "step": {
+          "word": "step"
+        },
+        "boot": {
+          "word": "boot"
+        },
+        "edge": {
+          "word": "edge"
+        },
+        "night": {
+          "word": "night"
+        },
+        "until": {
+          "word": "until"
+        }
+      },
+      "params": {
+        "component": "Harm",
+        "place": [
+          "the front walk on a bright snowy noon, a mailman coming up"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "boot",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "step",
+            "what": "the bottom step jolts up again, the rail post cracking at its base"
+          },
+          {
+            "at": "night",
+            "what": "the step jolts up another notch, a crack of frost dust spraying from under it"
+          },
+          {
+            "at": "until",
+            "what": "the mailman comes up the walk sorting letters"
+          },
+          {
+            "at": "boot",
+            "what": "the mailman's boot catches the raised edge; he stumbles forward and grabs the rail, letters flying",
+            "harm": true
+          },
+          {
+            "at": "edge",
+            "what": "he steadies himself and lifts his foot over the lifted step, the letters settling in the snow"
+          }
+        ],
+        "things": [
+          "porch steps",
+          "mailman",
+          "mail bag",
+          "letters",
+          "rail",
+          "snow"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "spring",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "But in spring the ice melts and the ground sinks back. Does the fence post?",
+      "events": {
+        "spring": {
+          "word": "spring"
+        },
+        "sinks": {
+          "word": "sinks"
+        },
+        "post": {
+          "word": "post"
+        },
+        "melts": {
+          "word": "melts"
+        }
+      },
+      "params": {
+        "component": "Spring",
+        "place": [
+          "the side yard fence in the spring thaw, wet grass and puddles"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "post",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "spring",
+            "what": "the snow shrinks off the side yard, puddles spreading, drips from the fence rail"
+          },
+          {
+            "at": "melts",
+            "what": "icicles on the shed's eave drip and drop off into the slush"
+          },
+          {
+            "at": "sinks",
+            "what": "the fence rail and lawn settle down an inch"
+          },
+          {
+            "at": "post",
+            "what": "one fence post stays up, standing a hand taller than the others, its rail tilted"
+          }
+        ],
+        "things": [
+          "fence posts",
+          "fence rails",
+          "puddles",
+          "melting snow",
+          "garden shed"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "slump",
+      "scene": "directed",
+      "role": "build",
+      "transition": "match",
+      "say": "No. Dirt slumps into the hole under it, so it climbs higher every winter.",
+      "events": {
+        "dirt": {
+          "word": "Dirt"
+        },
+        "slumps": {
+          "word": "slumps"
+        },
+        "climbs": {
+          "word": "climbs"
+        },
+        "hole": {
+          "word": "hole"
+        },
+        "winter": {
+          "word": "winter"
+        }
+      },
+      "params": {
+        "component": "Slump",
+        "place": [
+          "the ground around the fence post in the spring thaw"
+        ],
+        "view": "under",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "climbs",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dirt",
+            "what": "the post's foot hangs over an empty pocket where the ice was"
+          },
+          {
+            "at": "slumps",
+            "what": "wet loose dirt slides down into the pocket under the post's foot"
+          },
+          {
+            "at": "hole",
+            "what": "the pocket under the post's foot fills to the brim with the slumped dirt"
+          },
+          {
+            "at": "climbs",
+            "what": "seasons pass: the post rises a notch each winter and never comes back"
+          },
+          {
+            "at": "winter",
+            "what": "frost creeps back down through the dirt and the post jolts up again"
+          }
+        ],
+        "things": [
+          "fence post",
+          "empty pocket",
+          "slumping wet dirt",
+          "frozen-ground line"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "It takes cold and fine, wet dirt: one Bismarck winter froze the ground about {fact3} inches deep, and ice lifted parts of a street about {fact2} inches.",
+      "events": {
+        "bismarck": {
+          "word": "Bismarck"
+        },
+        "froze": {
+          "word": "froze"
+        },
+        "street": {
+          "word": "street"
+        },
+        "ice": {
+          "word": "ice"
+        },
+        "cold": {
+          "word": "cold"
+        },
+        "wet": {
+          "word": "wet"
+        },
+        "parts": {
+          "word": "parts"
+        },
+        "ground": {
+          "word": "ground"
+        },
+        "deep": {
+          "word": "deep"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "a Bismarck city street in winter, the road heaved up"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "street",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "cold",
+            "what": "breath puffs from a man scraping his windshield on a Bismarck street at dusk, snowbanks high"
+          },
+          {
+            "at": "wet",
+            "what": "slush puddles at the curb freeze over, glinting"
+          },
+          {
+            "at": "bismarck",
+            "what": "a city street at dusk, snowbanks, a street sign on the corner"
+          },
+          {
+            "at": "froze",
+            "what": "a utility worker's frost gauge on the curb shows the depth figure"
+          },
+          {
+            "at": "ground",
+            "what": "the frost tube's red marker slides down its white tube as the frozen ground deepens"
+          },
+          {
+            "at": "deep",
+            "what": "the frost tube's depth plate lands on its pole"
+          },
+          {
+            "at": "ice",
+            "what": "frost glitters across the asphalt as cracks run along the lane"
+          },
+          {
+            "at": "street",
+            "what": "the asphalt humps up across the lane in a long ridge; a pickup slows and bumps over it, the lift figure on a road sign"
+          },
+          {
+            "at": "parts",
+            "what": "a second hump rises further down the lane, the yellow line bending over it"
+          }
+        ],
+        "things": [
+          "city street",
+          "road heave ridge",
+          "pickup truck",
+          "snowbanks",
+          "street sign",
+          "frost gauge on curb"
+        ],
+        "fig": {
+          "depth": "{fact3}",
+          "lift": "{fact2}"
+        },
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Your dad pounds that post back down each spring, but dirt filled its hole, and the ice is back.",
+      "events": {
+        "dad": {
+          "word": "dad"
+        },
+        "spring": {
+          "word": "spring"
+        },
+        "ice": {
+          "word": "ice"
+        },
+        "post": {
+          "word": "post"
+        },
+        "filled": {
+          "word": "filled"
+        }
+      },
+      "params": {
+        "component": "Share",
+        "place": [
+          "the back yard in spring, a dad at the fence"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium"
+          },
+          {
+            "at": "ice",
+            "size": "close"
+          }
+        ],
+        "moments": [
+          {
+            "at": "dad",
+            "what": "a dad in a flannel shirt pushes the leaning post upright, boots in the mud"
+          },
+          {
+            "at": "post",
+            "what": "the post sinks a notch under the mallet"
+          },
+          {
+            "at": "spring",
+            "what": "birds land on the fence rail as he steps back"
+          },
+          {
+            "at": "filled",
+            "what": "the dad steps back and the post stands proud again, mud packed round its foot"
+          },
+          {
+            "at": "ice",
+            "what": "close on the post's foot in the dark mud, a last glint of ice in the gap"
+          }
+        ],
+        "things": [
+          "dad",
+          "leaning fence post",
+          "mud",
+          "fence rail",
+          "birds"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "And tonight, the ice starts lifting this porch again.",
+      "events": {
+        "tonight": {
+          "word": "tonight"
+        },
+        "lifting": {
+          "word": "lifting"
+        },
+        "porch": {
+          "word": "porch"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "a snowy front porch of a small northern ranch house on a January morning"
+        ],
+        "view": "lived",
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide"
+          },
+          {
+            "at": "porch",
+            "size": "medium"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tonight",
+            "what": "the porch at dusk, snow falling, the porch light coming on"
+          },
+          {
+            "at": "lifting",
+            "what": "the bottom step creaks up off the walk again"
+          },
+          {
+            "at": "porch",
+            "what": "the camera settles on the porch and its step as in the first frame"
+          }
+        ],
+        "things": [
+          "porch steps",
+          "front walk",
+          "snow",
+          "porch light"
+        ],
+        "fig": {},
+        "ref": "NDGS Newsletter Summer 2011 'Frost Heave': expansion of freezing water alone gives about half an inch of uplift per vertical foot of frozen soil; the principal cause is ice lenses formed by segregation of water from the soil as the ground freezes (Taber): thin horizontal ice sheets that draw water up from unfrozen soil below by capillary action and thicken; needs freezing temperatures, frost-susceptible fine soil (silt, clay) and abundant water; a Bismarck street lifted about 18 inches; max freeze depth near Bismarck in 2010-11 about 40 inches. Frozen soil grips a post (adfreeze) and lifts it; in thaw soil slumps into the void under it.",
+        "stage": "porch"
+      }
+    }
+  ]
+}

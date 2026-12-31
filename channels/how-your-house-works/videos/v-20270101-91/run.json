@@ -1,0 +1,422 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:03:18.051221+00:00",
+    "finishedAt": "2026-12-31T20:03:18.051221+00:00",
+    "notes": [
+      "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign --video <id> --story under_the_house`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:03:21.753464+00:00",
+    "finishedAt": "2026-12-31T20:03:21.753464+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:05:03.188959+00:00",
+    "finishedAt": "2026-12-31T20:05:03.188959+00:00",
+    "notes": [
+      "beat 'hook': params.component must name its file in remotion/src/videos/<id>/ (PascalCase, e.g. \"Vault\"); beat 'hook': params.place says where the line happens (\"the vault\", or a list when the beat cuts between places); beat 'hook': params.camera lists the shot sizes, e.g. [{\"sec\": 0, \"size\": \"wide\"}, {\"at\": \"kept\", \"size\": \"close\"}]; beat 'hook': params.moments lists what changes on screen and on which word: [{\"at\": \"kept\", \"what\": \"the counter counts up\"}]",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: 0 questions in about 69 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 'share' opens like a line in one of the last scripts ('so when your'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:06:13.266919+00:00",
+    "finishedAt": "2026-12-31T20:06:13.266919+00:00",
+    "notes": [
+      "the source line 'Data: North Dakota Geological Survey · North Dakota Geological Survey (North Dakota State Climate Office) · Jul 2011' is too wide for the frame (2894 of 930 px at 44 px): shorten each facts[].source to the publisher (e.g. 'North Dakota Geological Survey'), one name per publisher"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:06:17.212644+00:00",
+    "finishedAt": "2026-12-31T20:06:17.212644+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "warning: beat 'payoff' runs 6.5 s with 3.6 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:06:22.905127+00:00",
+    "finishedAt": "2026-12-31T20:06:22.905127+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:08:14.314743+00:00",
+    "finishedAt": "2026-12-31T20:08:14.314743+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 67 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: beat 'more' opens like a line in one of the last scripts ('so how does'): new words"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:08:33.575313+00:00",
+    "finishedAt": "2026-12-31T20:08:33.575313+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:08:48.387562+00:00",
+    "finishedAt": "2026-12-31T20:08:48.387562+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:09:07.527219+00:00",
+    "finishedAt": "2026-12-31T20:09:07.527219+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "warning: beat 'myth' runs 6.5 s with 3.0 s and no event: add an event (a line, a count-up, a pose, a camera punch) every 3 s, or split the beat"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:09:19.206138+00:00",
+    "finishedAt": "2026-12-31T20:09:19.206138+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:09:20.491021+00:00",
+    "finishedAt": "2026-12-31T20:09:20.491021+00:00",
+    "notes": []
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:12:04.597681+00:00",
+    "finishedAt": "2026-12-31T20:12:04.597681+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:13:11.932970+00:00",
+    "finishedAt": "2026-12-31T20:13:11.932970+00:00",
+    "notes": [
+      "Profile safety rule 6 (say what differs) and the topic angle ('say that it needs freezing weather, fine wet soil and water, so it differs by region'): the region beat was dropped at the story edit and no line in voice or description now says frost heave needs ground that freezes plus frost-susceptible (fine: silt, loam, very fine sand) soil and a water supply. The NDGS source says exactly this, and that it is very rare in clean, well-drained sand and gravel. Title ('Why do porch steps rise out of the ground in winter?') and the share line ('Your dad pounds that post back down each spring... the ice is back') speak to every viewer as if it happens everywhere. Fix: one spoken clause, e.g. beat 'under': 'Where winter freezes fine, wet dirt, the cold sinks in night after night, and the step keeps climbing,' or in the payoff, and optionally 'in cold places' in the description's second line. Everything else checked and fine: fact1 0.5 in per vertical foot ('about half an inch of uplift per vertical foot of frozen soil'), fact2 18 in ('lifted parts of the road surface about 18 inches'), fact3 40 in ('maximum freeze depth in the Bismarck area for the winter of 2010-2011 was about 40 inches'), all read in the NDGS GEO NEWS July 2011 PDF at the feed URL (opened 2026-12-31); ice lenses fed by water drawn up from below (Taber), and frost jacking with the cavity filling so a post cannot return (fig. 8) match the source; no instructions, no fear bait, disclaimer ends the description.",
+      "Minor, fix with the above: beat 'payoff' says 'lifted a street about 18 inches'; the source says 'parts of the road surface', so say 'lifted parts of a street about 18 inches'. Notes only: the 40-inch depth was estimated from the Streeter NDAWN station about 65 miles away (source footnote), so 'about' must stay; beat 'myth' tail 'on water that isn't in the frozen dirt yet' is hard to follow on first hearing; 'frozen water barely swells' is fair framing (about 9% by volume, half an inch per foot in soil)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:14:06.017982+00:00",
+    "finishedAt": "2026-12-31T20:14:06.017982+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:14:07.313424+00:00",
+    "finishedAt": "2026-12-31T20:14:07.313424+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:14:24.327551+00:00",
+    "finishedAt": "2026-12-31T20:14:24.327551+00:00",
+    "notes": [
+      "Re-review: payoff now says 'It takes cold and fine, wet dirt' (NDGS GEO NEWS Jul 2011: needs freezing temperatures, the right kind of soil and abundant water; very rare in clean sand and gravel) and 'ice lifted parts of a street about 18 inches' (source wording), meeting profile rule 6; facts 0.5 in/ft, 18 in, 40 in unchanged and confirmed in the feed PDF; description says 'In cold places' and ends with the disclaimer. Notes: the description's 'In cold places it is not water swelling' could read better as 'In cold places, frost heave is not water swelling...'; the 'myth' beat's tail 'on water that isn't in the frozen dirt yet' is hard to follow on first hearing."
+    ]
+  },
+  {
+    "agent": "storyboard",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:15:01.203637+00:00",
+    "finishedAt": "2026-12-31T20:15:01.203637+00:00",
+    "notes": [
+      "storyboard 7.5 (lowest 7) after 2 rounds"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:15:02.228885+00:00",
+    "finishedAt": "2026-12-31T20:15:02.228885+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:23:51.037037+00:00",
+    "finishedAt": "2026-12-31T20:23:51.037037+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:32:31.906520+00:00",
+    "finishedAt": "2026-12-31T20:34:41.166127+00:00",
+    "notes": [
+      "fingerprint: b1c20880067d3c7b.63c39e01e0dbab61",
+      "2.7 s with nothing new on screen in beat 'payoff' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:37:23.137824+00:00",
+    "finishedAt": "2026-12-31T20:39:31.874906+00:00",
+    "notes": [
+      "fingerprint: 563f133230041443.1008bb0ad03985de",
+      "2.5 s with nothing new on screen in beat 'under' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:40:17.261788+00:00",
+    "finishedAt": "2026-12-31T20:40:17.261788+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:40:18.244956+00:00",
+    "finishedAt": "2026-12-31T20:42:30.104734+00:00",
+    "notes": [
+      "fingerprint: 7811cd1bead6c1d3.d70c6997a7db5543",
+      "2.2 s with nothing new on screen in beat 'under' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:45:25.176792+00:00",
+    "finishedAt": "2026-12-31T20:47:26.705608+00:00",
+    "notes": [
+      "fingerprint: d9bec993878f9ded.ca586bcde1477635",
+      "1.9 s with nothing new on screen in beat 'myth' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:49:25.219274+00:00",
+    "finishedAt": "2026-12-31T20:49:25.219274+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2026-12-31T20:49:30.304049+00:00",
+    "finishedAt": "2026-12-31T20:52:18.269535+00:00",
+    "notes": [
+      "fingerprint: bb2697b1d8297716.695d7d77b6555043",
+      "2 of 13 stills are mostly empty background (at 40 s, 50 s): fill the frame (a set, the cast big, money as a thing)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-31T20:55:00.693092+00:00",
+    "finishedAt": "2026-12-31T20:57:39.728777+00:00",
+    "notes": [
+      "fingerprint: bb2697b1d8297716.308e88e412b65303",
+      "59 s, sky/lofi (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-31T21:24:54.946465+00:00",
+    "finishedAt": "2026-12-31T21:27:35.186818+00:00",
+    "notes": [
+      "fingerprint: 0c18c03bfbb74279.d348774db9a275b8",
+      "59 s, sky/lofi (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-31T21:46:38.292643+00:00",
+    "finishedAt": "2026-12-31T21:49:13.619556+00:00",
+    "notes": [
+      "fingerprint: dfc9c04cd05c69db.96693cf2510437e3",
+      "59 s, sky/lofi (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2026-12-31T21:54:44.776104+00:00",
+    "finishedAt": "2026-12-31T21:54:44.776104+00:00",
+    "notes": [
+      "Mean 4.5 to 5.7 over 6 rounds: every beat reworked; closes drawn bigger so the lifted step and its needle-ice gap read; kit frost.tsx gains needle ice, sliding glass lenses, water beads, a fillable post pocket. Still basic: simple flat porch and plain dirt cuts; the kit needs a detailed porch piece."
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-31T21:57:05.317913+00:00",
+    "finishedAt": "2026-12-31T21:59:44.159555+00:00",
+    "notes": [
+      "fingerprint: dfc9c04cd05c69db.96693cf2510437e3",
+      "59 s, sky/lofi (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "failed",
+    "startedAt": "2026-12-31T22:02:13.309187+00:00",
+    "finishedAt": "2026-12-31T22:02:13.309187+00:00",
+    "notes": [
+      "[scene] hook 0:00-0:03 (first_ten 6c): the odd thing is not the biggest thing on screen. The lifted step is about an eighth of the frame's height with only a thin strip of needle ice under it, so on a phone it reads as an ordinary porch step, not one lifted off the walk. At 0:00 the mailman walks in front of it and is the biggest thing; the bottom ~40% of the frame is plain snow. Frame the steps close (at least a third of the frame's height), with a dark gap under them you can't miss and the walk below, and keep the mailman from covering them",
+      "[scene] hook 0:01-0:03: a man in a red hat stands half out of frame at the right edge for most of the beat and does nothing. Bring him fully into frame doing something, or drop him",
+      "[minor] sheets 0:19.5: opens on plain gravel dirt with nothing else in it, no step above, until the ice sheets slide in. Show the step's base at the top so 'under it' reads",
+      "[minor] share 0:50-0:55: the dad's mallet only taps, the same picture for 5 s, and 'dirt filled its hole, and the ice is back' isn't drawn",
+      "[minor] payoff 0:48: two figure plates show at once (40 in, 18 in), and the 40 in plate is against the left edge",
+      "[minor] swell/under 0:04-0:06: the lawn lid's big white curved edge reads as an artifact cutting through the frame",
+      "[minor] spring 0:31-0:35: 'the ground sinks back' isn't visible, just a lawn and puddles. Craft notes: 16 s with no close shot, and the payoff holds one size for 8 s"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-31T22:02:51.050922+00:00",
+    "finishedAt": "2026-12-31T22:05:26.402714+00:00",
+    "notes": [
+      "fingerprint: dfc9c04cd05c69db.769c0d26c86da14b",
+      "59 s, sky/lofi (preview only)",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2026-12-31T22:06:55.104007+00:00",
+    "finishedAt": "2026-12-31T22:06:55.104007+00:00",
+    "notes": [
+      "Round 2: both hook problems are fixed. The steps are framed close, about a quarter to a third of the frame, standing high on a tall needle-ice gap that reads as lifted off the walk; the mailman stands beside them, not in front; the half-out-of-frame man in the red hat is gone. Fourteen places, the harm in a lived beat, the loop runs back, layout and audio OK, 59 s",
+      "[minor] hook 0:00: the mailman is cut by the right edge in the flash-forward",
+      "[minor] sheets 0:19.5: opens on plain gravel dirt, with no step above, until the sheets slide in",
+      "[minor] share 0:50-0:55: the mallet only taps, and 'dirt filled its hole, and the ice is back' isn't drawn",
+      "[minor] payoff 0:48: two figure plates at once, and the 40 in plate is against the left edge",
+      "[minor] swell/under 0:04-0:06: the lawn lid's white curved edge looks like a glitch; spring: 'the ground sinks back' isn't visible; craft notes: 16 s with no close shot, and the payoff holds one size for 8 s",
+      "fingerprint: dfc9c04cd05c69db.769c0d26c86da14b"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2026-12-31T22:07:17.673684+00:00",
+    "finishedAt": "2026-12-31T22:11:32.528793+00:00",
+    "notes": [
+      "59 s, sky/lofi, peak -1.0 dB, mean -17.7 dB",
+      "note: 16 s without a close or extreme shot (at most 15 s): emotion lives in close-ups",
+      "note: beat 'payoff' holds one shot size for 8.0 s (at most 6 s in a Short): change size on a word inside it, or split the line into two beats",
+      "note: 2 questions in about 60 s of speech; at least 3 (one every 20 s): say the viewer's next question out loud (\"Then how do they pay for anything?\") and answer it",
+      "note: the promise starts at 10.7 s; by 6 s, or viewers leave before they know why to stay",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video I_Xs24lk8pU is one: {\"id\": \"I_Xs24lk8pU\", \"views\": 1919740, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2026-12-31T22:12:26.468156+00:00",
+    "finishedAt": "2026-12-31T22:12:26.468156+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]
