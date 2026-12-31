@@ -56,8 +56,6 @@ function Videos() {
   };
   // the channel's most-viewed video gets the trophy, whatever the filter shows
   const bestId = (everything.data ?? []).reduce<{ id: string; views: number } | null>((b, v) => (v.totals && v.totals.views > 0 && (!b || v.totals.views > b.views) ? { id: v.id, views: v.totals.views } : b), null)?.id;
-  // one preview plays at a time
-  const [playing, setPlaying] = useState<string | null>(null);
   const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : undefined;
 
   return (
@@ -94,7 +92,7 @@ function Videos() {
       {isLoading ? <Loading /> : error || !data ? <ErrorNote error={error} /> : data.length === 0 ? <Card><Empty icon={Film} title="No videos match">Try another status, template or search.</Empty></Card> : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
           {data.map((v, i) => (
-            <VideoCard key={v.id} v={v} index={i} best={v.id === bestId} playing={playing === v.id} onPlay={setPlaying} />
+            <VideoCard key={v.id} v={v} index={i} best={v.id === bestId} />
           ))}
         </ul>
       )}

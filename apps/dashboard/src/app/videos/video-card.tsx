@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { ArrowUpRight, Award, Eye, Loader2, MoreHorizontal, Trophy, Volume2, VolumeX, X, XCircle } from "lucide-react";
+import { ArrowUpRight, Award, Eye, Loader2, MoreHorizontal, Trophy, X, XCircle } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { Dialog, DropdownMenu } from "radix-ui";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { originLine } from "@/components/origin";
 import { AnimBadge, ReasonDialog, StoryBadge } from "@/components/feedback";
@@ -16,92 +16,32 @@ import { useVideoAction } from "@/lib/queries";
 import { canMarkStale } from "@/lib/queue-actions";
 import type { Video } from "@/lib/schemas";
 
-const HOLD_MS = 450;   // a touch held this long plays the preview instead of opening the video
-const SOUND_KEY = "videos:preview-sound";
-
-/** Sound on hover previews: off by default, remembered on this device (owner, 2026-11-19). */
-function useSound(): [boolean, (on: boolean) => void] {
-  const [on, setOn] = useState(false);
-  useEffect(() => { try { setOn(localStorage.getItem(SOUND_KEY) === "1"); } catch { /* storage blocked */ } }, []);
-  const set = (v: boolean) => { setOn(v); try { localStorage.setItem(SOUND_KEY, v ? "1" : "0"); } catch { /* storage blocked */ } };
-  return [on, set];
-}
-
 /** "0:32", "3:41": how YouTube labels a video's length. */
 const clock = (sec: number) => { const s = Math.max(0, Math.round(sec)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 /** A playable file: the Release asset or /api/media/<id>/video. Empty or non-video links fall back to the thumbnail. */
 const playable = (url: string) => !!url && (/\.(mp4|webm|mov)(\?|$)/i.test(url) || /\/api\/media\/[^/]+\/video/.test(url));
 
-/**
- * One video in the grid. Hover (desktop) or a held tap (touch) plays a short muted preview; the
- * page passes `playing` so only one card plays at a time, and the <video> mounts only then.
- */
-export function VideoCard({ v, index, best, playing, onPlay }: {
-  v: Video; index: number; best: boolean; playing: boolean; onPlay: (id: string | null) => void;
-}) {
-  const [broken, setBroken] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [sound, setSound] = useSound();
+/** One video in the grid. A click on a playable video opens the preview modal; the card itself never plays. */
+export function VideoCard({ v, index, best }: { v: Video; index: number; best: boolean }) {
   const [open, setOpen] = useState(false);
-  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const held = useRef(false);
-  const canPreview = playable(v.fileUrl) && !broken;
+  const canPreview = playable(v.fileUrl);
   const long = v.format === "long";
-
-  useEffect(() => { if (!playing) setReady(false); }, [playing]);
-  useEffect(() => () => { if (hold.current) clearTimeout(hold.current); }, []);
-
-  const cancelHold = () => { if (hold.current) { clearTimeout(hold.current); hold.current = null; } };
 
   return (
     <motion.li initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: Math.min(index, 18) * 0.02 }}
       className={`panel hover-raise group relative flex flex-col overflow-hidden bg-surface ${best ? "ring-2 ring-[#f5b301]/70" : ""}`}
-      onPointerEnter={(e) => { if (e.pointerType === "mouse" && canPreview) onPlay(v.id); }}
-      onPointerLeave={(e) => { if (e.pointerType === "mouse" && playing) onPlay(null); }}
-      onPointerDown={(e) => {
-        if (e.pointerType === "mouse" || !canPreview) return;
-        held.current = false;
-        cancelHold();
-        hold.current = setTimeout(() => { held.current = true; onPlay(playing ? null : v.id); }, HOLD_MS);
-      }}
-      onPointerUp={cancelHold} onPointerCancel={cancelHold}
-      // a held tap plays the preview: it must not also open the video or the phone's link menu;
       // a plain click on a playable video opens the preview modal (details are one click away there)
       onClickCapture={(e) => {
-        if (held.current) { e.preventDefault(); e.stopPropagation(); held.current = false; return; }
         // only clicks on the card itself: the modal, the ⋯ menu and its dialogs render in portals, and
         // React still bubbles their clicks here
         if (!e.currentTarget.contains(e.target as Node)) return;
         if (canPreview && !e.ctrlKey && !e.metaKey && !e.shiftKey && !(e.target as HTMLElement).closest("[data-card-control]")) {
-          e.preventDefault(); e.stopPropagation(); onPlay(null); setOpen(true);
+          e.preventDefault(); e.stopPropagation(); setOpen(true);
         }
-      }}
-      onContextMenu={(e) => { if (hold.current || held.current) e.preventDefault(); }}>
-      <div className={`relative select-none ${long ? "bg-[#0a0d13]" : "bg-surface-3"}`} style={{ WebkitTouchCallout: "none" }}>
+      }}>
+      <div className={`relative select-none ${long ? "bg-[#0a0d13]" : "bg-surface-3"}`}>
         <img src={v.thumbnailUrl} alt="" loading="lazy" draggable={false} className={`aspect-[4/5] w-full ${long ? "object-contain" : "object-cover object-top"}`} />
-        {playing && canPreview && (
-          <video src={v.fileUrl} muted={!sound} playsInline autoPlay loop preload="metadata" aria-hidden
-            onLoadedMetadata={(e) => { const d = e.currentTarget.duration; if (Number.isFinite(d) && d > 20) e.currentTarget.currentTime = Math.min(3, d / 10); }}
-            onPlaying={() => setReady(true)} onError={() => { setBroken(true); onPlay(null); }}
-            className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-200 ${ready ? "opacity-100" : "opacity-0"} ${long ? "object-contain" : "object-cover object-top"}`} />
-        )}
-        {playing && canPreview && !ready && (
-          // a soft backdrop while the preview loads: the frame dims and blurs, a spinner sits in the middle
-          <span aria-hidden className="absolute inset-0 grid place-items-center bg-[#0a0d13]/45 backdrop-blur-[3px] animate-fade">
-            <span className="flex flex-col items-center gap-2 text-white">
-              <Loader2 className="size-7 animate-spin drop-shadow" />
-              <span className="rounded-full bg-[#0a0d13]/60 px-2 py-0.5 text-[11px] font-medium">Loading preview</span>
-            </span>
-          </span>
-        )}
-        {playing && canPreview && (
-          <button type="button" data-card-control onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSound(!sound); }}
-            aria-label={sound ? "Mute previews" : "Turn preview sound on"} aria-pressed={sound}
-            className="absolute right-2 bottom-9 z-10 grid size-8 place-items-center rounded-full bg-[#0a0d13]/75 text-white backdrop-blur transition hover:bg-[#0a0d13]/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-soft">
-            {sound ? <Volume2 aria-hidden className="size-4" /> : <VolumeX aria-hidden className="size-4" />}
-          </button>
-        )}
         <span className="absolute left-2 top-2"><StatusBadge status={v.status} /></span>
         <span className="absolute bottom-2 right-2 flex items-center gap-1">
           {long && <span className="rounded-full bg-[#0a0d13]/75 px-2 py-0.5 text-[11.5px] font-medium text-white backdrop-blur">Long</span>}
@@ -181,7 +121,6 @@ function CardMenu({ v }: { v: Video }) {
     <>
       <DropdownMenu.Root modal={false}>
         <DropdownMenu.Trigger data-card-control aria-label={`Actions for ${v.title}`}
-          onPointerDown={(e) => e.stopPropagation()}
           className="absolute right-2 top-2 z-10 grid size-7 place-items-center rounded-full bg-[#0a0d13]/70 text-white outline-none backdrop-blur transition hover:bg-[#0a0d13]/90 focus-visible:ring-4 focus-visible:ring-brand-soft data-[state=open]:bg-[#0a0d13]/90 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 sm:data-[state=open]:opacity-100">
           <MoreHorizontal aria-hidden className="size-4" />
         </DropdownMenu.Trigger>
