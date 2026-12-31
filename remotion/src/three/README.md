@@ -657,6 +657,24 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    `glow` ring, sand, road, rippling sea, tank farm, high bay), `AltPole` (a ruled altitude pole, `mark` 0..1 slides a glowing marker;
    the figure goes on a `Label3D` from params) and `Fireball` (flame and smoke on `k` 0..1). From SpaceX's SN15 photos and CBS News /
    Everyday Astronaut coverage of 2021. Geometry only, no figures. Illustrations, not to scale.
+8z13. **Bucket-wheel excavator** — `Bagger.tsx` (2026-12-31, for v-20261231-21): metres, turntable centre at the origin, ground
+   y = 0, the cutting boom toward +x at slew 0, the wheel on the boom's +z side; wrap the place in `<group scale={0.1}>` for the
+   stage's light rig. `Bagger` (after Bagger 288 and the Wikipedia bucket-wheel excavator layout: a 21.6 m wheel of 18 buckets with
+   five teeth each, two rims, spokes and hub on the tip of a lattice cutting boom whose belt runs under an arched casing up into the
+   machine house; a tower with stays to the boom and the counterweight boom and its concrete weight; the upper body on a toothed
+   slewing ring; an octagonal substructure on three crawler groups of four tracks with instanced plates, sprockets and rollers; the
+   operator's cab under the boom; a lattice discharge boom with its own belt, support and crawler; walkway and handrail; white, grey
+   and red-orange paint). Props `slew`, `wheel`, `travel`/`front` (boom belt heaps), `dTravel`, `roll` (crawlers), `casing` 1 steel
+   → 0 glass, `stream` (soil falling from the top bucket into the chute), `fillAt`, `lit`/`lit2`/`litK`, `litCount`, `glowBuckets`,
+   `teeth`, `wheelLit`, `beltLit`, `tracksLit`, `cabLit`, `noCab`, `noDischarge`, `board`, `hit` + `f` (teeth flash on the words).
+   Also `BucketWheel`, `Belt` (any conveyor along a path: belt, rollers, frame, cleats, soil heaps on `travel` up to `front`, `stands`),
+   `MineFace` (terraced ring face in soil strata with a lignite seam; `bite` cuts a fresh curved slice), `PitFloor` (the bench with
+   crawler ruts and the far terraced slopes), `GROUND_BELT`, `BOOM_BELT`, `DISCHARGE_BELT`, `SoilStream`, `SoilBurst`, `Excavator`
+   (a 20-tonne hydraulic digger: `swing`, `boom`, `stick`, `bucket`, `load`, `roll`, `hit`), `Worker3D` (a person with a coat, hi-vis
+   `vest`, `hat` hard/beanie, `walk`, `hands` IK, `lean`, `sit`), `CabRoom` (the cab inside: operators at joysticks, screens, `door`,
+   crew board at `BAG.cabBoard`), `SnowYard` (a snowy driveway at dusk: house, garage, `porch` light, `cleared`, falling snow),
+   `SnowShovel`. Helpers `BAG`, `BAGC`, `baggerPoint(name, {slew})`, `bucketAngle`, `bucketFill`, `bucketPos`, `hitAt`. Not in
+   `index.ts`: import the file. Geometry only, no figures. Illustrations, not to scale where marked.
 
 Rules that keep it clean:
 - A cached canvas texture (`canvasTex`/`canvasTexture`) draws only the values its key names: quantize a progress
@@ -850,6 +868,29 @@ scale tools, overlays, look morph). Still open:
    hitch), `HeightPole` (striped pole, cyan `mark`, amber `ring`), `PerimeterFence` (chain-link, `gap` gate), `WrightFlyer` (the 1903
    Flyer, `prop`) and `TapeRun` (a measuring tape unreeling `from` → `to` by `k`). Not in `index.ts`: import the files. Illustrations,
    not to scale in the moving parts.
+
+8r7. **EMALS** — `Emals.tsx` (2026-12-31, for v-20261231-22): USS Gerald R. Ford's electromagnetic catapult and the older steam
+   catapult, metres, track along +x (bow +x), deck top y = 0 (General Atomics 2017/2022, IEEE Spectrum Jan 2004). `FordDeck` (the bow
+   section of a flight deck: extruded plan with a hole per track, `tracks` [{ z, head, band, lit, pattern, field, shuttle, pick, pickK,
+   see + seeX (cover plates turn to glass over a range, cyan slot edges), lift + liftFrom (plates lift off and slide aside in turn), lamps,
+   trough, open, hit }], painted foul and track lines, the lowered blast deflector, edge lights, an `island` with lit windows, radar
+   faces and mast, a hull block whose top clears the troughs (`hull` false for a cut-away); `day` the older carrier's lighter deck),
+   `EmalsTrough` (the trough under a track, top y = 0: walls (`open` drops the near one, `see` glass), ribs, two stator rows of
+   laminated iron cores with copper coil end-turns (instanced) that glow blue by `waveLit` along a travelling `head`, a `pattern(i)` or
+   `lit`/`pick`; `field` loops across the gap; feeders, busbars, shuttle rails; `shuttle` x), `EmalsShuttle` (armature plate in the
+   gap, carriage, rollers, neck, tow block above the deck), `LaunchBar` (on a Hornet's nose gear, `down`, `lit`), `DropTank`,
+   `RotorGen` (an energy-storage generator, axis x: bedplate, pedestals, ribbed housing that turns to glass on `see`, four thick rotor
+   disks with rim magnets and a white stripe turning by `spin`, `blur` discs, `charge`/`drain` glow in the air gap, `feed` cables),
+   `SteamCat` + `STEAM` (two slotted cylinders under the track with sealing strips and flanges, pistons with spears at `piston` and the
+   shuttle, steam behind them `fill`, launch valves `valve`, the receiver tank, the water brake, the lagged steam main `main` down to
+   the reactor plant; `see`), `ReactorRoom` (a shielded compartment: pressure vessel with drive housings, steam generator, hot and cold
+   legs, warm `glowK`; no flames), `HullCut` (a cut-away hull: side shell, frames, deck `levels`), `SteamCloud` (soft shaded steam
+   puffs as sprites that boil out of a line, swell, roll and thin by `k`), `DeckHand` (flight-deck crew: jersey colour, cranial,
+   goggles, float vest; `crouch`, `point`, `walk`, `turn`), `LaunchConsole` (catapult control desk and screen: coil cells `cell(i)`
+   along a track line, two push sliders `push`, `pushLit`; no numbers), `Passage`, `PowerCables` (`lit`, `spark` + `stop`),
+   `JunctionBox`, `HatchDoor` (watertight door, eight dogs, `open`, `leak` light round it, status `lamp`), `NightSky`, `NightSea`,
+   `TinyCarrier` (a small drawn carrier for a TV screen, `jetX`, `dry`), `Rod3`, `EMALS`, `statorXs`, `waveLit`, `launchX`. No
+   lettering or hull numbers. Not in `index.ts`: import the file. Illustrations, not to scale in the moving parts.
 
 ## Materials and bevels
 
