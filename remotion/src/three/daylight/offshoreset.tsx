@@ -14,7 +14,6 @@
 // - `MarkerBuoy`: a yellow pipeline marker buoy with its X topmark, bobbing on the swell;
 // - `ReservoirGlow`: a soft amber glow in the bed's oil layer, `half` metres either side of the platform;
 // - `WellGlow`: light running down a well's path (offshorebed.tsx `mhbWellAt`); `MudPuff`: mud kicked up by a blow;
-// - `DeckOnBed`: offshore.tsx's topsides set on the bed section, with leg stubs from the bed's legs up to them;
 // - `GhostBore`: what-if: a straight bore that isn't there, drawn as light;
 // - `crestAt`: the `breakAt` that puts offshore.tsx's breaking crest at a chosen x.
 // Pure functions of their props (frames `f` or seconds `t`, as named); no clocks, no Math.random; no figure typed here.
@@ -25,7 +24,7 @@ import { DayStage } from "./stage";
 import type { V3 } from "./stage";
 import type { PathKey } from "./jamnagar";
 import { Plume } from "./jamnagar";
-import { CD, MD, MH, Topsides, legAt } from "./offshore";
+import { CD, MD, MH, legAt } from "./offshore";
 import { MHB, mb, mhbWellAt } from "./offshorebed";
 import { EARTH, earthMaterial } from "./nature";
 import { Person } from "./models";
@@ -271,7 +270,7 @@ export const SeabedCut: React.FC<{ depth?: number; front?: number }> = ({ depth 
 // ---- the export pipeline ---------------------------------------------------------------------------------------------------
 
 /** where the export line leaves the riser's foot (leg 6) and runs toward the shore (+x), on the mudline */
-export const PIPE = { y: -MH.depth + 0.6, z: legAt(6, -MH.depth)[2] - 2.5, x0: legAt(6, -MH.depth)[0] + 3, x1: 175, r: 0.6, window: [34, 54] as [number, number] };
+export const PIPE = { y: -MH.depth + 0.55, z: legAt(6, -MH.depth)[2] - 2.5, x0: legAt(6, -MH.depth)[0] + 3, x1: 175, r: 0.9, window: [36, 52] as [number, number] };
 /** a point on the pipe's axis at x */
 export const pipeAt = (x: number): V3 => [x, PIPE.y, PIPE.z];
 
@@ -285,6 +284,7 @@ export const ExportPipe: React.FC<{ f: number; flow: number; open?: number }> = 
     inside: new THREE.MeshStandardMaterial({ color: "#1a1612", roughness: 0.6, side: THREE.BackSide }),
     oil: new THREE.MeshStandardMaterial({ color: "#2a1a0c", roughness: 0.15, metalness: 0.1 }),
     joint: finish(new THREE.MeshStandardMaterial({ color: "#3b3f42", metalness: 0.6, roughness: 0.5 }), "metal"),
+    berm: new THREE.MeshStandardMaterial({ color: "#5b5446", roughness: 0.97 }),
   }), []);
   const { y, z, x0, x1, r, window: [w0, w1] } = PIPE;
   const seg = (a: number, b: number, key: string) => (
@@ -292,13 +292,15 @@ export const ExportPipe: React.FC<{ f: number; flow: number; open?: number }> = 
   );
   const op = clamp01(open);
   const wl = w1 - w0, wc = (w0 + w1) / 2;
-  const beads = Array.from({ length: 26 }, (_, i) => {
-    const u = ((i / 26 + f * 0.011) % 1 + 1) % 1;
-    return { x: w0 + 0.5 + u * (wl - 1), dy: 0.18 * Math.sin(i * 2.3), dz: 0.18 * Math.cos(i * 1.7), s: 0.1 + 0.06 * ((i * 7) % 3) };
+  const beads = Array.from({ length: 30 }, (_, i) => {
+    const u = ((i / 30 + f * 0.011) % 1 + 1) % 1;
+    return { x: w0 + 0.5 + u * (wl - 1), dy: 0.3 * Math.sin(i * 2.3), dz: 0.25 + 0.2 * Math.cos(i * 1.7), s: 0.15 + 0.08 * ((i * 7) % 3) };
   });
   const riserFoot = legAt(6, -MH.depth + 4);
   return (
     <group>
+      {/* the trench it lies in: a strip of darker, freshly dug mud */}
+      <mesh position={[(x0 + x1) / 2, -MH.depth + 0.07, z]} rotation-x={-Math.PI / 2} material={m.berm} receiveShadow><planeGeometry args={[x1 - x0, r * 4.5]} /></mesh>
       {/* the elbow up to the riser on leg 6 */}
       <mesh position={[x0 - 1.4, y + 1.6, z + 1.2]} rotation={[0.5, 0, 0.6]} material={m.coat} castShadow><cylinderGeometry args={[r, r, 4.4, 20]} /></mesh>
       <mesh position={[riserFoot[0] + 1.6, -MH.depth + 3.8, riserFoot[2] - 1.4]} material={m.joint}><sphereGeometry args={[r * 1.1, 16, 12]} /></mesh>
@@ -306,8 +308,8 @@ export const ExportPipe: React.FC<{ f: number; flow: number; open?: number }> = 
       {op >= 0.99 && (
         <group position={[wc, y, z]} rotation-z={Math.PI / 2}>
           {/* the far half of the coat and the steel wall, opened toward the camera (+z) */}
-          <mesh material={m.coat} rotation-y={0}><cylinderGeometry args={[r, r, wl, 24, 1, true, Math.PI * 0.15, Math.PI * 1.7]} /></mesh>
-          <mesh material={m.steel}><cylinderGeometry args={[r * 0.8, r * 0.8, wl, 24, 1, true, Math.PI * 0.15, Math.PI * 1.7]} /></mesh>
+          <mesh material={m.coat} rotation-y={0}><cylinderGeometry args={[r, r, wl, 24, 1, true, Math.PI * 0.4, Math.PI * 1.2]} /></mesh>
+          <mesh material={m.steel}><cylinderGeometry args={[r * 0.8, r * 0.8, wl, 24, 1, true, Math.PI * 0.4, Math.PI * 1.2]} /></mesh>
           <mesh material={m.inside}><cylinderGeometry args={[r * 0.79, r * 0.79, wl, 24, 1, true]} /></mesh>
           {[-1, 1].map((s) => <mesh key={s} position={[0, (s * wl) / 2, 0]} rotation-x={Math.PI / 2} material={m.cut}><ringGeometry args={[r * 0.8, r, 24]} /></mesh>)}
         </group>
@@ -420,34 +422,6 @@ export const MudPuff: React.FC<{ at: V3; f: number; hit: number; s?: number }> =
           </sprite>
         );
       })}
-    </group>
-  );
-};
-
-/** a bed leg (offshorebed.tsx's layout: the platform's legs with the front row 4..7 upright on the cut z = 0, the back row
- * moved by the same shift) at height y, in the bed's metres */
-const ZF = legAt(4, -MH.depth)[2];
-const bedLeg = (i: number, y: number): V3 => { const p = legAt(i, y); return [p[0], y, i >= 4 ? 0 : p[2] - ZF]; };
-
-/** offshore.tsx's topsides set on the bed section (both in metres, inside the bed's MHB.S scale), centred over the bed's
- * legs, on stubs from each bed leg where it leaves the water up to the deck's column over it; `t` seconds */
-export const DeckOnBed: React.FC<{ t: number }> = ({ t }) => {
-  const mat = useMemo(() => finish(new THREE.MeshStandardMaterial({ color: "#e2b21f", metalness: 0.3, roughness: 0.5 }), "paint"), []);
-  const zc = Array.from({ length: 8 }, (_, i) => bedLeg(i, MHB.top)[2]).reduce((a, b) => a + b, 0) / 8;
-  const stubs = Array.from({ length: 8 }, (_, i) => {
-    const top = legAt(i, CD - 0.2);
-    return [bedLeg(i, MHB.top - 1), [top[0], top[1], top[2] + zc]] as [V3, V3];
-  });
-  return (
-    <group scale={MHB.S}>
-      {stubs.map(([a, b], i) => {
-        const c = lerp3(a, b, 0.5), l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize());
-        return <mesh key={i} position={c} quaternion={q} material={mat} castShadow><cylinderGeometry args={[0.95, 0.95, l, 20]} /></mesh>;
-      })}
-      <group position={[0, 0, zc]}>
-        <Topsides t={t} />
-      </group>
     </group>
   );
 };
