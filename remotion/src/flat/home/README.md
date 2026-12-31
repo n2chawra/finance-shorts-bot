@@ -170,3 +170,23 @@ dark. Water that should catch the light (jets, spray) is drawn after the light.
 | `PicnicTable`, `GallonJug`, `BathScale` | yard and porch things: a table dragged (`k`), a gallon jug (`slosh`), an analogue bathroom scale (`k` its dial, `text` the reading from params.fig, `press`) |
 
 `<SepticRise x={250} y={1290} w={500} t={f} lift={lift} sod={sod} open={peel} well={1} />` over `BackYard`; `<SepticSection x={540} y={700} w={760} t={f} box={…} table={115} level={0} lift={lift} squeeze={1} />`
+
+### `frost.tsx` (2027-01-01, v-20270101-91: frost heave lifts porch steps and fence posts)
+| Piece | What it does |
+|---|---|
+| `WinterPorch` | a small northern ranch house's porch in snow, side on (`lived`): siding, window, door, porch roof on posts, rail, lattice, porch light (`lamp`), thermometer on the post (`therm`), the step unit standing up off the shoveled walk (`lift` px, `tilt`, a frosty gap under it), the side-lot fence with post 1 rising (`post` px), a snowy lawn with a shrub, mailbox and shovel, falling `snow`; `peel` the lawn lifts back on `FrostGround` (`ground` its props), `over` people and a sled |
+| `FrostGround` | the ground cut open under the porch (`under`): the frozen layer down to `freeze` px with crystals and the dashed freezing line, wet soil and water below, ice lenses growing (`lens`), water threads climbing into them (`drink`), the house's deep footing and the steps' shallow pad riding up (`lift`), `thaw` lenses melt to pockets, `post` { x, lift, void, slump } a fence post's foot and the dirt slumping under it, `stick` + `stickText` + `swell` a yardstick by a foot of frozen dirt |
+| `LensClose` | one slab of frozen silt, close (`part`): grains, clear ice lenses flat as glass thickening (`k`) and lifting the grains and pad above, `drink` threads, `glint` |
+| `ThawFence` | a side yard fence in the spring thaw: house wall, shed, snow patches to puddles (`melt`), the yard settling (`settle`), post 3 staying up (`rise`, `lean`), `drip`, `mud`, `over` |
+| `TwoStreets` | a snowy northern street above a sunny sandy southern one: `frost`, `heave` posts nudging up, `wet` |
+| `HeavedStreet` | a city street at dusk: the asphalt humping across the lane (`heave`), `crack`, a pickup (`drive`, `bump`), a frost tube's marker (`tube`, `tubeText` params.fig), a bump sign (`sign`, `signText` params.fig), `dusk` |
+| `Sled`, `F` / `frostGeo`, `frostOpen(k)` | a kid's sled; the points a beat needs; the peel's hole |
+
+### `icedam.tsx` (2027-01-01, v-20270101-92: an ice dam leaks into a bedroom on a dry day)
+| Piece | What it does |
+|---|---|
+| `IceRoom` | an upstairs bedroom with its attic and roof above in one set of coordinates (`lived`, then `cut` with `clear`): window with icicles, wet `streak`, `soak`, paint `bubbles`, ceiling `sag` (CeilingStain), `puddle`, the bed dragged (`bed` px); above: insulation, rafters, roof boards, shingles and snow, `heat` rising, `melt` under the snow, `freeze` at the edge, one `drop`, the `dam`, `icicles`, `pool` behind it, `backup` under the shingles into the attic, `wallFlow` inside the wall, an outdoor thermometer (`therm`), `sun`, `over` people |
+| `EaveClose` | the roof's edge close (`part`): shingle tabs, drip edge, gutter, drops arriving and freezing (`drops`), the `ridge` thickening, `icicles` |
+| `WallInside` | inside the outside wall (`part`): water under the shingles darkening the board (`seep`), dripping off a nail onto the insulation (`drip`), running down the back of the drywall (`run`) |
+| `SnowyHouse` | a two-story house in snow from the yard, an attached garage with bare eaves: one blue `drop` sliding down the roof, `icicles`, the warm roof's `glow` |
+| `IcicleStreet`, `GrandmaWindow`, `Icicles` | a sunny street of snowy houses (icicles over the warm rooms, bare garage eaves); a kitchen window from inside with icicles past the glass; a row of icicles (`k`, `drip`) |
