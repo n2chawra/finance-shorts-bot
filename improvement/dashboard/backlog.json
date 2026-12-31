@@ -1733,6 +1733,29 @@
       "page": "all",
       "found": "2026-12-30",
       "status": "open"
+    },
+    {
+      "id": "analytics-took-off-count",
+      "kind": "bug",
+      "title": "Analytics: 'Broke out' tile ignores the Reel judge's new winner bar (20,000 plays)",
+      "detail": "Since 2026-12-31 only a Reel past 20,000 plays counts as a win (CLAUDE.md, Reel judge). The Analytics tile still only counts Shorts past 1,000, which most Reels now clear, so it can't show what the owner now judges by. Added a 'Took off, past 20,000' line (7 and 28 days) under it.",
+      "page": "analytics",
+      "found": "2026-12-31",
+      "status": "done",
+      "done": "2026-12-31",
+      "lastTouched": {
+        "component": "components/facebook/growth.tsx",
+        "day": "2026-12-31"
+      }
+    },
+    {
+      "id": "reviewer-accuracy-took-off",
+      "kind": "idea",
+      "title": "Reel reviewer: 'Is it right?' also against take-offs (20,000), not only passes (3,000)",
+      "detail": "The reviewer's accuracy card judges its scores on passing 3,000 plays. Since 2026-12-31 a winner is a Reel past 20,000, and the 'Next 2 topics' card already reads by it. A second row (scored 7+ that took off vs not scored by it) would show whether the reviewer picks take-offs. Needs a field in the reviewer report or computing from the Reels.",
+      "page": "reviewer",
+      "found": "2026-12-31",
+      "status": "open"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "agent": "dashboard",
+  "day": "2026-12-31",
+  "startedAt": "2026-12-31T16:31:37Z",
+  "finishedAt": "2026-12-31T16:46:48Z",
+  "summary": "Bug hunt clean on all four channels; added a 'Took off, past 20,000' count to the Analytics Broke out tile, the owner's new winner bar from today.",
+  "decision": "acted",
+  "why": "Since 31 Dec only a Reel past 20,000 plays wins; the tile counted only Reels past 1,000, which most Reels now clear. Checks green before and after (165 passed).",
+  "findings": [
+    {"title": "Per-channel sweep clean", "detail": "16 pages x 4 live channels x desktop light and phone dark: no page errors, no overflow. Live /api/health answered (database 3.3 s)."},
+    {"title": "Overview Facebook cards read", "detail": "Switching channel resets every query, so the unkeyed pulse query can't show another channel's numbers."}
+  ],
+  "changes": [
+    {"title": "Analytics: Reels that took off", "detail": "components/facebook/growth.tsx, lib/facebook.ts tookOffOf; new smoke test.", "branch": "agent/dashboard/2026-12-31"}
+  ],
+  "nextCheck": "2027-01-01",
+  "links": [{"label": "Report", "url": "improvement/dashboard/2026-12-31.md"}]
+}
