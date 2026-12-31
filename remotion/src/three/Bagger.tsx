@@ -355,6 +355,12 @@ export const BucketWheel: React.FC<BucketWheelProps> = ({ angle = 0, fillAt = bu
     const m = new THREE.Matrix4().makeRotationZ(a).multiply(new THREE.Matrix4().makeTranslation(BAG.bucketR, 0, 0));
     m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(-0.2, 0.15 + 0.35 * k, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.2, i, 0.3)), new THREE.Vector3(1.0 * k, 1.05 * k, 1.55 * k)));
     heaps.push(m);
+    // a full bucket reads full: a heap mounded over the lip end to end, with clods on top
+    if (k > 0.3) {
+      const b = new THREE.Matrix4().makeRotationZ(a).multiply(new THREE.Matrix4().makeTranslation(BAG.bucketR, 0, 0));
+      heaps.push(b.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(0.05, 0.2 + 0.5 * k, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1, 0.4 * i, 0.15)), new THREE.Vector3(1.25 * k, 0.95 * k, 1.75 * k))));
+      for (const z of [-1.1, 0, 1.1]) heaps.push(b.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(0.3 + 0.15 * Math.sin(i + z), 0.95 * k + 0.25, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(i + z, z, 0.5)), new THREE.Vector3(0.55 * k, 0.45 * k, 0.55 * k))));
+    }
   }
   const litMark = (idx: number, k: number) => {
     if (idx < 0 || k <= 0.02) return null;
@@ -622,6 +628,9 @@ export type BaggerProps = Group & {
   roll?: number;
   casing?: number;
   stream?: number;
+  /** the falling soil's lump size (m) and count (a close or high camera reads 0.9 and 60) */
+  streamSize?: number;
+  streamN?: number;
   fillAt?: (theta: number) => number;
   lit?: number;
   lit2?: number;
@@ -645,7 +654,7 @@ export type BaggerProps = Group & {
 };
 
 export const Bagger: React.FC<BaggerProps> = ({
-  slew = 0, wheel = 0, travel = 0, front, dTravel, roll = 0, casing = 1, stream = 0, fillAt, lit = -1, lit2 = -1, litK = 1, glowBuckets = 0, teeth = 0,
+  slew = 0, wheel = 0, travel = 0, front, dTravel, roll = 0, casing = 1, stream = 0, streamSize = 0.45, streamN = 34, fillAt, lit = -1, lit2 = -1, litK = 1, glowBuckets = 0, teeth = 0,
   wheelLit = 0, beltLit = 0, tracksLit = 0, cabLit = 0, t = 0, board = "BAGGER", noDischarge = false, noCab = false, litCount = 0, hit, f = 0, ...g
 }) => {
   const hk = hitAt(f, hit);
@@ -760,7 +769,7 @@ export const Bagger: React.FC<BaggerProps> = ({
         {/* the chute from the top of the wheel onto the belt */}
         <mesh position={chute} rotation={[0.55, 0, 0.2]} material={steel("#6c7077")} castShadow><boxGeometry args={[3.8, 0.18, 3.6]} /></mesh>
         <BucketWheel position={H} angle={wheel} fillAt={fillAt} lit={lit} lit2={lit2} litK={litK} glowBuckets={glowBuckets} litCount={litCount} teeth={Math.max(teeth, hk)} wheelLit={Math.max(wheelLit, 0.6 * hk)} />
-        <SoilStream from={[tipBucket[0] + 0.5, tipBucket[1] - 0.6, tipBucket[2]]} to={[beltTop[0] - 1, beltTop[1] + 0.3, 0.2]} t={t} k={stream} />
+        <SoilStream from={[tipBucket[0] + 0.5, tipBucket[1] - 0.6, tipBucket[2]]} to={[beltTop[0] - 1, beltTop[1] + 0.3, 0.2]} t={t} k={stream} size={streamSize} n={streamN} />
         {/* the counterweight boom and its weight */}
         <group position={BAG.cwBase} rotation-z={cwPitch}>
           <Inst geo={unitCyl} material={white} at={cwRods} />
@@ -820,7 +829,7 @@ export type Bite = { a0: number; a1: number; depth: number };
 /** The terraced face's profile [radius, height] from the bench outward (metres). */
 export const FACE_PROFILE: [number, number][] = [[83, -0.5], [85.5, 1], [88, 24], [118, 24.6], [122, 47], [152, 47.5], [157, 68], [230, 69]];
 
-function terraceGeometry(a0: number, a1: number, profile: [number, number][], bite: Bite | null, seg = 140, sub = 5): THREE.BufferGeometry {
+function terraceGeometry(a0: number, a1: number, profile: [number, number][], bite: Bite | null, seg = 140, sub = 5, taper = 0): THREE.BufferGeometry {
   // subdivide the profile
   const prof: [number, number, number][] = [];
   profile.forEach((p, i) => {
@@ -840,7 +849,8 @@ function terraceGeometry(a0: number, a1: number, profile: [number, number][], bi
       const face = segI === 2 || segI === 4 || segI === 6 || segI === 1;
       const nz = fbm(a * 60, y * 0.18);
       let r = r0 + (face ? (nz - 0.5) * 3.2 : (nz - 0.5) * 0.6);
-      const yy = y + (face ? 0 : (nz - 0.5) * 0.7);
+      const tk = taper > 0 ? Math.min(smooth(a0, a0 + taper, a), 1 - smooth(a1 - taper, a1, a)) : 1;
+      const yy = (y + (face ? 0 : (nz - 0.5) * 0.7)) * (0.04 + 0.96 * tk);
       const low = segI <= 2 || (segI === 3 && i === sub * 2 + 1);
       if (w > 0 && low && y > -0.4) r += bite!.depth * w * (y < 24.5 ? 1 : 0.4);
       const x = r * Math.cos(a), z = r * Math.sin(a);
@@ -870,22 +880,77 @@ function terraceGeometry(a0: number, a1: number, profile: [number, number][], bi
   return g;
 }
 
-/** The terraced face, a ring segment round the origin (metres). `bite` cuts a fresh curved slice into the lowest face. */
-export const MineFace: React.FC<Group & { a0?: number; a1?: number; bite?: Bite | null; profile?: [number, number][] }> = ({ a0 = -1.0, a1 = 1.0, bite = null, profile = FACE_PROFILE, ...g }) => {
+/** The cut end of a terraced face at angle `a`: a solid wall of strata from the bench up to the profile (so a face seen
+ * end-on reads as a block of earth, not a sheet). Same noise as the face's edge column. */
+function capGeometry(a: number, profile: [number, number][], sub = 5, rowsDown = 28): THREE.BufferGeometry {
+  const prof: [number, number, number][] = [];
+  profile.forEach((p, i) => {
+    if (i === 0) { prof.push([p[0], p[1], 0]); return; }
+    const q = profile[i - 1]!;
+    for (let k = 1; k <= sub; k++) prof.push([q[0] + (p[0] - q[0]) * (k / sub), q[1] + (p[1] - q[1]) * (k / sub), i]);
+  });
+  const n = prof.length, R = rowsDown + 1;
+  const pos = new Float32Array(n * R * 3), col = new Float32Array(n * R * 3);
+  const cSand = new THREE.Color(BAGC.sand), cSoil = new THREE.Color(BAGC.soil), cLig = new THREE.Color(BAGC.lignite), cClay = new THREE.Color("#8f8274");
+  const tmp = new THREE.Color();
+  const ca = Math.cos(a), sa = Math.sin(a), tx = -sa, tz = ca;   // the wall's normal (along the ring)
+  prof.forEach(([r0, y, segI], i) => {
+    const face = segI === 2 || segI === 4 || segI === 6 || segI === 1;
+    const nz = fbm(a * 60, y * 0.18);
+    const r = r0 + (face ? (nz - 0.5) * 3.2 : (nz - 0.5) * 0.6);
+    const top = y + (face ? 0 : (nz - 0.5) * 0.7);
+    for (let k = 0; k < R; k++) {
+      const h = top + (-0.6 - top) * (k / rowsDown);
+      // a rough, crumbly cut: pushed in and out along the wall's normal, more in the soft bands
+      const rough = (fbm(r * 0.35, h * 0.45) - 0.5) * 2.2 + (fbm(r * 1.3, h * 1.6) - 0.5) * 0.7;
+      const o = (i * R + k) * 3;
+      pos[o] = r * ca + tx * rough; pos[o + 1] = h; pos[o + 2] = r * sa + tz * rough;
+      // strata by height: sand on top, clay bands, the dark lignite seam low down
+      const band = Math.sin(h * 0.9 + fbm(r * 0.08, h * 0.1) * 2.5);
+      const w = fbm(r * 0.5, h * 0.8);
+      if (h < 9 && h > 2.5) tmp.copy(cLig).lerp(cSoil, 0.2 + 0.3 * w);
+      else if (band > 0.55) tmp.copy(cClay).lerp(cSand, 0.3 * w);
+      else if (band < -0.6) tmp.copy(cSoil).lerp(cLig, 0.25);
+      else tmp.copy(cSoil).lerp(cSand, 0.3 + 0.5 * w);
+      tmp.multiplyScalar(0.78 + 0.22 * w + 0.12 * (rough / 3));
+      col[o] = tmp.r; col[o + 1] = tmp.g; col[o + 2] = tmp.b;
+    }
+  });
+  const idx: number[] = [];
+  for (let i = 0; i < n - 1; i++) for (let k = 0; k < rowsDown; k++) {
+    const a0 = i * R + k, b0 = a0 + 1, a1 = a0 + R, b1 = a1 + 1;
+    idx.push(a0, b0, a1, a1, b0, b1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** The terraced face, a ring segment round the origin (metres). `bite` cuts a fresh curved slice into the lowest face.
+ * `cap` closes an end (or both) with a solid wall of strata, so the face seen end-on reads as a block of earth. */
+export const MineFace: React.FC<Group & { a0?: number; a1?: number; bite?: Bite | null; profile?: [number, number][]; taper?: number; cap?: "a0" | "a1" | "both" }> = ({ a0 = -1.0, a1 = 1.0, bite = null, profile = FACE_PROFILE, taper = 0, cap, ...g }) => {
   const key = bite ? `${Math.round(bite.a0 * 200)}|${Math.round(bite.a1 * 200)}|${Math.round(bite.depth * 10)}` : "none";
-  const geo = useMemo(() => terraceGeometry(a0, a1, profile, bite), [a0, a1, profile, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const geo = useMemo(() => terraceGeometry(a0, a1, profile, bite, 140, 5, taper), [a0, a1, profile, key, taper]); // eslint-disable-line react-hooks/exhaustive-deps
+  const capA = useMemo(() => (cap === "a0" || cap === "both" ? capGeometry(a0, profile) : null), [cap, a0, profile]);
+  const capB = useMemo(() => (cap === "a1" || cap === "both" ? capGeometry(a1, profile) : null), [cap, a1, profile]);
   const m = mat("clay", "#ffffff", { vertexColors: true, roughness: 0.97 });
+  const mc = mat("clay", "#ffffff", { vertexColors: true, roughness: 0.97, side: THREE.DoubleSide });
   return (
     <group {...g}>
       <mesh geometry={geo} material={m} castShadow receiveShadow />
+      {capA && <mesh geometry={capA} material={mc} castShadow receiveShadow />}
+      {capB && <mesh geometry={capB} material={mc} castShadow receiveShadow />}
     </group>
   );
 };
 
 /** The bench the machine stands on (soil with crawler ruts) and the pit's far terraced slopes behind it, the rim. */
-export const PitFloor: React.FC<Group & { size?: number }> = ({ size = 420, ...g }) => {
+export const PitFloor: React.FC<Group & { size?: number }> = ({ size = 1400, ...g }) => {
   const geo = useMemo(() => {
-    const pg = new THREE.PlaneGeometry(size, size, 160, 160);
+    const pg = new THREE.PlaneGeometry(size, size, 240, 240);
     pg.rotateX(-Math.PI / 2);
     const p = pg.attributes.position as THREE.BufferAttribute;
     const col = new Float32Array(p.count * 3);
@@ -1058,8 +1123,8 @@ const plasticHat = (c: string) => mat("glossy", c);
 // ---- the operator's cab inside ------------------------------------------------------------------------------------
 
 /** The cab inside (metres; floor y = 0, windows toward +x, door on +z): two operators at joysticks before a console. */
-export const CabRoom: React.FC<Group & { door?: number; t?: number; screens?: number; hands?: number }> = ({ door = 0, t = 0, screens = 1, hands = 0, ...g }) => {
-  const wall = paintedMetal("#d9d6cf");
+export const CabRoom: React.FC<Group & { door?: number; t?: number; screens?: number; hands?: number; wallColor?: string; lamp?: number }> = ({ door = 0, t = 0, screens = 1, hands = 0, wallColor = "#d9d6cf", lamp = 2.2, ...g }) => {
+  const wall = paintedMetal(wallColor);
   const dark = paintedMetal("#3a3e45");
   const seatM = mat("clay", "#22262c");
   const glassM = glass("#a9d2ea", { opacity: 0.22 });
@@ -1097,7 +1162,7 @@ export const CabRoom: React.FC<Group & { door?: number; t?: number; screens?: nu
       ))}
       {/* the crew board beside the door */}
       <BB args={[1.0, 0.7, 0.04]} position={BAG.cabBoard} material={paintedMetal("#2b3038")} radius={0.01} />
-      <pointLight position={[0, 2.3, 0]} intensity={2.2} distance={6} color="#ffe7c4" />
+      <pointLight position={[0, 2.3, 0]} intensity={lamp} distance={6} color="#ffe7c4" />
     </group>
   );
 };
