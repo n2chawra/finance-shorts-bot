@@ -1,0 +1,1200 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 61409,
+  "story": "machine_works",
+  "shape": "before-after",
+  "currency": "USD",
+  "style": {
+    "palette": "ocean",
+    "genre": "circuit",
+    "key": "A",
+    "bpm": 73,
+    "look": {
+      "stage": "night",
+      "header": "sticky",
+      "holder": "sign",
+      "entrance": "slide"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "secret",
+  "cta": "Steam or magnets, which would you trust?",
+  "feed_id": "2026-12-30-ford-emals-catapult",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "Shortest time between EMALS launch pulses (the rotors recharged)",
+      "value": 45,
+      "unit": "s",
+      "as_of": "2004-01-01",
+      "source": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/a-hightech-launchsystem-for-carriers",
+      "fixed": true
+    },
+    {
+      "label": "Longest EMALS power pulse to the motor in one launch",
+      "value": 3,
+      "unit": "s",
+      "as_of": "2004-01-01",
+      "source": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/a-hightech-launchsystem-for-carriers",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "share": "Whoever made you watch Top Gun has been waiting for a steam cloud the Ford's catapult never makes.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "hook",
+    "words": "*NO* steam",
+    "tag": "USS Ford",
+    "figure": "",
+    "who": "none",
+    "angle": "secret",
+    "references": [
+      {
+        "id": "1mDg52QdcFY",
+        "views": 11900000,
+        "what": "the feed's demand Short: an electromagnetic catapult explained"
+      }
+    ],
+    "unique": "the blue wave of lit coils racing under the cut-away deck toward the jet on the bow",
+    "pattern": "INSIDE: the machine cut open, its working part lit",
+    "sec": 0.2
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "The USS Ford launches jets with no puff of steam.",
+      "events": {
+        "ford": {
+          "word": "Ford"
+        },
+        "throws": {
+          "word": "launches"
+        },
+        "fighter": {
+          "word": "jets"
+        },
+        "deck": {
+          "word": "with"
+        },
+        "without": {
+          "word": "no"
+        },
+        "steam": {
+          "word": "steam"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close beside a Super Hornet racing down the Ford's bow at night, the deck plates under it clear as glass, a band of blue coils lit in the trough under the slot (the flash-forward)",
+          "the bow of USS Gerald R. Ford at night, the island lit behind, a Super Hornet waiting at the catapult's start, deck crew in coloured jerseys"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "run"
+          },
+          {
+            "at": "ford",
+            "size": "wide",
+            "on": "bow",
+            "move": "cut"
+          },
+          {
+            "at": "fighter",
+            "size": "medium",
+            "on": "jet"
+          },
+          {
+            "at": "without",
+            "size": "medium",
+            "on": "slot"
+          }
+        ],
+        "moments": [
+          {
+            "at": "ford",
+            "what": "a white flash cuts to the wide bow at night, the island lit behind, the same jet waiting at the catapult's start"
+          },
+          {
+            "at": "throws",
+            "what": "the jet's afterburners light, the yellow-jersey shooter crouches and points down the deck"
+          },
+          {
+            "at": "fighter",
+            "what": "the jet squats forward on its nose leg as the catapult takes the strain"
+          },
+          {
+            "at": "without",
+            "what": "the camera drops to the slot ahead of the nose wheel, its track lamps glowing: nothing venting, the track bone dry"
+          },
+          {
+            "at": "steam",
+            "what": "a faint ghost of a steam puff rises over the slot and thins away to nothing"
+          }
+        ],
+        "things": [
+          "Ford flight deck at night",
+          "Super Hornet",
+          "catapult slot and track lamps",
+          "clear deck plates",
+          "blue coils in the trough",
+          "deck crew in jerseys",
+          "island"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "First a Super Hornet races down a night deck whose plates are clear, blue coils lit under its nose; then the same jet waits at the catapult, burners lit, and the slot ahead of it stays dry: a ghost puff of steam fades to nothing."
+      }
+    },
+    {
+      "id": "dry",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "Under its catapult, a row of coils lights up one after another,",
+      "events": {
+        "under": {
+          "word": "Under"
+        },
+        "catapult": {
+          "word": "catapult"
+        },
+        "coils": {
+          "word": "coils"
+        },
+        "lights": {
+          "word": "lights"
+        },
+        "another": {
+          "word": "another"
+        }
+      },
+      "params": {
+        "component": "Dry",
+        "place": [
+          "the same bow at night: the deck plates over the catapult turning clear, a long row of dark copper coils in the trough under the slot, the jet's nose above"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "sink"
+          },
+          {
+            "at": "coils",
+            "size": "close",
+            "on": "coils"
+          },
+          {
+            "at": "another",
+            "size": "medium",
+            "on": "row"
+          }
+        ],
+        "moments": [
+          {
+            "at": "under",
+            "what": "the camera sinks low beside the slot under the jet's nose"
+          },
+          {
+            "at": "catapult",
+            "what": "the deck plates over the catapult turn clear: two rows of dark copper coils lie in a trough under the slot, the shuttle under the nose"
+          },
+          {
+            "at": "coils",
+            "what": "close on the first coils, copper catching the deck lights"
+          },
+          {
+            "at": "lights",
+            "what": "the first coil flares blue"
+          },
+          {
+            "at": "another",
+            "what": "the next and the next light one after another, a blue band starting to run toward the bow"
+          }
+        ],
+        "things": [
+          "clear deck plates",
+          "trough of copper coils",
+          "blue glow",
+          "catapult slot",
+          "shuttle",
+          "Super Hornet nose gear"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "The deck over the catapult turns clear and the coils under it light one after another into a band that runs toward the bow.",
+        "studied": "cross-section-pan-zoom"
+      }
+    },
+    {
+      "id": "wave",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and that magnetic wave drags the shuttle down the slot, on power the ship stored up before the launch.",
+      "events": {
+        "magnetic": {
+          "word": "magnetic"
+        },
+        "wave": {
+          "word": "wave"
+        },
+        "drags": {
+          "word": "drags"
+        },
+        "shuttle": {
+          "word": "shuttle"
+        },
+        "power": {
+          "word": "power"
+        },
+        "stored": {
+          "word": "stored"
+        }
+      },
+      "params": {
+        "component": "Wave",
+        "place": [
+          "the gallery under the flight deck, close along the open trough: two rows of copper coils, the shuttle's aluminium plate hanging between them",
+          "a passage below deck: the ship's power cables along its ceiling into a junction box, a shut machine-room door at its end"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "coils"
+          },
+          {
+            "at": "shuttle",
+            "size": "close",
+            "on": "shuttle"
+          },
+          {
+            "at": "power",
+            "size": "medium",
+            "on": "cables",
+            "move": "cut"
+          },
+          {
+            "at": "stored",
+            "size": "wide",
+            "on": "hull"
+          }
+        ],
+        "moments": [
+          {
+            "at": "magnetic",
+            "what": "blue field loops arc across the gap over the lit coils"
+          },
+          {
+            "at": "wave",
+            "what": "a glowing band races up the coil rows from behind, faster and faster"
+          },
+          {
+            "at": "drags",
+            "what": "it reaches the shuttle's plate and pulls it forward"
+          },
+          {
+            "at": "shuttle",
+            "what": "close on the shuttle sliding down the slot with the band just ahead of it"
+          },
+          {
+            "at": "power",
+            "what": "cut to a passage below deck: a spark of current runs along the thick power cables on its ceiling"
+          },
+          {
+            "at": "stored",
+            "what": "the spark dies at a junction box, its lamp lights, and the camera pulls back down the passage to a heavy shut door at its end, a '?' on it"
+          }
+        ],
+        "things": [
+          "open trough",
+          "two coil rows",
+          "armature plate",
+          "shuttle",
+          "field loops",
+          "passage",
+          "power cables",
+          "junction box",
+          "shut machine-room door with '?'"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "A glowing magnetic band races up the coil rows, catches the shuttle's plate and drags the shuttle along; then current runs along the ship's cables, stops at a box, and a shut door waits with a '?'."
+      }
+    },
+    {
+      "id": "shuttle",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "And the Super Hornet? Its nose wheel is hooked to that shuttle, so it rides along.",
+      "events": {
+        "nose": {
+          "word": "nose"
+        },
+        "wheel": {
+          "word": "wheel"
+        },
+        "hooked": {
+          "word": "hooked"
+        },
+        "shuttle": {
+          "word": "shuttle"
+        },
+        "rides": {
+          "word": "rides"
+        },
+        "hornet": {
+          "word": "Hornet"
+        }
+      },
+      "params": {
+        "component": "Shuttle",
+        "place": [
+          "the slot under the jet's nose, the deck plates clear: the shuttle's tow block above, the blue band in the trough below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "bar"
+          },
+          {
+            "at": "shuttle",
+            "size": "medium",
+            "on": "shuttle"
+          },
+          {
+            "at": "rides",
+            "size": "wide",
+            "on": "ride"
+          }
+        ],
+        "moments": [
+          {
+            "at": "hornet",
+            "what": "the launch bar on the jet's nose leg starts swinging down toward the shuttle"
+          },
+          {
+            "at": "nose",
+            "what": "the bar comes down in front of the nose wheel, glowing"
+          },
+          {
+            "at": "hooked",
+            "what": "it drops over the shuttle's tow block with a jolt and a flash"
+          },
+          {
+            "at": "shuttle",
+            "what": "the shuttle tugs forward on the blue wave, the nose leg squatting under the pull"
+          },
+          {
+            "at": "rides",
+            "what": "the whole jet races down the deck with the blue wave running under it"
+          }
+        ],
+        "things": [
+          "shuttle tow block",
+          "clear deck plates",
+          "launch bar",
+          "nose wheel",
+          "Super Hornet",
+          "blue wave in the trough"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "The jet's launch bar drops over the shuttle's tow block, the wave pulls the shuttle, and the shuttle pulls the whole jet down the deck."
+      }
+    },
+    {
+      "id": "steam",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Older carriers use steam from the ship's reactors, blasted into pistons under the deck,",
+      "events": {
+        "older": {
+          "word": "Older"
+        },
+        "carriers": {
+          "word": "carriers"
+        },
+        "steam": {
+          "word": "steam"
+        },
+        "blasted": {
+          "word": "blasted"
+        },
+        "pistons": {
+          "word": "pistons"
+        },
+        "deck": {
+          "word": "deck"
+        },
+        "reactors": {
+          "word": "reactors"
+        }
+      },
+      "params": {
+        "component": "Steam",
+        "place": [
+          "an older carrier's bow by day, cut open below its catapult: the lagged steam main from the reactor compartment deep in the hull to a receiver tank, two long slotted cylinders under the track"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "deck"
+          },
+          {
+            "at": "pistons",
+            "size": "medium",
+            "on": "run"
+          }
+        ],
+        "moments": [
+          {
+            "at": "older",
+            "what": "cut to an older grey carrier's deck by day, a Super Hornet hooked to its catapult"
+          },
+          {
+            "at": "steam",
+            "what": "the deck over the track turns clear; white steam starts climbing the steam main toward a big receiver tank"
+          },
+          {
+            "at": "reactors",
+            "what": "the reactor compartment at the main's foot lights up warm: the pressure vessel and steam generator, a REACTOR label"
+          },
+          {
+            "at": "blasted",
+            "what": "the launch valves open and steam rushes into the two slotted cylinders under the track"
+          },
+          {
+            "at": "pistons",
+            "what": "the pistons shoot forward in one violent burst, the shuttle with them"
+          },
+          {
+            "at": "deck",
+            "what": "the jet is flung down the deck and off the bow"
+          }
+        ],
+        "things": [
+          "older carrier deck by day",
+          "reactor compartment",
+          "steam main",
+          "receiver tank",
+          "launch valves",
+          "slotted cylinders",
+          "pistons",
+          "water brake",
+          "Super Hornet"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "Steam from the reactor plant climbs into a receiver, is let into two cylinders under the deck, and drives pistons that fling the shuttle and the jet down the deck."
+      }
+    },
+    {
+      "id": "cloud",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and what escapes is the white cloud you remember from the movies.",
+      "events": {
+        "escapes": {
+          "word": "escapes"
+        },
+        "white": {
+          "word": "white"
+        },
+        "cloud": {
+          "word": "cloud"
+        },
+        "remember": {
+          "word": "remember"
+        },
+        "movies": {
+          "word": "movies"
+        }
+      },
+      "params": {
+        "component": "Cloud",
+        "place": [
+          "the older carrier's track by day just after the launch, steam pouring out of the slot over the deck crew"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "slot"
+          },
+          {
+            "at": "cloud",
+            "size": "wide",
+            "on": "deck"
+          }
+        ],
+        "moments": [
+          {
+            "at": "escapes",
+            "what": "white steam boils up out of the slot behind the launched jet"
+          },
+          {
+            "at": "white",
+            "what": "the cloud swells and rolls forward along the deck"
+          },
+          {
+            "at": "cloud",
+            "what": "it swallows the deck crew by the track in white"
+          },
+          {
+            "at": "remember",
+            "what": "a crewman in a yellow jersey walks out of the cloud toward us"
+          },
+          {
+            "at": "movies",
+            "what": "the frame warms to a soft film glow and grain, like a movie still"
+          }
+        ],
+        "things": [
+          "steam cloud",
+          "catapult slot",
+          "deck crew",
+          "yellow jersey",
+          "jet climbing away"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "Steam left in the catapult vents out of the slot as a white cloud that rolls over the deck crew."
+      }
+    },
+    {
+      "id": "motor",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The Ford's coils are the world's largest linear induction motor, laid flat along the track,",
+      "events": {
+        "fords": {
+          "word": "Ford's"
+        },
+        "coils": {
+          "word": "coils"
+        },
+        "largest": {
+          "word": "largest"
+        },
+        "motor": {
+          "word": "motor"
+        },
+        "world": {
+          "word": "world's"
+        },
+        "flat": {
+          "word": "flat"
+        },
+        "track": {
+          "word": "track"
+        }
+      },
+      "params": {
+        "component": "Motor",
+        "place": [
+          "the Ford's bow at night with the deck plates over the catapult lifted away: the motor's coil segments bare in their trough, stretching to the bow"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "trough"
+          },
+          {
+            "at": "motor",
+            "size": "close",
+            "on": "segment"
+          },
+          {
+            "at": "flat",
+            "size": "wide",
+            "on": "length"
+          }
+        ],
+        "moments": [
+          {
+            "at": "fords",
+            "what": "cut back to the Ford's bow at night: the deck plates over the catapult lift away one after another"
+          },
+          {
+            "at": "coils",
+            "what": "the two rows of copper coil segments lie bare in their trough under work lights"
+          },
+          {
+            "at": "world",
+            "what": "the coils light one after another up the trough toward the bow"
+          },
+          {
+            "at": "largest",
+            "what": "one segment glows blue and a label writes on beside it: linear induction motor"
+          },
+          {
+            "at": "motor",
+            "what": "close on that segment's copper coils and iron core"
+          },
+          {
+            "at": "flat",
+            "what": "the camera pulls back along the trough"
+          },
+          {
+            "at": "track",
+            "what": "the motor, lit end to end, runs the whole length of the catapult to the bow"
+          }
+        ],
+        "things": [
+          "lifting deck plates",
+          "motor trough",
+          "copper coil segments",
+          "iron cores",
+          "label",
+          "work lights"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "studied": "color-glowing-focus",
+        "shows": "The deck plates lift off the catapult and show a motor of coil segments laid flat in a trough the whole length of the track."
+      }
+    },
+    {
+      "id": "tune",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and a computer times every coil, giving a light jet and a heavy one their own push.",
+      "events": {
+        "computer": {
+          "word": "computer"
+        },
+        "times": {
+          "word": "times"
+        },
+        "coil": {
+          "word": "coil"
+        },
+        "light": {
+          "word": "light"
+        },
+        "heavy": {
+          "word": "heavy"
+        },
+        "push": {
+          "word": "push"
+        }
+      },
+      "params": {
+        "component": "Tune",
+        "place": [
+          "the catapult control station below deck: a launch screen with a coil diagram and push sliders, the real coils through a window",
+          "the Ford's bow at night: a light jet and a heavy jet on two catapults side by side"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "screen"
+          },
+          {
+            "at": "light",
+            "size": "wide",
+            "on": "jets",
+            "move": "cut"
+          },
+          {
+            "at": "push",
+            "size": "medium",
+            "on": "slider",
+            "move": "cut"
+          }
+        ],
+        "moments": [
+          {
+            "at": "computer",
+            "what": "the launch screen lights in the dim control room: a row of coil cells along a track line, two push sliders"
+          },
+          {
+            "at": "times",
+            "what": "through the window the real coils blink in a timed pattern"
+          },
+          {
+            "at": "coil",
+            "what": "on the screen each coil cell lights in order as it fires"
+          },
+          {
+            "at": "light",
+            "what": "cut to the deck: a light jet on the left catapult, a LIGHT JET label"
+          },
+          {
+            "at": "heavy",
+            "what": "a heavy jet with three fuel tanks on the right one squats on its legs, a HEAVY JET label"
+          },
+          {
+            "at": "push",
+            "what": "back on the screen the two push sliders settle at different marks, the heavy jet's further along"
+          }
+        ],
+        "things": [
+          "control station",
+          "launch screen",
+          "coil diagram",
+          "push sliders",
+          "window onto the coils",
+          "light jet",
+          "heavy jet with fuel tanks"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "A computer fires the coils in a timed pattern and sets a bigger push for the heavy jet than for the light one."
+      }
+    },
+    {
+      "id": "light",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "cut",
+      "say": "So where does a push that big wait before launch?",
+      "events": {
+        "where": {
+          "word": "where"
+        },
+        "push": {
+          "word": "push"
+        },
+        "wait": {
+          "word": "wait"
+        },
+        "launch": {
+          "word": "launch"
+        }
+      },
+      "params": {
+        "component": "Light",
+        "place": [
+          "the passage below deck from the wave beat, the shut machine-room door with its '?' at its end"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "corridor"
+          },
+          {
+            "at": "push",
+            "size": "medium",
+            "on": "door"
+          },
+          {
+            "at": "wait",
+            "size": "close",
+            "on": "door"
+          },
+          {
+            "at": "launch",
+            "size": "wide",
+            "on": "room"
+          }
+        ],
+        "moments": [
+          {
+            "at": "where",
+            "what": "cut below deck to the dim passage, the cables overhead"
+          },
+          {
+            "at": "push",
+            "what": "the camera glides down the passage to the shut door with its '?'"
+          },
+          {
+            "at": "wait",
+            "what": "a hum: blue light leaks round the door's edges and the lamp over it blinks amber"
+          },
+          {
+            "at": "launch",
+            "what": "the door swings open, blue light pouring out, the curve of a big machine inside"
+          }
+        ],
+        "things": [
+          "passage",
+          "power cables",
+          "machine-room door",
+          "'?' on the door",
+          "status lamp",
+          "light leaking"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "Light leaks round a shut door below deck, then the door swings open on a big machine."
+      }
+    },
+    {
+      "id": "tally",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Below deck, heavy rotors spin up on the ship's power, ready for the next jet within {fact1},",
+      "events": {
+        "below": {
+          "word": "Below"
+        },
+        "rotors": {
+          "word": "rotors"
+        },
+        "spin": {
+          "word": "spin"
+        },
+        "power": {
+          "word": "power"
+        },
+        "ready": {
+          "word": "ready"
+        },
+        "next": {
+          "word": "next"
+        },
+        "heavy": {
+          "word": "heavy"
+        }
+      },
+      "params": {
+        "component": "Tally",
+        "place": [
+          "the machine room behind the door: three big generator drums in a row on bedplates, the ship's cables coming down into them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "room"
+          },
+          {
+            "at": "rotors",
+            "size": "close",
+            "on": "rotor"
+          },
+          {
+            "at": "ready",
+            "size": "medium",
+            "on": "gauge"
+          }
+        ],
+        "moments": [
+          {
+            "at": "below",
+            "what": "inside the room: a row of three huge generator drums, still"
+          },
+          {
+            "at": "heavy",
+            "what": "the front drum's casing punches and a label writes on: generator, a heavy rotor inside"
+          },
+          {
+            "at": "rotors",
+            "what": "its casing turns to glass and the heavy rotor inside, four thick disks, starts to turn"
+          },
+          {
+            "at": "spin",
+            "what": "it spins faster and faster to a blur, a blue glow of stored energy building round it"
+          },
+          {
+            "at": "power",
+            "what": "the ship's cables coming down into the drums glow as they feed them"
+          },
+          {
+            "at": "ready",
+            "what": "a timer panel on the wall counts up to its figure"
+          },
+          {
+            "at": "next",
+            "what": "the lamp over the timer turns green"
+          }
+        ],
+        "things": [
+          "generator room",
+          "generator drums",
+          "see-through casing",
+          "heavy disk rotor",
+          "ship's cables",
+          "ready timer",
+          "green lamp"
+        ],
+        "fig": {
+          "recharge": "{fact1}"
+        },
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "The ship's cables glow as they feed the generators; their heavy rotors spin from still to a blur, storing the energy, and a timer on the wall reaches its figure as a green lamp lights."
+      }
+    },
+    {
+      "id": "payoff",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "then the catapult drains their spin into the coils in {fact2} or less, and the jet is flying.",
+      "events": {
+        "catapult": {
+          "word": "catapult"
+        },
+        "drains": {
+          "word": "drains"
+        },
+        "spin": {
+          "word": "spin"
+        },
+        "coils": {
+          "word": "coils"
+        },
+        "jet": {
+          "word": "jet"
+        },
+        "flying": {
+          "word": "flying"
+        },
+        "less": {
+          "word": "less"
+        }
+      },
+      "params": {
+        "component": "Payoff",
+        "place": [
+          "the rotor room and the deck stacked in one cut-away at night: the generators below, their cables up through the hull to the trough, the jet on top"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "rotors"
+          },
+          {
+            "at": "coils",
+            "size": "medium",
+            "on": "coils"
+          },
+          {
+            "at": "flying",
+            "size": "wide",
+            "on": "sky"
+          }
+        ],
+        "moments": [
+          {
+            "at": "catapult",
+            "what": "the green lamp flashes, the catapult fires"
+          },
+          {
+            "at": "drains",
+            "what": "the blurred rotors slow sharply as light pours out of them up the cables"
+          },
+          {
+            "at": "spin",
+            "what": "a pulse timer over the cables reads its figure"
+          },
+          {
+            "at": "coils",
+            "what": "the light bursts into the coils and the blue wave races up the trough under the shuttle, the jet with it"
+          },
+          {
+            "at": "less",
+            "what": "the shuttle reaches the bow end of the track"
+          },
+          {
+            "at": "jet",
+            "what": "the Super Hornet tears off the deck"
+          },
+          {
+            "at": "flying",
+            "what": "it leaves the bow, nose up, climbing into the night"
+          }
+        ],
+        "things": [
+          "generator rotors",
+          "power cables",
+          "pulse timer",
+          "coils",
+          "shuttle",
+          "Super Hornet",
+          "night sky"
+        ],
+        "fig": {
+          "pulse": "{fact2}"
+        },
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds.",
+        "shows": "The spinning rotors slow as their energy pours up the cables into the coils, the blue wave pulls the shuttle and the jet down the deck, and the jet flies off the bow."
+      }
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Whoever made you watch Top Gun has been waiting for a steam cloud the Ford's catapult never makes.",
+      "events": {
+        "whoever": {
+          "word": "Whoever"
+        },
+        "watch": {
+          "word": "watch"
+        },
+        "top": {
+          "word": "Top"
+        },
+        "steam": {
+          "word": "steam"
+        },
+        "ford": {
+          "word": "Ford's"
+        },
+        "never": {
+          "word": "never"
+        },
+        "cloud": {
+          "word": "cloud"
+        },
+        "waiting": {
+          "word": "waiting"
+        }
+      },
+      "params": {
+        "component": "Share",
+        "place": [
+          "a living room at night, an older man and a kid on a sofa in the glow of a TV showing a drawn carrier deck"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "sofa"
+          },
+          {
+            "at": "steam",
+            "size": "close",
+            "on": "tv",
+            "move": "cut"
+          },
+          {
+            "at": "never",
+            "size": "medium",
+            "on": "faces"
+          }
+        ],
+        "moments": [
+          {
+            "at": "whoever",
+            "what": "the older man raises the remote at the glowing TV, a kid beside him"
+          },
+          {
+            "at": "watch",
+            "what": "on the TV a drawn carrier deck appears"
+          },
+          {
+            "at": "top",
+            "what": "a jet on the screen rolls up to its catapult"
+          },
+          {
+            "at": "waiting",
+            "what": "the man lowers the remote and leans toward the screen, waiting"
+          },
+          {
+            "at": "steam",
+            "what": "a white puff rises from the screen's catapult"
+          },
+          {
+            "at": "cloud",
+            "what": "it swells into a cloud across the screen's deck"
+          },
+          {
+            "at": "ford",
+            "what": "the picture flips to the Ford's dark deck, a blue band under its slot"
+          },
+          {
+            "at": "never",
+            "what": "the man leans in, puzzled, as the jet on the screen launches and nothing rises"
+          }
+        ],
+        "things": [
+          "living room",
+          "sofa",
+          "older man with remote",
+          "kid",
+          "TV glow",
+          "drawn carrier on screen",
+          "steam puff"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "That's why, out on this deck,",
+      "events": {
+        "why": {
+          "word": "why"
+        },
+        "deck": {
+          "word": "deck"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back on the Ford's bow at night, the jet at the catapult's start"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "bow"
+          },
+          {
+            "at": "deck",
+            "size": "close",
+            "on": "run"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the Super Hornet's afterburners light at the catapult"
+          },
+          {
+            "at": "deck",
+            "what": "close beside its nose as it starts to race down the bone-dry slot, the plates under it turning clear and the coils lit blue, matching the first frame"
+          }
+        ],
+        "things": [
+          "Ford bow",
+          "Super Hornet",
+          "dry slot",
+          "clear plates",
+          "blue coils"
+        ],
+        "fig": {},
+        "ref": "General Atomics (11 Aug 2017): first EMALS launch and arrested landing at sea on 28 July 2017 with an F/A-18F Super Hornet; EMALS uses the world's largest linear induction motors for accurate end speeds and smoother acceleration. GA (12 Jul 2022): 10,000 catapult launches and arrested landings aboard CVN 78; EMALS going to CVN 79, 80 and 81. Layout: a linear induction motor's stator segments lie end to end in a trough under the flight deck along the catapult; power from energy storage is switched to the segments in sequence by power converters, moving a magnetic field that pulls the shuttle (which carries the motor's armature) along the slot; the aircraft's nose-gear launch bar hooks to the shuttle. A steam catapult (older Nimitz-class): steam from the ship's plant is held in a receiver and let into cylinders under the deck, driving pistons tied to the shuttle; steam vents from the track after a launch. IEEE Spectrum (Jan 2004, 'A High-Tech Launch System for Carriers'): rotational storage devices draw power from the ship's electrical distribution system and store energy in the rotors of generators; a solid-state power-conditioning system delivers a 2- to 3-second pulse of power to the stator, as often as every 45 seconds."
+      }
+    }
+  ]
+}

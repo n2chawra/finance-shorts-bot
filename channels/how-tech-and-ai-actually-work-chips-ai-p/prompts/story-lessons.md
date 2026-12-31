@@ -92,3 +92,8 @@ lets go ..., the big chute opens, and the empty seat falls away"): about 7.0. Re
 strapped in until the air thickens (the barostatic delay), "only then" it lets go, low down there is no time to wait (zero-zero), and
 the payoff ties the lives to the angle ("None of it waits on the pilot"). Ask: what problem does each stage answer, and does the payoff
 say what the mechanism means for the person, not how many were sold?
+Also seen in v-20261231-22 (USS Ford EMALS, machine_works, story editor 2026-12-31): after the coils and the shuttle, the payoff
+restated them ("nothing pushes the jet but a shuttle, and nothing pushes the shuttle but magnetism") and the beat before it was a
+tally of launches: 6.1. Rewritten from IEEE Spectrum: beat 3 promises the power isn't coming straight from the ship, and the payoff is
+where it waits (generator rotors spun up between launches, drained into the coils in {fact2} or less). Ask: once the famous part is
+shown, where does its power come from, and what has to happen before it can move?
