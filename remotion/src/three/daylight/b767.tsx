@@ -827,11 +827,12 @@ const Cabin: React.FC = () => {
  * 0..1, `spin` turns the fans (radians), `aileron` -1..1 (+1: left aileron up, right down, a roll to the left),
  * `rudder` -1..1 (+1: trailing edge toward +z, the nose yaws to +z), `lit` glows the ailerons and rudder orange,
  * `see` 0..1 turns the skin to pale glass (cabin, cockpit, RAT bay), `wheel` -1..1 (+1 turned left) and `pedal` -1..1
- * (+1 the right pedal pushed) move the pilots' controls. Children are placed in the jet's frame (they pitch with it). */
+ * (+1 the right pedal pushed) move the pilots' controls; `cabin` false leaves the seat rows and flight deck out of a glass
+ * jet (a pale ghost). Children are placed in the jet's frame (they pitch with it). */
 export const Boeing767: React.FC<{
   f: number; gear?: number; noseGear?: number; rat?: number; ratSpin?: number; flaps?: number; spin?: number; see?: number;
-  aileron?: number; rudder?: number; lit?: number; wheel?: number; pedal?: number; children?: React.ReactNode;
-}> = ({ f, gear = 1, noseGear, rat = 0, ratSpin = 0, flaps = 0, spin = 0, see = 0, aileron = 0, rudder = 0, lit = 0, wheel = 0, pedal = 0, children }) => {
+  aileron?: number; rudder?: number; lit?: number; wheel?: number; pedal?: number; cabin?: boolean; children?: React.ReactNode;
+}> = ({ f, gear = 1, noseGear, rat = 0, ratSpin = 0, flaps = 0, spin = 0, see = 0, aileron = 0, rudder = 0, lit = 0, wheel = 0, pedal = 0, cabin = true, children }) => {
   const geo = useMemo(() => ({
     fus: fuselageGeometry(),
     wing: airfoilLoft(wingStations(), false, 40),
@@ -901,7 +902,7 @@ export const Boeing767: React.FC<{
         {/* gear */}
         {g > 0.01 && <><MainGear side={1} down={g} /><MainGear side={-1} down={g} /><NoseGear phi={nosePhi} doors={g} /></>}
         <Rat k={c01(rat)} spin={ratSpin} see={see} />
-        {see > 0.02 && <><Cabin /><FlightDeck wheel={wheel} pedal={pedal} /></>}
+        {see > 0.02 && cabin && <><Cabin /><FlightDeck wheel={wheel} pedal={pedal} /></>}
         {children}
       </group>
     </group>
