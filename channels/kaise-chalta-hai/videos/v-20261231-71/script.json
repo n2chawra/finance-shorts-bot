@@ -1,0 +1,901 @@
+{
+ "template": "short_story",
+ "seed": 61847,
+ "story": "how_it_works",
+ "currency": "INR",
+ "style": {
+  "palette": "ocean",
+  "genre": "acoustic",
+  "key": "D",
+  "bpm": 96,
+  "look": {
+   "stage": "field",
+   "header": "neon",
+   "holder": "receipt",
+   "entrance": "pop"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "question",
+ "cta": "Kumbh mein peepe ke pul par chale ho kabhi?",
+ "format": "short",
+ "shape": "the-floating-road",
+ "feed_id": "2026-12-30-magh-mela-pontoon-bridge",
+ "facts": [
+  {
+   "label": "Pontoon bridges built for the 2025 Maha Kumbh",
+   "value": 30,
+   "unit": "count",
+   "as_of": "2024-12-29",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/dec/doc20241229478201.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Pontoons used for those bridges",
+   "value": 3308,
+   "unit": "count",
+   "as_of": "2024-12-29",
+   "source": "PIB",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/dec/doc20241229478201.pdf",
+   "fixed": true
+  },
+  {
+   "label": "Weight of one pontoon, about",
+   "value": 5,
+   "unit": "tonnes",
+   "as_of": "2025-01-20",
+   "source": "Asianet Newsable",
+   "url": "https://newsable.asianetnews.com/india/pipa-bridges-essential-transport-links-for-devotees-at-mahakumbh-sqddb5",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "गंगा",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "जो भी इस पुल से गुज़रा, उसके पैरों के नीचे बस हवा थी, और गंगा।",
+ "studied_skip": "the weight-against-water chain carries the story; no studied technique fits better",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 0.3,
+  "words": "गंगा पर *तैरता* लोहा",
+  "tag": "Peepe ka pul",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "mAwVw9Qw75k",
+    "views": 98000,
+    "what": "walking across the Magh Mela pontoon bridge"
+   }
+  ],
+  "pattern": "the references film the walk across; ours shows the hollow drum riding the Ganga under the crowd"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "गंगा पर लोहे की सड़क तैर रही है, ऊपर हज़ारों लोग।",
+   "events": {
+    "गंगा": {
+     "word": "गंगा"
+    },
+    "लोहे": {
+     "word": "लोहे"
+    },
+    "तैर": {
+     "word": "तैर"
+    },
+    "हज़ारों": {
+     "word": "हज़ारों"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "flash: the river cut open beside the far end's last drum, the drum cut open, a jet of brown Ganga water bursting in through a hole in its far side and its downstream half filling, the corner of the deck over it tipping toward the river, the crowd's feet on the plates above",
+     "the Sangam at Prayagraj in winter morning light, a long pontoon bridge lying flat on the Ganga, a dense crowd of pilgrims walking on it, the current pushing past its side"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "लोहे",
+      "size": "wide"
+     },
+     {
+      "at": "हज़ारों",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गंगा",
+      "what": "frame 0 flash: brown Ganga water jets in through a hole in the cut-open drum, its downstream half filling and the corner of the deck tipping toward the river; the span jolts as it settles",
+      "acts": true,
+      "harm": true
+     },
+     {
+      "at": "लोहे",
+      "what": "cut to the whole bridge low over the river from the sandy near bank: a steel road lying on the water, packed with pilgrims, no pillar anywhere under it"
+     },
+     {
+      "at": "तैर",
+      "what": "the camera glides down along the bridge: the drums riding in a line on the brown current, nothing under them"
+     },
+     {
+      "at": "हज़ारों",
+      "what": "on to the deck edge near the far end: pilgrims packed on the chequered plates, the drums sinking a little as more of them come on"
+     }
+    ],
+    "things": [
+     "pontoon bridge",
+     "pontoons",
+     "crowd of pilgrims",
+     "Ganga",
+     "sandy bank",
+     "cut-open drum",
+     "inrushing water"
+    ],
+    "shows": "a steel road floating on the Ganga with a crowd walking on it, the water right under their feet",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current.",
+    "stage": "sangam"
+   }
+  },
+  {
+   "id": "dip",
+   "role": "promise",
+   "say": "हर कदम पर ये धँसती है, पर नदी हर बार जवाब देती है।",
+   "events": {
+    "कदम": {
+     "word": "कदम"
+    },
+    "धँसती": {
+     "word": "धँसती"
+    },
+    "नदी": {
+     "word": "नदी"
+    },
+    "जवाब": {
+     "word": "जवाब"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Dip",
+    "place": "the same bridge at the deck edge near the far end, low, the waterline on the black drums right below the railing",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "धँसती",
+      "size": "close"
+     },
+     {
+      "at": "जवाब",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कदम",
+      "what": "more pilgrims press onto the last spans and the whole deck edge drops toward the water, the end span jolting"
+     },
+     {
+      "at": "धँसती",
+      "what": "close on one drum's downstream end: the brown water creeps up its black side toward the saddles, the gap to the plates narrowing"
+     },
+     {
+      "at": "नदी",
+      "what": "the river slaps up against the drum's end and swirls round it"
+     },
+     {
+      "at": "जवाब",
+      "what": "back to medium: the deck stops dropping and holds, bobbing, as the crowd keeps coming on"
+     }
+    ],
+    "things": [
+     "deck edge",
+     "pontoons",
+     "waterline",
+     "crowd"
+    ],
+    "shows": "the road sinking a little with every step of the crowd, then holding",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current.",
+    "stage": "sangam"
+   }
+  },
+  {
+   "id": "hole",
+   "role": "build",
+   "say": "पर एक पीपे में छेद हो, तो वो पानी पीकर बैठ जाए।",
+   "events": {
+    "पीपे": {
+     "word": "पीपे"
+    },
+    "छेद": {
+     "word": "छेद"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "बैठ": {
+     "word": "बैठ"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Hole",
+    "place": "the far end's last row, the river cut open beside its near drum so the hull below the water shows",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "छेद",
+      "size": "close"
+     },
+     {
+      "at": "बैठ",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पीपे",
+      "what": "the camera swings round side-on to the last row's near drum: the black hull riding on the cut face of the brown river, mostly above the water, the span and its crowd on its back"
+     },
+     {
+      "at": "छेद",
+      "what": "what-if: the near half of the shell slides away and a hole in its far side lets the river in, a jet of brown water across the dry inside",
+      "harm": true
+     },
+     {
+      "at": "पानी",
+      "what": "the downstream compartment fills, the water inside climbing"
+     },
+     {
+      "at": "बैठ",
+      "what": "wide: that end of the drum sinks and the corner of the road over it tips toward the river"
+     }
+    ],
+    "things": [
+     "pontoon",
+     "hole",
+     "inrushing water",
+     "tilting road",
+     "cut-open river"
+    ],
+    "shows": "a holed pontoon filling with river water and pulling its corner of the road down, then reset",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current.",
+    "stage": "sangam"
+   }
+  },
+  {
+   "id": "why",
+   "role": "build",
+   "say": "तो {fact3} का ये लोहा, टिका क्यों है?",
+   "events": {
+    "तो": {
+     "word": "तो"
+    },
+    "लोहा": {
+     "word": "लोहा"
+    },
+    "टिका": {
+     "word": "टिका"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Why",
+    "place": "the same drum side-on on the cut-open river, the span and its crowd pressing down on it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "लोहा",
+      "size": "close"
+     },
+     {
+      "at": "टिका",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तो",
+      "what": "the what-if runs back in plain sight: the water drains out of the drum, it rises level and its shell closes, dry and whole; a handcart of sacks rolls onto the span above"
+     },
+     {
+      "at": "लोहा",
+      "what": "close on the riveted steel side of the drum, its weight stencilled on a plate on the hull, the plate brightening",
+      "fig": "w"
+     },
+     {
+      "at": "टिका",
+      "what": "back to medium: the hull still riding high, the waterline steady on it while the cart and the crowd pass over"
+     }
+    ],
+    "things": [
+     "pontoon",
+     "stencilled weight plate",
+     "handcart",
+     "crowd"
+    ],
+    "shows": "a heavy steel drum riding high on the water under the load",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current.",
+    "fig": {
+     "w": "{fact3}"
+    },
+    "stage": "sangam"
+   }
+  },
+  {
+   "id": "hollow",
+   "role": "build",
+   "say": "क्योंकि पीपा खोखला है, बंद, हवा से भरा,",
+   "events": {
+    "पीपा": {
+     "word": "पीपा"
+    },
+    "खोखला": {
+     "word": "खोखला"
+    },
+    "बंद": {
+     "word": "बंद"
+    },
+    "हवा": {
+     "word": "हवा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Hollow",
+    "place": "the same drum on the cut-open river, its near half cut away",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "खोखला",
+      "size": "close"
+     },
+     {
+      "at": "हवा",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पीपा",
+      "what": "the near half of the drum's shell slides away along its middle, the red edge of the cut plate showing"
+     },
+     {
+      "at": "खोखला",
+      "what": "close inside: an empty drum, ring frames, side stringers and the watertight bulkhead, dry, no water in it"
+     },
+     {
+      "at": "बंद",
+      "what": "the camera turns to its upstream end as the current slaps a wave against the nose outside; the drum rocks and not a drop gets in"
+     },
+     {
+      "at": "हवा",
+      "what": "specks of air hang and drift in the light inside both compartments"
+     }
+    ],
+    "things": [
+     "cut pontoon",
+     "ring frames",
+     "bulkhead",
+     "splash at the nose",
+     "air specks"
+    ],
+    "shows": "the inside of the drum: closed, hollow, full of air, the river slapping it from outside",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current."
+   }
+  },
+  {
+   "id": "push",
+   "role": "build",
+   "say": "इसलिए डूबते ही, ये अपने वज़न जितना पानी हटा देता है,",
+   "events": {
+    "डूबते": {
+     "word": "डूबते"
+    },
+    "वज़न": {
+     "word": "वज़न"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "हटा": {
+     "word": "हटा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Push",
+    "place": "the cut-open drum and the river around it, a big balance standing in the river beside it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "वज़न",
+      "size": "medium"
+     },
+     {
+      "at": "हटा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "डूबते",
+      "what": "the drum settles a little deeper into the river and the water climbs its side"
+     },
+     {
+      "at": "वज़न",
+      "what": "a big beam balance stands in the river beside the drum: a block of steel as heavy as the drum drops onto its left pan and that pan goes down"
+     },
+     {
+      "at": "पानी",
+      "what": "a block of brown river water rises out of the river under the right pan, from where the hull pushed it aside, much bigger than the steel"
+     },
+     {
+      "at": "हटा",
+      "what": "the water block lands on the right pan and the beam swings level: the same weight"
+     }
+    ],
+    "things": [
+     "cut pontoon",
+     "river water",
+     "steel block",
+     "water block",
+     "balance"
+    ],
+    "shows": "the drum sinks a little; a steel block as heavy as the drum and the river water it pushed aside, much bigger, balance each other exactly",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current."
+   }
+  },
+  {
+   "id": "lift",
+   "role": "build",
+   "say": "और वही हटा पानी, उसे नीचे से धकेलता है।",
+   "events": {
+    "हटा": {
+     "word": "हटा"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "धकेलता": {
+     "word": "धकेलता"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Lift",
+    "place": "under the drum at the cut face of the river, looking up at its hull with the span and crowd on top",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "नीचे",
+      "size": "close"
+     },
+     {
+      "at": "धकेलता",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "हटा",
+      "what": "the block of water slides off its pan, down beside the drum and back into the river, sinking through the cut face under the hull"
+     },
+     {
+      "at": "नीचे",
+      "what": "low at the river's cut face: the river itself works in under the drum's black belly, silty water running in from both ends and up against it, foam climbing the hull's sides"
+     },
+     {
+      "at": "धकेलता",
+      "what": "the river heaves up round the drum in a brown swell and shoves the drum, its span and the crowd on it bodily back up about a third of a metre, the waterline mark dropping down the hull, splashes thrown up both sides"
+     }
+    ],
+    "things": [
+     "pontoon hull",
+     "river",
+     "foam",
+     "silty water",
+     "span",
+     "crowd",
+     "water block"
+    ],
+    "shows": "the river working in under the drum and heaving up round it, shoving the drum and its crowded span back up",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current."
+   }
+  },
+  {
+   "id": "deeper",
+   "role": "build",
+   "say": "पीपा जितना धँसे, धक्का उतना बड़ा।",
+   "events": {
+    "धँसे": {
+     "word": "धँसे"
+    },
+    "धक्का": {
+     "word": "धक्का"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Deeper",
+    "place": "on the river at the end span's downstream edge, looking down along the row of drums' ends toward the bridge",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "धँसे",
+      "size": "close"
+     },
+     {
+      "at": "धक्का",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "धँसे",
+      "what": "a knot of pilgrims walks onto the end span; low on the water beside the near drum's end, the drum and its span sink bodily under them, the brown water climbing its black side and foam churning round it"
+     },
+     {
+      "at": "धक्का",
+      "what": "wide: the river heaves up round both drums in a brown swell and shoves them back up harder, splashes thrown up their sides and ends; the drum rides up past level, bobs and holds as the people walk on"
+     }
+    ],
+    "things": [
+     "row of drums' ends",
+     "knot of pilgrims",
+     "waterline",
+     "foam",
+     "river swell",
+     "splashes"
+    ],
+    "shows": "the crowd steps on and the drum sinks; the river heaves up round it and shoves it back up harder",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current."
+   }
+  },
+  {
+   "id": "current",
+   "role": "turn",
+   "say": "पर खंभा नहीं, तो धारा पूरी सड़क बहा क्यों नहीं ले जाती?",
+   "events": {
+    "खंभा": {
+     "word": "खंभा"
+    },
+    "धारा": {
+     "word": "धारा"
+    },
+    "सड़क": {
+     "word": "सड़क"
+    },
+    "बहा": {
+     "word": "बहा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Current",
+    "place": "high over the river upstream of the bridge, the whole bridge and the fast brown Ganga coming at it",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "खंभा",
+      "size": "medium"
+     },
+     {
+      "at": "धारा",
+      "size": "close"
+     },
+     {
+      "at": "सड़क",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "खंभा",
+      "what": "the camera swings down to the water upstream, level with the drums' noses: open river under every span, nothing standing in it"
+     },
+     {
+      "at": "धारा",
+      "what": "in on the noses: the current slaps and sprays against one drum after another",
+      "turn": true
+     },
+     {
+      "at": "सड़क",
+      "what": "what-if: a red ghost of the whole bridge bows downstream like a rope in the current"
+     },
+     {
+      "at": "बहा",
+      "what": "the bowed ghost drifts away with the river and fades; the real bridge is still there, straight"
+     }
+    ],
+    "things": [
+     "bridge",
+     "pontoons",
+     "current",
+     "spray",
+     "ghost bridge"
+    ],
+    "shows": "the current trying to carry the whole bridge away",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current."
+   }
+  },
+  {
+   "id": "anchor",
+   "role": "build",
+   "say": "इसलिए हर पीपे से तार, तली में गड़े लंगर तक जाते हैं।",
+   "events": {
+    "पीपे": {
+     "word": "पीपे"
+    },
+    "तार": {
+     "word": "तार"
+    },
+    "तली": {
+     "word": "तली"
+    },
+    "लंगर": {
+     "word": "लंगर"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Anchor",
+    "place": "the river cut open just past the last row, down to its sandy bed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "तली",
+      "size": "wide"
+     },
+     {
+      "at": "लंगर",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "पीपे",
+      "what": "the camera follows the last drum's upstream nose down below the water's face, its eye and shackle"
+     },
+     {
+      "at": "तार",
+      "what": "a bead of light runs from the eye down the steel wire, slanting upstream into the brown water"
+     },
+     {
+      "at": "तली",
+      "what": "wide: the camera follows the wire down to the riverbed sand"
+     },
+     {
+      "at": "लंगर",
+      "what": "close on the heavy anchor dug into the sand at its end, silt puffing round its flukes as the current tugs; then along the bed, every drum's wire running to its own anchor in a row"
+     }
+    ],
+    "things": [
+     "pontoon",
+     "anchor cable",
+     "anchor",
+     "riverbed",
+     "current"
+    ],
+    "shows": "cables from each pontoon to anchors in the riverbed holding the bridge in line",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "महाकुंभ में ऐसे {fact2} पीपे, गंगा ने ख़ुद उठाए: पूरे {fact1} पुल।",
+   "events": {
+    "महाकुंभ": {
+     "word": "महाकुंभ"
+    },
+    "ऐसे": {
+     "word": "ऐसे"
+    },
+    "पीपे": {
+     "word": "पीपे"
+    },
+    "गंगा": {
+     "word": "गंगा"
+    },
+    "उठाए": {
+     "word": "उठाए"
+    },
+    "पुल": {
+     "word": "पुल"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": "high over the Sangam at Prayagraj, bridge after bridge across the Ganga, a PWD hoarding on the near bank",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "पीपे",
+      "size": "medium"
+     },
+     {
+      "at": "उठाए",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "महाकुंभ",
+      "what": "the camera rises over the Sangam: more and more pontoon bridges come into view up the river, each carrying its stream of pilgrims"
+     },
+     {
+      "at": "ऐसे",
+      "what": "the camera starts down toward the near bank, where a big PWD hoarding unrolls on its posts beside the first bridge"
+     },
+     {
+      "at": "पीपे",
+      "what": "on the near bank a PWD hoarding counts the pontoons up while a warm ring lights round the drums of every bridge, row after row",
+      "fig": "n"
+     },
+     {
+      "at": "गंगा",
+      "what": "the camera tips down past the hoarding to the brown river under the bridge, the drums riding on it"
+     },
+     {
+      "at": "उठाए",
+      "what": "the camera lifts away high over the hoarding, every bridge in view behind it on the water"
+     },
+     {
+      "at": "पुल",
+      "what": "the hoarding's second row lands the bridges' count",
+      "fig": "b"
+     }
+    ],
+    "things": [
+     "pontoon bridges",
+     "PWD hoarding",
+     "Sangam",
+     "crowds",
+     "lit drums"
+    ],
+    "shows": "the Kumbh's pontoon bridges, every one held up by the Ganga itself",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current.",
+    "fig": {
+     "n": "{fact2}",
+     "b": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "जो भी इस पुल से गुज़रा, उसके पैरों के नीचे बस हवा थी, और गंगा।",
+   "events": {
+    "गुज़रा": {
+     "word": "गुज़रा"
+    },
+    "पैरों": {
+     "word": "पैरों"
+    },
+    "हवा": {
+     "word": "हवा"
+    },
+    "गंगा": {
+     "word": "गंगा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "back at the far end's last row on the cut-open river, as in the hook",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "पैरों",
+      "size": "close"
+     },
+     {
+      "at": "गंगा",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गुज़रा",
+      "what": "a family walking along the bridge toward the camera steps onto the end span, which dips a little under them"
+     },
+     {
+      "at": "पैरों",
+      "what": "close on their feet on the chequered plates; the plates turn see-through to the open, empty drum below"
+     },
+     {
+      "at": "हवा",
+      "what": "specks of air glow in the drum's hollow inside, right under their feet"
+     },
+     {
+      "at": "गंगा",
+      "what": "the plates come back and the camera drops to the hook's first view, low at the water's face beside the drum"
+     }
+    ],
+    "things": [
+     "family's feet",
+     "see-through deck plates",
+     "hollow pontoon",
+     "Ganga"
+    ],
+    "shows": "back to the crowd on the floating road, the hollow drum under their feet",
+    "ref": "PIB (29 Dec 2024): 30 pontoon bridges with 3,308 pontoons for Maha Kumbh 2025, Prayagraj. Asianet Newsable (20 Jan 2025, PWD engineer Alok Kumar): each pontoon about 5 tonnes, hollow steel; over 1,000 workers. Aaj Tak (27 Dec 2026): 9 pontoon bridges for Magh Mela 2027. A closed hollow steel pontoon floats by displacement (Archimedes); the deck of girders and chequered plates rests on pontoons; pontoons are anchored against the current.",
+    "stage": "sangam"
+   }
+  }
+ ]
+}

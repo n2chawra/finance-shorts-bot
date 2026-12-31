@@ -1,0 +1,74 @@
+{
+  "models": [
+    {
+      "name": "A Magh Mela pontoon bridge (peepe ka pul) across the Ganga at Prayagraj: a long steel road lying on rows of black hollow steel pontoons floating on the brown river, cross girders and longitudinal steel beams over the pontoons, chequered steel deck plates covered with straw mats/sand, bamboo-and-rope or steel railings with flags and lamp posts, anchor cables running from each pontoon down into the river, the sandy bank ramp at the end, and a dense crowd of pilgrims walking on it",
+      "component": "ModelPontoonBridge",
+      "kit": [
+        "remotion/src/three/daylight/peepapul.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Pontoon_bridges_in_Prayagraj",
+        "https://commons.wikimedia.org/wiki/Category:Kumbh_Mela_2019",
+        "https://newsable.asianetnews.com/india/pipa-bridges-essential-transport-links-for-devotees-at-mahakumbh-sqddb5",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/dec/doc20241229478201.pdf"
+      ],
+      "parts": [
+        "rows of hollow steel pontoons",
+        "welded seams and rust on the pontoons",
+        "cross girders",
+        "longitudinal steel beams",
+        "chequered steel deck plates",
+        "straw mats and sand on the deck",
+        "railings of bamboo and rope",
+        "lamp posts",
+        "saffron flags",
+        "anchor cables from each pontoon",
+        "brown flowing Ganga with foam at the pontoons",
+        "sandy bank ramp",
+        "crowd of pilgrims"
+      ],
+      "score": 8,
+      "problems": [
+        "pilgrims are capsule mannequins (tube bodies, stick arms, no hands or faces): close-ups need shaped torsos, draped dhoti/saree folds, bundles held in hands",
+        "bank end is a flat beige slab: the bridge just meets the sand; it needs the ramp (sand bags or steel approach plates sloping down to the first pontoon) and footprints/tracks on the bank",
+        "cross girders and longitudinal beams barely read under the deck: show the girder flanges and bolted joints over each pontoon saddle at the deck edge",
+        "wide views are empty: one flat sand plane and water to the horizon, no far bank, tents or other bridges, so the scale of the Mela is lost",
+        "anchor cables are thin straight lines into flat water; no wake or sag where they enter the current"
+      ]
+    },
+    {
+      "name": "One pontoon (peepa) on its own, half in the water and cut open: a closed hollow steel drum about 5 tonnes, boat-shaped rounded ends, welded plate seams and rivet lines, internal ring frames and a bulkhead, a bolted manhole lid on top, lifting lugs, the saddle where the cross girder sits, an anchor cable shackled to an eye at its nose, the waterline with the hull mostly above the water and air inside",
+      "component": "ModelPontoon",
+      "kit": [
+        "remotion/src/three/daylight/peepa.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Pontoon_bridges_in_Prayagraj",
+        "https://newsable.asianetnews.com/india/pipa-bridges-essential-transport-links-for-devotees-at-mahakumbh-sqddb5"
+      ],
+      "parts": [
+        "rolled steel hull",
+        "rounded boat-shaped ends",
+        "welded plate seams",
+        "ring frames inside",
+        "watertight bulkhead",
+        "bolted manhole lid",
+        "lifting lugs",
+        "girder saddle",
+        "anchor eye and shackle",
+        "anchor cable",
+        "waterline and wet hull below it",
+        "rust streaks and paint wear",
+        "red cut-section edges"
+      ],
+      "score": 8,
+      "problems": [
+        "rust is round orange blobs stuck on the paint: needs streaks running down from seams, lugs and the manhole, and chipped paint edges",
+        "no difference between the wet hull below the waterline and the dry hull above it (darker, slime/silt band at the waterline)",
+        "anchor block is a plain grey box and the river is a clean translucent block: give the anchor its shape (concrete block with eye or a fluke anchor) and the water some silt colour and surface ripples around the hull",
+        "girder saddle is a bare I-beam stub: needs the base plate, bolts and the cross girder seat"
+      ]
+    }
+  ],
+  "rounds": 1
+}
