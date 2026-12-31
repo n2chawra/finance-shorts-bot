@@ -2,9 +2,29 @@
   "note": "What a topic really is, across formats (generator/reeljudge.py; agents/reel_reviewer.md). kinds: written by the research run. assign: feed id -> kind. reviews: feed id -> the nightly reviewer's score.",
   "kinds": [
     {
-      "id": "famous_vehicle",
-      "name": "Famous aircraft, train or rocket",
-      "what": "A named giant or record-breaker with a big part that visibly moves"
+      "id": "giant_train",
+      "name": "Giant or famous train",
+      "what": "A named locomotive or train whose size or moving part you can see"
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket or space machine",
+      "what": "A named rocket, its engine, or a machine sent to space"
+    },
+    {
+      "id": "military_aircraft",
+      "name": "Military aircraft",
+      "what": "A named fighter, bomber, spy plane, tiltrotor or carrier flight deck"
+    },
+    {
+      "id": "civil_aircraft",
+      "name": "Airliner",
+      "what": "A named airliner (Concorde, a 787) and a part of it that moves"
+    },
+    {
+      "id": "huge_machine",
+      "name": "Huge machine on the ground",
+      "what": "A named digger, borer, crane or ship: one giant machine with one huge part moving"
     },
     {
       "id": "violent_machine",
@@ -48,14 +68,14 @@
     }
   ],
   "assign": {
-    "2026-12-16-concorde-fuel-moves-tail": "famous_vehicle",
-    "2026-11-21-paris-metro-tyres": "famous_vehicle",
-    "2026-12-21-sr71-j58-spike": "famous_vehicle",
-    "2026-12-21-chinook-rotors-mesh": "famous_vehicle",
-    "2026-12-17-harrier-puffer-jets": "famous_vehicle",
-    "2026-12-24-big-boy-hinged-frame": "famous_vehicle",
-    "2026-12-25-f14-wings-sweep-themselves": "famous_vehicle",
-    "2026-12-25-spacex-raptor-two-preburners": "famous_vehicle",
+    "2026-12-16-concorde-fuel-moves-tail": "civil_aircraft",
+    "2026-11-21-paris-metro-tyres": "giant_train",
+    "2026-12-21-sr71-j58-spike": "military_aircraft",
+    "2026-12-21-chinook-rotors-mesh": "military_aircraft",
+    "2026-12-17-harrier-puffer-jets": "military_aircraft",
+    "2026-12-24-big-boy-hinged-frame": "giant_train",
+    "2026-12-25-f14-wings-sweep-themselves": "military_aircraft",
+    "2026-12-25-spacex-raptor-two-preburners": "rocket",
     "2026-12-16-asml-stage-32g": "violent_machine",
     "2026-12-24-asml-tin-hit-twice": "violent_machine",
     "2026-12-16-tesla-giga-press-one-shot": "violent_machine",
@@ -82,24 +102,24 @@
     "2026-12-06-wheaton-escalator-230ft": "everyday_machine",
     "2026-12-10-dishwasher-spray-arm": "everyday_machine",
     "2026-12-06-sundback-zipper-slider": "everyday_machine",
-    "2026-12-26-carrier-wire-stops-jet": "famous_vehicle",
-    "2026-12-26-boeing-787-wing-bend": "famous_vehicle",
+    "2026-12-26-carrier-wire-stops-jet": "military_aircraft",
+    "2026-12-26-boeing-787-wing-bend": "civil_aircraft",
     "2026-12-26-ibm-selectric-golf-ball": "old_computer",
-    "2026-12-27-concorde-droop-nose": "famous_vehicle",
-    "2026-12-27-v22-osprey-nacelles-tilt": "famous_vehicle",
-    "2026-12-27-bagger-288-bucket-wheel": "famous_vehicle",
+    "2026-12-27-concorde-droop-nose": "civil_aircraft",
+    "2026-12-27-v22-osprey-nacelles-tilt": "military_aircraft",
+    "2026-12-27-bagger-288-bucket-wheel": "huge_machine",
     "2026-12-28-rubiks-cube-core": "gadget",
-    "2026-12-29-b52-crab-gear": "famous_vehicle",
-    "2026-12-29-c5-galaxy-kneels": "famous_vehicle",
-    "2026-12-29-starship-belly-flop": "famous_vehicle",
+    "2026-12-29-b52-crab-gear": "military_aircraft",
+    "2026-12-29-c5-galaxy-kneels": "military_aircraft",
+    "2026-12-29-starship-belly-flop": "rocket",
     "2026-12-29-martin-baker-ejection": "danger_stop",
     "2026-12-29-singer-lockstitch-hook": "everyday_machine",
-    "2026-12-30-ford-emals-catapult": "famous_vehicle",
-    "2026-12-30-flying-scotsman-water-scoop": "famous_vehicle",
+    "2026-12-30-ford-emals-catapult": "military_aircraft",
+    "2026-12-30-flying-scotsman-water-scoop": "giant_train",
     "2026-12-30-westinghouse-air-brake": "danger_stop",
-    "2026-12-31-u2-pogo-wheels": "famous_vehicle",
-    "2026-12-31-b2-split-rudders": "famous_vehicle",
-    "2026-12-31-apollo-rover-unfolds": "famous_vehicle"
+    "2026-12-31-u2-pogo-wheels": "military_aircraft",
+    "2026-12-31-b2-split-rudders": "military_aircraft",
+    "2026-12-31-apollo-rover-unfolds": "rocket"
   },
   "reviews": {
     "2026-12-16-tesla-giga-press-one-shot": {
@@ -165,7 +185,7 @@
     "2026-12-27-bagger-288-bucket-wheel": {
       "score": 9,
       "why": "A seven-storey wheel chewing a hillside in frame 0: one giant machine with one huge part moving, Big Boy (159K, breakout) with a new giant; keep the wheel turning, never a size chart",
-      "relative_of": null,
+      "relative_of": "v-20261225-21",
       "day": "2026-12-28"
     },
     "2026-12-29-starship-belly-flop": {

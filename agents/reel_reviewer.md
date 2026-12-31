@@ -6,7 +6,7 @@ or else we get the same result every day."
 
 Read, for `<channel>`:
 1. `python -m generator.reeljudge show --channel <channel>`: every Reel with its verdict (stuck under 3,000 plays, moving,
-   breakout from 5,000), its kind of topic, and how each kind does.
+   breakout from 20,000), its kind of topic, and how each kind does.
 2. `channels/<channel>/research/topic-lessons.md` and `channels/<channel>/research/topic-kinds.json`.
 3. The open topics: `python -m generator.reeljudge check --channel <channel>` lists those with no kind or review;
    their title, hook and angle are in `channels/<channel>/research/topics.json`.
@@ -28,8 +28,10 @@ Then edit only `channels/<channel>/research/topic-kinds.json`:
   - Would someone outside the hobby care? A famous name alone has not been enough.
   - 8 and up: it repeats what made a Reel of ours pass, with a new subject. 5: could go either way. 3 and under: it looks
     like our stuck ones.
+  - Only a breakout is a win (owner, 2026-12-31): an ordinary Reel gets 3,000 to 7,000 plays, so "like our moving ones" is
+    a 5 or 6. A topic under 5 waits while a better one can be told.
   Use the whole scale, and never give two thirds of the topics the same score.
-- **`relative_of`**: only when the topic repeats the visible thing that made one of our **passed** Reels work, in a kind that
+- **`relative_of`**: only when the topic repeats the visible thing that made one of our **passed** Reels work (once the Page has a breakout, only its relatives count), in a kind that
   isn't proven yet. The id of that Reel. A shared brand or format is not enough.
 - Remove `reviews` of topics that are no longer in the feed.
 

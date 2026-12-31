@@ -9,10 +9,11 @@ import { istDay } from "./format";
 import { liveCounters } from "./live-stats";
 import { prisma, prismaAll } from "./prisma";
 import { currentChannel } from "./channel-scope";
+import { docKey } from "./channel-scopes";
 import { CHANNEL_KEYS } from "./channels";
 import { dispatchPublish } from "./dispatch";
 import { NO_PICK, canMarkStale, skipToEnd, uploadNow } from "./queue-actions";
-import { AnimationSchema, EditorNoteSchema, StoryScoreSchema, SettingsSchema } from "./schemas";
+import { AnimationSchema, EditorNoteSchema, OverviewSchema, StoryScoreSchema, SettingsSchema } from "./schemas";
 import { picksToClear } from "./queue-order";
 import { runEndMs } from "./run-span";
 import { feedIndex, originOf, snapshotOf } from "./origin";
@@ -410,7 +411,7 @@ export async function getOverview(): Promise<Overview> {
   const settingsP = getSettings(); // in parallel with the queries below, not before them
   const today = istDay(new Date());
   const channelId = await currentChannel();
-  const [groups, next, templates, templateRunsToday, lastRun, anim, story] = await Promise.all([
+  const [groups, next, templates, templateRunsToday, lastRun, anim, story, topics] = await Promise.all([
     prisma.video.groupBy({ by: ["status"], where: live, _count: true }),
     prisma.video.findFirst({ where: { ...live, status: "scheduled", upload: { isNot: null } }, select: { id: true, title: true, upload: { select: { publishAt: true } } }, orderBy: { upload: { publishAt: "asc" } } }),
     prisma.template.count(),
@@ -428,6 +429,10 @@ export async function getOverview(): Promise<Overview> {
         SELECT (style->'story'->>'score')::float AS score, style->'story'->>'verdict' AS verdict FROM "Video"
         WHERE "channelId" = ${channelId} AND "deletedAt" IS NULL AND format = 'short' AND status <> 'failed' AND jsonb_typeof(style->'story'->'score') = 'number'
         ORDER BY "createdAt" DESC LIMIT 14) t`.catch(() => []),
+    // the next two topics of the Reel judge's report, not the whole report (53 KB)
+    prisma.$queryRaw<{ value: unknown }[]>`
+      SELECT jsonb_build_object('at', value->'writtenAt', 'picks', jsonb_path_query_array(value, '$.next[0 to 1]')) AS value
+      FROM "RepoDoc" WHERE key = ${docKey("reelJudge", channelId)} AND jsonb_typeof(value) = 'object'`.catch(() => []),
   ]);
   const settings = await settingsP;
   const counts = Object.fromEntries(groups.map((g) => [g.status, g._count]));
@@ -446,6 +451,7 @@ export async function getOverview(): Promise<Overview> {
     nextUpload: next?.upload ? { videoId: next.id, title: next.title, publishAt: next.upload.publishAt.toISOString(), thumbnailUrl: `/api/media/${next.id}/thumbnail` } : null,
     animation: anim[0]?.score != null && Number(anim[0].n) > 0 ? { score: Math.round(anim[0].score * 10) / 10, count: Number(anim[0].n) } : null,
     story: story[0]?.score != null && Number(story[0].n) > 0 ? { score: Math.round(story[0].score * 10) / 10, count: Number(story[0].n), under: Number(story[0].under) } : null,
+    nextTopics: OverviewSchema.shape.nextTopics.safeParse(topics[0]?.value).data ?? null,
   };
 }
 

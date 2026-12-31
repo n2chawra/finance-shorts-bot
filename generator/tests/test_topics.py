@@ -171,7 +171,7 @@ def test_untried_formats_and_our_results_move_the_ranking():
     t = {"id": "x", "found": "2026-10-26", "priority": "high", "reach": "global", "stories": ["money_scale"], "demand": {"views": 2_000_000}}
     fresh = score_parts(t, "2026-10-26", {"recent": {}, "ours": {}})
     worn = score_parts(t, "2026-10-26", {"recent": {"money_scale": 5}, "ours": {"money_scale": {"n": 3, "relative": 0.5}}})
-    assert fresh["explore"] == 0.5 and worn["explore"] < 0 and worn["ours"] < 0
+    assert fresh["explore"] == 0.5 and worn["explore"] == 0 and worn["ours"] < 0     # never a penalty for a format told often
     huge = score_parts({**t, "demand": {"views": 54_000_000}}, "2026-10-26")
     assert huge["demand"] == 7.0      # capped: a giant reference proves nothing more past 10M
 

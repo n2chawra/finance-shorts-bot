@@ -95,7 +95,6 @@ CATEGORY_WEIGHT = 0.3 # the same for a topic category (borders, chips, fashion):
 MIN_VERDICT = 2      # Shorts measured before own_results calls a story or category winning or losing
 STAYED_SHARE = 0.6    # stayed to watch, per 10 points vs our average, counts this share of a weight
 EXPLORE = {0: 0.5, 1: 0.25}   # a format we told 0 or 1 times in the last RECENT Shorts: try it (owner, 2026-10-26)
-OVERUSED = (4, -0.25)         # told this many times or more in the last RECENT: give others a turn
 RECENT = 15
 
 
@@ -376,7 +375,7 @@ def score_parts(topic: dict, today: str, ctx: dict | None = None) -> dict[str, f
         if o:   # shrunk toward 0 while we have few videos of it
             parts["ours"] = own_part(o, OURS_WEIGHT)
         told = ctx["recent"].get(story, 0)
-        parts["explore"] = EXPLORE.get(told, OVERUSED[1] if told >= OVERUSED[0] else 0.0)
+        parts["explore"] = EXPLORE.get(told, 0.0)     # never a penalty for a format told often (owner, 2026-12-31)
     if ctx and (c := (ctx.get("categories") or {}).get(topic.get("category") or "")):
         w = conf.get("categoryWeight")
         parts["ours_category"] = own_part(c, float(w) if isinstance(w, (int, float)) and not isinstance(w, bool) else CATEGORY_WEIGHT)

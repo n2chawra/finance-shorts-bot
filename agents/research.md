@@ -53,7 +53,7 @@ card (made before 2026-12-24) is judged the same way from its title and hook. Re
 it is what this channel's viewers have already told you. If either command is missing or fails, say so in the report
 and judge from `channels/<channel>/metrics/videos.json` (`views48h`) alone tonight.
 
-**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches) Facebook alone decides, against fixed bars: `flop` = stuck under 3,000 plays (1,000 until 2026-12-30), `normal` = 3,000 to 5,000,
+**On a channel with a Reel judge** (`channel.json` `topics.reelJudge`; owner, 2026-12-25; Kaise Chalta Hai, A Billion Switches) Facebook alone decides, against fixed bars: `flop` = stuck under 3,000 plays (1,000 until 2026-12-30), `normal` = 3,000 to 20,000 (5,000 until 2026-12-31),
 `hit` = above. Read `python -m generator.reeljudge show --channel <channel>` too: each Reel's cause and how each **kind of
 topic** does. A lesson on a stuck Reel whose cause is `opening` (viewers gone within 10 s) says what its first seconds lacked.
 
@@ -182,8 +182,9 @@ Hai `how_it_works` 7, `famous_inside` 5, `film_vs_real` 2). Examples may still b
 2e. **A channel with a Reel judge** (0a) fills kinds, not formats: tonight's candidates are mostly **new subjects in its `proven`
    kinds** (never a subject already told), then close relatives of a Reel that passed, then one or two new bets. None in a
    `resting` kind. Keep at least 6 open topics in the proven kinds, in different categories, and spread them over at least
-   two formats where the subject honestly fits two (a format is never told twice in a row, so give such a topic both in
-   `stories`). `predicted` means flop under 3,000 plays, normal to 5,000, hit above.
+   two formats where the subject honestly fits two (give such a topic both in `stories`). A topic the reviewer scores under
+   5 waits while a better one can be told, so a feed of weak topics is a gap to fill (owner, 2026-12-31). `predicted`
+   means flop under 3,000 plays, normal to 20,000, hit above.
    **When the feed is written, the reviewer runs**: start one fresh subagent with `agents/reel_reviewer.md`, the channel and
    `DAY`, and nothing about your own opinions. It writes `channels/<channel>/research/topic-kinds.json`; push only when
    `python -m generator.reeljudge check --channel <channel>` prints `ok` (no subagent tool: do it yourself, last, by that file).
@@ -345,7 +346,7 @@ removes it:
   News topics keep 1–3, the headline one first. A fact you can't tie to a URL showing that exact figure stays out.
 - `expires`: `trending` topics 2–4 days; seasonal moments the day after; evergreen 90 days.
 - `stories`: the format the topic is told in, one id from `channels/<channel>/research/formats.json` (a
-  story in `generator/variety.py` `STORIES`). The planner may not tell the same format twice in a row.
+  story in `generator/variety.py` `STORIES`). The same format may be told twice in a row (owner, 2026-12-31).
 - `templates`: always `["any"]`: every video is a storyboard from the story templates. If a story
   needs a recipe or a calculation the templates don't have (`renderer/templates/short_story/README.md`),
   add a `template` proposal for it as well.

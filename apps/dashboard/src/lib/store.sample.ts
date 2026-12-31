@@ -362,6 +362,10 @@ export function getOverview(): Overview {
     nextUpload: next ? { videoId: next.id, title: next.title, publishAt: next.upload!.publishAt, thumbnailUrl: next.thumbnailUrl } : null,
     animation: recentAnimation(s.videos),
     story: recentStory(s.videos),
+    nextTopics: { at: new Date(Date.now() - 2 * 3_600_000).toISOString(), picks: [
+      { feedId: "sample-1", title: "How Bagger 288, a 13,000-ton digger, eats a hillside with one spinning wheel", kindName: "Huge machine on the ground", review: 9, why: "no judged Reel yet; reviewer 9/10: one giant machine with one huge part moving" },
+      { feedId: "sample-2", title: "How Flying Scotsman ran London to Edinburgh without stopping", kindName: "Giant or famous train", review: 7, why: "1 of 2 passed 20,000 plays; reviewer 7/10: a wall of spray at full speed" },
+    ] },
   };
 }
 

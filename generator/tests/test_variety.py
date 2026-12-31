@@ -121,13 +121,11 @@ def test_story_is_required_and_must_suit_the_template() -> None:
     assert any("story must be one of" in p for p in check(make_plan(story="vibes"), []))
 
 
-def test_same_story_not_twice_in_a_row() -> None:
-    """A winning format may come back after one other video (owner reset, 2026-10-21)."""
+def test_the_same_story_may_follow_itself() -> None:
+    """A format that works keeps going (owner, 2026-12-31; it had to wait for one other video)."""
     history = [entry(1, "myth_vs_fact", "gold"), entry(2, "quiz_countdown", "emi")]
     history[1]["template"] = "money_leak_meter"
     history[1]["story"] = "future_value"
-    assert any("story 'future_value' was told in the last 1" in p for p in check(make_plan(), history))
-    history.append(entry(3, "myth_vs_fact", "fd"))
     assert not any("story" in p for p in check(make_plan(), history))
 
 
@@ -161,10 +159,9 @@ def test_the_october_history_would_have_been_stopped() -> None:
               ("money_leak_meter", "What three impulse online orders a month cost over 15 years"),
               ("quiz_countdown", "What ₹8,000 a month put away for retirement becomes in 30 years")]
     history = [entry(i, t, f"c{i}", title=title, days_ago=11 - i) for i, (t, title) in enumerate(titles)]
-    # another quiz on the same shape: blocked by story (told just before) and by shape
+    # another quiz on the same shape: blocked by shape (its story may follow itself since 2026-12-31)
     plan = make_plan(topic={"title": "What a ₹12,000 SIP becomes in 18 years", "category": "new_cat"})
     problems = check(plan, history)
-    assert any("story 'future_value'" in p for p in problems)
     assert any("topic title has the same shape" in p for p in problems)
 
 

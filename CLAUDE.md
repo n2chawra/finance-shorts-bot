@@ -155,13 +155,15 @@ next run. Two earlier channels were removed this way on 2026-11-23, and Naksha B
   (`python -m generator.results --channel <slug>`). `channel.json` `topics.reach` makes topic fit learn from views,
   `topics.shownOnly` drops not-shown Shorts from that too (Kaise Chalta Hai).
 - **The Reel judge** (owner, 2026-12-25; `generator/reeljudge.py`, `channel.json` `topics.reelJudge`: every channel since 2026-12-30). These Pages are judged on Facebook alone against fixed bars (stuck under 3,000 plays, moving, breakout from
-  5,000; the pass bar was 1,000 until 2026-12-30, when 21 of the last 24 Reels cleared it; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
+  20,000 since 2026-12-31, was 5,000; the pass bar was 1,000 until 2026-12-30, when 21 of the last 24 Reels cleared it; first read at 24 h, final at 48 h), because 7 of 28 Reels brought 97% of the plays and the Page's median called the stuck
   ones normal. Topics carry a **kind** ("huge structure against nature", `research/topic-kinds.json`): 3 stuck in a row rest a kind 30 days,
-  then one try. Of 14 Shorts 8 come from proven kinds, 4 are relatives of a Reel that passed, 2 are new bets; under 10 judged
+  then one try. Of 14 Shorts 8 come from proven kinds, 4 are relatives of a Reel that took off, 2 are new bets; under 10 judged
   Reels every kind takes turns. `state.reel_judge.next` is what to plan (check-plan enforces its top 3) and **replaces the formats' quotas there**: the owner
   let the system move the mix on these Pages (formats with `mix` 0 stay closed, variety rules stay). Ingest runs it every 6 h into
   `metrics/reel-judge.json` (dashboard, Facebook page); kinds change at most once a day; Sunday's summary is a notification. The nightly
   reviewer (`agents/reel_reviewer.md`, inside the research run) scores open topics; it ranks and never drops one (blind test: good at picking winners, not losers).
+  **Only a take-off wins** (owner, 2026-12-31): a kind is proven and scored by how often its Reels pass 20,000 (3,000 only rests kinds, and stands in on a
+  Page where nothing took off yet), then by the views they usually get (15K beats 5K and 8K); a relative is one of a Reel that took off; a topic reviewed under 5 waits while a better one can be told. The Overview shows the next 2 topics.
 - **Research shortlists, then chooses** (owner, 2026-12-23; `agents/research.md` 0a and 2b step 3, `generator/shortlist.py`):
   each night a post-mortem of its own topics on both platforms (one line per hit and flop in `research/topic-lessons.md`),
   then twelve candidate subjects (siblings of our hits, small-channel breakouts, what viewers search for), the same
@@ -469,7 +471,8 @@ agent steps follow `generator/prompts/*.md`.
 
 ## Variety rules (enforced in `generator/variety.py`, not just prompted)
 
-- Each plan's `story` is a demand-proven format of the channel; the same format not twice in a row.
+- Each plan's `story` is a demand-proven format of the channel; the same format may follow itself on every channel
+  (owner, 2026-12-31: "if one format is working we keep pushing that").
 - Same topic category not in the last 3 videos; near-duplicate topics not within 60 days (word-overlap
   cosine > 0.6 until embeddings are used).
 - Rotate per video: palette or look, hook style, music (key, tempo, genre from the channel's beds), SFX

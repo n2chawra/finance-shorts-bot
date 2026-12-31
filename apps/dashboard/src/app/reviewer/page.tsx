@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUp, CalendarCheck, ClipboardCheck, ListChecks, ListOrdered, Star, Target, Trophy } from "lucide-react";
 
 import { Badge, Card, Empty, ErrorNote, Loading, Meter, PageHeader, Stagger, Stat, type Tone, VideoLink, Why } from "@/components/ui";
-import { BREAKOUT_PLAYS } from "@/lib/facebook";
+import { JUDGE_PASS } from "@/lib/facebook";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtNum, istDay } from "@/lib/format";
 import { useReviewer } from "@/lib/queries";
 import { ENOUGH, isLate, lastReview, type OpenTopic, outcome, type Reviewer, type ScoredTopic, swapped } from "@/lib/reviewer";
@@ -29,7 +29,7 @@ function Outcome({ d }: { d: Reviewer }) {
     "no better": "No. Topics it scored 7 or more don't pass more often than the rest.",
   }[o.verdict];
   return (
-    <Card title="Is it right?" icon={Target} accent="mint" className="mb-4" description={`A Reel passes at ${fmtNum(BREAKOUT_PLAYS)} plays. Only scores given before the video was made count.`}>
+    <Card title="Is it right?" icon={Target} accent="mint" className="mb-4" description={`A Reel passes at ${fmtNum(JUDGE_PASS)} plays. Only scores given before the video was made count.`}>
       <p data-testid="reviewer-verdict" className="text-[15px] font-semibold text-ink">{say}</p>
       <ul className="mt-4 space-y-3.5">
         {o.bands.map((b) => (
@@ -155,8 +155,8 @@ export default function ReviewerPage() {
         <Stat label="Last scores" icon={CalendarCheck} accent="sky" value={last ? fmtDayKey(last) : "Never"}
           delta={<Badge tone={late ? "critical" : "good"} dot>{late ? "Late" : "On time"}</Badge>} sub={late ? "No new score for over two days" : "It runs inside the nightly research"} />
         <Stat label="Topics scored" icon={ListChecks} accent="grape" value={`${scored} of ${open.length}`} sub={scored === open.length ? "None missed" : `${open.length - scored} missed`} />
-        <Stat label="Scored 7 or more" icon={Star} accent="mint" value={ofJudged(o.bands[0]!)} sub={`Reels that passed ${fmtNum(BREAKOUT_PLAYS)} plays`} />
-        <Stat label="Not scored by it" icon={Target} accent="surface" value={ofJudged(o.before)} sub={`Reels that passed ${fmtNum(BREAKOUT_PLAYS)} plays`} />
+        <Stat label="Scored 7 or more" icon={Star} accent="mint" value={ofJudged(o.bands[0]!)} sub={`Reels that passed ${fmtNum(JUDGE_PASS)} plays`} />
+        <Stat label="Not scored by it" icon={Target} accent="surface" value={ofJudged(o.before)} sub={`Reels that passed ${fmtNum(JUDGE_PASS)} plays`} />
       </div>
       <Outcome d={d} />
       <Order d={d} />

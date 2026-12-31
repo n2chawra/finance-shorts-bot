@@ -51,14 +51,15 @@ def test_the_quota_still_holds_while_a_due_format_can_be_told(root: Path) -> Non
     assert run.next_up(es, root)["picks"][0]["story"] == "every_state"
 
 
-def test_a_format_told_last_never_holds_the_slot(root: Path) -> None:
-    """How Tech, 2026-12-22: machine_works was the only format under quota and had just been told."""
+def test_a_format_told_last_may_be_told_again(root: Path) -> None:
+    """Owner, 2026-12-31: a format that works keeps going; the mix still sends the slot to the one most behind."""
     es = setup(root, [topic(0, "machine_works", "trains"), topic(1, "tech_icons", "chips")],
                ["tech_icons"] * 4 + ["machine_works"], {"machine_works": 8, "tech_icons": 4})
     es = [{**e, "topic": {**e["topic"], "category": f"c{i}"}} for i, e in enumerate(es)]
     can = run.open_short_stories(es, root)
-    assert can == {"tech_icons"}
-    assert formats.mix_problems(make_plan(story="tech_icons"), es, root, "short", can) == []
+    assert can == {"machine_works", "tech_icons"}
+    assert formats.mix_problems(make_plan(story="machine_works"), es, root, "short", can) == []
+    assert run.next_up(es, root)["picks"][0]["story"] == "machine_works"
 
 
 def test_a_group_cap_is_never_loosened(root: Path) -> None:

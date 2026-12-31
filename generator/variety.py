@@ -36,7 +36,6 @@ STORIES = ("future_value", "early_vs_late", "cost_of_habit", "decision_duel", "m
            # global formats anyone in the world relates to (owner, 2026-10-23)
            "billionaire_question", "money_scale")
 PROJECTION = ("future_value", "early_vs_late", "cost_of_habit")   # the "₹X becomes ₹Y in N years" family
-STORY_WINDOW = 1          # a winning format may come back after one other (owner reset, 2026-10-21; was 3)
 # Projection stories may be at most this share of the last 20. 0.5 while three of the four evergreen
 # Lowered from 0.5 when Shorts moved to Remotion story recipes, which can tell any story.
 PROJECTION_SHARE = 0.35   # 0.25 until the reset: our best Short so far is a habit-cost one
@@ -141,12 +140,11 @@ def stories_for(template: str) -> tuple[str, ...]:
 
 
 def story_problems(story: str, history: list[dict]) -> list[str]:
-    """Why this story can't be told next (empty when it can)."""
+    """Why this story can't be told next (empty when it can). The same format may follow itself: a format that works keeps
+    going (owner, 2026-12-31: the no-repeat rule gave every second slot to a weak topic)."""
     if story not in (known := known_stories()):
         return [f"story must be one of {', '.join(known)}"]
     out = []
-    if story in [story_of(e) for e in history[-STORY_WINDOW:]]:
-        out.append(f"story {story!r} was told in the last {STORY_WINDOW} videos")
     if story in PROJECTION:
         others = [story_of(e) for e in history[-(SHARE_WINDOW - 1):]]
         most = math.floor(PROJECTION_SHARE*SHARE_WINDOW)
@@ -213,12 +211,7 @@ def check_plan(plan: dict, history: list[dict], enabled: list[str], at: datetime
     if not story:
         out.append(f"plan needs a story: one of {', '.join(stories_for(template))}")
     else:
-        sp = story_problems(story, history)
-        # owner-approved repeat of the last story (owner, 2026-12-03: "push to main, I approve, and make 2 shorts")
-        ov = plan.get("owner_override") if isinstance(plan.get("owner_override"), dict) else {}
-        if ov.get("rule") == "story_repeat" and ov.get("approved_by") == "owner" and ov.get("at"):
-            sp = [p for p in sp if "was told in the last" not in p]
-        out += sp
+        out += story_problems(story, history)
         if story in known_stories() and story not in stories_for(template):
             out.append(f"template {template!r} can't tell a {story!r} story; it tells {', '.join(stories_for(template))}")
     out += shape_problems(plan, history)

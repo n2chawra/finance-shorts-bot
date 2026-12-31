@@ -10,6 +10,8 @@ const n = z.number().nullable();
 
 /** Plays from which a Reel has left Facebook's test audience. */
 export const BREAKOUT_PLAYS = 1000;
+/** The Reel judge's bars (generator/reeljudge.py PASS and BREAKOUT): under the first a Reel is stuck, from the second it took off. */
+export const JUDGE_PASS = 3000, JUDGE_TOOK_OFF = 20_000;
 /** A Reel counts as stalled only once it is this old; a breakout counts at once. */
 export const SETTLED_HOURS = 48;
 /** Fewer judged Reels than this in a group is too early to call. */
@@ -76,14 +78,15 @@ export function socialTimes(s: Social, kind: "post" | "story"): string[] {
 export const LANES = ["proven", "relative", "new"] as const;
 export type Lane = (typeof LANES)[number];
 const perLane = z.object({ proven: z.number(), relative: z.number(), new: z.number() });
-const passed = z.object({ judged: z.number(), passed: z.number() });
+/** `tookOff`: past JUDGE_TOOK_OFF; missing in reports from before 2026-12-31 */
+const passed = z.object({ judged: z.number(), passed: z.number(), tookOff: z.number().optional() });
 
 /** The Reel judge's report (generator/reeljudge.py writes metrics/reel-judge.json): which kinds of topics pass
- * BREAKOUT_PLAYS, which rest, and what comes next. Its list of Reels is left out: the page doesn't show it. */
+ * the judge's bars, which rest, and what comes next. Its list of Reels is left out: the page doesn't show it. */
 export const ReelJudgeSchema = z.object({
-  writtenAt: z.string(), judged: z.number(), passed: z.number(),
+  writtenAt: z.string(), judged: z.number(), passed: z.number(), tookOff: z.number().optional(),
   week: passed, prevWeek: passed,
-  kinds: z.array(z.object({ id: z.string(), name: z.string(), status: z.enum(["proven", "testing", "new", "resting"]), judged: z.number(), passed: z.number(),
+  kinds: z.array(z.object({ id: z.string(), name: z.string(), status: z.enum(["proven", "testing", "new", "resting"]), judged: z.number(), passed: z.number(), tookOff: z.number().optional(),
     best: n, restUntil: z.string().nullish(), why: z.string().nullish() })),
   lanes: z.object({ window: z.number(), target: perLane, made: perLane, due: z.enum(LANES).nullish() }),
   next: z.array(z.object({ feedId: z.string(), title: z.string(), kindName: z.string().nullish(), lane: z.enum(LANES), why: z.string().nullish() })),

@@ -269,6 +269,11 @@ export const OverviewSchema = z.object({
   animation: z.object({ score: z.number(), count: z.number().int() }).nullish(),
   /** the story editor's mean score over the channel's last 14 scored Shorts (since 2026-12-16); `under`: shipped under the 8 target */
   story: z.object({ score: z.number(), count: z.number().int(), under: z.number().int() }).nullish(),
+  /** the two topics the next video run will most likely make (the Reel judge's dry run; owner, 2026-12-31), null without a judge */
+  nextTopics: z.object({
+    at: z.string(),
+    picks: z.array(z.object({ feedId: z.string(), title: z.string(), kindName: z.string().nullish(), review: z.number().nullish(), why: z.string().nullish() })),
+  }).nullish(),
 });
 export type Overview = z.infer<typeof OverviewSchema>;
 

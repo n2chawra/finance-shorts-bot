@@ -99,7 +99,7 @@ is 2 or more, the run keeps **two videos in work**, never more:
    running and nothing of video 1 needs you (usually the story agent of 2a). Run `state` again: `in_work` lists
    video 1, `next_id` is video 2's id, and everything the planner reads (`formats_due`, `next_up`, `topic_feed`,
    `blocked_categories`, `allowed_stories`, `shapes`) already counts video 1 as told. `check-plan` on video 2 does
-   too, so the two can never be the same format in a row, the same category or the same look. Never plan video 2
+   too, so the two can never be the same category or the same look (the same format is fine). Never plan video 2
    before video 1's `check-plan` printed `ok`.
 3. **From then on, fill every wait.** Spawn every subagent (story agent, hook judge, story editor, fact reviewer,
    storyboard reviewer,

@@ -5,7 +5,7 @@ either sticks at 200-600 plays or takes off: 7 of 28 Reels brought 97% of the pl
 against the Page's own median (208 plays), so a stuck Reel read as "normal" and taught nothing. A channel with
 channel.json `topics.reelJudge: true` is judged here instead, on Facebook alone:
 
-- **verdict**: `stuck` under PASS plays, `moving` from PASS, `breakout` from BREAKOUT; a first read once the newest
+- **verdict**: `stuck` under PASS plays, `moving` from PASS, `breakout` (took off) from BREAKOUT; a first read once the newest
   reading is 24 h after posting, final at 48 h (a late riser still moves up). Under MIN_SHOWN plays Facebook never
   showed it: `not shown`, no result.
 - **cause** of a stuck one: `opening` when far fewer viewers than on our working Reels were left at 10 s, else `story`.
@@ -14,14 +14,21 @@ channel.json `topics.reelJudge: true` is judged here instead, on Facebook alone:
 - **kinds** (`research/topic-kinds.json`, kept by the research agent): what a topic really is ("huge structure against
   nature"), across formats. `proven`, `testing`, `new`, or `resting`: REST_AFTER stuck Reels in a row (final verdicts)
   rest a kind for REST_DAYS days, then it gets one try. Kinds change at most once a day.
-- **lanes** per 14 Shorts: 8 proven kinds, 4 `relative` (close relatives of a Reel that passed, named by the reviewer),
+- **what wins** (owner, 2026-12-31): a Reel that took off. An ordinary Reel now gets 3,000-7,000 plays, so passing said
+  nothing: an Osprey (4K) proved the same kind as Big Boy (825K). A kind is proven, and scored, by how often its Reels
+  took off against the Page's own rate; PASS only rests the bad ones. A Page where nothing took off yet uses PASS.
+  Below a take-off the views still rank: a kind's **typical** plays (geometric mean, so one giant Reel doesn't decide)
+  against the Page's last WINDOW Reels. Five Reels at 15K beat ones at 5K or 8K, and STRONG times the Page's typical
+  plays proves a kind without a take-off.
+- **lanes** per 14 Shorts: 8 proven kinds, 4 `relative` (close relatives of a Reel that took off, named by the reviewer),
   2 new bets. Under EXPLORE judged Reels every kind is tried in turn instead.
-- **the nightly reviewer** (`agents/reel_reviewer.md`) scores each open topic 1-10 in `topic-kinds.json` `reviews`. It
-  only ranks: in the blind test of 2026-12-25 its top picks passed 5 times in 8 (5 of 14 by chance), but it put 2 real
-  winners last, so it never drops a topic. `reviewer` in the written file keeps its scores against what the Reels did.
+- **the nightly reviewer** (`agents/reel_reviewer.md`) scores each open topic 1-10 in `topic-kinds.json` `reviews`. A
+  topic under WEAK waits while a better one can be told, whatever its lane (owner, 2026-12-31: a dishwasher at 3/10 had
+  every second slot). It never drops a topic: in the blind test of 2026-12-25 its top picks passed 5 times in 8 (5 of 14
+  by chance), but it put 2 real winners last. `reviewer` in the written file keeps its scores against what the Reels did.
 
-The variety rules (same format, category, duplicates) still bind; a slot is never lost: when nothing else can be told,
-a resting kind is. `metrics/reel-judge.json` is written by the Ingest workflow every 6 hours, never by an agent.
+The variety rules (category, duplicates) still bind; a slot is never lost: when nothing else can be told, a weak topic
+is, then a resting kind. `metrics/reel-judge.json` is written by the Ingest workflow every 6 hours, never by an agent.
 
     python -m generator.reeljudge run --channel <slug> | --all      judge and write the file
     python -m generator.reeljudge show --channel <slug>             the same, printed
@@ -44,8 +51,9 @@ FILE = "metrics/reel-judge.json"
 KINDS = Path("improvement") / "research" / "topic-kinds.json"
 NOTICE = "improvement/notifications/reel-judge.json"
 # PASS was 1,000 until 2026-12-30: by then 21 of the last 24 Reels cleared it, so it no longer told a good topic from an
-# average one. 3,000 passed 15 of them. Not 5,000: that rests the kind that made Big Boy (769K plays).
-PASS, BREAKOUT, MIN_SHOWN = 3_000, 5_000, 100
+# average one. 3,000 passed 15 of them. BREAKOUT was 5,000 until 2026-12-31 (owner): only a Reel that took off is a winner;
+# on 31 Dec 6 of 50 Reels on two Pages were past 20,000 and the next best was 9,919.
+PASS, BREAKOUT, MIN_SHOWN = 3_000, 20_000, 100
 FIRST_H, FINAL_H = 24, 48
 REST_AFTER, REST_DAYS = 3, 30
 OPENING_SHARE = 0.8        # left at 10 s, against the median of our Reels that passed
@@ -53,8 +61,12 @@ EXPLORE = 10               # judged Reels before the lanes start
 WINDOW = 14
 TARGET = {"proven": 8, "relative": 4, "new": 2}
 PRIOR_N = 2                # pseudo-Reels at the Page's own pass rate, so one lucky Reel doesn't decide
+PRIOR_TOOK_OFF = 5         # the same for taking off: it is rare, so two ordinary Reels say little against a kind
 KIND_W, KIND_CAP = 1.5, 2.0
-REVIEW_W = 0.3             # per review point away from 5
+VIEWS_W = 1.0              # per doubling of a kind's typical plays over the Page's, shrunk while it has few Reels
+STRONG = 2.0               # a kind this many times over the Page's typical plays is proven, take-off or not
+REVIEW_W = 0.5             # per review point away from 5 (0.3 until 2026-12-31: it moved 2 of 16 topics); under KIND_CAP
+WEAK = 5                   # a topic reviewed under this waits while a better one can be told
 RESTING = -4.0
 CHOICE = 3                 # a plan takes one of the best this many topics that can be told now
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -159,8 +171,23 @@ def _judged(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r["verdict"] == "stuck" or passed(r["verdict"])]
 
 
-def _status(rows: list[dict], old: dict, today: str) -> tuple[str, str | None, str]:
-    """(status, restUntil, why) of one kind, from its judged Reels (oldest first) and what the file said before."""
+def _took_off(rows: list[dict]) -> int:
+    return sum(r["verdict"] == "breakout" for r in rows)
+
+
+def typical(rows: list[dict]) -> float:
+    """The plays a Reel of `rows` usually gets: the geometric mean, 0 for none."""
+    return math.exp(statistics.fmean(math.log(max(1, r["plays"])) for r in rows)) if rows else 0.0
+
+
+def _winners(rows: list[dict]) -> set[str]:
+    """The Reels that took off: once a Page has one, only their relatives get the `relative` lane."""
+    return {r.get("id") for r in rows if r["verdict"] == "breakout"}
+
+
+def _status(rows: list[dict], old: dict, today: str, page: float = 0.0, usual: float = 0.0) -> tuple[str, str | None, str]:
+    """(status, restUntil, why) of one kind, from its judged Reels (oldest first) and what the file said before. `page`:
+    the share of the Page's judged Reels that took off; `usual`: its typical plays lately."""
     until = old.get("restUntil")
     if until and today < until:
         return "resting", until, old.get("why") or "resting"
@@ -177,9 +204,11 @@ def _status(rows: list[dict], old: dict, today: str) -> tuple[str, str | None, s
     if streak >= (1 if until else REST_AFTER):
         end = (date.fromisoformat(today) + timedelta(days=REST_DAYS)).isoformat()
         return "resting", end, ("stuck again after its rest" if until else f"{streak} stuck Reels in a row")
-    ok, best = sum(passed(r["verdict"]) for r in rows), max(r["plays"] for r in rows)
-    why = f"{ok} of {len(rows)} passed {PASS:,} plays"
-    if ok / len(rows) >= 1 / 3 and (ok >= 2 or best >= BREAKOUT):
+    ok, off = sum(passed(r["verdict"]) for r in rows), _took_off(rows)
+    why = f"{off} of {len(rows)} passed {BREAKOUT:,} plays, {ok} passed {PASS:,}, usually {typical(rows):,.0f}"
+    if ok >= 2 and usual and typical(rows) >= STRONG * usual:
+        return "proven", until, why
+    if (off and off / len(rows) >= page) if page else (ok >= 2 and ok / len(rows) >= 1 / 3):
         return "proven", until, why
     return "testing", until, why
 
@@ -189,11 +218,13 @@ def judge_kinds(rows: list[dict], kf: dict, before: dict, today: str) -> tuple[l
     old = {k["id"]: k for k in before.get("kinds") or [] if isinstance(k, dict) and k.get("id")}
     names = _names(kf)
     held = any(c.get("at") == today for c in before.get("changes") or [])
+    every = _judged(rows)
+    page, usual = (_took_off(every) / len(every) if every else 0.0), typical(every[-WINDOW:])
     out, changes = [], []
     for kid in dict.fromkeys([*names, *(r["kind"] for r in rows)]):
         mine = _judged([r for r in rows if r["kind"] == kid])
         was = old.get(kid) or {}
-        status, until, why = _status(mine, was, today)
+        status, until, why = _status(mine, was, today, page, usual)
         if was and status != was.get("status"):
             if held:
                 status, until, why = was["status"], was.get("restUntil"), was.get("why") or why
@@ -201,7 +232,8 @@ def judge_kinds(rows: list[dict], kf: dict, before: dict, today: str) -> tuple[l
                 changes.append({"at": today, "kind": kid, "name": names.get(kid, kid.replace("_", " ")),
                                 "from": was.get("status"), "to": status, "why": why})
         out.append({"id": kid, "name": names.get(kid, kid.replace("_", " ")), "status": status, "judged": len(mine),
-                    "passed": sum(passed(r["verdict"]) for r in mine), "best": max((r["plays"] for r in mine), default=None),
+                    "passed": sum(passed(r["verdict"]) for r in mine), "tookOff": _took_off(mine), "typical": round(typical(mine)),
+                    "best": max((r["plays"] for r in mine), default=None),
                     "restUntil": until, "why": why})
     order = {"proven": 0, "testing": 1, "new": 2, "resting": 3}
     return sorted(out, key=lambda k: (order[k["status"]], -(k["best"] or 0))), changes
@@ -216,8 +248,10 @@ def context(root: Path = ROOT) -> dict | None:
     if not data.get("kinds"):
         rows = reels(root, kf)
         data = {"kinds": judge_kinds(rows, kf, {}, datetime.now(IST).date().isoformat())[0], "judged": len(_judged(rows)),
-                "passed": sum(passed(r["verdict"]) for r in rows)}
-    return {"kf": kf, "kinds": {k["id"]: k for k in data["kinds"]}, "judged": data.get("judged") or 0, "passed": data.get("passed") or 0}
+                "passed": sum(passed(r["verdict"]) for r in rows), "tookOff": _took_off(rows), "typical": round(typical(_judged(rows)[-WINDOW:]))}
+        data["reels"] = rows
+    return {"kf": kf, "kinds": {k["id"]: k for k in data["kinds"]}, "winners": _winners(data.get("reels") or []),
+            **{k: data.get(k) or 0 for k in ("judged", "passed", "tookOff", "typical")}}
 
 
 def _topic_kind(topic: dict, ctx: dict) -> str:
@@ -236,9 +270,20 @@ def part(topic: dict, ctx: dict) -> float:
     review = REVIEW_W * (max(1.0, min(10.0, s)) - 5) if s is not None else 0.0
     if k.get("status") == "resting":
         return round(RESTING + review, 2)
-    rate = (ctx["passed"] + 1) / (ctx["judged"] + 4)
-    mine = ((k.get("passed") or 0) + PRIOR_N * rate) / ((k.get("judged") or 0) + PRIOR_N)
-    return round(max(-KIND_CAP, min(KIND_CAP, KIND_W * math.log2(mine / rate))) + review, 2)
+    # by the Reels that took off, once the Page has one; a kind's record before that is its passes
+    won, prior = ("tookOff", PRIOR_TOOK_OFF) if ctx.get("tookOff") else ("passed", PRIOR_N)
+    rate = (ctx[won] + 1) / (ctx["judged"] + 4)
+    mine = ((k.get(won) or 0) + prior * rate) / ((k.get("judged") or 0) + prior)
+    kind = KIND_W * math.log2(mine / rate)
+    if k.get("typical") and ctx.get("typical"):
+        n = k.get("judged") or 0
+        kind += VIEWS_W * n / (n + PRIOR_N) * math.log2(k["typical"] / ctx["typical"])
+    return round(max(-KIND_CAP, min(KIND_CAP, kind)) + review, 2)
+
+
+def weak(topic: dict, ctx: dict) -> bool:
+    s = _num(_review(topic, ctx).get("score"))
+    return s is not None and s < WEAK
 
 
 def lane(topic: dict, ctx: dict) -> str:
@@ -247,7 +292,8 @@ def lane(topic: dict, ctx: dict) -> str:
         return "resting"
     if status == "proven":
         return "proven"
-    return "relative" if _review(topic, ctx).get("relative_of") else "new"
+    like = _review(topic, ctx).get("relative_of")
+    return "relative" if like and (not ctx.get("winners") or like in ctx["winners"]) else "new"
 
 
 def _made(entries: list[dict], ctx: dict) -> list[tuple[str, str]]:
@@ -269,7 +315,7 @@ def lanes(entries: list[dict], ctx: dict) -> dict:
 
 def order(open_: list[dict], entries: list[dict], ctx: dict, score) -> list[dict]:
     """The open topics in the order to make them: urgent and pinned ones, the lane most behind (or, while exploring, the
-    kind told least), then the score; resting kinds last. `score(topic)` is topics.score with the judge's part in it."""
+    kind told least), then the score; topics the reviewer calls weak after them, resting kinds last. `score(topic)` is topics.score with the judge's part in it."""
     from . import topics
     today = datetime.now(IST).date().isoformat()
     made = _made(entries, ctx)
@@ -280,8 +326,18 @@ def order(open_: list[dict], entries: list[dict], ctx: dict, score) -> list[dict
     def key(t: dict):
         ln = lane(t, ctx)
         turn = told.count(_topic_kind(t, ctx)) if explore else -(TARGET.get(ln, 0) - counts.get(ln, 0))
-        return (not topics.is_urgent(t, today), topics.pin_of(t), ln == "resting", turn, -score(t))
+        return (not topics.is_urgent(t, today), topics.pin_of(t), ln == "resting", weak(t, ctx), turn, -score(t))
     return sorted(open_, key=key)
+
+
+def choices(can: list[dict], entries: list[dict], root: Path, ctx: dict) -> list[dict]:
+    """The topics a plan may take now, best first: the first CHOICE of the order, and no weak or resting one among them
+    while the first is neither."""
+    best = order(can, entries, ctx, scorer(entries, root))[:CHOICE]
+
+    def poor(t: dict) -> bool:
+        return weak(t, ctx) or lane(t, ctx) == "resting"
+    return best if not best or poor(best[0]) else [t for t in best if not poor(t)]
 
 
 def scorer(entries: list[dict], root: Path):
@@ -302,7 +358,7 @@ def plan_problems(plan: dict, entries: list[dict], root: Path = ROOT) -> list[st
     if mine and (mine.get("added_by") or topics.is_urgent(mine, datetime.now(IST).date().isoformat())):
         return []
     can = [t for t in run.open_topics(entries, root) if run.stories_now(t, entries, root)]
-    best = order(can, entries, ctx, scorer(entries, root))[:CHOICE]
+    best = choices(can, entries, root, ctx)
     if not best or feed_id in [t["id"] for t in best]:
         return []
     return [f"the Reel judge puts other topics first on this Page: take one of {', '.join(t['id'] for t in best)} "
@@ -325,7 +381,7 @@ def upcoming(entries: list[dict], root: Path, ctx: dict) -> list[dict]:
         k = _topic_kind(t, ctx)
         out.append({"feedId": p["feed_id"], "title": p["title"], "kind": k,
                     "kindName": (ctx["kinds"].get(k) or {}).get("name") or k.replace("_", " "),
-                    "lane": lane(t, ctx), "score": score(t), "why": _why(t, ctx)})
+                    "lane": lane(t, ctx), "score": score(t), "review": _num(_review(t, ctx).get("score")), "why": _why(t, ctx)})
     return out
 
 
@@ -336,7 +392,7 @@ def for_state(entries: list[dict], picks: list[dict], root: Path = ROOT) -> dict
         return None
     from . import run
     can = [t for t in run.open_topics(entries, root) if run.stories_now(t, entries, root)]
-    best = order(can, entries, ctx, scorer(entries, root))[:CHOICE]
+    best = choices(can, entries, root, ctx)
     return {"rule": f"plan the first of `next`, or one of its {CHOICE} (check-plan refuses any other)",
             "next": [{"feed_id": t["id"], "title": t.get("title"), "stories": sorted(run.stories_now(t, entries, root)),
                       "kind": _topic_kind(t, ctx), "lane": lane(t, ctx), "why": _why(t, ctx)} for t in best],
@@ -377,7 +433,7 @@ def review_log(kf: dict, before: list, entries: list[dict], rows: list[dict], ti
 
 def review_effect(entries: list[dict], root: Path, ctx: dict) -> list[dict]:
     """Every open topic with the reviewer's score and its place in the order to make them, with and without the reviewer.
-    No place: another rule (category, format told last) refuses it right now."""
+    No place: another rule (its category in the last videos) refuses it right now."""
     from . import run, topics
     today, tctx = datetime.now(IST).date().isoformat(), topics.context(entries, root)
     bare = {**ctx, "kf": {**ctx["kf"], "reviews": {}}}
@@ -409,16 +465,18 @@ def build(root: Path = ROOT, now: datetime | None = None) -> dict:
     def week(back: int) -> dict:
         lo, hi = now - timedelta(days=7 * (back + 1)), now - timedelta(days=7 * back)
         mine = [r for r in judged if (d := _when(r["postedAt"])) and lo <= d < hi]
-        return {"judged": len(mine), "passed": sum(passed(r["verdict"]) for r in mine)}
+        return {"judged": len(mine), "passed": sum(passed(r["verdict"]) for r in mine), "tookOff": _took_off(mine)}
     said = [r for r in judged if r["predicted"]]
     right = {"stuck": "flop", "moving": "normal", "breakout": "hit"}
     entries = _shorts(root)
-    ctx = {"kf": kf, "kinds": {k["id"]: k for k in kinds}, "judged": len(judged), "passed": ok}
+    ctx = {"kf": kf, "kinds": {k["id"]: k for k in kinds}, "winners": _winners(rows), "judged": len(judged), "passed": ok, "tookOff": (off := _took_off(judged)),
+           "typical": (usual := round(typical(judged[-WINDOW:])))}
     from . import topics
     log = review_log(kf, (before.get("reviewer") or {}).get("log") or [], entries, rows,
                      {t["id"]: t.get("title") for t in topics.load(root, "short") if t.get("id")}, today)
     return {"writtenAt": now.isoformat(), "phase": "explore" if len(judged) < EXPLORE else "steady",
-            "judged": len(judged), "passed": ok, "hitRate": round(ok / len(judged), 2) if judged else None,
+            "bars": {"pass": PASS, "tookOff": BREAKOUT},
+            "judged": len(judged), "passed": ok, "tookOff": off, "typical": usual, "hitRate": round(ok / len(judged), 2) if judged else None,
             "week": week(0), "prevWeek": week(1), "reels": rows[::-1][:40], "kinds": kinds, "lanes": lanes(entries, ctx),
             "next": [], "changes": (changes + list(before.get("changes") or []))[:20],
             "predictions": {"measured": len(said), "right": sum(r["predicted"] == right[r["verdict"]] for r in said)},
@@ -432,8 +490,9 @@ def weekly_notice(data: dict, today: str, page: str) -> dict:
     moved = [f"{c['name']}: {c['from']} to {c['to']} ({c['why']})" for c in data["changes"] if c["at"] >= since]
     pr = data["predictions"]
     return {"key": f"week-{today}", "severity": "info",
-            "title": f"{page}: {w['passed']} of {w['judged']} Reels passed {PASS:,} plays this week",
-            "detail": f"The week before: {p['passed']} of {p['judged']}. " + (("Topic changes: " + "; ".join(moved) + ". ") if moved else "No topic changes. ")
+            "title": f"{page}: {w['tookOff']} of {w['judged']} Reels passed {BREAKOUT:,} plays this week",
+            "detail": f"{w['passed']} passed {PASS:,}. The week before: {p['tookOff']} of {p['judged']} passed {BREAKOUT:,}, "
+                      f"{p['passed']} passed {PASS:,}. " + (("Topic changes: " + "; ".join(moved) + ". ") if moved else "No topic changes. ")
                       + f"Predictions right so far: {pr['right']} of {pr['measured']}.",
             "fix": "Nothing to do. See What is working on the Facebook page."}
 
@@ -516,7 +575,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"::warning::reel judge failed for {slug}: {e!r}")
             bad = 1
             continue
-        print(f"== {slug}: {d['passed']} of {d['judged']} passed, {d['phase']}, lanes {d['lanes']['made']} due {d['lanes']['due']}")
+        print(f"== {slug}: {d['tookOff']} of {d['judged']} took off, {d['passed']} passed, {d['phase']}, lanes {d['lanes']['made']} due {d['lanes']['due']}")
         for k in d["kinds"]:
             print(f"  {k['status']:8} {k['name']}: {k['why']}, best {k['best']}")
         for r in d["reels"]:

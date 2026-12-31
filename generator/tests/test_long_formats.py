@@ -236,11 +236,9 @@ def test_the_only_long_format_is_always_due_and_may_follow_itself(root: Path) ->
     put(root, longRotation={"formats": ["long_map_history"]})
     es = [made(1, "long_map_history", 5), made(2, "long_map_history", 2)]
     assert [r["due"] for r in formats.long_due(es, root)] == [True]
-    assert formats.only_long("long_map_history", root) and not formats.only_long("long_world_rule", root)
-    assert run._told_rules("long_map_history", es, root, "long") is False
-    assert run._told_rules("long_map_history", es, root, "short") is True
-    put(root, longRotation={"formats": ROT})      # several formats: never twice in a row, as before
-    assert run._told_rules("long_map_history", es, root, "long") is True
+    assert run._told_rules("long_map_history", es) is False
+    put(root, longRotation={"formats": ROT})      # several formats: a channel's own rotation still takes them in turn
+    assert "long_map_history" in [r["id"] for r in formats.long_due(es, root) if not r["due"]]
 
 
 def test_a_long_video_facebook_watched_is_never_killed(root: Path) -> None:

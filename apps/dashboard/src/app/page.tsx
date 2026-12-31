@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Bot, Clapperboard, Layers, Rocket, Sparkles } from "lucide-react";
+import { ArrowRight, Bot, Clapperboard, Layers, Lightbulb, Rocket, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -149,6 +149,27 @@ export default function OverviewPage() {
           </div>
         </Card>
       </div>
+
+      {/* what the next video run will most likely make (owner, 2026-12-31) */}
+      {data.nextTopics && !shortsOff && (
+        <Card title="Next 2 topics" icon={Lightbulb} accent="sun" className="mt-5" action={<More href="/analytics">What is working</More>}
+          description={`Most likely made next. New results and nightly research can change them. Updated ${fmtRelative(data.nextTopics.at)}.`}>
+          {data.nextTopics.picks.length ? (
+            <ol data-testid="next-topics" className="grid gap-3 md:grid-cols-2">
+              {data.nextTopics.picks.map((t) => (
+                <li key={t.feedId} className="min-w-0 rounded-xl border border-ring bg-surface-2 p-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="min-w-0 break-words text-[12.5px] text-muted">{t.kindName ?? "New kind of topic"}</span>
+                    {t.review != null && <Badge tone={t.review >= 7 ? "good" : t.review >= 5 ? "neutral" : "warning"}>Reviewer {t.review}/10</Badge>}
+                  </div>
+                  <p className="mt-1.5 break-words text-[14px] font-medium leading-snug">{t.title}</p>
+                  {t.why && <p className="mt-1.5 break-words text-[12.5px] leading-relaxed text-ink2">{t.why}</p>}
+                </li>
+              ))}
+            </ol>
+          ) : <Empty icon={Lightbulb} title="No topic is ready">Research adds topics at night.</Empty>}
+        </Card>
+      )}
 
       {/* last night's agents */}
       <Card title="Agents last night" icon={Sparkles} accent="lime" className="mt-5" description={lastDay ? "What each agent did on its latest run" : "The self-improving agents report here after their first night."}

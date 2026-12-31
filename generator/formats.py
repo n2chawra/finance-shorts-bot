@@ -213,8 +213,8 @@ def due(entries: list[dict], root: Path = ROOT, fmt: str = "short",
                "deficit": round(mix - count, 2), "blocked": bool(why), "why": "; ".join(why)}
         if open_stories is not None and not why and f["id"] not in open_stories:
             row["no_topic"] = True
-            row["why"] = ("no topic can be told in it now (none in the feed, its category is in the last videos, or it was "
-                          "told last); tell the next format meanwhile")
+            row["why"] = ("no topic can be told in it now (none in the feed, or its category is in the last videos); "
+                          "tell the next format meanwhile")
         row["_quota_only"] = mix > 0 and len(why) == 1 and why[0].startswith("told ")
         out.append(row)
     # never a gap (2026-12-21): when no unblocked format has a usable topic, a format with a mix share that is only
@@ -256,12 +256,6 @@ def long_rotation(root: Path = ROOT) -> list[str]:
         return []
     live = {f["id"] for f in load(root, "long")}
     return [i for i in cfg.get("formats") or [] if isinstance(i, str) and i in live]
-
-
-def only_long(story: str | None, root: Path = ROOT) -> bool:
-    """Whether `story` is the one long format the channel makes (`longRotation` with a single live format; owner,
-    2026-12-28, The Why Atlas: "keep only 1 best category"): the never-twice-in-a-row rule can't hold for it."""
-    return bool(story) and long_rotation(root) == [story]
 
 
 def long_due(entries: list[dict], root: Path = ROOT, open_stories: set[str] | None = None) -> list[dict]:
@@ -478,12 +472,9 @@ def mix_problems(plan: dict, entries: list[dict], root: Path = ROOT, fmt: str = 
     if _pack.path(root=root).is_file():
         # the fixed run, the "personal budget" tiers and the variant system were channel #1's (2026-11-11);
         # another channel's low-tier formats are just less proven, not personal budget. Keep only the
-        # 2-of-3 core rule, and never let it deadlock: with one core format, the no-repeat rule (variety
-        # STORY_WINDOW) can forbid it, and the next Short must then be another format (2026-11-20: Craze &
-        # Crash's first run failed with "no format can pass").
+        # 2-of-3 core rule (it can't deadlock: a format may follow itself since 2026-12-31).
         core = core_ids(root, fmt)
-        last = entries[-1].get("story") if entries else None
-        if core_needed(entries, root, fmt) and plan.get("story") not in core and not (len(core) == 1 and last in core):
+        if core_needed(entries, root, fmt) and plan.get("story") not in core:
             need, window = CORE_MIN
             return [f"at least {need} of every {window} Shorts use a core format ({', '.join(core)}): this one must be core"]
         return []

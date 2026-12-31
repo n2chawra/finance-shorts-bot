@@ -3,7 +3,7 @@
 import { ClipboardCheck } from "lucide-react";
 
 import { Badge, Card, Meter, type Tone, Why } from "@/components/ui";
-import { BREAKOUT_PLAYS, type Lane, LANES, type ReelJudge } from "@/lib/facebook";
+import { JUDGE_PASS, JUDGE_TOOK_OFF, type Lane, LANES, type ReelJudge } from "@/lib/facebook";
 import { fmtCompact, fmtDateTime, fmtDayKey, fmtNum, titleCase } from "@/lib/format";
 
 /*
@@ -19,7 +19,10 @@ type Kind = ReelJudge["kinds"][number];
 const STATUS_TONE: Record<Kind["status"], Tone> = { proven: "good", testing: "neutral", new: "neutral", resting: "warning" };
 const LANE_LABEL: Record<Lane, string> = { proven: "Proven", relative: "Close to proven", new: "New" };
 
-const week = (w: ReelJudge["week"]) => (w.judged ? `${w.passed} of ${w.judged}` : "none judged");
+/** "2 of 23 took off, 9 passed"; reports from before 2026-12-31 have no take-offs. */
+const result = (x: { judged: number; passed: number; tookOff?: number }) =>
+  x.tookOff === undefined ? `${x.passed} of ${x.judged} passed` : `${x.tookOff} of ${x.judged} took off, ${x.passed} passed`;
+const week = (w: ReelJudge["week"]) => (w.judged ? result(w) : "none judged");
 
 function Kinds({ kinds }: { kinds: Kind[] }) {
   return (
@@ -31,7 +34,7 @@ function Kinds({ kinds }: { kinds: Kind[] }) {
             <Badge tone={STATUS_TONE[k.status]} dot>{titleCase(k.status)}{k.status === "resting" && k.restUntil ? ` until ${fmtDayKey(k.restUntil)}` : ""}</Badge>
           </div>
           <p className="mt-0.5 tabular-nums text-muted">
-            {k.judged ? `${k.passed} of ${k.judged} passed` : "Not judged yet"}{k.best !== null && ` · best ${fmtCompact(k.best)} plays`}
+            {k.judged ? result(k) : "Not judged yet"}{k.best !== null && ` · best ${fmtCompact(k.best)} plays`}
           </p>
         </li>
       ))}
@@ -46,10 +49,10 @@ const Nothing = ({ children }: { children: React.ReactNode }) => <p className="t
 export function JudgeCard({ j }: { j: ReelJudge }) {
   const changes = [...j.changes].sort((a, b) => b.at.localeCompare(a.at)).slice(0, CHANGES);
   return (
-    <Card title="What is working" icon={ClipboardCheck} accent="mint" description={`Which kinds of topics pass ${fmtNum(BREAKOUT_PLAYS)} plays, and what we make next. Judged ${fmtDateTime(j.writtenAt)}.`}>
+    <Card title="What is working" icon={ClipboardCheck} accent="mint" description={`Which kinds of topics take off (${fmtNum(JUDGE_TOOK_OFF)} plays; a pass is ${fmtNum(JUDGE_PASS)}), and what we make next. Judged ${fmtDateTime(j.writtenAt)}.`}>
       {j.judged ? (
         <>
-          <p className="text-[15px] font-semibold tabular-nums text-ink">{j.passed} of {j.judged} Reels passed {fmtNum(BREAKOUT_PLAYS)} plays</p>
+          <p className="text-[15px] font-semibold tabular-nums text-ink">{result(j)}</p>
           <p className="mt-1 text-[12.5px] tabular-nums text-ink2">This week: {week(j.week)} · Week before: {week(j.prevWeek)}</p>
         </>
       ) : <p className="text-[13px] text-ink2">No Reels judged yet. The first results show here once a Reel has had time to collect plays.</p>}
