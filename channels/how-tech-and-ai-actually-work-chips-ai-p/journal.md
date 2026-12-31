@@ -42,3 +42,4 @@
 2026-12-27 acted: built every open study rule of the 26-27 Dec studies as 3D kit pieces (see study/built.json); weekly loop wait because formats.json is strict. Re-check 2026-12-28.
 2026-12-28 waited: weekly loop and categories off (strict); no owner notes, adopt items or unbuilt study rules for this channel. Re-check 2026-12-29.
 2026-12-30 acted: built study rule problem-first-mechanism-intro as FailThenFix (three/Studied12.tsx; the failure plays 2.5 s before the fix part spawns); weekly loop wait because formats.json is strict. Re-check 2026-12-31.
+2026-12-31 waited: weekly loop and categories off (strict); no owner notes, unbuilt study rules or adopt items for this channel; recurring failures already carry fix advice. Re-check 2027-01-01.

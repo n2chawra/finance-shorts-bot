@@ -533,6 +533,18 @@ only the live beat is mounted, so every beat can sit at the origin and keep cris
    below, level with and above the aircraft at `at`, streaming back at the aircraft's `travel` (default 0.6 a frame
    along +x). Hides DayStage's brown-ground dome as `FarSky` does. Stills in `SkyStageSheet`.
 
+8j10. **Crew** (2026-12-31, Why Planes Do That, proposal `planes-crew`): `Crew.tsx`, people at human scale (1.8 m, facing
+   +x, feet on y = 0) with calm readable faces (eyes, brows, nose, mouth; never a face reacting). `FlightCrew`: flight suit,
+   harness and survival vest, gloves, a helmet whose smoked `visor` swings down over the eyes, an oxygen `mask` with its
+   hose; standing, `walk` (gait phase, e.g. `f / 18`), `climb` (ladder phase, ladder at +x), `look` and `turn`; or `seated`
+   with the hips at the origin like `daylight/ejection.tsx` `Pilot`, right hand on the centre stick (`stick`, moved
+   fore and aft by `pull` −1..1), left on the throttle (`throttle` 0..1; `controls` draws a grip and lever where the
+   cockpit has none). `DeckCrew`: cranial with ear cups and `goggles`, float vest with reflective bands and jersey in the
+   real role colour (`role`, `DECK_JERSEY`: yellow directs, green catapult and wires, purple fuel, red ordnance and crash,
+   white safety, blue chocks and chains, brown plane captain); `signal` (arms up beckoning on `f`), `crouch` with `point`
+   (the launch signal), `run`, `brace` (leaning into blast, forearm over the face). Use it instead of grey clay figures for
+   "a helmet turning in the canopy", "a hand on the stick" and a crewman beside the jet for size. Stills in `CrewSheet`.
+
 8z3. **Harrier** — `Harrier.tsx` (2026-12-24, for v-20261224-21): `Harrier` (a Harrier jump jet in metres: lofted fuselage with seams,
    radome and pitot, intake cheeks with blow-in doors, bubble canopy with pilot, shoulder wing with anhedral, ailerons, flaps and a fence,
    outrigger pods and wheels, fin and rudder, anhedral tailplane, bicycle gear, four swivelling Pegasus nozzles with vanes and lift-air

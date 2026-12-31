@@ -1,0 +1,40 @@
+{
+  "agent": "improver",
+  "day": "2026-12-31",
+  "startedAt": "2026-12-31T15:47:16Z",
+  "finishedAt": "2026-12-31T16:03:50Z",
+  "summary": "Built Why Planes Do That's crew (FlightCrew and DeckCrew in three/Crew.tsx) because QA on both its Reels flagged grey clay mannequins with no readable face. Every active channel is strict, so no weekly-loop or category work; no owner notes or unbuilt study rules.",
+  "decision": "acted",
+  "why": "Highest-value open adopt item with evidence from our own videos: QA on v-20261230-101 and -102 named the faceless crew (rule 14). No owner notes for the improver, no open study rules, formats.json strict on all four channels, no experiment running.",
+  "findings": [
+    {
+      "title": "Weekly loop and categories off",
+      "detail": "How Tech, Kaise Chalta Hai, How Your House Works and Why Planes Do That: formats.json strict; no Shorts experiment running, nothing to judge."
+    },
+    {
+      "title": "Impact, week of 21 Dec",
+      "detail": "How Tech 12 Shorts, median 1,098 views at 48 h, 65.2% viewed, 0.629 stayed (week of 28 Dec so far: 2 Shorts, 753). Kaise Chalta Hai 13, 1,212, 59.4%, 0.559. How Your House Works and Why Planes Do That are Facebook only: no YouTube weekly numbers."
+    },
+    {
+      "title": "Recurring failures (14 days)",
+      "detail": "Same kinds as last night, each already with fix advice in the failures list: QA minors and camera variety (How Tech 21 and 18 videos), story spine (Kaise Chalta Hai 24), questions and opening repeats (How Your House Works 8). Why Planes Do That: crew too small and faceless, now drawable."
+    },
+    {
+      "title": "Main does not typecheck",
+      "detail": "remotion/src/social/items/art-20270101-abs-4.tsx (the social run's 2027-01-01 art, commit e84086a) has 15 strict-index errors; social files are outside every agent's lane, so the social run or the owner must fix it. Remotion tests pass (4,275)."
+    },
+    {
+      "title": "Left for later runs",
+      "detail": "8 house-kit adopt items and 16 planes kit items (glass skin, visible air, jet sounds, helicopters and more) stay open, highest priority first."
+    }
+  ],
+  "changes": [
+    {
+      "title": "FlightCrew and DeckCrew (Why Planes Do That, proposal planes-crew)",
+      "detail": "remotion/src/three/Crew.tsx: people at 1.8 m with calm readable faces. FlightCrew: flight suit, vest, harness, gloves, helmet with a visor that swings down, oxygen mask and hose; standing, walk, climb, or seated (hips at the origin like ejection Pilot) with hands on stick (pull) and throttle. DeckCrew: cranial, ear cups, goggles, float vest with reflective bands in the seven US Navy jersey colours; signal, crouch and point, run, brace. Stills in CrewSheet, tests in remotion/test/crew.test.ts, README entry 8j10.",
+      "branch": "agent/improver/2026-12-31",
+      "experiment": "2026-12-31-planes-crew"
+    }
+  ],
+  "nextCheck": "2027-01-01"
+}
