@@ -1,18 +1,18 @@
 {
-  "writtenAt": "2026-12-31T06:19:00.388486+00:00",
+  "writtenAt": "2026-12-31T06:37:37.364968+00:00",
   "phase": "explore",
   "bars": {
     "pass": 3000,
     "tookOff": 20000
   },
-  "judged": 6,
-  "passed": 1,
+  "judged": 8,
+  "passed": 2,
   "tookOff": 0,
-  "typical": 459,
-  "hitRate": 0.17,
+  "typical": 695,
+  "hitRate": 0.25,
   "week": {
-    "judged": 6,
-    "passed": 1,
+    "judged": 8,
+    "passed": 2,
     "tookOff": 0
   },
   "prevWeek": {
@@ -22,19 +22,36 @@
   },
   "reels": [
     {
+      "id": "v-20261231-91",
+      "title": "Why do sidewalks have lines cut across them?",
+      "feedId": "2026-12-29-sidewalk-lines",
+      "kind": "why_houses_do_this",
+      "kindName": "Why your house does that",
+      "postedAt": "2026-12-31T00:33:23.728Z",
+      "plays": 247,
+      "avgWatchSec": 7.4,
+      "hold3": 0.933,
+      "hold10": 0.425,
+      "endHold": 0.105,
+      "verdict": "waiting",
+      "stage": null,
+      "cause": null,
+      "predicted": "normal"
+    },
+    {
       "id": "v-20261230-91",
       "title": "Why does the hole in your basement floor fill with water?",
       "feedId": "2026-12-29-sump-pump",
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "postedAt": "2026-12-30T16:01:40.911Z",
-      "plays": 243,
-      "avgWatchSec": 9.5,
-      "hold3": 0.96,
-      "hold10": 0.569,
-      "endHold": 0.111,
-      "verdict": "waiting",
-      "stage": null,
+      "plays": 4211,
+      "avgWatchSec": 14.7,
+      "hold3": 0.974,
+      "hold10": 0.59,
+      "endHold": 0.164,
+      "verdict": "moving",
+      "stage": "24h",
       "cause": null,
       "predicted": "normal"
     },
@@ -45,14 +62,14 @@
       "kind": "follow_it",
       "kindName": "Follow one thing through the house",
       "postedAt": "2026-12-30T01:02:17.186Z",
-      "plays": 1021,
-      "avgWatchSec": 10.9,
+      "plays": 1120,
+      "avgWatchSec": 11.0,
       "hold3": 0.97,
-      "hold10": 0.446,
-      "endHold": 0.144,
-      "verdict": "waiting",
-      "stage": null,
-      "cause": null,
+      "hold10": 0.448,
+      "endHold": 0.141,
+      "verdict": "stuck",
+      "stage": "24h",
+      "cause": "opening",
       "predicted": "normal"
     },
     {
@@ -85,7 +102,7 @@
       "hold10": 0.473,
       "endHold": 0.109,
       "verdict": "stuck",
-      "stage": "24h",
+      "stage": "48h",
       "cause": "story",
       "predicted": "normal"
     },
@@ -96,11 +113,11 @@
       "kind": "why_houses_do_this",
       "kindName": "Why your house does that",
       "postedAt": "2026-12-28T01:33:33.392Z",
-      "plays": 401,
-      "avgWatchSec": 12.7,
+      "plays": 495,
+      "avgWatchSec": 12.5,
       "hold3": 0.986,
-      "hold10": 0.4,
-      "endHold": 0.061,
+      "hold10": 0.419,
+      "endHold": 0.067,
       "verdict": "stuck",
       "stage": "48h",
       "cause": "opening",
@@ -147,10 +164,10 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "postedAt": "2026-12-26T19:48:13.317Z",
-      "plays": 5490,
+      "plays": 5504,
       "avgWatchSec": 15.9,
       "hold3": 0.969,
-      "hold10": 0.546,
+      "hold10": 0.545,
       "endHold": 0.157,
       "verdict": "moving",
       "stage": "48h",
@@ -163,13 +180,25 @@
       "id": "under_the_house",
       "name": "What is under the house and yard",
       "status": "testing",
-      "judged": 2,
-      "passed": 1,
+      "judged": 3,
+      "passed": 2,
       "tookOff": 0,
-      "typical": 1321,
-      "best": 5490,
+      "typical": 1946,
+      "best": 5504,
       "restUntil": null,
       "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321"
+    },
+    {
+      "id": "follow_it",
+      "name": "Follow one thing through the house",
+      "status": "testing",
+      "judged": 3,
+      "passed": 0,
+      "tookOff": 0,
+      "typical": 389,
+      "best": 1120,
+      "restUntil": null,
+      "why": "0 of 3 passed 20,000 plays, 0 passed 3,000, usually 389"
     },
     {
       "id": "why_houses_do_this",
@@ -178,22 +207,10 @@
       "judged": 2,
       "passed": 0,
       "tookOff": 0,
-      "typical": 318,
-      "best": 401,
+      "typical": 353,
+      "best": 495,
       "restUntil": null,
-      "why": "0 of 2 passed 20,000 plays, 0 passed 3,000, usually 318"
-    },
-    {
-      "id": "follow_it",
-      "name": "Follow one thing through the house",
-      "status": "testing",
-      "judged": 2,
-      "passed": 0,
-      "tookOff": 0,
-      "typical": 230,
-      "best": 244,
-      "restUntil": null,
-      "why": "0 of 2 passed 20,000 plays, 0 passed 3,000, usually 230"
+      "why": "0 of 2 passed 20,000 plays, 0 passed 3,000, usually 353"
     }
   ],
   "lanes": {
@@ -217,7 +234,7 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 9.79,
+      "score": 9.82,
       "review": 8.0,
       "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 8/10: The ground lifting a whole house and dropping it again is impossible-looking and huge, the same buried upward push that made the pool break out."
     },
@@ -227,7 +244,7 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 9.42,
+      "score": 9.46,
       "review": 6.0,
       "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 6/10: A shaft plunging hundreds of feet under the yard is the pool's cutaway reveal, but frame 0 is a statistic and water creeps slowly."
     },
@@ -237,7 +254,7 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 9.38,
+      "score": 9.42,
       "review": 7.0,
       "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 7/10: Cut-open yard like the pool with something alive climbing a mud tube up the foundation and hollowing a joist; creepy and unlike the stuck roots, it visibly moves."
     },
@@ -247,7 +264,7 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 9.79,
+      "score": 9.83,
       "review": 6.0,
       "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 6/10: Cut-open lawn over a buried tank is the pool's under-the-yard reveal, and gross enough to stop people, but the layers barely move."
     },
@@ -257,19 +274,19 @@
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 8.96,
+      "score": 9.0,
       "review": 5.0,
       "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 5/10: Proven under-the-house kind like the pool, but a concrete wall holding back soil is static; only the rain-soaked push moves."
     },
     {
-      "feedId": "2026-12-29-geothermal-loop",
-      "title": "The pipe loop buried under some lawns that heats the house with the ground's own warmth in a snowstorm",
+      "feedId": "2026-12-30-radon",
+      "title": "Your basement floor breathes in air from the ground under it, and with it a gas you can't see or smell",
       "kind": "under_the_house",
       "kindName": "What is under the house and yard",
       "lane": "new",
-      "score": 8.88,
-      "review": 5.0,
-      "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 5/10: Snowy lawn cut open to a deep loop echoes the pool's cutaway, but warmth in the ground is invisible and the liquid moves slowly."
+      "score": 8.92,
+      "review": 6.0,
+      "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,321; reviewer 6/10: Proven under-the-house kind like the pool, the ground pushing in through the slab, but frame 0 is a calm finished basement and the gas is a faint glow, not a burst."
     }
   ],
   "changes": [
@@ -315,8 +332,8 @@
     }
   ],
   "predictions": {
-    "measured": 1,
-    "right": 0
+    "measured": 3,
+    "right": 1
   },
   "reviewer": {
     "choice": 3,
@@ -370,18 +387,6 @@
         "placeWithout": 6
       },
       {
-        "feedId": "2026-12-29-geothermal-loop",
-        "title": "The pipe loop buried under some lawns that heats the house with the ground's own warmth in a snowstorm",
-        "kindName": "What is under the house and yard",
-        "lane": "new",
-        "score": 5.0,
-        "why": "Snowy lawn cut open to a deep loop echoes the pool's cutaway, but warmth in the ground is invisible and the liquid moves slowly.",
-        "day": "2026-12-29",
-        "relativeOf": null,
-        "place": 5,
-        "placeWithout": 8
-      },
-      {
         "feedId": "2026-12-30-radon",
         "title": "Your basement floor breathes in air from the ground under it, and with it a gas you can't see or smell",
         "kindName": "What is under the house and yard",
@@ -390,8 +395,20 @@
         "why": "Proven under-the-house kind like the pool, the ground pushing in through the slab, but frame 0 is a calm finished basement and the gas is a faint glow, not a burst.",
         "day": "2026-12-30",
         "relativeOf": null,
-        "place": 6,
+        "place": 5,
         "placeWithout": 10
+      },
+      {
+        "feedId": "2026-12-29-geothermal-loop",
+        "title": "The pipe loop buried under some lawns that heats the house with the ground's own warmth in a snowstorm",
+        "kindName": "What is under the house and yard",
+        "lane": "new",
+        "score": 5.0,
+        "why": "Snowy lawn cut open to a deep loop echoes the pool's cutaway, but warmth in the ground is invisible and the liquid moves slowly.",
+        "day": "2026-12-29",
+        "relativeOf": null,
+        "place": 6,
+        "placeWithout": 8
       },
       {
         "feedId": "2026-12-26-air-conditioner",
@@ -575,8 +592,8 @@
         "kindName": "What is under the house and yard",
         "videoId": "v-20261230-91",
         "postedAt": "2026-12-30T16:01:40.911Z",
-        "plays": 243,
-        "verdict": "waiting"
+        "plays": 4211,
+        "verdict": "moving"
       },
       {
         "feedId": "2026-12-29-sidewalk-lines",
@@ -589,9 +606,9 @@
         "kind": "why_houses_do_this",
         "kindName": "Why your house does that",
         "videoId": "v-20261231-91",
-        "postedAt": null,
-        "plays": null,
-        "verdict": null
+        "postedAt": "2026-12-31T00:33:23.728Z",
+        "plays": 247,
+        "verdict": "waiting"
       },
       {
         "feedId": "2026-12-29-geothermal-loop",
@@ -653,8 +670,8 @@
         "kindName": "Follow one thing through the house",
         "videoId": "v-20261230-92",
         "postedAt": "2026-12-30T01:02:17.186Z",
-        "plays": 1021,
-        "verdict": "waiting"
+        "plays": 1120,
+        "verdict": "stuck"
       },
       {
         "feedId": "2026-12-27-septic-tank",
@@ -803,7 +820,7 @@
         "kindName": "Why your house does that",
         "videoId": "v-20261227-91",
         "postedAt": "2026-12-28T01:33:33.392Z",
-        "plays": 401,
+        "plays": 495,
         "verdict": "stuck"
       },
       {
@@ -818,7 +835,7 @@
         "kindName": "What is under the house and yard",
         "videoId": "v-20261226-92",
         "postedAt": "2026-12-26T19:48:13.317Z",
-        "plays": 5490,
+        "plays": 5504,
         "verdict": "moving"
       }
     ]
