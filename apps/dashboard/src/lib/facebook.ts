@@ -277,6 +277,9 @@ export function growthOf(days: FbDay[]): Growth {
 const judged = (reels: FbReel[]) => reels.filter((r) => r.format === "short" && (r.state === "breakout" || r.state === "stalled"));
 export const rateOf = (reels: FbReel[]): Rate => { const j = judged(reels); return { out: j.filter((r) => r.state === "breakout").length, of: j.length }; };
 const since = (reels: FbReel[], days: number, now: number) => reels.filter((r) => r.postedAt && now - Date.parse(r.postedAt) < days * DAY_MS);
+/** Shorts posted in the last `days` days that took off by the Reel judge's bar (owner, 2026-12-31: only a take-off wins). */
+export const tookOffOf = (reels: FbReel[], days: number, now: number) =>
+  since(reels, days, now).filter((r) => r.format === "short" && (r.plays ?? 0) >= JUDGE_TOOK_OFF).length;
 
 const LENGTHS: [under: number, label: string][] = [[30, "Under 30 s"], [45, "30–45 s"], [60, "45–60 s"], [Infinity, "60 s or more"]];
 

@@ -1130,3 +1130,12 @@ test("queue: on a phone the details under 'Shorts' start with the count, not a s
   if (testInfo.project.name === "phone-dark") expect(text).toMatch(/^\d+ ready/);
   else expect(text).toMatch(/^· \d+ ready/);
 });
+
+test("analytics counts the Reels that took off by the Reel judge's bar, past 20,000 plays, beside the broke-out rate", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/analytics#overview");
+  const off = page.getByTestId("took-off");
+  await expect(off).toBeVisible({ timeout: 30_000 });
+  // the sample Page has one Short past 20,000 (Pamban Bridge, 5 days old)
+  await expect(off).toHaveText(/^Took off, past 20,000: 1 in 7 days · 1 in 28$/);
+});

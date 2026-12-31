@@ -4,7 +4,7 @@ import { Eye, Lightbulb, type LucideIcon, MessageSquareText, Pause, Rocket, Tren
 
 import { LineChart } from "@/components/charts";
 import { Badge, Card, Delta, IconTile, Stat, type Accent, type Tone } from "@/components/ui";
-import { BREAKOUT_PLAYS, type Facebook, type FbStatus, type Growth, type Rate } from "@/lib/facebook";
+import { BREAKOUT_PLAYS, type Facebook, JUDGE_TOOK_OFF, tookOffOf, type FbStatus, type Growth, type Rate } from "@/lib/facebook";
 import { fmtCompact, fmtDayKey, fmtNum } from "@/lib/format";
 
 /*
@@ -31,7 +31,7 @@ const TooEarly = () => <span className="text-[20px] text-ink2">Too early</span>;
 
 /** Reel plays gained, followers per 1,000 of them and how many Shorts broke out. */
 export function GrowthTiles({ d }: { d: Facebook }) {
-  const g = d.growth, early = g.days === 0, span = `last ${g.days} days`;
+  const g = d.growth, early = g.days === 0, span = `last ${g.days} days`, now = Date.now();
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
       <Stat label="Reel plays" icon={Eye} accent="lime"
@@ -42,7 +42,9 @@ export function GrowthTiles({ d }: { d: Facebook }) {
         value={early ? <TooEarly /> : <span className="tabular-nums">{g.followersPer1k === null ? "—" : g.followersPer1k.toFixed(1).replace("-", "−")}</span>}
         sub={early ? g.why : `New followers against plays, ${span}`} />
       <Stat label="Broke out" icon={Rocket} accent="tang" value={<span className="tabular-nums">{rate(d.breakout7)}</span>}
-        sub={<>{d.breakout7.of ? `Shorts of the last 7 days past ${fmtNum(BREAKOUT_PLAYS)} plays` : "No Shorts of the last 7 days to judge yet"} · 28 days: <span className="whitespace-nowrap">{rate(d.breakout28)}</span></>} />
+        sub={<>{d.breakout7.of ? `Shorts of the last 7 days past ${fmtNum(BREAKOUT_PLAYS)} plays` : "No Shorts of the last 7 days to judge yet"} · 28 days: <span className="whitespace-nowrap">{rate(d.breakout28)}</span>
+          {/* the Reel judge's winner (owner, 2026-12-31): past 20,000 plays */}
+          <span data-testid="took-off" className="mt-1 block">Took off, past {fmtNum(JUDGE_TOOK_OFF)}: <span className="font-medium text-ink2 tabular-nums">{tookOffOf(d.reels, 7, now)}</span> in 7 days · <span className="whitespace-nowrap tabular-nums">{tookOffOf(d.reels, 28, now)} in 28</span></span></>} />
     </div>
   );
 }
