@@ -1,0 +1,837 @@
+{
+ "template": "short_story",
+ "seed": 38215,
+ "story": "how_it_works",
+ "currency": "INR",
+ "style": {
+  "palette": "sky",
+  "genre": "acoustic",
+  "key": "G",
+  "bpm": 100,
+  "look": {
+   "stage": "city",
+   "header": "ribbon",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "35-45",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "28"
+ },
+ "hook_style": "shock_number",
+ "cta": "Mumbai High ka naam pehle suna tha?",
+ "format": "short",
+ "shape": "legs-in-the-sea",
+ "feed_id": "2026-12-27-mumbai-high-sea-platform",
+ "facts": [
+  {
+   "label": "Distance of the field off the Mumbai coast in kilometres",
+   "value": 160,
+   "unit": "km",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mumbai_High_Field",
+   "fixed": true
+  },
+  {
+   "label": "Depth of the sea at the field in metres",
+   "value": 75,
+   "unit": "m",
+   "as_of": "2026-12-27",
+   "source": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mumbai_High_Field",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "hook_names": "मुंबई हाई",
+ "narrator": "parler:Rohit",
+ "flow": 1,
+ "share": "पापा की गाड़ी का कुछ डीज़ल, ऐसी ही लहरों के नीचे से आता है।",
+ "studied_skip": "the wave-against-legs chain carries the story; no studied technique fits better",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "sec": 2.0,
+  "words": "लहरें *पीटती*, कप अडिग",
+  "tag": "Mumbai High",
+  "angle": "question",
+  "who": "none",
+  "references": [
+   {
+    "id": "nzpdywyEAj0",
+    "views": 2200000,
+    "what": "how offshore oil fields like Mumbai High are made"
+   }
+  ],
+  "pattern": "the references explain with a map; ours shows a monsoon wave bursting on the legs"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "मुंबई हाई पर कप नहीं हिलता, जबकि लहरें टांगें पीटती हैं।",
+   "events": {
+    "मुंबई": {
+     "word": "मुंबई"
+    },
+    "कप": {
+     "word": "कप"
+    },
+    "हिलता": {
+     "word": "हिलता"
+    },
+    "लहरें": {
+     "word": "लहरें"
+    },
+    "पीटती": {
+     "word": "पीटती"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Hook",
+    "place": [
+     "flash: the same platform with its jacket plated solid in a what-if, rolling in the swell as a wave bursts up the plating",
+     "the open Arabian Sea in monsoon light, the Mumbai High platform alone on its lattice legs, a worker's tea cup on the catwalk rail along the legs, heavy swell rolling at it"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "लहरें",
+      "size": "wide"
+     },
+     {
+      "at": "पीटती",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "मुंबई",
+      "what": "frame 0 flash (the rock beat's what-if): the platform's jacket plated solid like a wall, rolling like a boat, the cranes' booms swinging, a wave bursting white up the plating; then cut close to a worker's tea cup on the rail of the catwalk along the legs",
+      "acts": true
+     },
+     {
+      "at": "कप",
+      "what": "the focus pulls onto the tea cup on the catwalk's rail cap and the camera eases in; it fills the foreground, its tea flat and still"
+     },
+     {
+      "at": "हिलता",
+      "what": "spray bursts up off the legs in the water behind the cup; the tea's surface stays flat"
+     },
+     {
+      "at": "लहरें",
+      "what": "cut wide: the whole platform alone in the open monsoon sea, a grey breaking crest running into its open legs and bursting white on them"
+     },
+     {
+      "at": "पीटती",
+      "what": "in to the legs at the waterline as the crest breaks through them into foam; the deck above does not move"
+     }
+    ],
+    "things": [
+     "platform",
+     "jacket legs",
+     "catwalk",
+     "monsoon waves",
+     "flare",
+     "tea cup",
+     "what-if wall"
+    ],
+    "shows": "a tea cup still on the deck while monsoon waves beat the platform's legs",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "stage": "platform"
+   }
+  },
+  {
+   "id": "wall",
+   "role": "promise",
+   "say": "टांगें दीवार जैसी भरी होतीं, तो हर लहर इसे धक्का मारती,",
+   "events": {
+    "टांगें": {
+     "word": "टांगें"
+    },
+    "दीवार": {
+     "word": "दीवार"
+    },
+    "लहर": {
+     "word": "लहर"
+    },
+    "धक्का": {
+     "word": "धक्का"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Wall",
+    "place": "the same platform's legs at the waterline, from the south-east round to the west face",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "लहर",
+      "size": "wide"
+     },
+     {
+      "at": "धक्का",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टांगें",
+      "what": "the camera swings round the open lattice of legs and braces at the waterline to the west face, the swell slopping through it"
+     },
+     {
+      "at": "दीवार",
+      "what": "what-if: steel plating grows up out of the sea on every face of the jacket up to the cellar deck: a solid wall"
+     },
+     {
+      "at": "लहर",
+      "what": "wide: a breaking crest slams flat into the plated west face, stops dead and piles up the wall in a white burst"
+     },
+     {
+      "at": "धक्का",
+      "what": "the whole platform is shoved east and heels over, the deck and cranes tipping, the crew grabbing the rail",
+      "harm": true
+     }
+    ],
+    "things": [
+     "platform",
+     "solid wall what-if",
+     "breaking wave",
+     "crew on the deck"
+    ],
+    "shows": "a solid-walled platform taking the whole wave's push",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "stage": "platform"
+   }
+  },
+  {
+   "id": "rock",
+   "role": "build",
+   "say": "और लोग नाव-सा डोलते, पर इसका ज़्यादातर हिस्सा पानी में छिपा है।",
+   "events": {
+    "लोग": {
+     "word": "लोग"
+    },
+    "डोलते": {
+     "word": "डोलते"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "छिपा": {
+     "word": "छिपा"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Rock",
+    "place": "the same platform with the wall, from a little higher, the deck and its crane",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "डोलते",
+      "size": "medium"
+     },
+     {
+      "at": "छिपा",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "लोग",
+      "what": "on the walled what-if platform the crew at the deck rail lurch and grab it, a hard hat rolls away along the tilting deck",
+      "harm": true
+     },
+     {
+      "at": "डोलते",
+      "what": "in on the deck as it rolls like a boat side to side, the cranes' booms swinging and the flare whipping",
+      "harm": true
+     },
+     {
+      "at": "पानी",
+      "what": "the plating sinks back into the sea and the platform rights itself on its open legs; the camera dips to the waterline"
+     },
+     {
+      "at": "छिपा",
+      "what": "the near sea is cut away: below the surface the legs run on down into dark water, far longer than the part above, out of sight"
+     }
+    ],
+    "things": [
+     "platform",
+     "crane",
+     "flare",
+     "crew on the deck",
+     "hard hat",
+     "open sea"
+    ],
+    "shows": "the walled platform rolling with its crew, then the real legs running down out of sight",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "stage": "platform"
+   }
+  },
+  {
+   "id": "lattice",
+   "role": "build",
+   "say": "असल में टांगें खुली जाली हैं, लहर बीच से निकल जाती है।",
+   "events": {
+    "टांगें": {
+     "word": "टांगें"
+    },
+    "जाली": {
+     "word": "जाली"
+    },
+    "बीच": {
+     "word": "बीच"
+    },
+    "निकल": {
+     "word": "निकल"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Lattice",
+    "place": "low between the platform's legs at the waterline, looking west out to sea",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "जाली",
+      "size": "close"
+     },
+     {
+      "at": "निकल",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टांगें",
+      "what": "from just off the east end the camera slides in between the legs, looking west out to sea"
+     },
+     {
+      "at": "जाली",
+      "what": "close among the X-braces and tubes: mostly open water and sky between thin steel; a breaking crest comes at them from the west"
+     },
+     {
+      "at": "बीच",
+      "what": "the crest rolls in and passes between the braces, spray bursting off each leg it touches"
+     },
+     {
+      "at": "निकल",
+      "what": "wide from the south: the crest comes out of the east side almost whole, the legs only splashed, the deck never moving"
+     }
+    ],
+    "things": [
+     "jacket legs",
+     "X-braces",
+     "wave"
+    ],
+    "shows": "the wave passing straight through the open frame of legs",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "stage": "platform"
+   }
+  },
+  {
+   "id": "stand",
+   "role": "build",
+   "say": "पर इतना भारी शहर, {fact2} गहरे पानी में टिका किस पर है?",
+   "events": {
+    "भारी": {
+     "word": "भारी"
+    },
+    "गहरे": {
+     "word": "गहरे"
+    },
+    "टिका": {
+     "word": "टिका"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Stand",
+    "place": "the platform with the near sea cut away, from the decks down to the seabed",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गहरे",
+      "size": "wide"
+     },
+     {
+      "at": "टिका",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "भारी",
+      "what": "from the heavy decks the camera tilts down the legs into the water as red and white depth bands paint down the south-east leg"
+     },
+     {
+      "at": "गहरे",
+      "what": "wide: the camera sinks along the leg through darkening blue water past the bands; a plate at their foot carries the depth",
+      "fig": "d"
+     },
+     {
+      "at": "टिका",
+      "what": "close on the feet: the legs reach the seabed mud in the gloom"
+     }
+    ],
+    "things": [
+     "jacket legs",
+     "cut-away sea",
+     "depth bands",
+     "depth plate",
+     "seabed"
+    ],
+    "shows": "the legs going down through the whole depth of the sea to the seabed",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "fig": {
+     "d": "{fact2}"
+    }
+   }
+  },
+  {
+   "id": "piles",
+   "role": "build",
+   "say": "हर खोखली टांग से, स्टील के खूंटे तली में गहरे ठोके हैं।",
+   "events": {
+    "टांग": {
+     "word": "टांग"
+    },
+    "स्टील": {
+     "word": "स्टील"
+    },
+    "खूंटे": {
+     "word": "खूंटे"
+    },
+    "ठोके": {
+     "word": "ठोके"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Piles",
+    "place": "the seabed cut open below a leg's foot",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "टांग",
+      "size": "medium"
+     },
+     {
+      "at": "खूंटे",
+      "size": "close"
+     },
+     {
+      "at": "ठोके",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "टांग",
+      "what": "close on a leg's foot on its mud mat in the section under the sea; the camera eases back along the halved hollow leg, the seabed cut away below"
+     },
+     {
+      "at": "स्टील",
+      "what": "a steel pile slides down inside the hollow leg to the mud"
+     },
+     {
+      "at": "खूंटे",
+      "what": "close: blow after blow drives the pile into the seabed, mud puffing out round the foot"
+     },
+     {
+      "at": "ठोके",
+      "what": "wide: piles under every leg run deep down through the layers, the frame pinned to the ground"
+     }
+    ],
+    "things": [
+     "jacket leg",
+     "pile",
+     "mud mat",
+     "seabed layers"
+    ],
+    "shows": "steel piles driven through the legs deep into the seabed",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform."
+   }
+  },
+  {
+   "id": "far",
+   "role": "turn",
+   "say": "पर तेल सिर्फ़ ठीक नीचे नहीं, दूर-दूर तक फैला है। तो पहुँचें कैसे?",
+   "events": {
+    "तेल": {
+     "word": "तेल"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    },
+    "फैला": {
+     "word": "फैला"
+    },
+    "पहुँचें": {
+     "word": "पहुँचें"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Far",
+    "place": "deep under the seabed, the layered rock cut open around and far beyond the platform",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "फैला",
+      "size": "wide"
+     },
+     {
+      "at": "पहुँचें",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "तेल",
+      "what": "the camera drops through the seabed's layers to the oil-bearing limestone right under the platform's legs"
+     },
+     {
+      "at": "नीचे",
+      "what": "the oil layer right under the platform glows amber"
+     },
+     {
+      "at": "फैला",
+      "what": "wide: the same layer lights up on and on, far beyond the platform on every side, to both ends of the cut",
+      "turn": true
+     },
+     {
+      "at": "पहुँचें",
+      "what": "in again: a well drilled straight down from the platform, drawn as light (a what-if), would reach only the oil at its own foot; the far oil stays out of reach"
+     }
+    ],
+    "things": [
+     "rock layers",
+     "oil layer glowing",
+     "what-if straight bore",
+     "platform's legs above"
+    ],
+    "shows": "the oil layer under the platform and spreading far around it through the rock; a straight bore would reach only the oil below it",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform."
+   }
+  },
+  {
+   "id": "bend",
+   "role": "build",
+   "say": "तो कुआँ सीधा उतरकर, चट्टान में जड़ की तरह मुड़ जाता है,",
+   "events": {
+    "कुआँ": {
+     "word": "कुआँ"
+    },
+    "सीधा": {
+     "word": "सीधा"
+    },
+    "चट्टान": {
+     "word": "चट्टान"
+    },
+    "मुड़": {
+     "word": "मुड़"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Bend",
+    "place": "the same rock cut, a well bore going down from the platform",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "सीधा",
+      "size": "close"
+     },
+     {
+      "at": "मुड़",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "कुआँ",
+      "what": "a new well starts down from the platform's well slots through the seabed, the drill string turning"
+     },
+     {
+      "at": "सीधा",
+      "what": "close, riding with the bit: it goes straight down through the first layers"
+     },
+     {
+      "at": "चट्टान",
+      "what": "the bore reaches the harder rock below the seabed and the bit starts to steer"
+     },
+     {
+      "at": "मुड़",
+      "what": "wide: it curves away sideways toward the far oil; more wells grow from the platform and bend away to both sides like roots, one platform draining a wide area"
+     }
+    ],
+    "things": [
+     "drill string and bit",
+     "well bores",
+     "rock layers",
+     "oil layer"
+    ],
+    "shows": "the wells going down then bending away under the seabed",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform."
+   }
+  },
+  {
+   "id": "up",
+   "role": "build",
+   "say": "और उस जड़ से तेल, गैस और पानी साथ चढ़ते हैं।",
+   "events": {
+    "जड़": {
+     "word": "जड़"
+    },
+    "तेल": {
+     "word": "तेल"
+    },
+    "गैस": {
+     "word": "गैस"
+    },
+    "पानी": {
+     "word": "पानी"
+    },
+    "चढ़ते": {
+     "word": "चढ़ते"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Up",
+    "place": "the bent wells running from the reservoir up to the platform",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "गैस",
+      "size": "close"
+     },
+     {
+      "at": "चढ़ते",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "जड़",
+      "what": "close on the toe of a bent well lying along the oil layer, its perforations open to the rock"
+     },
+     {
+      "at": "तेल",
+      "what": "dark oil beads seep out of the rock's pores into the bore"
+     },
+     {
+      "at": "गैस",
+      "what": "close: pale gas bubbles and blue water drops join them in the pipe"
+     },
+     {
+      "at": "चढ़ते",
+      "what": "wide: the mix rushes up every bent well together, through the layers and the seabed to the platform's well heads"
+     }
+    ],
+    "things": [
+     "oil layer",
+     "well bore perforations",
+     "oil, gas and water beads",
+     "well heads"
+    ],
+    "shows": "oil, gas and water rising together up the bent wells to the platform's well heads",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform."
+   }
+  },
+  {
+   "id": "payoff",
+   "role": "payoff",
+   "say": "{fact1} दूर, लोहे का पेड़: शाखों से लहर निकलती, जड़ें तेल पीतीं।",
+   "events": {
+    "दूर": {
+     "word": "दूर"
+    },
+    "पेड़": {
+     "word": "पेड़"
+    },
+    "शाखों": {
+     "word": "शाखों"
+    },
+    "जड़ें": {
+     "word": "जड़ें"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "cut",
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "high over the open sea, the platform alone with a pipeline marker buoy, no land in sight",
+     "the section under the seabed, the bent wells spread like roots"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "पेड़",
+      "size": "medium"
+     },
+     {
+      "at": "जड़ें",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "दूर",
+      "what": "the camera rises high over the open sea, no land in sight; a yellow marker buoy over the export line bobs in the foreground, its plate carrying the kilometres",
+      "fig": "k"
+     },
+     {
+      "at": "पेड़",
+      "what": "in to the platform as the near sea is cut away: its legs run down to the seabed like a trunk under the deck's crown"
+     },
+     {
+      "at": "शाखों",
+      "what": "a breaking crest runs straight through the open legs"
+     },
+     {
+      "at": "जड़ें",
+      "what": "cut down into the section: the bent wells spread out under the seabed to both sides like roots, oil beads running up them"
+     }
+    ],
+    "things": [
+     "platform",
+     "marker buoy plate",
+     "open horizon",
+     "cut-away sea",
+     "bent wells"
+    ],
+    "shows": "one platform far out at sea as a steel tree: waves through its branches, roots drinking the rock",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "fig": {
+     "k": "{fact1}"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "role": "loop",
+   "say": "पापा की गाड़ी का कुछ डीज़ल, ऐसी ही लहरों के नीचे से आता है।",
+   "events": {
+    "गाड़ी": {
+     "word": "गाड़ी"
+    },
+    "डीज़ल": {
+     "word": "डीज़ल"
+    },
+    "लहरों": {
+     "word": "लहरों"
+    },
+    "नीचे": {
+     "word": "नीचे"
+    }
+   },
+   "scene": "directed",
+   "speaker": "narrator",
+   "transition": "match",
+   "params": {
+    "component": "Loop",
+    "place": "the seabed by the platform's legs, then back up at the waterline as in the hook",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "डीज़ल",
+      "size": "close"
+     },
+     {
+      "at": "लहरों",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "गाड़ी",
+      "what": "on the seabed the export line leaves the riser's foot and runs off toward the shore; the camera runs along it"
+     },
+     {
+      "at": "डीज़ल",
+      "what": "close on a window cut in the pipe: dark oil beads run along inside it toward the shore"
+     },
+     {
+      "at": "लहरों",
+      "what": "the camera rises past the legs and breaks the surface as the sea closes over the cut, a crest bursting white on the legs, as in the hook"
+     },
+     {
+      "at": "नीचे",
+      "what": "the wave foams down the legs into the water"
+     }
+    ],
+    "things": [
+     "export pipeline",
+     "oil beads",
+     "jacket legs",
+     "wave"
+    ],
+    "shows": "oil running along the export line to the shore, then back up to the wave bursting on the legs",
+    "ref": "Wikipedia (Mumbai High Field): ONGC's offshore oil field about 160 km off the Mumbai coast in about 75 m of water; first offshore well 1974, production from 1976. Fixed steel jacket platforms stand on open tubular-braced legs pinned to the seabed by driven steel piles through the legs; directional (deviated) wells start vertical from the platform and bend away under the seabed to reach a wide reservoir (Wikipedia: Directional drilling); oil, gas and water are produced together and separated on the platform.",
+    "stage": "platform"
+   }
+  }
+ ]
+}
