@@ -91,17 +91,20 @@ export const cutFace = (cut: number) => {
   return zc + (2.6 - zc) * (1 - sm(cut / 0.3));
 };
 
-/** the end span's pose: its plates' height and its tilt (+: the downstream edge down) for this load, flood and time */
-export function endPose(t: number, load: number, flood: number, extra = 0) {
+/** the end span's pose: its plates' height and its tilt (+: the downstream edge down) for this load, flood and time;
+ * `heave` (metres, + up) carries both drums and the span bodily up or down past what Peepa's own sink can reach (a knot
+ * of people pressing it deep, the river shoving it back) */
+export function endPose(t: number, load: number, flood: number, extra = 0, heave = 0) {
   const s = Math.min(1, endSink(load) + extra);
-  const n = peepaPose(t, s, flood), p = peepaPose(t, s, 0);
+  const n0 = peepaPose(t, s, flood), p0 = peepaPose(t, s, 0);
+  const n = { ...n0, cy: n0.cy + heave }, p = { ...p0, cy: p0.cy + heave };
   const topN = n.cy - WL + PR, topP = p.cy - WL + PR;
   const base = (topN + topP) / 2 + 0.2 + 0.475;
   return { sink: s, deck: base + 0.112, tilt: 0.55 * n.pitch - 0.004 * Math.sin(t * 0.9), drop: (topP - topN) / 2, near: n };
 }
 /** a point on the end span's plates (world), at x along it and z across */
-export const endDeckAt = (x: number, z: number, t: number, load: number, flood: number, extra = 0): V3 => {
-  const e = endPose(t, load, flood, extra);
+export const endDeckAt = (x: number, z: number, t: number, load: number, flood: number, extra = 0, heave = 0): V3 => {
+  const e = endPose(t, load, flood, extra, heave);
   return [x, e.deck - z * Math.sin(e.tilt), z];
 };
 
@@ -171,14 +174,16 @@ export type EndRowProps = {
   ramp?: boolean;
   /** a frame (on the beat's clock `f`) when a crowd's step jolts the span: it dips and bobs back */
   hit?: number;
+  /** metres (+ up): both drums and the span carried bodily up or down (endPose) */
+  heave?: number;
   f?: number;
 };
 
 /** the far end's extra row: two drums along the current, their short span, its crowd */
-export const EndRow: React.FC<EndRowProps> = ({ t, load, cut = 0, flood = 0, extra = 0, block = false, see = 0, crowd = 0.8, gap = null, ramp = false, hit, f = 0 }) => {
+export const EndRow: React.FC<EndRowProps> = ({ t, load, cut = 0, flood = 0, extra = 0, block = false, see = 0, crowd = 0.8, gap = null, ramp = false, hit, f = 0, heave = 0 }) => {
   const M = (endMats ??= makeEndMats());
   const jolt = hit === undefined || f < hit ? 0 : 0.09 * Math.exp(-(f - hit) / 12) * Math.max(0, Math.sin((f - hit) * 0.35 + 0.4));
-  const e = endPose(t, load, flood, extra + jolt);
+  const e = endPose(t, load, flood, extra + jolt, heave);
   const people = useMemo(() => standing("end", crowd, gap), [Math.round(crowd * 50), gap?.[0], gap?.[1]]);
   const op = 1 - 0.85 * cl(see);
   for (const m of [M.plate, M.girder, M.rust]) { m.opacity = op; m.depthWrite = op > 0.99; }
@@ -196,7 +201,7 @@ export const EndRow: React.FC<EndRowProps> = ({ t, load, cut = 0, flood = 0, ext
     <group>
       {/* the two drums, turned to lie along the current, riding at the bridge's level */}
       {[END.near, END.far].map((x, i) => (
-        <group key={i} position={[x, -WL, 0]} rotation-y={Math.PI / 2}>
+        <group key={i} position={[x, -WL + heave, 0]} rotation-y={Math.PI / 2}>
           <Peepa t={t} cut={i === 0 ? cut : 0} sink={e.sink} flood={i === 0 ? flood : 0} water={i === 0 && block} />
         </group>
       ))}
@@ -499,6 +504,66 @@ export const WaterBlock: React.FC<{ at: V3; s: number; k: number; wob?: number }
     <mesh position={[at[0], at[1] - s / 2 + h / 2, at[2]]} scale={[1 + wob, 1 - wob, 1 + wob]} material={mat} castShadow>
       <BevelGeometry args={[s, Math.max(0.02, h), s]} radius={0.06} />
     </mesh>
+  );
+};
+
+// ---- the river acting on a hull ---------------------------------------------------------------------------------------
+
+let washMats: { foam: THREE.MeshStandardMaterial; hump: THREE.MeshStandardMaterial; streak: THREE.MeshStandardMaterial } | null = null;
+/** the river working on one drum lying along z at `x` (its hull axis `axisY` metres above the water at rest, radius `r`,
+ * half-length `half`): a churning collar of foam where the water meets the hull, climbing up its sides as `push` grows;
+ * the surface round it heaving up into a low brown swell (`surge` 0..1, rolling with `t`); under it (seen through a cut
+ * face) streaks of silty water running in from both ends and up under the belly. `hit` (frames, on `f`) throws a ring
+ * of splashes up the sides. Water, never a lit band. */
+export const HullWash: React.FC<{ x: number; axisY: number; t: number; push: number; surge: number; f: number; hit?: number; r?: number; half?: number; under?: boolean }> = ({
+  x, axisY, t, push, surge, f, hit, r = PEEPA.radius, half = 4.6, under = true,
+}) => {
+  const M = (washMats ??= {
+    foam: new THREE.MeshStandardMaterial({ color: "#e9e1cf", roughness: 0.9, transparent: true, depthWrite: false }),
+    hump: new THREE.MeshStandardMaterial({ color: "#5e4a2e", roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.9 }),
+    streak: new THREE.MeshStandardMaterial({ color: "#b8a27a", roughness: 0.6, transparent: true, depthWrite: false }),
+  });
+  const kick = hit === undefined || f < hit ? 0 : Math.exp(-(f - hit) / 14);
+  const p = cl(push + 0.5 * kick);
+  // the hull's half-width where the swell's top meets it
+  const swellY = 0.22 * surge * (0.85 + 0.15 * Math.sin(t * 2.2)) + 0.08 * kick;
+  const hw = (y: number) => { const d = y - axisY; return d * d < r * r ? Math.sqrt(r * r - d * d) : 0.05; };
+  const blobs = useMemo(() => Array.from({ length: 64 }, (_, i) => ({ u: R(`hw-u${i}`), s: R(`hw-s${i}`), ph: R(`hw-p${i}`) * TAU, side: i % 2 ? 1 : -1 })), []);
+  const streaks = useMemo(() => Array.from({ length: 36 }, (_, i) => ({ u: R(`hs-u${i}`), v: R(`hs-v${i}`), ph: R(`hs-p${i}`), end: i % 2 ? 1 : -1 })), []);
+  M.foam.opacity = 0.55 + 0.35 * p;
+  M.streak.opacity = 0.5 * cl(push * 1.5) * (under ? 1 : 0);
+  const bottom = axisY - r;
+  return (
+    <group>
+      {/* the swell: the river heaped up round the hull, highest against it */}
+      {surge > 0.01 && (
+        <mesh position={[x, -0.02, 0]} scale={[2.3 + 0.2 * surge, Math.max(0.01, swellY), half + 1.6]} material={M.hump} receiveShadow>
+          <sphereGeometry args={[1, 40, 16, 0, TAU, 0, Math.PI / 2]} />
+        </mesh>
+      )}
+      {/* the foam collar: churning where the water meets the hull, climbing its sides as it pushes */}
+      {blobs.map((b, i) => {
+        const z = (b.u - 0.5) * 2 * (half - 0.4);
+        const climb = 0.18 * p * (0.6 + 0.4 * Math.sin(t * 3 + b.ph));
+        const y = swellY + climb;
+        const w = hw(Math.min(axisY + r * 0.95, y));
+        const out = 0.05 + 0.08 * (1 - p) + 0.04 * Math.sin(t * 2.4 + b.ph);
+        const sc = 0.12 + 0.12 * b.s + 0.08 * p;
+        return <mesh key={i} position={[x + b.side * (w + out), y, z + 0.15 * Math.sin(t * 1.7 + b.ph)]} scale={[sc, sc * 0.35, sc * 1.6]} material={M.foam}><sphereGeometry args={[1, 10, 6]} /></mesh>;
+      })}
+      {/* under the belly: silty water running in from both ends and up against it */}
+      {under && push > 0.01 && streaks.map((s, i) => {
+        const k = (s.ph + t * 0.55) % 1;
+        const z = s.end * (half + 1.2) * (1 - k);
+        const y = -WL + 0.15 + (bottom - 0.05 + WL - 0.15) * (0.3 + 0.7 * k) * (0.5 + 0.5 * s.v);
+        const xx = x + (s.u - 0.5) * 1.4 * r;
+        return (
+          <mesh key={`s${i}`} position={[xx, Math.min(bottom - 0.04, y), z]} rotation-x={Math.PI / 2 - s.end * 0.35 * k} scale={[0.025, 0.35 + 0.3 * push, 0.025]} material={M.streak}>
+            <capsuleGeometry args={[1, 1, 3, 6]} />
+          </mesh>
+        );
+      })}
+    </group>
   );
 };
 
