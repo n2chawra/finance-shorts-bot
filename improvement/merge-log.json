@@ -1,22 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-12-01T20:03:53+00:00",
-      "dayIst": "2026-12-02",
-      "agent": "research",
-      "branch": "agent/research/2026-12-02/india-maps",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "channels/india-maps/research/2026-12-02.md",
-        "channels/india-maps/research/seen.json",
-        "channels/india-maps/research/topics.json",
-        "improvement/activity/2026-12-02-india-maps-research.json"
-      ],
-      "commit": "e5d57c7cca934abbcef46c5f1ed15c649652c277",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46733268695"
-    },
-    {
       "at": "2026-12-01T20:04:36+00:00",
       "dayIst": "2026-12-02",
       "agent": "research",
@@ -6131,6 +6115,32 @@
       ],
       "commit": "",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/52992459248"
+    },
+    {
+      "at": "2026-12-31T15:43:00+00:00",
+      "dayIst": "2026-12-31",
+      "agent": "auditor",
+      "branch": "agent/auditor/2026-12-31",
+      "result": "blocked",
+      "reasons": [
+        "generator/reeljudge.py: protected file; no agent may change it",
+        "generator/tests/test_reeljudge.py: protected file; no agent may change it"
+      ],
+      "files": [
+        "apps/dashboard/src/lib/format.ts",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/analysis/videos.json",
+        "channels/how-your-house-works/analysis/videos.json",
+        "channels/kaise-chalta-hai/analysis/videos.json",
+        "generator/reeljudge.py",
+        "generator/tests/test_reeljudge.py",
+        "improvement/activity/2026-12-31-auditor.json",
+        "improvement/auditor/2026-12-31.md",
+        "improvement/auditor/backlog.json",
+        "improvement/auditor/state.json",
+        "workers/tests/dashboard-compact.test.ts"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/52992481833"
     }
   ]
 }
