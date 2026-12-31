@@ -1,24 +1,32 @@
 {
-  "writtenAt": "2026-12-30T19:39:44.975037+00:00",
+  "writtenAt": "2026-12-31T06:19:00.111337+00:00",
   "phase": "steady",
+  "bars": {
+    "pass": 3000,
+    "tookOff": 20000
+  },
   "judged": 23,
   "passed": 9,
+  "tookOff": 2,
+  "typical": 4125,
   "hitRate": 0.39,
   "week": {
-    "judged": 12,
-    "passed": 7
+    "judged": 10,
+    "passed": 7,
+    "tookOff": 1
   },
   "prevWeek": {
     "judged": 7,
-    "passed": 2
+    "passed": 2,
+    "tookOff": 1
   },
   "reels": [
     {
       "id": "v-20261229-21",
       "title": "The Galaxy Cargo Jet Kneels Down Before It Eats a Tank",
       "feedId": "2026-12-29-c5-galaxy-kneels",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-30T14:46:21.129Z",
       "plays": 681,
       "avgWatchSec": 17.8,
@@ -34,8 +42,8 @@
       "id": "v-20261229-22",
       "title": "Starship Falls Sideways On Purpose",
       "feedId": "2026-12-29-starship-belly-flop",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "rocket",
+      "kindName": "Rocket or space machine",
       "postedAt": "2026-12-30T01:01:33.607Z",
       "plays": 4063,
       "avgWatchSec": 28.0,
@@ -51,8 +59,8 @@
       "id": "v-20261228-22",
       "title": "The Osprey Flies With Its Engines Pointing Up",
       "feedId": "2026-12-27-v22-osprey-nacelles-tilt",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-29T00:02:03.287Z",
       "plays": 4162,
       "avgWatchSec": 21.9,
@@ -85,8 +93,8 @@
       "id": "v-20261227-21",
       "title": "One Wire Stops a Navy Hornet on the Deck",
       "feedId": "2026-12-26-carrier-wire-stops-jet",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-28T00:16:25.981Z",
       "plays": 4908,
       "avgWatchSec": 22.0,
@@ -102,8 +110,8 @@
       "id": "v-20261226-22",
       "title": "The Tomcat Fighter Moves Its Own Wings",
       "feedId": "2026-12-25-f14-wings-sweep-themselves",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-27T15:01:47.717Z",
       "plays": 3655,
       "avgWatchSec": 22.9,
@@ -136,15 +144,15 @@
       "id": "v-20261225-22",
       "title": "SpaceX's Raptor Burns Its Fuel Twice",
       "feedId": "2026-12-25-spacex-raptor-two-preburners",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "rocket",
+      "kindName": "Rocket or space machine",
       "postedAt": "2026-12-26T15:03:32.598Z",
       "plays": 9919,
       "avgWatchSec": 22.0,
       "hold3": 0.999,
       "hold10": 0.634,
       "endHold": 0.187,
-      "verdict": "breakout",
+      "verdict": "moving",
       "stage": "48h",
       "cause": null,
       "predicted": "normal"
@@ -153,8 +161,8 @@
       "id": "v-20261225-21",
       "title": "Big Boy Is So Long It Bends in the Middle",
       "feedId": "2026-12-24-big-boy-hinged-frame",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "giant_train",
+      "kindName": "Giant or famous train",
       "postedAt": "2026-12-26T00:34:02.179Z",
       "plays": 825054,
       "avgWatchSec": 19.5,
@@ -170,8 +178,8 @@
       "id": "v-20261224-21",
       "title": "The Harrier Hovers With Its Wings Doing Nothing",
       "feedId": "2026-12-17-harrier-puffer-jets",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-25T14:58:13.850Z",
       "plays": 1465,
       "avgWatchSec": 12.0,
@@ -255,8 +263,8 @@
       "id": "v-20261222-23",
       "title": "The Chinook's Rotors Overlap. Its Blades Never Touch",
       "feedId": "2026-12-21-chinook-rotors-mesh",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-23T00:48:34.230Z",
       "plays": 61,
       "avgWatchSec": 29.0,
@@ -272,8 +280,8 @@
       "id": "v-20261221-21",
       "title": "The Blackbird Flew Mach 3.2 Without Its Engine Doing the Work",
       "feedId": "2026-12-21-sr71-j58-spike",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "postedAt": "2026-12-22T00:18:10.059Z",
       "plays": 55814,
       "avgWatchSec": 22.0,
@@ -314,7 +322,7 @@
       "hold3": 0.995,
       "hold10": 0.351,
       "endHold": 0.041,
-      "verdict": "breakout",
+      "verdict": "moving",
       "stage": "48h",
       "cause": null,
       "predicted": null
@@ -374,8 +382,8 @@
       "id": "v-20261216-22",
       "title": "Concorde Moved 20 Tons of Fuel Mid-Flight. Why?",
       "feedId": "2026-12-16-concorde-fuel-moves-tail",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "civil_aircraft",
+      "kindName": "Airliner",
       "postedAt": "2026-12-17T00:19:16.017Z",
       "plays": 371,
       "avgWatchSec": 11.2,
@@ -442,8 +450,8 @@
       "id": "v-20261124-21",
       "title": "Why Does the Paris Metro Run on Rubber Tyres?",
       "feedId": "2026-11-21-paris-metro-tyres",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "giant_train",
+      "kindName": "Giant or famous train",
       "postedAt": "2026-12-16T14:44:34.227Z",
       "plays": 221,
       "avgWatchSec": 5.7,
@@ -458,24 +466,52 @@
   ],
   "kinds": [
     {
-      "id": "famous_vehicle",
-      "name": "Famous aircraft, train or rocket",
+      "id": "giant_train",
+      "name": "Giant or famous train",
       "status": "proven",
-      "judged": 10,
-      "passed": 7,
+      "judged": 2,
+      "passed": 1,
+      "tookOff": 1,
+      "typical": 13503,
       "best": 825054,
       "restUntil": null,
-      "why": "7 of 10 passed 3,000 plays"
+      "why": "1 of 2 passed 20,000 plays, 1 passed 3,000, usually 13,503"
+    },
+    {
+      "id": "military_aircraft",
+      "name": "Military aircraft",
+      "status": "proven",
+      "judged": 5,
+      "passed": 4,
+      "tookOff": 1,
+      "typical": 5717,
+      "best": 55814,
+      "restUntil": null,
+      "why": "1 of 5 passed 20,000 plays, 4 passed 3,000, usually 5,717"
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket or space machine",
+      "status": "testing",
+      "judged": 2,
+      "passed": 2,
+      "tookOff": 0,
+      "typical": 6348,
+      "best": 9919,
+      "restUntil": null,
+      "why": "0 of 2 passed 20,000 plays, 2 passed 3,000, usually 6,348"
     },
     {
       "id": "violent_machine",
       "name": "Machine with one violent motion",
-      "status": "proven",
+      "status": "testing",
       "judged": 2,
       "passed": 1,
+      "tookOff": 0,
+      "typical": 2617,
       "best": 5494,
       "restUntil": null,
-      "why": "1 of 2 passed 3,000 plays"
+      "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 2,617"
     },
     {
       "id": "old_computer",
@@ -483,9 +519,11 @@
       "status": "testing",
       "judged": 2,
       "passed": 1,
+      "tookOff": 0,
+      "typical": 1702,
       "best": 3748,
       "restUntil": null,
-      "why": "1 of 2 passed 3,000 plays"
+      "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 1,702"
     },
     {
       "id": "gadget",
@@ -493,9 +531,11 @@
       "status": "testing",
       "judged": 2,
       "passed": 0,
+      "tookOff": 0,
+      "typical": 881,
       "best": 2351,
       "restUntil": null,
-      "why": "0 of 2 passed 3,000 plays"
+      "why": "0 of 2 passed 20,000 plays, 0 passed 3,000, usually 881"
     },
     {
       "id": "danger_stop",
@@ -503,9 +543,11 @@
       "status": "testing",
       "judged": 1,
       "passed": 0,
+      "tookOff": 0,
+      "typical": 1447,
       "best": 1447,
       "restUntil": null,
-      "why": "0 of 1 passed 3,000 plays"
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 1,447"
     },
     {
       "id": "chip_inside",
@@ -513,9 +555,23 @@
       "status": "testing",
       "judged": 1,
       "passed": 0,
+      "tookOff": 0,
+      "typical": 388,
       "best": 388,
       "restUntil": null,
-      "why": "0 of 1 passed 3,000 plays"
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 388"
+    },
+    {
+      "id": "civil_aircraft",
+      "name": "Airliner",
+      "status": "testing",
+      "judged": 1,
+      "passed": 0,
+      "tookOff": 0,
+      "typical": 371,
+      "best": 371,
+      "restUntil": null,
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 371"
     },
     {
       "id": "everyday_machine",
@@ -523,9 +579,11 @@
       "status": "testing",
       "judged": 1,
       "passed": 0,
+      "tookOff": 0,
+      "typical": 226,
       "best": 226,
       "restUntil": null,
-      "why": "0 of 1 passed 3,000 plays"
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 226"
     },
     {
       "id": "robot",
@@ -533,9 +591,23 @@
       "status": "testing",
       "judged": 1,
       "passed": 0,
+      "tookOff": 0,
+      "typical": 211,
       "best": 211,
       "restUntil": null,
-      "why": "0 of 1 passed 3,000 plays"
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 211"
+    },
+    {
+      "id": "huge_machine",
+      "name": "Huge machine on the ground",
+      "status": "new",
+      "judged": 0,
+      "passed": 0,
+      "tookOff": 0,
+      "typical": 0,
+      "best": null,
+      "restUntil": null,
+      "why": "no judged Reel yet"
     },
     {
       "id": "car_internals",
@@ -543,6 +615,8 @@
       "status": "resting",
       "judged": 3,
       "passed": 0,
+      "tookOff": 0,
+      "typical": 217,
       "best": 221,
       "restUntil": "2027-01-24",
       "why": "3 stuck Reels in a row"
@@ -556,96 +630,111 @@
       "new": 2
     },
     "made": {
-      "proven": 9,
+      "proven": 6,
       "relative": 0,
-      "new": 5
+      "new": 8
     },
     "due": "relative"
   },
   "next": [
     {
+      "feedId": "2026-12-27-bagger-288-bucket-wheel",
+      "title": "How Bagger 288, a 13,000-ton digger, eats a hillside with one spinning wheel of 18 buckets and crawls away at 0.4 mph",
+      "kind": "huge_machine",
+      "kindName": "Huge machine on the ground",
+      "lane": "relative",
+      "score": 7.6,
+      "review": 9.0,
+      "why": "no judged Reel yet; reviewer 9/10: A seven-storey wheel chewing a hillside in frame 0: one giant machine with one huge part moving, Big Boy (159K, breakout) with a new giant; keep the wheel turning, never a size chart"
+    },
+    {
       "feedId": "2026-12-30-ford-emals-catapult",
       "title": "How the USS Gerald R. Ford throws a jet off its deck with a linear motor instead of steam",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
       "lane": "proven",
-      "score": 10.81,
-      "why": "7 of 10 passed 3,000 plays; reviewer 8/10: A Super Hornet flung from standstill off a supercarrier in two seconds: huge and fast, the other end of the deck from our carrier wire Reel (4,871, moving) with the F-14 (3.6K) jet appeal; open on the jet already racing, not a still deck or coils diagram"
-    },
-    {
-      "feedId": "2026-12-23-intel-18a-powervia-back",
-      "title": "Why Intel flipped the chip: 18A's PowerVia feeds power from the back of the wafer so the signal wires on top stop fighting it",
-      "kind": "chip_inside",
-      "kindName": "Inside a chip",
-      "lane": "new",
-      "score": 3.24,
-      "why": "0 of 1 passed 3,000 plays; reviewer 2/10: Copper wiring on the back of a wafer, nothing moves and few outside chips care; Apple's M5 (361, stuck at 48 h) with a duller name"
-    },
-    {
-      "feedId": "2026-12-29-b52-crab-gear",
-      "title": "Why the B-52 lands sideways: its main wheels swivel so the nose can point into the wind while the wheels run straight down the runway",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
-      "lane": "proven",
-      "score": 10.21,
-      "why": "7 of 10 passed 3,000 plays; reviewer 7/10: A bomber landing pointed sideways looks wrong at a glance, a famous jet doing something odd like the Harrier (1.4K) and F-14 (3.4K, both moving); crab-landing clips are a crowded pile, and the swivelling wheels are small under the belly"
-    },
-    {
-      "feedId": "2026-12-10-dishwasher-spray-arm",
-      "title": "What happens inside a dishwasher: the spray arm that no motor turns, spun by its own jets of water",
-      "kind": "everyday_machine",
-      "kindName": "Everyday machine",
-      "lane": "new",
-      "score": 1.78,
-      "why": "0 of 1 passed 3,000 plays; reviewer 3/10: Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)"
+      "score": 11.52,
+      "review": 8.0,
+      "why": "1 of 5 passed 20,000 plays, 4 passed 3,000, usually 5,717; reviewer 8/10: A Super Hornet flung from standstill off a supercarrier in two seconds: huge and fast, the other end of the deck from our carrier wire Reel (4,871, moving) with the F-14 (3.6K) jet appeal; open on the jet already racing, not a still deck or coils diagram"
     },
     {
       "feedId": "2026-12-30-flying-scotsman-water-scoop",
       "title": "How Flying Scotsman ran London to Edinburgh without stopping: a scoop under the tender drank from a trough between the rails at full speed",
-      "kind": "famous_vehicle",
-      "kindName": "Famous aircraft, train or rocket",
+      "kind": "giant_train",
+      "kindName": "Giant or famous train",
       "lane": "proven",
-      "score": 9.76,
-      "why": "7 of 10 passed 3,000 plays; reviewer 7/10: The world's most famous steam engine throwing a wall of spray at full speed is a big visible burst, the famous-locomotive draw of Big Boy (647K, breakout); but the scoop is small under the tender and the rubber-tyred Paris Metro (221) shows a train alone is not enough, so frame 0 must be the spray"
+      "score": 11.18,
+      "review": 7.0,
+      "why": "1 of 2 passed 20,000 plays, 1 passed 3,000, usually 13,503; reviewer 7/10: The world's most famous steam engine throwing a wall of spray at full speed is a big visible burst, the famous-locomotive draw of Big Boy (647K, breakout); but the scoop is small under the tender and the rubber-tyred Paris Metro (221) shows a train alone is not enough, so frame 0 must be the spray"
     },
     {
-      "feedId": "2026-12-22-nvidia-blackwell-two-dies",
-      "title": "Why NVIDIA's Blackwell GPU is two chips laid side by side that act as one: 208 billion switches joined by a 10 TB/s seam",
-      "kind": "chip_inside",
-      "kindName": "Inside a chip",
-      "lane": "new",
-      "score": 2.84,
-      "why": "0 of 1 passed 3,000 plays; reviewer 3/10: Two flat chips side by side, nothing moving; Apple's M5 (361) stuck at 48 h with a bigger name, so the name will not carry it"
+      "feedId": "2026-12-29-b52-crab-gear",
+      "title": "Why the B-52 lands sideways: its main wheels swivel so the nose can point into the wind while the wheels run straight down the runway",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
+      "lane": "proven",
+      "score": 10.72,
+      "review": 7.0,
+      "why": "1 of 5 passed 20,000 plays, 4 passed 3,000, usually 5,717; reviewer 7/10: A bomber landing pointed sideways looks wrong at a glance, a famous jet doing something odd like the Harrier (1.4K) and F-14 (3.4K, both moving); crab-landing clips are a crowded pile, and the swivelling wheels are small under the belly"
+    },
+    {
+      "feedId": "2026-12-31-u2-pogo-wheels",
+      "title": "Why the U-2 spy plane drops two of its wheels on takeoff: its wings are so long that it rolls on a bicycle gear with two pogo wheels that fall away, and a car chases it to land",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
+      "lane": "proven",
+      "score": 10.25,
+      "review": 7.0,
+      "why": "1 of 5 passed 20,000 plays, 4 passed 3,000, usually 5,717; reviewer 7/10: A spy plane dropping two wheels on poles as its wings lift is an odd, visible thing in the first seconds, Skunk Works like the Blackbird (55.8K); but the pogos are thin and the U-2 less famous, closer to the Harrier (1,462, stuck) unless frame 0 is the wheels falling"
+    },
+    {
+      "feedId": "2026-12-31-b2-split-rudders",
+      "title": "How the B-2 stealth bomber turns with no tail: the wingtip's trailing edge splits open top and bottom to drag that wing back",
+      "kind": "military_aircraft",
+      "kindName": "Military aircraft",
+      "lane": "proven",
+      "score": 8.67,
+      "review": 5.0,
+      "why": "1 of 5 passed 20,000 plays, 4 passed 3,000, usually 5,717; reviewer 5/10: The B-2 is world-famous, but the split wingtip is a thin surface opening on a flat black wing, a small part like the Harrier's puffer jets (1,462, stuck), not the F-14's whole wings sweeping (3,643, moving); could go either way"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "at": "2026-12-31",
+      "kind": "violent_machine",
+      "name": "Machine with one violent motion",
+      "from": "proven",
+      "to": "testing",
+      "why": "0 of 2 passed 20,000 plays, 1 passed 3,000, usually 2,617"
+    }
+  ],
   "predictions": {
     "measured": 8,
-    "right": 2
+    "right": 3
   },
   "reviewer": {
     "choice": 3,
     "open": [
       {
+        "feedId": "2026-12-27-bagger-288-bucket-wheel",
+        "title": "How Bagger 288, a 13,000-ton digger, eats a hillside with one spinning wheel of 18 buckets and crawls away at 0.4 mph",
+        "kindName": "Huge machine on the ground",
+        "lane": "relative",
+        "score": 9.0,
+        "why": "A seven-storey wheel chewing a hillside in frame 0: one giant machine with one huge part moving, Big Boy (159K, breakout) with a new giant; keep the wheel turning, never a size chart",
+        "day": "2026-12-28",
+        "relativeOf": "v-20261225-21",
+        "place": 1,
+        "placeWithout": 9
+      },
+      {
         "feedId": "2026-12-30-ford-emals-catapult",
         "title": "How the USS Gerald R. Ford throws a jet off its deck with a linear motor instead of steam",
-        "kindName": "Famous aircraft, train or rocket",
+        "kindName": "Military aircraft",
         "lane": "proven",
         "score": 8.0,
         "why": "A Super Hornet flung from standstill off a supercarrier in two seconds: huge and fast, the other end of the deck from our carrier wire Reel (4,871, moving) with the F-14 (3.6K) jet appeal; open on the jet already racing, not a still deck or coils diagram",
         "day": "2026-12-30",
-        "relativeOf": null,
-        "place": 1,
-        "placeWithout": 1
-      },
-      {
-        "feedId": "2026-12-29-b52-crab-gear",
-        "title": "Why the B-52 lands sideways: its main wheels swivel so the nose can point into the wind while the wheels run straight down the runway",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 7.0,
-        "why": "A bomber landing pointed sideways looks wrong at a glance, a famous jet doing something odd like the Harrier (1.4K) and F-14 (3.4K, both moving); crab-landing clips are a crowded pile, and the swivelling wheels are small under the belly",
-        "day": "2026-12-29",
         "relativeOf": null,
         "place": 2,
         "placeWithout": 2
@@ -653,98 +742,98 @@
       {
         "feedId": "2026-12-30-flying-scotsman-water-scoop",
         "title": "How Flying Scotsman ran London to Edinburgh without stopping: a scoop under the tender drank from a trough between the rails at full speed",
-        "kindName": "Famous aircraft, train or rocket",
+        "kindName": "Giant or famous train",
         "lane": "proven",
         "score": 7.0,
         "why": "The world's most famous steam engine throwing a wall of spray at full speed is a big visible burst, the famous-locomotive draw of Big Boy (647K, breakout); but the scoop is small under the tender and the rubber-tyred Paris Metro (221) shows a train alone is not enough, so frame 0 must be the spray",
         "day": "2026-12-30",
         "relativeOf": null,
         "place": 3,
-        "placeWithout": 3
+        "placeWithout": 1
       },
       {
-        "feedId": "2026-12-27-concorde-droop-nose",
-        "title": "Why Concorde bent its own nose down 12.5 degrees to land: the pointed nose that made Mach 2 possible hid the runway",
-        "kindName": "Famous aircraft, train or rocket",
+        "feedId": "2026-12-29-b52-crab-gear",
+        "title": "Why the B-52 lands sideways: its main wheels swivel so the nose can point into the wind while the wheels run straight down the runway",
+        "kindName": "Military aircraft",
         "lane": "proven",
-        "score": 6.0,
-        "why": "The needle nose swinging down in frame 0 is a part you can see move, the fix for the Concorde fuel flop (364); but a slow hinge, not Big Boy's bend (159K) or the Blackbird's spike (54K)",
-        "day": "2026-12-28",
+        "score": 7.0,
+        "why": "A bomber landing pointed sideways looks wrong at a glance, a famous jet doing something odd like the Harrier (1.4K) and F-14 (3.4K, both moving); crab-landing clips are a crowded pile, and the swivelling wheels are small under the belly",
+        "day": "2026-12-29",
         "relativeOf": null,
         "place": 4,
-        "placeWithout": 4
+        "placeWithout": 3
       },
       {
         "feedId": "2026-12-31-u2-pogo-wheels",
         "title": "Why the U-2 spy plane drops two of its wheels on takeoff: its wings are so long that it rolls on a bicycle gear with two pogo wheels that fall away, and a car chases it to land",
-        "kindName": "Famous aircraft, train or rocket",
+        "kindName": "Military aircraft",
         "lane": "proven",
         "score": 7.0,
         "why": "A spy plane dropping two wheels on poles as its wings lift is an odd, visible thing in the first seconds, Skunk Works like the Blackbird (55.8K); but the pogos are thin and the U-2 less famous, closer to the Harrier (1,462, stuck) unless frame 0 is the wheels falling",
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 5,
-        "placeWithout": 5
-      },
-      {
-        "feedId": "2026-12-31-apollo-rover-unfolds",
-        "title": "How NASA folded a car to fly it to the Moon: the Apollo rover hung folded in half on the lander's side and unfolded itself as the astronauts lowered it on ropes",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 6.0,
-        "why": "NASA's folded car swinging off the lander and unfolding in mid-air looks impossible, a space vehicle like Starship (3,150, moving); but frame 0 is a still bundle and the unfold is slow on tapes, and moon-mission retellings stuck before (sky crane)",
-        "day": "2026-12-31",
-        "relativeOf": null,
-        "place": 6,
-        "placeWithout": 6
-      },
-      {
-        "feedId": "2026-12-26-boeing-787-wing-bend",
-        "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 7.0,
-        "why": "Airliner wings bowing up 25 feet look impossible, a big visible part like the Blackbird (54K); but a slow rig bend, not a blast, and wing-load test clips are already well known",
-        "day": "2026-12-28",
-        "relativeOf": null,
-        "place": 7,
-        "placeWithout": 8
+        "placeWithout": 4
       },
       {
         "feedId": "2026-12-31-b2-split-rudders",
         "title": "How the B-2 stealth bomber turns with no tail: the wingtip's trailing edge splits open top and bottom to drag that wing back",
-        "kindName": "Famous aircraft, train or rocket",
+        "kindName": "Military aircraft",
         "lane": "proven",
         "score": 5.0,
         "why": "The B-2 is world-famous, but the split wingtip is a thin surface opening on a flat black wing, a small part like the Harrier's puffer jets (1,462, stuck), not the F-14's whole wings sweeping (3,643, moving); could go either way",
         "day": "2026-12-31",
         "relativeOf": null,
+        "place": 6,
+        "placeWithout": 5
+      },
+      {
+        "feedId": "2026-12-31-apollo-rover-unfolds",
+        "title": "How NASA folded a car to fly it to the Moon: the Apollo rover hung folded in half on the lander's side and unfolded itself as the astronauts lowered it on ropes",
+        "kindName": "Rocket or space machine",
+        "lane": "new",
+        "score": 6.0,
+        "why": "NASA's folded car swinging off the lander and unfolding in mid-air looks impossible, a space vehicle like Starship (3,150, moving); but frame 0 is a still bundle and the unfold is slow on tapes, and moon-mission retellings stuck before (sky crane)",
+        "day": "2026-12-31",
+        "relativeOf": null,
+        "place": 7,
+        "placeWithout": 6
+      },
+      {
+        "feedId": "2026-12-27-concorde-droop-nose",
+        "title": "Why Concorde bent its own nose down 12.5 degrees to land: the pointed nose that made Mach 2 possible hid the runway",
+        "kindName": "Airliner",
+        "lane": "new",
+        "score": 6.0,
+        "why": "The needle nose swinging down in frame 0 is a part you can see move, the fix for the Concorde fuel flop (364); but a slow hinge, not Big Boy's bend (159K) or the Blackbird's spike (54K)",
+        "day": "2026-12-28",
+        "relativeOf": null,
         "place": 8,
         "placeWithout": 7
       },
       {
-        "feedId": "2026-12-27-bagger-288-bucket-wheel",
-        "title": "How Bagger 288, a 13,000-ton digger, eats a hillside with one spinning wheel of 18 buckets and crawls away at 0.4 mph",
-        "kindName": "Famous aircraft, train or rocket",
-        "lane": "proven",
-        "score": 9.0,
-        "why": "A seven-storey wheel chewing a hillside in frame 0: one giant machine with one huge part moving, Big Boy (159K, breakout) with a new giant; keep the wheel turning, never a size chart",
+        "feedId": "2026-12-26-boeing-787-wing-bend",
+        "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
+        "kindName": "Airliner",
+        "lane": "new",
+        "score": 7.0,
+        "why": "Airliner wings bowing up 25 feet look impossible, a big visible part like the Blackbird (54K); but a slow rig bend, not a blast, and wing-load test clips are already well known",
         "day": "2026-12-28",
         "relativeOf": null,
         "place": 9,
-        "placeWithout": 9
+        "placeWithout": 10
       },
       {
         "feedId": "2026-12-16-tesla-giga-press-one-shot",
         "title": "How Tesla's Giga Press squeezes a Model Y's whole rear floor into one piece instead of 70",
         "kindName": "Machine with one violent motion",
-        "lane": "proven",
+        "lane": "new",
         "score": 7.0,
         "why": "Car-sized dies slamming shut and a glowing part pulled out: the ASML mask holder's slam (5.5K) at huge scale; a factory, so slightly less strange",
         "day": "2026-12-25",
         "relativeOf": null,
         "place": 10,
-        "placeWithout": 10
+        "placeWithout": 11
       },
       {
         "feedId": "2026-12-30-westinghouse-air-brake",
@@ -756,7 +845,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 11,
-        "placeWithout": 11
+        "placeWithout": 8
       },
       {
         "feedId": "2026-12-23-intel-18a-powervia-back",
@@ -783,6 +872,18 @@
         "placeWithout": 13
       },
       {
+        "feedId": "2026-12-10-dishwasher-spray-arm",
+        "title": "What happens inside a dishwasher: the spray arm that no motor turns, spun by its own jets of water",
+        "kindName": "Everyday machine",
+        "lane": "new",
+        "score": 3.0,
+        "why": "Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)",
+        "day": "2026-12-25",
+        "relativeOf": null,
+        "place": 14,
+        "placeWithout": 14
+      },
+      {
         "feedId": "2026-12-21-harley-45-potato",
         "title": "Why a Harley goes potato-potato: two pistons 45 degrees apart sharing one crankpin, so the bangs come unevenly",
         "kindName": "Inside a car or bike engine",
@@ -791,8 +892,8 @@
         "why": "Bangs you can hear and a sound people know, better than Ducati's valve (215), but still a cut-open engine at idle",
         "day": "2026-12-25",
         "relativeOf": null,
-        "place": 14,
-        "placeWithout": 14
+        "place": 15,
+        "placeWithout": 15
       },
       {
         "feedId": "2026-12-24-koenigsegg-freevalve-no-cam",
@@ -803,8 +904,8 @@
         "why": "Valves snapping by themselves is motion, but only engine fans miss the camshaft; Ducati's Desmo valve (215) again",
         "day": "2026-12-25",
         "relativeOf": null,
-        "place": 15,
-        "placeWithout": 15
+        "place": 16,
+        "placeWithout": 16
       },
       {
         "feedId": "2026-12-22-bugatti-w16-four-turbos",
@@ -815,20 +916,8 @@
         "why": "Two turbos dark and two spinning reads quickly, but it is an engine cutaway like the Regera (215) and Ducati (215); the famous name did not help those",
         "day": "2026-12-25",
         "relativeOf": null,
-        "place": 16,
-        "placeWithout": 16
-      },
-      {
-        "feedId": "2026-12-10-dishwasher-spray-arm",
-        "title": "What happens inside a dishwasher: the spray arm that no motor turns, spun by its own jets of water",
-        "kindName": "Everyday machine",
-        "lane": "new",
-        "score": 3.0,
-        "why": "Spinning water jets move, but nothing is big or at risk; everyday like the Wheaton escalator (208)",
-        "day": "2026-12-25",
-        "relativeOf": null,
-        "place": null,
-        "placeWithout": null
+        "place": 17,
+        "placeWithout": 17
       }
     ],
     "log": [
@@ -840,8 +929,8 @@
         "relativeOf": null,
         "was": null,
         "title": "Why the U-2 spy plane drops two of its wheels on takeoff: its wings are so long that it rolls on a bicycle gear with two pogo wheels that fall away, and a car chases it to land",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -855,8 +944,8 @@
         "relativeOf": null,
         "was": null,
         "title": "How the B-2 stealth bomber turns with no tail: the wingtip's trailing edge splits open top and bottom to drag that wing back",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -870,8 +959,8 @@
         "relativeOf": null,
         "was": null,
         "title": "How NASA folded a car to fly it to the Moon: the Apollo rover hung folded in half on the lander's side and unfolded itself as the astronauts lowered it on ropes",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "rocket",
+        "kindName": "Rocket or space machine",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -903,8 +992,8 @@
         "relativeOf": null,
         "was": null,
         "title": "How the USS Gerald R. Ford throws a jet off its deck with a linear motor instead of steam",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -918,8 +1007,8 @@
         "relativeOf": null,
         "was": null,
         "title": "How Flying Scotsman ran London to Edinburgh without stopping: a scoop under the tender drank from a trough between the rails at full speed",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "giant_train",
+        "kindName": "Giant or famous train",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -933,8 +1022,8 @@
         "relativeOf": null,
         "was": null,
         "title": "Starship Falls Sideways On Purpose",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "rocket",
+        "kindName": "Rocket or space machine",
         "videoId": "v-20261229-22",
         "postedAt": "2026-12-30T01:01:33.607Z",
         "plays": 4063,
@@ -978,8 +1067,8 @@
         "relativeOf": null,
         "was": null,
         "title": "The Galaxy Cargo Jet Kneels Down Before It Eats a Tank",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": "v-20261229-21",
         "postedAt": "2026-12-30T14:46:21.129Z",
         "plays": 681,
@@ -993,8 +1082,8 @@
         "relativeOf": null,
         "was": null,
         "title": "Why the B-52 lands sideways: its main wheels swivel so the nose can point into the wind while the wheels run straight down the runway",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -1023,8 +1112,8 @@
         "relativeOf": null,
         "was": null,
         "title": "The Osprey Flies With Its Engines Pointing Up",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": "v-20261228-22",
         "postedAt": "2026-12-29T00:02:03.287Z",
         "plays": 4162,
@@ -1038,8 +1127,8 @@
         "relativeOf": null,
         "was": null,
         "title": "Why Concorde bent its own nose down 12.5 degrees to land: the pointed nose that made Mach 2 possible hid the runway",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "civil_aircraft",
+        "kindName": "Airliner",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -1050,14 +1139,14 @@
         "score": 9,
         "why": "A seven-storey wheel chewing a hillside in frame 0: one giant machine with one huge part moving, Big Boy (159K, breakout) with a new giant; keep the wheel turning, never a size chart",
         "day": "2026-12-28",
-        "relativeOf": null,
+        "relativeOf": "v-20261225-21",
         "was": {
           "score": 8,
           "day": "2026-12-27"
         },
         "title": "How Bagger 288, a 13,000-ton digger, eats a hillside with one spinning wheel of 18 buckets and crawls away at 0.4 mph",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "huge_machine",
+        "kindName": "Huge machine on the ground",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -1071,8 +1160,8 @@
         "relativeOf": null,
         "was": null,
         "title": "One Wire Stops a Navy Hornet on the Deck",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": "v-20261227-21",
         "postedAt": "2026-12-28T00:16:25.981Z",
         "plays": 4908,
@@ -1086,8 +1175,8 @@
         "relativeOf": null,
         "was": null,
         "title": "Why Boeing bent a 787's wings up 25 feet on purpose: the ultimate-load test at 150% of the worst flight",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "civil_aircraft",
+        "kindName": "Airliner",
         "videoId": null,
         "postedAt": null,
         "plays": null,
@@ -1176,12 +1265,12 @@
         "relativeOf": null,
         "was": null,
         "title": "SpaceX's Raptor Burns Its Fuel Twice",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "rocket",
+        "kindName": "Rocket or space machine",
         "videoId": "v-20261225-22",
         "postedAt": "2026-12-26T15:03:32.598Z",
         "plays": 9919,
-        "verdict": "breakout"
+        "verdict": "moving"
       },
       {
         "feedId": "2026-12-25-f14-wings-sweep-themselves",
@@ -1191,8 +1280,8 @@
         "relativeOf": null,
         "was": null,
         "title": "The Tomcat Fighter Moves Its Own Wings",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "military_aircraft",
+        "kindName": "Military aircraft",
         "videoId": "v-20261226-22",
         "postedAt": "2026-12-27T15:01:47.717Z",
         "plays": 3655,
@@ -1221,8 +1310,8 @@
         "relativeOf": null,
         "was": null,
         "title": "Big Boy Is So Long It Bends in the Middle",
-        "kind": "famous_vehicle",
-        "kindName": "Famous aircraft, train or rocket",
+        "kind": "giant_train",
+        "kindName": "Giant or famous train",
         "videoId": "v-20261225-21",
         "postedAt": "2026-12-26T00:34:02.179Z",
         "plays": 825054,
