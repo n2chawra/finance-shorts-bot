@@ -1,23 +1,6 @@
 {
   "merges": [
     {
-      "at": "2026-12-01T19:40:03+00:00",
-      "dayIst": "2026-12-02",
-      "agent": "research",
-      "branch": "agent/research/2026-12-02/business-documentaries-rise-and-fall-of",
-      "result": "merged",
-      "reasons": [],
-      "files": [
-        "channels/business-documentaries-rise-and-fall-of/cycle/backlog.json",
-        "channels/business-documentaries-rise-and-fall-of/research/2026-12-02.md",
-        "channels/business-documentaries-rise-and-fall-of/research/seen.json",
-        "channels/business-documentaries-rise-and-fall-of/research/topics.json",
-        "improvement/activity/2026-12-02-business-documentaries-rise-and-fall-of-research.json"
-      ],
-      "commit": "7270ff9b4a02fc3c324cf489fdd8e9849e905263",
-      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/46728804066"
-    },
-    {
       "at": "2026-12-01T20:03:53+00:00",
       "dayIst": "2026-12-02",
       "agent": "research",
@@ -6122,6 +6105,32 @@
       ],
       "commit": "ec352c227271a42f17a2d099ecee4031a5a42809",
       "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/52838554662"
+    },
+    {
+      "at": "2026-12-31T15:41:38+00:00",
+      "dayIst": "2026-12-31",
+      "agent": "auditor",
+      "branch": "agent/auditor/2026-12-31",
+      "result": "blocked",
+      "reasons": [
+        "generator/reeljudge.py: protected file; no agent may change it",
+        "generator/tests/test_reeljudge.py: protected file; no agent may change it"
+      ],
+      "files": [
+        "apps/dashboard/src/lib/format.ts",
+        "channels/how-tech-and-ai-actually-work-chips-ai-p/analysis/videos.json",
+        "channels/how-your-house-works/analysis/videos.json",
+        "channels/kaise-chalta-hai/analysis/videos.json",
+        "generator/reeljudge.py",
+        "generator/tests/test_reeljudge.py",
+        "improvement/activity/2026-12-31-auditor.json",
+        "improvement/auditor/2026-12-31.md",
+        "improvement/auditor/backlog.json",
+        "improvement/auditor/state.json",
+        "workers/tests/dashboard-compact.test.ts"
+      ],
+      "commit": "",
+      "runUrl": "https://github.com/n2chawra/finance-shorts-bot/actions/runs/52992459248"
     }
   ]
 }
