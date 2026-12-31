@@ -1,0 +1,76 @@
+{
+  "models": [
+    {
+      "name": "An ONGC Mumbai High offshore production platform standing in the open Arabian Sea: a four- or eight-legged steel jacket of tubular legs with X-braces and horizontal braces running down through the water, a multi-deck topside (cellar deck, main deck) with process modules, pipe racks, a pedestal crane, a helideck, living quarters, a flare boom with a flame, lifeboats, railings and stairs, the boat landing and riser pipes on the legs, monsoon swell breaking white on the legs and passing through the open frame",
+      "component": "ModelPlatform",
+      "kit": [
+        "remotion/src/three/daylight/offshore.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:Mumbai_High",
+        "https://en.wikipedia.org/wiki/Mumbai_High_Field",
+        "https://commons.wikimedia.org/wiki/Category:Offshore_platforms"
+      ],
+      "parts": [
+        "tubular jacket legs",
+        "X-braces",
+        "horizontal braces",
+        "cellar deck",
+        "main deck with process modules",
+        "pipe racks",
+        "pedestal crane",
+        "helideck",
+        "living quarters block",
+        "flare boom with flame",
+        "lifeboats",
+        "stairs and railings",
+        "boat landing",
+        "riser pipes",
+        "waves breaking on the legs",
+        "paint, rust and marine growth at the splash zone"
+      ],
+      "score": 8,
+      "problems": [
+        "a long translucent blue-white ribbon lies on the sea surface through the platform in every view (front, side, rear, above): looks like the export pipeline or a wake mesh poking through the water; hide it below the opaque sea or replace it with a real foam wake that follows the swell",
+        "living-quarters windows are a flat grid of drawn rectangles: give them frames, recess and glass reflection, plus the door, external stairs and AC units on that block",
+        "close-up 1: the grey puff spheres around the leg read as smoke, not spray; make the splash white, falling droplets and foam sheets running down the leg",
+        "riser pipes and boat landing are present but thin and plain; add riser clamps on the leg every few metres and the boat landing's fender rubbers and ladder cage"
+      ]
+    },
+    {
+      "name": "The same platform's foundation and wells, cut open below the sea: the jacket legs reaching the seabed in 75 m of water with mud mats, steel piles driven through each leg deep into the layered seabed, the well conductors going down from the platform and then bending away (deviated wells) through rock layers to the oil-bearing limestone reservoir with oil, gas and water in its pores, and the export pipeline lying on the seabed toward the shore",
+      "component": "ModelSeabed",
+      "kit": [
+        "remotion/src/three/daylight/offshorebed.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Mumbai_High_Field",
+        "https://en.wikipedia.org/wiki/Directional_drilling",
+        "https://commons.wikimedia.org/wiki/Category:Offshore_platforms"
+      ],
+      "parts": [
+        "jacket leg bases",
+        "mud mats",
+        "steel piles through the legs",
+        "pile grout collars",
+        "layered seabed cut face",
+        "well conductors",
+        "deviated well bores bending away",
+        "casing rings along the bores",
+        "reservoir rock layer",
+        "oil, gas and water in the rock pores",
+        "export pipeline on the seabed",
+        "sea water column above with light falling off with depth",
+        "marine growth on the legs"
+      ],
+      "score": 8,
+      "problems": [
+        "close-up 2: the fluids are still loose dots scattered round the bore, mostly orange-brown; no gas or water zone or contact shows at this size; draw them as fluid filling pores and vugs in the limestone, gas pale above, oil, water blue below",
+        "the export pipeline in its trench is still faint in the wide views (a thin line on the seabed); make it thicker with the grey concrete coat readable, leaving the jacket toward one side of the block",
+        "the topsides strip is a plain grey slab from above; add the helideck circle, modules and crane footprint so it matches ModelPlatform",
+        "the faults are hairlines; give each a small offset of the layers across it so it reads as a fault"
+      ]
+    }
+  ],
+  "rounds": 3
+}
