@@ -384,6 +384,45 @@ export const EmalsShuttle: React.FC<{ x: number; f?: number; hit?: number[]; lit
 // the flight deck's bow
 // =========================================================================================================================
 
+const deckMats = new Map<string, THREE.MeshStandardMaterial>();
+/** The flight deck's surface: non-skid with darker worn lanes, tyre streaks, panel seams and a grid of tie-down
+ * points, 16 m to a tile (the extruded deck's UVs are in metres). */
+function deckMat(day: boolean): THREE.MeshStandardMaterial {
+  const key = day ? "day" : "night";
+  const hit = deckMats.get(key);
+  if (hit) return hit;
+  const base: [number, number, number] = day ? [92, 96, 100] : [52, 56, 61];
+  const tex = canvasTex(`emals-deck-${key}`, 1024, 1024, (g) => {
+    g.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 26000; i++) {
+      const v = (random(`dk-v${i}`) - 0.5) * 36;
+      g.fillStyle = `rgba(${base[0] + v},${base[1] + v},${base[2] + v},0.55)`;
+      g.fillRect(random(`dk-x${i}`) * 1024, random(`dk-y${i}`) * 1024, 2 + random(`dk-s${i}`) * 3, 2 + random(`dk-t${i}`) * 3);
+    }
+    // worn, darker lanes and tyre streaks along x
+    for (let i = 0; i < 70; i++) {
+      const y = random(`dk-ly${i}`) * 1024, w = 6 + random(`dk-lw${i}`) * 30;
+      g.fillStyle = `rgba(18,20,24,${0.05 + random(`dk-la${i}`) * 0.12})`;
+      g.fillRect(random(`dk-lx${i}`) * 600 - 100, y, 300 + random(`dk-ll${i}`) * 700, w);
+    }
+    // panel seams every 4 m
+    g.strokeStyle = "rgba(20,22,26,0.55)"; g.lineWidth = 2;
+    for (let k = 0; k <= 4; k++) { g.beginPath(); g.moveTo(k * 256, 0); g.lineTo(k * 256, 1024); g.stroke(); g.beginPath(); g.moveTo(0, k * 256); g.lineTo(1024, k * 256); g.stroke(); }
+    // tie-down points every 2 m
+    for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) {
+      const x = 64 + a * 128, y = 64 + b * 128;
+      g.fillStyle = "rgba(14,15,18,0.85)"; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(150,156,162,0.6)"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 11, 0, Math.PI * 2); g.stroke();
+    }
+  });
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1 / 16, 1 / 16);
+  tex.anisotropy = 8;
+  const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.82, metalness: 0.15 });
+  deckMats.set(key, m);
+  return m;
+}
+
 function deckPlan(): [number, number][] {
   const { stern, bow, half } = EMALS;
   return [[stern, -half], [12, -half], [32, -26], [bow, -10], [bow, 12], [36, 25], [12, half], [stern, half]];
@@ -417,13 +456,15 @@ export type FordDeckProps = {
   /** the hull under the deck down to the sea at y = -hullD (its top stays clear of the troughs); false for none (a
    * cut-away scene draws its own) */
   hullD?: number; hull?: boolean;
+  /** the flight deck slab turns to faint glass 0..1 (a cut-away: what is under the deck shows through it) */
+  ghost?: number;
   /** extra things under the deck in the deck's frame */
   children?: React.ReactNode;
 };
 
 /** The flight deck's bow section in its own frame: deck top y = 0, the bow at +x, catapult tracks along x at each
  * track's z, each with its cover strip over the trough (`EmalsTrough` drawn under it unless `trough: false`). */
-export const FordDeck: React.FC<FordDeckProps> = ({ f = 0, tracks = [{ z: 0 }], day = false, island = true, islandX = -100, lights = 1, hullD = 18, hull: showHull = true, children }) => {
+export const FordDeck: React.FC<FordDeckProps> = ({ f = 0, tracks = [{ z: 0 }], day = false, island = true, islandX = -100, lights = 1, hullD = 18, hull: showHull = true, ghost = 0, children }) => {
   const C = EMALS.colors;
   const T = EMALS.deckT, SW = EMALS.strip;
   const zs = tracks.map((t) => t.z).join(",");
@@ -451,7 +492,8 @@ export const FordDeck: React.FC<FordDeckProps> = ({ f = 0, tracks = [{ z: 0 }], 
     g.translate(0, -hullD, 0);
     return g;
   }, [hullD]);
-  const deckM = paintedMetal(day ? C.deckDay : C.deck);
+  const gk = q(ghost, 10);
+  const deckM = gk > 0.05 ? glass(day ? "#dfe8ef" : "#9fb4c8", { opacity: 0.6 - 0.48 * gk }) : deckMat(day);
   const L = lights;
   const edge: V3[] = [];
   const plan = deckPlan();
@@ -463,7 +505,7 @@ export const FordDeck: React.FC<FordDeckProps> = ({ f = 0, tracks = [{ z: 0 }], 
   }
   return (
     <group>
-      <mesh geometry={geo} material={deckM} receiveShadow castShadow />
+      <mesh geometry={geo} material={deckM} receiveShadow castShadow={gk <= 0.05} />
       {showHull && <mesh geometry={hull} material={paintedMetal(C.hull)} receiveShadow />}
       {/* the gallery deck's dark side band between the flight deck and the hull */}
       {showHull && <mesh position={[(EMALS.stern + 30) / 2, -(T + EMALS.troughD + 0.4) / 2 - 0.2, -EMALS.half * 0.8 - 0.05]} material={paintedMetal("#2b3036")}><planeGeometry args={[EMALS.stern * -1 + 30, T + EMALS.troughD]} /></mesh>}
@@ -682,8 +724,8 @@ export const STEAM = {
   cylY: -1.05, cylZ: 0.48, cylR: 0.3,
   /** the receiver tank: centre and size */
   recX: -66, recY: -4.6, recR: 1.5, recL: 11,
-  /** the reactor compartment's centre */
-  reactor: [-70, -14.5, 0] as V3,
+  /** the reactor compartment's centre (under the receiver, so a tall shot holds deck, receiver and reactor) */
+  reactor: [-63, -13.5, 0] as V3,
 } as const;
 
 export type SteamCatProps = {
@@ -767,9 +809,9 @@ export const SteamCat: React.FC<SteamCatProps> = ({ piston = EMALS.x0, see = 0, 
 /** The reactor compartment deep in the hull (centre at `at`): a shielded room, the reactor pressure vessel with its
  * domed head and drive housings, a tall steam generator and the hot and cold legs between them, lit warm by `glow`
  * 0..1 (lamps and hot steel; no flames: a reactor plant makes steam without fire). */
-export const ReactorRoom: React.FC<{ at: V3; glowK?: number; f?: number; hit?: number[] }> = ({ at, glowK = 0, f = 0, hit }) => {
+export const ReactorRoom: React.FC<{ at: V3; glowK?: number; f?: number; hit?: number[]; dark?: boolean }> = ({ at, glowK = 0, f = 0, hit, dark = false }) => {
   const k = 1 + 0.02 * punch(f, hit);
-  const shield = mat("clay", "#8e8a80", { roughness: 0.95 });
+  const shield = mat("clay", dark ? "#45474c" : "#8e8a80", { roughness: 0.95 });
   const vessel = steel("#9aa2aa");
   const warm = q(glowK);
   return (
@@ -793,7 +835,7 @@ export const ReactorRoom: React.FC<{ at: V3; glowK?: number; f?: number; hit?: n
       <Rod3 a={[-0.8, -1.2, -0.4]} b={[1.4, -1.6, -0.4]} r={0.25} material={steel("#5b7a96")} />
       {/* lamps and the warm light of hot steel */}
       {[-3, 3].map((x) => <mesh key={x} position={[x, 3.0, -3.0]} material={glow("#ffe2b0", 0.5 + 0.5 * warm)}><boxGeometry args={[1.6, 0.12, 0.2]} /></mesh>)}
-      {warm > 0.02 && <pointLight position={[0, 1.5, 2]} intensity={60 * warm} distance={16} decay={1.6} color="#ffbf73" />}
+      {warm > 0.02 && <pointLight position={[0, 1.5, 2]} intensity={(dark ? 160 : 60) * warm} distance={16} decay={1.6} color="#ffbf73" />}
       {warm > 0.02 && <mesh position={[-1.8, -0.6, 0]} material={addGlow("#ffb36b", 0.18 * warm)}><capsuleGeometry args={[1.25, 2.4, 8, 24]} /></mesh>}
     </group>
   );
@@ -801,10 +843,10 @@ export const ReactorRoom: React.FC<{ at: V3; glowK?: number; f?: number; hit?: n
 
 /** A cut-away hull below an older carrier's deck (deck frame): side shell behind, deck levels, frames, from x0 to x1,
  * down to `depth`. Children ride inside. */
-export const HullCut: React.FC<{ x0: number; x1: number; depth?: number; z?: number; levels?: number[]; children?: React.ReactNode }> = ({ x0, x1, depth = 22, z = -6, levels = [-20], children }) => {
+export const HullCut: React.FC<{ x0: number; x1: number; depth?: number; z?: number; levels?: number[]; tone?: string; children?: React.ReactNode }> = ({ x0, x1, depth = 22, z = -6, levels = [-20], tone, children }) => {
   const L = x1 - x0, xc = (x0 + x1) / 2;
-  const wall = paintedMetal("#7d858c");
-  const deckM = paintedMetal("#8f969c");
+  const wall = paintedMetal(tone ?? "#7d858c");
+  const deckM = paintedMetal(tone ? "#3a4148" : "#8f969c");
   return (
     <group>
       <mesh position={[xc, -depth / 2 - 1, z]} material={wall} receiveShadow><planeGeometry args={[L, depth]} /></mesh>
