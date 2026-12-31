@@ -1,0 +1,985 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 62983,
+ "story": "why_houses_do_this",
+ "shape": "the-passenger",
+ "currency": "USD",
+ "style": {
+  "palette": "ocean",
+  "genre": "cinematic",
+  "key": "A",
+  "bpm": 94,
+  "look": {
+   "stage": "night",
+   "header": "chalk",
+   "holder": "phone",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "challenge",
+ "cta": "Do the icicles on your house hang over a warm room?",
+ "feed_id": "2027-01-01-ice-dam",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Degrees Fahrenheit the lower roof stays below while higher parts are above it",
+   "value": 32,
+   "unit": "count",
+   "as_of": "2022",
+   "source": "University of Minnesota Extension",
+   "url": "https://extension.umn.edu/som/node/7346",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "share": "And your grandma, who loves the icicles at her window, is watching her heat drip off the roof.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "harm",
+  "sec": 2.0,
+  "words": "No rain. Wet *wall*.",
+  "tag": "Ice dam",
+  "angle": "shock",
+  "references": [
+   {
+    "id": "XCysw4l1tE8",
+    "views": 1200,
+    "what": "a roof leaking with no rain, ice dam explained"
+   }
+  ],
+  "pattern": "the reference explains on a roof diagram; ours opens in the wet bedroom and rides one drop round the house"
+ },
+ "studied_skip": "the channel has no studied rules yet",
+ "narrator": "am_fenrir",
+ "beats": [
+  {
+   "id": "hook",
+   "scene": "directed",
+   "role": "hook",
+   "transition": "cut",
+   "say": "Water is running down this bedroom wall,",
+   "events": {
+    "running": {
+     "word": "running"
+    },
+    "wall": {
+     "word": "wall"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "a bright upstairs bedroom of a two-story house on a dry, sunny winter morning"
+    ],
+    "view": "lived",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "wall",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "running",
+      "what": "sun pours through the window onto the bed; a dark wet streak spreads down the wall from the ceiling corner",
+      "acts": true
+     },
+     {
+      "at": "wall",
+      "what": "a woman presses her hand to the wet paint and water runs over her fingers onto the sill, drips tapping onto the floorboards"
+     }
+    ],
+    "things": [
+     "bedroom wall",
+     "wet streak",
+     "window with sun and snow outside",
+     "woman",
+     "bed",
+     "sill"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall.",
+    "stage": "bedroom"
+   }
+  },
+  {
+   "id": "dry",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "and it hasn't rained all week.",
+   "events": {
+    "rained": {
+     "word": "rained"
+    },
+    "week": {
+     "word": "week"
+    },
+    "it": {
+     "word": "it"
+    }
+   },
+   "params": {
+    "component": "Dry",
+    "place": [
+     "a bright upstairs bedroom of a two-story house on a dry, sunny winter morning"
+    ],
+    "view": "lived",
+    "stage": "bedroom",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "week",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "it",
+      "what": "the woman turns from the wet wall toward the bright window"
+     },
+     {
+      "at": "rained",
+      "what": "past the woman, through the window, a dry blue sky over the snowy yard, drips off the icicles in the sun"
+     },
+     {
+      "at": "week",
+      "what": "the ceiling over the wet corner starts to turn clear like glass, the attic's shadow showing through, the streak still running",
+      "reveal": true
+     }
+    ],
+    "things": [
+     "bedroom wall",
+     "wet streak",
+     "window",
+     "icicles outside",
+     "woman",
+     "ceiling turning clear"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "attic",
+   "scene": "directed",
+   "role": "build",
+   "transition": "match",
+   "say": "Above the ceiling, it starts as this room's heat, climbing into the roof",
+   "events": {
+    "above": {
+     "word": "Above"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "climbs": {
+     "word": "climbing"
+    },
+    "roof": {
+     "word": "roof"
+    },
+    "ceiling": {
+     "word": "ceiling"
+    },
+    "starts": {
+     "word": "starts"
+    }
+   },
+   "params": {
+    "component": "Attic",
+    "place": [
+     "a bright upstairs bedroom of a two-story house on a dry, sunny winter morning"
+    ],
+    "view": "cut",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "roof",
+      "size": "wide"
+     }
+    ],
+    "moments": [
+     {
+      "at": "above",
+      "what": "the ceiling over the wet corner clears the rest of the way, showing the attic and the underside of the roof, the bedroom still below"
+     },
+     {
+      "at": "ceiling",
+      "what": "the clear ceiling shows the pink insulation over the room, the light fixture's box poking up"
+     },
+     {
+      "at": "starts",
+      "what": "the first warm glow rises off the insulation over the wet corner"
+     },
+     {
+      "at": "heat",
+      "what": "orange warmth glows up through the ceiling boards and the insulation"
+     },
+     {
+      "at": "climbs",
+      "what": "warm air leaks up round the ceiling light's gap in a shimmer"
+     },
+     {
+      "at": "roof",
+      "what": "the roof boards above blush orange where the warmth reaches them"
+     }
+    ],
+    "things": [
+     "clear ceiling",
+     "attic",
+     "insulation",
+     "ceiling light",
+     "roof boards",
+     "bedroom below",
+     "wet streak still running"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall.",
+    "stage": "bedroom"
+   }
+  },
+  {
+   "id": "melt",
+   "scene": "directed",
+   "role": "promise",
+   "transition": "match",
+   "say": "and melts the snow from underneath. To get back in, that melt must first freeze.",
+   "events": {
+    "melts": {
+     "word": "melts"
+    },
+    "snow": {
+     "word": "snow"
+    },
+    "underneath": {
+     "word": "underneath"
+    },
+    "freeze": {
+     "word": "freeze"
+    },
+    "back": {
+     "word": "back"
+    },
+    "first": {
+     "word": "first"
+    }
+   },
+   "params": {
+    "component": "Melt",
+    "place": [
+     "a bright upstairs bedroom of a two-story house on a dry, sunny winter morning"
+    ],
+    "view": "cut",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "underneath",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "melts",
+      "what": "the warm boards glow; the snow on the roof's outside starts to sag over them"
+     },
+     {
+      "at": "snow",
+      "what": "a thin bright blue layer of melt appears between the boards and the snow"
+     },
+     {
+      "at": "underneath",
+      "what": "close on the shingles: melt water beads under the snow while the snow on top stays white"
+     },
+     {
+      "at": "back",
+      "what": "a bead of melt slides back down toward the eave under the snow"
+     },
+     {
+      "at": "first",
+      "what": "at the cold edge the bead stops and turns white"
+     },
+     {
+      "at": "freeze",
+      "what": "the camera tips down the roof toward the icy eave, the thin melt sliding that way"
+     }
+    ],
+    "things": [
+     "roof boards",
+     "shingles",
+     "snow layer",
+     "melt water",
+     "attic",
+     "bedroom below"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall.",
+    "stage": "bedroom"
+   }
+  },
+  {
+   "id": "drop",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "So one drop runs down the roof, under the snow,",
+   "events": {
+    "drop": {
+     "word": "drop"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "under": {
+     "word": "under"
+    }
+   },
+   "params": {
+    "component": "Drop",
+    "place": [
+     "the snowy front of the house from the yard, bright blue sky"
+    ],
+    "view": "lived",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "under",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "drop",
+      "what": "one bright blue drop slides out of the snow on the upper roof"
+     },
+     {
+      "at": "runs",
+      "what": "it trickles down the shingles under the snow crust"
+     },
+     {
+      "at": "under",
+      "what": "the camera rides with it toward the eaves, icicles glinting ahead"
+     }
+    ],
+    "things": [
+     "house front",
+     "snowy roof",
+     "blue drop",
+     "icicles",
+     "yard snow",
+     "chimney"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "eave",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "to the overhang, past the warm walls, where it's below {fact1} degrees,",
+   "events": {
+    "overhang": {
+     "word": "overhang"
+    },
+    "walls": {
+     "word": "walls"
+    },
+    "degrees": {
+     "word": "degrees"
+    }
+   },
+   "params": {
+    "component": "Eave",
+    "place": [
+     "the roof's edge where it hangs past the outside wall, cut open"
+    ],
+    "view": "cut",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "degrees",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "overhang",
+      "what": "the drop reaches the overhang; the cut shows the warm wall below ends and the overhang sticks out over cold air"
+     },
+     {
+      "at": "walls",
+      "what": "the orange glow stops at the wall's top; the overhang's boards are frosty blue"
+     },
+     {
+      "at": "degrees",
+      "what": "a small outdoor thermometer hanging on the porch post below shows the figure"
+     }
+    ],
+    "things": [
+     "overhang",
+     "outside wall top",
+     "rafter tail",
+     "shingles",
+     "porch thermometer",
+     "blue drop"
+    ],
+    "fig": {
+     "freeze": "{fact1}"
+    },
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "dam",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "and freezes to the edge, then the next drop, into a ridge of ice.",
+   "events": {
+    "freezes": {
+     "word": "freezes"
+    },
+    "next": {
+     "word": "next"
+    },
+    "ridge": {
+     "word": "ridge"
+    }
+   },
+   "params": {
+    "component": "Dam",
+    "place": [
+     "the edge of the roof, close, ice building"
+    ],
+    "view": "part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "ridge",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "freezes",
+      "what": "the blue drop turns white and sticks to the shingle edge"
+     },
+     {
+      "at": "next",
+      "what": "another drop arrives and freezes on top of it"
+     },
+     {
+      "at": "ridge",
+      "what": "days pass in a flicker: the ice thickens into a hump along the edge with icicles hanging down"
+     }
+    ],
+    "things": [
+     "shingle edge",
+     "ice ridge",
+     "icicles",
+     "gutter",
+     "drops"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "pool",
+   "scene": "directed",
+   "role": "turn",
+   "transition": "match",
+   "say": "But the melt keeps coming and pools behind the ice. Where can it go? Up.",
+   "events": {
+    "melt": {
+     "word": "melt"
+    },
+    "pools": {
+     "word": "pools"
+    },
+    "up": {
+     "word": "Up"
+    },
+    "ice": {
+     "word": "ice"
+    },
+    "go": {
+     "word": "go"
+    }
+   },
+   "params": {
+    "component": "Pool",
+    "place": [
+     "the roof cut open above the ice ridge, sunlight on the snow"
+    ],
+    "view": "cut",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "up",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "melt",
+      "what": "more blue drops trickle down under the snow"
+     },
+     {
+      "at": "pools",
+      "what": "a blue pond of water fills up behind the ice ridge on the shingles"
+     },
+     {
+      "at": "ice",
+      "what": "the pond rises against the ice ridge's back wall"
+     },
+     {
+      "at": "go",
+      "what": "the pond's edge creeps up the roof under the snow"
+     },
+     {
+      "at": "up",
+      "what": "the pond presses against the ice and laps up under the shingle tabs"
+     }
+    ],
+    "things": [
+     "ice ridge",
+     "pooled melt",
+     "shingles",
+     "snow",
+     "roof boards"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "inside",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Shingles shed water running down, so it backs up under them, into the attic, down the wall.",
+   "events": {
+    "shingles": {
+     "word": "Shingles"
+    },
+    "under": {
+     "word": "under"
+    },
+    "attic": {
+     "word": "attic"
+    },
+    "wall": {
+     "word": "wall"
+    },
+    "shed": {
+     "word": "shed"
+    },
+    "running": {
+     "word": "running"
+    },
+    "backs": {
+     "word": "backs"
+    }
+   },
+   "params": {
+    "component": "Inside",
+    "place": [
+     "inside the outside wall of the bedroom, between the studs"
+    ],
+    "view": "part",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close"
+     },
+     {
+      "at": "wall",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "shingles",
+      "what": "close on the overlapping shingle tabs: the water creeps uphill under the lower edge of one tab"
+     },
+     {
+      "at": "shed",
+      "what": "close on the shingle tabs: one drop runs down across them and off"
+     },
+     {
+      "at": "running",
+      "what": "more drops run down the tabs, shed one over the next"
+     },
+     {
+      "at": "backs",
+      "what": "from below, the water creeps uphill under the lowest tab"
+     },
+     {
+      "at": "under",
+      "what": "water seeps under the shingles and darkens the roof board"
+     },
+     {
+      "at": "attic",
+      "what": "it drips off a nail onto the attic insulation, which goes dark"
+     },
+     {
+      "at": "wall",
+      "what": "a blue trickle runs down the back of the drywall between two studs"
+     }
+    ],
+    "things": [
+     "shingles",
+     "roof board",
+     "nail",
+     "attic insulation",
+     "studs",
+     "back of drywall"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "harm",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "Back in the bedroom, the paint bubbles, the ceiling sags, and the bed is dragged off the soaked wall.",
+   "events": {
+    "bedroom": {
+     "word": "bedroom"
+    },
+    "paint": {
+     "word": "paint"
+    },
+    "bed": {
+     "word": "bed"
+    },
+    "ceiling": {
+     "word": "ceiling"
+    },
+    "soaked": {
+     "word": "soaked"
+    }
+   },
+   "params": {
+    "component": "Harm",
+    "place": [
+     "the bedroom at noon, sun on the floor"
+    ],
+    "view": "lived",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "bed",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "bedroom",
+      "what": "water sheets down the whole wall under the window"
+     },
+     {
+      "at": "paint",
+      "what": "the paint swells into bubbles down the wall"
+     },
+     {
+      "at": "ceiling",
+      "what": "a seam of the ceiling sags into a wet belly and drips onto the floor"
+     },
+     {
+      "at": "bed",
+      "what": "a man drags the bed away from the wall and throws a towel down on the spreading puddle",
+      "harm": true
+     },
+     {
+      "at": "soaked",
+      "what": "the towel darkens as it soaks up the puddle"
+     }
+    ],
+    "things": [
+     "bedroom",
+     "wet wall",
+     "bubbled paint",
+     "sagging ceiling seam",
+     "man",
+     "bed",
+     "towel"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "payoff",
+   "scene": "directed",
+   "role": "payoff",
+   "transition": "cut",
+   "say": "So icicles hang over warm rooms, not the cold garage. They're the house's heat, getting out.",
+   "events": {
+    "icicles": {
+     "word": "icicles"
+    },
+    "cold": {
+     "word": "cold"
+    },
+    "heat": {
+     "word": "heat"
+    },
+    "out": {
+     "word": "out"
+    },
+    "warm": {
+     "word": "warm"
+    },
+    "garage": {
+     "word": "garage"
+    },
+    "getting": {
+     "word": "getting"
+    }
+   },
+   "params": {
+    "component": "Payoff",
+    "place": [
+     "a street of snowy houses in sunshine, some with icicles and some without"
+    ],
+    "view": "lived",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "garage",
+      "size": "close"
+     },
+     {
+      "at": "heat",
+      "size": "wide"
+     },
+     {
+      "at": "out",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "icicles",
+      "what": "along the street, two houses hang thick rows of icicles while their neighbors' eaves are bare"
+     },
+     {
+      "at": "warm",
+      "what": "the icicles over the houses' bedrooms drip and grow"
+     },
+     {
+      "at": "garage",
+      "what": "the camera stops on the garage's bare eave, its snow untouched"
+     },
+     {
+      "at": "cold",
+      "what": "next to it, the eave over the cold garage hangs bare, no icicles at all"
+     },
+     {
+      "at": "heat",
+      "what": "the icicled houses' roofs glow faint orange through the snow, the bare ones stay cold blue"
+     },
+     {
+      "at": "getting",
+      "what": "a puff of warm air shimmers off the icicled roof's snow"
+     },
+     {
+      "at": "out",
+      "what": "a drip falls from the longest icicle and splashes on the walk"
+     }
+    ],
+    "things": [
+     "street",
+     "houses",
+     "icicle rows",
+     "bare eaves",
+     "jogger",
+     "sidewalk"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "share",
+   "scene": "directed",
+   "role": "build",
+   "transition": "cut",
+   "say": "And your grandma, who loves the icicles at her window, is watching her heat drip off the roof.",
+   "events": {
+    "grandma": {
+     "word": "grandma"
+    },
+    "watching": {
+     "word": "watching"
+    },
+    "roof": {
+     "word": "roof"
+    },
+    "loves": {
+     "word": "loves"
+    },
+    "window": {
+     "word": "window"
+    },
+    "drip": {
+     "word": "drip"
+    }
+   },
+   "params": {
+    "component": "Share",
+    "place": [
+     "grandma's sunny kitchen window with icicles outside"
+    ],
+    "view": "lived",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium"
+     },
+     {
+      "at": "roof",
+      "size": "close"
+     }
+    ],
+    "moments": [
+     {
+      "at": "grandma",
+      "what": "a grandma at her kitchen window pours tea, smiling at the icicles"
+     },
+     {
+      "at": "loves",
+      "what": "grandma smiles up at the long icicles past the glass"
+     },
+     {
+      "at": "window",
+      "what": "a drip runs down the outside of the window glass"
+     },
+     {
+      "at": "watching",
+      "what": "she sets the cup down by the window as sunlight sparkles through the icicles hanging past the glass"
+     },
+     {
+      "at": "drip",
+      "what": "a drop swells on the longest icicle's tip"
+     },
+     {
+      "at": "roof",
+      "what": "close on an icicle's tip: a drip forms and falls"
+     }
+    ],
+    "things": [
+     "grandma",
+     "kitchen window",
+     "icicles",
+     "teapot",
+     "plant on the sill"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall."
+   }
+  },
+  {
+   "id": "loop",
+   "scene": "directed",
+   "role": "loop",
+   "transition": "cut",
+   "say": "And the next sunny day, water runs down the bedroom wall again.",
+   "events": {
+    "sunny": {
+     "word": "sunny"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "wall": {
+     "word": "wall"
+    }
+   },
+   "params": {
+    "component": "Loop",
+    "place": [
+     "a bright upstairs bedroom of a two-story house on a dry, sunny winter morning"
+    ],
+    "view": "lived",
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide"
+     },
+     {
+      "at": "wall",
+      "size": "medium"
+     }
+    ],
+    "moments": [
+     {
+      "at": "sunny",
+      "what": "the bedroom, dry and fresh, the sun coming through the window"
+     },
+     {
+      "at": "runs",
+      "what": "a new dark streak starts from the ceiling corner"
+     },
+     {
+      "at": "wall",
+      "what": "the camera settles on the wall as in the first frame"
+     }
+    ],
+    "things": [
+     "bedroom wall",
+     "window",
+     "bed",
+     "wet streak"
+    ],
+    "fig": {},
+    "ref": "UMN Extension 'Dealing with and preventing ice dams' (2022): higher portions of the roof's outside surface above 32 F while lower surfaces are below 32 F; primarily heat flowing from the house causes the nonuniform roof temperatures; heat travels to the roof surface three ways: conduction, convection, radiation; melt runs down to the colder eaves/overhang (past the heated walls) and freezes, building the dam; water backs up behind it, finds openings in the roof covering, flows into the attic, then into exterior walls or through the ceiling insulation. NWS Grand Rapids: water eventually damages ceilings, walls and contents. Typical US two-story wood-frame house, asphalt shingles on plywood/board sheathing, rafters, attic floor insulation, overhang (eave) projecting past the exterior wall.",
+    "stage": "bedroom"
+   }
+  }
+ ]
+}
