@@ -77,7 +77,7 @@ const Mirror: React.FC = () => {
     const front = Array.from({ length: 41 }, (_, i) => { const r = (i / 40) * (R - 0.035); return v(r, T / 2 - SAG * (1 - (r / (R - 0.035)) ** 2)); });
     const side = [v(R - 0.035, T / 2), v(R - 0.012, T / 2), v(R, T / 2 - 0.014), v(R, -T / 2 + 0.02), v(R - 0.02, -T / 2), v(0.001, -T / 2)];
     const lathe = (p: THREE.Vector2[]) => { const g = new THREE.LatheGeometry(p, 160); g.rotateX(Math.PI / 2); g.computeVertexNormals(); return g; };
-    const face = lathe(front.reverse()), p = face.attributes.position, col = new Float32Array(p.count * 3);
+    const face = lathe(front.reverse()), p = face.getAttribute("position"), col = new Float32Array(p.count * 3);
     // the bowl's own shading: its near-left wall falls into shade, the far-right wall catches the light
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i) / R, y = p.getY(i) / R, rr = Math.min(1, x * x + y * y), d = (-x * 0.8 + y * 0.6) / (Math.hypot(x, y) || 1);
@@ -185,7 +185,7 @@ export const Cleanroom: React.FC = () => (
     {/* what the mirror sees: a dim blue room with bright ceiling strips and a warm side panel */}
     <Environment resolution={1024} frames={1}>
       <color attach="background" args={["#5c7696"]} />
-      {[0.55, 1.5, 2.6].map((y, i) => <Lightformer key={y} form="rect" intensity={[0.55, 1.5, 0.65][i]} color={["#4a6488", "#ffffff", "#435d80"][i]} position={[0, y, 7]} scale={[12, [0.9, 0.22, 0.8][i], 1]} target={[0, y, 0]} />)}
+      {[0.55, 1.5, 2.6].map((y, i) => <Lightformer key={y} form="rect" intensity={[0.55, 1.5, 0.65][i]} color={["#4a6488", "#ffffff", "#435d80"][i]} position={[0, y, 7]} scale={[12, [0.9, 0.22, 0.8][i] ?? 1, 1]} target={[0, y, 0]} />)}
       <Lightformer form="ring" intensity={2.2} color="#e6f2ff" position={[-1.6, 2.1, 5]} scale={1.1} target={[-0.4, 1.1, 0]} />
       {[-4, 0, 4].map((x) => <Lightformer key={x} form="rect" intensity={3.2} position={[x, 4.2, 3]} scale={[1.4, 7, 1]} rotation-x={Math.PI / 2} />)}
       <Lightformer form="rect" intensity={2.6} position={[-4.5, 1.6, 3]} scale={[1.2, 5, 1]} target={[0, 1, 0]} />
@@ -206,7 +206,7 @@ const germany = () => {
   const t = atlas as unknown as Parameters<typeof feature>[0] & { objects: { countries: never } };
   const all = feature(t, t.objects.countries) as unknown as GeoJSON.FeatureCollection;
   const g = all.features.find((f) => String(f.id) === "276")!.geometry as GeoJSON.MultiPolygon;
-  const size = (p: GeoJSON.Position[][]) => { const x = p[0].map((c) => c[0]), y = p[0].map((c) => c[1]); return (Math.max(...x) - Math.min(...x)) * (Math.max(...y) - Math.min(...y)); };
+  const size = (p: GeoJSON.Position[][]) => { const ring = p[0] ?? []; const x = ring.map((c) => c[0] ?? 0), y = ring.map((c) => c[1] ?? 0); return (Math.max(...x) - Math.min(...x)) * (Math.max(...y) - Math.min(...y)); };
   return { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: g.coordinates.filter((p) => size(p) > 0.15) } } as GeoJSON.Feature<GeoJSON.MultiPolygon>;
 };
 
@@ -232,7 +232,7 @@ export const GermanyMirror: React.FC<{ box: [number, number, number, number]; sq
       <g transform={at(0)}>
         <path d={d} fill="url(#coat)" />
         <g clipPath="url(#de)">
-          {[[-30, 74, 0.75], [62, 20, 0.5], [320, 46, 0.45]].map(([off, w, o]) => (
+          {([[-30, 74, 0.75], [62, 20, 0.5], [320, 46, 0.45]] as const).map(([off, w, o]) => (
             <path key={off} d={`M${x0 + off + 190} ${y0 / squash - 40} h${w} L${x0 + off - 120 + w} ${y1 / squash + 40} h${-w} Z`} fill="#fff" opacity={o} filter="url(#soft)" />
           ))}
         </g>
