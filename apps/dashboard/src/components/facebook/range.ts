@@ -11,24 +11,24 @@ export type RangeDays = (typeof RANGES)[number];
 const DAY_MS = 86_400_000;
 const shift = (day: string, k: number) => new Date(Date.parse(`${day}T00:00:00Z`) + k * DAY_MS).toISOString().slice(0, 10);
 
-type Get = (d: FbPageDay) => number | null;
+type Get<D = FbPageDay> = (d: D) => number | null;
 export type Metric = { now: number | null; /** undefined: nothing to compare with */ prev: number | undefined };
-export type Window = { days: number; from: string; to: string; now: FbPageDay[]; prev: FbPageDay[] };
+export type Window<D = FbPageDay> = { days: number; from: string; to: string; now: D[]; prev: D[] };
 
 /** `days` days up to the newest one Facebook has given; null without any. */
-export function windowOf(history: FbPageDay[], days: number): Window | null {
+export function windowOf<D extends { day: string }>(history: D[], days: number): Window<D> | null {
   const to = history.at(-1)?.day;
   if (!to) return null;
   const from = shift(to, 1 - days), before = shift(from, -days);
   return { days, from, to, now: history.filter((d) => d.day >= from), prev: history.filter((d) => d.day >= before && d.day < from) };
 }
 
-const known = (rows: FbPageDay[], get: Get) => rows.flatMap((d) => { const v = get(d); return v === null ? [] : [v]; });
+const known = <D,>(rows: D[], get: Get<D>) => rows.flatMap((d) => { const v = get(d); return v === null ? [] : [v]; });
 const add = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 /** Every day of both stretches has the number. */
-const whole = (w: Window, get: Get) => known(w.now, get).length === w.days && known(w.prev, get).length === w.days;
+const whole = <D,>(w: Window<D>, get: Get<D>) => known(w.now, get).length === w.days && known(w.prev, get).length === w.days;
 
-export function totalOf(w: Window, get: Get): Metric {
+export function totalOf<D>(w: Window<D>, get: Get<D>): Metric {
   const now = known(w.now, get);
   return { now: now.length ? add(now) : null, prev: whole(w, get) ? add(known(w.prev, get)) : undefined };
 }
@@ -43,7 +43,7 @@ export function followerShare(w: Window): Metric {
   return { now: share(w.now), prev: whole(w, both) ? share(w.prev) ?? undefined : undefined };
 }
 
-export const netFollows: Get = (d) => (d.follows === null ? null : d.follows - (d.unfollows ?? 0));
+export const netFollows = (d: Pick<FbPageDay, "follows" | "unfollows">): number | null => (d.follows === null ? null : d.follows - (d.unfollows ?? 0));
 
 const pacific = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
 /** The day in Facebook's own calendar (US Pacific) that a moment falls on. */

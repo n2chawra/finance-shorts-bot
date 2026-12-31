@@ -1,6 +1,6 @@
 import { getChannel } from "./channels.sample";
 import { DEFAULT_CHANNEL } from "./channels";
-import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbAudience, type FbPageDay, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, summaryOf, type Facebook, type FacebookAll, type FbAudience, type FbPageDay, type FbPulse, type FbReelIn, type ReelJudge, type Social, type SocialItem } from "./facebook";
 
 const HOUR = 3_600_000;
 
@@ -122,4 +122,9 @@ export async function getFacebookAll(): Promise<FacebookAll> {
   ];
   const rows = await Promise.all(pages.map(async (p) => summaryOf(p.channel, p.channelName, await getFacebook(p.scale, p.page, p.channel))));
   return { pages: rows.sort((a, b) => (b.growth.plays ?? -1) - (a.growth.plays ?? -1) || (b.page?.followers ?? 0) - (a.page?.followers ?? 0)) };
+}
+
+export async function getFacebookPulse(): Promise<FbPulse | null> {
+  const d = await getFacebook();
+  return d.history.length ? { followers: d.page?.followers ?? null, days: d.history.map(({ day, views, follows, unfollows }) => ({ day, views, follows, unfollows })) } : null;
 }

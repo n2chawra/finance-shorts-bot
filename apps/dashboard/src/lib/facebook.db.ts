@@ -11,7 +11,7 @@ import { Prisma } from "@prisma/client";
 import { shortName } from "./categories";
 import { currentChannel } from "./channel-scope";
 import { docKey } from "./channel-scopes";
-import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, FbAudienceSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbReelIn, type FbViews, NO_VIEWS, type ReelJudge, type Social, type SocialItem } from "./facebook";
+import { buildFacebook, istDayOf, reelJudgeOf, SocialSlotsSchema, FbAudienceSchema, summaryOf, type Facebook, type FacebookAll, type FacebookOfChannel, type FbDaysIn, type FbPulse, type FbReelIn, type FbViews, NO_VIEWS, type ReelJudge, type Social, type SocialItem } from "./facebook";
 import { prismaAll as prisma } from "./prisma";
 
 const DAY_MS = 86_400_000;
@@ -211,4 +211,15 @@ async function facebookOf(channel: string, { lean = false, views }: { lean?: boo
     page: page && { name: page.name, link: page.link, times: page.times, followers: page.followers ?? days.followers.at(-1)?.followers ?? null },
     days, reels, storyNames, judge, history, views: ownViews, audience: FbAudienceSchema.safeParse(audience && { ...audience, at: audience.at.toISOString() }).data ?? null, social: { ...social, slots: SocialSlotsSchema.safeParse(page?.social).data ?? null },
   }, now);
+}
+
+/** Followers now and the last PULSE_DAYS days of views and follows (the Overview's cards); null for a channel without a Page. */
+const PULSE_DAYS = 60;
+export async function getFacebookPulse(): Promise<FbPulse | null> {
+  const channelId = await currentChannel();
+  const [page, days] = await Promise.all([
+    prisma.facebookPageStat.findFirst({ where: { channelId, followers: { not: null } }, orderBy: { at: "desc" }, select: { followers: true } }),
+    prisma.facebookPageDay.findMany({ where: { channelId, day: { gte: dayBack(PULSE_DAYS, Date.now()) } }, orderBy: { day: "asc" }, select: { day: true, views: true, follows: true, unfollows: true } }),
+  ]);
+  return page || days.length ? { followers: page?.followers ?? null, days } : null;
 }

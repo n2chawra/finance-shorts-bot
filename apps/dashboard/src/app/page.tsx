@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Tracker, type TrackerTone } from "@/components/charts";
+import { PagePulse } from "@/components/facebook/pulse";
 import { type Accent, Badge, Card, Empty, ErrorNote, IconTile, Loading, Meter, Num, PageHeader, Stagger, Stat, Thumb, type Tone, VideoLink } from "@/components/ui";
 import { animTone, fmtAnim, storyTone } from "@/lib/animation";
 import { fmtDateTime, fmtDayKey, fmtRelative, istDay } from "@/lib/format";
@@ -104,7 +105,9 @@ export default function OverviewPage() {
         <Badge tone={MODES[g.mode].tone} dot>{MODES[g.mode].label}</Badge>
       </PageHeader>
 
-      {/* only what the owner asked for (2026-12-25): made today, backlog, next upload, daily output, agents */}
+      <PagePulse />
+
+      {/* only what the owner asked for (2026-12-25, views and followers 2026-12-31): made today, backlog, next upload, daily output, agents */}
       <div data-testid="overview-stats" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {shortsOff ? (
           <Stat label="Made today" icon={Clapperboard} accent="sun" href="/videos" value={<span data-testid="shorts-off">Shorts off</span>}

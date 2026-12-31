@@ -202,6 +202,14 @@ export const FacebookSchema = FbSummarySchema.extend({
 });
 export type Facebook = z.infer<typeof FacebookSchema>;
 
+/** The Overview's views and followers cards (owner, 2026-12-31). Its own small request: the nav polls /api/overview on every page. */
+export const FbPulseSchema = z.object({
+  followers: n,
+  /** the Page's days, oldest first, enough for 28 whole days against the 28 before */
+  days: z.array(FbPageDaySchema.pick({ day: true, views: true, follows: true, unfollows: true })),
+});
+export type FbPulse = z.infer<typeof FbPulseSchema>;
+
 const TopReelSchema = FbReelSchema.pick({ id: true, title: true, url: true, plays: true, postedAt: true });
 export const FacebookAllSchema = z.object({
   pages: z.array(FbSummarySchema.extend({
