@@ -2,6 +2,8 @@
 
 One line per measured hit and flop, newest first (agents/research.md 0a). Facebook plays decide (Reel judge).
 
+- 2027-01-01 · flop · v-20261230-92 · 2026-12-27-water-tower · lacked: something going wrong in the house; frame 0 was a far-off tower and water moving slowly through miles of pipe, an everyday supply route with no impossible picture, so first_second was really no and the card's like_hits no was right (card: known, wondered, proof yes; cause opening, hold 10 s 45%, fb 1,120)
+- 2027-01-01 · flop · v-20261229-92 · 2026-12-26-pole-to-bulb · lacked: an odd thing in the room; the hook was a danger line about a can on a pole outside, wires carry nothing you can see move, and viewers left in 2.4 s on average (no card; cause opening, hold 10 s 28%, fb 216)
 - 2026-12-31 · flop · v-20261229-91 · 2026-12-28-wood-houses · lacked: something happening; a history question about building materials over a still wall frame, so first_second was really no and nothing in the house moved or went wrong; holds were fine (10 s 47%) but Facebook never pushed it (card: known yes, wondered yes, proof yes; first_second and like_hits wrong; cause story, fb 249)
 - 2026-12-30 · flop · v-20261227-91 · 2026-12-26-frozen-pipe · lacked: an odd picture in frame 0; the hook was a negation ("the ice is not what splits it") over a still copper pipe, so viewers left before the burst (no card; cause opening, hold 10 s 38%, fb 331)
 - 2026-12-30 · flop · v-20261227-92 · 2026-12-26-roots-in-sewer · lacked: surprise; "roots clog sewer pipes" is already known, so wondered was really knows already, and the roots barely move (no card; cause opening, hold 10 s 43%, fb 313)
