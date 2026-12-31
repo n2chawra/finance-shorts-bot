@@ -13,6 +13,20 @@
       "description": "SkyStage flight sky (four presets, clouds streaming past) for aircraft in the air.",
       "evidence": "owner 2026-12-30: every Reel of this Page needs a flight sky; DayStage's dome is brown ground below the horizon.",
       "metric": "qa_failures"
+    },
+    {
+      "id": "2026-12-31-planes-crew",
+      "area": "look",
+      "format": "short",
+      "status": "adopted",
+      "startedAt": "2026-12-31",
+      "templates": [
+        "short_story"
+      ],
+      "proposal": "planes-crew",
+      "description": "FlightCrew and DeckCrew (three/Crew.tsx): pilots and flight-deck crew at 1.8 m with readable calm faces, visor and mask, seated on stick and throttle, walking, climbing; deck crew in the seven jersey colours signalling, crouching, pointing, running, bracing.",
+      "evidence": "owner 2026-12-30 (proposal planes-crew, adopt high); QA on both Reels so far (v-20261230-101, -102) flagged crew drawn as grey clay mannequins with no readable eyes or mouth (rule 14).",
+      "guard": "qa_failures"
     }
   ]
 }
