@@ -1082,15 +1082,17 @@ const UnderWater: React.FC<{ cut: number }> = ({ cut }) => {
 };
 
 /** The sea round the platform: `t` seconds, `wave` 0..1 swell (calm to monsoon), `breakAt` the second a breaking crest
- * starts at x = −50 and runs through the frame, `cutSea` 0..1 cuts the water in front of z = MH.cutZ away. */
-export const OffshoreSea: React.FC<{ t: number; wave?: number; breakAt?: number; cutSea?: number; size?: number }> = ({ t, wave = 0.6, breakAt, cutSea = 0, size = 1100 }) => {
+ * starts at x = −50 and runs through the frame, `cutSea` 0..1 cuts the water in front of z = MH.cutZ away, `crest` the
+ * crest's height in metres (default from `wave`). */
+export const OffshoreSea: React.FC<{ t: number; wave?: number; breakAt?: number; cutSea?: number; size?: number; crest?: number }> = ({ t, wave = 0.6, breakAt, cutSea = 0, size = 1100, crest }) => {
   const W = WAVE(wave);
   const foamAt = useMemo((): [number, number, number][] => [4, 5, 6, 7, 0, 3].map((i) => { const p = legAt(i, 0); return [p[0], p[2], 2.2 + 1.6 * wave]; }), [wave]);
   const cut = clamp01(cutSea);
   cutPlane.constant = SEA_CUT_Z + (cut > 0.01 ? 0 : 5000);
   MARINE.uMarFog.value = 1;
   const cx = crestX(t, breakAt);
-  const crestH = 1.6 + 2.6 * wave;
+  // `crest` (metres) overrides the breaking crest's height (a monsoon storm wave), else it follows the swell
+  const crestH = crest ?? 1.6 + 2.6 * wave;
   const sea = { t, flow: W.flow, wave: W.amp, scale: W.scale, deep: "#22403d", shallow: "#52766a", foam: W.foam, murk: 0.28, foamAt };
   const half = size / 2;
   // spray off the legs: a small burst every few seconds on each, and a big one as the crest passes
