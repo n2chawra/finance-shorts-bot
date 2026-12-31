@@ -1,5 +1,5 @@
 {
-  "writtenAt": "2026-12-31T21:58:58.540707+00:00",
+  "writtenAt": "2026-12-31T22:14:07.895739+00:00",
   "phase": "explore",
   "bars": {
     "pass": 3000,
@@ -238,23 +238,13 @@
       "new": 2
     },
     "made": {
-      "proven": 4,
+      "proven": 5,
       "relative": 0,
       "new": 7
     },
-    "due": "proven"
+    "due": "relative"
   },
   "next": [
-    {
-      "feedId": "2027-01-01-frost-heave",
-      "title": "Why your porch steps and fence posts rise out of the ground every winter: ice grows under them and pushes up",
-      "kind": "under_the_house",
-      "kindName": "What is under the house and yard",
-      "lane": "proven",
-      "score": 9.56,
-      "review": 7.0,
-      "why": "0 of 3 passed 20,000 plays, 2 passed 3,000, usually 2,036; reviewer 7/10: Porch steps lifted off the walk by ice growing below is the pool's push from under the yard with a person tripping on it in frame 0; an inch of lift is smaller than a rising pool."
-    },
     {
       "feedId": "2026-12-29-clay-soil",
       "title": "Half of American homes sit on clay that swells: how wet soil lifts a whole house and drops it again",
@@ -304,6 +294,16 @@
       "score": 3.18,
       "review": 3.0,
       "why": "0 of 3 passed 20,000 plays, 0 passed 3,000, usually 390; reviewer 3/10: Follow-it is now 0 of 3 (water tower 1,120, pole 216, toilet 244): refrigerant looping through familiar coils is the same invisible-path diagram."
+    },
+    {
+      "feedId": "2026-12-26-night-creaks",
+      "title": "Why your house creaks and pops at night",
+      "kind": "why_houses_do_this",
+      "kindName": "Why your house does that",
+      "lane": "new",
+      "score": 3.32,
+      "review": 3.0,
+      "why": "0 of 2 passed 20,000 plays, 0 passed 3,000, usually 355; reviewer 3/10: Why-your-house is 0 of 2 (wood houses 252, frozen pipe 495): a still dark house with shrinking too small to see."
     }
   ],
   "changes": [
@@ -364,18 +364,6 @@
     "choice": 3,
     "open": [
       {
-        "feedId": "2027-01-01-frost-heave",
-        "title": "Why your porch steps and fence posts rise out of the ground every winter: ice grows under them and pushes up",
-        "kindName": "What is under the house and yard",
-        "lane": "proven",
-        "score": 7.0,
-        "why": "Porch steps lifted off the walk by ice growing below is the pool's push from under the yard with a person tripping on it in frame 0; an inch of lift is smaller than a rising pool.",
-        "day": "2027-01-01",
-        "relativeOf": null,
-        "place": 1,
-        "placeWithout": 6
-      },
-      {
         "feedId": "2026-12-29-clay-soil",
         "title": "Half of American homes sit on clay that swells: how wet soil lifts a whole house and drops it again",
         "kindName": "What is under the house and yard",
@@ -384,8 +372,8 @@
         "why": "The ground lifting a whole house is huge and impossible-looking, the buried upward push of the pool and sump pump, but the swell is slow and frame 0 is a dry lot, not a house moving.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 2,
-        "placeWithout": 9
+        "place": 1,
+        "placeWithout": 11
       },
       {
         "feedId": "2026-12-30-termites",
@@ -396,8 +384,8 @@
         "why": "Cut-open yard like the pool with a colony climbing a mud tube to the joists, creepy and visibly moving, but nothing huge rises; closer to the moving sump pump than to a breakout.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 3,
-        "placeWithout": 7
+        "place": 2,
+        "placeWithout": 9
       },
       {
         "feedId": "2026-12-30-radon",
@@ -408,8 +396,8 @@
         "why": "Ground pushing into the slab like the sump pump, but frame 0 is a calm finished basement and the gas is a faint glow, not water rising or a burst.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 4,
-        "placeWithout": 8
+        "place": 3,
+        "placeWithout": 10
       },
       {
         "feedId": "2026-12-26-air-conditioner",
@@ -420,7 +408,7 @@
         "why": "Follow-it is now 0 of 3 (water tower 1,120, pole 216, toilet 244): refrigerant looping through familiar coils is the same invisible-path diagram.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 5,
+        "place": 4,
         "placeWithout": 2
       },
       {
@@ -432,44 +420,8 @@
         "why": "Follow-it like the stuck water tower and toilet: a closed familiar tank swapping water, nothing huge or fast in frame 0.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 6,
+        "place": 5,
         "placeWithout": 1
-      },
-      {
-        "feedId": "2026-12-26-dry-basement",
-        "title": "What holds back the wet soil around your basement",
-        "kindName": "What is under the house and yard",
-        "lane": "proven",
-        "score": 4.0,
-        "why": "Proven kind, but a concrete wall holding back soil is static; unlike the sump pump nothing fills or rises in the first second.",
-        "day": "2027-01-01",
-        "relativeOf": null,
-        "place": 7,
-        "placeWithout": 3
-      },
-      {
-        "feedId": "2026-12-28-private-well",
-        "title": "Where the water comes from in a house with no city pipe: a well hundreds of feet down and a pump that never shows",
-        "kindName": "What is under the house and yard",
-        "lane": "proven",
-        "score": 4.0,
-        "why": "A deep shaft under the yard echoes the pool's cutaway, but frame 0 is a statistic and water creeping up a pipe, like the water tower that stuck at 1,120.",
-        "day": "2027-01-01",
-        "relativeOf": null,
-        "place": 8,
-        "placeWithout": 4
-      },
-      {
-        "feedId": "2026-12-29-geothermal-loop",
-        "title": "The pipe loop buried under some lawns that heats the house with the ground's own warmth in a snowstorm",
-        "kindName": "What is under the house and yard",
-        "lane": "proven",
-        "score": 4.0,
-        "why": "Snowy lawn cut open echoes the pool, but warmth in the ground is invisible, the same unseen-flow problem that sank pole-to-bulb at 216.",
-        "day": "2027-01-01",
-        "relativeOf": null,
-        "place": 9,
-        "placeWithout": 5
       },
       {
         "feedId": "2026-12-26-night-creaks",
@@ -480,8 +432,8 @@
         "why": "Why-your-house is 0 of 2 (wood houses 252, frozen pipe 495): a still dark house with shrinking too small to see.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 10,
-        "placeWithout": 11
+        "place": 6,
+        "placeWithout": 4
       },
       {
         "feedId": "2026-12-26-cold-draft",
@@ -492,8 +444,8 @@
         "why": "Same kind as the stuck wood houses and frozen pipe, and invisible slow air in frame 0 is even less to look at.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 11,
-        "placeWithout": 10
+        "place": 7,
+        "placeWithout": 3
       },
       {
         "feedId": "2026-12-31-sink-trap",
@@ -504,8 +456,44 @@
         "why": "A familiar U-bend with a still plug of water looks like the stuck toilet flush (244): strangers feel they know it and nothing big moves.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 12,
-        "placeWithout": 12
+        "place": 8,
+        "placeWithout": 5
+      },
+      {
+        "feedId": "2026-12-26-dry-basement",
+        "title": "What holds back the wet soil around your basement",
+        "kindName": "What is under the house and yard",
+        "lane": "proven",
+        "score": 4.0,
+        "why": "Proven kind, but a concrete wall holding back soil is static; unlike the sump pump nothing fills or rises in the first second.",
+        "day": "2027-01-01",
+        "relativeOf": null,
+        "place": 9,
+        "placeWithout": 6
+      },
+      {
+        "feedId": "2026-12-28-private-well",
+        "title": "Where the water comes from in a house with no city pipe: a well hundreds of feet down and a pump that never shows",
+        "kindName": "What is under the house and yard",
+        "lane": "proven",
+        "score": 4.0,
+        "why": "A deep shaft under the yard echoes the pool's cutaway, but frame 0 is a statistic and water creeping up a pipe, like the water tower that stuck at 1,120.",
+        "day": "2027-01-01",
+        "relativeOf": null,
+        "place": 10,
+        "placeWithout": 7
+      },
+      {
+        "feedId": "2026-12-29-geothermal-loop",
+        "title": "The pipe loop buried under some lawns that heats the house with the ground's own warmth in a snowstorm",
+        "kindName": "What is under the house and yard",
+        "lane": "proven",
+        "score": 4.0,
+        "why": "Snowy lawn cut open echoes the pool, but warmth in the ground is invisible, the same unseen-flow problem that sank pole-to-bulb at 216.",
+        "day": "2027-01-01",
+        "relativeOf": null,
+        "place": 11,
+        "placeWithout": 8
       },
       {
         "feedId": "2026-12-27-septic-tank",
@@ -543,10 +531,10 @@
         "day": "2027-01-01",
         "relativeOf": null,
         "was": null,
-        "title": "Why your porch steps and fence posts rise out of the ground every winter: ice grows under them and pushes up",
+        "title": "Why do porch steps rise out of the ground in winter?",
         "kind": "under_the_house",
         "kindName": "What is under the house and yard",
-        "videoId": null,
+        "videoId": "v-20270101-91",
         "postedAt": null,
         "plays": null,
         "verdict": null
