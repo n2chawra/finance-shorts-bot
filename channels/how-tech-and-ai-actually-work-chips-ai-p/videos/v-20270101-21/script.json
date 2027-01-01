@@ -1,0 +1,978 @@
+{
+  "template": "short_story",
+  "format": "short",
+  "seed": 52718,
+  "story": "machine_works",
+  "shape": "the-liftoff",
+  "currency": "USD",
+  "style": {
+    "palette": "ember",
+    "genre": "circuit",
+    "key": "D",
+    "bpm": 74,
+    "look": {
+      "stage": "desert",
+      "header": "strip",
+      "holder": "sign",
+      "entrance": "draw"
+    }
+  },
+  "arms": {
+    "length": "45-60",
+    "title": "figure_or_name",
+    "style": "shot",
+    "category": "28"
+  },
+  "hook_style": "myth",
+  "cta": "Tips up or tips down: which would you have trusted at Mach 3?",
+  "feed_id": "2027-01-01-xb70-wingtips-fold",
+  "flow": 1,
+  "facts": [
+    {
+      "label": "XB-70A prototypes built",
+      "value": 2,
+      "unit": "count",
+      "as_of": "2026-12-31",
+      "source": "NASA Armstrong",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/xb-70-valkyrie/",
+      "fixed": true
+    },
+    {
+      "label": "Planned cruise speed in Mach",
+      "value": 3,
+      "unit": "count",
+      "as_of": "2026-12-31",
+      "source": "NASA Armstrong",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/xb-70-valkyrie/",
+      "fixed": true
+    },
+    {
+      "label": "Planned operating altitude in feet",
+      "value": 70000,
+      "unit": "count",
+      "as_of": "2026-12-31",
+      "source": "NASA Armstrong",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/xb-70-valkyrie/",
+      "fixed": true
+    },
+    {
+      "label": "Jet engines that powered the aircraft",
+      "value": 6,
+      "unit": "count",
+      "as_of": "2026-12-31",
+      "source": "NASA Armstrong",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/xb-70-valkyrie/",
+      "fixed": true
+    },
+    {
+      "label": "Flights made by the first XB-70",
+      "value": 83,
+      "unit": "count",
+      "as_of": "2026-12-31",
+      "source": "NASA Armstrong",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/xb-70-valkyrie/",
+      "fixed": true
+    }
+  ],
+  "maths": [],
+  "share": "Anyone who's heard a sonic boom has heard the same kind of wave this bomber sat on.",
+  "thumbnail": {
+    "layout": "scene",
+    "at": "fins",
+    "words": "*WINGS* DOWN",
+    "tag": "VALKYRIE",
+    "figure": "",
+    "who": "none",
+    "angle": "secret",
+    "references": [
+      {
+        "id": "HbE1SfBFnP0",
+        "views": 103951,
+        "what": "the feed's demand Short: the bomber that folded its own wingtips down"
+      }
+    ],
+    "unique": "the white bomber over the desert with both outer wings bent straight down",
+    "pattern": "INSIDE: the machine mid-act, its odd part moving",
+    "sec": 1.2
+  },
+  "narrator": "am_michael",
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "directed",
+      "role": "hook",
+      "transition": "cut",
+      "say": "The Valkyrie bomber folded its own wings down, in flight,",
+      "events": {
+        "valkyrie": {
+          "word": "bomber"
+        },
+        "folded": {
+          "word": "folded"
+        },
+        "wings": {
+          "word": "wings"
+        },
+        "flight": {
+          "word": "flight"
+        }
+      },
+      "params": {
+        "component": "Hook",
+        "place": [
+          "close on the near wingtip of the white XB-70 high over the Mojave desert, the tip already swinging down on its hinge (the flash-forward)",
+          "the whole white bomber streaking over the desert, both outer wings tipping down"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "close",
+            "on": "tip"
+          },
+          {
+            "at": "valkyrie",
+            "size": "wide",
+            "on": "plane",
+            "move": "cut"
+          },
+          {
+            "at": "wings",
+            "size": "medium",
+            "on": "wing"
+          }
+        ],
+        "moments": [
+          {
+            "at": "valkyrie",
+            "what": "a flash cuts to the whole white bomber over the desert, its long neck and delta wing in the sun"
+          },
+          {
+            "at": "folded",
+            "what": "both outer wing panels start to swing down on their hinges"
+          },
+          {
+            "at": "wings",
+            "what": "the camera settles on the near wing as its tip keeps dropping"
+          },
+          {
+            "at": "flight",
+            "what": "the desert streaks faster below as the tip locks part way down"
+          }
+        ],
+        "things": [
+          "Valkyrie bomber",
+          "hinged outer wings",
+          "Mojave desert far below",
+          "contrail"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3."
+      }
+    },
+    {
+      "id": "hinge",
+      "scene": "directed",
+      "role": "promise",
+      "transition": "cut",
+      "say": "the outer part of each wing, swinging down on hinges as it closed on Mach {fact2}.",
+      "events": {
+        "outer": {
+          "word": "outer"
+        },
+        "swinging": {
+          "word": "swinging"
+        },
+        "hinges": {
+          "word": "hinges"
+        },
+        "closed": {
+          "word": "closed"
+        },
+        "mach": {
+          "word": "Mach"
+        }
+      },
+      "params": {
+        "component": "Hinge",
+        "place": [
+          "above the near wing at the hinge line, the cockpit's Mach meter glowing in the nose beyond"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "hinge"
+          },
+          {
+            "at": "hinges",
+            "size": "close",
+            "on": "hinge"
+          },
+          {
+            "at": "mach",
+            "size": "medium",
+            "on": "meter"
+          }
+        ],
+        "moments": [
+          {
+            "at": "outer",
+            "what": "the outer panel lights along its edge"
+          },
+          {
+            "at": "swinging",
+            "what": "it swings down further, steeply now"
+          },
+          {
+            "at": "hinges",
+            "what": "close on the hinge line: the joints turn, the panel pivoting"
+          },
+          {
+            "at": "closed",
+            "what": "the Mach meter in the cockpit climbs"
+          },
+          {
+            "at": "mach",
+            "what": "the needle reaches its figure as the tip points almost straight down"
+          }
+        ],
+        "things": [
+          "outer wing panel",
+          "hinge line",
+          "hydraulic hinge joints",
+          "cockpit Mach meter"
+        ],
+        "fig": {
+          "mach": "{fact2}"
+        },
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "The near outer wing swings down on its hinge line while the cockpit's Mach meter climbs to its figure."
+      }
+    },
+    {
+      "id": "area",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Folding them throws away wing, right when it needs every bit. So why did it fly better?",
+      "events": {
+        "folding": {
+          "word": "Folding"
+        },
+        "away": {
+          "word": "away"
+        },
+        "needs": {
+          "word": "needs"
+        },
+        "why": {
+          "word": "better"
+        },
+        "bit": {
+          "word": "bit"
+        },
+        "fly": {
+          "word": "fly"
+        }
+      },
+      "params": {
+        "component": "Area",
+        "place": [
+          "straight above the bomber looking down on its delta wing, the desert far below"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "top"
+          },
+          {
+            "at": "needs",
+            "size": "medium",
+            "on": "tip"
+          }
+        ],
+        "moments": [
+          {
+            "at": "folding",
+            "what": "from above, the folded tips vanish edge-on and the wing shrinks to a narrow dart"
+          },
+          {
+            "at": "away",
+            "what": "the missing panels flash as red outlines where the wing used to be"
+          },
+          {
+            "at": "needs",
+            "what": "the camera pushes toward a folded tip"
+          },
+          {
+            "at": "bit",
+            "what": "the narrowed bomber surges ahead over the desert, the red outlines trailing with it"
+          },
+          {
+            "at": "fly",
+            "what": "the dart banks gently and holds steady, flying better with less wing"
+          },
+          {
+            "at": "why",
+            "what": "a question mark lands on the empty red outline"
+          }
+        ],
+        "things": [
+          "delta wing from above",
+          "ghost outline of the lost panels",
+          "question mark",
+          "desert"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3."
+      }
+    },
+    {
+      "id": "fins",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Part of it: at that speed, tail fins lose their grip, so the bent tips became extra fins. But fins don't lift anything.",
+      "events": {
+        "second": {
+          "word": "Part"
+        },
+        "speed": {
+          "word": "speed"
+        },
+        "fins": {
+          "word": "fins"
+        },
+        "grip": {
+          "word": "grip"
+        },
+        "bent": {
+          "word": "bent"
+        },
+        "extra": {
+          "word": "extra"
+        },
+        "bigger": {
+          "word": "lift"
+        },
+        "but": {
+          "word": "But"
+        }
+      },
+      "params": {
+        "component": "Fins",
+        "place": [
+          "behind the bomber's tail, the two fins and six glowing nozzles, the drooped tips either side"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "tail"
+          },
+          {
+            "at": "grip",
+            "size": "close",
+            "on": "fin"
+          },
+          {
+            "at": "extra",
+            "size": "medium",
+            "on": "tail"
+          }
+        ],
+        "moments": [
+          {
+            "at": "second",
+            "what": "the drooped tips light blue"
+          },
+          {
+            "at": "speed",
+            "what": "the bomber's nose starts to wander side to side"
+          },
+          {
+            "at": "fins",
+            "what": "the two tail fins light amber"
+          },
+          {
+            "at": "grip",
+            "what": "a flicker of wobble in the fin: the nose swings wider"
+          },
+          {
+            "at": "bent",
+            "what": "the drooped tips glow beside the fins"
+          },
+          {
+            "at": "extra",
+            "what": "the wander stops: the bomber snaps straight and holds"
+          },
+          {
+            "at": "but",
+            "what": "the six nozzles flare as the bomber surges on, straight and steady"
+          },
+          {
+            "at": "bigger",
+            "what": "the camera tilts down toward the belly, where a faint glow waits under the wing"
+          }
+        ],
+        "things": [
+          "twin tail fins",
+          "drooped tips as fins",
+          "six nozzles",
+          "yaw wobble"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "Behind the tail the bomber's nose wanders side to side, the tail fins light but can't stop it, the drooped tips glow and the wander stops dead, then a faint glow wakes under the wing where the lift will come from."
+      }
+    },
+    {
+      "id": "intake",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "The lift was hiding under the belly, where its {fact4} engines breathe through one huge intake, split by a sharp wedge,",
+      "events": {
+        "start": {
+          "word": "hiding"
+        },
+        "belly": {
+          "word": "belly"
+        },
+        "engines": {
+          "word": "engines"
+        },
+        "breathe": {
+          "word": "breathe"
+        },
+        "intake": {
+          "word": "intake"
+        },
+        "wedge": {
+          "word": "wedge"
+        }
+      },
+      "params": {
+        "component": "Intake",
+        "place": [
+          "under the bomber's belly looking forward along the huge intake box toward its sharp splitter wedge"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "belly"
+          },
+          {
+            "at": "start",
+            "size": "medium",
+            "on": "belly"
+          },
+          {
+            "at": "engines",
+            "size": "medium",
+            "on": "nozzles"
+          },
+          {
+            "at": "wedge",
+            "size": "medium",
+            "on": "wedge"
+          }
+        ],
+        "moments": [
+          {
+            "at": "start",
+            "what": "the camera glides in under the belly, the air already streaming toward the intake"
+          },
+          {
+            "at": "engines",
+            "what": "six nozzles glow orange one after another at the back"
+          },
+          {
+            "at": "breathe",
+            "what": "air dots stream into the two intake mouths"
+          },
+          {
+            "at": "intake",
+            "what": "the intake box lights along its length"
+          },
+          {
+            "at": "wedge",
+            "what": "close on the sharp splitter wedge parting the air in two"
+          }
+        ],
+        "things": [
+          "intake box",
+          "splitter wedge",
+          "six engine nozzles",
+          "air dots"
+        ],
+        "fig": {
+          "engines": "{fact4}"
+        },
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "Air streams into the intake's two mouths either side of the wedge and the six nozzles glow at the back."
+      }
+    },
+    {
+      "id": "shock",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "and at full speed that wedge throws a shock wave back under the wing, a wall of squeezed air.",
+      "events": {
+        "speed": {
+          "word": "speed"
+        },
+        "throws": {
+          "word": "throws"
+        },
+        "shock": {
+          "word": "shock"
+        },
+        "back": {
+          "word": "back"
+        },
+        "wall": {
+          "word": "wall"
+        },
+        "squeezed": {
+          "word": "squeezed"
+        }
+      },
+      "params": {
+        "component": "Shock",
+        "place": [
+          "beside the bomber at wing level, the air made visible as dots streaming past"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "side"
+          },
+          {
+            "at": "shock",
+            "size": "close",
+            "on": "wedge"
+          },
+          {
+            "at": "wall",
+            "size": "medium",
+            "on": "under"
+          }
+        ],
+        "moments": [
+          {
+            "at": "speed",
+            "what": "the air dots speed up and stream past"
+          },
+          {
+            "at": "throws",
+            "what": "a pale cone of squeezed air snaps out from the wedge's tip"
+          },
+          {
+            "at": "shock",
+            "what": "its bright edge flares"
+          },
+          {
+            "at": "back",
+            "what": "the shock edge sweeps back under the wing"
+          },
+          {
+            "at": "squeezed",
+            "what": "the dots behind it bunch tight and turn amber"
+          }
+        ],
+        "things": [
+          "shock cone",
+          "air dots",
+          "splitter wedge",
+          "wing underside"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "A pale shock cone springs from the wedge's tip and runs back under the wing, and the air dots behind it bunch into amber."
+      }
+    },
+    {
+      "id": "spill",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Where does that air go? With flat wings, it just spills out the sides.",
+      "events": {
+        "go": {
+          "word": "go"
+        },
+        "flat": {
+          "word": "flat"
+        },
+        "spills": {
+          "word": "spills"
+        },
+        "sides": {
+          "word": "sides"
+        }
+      },
+      "params": {
+        "component": "Spill",
+        "place": [
+          "head-on in front of the bomber, the intake and the wing seen from the nose, tips flat"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "front"
+          },
+          {
+            "at": "spills",
+            "size": "wide",
+            "on": "front"
+          }
+        ],
+        "moments": [
+          {
+            "at": "go",
+            "what": "the camera swings round to face the bomber head-on, the amber air under the wing"
+          },
+          {
+            "at": "flat",
+            "what": "the tips swing back up level in a ghost replay"
+          },
+          {
+            "at": "spills",
+            "what": "the amber dots under the wing leak out past both flat tips"
+          },
+          {
+            "at": "sides",
+            "what": "they scatter away into the thin air on both sides"
+          }
+        ],
+        "things": [
+          "bomber head-on",
+          "flat wingtips",
+          "amber air dots leaking",
+          "shock edge"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "Seen head-on with the tips flat, the amber air under the wing leaks out past both tips and scatters.",
+        "studied": "failure-mode-demonstration"
+      }
+    },
+    {
+      "id": "trap",
+      "scene": "directed",
+      "role": "turn",
+      "transition": "match",
+      "say": "So the tips came down like walls, and the squeezed air stayed held under the wing,",
+      "events": {
+        "tips": {
+          "word": "tips"
+        },
+        "down": {
+          "word": "down"
+        },
+        "walls": {
+          "word": "walls"
+        },
+        "trapped": {
+          "word": "held"
+        },
+        "wing": {
+          "word": "wing"
+        },
+        "squeezed": {
+          "word": "squeezed"
+        }
+      },
+      "params": {
+        "component": "Trap",
+        "place": [
+          "the same head-on view, the tips now down, the air held between them"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "wide",
+            "on": "front"
+          },
+          {
+            "at": "walls",
+            "size": "medium",
+            "on": "front"
+          },
+          {
+            "at": "trapped",
+            "size": "close",
+            "on": "under"
+          }
+        ],
+        "moments": [
+          {
+            "at": "tips",
+            "what": "both tips swing down hard"
+          },
+          {
+            "at": "down",
+            "what": "they lock steeply down"
+          },
+          {
+            "at": "walls",
+            "what": "their inner faces light blue like two walls"
+          },
+          {
+            "at": "squeezed",
+            "what": "the shock's edge under the wing flares bright as the amber air bunches tighter against it"
+          },
+          {
+            "at": "trapped",
+            "what": "the amber dots pile up between the walls and stop leaking"
+          },
+          {
+            "at": "wing",
+            "what": "a thick arrow pushes up under the wing"
+          }
+        ],
+        "things": [
+          "drooped tips",
+          "amber air held under the wing",
+          "lift arrow"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "The tips swing down into two walls and the amber air piles up between them, pushing up under the wing."
+      }
+    },
+    {
+      "id": "ride",
+      "scene": "directed",
+      "role": "payoff",
+      "transition": "cut",
+      "say": "pushing it up. At {fact3} feet, the bomber was riding the same shock wave that drags every other supersonic jet back.",
+      "events": {
+        "pushing": {
+          "word": "pushing"
+        },
+        "at": {
+          "word": "At"
+        },
+        "feet": {
+          "word": "feet"
+        },
+        "bomber": {
+          "word": "bomber"
+        },
+        "riding": {
+          "word": "riding"
+        },
+        "wave": {
+          "word": "wave"
+        },
+        "drags": {
+          "word": "drags"
+        },
+        "jet": {
+          "word": "jet"
+        }
+      },
+      "params": {
+        "component": "Ride",
+        "place": [
+          "beside the bomber at speed, the shock wave drawn under it like a glowing ramp"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "side"
+          },
+          {
+            "at": "riding",
+            "size": "wide",
+            "on": "whole"
+          }
+        ],
+        "moments": [
+          {
+            "at": "pushing",
+            "what": "the whole bomber lifts on the amber cushion"
+          },
+          {
+            "at": "at",
+            "what": "an altimeter swings up beside the nose, its needle starting to wind"
+          },
+          {
+            "at": "feet",
+            "what": "an altimeter on the nose reads its figure"
+          },
+          {
+            "at": "bomber",
+            "what": "the shock wave glows as a ramp under the belly and wing"
+          },
+          {
+            "at": "riding",
+            "what": "the camera pulls out: the white jet sitting on the glowing wave like a surfer"
+          },
+          {
+            "at": "wave",
+            "what": "the wave's edge ripples as the bomber rides it"
+          },
+          {
+            "at": "drags",
+            "what": "beside it a ghost of an ordinary fighter appears, its own shock trailing red behind it like a brake"
+          },
+          {
+            "at": "jet",
+            "what": "the ghost fighter falls back, held by its red shock, while the white bomber rides on"
+          }
+        ],
+        "things": [
+          "Valkyrie side view",
+          "glowing shock ramp",
+          "amber cushion",
+          "altimeter",
+          "desert far below",
+          "ghost fighter with a red trailing shock"
+        ],
+        "fig": {
+          "alt": "{fact3}"
+        },
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "The bomber lifts on the amber cushion and the shock glows under it like a ramp it is surfing."
+      }
+    },
+    {
+      "id": "share",
+      "scene": "directed",
+      "role": "build",
+      "transition": "cut",
+      "say": "Anyone who's heard a sonic boom has heard the same kind of wave this bomber sat on.",
+      "events": {
+        "friend": {
+          "word": "Anyone"
+        },
+        "heard": {
+          "word": "heard"
+        },
+        "boom": {
+          "word": "boom"
+        },
+        "wave": {
+          "word": "wave"
+        },
+        "bomber": {
+          "word": "bomber"
+        }
+      },
+      "params": {
+        "component": "Share",
+        "place": [
+          "a backyard under a clear sky, a kid looking up as a jet's boom rattles the windows behind him, then the white Valkyrie riding its glowing shock wave high above"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "yard"
+          },
+          {
+            "at": "boom",
+            "size": "close",
+            "on": "window"
+          },
+          {
+            "at": "bomber",
+            "size": "wide",
+            "on": "sky"
+          }
+        ],
+        "moments": [
+          {
+            "at": "friend",
+            "what": "a kid in the yard stops and looks up"
+          },
+          {
+            "at": "heard",
+            "what": "a faint cone line sweeps across the sky toward him"
+          },
+          {
+            "at": "boom",
+            "what": "the window panes behind him shake as the cone line hits the ground"
+          },
+          {
+            "at": "wave",
+            "what": "the cone line glows amber and stretches up into the sky"
+          },
+          {
+            "at": "bomber",
+            "what": "high above, the white bomber sits on the same glowing wave, tips down"
+          }
+        ],
+        "things": [
+          "backyard",
+          "kid looking up",
+          "house windows",
+          "sonic boom cone",
+          "Valkyrie bomber"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3.",
+        "shows": "A kid in a backyard looks up as a cone line sweeps down from a jet overhead and rattles the windows, then the white bomber rides that same glowing wave high above."
+      }
+    },
+    {
+      "id": "loop",
+      "scene": "directed",
+      "role": "loop",
+      "transition": "cut",
+      "say": "That's why, at full speed,",
+      "events": {
+        "why": {
+          "word": "why"
+        },
+        "speed": {
+          "word": "speed"
+        }
+      },
+      "params": {
+        "component": "Loop",
+        "place": [
+          "back over the Mojave desert, the white bomber streaking, matching the first frame"
+        ],
+        "camera": [
+          {
+            "sec": 0,
+            "size": "medium",
+            "on": "plane"
+          },
+          {
+            "at": "speed",
+            "size": "close",
+            "on": "tip"
+          }
+        ],
+        "moments": [
+          {
+            "at": "why",
+            "what": "the bomber streaks over the desert, tips level"
+          },
+          {
+            "at": "speed",
+            "what": "close on the near wingtip as it starts to swing down, matching the first frame"
+          }
+        ],
+        "things": [
+          "Valkyrie bomber",
+          "Mojave desert",
+          "near wingtip"
+        ],
+        "fig": {},
+        "ref": "NASA Armstrong XB-70 Valkyrie fact sheet: two XB-70A prototypes, six jet engines, planned Mach 3 cruise at 70,000 ft; the outer wing panels could be lowered in flight to improve stability at high speed and to trap the shock wave from the intake for compression lift. Layout: a long slender fuselage with canards behind the cockpit, a large cranked delta wing set high, a wide two-duct intake box under the wing with a sharp splitter wedge at its front, six engine nozzles side by side at the back between twin vertical fins; the outer wing panels hinged along a line parallel to the fuselage and lowered by hydraulic motors, part way for low supersonic flight and steeply near Mach 3."
+      }
+    }
+  ]
+}
