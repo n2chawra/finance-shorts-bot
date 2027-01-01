@@ -1,17 +1,17 @@
 {
-  "writtenAt": "2026-12-31T21:01:48.350988+00:00",
+  "writtenAt": "2027-01-01T07:05:38.945382+00:00",
   "phase": "explore",
   "bars": {
     "pass": 3000,
     "tookOff": 20000
   },
-  "judged": 1,
+  "judged": 2,
   "passed": 0,
   "tookOff": 0,
-  "typical": 300,
+  "typical": 259,
   "hitRate": 0.0,
   "week": {
-    "judged": 1,
+    "judged": 2,
     "passed": 0,
     "tookOff": 0
   },
@@ -22,17 +22,34 @@
   },
   "reels": [
     {
+      "id": "v-20261231-102",
+      "title": "Air Canada's jet ran out of fuel and came down sideways",
+      "feedId": "2026-12-30-gimli-glider-767-flew-sideways",
+      "kind": "airliner_secret",
+      "kindName": "The airliner you've flown on",
+      "postedAt": "2027-01-01T02:31:45.061Z",
+      "plays": 132,
+      "avgWatchSec": 11.3,
+      "hold3": 0.974,
+      "hold10": 0.574,
+      "endHold": 0.063,
+      "verdict": "waiting",
+      "stage": null,
+      "cause": null,
+      "predicted": "hit"
+    },
+    {
       "id": "v-20261231-101",
       "title": "Too low for a parachute, this Thunderbirds pilot ejected",
       "feedId": "2026-12-30-thunderbird-ejection-seat",
       "kind": "escape_rescue",
       "kindName": "Someone gets out alive",
       "postedAt": "2026-12-31T17:46:39.207Z",
-      "plays": 0,
-      "avgWatchSec": 0.0,
-      "hold3": null,
-      "hold10": null,
-      "endHold": null,
+      "plays": 385,
+      "avgWatchSec": 13.1,
+      "hold3": 0.971,
+      "hold10": 0.533,
+      "endHold": 0.068,
       "verdict": "waiting",
       "stage": null,
       "cause": null,
@@ -45,13 +62,13 @@
       "kind": "helicopter",
       "kindName": "Helicopter trick",
       "postedAt": "2026-12-31T01:46:36.297Z",
-      "plays": 211,
-      "avgWatchSec": 12.3,
+      "plays": 217,
+      "avgWatchSec": 12.4,
       "hold3": 0.975,
-      "hold10": 0.596,
-      "endHold": 0.085,
-      "verdict": "waiting",
-      "stage": null,
+      "hold10": 0.594,
+      "endHold": 0.093,
+      "verdict": "stuck",
+      "stage": "24h",
       "cause": null,
       "predicted": "hit"
     },
@@ -62,11 +79,11 @@
       "kind": "spy_plane",
       "kindName": "Spy plane oddity",
       "postedAt": "2026-12-30T18:31:48.425Z",
-      "plays": 300,
-      "avgWatchSec": 10.1,
-      "hold3": 0.951,
-      "hold10": 0.537,
-      "endHold": 0.05,
+      "plays": 308,
+      "avgWatchSec": 10.2,
+      "hold3": 0.952,
+      "hold10": 0.543,
+      "endHold": 0.056,
       "verdict": "stuck",
       "stage": "24h",
       "cause": null,
@@ -81,10 +98,22 @@
       "judged": 1,
       "passed": 0,
       "tookOff": 0,
-      "typical": 300,
-      "best": 300,
+      "typical": 308,
+      "best": 308,
       "restUntil": null,
-      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 300"
+      "why": "0 of 1 passed 20,000 plays, 0 passed 3,000, usually 308"
+    },
+    {
+      "id": "helicopter",
+      "name": "Helicopter trick",
+      "status": "new",
+      "judged": 1,
+      "passed": 0,
+      "tookOff": 0,
+      "typical": 217,
+      "best": 217,
+      "restUntil": null,
+      "why": "no judged Reel yet"
     },
     {
       "id": "fighter_move",
@@ -137,18 +166,6 @@
     {
       "id": "experimental",
       "name": "The plane that shouldn't exist",
-      "status": "new",
-      "judged": 0,
-      "passed": 0,
-      "tookOff": 0,
-      "typical": 0,
-      "best": null,
-      "restUntil": null,
-      "why": "no judged Reel yet"
-    },
-    {
-      "id": "helicopter",
-      "name": "Helicopter trick",
       "status": "new",
       "judged": 0,
       "passed": 0,
@@ -282,7 +299,7 @@
     }
   ],
   "predictions": {
-    "measured": 1,
+    "measured": 2,
     "right": 0
   },
   "reviewer": {
@@ -418,7 +435,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 11,
-        "placeWithout": 20
+        "placeWithout": 17
       },
       {
         "feedId": "2026-12-30-fulton-skyhook",
@@ -430,7 +447,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 12,
-        "placeWithout": 16
+        "placeWithout": 15
       },
       {
         "feedId": "2026-12-30-747-brakes-glow-rejected-takeoff",
@@ -442,7 +459,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 13,
-        "placeWithout": 17
+        "placeWithout": 16
       },
       {
         "feedId": "2027-01-01-f111-ejects-whole-cockpit",
@@ -454,31 +471,7 @@
         "day": "2027-01-01",
         "relativeOf": null,
         "place": 14,
-        "placeWithout": 23
-      },
-      {
-        "feedId": "2026-12-30-chinook-two-rotors-overlap",
-        "title": "Why the Chinook's two giant rotors overlap and never hit each other",
-        "kindName": "Helicopter trick",
-        "lane": "new",
-        "score": 5.0,
-        "why": "Overlapping rotors from above are a near-miss puzzle, but the motion repeats and reads as a mechanism.",
-        "day": "2026-12-31",
-        "relativeOf": null,
-        "place": 15,
-        "placeWithout": 15
-      },
-      {
-        "feedId": "2026-12-31-v22-osprey-tilts-and-folds",
-        "title": "The V-22 Osprey takes off as a helicopter, tilts its rotors forward into a plane, and folds itself from 84 feet wide to 18 to fit a ship",
-        "kindName": "Helicopter trick",
-        "lane": "new",
-        "score": 6.0,
-        "why": "A helicopter turning into a plane and folding into a box is a clear transformation, but frame 0 is an ordinary lift-off.",
-        "day": "2026-12-31",
-        "relativeOf": null,
-        "place": 16,
-        "placeWithout": 19
+        "placeWithout": 20
       },
       {
         "feedId": "2026-12-30-787-wings-bend-25-feet",
@@ -489,19 +482,7 @@
         "why": "Airliner wings hauled into a U hits every nervous flyer, but a test rig in frame 0 is static.",
         "day": "2026-12-31",
         "relativeOf": null,
-        "place": 17,
-        "placeWithout": 21
-      },
-      {
-        "feedId": "2026-12-30-skycrane-helicopter-missing-body",
-        "title": "Why the Skycrane helicopter has no body, and how it drinks 2,650 gallons through a hose",
-        "kindName": "Helicopter trick",
-        "lane": "new",
-        "score": 5.0,
-        "why": "A helicopter with no body looks odd, but a hover over a pond is calm in the first second.",
-        "day": "2026-12-31",
-        "relativeOf": null,
-        "place": 18,
+        "place": 15,
         "placeWithout": 18
       },
       {
@@ -513,8 +494,44 @@
         "why": "The car racing under a landing jet still moves, but its kind is now testing after the SR-71 Reel stuck at 300 and the oddity is a procedure, not danger.",
         "day": "2027-01-01",
         "relativeOf": null,
-        "place": 19,
+        "place": 16,
+        "placeWithout": 22
+      },
+      {
+        "feedId": "2026-12-30-chinook-two-rotors-overlap",
+        "title": "Why the Chinook's two giant rotors overlap and never hit each other",
+        "kindName": "Helicopter trick",
+        "lane": "new",
+        "score": 5.0,
+        "why": "Overlapping rotors from above are a near-miss puzzle, but the motion repeats and reads as a mechanism.",
+        "day": "2026-12-31",
+        "relativeOf": null,
+        "place": 17,
+        "placeWithout": 21
+      },
+      {
+        "feedId": "2026-12-31-v22-osprey-tilts-and-folds",
+        "title": "The V-22 Osprey takes off as a helicopter, tilts its rotors forward into a plane, and folds itself from 84 feet wide to 18 to fit a ship",
+        "kindName": "Helicopter trick",
+        "lane": "new",
+        "score": 6.0,
+        "why": "A helicopter turning into a plane and folding into a box is a clear transformation, but frame 0 is an ordinary lift-off.",
+        "day": "2026-12-31",
+        "relativeOf": null,
+        "place": 18,
         "placeWithout": 24
+      },
+      {
+        "feedId": "2026-12-30-skycrane-helicopter-missing-body",
+        "title": "Why the Skycrane helicopter has no body, and how it drinks 2,650 gallons through a hose",
+        "kindName": "Helicopter trick",
+        "lane": "new",
+        "score": 5.0,
+        "why": "A helicopter with no body looks odd, but a hover over a pond is calm in the first second.",
+        "day": "2026-12-31",
+        "relativeOf": null,
+        "place": 19,
+        "placeWithout": 23
       },
       {
         "feedId": "2026-12-30-corsair-bent-wings",
@@ -574,7 +591,7 @@
         "day": "2026-12-31",
         "relativeOf": null,
         "place": 24,
-        "placeWithout": 22
+        "placeWithout": 19
       }
     ],
     "log": [
@@ -698,7 +715,7 @@
         "kindName": "Someone gets out alive",
         "videoId": "v-20261231-101",
         "postedAt": "2026-12-31T17:46:39.207Z",
-        "plays": 0,
+        "plays": 385,
         "verdict": "waiting"
       },
       {
@@ -758,8 +775,8 @@
         "kindName": "Helicopter trick",
         "videoId": "v-20261230-102",
         "postedAt": "2026-12-31T01:46:36.297Z",
-        "plays": 211,
-        "verdict": "waiting"
+        "plays": 217,
+        "verdict": "stuck"
       },
       {
         "feedId": "2026-12-30-gimli-glider-767-flew-sideways",
@@ -772,9 +789,9 @@
         "kind": "airliner_secret",
         "kindName": "The airliner you've flown on",
         "videoId": "v-20261231-102",
-        "postedAt": null,
-        "plays": null,
-        "verdict": null
+        "postedAt": "2027-01-01T02:31:45.061Z",
+        "plays": 132,
+        "verdict": "waiting"
       },
       {
         "feedId": "2026-12-30-fulton-skyhook",
