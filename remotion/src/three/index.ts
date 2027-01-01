@@ -71,6 +71,7 @@ export * from "./Atmos";
 export * from "./SensorShift";
 export * from "./Litho";
 export * from "./Blackbird";
+export * from "./Valkyrie";
 export * from "./Chinook";
 export * from "./Dslr";
 export * from "./Unified";

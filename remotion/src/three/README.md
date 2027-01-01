@@ -914,3 +914,12 @@ Aim for a Blender-render look: no surface is perfectly even and no edge is razor
   or `useBevelExtrude(key, make, depth)`. Keep plain boxes for instanced crowds (sleepers, bricks):
   a bevelled box has ~16× the vertices.
 - All of it fades with `fadeTree` (materials are cloned per mesh; maps are shared).
+8x3. **Valkyrie** — `Valkyrie.tsx` (2027-01-01, for v-20270101-21): `Valkyrie` (an XB-70-shaped six-engine bomber, nose toward +x, the wing's
+   upper surface on y = 0, +z the right wing, units ~4 m: lathed needle fuselage with canopy, pitot and canards, cranked delta wing with
+   panel lines and elevons, outer panels on x-parallel hinge lines `droop` 0 level → 1 down 65 deg (`droopL`/`droopR`), hinge joints
+   `hingeLit`, `tipLit`, `wallLit` lights their inner faces as walls, `lost` a red outline of the level panels; the two-duct intake box
+   `intakeLit` with the splitter wedge `wedgeLit`, six nozzles `burn`/`burnN`, twin fins `finLit`, `shock` a half cone from the wedge's
+   tip back under the wing with `shockFlare`, `lift` arrow, `trail`, `ghost`), `ShockAir` (round air dots streaming back in the plane's
+   frame: `squeeze` bunches them amber behind the shock, `leak` spills them past flat tips, `trap` holds them between lowered ones,
+   `thin`), `MachMeter3D` (a dial, needle on `k`), `VAL`, `valPoint(name, droop)`. From NASA Armstrong's XB-70 fact sheet.
+   Illustrations, not to scale.
