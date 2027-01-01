@@ -106,6 +106,8 @@ export type ValkyrieProps = {
   tipLit?: number; wallLit?: number;
   /** a red outline where the level panels would be (seen from above: the wing it gave up), 0..1 */
   lost?: number;
+  /** how solid the red fill of `lost` is (0 the faint default, 1 a strong red you can read on a phone) */
+  lostFill?: number;
   /** the shock cone from the splitter wedge (0..1 grows it back under the wing), its edge flare 0..1 */
   shock?: number; shockFlare?: number;
   /** the intake box lit along its length, the wedge lit, the six nozzles glowing (`burnN` how many, 0..6) */
@@ -116,6 +118,9 @@ export type ValkyrieProps = {
   lift?: number;
   /** 0 solid skin, 1 see-through (x-ray) */
   ghost?: number;
+  /** the shock drawn to read on a bright day sky (0..1): a tinted cyan sheet with a bright rim at its back edge and a
+   *  glowing lower edge line, instead of the additive x-ray that vanishes against a pale sky */
+  shockGlow?: number;
   /** a white contrail behind each nozzle row (0..1) */
   trail?: number;
 };
@@ -123,7 +128,7 @@ export type ValkyrieProps = {
 /** The bomber. */
 export const Valkyrie: React.FC<ValkyrieProps> = ({
   f = 0, hit, droop = 0, droopL, droopR, tipLit = 0, wallLit = 0, lost = 0, shock = 0, shockFlare = 0, intakeLit = 0, wedgeLit = 0,
-  burn = 0.6, burnN = 6, finLit = 0, hingeLit = 0, lift = 0, ghost = 0, trail = 0,
+  burn = 0.6, burnN = 6, finLit = 0, hingeLit = 0, lift = 0, ghost = 0, trail = 0, shockGlow = 0, lostFill = 0,
 }) => {
   const k = 1 + 0.02 * punch(f, hit);
   const inner = useMemo(() => new THREE.ExtrudeGeometry(innerWing(), { depth: 0.08, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), []);
@@ -189,11 +194,16 @@ export const Valkyrie: React.FC<ValkyrieProps> = ({
         return (
           <group key={`o${sd}`} position={[0, 0, sd * VAL.hingeZ]} rotation-x={sd * a}>
             <mesh geometry={outer} rotation-x={sd > 0 ? Math.PI / 2 : -Math.PI / 2} scale={[1, 1, sd > 0 ? 1 : -1]} material={panelM} {...sh} />
-            {wallLit > 0.03 && (
+            {wallLit > 0.03 && (<>
               <mesh rotation-x={sd > 0 ? Math.PI / 2 : -Math.PI / 2} scale={[1, 1, sd > 0 ? 1 : -1]} position={[0, -0.05, 0]} material={wallM}>
                 <shapeGeometry args={[outerPanel()]} />
               </mesh>
-            )}
+              {/* the same glow seen from either side (the shape alone shows only one face) */}
+              <mesh rotation-x={sd > 0 ? Math.PI / 2 : -Math.PI / 2} scale={[1, 1, sd > 0 ? 1 : -1]} position={[0, -0.07, 0]}>
+                <shapeGeometry args={[outerPanel()]} />
+                <meshBasicMaterial color={VAL.colors.wall} transparent opacity={0.25 + 0.55 * q(wallLit)} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
+              </mesh>
+            </>)}
           </group>
         );
       })}
@@ -201,7 +211,7 @@ export const Valkyrie: React.FC<ValkyrieProps> = ({
       {lost > 0.03 && [-1, 1].map((sd) => (
         <group key={`l${sd}`} position={[0, 0.04, sd * VAL.hingeZ]} rotation-x={sd > 0 ? Math.PI / 2 : -Math.PI / 2} scale={[1, 1, sd > 0 ? 1 : -1]}>
           <lineSegments geometry={outerEdge}><lineBasicMaterial color={VAL.colors.lost} transparent opacity={q(lost)} toneMapped={false} /></lineSegments>
-          <mesh material={glow(VAL.colors.lost, 0.18 * q(lost))}><shapeGeometry args={[outerPanel()]} /></mesh>
+          <mesh><shapeGeometry args={[outerPanel()]} /><meshBasicMaterial color={VAL.colors.lost} transparent opacity={(0.18 + 0.5 * q(lostFill)) * q(lost)} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} /></mesh>
         </group>
       ))}
       {/* twin all-moving fins over the engine deck */}
@@ -240,9 +250,26 @@ export const Valkyrie: React.FC<ValkyrieProps> = ({
       {/* the shock wave: half a cone from the wedge's tip, back and out under the wing */}
       {shock > 0.02 && (
         <group position={[VAL.wedgeX, VAL.boxY / 2, 0]}>
-          <mesh position={[-shockLen / 2, 0, 0]} rotation-z={Math.PI / 2} material={xray(VAL.colors.shock, 0.45 + 0.4 * c01(shockFlare))}>
-            <coneGeometry args={[shockR, shockLen, 48, 1, true, Math.PI, Math.PI]} />
+          {/* apex at the wedge's tip (rotated so the cone's point is at x = 0), opening back; the lower half only */}
+          <mesh position={[-shockLen / 2, 0, 0]} rotation-z={-Math.PI / 2} material={xray(VAL.colors.shock, 0.45 + 0.4 * c01(shockFlare))}>
+            <coneGeometry args={[shockR, shockLen, 48, 1, true, 0, Math.PI]} />
           </mesh>
+          {shockGlow > 0.03 && (
+            <>
+              <mesh position={[-shockLen / 2, 0, 0]} rotation-z={-Math.PI / 2}>
+                <coneGeometry args={[shockR * 0.995, shockLen, 48, 1, true, 0, Math.PI]} />
+                <meshStandardMaterial color="#38c8ff" emissive="#38c8ff" emissiveIntensity={0.5 + 0.8 * c01(shockFlare)} transparent opacity={0.16 + 0.2 * q(shockGlow) + 0.12 * c01(shockFlare)} side={THREE.DoubleSide} depthWrite={false} />
+              </mesh>
+              {/* the wave's back edge: a bright half ring where it sweeps past the wing */}
+              <mesh position={[-shockLen, 0, 0]} rotation-y={Math.PI / 2} rotation-z={Math.PI} material={glow("#bff0ff", 0.55 + 0.45 * q(shockGlow))}>
+                <torusGeometry args={[shockR, 0.035 + 0.03 * c01(shockFlare), 8, 48, Math.PI]} />
+              </mesh>
+              {/* its lowest line, from the wedge's tip down and back */}
+              <mesh position={[-shockLen / 2, -shockR / 2, 0]} rotation-z={-Math.atan2(shockLen, shockR)} material={glow("#bff0ff", 0.5 + 0.5 * q(shockGlow))}>
+                <cylinderGeometry args={[0.03, 0.03, Math.hypot(shockLen, shockR), 8]} />
+              </mesh>
+            </>
+          )}
         </group>
       )}
       {/* lift: an arrow pushing up under the wing */}
@@ -266,20 +293,27 @@ export type ShockAirProps = {
   leak?: number; trap?: number;
   /** thin the air out (0..1: 1 leaves a tenth) */
   thin?: number;
+  /** keep the dots within this far of the centre line sideways (|z|), so a close camera beside the plane isn't in them */
+  zMax?: number;
+  /** colour the dots that are escaping past the tips (0 the default amber, 1 a warm red that reads as air lost) */
+  leakTint?: number;
+  /** drop the dots ahead of this x (the free stream far in front of the nose), so a camera ahead of the plane isn't in them */
+  xMax?: number;
   seed?: string;
 };
 
 /** The air round the bomber as round dots, in the plane's frame (stream toward -x). */
-export const ShockAir: React.FC<ShockAirProps> = ({ f, n = 260, size = 0.07, speed = 0.18, squeeze = 0, leak = 0, trap = 0, thin = 0, seed = "val-air" }) => {
+export const ShockAir: React.FC<ShockAirProps> = ({ f, n = 260, size = 0.07, speed = 0.18, squeeze = 0, leak = 0, trap = 0, thin = 0, zMax, xMax, leakTint = 0, seed = "val-air" }) => {
   const cold = useMemo(() => glow(VAL.colors.air, 0.75), []);
   const hot = useMemo(() => glow(VAL.colors.squeeze, 0.95), []);
+  const gone = useMemo(() => glow(VAL.colors.lost, 0.95), []);
   const geo = useMemo(() => new THREE.SphereGeometry(1, 10, 8), []);
   const span = 17, x0 = VAL.nose + 2;
   const keep = Math.max(1, Math.round(n * (1 - 0.9 * c01(thin))));
-  const dots: { p: V3; hot: boolean }[] = [];
+  const dots: { p: V3; hot: boolean; gone?: boolean }[] = [];
   for (let i = 0; i < keep; i++) {
     const u = rnd(seed, i), v = rnd(seed, i + 7000), w = rnd(seed, i + 13000);
-    const z0 = (v - 0.5) * 2 * (VAL.tipZ + 0.6);
+    const z0 = (v - 0.5) * 2 * Math.min(VAL.tipZ + 0.6, zMax ?? 99);
     const y0 = VAL.boxY - 0.05 - w * 1.9;
     const x = x0 - ((((u * span + f * speed) % span) + span) % span);
     // behind the shock (the cone from the wedge), under the wing: squeezed
@@ -293,11 +327,43 @@ export const ShockAir: React.FC<ShockAirProps> = ({ f, n = 260, size = 0.07, spe
     const esc = sq * c01(leak) * (1 - c01(trap)) * c01(back / 7);
     if (esc > 0) { z = z + Math.sign(z0 || 1) * esc * 3.2; y = y - esc * 0.6; }
     if (sq > 0 && trap > 0) z = Math.sign(z) * Math.min(Math.abs(z), VAL.hingeZ + 0.5 + (1 - c01(trap)) * 1.5);
-    dots.push({ p: [x, y, z], hot: sq > 0.4 });
+    if (xMax !== undefined && x > xMax) continue;
+    dots.push({ p: [x, y, z], hot: sq > 0.4, gone: leakTint > 0.3 && esc > 0.15 });
   }
   return (
     <group>
-      {dots.map((d, i) => <mesh key={i} geometry={geo} position={d.p} scale={d.hot ? size * 1.2 : size} material={d.hot ? hot : cold} />)}
+      {dots.map((d, i) => <mesh key={i} geometry={geo} position={d.p} scale={d.hot ? size * 1.2 : size} material={d.gone ? gone : d.hot ? hot : cold} />)}
+    </group>
+  );
+};
+
+/** Air drawn into the two intake mouths: dots that come from ahead and below, converge and vanish into each mouth, in
+ *  the plane's frame. `k` 0..1 how strong the draw is (0 none); `split` 0..1 lights the wedge's parting (the dots near the
+ *  middle swerve to one side or the other). */
+export const IntakeFlow: React.FC<{ f: number; k?: number; n?: number; size?: number; split?: number; seed?: string }> = ({ f, k = 1, n = 90, size = 0.055, split = 0, seed = "val-in" }) => {
+  const m = useMemo(() => glow(VAL.colors.air, 0.9), []);
+  const hotM = useMemo(() => glow("#ffe08a", 0.95), []);
+  const geo = useMemo(() => new THREE.SphereGeometry(1, 10, 8), []);
+  if (k < 0.02) return null;
+  const my = VAL.boxY / 2, L = 6.5;
+  const keep = Math.max(1, Math.round(n * c01(k)));
+  return (
+    <group>
+      {Array.from({ length: keep }, (_, i) => {
+        const u = rnd(seed, i), v = rnd(seed, i + 500), w = rnd(seed, i + 900);
+        const t = (((u + f * 0.022) % 1) + 1) % 1; // 0 far ahead → 1 at the mouth
+        const sd = v < 0.5 ? -1 : 1;
+        const zEnd = sd * VAL.boxW * (0.2 + 0.6 * w);
+        const z0 = (v - 0.5) * 2 * 2.4, y0 = my - 0.4 - w * 1.2;
+        const e = t * t * (3 - 2 * t);
+        const x = VAL.boxX0 + L * (1 - t);
+        let z = z0 + (zEnd - z0) * e;
+        // near the wedge the middle dots swerve apart, one stream each side of it
+        if (split > 0 && x < VAL.wedgeX + 0.6 && x > VAL.boxX0) z = z + sd * c01(split) * 0.25 * (1 - Math.abs(z) / VAL.boxW);
+        const y = y0 + (my - y0) * e;
+        const s = size * (0.6 + 0.6 * (1 - t)) * (t > 0.94 ? (1 - t) / 0.06 : 1);
+        return <mesh key={i} geometry={geo} position={[x, y, z]} scale={s} material={split > 0.3 && Math.abs(z0) < 0.6 ? hotM : m} />;
+      })}
     </group>
   );
 };
