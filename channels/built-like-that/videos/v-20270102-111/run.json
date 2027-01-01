@@ -1,0 +1,211 @@
+[
+  {
+    "agent": "planner",
+    "status": "failed",
+    "startedAt": "2027-01-01T18:32:38.890027+00:00",
+    "finishedAt": "2027-01-01T18:32:38.890027+00:00",
+    "notes": [
+      "style.bpm must be 72–80 for explorer",
+      "plan.arms must be this channel's own {\"length\": \"45-60\", \"title\": \"figure_or_name\", \"style\": \"shot\", \"category\": \"27\"} (from `improvement.arms assign --video <id> --story the_argument`)"
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:32:42.642748+00:00",
+    "finishedAt": "2027-01-01T18:32:42.642748+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "planner",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:35:49.031430+00:00",
+    "finishedAt": "2027-01-01T18:35:49.031430+00:00",
+    "notes": [
+      "Plan passes the variety rules."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:35:50.441894+00:00",
+    "finishedAt": "2027-01-01T18:35:50.441894+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:38:04.102736+00:00",
+    "finishedAt": "2027-01-01T18:38:04.102736+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:38:22.052166+00:00",
+    "finishedAt": "2027-01-01T18:38:22.052166+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "story_editor",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:38:52.227988+00:00",
+    "finishedAt": "2027-01-01T18:38:52.227988+00:00",
+    "notes": []
+  },
+  {
+    "agent": "fact_review",
+    "status": "failed",
+    "startedAt": "2027-01-01T18:40:23.854809+00:00",
+    "finishedAt": "2027-01-01T18:40:23.854809+00:00",
+    "notes": [
+      "Beat twist, line 'They're helping hold him up.': breaks the topic's verify rule 'Never imply the grating lane is safer to drive in wind... The holes help the bridge, not the driver.' 'him' is Dave, in the grating lane, in the storm just described; the Mackinac Bridge Authority tells drivers to use the outside lane in high winds (mackinacbridge.org/?p=6706, ?p=654). The grating also keeps the bridge steady (ASCE: air flows through, 'very stable in the wind'); it does not hold it up. Change it to something like 'They're what keeps this whole bridge steady in the wind.'",
+      "Beat twist, picture: the moment 'helping' ('the car, tiny on the grating, rides level and steady' while wind streaks pour through) shows the same claim, that the grating lane is a good place for a car in wind. Show the span or deck staying steady with no car singled out on the grating, or put the car in the outside lane.",
+      "Beat wind, picture and line together: Ray is shown still driving the grating lane into the severe-storm view. The Authority's advice for high wind is the outside lane (and it restricts traffic in severe wind), and the 35 ft is 'only under severe wind conditions'. Don't show the pair's car on the grating in the storm, and let the line make clear this is what the span can do in a severe storm, not what is happening to Dave now, e.g. 'In a severe storm, the middle of this bridge can move 35 feet to the side. Slowly. It's built to.' (profile rule 5)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:41:09.236544+00:00",
+    "finishedAt": "2027-01-01T18:41:09.236544+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "fact_review",
+    "status": "ok",
+    "startedAt": "2027-01-01T18:41:40.213483+00:00",
+    "finishedAt": "2027-01-01T18:41:40.213483+00:00",
+    "notes": [
+      "Rewrite 1. Facts: 2,559 users in 2019 (MDOT bulletin), 35 ft in severe wind only and no sway (MBA ?p=654), 199 ft at midspan (MBA spec table; ?p=1170 says ~200). Twist: grating keeps the bridge steady (ASCE), with no driver claim, so verify is met. Wind: 'can move', 'Slowly', 'It's built to' ('designed to move', ?p=654); the storm is on another day with the pair's car off the deck. Service still runs, description ends with the disclaimer, invented pair allowed. Small note: the holes place still says 'the grid humming under them' (sound sourced only to a blog)."
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2027-01-01T19:24:57.506013+00:00",
+    "finishedAt": "2027-01-01T19:24:57.506013+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "number_check",
+    "status": "ok",
+    "startedAt": "2027-01-01T19:27:20.463107+00:00",
+    "finishedAt": "2027-01-01T19:27:20.463107+00:00",
+    "notes": [
+      "3 figures computed from inputs; 3 cross-checked against closed-form formulas.",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "failed",
+    "startedAt": "2027-01-01T20:52:01.486249+00:00",
+    "finishedAt": "2027-01-01T20:53:52.900142+00:00",
+    "notes": [
+      "fingerprint: bfc0620222620284.d9ab6201b5ebd3cf",
+      "1.9 s with nothing new on screen in beat 'dave' (at most 1.8 s): add an action on the phrase being said there (a real change the line names; an accent or glint on a word doesn't count)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kVA_-Wx2tBI is one: {\"id\": \"kVA_-Wx2tBI\", \"views\": 380824, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2027-01-01T20:56:17.888296+00:00",
+    "finishedAt": "2027-01-01T21:02:25.686099+00:00",
+    "notes": [
+      "fingerprint: 6a7fd6aea97481e4.4a4d14e093cbf1af",
+      "59 s, ember/explorer (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kVA_-Wx2tBI is one: {\"id\": \"kVA_-Wx2tBI\", \"views\": 380824, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "animator",
+    "status": "ok",
+    "startedAt": "2027-01-01T21:41:11.322196+00:00",
+    "finishedAt": "2027-01-01T21:41:11.322196+00:00",
+    "notes": [
+      "Mean 6.2 -> 6.9 in 6 rounds; still basic: stranger drivers' faces, Dave's seated hands, storm rain on the long lens, plain kiosk"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2027-01-01T21:41:39.031057+00:00",
+    "finishedAt": "2027-01-01T21:48:16.229487+00:00",
+    "notes": [
+      "fingerprint: 6a7fd6aea97481e4.b68b0e89fb718938",
+      "59 s, ember/explorer (preview only)",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kVA_-Wx2tBI is one: {\"id\": \"kVA_-Wx2tBI\", \"views\": 380824, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "qa_review",
+    "status": "ok",
+    "startedAt": "2027-01-01T21:49:36.001134+00:00",
+    "finishedAt": "2027-01-01T21:49:36.001134+00:00",
+    "notes": [
+      "Directed throughout, 8+ places (cab, passenger seat, toll plaza, deck, tower top, grating, storm span, under-deck, far shore); frame 0 is Dave's terrified eyes in the mirror with the tower ahead; facts 2,559 / 199 ft / 35 ft on things in place; 59 s, layout and craft clean, disclaimer in description.",
+      "[minor] twist 0:46-0:48: under-deck grid nearly still, wind streaks through the holes barely visible until 'blow'; make the streaks pour up through the grating from 'holes'",
+      "[minor] wind 0:44-0:47: storm reads as grey only (no rain), no dashed outline of the normal deck; the bow plus 35 ft arrow still carries it",
+      "[minor] lanes/holes 0:20, 0:32: the teal car is drawn without a roof from behind/above but has one in handle and home; keep one car model",
+      "[minor] dave 0:05-0:06: Dave's hands on his knees read as stubby bunches; strip flags 3 zooms and a camera jump at 6.4 s",
+      "[minor] thumbnail: Dave's face in the mirror is blurred by depth of field; keep the mirror sharp so the fear reads on a phone",
+      "[minor] hook: Dave shows in the rear-view mirror though he sits in the front passenger seat",
+      "fingerprint: 6a7fd6aea97481e4.b68b0e89fb718938"
+    ]
+  },
+  {
+    "agent": "render",
+    "status": "ok",
+    "startedAt": "2027-01-01T21:49:51.586895+00:00",
+    "finishedAt": "2027-01-01T22:35:57.415236+00:00",
+    "notes": [
+      "59 s, ember/explorer, peak -1.0 dB, mean -16.6 dB",
+      "note: 1 beats between the hook and the payoff open a new question; at least 2 (\"But that's not where the dealer makes his money.\", \"So why would he give it away?\"): the viewer always waits for something",
+      "note: the payoff 'home' says no figure: end on the most surprising number in the story, the one a viewer would send to a friend",
+      "note: cover: the cover's `references`: at least one video on this topic with 10K+ views, {id, views, what: what its cover shows}, studied before the cover is chosen (the plan's demand video kVA_-Wx2tBI is one: {\"id\": \"kVA_-Wx2tBI\", \"views\": 380824, \"what\": \"<what its cover shows>\"}), or `unique` when nothing comparable exists; python -m renderer.thumbs refs <id> lists the topic's hits",
+      "note: cover: the cover's `pattern`: say in a sentence what those covers share (the picture, the words, the colours) and what ours takes from it"
+    ]
+  },
+  {
+    "agent": "ship",
+    "status": "ok",
+    "startedAt": "2027-01-01T22:36:17.267781+00:00",
+    "finishedAt": "2027-01-01T22:36:17.267781+00:00",
+    "notes": [
+      "Manifest written; release asset not uploaded (dry run)."
+    ]
+  }
+]

@@ -1,0 +1,1155 @@
+{
+ "template": "short_story",
+ "format": "short",
+ "seed": 52717,
+ "story": "the_argument",
+ "shape": "two-in-one-car",
+ "currency": "USD",
+ "style": {
+  "palette": "ember",
+  "genre": "explorer",
+  "key": "D",
+  "bpm": 76,
+  "look": {
+   "stage": "field",
+   "header": "strip",
+   "holder": "sign",
+   "entrance": "slide"
+  }
+ },
+ "arms": {
+  "length": "45-60",
+  "title": "figure_or_name",
+  "style": "shot",
+  "category": "27"
+ },
+ "hook_style": "conflict",
+ "cta": "",
+ "feed_id": "2027-01-01-mackinac-pick-a-lane",
+ "flow": 1,
+ "facts": [
+  {
+   "label": "Customers who used the driver assistance program in 2019",
+   "value": 2559,
+   "unit": "count",
+   "as_of": "2027-01-01",
+   "source": "Michigan Department of Transportation",
+   "url": "https://content.govdelivery.com/accounts/MIDOT/bulletins/2f77aec",
+   "fixed": true
+  },
+  {
+   "label": "Farthest the deck at center span could move sideways in severe wind, feet",
+   "value": 35,
+   "unit": "count",
+   "as_of": "2027-01-01",
+   "source": "Mackinac Bridge Authority",
+   "url": "https://www.mackinacbridge.org/?p=654",
+   "fixed": true
+  },
+  {
+   "label": "Height of the roadway above the water at midspan, feet",
+   "value": 199,
+   "unit": "count",
+   "as_of": "2027-01-01",
+   "source": "Mackinac Bridge Authority",
+   "url": "https://www.mackinacbridge.org/?p=1170",
+   "fixed": true
+  }
+ ],
+ "maths": [],
+ "share": "Every car has these two people.",
+ "thumbnail": {
+  "layout": "scene",
+  "at": "hook",
+  "words": "A *stranger* drives",
+  "tag": "Mackinac Bridge",
+  "figure": "",
+  "who": "none",
+  "angle": "secret"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "Some people are so scared of this bridge,",
+   "events": {
+    "some": {
+     "word": "Some"
+    },
+    "scared": {
+     "word": "scared"
+    },
+    "bridge": {
+     "word": "bridge"
+    }
+   },
+   "params": {
+    "component": "Hook",
+    "place": [
+     "the driver's seat of a teal car on the Mackinac Bridge deck, navy-sleeved hands on the wheel, the road and grating running to the ivory tower, a rear-view mirror across the top"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "mirror"
+     },
+     {
+      "at": "scared",
+      "size": "close",
+      "on": "mirror"
+     },
+     {
+      "at": "bridge",
+      "size": "medium",
+      "on": "tower"
+     }
+    ],
+    "moments": [
+     {
+      "at": "some",
+      "what": "in the mirror Dave's eyes go wider, a drop of sweat runs down"
+     },
+     {
+      "at": "scared",
+      "what": "Dave's eyes dart left and right in the mirror, brows shooting up"
+     },
+     {
+      "at": "bridge",
+      "what": "the camera tilts down out of the mirror: the ivory tower rises full height ahead, the car moving toward it, hanger cables sweeping past"
+     }
+    ],
+    "things": [
+     "teal car interior with a worn dash",
+     "rear-view mirror with Dave's terrified eyes",
+     "ivory main tower",
+     "green railings and hanger cables",
+     "navy sleeves and hi-vis cuff on the wheel",
+     "open steel grating lane"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area.",
+    "shows": "The car moves toward the huge ivory tower while, in the mirror, its owner's eyes widen and dart in terror."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "dave",
+   "role": "promise",
+   "say": "a stranger drives their car across. This is Dave. Dave isn't scared of anything. Except the Mackinac Bridge.",
+   "events": {
+    "stranger": {
+     "word": "stranger"
+    },
+    "drives": {
+     "word": "drives"
+    },
+    "across": {
+     "word": "across"
+    },
+    "this": {
+     "word": "This"
+    },
+    "dave": {
+     "word": "Dave"
+    },
+    "anything": {
+     "word": "anything"
+    },
+    "except": {
+     "word": "Except"
+    },
+    "mackinac": {
+     "word": "Mackinac"
+    },
+    "bridge": {
+     "word": "Bridge"
+    },
+    "scared": {
+     "word": "scared"
+    }
+   },
+   "params": {
+    "component": "Dave",
+    "place": [
+     "the driver's seat of the teal car on the bridge deck: navy-sleeved hands with a yellow hi-vis cuff on the wheel, the road and grating running to the tower",
+     "the passenger seat of the same car: Dave, big and bearded in red plaid, pressed against the seat, the bridge deck out of the windshield"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "hands"
+     },
+     {
+      "at": "across",
+      "size": "medium",
+      "on": "road"
+     },
+     {
+      "at": "this",
+      "size": "medium",
+      "on": "dave",
+      "move": "cut"
+     },
+     {
+      "at": "dave",
+      "size": "medium",
+      "on": "dave"
+     },
+     {
+      "at": "except",
+      "size": "close",
+      "on": "face"
+     },
+     {
+      "at": "mackinac",
+      "size": "wide",
+      "on": "bridge"
+     }
+    ],
+    "moments": [
+     {
+      "at": "stranger",
+      "what": "the camera drops from the mirror to the navy-sleeved hands on the wheel, tapping calmly, a yellow hi-vis cuff"
+     },
+     {
+      "at": "drives",
+      "what": "the hands turn the wheel a touch and the car moves on, hanger cables flicking past both sides"
+     },
+     {
+      "at": "across",
+      "what": "the road runs ahead to the far tower"
+     },
+     {
+      "at": "this",
+      "what": "the camera pulls back out of the mirror to Dave himself in the passenger seat, gripping his knees"
+     },
+     {
+      "at": "dave",
+      "what": "Dave puffs up his chest, chin high: a man afraid of nothing"
+     },
+     {
+      "at": "scared",
+      "what": "he folds his huge arms with a smug half smile"
+     },
+     {
+      "at": "anything",
+      "what": "he flicks a gull feather off his shoulder without looking, tough half-smile"
+     },
+     {
+      "at": "except",
+      "what": "his eyes slide to the window, the deck running away over the water; the smile drains, he swallows, one knuckle going white on the door"
+     },
+     {
+      "at": "mackinac",
+      "what": "cut wide and high: the whole bridge over the Straits, the tiny teal car alone on the deck, a red freighter far below"
+     },
+     {
+      "at": "bridge",
+      "what": "a red freighter's wake crawls under the deck far below as the tiny teal car rolls onto the bridge"
+     }
+    ],
+    "things": [
+     "Dave in red plaid flannel",
+     "passenger seat",
+     "car window",
+     "whole Mackinac Bridge over the Straits",
+     "tiny teal car",
+     "red freighter and its wake",
+     "whitecaps"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area.",
+    "shows": "A stranger's calm hands turn the wheel and the car moves on across the bridge, then the camera finds the car's owner, Dave, rigid in the passenger seat."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "keys",
+   "role": "build",
+   "say": "So Dave hands his keys to Ray. That's a real service. In one year, {fact1} drivers used it. Now Dave can't pick the lane.",
+   "events": {
+    "so": {
+     "word": "So"
+    },
+    "keys": {
+     "word": "keys"
+    },
+    "ray": {
+     "word": "Ray"
+    },
+    "real": {
+     "word": "real"
+    },
+    "service": {
+     "word": "service"
+    },
+    "year": {
+     "word": "year"
+    },
+    "drivers": {
+     "word": "drivers"
+    },
+    "lane": {
+     "word": "lane"
+    },
+    "now": {
+     "word": "Now"
+    }
+   },
+   "params": {
+    "component": "Keys",
+    "place": [
+     "the toll plaza on land at St. Ignace, the bridge ahead over the water: Ray in his yellow hi-vis vest at the driver's door, Dave leaning out of the window"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "two"
+     },
+     {
+      "at": "keys",
+      "size": "close",
+      "on": "keys"
+     },
+     {
+      "at": "ray",
+      "size": "medium",
+      "on": "ray"
+     },
+     {
+      "at": "service",
+      "size": "medium",
+      "on": "booth"
+     },
+     {
+      "at": "drivers",
+      "size": "close",
+      "on": "board"
+     }
+    ],
+    "moments": [
+     {
+      "at": "so",
+      "what": "Dave's plaid arm swings out of the window, the keys dangling"
+     },
+     {
+      "at": "keys",
+      "what": "the keys drop into Ray's open palm with a jingle; Dave's fingers hesitate, then let go"
+     },
+     {
+      "at": "ray",
+      "what": "Ray closes his hand, half smile, a tip of his navy cap"
+     },
+     {
+      "at": "real",
+      "what": "Ray taps the badge on his vest"
+     },
+     {
+      "at": "service",
+      "what": "a sign on the toll booth lights up: DRIVER ASSISTANCE"
+     },
+     {
+      "at": "year",
+      "what": "a board under the sign flips to the year's count"
+     },
+     {
+      "at": "drivers",
+      "what": "the count plate settles on the figure, the booth light blinking"
+     },
+     {
+      "at": "now",
+      "what": "cut inside the car: the door shut, Ray now at the wheel, Dave in his own passenger seat"
+     },
+     {
+      "at": "lane",
+      "what": "Dave turns to stare wide-eyed at the wheel he just gave away, teeth clenched"
+     }
+    ],
+    "things": [
+     "toll booth with a DRIVER ASSISTANCE sign",
+     "count board with the figure",
+     "Ray in yellow hi-vis vest and navy cap",
+     "Dave leaning out of the window",
+     "car keys",
+     "the bridge ahead over the water"
+    ],
+    "fig": {
+     "drivers": "{fact1}"
+    },
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area.",
+    "shows": "Dave drops his keys into Ray's palm at the toll booth, and the booth's board shows how many drivers did the same in one year."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "lanes",
+   "role": "build",
+   "say": "Ray does. The outside lane runs along the edge. The inside lane is full of holes, and that's the water, {fact3} feet down.",
+   "events": {
+    "ray": {
+     "word": "Ray"
+    },
+    "outside": {
+     "word": "outside"
+    },
+    "edge": {
+     "word": "edge"
+    },
+    "inside": {
+     "word": "inside"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "water": {
+     "word": "water"
+    },
+    "does": {
+     "word": "does"
+    },
+    "runs": {
+     "word": "runs"
+    },
+    "full": {
+     "word": "full"
+    },
+    "down": {
+     "word": "down"
+    }
+   },
+   "params": {
+    "component": "Lanes",
+    "place": [
+     "above and behind the car as it comes onto the deck, four lanes ahead: solid outside lanes by the rail, open grating inside lanes",
+     "straight down through the open steel grating past the front tyre to the dark water and a small boat far below"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "lanes"
+     },
+     {
+      "at": "outside",
+      "size": "medium",
+      "on": "rail"
+     },
+     {
+      "at": "inside",
+      "size": "medium",
+      "on": "grate"
+     },
+     {
+      "at": "holes",
+      "size": "close",
+      "on": "down",
+      "move": "cut"
+     },
+     {
+      "at": "water",
+      "size": "wide",
+      "on": "down"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ray",
+      "what": "the car rolls onto the deck, the four lanes opening ahead, its indicator blinking"
+     },
+     {
+      "at": "does",
+      "what": "the car drifts between the two lanes, undecided"
+     },
+     {
+      "at": "outside",
+      "what": "the camera slides right to the outside lane, the green rail and the drop right beside it"
+     },
+     {
+      "at": "runs",
+      "what": "the camera tracks along the outside lane, the rail posts streaming past"
+     },
+     {
+      "at": "edge",
+      "what": "the car edges toward the rail; a gust rocks it and the flag on the rail snaps"
+     },
+     {
+      "at": "inside",
+      "what": "the camera slides back to the inside lane, the steel grid glinting"
+     },
+     {
+      "at": "full",
+      "what": "the camera moves down over the steel grid, the water showing between the bars"
+     },
+     {
+      "at": "holes",
+      "what": "cut straight down past the front tyre through the grating: water between the bars"
+     },
+     {
+      "at": "water",
+      "what": "the car rolls on and the camera sinks to the bars, looking through one hole: the view drops away to the water far below"
+     },
+     {
+      "at": "down",
+      "what": "a small boat crawls by far below, and the mooring buoy beside it, painted with the height, lifts on a wave"
+     }
+    ],
+    "things": [
+     "four-lane bridge deck",
+     "solid outside lane by the green rail",
+     "open steel grating inside lane",
+     "front tyre",
+     "water far below",
+     "small boat and wake",
+     "marker buoy with the height"
+    ],
+    "fig": {
+     "down": "{fact3}"
+    },
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "argue",
+   "role": "build",
+   "say": "Everyone who's crossed this bridge has a lane. And they think the other one is insane.",
+   "events": {
+    "everyone": {
+     "word": "Everyone"
+    },
+    "crossed": {
+     "word": "crossed"
+    },
+    "lane": {
+     "word": "lane"
+    },
+    "think": {
+     "word": "think"
+    },
+    "other": {
+     "word": "other"
+    },
+    "insane": {
+     "word": "insane"
+    }
+   },
+   "params": {
+    "component": "Argue",
+    "place": [
+     "high above the deck from the tower top: a stream of cars split in two, one line hugging the rail, the other on the grating"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "deck"
+     },
+     {
+      "at": "lane",
+      "size": "medium",
+      "on": "cars"
+     },
+     {
+      "at": "other",
+      "size": "close",
+      "on": "window"
+     },
+     {
+      "at": "insane",
+      "size": "medium",
+      "on": "two"
+     }
+    ],
+    "moments": [
+     {
+      "at": "everyone",
+      "what": "from the tower top, a long line of cars pours down the middle of the deck toward us"
+     },
+     {
+      "at": "crossed",
+      "what": "the line splits: half swing to the rail lane, half to the grating"
+     },
+     {
+      "at": "lane",
+      "what": "the long lens closes in; each lane lights along under its cars, warm on the rail side, cool on the grating"
+     },
+     {
+      "at": "think",
+      "what": "two cars side by side, a driver in each window turning to look at the other"
+     },
+     {
+      "at": "other",
+      "what": "one driver on the rail side stares in horror at the grating car"
+     },
+     {
+      "at": "insane",
+      "what": "the grating driver stares back the same way; both shake their heads"
+     }
+    ],
+    "things": [
+     "stream of cars",
+     "rail lane",
+     "grating lane",
+     "two drivers in side-by-side windows",
+     "the view from the ivory tower top"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "holes",
+   "role": "build",
+   "say": "Ray takes the holes. He likes the view. Dave has started praying.",
+   "events": {
+    "ray": {
+     "word": "Ray"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "dave": {
+     "word": "Dave"
+    },
+    "praying": {
+     "word": "praying"
+    },
+    "view": {
+     "word": "view"
+    }
+   },
+   "params": {
+    "component": "Holes",
+    "place": [
+     "inside the car from the back seat on the grating lane: Ray relaxed at the wheel, Dave in the passenger seat"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "two"
+     },
+     {
+      "at": "holes",
+      "size": "close",
+      "on": "wheel"
+     },
+     {
+      "at": "view",
+      "size": "medium",
+      "on": "ray"
+     },
+     {
+      "at": "praying",
+      "size": "close",
+      "on": "dave"
+     }
+    ],
+    "moments": [
+     {
+      "at": "ray",
+      "what": "Ray flicks the indicator and swings the car onto the grating lane"
+     },
+     {
+      "at": "holes",
+      "what": "the tyres hit the grid; the car dips and buzzes, the keys swinging from the ignition and the pine tree from the mirror"
+     },
+     {
+      "at": "view",
+      "what": "cut to the bonnet looking in: Ray rests an arm on the open window, gazing out at the Straits with a smile"
+     },
+     {
+      "at": "dave",
+      "what": "Dave's eyes drop to the floor, then his head, as if he could see the water through it"
+     },
+     {
+      "at": "praying",
+      "what": "Dave presses his big hands together, eyes squeezed shut, lips moving"
+     }
+    ],
+    "things": [
+     "car interior with seams and vents",
+     "pine-tree freshener and keys swinging",
+     "Ray's elbow on the window",
+     "Dave's pressed hands",
+     "grating under the car"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "handle",
+   "role": "build",
+   "say": "Every car has these two people. One is enjoying the view. The other is holding the door handle, like that's going to help.",
+   "events": {
+    "every": {
+     "word": "Every"
+    },
+    "people": {
+     "word": "people"
+    },
+    "enjoying": {
+     "word": "enjoying"
+    },
+    "view": {
+     "word": "view"
+    },
+    "other": {
+     "word": "other"
+    },
+    "handle": {
+     "word": "handle"
+    },
+    "help": {
+     "word": "help"
+    }
+   },
+   "params": {
+    "component": "Handle",
+    "place": [
+     "outside the passenger window on the grating lane, Ray beyond Dave, the Straits and the far tower behind"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "car"
+     },
+     {
+      "at": "enjoying",
+      "size": "medium",
+      "on": "ray"
+     },
+     {
+      "at": "other",
+      "size": "close",
+      "on": "dave"
+     },
+     {
+      "at": "handle",
+      "size": "extreme",
+      "on": "knuckles"
+     },
+     {
+      "at": "help",
+      "size": "medium",
+      "on": "two"
+     }
+    ],
+    "moments": [
+     {
+      "at": "every",
+      "what": "the camera tracks alongside the car, both faces in the window"
+     },
+     {
+      "at": "people",
+      "what": "the camera eases in to the window: Dave rigid nearest, Ray at ease beyond him"
+     },
+     {
+      "at": "enjoying",
+      "what": "Ray leans across to look out at the Straits, smiling"
+     },
+     {
+      "at": "view",
+      "what": "a gull glides beside Ray's window; he gives it a small nod"
+     },
+     {
+      "at": "other",
+      "what": "the camera slides to Dave, rigid, staring straight ahead; his hand grabs the door handle"
+     },
+     {
+      "at": "handle",
+      "what": "close on Dave's fist clamped on the door handle, knuckles going white"
+     },
+     {
+      "at": "help",
+      "what": "the camera pulls back to both; Dave grips harder, his fist shaking, the door doesn't move"
+     }
+    ],
+    "things": [
+     "passenger window",
+     "Ray looking at the view",
+     "gull",
+     "freighter",
+     "Dave's fist on the door handle",
+     "the Straits beyond the far window"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "wind",
+   "role": "build",
+   "say": "And nobody has told Dave about the wind. In a severe storm, the middle can move {fact2} feet to the side. Slowly. It's built to.",
+   "events": {
+    "and": {
+     "word": "And"
+    },
+    "told": {
+     "word": "told"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "severe": {
+     "word": "severe"
+    },
+    "storm": {
+     "word": "storm"
+    },
+    "middle": {
+     "word": "middle"
+    },
+    "side": {
+     "word": "side"
+    },
+    "slowly": {
+     "word": "Slowly"
+    },
+    "built": {
+     "word": "built"
+    },
+    "move": {
+     "word": "move"
+    },
+    "nobody": {
+     "word": "nobody"
+    }
+   },
+   "params": {
+    "component": "Wind",
+    "place": [
+     "Dave's face in the passenger window on a bright breezy day, a flag on the rail snapping",
+     "the bridge in a severe storm seen from high up along the deck with a long lens, the deck empty of the pair's car (traffic is restricted then): grey sky, rain, whitecaps, the centre span bowed to one side of a dashed outline of its normal place"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "close",
+      "on": "dave"
+     },
+     {
+      "at": "wind",
+      "size": "medium",
+      "on": "flag"
+     },
+     {
+      "at": "storm",
+      "size": "wide",
+      "on": "span",
+      "move": "cut"
+     },
+     {
+      "at": "side",
+      "size": "medium",
+      "on": "shift"
+     },
+     {
+      "at": "built",
+      "size": "wide",
+      "on": "span"
+     }
+    ],
+    "moments": [
+     {
+      "at": "and",
+      "what": "Dave opens one eye, a little hope on his face"
+     },
+     {
+      "at": "nobody",
+      "what": "Ray's eyes flick to the mirror, then back to the road"
+     },
+     {
+      "at": "told",
+      "what": "Ray glances at him and says nothing"
+     },
+     {
+      "at": "wind",
+      "what": "a breeze snaps the flag on the rail; Dave's eye snaps shut again"
+     },
+     {
+      "at": "severe",
+      "what": "the picture cuts to another day: storm grey sky, rain streaks crossing the frame"
+     },
+     {
+      "at": "storm",
+      "what": "the long-lens storm view of the whole centre span, whitecaps below, the lanes almost empty"
+     },
+     {
+      "at": "middle",
+      "what": "a yellow dashed outline of the deck's normal place draws on"
+     },
+     {
+      "at": "move",
+      "what": "the centre span starts to slide sideways away from the outline"
+     },
+     {
+      "at": "side",
+      "what": "the bow reaches its full size off the outline, the figure on the gap"
+     },
+     {
+      "at": "slowly",
+      "what": "the bow creeps, very slowly, the towers not moving at all"
+     },
+     {
+      "at": "built",
+      "what": "the span eases back into its outline, cables and towers calm"
+     }
+    ],
+    "things": [
+     "Dave's face in the window",
+     "flag on the rail",
+     "storm sky and rain",
+     "centre span bowing sideways",
+     "yellow dashed outline of the deck's normal place",
+     "figure on the gap",
+     "whitecaps",
+     "almost empty lanes"
+    ],
+    "fig": {
+     "shift": "{fact2}"
+    },
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area.",
+    "shows": "In a severe storm the centre span slides sideways off the dashed outline of where it normally sits, by the figure, slowly, then eases back, because it is built to."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "twist",
+   "role": "turn",
+   "say": "But those holes he hates? They let the wind blow straight through. They keep the whole bridge steady.",
+   "events": {
+    "but": {
+     "word": "But"
+    },
+    "holes": {
+     "word": "holes"
+    },
+    "hates": {
+     "word": "hates"
+    },
+    "wind": {
+     "word": "wind"
+    },
+    "straight": {
+     "word": "straight"
+    },
+    "through": {
+     "word": "through"
+    },
+    "keep": {
+     "word": "keep"
+    },
+    "whole": {
+     "word": "whole"
+    },
+    "steady": {
+     "word": "steady"
+    }
+   },
+   "params": {
+    "component": "Twist",
+    "place": [
+     "low under the deck edge, the open grating overhead, wind streaks pouring up through the grid",
+     "the whole span from the side, the wind passing through the deck, the bridge steady"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "medium",
+      "on": "grate"
+     },
+     {
+      "at": "wind",
+      "size": "wide",
+      "on": "grate"
+     },
+     {
+      "at": "through",
+      "size": "wide",
+      "on": "span"
+     },
+     {
+      "at": "whole",
+      "size": "wide",
+      "on": "span"
+     },
+     {
+      "at": "steady",
+      "size": "medium",
+      "on": "tower"
+     }
+    ],
+    "moments": [
+     {
+      "at": "but",
+      "what": "the storm clears; the camera drops under the deck edge to the grid from below, sky showing through it"
+     },
+     {
+      "at": "holes",
+      "what": "the grating's holes catch the light, a checkerboard of sky"
+     },
+     {
+      "at": "hates",
+      "what": "a shake of grit falls from the grid"
+     },
+     {
+      "at": "wind",
+      "what": "white wind streaks sweep in from the side and pour up through the holes"
+     },
+     {
+      "at": "straight",
+      "what": "the streaks pass right through the deck instead of piling up under it"
+     },
+     {
+      "at": "through",
+      "what": "the camera pulls out to the span from the side, wind flowing through the open lanes"
+     },
+     {
+      "at": "keep",
+      "what": "the deck settles level, the wind still streaming through"
+     },
+     {
+      "at": "whole",
+      "what": "the camera rises to take in the whole bridge, tower to tower"
+     },
+     {
+      "at": "steady",
+      "what": "the towers and cables hold still in the light"
+     }
+    ],
+    "things": [
+     "open steel grating from below",
+     "wind streaks passing through the grid",
+     "whole span from the side",
+     "towers and cables"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area.",
+    "shows": "Wind hits the side of the deck and, instead of pushing on a solid road, streams up through the open grating holes, so the whole deck stays steady."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  },
+  {
+   "id": "home",
+   "role": "payoff",
+   "say": "Finally, land. Dave breathes. Dave hugs Ray. And Ray says, \"So... when are you driving home?\"",
+   "events": {
+    "finally": {
+     "word": "Finally"
+    },
+    "land": {
+     "word": "land"
+    },
+    "breathes": {
+     "word": "breathes"
+    },
+    "hugs": {
+     "word": "hugs"
+    },
+    "says": {
+     "word": "says"
+    },
+    "driving": {
+     "word": "driving"
+    },
+    "home": {
+     "word": "home"
+    }
+   },
+   "params": {
+    "component": "Home",
+    "place": [
+     "the far shore at Mackinaw City in warm late sun, a fence and grass, the whole bridge small behind over the water"
+    ],
+    "camera": [
+     {
+      "sec": 0,
+      "size": "wide",
+      "on": "shore"
+     },
+     {
+      "at": "breathes",
+      "size": "medium",
+      "on": "dave"
+     },
+     {
+      "at": "hugs",
+      "size": "medium",
+      "on": "two"
+     },
+     {
+      "at": "driving",
+      "size": "close",
+      "on": "keys"
+     },
+     {
+      "at": "home",
+      "size": "close",
+      "on": "dave"
+     }
+    ],
+    "moments": [
+     {
+      "at": "finally",
+      "what": "the car rolls off the bridge onto the shore road and stops"
+     },
+     {
+      "at": "land",
+      "what": "Dave stumbles out onto the grass, boots sinking into it"
+     },
+     {
+      "at": "breathes",
+      "what": "Dave's chest heaves, a huge breath out, eyes closed"
+     },
+     {
+      "at": "hugs",
+      "what": "Dave wraps Ray in a bear hug, lifting him off his feet, cap knocked askew"
+     },
+     {
+      "at": "says",
+      "what": "Ray, set back down, straightens his cap"
+     },
+     {
+      "at": "driving",
+      "what": "Ray holds the keys out to Dave, jingling them"
+     },
+     {
+      "at": "home",
+      "what": "Dave's smile collapses into horror, hands on his head, the whole bridge behind him: home is on the other side"
+     }
+    ],
+    "things": [
+     "shore road and grass",
+     "wooden fence",
+     "whole bridge small behind",
+     "Dave's bear hug",
+     "Ray's cap",
+     "car keys held out"
+    ],
+    "fig": {},
+    "ref": "Mackinac Bridge Authority: suspension bridge, two ivory main towers about 552 ft above water, green steel stiffening truss and railings, four lanes; the two inside lanes are open steel grid grating, the two outside lanes solid pavement; roadway 199 ft above water at midspan; the center span can move up to 35 ft sideways in severe wind, slowly; open grating lets wind pass through the deck (designed after Tacoma Narrows). MDOT driver assistance program: bridge staff drive a customer's vehicle across; 2,559 customers in 2019; pick-up at the toll plaza area."
+   },
+   "scene": "directed",
+   "transition": "cut"
+  }
+ ],
+ "narrator": "af_heart"
+}
