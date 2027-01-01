@@ -759,6 +759,7 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
     ["how-tech-and-ai-actually-work-chips-ai-p", [["Research", "00:37"]]],
     ["how-your-house-works", [["Research", "01:02"]]],
     ["why-planes-do-that", [["Research", "02:17"]]],
+    ["built-like-that", [["Research", "02:17"]]],
   ] as const) {
     current = slug;
     await page.goto("/agents");
@@ -783,7 +784,7 @@ test("agents page shows each channel's own research, reviewer, scout and studio 
 test("sign-in lists every live channel with its own logo, so any of them can open first", async ({ page }) => {
   // Kaise Chalta Hai and How Your House Works had no brand entry: missing from 'Open first', initials elsewhere (2026-12-29)
   await page.goto("/login");
-  for (const name of ["A Billion Switches", "Kaise Chalta Hai", "How Your House Works", "Why Planes Do That"]) {
+  for (const name of ["A Billion Switches", "Kaise Chalta Hai", "How Your House Works", "Why Planes Do That", "Built Like That"]) {
     const radio = page.getByRole("radio", { name: new RegExp(name) });
     await expect(radio).toBeVisible({ timeout: 30_000 });
     await expect(radio.locator("img")).toHaveCount(1);
@@ -1111,7 +1112,7 @@ test("reel reviewer subtitle reads in full on a desktop", async ({ page }, info)
 test("with no database every live channel is a real channel: its cookie selects it, never a fall-back to How Tech", async ({ page, baseURL }) => {
   // the sample data listed only How Tech, so the nightly per-channel sweep showed the same pages four times (2026-12-30)
   await signIn(page);
-  for (const [slug, name] of [["kaise-chalta-hai", "Kaise Chalta Hai"], ["how-your-house-works", "How Your House Works"], ["why-planes-do-that", "Why Planes Do That"]]) {
+  for (const [slug, name] of [["kaise-chalta-hai", "Kaise Chalta Hai"], ["how-your-house-works", "How Your House Works"], ["why-planes-do-that", "Why Planes Do That"], ["built-like-that", "Built Like That"]]) {
     await page.context().addCookies([{ name: "channel", value: slug, url: baseURL! }]);
     const res = await page.request.get("/api/channels");
     const body = await res.json();

@@ -1,0 +1,42 @@
+// Landmark models for the page's cover and profile picture. 1 unit = about 3 m, sizes matched by eye, not to scale.
+export default function kit(c){const {THREE,V,mesh,mat,tex,beams}=c;const G=()=>new THREE.Group();
+const box=(g,m,w,h,d,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,g);
+function windows(cw,ch,wall,glass,rx,ry){return tex(64,64,(g,w,h)=>{g.fillStyle=wall;g.fillRect(0,0,w,h);g.fillStyle=glass;g.fillRect(14,0,14,64);g.fillRect(40,0,14,64);g.fillStyle=wall;g.fillRect(0,0,64,10);g.fillRect(0,34,64,8)},{rx,ry})}
+function empire(){const g=G(),m=(rx,ry)=>{const t=mat('#ffffff',.65,.1);t.map=windows(0,0,'#e6d5b4','#6c7686',rx,ry);return t},s=mat('#d9c8a6',.6,.1),st=mat('#c9d3da',.25,.8);
+ box(g,m(6,3),13,5,10,0,2.5,0);box(g,m(5,5),10.5,8,8.4,0,9,0);box(g,m(4,14),8,25,6.4,0,25.5,0);box(g,m(2,15),4.6,28,7.1,0,27,0);box(g,m(3,3),6.4,4,5.2,0,40,0);box(g,s,7,.5,5.8,0,42.1,0);box(g,m(2,2),4.4,3,3.8,0,43.8,0);
+ mesh(new THREE.CylinderGeometry(1.1,1.6,4.5,16),st,0,47.4,0,g);mesh(new THREE.SphereGeometry(1.1,20,12,0,7,0,1.6),st,0,49.6,0,g);mesh(new THREE.CylinderGeometry(.08,.32,8,10),st,0,54.3,0,g);return g}
+function arch(h=42,w=42){const g=G(),pts=[];const a=.0329*0+1;const C=2.2,k=(x)=>h*(1-(Math.cosh(C*x/(w/2))-1)/(Math.cosh(C)-1));const n=90,P=[],U=[],I=[];
+ for(let i=0;i<=n;i++){const t=-1+2*i/n,x=Math.sin(t*Math.PI/2)*w/2,y=k(x),e=.01,dx=1,dy=(k(x+e)-k(x-e))/(2*e),l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l,s=1.15+2.1*(1-y/h);P.push(x+nx*s*.9,y+ny*s*.9,-s*.75,x+nx*s*.9,y+ny*s*.9,s*.75,x-nx*s*.9,y-ny*s*.9,0)}
+ for(let i=0;i<n;i++)for(let j=0;j<3;j++){const A=i*3+j,B=i*3+(j+1)%3;I.push(A,A+3,B,B,A+3,B+3)}
+ let q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));q.setIndex(I);q=q.toNonIndexed();q.computeVertexNormals();const m=mat('#eef3f6',.38,.25);m.side=THREE.DoubleSide;mesh(q,m,0,0,0,g);return g}
+function liberty(){const g=G(),cu=mat('#6fb39b',.62,.25),dk=mat('#4f927d',.7,.2),st=mat('#d8c7a5',.9),gold=new THREE.MeshStandardMaterial({color:'#ffc23d',emissive:'#ff9a1f',emissiveIntensity:1.1,roughness:.3,metalness:.5});
+ box(g,st,16,2.4,16,0,1.2,0);box(g,st,12,2,12,0,3.3,0);const ped=mesh(new THREE.CylinderGeometry(5,6.6,11,4,1),st,0,9.8,0,g);ped.rotation.y=Math.PI/4;box(g,st,8.2,1,8.2,0,15.6,0);box(g,mat('#8a7a5f',.9),3.2,5,.4,0,10,4.15);
+ const S=G();S.position.y=16;g.add(S);
+ const pr=[[0,3.5],[2,3.35],[6,2.9],[10,2.55],[13,2.5],[15,2.45],[16.4,2.1],[17.2,1.1],[17.9,.75]],N=96,M=60,pos=[],ix=[];const rad=y=>{for(let i=1;i<pr.length;i++)if(y<=pr[i][0]){const [a,b]=pr[i-1],[d,e]=pr[i],t=(y-a)/(d-a);return b+(e-b)*(t*t*(3-2*t))}return .75};
+ for(let j=0;j<=M;j++){const y=17.9*j/M,r=rad(y),am=.26*(1-Math.max(0,(y-13)/4.9))*(y<16.5?1:0);for(let i=0;i<=N;i++){const t=i/N*Math.PI*2,f=Math.sin(t*15+y*.22)*am+Math.sin(t*7-y*.35)*am*.6;pos.push(Math.cos(t)*(r+f),y,Math.sin(t)*(r*.86+f))}}
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,a+1,b,b+1)}const rb=new THREE.BufferGeometry();rb.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rb.setIndex(ix);rb.computeVertexNormals();mesh(rb,cu,0,0,0,S);
+ const tube=(p,r,m)=>mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(a=>V(...a))),40,r,14),m,0,0,0,S);
+ for(let i=0;i<7;i++)tube([[-2.15,15.9-i*.42,.55],[-1.1,14.3-i*.5,1.95],[.5,12.3-i*.55,2.12],[1.9,10.9-i*.5,1.55],[2.6,10.2-i*.45,.5]],.3,cu); // the sash across her robe
+ tube([[-1.9,15.9,0],[-2.9,18.2,.1],[-3.1,21.6,.15],[-3.0,24.6,.1]],.68,cu);mesh(new THREE.CylinderGeometry(1.15,.75,2.2,16),cu,-2.75,18,.1,S).rotation.z=.25;
+ mesh(new THREE.SphereGeometry(.72,16,12),cu,-3,25,.1,S);mesh(new THREE.CylinderGeometry(.55,.28,2.4,16),cu,-3,26.4,.1,S);mesh(new THREE.CylinderGeometry(1.05,.8,.5,20),cu,-3,27.6,.1,S);const fl=mesh(new THREE.SphereGeometry(.85,20,16),gold,-3,28.9,.1,S);fl.scale.set(.85,1.5,.85);
+ tube([[2,15.6,.2],[3.1,13.2,.7],[2.6,11.4,1.8]],.72,cu);const tb=box(S,cu,1.9,3,.5,2.9,12.5,2.1);tb.rotation.set(-.15,.3,-.22);
+ const hd=mesh(new THREE.SphereGeometry(1.32,32,24),cu,0,19.4,.1,S);hd.scale.set(.86,1.12,.95);const hair=mesh(new THREE.SphereGeometry(1.42,28,20),dk,0,19.6,-.3,S);hair.scale.set(.92,1,.9);
+ const nose=mesh(new THREE.ConeGeometry(.17,.72,8),cu,0,19.35,1.36,S);nose.rotation.x=-.12;for(const x of [-.42,.42]){const e=mesh(new THREE.SphereGeometry(.2,12,8),dk,x,19.6,1.14,S);e.scale.set(1.1,.5,.5);const b=box(S,cu,.5,.1,.22,x,19.84,1.2);b.rotation.z=x>0?-.1:.1}const mo=mesh(new THREE.SphereGeometry(.22,12,8),dk,0,18.72,1.18,S);mo.scale.set(1.3,.35,.5);
+ const cr=mesh(new THREE.CylinderGeometry(1.45,1.3,.75,32,1,true),cu,0,20.55,0,S);cu.side=THREE.DoubleSide;cr.scale.z=.95;
+ for(let i=0;i<7;i++){const a=(-78+26*i)*Math.PI/180,r=mesh(new THREE.ConeGeometry(.2,2.9,6),cu,Math.sin(a)*2.5,20.9+Math.cos(a)*2.3,-.1,S);r.rotation.z=-a}
+ return g}
+function gate(){const g=G(),red=mat('#c8452b',.5,.2),T=[],half=32,top=44,dk=14;const con=mat('#b9ae9c',.9);
+ for(const s of [-1,1]){const x=s*half*.62;for(const z of [-3,3]){T.push([V(x,0,z),V(x,18,z),2.3,2.1],[V(x,18,z),V(x,32,z),1.9,1.8],[V(x,32,z),V(x,top,z),1.5,1.5])}for(const [y,h] of [[10,1.4],[21,2],[28,1.8],[35,1.7],[42.6,2]])T.push([V(x,y,-3),V(x,y,3),1.3,h]);mesh(new THREE.CylinderGeometry(4.5,5.2,4,28),con,x,1,0,g).scale.z=1.4}
+ const X=half*2.3;for(const z of [-3,3]){T.push([V(-X,dk,z),V(X,dk,z),.5,.6],[V(-X,dk-2.2,z),V(X,dk-2.2,z),.4,.4]);for(let x=-X;x<X;x+=2.2){T.push([V(x,dk,z),V(x+1.1,dk-2.2,z),.22,.22],[V(x+1.1,dk-2.2,z),V(x+2.2,dk,z),.22,.22])}}
+ T.push([V(-X,dk+.35,0),V(X,dk+.35,0),6.4,.5]);beams(T,red,g);
+ const t=half*.62,y=x=>{const a=Math.abs(x);return a<t?dk+2+(top-dk-2)*(a/t)**2:Math.max(dk,top-(a-t)/(X-t)*(top-dk)-5*Math.sin(Math.PI*(a-t)/(X-t)))};const cb=[],hs=[];for(const z of [-3,3]){for(let x=-X;x<X;x+=1)cb.push([V(x,y(x),z),V(x+1,y(x+1),z),.42]);for(let x=-X+2;x<X;x+=2)if(y(x)>dk+.8)hs.push([V(x,y(x),z),V(x,dk,z),.09])}beams(cb,red,g,true);beams(hs,red,g,true);return g}
+function dam(){const g=G(),con=mat('#dccfb6',.9),rock=mat('#a4603f',.95,0,{flatShading:true});con.map=tex(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle='rgba(110,90,70,.35)';x.lineWidth=2;for(let i=0;i<9;i++){x.beginPath();x.moveTo(i*32,0);x.lineTo(i*32,h);x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke()}},{rx:3,ry:2});
+ const P=[],U=[],I=[],n=48,m=14,H=30;for(let j=0;j<=m;j++){const v=j/m;for(let i=0;i<=n;i++){const a=(-1+2*i/n)*.98,R=24*(.55+.45*v);const z=-Math.cos(a)*24+(1-v)**1.7*9;P.push(Math.sin(a)*R,v*H,z+12);U.push(i/n,v)}}
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+n+1;I.push(a,a+1,b,a+1,b+1,b)}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));q.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));q.setIndex(I);q.computeVertexNormals();con.side=THREE.DoubleSide;mesh(q,con,0,0,0,g);
+ for(let i=-6;i<6;i++){const a=i/6*.98,b=(i+1)/6*.98;beams([[V(Math.sin(a)*24,H+.4,12-Math.cos(a)*24),V(Math.sin(b)*24,H+.4,12-Math.cos(b)*24),2.4,1.3]],con,g)}
+ for(const a of [-.5,-.2,.2,.5]){const x=Math.sin(a)*20,z=8-Math.cos(a)*22;mesh(new THREE.CylinderGeometry(1.5,1.7,24,20),con,x,24,z-6,g);mesh(new THREE.CylinderGeometry(1.1,1.5,2,20),con,x,37,z-6,g)}
+ const r=c.rng(8);for(const s of [-1,1])for(let i=0;i<46;i++){const u=i%8,w=5+r()*4,hh=(39-u*3.2)*(.75+r()*.35),o=box(g,rock,w,hh,6+r()*6,s*(21.5+u*2.3+r()*2),hh/2-1,-16+r()*17+(u>3?4:0));o.rotation.y=r()*1.2;o.rotation.z=(r()-.5)*.08}return g}
+return{empire,arch,liberty,gate,dam,box}}
+export async function paint(c,name,w,h,scene,camera,over){const {THREE,renderer}=c,[A,B,C,D]=await Promise.all(['EffectComposer','RenderPass','UnrealBloomPass','OutputPass'].map(n=>import(`three/addons/postprocessing/${n}.js`)));
+ camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(1);renderer.setSize(w*2,h*2,false);const co=new A.EffectComposer(renderer,new THREE.WebGLRenderTarget(w*2,h*2,{type:THREE.HalfFloatType,samples:4}));co.addPass(new B.RenderPass(scene,camera));co.addPass(new C.UnrealBloomPass(new THREE.Vector2(w,h),.18,.5,.9));co.addPass(new D.OutputPass());co.render();
+ const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(renderer.domElement,0,0,w,h);over&&over(x);const b=await new Promise(r=>k.toBlob(r,'image/png'));await fetch('/'+name+'.png',{method:'POST',body:b});return new Promise(()=>{})}

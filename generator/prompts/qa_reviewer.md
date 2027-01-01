@@ -96,6 +96,8 @@ D. **Not directed** (owner, 2026-11-13: every new video is directed shots, `gene
    video that admits an invented example on screen or in its words ("illustrative", "say only…",
    "imagine"); a still that is only a cast member's face with a one-word reaction and nothing new;
    and an ending whose last figure is a textbook result rather than the story's most surprising fact.
+   `channel.json` `characters.invented: true`: its invented people acting out the line in the place, and an ending on a
+   character's line, are not rejects.
    Reject `[script]` a last line that doesn't loop (its words don't run straight back into the first
    frame; owner 2026-11-16: only 1 of the 12-16 Nov Shorts looped, and 11-49% were still watching at
    the end), a closing question that is a yes/no ("Would you renew yours?") instead of a pick-one

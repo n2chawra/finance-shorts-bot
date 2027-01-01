@@ -64,6 +64,9 @@ else, and reply in one line.
 
 ## Part B: score the script (routine step 3a)
 
+`channel.json` `characters.invented: true`: invented everyday people carrying the story are that channel's format, not
+something made up; score the facts they meet, and keep them in your rewrites.
+
 **Keep the line people pass on**: the script's `share` is a spoken line of the last four beats that names who in the
 viewer's life this is about (`generator/prompts/writer.md` "A line people pass on"). Judge it: would a viewer really think
 of one person? If it could end any video, rewrite it. When you change that line, change `share` with it, word for word.

@@ -544,6 +544,16 @@ def hook_names_problems(script: dict, line: str) -> list[str]:
     return []
 
 
+def _names_by() -> int:
+    """The spoken beat by which a Short names its subject: 1 (the hook), or channel.json `hookNamesBy` 2 for a
+    channel whose hook opens on the viewer ("You grip the wheel…") and names the place in the next beat."""
+    try:
+        from generator import pack
+        return 2 if pack.load().get("hookNamesBy") == 2 else 1
+    except Exception:
+        return 1
+
+
 def hook_problems(script: dict, earlier: list[dict] | None = None) -> list[str]:
     """A Short's hook names the person or business, or the price the viewer pays, and opens the question a
     stranger wants answered; the answer waits for the payoff (owner, 2026-11-16: content research; see
@@ -563,6 +573,9 @@ def hook_problems(script: dict, earlier: list[dict] | None = None) -> list[str]:
     names = [w for w in formats.NAME_IN_TITLE.findall(first) if w.lower() not in formats.COMMON_WORDS]
     opener = (first.split() or [""])[0]
     named = bool(names) or (opener[:1].isupper() and opener.lower().strip(".,!?'’s") not in formats.COMMON_STARTS)
+    if not named and _names_by() > 1:
+        spoken = [b["say"] for b in script.get("beats") or [] if (b.get("say") or "").strip()][:2]
+        named = any(w.lower() not in formats.COMMON_WORDS for s in spoken for w in formats.NAME_IN_TITLE.findall(s))
     # a script with no capital letters (Devanagari, the India Maps channel, 2026-11-24) can't be read for names
     # by case, so the writer says which words of the hook name the subject in `hook_names`, and they must be
     # spoken in it (owner, 2026-12-10, Kaise Chalta Hai v-20261210-71: "Hook does not say we are showing about

@@ -16,6 +16,9 @@ describe("channel themes", () => {
     for (const logo of [null, undefined, "sikka", "brand/kaise-chalta-hai/avatar.png", "brand/how-tech-and-ai-actually-work-chips-ai-p/avatar.png",
       "brand/how-your-house-works/avatar.png"]) expect(themeForLogo(logo)).toBe(DEFAULT_THEME);
   });
+  it("Built Like That draws in its own daylight look", () => {
+    expect(themeForLogo("brand/built-like-that/avatar.png")).toBe(THEMES["built-like-that"]);
+  });
   it("every themed channel has its avatar in public/brand", () => {
     const brands = readdirSync(new URL("../public/brand", import.meta.url));
     for (const slug of Object.keys(THEMES)) expect(brands).toContain(slug);

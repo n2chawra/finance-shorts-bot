@@ -170,3 +170,20 @@ def test_how_tech_short_pace_note():
     """Owner, 2026-12-16 on v-20261215-22: "Increase the pace by 1.3x" -> How Tech Shorts 1.0 * 1.3 = 1.3."""
     from generator import pack
     assert pack.voice_speed("short", "how-tech-and-ai-actually-work-chips-ai-p") == 1.3
+
+
+def test_invented_people_are_an_opt_in_the_disclaimer_declares():
+    base = {"numbers": "simple", "stories": "true", "disclaimer": "Animations are simplified.", "language": "en-us",
+            "voices": {"shortsNarrator": "af_heart"}, "currency": "USD", "currencies": ["USD"], "uploadCategory": "27"}
+    assert not pack.invented_people(base) and pack.pack_problems(base) == []
+    told = {**base, "characters": {"invented": True}}
+    assert pack.invented_people(told) and "disclaimer must say" in " ".join(pack.pack_problems(told))
+    assert pack.pack_problems({**told, "disclaimer": "The people shown are invented; the facts are real."}) == []
+    assert "characters is" in " ".join(pack.pack_problems({**base, "characters": {"invented": "yes"}}))
+    assert "hookNamesBy" in " ".join(pack.pack_problems({**base, "hookNamesBy": 5}))
+
+
+def test_only_built_like_that_has_invented_people():
+    from generator import channels
+    on = [f.parent.name for f in (channels.ROOT / "channels").glob("*/channel.json") if pack.invented_people(json.loads(f.read_text(encoding="utf-8")))]
+    assert on == ["built-like-that"]

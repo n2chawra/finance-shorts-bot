@@ -1,0 +1,101 @@
+{
+ "name": "Built Like That",
+ "language": "en-us",
+ "voices": {
+  "shortsNarrator": "af_heart",
+  "longNarrators": [
+   "af_heart"
+  ],
+  "_why": "warm, natural US voice that can say a joke flat; no active channel's Shorts use it (How Tech Works am_michael, Kaise Chalta Hai Parler Rohit)"
+ },
+ "currency": "USD",
+ "currencies": [
+  "USD"
+ ],
+ "numbers": "simple",
+ "disclaimer": "The people shown are invented; the structure and the facts are real. Animations are simplified and not exact to scale.",
+ "stories": "true",
+ "characters": {
+  "invented": true,
+  "_why": "owner, 2027-01-01: Dave, Ray and other everyday people are invented and the description says so; every fact about the structure, its builders and its services is real and sourced. Nobody invented carries a real person's name, or a quote or deed presented as history. Read by generator/pack.py invented_people"
+ },
+ "look": {
+  "cast": "own",
+  "palettes": null,
+  "engine": "three",
+  "kits": [
+   "three"
+  ],
+  "kit": "remotion/src/three/daylight/README.md",
+  "style": "3D American structures as people see them, in real outdoor light: ivory and green steel, deep choppy blue-green water, big skies with lit clouds, low warm sun or a real storm; expressive cartoon people with big readable eyes (Dave: thick brown beard, tousled dark hair, red plaid flannel; Ray: grey moustache, navy cap, yellow hi-vis vest) acting the line big in front of the structure; never a dark studio, a grid floor or cyan and amber glow",
+  "reference": "channels/_labs/giant-structures/mackinac/stills",
+  "_reference": "the six stills the owner loved (2027-01-01), with the code that drew them beside them (core.js world, water and bridge; people.js Dave and Ray; car.js): port what a beat needs, don't import it",
+  "_theme": "caption face and colours, label and figure plates, accent and the 3D stage's defaults: remotion/src/design/channelTheme.ts THEMES"
+ },
+ "uploadCategory": "27",
+ "note": "Facebook and YouTube, one Short a day (owner, 2027-01-01). Starts on Facebook alone until its YouTube channel exists: then set the channel setting facebookOnly to false (CLAUDE.md, Built Like That). Standard animator rule (7.5, at most 6 rounds).",
+ "voiceSpeed": {
+  "_why": "an estimate, not measured: about 200 words a minute, so the first script (191 words) should land under 60 s",
+  "short": 1.25
+ },
+ "length": {
+  "_why": "the first script's own length",
+  "short": [
+   45,
+   60
+  ]
+ },
+ "motion": {
+  "_why": "viewers leave on still frames (How Tech Works)",
+  "maxGapSec": 1.8
+ },
+ "sound": {
+  "_why": "bright major-key beds (explorer: mallets and a soft shaker; atlas: plucked strings) that leave room for a joke; no active channel uses them. Levels as measured for these beds on earlier channels, 26.7-31.1 dB under the voice; not measured with this narrator yet. Creak, rivet and thud for steel, rush for wind and water, chime for the turn",
+  "genres": [
+   "explorer",
+   "atlas"
+  ],
+  "bedLevel": 0.32,
+  "duck": 0.93,
+  "sfx": [
+   "whoosh",
+   "rush",
+   "swell",
+   "subboom",
+   "thud",
+   "rivet",
+   "creak",
+   "chime",
+   "tick"
+  ],
+  "transitionSfx": "whoosh",
+  "sfxPerMinute": {
+   "short": 10
+  },
+  "preRevealDrop": {
+   "db": -20,
+   "sec": 2.0,
+   "shortSec": 0.4
+  }
+ },
+ "topics": {
+  "reelJudge": true,
+  "note": "Topic fit learns from this channel's own results. Facets: users = how many Americans have been there or had family there; legend = people are proud of it or tell stories about it; odd = frame 0 looks wrong; scale = megastructure.",
+  "facets": "tech",
+  "shownOnly": true,
+  "reach": true,
+  "demand": "gate",
+  "categoryWeight": 0.6,
+  "requireFacets": true,
+  "likes": true
+ },
+ "firstTenSince": "20270101",
+ "firstTenAnswerFrom": 1,
+ "firstTenNoQuestion": true,
+ "hookNamesBy": 2,
+ "_firstTen": "The first-ten-seconds gate from the first video. firstTenNoQuestion refuses only a hook that opens on why, how, what, where, which, who or when; a closing line that is a character's question is fine. hookNamesBy 2: the hook may open on the viewer or on people (\"You have driven across this...\") when beat 1 or 2 names the structure; frame 0 shows it.",
+ "cadence": {
+  "videoEveryRun": true,
+  "_why": "owner 2027-01-01: one Short a day, every run makes it"
+ }
+}

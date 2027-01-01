@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:P;src:url(/assets/fonts/Poppins-ExtraBold.ttf)}body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/remotion/node_modules/three/build/three.module.js","three/addons/":"/remotion/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+const q=new URLSearchParams(location.search),n=q.get('s');
+const fail=e=>fetch('/'+n+'.err',{method:'POST',body:String(e&&e.stack||e)});
+window.onerror=(m,f,l)=>fail(m+' '+f+':'+l);window.onunhandledrejection=e=>fail(e.reason);
+try{const c=await import('./core.js');const sc=await import('./scenes/'+n+'.js');
+await document.fonts.load('80px P');
+const blob=await c.shoot(await sc.default(c),{scale:+q.get('scale'),cap:q.get('cap')=='1'});
+await fetch('/'+n+'.png',{method:'POST',body:blob});}catch(e){fail(e)}
+</script>

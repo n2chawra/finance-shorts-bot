@@ -206,6 +206,19 @@ def test_a_hook_that_ends_on_a_stock_tag_fails():
         assert "stock tag" in " ".join(story.script_problems(armed(hook))), hook
 
 
+def test_a_hook_on_the_viewer_may_name_the_place_in_beat_two_only_where_the_channel_says_so(monkeypatch):
+    """channel.json `hookNamesBy` 2 (Built Like That, owner 2027-01-01)."""
+    from generator import pack
+    s = armed("You grip the wheel the second you see it.")
+    s["beats"][1]["say"] = "This is five miles of Michigan, called the Mackinac Bridge."
+    monkeypatch.setattr(pack, "load", lambda *a, **k: {})
+    assert "names no famous person" in " ".join(story.hook_problems(s))
+    monkeypatch.setattr(pack, "load", lambda *a, **k: {"hookNamesBy": 2})
+    assert story.hook_problems(s) == []
+    s["beats"][1]["say"] = "it goes on and on."
+    assert "names no famous person" in " ".join(story.hook_problems(s))
+
+
 def test_a_hook_ending_like_a_recent_one_is_only_a_note():
     from renderer import advice
     earlier = [armed("Planet Fitness charges {price}, and most never come.")]

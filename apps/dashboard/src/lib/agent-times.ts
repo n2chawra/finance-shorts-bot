@@ -26,6 +26,8 @@ const TIMES: Record<string, Partial<Record<AgentKey, AgentTime>>> = {
   },
   // Kaise Chalta Hai makes no long videos (no scout or studio routines)
   "kaise-chalta-hai": { research: t("01:52", 1, 52) },
+  // no reviewer, no long videos; its video run is at 23:15 (owner, 2027-01-01)
+  "built-like-that": { research: t("02:17", 2, 17) },
   // Facebook only: no reviewer (owner, 2026-12-24)
   "how-your-house-works": { research: t("01:02", 1, 2) },
   "why-planes-do-that": { research: t("02:17", 2, 17) },

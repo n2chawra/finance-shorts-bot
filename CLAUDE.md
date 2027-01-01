@@ -18,6 +18,7 @@ from the `Channel` table; `status` setup, review, active, paused or deleting). C
 | Slug | Channel | Look (`channel.json` → `look`) |
 |---|---|---|
 | `how-tech-and-ai-actually-work-chips-ai-p` | How Tech Works | 3D studio explainer (`look.engine: three`, `remotion/src/three/`) |
+| `built-like-that` | Built Like That | giant American structures, 3D daylight kit, with characters (`look.engine: three`) |
 
 What belongs to one channel is in its folder, not in this file:
 
@@ -299,6 +300,13 @@ scores six panels (`generator/prompts/storyboard_reviewer.md`, `generator/storyb
 Gates (`renderer/craft.py` `lived_problems`) count from `channel.json` `lived.since` (20261230: the owner approved the look from the pilot stills); pieces in `remotion/src/flat/home/`, the rest of that kit is the
 improver's (`research/proposals.json`). A journey, not a lesson: four layers in turn (real world, hidden world, movement, close-up), never a line the picture can't show;
 topics from three pillars (hidden systems, everyday machines, the network that feeds the house).
+
+**Built Like That** (`built-like-that`; owner, 2027-01-01): giant American structures told through people, for US viewers. One Short a day: run 23:15,
+out at 06:00 IST on Facebook and, once its YouTube channel exists, YouTube too. It launches with the setting `facebookOnly` true; to switch to both,
+Connect YouTube, then set it to false (`set-settings.yml`, `{"facebookOnly": false}`). A topic passes only on "I've been there" and "that's my
+family"; fear is never the main reason. The bar is the Mackinac Bridge script in its `prompts/recipe.md`. Dave, Ray and other **invented people** are
+allowed there alone (`channel.json` `characters.invented`, `generator/pack.py` `invented_people`; the disclaimer says so); every fact stays sourced.
+`hookNamesBy` 2 lets its hook open on the viewer when beat 2 names the structure.
 
 **The Why Atlas is closed** (owner, 2026-12-29): the channel, its data and its Facebook Page are deleted; its YouTube channel stays as it is. `dailyVideoTarget` 0
 still pauses a channel's Shorts (`generator/run.py`), and a long with 1,000+ Facebook plays is never killed by the long stop rule (`minFacebookPlays`).

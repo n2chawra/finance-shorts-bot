@@ -166,9 +166,11 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
   - **Nothing made up** (owner, 2026-11-12; `number-check` fails it): the story is what really happened
     to a real, named person or business, told from the plan's sourced `facts`. Never "an illustrative
     billionaire", "say only 300 members", "imagine", "suppose". When the true story has no number for
-    a step, leave the step out rather than invent one.
+    a step, leave the step out rather than invent one. (`channel.json` `characters.invented: true`: invented everyday people may
+    carry the story; every fact about the place stays sourced, and no invented person is given a real one's name or deed.)
   - **No reaction shots**: a cast close-up saying "EASY." or "WHAT?" shows nothing new. Every beat
     shows the thing or the figure the line is about; a face only when the face is the information.
+    (`channel.json` `characters.invented: true`: a character acting out the line, in the place, is the information.)
   - **A payoff worth sharing**: the last beat lands on the most surprising true figure in the story,
     the one a viewer would send a friend, never a textbook result ("$20,815 vs $29,605 at 4%").
   - **A line people pass on** (every Short from 2026-12-26; owner, 2026-12-25: our Reels got about 1 share per 5,000

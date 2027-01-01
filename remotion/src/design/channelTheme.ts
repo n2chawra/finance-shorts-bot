@@ -42,6 +42,22 @@ export const DEFAULT_THEME: KitTheme = {
 const NAVY = "#0c2f55", ORANGE = "#ff7a1a";
 
 export const THEMES: Record<string, KitTheme> = {
+  // the look of the Mackinac Bridge stills the owner loved (2027-01-01): green steel, ivory plates, big white captions
+  // with a yellow figure, always outdoors
+  "built-like-that": {
+    accent: "#2f8f66",
+    highlight: "#ffd23f",
+    label: { plate: "rgba(250,244,228,0.96)", figurePlate: "rgba(250,244,228,0.96)", pill: "rgba(250,244,228,0.96)", ink: "#17352a", sub: "#4f6f60", figure: "#17352a", figureBar: true },
+    stage: {
+      sky: { top: "#2f78c4", bottom: "#f3e3c8", glow: "rgba(255,236,200,0.28)" },    // a clear day over the water
+      dark: { top: "#1d2733", bottom: "#9fb0ae", glow: "rgba(216,228,230,0.18)" },   // a storm, never a dark studio
+      void: { top: "#2c4f92", bottom: "#ffd28a", glow: "rgba(255,194,122,0.30)" },   // low evening sun
+      rim: "#fff0d2",
+      floor: "#b9b6aa",
+      grade: "day",
+    },
+    captions: { family: "Poppins", weight: 800, size: 84, lineHeight: 1.18, letterSpacing: -0.5, edge: "#0a0c12", shadow: "0 4px 14px rgba(10,12,18,0.45)", figure: "#ffd23f" },
+  },
   // sky blue, white, warm orange, navy; white signs with navy words, condensed captions, always outdoors
   "why-planes-do-that": {
     accent: ORANGE,

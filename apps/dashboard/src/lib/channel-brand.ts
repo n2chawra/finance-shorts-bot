@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 
 import billionSwitches from "@/assets/channels/a-billion-switches.png";
+import builtLikeThat from "@/assets/channels/built-like-that.png";
 import houseWorks from "@/assets/channels/how-your-house-works.png";
 import kaiseChaltaHai from "@/assets/channels/kaise-chalta-hai.png";
 import whyPlanes from "@/assets/channels/why-planes-do-that.png";
@@ -22,6 +23,7 @@ export type ChannelBrand = {
  *  channel was set up with ("How tech and AI actually work: chips, AI…") as its name, too long for cards. */
 export const CHANNEL_BRAND: Record<string, { name: string; short: string; niche: string; accent: string; logo: StaticImageData }> = {
   "how-tech-and-ai-actually-work-chips-ai-p": { name: "A Billion Switches", short: "Switches", niche: "Tech", accent: "#f08a1c", logo: billionSwitches },
+  "built-like-that": { name: "Built Like That", short: "Built Like That", niche: "American structures", accent: "#3f8f68", logo: builtLikeThat },
   // the channels' own avatars (channels/<slug>/branding/avatar.png, 192 px): they showed initials tiles (2026-12-29)
   "kaise-chalta-hai": { name: "Kaise Chalta Hai", short: "Kaise Chalta Hai", niche: "Machines (Hindi)", accent: "#c99a22", logo: kaiseChaltaHai },
   "how-your-house-works": { name: "How Your House Works", short: "House Works", niche: "Homes (Facebook)", accent: "#d0563f", logo: houseWorks },

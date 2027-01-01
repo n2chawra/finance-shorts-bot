@@ -20,6 +20,9 @@ facts come from and the rules of its field.
   `renderer/templates/<template>/README.md` for how the figures are computed. Read each beat as
   the viewer meets it, picture and voice together.
 
+`channel.json` `characters.invented: true`: invented everyday people (and what they say and feel) are allowed and need no source;
+every claim about the place, its builders, services and figures does, and no invented person may pass for a real one.
+
 The arithmetic is already verified by code. Do not re-derive it. Judge what the video claims.
 
 **Sourced facts** (any script with `facts`: news, and since 2026-11-02 every Short or long video

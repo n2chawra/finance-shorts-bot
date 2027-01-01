@@ -152,8 +152,23 @@ def voice_lang(name: str) -> str:
     return "hi" if name.startswith("parler:") else KOKORO_LANG[name[0]]
 
 
+def invented_people(p: dict) -> bool:
+    """Whether a true-story channel may put invented everyday people in its stories (channel.json
+    `characters.invented`; Built Like That, owner 2027-01-01). The facts stay sourced; the writer, fact
+    review, story editor and QA prompts read the same key. Off for every channel that doesn't set it."""
+    c = p.get("characters")
+    return isinstance(c, dict) and c.get("invented") is True
+
+
 def pack_problems(p: dict) -> list[str]:
     out = []
+    if p.get("characters") is not None and not (isinstance(p["characters"], dict) and isinstance(p["characters"].get("invented"), bool)):
+        out.append('characters is {"invented": true or false}')
+    if invented_people(p) and p.get("stories") == "true" and "invented" not in str(p.get("disclaimer") or "").lower():
+        out.append("characters.invented: the disclaimer must say the people shown are invented")
+    by = p.get("hookNamesBy")
+    if by is not None and (isinstance(by, bool) or not isinstance(by, int) or not 1 <= by <= 2):
+        out.append("hookNamesBy is 1 or 2: the spoken beat by which a Short names its subject")
     if p.get("numbers") not in NUMBERS:
         out.append(f"numbers must be one of {', '.join(NUMBERS)}")
     if p.get("stories") not in ("true", "fiction"):
