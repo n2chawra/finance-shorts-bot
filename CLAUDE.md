@@ -301,9 +301,8 @@ Gates (`renderer/craft.py` `lived_problems`) count from `channel.json` `lived.si
 improver's (`research/proposals.json`). A journey, not a lesson: four layers in turn (real world, hidden world, movement, close-up), never a line the picture can't show;
 topics from three pillars (hidden systems, everyday machines, the network that feeds the house).
 
-**Built Like That** (`built-like-that`; owner, 2027-01-01): giant American structures told through people, for US viewers. One Short a day: run 23:15,
-out at 06:00 IST on Facebook and, once its YouTube channel exists, YouTube too. It launches with the setting `facebookOnly` true; to switch to both,
-Connect YouTube, then set it to false (`set-settings.yml`, `{"facebookOnly": false}`). A topic passes only on "I've been there" and "that's my
+**Built Like That** (`built-like-that`; owner, 2027-01-01): giant American structures told through people, for US viewers. Facebook only, one Short a day: run 23:15,
+out at 06:00 IST. A topic passes only on "I've been there" and "that's my
 family"; fear is never the main reason. The bar is the Mackinac Bridge script in its `prompts/recipe.md`. Dave, Ray and other **invented people** are
 allowed there alone (`channel.json` `characters.invented`, `generator/pack.py` `invented_people`; the disclaimer says so); every fact stays sourced.
 `hookNamesBy` 2 lets its hook open on the viewer when beat 2 names the structure.

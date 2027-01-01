@@ -1,6 +1,6 @@
 # Built Like That
 
-**What it is.** A Facebook Page and a YouTube channel about the giant things Americans built and grew up with: one vertical
+**What it is.** A Facebook Page about the giant things Americans built and grew up with: one vertical
 video a day, 45 to 60 seconds, in English, in realistic 3D with expressive cartoon people. Each video is a small comedy or
 family story that happens on, in or under one real structure, and turns on one true fact most people never knew.
 
