@@ -2,6 +2,7 @@
 // between keys and parks, the teal car on the deck with Ray driving and Dave beside him, a mooring buoy with its
 // painted figure (text from params.fig only), stranger drivers and their cars, and a lane's light strip.
 // Pure functions of the frame; no figure is typed here.
+import { hitJolt } from "./folks";
 import { useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
@@ -75,7 +76,10 @@ const seatAt = (seat: V3, drop = 0): V3 => [seat[0], seat[1] - SEAT_H - drop, se
 /** The teal car at (x, z) on the deck with Ray at the wheel and Dave beside him (either may be left out). */
 export const CarWithPair: React.FC<{
   c: CarOnDeck; f: number; car?: TealCarProps; ray?: Seated | null; dave?: Seated | null; children?: React.ReactNode;
-}> = ({ c, f, car = {}, ray = {}, dave = {}, children }) => {
+  /** frames of words the car reacts on: a dip of the body (onto the grid, a rock as a door is clamped) */
+  hit?: number | number[];
+}> = ({ c, f, car: car0 = {}, ray = {}, dave = {}, children, hit }) => {
+  const car: TealCarProps = { ...car0, bounce: (car0.bounce ?? 0) - 0.035 * hitJolt(f, hit) };
   const pitch = pitchAt(c.z);
   return (
     <group position={[c.x, deckY(c.z), c.z]} rotation={[pitch, c.yaw ?? 0, c.roll ?? 0, "YXZ"]}>
@@ -254,7 +258,8 @@ export const StrangerHead: React.FC<{ who: DriverLook; look?: [number, number]; 
 
 /** A stranger at the wheel (seated, facing -z like the car): torso, arms to the wheel, the head turned by `turn`
  * (radians, + to his left) and shaken by `shake`. */
-export const StrangerDriver: React.FC<{ who: DriverLook; turn?: number; nod?: number; shake?: number; look?: [number, number]; brow?: number; open?: number; lean?: number; blink?: number }> = ({ who, turn = 0, nod = 0, shake = 0, look, brow, open, lean = 0, blink }) => {
+export const StrangerDriver: React.FC<{ who: DriverLook; f?: number; hit?: number | number[]; turn?: number; nod?: number; shake?: number; look?: [number, number]; brow?: number; open?: number; lean?: number; blink?: number }> = ({ who, turn = 0, nod = 0, shake = 0, look, brow, open, lean = 0, blink, f = 0, hit }) => {
+  nod = nod - 0.12 * hitJolt(f, hit);   // a start on the word
   const torso = useMemo(() => new RoundBoxGeometry(0.42, 0.55, 0.26, 3, 0.1), []);
   const arm = useMemo(() => new THREE.CapsuleGeometry(0.05, 0.42, 4, 10), []);
   return (

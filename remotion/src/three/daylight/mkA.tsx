@@ -3,6 +3,7 @@
 // (a second camera rendered into the mirror's glass), Dave seated in the passenger seat, a gull feather, and the driver
 // assistance kiosk at the St. Ignace toll plaza with its sign and the flip board that carries the count from params.fig.
 // Pure functions of their props and the frame; no figure is typed here.
+import { hitJolt } from "./folks";
 import { PerspectiveCamera, RenderTexture } from "@react-three/drei";
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -132,9 +133,10 @@ export type MirrorFace = FaceProps & { turn?: number; nod?: number; tilt?: numbe
 
 /** For TealCar's `mirror` slot: the glass shows Dave's face (a second camera on his head, lit like the cabin, the rear
  * window's sky and the headliner behind him). Eyes fill the glass, as in the approved still. */
-export const MirrorDave: React.FC<{ f: number; face: MirrorFace }> = ({ f, face }) => {
+export const MirrorDave: React.FC<{ f: number; face: MirrorFace; hit?: number | number[] }> = ({ f, face, hit }) => {
   const w = CARPT.mirror.w, h = CARPT.mirror.h;
-  const { turn = 0, nod = 0, tilt = 0, lean = 0, ...fp } = face;
+  const { turn = 0, nod: nod0 = 0, tilt = 0, lean = 0, ...fp } = face;
+  const nod = nod0 - 0.1 * hitJolt(f, hit);   // he starts on his words
   return (
     <mesh scale={[w, h, 1]} position-z={0.0006}>
       <planeGeometry args={[1, 1]} />

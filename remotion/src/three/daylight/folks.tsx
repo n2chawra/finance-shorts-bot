@@ -864,9 +864,21 @@ function bodyGeo(who: Who) {
   });
 }
 
+/** A spring 0..1..0 over ~14 frames after each hit frame: how hard the person starts on their word. */
+export function hitJolt(f: number, hit?: number | number[]): number {
+  let k = 0;
+  for (const h of hit === undefined ? [] : Array.isArray(hit) ? hit : [hit]) {
+    const d = f - h;
+    if (d >= 0 && d < 14) k = Math.max(k, Math.sin((d / 14) * Math.PI) * (1 - d / 28));
+  }
+  return k;
+}
+
 // ---- the rig: pure maths shared by the figure and bodyPoint --------------------------------------------------------
 export type FigureProps = FaceProps & {
   who: Who;
+  /** the frame(s) of the words the person acts on: a short jolt of the body and head (a flinch, a start) */
+  hit?: number | number[];
   /** the frame: breathing, blinks, sweat and lips run from it */
   f?: number;
   at?: V3;
@@ -939,13 +951,14 @@ export function rig(p: FigureProps) {
   const { who, f = 0 } = p, S = SPEC[who];
   const sit = clamp(p.sit ?? 0), puff = clamp(p.puff ?? 0);
   const br = Math.sin((f / 30) * (TAU / 3.8)) * (p.breath ?? 1);
+  const jolt = hitJolt(f, p.hit);
   const pelvis = V(0, lerp(S.hip, p.seatH ?? SEAT_H, sit), 0);
-  const upperQ = new THREE.Quaternion().setFromEuler(new THREE.Euler((p.lean ?? 0) - 0.16 * sit, 0, p.sway ?? 0));
+  const upperQ = new THREE.Quaternion().setFromEuler(new THREE.Euler((p.lean ?? 0) - 0.16 * sit - 0.05 * jolt, 0, p.sway ?? 0));
   const up = (v: THREE.Vector3) => v.clone().applyQuaternion(upperQ).add(pelvis);
   const lift = S.sh - S.hip + 0.004 * br + 0.02 * puff;
   const origin = up(V(0, lift, 0));
   const pivot = up(V(0, lift + 0.1, 0.02));
-  const headQ = upperQ.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(p.nod ?? 0, p.turn ?? 0, -(p.tilt ?? 0), "YXZ")));
+  const headQ = upperQ.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler((p.nod ?? 0) - 0.09 * jolt, p.turn ?? 0, -(p.tilt ?? 0), "YXZ")));
   const head = pivot.clone().add(v3(S.headAt).sub(V(0, 0.1, 0.02)).applyQuaternion(headQ));
   const hp = (x: number, y: number, z: number) => head.clone().add(V(x, y, z).multiplyScalar(S.hk).applyQuaternion(headQ));
   const chest = up(V(0, lift - 0.22, torsoCurve(who).at(-0.22).z + 0.02));
