@@ -1,0 +1,76 @@
+{
+  "models": [
+    {
+      "name": "The new Pamban rail bridge's vertical lift section over the Palk Strait: two tall steel lattice lift towers standing on concrete pier caps in the sea, the 72.5 m steel through-truss lift span hanging between them (shown lowered, level with the track, and raised), the approach girder spans on round concrete piers either side, a single broad-gauge track with sleepers, guard rails and the catenary-free deck, the machine room cabins at the tower tops, the wire-rope sheaves on top, navigation lights, walkways and railings, and the sea breaking white on the piers",
+      "component": "ModelLiftSpan",
+      "kit": [
+        "remotion/src/three/daylight/pamban.tsx"
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/Category:New_Pamban_Bridge",
+        "https://en.wikipedia.org/wiki/New_Pamban_Bridge",
+        "https://www.tribuneindia.com/news/india/explainer-why-is-new-pamban-bridge-special"
+      ],
+      "parts": [
+        "two steel lattice lift towers",
+        "tower cross-bracing",
+        "machine room cabins at the tower tops",
+        "rope sheaves on top of the towers",
+        "wire ropes down to the span corners",
+        "72.5 m through-truss lift span",
+        "truss top chords, verticals and diagonals",
+        "deck cross-girders",
+        "broad-gauge track with sleepers",
+        "guard rails",
+        "approach girder spans",
+        "round concrete piers and pier caps",
+        "walkways and railings",
+        "navigation lights",
+        "grey anti-corrosion paint with salt wear",
+        "sea foam on the piers"
+      ],
+      "score": 8,
+      "problems": [
+        "the approach girder spans are thin flat slabs on plain round piers from every side: they need the two plate-girder webs with stiffeners, the pier caps with bearings, and the overhead-line masts the real electrified approaches carry",
+        "the lift span's deck reads as one grey strip at a distance: the sleepers, guard rails and walkway railings inside the truss only show in the close-ups",
+        "navigation lights are pin-pricks: give the span and the tower tops clear red/green lanterns on brackets"
+      ]
+    },
+    {
+      "name": "One Pamban lift tower cut open: the tall lattice tower with its front face removed, the big grooved rope sheaves at the top, the bundle of steel wire ropes running over them from the lift span's corner down the inside of the tower to a stack of concrete-and-steel counterweight blocks hanging in their guide rails, the counterweight going down as the span goes up, the electric drive motors, gearbox and brake in the machine room, the span's end with its guide rollers running along the tower, and the span lock bolt that drops into the track end when it is down",
+      "component": "ModelTowerInside",
+      "kit": [
+        "remotion/src/three/daylight/pambantower.tsx"
+      ],
+      "references": [
+        "https://en.wikipedia.org/wiki/Vertical-lift_bridge",
+        "https://commons.wikimedia.org/wiki/Category:Vertical-lift_bridges",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=2119836"
+      ],
+      "parts": [
+        "cut-open lattice tower legs and braces",
+        "grooved rope sheaves with spokes and axles",
+        "sheave bearings and frame",
+        "bundle of wire ropes",
+        "rope sockets at the span corner",
+        "counterweight block stack",
+        "counterweight frame and guide shoes",
+        "counterweight guide rails",
+        "electric drive motors",
+        "gearbox and drive shaft",
+        "drum brake",
+        "machine room floor and ladder",
+        "span end with guide rollers",
+        "span lock bolt and its socket at the track end",
+        "steel paint, grease and wear"
+      ],
+      "score": 8,
+      "problems": [
+        "the span lock bolt and its socket on the pier, and the span end's guide rollers on the column guide rail, are not visible in any of the six pictures (the Signal beat needs the lock): add a close-up at the span end showing housing, bolt, actuator and socket",
+        "the rope sockets where the rope bundle meets the span corner are not readable; the ropes just end at the span's top chord",
+        "the drum brake in the machine room is a small yellow part hidden behind the motors: it needs its drum, shoes and lever arms readable at close-up"
+      ]
+    }
+  ],
+  "rounds": 1
+}
