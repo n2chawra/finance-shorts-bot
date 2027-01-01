@@ -232,6 +232,49 @@ export const Valkyrie: React.FC<ValkyrieProps> = ({
       {Array.from({ length: 8 }, (_, i) => (
         <mesh key={`bd${i}`} position={[-1.2 - i * 0.42, VAL.boxY - 0.005, 0]} material={paintedMetal("#c4c9cf")}><boxGeometry args={[0.3, 0.01, VAL.boxW * 1.4]} /></mesh>
       ))}
+      {/* surface detail: panel bands round the neck, an anti-glare panel and canopy frame, a grey leading-edge strip,
+          access panels along the intake box sides and petal rings round the nozzles */}
+      {ghost < 0.5 && (
+        <group>
+          {[6.2, 5.8, 4.5, 3.7, 2.9, 2.1, 1.3, 0.5, -0.3].map((x) => (
+            <mesh key={`band${x}`} position={[x, 0.2, 0]} rotation-z={Math.PI / 2}>
+              <torusGeometry args={[VAL.r * (x > 5 ? 0.75 : 1.005), 0.006, 6, 36]} />
+              <meshStandardMaterial color="#b8bec6" roughness={0.6} metalness={0.2} />
+            </mesh>
+          ))}
+          <mesh position={[5.95, 0.4, 0]} rotation-z={-0.12} material={paintedMetal("#1f252d")}><boxGeometry args={[0.55, 0.02, 0.2]} /></mesh>
+          {[-0.12, 0, 0.12].map((z) => (
+            <mesh key={`cf${z}`} position={[5.35, 0.49, z]} rotation-z={-0.2} material={paintedMetal("#8d949c")}><boxGeometry args={[0.72, 0.02, 0.018]} /></mesh>
+          ))}
+          {[-1, 1].map((sd) => {
+            const z0 = 0.2, z1 = VAL.hingeZ, x0 = leX(z0), x1 = leX(z1);
+            const len = Math.hypot(x1 - x0, z1 - z0), ang = Math.atan2(z1 - z0, x0 - x1);
+            return (
+              <mesh key={`le${sd}`} position={[(x0 + x1) / 2, 0.03, sd * (z0 + z1) / 2]} rotation-y={sd * ang} material={steel("#a8aeb6")}>
+                <boxGeometry args={[len, 0.03, 0.06]} />
+              </mesh>
+            );
+          })}
+          {[-1, 1].map((sd) => Array.from({ length: 7 }, (_, i) => (
+            <mesh key={`ap${sd}${i}`} position={[-0.2 - i * 0.9, VAL.boxY * 0.5, sd * (VAL.boxW + 0.003)]} material={paintedMetal("#cdd2d8")}>
+              <boxGeometry args={[0.62, -VAL.boxY * 0.55, 0.006]} />
+            </mesh>
+          )))}
+          {[-1, 1].map((sd) => (
+            <mesh key={`ramp${sd}`} position={[(VAL.boxX0 + VAL.boxX1) / 2, VAL.boxY * 0.82, sd * (VAL.boxW + 0.004)]} material={paintedMetal("#9aa1a9")}>
+              <boxGeometry args={[VAL.boxX0 - VAL.boxX1 - 0.3, 0.015, 0.006]} />
+            </mesh>
+          ))}
+          {Array.from({ length: 6 }, (_, i) => Array.from({ length: 10 }, (_, j) => {
+            const a = (j / 10) * Math.PI * 2;
+            return (
+              <mesh key={`pt${i}${j}`} position={[VAL.boxX1 - 0.15, VAL.boxY / 2 + Math.sin(a) * 0.14, -0.78 + i * 0.312 + Math.cos(a) * 0.14]} rotation-x={-a} material={steel("#5c626a")}>
+                <boxGeometry args={[0.1, 0.02, 0.07]} />
+              </mesh>
+            );
+          }))}
+        </group>
+      )}
       {/* six nozzles side by side at the back */}
       {Array.from({ length: 6 }, (_, i) => {
         const z = -0.78 + i * 0.312, on = i < burnN;
