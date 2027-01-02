@@ -61,6 +61,10 @@ middle had already shown ("drive in at the nose and out at the tail, never once 
 measurement, and the bay was only "{fact2} feet back to the tail" (6.6). Rewritten: the bay is felt against the Wright brothers'
 first flight (NPS), and the payoff is what the two open ends buy (Air Force: crews load at the nose while they unload at the tail,
 vehicles two abreast, shorter transfer times). Ask: once the mechanism is shown, what does it let people do that they couldn't?
+Also seen in v-20270102-21 (Titanic's turbine, machine_works, story editor 2027-01-02): the steam went "into a turbine" with no reason a
+turbine was needed, and the payoff stopped at the rpm (6.7). Rewritten from Riviera's profile: the steam falls from {fact9} to {fact10} pounds,
+pistons can barely use steam this thin but blades can, and the payoff adds what the leftovers were worth (about {fact7} horsepower, as much
+as either giant engine). Ask: when a second machine takes over, why can't the first do that step, and what is the hand-off worth?
 
 ## 2. Don't spend the payoff in the hook: state the impossible fact, leave "who does it" open
 Seen in: v-20261221-21 (SR-71 J58, machine_works, story editor 2026-12-21). The hook said "The Blackbird's engine makes
