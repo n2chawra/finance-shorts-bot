@@ -38,7 +38,8 @@ const IN = 0.0254;
 /** a lit part that reads on a phone without blowing out under bloom: paint with a soft emissive tint */
 export const shine = (color: string, k = 1) => mat("white", color, { emissive: color, emissiveIntensity: 0.18 + 0.42 * q(k, 8), roughness: 0.5, metalness: 0.15 });
 /** steam inside a cut-open cylinder: see-through, tinted */
-const steamFill = (color: string, k: number) => mat("white", color, { emissive: color, emissiveIntensity: 0.5, transparent: true, opacity: 0.18 + 0.32 * q(k, 8), roughness: 1, metalness: 0, depthWrite: false });
+// thin enough that the piston and the cylinder wall read through it, bright enough to glow
+const steamFill = (color: string, k: number) => mat("white", color, { emissive: color, emissiveIntensity: 0.4, transparent: true, opacity: 0.12 + 0.24 * q(k, 8), roughness: 1, metalness: 0, depthWrite: false });
 
 export const TITANIC = {
   /** the engine: crankshaft height, crank radius (half the 75-inch stroke), connecting rod, crank spacing */
@@ -129,7 +130,8 @@ export const TripleEngine: React.FC<TripleEngineProps> = ({
         new THREE.Vector2(r, T.cylH - 0.18), new THREE.Vector2(r + 0.16, T.cylH - 0.14), new THREE.Vector2(r + 0.16, T.cylH), new THREE.Vector2(r - 0.18, T.cylH),
       ];
       m[`${bore}`] = new THREE.LatheGeometry(pts, 48, 0, Math.PI * 2);
-      m[`${bore}c`] = new THREE.LatheGeometry(pts, 48, Math.PI * (side > 0 ? 0 : 1), Math.PI);
+      // keep the far half (away from the side the engine faces), so the cut-away faces the viewer outboard
+      m[`${bore}c`] = new THREE.LatheGeometry(pts, 48, side > 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI);
     }
     return m;
   }, [side]);
@@ -182,7 +184,8 @@ export const TripleEngine: React.FC<TripleEngineProps> = ({
             {/* columns: two cast A-frames either side of the crank (fore and aft), bolted to the bedplate */}
             {[-1, 1].map((sd) => [-1, 1].map((fa) => (
               <group key={`col${sd}${fa}`} position={[cx + fa * 1.2, (T.shaftY + 0.6 + c.y0) / 2, sd * 1.35]} rotation-x={sd * -0.12}>
-                <mesh material={body} {...sh}><BevelGeometry args={[0.36, c.y0 - T.shaftY - 0.6, 0.42]} radius={0.06} /></mesh>
+                {/* with the engine cut open, the near columns go glass-like so the rods and crossheads behind them read */}
+                <mesh material={cut > 0.5 && sd === side ? xray("#cfe6ff", 0.16) : body} {...sh}><BevelGeometry args={[0.36, c.y0 - T.shaftY - 0.6, 0.42]} radius={0.06} /></mesh>
               </group>
             )))}
             {/* the piston inside, seen when the cylinder is cut open */}
@@ -201,7 +204,7 @@ export const TripleEngine: React.FC<TripleEngineProps> = ({
             {cut > 0.02 && cut <= 0.5 && <mesh position={[cx, c.y0 + T.cylH / 2, 0]} material={xray("#cfe6ff", 0.6)}><cylinderGeometry args={[c.r + 0.2, c.r + 0.2, T.cylH, 40, 1, true]} /></mesh>}
             {/* lagging bands */}
             {[0.7, 1.45, 2.2].map((y) => (
-              <mesh key={`lb${y}`} position={[cx, c.y0 + y, 0]} rotation-x={Math.PI / 2} material={brass}><torusGeometry args={[c.r + 0.19, 0.025, 6, 48, cut > 0.5 ? Math.PI : Math.PI * 2]} /></mesh>
+              <mesh key={`lb${y}`} position={[cx, c.y0 + y, 0]} rotation-x={cut > 0.5 ? -side * Math.PI / 2 : Math.PI / 2} material={brass}><torusGeometry args={[c.r + 0.19, 0.025, 6, 48, cut > 0.5 ? Math.PI : Math.PI * 2]} /></mesh>
             ))}
             {/* the cover on top with its ring of bolts, and the relief valve */}
             <mesh position={[cx, c.y1 + 0.1, 0]} material={body} {...sh}><cylinderGeometry args={[c.r + 0.1, c.r + 0.3, 0.22, 48]} /></mesh>
@@ -362,6 +365,14 @@ export type TurbineLPProps = Group & {
   shaftLit?: number;
 };
 
+const dsCache = new WeakMap<THREE.Material, THREE.Material>();
+/** the same material drawn from both sides (an open casing half is seen from inside and out) */
+const twoSided = (m: THREE.Material): THREE.Material => {
+  let d = dsCache.get(m);
+  if (!d) { d = m.clone(); d.side = THREE.DoubleSide; dsCache.set(m, d); }
+  return d;
+};
+
 /** The low-pressure Parsons turbine: axis along x, steam in at +x (its front), out at -x, centred at the origin. */
 export const TurbineLP: React.FC<TurbineLPProps> = ({ f = 0, hit, spin = 0, open = 0, rings = 0, lit = 0, blur = 0, shaftLit = 0, ...g }) => {
   const T = TITANIC;
@@ -383,7 +394,7 @@ export const TurbineLP: React.FC<TurbineLPProps> = ({ f = 0, hit, spin = 0, open
   return (
     <group scale={k} {...g}>
       {/* the lower casing half, its flange and feet */}
-      <mesh geometry={lower} rotation-z={Math.PI / 2} material={body} {...sh} />
+      <mesh geometry={lower} rotation-z={Math.PI / 2} material={twoSided(body)} {...sh} />
       <mesh position={[0, 0, 0]} material={st}><boxGeometry args={[L, 0.12, (T.turbineR1 + 0.6) * 2]} /></mesh>
       {[-1, 1].map((sd) => [-0.35, 0.35].map((u) => (
         <mesh key={`ft${sd}${u}`} position={[u * L, -rAt(0.5 - u) - 0.5, sd * 1.2]} material={paintedMetal("#33393c")} {...sh}><BevelGeometry args={[0.9, 1.2, 0.6]} radius={0.06} /></mesh>
@@ -394,7 +405,7 @@ export const TurbineLP: React.FC<TurbineLPProps> = ({ f = 0, hit, spin = 0, open
       )))}
       {/* the upper casing half: lifts straight up on `open` */}
       {open < 0.9 && <group position={[0, lift, -aside]} rotation-x={-0.5 * c01(open)}>
-        <mesh geometry={upper} rotation-z={Math.PI / 2} material={lit > 0.03 ? shine(T.colors.lit, lit) : body} {...sh} />
+        <mesh geometry={upper} rotation-z={Math.PI / 2} material={twoSided(lit > 0.03 ? shine(T.colors.lit, lit) : body)} {...sh} />
         <mesh position={[0, 0.02, 0]} material={st}><boxGeometry args={[L, 0.1, (T.turbineR1 + 0.6) * 2]} /></mesh>
         {/* the steam inlet on its front top */}
         <mesh position={[L * 0.38, rAt(0.12) + 0.75, 0]} material={body}><cylinderGeometry args={[0.6, 0.7, 0.9, 24]} /></mesh>
@@ -444,8 +455,9 @@ const Blades: React.FC<{ n: number; r0: number; h: number; geo: THREE.BufferGeom
       m.setMatrixAt(i, o.matrix);
     }
     m.instanceMatrix.needsUpdate = true;
-  }, [n, r0, h, twist]);
-  return <instancedMesh ref={ref} args={[geo, material, n]} castShadow />;
+  }, [n, r0, h, twist, geo]);
+  // the material is a prop, not a constructor arg: changing it (a ring lighting up) must not rebuild the mesh and lose its matrices
+  return <instancedMesh ref={ref} args={[geo, undefined, n]} material={material} castShadow />;
 };
 
 /** One ring of turbine blades on a hub (the kettle beat's small model); axis along x. */
@@ -517,10 +529,12 @@ export type TitanicSternProps = Group & {
   wingShaft?: number; midShaft?: number;
   /** a glowing "?" where the middle propeller's engine should be (0..1) */
   ask?: number;
+  /** where the "?" stands on the hull, stern-local [x, y] (default [10, 5.8]); it sits on the starboard plating there */
+  askAt?: [number, number];
 };
 
 /** Titanic's stern from the stern post (x = 0) forward to x = 40, keel on y = 0, the waterline at y = 10.5. */
-export const TitanicStern: React.FC<TitanicSternProps> = ({ f = 0, hit, wing = 0, mid = 0, wingLit = 0, midLit = 0, wingBlur = 0, midBlur = 0, ghost = 0, wingShaft = 0, midShaft = 0, ask = 0, ...g }) => {
+export const TitanicStern: React.FC<TitanicSternProps> = ({ f = 0, hit, wing = 0, mid = 0, wingLit = 0, midLit = 0, wingBlur = 0, midBlur = 0, ghost = 0, wingShaft = 0, midShaft = 0, ask = 0, askAt = [10, 5.8], ...g }) => {
   const T = TITANIC;
   const k = 1 + 0.01 * punch(f, hit);
   // the hull: one lofted surface from the flat keel up to the counter, red below the waterline, black above
@@ -593,8 +607,8 @@ export const TitanicStern: React.FC<TitanicSternProps> = ({ f = 0, hit, wing = 0
       ))}
       {/* the "?" on the hull plate where the middle propeller's engine should be */}
       {ask > 0.03 && (
-        <group position={[10, shaftY + 1.2, hullZ(10, shaftY + 1.2) + 0.15]}>
-          <mesh material={glow(TITANIC.colors.warm, 0.8 * q(ask))}><torusGeometry args={[0.9, 0.2, 10, 28, Math.PI * 1.3]} /></mesh>
+        <group position={[askAt[0], askAt[1], hullZ(askAt[0], askAt[1]) + 0.15]}>
+          <mesh rotation-z={-0.3 * Math.PI} material={glow(TITANIC.colors.warm, 0.8 * q(ask))}><torusGeometry args={[0.9, 0.2, 10, 28, Math.PI * 1.3]} /></mesh>
           <mesh position={[0.08, -1.3, 0]} material={glow(TITANIC.colors.warm, 0.8 * q(ask))}><cylinderGeometry args={[0.2, 0.2, 0.8, 10]} /></mesh>
           <mesh position={[0.08, -2.15, 0]} material={glow(TITANIC.colors.warm, 0.8 * q(ask))}><sphereGeometry args={[0.24, 12, 10]} /></mesh>
         </group>
