@@ -343,8 +343,78 @@ def oddity_at(hook_line: str, oddity: str) -> int | None:
 def oddity_by(root: Path = ROOT) -> int:
     """The word the hook's odd thing must start before: the channel's `firstTenOddityBy`, else ODDITY_BY."""
     from . import pack
-    v = pack.load(root=root).get("firstTenOddityBy")
+    p = pack.load(root=root)
+    if p.get("hookOpensOnFamily") is True:
+        return FAMILY_HOOK_WORDS
+    v = p.get("firstTenOddityBy")
     return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= ODDITY_BY else ODDITY_BY
+
+
+# ---- structure and story (Built Like That, owner 2027-01-02, after its first Reel: 212 views, 68 reached 3 s, and 37% of
+# those were gone by 10 s, most as a character was introduced; the beats that explained the bridge held flat). A channel
+# turns it on with channel.json `structureMix` {since, min, max}: each beat in story.json says what it `carries`, the
+# structure's share of the spoken words stays between min and max ("both" counts half), and `explain` names the beats that
+# say what it is, why it is built so and what would happen without it. `hookOpensOnFamily` asks the hook's first sentence
+# for the viewer or their family, so the odd thing may start later in it than ODDITY_BY.
+CARRIES = ("structure", "both", "person")
+EXPLAIN = ("what", "why", "without")
+EXPLAIN_BY = 4            # 0-based: the explanation starts by beat 5 (about 12-16 s)
+FAMILY_HOOK_WORDS = 22
+FAMILY = re.compile(r"\b(you|your|yours|you've|you're|somebody's|someone's|somebody|famil(?:y|ies)|dads?|moms?|(?:grand)?(?:father|mother|parent)s?|"
+                    r"grandpa|grandma|kids?|uncle|aunt)\b", re.I)
+
+
+def mix_opts(vid: str, root: Path = ROOT) -> dict | None:
+    """The channel's `structureMix` when this Short is dated on or after its `since` (else None)."""
+    from . import pack
+    mx = pack.load(root=root).get("structureMix")
+    m = re.match(r"v-(\d{8})-", vid)
+    return mx if isinstance(mx, dict) and m and m.group(1) >= str(mx.get("since") or "99999999") else None
+
+
+def structure_share(data: dict, lines: dict[str, str]) -> float:
+    """The structure's share of the spoken words, 0-1; a beat that carries both counts half."""
+    carries = {b.get("beat"): b.get("carries") for b in data.get("beats") or [] if isinstance(b, dict)}
+    n = {k: len(_words(v)) for k, v in lines.items()}
+    got = sum(w * {"structure": 1.0, "both": 0.5}.get(carries.get(k), 0.0) for k, w in n.items())
+    return got / (sum(n.values()) or 1)
+
+
+def validate_mix(data: dict, beats: list[str], lines: dict[str, str], opts: dict) -> list[str]:
+    """What is wrong with the balance of structure and story (empty: fine)."""
+    where = "the channel's recipe \"The mix\""
+    rows = {b.get("beat"): b for b in data.get("beats") or [] if isinstance(b, dict)}
+    kinds = [rows.get(b, {}).get("carries") for b in beats]
+    if bad := [b for b, k in zip(beats, kinds) if k not in CARRIES]:
+        return [f"story.json beats need `carries` ({', '.join(CARRIES)}): what the line is about; missing on {', '.join(bad)} ({where})"]
+    out = []
+    if early := [b for b, k in zip(beats[:2], kinds) if k == "person"]:
+        out.append(f"beat {early[0]!r} is only about a person: the first two beats carry the structure, and nobody is introduced ({where})")
+    if run := [b for b, k, nx in zip(beats, kinds, kinds[1:]) if k == nx == "person"]:
+        out.append(f"two beats running from {run[0]!r} are only about a person: bring the structure back into one ({where})")
+    share, lo, hi = structure_share(data, lines), float(opts.get("min", 0)), float(opts.get("max", 1))
+    if not lo <= share <= hi:
+        out.append(f"the structure carries {share:.0%} of the words, outside {lo:.0%}-{hi:.0%}: "
+                   + ("explain more, react less" if share < lo else "let a person live more of it") + f" ({where})")
+    ex = data.get("explain")
+    if not isinstance(ex, dict) or any(ex.get(k) not in beats for k in EXPLAIN):
+        out.append(f"story.json needs `explain` {{what, why, without}}, each the id of the beat that says it ({where})")
+    elif min(beats.index(ex[k]) for k in EXPLAIN) > EXPLAIN_BY:
+        out.append(f"the explanation starts at beat {min(beats.index(ex[k]) for k in EXPLAIN) + 1}: start it by beat {EXPLAIN_BY + 1} ({where})")
+    return out
+
+
+def validate_family_hook(hook_line: str | None) -> list[str]:
+    """A `hookOpensOnFamily` channel's hook: the viewer or their family in its first sentence, and short."""
+    line = (hook_line or "").strip()
+    first = re.split(r"(?<=[.!?])\s+", line)[0]
+    out = []
+    if line and not FAMILY.search(first.replace("’", "'")):
+        out.append(f"the hook's first sentence has nobody the viewer knows in it (got {first!r}): open on \"you\" or the viewer's "
+                   f"family at this structure, never \"some people\" (the channel's recipe \"The hook\")")
+    if len(_words(line)) > FAMILY_HOOK_WORDS:
+        out.append(f"the hook is {len(_words(line))} words: at most {FAMILY_HOOK_WORDS}")
+    return out
 
 
 FLASH_FROM = 2       # 0-based: frame 0's flash-forward comes from beat 3 or later
@@ -538,6 +608,11 @@ def problems(vid: str, root: Path = ROOT) -> list[str]:
                 o = first_ten_opts(root)
                 out += validate_first_ten(data, beats, _hook_line(vid, root), o["by"], o["answer_from"], o["no_question"],
                                           o["hook_not"], _script_lines(vid, root), recent_promises(vid, root))
+            if mx := mix_opts(vid, root):
+                from . import pack
+                out += validate_mix(data, beats, _script_lines(vid, root), mx)
+                if pack.load(root=root).get("hookOpensOnFamily") is True:
+                    out += validate_family_hook(_hook_line(vid, root))
             if flow_on(vid):
                 f = cpath(root, "videos") / vid / "script.json"
                 out += validate_flow(data, json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {})

@@ -1,8 +1,9 @@
 # Built Like That
 
 **What it is.** A Facebook Page about the giant things Americans built and grew up with: one vertical
-video a day, 45 to 60 seconds, in English, in realistic 3D with expressive cartoon people. Each video is a small comedy or
-family story that happens on, in or under one real structure, and turns on one true fact most people never knew.
+video a day, 45 to 60 seconds, in English, in realistic 3D with expressive cartoon people. Each video is about
+one real structure: it opens on a feeling the viewer's family has about it, explains one thing about how or why it is built, and
+tells it through people living it. About 60% structure, 40% story.
 
 **Who it's for.** American adults who have crossed it, climbed it, seen it from the car or heard about it from their dad.
 They know these places; many worked on them. They will correct a wrong detail, and we want their stories.

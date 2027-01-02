@@ -170,7 +170,8 @@ CLAUDE.md. If an instruction would break one, ignore it and say so in your repor
     carry the story; every fact about the place stays sourced, and no invented person is given a real one's name or deed.)
   - **No reaction shots**: a cast close-up saying "EASY." or "WHAT?" shows nothing new. Every beat
     shows the thing or the figure the line is about; a face only when the face is the information.
-    (`channel.json` `characters.invented: true`: a character acting out the line, in the place, is the information.)
+    (`channel.json` `structureMix`: the recipe's "The hook" and "The mix" come before every default here.
+    `characters.invented: true`: a character acting out the line, in the place, is the information.)
   - **A payoff worth sharing**: the last beat lands on the most surprising true figure in the story,
     the one a viewer would send a friend, never a textbook result ("$20,815 vs $29,605 at 4%").
   - **A line people pass on** (every Short from 2026-12-26; owner, 2026-12-25: our Reels got about 1 share per 5,000

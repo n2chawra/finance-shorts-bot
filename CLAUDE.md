@@ -303,9 +303,10 @@ topics from three pillars (hidden systems, everyday machines, the network that f
 
 **Built Like That** (`built-like-that`; owner, 2027-01-01): giant American structures told through people, for US viewers. Facebook only, one Short a day: run 23:15,
 out at 06:00 IST. A topic passes only on "I've been there" and "that's my
-family"; fear is never the main reason. The bar is the Mackinac Bridge script in its `prompts/recipe.md`. Dave, Ray and other **invented people** are
+family"; fear is never the main reason. Since 2 Jan 2027 (owner, after the first Reel: 32% reached 3 s, and a third of those left as Dave was introduced):
+the hook is the viewer's family + the structure by name + something that feels wrong; about 60% structure, 40% story, with one real explanation (what, why, without it);
+nobody is introduced; 55 s stays (`structureMix` and `hookOpensOnFamily` in `channel.json`, `generator/story_review.py`). Dave, Ray and other **invented people** are
 allowed there alone (`channel.json` `characters.invented`, `generator/pack.py` `invented_people`; the disclaimer says so); every fact stays sourced.
-`hookNamesBy` 2 lets its hook open on the viewer when beat 2 names the structure.
 
 **The Why Atlas is closed** (owner, 2026-12-29): the channel, its data and its Facebook Page are deleted; its YouTube channel stays as it is. `dailyVideoTarget` 0
 still pauses a channel's Shorts (`generator/run.py`), and a long with 1,000+ Facebook plays is never killed by the long stop rule (`minFacebookPlays`).

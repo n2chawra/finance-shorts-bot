@@ -127,6 +127,16 @@ failed for being that format.
 `overall` is the mean of the seven. Also score every beat 1–10 on the same scale: does this line earn its seconds,
 and what would a top creator say here instead (`why`, `fix`)?
 
+### Structure and story (channels whose `channel.json` sets `structureMix`)
+
+The structure leads and the story carries it. Add `"carries": "structure" | "both" | "person"` to every beat in story.json, honestly:
+`structure` explains or shows the thing, `person` would work at another place, `both` is a person doing something because of how
+the thing is built. Code holds the structure's share of the words between `min` and `max`, keeps the first two beats off
+`person`, and allows no two `person` beats running. Add `"explain": {"what": "<beat id>", "why": "<beat id>", "without": "<beat id>"}`:
+what it is, why it was built so, what would happen without it, starting by beat 5. With `hookOpensOnFamily` the hook's first
+sentence has the viewer or their family and the structure's name in it, at most 22 words, and item 0's "first five words"
+below doesn't apply. A script out of balance is rewritten, never relabelled.
+
 ### The first ten seconds (channels whose `channel.json` sets `firstTenSince`)
 
 (Owner, 2026-12-21: "after 10 seconds of every video we have a steady retention, so something is wrong with the

@@ -92,8 +92,14 @@
  "firstTenSince": "20270101",
  "firstTenAnswerFrom": 1,
  "firstTenNoQuestion": true,
- "hookNamesBy": 2,
- "_firstTen": "The first-ten-seconds gate from the first video. firstTenNoQuestion refuses only a hook that opens on why, how, what, where, which, who or when; a closing line that is a character's question is fine. hookNamesBy 2: the hook may open on the viewer or on people (\"You have driven across this...\") when beat 1 or 2 names the structure; frame 0 shows it.",
+ "hookOpensOnFamily": true,
+ "structureMix": {
+  "_why": "owner 2027-01-02, after the first Reel: the structure leads, the story carries it (recipe \"The mix\"). Share of spoken words, a beat that carries both counts half",
+  "since": "20270103",
+  "min": 0.5,
+  "max": 0.7
+ },
+ "_firstTen": "The first-ten-seconds gate from the first video. firstTenNoQuestion refuses only a hook that opens on why, how, what, where, which, who or when; a closing line that is a character's question is fine. hookOpensOnFamily: the hook's first sentence has the viewer or a family member in it and opens on the viewer's family and the structure's name, so the odd thing may come later in the line. The structure is named in the hook itself (owner, 2027-01-02).",
  "cadence": {
   "videoEveryRun": true,
   "_why": "owner 2027-01-01: one Short a day, every run makes it"

@@ -12,6 +12,8 @@ nothing here is its own result. First job for research: who tells stories about 
 
 - Apply the two must-haves in `profile.md` first. Write the comment you expect, in a real person's words ("my grandpa poured
   that"). If you can only write "wow, so big", drop it.
+- **Write `hook` the recipe's way** (owner, 2 Jan 2027): the viewer or their family, the structure by name, and something that feels
+  wrong, in at most 22 words. Put in `angle` what the video explains (what, why, without it) with sources: about 60% of it is structure.
 - Then name the feeling, the argument, the "that's us" line and the true twist. A topic is ready when all four exist and the twist
   has a source. A great place with no twist waits.
 - Spread over the map: a region rests for three videos. Michigan, New York, Chicago, Texas, Alaska and the West each have their own people.

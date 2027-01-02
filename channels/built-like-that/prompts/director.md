@@ -7,6 +7,9 @@ This channel's addition to `generator/prompts/director.md`; where they differ, t
 
 - **Realistic structure, cartoon people.** The bridge, dam or statue has true proportions, colors and layout, in daylight, with haze
   for distance. The people are expressive 3D cartoons. Never flat 2D, a dark studio, a grid floor, neon or a cutaway on a stage.
+- **Until 10 s the structure is the biggest thing in every shot**, and the first 2.5 s are one moving picture without a cut (owner,
+  2 Jan 2027: our first Reel lost most viewers on a face that hid the bridge).
+- **The explanation is seen working**: the wind pushing, the steel growing, the copper changing, with the person in it. Not a label.
 - **The structure is in almost every frame**, also behind a face. Only a close shot of hands or a thing may leave it out.
 - **Full of life**: water with waves and whitecaps, clouds, a freighter, gulls, traffic, grass in the wind. Never a flat empty sky.
 - **Scale by something known**: one small car, a ship, people. True scale wherever the line gives a figure (the 35 ft shift is

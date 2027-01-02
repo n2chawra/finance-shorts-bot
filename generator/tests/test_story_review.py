@@ -364,3 +364,33 @@ def test_a_weak_flow_holds_the_report_but_never_fails_the_video(monkeypatch: pyt
     monkeypatch.setattr(sr, "problems", lambda vid, root=root: [])
     out = run.story_problems(NEW, root)
     assert len(out) == 1 and "flow scores 6, under 8" in out[0]
+
+
+MIX_BEATS = ["a", "b", "c", "d"]
+MIX_LINES = {k: "one two three four five" for k in MIX_BEATS}
+
+
+def _mix(*carries, **ex):
+    return {"beats": [{"beat": b, "carries": c} for b, c in zip(MIX_BEATS, carries)],
+            "explain": {"what": "b", "why": "b", "without": "c", **ex}}
+
+
+def test_structure_mix():
+    """channel.json `structureMix` (Built Like That, owner 2027-01-02)."""
+    o = {"since": "20270103", "min": 0.5, "max": 0.7}
+    ok = lambda d: sr.validate_mix(d, MIX_BEATS, MIX_LINES, o)
+    assert ok(_mix("both", "structure", "structure", "person")) == []
+    assert "only about a person" in " ".join(ok(_mix("structure", "person", "structure", "both")))
+    assert "two beats running" in " ".join(ok(_mix("structure", "structure", "person", "person")))
+    assert "outside" in " ".join(ok(_mix("both", "both", "both", "person")))
+    assert "outside" in " ".join(ok(_mix("structure", "structure", "structure", "structure")))
+    assert "explain" in " ".join(ok(_mix("both", "structure", "structure", "person", why="zzz")))
+    assert "carries" in " ".join(ok(_mix("both", "structure", "structure")))
+
+
+def test_family_hook():
+    good = ["If you crossed the Mackinac Bridge as a kid, somebody told you not to look down. They had a good reason.",
+            "Your great-great-grandmother may have cried when she saw the Statue of Liberty. But the one she saw wasn't green.",
+            "Somebody's grandfather swears there are men buried inside Hoover Dam."]
+    assert [sr.validate_family_hook(h) for h in good] == [[], [], []]
+    assert sr.validate_family_hook("Some people are so scared of this bridge, a stranger drives their car across.")

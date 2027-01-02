@@ -3,6 +3,10 @@
 Reasoning for the planner's angles, the writer and the story editor. The story editor adds to it when a fix repeats; the
 reviewer checks it weekly against our own results. At most 15; merge rather than add. 1 to 6 come from writing "Pick a Lane".
 
+## 0. Whose memory is this structure?
+Think: what did somebody's parent say, do or feel at this exact place? "Don't look down." Open on that memory, name the place, and
+let the thing that is wrong with it need an answer. Then every feeling must come from how the thing is built.
+
 ## 1. Find the argument before the facts
 Think: what do people who know this place already disagree about, warmly? The outside lane or the holes. Sears or Willis. If you
 can't find one, ask who in the family tells this story wrong.

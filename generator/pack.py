@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -169,6 +170,10 @@ def pack_problems(p: dict) -> list[str]:
     by = p.get("hookNamesBy")
     if by is not None and (isinstance(by, bool) or not isinstance(by, int) or not 1 <= by <= 2):
         out.append("hookNamesBy is 1 or 2: the spoken beat by which a Short names its subject")
+    mx = p.get("structureMix")
+    if mx is not None and not (isinstance(mx, dict) and re.fullmatch(r"\d{8}", str(mx.get("since") or ""))
+                               and all(isinstance(mx.get(k), (int, float)) for k in ("min", "max")) and 0 <= mx["min"] < mx["max"] <= 1):
+        out.append('structureMix is {"since": "YYYYMMDD", "min": 0-1, "max": 0-1}')
     if p.get("numbers") not in NUMBERS:
         out.append(f"numbers must be one of {', '.join(NUMBERS)}")
     if p.get("stories") not in ("true", "fiction"):
