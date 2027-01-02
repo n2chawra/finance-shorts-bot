@@ -214,12 +214,15 @@ async function facebookOf(channel: string, { lean = false, views }: { lean?: boo
 }
 
 /** Followers now and the last PULSE_DAYS days of views and follows (the Overview's cards); null for a channel without a Page. */
-const PULSE_DAYS = 60;
+const PULSE_DAYS = 63; // 30 and the 30 before, with room for the open day and a late reading
 export async function getFacebookPulse(): Promise<FbPulse | null> {
   const channelId = await currentChannel();
-  const [page, days] = await Promise.all([
+  const [page, days, months] = await Promise.all([
     prisma.facebookPageStat.findFirst({ where: { channelId, followers: { not: null } }, orderBy: { at: "desc" }, select: { followers: true } }),
     prisma.facebookPageDay.findMany({ where: { channelId, day: { gte: dayBack(PULSE_DAYS, Date.now()) } }, orderBy: { day: "asc" }, select: { day: true, views: true, follows: true, unfollows: true } }),
+    prisma.$queryRaw<FbPulse["months"]>`
+      SELECT left(day, 7) AS month, sum(views)::float8 AS views, count(*)::int AS days FROM "FacebookPageDay"
+      WHERE "channelId" = ${channelId} AND views IS NOT NULL GROUP BY 1 ORDER BY 1`,
   ]);
-  return page || days.length ? { followers: page?.followers ?? null, days } : null;
+  return page || days.length ? { followers: page?.followers ?? null, days, months } : null;
 }

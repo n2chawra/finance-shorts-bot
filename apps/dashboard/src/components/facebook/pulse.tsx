@@ -4,7 +4,8 @@ import { ArrowRight, Eye, TrendingUp, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 
 import { signed } from "@/components/facebook/growth";
-import { isOpen, netFollows, totalOf, windowOf } from "@/components/facebook/range";
+import { MonthlyViews } from "@/components/facebook/monthly";
+import { isOpen, MONTH_DAYS, netFollows, totalOf, windowOf } from "@/components/facebook/range";
 import { HeroStat } from "@/components/studio-parts";
 import { ErrorNote } from "@/components/ui";
 import type { FbPulse } from "@/lib/facebook";
@@ -32,9 +33,9 @@ export function PagePulse() {
   if (error) return <div className="mb-5"><ErrorNote error={error} /></div>;
   if (!data) return null;   // no Facebook Page on this channel
   const days = data.days.filter((d) => !isOpen(d.day));
-  const week = windowOf(days, 7), month = windowOf(days, 28);
-  const v7 = week && totalOf(week, views), v28 = month && totalOf(month, views);
-  const f7 = week && totalOf(week, netFollows), f28 = month && totalOf(month, netFollows);
+  const week = windowOf(days, 7), month = windowOf(days, MONTH_DAYS);
+  const v7 = week && totalOf(week, views), v30 = month && totalOf(month, views);
+  const f7 = week && totalOf(week, netFollows), f30 = month && totalOf(month, netFollows);
   const line = followerLine(data.followers, month?.now ?? []), base = Math.min(...line);
   const span = (w: typeof week) => (w ? `${fmtDayKey(w.from)} to ${fmtDayKey(w.to)}` : "No daily numbers yet");
   return (
@@ -45,11 +46,12 @@ export function PagePulse() {
       </div>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <HeroStat label="Views, 7 days" icon={Eye} value={v7?.now ?? null} prev={v7?.prev} fmt={fmtCompact} spark={known(week?.now ?? [], views)} sub={span(week)} />
-        <HeroStat label="Views, 28 days" icon={TrendingUp} value={v28?.now ?? null} prev={v28?.prev} fmt={fmtCompact} spark={known(month?.now ?? [], views)} accent="var(--c3)" sub={span(month)} />
+        <HeroStat label="Views, 30 days" icon={TrendingUp} value={v30?.now ?? null} prev={v30?.prev} fmt={fmtCompact} spark={known(month?.now ?? [], views)} accent="var(--c3)" sub={span(month)} />
         <HeroStat label="Followers" icon={Users} value={data.followers} fmt={fmtNum} spark={line.map((x) => x - base)} accent="var(--c7)"
-          sub={f28?.now == null ? "In total" : `${signed(f28.now)} in 28 days`} />
+          sub={f30?.now == null ? "In total" : `${signed(f30.now)} in 30 days`} />
         <HeroStat label="New followers, 7 days" icon={UserPlus} value={f7?.now ?? null} prev={f7?.prev} fmt={signed} deltaFmt={fmtCompact} spark={known(week?.now ?? [], netFollows)} accent="var(--c6)" sub="Follows less unfollows" />
       </div>
+      <MonthlyViews data={data} />
     </section>
   );
 }

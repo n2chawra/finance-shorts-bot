@@ -126,5 +126,6 @@ export async function getFacebookAll(): Promise<FacebookAll> {
 
 export async function getFacebookPulse(): Promise<FbPulse | null> {
   const d = await getFacebook();
-  return d.history.length ? { followers: d.page?.followers ?? null, days: d.history.map(({ day, views, follows, unfollows }) => ({ day, views, follows, unfollows })) } : null;
+  return d.history.length ? { followers: d.page?.followers ?? null, days: d.history.map(({ day, views, follows, unfollows }) => ({ day, views, follows, unfollows })),
+    months: d.views.months.map(({ month, views }) => ({ month, views, days: d.history.filter((x) => x.day.startsWith(month)).length })) } : null;
 }

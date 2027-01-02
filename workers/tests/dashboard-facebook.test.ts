@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
+import { monthlyViews } from "../../apps/dashboard/src/components/facebook/range.ts";
 import * as fb from "../../apps/dashboard/src/lib/facebook.ts";
 
 const NOW = Date.parse("2026-12-23T12:00:00Z"); // 17:30 IST
@@ -156,4 +157,17 @@ test("views so far: the running total ends at the sum of the months, whatever da
   assert.deepEqual(fb.runningTotal(fb.NO_VIEWS, ["2026-12-01"]), [null]);
   const f = fb.buildFacebook(input({ views: v }), NOW);
   assert.deepEqual(fb.summaryOf("c", "C", f, NOW).views, f.views);
+});
+
+test("monthly views: whole days make the average, 30 days the estimate, today only the total (owner, 2027-01-02)", () => {
+  const day = (d: string, views: number) => ({ day: d, views, follows: null, unfollows: null });
+  const months = [{ month: "2026-11", views: 1, days: 1 }, { month: "2026-12", views: 3100, days: 31 }, { month: "2027-01", views: 650, days: 3 }];
+  const days = [day("2026-12-30", 100), day("2026-12-31", 300), day("2027-01-01", 200), day("2027-01-02", 400), day("2027-01-03", 50)];
+  const { past, current } = monthlyViews({ days, months }, new Date("2027-01-03T20:00:00Z"));
+  assert.deepEqual(past, [{ month: "2026-12", total: 3100, perDay: 100, days: 31 }]);   // November's single day says nothing
+  assert.deepEqual(current, { month: "2027-01", total: 650, perDay: 300, days: 2, estimate: 9000, borrowed: false });
+  // the 1st of the month in the US: no whole day yet, so the pace of the days before
+  const first = monthlyViews({ days: days.slice(0, 3), months: [months[1]!, { month: "2027-01", views: 200, days: 1 }] }, new Date("2027-01-02T06:00:00Z")).current;
+  assert.deepEqual(first, { month: "2027-01", total: 200, perDay: 200, days: 2, estimate: 6000, borrowed: true });
+  assert.equal(monthlyViews({ days: [], months: [] }).current.estimate, null);
 });
