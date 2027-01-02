@@ -66,7 +66,7 @@ function Bars({ title, bars, color, unit, hover, onHover, height = 200 }: {
         {h && w > 0 && (
           <Tooltip x={x(at)} y={y(Math.max(h.value ?? 0, h.estimate ?? 0))} width={w}>
             <div className="whitespace-nowrap text-muted">{named(long, h.month)}{h.open ? " so far" : ""}</div>
-            <div className="mt-0.5 whitespace-nowrap font-semibold tabular-nums text-ink">{h.value === null ? "No full day yet" : `${fmtNum(h.value)} ${unit}`}</div>
+            <div className="mt-0.5 whitespace-nowrap font-semibold tabular-nums text-ink">{h.value === null ? "No views read yet" : `${fmtNum(h.value)} ${unit}`}</div>
             {h.estimate != null && <div className="mt-0.5 whitespace-nowrap tabular-nums text-ink2">Estimate {fmtNum(h.estimate)}</div>}
           </Tooltip>
         )}
@@ -92,12 +92,12 @@ export function MonthlyViews({ data }: { data: FbPulse }) {
   if (!data.months.length) return null;
   const { past, current: c } = monthlyViews(data), name = named(long, c.month).split(" ")[0];
   const share = c.estimate ? Math.min(100, (c.total / c.estimate) * 100) : 0;
-  const months: (MonthViews & { open: boolean })[] = [...past.map((m) => ({ ...m, open: false })), { ...c, perDay: c.borrowed ? null : c.perDay, open: true }];
+  const months: (MonthViews & { open: boolean })[] = [...past.map((m) => ({ ...m, open: false })), { ...c, open: true }];
   return (
     <div data-testid="monthly-views" className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 xl:grid-cols-12">
       <Card title={named(long, c.month)} icon={CalendarDays} accent="sky" className="xl:col-span-4" description="Facebook Page views this month">
         <div className="divide-y divide-line">
-          <Figure testid="month-average" label="Average a day" value={c.perDay} sub={c.perDay === null ? "Shows after the first full day" : c.borrowed ? `Pace of the last ${plural(c.days)}, until ${name} has a full day` : `Over ${plural(c.days)} of ${name}`} />
+          <Figure testid="month-average" label="Average a day" value={c.perDay} sub={c.perDay === null ? `No views read for ${name} yet` : c.firstDay ? `${name}'s first day so far, still counting` : `Over ${plural(c.days)} of ${name}`} />
           <Figure testid="month-estimate" label="Estimated month" value={c.estimate} sub={`Average a day × ${MONTH_DAYS} days`} />
           <Figure testid="month-total" label="Actual so far" value={c.total} sub={c.estimate ? `${share < 1 && c.total > 0 ? "Under 1" : Math.round(share)}% of the estimate, today included` : "Today included"} />
         </div>

@@ -165,9 +165,9 @@ test("monthly views: whole days make the average, 30 days the estimate, today on
   const days = [day("2026-12-30", 100), day("2026-12-31", 300), day("2027-01-01", 200), day("2027-01-02", 400), day("2027-01-03", 50)];
   const { past, current } = monthlyViews({ days, months }, new Date("2027-01-03T20:00:00Z"));
   assert.deepEqual(past, [{ month: "2026-12", total: 3100, perDay: 100, days: 31 }]);   // November's single day says nothing
-  assert.deepEqual(current, { month: "2027-01", total: 650, perDay: 300, days: 2, estimate: 9000, borrowed: false });
-  // the 1st of the month in the US: no whole day yet, so the pace of the days before
-  const first = monthlyViews({ days: days.slice(0, 3), months: [months[1]!, { month: "2027-01", views: 200, days: 1 }] }, new Date("2027-01-02T06:00:00Z")).current;
-  assert.deepEqual(first, { month: "2027-01", total: 200, perDay: 200, days: 2, estimate: 6000, borrowed: true });
+  assert.deepEqual(current, { month: "2027-01", total: 650, perDay: 300, days: 2, estimate: 9000, firstDay: false });
+  // the 1st of the month in the US: no whole day yet, so that day so far, never December's pace
+  const first = monthlyViews({ days: [day("2026-12-30", 9000), ...days.slice(1, 3)], months: [months[1]!, { month: "2027-01", views: 200, days: 1 }] }, new Date("2027-01-02T06:00:00Z")).current;
+  assert.deepEqual(first, { month: "2027-01", total: 200, perDay: 200, days: 0, estimate: 6000, firstDay: true });
   assert.equal(monthlyViews({ days: [], months: [] }).current.estimate, null);
 });

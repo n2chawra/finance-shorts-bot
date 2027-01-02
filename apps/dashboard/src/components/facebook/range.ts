@@ -53,23 +53,22 @@ export const isOpen = (day: string) => day >= pacific.format(new Date());
 
 /** A month is 30 days in every estimate (owner, 2027-01-02). */
 export const MONTH_DAYS = 30;
-/** Days whose average stands in until the month has a whole day of its own. */
-const PACE_DAYS = 7;
 
 /** `perDay`: over whole days only. `days`: the whole days behind it. */
 export type MonthViews = { month: string; total: number; perDay: number | null; days: number };
-export type ThisMonth = MonthViews & { /** perDay over 30 days */ estimate: number | null; /** perDay is the pace of the days before this month */ borrowed: boolean };
+export type ThisMonth = MonthViews & { /** perDay over 30 days */ estimate: number | null; /** no whole day yet: perDay is the first day's views so far */ firstDay: boolean };
 
 /**
  * Views per calendar month (Facebook's US days) and the running month with its estimate. The unfinished day counts in the
- * month's total but never in its average. A first month with under 3 days of numbers is left out of `past`.
+ * month's total but not in its average, unless it is all the month has. Only the month's own days count: days before it once
+ * lent their pace, and a viral week made January read 1.6 L a day at 35K (owner, 2027-01-02). A first month with under 3 days of numbers is left out of `past`.
  */
 export function monthlyViews({ days, months }: Pick<FbPulse, "days" | "months">, now = new Date()): { past: MonthViews[]; current: ThisMonth } {
   const today = pacific.format(now), month = today.slice(0, 7);
   const past = months.filter((m, i) => m.month < month && (i > 0 || m.days >= 3)).map((m) => ({ month: m.month, total: m.views, perDay: m.views / m.days, days: m.days }));
-  const closed = days.filter((d) => d.day < today), mine = known(closed.filter((d) => d.day.startsWith(month)), (d) => d.views);
-  const pace = mine.length ? mine : known(closed, (d) => d.views).slice(-PACE_DAYS);
+  const own = days.filter((d) => d.day.startsWith(month)), whole = known(own.filter((d) => d.day < today), (d) => d.views);
+  const pace = whole.length ? whole : known(own, (d) => d.views);
   const perDay = pace.length ? add(pace) / pace.length : null;
-  return { past, current: { month, total: months.find((m) => m.month === month)?.views ?? 0, perDay, days: pace.length,
-    estimate: perDay === null ? null : perDay * MONTH_DAYS, borrowed: !mine.length && pace.length > 0 } };
+  return { past, current: { month, total: months.find((m) => m.month === month)?.views ?? 0, perDay, days: whole.length,
+    estimate: perDay === null ? null : perDay * MONTH_DAYS, firstDay: !whole.length && pace.length > 0 } };
 }
