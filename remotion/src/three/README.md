@@ -923,3 +923,15 @@ Aim for a Blender-render look: no surface is perfectly even and no edge is razor
    frame: `squeeze` bunches them amber behind the shock, `leak` spills them past flat tips, `trap` holds them between lowered ones,
    `thin`), `MachMeter3D` (a dial, needle on `k`), `VAL`, `valPoint(name, droop)`. From NASA Armstrong's XB-70 fact sheet.
    Illustrations, not to scale.
+8x4. **Titanic** — `Titanic.tsx` (2027-01-02, for v-20270102-21): the Olympic-class machinery in metres, +x forward. `TripleEngine`
+   (one four-cylinder triple-expansion engine, cylinders LP/HP/IP/LP fore to aft at 97/54/84/97 in, 75 in stroke: bedplate, main
+   bearings, crankshaft with webs and pins on `crank`, rods, crossheads in guides, piston rods, glands, A-frame columns, cylinders
+   cut open on `see` with pistons and `steam` fill per cylinder, lagging bands, covers with bolts, valve chests, Stephenson eccentric
+   rods, receivers, main steam pipe, exhaust pipe, platforms with gratings and brass handrails, turning gear, thrust block; `lit`,
+   `puff`, `exhaust`, `shaftLit`), `tripleCyl(i)`, `TurbineLP` (the Parsons low-pressure turbine: split casing whose top lifts on
+   `open`, a drum with 14 instanced blade rings taller toward the exhaust, `spin`, `rings`, `blur`, `shaftLit`), `TitanicStern`
+   (the stern below the waterline: lofted red hull, rudder on its stock, a 4-blade middle propeller and two 3-blade wing propellers on
+   bossings and A-brackets, `wing`/`mid` angles, blur, lit shafts, a glowing `ask` "?"), `Propeller3D`, `BoilerFace` (Scotch boiler
+   fronts, furnace doors glowing on `fire`), `SteamFlow` (round dots streaming along a path), `SteamPuff`, `PipeRun`, `RevDial3D`
+   (a brass revolution counter, no numbers), `BladeRing3D`, `Kettle3D`, `UnderSea` (motes, light shafts, sea bed). Illustrations,
+   not to scale.

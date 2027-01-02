@@ -94,3 +94,4 @@ export * from "./BodyStage";
 export * from "./Osprey";
 export * from "./Starship";
 export * from "./Sewing";
+export * from "./Titanic";
